@@ -31,3 +31,15 @@ mixed in unmarked, on `gold_v2/review.html`; `--build` writes `gold_v2/calibrati
 is built from coder 2's file, so on the six disagreements coder 2's cell stands. Cells changed against v1: criterion 1 on 12
 papers, criterion 2 on 8; verdicts 86 include / 49 exclude / 15 open (v1: 93 / 43 / 14), nine changed. Among the 70 gold
 papers the sample-size gate passes or routes: 33 include, 30 exclude, 7 open on criteria 1, 2 and 4.
+
+## Pass 2 on the gold (6 Nov 2026)
+
+`FULLTEXT_PASS=2 python3 -m scripts.screening.fulltext_judge --ids gold_v2/gold_ids.txt`: the full-text judge with the
+t1v3 criteria 1, 2 and 4 only (prompt `prompts/fulltext_t1v3_pass2.md`, hash bfeb69ba1e; criteria 3 and 5 are the
+gate's), its own store `llm/bfeb69ba1e_<model>/` and `fulltext_scores.csv`. 150 gold papers, $14.90, 15 flagged for a
+human (10 did not converge, 5 quotes not found). `python3 -m scripts.screening.pass2_eval` scores it against gold v2:
+criterion 1 agrees on 94% of cells (t1v2: 91%; AI-versus-AI excludes now 27 of 28 found, were 18), criterion 2 on 88%
+(86%), design 99%. On the 70 gate survivors a cut at 0.1 drops 22 of 30 gold excludes and 2 of 33 includes. Of the 26
+disagreeing cells, most sit on gold-v1 cells no one re-read under t1v3 (non-generative tools, AI as tutor or feedback,
+puzzles and process outcomes, emulated tasks now admitted by criterion 2): a second review round of those papers is
+prepared as `gold_v2/review_round2.html`.

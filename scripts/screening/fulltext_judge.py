@@ -34,6 +34,10 @@ The procedure is the one the manuscript describes (Full text screening):
 No decision is taken here: the thresholds come from the calibration sample (split
 conformal, class-conditional), so this writes scores and the human-review flags only.
 
+FULLTEXT_PASS=2 in the environment runs the second full-text pass of T1: criteria 1, 2 and 4
+only, verbatim from t1v3 (criteria 3 and 5 are the sample-size gate's), no t1_n, everything
+under screening/fulltext/T1/other_criteria/ (its own prompt file, llm store and scores).
+
 Every call is cached per paper under screening/fulltext/T1/llm/<hash>_<model>/<rid>.jsonl,
 keyed by the stage and its input, so an interrupted run resumes and a rerun with the
 same prompts costs nothing. Summary: screening/fulltext/<tier>/fulltext_scores.csv and .jsonl.
@@ -69,13 +73,14 @@ from ..paths import FULLTEXT as FULLTEXT_ROOT, PDFS, ROOT, TXT_DIR as TXT  # noq
 # folder (FULLTEXT_DIR still overrides it), the criteria, their source prompt and the labels.
 TIER = os.environ.get("FULLTEXT_TIER", "T1")
 NAME = {"T1": "Work experiments", "T3": "Labour market effects"}[TIER]
-FULLTEXT = Path(os.environ.get("FULLTEXT_DIR") or FULLTEXT_ROOT / TIER)
+PASS2 = TIER == "T1" and os.environ.get("FULLTEXT_PASS") == "2"   # the second full-text pass: criteria 1, 2, 4 under t1v3
+FULLTEXT = Path(os.environ.get("FULLTEXT_DIR") or (FULLTEXT_ROOT / TIER / "other_criteria" if PASS2 else FULLTEXT_ROOT / TIER))
 STORE = FULLTEXT / "llm"
-PROMPT_FILE = FULLTEXT / "prompts" / f"fulltext_{TIER.lower()}v0.md"
 MODEL = "gemini-3.1-pro-preview"
-SOURCE_PROMPT = {"T1": "t1v2", "T3": "t3v1"}[TIER]   # the abstract prompt version the criteria come from (t1v0 approved; t1v1 reworded criterion 3; t1v2 folds the agreed rules in)
-CRITS = list(CRITERIA[TIER])     # T1: t1_ai_treatment, t1_work_outcome, t1_per_person_team, t1_design
-HAS_N = TIER == "T1"             # the sample size is recorded at full text for T1 only (T3 has no n rule)
+SOURCE_PROMPT = {"T1": "t1v3" if PASS2 else "t1v2", "T3": "t3v1"}[TIER]   # the prompt version the criteria come from (t1v0 approved; t1v1 reworded criterion 3; t1v2 folds the agreed rules in; t1v3 narrows 1 and 2)
+PROMPT_FILE = FULLTEXT / "prompts" / (f"fulltext_{SOURCE_PROMPT}_pass2.md" if PASS2 else f"fulltext_{TIER.lower()}v0.md")
+CRITS = [c for c in CRITERIA[TIER] if not (PASS2 and c == "t1_per_person_team")]   # T1: t1_ai_treatment, t1_work_outcome, (t1_per_person_team,) t1_design
+HAS_N = TIER == "T1" and not PASS2   # the sample size is recorded at full text for T1 only (T3 has no n rule; the second pass leaves it to the gate)
 DELTA = 0.2
 MAX_READINGS = 3
 JUDGE_RUNS = 5
@@ -107,13 +112,23 @@ def criteria_text():
     text = text.replace("Only the T3\ncriteria are judged in this pass; the T1 criteria are screened separately.",
                         "A paper is a T3 study when criteria 1–4 are all met. Only the T3 criteria are judged here.")
     text = text.replace(" An abstract given in\ntwo languages is judged from its English part.", "")
+    if PASS2:
+        # criteria 3 and 5 are the gate's: their items go, the numbering of 1, 2 and 4 stays
+        i3, i4 = text.index("3. **Measured per person, team or firm.**"), text.index("4. **An experimental or quasi-experimental design**")
+        text = text[:i3] + text[i4:]
+        i5, iend = text.index("5. **Sample size.**"), text.index("A paper is a T1 study when criteria 1–4 are all met.")
+        text = text[:i5] + text[iend:]
+        text = text.replace("A paper is a T1 study when criteria 1–4 are all met. Only the T1 criteria are judged here.",
+                            "A paper is a T1 study when criteria 1, 2 and 4 are all met. Only these three are judged here: "
+                            "criteria 3 (measured per person, team or firm) and 5 (sample size) are decided separately, "
+                            "by a sample-size pass, not by you.")
     return text
 
 
 EXTRACT_HEAD = f"""# Full-text screening — {TIER}
 
 You read the full text of one paper and judge it against the {TIER} criteria of a
-systematic review. The criteria are those of the abstract stage, reproduced below; you
+systematic review. The criteria are {'reproduced below' if PASS2 else 'those of the abstract stage, reproduced below'}; you
 now have the whole paper. The text was extracted from the PDF; each page starts with a
 line `=== PAGE n ===`, and n is the page number you cite.
 
@@ -166,6 +181,10 @@ stay near 0.5; do not assume that what is not quoted is absent from the paper.
 """
 
 
+if PASS2:
+    EXTRACT_RULES = EXTRACT_RULES.replace("For each of the four criteria give:", "For each of the three criteria give:")
+
+
 def extract_system():
     return EXTRACT_HEAD + criteria_text() + EXTRACT_RULES
 
@@ -201,6 +220,7 @@ def prompt_hash():
 
 
 def write_prompt_file():
+    PROMPT_FILE.parent.mkdir(parents=True, exist_ok=True)
     PROMPT_FILE.write_text(
         f"<!-- full-text prompt, criteria verbatim from {SOURCE_PROMPT}; hash {prompt_hash()}; "
         f"delta {DELTA}, at most {MAX_READINGS} readings, {JUDGE_RUNS} judge runs -->\n\n"
