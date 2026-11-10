@@ -8,7 +8,7 @@ papers mixed in unmarked. Gold papers are left out (they are decided); the two t
     python3 -m scripts.screening.excl_audit --page --hosted DIR    # the hosted variant: labels saved in the artifact's store, PDFs linked in the bucket
     python3 -m scripts.screening.excl_audit --score EXPORT.json [EXPORT.json ...]   # the coders' exports against the key
 
-The page shows criteria 1, 2 and 4 as t1v3 words them, the title and the PDF, nothing of the judge. A coder decides
+The page shows criteria 1, 2 and 4 as t1v3 words them, the title, year and venue, the abstract and the PDF, nothing of the judge. A coder decides
 each criterion (true / false / unclear); a paper is a confirmed exclusion when a coder finds a criterion false, and
 passes on otherwise (all true, or anything unclear). With two coders a paper is confirmed only when both confirm;
 --score counts, per group, confirmed and passed-on papers, the one-sided 95% Clopper-Pearson bound on the share of
@@ -16,7 +16,9 @@ judge exclusions that could not be confirmed, and writes passed_on.txt: the pape
 """
 import argparse
 import csv
+import html
 import json
+import re
 import random
 import shutil
 import sys
@@ -36,6 +38,7 @@ SCORES = T1 / "other_criteria" / "fulltext_scores.csv"
 GATE = T1 / "sample_size" / "n_first_routing.csv"
 GOLD = T1 / "other_criteria" / "gold_v2" / "calibration_gold_v2_2.csv"
 DECISIONS = ROOT / "screening" / "abstract" / "decisions.jsonl"
+POOL = ROOT / "data" / "abstracts" / "pool.jsonl"           # the records with their abstracts
 OUT = T1 / "other_criteria" / "excl_audit"
 KEY = OUT / "key.csv"
 CUT = 0.05                      # fixed from the gold before any draw (other_criteria/README.md)
@@ -56,6 +59,17 @@ def titles():
     for line in DECISIONS.open():
         d = json.loads(line)
         out[d["record_id"]] = (d.get("title") or "", d.get("doi") or "")
+    return out
+
+
+def abstracts(ids):
+    """record_id -> (abstract, year, venue) for the given papers, from the pool records."""
+    out = {}
+    for line in POOL.open():
+        d = json.loads(line)
+        if d.get("record_id") in ids:
+            ab = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", html.unescape(d.get("abstract") or ""))).strip()   # some records carry markup
+            out[d["record_id"]] = (ab, (d.get("date") or "")[:4], d.get("venue") or "")
     return out
 
 
@@ -114,7 +128,7 @@ document.querySelector('#coder').addEventListener('change',load); gate(); load()
 """
 MOBILE = ("@media(max-width:600px){body{margin:10px auto;padding:0 12px;font-size:16px}.paper{padding:12px}form{grid-template-columns:1fr}"
           "form select,form input{font-size:16px;padding:8px}.top{gap:8px}.top .hint{display:none}}"
-          "form select{min-height:36px} #out{width:100%;height:120px;font:12px ui-monospace,Menlo,monospace}")
+          "form select{min-height:36px} #out{width:100%;height:120px;font:12px ui-monospace,Menlo,monospace} .abs{font-size:13.5px;line-height:1.5;margin:8px 0 4px;max-width:70ch}")
 
 
 HOSTED_CSS = (
@@ -140,6 +154,7 @@ def page(a):
         print("no key yet: run --draw first"); return 1
     rows = list(csv.DictReader(KEY.open()))
     random.Random(SEED + 1).shuffle(rows)
+    abs_ = abstracts({r["record_id"] for r in rows})
     hosted = bool(a.hosted)
     href = (lambda rid: PDF_URL.format(rid=rid)) if hosted else (lambda rid: f"pdfs/{rid}.pdf") if a.bundle else (lambda rid: f"file://{PDF_DIR / (rid + '.pdf')}")
     head = (f"<title>Exclusion Audit</title><style>{CSS}{MOBILE}{HOSTED_CSS}</style>" if hosted else
@@ -155,8 +170,11 @@ def page(a):
            "<span id='sync' class='muted hint'></span></div><textarea id='out' hidden></textarea>"]
     for i, r in enumerate(rows, 1):
         rid = r["record_id"]
+        ab, year, venue = abs_.get(rid, ("", "", ""))
         out.append(f"<div class='paper' data-rid='{E(rid)}'><h2>{i}. {E(r['title'])}</h2>"
-                   f"<div class='muted'>{E(rid)} · <a href='{E(href(rid))}' target='_blank' rel='noopener'>open the PDF</a></div>"
+                   f"<div class='muted'>{E(' · '.join(x for x in (year, venue) if x))}{' · ' if year or venue else ''}{E(rid)} · "
+                   f"<a href='{E(href(rid))}' target='_blank' rel='noopener'>open the PDF</a></div>"
+                   + (f"<p class='abs'>{E(ab)}</p>" if ab else "<p class='abs muted'>No abstract on record.</p>") +
                    "<form onsubmit='return false'>"
                    "<label>1. AI as the treatment<select name='c1'><option value=''></option><option>true</option><option>false</option><option>unclear</option></select></label>"
                    "<label>2. A work outcome<select name='c2'><option value=''></option><option>true</option><option>false</option><option>unclear</option></select></label>"
