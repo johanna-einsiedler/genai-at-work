@@ -62,3 +62,27 @@ training whose effect is measured afterwards, on unaided performance ... does no
 survivors 35 include / 27 exclude / 8 open: a cut at 0.05 drops 21 of 27 excludes and no include; 0.1 drops 23 and one.
 The exclusion cut is fixed at 0.05 (the highest value that loses no gold include among the survivors, capped at 0.1;
 also the conformal cut at alpha 0.05 from 35 includes).
+
+## The pool under t1v3 and the exclusion audit (10 Nov 2026)
+
+`FULLTEXT_PASS=2 python3 -m scripts.screening.fulltext_judge --ids survivor_ids.txt`: the 295 gate survivors (passed or
+routed by the sample-size gate), 225 new papers plus the 70 gold survivors from cache; 0 errors, 53 survivors flagged by
+the judge itself. Shares below each cut: 0.05 → 79 (27%), 0.1 → 91 (31%), 0.2 → 102 (35%), 0.5 → 117 (40%); 38 papers
+sit in the 0.05–0.5 band and go on to extraction. The run is the first use of t1v3 on the pool; the user's `--approve`
+record is pending.
+
+**Exclusion audit** (`scripts/screening/excl_audit.py`): the 79 survivors below 0.05 are the automatic exclusions. 23 are
+gold papers (decided; a796d7ebc3ec, the one the gold leaves open, passes on). The other 56 are read blind, all of them,
+with 10 decoys mixed in unmarked (papers the judge keeps at 0.5 or above, seed 11): `excl_audit/key.csv` (groups and
+judge scores; never shared), `excl_audit/audit.html` (criteria 1, 2 and 4 as t1v3 words them, title and PDF, nothing of
+the judge). A paper is a confirmed exclusion when the coder finds a criterion false and passes on otherwise (all true or
+anything unclear); with two coders a paper is confirmed only when both confirm. The hosted copy of the page
+(https://claude.ai/artifact/6JnjYf3j4B5kAETf6mc4hd, private; labels saved in its store per coder name) links the PDFs in
+the private bucket `gs://genai-at-work-pdfs/audit/` (project robustness-506221, EU; readers by IAM grant, nothing
+public); `share/excl_audit.zip` is the same page with the PDFs beside it for a laptop. `--score` on the coders' exports
+(or the store's documents, written out as `{coder, labels}` JSON) reports confirmed and passed-on papers per group, the
+one-sided 95% bound on the share of judge exclusions that could not be confirmed, and writes `passed_on.txt`, the papers
+that rejoin the pipeline. Written before any reading: the margin is 5 wrong exclusions per 100. All 56 are read, so for this pool the count is exact
+(the k passed-on papers are read in full and rejoin); the one-sided 95% bound (0 of 56 → 5.2%, 1 → 8.2%, 2 → 10.9%) is the
+statement about the judge's rate for later updates of the review, where the automatic exclusions will be sampled. Decoys measure the coders' strictness against the
+judge, not the judge.
