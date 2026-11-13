@@ -107,7 +107,12 @@ function cid(){return (document.querySelector('#coder').value||'anon').replace(/
 let st={}, db=null; const chains={}, timers={};
 function done(s){return s.c1==='false'||s.c2==='false'||s.c4==='false'||!!(s.c1&&s.c2&&s.c4)}
 function apply(){document.querySelectorAll('.paper').forEach(p=>{const s=st[p.dataset.rid]||{};p.querySelectorAll('[name]').forEach(el=>{el.value=s[el.name]||''});p.classList.toggle('done',done(s))});prog()}
-function load(){try{st=JSON.parse(localStorage.getItem(key())||'{}')}catch(e){st={}} apply(); if(db) pull()}
+function load(){try{st=JSON.parse(localStorage.getItem(key())||'{}')}catch(e){st={}} adopt(); apply(); if(db) pull()}
+function adopt(){ // labels made before a name was typed sit under 'anon': the first named load takes them over
+ const name=document.querySelector('#coder').value.trim(); if(!name||Object.keys(st).length) return;
+ let a={}; try{a=JSON.parse(localStorage.getItem('excl_audit:anon')||'{}')}catch(e){} const rids=Object.keys(a); if(!rids.length) return;
+ st=a; try{localStorage.setItem(key(),JSON.stringify(st));localStorage.removeItem('excl_audit:anon')}catch(e){}
+ if(db) rids.forEach(rid=>{push(rid); chains[rid]=(chains[rid]||Promise.resolve()).then(()=>db.doc('labels/anon__'+rid).delete()).catch(()=>{})})}
 function save(p){const s={};p.querySelectorAll('[name]').forEach(el=>{s[el.name]=el.value});s.ts=new Date().toISOString();st[p.dataset.rid]=s;try{localStorage.setItem(key(),JSON.stringify(st))}catch(e){}p.classList.toggle('done',done(s));prog();push(p.dataset.rid)}
 function prog(){const n=document.querySelectorAll('.paper').length,d=document.querySelectorAll('.paper.done').length;document.querySelector('#prog').textContent=d+' of '+n+' decided'}
 function status(t){const el=document.querySelector('#sync');if(el)el.textContent=t||(db?'saved on the server as you go':'saved in this browser as you go')}
@@ -120,11 +125,11 @@ async function pull(){try{const snap=await db.collection('labels').where('coder'
 function push(rid){if(!db)return;clearTimeout(timers[rid]);timers[rid]=setTimeout(()=>{const s=st[rid]||{};const body={coder:cid(),rid:rid,c1:s.c1||'',c2:s.c2||'',c4:s.c4||'',note:s.note||'',ts:s.ts||''};
  chains[rid]=(chains[rid]||Promise.resolve()).then(()=>db.doc('labels/'+cid()+'__'+rid).set(body)).then(()=>status(),e=>status('save failed ('+((e&&e.code)||'error')+'); kept in this browser'))},500)}
 async function initDb(){if(!(window.claude&&window.claude.use))return;try{db=await window.claude.use('db')}catch(e){db=null}status();if(db)pull()}
-function gate(){const on=!!document.querySelector('#coder').value.trim();document.querySelectorAll('.paper [name]').forEach(el=>{el.disabled=!on});document.querySelector('#need').hidden=on}
+function need(){document.querySelector('#need').hidden=!!document.querySelector('#coder').value.trim()}
 document.querySelectorAll('.paper').forEach(p=>p.querySelectorAll('[name]').forEach(el=>el.addEventListener('input',()=>save(p))));
 try{const c=localStorage.getItem('excl_audit:coder');if(c)document.querySelector('#coder').value=c}catch(e){}
-document.querySelector('#coder').addEventListener('input',()=>{try{localStorage.setItem('excl_audit:coder',document.querySelector('#coder').value)}catch(e){}gate()});
-document.querySelector('#coder').addEventListener('change',load); gate(); load(); status(); initDb();
+document.querySelector('#coder').addEventListener('input',()=>{try{localStorage.setItem('excl_audit:coder',document.querySelector('#coder').value)}catch(e){}need()});
+document.querySelector('#coder').addEventListener('change',load); need(); load(); status(); initDb();
 """
 MOBILE = ("@media(max-width:600px){body{margin:10px auto;padding:0 12px;font-size:16px}.paper{padding:12px}form{grid-template-columns:1fr}"
           "form select,form input{font-size:16px;padding:8px}.top{gap:8px}.top .hint{display:none}}"
@@ -165,7 +170,7 @@ def page(a):
            "Mark a criterion unclear when the paper does not let you decide; such papers go on to a full read.</p>",
            f"<div class='rule'>{criteria_text(with_c4=True)}</div>",
            "<div class='top'><label>Coder <input id='coder' placeholder='name' style='font:inherit;padding:3px 6px;border:1px solid #bbb;border-radius:4px'></label>"
-           "<span id='need' class='muted'>enter your name first; the fields unlock then</span><span id='prog' class='muted'></span>"
+           "<span id='need' class='muted'>type your name so your labels are kept under it</span><span id='prog' class='muted'></span>"
            + ("" if hosted else "<button onclick='exportJson()'>Export JSON</button>") + "<button onclick='copyJson()'>Copy JSON</button><span id='copied' class='muted'></span>"
            "<span id='sync' class='muted hint'></span></div><textarea id='out' hidden></textarea>"]
     for i, r in enumerate(rows, 1):
