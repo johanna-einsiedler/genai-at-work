@@ -1,4 +1,4 @@
-<!-- extraction prompt; hash 6b8e900218; taxonomy schema b5d92dfcbc; model gemini-3.1-pro-preview -->
+<!-- extraction prompt; hash 76ded80cf9; taxonomy schema a9dff6c461; model gemini-3.1-pro-preview -->
 
 <!-- extractor:begin -->
 # Data extraction — Work experiments
@@ -133,7 +133,7 @@ Fields: `peer_reviewed`, `summary`, `evidence_statements`, `study_notes`
 - **`period_end_month`** — Data period end, month (integer)  
   the month (1-12) the data end, when the paper gives it; null otherwise.
 - **`sample_size`** — Sample size (integer; required; with its own quote; confidence group `design`)  
-  the analysed number of human participants behind the paper's main estimate, across its tasks (people, never observations, tasks or firms; give those in study_notes); -1 if not stated.
+  the analysed number of human participants in the comparison that establishes the AI effect (the with-versus-without-AI design research_design describes), across its tasks; not a survey, descriptive dataset or pilot in the same paper; with several qualifying studies, the largest; people, never observations, tasks or firms (give those in study_notes); -1 if not stated.
 - **`preregistered`** — Preregistered (one category; with its own quote; confidence group `design`)  
   whether the study was preregistered (a registry, an analysis plan) as the paper states it.
     - `yes`
@@ -294,6 +294,7 @@ Fields: `peer_reviewed`, `summary`, `evidence_statements`, `study_notes`
   what the reference arm is, on the reference arm only (null on the treatment arms).
     - `no_ai_concurrent` (no AI, concurrent group): a concurrent group or condition doing the task without the AI, drawn from the same pool (randomized or assigned; design_type says which)
     - `no_ai_prior` (no AI, the same units before): the same people or units before access: a pre-period, an own baseline, the not-yet-treated state of a rollout
+    - `no_ai_after` (no AI, the same units after): the same people or units after the AI was taken away (a ban, an outage, the end of access): the time or group with the AI is the treatment arm, the one without it the reference arm, whatever the paper calls the treatment
     - `placebo_tool` (another, non-AI tool): the comparison condition got a non-AI aid instead: a search engine, documentation, templates, a checklist, non-generative software
     - `other_ai` (another AI): a different AI system or configuration is the comparison (an older model, no retrieval, a different prompt or interface, non-agentic); every arm uses AI
     - `expert_benchmark`: unassisted experts or incumbents whose performance is the reference for AI-assisted others: a different population, not an assigned condition
@@ -370,11 +371,10 @@ Fields: `peer_reviewed`, `summary`, `evidence_statements`, `study_notes`
     - `down`
     - `neutral`
 - **`outcome_type`** — Outcome class (one category; filled by the coder, left empty by the model)  
-  what kind of outcome the measure is, by what was measured and not by its name; every measured outcome with a with-versus-without-AI contrast is a row.
+  what kind of outcome the measure is, by what was measured and not by its name; every outcome measured while the treatment arm has the AI in use, with a with-versus-without-AI contrast, is a row; an outcome measured afterwards without the AI (a post-test, a retention test, later unaided work) is not a row: name it in task_notes.
     - `performance` (work performance): the work produced or the task performed, measured by graders, instruments, timers, counts or an answer key: time, output volume, quality, accuracy, errors, completion, creativity or novelty rated by others
     - `behaviour`: what people did, observed: use or adoption of the AI, reliance on or acceptance of its suggestions, take-up of the assigned condition, time allocation across tasks, effort, help-seeking, collaboration
     - `subjective` (subjective report): what people reported about themselves or the work: satisfaction, enjoyment, well-being, stress, perceived agency or autonomy, trust, confidence, self-assessed performance, beliefs, attitudes, intentions
-    - `learning`: skill or knowledge measured afterwards without the AI: post-tests, retention tests, unaided performance after working with the tool
     - `labour_market`: employment status, retention or attrition, earnings, hours, promotion, hiring
 - **`outcome_finding`** — Finding type (one category; open: `other` + the paper's term allowed; filled by the coder, left empty by the model)  
   the finer kind of outcome this row measures.
@@ -418,11 +418,10 @@ Fields: `peer_reviewed`, `summary`, `evidence_statements`, `study_notes`
 - **`measure_unit`** — Unit (text, one line; covered by the row's quote)  
   the unit or scale of the measure as printed: 'minutes', '1-7 scale', 'percent correct', 'USD', 'count'; null when the paper gives none.
 - **`outcome_class`** — Outcome class (one category; required; covered by the row's quote; confidence group `results`)  
-  what kind of outcome the measure is, by what was measured and not by its name; every measured outcome with a with-versus-without-AI contrast is a row.
+  what kind of outcome the measure is, by what was measured and not by its name; every outcome measured while the treatment arm has the AI in use, with a with-versus-without-AI contrast, is a row; an outcome measured afterwards without the AI (a post-test, a retention test, later unaided work) is not a row: name it in task_notes.
     - `performance` (work performance): the work produced or the task performed, measured by graders, instruments, timers, counts or an answer key: time, output volume, quality, accuracy, errors, completion, creativity or novelty rated by others
     - `behaviour`: what people did, observed: use or adoption of the AI, reliance on or acceptance of its suggestions, take-up of the assigned condition, time allocation across tasks, effort, help-seeking, collaboration
     - `subjective` (subjective report): what people reported about themselves or the work: satisfaction, enjoyment, well-being, stress, perceived agency or autonomy, trust, confidence, self-assessed performance, beliefs, attitudes, intentions
-    - `learning`: skill or knowledge measured afterwards without the AI: post-tests, retention tests, unaided performance after working with the tool
     - `labour_market`: employment status, retention or attrition, earnings, hours, promotion, hiring
 - **`finding_type`** — Finding type (one category; open: `other` + the paper's term allowed; confidence group `results`)  
   the finer kind of outcome this row measures.
@@ -572,6 +571,14 @@ researchers' method, every arm used AI with no comparison, the outcomes are all 
 review's scope) is extracted with its study fields and empty tasks, the reason in
 `study_notes`; the missing rows send it to a coder.
 
+After extraction a paper goes to a coder when its record shows any of: no task with a no-AI
+reference arm (`control_type` no_ai_concurrent, no_ai_prior, no_ai_after or placebo_tool); no
+`performance` outcome in any task; a `research_design` of descriptive or other, or no
+identification strategy; neither `sample_size` nor any `n_arm` above 200; or the screening
+judge's own flag. The coder decides the criterion in question and excludes only for a clear
+reason. Every other paper is included as extracted; a random sample of them is read in full
+for validation. These rules were fixed before any draw (7 Nov 2026).
+
 ## Study design
 
 - **`research_design`** is the setting and the identification design of the paper's main
@@ -584,8 +591,11 @@ review's scope) is extracted with its study fields and empty tasks, the reason i
   `task_notes`, and their result rows carry their own `contrast_type` and `estimand_type`.
 - **`unit_of_analysis`** is the unit the main estimates are computed on, usually the
   individual in an experiment.
-- **`sample_size`** is the number of human subjects in the analytic sample across the
-  paper's tasks; `n_arm` and `n` give the arm- and row-level counts.
+- **`sample_size`** is the analysed number of human participants in the comparison that
+  establishes the AI effect, the with-versus-without-AI design `research_design` describes,
+  across its tasks: not a survey, descriptive dataset or pilot reported in the same paper;
+  with several qualifying studies, the largest. People, never observations, tasks or firms
+  (those go in `study_notes`). `n_arm` and `n` give the arm- and row-level counts.
 - **`period_start_year`**, **`period_start_month`**, **`period_end_year`** and
   **`period_end_month`** are when the data begin and end, as precisely as the paper states
   it: the year always, the month (1-12) when the paper gives it; the time of the experiment
@@ -646,6 +656,9 @@ review's scope) is extracted with its study fields and empty tasks, the reason i
     within-person design it is the no-AI condition of the same people.
   - `no_ai_prior`: the same people or units before access: a pre-period, an own baseline,
     the not-yet-treated state of a staggered rollout.
+  - `no_ai_after`: the same people or units after the AI was taken away (a ban, an outage,
+    the end of access): the time or group with the AI is the treatment arm and the one
+    without it the reference arm, whatever the paper calls the treatment.
   - `placebo_tool`: the comparison condition got a non-AI aid instead: a search engine,
     documentation, templates, a checklist, non-generative software.
   - `other_ai`: a different AI system or configuration is the comparison (an older model,
@@ -657,7 +670,7 @@ review's scope) is extracted with its study fields and empty tasks, the reason i
   - `external_norm`: a published norm, a historical rate or a market benchmark; no
     participants.
   - Anything else is typed as the paper's own term.
-- A no-AI reference arm (`no_ai_concurrent`, `no_ai_prior`, `placebo_tool`) has `ai_role =
+- A no-AI reference arm (`no_ai_concurrent`, `no_ai_prior`, `no_ai_after`, `placebo_tool`) has `ai_role =
   none`, `ai_model = null`, `is_agentic = null`, `ai_measure = null`. A reference arm that is
   another AI or the AI alone is coded like a treatment arm in the AI stage.
 - **One treatment arm per AI condition**, `T1`, `T2`, … in the paper's order: a second tool,
@@ -684,6 +697,11 @@ review's scope) is extracted with its study fields and empty tasks, the reason i
   against is the reference arm with `control_type = other_ai`; the rows are `ai_vs_ai` or
   `ai_variant` contrasts, and `meets_criteria` depends on whether another task of the paper
   has a no-AI comparison.
+- **Removal designs.** When the AI is taken away (a ban, an outage, the end of a trial or of
+  access), the time or group with the AI is the treatment arm and the one without it the
+  reference arm (`control_type = no_ai_after`), whatever the paper calls the treatment. An
+  effect the paper reports as the effect of removal enters with its sign reversed, and
+  `result_notes` says so.
 - **Reversed designs.** When the AI does the task in place of the worker and nobody prompts
   or supervises it while the work is delivered (a chatbot counselling patients before a
   scan, an AI answering support tickets on its own), the treatment arm is `ai_role =
@@ -725,17 +743,20 @@ review's scope) is extracted with its study fields and empty tasks, the reason i
   (`performance_dispersion`). Time on an activity that is not a defined piece of work
   (hours in email, in meetings) is a work pattern, not time taken. Outcomes of the other
   classes take no measure kind.
-- **Every outcome the paper measures with a with-versus-without-AI contrast is a row**,
-  whatever its kind: the work's performance, what people did (use of the tool, reliance on
-  its suggestions, take-up of the assigned condition, time allocation), what they reported
-  (satisfaction, perceived agency, trust, self-assessed performance), what they learned
-  (measured afterwards without the tool) and labour-market outcomes (attrition, earnings,
-  hours). `outcome_class` says which, by what was measured and not by its name: a scale
+- **Every outcome the paper measures while the treatment arm has the AI in use, with a
+  with-versus-without-AI contrast, is a row**, whatever its kind: the work's performance,
+  what people did (use of the tool, reliance on its suggestions, take-up of the assigned
+  condition, time allocation), what they reported (satisfaction, perceived agency, trust,
+  self-assessed performance) and labour-market outcomes (attrition, earnings, hours). An
+  outcome measured afterwards without the AI (a post-test, a retention test, later unaided
+  work) is not a row: it fails the review's treatment condition; name it in `task_notes`.
+  `outcome_class` says which kind, by what was measured and not by its name: a scale
   participants filled in about their own performance is `subjective`, whatever the paper
   calls it; a grader's score, a timer, a count of correct answers or of units produced is
-  `performance`; a post-test taken without the AI is `learning`. The row's `measure` keeps
-  the paper's name, `measure_unit` its unit or scale as printed ("minutes", "1-7 scale",
-  "percent correct"); `finding_type` gives the finer kind.
+  `performance`. The evidence base rests on the `performance` rows against a no-AI
+  reference; `behaviour` and `subjective` rows are secondary and stay in the record. The
+  row's `measure` keeps the paper's name, `measure_unit` its unit or scale as printed
+  ("minutes", "1-7 scale", "percent correct"); `finding_type` gives the finer kind.
 - **On whom the measure is taken** (`measured_on`): the worker (time, throughput, errors,
   tool use, self-reports), the output (graded by others or against a key) or the recipient
   of the work (a patient's rating of a consultation, a customer's sentiment). A recipient's

@@ -220,9 +220,9 @@ def normalize_date(x):
         if mo:
             return f"{year}-{mo:02d}" + (f"-{int(day):02d}" if day else "")
     return s
-NO_AI_CONTROLS = {None, "no_ai_concurrent", "no_ai_prior", "placebo_tool", "external_norm", "none"}
+NO_AI_CONTROLS = {None, "no_ai_concurrent", "no_ai_prior", "no_ai_after", "placebo_tool", "external_norm", "none"}
 # the contrast a row against the reference arm may carry, by what the reference arm is
-CONTRAST_FOR = {"no_ai_concurrent": {"ai_vs_no_ai"}, "no_ai_prior": {"pre_vs_post", "ai_vs_no_ai"},
+CONTRAST_FOR = {"no_ai_concurrent": {"ai_vs_no_ai"}, "no_ai_prior": {"pre_vs_post", "ai_vs_no_ai"}, "no_ai_after": {"pre_vs_post", "ai_vs_no_ai"},
                 "placebo_tool": {"ai_vs_no_ai"}, "other_ai": {"ai_vs_ai", "ai_variant", "dose"},
                 "expert_benchmark": {"vs_benchmark"}, "external_norm": {"vs_benchmark"}, "ai_alone": {"human_ai_vs_ai"}}
 ROW_OWN_CONTRASTS = {"interaction", "association", "other", None}

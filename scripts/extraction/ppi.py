@@ -454,7 +454,7 @@ def default_specs(cats):
          and r.get("outcome_class") == "performance" and _f(r.get("g")) is not None,
          "value": lambda r: _f(r.get("g"))},
         {"id": "share_secondary", "label": "Share of papers reporting a non-performance outcome", "kind": "share", "unit": "row",
-         "cond": lambda r: r.get("outcome_class") in ("behaviour", "subjective", "learning", "labour_market"), "value": lambda r: 1.0},
+         "cond": lambda r: r.get("outcome_class") in ("behaviour", "subjective", "labour_market"), "value": lambda r: 1.0},
     ]
     for field in ("outcome_class", "measured_on", "task_label", "sample_expertise", "ai_role", "design_type"):
         for c in cats.get(field, []):

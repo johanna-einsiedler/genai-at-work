@@ -275,10 +275,12 @@ Units:
   that serves several tasks lists them all in `task_ids`. Say what the arm got (`treatment`),
   who was in it (`sample`) and how many (`n`, as printed, with `n_quote` the sentence or
   table row that prints that number and `n_page`; all three null when not stated).
-- An **outcome** is a measure the paper reports with a contrast between arms: work
-  performance, time, quality, behaviour, use of the tool, self-reports, learning, labour-market
-  outcomes — every one, with its unit, which side is better (`direction`), how it was measured
-  and its classes. For a performance outcome give `measure_kind`, what the measure counts; its
+- An **outcome** is a measure the paper reports with a contrast between arms and takes while
+  the treatment arm has the AI in use: work performance, time, quality, behaviour, use of the
+  tool, self-reports, labour-market outcomes — every one, with its unit, which side is better
+  (`direction`), how it was measured and its classes. A measure taken afterwards without the
+  AI (a post-test, a retention test, later unaided work) is not an outcome here: mention it in
+  the task's `description` and list no estimand for it. For a performance outcome give `measure_kind`, what the measure counts; its
   `finding_type` follows from the kind (a duration, a count per period, a throughput or a
   completion share is productivity_time; a rating, a pass rate or an error count is
   productivity_quality; a dispersion statistic is performance_dispersion).

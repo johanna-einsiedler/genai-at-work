@@ -5,7 +5,7 @@
   "meta": {
     "title": "GenAI at work — data extraction (Work experiments)",
     "tagline": "Study variables, tasks, arms and one result row per arm, measure, subgroup and horizon, every number with its quote and page.",
-    "description": "Human review of the data extraction for the systematic review of generative AI at work. The model's record is prefilled with a quote behind every value (or empty, for the blind validation sample); the coder checks each task, its arms and its result rows against the highlighted passages, corrects cells, adds or deletes rows, scores the four complexity dimensions blind, and verifies or flags each task. Category fields marked open accept the paper's own term when no category fits. Taxonomy schema b5d92dfcbc; codebook in labeling/codebook.md.",
+    "description": "Human review of the data extraction for the systematic review of generative AI at work. The model's record is prefilled with a quote behind every value (or empty, for the blind validation sample); the coder checks each task, its arms and its result rows against the highlighted passages, corrects cells, adds or deletes rows, scores the four complexity dimensions blind, and verifies or flags each task. Category fields marked open accept the paper's own term when no category fits. Taxonomy schema a9dff6c461; codebook in labeling/codebook.md.",
     "mode": "import",
     "hidden": false,
     "brands": [
@@ -291,7 +291,7 @@
         "name": "sample_size",
         "type": "integer",
         "label": "Sample size",
-        "help": "the analysed number of human participants behind the paper's main estimate, across its tasks (people, never observations, tasks or firms; give those in study_notes); -1 if not stated",
+        "help": "the analysed number of human participants in the comparison that establishes the AI effect (the with-versus-without-AI design research_design describes), across its tasks; not a survey, descriptive dataset or pilot in the same paper; with several qualifying studies, the largest; people, never observations, tasks or firms (give those in study_notes); -1 if not stated",
         "evidence": "value",
         "confidence": "design"
       },
@@ -1265,6 +1265,11 @@
                 "help": "the same people or units before access: a pre-period, an own baseline, the not-yet-treated state of a rollout"
               },
               {
+                "value": "no_ai_after",
+                "label": "no AI, the same units after",
+                "help": "the same people or units after the AI was taken away (a ban, an outage, the end of access): the time or group with the AI is the treatment arm, the one without it the reference arm, whatever the paper calls the treatment"
+              },
+              {
                 "value": "placebo_tool",
                 "label": "another, non-AI tool",
                 "help": "the comparison condition got a non-AI aid instead: a search engine, documentation, templates, a checklist, non-generative software"
@@ -1593,7 +1598,7 @@
             "name": "outcome_type",
             "type": "enum",
             "label": "Outcome class",
-            "help": "what kind of outcome the measure is, by what was measured and not by its name; every measured outcome with a with-versus-without-AI contrast is a row",
+            "help": "what kind of outcome the measure is, by what was measured and not by its name; every outcome measured while the treatment arm has the AI in use, with a with-versus-without-AI contrast, is a row; an outcome measured afterwards without the AI (a post-test, a retention test, later unaided work) is not a row: name it in task_notes",
             "options": [
               {
                 "value": "performance",
@@ -1609,11 +1614,6 @@
                 "value": "subjective",
                 "label": "subjective report",
                 "help": "what people reported about themselves or the work: satisfaction, enjoyment, well-being, stress, perceived agency or autonomy, trust, confidence, self-assessed performance, beliefs, attitudes, intentions"
-              },
-              {
-                "value": "learning",
-                "label": "Learning",
-                "help": "skill or knowledge measured afterwards without the AI: post-tests, retention tests, unaided performance after working with the tool"
               },
               {
                 "value": "labour_market",
@@ -1803,7 +1803,7 @@
             "name": "outcome_class",
             "type": "enum",
             "label": "Outcome class",
-            "help": "what kind of outcome the measure is, by what was measured and not by its name; every measured outcome with a with-versus-without-AI contrast is a row",
+            "help": "what kind of outcome the measure is, by what was measured and not by its name; every outcome measured while the treatment arm has the AI in use, with a with-versus-without-AI contrast, is a row; an outcome measured afterwards without the AI (a post-test, a retention test, later unaided work) is not a row: name it in task_notes",
             "options": [
               {
                 "value": "performance",
@@ -1819,11 +1819,6 @@
                 "value": "subjective",
                 "label": "subjective report",
                 "help": "what people reported about themselves or the work: satisfaction, enjoyment, well-being, stress, perceived agency or autonomy, trust, confidence, self-assessed performance, beliefs, attitudes, intentions"
-              },
-              {
-                "value": "learning",
-                "label": "Learning",
-                "help": "skill or knowledge measured afterwards without the AI: post-tests, retention tests, unaided performance after working with the tool"
               },
               {
                 "value": "labour_market",

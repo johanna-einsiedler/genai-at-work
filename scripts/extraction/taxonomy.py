@@ -327,8 +327,10 @@ VARIABLES = [
       conf="design"),
     V("period_end_month", "study", "integer", "Data period end, month", "the month (1-12) the data end, when the paper gives "
       "it; null otherwise", ev="none"),
-    V("sample_size", "study", "integer", "Sample size", "the analysed number of human participants behind the paper's main "
-      "estimate, across its tasks (people, never observations, tasks or firms; give those in study_notes); -1 if not stated",
+    V("sample_size", "study", "integer", "Sample size", "the analysed number of human participants in the comparison that establishes "
+      "the AI effect (the with-versus-without-AI design research_design describes), across its tasks; not a survey, "
+      "descriptive dataset or pilot in the same paper; with several qualifying studies, the largest; people, never "
+      "observations, tasks or firms (give those in study_notes); -1 if not stated",
       conf="design", required=True),
     V("preregistered", "study", "enum", "Preregistered", "whether the study was preregistered (a registry, an "
       "analysis plan) as the paper states it", options=YES_NO_NS, conf="design"),
@@ -430,6 +432,10 @@ VARIABLES = [
           {"code": "no_ai_prior", "label": "no AI, the same units before",
            "definition": "the same people or units before access: a pre-period, an own baseline, the not-yet-treated "
                          "state of a rollout"},
+          {"code": "no_ai_after", "label": "no AI, the same units after",
+           "definition": "the same people or units after the AI was taken away (a ban, an outage, the end of access): "
+                         "the time or group with the AI is the treatment arm, the one without it the reference arm, "
+                         "whatever the paper calls the treatment"},
           {"code": "placebo_tool", "label": "another, non-AI tool",
            "definition": "the comparison condition got a non-AI aid instead: a search engine, documentation, templates, "
                          "a checklist, non-generative software"},
@@ -492,7 +498,9 @@ VARIABLES = [
     V("measure_unit", "result", "string", "Unit", "the unit or scale of the measure as printed: 'minutes', "
       "'1-7 scale', 'percent correct', 'USD', 'count'; null when the paper gives none", ev="row"),
     V("outcome_class", "result", "enum", "Outcome class", "what kind of outcome the measure is, by what was "
-      "measured and not by its name; every measured outcome with a with-versus-without-AI contrast is a row",
+      "measured and not by its name; every outcome measured while the treatment arm has the AI in use, with a "
+      "with-versus-without-AI contrast, is a row; an outcome measured afterwards without the AI (a post-test, a "
+      "retention test, later unaided work) is not a row: name it in task_notes",
       options=[
           {"code": "performance", "label": "work performance",
            "definition": "the work produced or the task performed, measured by graders, instruments, timers, counts or "
@@ -506,9 +514,6 @@ VARIABLES = [
            "definition": "what people reported about themselves or the work: satisfaction, enjoyment, well-being, "
                          "stress, perceived agency or autonomy, trust, confidence, self-assessed performance, "
                          "beliefs, attitudes, intentions"},
-          {"code": "learning", "label": "learning",
-           "definition": "skill or knowledge measured afterwards without the AI: post-tests, retention tests, "
-                         "unaided performance after working with the tool"},
           {"code": "labour_market", "label": "labour market",
            "definition": "employment status, retention or attrition, earnings, hours, promotion, hiring"}],
       ev="row", conf="results", required=True),
