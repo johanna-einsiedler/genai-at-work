@@ -4,7 +4,7 @@ Three coders labelled a stratified random sample of 200 records (two coders each
 
 | file | what it is | key fields |
 |---|---|---|
-| `prompt_t1v0.md` | the system instruction as run; `prompt_versions.jsonl` its hash and approval record |  |
+| `prompt_t1v0.md` | the system instruction as run (version t1v0, approved by JE on 17 Oct 2026) |  |
 | `common.py` | the criteria, the three-valued answers and the decision rule, defined once for coders and model alike |  |
 | `prompts.py` | the versioned prompt files: the criteria block verbatim, a guidance block, the output rules; approval by a human recorded |  |
 | `llm_screen.py` | the screener: sends each record to the model `--runs` times under the prompt, stores every answer | record_id, run, t1_* cells, rationale |
@@ -15,12 +15,11 @@ Three coders labelled a stratified random sample of 200 records (two coders each
 | `collect_labels.py` | collects the coders' exports into labels_long_raw.csv (as exported) and labels_long.csv (after the stop-at-first-false rule) | record_id, labeler, t1_* cells |
 | `adjudicate.py` | compares the two coders' sheets, queues the disagreements, reports agreement, and produces the reference labels once every disagreement is resolved |  |
 | `adjudicate_ui.py` | the adjudication page (both coders' cells side by side, finals prefilled where they agree) and the collector that turns its export into the reference |  |
-| `correct_adjudication.py` | applies post-hoc corrections (adjudication_corrections.csv) to an adjudication export without modifying the original |  |
 | `export_t1_abstract_results.py` | exports the final T1 abstract-screening data (abstracts, labels, the model's labels, decisions) and the appendix tables |  |
 | `human_labels/labels_sample.csv` | the 200-record sample: stratum, weight, split | record_id, stratum, weight, split |
 | `human_labels/labels_long_raw.csv, labels_long.csv` | every coder's labels, one row per coder and record, raw and after the stop-at-first-false rule | record_id, labeler, t1_* cells |
-| `human_labels/labels_disagreements.csv, adjudication_queue.csv` | the cells the two coders disagreed on, as queued for the meeting | record_id |
-| `human_labels/adjudication.csv, adjudication_themes.csv, adjudication_corrections.csv` | the adjudication: category and theme of each disagreement, the final verdicts, later corrections | record_id, final_verdicts |
+| `human_labels/labels_disagreements.csv` | the cells the two coders disagreed on, the input to adjudication | record_id |
+| `human_labels/adjudication.csv` | the final adjudicated judgment per record: the disagreement's category and theme, the disputed cells, the final verdict and criterion cells, the rationale | record_id, final_verdict, t1_* cells, rationale |
 | `human_labels/labels_reference.csv` | the reference labels after adjudication | record_id, t1_* cells |
 | `human_labels/labelled_sample_t1.csv` | the labelled sample with both coders' cells, the reference, and the full-text follow-up of the kept records | record_id, a_t1_*, b_t1_*, ref_*, fulltext_meets_criteria |
 | `results/llm_labels_per_run.csv` | the five runs' cells and rationales for every screened record | record_id, run, t1_* cells, rationale |

@@ -106,6 +106,29 @@ def kept_t1():
     return out
 
 
+def adjudication_final():
+    """The final adjudicated judgment per T1 record: the meeting's category, theme and rationale (post-hoc corrections of the
+    rationale applied) with the final criterion cells as the reference labels carry them (the corrections applied there too)."""
+    A = SCREEN / "abstract"
+    adj = [r for r in csv.DictReader((A / "adjudication.csv").open()) if "T1" in (r.get("tiers") or "")]
+    ref = {r["record_id"]: r for r in csv.DictReader((A / "labels_reference.csv").open())}
+    fix = {}
+    if (A / "adjudication_corrections.csv").exists():
+        for c in csv.DictReader((A / "adjudication_corrections.csv").open()):
+            if c["field"] == "rationale":
+                fix[c["record_id"]] = c["new"]
+    cells = ["t1_ai_treatment", "t1_work_outcome", "t1_per_person_team", "t1_design", "t1_n"]
+    rows = []
+    for r in adj:
+        rid = r["record_id"]; v = next((x.split(":", 1)[1] for x in r.get("final_verdicts", "").replace(",", ";").split(";") if x.strip().startswith("T1:")), "")
+        row = {"record_id": rid, "split": r.get("split", ""), "category": r.get("category", ""), "theme": r.get("theme", ""),
+               "disputed_cells": r.get("cells", ""), "final_verdict": v.strip()}
+        row.update({c: ref.get(rid, {}).get(c, "") for c in cells})
+        row.update({"rationale": fix.get(rid, r.get("rationale", "")), "adjudicated_at": r.get("adjudicated_at", ""), "adjudicators": r.get("adjudicators", "")})
+        rows.append(row)
+    return rows, ["record_id", "split", "category", "theme", "disputed_cells", "final_verdict"] + cells + ["rationale", "adjudicated_at", "adjudicators"]
+
+
 # ------------------------------------------------------------------ src
 
 def build_src():
@@ -143,15 +166,11 @@ def build_src():
     # (b) abstract screening
     A = S / "abstract_screening"
     copy(SCREEN / "abstract" / "prompts" / "t1v0.md", A / "prompt_t1v0.md", "abstract prompt t1v0")
-    vers = SCREEN / "abstract" / "prompts" / "versions.jsonl"
-    if vers.exists():
-        (A / "prompt_versions.jsonl").write_text("".join(l for l in vers.open() if '"t1v0"' in l))
     for name in ("llm_screen.py", "evaluate.py", "prompts.py", "common.py", "sample_labels.py", "assign_coders.py", "label_ui.py",
-                 "collect_labels.py", "adjudicate.py", "adjudicate_ui.py", "correct_adjudication.py", "export_t1_abstract_results.py"):
+                 "collect_labels.py", "adjudicate.py", "adjudicate_ui.py", "export_t1_abstract_results.py"):
         copy(SCRIPTS / "screening" / name, A / name)
     H = A / "human_labels"
-    for name in ("labels_sample.csv", "labels_long.csv", "labels_long_raw.csv", "labels_reference.csv",
-                 "labels_disagreements.csv", "adjudication.csv", "adjudication_corrections.csv", "adjudication_themes.csv", "adjudication_queue.csv"):
+    for name in ("labels_sample.csv", "labels_long.csv", "labels_long_raw.csv", "labels_reference.csv", "labels_disagreements.csv"):
         src = SCREEN / "abstract" / name
         if not src.exists():
             notes.append(f"missing: screening/abstract/{name}"); continue
@@ -160,6 +179,7 @@ def build_src():
             rows = [r for r in rows if "T1" in (r.get("tiers") or "")]
         write_csv(H / name, rows, list(rows[0].keys()) if rows else [])
     copy(SCREEN / "abstract" / "T1" / "labels.csv", H / "labelled_sample_t1.csv", "T1 labelled sample")
+    write_csv(H / "adjudication.csv", *adjudication_final())
     R = A / "results"
     copy(SCREEN / "abstract" / "T1" / "llm_labels.csv", R / "llm_labels_per_run.csv", "T1 llm_labels")
     dec = decisions_t1()
@@ -172,7 +192,7 @@ def build_src():
            "The screener is Gemini 3.1 Pro under prompt t1v0 (`prompt_t1v0.md`), five runs per record, answering every criterion as true / false / unclear; "
            "the verdict follows from the runs by one fixed rule in `common.py`: a record is excluded when every run finds a criterion false, kept when every criterion is true, "
            "and sent to full text when a cell is undecided. `evaluate.py` scores the screener against the reference labels and writes the pool decisions.",
-           [("prompt_t1v0.md", "the system instruction as run; `prompt_versions.jsonl` its hash and approval record", ""),
+           [("prompt_t1v0.md", "the system instruction as run (version t1v0, approved by JE on 17 Oct 2026)", ""),
             ("common.py", "the criteria, the three-valued answers and the decision rule, defined once for coders and model alike", ""),
             ("prompts.py", "the versioned prompt files: the criteria block verbatim, a guidance block, the output rules; approval by a human recorded", ""),
             ("llm_screen.py", "the screener: sends each record to the model `--runs` times under the prompt, stores every answer", "record_id, run, t1_* cells, rationale"),
@@ -183,12 +203,11 @@ def build_src():
             ("collect_labels.py", "collects the coders' exports into labels_long_raw.csv (as exported) and labels_long.csv (after the stop-at-first-false rule)", "record_id, labeler, t1_* cells"),
             ("adjudicate.py", "compares the two coders' sheets, queues the disagreements, reports agreement, and produces the reference labels once every disagreement is resolved", ""),
             ("adjudicate_ui.py", "the adjudication page (both coders' cells side by side, finals prefilled where they agree) and the collector that turns its export into the reference", ""),
-            ("correct_adjudication.py", "applies post-hoc corrections (adjudication_corrections.csv) to an adjudication export without modifying the original", ""),
             ("export_t1_abstract_results.py", "exports the final T1 abstract-screening data (abstracts, labels, the model's labels, decisions) and the appendix tables", ""),
             ("human_labels/labels_sample.csv", "the 200-record sample: stratum, weight, split", "record_id, stratum, weight, split"),
             ("human_labels/labels_long_raw.csv, labels_long.csv", "every coder's labels, one row per coder and record, raw and after the stop-at-first-false rule", "record_id, labeler, t1_* cells"),
-            ("human_labels/labels_disagreements.csv, adjudication_queue.csv", "the cells the two coders disagreed on, as queued for the meeting", "record_id"),
-            ("human_labels/adjudication.csv, adjudication_themes.csv, adjudication_corrections.csv", "the adjudication: category and theme of each disagreement, the final verdicts, later corrections", "record_id, final_verdicts"),
+            ("human_labels/labels_disagreements.csv", "the cells the two coders disagreed on, the input to adjudication", "record_id"),
+            ("human_labels/adjudication.csv", "the final adjudicated judgment per record: the disagreement's category and theme, the disputed cells, the final verdict and criterion cells, the rationale", "record_id, final_verdict, t1_* cells, rationale"),
             ("human_labels/labels_reference.csv", "the reference labels after adjudication", "record_id, t1_* cells"),
             ("human_labels/labelled_sample_t1.csv", "the labelled sample with both coders' cells, the reference, and the full-text follow-up of the kept records", "record_id, a_t1_*, b_t1_*, ref_*, fulltext_meets_criteria"),
             ("results/llm_labels_per_run.csv", "the five runs' cells and rationales for every screened record", "record_id, run, t1_* cells, rationale"),
