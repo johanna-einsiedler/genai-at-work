@@ -7,6 +7,8 @@ scored against the judge and the unit pass afterwards.
 
     python3 -m scripts.screening.n_sample --draw [--seed 20261103]   # -> n_sample/index.html, n_sample_key.csv
     python3 -m scripts.screening.n_sample --score labels.json         # the page's export against the key
+    python3 -m scripts.screening.n_sample --routed                    # the third set: routed papers under the stricter rules -> n_sample/routed.html
+    python3 -m scripts.screening.n_sample --score-routed labels.json  # the reader's export of the third set against the rules; routed_decisions.csv
 """
 import argparse
 import csv
@@ -269,6 +271,117 @@ def draw_excluded(a):
           "| drawn:", Counter((g, b) for _, b, g in picked))
 
 
+
+# ------------------------------------------------------------------ the routed papers: the stricter rules, read blind
+
+GROUPS = {"A": "individuals, both runs under 200, a run unsure", "B": "both runs: statistics per recipient or document only (criterion 3)",
+          "C": "teams or firms with a people count, both runs under 200", "D": "both runs over 200, a run unsure or a unit other than individuals",
+          "E": "unsettled: no count, runs disagree, mixed units"}
+RULE = {"A": "exclude", "B": "exclude", "C": "exclude", "D": "pass", "E": "route"}
+
+
+def routed_groups():
+    """Every routed paper with its group under the stricter rules (A-D decide, E stays routed), the rule's decision, and
+    whether the second pass keeps it (score at or above the cut), from n_first_routing.csv, n_first.csv and the pass-2 scores."""
+    rt = {r["record_id"]: r for r in csv.DictReader((SS / "n_first_routing.csv").open())}
+    runs = {}
+    for r in csv.DictReader((SS / "n_first.csv").open()):
+        runs.setdefault(r["record_id"], {})[r["run"]] = r
+    f = T1 / "other_criteria" / "fulltext_scores.csv"
+    sc = {r["record_id"]: min(float(r[c + "_judge"]) for c in ("t1_ai_treatment", "t1_work_outcome", "t1_design"))
+          for r in csv.DictReader(f.open()) if r["status"] == "done"} if f.exists() else {}
+    out = {}
+    for rid, g in rt.items():
+        if g["route"] != "1":
+            continue
+        rr = runs.get(rid, {}); us = {v["units"] for v in rr.values()}; ns = [num(v["n_max"]) or -1 for v in rr.values()]
+        if g["disagree"] == "0" and g["unknown"] == "0" and g["not_individual"] == "0" and g["verdict"] == "false":
+            grp = "A"
+        elif us == {"not_applicable"}:
+            grp = "B"
+        elif us and us <= {"team", "firm"} and g["verdict"] == "false" and all(n > 0 for n in ns):
+            grp = "C"
+        elif g["verdict"] == "true" and g["disagree"] == "0" and g["unknown"] == "0":
+            grp = "D"
+        else:
+            grp = "E"
+        out[rid] = {"group": grp, "rule": RULE[grp], "kept": (sc.get(rid, 1.0) >= 0.05) if sc else None, "r1": rr.get("r1", {}), "r2": rr.get("r2", {})}
+    return out
+
+
+def draw_routed(a):
+    """The third set: every routed paper the stricter rules would decide (groups A-D) and every routed paper the second
+    pass keeps (so its size gets settled), unmarked and shuffled. Writes n_sample/routed.html and n_sample_routed_key.csv
+    (group, rule, kept, the two runs' numbers and units; never shown to the reader)."""
+    pool = {}
+    for l in (ROOT / "data" / "abstracts" / "pool.jsonl").open():
+        d = json.loads(l); pool[d["record_id"]] = d
+    grp = routed_groups()
+    ids = [rid for rid, v in grp.items() if (v["group"] != "E" or v["kept"]) and (TXT_DIR / f"{rid}.txt").exists()]
+    random.Random(a.seed + 3).shuffle(ids)
+    items, keyrows = [], []
+    for rid in ids:
+        v = grp[rid]; p = pool.get(rid, {}); sn = snippets(rid); r1, r2 = v["r1"], v["r2"]
+        items.append({"rid": rid, "title": p.get("title") or rid, "n_pages": len(pages_of(rid)), "snips": sn})
+        keyrows.append({"record_id": rid, "group": v["group"], "rule": v["rule"], "kept_pass2": "" if v["kept"] is None else int(v["kept"]),
+                        "gate_n_max_r1": r1.get("n_max"), "gate_n_max_r2": r2.get("n_max"), "gate_units_r1": r1.get("units"), "gate_units_r2": r2.get("units"),
+                        "gate_quote": (r1.get("quote") or "")[:300], "gate_page": r1.get("page"), "title": (p.get("title") or "")[:140],
+                        "n_snippets_cue": sum(1 for x in sn if x["score"] > 0), "n_snippets_other": sum(1 for x in sn if x["score"] == 0)})
+    OUT.mkdir(parents=True, exist_ok=True)
+    html_ = page(items).replace("Sample size: the analysed number of people, from the text's own numbers", "Sample size: the analysed number of people, third set")
+    html_ = html_.replace("a stratified random draw of the full-text pool (seed in n_sample.py)", "the papers the gate routed to a reader")
+    html_ = html_.replace("n_sample:", "n_sample_routed:").replace("'n_sample_'+", "'n_sample_routed_'+")
+    (OUT / "routed.html").write_text(html_, encoding="utf-8")
+    with (SS / "n_sample_routed_key.csv").open("w", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=list(keyrows[0].keys())); w.writeheader(); w.writerows(keyrows)
+    c = Counter((k["group"], k["kept_pass2"]) for k in keyrows)
+    print(f"{len(items)} papers -> {OUT / 'routed.html'}; key -> {SS / 'n_sample_routed_key.csv'}")
+    for g in "ABCDE":
+        print(f"  {g} ({GROUPS[g]}; rule: {RULE[g]}): {sum(v for (gg, _), v in c.items() if gg == g)} on the page, {c[(g, 1)]} kept by the second pass")
+    allg = Counter(v["group"] for v in grp.values()); print("  all routed:", dict(sorted(allg.items())), "| left off the page (E, excluded by pass 2):", sum(1 for v in grp.values() if v["group"] == "E" and not v["kept"]))
+
+
+def score_routed(a):
+    """The reader's export against the stricter rules: per group, how the reader decided and how often the rule would
+    have been wrong (an exclusion the reader puts over 200; a pass the reader puts at 200 or under), with one-sided 95%
+    Clopper-Pearson bounds per excluding rule and pooled; writes n_sample/routed_decisions.csv (the sizes settled)."""
+    from scipy.stats import beta
+    up = lambda k, n: 1.0 if k >= n else float(beta.ppf(0.95, k + 1, n - k))
+    key = {r["record_id"]: r for r in csv.DictReader((SS / "n_sample_routed_key.csv").open())}
+    lab = json.load(open(a.score_routed)).get("labels", {})
+    per = {g: Counter() for g in "ABCDE"}; wrong = {g: [] for g in "ABCDE"}; rows = []
+    for rid, k in key.items():
+        s = lab.get(rid) or {}; h = (s.get("over_200") or "").strip().lower(); u = (s.get("unit") or "").strip()
+        if not h:
+            per[k["group"]]["unlabelled"] += 1; continue
+        human = "cannot tell" if h.startswith("cannot") else "over" if h.startswith("yes") else "not over"
+        if u == "not_applicable":
+            human = "not per unit"
+        per[k["group"]][human] += 1
+        decision = {"over": "pass", "not over": "exclude", "not per unit": "exclude", "cannot tell": "open"}[human]
+        bad = (k["rule"] == "exclude" and human == "over") or (k["rule"] == "pass" and human in ("not over", "not per unit"))
+        if bad:
+            wrong[k["group"]].append((rid, s.get("sizes"), u, k["gate_n_max_r1"], k["gate_n_max_r2"], k["title"][:50]))
+        rows.append({"record_id": rid, "group": k["group"], "rule": k["rule"], "human_over_200": human, "human_unit": u, "human_sizes": s.get("sizes", ""),
+                     "decision": decision, "rule_wrong": int(bad), "coder": lab.get("coder", "") if isinstance(lab.get("coder"), str) else ""})
+    pooled_n = pooled_k = 0
+    for g in "ABCDE":
+        n = sum(v for h, v in per[g].items() if h != "unlabelled"); k = len(wrong[g])
+        line = f"{g} ({RULE[g]}): {n} read, {dict(per[g])}"
+        if RULE[g] == "exclude" and n:
+            line += f"; rule wrong on {k} -> share {k / n:.3f}, one-sided 95% bound {up(k, n):.3f}"; pooled_n += n; pooled_k += k
+        elif RULE[g] == "pass" and n:
+            line += f"; rule wrong on {k} (a pass at 200 or under; caught at extraction)"
+        print(line)
+        for w in wrong[g]:
+            print("    wrong:", w)
+    if pooled_n:
+        print(f"A-C pooled: {pooled_k} of {pooled_n} exclusions wrong, one-sided 95% bound {up(pooled_k, pooled_n):.3f}")
+    with (OUT / "routed_decisions.csv").open("w", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=list(rows[0].keys())); w.writeheader(); w.writerows(rows)
+    print(f"{len(rows)} decisions -> {OUT / 'routed_decisions.csv'} (decision: pass / exclude / open)")
+
+
 def score(a):
     key = {r["record_id"]: r for r in csv.DictReader(KEY.open())}
     lab = json.load(open(a.score)).get("labels", {})
@@ -296,7 +409,13 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--draw", action="store_true"); ap.add_argument("--draw-excluded", action="store_true"); ap.add_argument("--n", type=int, default=60); ap.add_argument("--decoys", type=int, default=15)
     ap.add_argument("--seed", type=int, default=20261103); ap.add_argument("--score", metavar="LABELS_JSON"); ap.add_argument("--cutoff", type=int, default=200)
+    ap.add_argument("--routed", action="store_true", help="the third set: the routed papers under the stricter rules A-D, plus the unsettled ones the second pass keeps")
+    ap.add_argument("--score-routed", metavar="LABELS_JSON", help="the reader's export of the third set against the rules")
     a = ap.parse_args()
+    if a.routed:
+        return draw_routed(a)
+    if a.score_routed:
+        return score_routed(a)
     if a.draw:
         draw(a)
     elif a.draw_excluded:

@@ -607,6 +607,84 @@ def gate_check_table(label="tab:t1_gate_check"):
             + body + "\n\\bottomrule\n\\end{longtable}")
 
 
+def flow_counts():
+    """The counts of the Work experiments flow, stage by stage, from the files each stage writes."""
+    import csv
+    st = _tier_stats("T1")
+    pool_ids = {json.loads(l)["record_id"] for l in (POOL / "T1_pool.jsonl").open()}
+    dec = [json.loads(l) for l in (ROOT / "screening" / "abstract" / "decisions.jsonl").open()]
+    kept = [d for d in dec if d.get("status") == "kept" and ("T1" in (d.get("included_tiers") or "") or "T1" in (d.get("fulltext_tiers") or ""))]
+    c = {"raw": _found("T1.primary"), "unique": st["unique"], "dropped": st["dropped"], "na": st["na"], "screened": st["screen"],
+         "abs_excluded": sum(1 for d in dec if d["record_id"] in pool_ids and d.get("status") == "excluded"),
+         "kept": len(kept), "kept_all": sum(1 for d in kept if "T1" in (d.get("included_tiers") or "")),
+         "kept_open": sum(1 for d in kept if "T1" not in (d.get("included_tiers") or ""))}
+    miss = ROOT / "screening" / "fulltext" / "T1" / "pdf_missing.csv"
+    c["missing"] = sum(1 for _ in csv.DictReader(miss.open())) if miss.exists() else None
+    rt = {r["record_id"]: r for r in csv.DictReader((GATE / "n_first_routing.csv").open())}
+    c["read"] = len(rt); c["gate_excluded"] = sum(1 for r in rt.values() if r["route"] == "0" and r["verdict"] == "false")
+    c["gate_passed"] = sum(1 for r in rt.values() if r["route"] == "0" and r["verdict"] == "true"); c["routed"] = sum(1 for r in rt.values() if r["route"] == "1")
+    surv = {rid for rid, r in rt.items() if r["route"] == "1" or r["verdict"] == "true"}
+    sf = ROOT / "screening" / "fulltext" / "T1" / "other_criteria" / "fulltext_scores.csv"
+    sc = {r["record_id"]: min(float(r[k + "_judge"]) for k in ("t1_ai_treatment", "t1_work_outcome", "t1_design"))
+          for r in csv.DictReader(sf.open()) if r["status"] == "done" and r["record_id"] in surv} if sf.exists() else {}
+    gold = ROOT / "screening" / "fulltext" / "T1" / "other_criteria" / "gold_v2" / "calibration_gold_v2_2.csv"
+    gv = {r["record_id"]: r["verdict_v2"] for r in csv.DictReader(gold.open())} if gold.exists() else {}
+    low = [rid for rid, v in sc.items() if v < 0.05]
+    c["pass2"] = len(sc); c["below"] = len(low); c["below_gold_exclude"] = sum(1 for rid in low if gv.get(rid) == "exclude")
+    c["below_gold_open"] = sum(1 for rid in low if gv.get(rid) == "open"); c["below_audit"] = sum(1 for rid in low if rid not in gv)
+    c["kept2"] = sum(1 for rid, v in sc.items() if v >= 0.05)
+    c["kept2_routed"] = sum(1 for rid, v in sc.items() if v >= 0.05 and rt[rid]["route"] == "1")
+    po = ROOT / "screening" / "fulltext" / "T1" / "other_criteria" / "excl_audit" / "passed_on.txt"
+    c["passed_on"] = len([l for l in po.read_text().split() if l]) if po.exists() else None
+    rd = ROOT / "screening" / "fulltext" / "T1" / "sample_size" / "n_sample" / "routed_decisions.csv"
+    c["routed_settled"] = sum(1 for r in csv.DictReader(rd.open()) if r["decision"] == "exclude") if rd.exists() else None
+    return c
+
+
+def flow_figure(label="fig:t1_flow"):
+    """A PRISMA-style flow of the Work experiments records, every count read from the stage files (flow_counts)."""
+    c = flow_counts(); n = lambda k: f"{c[k]:,}"
+    audit = (f"{n('below_audit')} read in the audit: {n('passed_on')} pass on" if c["passed_on"] is not None else f"{n('below_audit')} read in the audit (pending)")
+    settled = (f"{n('kept2_routed')} with the sample size settled by a reader: {n('routed_settled')} excluded" if c["routed_settled"] is not None
+               else f"{n('kept2_routed')} routed by the gate, sample size to be settled by a reader")
+    missing = n("missing") if c["missing"] is not None else f"{c['kept'] - c['read']:,}"
+    tex = r"""\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[node distance=3mm and 6mm, every node/.style={font=\footnotesize},
+  box/.style={draw, rounded corners=2pt, align=left, inner sep=4pt, text width=6.4cm, minimum height=7mm},
+  out/.style={box, text width=5.6cm, fill=gray!8},
+  arr/.style={-{Latex[length=2mm]}, thick, gray!60!black}]
+\node[box] (s) {\textbf{Identification.} Records returned by the sources: """ + n("raw") + r"""\\ unique after de-duplication: """ + n("unique") + r"""};
+\node[out, right=of s] (s_out) {Removed: """ + n("dropped") + r""" failing the search terms once the abstract was filled in; """ + n("na") + r""" without a retrievable abstract};
+\node[box, below=of s] (a) {\textbf{Abstract screening}: """ + n("screened") + r""" records (model, five runs)};
+\node[out, right=of a] (a_out) {Excluded at the abstract: """ + n("abs_excluded") + r""" (unanimous in five runs; 0 of 150 random exclusions found relevant)};
+\node[box, below=of a] (k) {Kept for full text: """ + n("kept") + r""" (""" + n("kept_all") + r""" meet every criterion at the abstract, """ + n("kept_open") + r""" undecided on one)};
+\node[out, right=of k] (k_out) {Full text not retrieved: """ + missing + r"""};
+\node[box, below=of k] (g) {\textbf{Full text, pass 1 --- the sample-size gate}: """ + n("read") + r""" papers, two runs each};
+\node[out, right=of g] (g_out) {Excluded by both runs: """ + n("gate_excluded") + r""" (0 of 58 audited found wrong)};
+\node[box, below=of g] (p) {\textbf{Full text, pass 2 --- criteria 1, 2 and 4}: """ + n("pass2") + r""" papers (""" + n("gate_passed") + r""" passed by the gate, """ + n("routed") + r""" routed)};
+\node[out, right=of p] (p_out) {Below the cut of 0.05: """ + n("below") + r""" --- """ + n("below_gold_exclude") + r""" calibration excludes, """ + audit + r""", """ + n("below_gold_open") + r""" open};
+\node[box, below=of p] (e) {Kept: """ + n("kept2") + r""" papers; """ + settled + r"""};
+\node[box, below=of e] (x) {\textbf{Extraction}, routing flags and the validation sample (pending)};
+\draw[arr] (s) -- (a); \draw[arr] (a) -- (k); \draw[arr] (k) -- (g); \draw[arr] (g) -- (p); \draw[arr] (p) -- (e); \draw[arr] (e) -- (x);
+\draw[arr] (s) -- (s_out); \draw[arr] (a) -- (a_out); \draw[arr] (k) -- (k_out); \draw[arr] (g) -- (g_out); \draw[arr] (p) -- (p_out);
+\end{tikzpicture}
+\caption{Flow of the Work experiments records, from the searches to extraction. Every count is read from the files the stages write; the figure is regenerated by \texttt{paper\_tables}.}\label{""" + label + r"""}
+\end{figure}"""
+    return tex
+
+
+def _swap_fig(t, label, make):
+    """The figure environment that carries \\label{label} replaced by make(); t unchanged when absent."""
+    tag = f"\\label{{{label}}}"
+    if tag not in t:
+        return t
+    lab = t.index(tag)
+    s = t.rindex("\\begin{figure}", 0, lab)
+    e = t.index("\\end{figure}", lab) + len("\\end{figure}")
+    return t[:s] + make() + t[e:]
+
+
 def _swap(t, label, make):
     """The longtable that carries \\label{label} replaced by make(); t unchanged when absent."""
     tag = f"\\label{{{label}}}"
@@ -655,6 +733,7 @@ def main() -> int:
     if "T1" in tiers and (GATE / "n_first_routing.csv").exists():
         t = _swap(t, "tab:t1_gate", gate_table)
         t = _swap(t, "tab:t1_gate_check", gate_check_table)
+        t = _swap_fig(t, "fig:t1_flow", flow_figure)
 
     tag = f"\\label{{{L('app:strings')}}}"
     if tag in t:                             # the appendix: from the strings section to the end
