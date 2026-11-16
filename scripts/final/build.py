@@ -342,19 +342,15 @@ def build_data(with_pdfs=True):
     for sub in ("scopus", "wos"):
         copy(SEARCH / "manual" / "exports" / "T1" / sub, SR / "manual" / sub, f"manual exports {sub}")
     copy(SEARCH / "manual" / "README_T1.md", SR / "manual" / "README.md")
-    (SR / "blocks.json").unlink(missing_ok=True)
-    copy(SCRIPTS / "search" / "blocks.json", SR / "search_terms.json", "blocks.json")
+    for stale in ("blocks.json", "search_terms.json"):
+        (SR / stale).unlink(missing_ok=True)              # the terms live in src/literature_search only
     readme(SR / "README.md", "Search results (Work experiments)",
            "One result file per source for the primary T1 search (the run the pool was built from; window 1 January 2022 to 4 October 2026, searched 16 to 19 October 2026): "
            "`records` are the records that matched the search terms, `unverified` the ones the source returned without an abstract (verified once the abstract is filled in). "
-           "The Scopus and Web of Science exports under `manual/` were searched by hand with the strings rendered from `search_terms.json`.",
+           "The Scopus and Web of Science exports under `manual/` were searched by hand with the strings rendered from `src/literature_search/search_terms.json`.",
            [(name, f"{source}: {n} records, {u} unverified", "record_id, title, abstract, doi, url, venue, date") for source, name, n, u in counts]
-           + [("manual/scopus/, manual/wos/", "the manual exports as downloaded", ""), ("search_terms.json", "the search terms by block (blocks.json in the repository)", "")])
-    readme(D / "README.md", "Data",
-           "The Work experiments records at every stage, keyed by `record_id` (a 12-hex id derived from the record's DOI, arXiv id or title at pool building). "
-           "Records are JSON lines, tables CSV with a header, flags 0/1, dates ISO.",
-           [("search/", "the search results per source and the manual exports", ""), ("abstracts/", "the unique records with abstracts, missing abstracts, removals, and the screening decisions", ""),
-            ("pdfs/", "the PDFs of the kept records and pdfs.csv", "")])
+           + [("manual/scopus/, manual/wos/", "the manual exports as downloaded", "")])
+    (D / "README.md").unlink(missing_ok=True)
     return copied, len(rows)
 
 
