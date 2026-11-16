@@ -237,8 +237,10 @@ def _tier_stats(tier):
     pool, dropped = rd(f"{tier}_pool.jsonl"), rd(f"{tier}_pool_dropped.jsonl")
     excluded, na = rd(f"{tier}_pool_excluded.jsonl"), rd(f"{tier}_pool_no_abstract.jsonl")
     filled = sum(1 for p in pool + excluded if p["abstract_source"] not in ("search", None)) + len(dropped)
+    dup = sum(1 for d in dropped if ((d.get("dropped_tiers") or {}).get(tier, "")).startswith("duplicate"))
     return {"unique": len(pool) + len(dropped) + len(excluded) + len(na), "filled": filled,
-            "dropped": len(dropped), "na": len(na), "screen": len(pool) + len(excluded),
+            "dropped": len(dropped), "dropped_terms": len(dropped) - dup, "dropped_duplicates": dup,
+            "na": len(na), "screen": len(pool) + len(excluded),
             "flagged": sum(1 for p in pool if p.get("predatory_list")) + len(excluded)}
 
 
@@ -276,7 +278,9 @@ def sources_table_both(blocks, label="tab:sources", tiers=None, terms="tab:terms
             ("Unique records", [st[t]["unique"] for t in tiers], ""),
             ("\\quad missing abstracts filled in", [st[t]["filled"] for t in tiers], ""),
             ("\\quad removed: failed the search terms once the abstract was filled in",
-             [st[t]["dropped"] for t in tiers], ""),
+             [st[t]["dropped_terms"] for t in tiers], ""),
+            ("\\quad removed: found to duplicate another record once the abstract was filled in",
+             [st[t]["dropped_duplicates"] for t in tiers], ""),
             ("\\quad set aside: no abstract retrievable", [st[t]["na"] for t in tiers], ""),
             ("Records for screening", [st[t]["screen"] for t in tiers], ""),
             ("\\quad of which in a journal on the predatory-journal list (flagged)",
@@ -424,9 +428,12 @@ def agreement_table(tiers=None, label="tab:agreement"):
             + "\n".join(body) + "\n\\bottomrule\n\\end{longtable}")
 
 
+APPENDIX_END = "%== end of the generated appendix (scripts/search/paper_tables.py); the text below is the authors' =="
+
+
 def appendix(blocks, tiers=None, label="app:strings", terms="tab:terms"):
     tiers = tiers or [t for _, t in TIERS]
-    out = [f"\\section{{Search strings}}\\label{{{label}}}\n"
+    out = [f"\\subsection{{Search strings}}\\label{{{label}}}\n"       # a subsection of the Search appendix (the user, 17 Nov 2026)
            "%==========================================================================\n\n"
            f"The strings below are the searches of Table~\\ref{{{terms}}} as rendered for "
            "OpenAlex; the\nother sources use the same terms in their own syntax. They are "
@@ -453,6 +460,7 @@ def appendix(blocks, tiers=None, label="app:strings", terms="tab:terms"):
         if ext.exists():                     # written by labeling/compare.py
             out.append("%==========================================================================\n"
                        + ext.read_text())
+    out.append(APPENDIX_END + "\n")
     return "\n".join(out)
 
 
@@ -800,8 +808,12 @@ def main() -> int:
 
     tag = f"\\label{{{L('app:strings')}}}"
     if tag in t:                             # the appendix: from the strings section to the end
-        s = t.rindex("\\section{", 0, t.index(tag))
-        e = t.index("\\end{document}") if "\\end{document}" in t else len(t)
+        i = t.index(tag)
+        s = max(t.rfind("\\section{", 0, i), t.rfind("\\subsection{", 0, i))   # the strings heading, section or subsection
+        if APPENDIX_END in t:                # the authors' own sections follow the marker and stay
+            e = t.index(APPENDIX_END) + len(APPENDIX_END) + 1
+        else:
+            e = t.index("\\end{document}") if "\\end{document}" in t else len(t)
         t = t[:s] + appendix(blocks, tiers, L("app:strings"), L("tab:terms")) + "\n" + t[e:]
 
     t = keep_captions(t0, t)
