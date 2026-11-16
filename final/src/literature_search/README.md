@@ -6,9 +6,7 @@ One design decision runs through the folder: every engine stems and tokenises di
 |---|---|---|
 | `search_terms.json` | the frozen search terms: blocks, variants, window |  |
 | `render.py` | turns a variant into each engine's query syntax: one nested Boolean for OpenAlex, Semantic Scholar and arXiv; separate unioned queries for Crossref and NBER, which have no Boolean. No network |  |
-| `probe.py` | asks every source for its hit count only (one request each, nothing downloaded), so a candidate string is judged before anything is harvested: the string-iteration loop |  |
-| `worksheet.py` | writes the inputs arXiv's advanced form and Semantic Scholar's bulk endpoint accept for checking a string by eye in a browser (their visible search boxes reject the Boolean) |  |
-| `manual_kit.py, MANUAL_SEARCH.md` | the hand-search kit: ready-to-paste strings for Scopus and Web of Science (README_T1.md under data/search/manual), export folders, a log sheet, a CSV template |  |
+| `manual_kit.py` | the hand-search kit: ready-to-paste strings for Scopus and Web of Science (data/search/manual/README.md), export folders, a log sheet, a CSV template |  |
 | `sources/` | one adapter per API (arXiv, Semantic Scholar, OpenAlex, Crossref, NBER) on a common base: a uniform record, HTTP with backoff, count and harvest; each notes the quirk it works around |  |
 | `run_search/arxiv_search.py` | arXiv: one query per technology term (a big OR-query times out), split by date where needed, cached, then the local filter | record_id, title, abstract, doi, url, date |
 | `run_search/s2_search.py` | Semantic Scholar: downloads technology AND population once, serves every variant from it; records whose abstract the publisher withholds are kept as unverified | as above |

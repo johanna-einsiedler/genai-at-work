@@ -114,7 +114,7 @@ def build_src():
     if S.exists():
         shutil.rmtree(S)                                  # src/ is generated in full; stale copies must not survive a rename
     L = S / "literature_search"
-    for name in ("render.py", "probe.py", "worksheet.py", "manual_kit.py", "localfilter.py", "__init__.py"):
+    for name in ("render.py", "manual_kit.py", "localfilter.py", "__init__.py"):
         copy(SCRIPTS / "search" / name, L / name)
     copy(SCRIPTS / "search" / "blocks.json", L / "search_terms.json", "blocks.json")
     for name in ("arxiv_search.py", "s2_search.py", "institutional_search.py", "import_manual.py"):
@@ -122,7 +122,6 @@ def build_src():
     copy(SCRIPTS / "search" / "sources", L / "sources")
     for name in ("build_pool.py", "identity.py"):
         copy(SCRIPTS / "screening" / name, L / name)
-    copy(SEARCH / "MANUAL_SEARCH.md", L / "MANUAL_SEARCH.md")
     readme(L / "README.md", "Literature search",
            "One design decision runs through the folder: every engine stems and tokenises differently, so no engine is trusted to enforce the search terms. Each source "
            "downloads a superset of candidates (stemming only adds matches) and one local filter, `localfilter.py`, decides exactly, the same way for every source. "
@@ -131,9 +130,7 @@ def build_src():
            "engine queries because engines stem them into noise.",
            [("search_terms.json", "the frozen search terms: blocks, variants, window", ""),
             ("render.py", "turns a variant into each engine's query syntax: one nested Boolean for OpenAlex, Semantic Scholar and arXiv; separate unioned queries for Crossref and NBER, which have no Boolean. No network", ""),
-            ("probe.py", "asks every source for its hit count only (one request each, nothing downloaded), so a candidate string is judged before anything is harvested: the string-iteration loop", ""),
-            ("worksheet.py", "writes the inputs arXiv's advanced form and Semantic Scholar's bulk endpoint accept for checking a string by eye in a browser (their visible search boxes reject the Boolean)", ""),
-            ("manual_kit.py, MANUAL_SEARCH.md", "the hand-search kit: ready-to-paste strings for Scopus and Web of Science (README_T1.md under data/search/manual), export folders, a log sheet, a CSV template", ""),
+            ("manual_kit.py", "the hand-search kit: ready-to-paste strings for Scopus and Web of Science (data/search/manual/README.md), export folders, a log sheet, a CSV template", ""),
             ("sources/", "one adapter per API (arXiv, Semantic Scholar, OpenAlex, Crossref, NBER) on a common base: a uniform record, HTTP with backoff, count and harvest; each notes the quirk it works around", ""),
             ("run_search/arxiv_search.py", "arXiv: one query per technology term (a big OR-query times out), split by date where needed, cached, then the local filter", "record_id, title, abstract, doi, url, date"),
             ("run_search/s2_search.py", "Semantic Scholar: downloads technology AND population once, serves every variant from it; records whose abstract the publisher withholds are kept as unverified", "as above"),
