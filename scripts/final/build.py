@@ -17,6 +17,7 @@ The scripts are copies for reading; they run from the repository root as `python
 import argparse
 import csv
 import json
+import re
 import shutil
 import sys
 from collections import Counter
@@ -120,7 +121,7 @@ def adjudication_final():
     cells = ["t1_ai_treatment", "t1_work_outcome", "t1_per_person_team", "t1_design", "t1_n"]
     rows = []
     for r in adj:
-        rid = r["record_id"]; v = next((x.split(":", 1)[1] for x in r.get("final_verdicts", "").replace(",", ";").split(";") if x.strip().startswith("T1:")), "")
+        rid = r["record_id"]; v = next((x.split(":", 1)[1] for x in re.split(r"[;,\s]+", r.get("final_verdicts", "")) if x.startswith("T1:")), "")
         row = {"record_id": rid, "split": r.get("split", ""), "category": r.get("category", ""), "theme": r.get("theme", ""),
                "disputed_cells": r.get("cells", ""), "final_verdict": v.strip()}
         row.update({c: ref.get(rid, {}).get(c, "") for c in cells})
