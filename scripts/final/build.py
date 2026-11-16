@@ -120,7 +120,7 @@ def build_src():
     for name in ("arxiv_search.py", "s2_search.py", "institutional_search.py", "import_manual.py"):
         copy(SCRIPTS / "search" / name, L / "run_search" / name)
     copy(SCRIPTS / "search" / "sources", L / "sources")
-    for name in ("build_pool.py", "identity.py"):
+    for name in ("build_pool.py", "identity.py", "abstract_worklist.py"):
         copy(SCRIPTS / "screening" / name, L / name)
     readme(L / "README.md", "Literature search",
            "One design decision runs through the folder: every engine stems and tokenises differently, so no engine is trusted to enforce the search terms. Each source "
@@ -138,19 +138,19 @@ def build_src():
             ("run_search/import_manual.py", "reads the Scopus and Web of Science exports (.ris, .bib, .csv) and gives them the same window and filter as a scripted source", "as above"),
             ("localfilter.py", "the exact Boolean filter and the result files: case-insensitive, no embedding in a longer word, hyphen and space interchangeable, only a plural on the last word, * for O*NET spellings", ""),
             ("build_pool.py", "merges the latest result file of every source into the pool: de-duplication on DOI, arXiv id and normalised title, abstract backfill (cache, Crossref, landing page, a hand-filled sheet), the filter re-applied once the abstract is known, the predatory flag; writes the T1_pool*.jsonl files", "record_id"),
-            ("identity.py", "the second de-duplication after the abstracts are in: versions of one paper under a changed title or DOI, by title similarity and abstract overlap; borderline pairs kept apart and listed", "record_id_a, record_id_b")])
+            ("identity.py", "the second de-duplication after the abstracts are in: versions of one paper under a changed title or DOI, by title similarity and abstract overlap; borderline pairs kept apart and listed", "record_id_a, record_id_b"),
+            ("abstract_worklist.py", "the browser worklist for the abstracts no script could fetch (SSRN and some publishers answer scripts with 403): the Zotero Connector fetches them from the browser's own session", "record_id")])
     # (b) abstract screening
     A = S / "abstract_screening"
     copy(SCREEN / "abstract" / "prompts" / "t1v0.md", A / "prompt_t1v0.md", "abstract prompt t1v0")
     vers = SCREEN / "abstract" / "prompts" / "versions.jsonl"
     if vers.exists():
         (A / "prompt_versions.jsonl").write_text("".join(l for l in vers.open() if '"t1v0"' in l))
-    for name in ("llm_screen.py", "evaluate.py", "prompts.py", "common.py", "sample_labels.py", "topup_sample.py", "assign_coders.py", "label_ui.py",
-                 "label_mobile.py", "collect_labels.py", "adjudicate.py", "adjudicate_ui.py", "correct_adjudication.py", "batch_reference.py",
-                 "batch_review_page.py", "export_t1_abstract_results.py", "abstract_worklist.py"):
+    for name in ("llm_screen.py", "evaluate.py", "prompts.py", "common.py", "sample_labels.py", "assign_coders.py", "label_ui.py",
+                 "collect_labels.py", "adjudicate.py", "adjudicate_ui.py", "correct_adjudication.py", "export_t1_abstract_results.py"):
         copy(SCRIPTS / "screening" / name, A / name)
     H = A / "human_labels"
-    for name in ("labels_sample.csv", "labels_long.csv", "labels_long_raw.csv", "labels_reference.csv", "labels_reference_batch2.csv",
+    for name in ("labels_sample.csv", "labels_long.csv", "labels_long_raw.csv", "labels_reference.csv",
                  "labels_disagreements.csv", "adjudication.csv", "adjudication_corrections.csv", "adjudication_themes.csv", "adjudication_queue.csv"):
         src = SCREEN / "abstract" / name
         if not src.exists():
@@ -166,21 +166,35 @@ def build_src():
     if dec:
         write_csv(R / "llm_decisions.csv", dec, list(dec[0].keys()))
     write_csv(R / "kept_for_full_text.csv", kept_t1(), ["record_id", "title", "doi", "url", "abstract_verdict"])
-    copy(SCREEN / "abstract" / "T1" / "tables", R / "tables")
+    copy(SCREEN / "abstract" / "T1" / "tables", R / "tables"); (R / "tables" / "llm_decisions.csv").unlink(missing_ok=True)   # the same file as results/llm_decisions.csv
     readme(A / "README.md", "Abstract screening (Work experiments)",
-           "The screener is Gemini 3.1 Pro under prompt t1v0 (`prompt_t1v0.md`, five runs per record; `llm_screen.py`). A record is excluded when every run finds a criterion false, "
-           "kept when every criterion is true, and sent to full text when a cell is undecided. The human labels are the three coders' abstract labels on the random sample, "
-           "the adjudicated reference labels, and the labelled sample followed up at full text. `evaluate.py` scores the screener against them.",
-           [("prompt_t1v0.md", "the system instruction as run; prompt_versions.jsonl its hash and approval", ""),
-            ("human_labels/labels_sample.csv", "the random sample drawn for labelling (strata, weights, batch)", "record_id, stratum, weight, split, batch"),
-            ("human_labels/labels_long.csv", "every coder's labels, one row per coder and record", "record_id, labeler, t1_* cells"),
-            ("human_labels/labels_reference*.csv", "the adjudicated reference labels (batch 1, batch 2)", "record_id, t1_* cells"),
-            ("human_labels/adjudication*.csv", "the adjudication of disagreements: category, theme, final verdicts", "record_id, final_verdicts"),
-            ("human_labels/labelled_sample_t1.csv", "the labelled sample with both coders' cells and the full-text follow-up", "record_id, a_t1_*, b_t1_*, fulltext_meets_criteria"),
+           "Three coders labelled a stratified random sample of 200 records (two coders each, rotating pairs); their disagreements were adjudicated into reference labels. "
+           "The screener is Gemini 3.1 Pro under prompt t1v0 (`prompt_t1v0.md`), five runs per record, answering every criterion as true / false / unclear; "
+           "the verdict follows from the runs by one fixed rule in `common.py`: a record is excluded when every run finds a criterion false, kept when every criterion is true, "
+           "and sent to full text when a cell is undecided. `evaluate.py` scores the screener against the reference labels and writes the pool decisions.",
+           [("prompt_t1v0.md", "the system instruction as run; `prompt_versions.jsonl` its hash and approval record", ""),
+            ("common.py", "the criteria, the three-valued answers and the decision rule, defined once for coders and model alike", ""),
+            ("prompts.py", "the versioned prompt files: the criteria block verbatim, a guidance block, the output rules; approval by a human recorded", ""),
+            ("llm_screen.py", "the screener: sends each record to the model `--runs` times under the prompt, stores every answer", "record_id, run, t1_* cells, rationale"),
+            ("evaluate.py", "turns the runs into decisions, scores them against the reference labels (agreement, recall, precision, by criterion), writes the pool's decisions and the audit lists, computes the elusion of the exclusions", ""),
+            ("sample_labels.py", "draws the stratified labelling sample with its weights and the tuning / test split", "record_id, stratum, weight, split"),
+            ("assign_coders.py", "deals every sampled record to two of the three coders in rotating pairs with equal workload", "record_id, coder_a, coder_b"),
+            ("label_ui.py", "writes one self-contained labelling page per coder (title, link, abstract, one true / false / unclear toggle per criterion; coders stop at the first false)", ""),
+            ("collect_labels.py", "collects the coders' exports into labels_long_raw.csv (as exported) and labels_long.csv (after the stop-at-first-false rule)", "record_id, labeler, t1_* cells"),
+            ("adjudicate.py", "compares the two coders' sheets, queues the disagreements, reports agreement, and produces the reference labels once every disagreement is resolved", ""),
+            ("adjudicate_ui.py", "the adjudication page (both coders' cells side by side, finals prefilled where they agree) and the collector that turns its export into the reference", ""),
+            ("correct_adjudication.py", "applies post-hoc corrections (adjudication_corrections.csv) to an adjudication export without modifying the original", ""),
+            ("export_t1_abstract_results.py", "exports the final T1 abstract-screening data (abstracts, labels, the model's labels, decisions) and the appendix tables", ""),
+            ("human_labels/labels_sample.csv", "the 200-record sample: stratum, weight, split", "record_id, stratum, weight, split"),
+            ("human_labels/labels_long_raw.csv, labels_long.csv", "every coder's labels, one row per coder and record, raw and after the stop-at-first-false rule", "record_id, labeler, t1_* cells"),
+            ("human_labels/labels_disagreements.csv, adjudication_queue.csv", "the cells the two coders disagreed on, as queued for the meeting", "record_id"),
+            ("human_labels/adjudication.csv, adjudication_themes.csv, adjudication_corrections.csv", "the adjudication: category and theme of each disagreement, the final verdicts, later corrections", "record_id, final_verdicts"),
+            ("human_labels/labels_reference.csv", "the reference labels after adjudication", "record_id, t1_* cells"),
+            ("human_labels/labelled_sample_t1.csv", "the labelled sample with both coders' cells, the reference, and the full-text follow-up of the kept records", "record_id, a_t1_*, b_t1_*, ref_*, fulltext_meets_criteria"),
+            ("results/llm_labels_per_run.csv", "the five runs' cells and rationales for every screened record", "record_id, run, t1_* cells, rationale"),
             ("results/llm_decisions.csv", "the screener's decision per record", "record_id, verdict (include / full_text / exclude), exclusion_criterion, unanimous_cells"),
-            ("results/llm_labels_per_run.csv", "the five runs' cells and rationales", "record_id, run, t1_* cells, rationale"),
-            ("results/kept_for_full_text.csv", "the records that go on to full text", "record_id, abstract_verdict (include / full_text)"),
-            ("results/tables/", "the statistics tables of the paper's appendix", "")])
+            ("results/kept_for_full_text.csv", "the 675 records that go on to full text", "record_id, abstract_verdict (include / full_text)"),
+            ("results/tables/", "the statistics of the paper's appendix (t1_initial, t1_followup, t1_recall, t1_summary) as LaTeX, and summary.md", "")])
     # (c) full-text screening: the gate
     G = S / "full_text_screening" / "sample_size"
     try:
