@@ -1,0 +1,571 @@
+{
+ "version": "0.1.0-draft",
+ "frozen": false,
+ "_comment": [
+  "Search term blocks as data. Never bake a query string into code.",
+  "",
+  "A variant is a conjunction of OR-groups. A group names one or more blocks,",
+  "joined with '|'; their terms are unioned into a single OR clause, and the",
+  "groups are ANDed together.",
+  "",
+  "PRECISION HAZARD: every term in A2_systems must stay a quoted multiword",
+  "phrase. Bare 'Cursor' floods with mouse-cursor HCI papers, 'Claude' is a",
+  "common French given name, 'Copilot' catches aviation, 'Gemini' catches",
+  "astronomy. A2 is safe only because a population block is always ANDed in.",
+  "Never use A2 in a variant that drops both the outcome and design blocks.",
+  "",
+  "Freeze this file (set frozen: true, stamp the date) before harvesting, and",
+  "never tune it against initial_set/ — that corpus is held out so recall",
+  "against it stays an independent check."
+ ],
+ "date_from": "2022-01-01",
+ "date_to": null,
+ "blocks": {
+  "A1_generic": {
+   "label": "Technology — generic",
+   "terms": [
+    "generative AI",
+    "generative artificial intelligence",
+    "GenAI",
+    "large language model",
+    "large language models",
+    "LLM",
+    "foundation model",
+    "AI assistant",
+    "AI agent",
+    "agentic AI",
+    "AI tool",
+    "chatbot"
+   ]
+  },
+  "A2_systems": {
+   "label": "Technology — named systems (quoted phrases only)",
+   "terms": [
+    "ChatGPT",
+    "GPT-4",
+    "GPT-4o",
+    "GitHub Copilot",
+    "Microsoft 365 Copilot",
+    "M365 Copilot",
+    "Security Copilot",
+    "Cursor IDE",
+    "Cursor AI",
+    "Claude Code",
+    "Anthropic Claude",
+    "DeepSeek",
+    "Midjourney",
+    "Stable Diffusion",
+    "DALL-E",
+    "Google Translate",
+    "machine translation",
+    "AI scribe"
+   ]
+  },
+  "T1_B_population": {
+   "label": "T1 population — people doing work",
+   "terms": [
+    "worker",
+    "workers",
+    "employee",
+    "employees",
+    "professional",
+    "professionals",
+    "participant",
+    "participants",
+    "freelancer",
+    "freelancers",
+    "developer",
+    "developers",
+    "consultant",
+    "consultants",
+    "lawyer",
+    "physician",
+    "clinician",
+    "writer",
+    "translator",
+    "team",
+    "teams",
+    "workplace",
+    "software developer",
+    "software developers",
+    "professional developers",
+    "knowledge worker",
+    "knowledge workers",
+    "study participants",
+    "human participants",
+    "experiment participants",
+    "occupation",
+    "occupations",
+    "job",
+    "jobs",
+    "O*NET",
+    "ONET",
+    "SOC code",
+    "SOC codes",
+    "Standard Occupational Classification",
+    "occupational classification",
+    "users",
+    "programmers",
+    "engineers",
+    "practitioners"
+   ],
+   "note": "Safe unstemmed on arXiv: worker 2,798 / employee 644 / professional 5,802 / writer 666. developer and participant are dropped for arXiv via stem_unsafe and carried by the phrases above. Added 2026-10-17 (same check): users, programmers, engineers, practitioners — coding and platform experiments describe their subjects this way (e.g. GitHub users, software engineers)."
+  },
+  "T1_C_outcome": {
+   "label": "T1 outcome — task performance",
+   "terms": [
+    "productivity",
+    "performance",
+    "efficiency",
+    "task completion",
+    "completion time",
+    "time to complete",
+    "output quality",
+    "quality",
+    "accuracy",
+    "throughput",
+    "creativity",
+    "novelty",
+    "error rate",
+    "task performance",
+    "work quality",
+    "worker productivity",
+    "labor productivity",
+    "productivity gains",
+    "time savings",
+    "completion rate",
+    "task accuracy"
+   ]
+  },
+  "T1_D_design": {
+   "label": "T1 design — experimental identification",
+   "terms": [
+    "randomized controlled trial",
+    "randomised controlled trial",
+    "randomized experiment",
+    "randomized",
+    "randomised",
+    "field experiment",
+    "laboratory experiment",
+    "lab experiment",
+    "pre-registered",
+    "preregistered",
+    "treatment group",
+    "control group",
+    "natural experiment",
+    "quasi-experiment",
+    "difference-in-differences",
+    "random assignment",
+    "randomly assigned",
+    "randomized trial",
+    "treatment effect",
+    "treated group",
+    "quasi-experimental",
+    "staggered rollout",
+    "staggered adoption",
+    "staggered introduction"
+   ],
+   "note": "staggered introduction/rollout/adoption added 2026-09-19: Brynjolfsson, Li & Raymond, 'Generative AI at Work', describes its design as a 'staggered introduction' and was missed in every source. Bare 'rollout' and 'adoption' were tested and rejected: adoption added +2,972 on S2 (reviews, surveys, perception studies) and rollout mostly software-engineering noise."
+  },
+  "T2_B_population": {
+   "label": "T2 population — tasks and occupations",
+   "terms": [
+    "occupation",
+    "occupations",
+    "occupational",
+    "task",
+    "tasks",
+    "job",
+    "jobs",
+    "skill",
+    "skills",
+    "O*NET",
+    "ONET",
+    "ISCO",
+    "task content",
+    "job content",
+    "SOC code",
+    "SOC codes",
+    "Standard Occupational Classification",
+    "occupational classification"
+   ]
+  },
+  "T2_C_outcome": {
+   "label": "T2 outcome — exposure and automatability constructs",
+   "terms": [
+    "AI exposure",
+    "exposure to AI",
+    "exposure to artificial intelligence",
+    "occupational exposure",
+    "task exposure",
+    "labor market exposure",
+    "labour market exposure",
+    "exposure index",
+    "exposure measure",
+    "exposure score",
+    "exposure scores",
+    "automation exposure",
+    "automatability",
+    "automation potential",
+    "automation risk",
+    "risk of automation",
+    "susceptible to automation",
+    "susceptibility to automation",
+    "AI susceptibility",
+    "displacement risk",
+    "technological displacement",
+    "task-based measure",
+    "expert labeling",
+    "expert labelling",
+    "occupational automation",
+    "AI occupational impact"
+   ],
+   "note": "Bare 'exposure', 'susceptibility', 'complementarity' and 'substitutability' were removed 2026-09-20: on Semantic Scholar they carried 2,082 of 2,388 T2 hits (87%), almost all irrelevant — 'exposure' is an epidemiology and occupational-health word (chemical exposure), and the others are generic economics vocabulary. The meaning is carried by phrases instead. 'occupational exposure' is kept despite its occupational-health sense because the technology row is ANDed in. Cost of the tightening, measured on the whole-series sources: 5 papers lost (NBER 13->11, IMF 5->4, ILO 9->7). Three are retrieved by the T3 search and so still reach the pooled screening set; two are not ('Generative AI and jobs in Viet Nam', 'AI and Economic Divergence in Asia'), because their abstracts say only 'exposure' with nothing to anchor a phrase on. Decided 2026-10-06: bare 'exposure' is not added to T3_C_outcome either; the T3 outcome row stays phrase-based."
+  },
+  "T3_B_population": {
+   "label": "T3 population — labour markets and firms",
+   "terms": [
+    "labor market",
+    "labour market",
+    "employment",
+    "vacancy",
+    "vacancies",
+    "job posting",
+    "job postings",
+    "job advertisement",
+    "job ads",
+    "freelance platform",
+    "online labor market",
+    "online labour market",
+    "firm",
+    "firms",
+    "establishment",
+    "industry",
+    "workforce"
+   ]
+  },
+  "T3_C_outcome": {
+   "label": "T3 outcome — market-level quantities",
+   "terms": [
+    "labor demand",
+    "labour demand",
+    "hiring",
+    "recruitment",
+    "earnings",
+    "wages",
+    "wage",
+    "separations",
+    "layoffs",
+    "entry-level",
+    "junior",
+    "job ladder",
+    "substitution",
+    "complementarity",
+    "displacement",
+    "employment effects",
+    "skill demand"
+   ]
+  },
+  "S1_complex_tasks": {
+   "label": "Supplementary — complex and open-ended tasks (v1 Box 3 gap)",
+   "terms": [
+    "open-ended",
+    "ill-defined",
+    "ambiguous",
+    "complex task",
+    "complex tasks",
+    "multi-step",
+    "long-horizon",
+    "professional judgment",
+    "professional judgement",
+    "expert task",
+    "autonomous agent"
+   ]
+  },
+  "S2_model_diversity": {
+   "label": "Supplementary — models beyond GPT (v1 Box 3 gap)",
+   "terms": [
+    "Anthropic Claude",
+    "Claude Code",
+    "DeepSeek",
+    "Llama",
+    "Mistral",
+    "Qwen",
+    "open-weight model",
+    "open-source model"
+   ]
+  },
+  "S3_entry_level": {
+   "label": "Supplementary — entry-level and skill formation (v1 Box 3 gap)",
+   "terms": [
+    "entry-level",
+    "early career",
+    "junior",
+    "novice",
+    "apprentice",
+    "apprenticeship",
+    "skill formation",
+    "on-the-job learning",
+    "career ladder",
+    "deskilling",
+    "graduate hiring"
+   ]
+  },
+  "S4_global_south": {
+   "label": "Supplementary — developing countries (v1 Box 3 gap)",
+   "terms": [
+    "developing country",
+    "developing countries",
+    "low-income country",
+    "middle-income country",
+    "Global South",
+    "Africa",
+    "Kenya",
+    "Nigeria",
+    "India",
+    "Brazil",
+    "Indonesia",
+    "emerging economy"
+   ]
+  },
+  "S5_agentic": {
+   "label": "Supplementary — agentic and autonomous coding agents (post-dates v1)",
+   "terms": [
+    "agentic AI",
+    "AI agent",
+    "autonomous agent",
+    "coding agent",
+    "software agent",
+    "agent workflow",
+    "Claude Code",
+    "Cursor IDE",
+    "agentic coding",
+    "AI teammate"
+   ]
+  },
+  "A3_broad_ai": {
+   "label": "Technology — AI in the broad sense (T2/T3 only)",
+   "terms": [
+    "artificial intelligence",
+    "AI adoption",
+    "AI exposure",
+    "AI technology",
+    "AI technologies"
+   ],
+   "note": "Used only by T2 and T3. Exposure and labour-market papers write 'artificial intelligence', not 'generative AI': without this block 16 IMF and 19 ILO papers on AI and labour markets were missed, including 'Labor Market Exposure to AI' and 'The Labor Market Impact of Artificial Intelligence'. Deliberately NOT used by T1, where it would admit pre-GenAI AI studies. Bare 'AI' is excluded: exact word matching would also catch artificial insemination and the surname Ai."
+  },
+  "T1_A_assist": {
+   "label": "Technology — AI assistance without a named system (T1 amendment of 17 October 2026)",
+   "terms": [
+    "AI assistance",
+    "AI-assisted",
+    "AI-powered",
+    "coding assistant",
+    "AI support",
+    "AI feedback"
+   ],
+   "note": "Added 2026-10-17 after a check of 120 known studies against the pool: experiments that describe the treatment as AI assistance or AI features without naming a system failed the technology row (e.g. Paradis et al. 2024, Google RCT). T1 only."
+  }
+ },
+ "variants": {
+  "T1.primary": {
+   "tier": "T1",
+   "label": "T1 primary — technology AND workers AND performance AND design",
+   "groups": [
+    "A1_generic|A2_systems|T1_A_assist",
+    "T1_B_population",
+    "T1_C_outcome",
+    "T1_D_design"
+   ]
+  },
+  "T1.sens_noC": {
+   "tier": "T1",
+   "label": "T1 sensitivity — drop the outcome block (outcome vocabulary is idiosyncratic)",
+   "groups": [
+    "A1_generic|A2_systems",
+    "T1_B_population",
+    "T1_D_design"
+   ]
+  },
+  "T1.sens_noD": {
+   "tier": "T1",
+   "label": "T1 sensitivity — drop the design block",
+   "groups": [
+    "A1_generic|A2_systems",
+    "T1_B_population",
+    "T1_C_outcome"
+   ]
+  },
+  "T1.generic_only": {
+   "tier": "T1",
+   "label": "T1 diagnostic — v1-style, no named systems (measures what A2 adds)",
+   "groups": [
+    "A1_generic",
+    "T1_B_population",
+    "T1_C_outcome",
+    "T1_D_design"
+   ]
+  },
+  "T2.primary": {
+   "tier": "T2",
+   "label": "T2 primary — technology AND occupations AND exposure constructs",
+   "groups": [
+    "A1_generic|A2_systems|A3_broad_ai",
+    "T2_B_population",
+    "T2_C_outcome"
+   ]
+  },
+  "T2.sens_broad": {
+   "tier": "T2",
+   "label": "T2 sensitivity — exposure constructs without the technology block",
+   "groups": [
+    "T2_B_population",
+    "T2_C_outcome"
+   ]
+  },
+  "T3.primary": {
+   "tier": "T3",
+   "label": "T3 primary — technology AND labour market AND outcomes (no design block)",
+   "_why_no_design": [
+    "Probed 2026-09-18 on Semantic Scholar, cumulative AND over the window:",
+    "  technology                                   359,541",
+    "  + labour-market population                    17,842",
+    "  + market outcomes                              1,357",
+    "  + identification strategy                         31   <-- collapse",
+    "",
+    "Requiring an explicit estimator term in the title/abstract fails because",
+    "most labour-market papers do not name their estimator there — they write",
+    "'we study the effect of AI on employment using administrative data'.",
+    "31 hits cannot possibly be the T3 literature; initial_set/ alone holds",
+    "roughly 30 such papers. The design block was therefore dropped (see",
+    "_dropped.T3_D_design) and study design is established at screening instead."
+   ],
+   "groups": [
+    "A1_generic|A2_systems|A3_broad_ai",
+    "T3_B_population",
+    "T3_C_outcome"
+   ]
+  },
+  "T3.broad": {
+   "tier": "T3",
+   "label": "T3 recall ceiling — technology AND labour market only",
+   "groups": [
+    "A1_generic|A2_systems|A3_broad_ai",
+    "T3_B_population"
+   ]
+  },
+  "S1.complex_tasks": {
+   "tier": "S",
+   "label": "Supplementary — complex and open-ended tasks",
+   "groups": [
+    "A1_generic|A2_systems",
+    "T1_B_population",
+    "S1_complex_tasks"
+   ]
+  },
+  "S2.model_diversity": {
+   "tier": "S",
+   "label": "Supplementary — models beyond GPT",
+   "groups": [
+    "S2_model_diversity",
+    "T1_B_population",
+    "T1_C_outcome|T1_D_design"
+   ]
+  },
+  "S3.entry_level": {
+   "tier": "S",
+   "label": "Supplementary — entry-level and skill formation",
+   "groups": [
+    "A1_generic|A2_systems",
+    "S3_entry_level",
+    "T3_B_population|T1_B_population"
+   ]
+  },
+  "S4.global_south": {
+   "tier": "S",
+   "label": "Supplementary — developing countries",
+   "groups": [
+    "A1_generic|A2_systems",
+    "S4_global_south",
+    "T1_B_population|T3_B_population"
+   ]
+  },
+  "S5.agentic": {
+   "tier": "S",
+   "label": "Supplementary — agentic and autonomous coding agents",
+   "groups": [
+    "S5_agentic",
+    "T1_B_population",
+    "T1_C_outcome|T1_D_design"
+   ]
+  }
+ },
+ "stem_unsafe": [
+  {
+   "terms": [
+    "randomized",
+    "randomised"
+   ],
+   "sources": [
+    "arxiv",
+    "semanticscholar",
+    "openalex"
+   ],
+   "note": "stems to random; matches random access / random forest / random variable. arXiv abstracts 2022+: randomized 63,186 == random 63,186. S2: 1,171,378 vs 1,171,379. Carried instead by the phrases randomized controlled trial / random assignment / randomly assigned."
+  },
+  {
+   "terms": [
+    "developer",
+    "developers",
+    "participant",
+    "participants",
+    "performance",
+    "efficiency",
+    "quality",
+    "accuracy",
+    "productivity",
+    "throughput"
+   ],
+   "sources": [
+    "arxiv"
+   ],
+   "note": "each collapses onto a ubiquitous stem in arXiv abstracts: developer==develop 198,005; performance==perform 334,278; efficiency==efficient 192,845; quality==qualities 89,583; productivity==productive 63,531; participant==participate 20,324. Quoting does not help. Safe on arXiv and kept: worker 2,798, employee 644, professional 5,802, writer 666, novelty 3,996."
+  }
+ ],
+ "ambiguous_note": "Bare SOC is excluded everywhere: 2,526 arXiv abstracts 2022+, dominated by spin-orbit coupling and system-on-chip. Use SOC code(s) / Standard Occupational Classification (6) / occupational classification (23). O*NET is rendered as the phrase \"O NET\" (58) plus ONET (12); ONET OR \"O NET\" = 70.",
+ "_dropped": {
+  "T3_D_design": "Removed 2026-10-04. Requiring an identification term in a T3 abstract cut Semantic Scholar hits from 1,357 to 31, far below the known T3 literature, because labour-market papers describe their data rather than their estimator. Design is established at screening instead. The T3.highprec and T3.sens_noC variants went with it."
+ },
+ "frozen_tiers": {
+  "T1": {
+   "variant": "T1.primary",
+   "frozen_on": "2026-10-17",
+   "window": [
+    "2022-01-01",
+    "2026-10-04"
+   ],
+   "terms_fingerprint": "5a94b9fea0818432",
+   "note": "Amended freeze. The 2026-10-05 freeze (3011aef7c84e780c) locked the terms for the dated run of 6 October; on 2026-10-17 the technology row gained T1_A_assist and the population row gained users, programmers, engineers, practitioners, after a check of known studies the search had missed. Window unchanged; automated sources re-run with the amended terms; the manual Scopus and Web of Science exports of 6 October were not repeated."
+  },
+  "T2": {
+   "variant": "T2.primary",
+   "frozen_on": "2026-10-06",
+   "window": [
+    "2022-01-01",
+    "2026-10-04"
+   ],
+   "terms_fingerprint": "862c6e5b40c77918",
+   "note": "Same window as T1. Outcome row is phrase-based (see T2_C_outcome.note); GPT-4o is in A2 since 2026-10-05, so the September T2 run is superseded."
+  },
+  "T3": {
+   "variant": "T3.primary",
+   "frozen_on": "2026-10-06",
+   "window": [
+    "2022-01-01",
+    "2026-10-04"
+   ],
+   "terms_fingerprint": "7130a83ab11e13be",
+   "note": "Same window as T1. Outcome row stays phrase-based: bare 'exposure' and 'adoption' were not added (decided 2026-10-06). No design row (see _dropped.T3_D_design)."
+  }
+ }
+}
