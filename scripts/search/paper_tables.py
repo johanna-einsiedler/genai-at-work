@@ -734,6 +734,9 @@ def main() -> int:
         t = _swap(t, "tab:t1_gate", gate_table)
         t = _swap(t, "tab:t1_gate_check", gate_check_table)
         t = _swap_fig(t, "fig:t1_flow", flow_figure)
+        main_tab = ABSTRACT_T1 / "tables" / "t1_main.tex"
+        if main_tab.exists():                # written by screening/abstract/T1/compare.py
+            t = _swap(t, "tab:t1_abstract", lambda: main_tab.read_text().rstrip("\n"))
 
     tag = f"\\label{{{L('app:strings')}}}"
     if tag in t:                             # the appendix: from the strings section to the end

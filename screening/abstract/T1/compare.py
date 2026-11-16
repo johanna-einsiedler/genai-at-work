@@ -28,6 +28,7 @@ keep / exclude for decisions.
 
 import argparse
 import csv
+import json
 import math
 from collections import Counter, defaultdict
 from pathlib import Path
@@ -260,7 +261,15 @@ def recall_table(batch1, audit, dec, resolutions, summary):
     n_kept_pool = summary["n_kept_pool"]
     n_excl_pool = n_pool - n_kept_pool
     ppv_k, ppv_n = summary["ppv"]
-    found = ppv_k / ppv_n * n_kept_pool
+    ft = HERE / "fulltext_counts.json"
+    if ft.exists():                                       # the full-text passes have run: the kept share, scaled to the kept records
+        c = json.loads(ft.read_text())
+        found = c["kept_after_fulltext"] / c["with_fulltext"] * n_kept_pool
+        summary["found_basis"] = (f"the {c['kept_after_fulltext']} records kept after full-text screening, scaled from the "
+                                  f"{c['with_fulltext']} with a full text to the {n_kept_pool} kept")
+    else:                                                 # before full text: the labelled keeps the coders also kept
+        found = ppv_k / ppv_n * n_kept_pool
+        summary["found_basis"] = f"{ppv_k} of {ppv_n} labelled keeps kept by the coders too, applied to the pool"
     # labelled sample: recall over the records that meet the criteria when read in full (initial_table)
     meets_kept, n_meets = summary["meets"]
     # audit; the labelled sample's exclusions count a relevant record the same way, read in full
@@ -292,8 +301,7 @@ def recall_table(batch1, audit, dec, resolutions, summary):
            "read (the audit alone, and pooled with the screener's exclusions in the labelled sample, which are a random "
            "sample of exclusions too). Ranges in brackets are 95\\% Wilson intervals; the last column is the "
            "one-sided 95\\% Clopper-Pearson bound (an upper bound on the elusion and on the misses, a lower bound on "
-           "recall). The number of relevant records among the kept is the share of labelled keeps the coders also "
-           f"kept ({ppv_k} of {ppv_n}), applied to the pool.")
+           f"recall). The number of relevant records among the kept is {summary['found_basis']}.")
     return longtable("@{}>{\\raggedright\\arraybackslash}p{5.9cm}rlr@{}", cap, "tab:t1_recall",
                      " & count & estimate [95\\% interval] & one-sided bound", body)
 
@@ -317,52 +325,62 @@ def summary_table(s):
     meets_v, meets_i = rate(*s["meets"]); ppv_v, ppv_i = rate(ppv_k, ppv_n)
     same_v, same_i = rate(*s["same_reason"]); dec_v, dec_i = rate(s["decoy_kept"], s["decoy_n"])
 
-    body = [sec("Pool and screener decisions"),
-            f"\\quad records in the Work experiments pool & {s['n_pool']:,} & \\\\",
-            f"\\quad excluded by the screener & {n_excl_pool:,} & {n_excl_pool / s['n_pool']:.2f} \\\\",
-            f"\\quad kept for full text screening & {s['n_kept_pool']} & {s['n_kept_pool'] / s['n_pool']:.2f} \\\\",
-            "\\midrule",
-            " & estimate & 95\\% interval \\\\",
-            "\\midrule",
-            sec(f"First labelling round: {s['n_labelled']} records, two coders each, adjudicated"),
+    body = [sec(f"First labelling round: {s['n_labelled']} records, two coders each, adjudicated"),
             f"\\quad same keep-or-exclude decision as the coders & {s['same']:.2f} & \\\\",
-            *[f"\\quad agreement with the coders on \\emph{{{esc(name if len(name) > 1 and name[1].isupper() else name[0].lower() + name[1:])}}} (n = {n} cells) & {agree:.2f} & "
-              f"[{wilson(round(agree * n), n)[1]:.2f}, {wilson(round(agree * n), n)[2]:.2f}] \\\\"
-              for name, n, agree, k, lost, ref_true in cr],
             f"\\quad recall: records that meet the criteria when read in full that the screener keeps (n = {s['meets'][1]}) & {meets_v} & {meets_i} \\\\",
             f"\\quad specificity: coder-excluded records the screener excludes (n = {s['n_coder_excluded']}) & {s['spec_ci'][0]:.2f} & [{s['spec_ci'][1]:.2f}, {s['spec_ci'][2]:.2f}] \\\\",
             f"\\quad precision: screener keeps the coders also kept (n = {ppv_n}) & {ppv_v} & {ppv_i} \\\\",
             f"\\quad criterion cells answered identically in all five runs (n = {n_cells}) & {s['unanimous']:.2f} & \\\\",
             sec(f"Follow-up reading by one author: {s['audit_n']} random exclusions and {s['decoy_n']} decoys"),
             f"\\quad exclusions excluded on the same criterion as the screener & {same_v} & {same_i} \\\\",
-            f"\\quad decoys (screener keeps scored $\\geq 0.9$ at full text) kept by the reader & {dec_v} & {dec_i} \\\\",
+            f"\\quad decoys (screener keeps scored $\\geq 0.9$ at full text) kept by the reader & {dec_v} & {dec_i} \\\\"]
+    cap = ("The Work experiments abstract screener (prompt t1v0, Gemini 3.1 Pro, 5 runs per abstract, unanimity "
+           "aggregation) against the human labels. The first round's labels are the adjudicated labels of two coders "
+           "per record; a relevant record is one that meets the criteria when read in full (the coders' includes, and "
+           "their unclear records that pass at full text). The follow-up records are a random sample of the screener's "
+           "exclusions and, mixed in unmarked, screener keeps whose full text the model later scored highest. Intervals "
+           "are 95\\% Wilson.")
+    return longtable("@{}>{\\raggedright\\arraybackslash}p{10.5cm}rl@{}", cap, "tab:t1_summary",
+                     " & estimate & 95\\% interval", body)
 
+
+def main_table(s):
+    """The main-text table: the pool and the screener's decisions, and the recall of the stage."""
+    n_excl_pool = s["n_pool"] - s["n_kept_pool"]
+    sec = lambda t: f"\\multicolumn{{3}}{{@{{}}l}}{{\\emph{{{t}}}}} \\\\"
+    r_audit, r_pool = s["recall_rows"]
+    (_, ak, an, ap_, alo, ahi, aup, am, amlo, amhi, amup, ar, arlo, arhi, arup) = r_audit
+    (_, pk, pn, pp, plo, phi, pup, pm, pmlo, pmhi, pmup, pr, prlo, prhi, prup) = r_pool
+    body = [sec("Pool and screener decisions"),
+            f"\\quad records in the Work experiments pool & {s['n_pool']:,} & \\\\",
+            f"\\quad excluded by the screener & {n_excl_pool:,} & {n_excl_pool / s['n_pool']:.2f} \\\\",
+            f"\\quad kept for full text screening & {s['n_kept_pool']} & {s['n_kept_pool'] / s['n_pool']:.2f} \\\\",
+            f"\\quad \\quad every criterion true & {s['n_include_pool']} & \\\\",
+            f"\\quad \\quad a criterion unclear & {s['n_fulltext_pool']} & \\\\",
+            "\\midrule",
+            " & estimate & 95\\% interval \\\\",
+            "\\midrule",
             sec(f"Recall of the stage ({s['found']:.0f} relevant expected among the kept, {n_excl_pool:,} exclusions)"),
             f"\\quad elusion: relevant among the exclusions read, audit alone (n = {an}) & {ap_:.3f} & [{alo:.3f}, {ahi:.3f}] \\\\",
             f"\\quad elusion, pooled with the labelled sample's exclusions (n = {pn}) & {pp:.3f} & [{plo:.3f}, {phi:.3f}] \\\\",
+            f"\\quad missed records, audit alone & {am:.0f} & [{amlo:.0f}, {amhi:.0f}] \\\\",
+            f"\\quad missed records, pooled & {pm:.0f} & [{pmlo:.0f}, {pmhi:.0f}] \\\\",
             f"\\quad recall, audit alone & {ar:.2f} & [{arlo:.2f}, {arhi:.2f}] \\\\",
             f"\\quad recall, pooled with the labelled sample's exclusions & {pr:.2f} & [{prlo:.2f}, {prhi:.2f}] \\\\"]
-    cap = ("The Work experiments abstract screener (prompt t1v0, Gemini 3.1 Pro, 5 runs per abstract, unanimity "
-           "aggregation) in numbers. A record is kept for full text screening when every criterion is true or some "
-           "are unclear, and excluded when a criterion is false. The first round's labels are the adjudicated "
-           "labels of two coders per record; per criterion, agreement and Cohen's $\\kappa$ are over the cells the "
-           "coders assessed. The follow-up records are a random sample of the screener's exclusions and, mixed in "
-           "unmarked, screener keeps whose full text the model later scored highest. A relevant record is one that "
-           "meets the criteria when read in full (the coders' includes, and their unclear records that pass at full "
-           "text). Elusion is the share of the "
-           "exclusions read that were found relevant; missed records and recall apply it to all exclusions against "
-           f"the relevant records expected among the kept ({ppv_k} of {ppv_n} labelled keeps, applied to the pool). "
-           "Intervals are 95\\% Wilson; the last column is the one-sided 95\\% Clopper-Pearson bound (an upper "
-           "bound on elusion and misses, a lower bound on recall).")
-    return longtable("@{}>{\\raggedright\\arraybackslash}p{10.5cm}rl@{}", cap, "tab:t1_summary",
-                     " & records & share", body)
+    cap = ("The abstract screener on the Work experiments pool, and the recall of the stage. A record is kept when every "
+           "criterion is true in all five runs or a criterion is unclear, and excluded when a criterion is false in every run. "
+           "Elusion is the share of the exclusions read that meet the criteria when read in full (the audit of 150 random "
+           "exclusions alone, and pooled with the screener's exclusions in the labelled sample); missed records and recall apply "
+           f"it to all exclusions against the relevant records expected among the kept: {s['found_basis']}. Intervals are 95\\% Wilson.")
+    return longtable("@{}>{\\raggedright\\arraybackslash}p{10.5cm}rl@{}", cap, "tab:t1_abstract", " & records & share", body)
 
 
 def appendix(tables):
     intro = ("\\section{Abstract screening statistics}\\label{app:t1_screening}\n"
              "Table~\\ref{tab:t1_summary} gathers the statistics of the Work experiments abstract screener against "
-             "the human labels: the first labelling round, the follow-up reading of screener exclusions and decoys, "
-             "and the recall estimates these give. It is produced by \\texttt{compare.py} from the files in "
+             "the human labels: the first labelling round and the follow-up reading of screener exclusions and decoys; "
+             "the pool decisions and the recall of the stage are Table~\\ref{tab:t1_abstract} of the main text. "
+             "It is produced by \\texttt{compare.py} from the files in "
              "\\texttt{results/abstract\\_screening\\_T1}, where the per-criterion tables behind it are kept as well.\n")
     return intro + "\n\n".join(tables) + "\n"
 
@@ -420,6 +438,7 @@ def main() -> int:
     (TABLES / "t1_recall.tex").write_text(t_recall + "\n")
     t_summary = summary_table(summary)
     (TABLES / "t1_summary.tex").write_text(t_summary + "\n")
+    (TABLES / "t1_main.tex").write_text(main_table(summary) + "\n")
     (TABLES / "appendix_t1_screening.tex").write_text(appendix([t_summary]))
     md = summary_md(summary)
     (TABLES / "summary.md").write_text(md)
