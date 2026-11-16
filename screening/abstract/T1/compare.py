@@ -375,11 +375,46 @@ def main_table(s):
     return longtable("@{}>{\\raggedright\\arraybackslash}p{10.5cm}rl@{}", cap, "tab:t1_abstract", " & records & share", body)
 
 
+def gold_table(batch1, dec, summary):
+    """The screener and each coder against the gold standard (the adjudicated reference labels), at the decision level
+    (keep for full text or exclude): records compared, agreement, Cohen's kappa, recall and specificity. A coder is
+    compared on the records they labelled; the gold was adjudicated from the coders' own labels, so their agreement
+    with it is not independent of it."""
+    kept = lambda r, p: all(r.get(f"{p}{c}", "") != "false" for c in C)
+    rows = [r for r in batch1 if r["record_id"] in dec and any(r.get(f"ref_{c}") for c in C)]
+    pairs = {"screener": [(kept(r, "ref_"), dec[r["record_id"]]["verdict"] != "exclude") for r in rows]}
+    for r in rows:
+        g = kept(r, "ref_")
+        for side in ("a", "b"):
+            if any(r.get(f"{side}_{c}") for c in C):
+                pairs.setdefault(r.get(f"coder_{side}") or side, []).append((g, kept(r, f"{side}_")))
+    def kap(x, y):
+        n = len(x); po = sum(a == b for a, b in zip(x, y)) / n
+        pe = sum((x.count(k) / n) * (y.count(k) / n) for k in (True, False))
+        return (po - pe) / (1 - pe) if pe < 1 else float("nan")
+    body = []
+    for name in ["screener"] + sorted(k for k in pairs if k != "screener"):
+        p_ = pairs[name]; n = len(p_); g = [a for a, _ in p_]; m = [b for _, b in p_]
+        agree = sum(a == b for a, b in p_); gk = [b for a, b in p_ if a]; ge = [b for a, b in p_ if not a]
+        rk, rn, sk, sn = sum(gk), len(gk), sum(not b for b in ge), len(ge)
+        label = "screener (Gemini 3.1 Pro, t1v0)" if name == "screener" else esc(name)
+        body.append(f"\\quad {label} & {n} & {agree / n:.2f} {ci(agree, n)} & {kap(g, m):.2f} & {rk / rn:.2f} ({rk}/{rn}) & {sk / sn:.2f} ({sk}/{sn}) \\\\")
+    summary["gold_n"] = len(rows)
+    cap = (f"The abstract screener and each coder against the gold standard: the adjudicated reference labels of the {len(rows)} "
+           "labelled Work experiments records that carry one, at the decision level (a record is kept for full text screening when no "
+           "criterion is false, excluded otherwise). Agreement is the share of records with the same keep-or-exclude decision as the "
+           "gold standard (95\\% Wilson interval), $\\kappa$ Cohen's kappa, recall the share of the gold standard's kept records the "
+           "rater keeps, specificity the share of its excluded records the rater excludes. Each coder is compared on the records they "
+           "labelled; the gold standard was adjudicated from the coders' own labels, so a coder's agreement with it is not independent of it.")
+    return longtable("@{}>{\\raggedright\\arraybackslash}p{4.4cm}rlrll@{}", cap, "tab:t1_summary",
+                     " & records & agreement & $\\kappa$ & recall & specificity", body)
+
+
 def appendix(tables):
     intro = ("\\section{Abstract screening statistics}\\label{app:t1_screening}\n"
-             "Table~\\ref{tab:t1_summary} gathers the statistics of the Work experiments abstract screener against "
-             "the human labels: the first labelling round and the follow-up reading of screener exclusions and decoys; "
-             "the pool decisions and the recall of the stage are Table~\\ref{tab:t1_abstract} of the main text. "
+             "Table~\\ref{tab:t1_summary} reports the Work experiments abstract screener and each coder against the gold "
+             "standard, the adjudicated reference labels, at the decision level: agreement, Cohen's $\\kappa$, recall and "
+             "specificity; the pool decisions and the recall of the stage are Table~\\ref{tab:t1_abstract} of the main text. "
              "It is produced by \\texttt{compare.py} from the files in "
              "\\texttt{results/abstract\\_screening\\_T1}, where the per-criterion tables behind it are kept as well.\n")
     return intro + "\n\n".join(tables) + "\n"
@@ -436,7 +471,8 @@ def main() -> int:
     (TABLES / "t1_initial.tex").write_text(t_initial + "\n")
     (TABLES / "t1_followup.tex").write_text(t_follow + "\n")
     (TABLES / "t1_recall.tex").write_text(t_recall + "\n")
-    t_summary = summary_table(summary)
+    (TABLES / "t1_followup_summary.tex").write_text(summary_table(summary) + "\n")   # the labelled-sample and follow-up statistics, kept on file
+    t_summary = gold_table(batch1, dec, summary)
     (TABLES / "t1_summary.tex").write_text(t_summary + "\n")
     (TABLES / "t1_main.tex").write_text(main_table(summary) + "\n")
     (TABLES / "appendix_t1_screening.tex").write_text(appendix([t_summary]))

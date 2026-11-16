@@ -1,0 +1,21 @@
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{10.5cm}rl@{}}
+\caption{The Work experiments abstract screener (prompt t1v0, Gemini 3.1 Pro, 5 runs per abstract, unanimity aggregation) against the human labels. The first round's labels are the adjudicated labels of two coders per record; a relevant record is one that meets the criteria when read in full (the coders' includes, and their unclear records that pass at full text). The follow-up records are a random sample of the screener's exclusions and, mixed in unmarked, screener keeps whose full text the model later scored highest. Intervals are 95\% Wilson.}\label{tab:t1_summary}\\
+\toprule
+ & estimate & 95\% interval \\
+\midrule
+\endfirsthead
+\toprule
+ & estimate & 95\% interval \\
+\midrule
+\endhead
+\multicolumn{3}{@{}l}{\emph{First labelling round: 198 records, two coders each, adjudicated}} \\
+\quad same keep-or-exclude decision as the coders & 0.93 & \\
+\quad recall: records that meet the criteria when read in full that the screener keeps (n = 25) & 0.92 & [0.75, 0.98] \\
+\quad specificity: coder-excluded records the screener excludes (n = 164) & 0.94 & [0.89, 0.97] \\
+\quad precision: screener keeps the coders also kept (n = 40) & 0.75 & [0.60, 0.86] \\
+\quad criterion cells answered identically in all five runs (n = 792) & 0.90 & \\
+\multicolumn{3}{@{}l}{\emph{Follow-up reading by one author: 150 random exclusions and 30 decoys}} \\
+\quad exclusions excluded on the same criterion as the screener & 0.74 & [0.66, 0.80] \\
+\quad decoys (screener keeps scored $\geq 0.9$ at full text) kept by the reader & 0.83 & [0.66, 0.93] \\
+\bottomrule
+\end{longtable}
