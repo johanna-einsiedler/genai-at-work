@@ -30,6 +30,7 @@ staged review layout (display.review layout "stages", Metalens branch stages-lay
 import argparse
 import csv
 import json
+import re
 import os
 import shutil
 import sys
@@ -56,7 +57,7 @@ PRESET_FILE = PRESET_DIR / f"{PRESET_ID}.json"
 IMPORT = T.EXTRACTION / "metalens" / "import"
 IMPORTED = T.EXTRACTION / "metalens" / "imported.csv"
 from ..paths import PDF_DIR as PDF  # noqa: E402
-PRESET_VERSION = 17         # bumped with every change of the taxonomy schema or the preset
+PRESET_VERSION = 18         # bumped with every change of the taxonomy schema or the preset (18: the screening cells, the flags column, the labels and values presets)
 
 
 def _field(v):
@@ -103,13 +104,15 @@ GROUP_SCOPE = {"design": "paper", "task": "entry", "complexity": "entry", "arm":
 CHILD_OF = {"arm": "arms", "outcome": "outcomes", "result": "results"}
 
 
-def review_stages():
+def review_stages(stage_ids=None):
     """display.review.stages for the Metalens stages layout, from taxonomy.STAGES: a stage names
     paper fields or entry fields and, under each unit, the children it carries (arms, outcomes,
-    results); its rules (auto ids, the copy rule, accept_rows, match) name the children by key."""
+    results); its rules (auto ids, the copy rule, accept_rows, match) name the children by key.
+    `stage_ids`: the stages of one workflow (taxonomy.REVIEW_STAGES, LABELS_STAGES, VALUES_STAGES)."""
+    ids = set(stage_ids or T.REVIEW_STAGES)
     out = []
     for st in T.STAGES:
-        if st["id"] not in T.REVIEW_STAGES:                 # match, verify and check are parked for now (taxonomy.REVIEW_STAGES)
+        if st["id"] not in ids:
             continue
         d = {"id": st["id"], "label": st["label"]}          # the instruction stays in the codebook and the prompt, not on the panel
         if st["level"] == "study":
@@ -218,7 +221,96 @@ def write_preset():
                                "verify": "paper"}       # the coder builds the entries: no per-entry verdict, one "done" per paper
     (PRESET_DIR / f"{PRESET_ID}-evidence.json").write_text(json.dumps(ev, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     (PRESET_DIR / f"{PRESET_ID}-evidence.prompt.md").write_text(note + prompt_md, encoding="utf-8")
+    # the two validation workflows (17 Nov 2026): labels = the coder's structure and labels, blind, then the
+    # alignment with the model's estimands; values = the model's structure, the coder confirms the sampled
+    # units' estimands and verifies every estimate against its cell
+    for variant, stages_, desc in (("labels", T.LABELS_STAGES, LABELS_DESC), ("values", T.VALUES_STAGES, VALUES_DESC)):
+        v = json.loads(json.dumps(spec))
+        v["id"] = f"{PRESET_ID}-{variant}"
+        v["meta"]["title"] = f"{spec['meta']['title']} — {variant} v{PRESET_VERSION}"
+        v["meta"]["description"] = desc + f" Taxonomy schema {T.schema_hash()}; codebook in labeling/codebook.md."
+        v["display"]["review"] = {"layout": "stages", "items": "evidence_items", "stages": review_stages(stages_), "verify": "paper"}
+        (PRESET_DIR / f"{PRESET_ID}-{variant}.json").write_text(json.dumps(v, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     return spec
+
+
+LABELS_DESC = ("The labels workflow of the validation: the coder decides the three screening criteria and builds the paper's record "
+               "from the evidence alone (study design, the tasks with their arms and outcomes, the labels of each), without the model's "
+               "values, then matches the model's list of estimands to their own units. Two coders per paper, independently.")
+VALUES_DESC = ("The values workflow of the validation: for a random sample of result units the model's structure is given; the coder "
+               "confirms each estimand of the sampled units and verifies every estimate the model read against the cell it cites, "
+               "accepting it as a row or marking it wrong, duplicate or not an estimate, and adds any estimate the paper reports for "
+               "the unit that the model missed. Two coders per unit.")
+
+
+# ------------------------------------------------------------------ the checks before import (layer A)
+
+GATE_CODES = {"source_exhibit_unknown", "estimate_unknown_estimand", "task_count_differs", "duplicate_task_id", "duplicate_arm_id",
+              "arm_unknown", "vs_arm_unknown"}            # an import no coder can work with: an estimate without an estimand, an unknown arm
+FLAG_CODES = {"number_not_in_quote", "source_cell_mismatch", "se_differs_from_table", "effect_reported_mismatch", "duplicate_source_cell",
+              "duplicate_estimate", "ci_se_inconsistent", "p_se_inconsistent", "n_obs_differs_from_table", "number_not_in_source_row",
+              "quote_not_found"}                          # what the coder of the values workflow should check first
+IMPORT_BLOCKED = T.EXTRACTION / "metalens" / "import_blocked.csv"
+UNSTABLE_CELLS = T.EXTRACTION / "metalens" / "unstable_cells.csv"
+
+
+def unusable(sp):
+    """The gate codes present in a split record (empty when the import is usable)."""
+    return sorted({i["code"] for i in sp["record"].get("issues") or [] if i["code"] in GATE_CODES})
+
+
+def estimate_flags(sp):
+    """{estimate_id: 'code; code; unstable: f, g'}: the checks each of the model's estimates failed, from the stored issues
+    (paths tasks[i].results[j]…) and the rows' runs across chains; blank rows carry nothing."""
+    rec = sp["record"]["record"]; by_path = {}
+    for i, t in enumerate(rec.get("tasks") or []):
+        for j, r in enumerate(t.get("results") or []):
+            by_path[f"tasks[{i}].results[{j}]"] = r
+    out = {}
+    for iss in sp["record"].get("issues") or []:
+        m = re.match(r"(tasks\[\d+\]\.results\[\d+\])", iss.get("path") or "")
+        if m and iss.get("code") in FLAG_CODES:
+            r = by_path.get(m.group(1)); eid = r and (r.get("estimate") or r.get("estimate_id"))
+            if eid:
+                out.setdefault(eid, set()).add(iss["code"].replace("_", " "))
+    for r in by_path.values():
+        alt = ((r.get("_runs") or {}).get("alt") or {}); eid = r.get("estimate") or r.get("estimate_id")
+        if eid and alt:
+            out.setdefault(eid, set()).add("unstable: " + ", ".join(sorted(alt)))
+    return {k: "; ".join(sorted(v)) for k, v in out.items()}
+
+
+def unstable_cells(sp):
+    """[(level, path, field, readings)]: design, task and arm cells with alternative readings across runs. Never shown to a
+    coder (it would hint the model's candidates); kept for the evaluation (UNSTABLE_CELLS)."""
+    rec = sp["record"]["record"]; rows = []
+    def take(node, level, path):
+        for f, alts in ((node.get("_runs") or {}).get("alt") or {}).items():
+            rows.append((level, path, f, json.dumps(alts, ensure_ascii=False)))
+    take(rec.get("study") or {}, "study", "study")
+    for i, t in enumerate(rec.get("tasks") or []):
+        take(t, "task", f"tasks[{i}]")
+        for j, a in enumerate(t.get("arms") or []):
+            take(a, "arm", f"tasks[{i}].arms[{j}]")
+    return rows
+
+
+def blind_leak(obj):
+    """What a labels import would show of the model: study values, tasks, estimates, or a note carrying a value. Empty when blind."""
+    meta = obj["paper_metadata"]; bad = []
+    study_fields = {v["field"] for v in T.by_level("study")}                 # the bibliographic fields (title, doi, year …) are the paper's, not the model's
+    for f, v in meta.items():
+        if f not in study_fields or f in ("evidence_items", "model_estimands", "model_estimates", "confidence"):
+            continue
+        if v not in (None, [], ""):
+            bad.append(f"study field {f}")
+    if obj.get("tasks"):
+        bad.append("tasks prefilled")
+    if meta.get("model_estimates"):
+        bad.append("model_estimates present")
+    bad += [f"item note carries a value: {it['note'][:40]}" for it in meta.get("evidence_items") or []
+            if it.get("note") and re.search(r"\s=\s", it["note"])]           # "field = value" notes; the estimand statements are the match stage's own table
+    return bad
 
 
 # ------------------------------------------------------------------ import files
@@ -266,10 +358,11 @@ def _other(cell, v):
     return val
 
 
-def split_items(sp):
+def split_items(sp, stage_ids=None):
     """The evidence items of a split import: the exhibits (tables, figures with their numbers,
     the sentences that state numbers) and the sentences the passes rest on, each tagged with
-    the fields of the stage it serves, so the staged view lists it there."""
+    the fields of the stage it serves, so the staged view lists it there. Item notes name the
+    KIND of item, never a value of the model's: the coder stays blind. `stage_ids`: the workflow's stages."""
     from ..textnorm import norm
     items, seen = [], {}
 
@@ -298,15 +391,15 @@ def split_items(sp):
             add("passage", tn.get("page"), tn.get("quote"), tn.get("about"), ["model_estimates"])
     for t in es.get("tasks") or []:
         if t.get("check") in FOUND:
-            add("passage", t.get("page"), t.get("quote"), f"task {t['task_id']}: {t['name']}", ["task_name"])
+            add("passage", t.get("page"), t.get("quote"), "names a piece of work", ["task_name"])
     for a in es.get("arms") or []:
         if a.get("check") in FOUND:
-            add("passage", a.get("page"), a.get("quote"), f"arm {a['arm_id']}: {a['label']}", ["arm_label", "arm_description"])
+            add("passage", a.get("page"), a.get("quote"), "names a condition", ["arm_label", "arm_description"])
         if a.get("n_quote") and a.get("n_check") in FOUND:
-            add("passage", a.get("n_page"), a.get("n_quote"), f"arm {a['arm_id']}: n = {a.get('n')}", ["n_arm"])
+            add("passage", a.get("n_page"), a.get("n_quote"), "states a condition's size", ["n_arm", "sample_size"])
     for o in es.get("outcomes") or []:
         if o.get("check") in FOUND:
-            add("passage", o.get("page"), o.get("quote"), f"outcome {o['outcome_id']}: {o['measure']}", ["outcome_name", "outcome_finding"])
+            add("passage", o.get("page"), o.get("quote"), "names an outcome", ["outcome_name", "outcome_finding"])
     for e2 in es.get("estimands") or []:
         if e2.get("check") in FOUND:
             add("passage", e2.get("page"), e2.get("quote"), f"{e2['estimand_id']}: {e2['statement']}", ["model_estimands"])
@@ -315,23 +408,72 @@ def split_items(sp):
         for v in T.by_level(level):
             c = obj.get(v["field"])
             if isinstance(c, dict) and c.get("quote") and c.get("_check") in FOUND and not v.get("hidden"):
-                add("passage", c.get("page"), c["quote"], f"{v['field']} = {c.get('value')}", [v["field"]])
+                add("passage", c.get("page"), c["quote"], f"bears on {v['label'].lower()}", [v["field"]])
     cells_of(rec.get("study") or {}, "study")
     for t in rec.get("tasks") or []:
         cells_of(t, "task")
         for a in t.get("arms") or []:
             cells_of(a, "arm")
-    # the deterministic checks of the design stage: every body sentence stating a year (citation
-    # years aside) and every one mentioning preregistration, beside the model's quotes
-    from .sentences import design_checks
-    for page, text, note, fields in design_checks(sp["record"].get("record_id")):
+    # the deterministic sentence detectors (scripts/extraction/sentences.py): years, preregistration, sample
+    # sizes, design words, incentives, AI tool names, no-AI conditions, vendor lines — the paper's own
+    # sentences, each tagged with the kind of sentence it is, beside the model's quotes
+    shown = T.review_fields(stage_ids)
+    from .sentences import checks as sentence_checks
+    for page, text, note, fields in sentence_checks(sp["record"].get("record_id"), shown):
         add("passage", page, text, note, fields)
-    # the coder's stages for now (taxonomy.REVIEW_STAGES): only the items bearing on a shown field
-    shown = T.review_fields()
+    # only the items bearing on a field of the workflow's stages
     items = [it for it in items if set(it["bears_on"]) & shown]
     for k, it in enumerate(items):
         it["n"] = k + 1
     return items
+
+
+def units_from_file(path, rid):
+    """The sampled units of a paper from a units file (record_id, task_id, outcome_id, subgroup[, sampled])."""
+    import csv
+    with Path(path).open(encoding="utf-8") as fh:
+        return {(r["task_id"], r["outcome_id"], " ".join(str(r.get("subgroup") or "full sample").split()).lower())
+                for r in csv.DictReader(fh) if r.get("record_id") == rid and r.get("task_id") and str(r.get("sampled", "1")) in ("1", "True", "true")}
+
+
+def values_tasks(es, task_ids=None):
+    """The entries of a values import: the model's tasks (those of the sampled units), each with its arms and outcomes,
+    ids and labels filled, every other field empty; the coder confirms the estimands and verifies the estimates.
+    Returns (tasks, quotes): the quotes of the prefilled units as (quote, page, path, source) for the evidence rows."""
+    empty = lambda level: {v["field"]: ([] if v["type"] == "table" else None) for v in T.by_level(level) if not v.get("hidden")}
+    outs = {o["outcome_id"]: o for o in es.get("outcomes") or []}
+    finding_codes = {o["code"] for o in (T.field("outcome_finding", "outcome")["options"] or [])}
+    tasks, quotes = [], []
+    for t in es.get("tasks") or []:
+        if task_ids is not None and t["task_id"] not in task_ids:
+            continue
+        i = len(tasks); at = f"tasks[{i}]"
+        out = empty("task"); out.update({"task_id": t["task_id"], "task_name": t.get("name")})
+        out["confidence"] = {"task": {"level": "medium", "notes": "the model's structure, given"}, "complexity": {"level": "low", "notes": "not scored"}}
+        if t.get("check") in FOUND and t.get("quote"):
+            quotes += [(t["quote"], t.get("page"), at, "task"), (t["quote"], t.get("page"), f"{at}.task_name", "task")]
+        arms = []
+        for a in es.get("arms") or []:
+            if t["task_id"] not in (a.get("task_ids") or []):
+                continue
+            j = len(arms); aat = f"{at}.arms[{j}]"
+            row = empty("arm"); row.update({"arm_id": a["arm_id"], "arm_label": a.get("label"), "is_baseline": bool(a.get("is_reference")),
+                                           "control_type": a.get("control_type") if a.get("is_reference") else None})
+            row["confidence"] = {"arm": {"level": "medium", "notes": "the model's structure, given"}}
+            if a.get("check") in FOUND and a.get("quote"):
+                quotes += [(a["quote"], a.get("page"), aat, "arm")] + [(a["quote"], a.get("page"), f"{aat}.{f}", "arm") for f in ("arm_label", "is_baseline", "control_type") if row.get(f) is not None]
+            arms.append(row)
+        oids = {x["outcome_id"] for x in es.get("estimands") or [] if x["task_id"] == t["task_id"]}
+        outcomes = []
+        for oid in sorted(oids):
+            o = outs.get(oid) or {}; k = len(outcomes); oat = f"{at}.outcomes[{k}]"
+            row = empty("outcome"); row.update({"outcome_id": oid, "outcome_finding": o.get("finding_type") if o.get("finding_type") in finding_codes else None})
+            if o.get("check") in FOUND and o.get("quote"):
+                quotes += [(o["quote"], o.get("page"), oat, "outcome")] + [(o["quote"], o.get("page"), f"{oat}.{f}", "outcome") for f in ("outcome_id", "outcome_finding") if row.get(f) is not None]
+            outcomes.append(row)
+        out["arms"], out["outcomes"], out["results"] = arms, outcomes, []
+        tasks.append(out)
+    return tasks, quotes
 
 
 def frame_units(rid):
@@ -344,7 +486,8 @@ def frame_units(rid):
         return {(r["task_id"], r["outcome_id"], r["subgroup"]) for r in csv.DictReader(fh) if r.get("record_id") == rid and r.get("task_id") and str(r.get("sampled")) == "1"}
 
 
-def import_file(m, e, pages, summary=None, blind=False, evidence_only=False, split=None, parts=None, only_units=None):
+def import_file(m, e, pages, summary=None, blind=False, evidence_only=False, split=None, parts=None, only_units=None,
+                stage_ids=None, workflow=None, flags=None):
     """parts: the split folder (load_split) when `m` is a four-pass record imported ASSISTED — its
     result rows quote several passages (`_quote_parts`), each becomes an evidence row with the
     exhibit as its source, and the tasks' outcomes come along with their quotes.
@@ -397,7 +540,7 @@ def import_file(m, e, pages, summary=None, blind=False, evidence_only=False, spl
         for v in T.by_level("study"):
             meta[v["field"]] = [] if v["type"] == "table" else None
         meta["confidence"] = {g: dict(note) for g in study_groups}
-        sitems = split_items(split)
+        sitems = split_items(split, stage_ids)
         meta["evidence_items"] = [{k: it[k] for k in ("n", "page", "kind", "text", "note", "bears_on")} for it in sitems]
         for it in sitems:
             ev(it["locate"], it["page"], "paper_metadata.evidence_items", f"item {it['n']} ({it['kind']})")
@@ -419,7 +562,9 @@ def import_file(m, e, pages, summary=None, blind=False, evidence_only=False, spl
             rows.append({"estimand_id": e2["estimand_id"], "task": e2["task_id"], "arm": e2["arm_id"], "vs_arm": e2["vs_arm_id"],
                          "outcome": (outs.get(e2["outcome_id"]) or {}).get("measure") or e2["outcome_id"], "subgroup": e2.get("subgroup"),
                          "horizon": e2.get("horizon"), "exhibits": ", ".join(e2.get("exhibits") or []) or None,
-                         "match": None, "coder_task": None, "coder_arm": None, "coder_outcome": None, "note": None})
+                         "match": None, "coder_task": e2["task_id"] if workflow == "values" else None,
+                         "coder_arm": e2["arm_id"] if workflow == "values" else None,
+                         "coder_outcome": e2["outcome_id"] if workflow == "values" else None, "note": None})
             if e2.get("check") in FOUND:
                 ev(e2["quote"], e2["page"], f"paper_metadata.model_estimands[{k}]", "estimand")
         meta["model_estimands"] = rows
@@ -434,7 +579,8 @@ def import_file(m, e, pages, summary=None, blind=False, evidence_only=False, spl
                     if v["field"] in cols:
                         row[v["field"]] = _other(r.get(v["field"]), v)
                 row.update({"estimate_id": r.get("estimate_id"), "estimand_id": r.get("estimand_id"), "role": r.get("role"),
-                            "is_main": bool(r.get("is_main")), "verdict": None, "note": None})
+                            "is_main": bool(r.get("is_main")), "flags": (flags or {}).get(r.get("estimate_id") or r.get("estimate")),
+                            "verdict": None, "note": None})
                 k = len(rows)
                 rows.append(row)
                 parts = r.get("_quote_parts") or [(r.get("effect_quote") or r.get("stats_quote"), r.get("effect_page") or r.get("stats_page"))]
@@ -442,7 +588,19 @@ def import_file(m, e, pages, summary=None, blind=False, evidence_only=False, spl
                     if q:
                         ev(q, pg, f"paper_metadata.model_estimates[{k}]", "estimate")
         meta["model_estimates"] = rows
-        return {"paper_metadata": meta, "tasks": [], "evidence": evidence, "source_pdf": f"{m['record_id']}.pdf"}
+        tasks = []
+        if workflow == "labels":                                          # the coder never sees a number of the model's
+            meta["model_estimates"] = []
+            evidence = [x for x in evidence if not x["field"].startswith("paper_metadata.model_estimates")]
+        elif workflow == "values":                                        # the structure is the model's: the sampled tasks prefilled
+            n_flag = sum(1 for r in rows if r.get("flags"))
+            for g in meta["confidence"]:
+                meta["confidence"][g]["notes"] = (f"values: {len(rows)} estimates for the sampled units, {n_flag} flagged by the checks; "
+                                                  "confirm each estimand, then check the flagged cells against the PDF first")
+            tasks, quotes = values_tasks(es, sorted({u[0] for u in only_units}) if only_units else None)
+            for q, pg, path, src in quotes:
+                ev(q, pg, path, src)
+        return {"paper_metadata": meta, "tasks": tasks, "evidence": evidence, "source_pdf": f"{m['record_id']}.pdf"}
     if blind or evidence_only:
         note = {"level": "medium", "notes": "evidence shown, no label prefilled: judge from the items and the PDF" if evidence_only
                 else "blind extraction: nothing was prefilled"}
@@ -579,13 +737,21 @@ def load_split(rid):
             "exhibits": json.loads((d / "exhibits.json").read_text(encoding="utf-8"))}
 
 
-def write_imports(ids=None, blind=False, force=False, out_dir=None, evidence_only=False, split=False, assisted=False, frame=False):
+def write_imports(ids=None, blind=False, force=False, out_dir=None, evidence_only=False, split=False, assisted=False, frame=False,
+                  workflow=None, units_file=None):
     """out_dir: write somewhere else (a trial set for the interface) without touching imported.csv;
     split: the four-pass records of labeling/split/ instead of the judge's, into import_split/;
     split + assisted: the same records with tasks, arms, outcomes and results prefilled, into
-    import_pilot/ (the dashboard's release is cut from that dataset)."""
+    import_pilot/ (the dashboard's release is cut from that dataset); workflow "labels" / "values":
+    the validation workflows (split records; the labels one blind to every value of the model's, the
+    values one restricted to the sampled units of `units_file` or the frame), into import_labels/ and
+    import_values/. Before import: the gate (GATE_CODES) blocks an unusable record, the flags column
+    and the header note carry the checks an estimate failed, the unstable design cells go to
+    UNSTABLE_CELLS for the evaluation, and a labels import is refused if it shows anything of the model."""
     scratch = out_dir is not None
-    out_dir = Path(out_dir) if out_dir else (IMPORT_PILOT if split and assisted else IMPORT_SPLIT if split else IMPORT)
+    split = split or bool(workflow)
+    stage_ids = {"labels": T.LABELS_STAGES, "values": T.VALUES_STAGES}.get(workflow)
+    out_dir = Path(out_dir) if out_dir else (T.EXTRACTION / "metalens" / f"import_{workflow}" if workflow else IMPORT_PILOT if split and assisted else IMPORT_SPLIT if split else IMPORT)
     out_dir.mkdir(parents=True, exist_ok=True)
     done = {} if (scratch or split) else read_imported()
     pool = load_pool()
@@ -595,9 +761,11 @@ def write_imports(ids=None, blind=False, force=False, out_dir=None, evidence_onl
     try:
         sys.path.insert(0, METALENS_SRC)
         from paperlens import preset_spec as PS  # type: ignore
-        spec = PS.normalize(json.loads(PRESET_FILE.read_text()))
+        preset = PRESET_DIR / f"{PRESET_ID}-{workflow}.json" if workflow else PRESET_FILE
+        spec = PS.normalize(json.loads(preset.read_text()))
     except Exception:
         PS, spec = None, None
+    blocked, unstable = [], []
     for rid in ids:
         if rid in done and not force:
             skipped.append(rid)
@@ -607,11 +775,20 @@ def write_imports(ids=None, blind=False, force=False, out_dir=None, evidence_onl
         if not m or m.get("status") != "done":
             continue
         _, pages = load_text(rid)
-        units = frame_units(rid) if frame else None
-        if frame and not units:
-            print(f"   {rid}: no sampled unit in the frame; skipped"); continue
+        if sp and (workflow or split) and unusable(sp):
+            blocked.append((rid, "; ".join(unusable(sp)))); print(f"   {rid}: not imported, {blocked[-1][1]}"); continue
+        units = units_from_file(units_file, rid) if units_file else frame_units(rid) if (frame or workflow == "values") else None
+        if (frame or workflow == "values") and not units:
+            print(f"   {rid}: no sampled unit; skipped"); continue
+        flags = estimate_flags(sp) if sp and workflow == "values" else None
+        if sp and workflow:
+            unstable += [(rid,) + row for row in unstable_cells(sp)]
         obj = (import_file(m, pool.get(rid) or {}, pages, load_summary(rid), parts=sp) if split and assisted
-               else import_file(m, pool.get(rid) or {}, pages, load_summary(rid), blind=blind, evidence_only=evidence_only, split=sp, only_units=units))
+               else import_file(m, pool.get(rid) or {}, pages, load_summary(rid), blind=blind, evidence_only=evidence_only, split=sp, only_units=units,
+                                stage_ids=stage_ids, workflow=workflow, flags=flags))
+        if workflow == "labels":
+            leak = blind_leak(obj)
+            assert not leak, f"{rid}: the labels import shows the model: {leak[:5]}"
         if PS and spec:
             problems = [x for x in PS.validate_result(obj, spec) if x.get("code") not in ("missing_confidence",)]
             issues_total += len(problems)
@@ -621,10 +798,22 @@ def write_imports(ids=None, blind=False, force=False, out_dir=None, evidence_onl
         src = PDF / f"{rid}.pdf"
         if src.exists():
             shutil.copyfile(src, out_dir / f"{rid}.pdf")
-        done[rid] = {"record_id": rid, "mode": "pilot" if split and assisted else "split" if split else "blind" if blind else "evidence" if evidence_only else "assisted", "prompt_hash": m.get("prompt_hash"),
+        done[rid] = {"record_id": rid, "mode": workflow or ("pilot" if split and assisted else "split" if split else "blind" if blind else "evidence" if evidence_only else "assisted"), "prompt_hash": m.get("prompt_hash"),
                      "schema_hash": T.schema_hash(), "preset_version": PRESET_VERSION,
                      "written_at": time.strftime("%Y-%m-%dT%H:%M:%S")}
         written.append(rid)
+    if blocked:
+        IMPORT_BLOCKED.parent.mkdir(parents=True, exist_ok=True)
+        with IMPORT_BLOCKED.open("a", newline="", encoding="utf-8") as f:
+            w = csv.writer(f); w.writerows([(rid, codes, workflow or "split", time.strftime("%Y-%m-%dT%H:%M:%S")) for rid, codes in blocked])
+        print(f"   {len(blocked)} record(s) blocked before import -> {IMPORT_BLOCKED.relative_to(T.ROOT)}")
+    if unstable:
+        new = not UNSTABLE_CELLS.exists()
+        with UNSTABLE_CELLS.open("a", newline="", encoding="utf-8") as f:
+            w = csv.writer(f)
+            if new:
+                w.writerow(["record_id", "level", "path", "field", "readings"])
+            w.writerows(unstable)
     if scratch or split:
         return written, skipped, issues_total
     IMPORTED.parent.mkdir(parents=True, exist_ok=True)
@@ -646,6 +835,9 @@ def main() -> int:
     ap.add_argument("--split", action="store_true", help="the four-pass records of labeling/split/: structure blind, the model's estimands and estimates in their stages")
     ap.add_argument("--assisted-split", action="store_true", help="the four-pass records with everything prefilled (tasks, arms, outcomes, results and their quotes), into import_pilot/ for the dashboard's release")
     ap.add_argument("--frame", action="store_true", help="with --split: only the papers with a sampled unit in labeling/sampling_frame.csv, the model's estimands and estimates restricted to those units")
+    ap.add_argument("--labels", action="store_true", help="the labels workflow: split records, blind to every value of the model's, stages design/define/label/match, into import_labels/")
+    ap.add_argument("--values", action="store_true", help="the values workflow: the sampled units (--units or the frame), the model's structure given, stages match/verify, into import_values/")
+    ap.add_argument("--units", help="with --values: a units file (record_id, task_id, outcome_id, subgroup[, sampled]) instead of labeling/sampling_frame.csv")
     ap.add_argument("--force", action="store_true")
     ap.add_argument("--out", help="write the import files to this folder instead, without recording them (a trial)")
     a = ap.parse_args()
@@ -656,7 +848,7 @@ def main() -> int:
         try:
             sys.path.insert(0, METALENS_SRC)
             from paperlens import preset_spec as PS  # type: ignore
-            for name in (PRESET_FILE, PRESET_DIR / f"{PRESET_ID}-evidence.json"):
+            for name in (PRESET_FILE, PRESET_DIR / f"{PRESET_ID}-evidence.json", PRESET_DIR / f"{PRESET_ID}-labels.json", PRESET_DIR / f"{PRESET_ID}-values.json"):
                 try:
                     errs, warns = PS.validate(PS.normalize(json.loads(name.read_text())))
                 except PS.SpecError as ex:                       # an older Metalens checkout: say so, do not stop
@@ -674,9 +866,10 @@ def main() -> int:
             print("validation runs as part of --import; use --import --force on a scratch copy to re-check")
         if a.do_import:
             split = a.split or a.assisted_split
-            written, skipped, issues = write_imports(ids, a.blind, a.force, a.out, a.evidence, split, a.assisted_split, frame=a.frame)
-            where = Path(a.out) if a.out else IMPORT_PILOT if a.assisted_split else IMPORT_SPLIT if a.split else IMPORT
-            print(f"import files: {len(written)} written ({'split, assisted' if a.assisted_split else 'split' if a.split else 'blind' if a.blind else 'evidence only' if a.evidence else 'assisted'}), {len(skipped)} already "
+            workflow = "labels" if a.labels else "values" if a.values else None
+            written, skipped, issues = write_imports(ids, a.blind, a.force, a.out, a.evidence, split, a.assisted_split, frame=a.frame, workflow=workflow, units_file=a.units)
+            where = Path(a.out) if a.out else T.EXTRACTION / "metalens" / f"import_{workflow}" if workflow else IMPORT_PILOT if a.assisted_split else IMPORT_SPLIT if a.split else IMPORT
+            print(f"import files: {len(written)} written ({workflow or ('split, assisted' if a.assisted_split else 'split' if a.split else 'blind' if a.blind else 'evidence only' if a.evidence else 'assisted')}), {len(skipped)} already "
                   f"imported (skipped; --force to rewrite), {issues} validator issues -> {where}/")
     return 0
 

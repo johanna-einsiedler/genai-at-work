@@ -10,7 +10,7 @@ The body runs from the first recognised heading (the title block and the abstrac
 left out) to the references, which are left out; an appendix after them is kept
 (scripts.extraction.sections.body_lines). Each sentence is returned once, with its page.
 
-    python3 -m scripts.extraction.sentences RID        # print both lists for one paper
+    python3 -m scripts.extraction.sentences RID        # print the detector hits for one paper (counts per detector)
 """
 
 import re
@@ -79,9 +79,34 @@ def years_in(s):
     return sorted({m.group(1) for m in YEAR.finditer(s) if not CITATION_TAIL.match(s, m.end())})
 
 
-def design_checks(rid):
-    """[(page, sentence, note, fields)] for the design stage: the sentences stating a year
-    (bearing on the period fields) and the sentences mentioning preregistration."""
+SAMPLE = re.compile(r"\b[Nn]\s*=\s*\d|\d[\d,]*\s+(?:participants|subjects|workers|employees|students|respondents|consultants|developers|programmers|"
+                    r"physicians|clinicians|nurses|teachers|agents|freelancers|teams|firms|companies|individuals|people|users)\b|\b(?:recruited|enrolled|sample of|final sample|analytic sample)\b", re.I)
+DESIGN = re.compile(r"random(?:ly|ized|ised|i[sz]ation)\s+(?:assign|allocat)|\b(?:treatment|control)\s+(?:group|condition|arm)s?\b|difference[- ]in[- ]differences|\bstaggered\b|"
+                    r"regression\s+discontinuity|instrument(?:al)?\s+variable|\b(?:within|between)[- ]subjects?\b|\bnatural experiment\b|\bquasi[- ]experiment", re.I)
+INCENTIVE = re.compile(r"\b(?:bonus(?:es)?|paid|payment|incentiv\w*|compensat\w*|reward\w*|prize|performance pay|piece[- ]rate|course credit|graded)\b", re.I)
+AI_TOOL = re.compile(r"ChatGPT|GPT-?[345](?:\.5|o|-turbo)?|Copilot|\bClaude\b|\bGemini\b|\bBard\b|\bLlama\b|\bCodex\b|Bing Chat|Midjourney|DALL[·-]?E|Stable Diffusion|"
+                     r"large language model|\bLLMs?\b|\bcoding assistant\b|\bAI assistant\b", re.I)
+NO_AI = re.compile(r"\bcontrol\s+(?:group|condition|arm)s?\b|without\s+(?:access to\s+)?(?:the\s+|an?\s+)?(?:AI|ChatGPT|tool|assistant|LLM)|\bno[- ]AI\b|\bplacebo\b|"
+                   r"\bbaseline condition\b|business as usual|\bstatus quo\b", re.I)
+VENDOR = re.compile(r"\bOpenAI\b|\bMicrosoft\b|\bGoogle\b|\bDeepMind\b|\bAnthropic\b|\bMeta\b|\bGitHub\b", re.I)
+VENDOR_CONTEXT = re.compile(r"fund\w*|grant|acknowledg\w*|affiliat\w*|employ\w*|support\w* by|conflict", re.I)
+MAX_PER_CHECK = 15                          # sentences per detector, in page order; the overflow count goes in the last item's note
+
+# the detectors: (name, regex, fields the sentence bears on, note). The note names the KIND of sentence,
+# never a reading of it, so nothing of the model and no value reaches a blind coder.
+CHECKS = [("preregistration", PREREG, ["preregistered"], "mentions preregistration"),
+          ("sample size", SAMPLE, ["sample_size", "screen_work_outcome"], "states a sample size"),
+          ("design", DESIGN, ["research_design", "identification_strategy", "experimental_design", "screen_design"], "names the design"),
+          ("incentives", INCENTIVE, ["incentivized"], "mentions pay or incentives"),
+          ("AI tool", AI_TOOL, ["ai_model", "arm_description", "screen_ai_treatment"], "names an AI tool"),
+          ("no-AI arm", NO_AI, ["is_baseline", "control_type"], "describes a condition without the AI"),
+          ("vendor", VENDOR, ["vendor_affiliated"], "names an AI provider in a funding or affiliation line")]
+
+
+def checks(rid, fields=None):
+    """[(page, sentence, note, fields)]: the body sentences a detector hits, each once, bearing on the
+    fields of the detector — years (the period fields) and the detectors in CHECKS. `fields` keeps only
+    the detectors bearing on a shown field. At most MAX_PER_CHECK sentences per detector, in page order."""
     raw, _ = raw_pages(rid)
     if raw is None:
         return []
@@ -89,7 +114,10 @@ def design_checks(rid):
     for page, line in body_lines(raw):
         pages.setdefault(page, []).append(line)
     pages = without_running_lines(pages)
-    out, seen = [], set()
+    first = min(pages) if pages else None
+    want = set(fields) if fields is not None else None
+    on = lambda fs: want is None or bool(set(fs) & want)
+    out, seen, count = [], set(), {}
     for page in sorted(pages):
         for s in split_sentences(page_text(pages[page])):
             if not MIN_LEN <= len(s) <= MAX_LEN:
@@ -97,18 +125,34 @@ def design_checks(rid):
             key = re.sub(r"\W+", "", s.lower())[:120]
             if key in seen:
                 continue
-            fields, notes = [], []
+            fs, notes = [], []
             years = years_in(s)
-            if years:
-                fields += YEAR_FIELDS
+            if years and on(YEAR_FIELDS):
+                fs += YEAR_FIELDS
                 notes.append("states a year: " + ", ".join(years))
-            if PREREG.search(s):
-                fields.append("preregistered")
-                notes.append("mentions preregistration")
-            if fields:
+            for name, rx, cfs, note in CHECKS:
+                if not on(cfs) or not rx.search(s):
+                    continue
+                if name == "vendor" and not (page == first or VENDOR_CONTEXT.search(s)):
+                    continue
+                count[name] = count.get(name, 0) + 1
+                if count[name] > MAX_PER_CHECK:
+                    continue
+                fs += cfs
+                notes.append(note)
+            if fs:
                 seen.add(key)
-                out.append((page, s, "check: " + "; ".join(notes), fields))
+                out.append((page, s, "check: " + "; ".join(notes), sorted(set(fs))))
+    over = {k: v - MAX_PER_CHECK for k, v in count.items() if v > MAX_PER_CHECK}
+    if over and out:
+        page, s, note, fs = out[-1]
+        out[-1] = (page, s, note + "; " + ", ".join(f"{v} more sentences {k}" for k, v in sorted(over.items())), fs)
     return out
+
+
+def design_checks(rid):
+    """The design stage's detectors alone (years, preregistration), as before."""
+    return checks(rid, YEAR_FIELDS + ["preregistered"])
 
 
 def main() -> int:
@@ -116,10 +160,12 @@ def main() -> int:
     if not rid:
         print(__doc__)
         return 2
-    rows = design_checks(rid)
-    for page, s, note, fields in rows:
-        print(f"p. {page} [{note}] {s}")
-    print(f"{len(rows)} sentences")
+    rows = checks(rid)
+    from collections import Counter
+    c = Counter(n.strip().split(":")[0] if not n.startswith("states a year") else "states a year" for _, _, note, _ in rows for n in note[len("check: "):].split(";"))
+    for page, s_, note, fields in rows:
+        print(f"p. {page} [{note}] {s_[:160]}")
+    print(f"{len(rows)} sentences; per detector: {dict(c)}")
     return 0
 
 

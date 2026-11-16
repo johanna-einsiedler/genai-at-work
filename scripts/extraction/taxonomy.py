@@ -267,6 +267,7 @@ ESTIMATE_COLUMNS = [{"name": "task", "type": "string", "label": "Task"}, {"name"
                     {"name": "ci_high", "type": "number", "label": "CI high"}, {"name": "p_value", "type": "number", "label": "p"},
                     {"name": "p_reported", "type": "string", "label": "p printed"}, {"name": "cluster_level", "type": "string", "label": "Clustered on"},
                     {"name": "source", "type": "string", "label": "Source", "help": "the exhibit, panel, column and row the numbers were read from"},
+                    {"name": "flags", "type": "string", "label": "Checks", "help": "what the deterministic checks found on this estimate before import (a number not in its cell or quote, a standard error that differs from the table, a duplicate cell, instability across runs); blank when none"},
                     {"name": "is_main", "type": "boolean", "label": "Main"},
                     {"name": "verdict", "type": "enum", "label": "Verdict", "options": [
                         {"code": "accepted", "label": "accepted", "definition": "checked against the PDF and taken as a result row (＋ row)"},
@@ -279,7 +280,23 @@ ESTIMATE_COLUMNS = [{"name": "task", "type": "string", "label": "Task"}, {"name"
 
 # The variables are listed in the order the record is built, stage by stage (STAGES below):
 # the model's output schema, the codebook and the coder's stage panels follow this order.
+TFU = [{"code": "true", "label": "true", "definition": "the criterion is met"}, {"code": "false", "label": "false", "definition": "clearly not met"},
+       {"code": "unclear", "label": "unclear", "definition": "the paper does not let you decide; say why in study_notes"}]
+
 VARIABLES = [
+    # ---- study: the three screening cells the coder decides from the PDF (human only; the model never fills them)
+    V("screen_ai_treatment", "study", "enum", "Screening 1: AI as the treatment", "whether a generative AI tool is used while the "
+      "measured work is produced, compared with the same work done without it (not met when the AI is used only before the "
+      "measurement as a tutor, feedback tool or practice aid, when both arms use AI, when AI is only the researchers' method, "
+      "or when it is evaluated on its own with no humans using it)", options=TFU, ev="none", filled="human"),
+    V("screen_work_outcome", "study", "enum", "Screening 2: a work outcome", "whether an outcome is the output of a work task, or "
+      "of a task built to emulate one, judged on time, quantity, quality or accuracy (not met: grades and test scores, puzzles "
+      "that stand for no job, how people worked rather than what they produced, a recipient's health or experience, "
+      "well-being, attitudes, trust or perceptions alone)", options=TFU, ev="none", filled="human"),
+    V("screen_design", "study", "enum", "Screening 4: an experimental or quasi-experimental design", "whether the paper "
+      "compares work done with the AI against work done without it by design: an RCT, a lab or field experiment, a natural or "
+      "quasi-experiment, a single group before and after (not met: surveys, qualitative or case studies, reviews, theory, "
+      "descriptive studies, a protocol without results)", options=TFU, ev="none", filled="human"),
     # ---- study: stage a, design
     V("scale", "study", "enum", "Scale", "the scale of the study, by the size of the human population studied",
       sheet="Scale", conf="design", required=True),
@@ -652,7 +669,8 @@ VARIABLES[_first_result:_first_result] = OUTCOME_VARS
 
 STAGES = [
     {"id": "design", "label": "Study design", "level": "study",
-     "fields": ["scale", "research_design", "identification_strategy", "experimental_design", "unit_of_analysis", "data_source",
+     "fields": ["screen_ai_treatment", "screen_work_outcome", "screen_design",
+                "scale", "research_design", "identification_strategy", "experimental_design", "unit_of_analysis", "data_source",
                 "period_start_year", "period_start_month", "period_end_year", "period_end_month", "sample_size",
                 "preregistered", "incentivized", "vendor_affiliated", "focus_topic", "focus_topic_secondary", "focus_dimension"],
      "inline": [["period_start_year", "period_start_month"], ["period_end_year", "period_end_month"]],   # one line each
@@ -742,6 +760,8 @@ STAGE_LETTERS = "abcdef"
 # in no stage. The staged preset (metalens.py review_stages) and the split import's evidence
 # (split_items: only items bearing on a shown field) follow this list.
 REVIEW_STAGES = ("design", "define", "label")
+LABELS_STAGES = ("design", "define", "label", "match")      # the labels workflow: the coder's structure and labels, then the alignment with the model's estimands
+VALUES_STAGES = ("match", "verify")                         # the values workflow: the model's structure, the coder confirms estimands and verifies estimates
 PARKED = {"outcome_name", "how_measured", "outcome_unit", "outcome_direction", "outcome_type", "outcome_measured_on",
           "outcome_measure_kind", "countries", "n_arm"}                      # the arm's countries and people: out of the label stage (30 Oct)
 
@@ -752,9 +772,10 @@ def stage_parts(st):
     return [(st["level"], st["fields"])] + [(c["level"], c["fields"]) for c in st.get("children") or []]
 
 
-def review_fields():
-    """The fields of the stages the coder sees (REVIEW_STAGES), at every level."""
-    return {f for st in STAGES if st["id"] in REVIEW_STAGES for _, fs in stage_parts(st) for f in fs}
+def review_fields(stage_ids=None):
+    """The fields of the stages the coder sees (REVIEW_STAGES, or the stage list given), at every level."""
+    ids = set(stage_ids or REVIEW_STAGES)
+    return {f for st in STAGES if st["id"] in ids for _, fs in stage_parts(st) for f in fs}
 
 
 def stage_of(field):
@@ -817,7 +838,8 @@ def check_stages():
         if v["field"] in PARKED and v["field"] in seen:
             bad.append(f"{v['field']!r} is parked but listed in stage {seen[v['field']]}")
     ids = {st["id"] for st in STAGES}
-    bad.extend(f"REVIEW_STAGES names no stage {s!r}" for s in REVIEW_STAGES if s not in ids)
+    for name, lst in (("REVIEW_STAGES", REVIEW_STAGES), ("LABELS_STAGES", LABELS_STAGES), ("VALUES_STAGES", VALUES_STAGES)):
+        bad.extend(f"{name} names no stage {s!r}" for s in lst if s not in ids)
     return bad
 
 

@@ -216,6 +216,7 @@ def guide_html(shots):
 <tr><td>F</td><td>Study notes written; "done with this paper" pressed.</td></tr>
 </table>
 <p>When something does not fit the rules, choose unsure or "Other…", write a note, and carry on. We read every note.</p>
+<p>After you export, a script checks your record (a reference arm per task, its control type, the match of every model row, a verdict on every estimate, the numbers of added rows on their page) and sends back a short fix list per paper; the paper counts as done when the list is empty.</p>
 </body></html>"""
 
 

@@ -1,11 +1,11 @@
 {
   "format": 2,
   "id": "genai-work-extraction",
-  "version": 17,
+  "version": 18,
   "meta": {
     "title": "GenAI at work — data extraction (Work experiments)",
     "tagline": "Study variables, tasks, arms and one result row per arm, measure, subgroup and horizon, every number with its quote and page.",
-    "description": "Human review of the data extraction for the systematic review of generative AI at work. The model's record is prefilled with a quote behind every value (or empty, for the blind validation sample); the coder checks each task, its arms and its result rows against the highlighted passages, corrects cells, adds or deletes rows, scores the four complexity dimensions blind, and verifies or flags each task. Category fields marked open accept the paper's own term when no category fits. Taxonomy schema a9dff6c461; codebook in labeling/codebook.md.",
+    "description": "Human review of the data extraction for the systematic review of generative AI at work. The model's record is prefilled with a quote behind every value (or empty, for the blind validation sample); the coder checks each task, its arms and its result rows against the highlighted passages, corrects cells, adds or deletes rows, scores the four complexity dimensions blind, and verifies or flags each task. Category fields marked open accept the paper's own term when no category fits. Taxonomy schema b5ed1ca67c; codebook in labeling/codebook.md.",
     "mode": "import",
     "hidden": false,
     "brands": [
@@ -18,6 +18,78 @@
   },
   "paper": {
     "fields": [
+      {
+        "name": "screen_ai_treatment",
+        "type": "enum",
+        "label": "Screening 1: AI as the treatment",
+        "help": "whether a generative AI tool is used while the measured work is produced, compared with the same work done without it (not met when the AI is used only before the measurement as a tutor, feedback tool or practice aid, when both arms use AI, when AI is only the researchers' method, or when it is evaluated on its own with no humans using it)",
+        "options": [
+          {
+            "value": "true",
+            "label": "True",
+            "help": "the criterion is met"
+          },
+          {
+            "value": "false",
+            "label": "False",
+            "help": "clearly not met"
+          },
+          {
+            "value": "unclear",
+            "label": "Unclear",
+            "help": "the paper does not let you decide; say why in study_notes"
+          }
+        ],
+        "evidence": "none"
+      },
+      {
+        "name": "screen_work_outcome",
+        "type": "enum",
+        "label": "Screening 2: a work outcome",
+        "help": "whether an outcome is the output of a work task, or of a task built to emulate one, judged on time, quantity, quality or accuracy (not met: grades and test scores, puzzles that stand for no job, how people worked rather than what they produced, a recipient's health or experience, well-being, attitudes, trust or perceptions alone)",
+        "options": [
+          {
+            "value": "true",
+            "label": "True",
+            "help": "the criterion is met"
+          },
+          {
+            "value": "false",
+            "label": "False",
+            "help": "clearly not met"
+          },
+          {
+            "value": "unclear",
+            "label": "Unclear",
+            "help": "the paper does not let you decide; say why in study_notes"
+          }
+        ],
+        "evidence": "none"
+      },
+      {
+        "name": "screen_design",
+        "type": "enum",
+        "label": "Screening 4: an experimental or quasi-experimental design",
+        "help": "whether the paper compares work done with the AI against work done without it by design: an RCT, a lab or field experiment, a natural or quasi-experiment, a single group before and after (not met: surveys, qualitative or case studies, reviews, theory, descriptive studies, a protocol without results)",
+        "options": [
+          {
+            "value": "true",
+            "label": "True",
+            "help": "the criterion is met"
+          },
+          {
+            "value": "false",
+            "label": "False",
+            "help": "clearly not met"
+          },
+          {
+            "value": "unclear",
+            "label": "Unclear",
+            "help": "the paper does not let you decide; say why in study_notes"
+          }
+        ],
+        "evidence": "none"
+      },
       {
         "name": "scale",
         "type": "enum",
@@ -728,6 +800,12 @@
             "type": "string",
             "label": "Source",
             "help": "the exhibit, panel, column and row the numbers were read from"
+          },
+          {
+            "name": "flags",
+            "type": "string",
+            "label": "Checks",
+            "help": "what the deterministic checks found on this estimate before import (a number not in its cell or quote, a standard error that differs from the table, a duplicate cell, instability across runs); blank when none"
           },
           {
             "name": "is_main",

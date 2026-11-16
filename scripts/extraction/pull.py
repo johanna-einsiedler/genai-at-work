@@ -115,6 +115,7 @@ def human_record(paper):
             vals = rec.get("values") or {}
             t = human_node(vals, "task")
             t["arms"] = [human_node(a, "arm") for a in vals.get("arms") or [] if isinstance(a, dict)]
+            t["outcomes"] = [human_node(o, "outcome") for o in vals.get("outcomes") or [] if isinstance(o, dict)]
             t["results"] = [human_node(r, "result") for r in vals.get("results") or [] if isinstance(r, dict)]
             tasks.append(t)
             status[t.get("task_id") or f"#{rec.get('entry_index')}"] = rec.get("verification_status")
@@ -131,6 +132,7 @@ def human_record(paper):
         for t in res.get("tasks") or []:
             tt = human_node(t, "task")
             tt["arms"] = [human_node(a, "arm") for a in t.get("arms") or [] if isinstance(a, dict)]
+            tt["outcomes"] = [human_node(o, "outcome") for o in t.get("outcomes") or [] if isinstance(o, dict)]
             tt["results"] = [human_node(r, "result") for r in t.get("results") or [] if isinstance(r, dict)]
             tasks.append(tt)
     return study, tasks, status
@@ -255,7 +257,7 @@ def dataset_name(d, fname):
     title = f"{d.get('title') or ''} {fname}"
     m = re.search(r"coder\s*([0-9]+)", title, re.I)
     coder = f"coder{m.group(1)}" if m else "coder"
-    mode = "blind" if re.search(r"blind", title, re.I) else "assisted"
+    mode = next((m for m in ("labels", "values", "blind") if re.search(m, title, re.I)), "assisted")   # the dataset's title names the workflow
     return coder, mode
 
 
@@ -328,8 +330,8 @@ def main() -> int:
             done = done_marker(rid, coder)
             reviewed = done or (bool(status) and all(s in ("verified", "flagged") for s in status.values()))
             tasks_verified = sorted(t for t, s in status.items() if s in ("verified", "flagged")) if not done else sorted(str(t.get("task_id")) for t in h_tasks)
-            matches = [x for x in tables.get("model_estimands") or [] if x.get("match")]
-            verdicts = [x for x in tables.get("model_estimates") or [] if x.get("verdict")]
+            matches = list(tables.get("model_estimands") or [])      # every model estimand with the coder's match column; null = not decided (coder_checks lists it)
+            verdicts = list(tables.get("model_estimates") or [])     # every model estimate with the coder's verdict column
             out = {"record_id": rid, "coder": coder, "mode": mode, "dataset": title, "export": f.name, "kind": kind,
                    "schema_hash": T.schema_hash(), "prompt_hash": mrec.get("prompt_hash"),
                    "exported_at": f.stat().st_mtime, "reviewed": reviewed, "verification": status, "done_marker": done,
@@ -337,11 +339,12 @@ def main() -> int:
                    "study_read": h_study is not None, "human": {"study": h_study, "tasks": h_tasks},
                    "diffs": diffs, "added": added, "deleted": deleted,
                    "n_changed": sum(x["kind"] == "changed" for x in diffs), "n_filled": sum(x["kind"] == "filled" for x in diffs)}
-            (CORRECTIONS / f"{rid}.{coder}.json").write_text(json.dumps(out, indent=1, ensure_ascii=False), encoding="utf-8")
+            name = f"{rid}.{coder}.{mode}.json" if mode in ("labels", "values") else f"{rid}.{coder}.json"   # one coder may do both workflows on a paper
+            (CORRECTIONS / name).write_text(json.dumps(out, indent=1, ensure_ascii=False), encoding="utf-8")
             n_written += 1
             print(f"   {rid} {coder}/{mode}: {'reviewed' if reviewed else 'open'}; {out['n_changed']} cells changed, "
                   f"{out['n_filled']} filled, {len(added)} added, {len(deleted)} deleted")
-    print(f"{n_written} correction files -> {CORRECTIONS.relative_to(T.ROOT)}/")
+    print(f"{n_written} correction files -> {CORRECTIONS}/")
     if no_study:
         print(f"   {no_study} papers came from a dataset export, which carries no study-level fields: study "
               "corrections need the release export or an activity file", file=sys.stderr)
