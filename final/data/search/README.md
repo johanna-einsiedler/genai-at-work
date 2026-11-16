@@ -1,6 +1,6 @@
 # Search results (Work experiments)
 
-One result file per source for the primary T1 search (the run the pool was built from; window 1 January 2022 to 4 October 2026, searched 16 to 19 October 2026): `records` are the records that matched the search terms, `unverified` the ones the source returned without an abstract (verified once the abstract is filled in). The Scopus and Web of Science exports under `manual/` were searched by hand with the strings rendered from `blocks.json`.
+One result file per source for the primary T1 search (the run the pool was built from; window 1 January 2022 to 4 October 2026, searched 16 to 19 October 2026): `records` are the records that matched the search terms, `unverified` the ones the source returned without an abstract (verified once the abstract is filled in). The Scopus and Web of Science exports under `manual/` were searched by hand with the strings rendered from `search_terms.json`.
 
 | file | what it is | key fields |
 |---|---|---|
@@ -17,4 +17,4 @@ One result file per source for the primary T1 search (the run the pool was built
 | `ssrn_T1.primary_2026-10-19.json` | ssrn: 6 records, 317 unverified | record_id, title, abstract, doi, url, venue, date |
 | `wos_T1.primary_2026-10-19.json` | wos: 1104 records, 0 unverified | record_id, title, abstract, doi, url, venue, date |
 | `manual/scopus/, manual/wos/` | the manual exports as downloaded |  |
-| `blocks.json` | the search terms by block |  |
+| `search_terms.json` | the search terms by block (blocks.json in the repository) |  |

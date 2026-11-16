@@ -111,25 +111,37 @@ def kept_t1():
 def build_src():
     S = FINAL / "src"
     # (a) literature search
+    if S.exists():
+        shutil.rmtree(S)                                  # src/ is generated in full; stale copies must not survive a rename
     L = S / "literature_search"
-    for name in ("arxiv_search.py", "s2_search.py", "institutional_search.py", "localfilter.py", "probe.py", "render.py",
-                 "worksheet.py", "import_manual.py", "manual_kit.py", "blocks.json", "__init__.py"):
+    for name in ("render.py", "probe.py", "worksheet.py", "manual_kit.py", "localfilter.py", "__init__.py"):
         copy(SCRIPTS / "search" / name, L / name)
+    copy(SCRIPTS / "search" / "blocks.json", L / "search_terms.json", "blocks.json")
+    for name in ("arxiv_search.py", "s2_search.py", "institutional_search.py", "import_manual.py"):
+        copy(SCRIPTS / "search" / name, L / "run_search" / name)
     copy(SCRIPTS / "search" / "sources", L / "sources")
     for name in ("build_pool.py", "identity.py"):
         copy(SCRIPTS / "screening" / name, L / name)
-    for name in ("MANUAL_SEARCH.md",):
-        copy(SEARCH / name, L / name)
+    copy(SEARCH / "MANUAL_SEARCH.md", L / "MANUAL_SEARCH.md")
     readme(L / "README.md", "Literature search",
-           "The API searches (arXiv, Semantic Scholar, OpenAlex, Crossref-indexed series, SSRN via OpenAlex), the manual-export kit for Scopus and Web of Science, "
-           "the local term filter, and the pool builder that merges the sources, fills in missing abstracts and de-duplicates (identity.py). "
-           "The term blocks are `blocks.json`; the full strings are rendered by `render.py`.",
-           [("arxiv_search.py, s2_search.py, institutional_search.py", "the API searches, one result file per source and run under data/search/results", "record_id, title, abstract, doi, url, venue, date, sources"),
-            ("sources/", "one adapter per source", ""), ("blocks.json", "the search terms by block", ""), ("render.py", "the search strings from the blocks", ""),
-            ("localfilter.py", "the exact term filter applied to every record once its abstract is known", ""),
-            ("manual_kit.py, import_manual.py, worksheet.py", "Scopus and Web of Science: the strings to paste, the exports read back", ""),
-            ("build_pool.py", "merges the sources into the pool, backfills abstracts, de-duplicates, writes data/abstracts/T1_pool*.jsonl", "record_id"),
-            ("identity.py", "the de-duplication rules (DOI, arXiv id, title, abstract similarity) and the borderline pairs", "record_id_a, record_id_b")])
+           "One design decision runs through the folder: every engine stems and tokenises differently, so no engine is trusted to enforce the search terms. Each source "
+           "downloads a superset of candidates (stemming only adds matches) and one local filter, `localfilter.py`, decides exactly, the same way for every source. "
+           "`search_terms.json` (named `blocks.json` in the repository, which is how the scripts refer to it) holds the frozen terms: blocks (technology, population, outcome, "
+           "design), variants (`T1.primary` is the main string; `sens_*` and `generic_only` are sensitivity variants that drop a block), the date window, and the terms kept out of "
+           "engine queries because engines stem them into noise.",
+           [("search_terms.json", "the frozen search terms: blocks, variants, window", ""),
+            ("render.py", "turns a variant into each engine's query syntax: one nested Boolean for OpenAlex, Semantic Scholar and arXiv; separate unioned queries for Crossref and NBER, which have no Boolean. No network", ""),
+            ("probe.py", "asks every source for its hit count only (one request each, nothing downloaded), so a candidate string is judged before anything is harvested: the string-iteration loop", ""),
+            ("worksheet.py", "writes the inputs arXiv's advanced form and Semantic Scholar's bulk endpoint accept for checking a string by eye in a browser (their visible search boxes reject the Boolean)", ""),
+            ("manual_kit.py, MANUAL_SEARCH.md", "the hand-search kit: ready-to-paste strings for Scopus and Web of Science (README_T1.md under data/search/manual), export folders, a log sheet, a CSV template", ""),
+            ("sources/", "one adapter per API (arXiv, Semantic Scholar, OpenAlex, Crossref, NBER) on a common base: a uniform record, HTTP with backoff, count and harvest; each notes the quirk it works around", ""),
+            ("run_search/arxiv_search.py", "arXiv: one query per technology term (a big OR-query times out), split by date where needed, cached, then the local filter", "record_id, title, abstract, doi, url, date"),
+            ("run_search/s2_search.py", "Semantic Scholar: downloads technology AND population once, serves every variant from it; records whose abstract the publisher withholds are kept as unverified", "as above"),
+            ("run_search/institutional_search.py", "NBER, IMF, Brookings and BPEA, ILO, CEPR: every paper since 2022 downloaded whole through the route that works for each, then the local filter", "as above"),
+            ("run_search/import_manual.py", "reads the Scopus and Web of Science exports (.ris, .bib, .csv) and gives them the same window and filter as a scripted source", "as above"),
+            ("localfilter.py", "the exact Boolean filter and the result files: case-insensitive, no embedding in a longer word, hyphen and space interchangeable, only a plural on the last word, * for O*NET spellings", ""),
+            ("build_pool.py", "merges the latest result file of every source into the pool: de-duplication on DOI, arXiv id and normalised title, abstract backfill (cache, Crossref, landing page, a hand-filled sheet), the filter re-applied once the abstract is known, the predatory flag; writes the T1_pool*.jsonl files", "record_id"),
+            ("identity.py", "the second de-duplication after the abstracts are in: versions of one paper under a changed title or DOI, by title similarity and abstract overlap; borderline pairs kept apart and listed", "record_id_a, record_id_b")])
     # (b) abstract screening
     A = S / "abstract_screening"
     copy(SCREEN / "abstract" / "prompts" / "t1v0.md", A / "prompt_t1v0.md", "abstract prompt t1v0")
@@ -319,13 +331,14 @@ def build_data(with_pdfs=True):
     for sub in ("scopus", "wos"):
         copy(SEARCH / "manual" / "exports" / "T1" / sub, SR / "manual" / sub, f"manual exports {sub}")
     copy(SEARCH / "manual" / "README_T1.md", SR / "manual" / "README.md")
-    copy(SCRIPTS / "search" / "blocks.json", SR / "blocks.json")
+    (SR / "blocks.json").unlink(missing_ok=True)
+    copy(SCRIPTS / "search" / "blocks.json", SR / "search_terms.json", "blocks.json")
     readme(SR / "README.md", "Search results (Work experiments)",
            "One result file per source for the primary T1 search (the run the pool was built from; window 1 January 2022 to 4 October 2026, searched 16 to 19 October 2026): "
            "`records` are the records that matched the search terms, `unverified` the ones the source returned without an abstract (verified once the abstract is filled in). "
-           "The Scopus and Web of Science exports under `manual/` were searched by hand with the strings rendered from `blocks.json`.",
+           "The Scopus and Web of Science exports under `manual/` were searched by hand with the strings rendered from `search_terms.json`.",
            [(name, f"{source}: {n} records, {u} unverified", "record_id, title, abstract, doi, url, venue, date") for source, name, n, u in counts]
-           + [("manual/scopus/, manual/wos/", "the manual exports as downloaded", ""), ("blocks.json", "the search terms by block", "")])
+           + [("manual/scopus/, manual/wos/", "the manual exports as downloaded", ""), ("search_terms.json", "the search terms by block (blocks.json in the repository)", "")])
     readme(D / "README.md", "Data",
            "The Work experiments records at every stage, keyed by `record_id` (a 12-hex id derived from the record's DOI, arXiv id or title at pool building). "
            "Records are JSON lines, tables CSV with a header, flags 0/1, dates ISO.",
