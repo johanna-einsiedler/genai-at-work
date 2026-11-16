@@ -531,29 +531,46 @@ GATE = ROOT / "screening" / "fulltext" / "T1" / "sample_size"
 
 
 def gate_table(label="tab:t1_gate"):
-    """The sample-size gate on the papers read in full: the two runs' answers, the routing and its reasons,
-    the automatic decisions (from n_first_routing.csv)."""
+    """The sample-size gate on the papers read in full: the two runs' answers and the decision rule's outcome (second rule
+    where n_first_routing_v2.csv exists: both runs over 200 pass, both at 200 or under exclude, the rest routed)."""
     import csv
     rt = list(csv.DictReader((GATE / "n_first_routing.csv").open()))
     yes, no = ("true", "true_firms"), ("false",)
     both = lambda s: sum(1 for r in rt if r["over_r1"] in s and r["over_r2"] in s)
     differ = sum(1 for r in rt if r["over_r1"] != r["over_r2"] and not (r["over_r1"] in yes and r["over_r2"] in yes))
-    routed = [r for r in rt if r["route"] == "1"]
-    auto = [r for r in rt if r["route"] == "0"]
     rows = [("Papers read in full", len(rt)), ("\\emph{The two runs}", None),
             ("\\quad both: a study of more than 200 people", both(yes)), ("\\quad both: no study of more than 200", both(no)),
-            ("\\quad both: no count established", both(("unknown",))), ("\\quad differ on the gate", differ),
-            ("\\emph{Routed to a coder}", len(routed)),
-            ("\\quad runs differ on the gate or by more than 5\\% on $n$", sum(r["disagree"] == "1" for r in routed)),
-            ("\\quad a run less than certain", sum(r["uncertain"] == "1" for r in routed)),
-            ("\\quad a unit other than individuals", sum(r["not_individual"] == "1" for r in routed)),
-            ("\\quad no count established, or no answer", sum(r["unknown"] == "1" for r in routed)),
-            ("\\emph{Decided by the two runs}", len(auto)),
-            ("\\quad excluded", sum(r["verdict"] in no for r in auto)), ("\\quad passed", sum(r["verdict"] in yes for r in auto))]
+            ("\\quad both: no count established", both(("unknown",))), ("\\quad differ on the gate", differ)]
+    v2f = GATE / "n_first_routing_v2.csv"
+    if v2f.exists():
+        v2 = list(csv.DictReader(v2f.open())); g = lambda *names: sum(1 for r in v2 if r["group"] in names)
+        rows += [("\\emph{Decided by the rule}", None),
+                 ("\\quad passed: both runs over 200", g("certain_pass", "D")),
+                 ("\\quad \\quad of which a run unsure, or a unit other than individuals", g("D")),
+                 ("\\quad excluded: both runs at 200 or under, or statistics per recipient only", g("certain_exclude", "A", "B", "C")),
+                 ("\\quad \\quad of which individuals, a run unsure", g("A")), ("\\quad \\quad of which statistics per recipient or document only", g("B")),
+                 ("\\quad \\quad of which teams or firms with the people counted", g("C")),
+                 ("\\emph{Routed to a reader}", g("E")),
+                 ("\\quad no count established", sum(1 for r in v2 if r["route_reason"] == "no count")),
+                 ("\\quad the runs disagree on the gate or by more than 5\\% on $n$", sum(1 for r in v2 if r["route_reason"] == "runs disagree")),
+                 ("\\quad mixed units", sum(1 for r in v2 if r["route_reason"] == "mixed units"))]
+        cap = ("The sample-size gate on the Work experiments papers read in full. Two runs of the same prompt per paper; the rule passes a paper both runs "
+               "put over 200 people, excludes one both runs put at 200 or under (or whose statistics both runs find reported per recipient or document only), "
+               "and routes the rest to a reader.")
+    else:
+        routed = [r for r in rt if r["route"] == "1"]; auto = [r for r in rt if r["route"] == "0"]
+        rows += [("\\emph{Routed to a coder}", len(routed)),
+                 ("\\quad runs differ on the gate or by more than 5\\% on $n$", sum(r["disagree"] == "1" for r in routed)),
+                 ("\\quad a run less than certain", sum(r["uncertain"] == "1" for r in routed)),
+                 ("\\quad a unit other than individuals", sum(r["not_individual"] == "1" for r in routed)),
+                 ("\\quad no count established, or no answer", sum(r["unknown"] == "1" for r in routed)),
+                 ("\\emph{Decided by the two runs}", len(auto)),
+                 ("\\quad excluded", sum(r["verdict"] in no for r in auto)), ("\\quad passed", sum(r["verdict"] in yes for r in auto))]
+        cap = ("The sample-size gate on the Work experiments papers read in full. Two runs of the same prompt per paper; "
+               "a paper is routed to a coder for any of the four reasons, which overlap.")
     body = "\n".join(f"{a} & {'' if b is None else f'{b:,}'} \\\\" for a, b in rows)
     return ("\\begin{longtable}{@{}>{\\raggedright\\arraybackslash}p{9cm}r@{}}\n"
-            "\\caption{The sample-size gate on the Work experiments papers read in full. Two runs of the same prompt per paper; "
-            "a paper is routed to a coder for any of the four reasons, which overlap.}\\label{" + label + "}\\\\\n"
+            "\\caption{" + cap + "}\\label{" + label + "}\\\\\n"
             "\\toprule\n & papers \\\\\n\\midrule\n\\endfirsthead\n\\toprule\n & papers \\\\\n\\midrule\n\\endhead\n"
             + body + "\n\\bottomrule\n\\end{longtable}")
 
@@ -623,9 +640,18 @@ def flow_counts():
     rt = {r["record_id"]: r for r in csv.DictReader((GATE / "n_first_routing.csv").open())}
     dropped = [json.loads(l) for l in (POOL / "T1_pool_dropped.jsonl").open()] if (POOL / "T1_pool_dropped.jsonl").exists() else []
     c["dropped_duplicates"] = sum(1 for d in dropped if ((d.get("dropped_tiers") or {}).get("T1", "")).startswith("duplicate"))
-    c["read"] = len(rt); c["gate_excluded"] = sum(1 for r in rt.values() if r["route"] == "0" and r["verdict"] == "false")
-    c["gate_passed"] = sum(1 for r in rt.values() if r["route"] == "0" and r["verdict"] == "true"); c["routed"] = sum(1 for r in rt.values() if r["route"] == "1")
-    surv = {rid for rid, r in rt.items() if r["route"] == "1" or r["verdict"] == "true"}
+    v2f = GATE / "n_first_routing_v2.csv"
+    if v2f.exists():                                       # the gate's second rule (17 Nov 2026)
+        v2 = {r["record_id"]: r for r in csv.DictReader(v2f.open())}
+        c["read"] = len(v2); c["gate_excluded"] = sum(1 for r in v2.values() if r["verdict_v2"] == "exclude")
+        c["gate_passed"] = sum(1 for r in v2.values() if r["verdict_v2"] == "pass"); c["routed"] = sum(1 for r in v2.values() if r["verdict_v2"] == "route")
+        c["gate_excluded_rule"] = sum(1 for r in v2.values() if r["group"] in ("A", "B", "C"))
+        surv = {rid for rid, r in v2.items() if r["verdict_v2"] != "exclude"}; rt = {rid: {"route": "1" if v2[rid]["verdict_v2"] == "route" else "0"} for rid in v2}
+    else:
+        c["read"] = len(rt); c["gate_excluded"] = sum(1 for r in rt.values() if r["route"] == "0" and r["verdict"] == "false")
+        c["gate_passed"] = sum(1 for r in rt.values() if r["route"] == "0" and r["verdict"] == "true"); c["routed"] = sum(1 for r in rt.values() if r["route"] == "1")
+        c["gate_excluded_rule"] = 0
+        surv = {rid for rid, r in rt.items() if r["route"] == "1" or r["verdict"] == "true"}
     sf = ROOT / "screening" / "fulltext" / "T1" / "other_criteria" / "fulltext_scores.csv"
     sc = {r["record_id"]: min(float(r[k + "_judge"]) for k in ("t1_ai_treatment", "t1_work_outcome", "t1_design"))
           for r in csv.DictReader(sf.open()) if r["status"] == "done" and r["record_id"] in surv} if sf.exists() else {}
@@ -638,8 +664,8 @@ def flow_counts():
     c["kept2_routed"] = sum(1 for rid, v in sc.items() if v >= 0.05 and rt[rid]["route"] == "1")
     po = ROOT / "screening" / "fulltext" / "T1" / "other_criteria" / "excl_audit" / "passed_on.txt"
     c["passed_on"] = len([l for l in po.read_text().split() if l]) if po.exists() else None
-    rd = ROOT / "screening" / "fulltext" / "T1" / "sample_size" / "n_sample" / "routed_decisions.csv"
-    c["routed_settled"] = sum(1 for r in csv.DictReader(rd.open()) if r["decision"] == "exclude") if rd.exists() else None
+    rd = ROOT / "screening" / "fulltext" / "T1" / "sample_size" / "n_sample" / "set3_decisions.csv"
+    c["routed_settled"] = sum(1 for r in csv.DictReader(rd.open()) if r["stratum"] == "settle" and r["decision"] == "exclude") if rd.exists() else None
     return c
 
 
@@ -663,8 +689,8 @@ def flow_figure(label="fig:t1_flow"):
 \node[box, below=of a] (k) {Kept for full text: """ + n("kept") + r""" (""" + n("kept_all") + r""" meet every criterion at the abstract, """ + n("kept_open") + r""" undecided on one)};
 \node[excl, right=of k] (k_out) {Full text not retrieved: """ + missing + r"""};
 \node[box, below=of k] (g) {\textbf{Full text, pass 1 --- the sample-size gate}: """ + n("read") + r""" papers, two runs each};
-\node[excl, right=of g] (g_out) {Excluded by both runs: """ + n("gate_excluded") + r""" (0 of 58 audited found wrong)};
-\node[box, below=of g] (p) {\textbf{Full text, pass 2 --- criteria 1, 2 and 4}: """ + n("pass2") + r""" papers (""" + n("gate_passed") + r""" passed by the gate, """ + n("routed") + r""" routed)};
+\node[excl, right=of g] (g_out) {Excluded by the gate: """ + n("gate_excluded") + r""" (""" + n("gate_excluded_rule") + r""" of them by the rule on papers its first version had routed); audit: 0 of 58 read, and a random 30 of the latter};
+\node[box, below=of g] (p) {\textbf{Full text, pass 2 --- criteria 1, 2 and 4}: """ + n("pass2") + r""" papers (""" + n("gate_passed") + r""" passed by the gate, """ + n("routed") + r""" routed: no count, runs disagree or mixed units)};
 \node[excl, right=of p] (p_out) {Below the cut of 0.05: """ + n("below") + r""" --- """ + n("below_gold_exclude") + r""" calibration excludes, """ + audit + r""", """ + n("below_gold_open") + r""" open};
 \node[box, below=of p] (e) {Kept: """ + n("kept2") + r""" papers; """ + settled + r"""};
 \node[box, below=of e] (x) {\textbf{Extraction}, routing flags and the validation sample (pending)};
@@ -693,7 +719,8 @@ def flow_table(label="tab:t1_flow"):
             ("\\quad full text not retrieved", f"$-$\\,{missing:,}"),
             ("\\quad read in full", n("read")),
             ("\\emph{(3) Sample-size gate} (two runs; more than 200 people in a with-versus-without-AI study)", f"excluded {n('gate_excluded')}"),
-            (f"\\quad survivors ({n('gate_passed')} passed, {n('routed')} routed with the size unsettled)", n("pass2")),
+            (f"\\quad of which {n('gate_excluded_rule')} by the rule on papers its first version had routed; audit: 0 of 58 read, and a random 30 of these", ""),
+            (f"\\quad survivors ({n('gate_passed')} passed, {n('routed')} routed: no count, runs disagree, mixed units)", n("pass2")),
             ("\\emph{(4) Criteria 1, 2 and 4} (the judge under t1v3, cut 0.05)", f"below the cut {n('below')}"),
             (f"\\quad of which: {n('below_gold_exclude')} calibration excludes, {n('below_gold_open')} calibration paper left open (passes on), {audit}", ""),
             (f"\\quad kept ({c['kept2'] - c['kept2_routed']:,} passed by the gate; {settled})", n("kept2")),
