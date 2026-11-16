@@ -398,7 +398,7 @@ def gold_table(batch1, dec, summary):
         agree = sum(a == b for a, b in p_); gk = [b for a, b in p_ if a]; ge = [b for a, b in p_ if not a]
         rk, rn, sk, sn = sum(gk), len(gk), sum(not b for b in ge), len(ge)
         label = "screener (Gemini 3.1 Pro, t1v0)" if name == "screener" else esc(name)
-        body.append(f"\\quad {label} & {n} & {agree / n:.2f} {ci(agree, n)} & {kap(g, m):.2f} & {rk / rn:.2f} ({rk}/{rn}) & {sk / sn:.2f} ({sk}/{sn}) \\\\")
+        body.append(f"\\quad {label} & {n} & {ci(agree, n)} & {kap(g, m):.2f} & {rk / rn:.2f} ({rk}/{rn}) & {sk / sn:.2f} ({sk}/{sn}) \\\\")
     summary["gold_n"] = len(rows)
     cap = (f"The abstract screener and each coder against the gold standard: the adjudicated reference labels of the {len(rows)} "
            "labelled Work experiments records that carry one, at the decision level (a record is kept for full text screening when no "
