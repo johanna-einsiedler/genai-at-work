@@ -652,18 +652,18 @@ def flow_figure(label="fig:t1_flow"):
 \centering
 \begin{tikzpicture}[node distance=3mm and 6mm, every node/.style={font=\footnotesize},
   box/.style={draw, rounded corners=2pt, align=left, inner sep=4pt, text width=6.4cm, minimum height=7mm},
-  out/.style={box, text width=5.6cm, fill=gray!8},
+  excl/.style={box, text width=5.6cm, fill=gray!8},
   arr/.style={-{Latex[length=2mm]}, thick, gray!60!black}]
 \node[box] (s) {\textbf{Identification.} Records returned by the sources: """ + n("raw") + r"""\\ unique after de-duplication: """ + n("unique") + r"""};
-\node[out, right=of s] (s_out) {Removed: """ + n("dropped") + r""" failing the search terms once the abstract was filled in; """ + n("na") + r""" without a retrievable abstract};
+\node[excl, right=of s] (s_out) {Removed: """ + n("dropped") + r""" failing the search terms once the abstract was filled in; """ + n("na") + r""" without a retrievable abstract};
 \node[box, below=of s] (a) {\textbf{Abstract screening}: """ + n("screened") + r""" records (model, five runs)};
-\node[out, right=of a] (a_out) {Excluded at the abstract: """ + n("abs_excluded") + r""" (unanimous in five runs; 0 of 150 random exclusions found relevant)};
+\node[excl, right=of a] (a_out) {Excluded at the abstract: """ + n("abs_excluded") + r""" (unanimous in five runs; 0 of 150 random exclusions found relevant)};
 \node[box, below=of a] (k) {Kept for full text: """ + n("kept") + r""" (""" + n("kept_all") + r""" meet every criterion at the abstract, """ + n("kept_open") + r""" undecided on one)};
-\node[out, right=of k] (k_out) {Full text not retrieved: """ + missing + r"""};
+\node[excl, right=of k] (k_out) {Full text not retrieved: """ + missing + r"""};
 \node[box, below=of k] (g) {\textbf{Full text, pass 1 --- the sample-size gate}: """ + n("read") + r""" papers, two runs each};
-\node[out, right=of g] (g_out) {Excluded by both runs: """ + n("gate_excluded") + r""" (0 of 58 audited found wrong)};
+\node[excl, right=of g] (g_out) {Excluded by both runs: """ + n("gate_excluded") + r""" (0 of 58 audited found wrong)};
 \node[box, below=of g] (p) {\textbf{Full text, pass 2 --- criteria 1, 2 and 4}: """ + n("pass2") + r""" papers (""" + n("gate_passed") + r""" passed by the gate, """ + n("routed") + r""" routed)};
-\node[out, right=of p] (p_out) {Below the cut of 0.05: """ + n("below") + r""" --- """ + n("below_gold_exclude") + r""" calibration excludes, """ + audit + r""", """ + n("below_gold_open") + r""" open};
+\node[excl, right=of p] (p_out) {Below the cut of 0.05: """ + n("below") + r""" --- """ + n("below_gold_exclude") + r""" calibration excludes, """ + audit + r""", """ + n("below_gold_open") + r""" open};
 \node[box, below=of p] (e) {Kept: """ + n("kept2") + r""" papers; """ + settled + r"""};
 \node[box, below=of e] (x) {\textbf{Extraction}, routing flags and the validation sample (pending)};
 \draw[arr] (s) -- (a); \draw[arr] (a) -- (k); \draw[arr] (k) -- (g); \draw[arr] (g) -- (p); \draw[arr] (p) -- (e); \draw[arr] (e) -- (x);
