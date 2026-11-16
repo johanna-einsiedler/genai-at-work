@@ -34,8 +34,12 @@ SHORT = {"t1_ai_treatment": "1 AI treatment", "t1_work_outcome": "2 work outcome
 def load(scores, gold_file=GOLD):
     gold = {r["record_id"]: r for r in csv.DictReader(Path(gold_file).open())}
     sc = {r["record_id"]: r for r in csv.DictReader(Path(scores).open()) if r["status"] == "done"}
-    gate = {r["record_id"]: r for r in csv.DictReader(GATE.open())} if GATE.exists() else {}
-    surv = {rid for rid, g in gate.items() if g["route"] == "1" or g["verdict"] == "true"}
+    v2 = GATE.with_name("n_first_routing_v2.csv")
+    if v2.exists():                                       # the gate's second rule
+        surv = {r["record_id"] for r in csv.DictReader(v2.open()) if r["verdict_v2"] != "exclude"}
+    else:
+        gate = {r["record_id"]: r for r in csv.DictReader(GATE.open())} if GATE.exists() else {}
+        surv = {rid for rid, g in gate.items() if g["route"] == "1" or g["verdict"] == "true"}
     return gold, sc, surv
 
 

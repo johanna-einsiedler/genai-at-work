@@ -9,6 +9,7 @@ not individuals.
     python3 -m scripts.screening.n_first --rids-from screening/fulltext/T1/sample_size/n_sample_key.csv --runs r1,r2 --yes
     python3 -m scripts.screening.n_first --all --runs r1,r2 --yes            # the whole scored pool
     python3 -m scripts.screening.n_first --score n_sample_coder.json          # the page's export against the two runs
+    python3 -m scripts.screening.n_first --routing-v2                          # the second decision rule over the recorded runs -> n_first_routing_v2.csv
 
 Cached under screening/fulltext/T1/sample_size/llm/n_first_<model>/<rid>.jsonl (key n_first:<prompt hash>[:run=<tag>]);
 written to screening/fulltext/T1/sample_size/n_first.csv (one row per paper and run) and n_first_routing.csv (one per paper).
@@ -141,6 +142,63 @@ def routing(rows):
     return out
 
 
+GROUPS = {"certain_pass": "both runs over 200, both certain, individuals", "certain_exclude": "both runs at 200 or under, both certain, individuals",
+          "A": "individuals, both runs at 200 or under, a run unsure", "B": "both runs find statistics per recipient or document only (criterion 3)",
+          "C": "teams or firms with the people counted, both runs at 200 or under", "D": "both runs over 200, a run unsure or a unit other than individuals",
+          "E": "routed: no count, runs disagree, mixed units"}
+VERDICT_V2 = {"certain_pass": "pass", "D": "pass", "certain_exclude": "exclude", "A": "exclude", "B": "exclude", "C": "exclude", "E": "route"}
+
+
+def routing_v2(rt, runs):
+    """The gate's decision rule, second version (adopted 17 Nov 2026): both runs over 200 -> pass; both runs at 200 or under,
+    whatever the certainty or the unit, or both runs finding statistics per recipient or document only -> exclude; no count in
+    a run, runs disagreeing on the gate or by more than 5% on the number, or mixed units -> route to a reader. The first
+    rule's automatic decisions are unchanged (certain_pass, certain_exclude); its routed papers fall into A-E (GROUPS)."""
+    out = []
+    for rid, g in sorted(rt.items()):
+        rr = runs.get(rid, {}); us = {v["units"] for v in rr.values()}; ns = []
+        for v in rr.values():
+            try:
+                ns.append(int(v["n_max"]))
+            except (TypeError, ValueError):
+                ns.append(-1)
+        if g["route"] == "0":
+            grp = "certain_pass" if g["verdict"] == "true" else "certain_exclude"
+        elif g["disagree"] == "0" and g["unknown"] == "0" and g["not_individual"] == "0" and g["verdict"] == "false":
+            grp = "A"
+        elif us == {"not_applicable"}:
+            grp = "B"
+        elif us and us <= {"team", "firm"} and g["verdict"] == "false" and all(n > 0 for n in ns):
+            grp = "C"
+        elif g["verdict"] == "true" and g["disagree"] == "0" and g["unknown"] == "0":
+            grp = "D"
+        else:
+            grp = "E"
+        reason = "" if grp != "E" else ("no count" if g["unknown"] == "1" else "runs disagree" if g["disagree"] == "1" else "mixed units")
+        out.append({"record_id": rid, "group": grp, "verdict_v2": VERDICT_V2[grp], "route_reason": reason, "over_r1": g["over_r1"], "over_r2": g["over_r2"],
+                    "n_max_r1": g["n_max_r1"], "n_max_r2": g["n_max_r2"], "units": "|".join(sorted(us))})
+    return out
+
+
+def load_v2():
+    """record_id -> the rule-v2 row, from n_first_routing_v2.csv (written by --routing-v2)."""
+    f = SS / "n_first_routing_v2.csv"
+    return {r["record_id"]: r for r in csv.DictReader(f.open())} if f.exists() else {}
+
+
+def write_routing_v2():
+    rt = {r["record_id"]: r for r in csv.DictReader((SS / "n_first_routing.csv").open())}
+    runs = {}
+    for r in csv.DictReader((SS / "n_first.csv").open()):
+        runs.setdefault(r["record_id"], {})[r["run"]] = r
+    rows = routing_v2(rt, runs)
+    with (SS / "n_first_routing_v2.csv").open("w", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=list(rows[0].keys())); w.writeheader(); w.writerows(rows)
+    c = Counter(r["group"] for r in rows); v = Counter(r["verdict_v2"] for r in rows)
+    print(f"{len(rows)} papers -> {SS / 'n_first_routing_v2.csv'}: {dict(v)}; groups {dict(sorted(c.items()))}")
+    return 0
+
+
 def upper95(k, n):
     """One-sided 95% Clopper-Pearson upper bound for k errors in n."""
     if k >= n:
@@ -188,7 +246,10 @@ def main():
     ap.add_argument("--rids-from", help="a CSV with a record_id column"); ap.add_argument("--all", action="store_true")
     ap.add_argument("--runs", default="r1,r2"); ap.add_argument("--workers", type=int, default=4); ap.add_argument("--model", default=MODEL)
     ap.add_argument("--score", metavar="LABELS_JSON"); ap.add_argument("--yes", action="store_true")
+    ap.add_argument("--routing-v2", action="store_true", help="apply the second decision rule to the recorded runs -> n_first_routing_v2.csv")
     a = ap.parse_args()
+    if a.routing_v2:
+        return write_routing_v2()
     if a.score:
         return score(a)
     pool = {}

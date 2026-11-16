@@ -86,3 +86,15 @@ that rejoin the pipeline. Written before any reading: the margin is 5 wrong excl
 (the k passed-on papers are read in full and rejoin); the one-sided 95% bound (0 of 56 → 5.2%, 1 → 8.2%, 2 → 10.9%) is the
 statement about the judge's rate for later updates of the review, where the automatic exclusions will be sampled. Decoys measure the coders' strictness against the
 judge, not the judge.
+
+## The gate's second rule and the audit set (17 Nov 2026)
+
+The user adopted the stricter gate rule (`n_first.routing_v2`, `sample_size/n_first_routing_v2.csv`): both runs over 200 → pass; both
+at 200 or under, whatever the certainty or unit, or statistics per recipient only in both runs → exclude; no count, runs disagreeing
+or mixed units → route. Over the 599: 388 excluded (304 + 84 by the new rule on papers the first version had routed), 147 passed
+(117 + 30), 64 routed. The gate's exclusion audit becomes stratified: the 60 of the second set (first version) plus a random 30 of the
+84 (`n_sample --set3`, with 15 rule-D passes mixed in unmarked), pooled into one bound over the 388 (`--score-set3`). The same page
+settles the 38 routed papers the second pass keeps. Judge survivors: 211; below the cut 62 (17 gold excludes, 1 open passes on,
+44 audited); kept 149 (28 in the 0.05–0.5 band). The cut re-checked on the 52 gold survivors: 0.05 catches 17 of 20 excludes and
+loses no include (0.1 would lose one), so it stands. The audit page was re-drawn (`excl_audit --draw`: 44 + 10 decoys = 54) and
+republished at the same link; the 12 papers that left it are gate exclusions now.

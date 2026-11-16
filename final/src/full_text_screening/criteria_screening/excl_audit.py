@@ -50,6 +50,10 @@ CELL = {"t1_ai_treatment": "c1", "t1_work_outcome": "c2", "t1_design": "c4"}
 
 
 def survivors():
+    """The papers the gate does not exclude: under its second rule (n_first_routing_v2.csv) when that file exists."""
+    v2 = GATE.with_name("n_first_routing_v2.csv")
+    if v2.exists():
+        return {r["record_id"] for r in csv.DictReader(v2.open()) if r["verdict_v2"] != "exclude"}
     gate = {r["record_id"]: r for r in csv.DictReader(GATE.open())}
     return {rid for rid, g in gate.items() if g["route"] == "1" or g["verdict"] == "true"}
 
