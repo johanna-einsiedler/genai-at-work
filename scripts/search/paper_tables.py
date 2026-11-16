@@ -657,7 +657,7 @@ def flow_figure(label="fig:t1_flow"):
   excl/.style={box, text width=5.6cm, fill=gray!8},
   arr/.style={-{Latex[length=2mm]}, thick, gray!60!black}]
 \node[box] (s) {\textbf{Identification.} Records returned by the sources: """ + n("raw") + r"""\\ unique after de-duplication: """ + n("unique") + r"""};
-\node[excl, right=of s] (s_out) {Removed: """ + n("dropped") + r""" failing the search terms once the abstract was filled in; """ + n("na") + r""" without a retrievable abstract};
+\node[excl, right=of s] (s_out) {Removed once the abstract was filled in: """ + f"{c['dropped'] - c['dropped_duplicates']:,}" + r""" failing the search terms, """ + f"{c['dropped_duplicates']:,}" + r""" duplicates; """ + n("na") + r""" without a retrievable abstract};
 \node[box, below=of s] (a) {\textbf{Abstract screening}: """ + n("screened") + r""" records (model, five runs)};
 \node[excl, right=of a] (a_out) {Excluded at the abstract: """ + n("abs_excluded") + r""" (unanimous in five runs; 0 of 150 random exclusions found relevant)};
 \node[box, below=of a] (k) {Kept for full text: """ + n("kept") + r""" (""" + n("kept_all") + r""" meet every criterion at the abstract, """ + n("kept_open") + r""" undecided on one)};
