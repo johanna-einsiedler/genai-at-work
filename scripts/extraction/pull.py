@@ -19,7 +19,7 @@ vs_arm, measure, subgroup, horizon), so an added or deleted row survives as such
 paper-level tables of the structure-blind layout come along: `matches` (the coder's matching
 of the model's estimands to their units) and `verdicts` (accepted / wrong / duplicate /
 not_an_estimate per model estimate), and from them the units the coder verified in the model's
-own terms (`units_verified`: task, outcome, subgroup). A paper counts as reviewed when every task
+own terms (`units_verified`: task, outcome). A paper counts as reviewed when every task
 record is verified or flagged, or when labeling/metalens/done.csv (record_id, coder) says so. Written to labeling/corrections/<rid>.<coder>.json with the
 verification status per task and, when an activity file (the dataset's /activity feed saved as
 JSON) is given, the editor and time of each change. The dataset export carries no study-level
@@ -239,7 +239,7 @@ def done_marker(rid, coder):
 
 
 def units_verified(rid, matches):
-    """The units (task, outcome, subgroup) of the MODEL's estimands the coder matched or kept, in the model's terms."""
+    """The units (task, outcome) of the MODEL's estimands the coder matched or kept, in the model's terms."""
     f = SPLIT / rid / "estimands.json"
     if not f.exists() or not matches:
         return []
@@ -249,7 +249,7 @@ def units_verified(rid, matches):
         if m.get("match") in ("matched", "model_only_keep", "model_only_drop", "unsure"):
             x = es.get(m.get("estimand_id"))
             if x:
-                out.add((str(x.get("task_id")), str(x.get("outcome_id")), " ".join(str(x.get("subgroup") or "full sample").split()).lower()))
+                out.add((str(x.get("task_id")), str(x.get("outcome_id"))))
     return sorted(out)
 
 

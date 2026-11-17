@@ -230,8 +230,7 @@ def values_checks(tasks, verdicts, units=None, pages=None):
                     if x is not None and not C.number_on_page(x, page, pages):
                         out.append(issue("added_row_number_not_on_page", "warn", f"tasks[{ti}].results[{rj}].{f}", f"{f} = {x} not found on the cited page"))
     if units:
-        with_row = {(t.get("task_id"), val(r.get("outcome")), " ".join(str(val(r.get("subgroup")) or "full sample").split()).lower())
-                    for ti, rj, t, r in rows if not empty(r.get("vs_arm"))}
+        with_row = {(t.get("task_id"), val(r.get("outcome"))) for ti, rj, t, r in rows if not empty(r.get("vs_arm"))}
         for u in units:
             if u not in with_row:
                 out.append(issue("unit_without_estimate", "warn", f"unit {u}", "a sampled unit with no accepted or added contrast row; say in task_notes if the paper reports none", kind="data"))
@@ -329,7 +328,7 @@ def selftest():
                          {"estimate_id": "E4", "verdict": "wrong"}, {"estimate_id": "E5", "verdict": "accepted", "vs_arm": "C"}, {"estimate_id": "E6", "verdict": "duplicate"},
                          {"estimate_id": "E7", "verdict": "accepted", "vs_arm": "C", "effect_value": 2.5, "se": 0.5},
                          {"estimate_id": "E7", "verdict": "accepted", "vs_arm": None, "mean": 3.0}]}
-    got = Counter(i["code"] for i in check_file(vals, units={("T1", "o1", "full sample"), ("T1", "o2", "full sample")}))
+    got = Counter(i["code"] for i in check_file(vals, units={("T1", "o1"), ("T1", "o2")}))
     want = ["verdict_missing", "verdict_note_missing", "accepted_without_row", "duplicate_accepted", "accepted_without_outcome", "accepted_row_edited", "estimate_rejected",
             "duplicate_numbers", "coder_added_rows", "added_row_source_missing", "unit_without_estimate"]
     missing = [w for w in want if w not in got]
@@ -342,7 +341,7 @@ def selftest():
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--rid"); ap.add_argument("--coder"); ap.add_argument("--all", action="store_true")
-    ap.add_argument("--mark-done", action="store_true"); ap.add_argument("--units", help="a units file for the values workflow (record_id, task_id, outcome_id, subgroup)")
+    ap.add_argument("--mark-done", action="store_true"); ap.add_argument("--units", help="a units file for the values workflow (record_id, task_id, outcome_id)")
     ap.add_argument("--selftest", action="store_true")
     a = ap.parse_args()
     if a.selftest:
@@ -350,7 +349,7 @@ def main() -> int:
     units_all = {}
     if a.units:
         for r in csv.DictReader(open(a.units, encoding="utf-8")):
-            units_all.setdefault(r["record_id"], set()).add((r["task_id"], r["outcome_id"], " ".join(str(r.get("subgroup") or "full sample").split()).lower()))
+            units_all.setdefault(r["record_id"], set()).add((r["task_id"], r["outcome_id"]))
     files = sorted(CORRECTIONS.glob("*.json")) if a.all else sorted(CORRECTIONS.glob(f"{a.rid}.{a.coder}*.json"))
     if not files:
         print("no correction file found", file=sys.stderr)

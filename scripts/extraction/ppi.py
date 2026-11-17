@@ -483,7 +483,7 @@ def unit_weights(frame_rows, model_rows):
     sampled = {}
     for r in frame_rows:
         if r.get("task_id") and str(r.get("sampled")) == "1":
-            sampled.setdefault(r["record_id"], set()).add("|".join((r["task_id"], r["outcome_id"], r["subgroup"])))
+            sampled.setdefault(r["record_id"], set()).add("|".join((r["task_id"], r["outcome_id"])))
     return {rid: (len(units.get(rid, ())) / len(sampled[rid])) if sampled.get(rid) else 1.0 for rid in units}
 
 
@@ -546,7 +546,7 @@ def main() -> int:
     acc = accuracy(load_rows(DATASET / "cells.csv"), w) if (DATASET / "cells.csv").exists() else []
     Path(a.out).parent.mkdir(parents=True, exist_ok=True)
     Path(a.out).write_text(json.dumps({"generated_from": str(DATASET.relative_to(T.ROOT)), "min_labelled": MIN_LABELLED,
-                                       "design": "two-stage: papers as clusters, task × outcome × subgroup units sampled within; verified units expanded by U_i/u_i",
+                                       "design": "two-stage: papers as clusters, task × outcome units sampled within; verified units expanded by U_i/u_i",
                                        "n_papers_labelled": len({r["record_id"] for r in human_rows}), "n_units_verified": len(verified_units),
                                        "estimates": out, "accuracy": acc}, indent=1, default=lambda x: None if isinstance(x, float) and math.isnan(x) else x))
     print(f"{len({r['record_id'] for r in human_rows})} labelled papers, {len(verified_units)} verified units; {len(acc)} accuracy rows")

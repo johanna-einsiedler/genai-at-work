@@ -372,15 +372,15 @@ def split_items(sp, stage_ids=None, units=None, terse=False):
     the sentences that state numbers) and the sentences the passes rest on, each tagged with
     the fields of the stage it serves, so the staged view lists it there. Item notes name the
     KIND of item, never a value of the model's: the coder stays blind. `stage_ids`: the workflow's stages.
-    `units` (the values workflow): only what bears on the sampled units — the sentences that name
-    their tasks, arms, outcomes and estimands, and the exhibits and sentences their estimates
-    cite; nothing else of the paper. `terse` (the labels workflow): the item's text is its kind
-    ("names a condition", "check: states a year"), so the pane lists pointers and the sentence
-    itself only locates the highlight in the PDF (the user's ask, 17 Nov 2026)."""
+    `units` (the values workflow): only what bears on the sampled units, (task_id, outcome_id) pairs — the
+    sentences that name their tasks, arms, outcomes and estimands, and the exhibits and sentences their
+    estimates cite; nothing else of the paper. `terse` (both workflows): the item's text is its kind
+    ("names a condition", "check: states a year", "Table 1"), so the pane lists pointers and the sentence
+    itself only locates the highlight in the PDF (the user's asks, 17 Nov 2026)."""
     from ..textnorm import norm
     items, seen = [], {}
 
-    def add(kind, page, text, note, bears_on, locate=None, owner=None, soft_note=False):
+    def add(kind, page, text, note, bears_on, locate=None, owner=None, soft_note=False, short=None):
         key = norm(text or "")[:120]
         if not key:
             return
@@ -394,18 +394,19 @@ def split_items(sp, stage_ids=None, units=None, terse=False):
             return
         seen[key] = len(items)
         items.append({"n": len(items) + 1, "page": int(page or 0), "kind": kind, "text": text, "note": note,
-                      "bears_on": sorted(set(bears_on)), "locate": locate or text, "_owners": {owner} if owner else set(), "_soft": soft_note})
+                      "bears_on": sorted(set(bears_on)), "locate": locate or text, "_owners": {owner} if owner else set(), "_soft": soft_note,
+                      "_short": short})
     ex, es, rec = sp["exhibits"], sp["estimands"], sp["record"]["record"]
     for tb in ex.get("tables") or []:
         md = "\n\n".join(((f"**Panel {p['panel']}**\n\n" if p.get("panel") else "") + (p.get("markdown") or "")) for p in tb.get("panels") or [])
         add("table", tb.get("page"), f"**{tb.get('id')}. {tb.get('caption')}**\n\n{md}" + (f"\n\n*{tb['notes']}*" if tb.get("notes") else ""),
             f"{tb.get('id')}: {tb.get('cells_found')}/{tb.get('cells_checked')} cells found on the page", ["model_estimates"], locate=tb.get("caption"),
-            owner=("exhibit", exhibit_key(tb.get("id"))))
+            owner=("exhibit", exhibit_key(tb.get("id"))), short=tb.get("id"))
     for fg in ex.get("figures") or []:
         nums = "\n".join(f"- {n.get('label')}: {n.get('value')}" for n in fg.get("numbers") or [])
         add("table", fg.get("page"), f"**{fg.get('id')}. {fg.get('caption')}**\n\n{fg.get('note') or ''}\n\n{nums}",
             f"{fg.get('id')}: {fg.get('numbers_found')}/{fg.get('numbers_checked')} numbers found on the page", ["model_estimates"], locate=fg.get("caption"),
-            owner=("exhibit", exhibit_key(fg.get("id"))))
+            owner=("exhibit", exhibit_key(fg.get("id"))), short=fg.get("id"))
     for tn in ex.get("text_numbers") or []:
         if tn.get("check") in FOUND:
             add("passage", tn.get("page"), tn.get("quote"), tn.get("about"), ["model_estimates"], owner=("quote", norm(tn.get("quote") or "")[:120]), soft_note=True)
@@ -444,7 +445,7 @@ def split_items(sp, stage_ids=None, units=None, terse=False):
     # only the items bearing on a field of the workflow's stages
     items = [it for it in items if set(it["bears_on"]) & shown]
     if units is not None:                    # the values workflow: only what bears on the sampled units
-        unit_of = lambda x: (str(x.get("task_id")), str(x.get("outcome_id")), " ".join(str(x.get("subgroup") or "full sample").split()).lower())
+        unit_of = lambda x: (str(x.get("task_id")), str(x.get("outcome_id")))
         kept_e = {x["estimand_id"] for x in es.get("estimands") or [] if unit_of(x) in units}
         kept_t = {u[0] for u in units}
         kept_o = {u[1] for u in units}
@@ -464,21 +465,22 @@ def split_items(sp, stage_ids=None, units=None, terse=False):
         keep = ({("estimand", e) for e in kept_e} | {("task", t) for t in kept_t} | {("arm", a) for a in kept_a} | {("outcome", o) for o in kept_o}
                 | {("exhibit", x) for x in exh} | {("quote", q) for q in quotes})
         items = [it for it in items if it["_owners"] & keep]
-    if terse:                                # the labels workflow: pointers in the pane, the highlight in the PDF
+    if terse:                                # both workflows: pointers in the pane, the highlight in the PDF (the user, 17 Nov 2026)
         for it in items:
-            it["text"] = it["note"] or it["kind"]
+            it["text"] = it.get("_short") or it["note"] or it["kind"]
     for k, it in enumerate(items):
         it["n"] = k + 1
-        it.pop("_owners", None); it.pop("_soft", None)
+        it.pop("_owners", None); it.pop("_soft", None); it.pop("_short", None)
     return items
 
 
 def units_from_file(path, rid):
-    """The sampled units of a paper from a units file (record_id, task_id, outcome_id, subgroup[, sampled])."""
+    """The sampled units of a paper from a units file (record_id, task_id, outcome_id[, sampled]): a unit is a task x outcome,
+    every subgroup and horizon of it included (the user, 17 Nov 2026)."""
     import csv
     with Path(path).open(encoding="utf-8") as fh:
-        return {(r["task_id"], r["outcome_id"], " ".join(str(r.get("subgroup") or "full sample").split()).lower())
-                for r in csv.DictReader(fh) if r.get("record_id") == rid and r.get("task_id") and str(r.get("sampled", "1")) in ("1", "True", "true")}
+        return {(r["task_id"], r["outcome_id"]) for r in csv.DictReader(fh)
+                if r.get("record_id") == rid and r.get("task_id") and str(r.get("sampled", "1")) in ("1", "True", "true")}
 
 
 def values_tasks(es, task_ids=None, outcome_ids=None):
@@ -523,13 +525,13 @@ def values_tasks(es, task_ids=None, outcome_ids=None):
 
 
 def frame_units(rid):
-    """The sampled units of a paper in the validation frame: {(task_id, outcome_id, subgroup)} and the tasks they sit in."""
+    """The sampled units of a paper in the validation frame: {(task_id, outcome_id)}."""
     f = T.EXTRACTION / "sampling_frame.csv"
     if not f.exists():
         return set()
     import csv
     with f.open(encoding="utf-8") as fh:
-        return {(r["task_id"], r["outcome_id"], r["subgroup"]) for r in csv.DictReader(fh) if r.get("record_id") == rid and r.get("task_id") and str(r.get("sampled")) == "1"}
+        return {(r["task_id"], r["outcome_id"]) for r in csv.DictReader(fh) if r.get("record_id") == rid and r.get("task_id") and str(r.get("sampled")) == "1"}
 
 
 def import_file(m, e, pages, summary=None, blind=False, evidence_only=False, split=None, parts=None, only_units=None,
@@ -586,7 +588,7 @@ def import_file(m, e, pages, summary=None, blind=False, evidence_only=False, spl
         for v in T.by_level("study"):
             meta[v["field"]] = [] if v["type"] == "table" else None
         meta["confidence"] = {g: dict(note) for g in study_groups}
-        sitems = split_items(split, stage_ids, units=only_units if workflow == "values" else None, terse=(workflow == "labels"))
+        sitems = split_items(split, stage_ids, units=only_units if workflow == "values" else None, terse=workflow in ("labels", "values"))
         meta["evidence_items"] = [{k: it[k] for k in ("n", "page", "kind", "text", "note", "bears_on")} for it in sitems]
         for it in sitems:
             ev(it["locate"], it["page"], "paper_metadata.evidence_items", f"item {it['n']} ({it['kind']})")
@@ -594,7 +596,7 @@ def import_file(m, e, pages, summary=None, blind=False, evidence_only=False, spl
         outs = {o["outcome_id"]: o for o in es.get("outcomes") or []}
         keep = None                                                   # --frame: only the sampled units' estimands and estimates are shown
         if only_units is not None:
-            unit_of = lambda x: (str(x.get("task_id")), str(x.get("outcome_id")), " ".join(str(x.get("subgroup") or "full sample").split()).lower())
+            unit_of = lambda x: (str(x.get("task_id")), str(x.get("outcome_id")))
             keep = {x["estimand_id"] for x in es.get("estimands") or [] if unit_of(x) in only_units}
             tasks_in = sorted({u[0] for u in only_units})
             for g in meta["confidence"]:
@@ -886,7 +888,7 @@ def main() -> int:
     ap.add_argument("--frame", action="store_true", help="with --split: only the papers with a sampled unit in labeling/sampling_frame.csv, the model's estimands and estimates restricted to those units")
     ap.add_argument("--labels", action="store_true", help="the labels workflow: split records, blind to every value of the model's, stages design/define/label/match, the evidence pane listing the kind of each highlighted passage, into import_labels/")
     ap.add_argument("--values", action="store_true", help="the values workflow: the sampled units (--units or the frame), the model's structure given, only the evidence of those units, stages match/verify, into import_values/")
-    ap.add_argument("--units", help="with --values: a units file (record_id, task_id, outcome_id, subgroup[, sampled]) instead of labeling/sampling_frame.csv")
+    ap.add_argument("--units", help="with --values: a units file (record_id, task_id, outcome_id[, sampled]) instead of labeling/sampling_frame.csv")
     ap.add_argument("--force", action="store_true")
     ap.add_argument("--out", help="write the import files to this folder instead, without recording them (a trial)")
     a = ap.parse_args()

@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
-"""The sampling frame of the human validation, at the level of the task × outcome × subgroup unit.
+"""The sampling frame of the human validation, at the level of the task × outcome unit (every subgroup and horizon of it
+included; the user's decision, 17 Nov 2026).
 
     python3 -m scripts.extraction.sampling_frame --status                 # the population and the frame as they stand
     python3 -m scripts.extraction.sampling_frame --draw 60 [--batch TAG]  # draw once; a later --draw with a new batch tops up
     python3 -m scripts.extraction.sampling_frame --draw 60 --dry          # show a draw without writing the frame
 
-The population is every unit (paper, task, outcome, subgroup) that has at least one contrast estimate in the extracted
+The population is every unit (paper, task, outcome) that has at least one contrast estimate in the extracted
 records (labeling/split/ preferred, labeling/model/ otherwise; scripts/extraction/records.py). Strata:
   T  the workbook's test set (labeling/test_set.csv): every unit sampled, labelled in full by two authors, pi = 1
   U  the rest: a seeded simple random sample of units, stratified by kind of outcome (finding_type) with proportional
@@ -13,7 +14,7 @@ records (labeling/split/ preferred, labeling/model/ otherwise; scripts/extractio
      paper may be drawn, and all sampled units of a paper go to the same coder (the coder builds the paper once).
 DOUBLE_SHARE of the sampled papers get a second coder. A top-up (--draw with a new --batch) draws from units not yet
 in the frame at the batch's rate and keeps the earlier draw. Writes labeling/sampling_frame.csv:
-record_id, task_id, outcome_id, subgroup, finding_type, n_estimates, stratum, pi, sampled, order, primary, second,
+record_id, task_id, outcome_id, finding_type, n_estimates, stratum, pi, sampled, order, primary, second,
 batch, title. The paper-level strata (T/U, a paper counts as labelled when any of its units is verified) are what
 ppi.py reads; the unit rows are what the --frame import and the two-stage estimator read.
 """
@@ -39,7 +40,7 @@ TEST_SET = T.EXTRACTION / "test_set.csv"
 SEED = 20261102
 DOUBLE_SHARE = 0.25
 CODERS = ["coder1", "coder2", "coder3"]
-COLS = ["record_id", "task_id", "outcome_id", "subgroup", "finding_type", "n_estimates", "stratum", "pi", "sampled", "order", "primary", "second", "batch", "title"]
+COLS = ["record_id", "task_id", "outcome_id", "finding_type", "n_estimates", "stratum", "pi", "sampled", "order", "primary", "second", "batch", "title"]
 
 
 def val(x):
@@ -47,7 +48,7 @@ def val(x):
 
 
 def population():
-    """[{record_id, title, task_id, outcome_id, subgroup, finding_type, n_estimates}] over the extracted records."""
+    """[{record_id, title, task_id, outcome_id, finding_type, n_estimates}] over the extracted records."""
     out = []
     for rid, m in all_records().items():
         rec = m.get("record") or {}
@@ -57,8 +58,8 @@ def population():
             for r in t.get("results") or []:
                 if r.get("role") == "reference" or (r.get("vs_arm") in (None, "") and r.get("role") is None):
                     continue
-                key = (tid, str(val(r.get("outcome")) or val(r.get("measure")) or ""), " ".join(str(val(r.get("subgroup")) or "full sample").split()).lower())
-                u = units.setdefault(key, {"record_id": rid, "title": m.get("title") or "", "task_id": tid, "outcome_id": key[1], "subgroup": key[2],
+                key = (tid, str(val(r.get("outcome")) or val(r.get("measure")) or ""))
+                u = units.setdefault(key, {"record_id": rid, "title": m.get("title") or "", "task_id": tid, "outcome_id": key[1],
                                            "finding_type": str(val(r.get("finding_type")) or val(r.get("outcome_class")) or "other"), "n_estimates": 0})
                 u["n_estimates"] += 1
         out.extend(units.values())
@@ -77,7 +78,7 @@ def load_frame():
 
 
 def ukey(r):
-    return (r["record_id"], str(r["task_id"]), str(r["outcome_id"]), str(r["subgroup"]))
+    return (r["record_id"], str(r["task_id"]), str(r["outcome_id"]))
 
 
 def draw(pop, tset, existing, n, batch, rng):
@@ -157,7 +158,7 @@ def main() -> int:
         s = [r for r in rows if r["sampled"]]
         print(f"dry draw: {len(s)} sampled units ({sum(1 for r in s if r['stratum'] == 'T')} T, {sum(1 for r in s if r['stratum'] == 'U')} U) in {len({r['record_id'] for r in s})} papers")
         for r in s[:12]:
-            print(f"   {r['stratum']} {r['record_id']} {r['task_id']} {r['outcome_id'][:30]:30s} {r['subgroup'][:18]:18s} {r['finding_type']:22s} pi {r['pi']} {r['primary']} {r['second']}")
+            print(f"   {r['stratum']} {r['record_id']} {r['task_id']} {r['outcome_id'][:30]:30s} {r['finding_type']:22s} pi {r['pi']} {r['primary']} {r['second']}")
         return 0
     write_frame(existing + rows)
     status(pop, existing + rows, tset)
