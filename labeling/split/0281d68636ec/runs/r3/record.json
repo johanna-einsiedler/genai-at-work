@@ -4,27 +4,32 @@
  "status": "done",
  "mode": "split",
  "model": "gemini-3.1-pro-preview",
- "prompt_hash": "6c23d30a34",
+ "prompt_hash": "810861b1ac",
  "run": "r3",
- "schema_hash": "b5d92dfcbc",
- "extracted_at": "2026-11-04 05:58",
+ "schema_hash": "b5ed1ca67c",
+ "extracted_at": "2026-11-17 06:36",
+ "rescored": false,
  "abstract_withheld": true,
  "n_tasks": 1,
  "n_arms": 4,
- "n_results": 25,
- "quotes_total": 109,
- "quotes_failed": 1,
- "issues_fail": 1,
- "issues_warn": 10,
+ "n_results": 41,
+ "quotes_total": 123,
+ "quotes_failed": 0,
+ "issues_fail": 0,
+ "issues_warn": 0,
  "exhibit_coverage": {
   "coefficient_rows_in_use": 0,
   "referenced": 0,
   "ratio": null
  },
+ "unmatched_reasons": {
+  "text_without_number": 8,
+  "figure_no_numbers": 35
+ },
  "usage": {
-  "input_tokens": 47944,
-  "output_tokens": 4192,
-  "thinking_tokens": 4796
+  "input_tokens": 41937,
+  "output_tokens": 4591,
+  "thinking_tokens": 5181
  },
  "record": {
   "study": {
@@ -32,70 +37,68 @@
     "value": "micro",
     "quote": "groups of five decision makers completed a hidden profile task",
     "page": 2,
-    "model_quote": "Groups of 5 decision makers completed a hidden profile task",
-    "_check": "snapped"
+    "_check": "page"
    },
    "research_design": {
     "value": "online_rct",
-    "quote": "1,475 participants were recruited from Prolific and randomly assigned into groups of five decision makers (with a sixth participant added as facilitator in one treatment condition).",
+    "quote": "1,475 participants were recruited from Prolific and randomly assigned into groups",
     "page": 5,
     "proposed": null,
     "_check": "page"
    },
    "identification_strategy": {
     "value": "random_assignment",
-    "quote": "pre-registered randomized experiment",
-    "page": 2,
+    "quote": "randomly assigned into groups of five decision makers",
+    "page": 5,
     "proposed": null,
     "_check": "page"
    },
    "experimental_design": {
     "value": "across_person",
-    "quote": "each group was randomly assigned to receive one of four facilitation treatments",
+    "quote": "Each group was randomly assigned to receive one of four facilitation treatments",
     "page": 5,
     "_check": "page"
    },
    "unit_of_analysis": {
     "value": "team",
-    "quote": "281 groups of five decision makers completed a hidden profile task",
+    "quote": "pre-registered randomized experiment (AsPredicted #192061) in which 281 groups of five decision makers completed a hidden profile task",
     "page": 2,
     "proposed": null,
-    "_check": "page"
+    "model_quote": "In this pre-registered experiment (AsPredicted #192061) in which 281 groups of five decision makers completed a hidden profile task",
+    "_check": "snapped"
    },
    "data_source": {
     "value": [
      "experimental_data"
     ],
-    "quote": "1,475 participants were recruited from Prolific",
+    "quote": "In this pre-registered experiment (AsPredicted #192061), 1,475 participants were recruited from Prolific and randomly assigned into groups",
     "page": 5,
     "proposed": null,
     "_check": "page"
    },
    "period_start_year": {
     "value": null,
-    "quote": "1,475 participants were recruited from Prolific",
-    "page": 5,
-    "_check": "page"
+    "quote": "",
+    "page": 0
    },
    "period_start_month": null,
    "period_end_year": {
     "value": null,
-    "quote": "1,475 participants were recruited from Prolific",
-    "page": 5,
-    "_check": "page"
+    "quote": "",
+    "page": 0
    },
    "period_end_month": null,
    "sample_size": {
     "value": 1475,
-    "quote": "1,475 participants were recruited from Prolific",
+    "quote": "1,475 participants were recruited from Prolific and randomly assigned into groups of five decision makers",
     "page": 5,
     "_check": "page"
    },
    "preregistered": {
     "value": "yes",
-    "quote": "pre-registered experiment (AsPredicted #192061)",
-    "page": 5,
-    "_check": "page"
+    "quote": "In this pre-registered experiment (AsPredicted #192061)",
+    "page": 2,
+    "_check": "elsewhere"
    },
    "incentivized": {
     "value": "no",
@@ -104,46 +107,44 @@
     "_check": "page"
    },
    "focus_topic": {
-    "value": "productivity",
-    "quote": "impact of LLM facilitation on group decision making under asymmetric information",
-    "page": 3,
-    "proposed": null,
+    "value": "other",
+    "quote": "we study the role of LLM-based facilitators in decision-making discussions in which critical information is asymmetrically distributed",
+    "page": 2,
+    "proposed": "group decision making",
     "_check": "page"
    },
    "focus_topic_secondary": {
     "value": [],
-    "quote": "impact of LLM facilitation on group decision making under asymmetric information",
-    "page": 3,
-    "proposed": null,
-    "_check": "page"
+    "quote": "",
+    "page": 0,
+    "proposed": null
    },
    "focus_dimension": {
     "value": [
      "supply"
     ],
-    "quote": "impact of LLM facilitation on group behavior while completing a challenging hidden profile task",
-    "page": 3,
+    "quote": "we study the role of LLM-based facilitators in decision-making discussions in which critical information is asymmetrically distributed",
+    "page": 2,
     "_check": "page"
    },
-   "study_notes": null,
+   "study_notes": "The unit of analysis is the team (groups of 5 or 6 participants).",
    "confidence": {
     "design": {
      "level": "high",
-     "notes": "Clearly described as a randomized experiment on Prolific."
+     "notes": "Clear descriptions of the online RCT setup on Prolific, group sizes, and sample details."
     }
    }
   },
   "tasks": [
    {
     "task_id": "T1",
-    "task_name": "hidden profile task",
+    "task_name": "Hidden profile task (city selection)",
     "task_label": {
      "value": "evaluation_selection",
-     "quote": "selecting one of three fictional cities—Eldoron, Myloria, and Cragnio—to host an international sporting event akin to the Olympics",
+     "quote": "groups were tasked with selecting one of three fictional cities—Eldoron, Myloria, and Cragnio—to host an international sporting event",
      "page": 6,
      "proposed": null,
-     "model_quote": "select one of three fictional cities—Eldoron, Myloria, and Cragnio—to host an international sporting event akin to the Olympics.",
-     "_check": "snapped"
+     "_check": "page"
     },
     "soc_major_group": {
      "value": "11",
@@ -153,59 +154,58 @@
     },
     "task_structure": {
      "value": "closed",
-     "quote": "Under full information and a unit-weight linear model (UWLM) of utility ... Eldoron is the most favorable option",
+     "quote": "Under full information and a unit-weight linear model (UWLM) of utility [22] which assigns a score of 1 to positive facts, 0 to neutral facts, and -1 to negative facts, Eldoron is the most favorable option",
      "page": 6,
-     "_check": "fragments"
+     "_check": "page"
     },
     "task_embodiment": {
      "value": "remote",
-     "quote": "communicated through a shared chat window",
+     "quote": "communicated through a shared chat window; participants could use “@” tags to directly address others",
      "page": 9,
-     "model_quote": "communicate through a shared chat window",
+     "model_quote": "communicate through a shared chat window; participants could use “@” tags to directly address others",
      "_check": "snapped"
     },
     "knowledge_education": {
-     "value": "Participants did not need specialized expertise, just the ability to read facts and discuss them.",
-     "quote": "all three cities are equally qualified and capable of hosting the event from a sports infrastructure perspective, but may differ in non-critical ways",
-     "page": 28,
+     "value": "Participants needed general reading comprehension and communication skills to review given facts and discuss them via a text chat interface.",
+     "quote": "Each group member only had access to a subset of facts; facts could either be public (available to all group members), shared (available to multiple members), or private",
+     "page": 6,
      "_check": "page"
     },
     "goal_path_specification": {
-     "value": "The group had to select one of the three candidate cities based on the facts they were provided.",
-     "quote": "selecting one of three fictional cities—Eldoron, Myloria, and Cragnio—to host an international sporting event",
-     "page": 6,
-     "model_quote": "select one of three fictional cities—Eldoron, Myloria, and Cragnio—to host an international sporting event",
-     "_check": "snapped"
-    },
-    "interdependence": {
-     "value": "Information was asymmetrically distributed across the five members, requiring them to share and combine their individual facts.",
-     "quote": "information about the options distributed among different group members, requiring effective information exchange and integration",
-     "page": 3,
-     "_check": "not_found"
-    },
-    "resources_context": {
-     "value": "Each participant was provided with a subset of facts in their personal brief on the left side of the screen.",
-     "quote": "Each group member receives a distinct information set (or “profile”) about the various options",
+     "value": "The objective was clearly defined (selecting a city), but the path to a correct decision required participants to actively share their uniquely held pieces of information to overcome individual initial biases.",
+     "quote": "optimal group performance requires effective information exchange and integration rather than simple majority voting or averaging of individual preferences",
      "page": 3,
      "_check": "page"
     },
-    "task_notes": null,
+    "interdependence": {
+     "value": "The task was designed as a hidden profile task, creating strong interdependence. No single participant had the full information needed to make the optimal choice without others sharing their private facts.",
+     "quote": "information about the options distributed among different group members.",
+     "page": 3,
+     "_check": "page"
+    },
+    "resources_context": {
+     "value": "Participants were handed short lists of facts about the candidate cities directly in the experimental interface.",
+     "quote": "each participant is shown their personal information set, and the group is given 10 minutes to discuss the task.",
+     "page": 7,
+     "_check": "page"
+    },
+    "task_notes": "A hidden profile task where the optimal choice (Eldoron) can only be uncovered if participants share their privately held facts.",
     "confidence": {
      "task": {
       "level": "high",
-      "notes": "Hidden profile task is well defined and described in detail."
+      "notes": "The hidden profile task is well described and straightforward to categorize."
      },
      "complexity": {
       "level": "high",
-      "notes": "The requirements of the task are plainly stated in the text."
+      "notes": "Descriptions follow clear evidence from the text about task interdependence and setup."
      }
     },
     "outcomes": [
      {
       "outcome_id": "O1",
-      "outcome_name": "Total number of facts surfaced by a group",
-      "how_measured": "Messages annotated by GPT-4o to identify distinct facts mentioned",
-      "outcome_unit": "Count",
+      "outcome_name": "Total number of distinct facts surfaced by a group",
+      "how_measured": "Messages annotated by an LLM to identify all directly or indirectly mentioned facts",
+      "outcome_unit": "count",
       "outcome_direction": "up",
       "outcome_type": "performance",
       "outcome_finding": "productivity_time",
@@ -214,20 +214,31 @@
      },
      {
       "outcome_id": "O2",
-      "outcome_name": "Discussion fact density",
-      "how_measured": "Ratio of facts surfaced to the number of non-facilitator messages",
-      "outcome_unit": "Ratio",
-      "outcome_direction": "up",
-      "outcome_type": "performance",
+      "outcome_name": "Number of overall messages sent by group members",
+      "how_measured": "Count of messages logged by the experimental platform",
+      "outcome_unit": "count",
+      "outcome_direction": "neutral",
+      "outcome_type": "behaviour",
       "outcome_finding": "other",
-      "outcome_measure_kind": "other",
-      "outcome_measured_on": "output"
+      "outcome_measure_kind": null,
+      "outcome_measured_on": "worker"
      },
      {
       "outcome_id": "O3",
-      "outcome_name": "Gini coefficient of covered facts across options",
-      "how_measured": "Gini coefficient of the facts surfaced for each of the three options",
-      "outcome_unit": "Gini coefficient",
+      "outcome_name": "Discussion fact density",
+      "how_measured": "Number of facts surfaced divided by the number of non-facilitator messages",
+      "outcome_unit": "ratio",
+      "outcome_direction": "up",
+      "outcome_type": "performance",
+      "outcome_finding": "productivity_time",
+      "outcome_measure_kind": "throughput",
+      "outcome_measured_on": "output"
+     },
+     {
+      "outcome_id": "O4",
+      "outcome_name": "Gini coefficient of coverage across options",
+      "how_measured": "Calculated based on the distribution of distinct facts shared across the three city options",
+      "outcome_unit": "index",
       "outcome_direction": "down",
       "outcome_type": "performance",
       "outcome_finding": "performance_dispersion",
@@ -235,120 +246,109 @@
       "outcome_measured_on": "output"
      },
      {
-      "outcome_id": "O4",
-      "outcome_name": "Minimum number of new facts shared by any member",
-      "how_measured": "The minimum number of new facts added to the discussion by an individual group member",
-      "outcome_unit": "Count",
-      "outcome_direction": "up",
-      "outcome_type": "behaviour",
-      "outcome_finding": "other",
-      "outcome_measure_kind": null,
-      "outcome_measured_on": "worker"
-     },
-     {
       "outcome_id": "O5",
-      "outcome_name": "Maximum number of new facts shared by any member",
-      "how_measured": "The maximum number of new facts added to the discussion by an individual group member",
-      "outcome_unit": "Count",
+      "outcome_name": "Minimum number of distinct facts surfaced by an individual member",
+      "how_measured": "Minimum count of unique facts contributed by a single group member",
+      "outcome_unit": "count",
       "outcome_direction": "up",
-      "outcome_type": "behaviour",
-      "outcome_finding": "other",
-      "outcome_measure_kind": null,
+      "outcome_type": "performance",
+      "outcome_finding": "performance_dispersion",
+      "outcome_measure_kind": "dispersion",
       "outcome_measured_on": "worker"
      },
      {
       "outcome_id": "O6",
-      "outcome_name": "Full participation rate",
-      "how_measured": "Whether every member has surfaced at least one new fact not previously mentioned",
-      "outcome_unit": "Share of groups",
+      "outcome_name": "Maximum number of distinct facts surfaced by an individual member",
+      "how_measured": "Maximum count of unique facts contributed by a single group member",
+      "outcome_unit": "count",
+      "outcome_direction": "neutral",
+      "outcome_type": "performance",
+      "outcome_finding": "performance_dispersion",
+      "outcome_measure_kind": "dispersion",
+      "outcome_measured_on": "worker"
+     },
+     {
+      "outcome_id": "O7",
+      "outcome_name": "Groups achieving full participation",
+      "how_measured": "Indicator for groups where all members contributed at least one new fact",
+      "outcome_unit": "percentage",
       "outcome_direction": "up",
+      "outcome_type": "behaviour",
+      "outcome_finding": "other",
+      "outcome_measure_kind": null,
+      "outcome_measured_on": "output"
+     },
+     {
+      "outcome_id": "O8",
+      "outcome_name": "Number of messages sent by the facilitator",
+      "how_measured": "Count of messages logged by the experimental platform from the facilitator",
+      "outcome_unit": "count",
+      "outcome_direction": "neutral",
       "outcome_type": "behaviour",
       "outcome_finding": "other",
       "outcome_measure_kind": null,
       "outcome_measured_on": "worker"
      },
      {
-      "outcome_id": "O7",
-      "outcome_name": "Selection of the optimal option (Eldoron)",
-      "how_measured": "The option reported to be the group’s decision by a majority of its members",
-      "outcome_unit": "Share of groups",
-      "outcome_direction": "up",
-      "outcome_type": "performance",
-      "outcome_finding": "productivity_quality",
-      "outcome_measure_kind": "pass_rate",
-      "outcome_measured_on": "output"
-     },
-     {
-      "outcome_id": "O8",
-      "outcome_name": "Deviation from UWLM-optimal decision",
-      "how_measured": "Proportion of groups who would have chosen Eldoron under UWLM but did not actually do so",
-      "outcome_unit": "Share of groups",
-      "outcome_direction": "down",
-      "outcome_type": "performance",
-      "outcome_finding": "productivity_quality",
-      "outcome_measure_kind": "pass_rate",
-      "outcome_measured_on": "output"
-     },
-     {
       "outcome_id": "O9",
-      "outcome_name": "NASA TLX: Mental demand",
-      "how_measured": "Self-reported on a 7-point scale, averaged across group members",
-      "outcome_unit": "Score (1-7)",
-      "outcome_direction": "down",
-      "outcome_type": "subjective",
-      "outcome_finding": "secondary_outcome",
+      "outcome_name": "Average length of facilitator messages",
+      "how_measured": "Word count of messages sent by the facilitator",
+      "outcome_unit": "words",
+      "outcome_direction": "neutral",
+      "outcome_type": "behaviour",
+      "outcome_finding": "other",
       "outcome_measure_kind": null,
       "outcome_measured_on": "worker"
      },
      {
       "outcome_id": "O10",
-      "outcome_name": "NASA TLX: Physical demand",
-      "how_measured": "Self-reported on a 7-point scale, averaged across group members",
-      "outcome_unit": "Score (1-7)",
-      "outcome_direction": "down",
-      "outcome_type": "subjective",
-      "outcome_finding": "secondary_outcome",
+      "outcome_name": "Proportion of facilitator messages directly addressing a group member",
+      "how_measured": "Percentage of facilitator messages containing a direct member tag",
+      "outcome_unit": "percentage",
+      "outcome_direction": "neutral",
+      "outcome_type": "behaviour",
+      "outcome_finding": "other",
       "outcome_measure_kind": null,
       "outcome_measured_on": "worker"
      },
      {
       "outcome_id": "O11",
-      "outcome_name": "NASA TLX: Temporal demand",
-      "how_measured": "Self-reported on a 7-point scale, averaged across group members",
-      "outcome_unit": "Score (1-7)",
-      "outcome_direction": "down",
-      "outcome_type": "subjective",
-      "outcome_finding": "secondary_outcome",
-      "outcome_measure_kind": null,
-      "outcome_measured_on": "worker"
+      "outcome_name": "Proportion of groups selecting the optimal choice (Eldoron)",
+      "how_measured": "Self-reported group decision in the exit survey",
+      "outcome_unit": "percentage",
+      "outcome_direction": "up",
+      "outcome_type": "performance",
+      "outcome_finding": "productivity_quality",
+      "outcome_measure_kind": "pass_rate",
+      "outcome_measured_on": "output"
      },
      {
       "outcome_id": "O12",
-      "outcome_name": "NASA TLX: Performance",
-      "how_measured": "Self-reported on a 7-point scale, averaged across group members",
-      "outcome_unit": "Score (1-7)",
+      "outcome_name": "Proportion of groups whose decision would be Eldoron under a UWLM",
+      "how_measured": "Calculated based on the facts surfaced during the discussion using a unit-weight linear model",
+      "outcome_unit": "percentage",
       "outcome_direction": "up",
-      "outcome_type": "subjective",
-      "outcome_finding": "secondary_outcome",
-      "outcome_measure_kind": null,
-      "outcome_measured_on": "worker"
+      "outcome_type": "performance",
+      "outcome_finding": "productivity_quality",
+      "outcome_measure_kind": "pass_rate",
+      "outcome_measured_on": "output"
      },
      {
       "outcome_id": "O13",
-      "outcome_name": "NASA TLX: Effort",
-      "how_measured": "Self-reported on a 7-point scale, averaged across group members",
-      "outcome_unit": "Score (1-7)",
+      "outcome_name": "Proportion of groups deviating from UWLM decision for Eldoron",
+      "how_measured": "Discrepancy between the UWLM-prescribed decision based on surfaced facts and the actual decision",
+      "outcome_unit": "percentage",
       "outcome_direction": "down",
-      "outcome_type": "subjective",
-      "outcome_finding": "secondary_outcome",
-      "outcome_measure_kind": null,
-      "outcome_measured_on": "worker"
+      "outcome_type": "performance",
+      "outcome_finding": "productivity_quality",
+      "outcome_measure_kind": "error_count",
+      "outcome_measured_on": "output"
      },
      {
       "outcome_id": "O14",
-      "outcome_name": "NASA TLX: Frustration",
-      "how_measured": "Self-reported on a 7-point scale, averaged across group members",
-      "outcome_unit": "Score (1-7)",
+      "outcome_name": "Perceived mental demand",
+      "how_measured": "NASA Task Load Index item evaluated individually post-task and averaged within group",
+      "outcome_unit": "scale (1-7)",
       "outcome_direction": "down",
       "outcome_type": "subjective",
       "outcome_finding": "secondary_outcome",
@@ -357,10 +357,10 @@
      },
      {
       "outcome_id": "O15",
-      "outcome_name": "Perceived contribution to the group discussion",
-      "how_measured": "Self-reported agreement on a 5-point Likert scale, averaged within group",
-      "outcome_unit": "Score (1-5)",
-      "outcome_direction": "up",
+      "outcome_name": "Perceived physical demand",
+      "how_measured": "NASA Task Load Index item evaluated individually post-task and averaged within group",
+      "outcome_unit": "scale (1-7)",
+      "outcome_direction": "down",
       "outcome_type": "subjective",
       "outcome_finding": "secondary_outcome",
       "outcome_measure_kind": null,
@@ -368,10 +368,10 @@
      },
      {
       "outcome_id": "O16",
-      "outcome_name": "Perceived influence over the decision",
-      "how_measured": "Self-reported agreement on a 5-point Likert scale, averaged within group",
-      "outcome_unit": "Score (1-5)",
-      "outcome_direction": "up",
+      "outcome_name": "Perceived temporal demand",
+      "how_measured": "NASA Task Load Index item evaluated individually post-task and averaged within group",
+      "outcome_unit": "scale (1-7)",
+      "outcome_direction": "down",
       "outcome_type": "subjective",
       "outcome_finding": "secondary_outcome",
       "outcome_measure_kind": null,
@@ -379,9 +379,9 @@
      },
      {
       "outcome_id": "O17",
-      "outcome_name": "Perceived productivity of the discussion",
-      "how_measured": "Self-reported agreement on a 5-point Likert scale, averaged within group",
-      "outcome_unit": "Score (1-5)",
+      "outcome_name": "Perceived performance success",
+      "how_measured": "NASA Task Load Index item evaluated individually post-task and averaged within group",
+      "outcome_unit": "scale (1-7)",
       "outcome_direction": "up",
       "outcome_type": "subjective",
       "outcome_finding": "secondary_outcome",
@@ -390,10 +390,10 @@
      },
      {
       "outcome_id": "O18",
-      "outcome_name": "Perceived structure in collecting and summarizing information",
-      "how_measured": "Self-reported agreement on a 5-point Likert scale, averaged within group",
-      "outcome_unit": "Score (1-5)",
-      "outcome_direction": "up",
+      "outcome_name": "Perceived effort",
+      "how_measured": "NASA Task Load Index item evaluated individually post-task and averaged within group",
+      "outcome_unit": "scale (1-7)",
+      "outcome_direction": "down",
       "outcome_type": "subjective",
       "outcome_finding": "secondary_outcome",
       "outcome_measure_kind": null,
@@ -401,10 +401,10 @@
      },
      {
       "outcome_id": "O19",
-      "outcome_name": "Group cohesion (desire to repeat task with same group)",
-      "how_measured": "Binary question of whether the participant would prefer to repeat the task with the same group, averaged",
-      "outcome_unit": "Share of members",
-      "outcome_direction": "up",
+      "outcome_name": "Perceived frustration",
+      "how_measured": "NASA Task Load Index item evaluated individually post-task and averaged within group",
+      "outcome_unit": "scale (1-7)",
+      "outcome_direction": "down",
       "outcome_type": "subjective",
       "outcome_finding": "secondary_outcome",
       "outcome_measure_kind": null,
@@ -412,9 +412,9 @@
      },
      {
       "outcome_id": "O20",
-      "outcome_name": "Facilitator encouraged sharing information",
-      "how_measured": "Self-reported agreement on a 5-point Likert scale, averaged within group",
-      "outcome_unit": "Score (1-5)",
+      "outcome_name": "Perceived ability to contribute to the discussion",
+      "how_measured": "Self-reported agreement in post-task survey averaged within group",
+      "outcome_unit": "scale (1-5)",
       "outcome_direction": "up",
       "outcome_type": "subjective",
       "outcome_finding": "secondary_outcome",
@@ -423,9 +423,9 @@
      },
      {
       "outcome_id": "O21",
-      "outcome_name": "Facilitator helped summarize the information",
-      "how_measured": "Self-reported agreement on a 5-point Likert scale, averaged within group",
-      "outcome_unit": "Score (1-5)",
+      "outcome_name": "Perceived ability to influence the group's decision",
+      "how_measured": "Self-reported agreement in post-task survey averaged within group",
+      "outcome_unit": "scale (1-5)",
       "outcome_direction": "up",
       "outcome_type": "subjective",
       "outcome_finding": "secondary_outcome",
@@ -434,9 +434,9 @@
      },
      {
       "outcome_id": "O22",
-      "outcome_name": "Facilitator kept the group focused on the task",
-      "how_measured": "Self-reported agreement on a 5-point Likert scale, averaged within group",
-      "outcome_unit": "Score (1-5)",
+      "outcome_name": "Perceived group discussion productivity",
+      "how_measured": "Self-reported agreement in post-task survey averaged within group",
+      "outcome_unit": "scale (1-5)",
       "outcome_direction": "up",
       "outcome_type": "subjective",
       "outcome_finding": "secondary_outcome",
@@ -445,10 +445,10 @@
      },
      {
       "outcome_id": "O23",
-      "outcome_name": "Facilitator was distracting",
-      "how_measured": "Self-reported agreement on a 5-point Likert scale, averaged within group",
-      "outcome_unit": "Score (1-5)",
-      "outcome_direction": "down",
+      "outcome_name": "Perceived structured way of collecting information",
+      "how_measured": "Self-reported agreement in post-task survey averaged within group",
+      "outcome_unit": "scale (1-5)",
+      "outcome_direction": "up",
       "outcome_type": "subjective",
       "outcome_finding": "secondary_outcome",
       "outcome_measure_kind": null,
@@ -456,12 +456,67 @@
      },
      {
       "outcome_id": "O24",
-      "outcome_name": "Overall messages sent by group members",
-      "how_measured": "Average number of overall messages sent by the group members (excluding the facilitators)",
-      "outcome_unit": "Count",
+      "outcome_name": "Proportion preferring to repeat task with the same group",
+      "how_measured": "Binary choice in post-task survey averaged within group",
+      "outcome_unit": "percentage",
+      "outcome_direction": "up",
+      "outcome_type": "subjective",
+      "outcome_finding": "secondary_outcome",
+      "outcome_measure_kind": null,
+      "outcome_measured_on": "worker"
+     },
+     {
+      "outcome_id": "O25",
+      "outcome_name": "Rating of facilitator encouraging information sharing",
+      "how_measured": "Self-reported agreement in post-task survey averaged within group",
+      "outcome_unit": "scale (1-5)",
+      "outcome_direction": "up",
+      "outcome_type": "subjective",
+      "outcome_finding": "secondary_outcome",
+      "outcome_measure_kind": null,
+      "outcome_measured_on": "worker"
+     },
+     {
+      "outcome_id": "O26",
+      "outcome_name": "Rating of facilitator helping summarize information",
+      "how_measured": "Self-reported agreement in post-task survey averaged within group",
+      "outcome_unit": "scale (1-5)",
+      "outcome_direction": "up",
+      "outcome_type": "subjective",
+      "outcome_finding": "secondary_outcome",
+      "outcome_measure_kind": null,
+      "outcome_measured_on": "worker"
+     },
+     {
+      "outcome_id": "O27",
+      "outcome_name": "Rating of facilitator keeping group focused on task",
+      "how_measured": "Self-reported agreement in post-task survey averaged within group",
+      "outcome_unit": "scale (1-5)",
+      "outcome_direction": "up",
+      "outcome_type": "subjective",
+      "outcome_finding": "secondary_outcome",
+      "outcome_measure_kind": null,
+      "outcome_measured_on": "worker"
+     },
+     {
+      "outcome_id": "O28",
+      "outcome_name": "Rating of facilitator being distracting",
+      "how_measured": "Self-reported agreement in post-task survey averaged within group",
+      "outcome_unit": "scale (1-5)",
+      "outcome_direction": "down",
+      "outcome_type": "subjective",
+      "outcome_finding": "secondary_outcome",
+      "outcome_measure_kind": null,
+      "outcome_measured_on": "worker"
+     },
+     {
+      "outcome_id": "O29",
+      "outcome_name": "Preference for future facilitation style",
+      "how_measured": "Self-reported categorical choice in post-task survey",
+      "outcome_unit": "percentage",
       "outcome_direction": "neutral",
-      "outcome_type": "behaviour",
-      "outcome_finding": "other",
+      "outcome_type": "subjective",
+      "outcome_finding": "secondary_outcome",
       "outcome_measure_kind": null,
       "outcome_measured_on": "worker"
      }
@@ -480,26 +535,26 @@
       },
       "sample_population": {
        "value": "participants were recruited from Prolific",
-       "quote": "participants were recruited from Prolific",
+       "quote": "1,475 participants were recruited from Prolific and randomly assigned into groups",
        "page": 5,
        "_check": "page"
       },
       "sample_population_type": {
        "value": "crowdworkers_online_panel",
-       "quote": "participants were recruited from Prolific",
+       "quote": "1,475 participants were recruited from Prolific and randomly assigned into groups",
        "page": 5,
        "proposed": null,
        "_check": "page"
       },
       "sample_expertise": {
        "value": "novice",
-       "quote": "participants were recruited from Prolific",
+       "quote": "1,475 participants were recruited from Prolific and randomly assigned into groups",
        "page": 5,
        "_check": "page"
       },
       "sample_representativeness": {
        "value": "non_representative_sample",
-       "quote": "participants were recruited from Prolific",
+       "quote": "1,475 participants were recruited from Prolific and randomly assigned into groups",
        "page": 5,
        "_check": "page"
       },
@@ -513,82 +568,79 @@
       },
       "n_arm": {
        "value": 70,
-       "quote": "No facilitation (“None”, N=70 groups), in which a group completed the task without any facilitative support.",
+       "quote": "No facilitation (“None”, N=70 groups)",
        "page": 5,
        "_check": "page"
       },
       "arm_description": {
-       "value": "No facilitative support.",
+       "value": "No facilitation",
        "quote": "No facilitation (“None”, N=70 groups), in which a group completed the task without any facilitative support.",
        "page": 5,
        "_check": "page"
       },
-      "arm_notes": null,
+      "arm_notes": "70 groups of 5 participants each.",
       "ai_model": {
        "value": null,
-       "quote": "completed the task without any facilitative support.",
-       "page": 5,
-       "_check": "page"
+       "quote": "",
+       "page": 0
       },
       "ai_role": {
        "value": "none",
-       "quote": "completed the task without any facilitative support.",
+       "quote": "No facilitation (“None”, N=70 groups), in which a group completed the task without any facilitative support.",
        "page": 5,
        "proposed": null,
        "_check": "page"
       },
       "is_agentic": {
        "value": null,
-       "quote": "completed the task without any facilitative support.",
-       "page": 5,
-       "_check": "page"
+       "quote": "",
+       "page": 0
       },
       "ai_measure": {
        "value": null,
-       "quote": "completed the task without any facilitative support.",
-       "page": 5,
-       "_check": "page"
+       "quote": "",
+       "page": 0
       },
       "confidence": {
        "arm": {
         "level": "high",
-        "notes": "Clearly described as the control condition."
+        "notes": "Group sizes and baseline conditions are distinctly defined."
        }
       }
      },
      {
-      "arm_id": "T1",
+      "arm_id": "C2",
       "arm_label": "Message",
-      "is_baseline": false,
+      "is_baseline": true,
       "control_type": {
-       "value": null,
-       "quote": "A one-time message (“Message”, N=71 groups), in which the group was shown a message saying “People may have different information about what is being discussed in this meeting, so encourage everyone to share all of the relevant information they have.”",
+       "value": "no_ai_concurrent",
+       "quote": "A one-time message (“Message”, N=71 groups), in which the group was shown a message saying “People may have different information",
        "page": 5,
        "proposed": null,
        "_check": "page"
       },
       "sample_population": {
        "value": "participants were recruited from Prolific",
-       "quote": "participants were recruited from Prolific",
+       "quote": "1,475 participants were recruited from Prolific and randomly assigned into groups",
        "page": 5,
        "_check": "page"
       },
       "sample_population_type": {
        "value": "crowdworkers_online_panel",
-       "quote": "participants were recruited from Prolific",
+       "quote": "1,475 participants were recruited from Prolific and randomly assigned into groups",
        "page": 5,
        "proposed": null,
        "_check": "page"
       },
       "sample_expertise": {
        "value": "novice",
-       "quote": "participants were recruited from Prolific",
+       "quote": "1,475 participants were recruited from Prolific and randomly assigned into groups",
        "page": 5,
        "_check": "page"
       },
       "sample_representativeness": {
        "value": "non_representative_sample",
-       "quote": "participants were recruited from Prolific",
+       "quote": "1,475 participants were recruited from Prolific and randomly assigned into groups",
        "page": 5,
        "_check": "page"
       },
@@ -602,55 +654,52 @@
       },
       "n_arm": {
        "value": 71,
-       "quote": "A one-time message (“Message”, N=71 groups), in which the group was shown a message saying “People may have different information about what is being discussed in this meeting, so encourage everyone to share all of the relevant information they have.”",
+       "quote": "A one-time message (“Message”, N=71 groups)",
        "page": 5,
        "_check": "page"
       },
       "arm_description": {
-       "value": "A one-time message shown at the beginning of deliberation.",
-       "quote": "A one-time message (“Message”, N=71 groups), in which the group was shown a message saying “People may have different information about what is being discussed in this meeting, so encourage everyone to share all of the relevant information they have.”",
+       "value": "A one-time message encouraging information sharing",
+       "quote": "A one-time message (“Message”, N=71 groups), in which the group was shown a message saying “People may have different information",
        "page": 5,
        "_check": "page"
       },
-      "arm_notes": null,
+      "arm_notes": "71 groups of 5 participants each.",
       "ai_model": {
        "value": null,
-       "quote": "A one-time message ... shown at the beginning of the group’s deliberation period",
-       "page": 5,
-       "_check": "fragments"
+       "quote": "",
+       "page": 0
       },
       "ai_role": {
        "value": "none",
-       "quote": "A one-time message ... shown at the beginning of the group’s deliberation period",
+       "quote": "A one-time message (“Message”, N=71 groups), in which the group was shown a message",
        "page": 5,
        "proposed": null,
-       "_check": "fragments"
+       "_check": "page"
       },
       "is_agentic": {
        "value": null,
-       "quote": "A one-time message ... shown at the beginning of the group’s deliberation period",
-       "page": 5,
-       "_check": "fragments"
+       "quote": "",
+       "page": 0
       },
       "ai_measure": {
        "value": null,
-       "quote": "A one-time message ... shown at the beginning of the group’s deliberation period",
-       "page": 5,
-       "_check": "fragments"
+       "quote": "",
+       "page": 0
       },
       "confidence": {
        "arm": {
         "level": "high",
-        "notes": "Clearly described as receiving a simple message prompt."
+        "notes": "Details are well explicitly described."
        }
       }
      },
      {
-      "arm_id": "T2",
+      "arm_id": "C3",
       "arm_label": "Human",
-      "is_baseline": false,
+      "is_baseline": true,
       "control_type": {
-       "value": null,
+       "value": "no_ai_concurrent",
        "quote": "Human facilitation (“Human”, N=70 groups), in which a sixth human participant was added to the group to act as a facilitator.",
        "page": 5,
        "proposed": null,
@@ -658,26 +707,26 @@
       },
       "sample_population": {
        "value": "participants were recruited from Prolific",
-       "quote": "participants were recruited from Prolific",
+       "quote": "1,475 participants were recruited from Prolific and randomly assigned into groups",
        "page": 5,
        "_check": "page"
       },
       "sample_population_type": {
        "value": "crowdworkers_online_panel",
-       "quote": "participants were recruited from Prolific",
+       "quote": "1,475 participants were recruited from Prolific and randomly assigned into groups",
        "page": 5,
        "proposed": null,
        "_check": "page"
       },
       "sample_expertise": {
        "value": "novice",
-       "quote": "participants were recruited from Prolific",
+       "quote": "1,475 participants were recruited from Prolific and randomly assigned into groups",
        "page": 5,
        "_check": "page"
       },
       "sample_representativeness": {
        "value": "non_representative_sample",
-       "quote": "participants were recruited from Prolific",
+       "quote": "1,475 participants were recruited from Prolific and randomly assigned into groups",
        "page": 5,
        "_check": "page"
       },
@@ -691,51 +740,48 @@
       },
       "n_arm": {
        "value": 70,
-       "quote": "Human facilitation (“Human”, N=70 groups), in which a sixth human participant was added to the group to act as a facilitator.",
+       "quote": "Human facilitation (“Human”, N=70 groups)",
        "page": 5,
        "_check": "page"
       },
       "arm_description": {
-       "value": "A sixth human participant was added to the group to act as a facilitator.",
+       "value": "Human facilitation by a sixth participant",
        "quote": "Human facilitation (“Human”, N=70 groups), in which a sixth human participant was added to the group to act as a facilitator.",
        "page": 5,
        "_check": "page"
       },
-      "arm_notes": null,
+      "arm_notes": "70 groups, each consisting of 5 decision makers and 1 human facilitator.",
       "ai_model": {
        "value": null,
-       "quote": "a sixth human participant was added to the group to act as a facilitator.",
-       "page": 5,
-       "_check": "page"
+       "quote": "",
+       "page": 0
       },
       "ai_role": {
        "value": "none",
-       "quote": "a sixth human participant was added to the group to act as a facilitator.",
+       "quote": "Human facilitation (“Human”, N=70 groups), in which a sixth human participant was added to the group to act as a facilitator.",
        "page": 5,
        "proposed": null,
        "_check": "page"
       },
       "is_agentic": {
        "value": null,
-       "quote": "a sixth human participant was added to the group to act as a facilitator.",
-       "page": 5,
-       "_check": "page"
+       "quote": "",
+       "page": 0
       },
       "ai_measure": {
        "value": null,
-       "quote": "a sixth human participant was added to the group to act as a facilitator.",
-       "page": 5,
-       "_check": "page"
+       "quote": "",
+       "page": 0
       },
       "confidence": {
        "arm": {
         "level": "high",
-        "notes": "Clearly described as a human facilitator condition."
+        "notes": "Group sizes properly calculated as 70 * 6 = 420."
        }
       }
      },
      {
-      "arm_id": "T3",
+      "arm_id": "T1",
       "arm_label": "LLM",
       "is_baseline": false,
       "control_type": {
@@ -747,26 +793,26 @@
       },
       "sample_population": {
        "value": "participants were recruited from Prolific",
-       "quote": "participants were recruited from Prolific",
+       "quote": "1,475 participants were recruited from Prolific and randomly assigned into groups",
        "page": 5,
        "_check": "page"
       },
       "sample_population_type": {
        "value": "crowdworkers_online_panel",
-       "quote": "participants were recruited from Prolific",
+       "quote": "1,475 participants were recruited from Prolific and randomly assigned into groups",
        "page": 5,
        "proposed": null,
        "_check": "page"
       },
       "sample_expertise": {
        "value": "novice",
-       "quote": "participants were recruited from Prolific",
+       "quote": "1,475 participants were recruited from Prolific and randomly assigned into groups",
        "page": 5,
        "_check": "page"
       },
       "sample_representativeness": {
        "value": "non_representative_sample",
-       "quote": "participants were recruited from Prolific",
+       "quote": "1,475 participants were recruited from Prolific and randomly assigned into groups",
        "page": 5,
        "_check": "page"
       },
@@ -780,17 +826,17 @@
       },
       "n_arm": {
        "value": 70,
-       "quote": "LLM facilitation (“LLM”, N=70 groups), in which an LLM (GPT-4o) acted as a facilitator.",
+       "quote": "LLM facilitation (“LLM”, N=70 groups)",
        "page": 5,
        "_check": "page"
       },
       "arm_description": {
-       "value": "An LLM (GPT-4o) acted as a facilitator.",
+       "value": "LLM facilitation (GPT-4o)",
        "quote": "LLM facilitation (“LLM”, N=70 groups), in which an LLM (GPT-4o) acted as a facilitator.",
        "page": 5,
        "_check": "page"
       },
-      "arm_notes": null,
+      "arm_notes": "70 groups of 5 participants each interacting with the LLM facilitator.",
       "ai_model": {
        "value": "GPT-4o",
        "quote": "an LLM (GPT-4o) acted as a facilitator.",
@@ -801,33 +847,33 @@
        "value": "other",
        "quote": "an LLM (GPT-4o) acted as a facilitator.",
        "page": 5,
-       "proposed": "facilitator",
+       "proposed": "active facilitator",
        "_check": "page"
       },
       "is_agentic": {
-       "value": true,
-       "quote": "the LLM sent a message to the group every 90 seconds",
-       "page": 6,
+       "value": false,
+       "quote": "When given the transcript, you should respond with a JSON",
+       "page": 27,
        "_check": "page"
       },
       "ai_measure": {
        "value": "experimental_access",
-       "quote": "randomly assigned to receive one of four facilitation treatments",
+       "quote": "LLM facilitation (“LLM”, N=70 groups), in which an LLM (GPT-4o) acted as a facilitator.",
        "page": 5,
        "_check": "page"
       },
       "confidence": {
        "arm": {
         "level": "high",
-        "notes": "Clearly described LLM intervention."
+        "notes": "Agentic nature determined as false since the system sends scheduled queries to ping the LLM to output."
        }
       }
      }
     ],
     "results": [
      {
-      "measure": "Total number of facts surfaced by a group",
-      "measure_unit": "Count",
+      "measure": "Total number of distinct facts surfaced by a group",
+      "measure_unit": "count",
       "outcome_class": "performance",
       "finding_type": {
        "value": "productivity_time",
@@ -888,8 +934,8 @@
       "_quote_parts": []
      },
      {
-      "measure": "Total number of facts surfaced by a group",
-      "measure_unit": "Count",
+      "measure": "Total number of distinct facts surfaced by a group",
+      "measure_unit": "count",
       "outcome_class": "performance",
       "finding_type": {
        "value": "productivity_time",
@@ -916,114 +962,49 @@
         "notes": "main; mapped from text"
        }
       },
-      "arm": "T3",
+      "arm": "C2",
       "vs_arm": "C",
       "contrast_type": {
        "value": "ai_vs_no_ai",
-       "proposed": null
+       "proposed": "no_ai_vs_no_ai"
       },
       "estimand_type": "itt",
       "n": null,
       "n_obs": null,
       "mean": null,
       "sd": null,
-      "effect_reported": "Δ = 2.9",
-      "effect_value": 2.9,
+      "effect_reported": "Δ = 1.32",
+      "effect_value": 1.32,
       "effect_type": {
        "value": "mean_difference",
        "proposed": null
       },
-      "effect_units": "facts",
+      "effect_units": null,
       "se": null,
       "ci_low": null,
       "ci_high": null,
-      "p_value": null,
-      "p_reported": "< 0.001",
+      "p_value": 0.066,
+      "p_reported": null,
       "is_main": true,
-      "result_notes": "main: Independent-samples t-test — Primary estimate of the main effect reported in the text",
-      "stats_quote": "However, we find that LLM facilitation increased information sharing relative to all other conditions: Δ = 2.9, t(138) = 3.58, p < 0.001 , B-H adjusted p = 0.001 for “None”",
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
+      "result_notes": "main: difference in means — Main text reports the primary contrast for the one-time message vs no facilitation.",
+      "stats_quote": "neither the one-time message treatment (Δ = 1.32, t(139) = 1.52, p = 0.066, Benjamini-Hochberg adjusted p = 0.082)... significantly increased the average number of facts shared relative to no facilitation.",
       "stats_page": 11,
-      "effect_quote": "However, we find that LLM facilitation increased information sharing relative to all other conditions: Δ = 2.9, t(138) = 3.58, p < 0.001 , B-H adjusted p = 0.001 for “None”",
+      "effect_quote": "neither the one-time message treatment (Δ = 1.32, t(139) = 1.52, p = 0.066, Benjamini-Hochberg adjusted p = 0.082)... significantly increased the average number of facts shared relative to no facilitation.",
       "effect_page": 11,
       "estimate_id": "E1_1",
       "role": "main",
       "_quote_parts": [
        [
-        "However, we find that LLM facilitation increased information sharing relative to all other conditions: Δ = 2.9, t(138) = 3.58, p < 0.001 , B-H adjusted p = 0.001 for “None”",
+        "neither the one-time message treatment (Δ = 1.32, t(139) = 1.52, p = 0.066, Benjamini-Hochberg adjusted p = 0.082)... significantly increased the average number of facts shared relative to no facilitation.",
         11
        ]
       ]
      },
      {
-      "measure": "Total number of facts surfaced by a group",
-      "measure_unit": "Count",
-      "outcome_class": "performance",
-      "finding_type": {
-       "value": "productivity_time",
-       "proposed": null
-      },
-      "measure_kind": {
-       "value": "output_count",
-       "proposed": null
-      },
-      "direction": "up",
-      "subgroup": "full sample",
-      "horizon": null,
-      "measured_on": "output",
-      "statistic": null,
-      "cluster_level": null,
-      "estimated": false,
-      "source": "text",
-      "outcome": "O1",
-      "estimate": "E1_2",
-      "estimand_id": "E1",
-      "confidence": {
-       "results": {
-        "level": "medium",
-        "notes": "supporting; mapped from text"
-       }
-      },
-      "arm": "T3",
-      "vs_arm": "C",
-      "contrast_type": {
-       "value": "ai_vs_no_ai",
-       "proposed": null
-      },
-      "estimand_type": "itt",
-      "n": null,
-      "n_obs": null,
-      "mean": null,
-      "sd": null,
-      "effect_reported": "0.61",
-      "effect_value": 0.61,
-      "effect_type": {
-       "value": "standardized_difference",
-       "proposed": null
-      },
-      "effect_units": "SDs",
-      "se": null,
-      "ci_low": null,
-      "ci_high": null,
-      "p_value": null,
-      "p_reported": null,
-      "is_main": false,
-      "result_notes": "supporting: Cohen's d",
-      "stats_quote": "To contextualize the observed increase in information coverage with LLM facilitation relative to no facilitation (“LLM” vs. “None”), the effect size (Cohen’s𝑑) is 0.61",
-      "stats_page": 11,
-      "effect_quote": "To contextualize the observed increase in information coverage with LLM facilitation relative to no facilitation (“LLM” vs. “None”), the effect size (Cohen’s𝑑) is 0.61",
-      "effect_page": 11,
-      "estimate_id": "E1_2",
-      "role": "supporting",
-      "_quote_parts": [
-       [
-        "To contextualize the observed increase in information coverage with LLM facilitation relative to no facilitation (“LLM” vs. “None”), the effect size (Cohen’s𝑑) is 0.61",
-        11
-       ]
-      ]
-     },
-     {
-      "measure": "Total number of facts surfaced by a group",
-      "measure_unit": "Count",
+      "measure": "Total number of distinct facts surfaced by a group",
+      "measure_unit": "count",
       "outcome_class": "performance",
       "finding_type": {
        "value": "productivity_time",
@@ -1050,47 +1031,49 @@
         "notes": "main; mapped from text"
        }
       },
-      "arm": "T1",
+      "arm": "C3",
       "vs_arm": "C",
       "contrast_type": {
-       "value": "other",
-       "proposed": null
+       "value": "ai_vs_no_ai",
+       "proposed": "no_ai_vs_no_ai"
       },
       "estimand_type": "itt",
       "n": null,
       "n_obs": null,
       "mean": null,
       "sd": null,
-      "effect_reported": "Δ = 1.32",
-      "effect_value": 1.32,
+      "effect_reported": "Δ = 0.43",
+      "effect_value": 0.43,
       "effect_type": {
        "value": "mean_difference",
        "proposed": null
       },
-      "effect_units": "facts",
+      "effect_units": null,
       "se": null,
       "ci_low": null,
       "ci_high": null,
-      "p_value": 0.066,
+      "p_value": 0.31,
       "p_reported": null,
       "is_main": true,
-      "result_notes": "main: Independent-samples t-test — Primary estimate of the effect in the text",
-      "stats_quote": "As illustrated in Figure 3A, we find that neither the one-time message treatment (Δ = 1.32, t(139) = 1.52, p = 0.066, Benjamini-Hochberg adjusted p = 0.082)",
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
+      "result_notes": "main: difference in means — Main text reports the primary contrast for human facilitation vs no facilitation.",
+      "stats_quote": "nor human facilitation (Δ = 0.43, t(138) = 0.51, unadjusted and B-H adjusted p = 0.31) significantly increased the average number of facts shared relative to no facilitation.",
       "stats_page": 11,
-      "effect_quote": "As illustrated in Figure 3A, we find that neither the one-time message treatment (Δ = 1.32, t(139) = 1.52, p = 0.066, Benjamini-Hochberg adjusted p = 0.082)",
+      "effect_quote": "nor human facilitation (Δ = 0.43, t(138) = 0.51, unadjusted and B-H adjusted p = 0.31) significantly increased the average number of facts shared relative to no facilitation.",
       "effect_page": 11,
       "estimate_id": "E2_1",
       "role": "main",
       "_quote_parts": [
        [
-        "As illustrated in Figure 3A, we find that neither the one-time message treatment (Δ = 1.32, t(139) = 1.52, p = 0.066, Benjamini-Hochberg adjusted p = 0.082)",
+        "nor human facilitation (Δ = 0.43, t(138) = 0.51, unadjusted and B-H adjusted p = 0.31) significantly increased the average number of facts shared relative to no facilitation.",
         11
        ]
       ]
      },
      {
-      "measure": "Total number of facts surfaced by a group",
-      "measure_unit": "Count",
+      "measure": "Total number of distinct facts surfaced by a group",
+      "measure_unit": "count",
       "outcome_class": "performance",
       "finding_type": {
        "value": "productivity_time",
@@ -1117,10 +1100,10 @@
         "notes": "main; mapped from text"
        }
       },
-      "arm": "T2",
+      "arm": "T1",
       "vs_arm": "C",
       "contrast_type": {
-       "value": "other",
+       "value": "ai_vs_no_ai",
        "proposed": null
       },
       "estimand_type": "itt",
@@ -1128,36 +1111,169 @@
       "n_obs": null,
       "mean": null,
       "sd": null,
-      "effect_reported": "Δ = 0.43",
-      "effect_value": 0.43,
+      "effect_reported": "Δ = 2.9",
+      "effect_value": 2.9,
       "effect_type": {
        "value": "mean_difference",
        "proposed": null
       },
-      "effect_units": "facts",
+      "effect_units": null,
       "se": null,
       "ci_low": null,
       "ci_high": null,
-      "p_value": 0.31,
-      "p_reported": null,
+      "p_value": null,
+      "p_reported": "< 0.001",
       "is_main": true,
-      "result_notes": "main: Independent-samples t-test — Primary estimate of the effect in the text",
-      "stats_quote": "nor human facilitation (Δ = 0.43, t(138) = 0.51, unadjusted and B-H adjusted p = 0.31) significantly increased the average number of facts shared relative to no facilitation.",
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
+      "result_notes": "main: difference in means — Main text highlights the significant impact of the LLM vs no facilitation.",
+      "stats_quote": "However, we find that LLM facilitation increased information sharing relative to all other conditions: Δ = 2.9, t(138) = 3.58, p < 0.001 , B-H adjusted p = 0.001 for “None”;",
       "stats_page": 11,
-      "effect_quote": "nor human facilitation (Δ = 0.43, t(138) = 0.51, unadjusted and B-H adjusted p = 0.31) significantly increased the average number of facts shared relative to no facilitation.",
+      "effect_quote": "However, we find that LLM facilitation increased information sharing relative to all other conditions: Δ = 2.9, t(138) = 3.58, p < 0.001 , B-H adjusted p = 0.001 for “None”;",
       "effect_page": 11,
       "estimate_id": "E3_1",
       "role": "main",
       "_quote_parts": [
        [
-        "nor human facilitation (Δ = 0.43, t(138) = 0.51, unadjusted and B-H adjusted p = 0.31) significantly increased the average number of facts shared relative to no facilitation.",
+        "However, we find that LLM facilitation increased information sharing relative to all other conditions: Δ = 2.9, t(138) = 3.58, p < 0.001 , B-H adjusted p = 0.001 for “None”;",
         11
        ]
       ]
      },
      {
-      "measure": "Total number of facts surfaced by a group",
-      "measure_unit": "Count",
+      "measure": "Total number of distinct facts surfaced by a group",
+      "measure_unit": "count",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "output_count",
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "text",
+      "outcome": "O1",
+      "estimate": "E3_2",
+      "estimand_id": "E3",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "supporting; mapped from text"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "0.61",
+      "effect_value": 0.61,
+      "effect_type": {
+       "value": "standardized_difference",
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": false,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
+      "result_notes": "supporting: Cohen's d",
+      "stats_quote": "To contextualize the observed increase in information coverage with LLM facilitation relative to no facilitation (“LLM” vs. “None”), the effect size (Cohen’s 𝑑) is 0.61, indicating a moderate-to-large practical effect of LLM facilitation on information coverage.",
+      "stats_page": 11,
+      "effect_quote": "To contextualize the observed increase in information coverage with LLM facilitation relative to no facilitation (“LLM” vs. “None”), the effect size (Cohen’s 𝑑) is 0.61, indicating a moderate-to-large practical effect of LLM facilitation on information coverage.",
+      "effect_page": 11,
+      "estimate_id": "E3_2",
+      "role": "supporting",
+      "_quote_parts": [
+       [
+        "To contextualize the observed increase in information coverage with LLM facilitation relative to no facilitation (“LLM” vs. “None”), the effect size (Cohen’s 𝑑) is 0.61, indicating a moderate-to-large practical effect of LLM facilitation on information coverage.",
+        11
+       ]
+      ]
+     },
+     {
+      "measure": "Total number of distinct facts surfaced by a group",
+      "measure_unit": "count",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "output_count",
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "text",
+      "outcome": "O1",
+      "estimate": "E4_1",
+      "estimand_id": "E4",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from text"
+       }
+      },
+      "arm": "C2",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm; no reference statistics printed",
+      "stats_quote": "A one-time message (“Message”, N=71 groups), in which the group was shown a message saying “People may have different information",
+      "stats_page": 5,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "E4_1",
+      "role": "reference",
+      "_quote_parts": []
+     },
+     {
+      "measure": "Total number of distinct facts surfaced by a group",
+      "measure_unit": "count",
       "outcome_class": "performance",
       "finding_type": {
        "value": "productivity_time",
@@ -1185,69 +1301,7 @@
        }
       },
       "arm": "T1",
-      "vs_arm": null,
-      "contrast_type": {
-       "value": null,
-       "proposed": null
-      },
-      "estimand_type": null,
-      "n": null,
-      "n_obs": null,
-      "mean": null,
-      "sd": null,
-      "effect_reported": null,
-      "effect_value": null,
-      "effect_type": {
-       "value": null,
-       "proposed": null
-      },
-      "effect_units": null,
-      "se": null,
-      "ci_low": null,
-      "ci_high": null,
-      "p_value": null,
-      "p_reported": null,
-      "is_main": true,
-      "result_notes": "reference arm; no reference statistics printed",
-      "stats_quote": "A one-time message (“Message”, N=71 groups), in which the group was shown a message saying “People may have different information about what is being discussed in this meeting, so encourage everyone to share all of the relevant information they have.”",
-      "stats_page": 5,
-      "effect_quote": null,
-      "effect_page": null,
-      "estimate_id": "E4_1",
-      "role": "reference",
-      "_quote_parts": []
-     },
-     {
-      "measure": "Total number of facts surfaced by a group",
-      "measure_unit": "Count",
-      "outcome_class": "performance",
-      "finding_type": {
-       "value": "productivity_time",
-       "proposed": null
-      },
-      "measure_kind": {
-       "value": "output_count",
-       "proposed": null
-      },
-      "direction": "up",
-      "subgroup": "full sample",
-      "horizon": null,
-      "measured_on": "output",
-      "statistic": null,
-      "cluster_level": null,
-      "estimated": false,
-      "source": "text",
-      "outcome": "O1",
-      "estimate": "E4_1",
-      "estimand_id": "E4",
-      "confidence": {
-       "results": {
-        "level": "medium",
-        "notes": "main; mapped from text"
-       }
-      },
-      "arm": "T3",
-      "vs_arm": "T1",
+      "vs_arm": "C2",
       "contrast_type": {
        "value": "ai_vs_no_ai",
        "proposed": null
@@ -1257,36 +1311,38 @@
       "n_obs": null,
       "mean": null,
       "sd": null,
-      "effect_reported": "Δ= 1.58",
+      "effect_reported": "Δ = 1.58",
       "effect_value": 1.58,
       "effect_type": {
        "value": "mean_difference",
        "proposed": null
       },
-      "effect_units": "facts",
+      "effect_units": null,
       "se": null,
       "ci_low": null,
       "ci_high": null,
       "p_value": 0.021,
       "p_reported": null,
       "is_main": true,
-      "result_notes": "main: Independent-samples t-test — Primary estimate of the effect in the text",
-      "stats_quote": "Δ= 1.58, t(139) = 2.1, p = 0.021, B-H adjusted p = 0.035 for “Message”",
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
+      "result_notes": "main: difference in means — Main text reporting the primary contrast of LLM vs Message.",
+      "stats_quote": "Δ= 1.58, t(139) = 2.1, p = 0.021, B-H adjusted p = 0.035 for “Message”;",
       "stats_page": 11,
-      "effect_quote": "Δ= 1.58, t(139) = 2.1, p = 0.021, B-H adjusted p = 0.035 for “Message”",
+      "effect_quote": "Δ= 1.58, t(139) = 2.1, p = 0.021, B-H adjusted p = 0.035 for “Message”;",
       "effect_page": 11,
       "estimate_id": "E4_1",
       "role": "main",
       "_quote_parts": [
        [
-        "Δ= 1.58, t(139) = 2.1, p = 0.021, B-H adjusted p = 0.035 for “Message”",
+        "Δ= 1.58, t(139) = 2.1, p = 0.021, B-H adjusted p = 0.035 for “Message”;",
         11
        ]
       ]
      },
      {
-      "measure": "Total number of facts surfaced by a group",
-      "measure_unit": "Count",
+      "measure": "Total number of distinct facts surfaced by a group",
+      "measure_unit": "count",
       "outcome_class": "performance",
       "finding_type": {
        "value": "productivity_time",
@@ -1313,7 +1369,7 @@
         "notes": "main; mapped from text"
        }
       },
-      "arm": "T2",
+      "arm": "C3",
       "vs_arm": null,
       "contrast_type": {
        "value": null,
@@ -1347,8 +1403,8 @@
       "_quote_parts": []
      },
      {
-      "measure": "Total number of facts surfaced by a group",
-      "measure_unit": "Count",
+      "measure": "Total number of distinct facts surfaced by a group",
+      "measure_unit": "count",
       "outcome_class": "performance",
       "finding_type": {
        "value": "productivity_time",
@@ -1375,8 +1431,8 @@
         "notes": "main; mapped from text"
        }
       },
-      "arm": "T3",
-      "vs_arm": "T2",
+      "arm": "T1",
+      "vs_arm": "C3",
       "contrast_type": {
        "value": "ai_vs_no_ai",
        "proposed": null
@@ -1386,43 +1442,45 @@
       "n_obs": null,
       "mean": null,
       "sd": null,
-      "effect_reported": "Δ= 2.47",
+      "effect_reported": "Δ = 2.47",
       "effect_value": 2.47,
       "effect_type": {
        "value": "mean_difference",
        "proposed": null
       },
-      "effect_units": "facts",
+      "effect_units": null,
       "se": null,
       "ci_low": null,
       "ci_high": null,
       "p_value": null,
       "p_reported": "< 0.001",
       "is_main": true,
-      "result_notes": "main: Independent-samples t-test — Primary estimate of the effect in the text",
-      "stats_quote": "andΔ= 2.47, t(138) = 3.38, p < 0.001 , B-H adjusted p = 0.001 for “Human”",
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
+      "result_notes": "main: difference in means — Main text reporting the primary contrast of LLM vs Human.",
+      "stats_quote": "and Δ= 2.47, t(138) = 3.38, p < 0.001 , B-H adjusted p = 0.001 for “Human”.",
       "stats_page": 11,
-      "effect_quote": "andΔ= 2.47, t(138) = 3.38, p < 0.001 , B-H adjusted p = 0.001 for “Human”",
+      "effect_quote": "and Δ= 2.47, t(138) = 3.38, p < 0.001 , B-H adjusted p = 0.001 for “Human”.",
       "effect_page": 11,
       "estimate_id": "E5_1",
       "role": "main",
       "_quote_parts": [
        [
-        "andΔ= 2.47, t(138) = 3.38, p < 0.001 , B-H adjusted p = 0.001 for “Human”",
+        "and Δ= 2.47, t(138) = 3.38, p < 0.001 , B-H adjusted p = 0.001 for “Human”.",
         11
        ]
       ]
      },
      {
       "measure": "Discussion fact density",
-      "measure_unit": "Ratio",
+      "measure_unit": "ratio",
       "outcome_class": "performance",
       "finding_type": {
-       "value": "other",
+       "value": "productivity_time",
        "proposed": null
       },
       "measure_kind": {
-       "value": "other",
+       "value": "throughput",
        "proposed": null
       },
       "direction": "up",
@@ -1433,7 +1491,7 @@
       "cluster_level": null,
       "estimated": false,
       "source": "text",
-      "outcome": "O2",
+      "outcome": "O3",
       "estimate": "E7_1",
       "estimand_id": "E7",
       "confidence": {
@@ -1477,14 +1535,14 @@
      },
      {
       "measure": "Discussion fact density",
-      "measure_unit": "Ratio",
+      "measure_unit": "ratio",
       "outcome_class": "performance",
       "finding_type": {
-       "value": "other",
+       "value": "productivity_time",
        "proposed": null
       },
       "measure_kind": {
-       "value": "other",
+       "value": "throughput",
        "proposed": null
       },
       "direction": "up",
@@ -1495,7 +1553,7 @@
       "cluster_level": null,
       "estimated": false,
       "source": "text",
-      "outcome": "O2",
+      "outcome": "O3",
       "estimate": "E7_1",
       "estimand_id": "E7",
       "confidence": {
@@ -1504,7 +1562,7 @@
         "notes": "main; mapped from text"
        }
       },
-      "arm": "T3",
+      "arm": "T1",
       "vs_arm": "C",
       "contrast_type": {
        "value": "ai_vs_no_ai",
@@ -1521,30 +1579,32 @@
        "value": "mean_difference",
        "proposed": null
       },
-      "effect_units": "ratio",
+      "effect_units": null,
       "se": null,
       "ci_low": 0.025,
       "ci_high": 0.109,
       "p_value": 0.002,
       "p_reported": null,
       "is_main": true,
-      "result_notes": "main: Independent-samples t-test — Primary estimate of the effect in the text",
-      "stats_quote": "ratio of covered facts to the number of non-facilitator messages in the discussion ( Δ = 0.067, 95% CI [0.025, 0.109], t(138) = 3.17, p = 0.002; see Figure 3B)",
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
+      "result_notes": "main: difference in means — Main text reporting the effect on discussion fact density.",
+      "stats_quote": "find that LLM-facilitated discussions were more information dense than unfacilitated discussions on average, where density is defined as the ratio of covered facts to the number of non-facilitator messages in the discussion ( Δ = 0.067, 95% CI [0.025, 0.109], t(138) = 3.17, p = 0.002; see Figure 3B)",
       "stats_page": 11,
-      "effect_quote": "ratio of covered facts to the number of non-facilitator messages in the discussion ( Δ = 0.067, 95% CI [0.025, 0.109], t(138) = 3.17, p = 0.002; see Figure 3B)",
+      "effect_quote": "find that LLM-facilitated discussions were more information dense than unfacilitated discussions on average, where density is defined as the ratio of covered facts to the number of non-facilitator messages in the discussion ( Δ = 0.067, 95% CI [0.025, 0.109], t(138) = 3.17, p = 0.002; see Figure 3B)",
       "effect_page": 11,
       "estimate_id": "E7_1",
       "role": "main",
       "_quote_parts": [
        [
-        "ratio of covered facts to the number of non-facilitator messages in the discussion ( Δ = 0.067, 95% CI [0.025, 0.109], t(138) = 3.17, p = 0.002; see Figure 3B)",
+        "find that LLM-facilitated discussions were more information dense than unfacilitated discussions on average, where density is defined as the ratio of covered facts to the number of non-facilitator messages in the discussion ( Δ = 0.067, 95% CI [0.025, 0.109], t(138) = 3.17, p = 0.002; see Figure 3B)",
         11
        ]
       ]
      },
      {
-      "measure": "Gini coefficient of covered facts across options",
-      "measure_unit": "Gini coefficient",
+      "measure": "Gini coefficient of coverage across options",
+      "measure_unit": "index",
       "outcome_class": "performance",
       "finding_type": {
        "value": "performance_dispersion",
@@ -1562,7 +1622,7 @@
       "cluster_level": null,
       "estimated": false,
       "source": "text",
-      "outcome": "O3",
+      "outcome": "O4",
       "estimate": "E8_1",
       "estimand_id": "E8",
       "confidence": {
@@ -1605,8 +1665,8 @@
       "_quote_parts": []
      },
      {
-      "measure": "Gini coefficient of covered facts across options",
-      "measure_unit": "Gini coefficient",
+      "measure": "Gini coefficient of coverage across options",
+      "measure_unit": "index",
       "outcome_class": "performance",
       "finding_type": {
        "value": "performance_dispersion",
@@ -1624,7 +1684,7 @@
       "cluster_level": null,
       "estimated": false,
       "source": "text",
-      "outcome": "O3",
+      "outcome": "O4",
       "estimate": "E8_1",
       "estimand_id": "E8",
       "confidence": {
@@ -1633,7 +1693,7 @@
         "notes": "main; mapped from text"
        }
       },
-      "arm": "T3",
+      "arm": "T1",
       "vs_arm": "C",
       "contrast_type": {
        "value": "ai_vs_no_ai",
@@ -1650,37 +1710,39 @@
        "value": "mean_difference",
        "proposed": null
       },
-      "effect_units": "Gini coefficient",
+      "effect_units": null,
       "se": null,
       "ci_low": -0.091,
       "ci_high": -0.009,
       "p_value": 0.017,
       "p_reported": null,
       "is_main": true,
-      "result_notes": "main: Independent-samples t-test — Primary estimate of the effect in the text",
-      "stats_quote": "decrease in the average Gini coefficient of covered facts for each city (Δ = -0.05, 95% CI [-0.091, -0.009], t(138) = -2.42, p = 0.017; Figure 3C)",
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
+      "result_notes": "main: difference in means — Main text reporting the effect on the Gini coefficient across options.",
+      "stats_quote": "as suggested by the decrease in the average Gini coefficient of covered facts for each city (Δ = -0.05, 95% CI [-0.091, -0.009], t(138) = -2.42, p = 0.017; Figure 3C)",
       "stats_page": 11,
-      "effect_quote": "decrease in the average Gini coefficient of covered facts for each city (Δ = -0.05, 95% CI [-0.091, -0.009], t(138) = -2.42, p = 0.017; Figure 3C)",
+      "effect_quote": "as suggested by the decrease in the average Gini coefficient of covered facts for each city (Δ = -0.05, 95% CI [-0.091, -0.009], t(138) = -2.42, p = 0.017; Figure 3C)",
       "effect_page": 11,
       "estimate_id": "E8_1",
       "role": "main",
       "_quote_parts": [
        [
-        "decrease in the average Gini coefficient of covered facts for each city (Δ = -0.05, 95% CI [-0.091, -0.009], t(138) = -2.42, p = 0.017; Figure 3C)",
+        "as suggested by the decrease in the average Gini coefficient of covered facts for each city (Δ = -0.05, 95% CI [-0.091, -0.009], t(138) = -2.42, p = 0.017; Figure 3C)",
         11
        ]
       ]
      },
      {
-      "measure": "Minimum number of new facts shared by any member",
-      "measure_unit": "Count",
-      "outcome_class": "behaviour",
+      "measure": "Minimum number of distinct facts surfaced by an individual member",
+      "measure_unit": "count",
+      "outcome_class": "performance",
       "finding_type": {
-       "value": "other",
+       "value": "performance_dispersion",
        "proposed": null
       },
       "measure_kind": {
-       "value": null,
+       "value": "dispersion",
        "proposed": null
       },
       "direction": "up",
@@ -1691,7 +1753,7 @@
       "cluster_level": null,
       "estimated": false,
       "source": "text",
-      "outcome": "O4",
+      "outcome": "O5",
       "estimate": "E9_1",
       "estimand_id": "E9",
       "confidence": {
@@ -1734,15 +1796,15 @@
       "_quote_parts": []
      },
      {
-      "measure": "Minimum number of new facts shared by any member",
-      "measure_unit": "Count",
-      "outcome_class": "behaviour",
+      "measure": "Minimum number of distinct facts surfaced by an individual member",
+      "measure_unit": "count",
+      "outcome_class": "performance",
       "finding_type": {
-       "value": "other",
+       "value": "performance_dispersion",
        "proposed": null
       },
       "measure_kind": {
-       "value": null,
+       "value": "dispersion",
        "proposed": null
       },
       "direction": "up",
@@ -1753,7 +1815,7 @@
       "cluster_level": null,
       "estimated": false,
       "source": "text",
-      "outcome": "O4",
+      "outcome": "O5",
       "estimate": "E9_1",
       "estimand_id": "E9",
       "confidence": {
@@ -1762,7 +1824,7 @@
         "notes": "main; mapped from text"
        }
       },
-      "arm": "T3",
+      "arm": "T1",
       "vs_arm": "C",
       "contrast_type": {
        "value": "ai_vs_no_ai",
@@ -1779,14 +1841,16 @@
        "value": "mean_difference",
        "proposed": null
       },
-      "effect_units": "facts",
+      "effect_units": null,
       "se": null,
       "ci_low": 0.145,
       "ci_high": 0.684,
       "p_value": 0.003,
       "p_reported": null,
       "is_main": true,
-      "result_notes": "main: Independent-samples t-test — Primary estimate of the effect in the text",
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
+      "result_notes": "main: difference in means — Main text reports the impact of LLM facilitation on the minimum individual contribution.",
       "stats_quote": "LLM facilitation increased the minimum number of new facts (i.e., not previously covered in the group’s discussion) shared by any member of the group in comparison to no facilitation (Δ = 0.41, 95% CI [0.145, 0.684], t(138) = 3.04, p = 0.003)",
       "stats_page": 12,
       "effect_quote": "LLM facilitation increased the minimum number of new facts (i.e., not previously covered in the group’s discussion) shared by any member of the group in comparison to no facilitation (Δ = 0.41, 95% CI [0.145, 0.684], t(138) = 3.04, p = 0.003)",
@@ -1801,12 +1865,12 @@
       ]
      },
      {
-      "measure": "Full participation rate",
-      "measure_unit": "Share of groups",
+      "measure": "Groups achieving full participation",
+      "measure_unit": "percentage",
       "outcome_class": "behaviour",
       "finding_type": {
        "value": "other",
-       "proposed": null
+       "proposed": "participation rate"
       },
       "measure_kind": {
        "value": null,
@@ -1815,12 +1879,12 @@
       "direction": "up",
       "subgroup": "full sample",
       "horizon": null,
-      "measured_on": "worker",
+      "measured_on": "output",
       "statistic": null,
       "cluster_level": null,
       "estimated": false,
       "source": "text",
-      "outcome": "O6",
+      "outcome": "O7",
       "estimate": "E12_1",
       "estimand_id": "E12",
       "confidence": {
@@ -1854,7 +1918,7 @@
       "p_reported": null,
       "is_main": true,
       "result_notes": "reference arm",
-      "stats_quote": "However, while only 39%, 44%, and 47% of groups achieved contribution from all members in the “None”, “Message”, and “Human” conditions respectively, 61% of LLM-facilitated groups had all members contribute at least one new fact (𝜒 2(3, 𝑁= 281) = 8.10, p = 0.044)",
+      "stats_quote": "However, while only 39%, 44%, and 47% of groups achieved contribution from all members in the “None”, “Message”, and “Human” conditions respectively, 61% of LLM-facilitated groups had all members contribute at least one new fact",
       "stats_page": 13,
       "effect_quote": null,
       "effect_page": null,
@@ -1862,18 +1926,18 @@
       "role": "reference",
       "_quote_parts": [
        [
-        "However, while only 39%, 44%, and 47% of groups achieved contribution from all members in the “None”, “Message”, and “Human” conditions respectively, 61% of LLM-facilitated groups had all members contribute at least one new fact (𝜒 2(3, 𝑁= 281) = 8.10, p = 0.044)",
+        "However, while only 39%, 44%, and 47% of groups achieved contribution from all members in the “None”, “Message”, and “Human” conditions respectively, 61% of LLM-facilitated groups had all members contribute at least one new fact",
         13
        ]
       ]
      },
      {
-      "measure": "Full participation rate",
-      "measure_unit": "Share of groups",
+      "measure": "Groups achieving full participation",
+      "measure_unit": "percentage",
       "outcome_class": "behaviour",
       "finding_type": {
        "value": "other",
-       "proposed": null
+       "proposed": "participation rate"
       },
       "measure_kind": {
        "value": null,
@@ -1882,12 +1946,12 @@
       "direction": "up",
       "subgroup": "full sample",
       "horizon": null,
-      "measured_on": "worker",
+      "measured_on": "output",
       "statistic": null,
       "cluster_level": null,
       "estimated": false,
       "source": "text",
-      "outcome": "O6",
+      "outcome": "O7",
       "estimate": "E12_1",
       "estimand_id": "E12",
       "confidence": {
@@ -1896,7 +1960,7 @@
         "notes": "main; mapped from text"
        }
       },
-      "arm": "T3",
+      "arm": "T1",
       "vs_arm": "C",
       "contrast_type": {
        "value": "ai_vs_no_ai",
@@ -1913,30 +1977,712 @@
        "value": null,
        "proposed": null
       },
-      "effect_units": "percent",
+      "effect_units": "percentage",
       "se": null,
       "ci_low": null,
       "ci_high": null,
-      "p_value": 0.044,
+      "p_value": null,
       "p_reported": null,
       "is_main": true,
-      "result_notes": "main: Difference in proportions — Only estimate of full participation rate effect provided in the text",
-      "stats_quote": "However, while only 39%, 44%, and 47% of groups achieved contribution from all members in the “None”, “Message”, and “Human” conditions respectively, 61% of LLM-facilitated groups had all members contribute at least one new fact (𝜒 2(3, 𝑁= 281) = 8.10, p = 0.044)",
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
+      "result_notes": "main: per-arm means — Text states the means for groups achieving full participation.",
+      "stats_quote": "However, while only 39%, 44%, and 47% of groups achieved contribution from all members in the “None”, “Message”, and “Human” conditions respectively, 61% of LLM-facilitated groups had all members contribute at least one new fact",
       "stats_page": 13,
-      "effect_quote": "However, while only 39%, 44%, and 47% of groups achieved contribution from all members in the “None”, “Message”, and “Human” conditions respectively, 61% of LLM-facilitated groups had all members contribute at least one new fact (𝜒 2(3, 𝑁= 281) = 8.10, p = 0.044)",
+      "effect_quote": "However, while only 39%, 44%, and 47% of groups achieved contribution from all members in the “None”, “Message”, and “Human” conditions respectively, 61% of LLM-facilitated groups had all members contribute at least one new fact",
       "effect_page": 13,
       "estimate_id": "E12_1",
       "role": "main",
       "_quote_parts": [
        [
-        "However, while only 39%, 44%, and 47% of groups achieved contribution from all members in the “None”, “Message”, and “Human” conditions respectively, 61% of LLM-facilitated groups had all members contribute at least one new fact (𝜒 2(3, 𝑁= 281) = 8.10, p = 0.044)",
+        "However, while only 39%, 44%, and 47% of groups achieved contribution from all members in the “None”, “Message”, and “Human” conditions respectively, 61% of LLM-facilitated groups had all members contribute at least one new fact",
         13
        ]
       ]
      },
      {
-      "measure": "Selection of the optimal option (Eldoron)",
-      "measure_unit": "Share of groups",
+      "measure": "Groups achieving full participation",
+      "measure_unit": "percentage",
+      "outcome_class": "behaviour",
+      "finding_type": {
+       "value": "other",
+       "proposed": "participation rate"
+      },
+      "measure_kind": {
+       "value": null,
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "text",
+      "outcome": "O7",
+      "estimate": "E13_1",
+      "estimand_id": "E13",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from text"
+       }
+      },
+      "arm": "C2",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": 44,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm",
+      "stats_quote": "However, while only 39%, 44%, and 47% of groups achieved contribution from all members in the “None”, “Message”, and “Human” conditions respectively, 61% of LLM-facilitated groups had all members contribute at least one new fact",
+      "stats_page": 13,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "E13_1",
+      "role": "reference",
+      "_quote_parts": [
+       [
+        "However, while only 39%, 44%, and 47% of groups achieved contribution from all members in the “None”, “Message”, and “Human” conditions respectively, 61% of LLM-facilitated groups had all members contribute at least one new fact",
+        13
+       ]
+      ]
+     },
+     {
+      "measure": "Groups achieving full participation",
+      "measure_unit": "percentage",
+      "outcome_class": "behaviour",
+      "finding_type": {
+       "value": "other",
+       "proposed": "participation rate"
+      },
+      "measure_kind": {
+       "value": null,
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "text",
+      "outcome": "O7",
+      "estimate": "E13_1",
+      "estimand_id": "E13",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from text"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C2",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": null,
+      "mean": 61,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": "percentage",
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
+      "result_notes": "main: per-arm means — Text states the means for groups achieving full participation.",
+      "stats_quote": "However, while only 39%, 44%, and 47% of groups achieved contribution from all members in the “None”, “Message”, and “Human” conditions respectively, 61% of LLM-facilitated groups had all members contribute at least one new fact",
+      "stats_page": 13,
+      "effect_quote": "However, while only 39%, 44%, and 47% of groups achieved contribution from all members in the “None”, “Message”, and “Human” conditions respectively, 61% of LLM-facilitated groups had all members contribute at least one new fact",
+      "effect_page": 13,
+      "estimate_id": "E13_1",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "However, while only 39%, 44%, and 47% of groups achieved contribution from all members in the “None”, “Message”, and “Human” conditions respectively, 61% of LLM-facilitated groups had all members contribute at least one new fact",
+        13
+       ]
+      ]
+     },
+     {
+      "measure": "Groups achieving full participation",
+      "measure_unit": "percentage",
+      "outcome_class": "behaviour",
+      "finding_type": {
+       "value": "other",
+       "proposed": "participation rate"
+      },
+      "measure_kind": {
+       "value": null,
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "text",
+      "outcome": "O7",
+      "estimate": "E14_1",
+      "estimand_id": "E14",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from text"
+       }
+      },
+      "arm": "C3",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": 47,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm",
+      "stats_quote": "However, while only 39%, 44%, and 47% of groups achieved contribution from all members in the “None”, “Message”, and “Human” conditions respectively, 61% of LLM-facilitated groups had all members contribute at least one new fact",
+      "stats_page": 13,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "E14_1",
+      "role": "reference",
+      "_quote_parts": [
+       [
+        "However, while only 39%, 44%, and 47% of groups achieved contribution from all members in the “None”, “Message”, and “Human” conditions respectively, 61% of LLM-facilitated groups had all members contribute at least one new fact",
+        13
+       ]
+      ]
+     },
+     {
+      "measure": "Groups achieving full participation",
+      "measure_unit": "percentage",
+      "outcome_class": "behaviour",
+      "finding_type": {
+       "value": "other",
+       "proposed": "participation rate"
+      },
+      "measure_kind": {
+       "value": null,
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "text",
+      "outcome": "O7",
+      "estimate": "E14_1",
+      "estimand_id": "E14",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from text"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C3",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": null,
+      "mean": 61,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": "percentage",
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
+      "result_notes": "main: per-arm means — Text states the means for groups achieving full participation.",
+      "stats_quote": "However, while only 39%, 44%, and 47% of groups achieved contribution from all members in the “None”, “Message”, and “Human” conditions respectively, 61% of LLM-facilitated groups had all members contribute at least one new fact",
+      "stats_page": 13,
+      "effect_quote": "However, while only 39%, 44%, and 47% of groups achieved contribution from all members in the “None”, “Message”, and “Human” conditions respectively, 61% of LLM-facilitated groups had all members contribute at least one new fact",
+      "effect_page": 13,
+      "estimate_id": "E14_1",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "However, while only 39%, 44%, and 47% of groups achieved contribution from all members in the “None”, “Message”, and “Human” conditions respectively, 61% of LLM-facilitated groups had all members contribute at least one new fact",
+        13
+       ]
+      ]
+     },
+     {
+      "measure": "Number of messages sent by the facilitator",
+      "measure_unit": "count",
+      "outcome_class": "behaviour",
+      "finding_type": {
+       "value": "other",
+       "proposed": "facilitator activity"
+      },
+      "measure_kind": {
+       "value": null,
+       "proposed": null
+      },
+      "direction": "neutral",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "text",
+      "outcome": "O8",
+      "estimate": "E15_1",
+      "estimand_id": "E15",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from text"
+       }
+      },
+      "arm": "C3",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": 9,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm",
+      "stats_quote": "Human facilitators communicated more frequently, sending 9 messages to their group on average, while the LLM facilitator sent an average of 7 messages (by design, as detailed in Appendix D; t(138) = 2.74, p = 0.007)",
+      "stats_page": 11,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "E15_1",
+      "role": "reference",
+      "_quote_parts": [
+       [
+        "Human facilitators communicated more frequently, sending 9 messages to their group on average, while the LLM facilitator sent an average of 7 messages (by design, as detailed in Appendix D; t(138) = 2.74, p = 0.007)",
+        11
+       ]
+      ]
+     },
+     {
+      "measure": "Number of messages sent by the facilitator",
+      "measure_unit": "count",
+      "outcome_class": "behaviour",
+      "finding_type": {
+       "value": "other",
+       "proposed": "facilitator activity"
+      },
+      "measure_kind": {
+       "value": null,
+       "proposed": null
+      },
+      "direction": "neutral",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "text",
+      "outcome": "O8",
+      "estimate": "E15_1",
+      "estimand_id": "E15",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from text"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C3",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": null,
+      "mean": 7,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": 0.007,
+      "p_reported": null,
+      "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
+      "result_notes": "main: per-arm means and test — Main text comparing the behaviors of Human and LLM facilitators.",
+      "stats_quote": "Human facilitators communicated more frequently, sending 9 messages to their group on average, while the LLM facilitator sent an average of 7 messages (by design, as detailed in Appendix D; t(138) = 2.74, p = 0.007)",
+      "stats_page": 11,
+      "effect_quote": "Human facilitators communicated more frequently, sending 9 messages to their group on average, while the LLM facilitator sent an average of 7 messages (by design, as detailed in Appendix D; t(138) = 2.74, p = 0.007)",
+      "effect_page": 11,
+      "estimate_id": "E15_1",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "Human facilitators communicated more frequently, sending 9 messages to their group on average, while the LLM facilitator sent an average of 7 messages (by design, as detailed in Appendix D; t(138) = 2.74, p = 0.007)",
+        11
+       ]
+      ]
+     },
+     {
+      "measure": "Average length of facilitator messages",
+      "measure_unit": "words",
+      "outcome_class": "behaviour",
+      "finding_type": {
+       "value": "other",
+       "proposed": "message length"
+      },
+      "measure_kind": {
+       "value": null,
+       "proposed": null
+      },
+      "direction": "neutral",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "text",
+      "outcome": "O9",
+      "estimate": "E16_1",
+      "estimand_id": "E16",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from text"
+       }
+      },
+      "arm": "C3",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": 9,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm",
+      "stats_quote": "yet the average human facilitator message was much shorter with a length of 9 words, compared to the average LLM ... message containing 79 words.",
+      "stats_page": 11,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "E16_1",
+      "role": "reference",
+      "_quote_parts": [
+       [
+        "yet the average human facilitator message was much shorter with a length of 9 words, compared to the average LLM ... message containing 79 words.",
+        11
+       ]
+      ]
+     },
+     {
+      "measure": "Average length of facilitator messages",
+      "measure_unit": "words",
+      "outcome_class": "behaviour",
+      "finding_type": {
+       "value": "other",
+       "proposed": "message length"
+      },
+      "measure_kind": {
+       "value": null,
+       "proposed": null
+      },
+      "direction": "neutral",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "text",
+      "outcome": "O9",
+      "estimate": "E16_1",
+      "estimand_id": "E16",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from text"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C3",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": null,
+      "mean": 79,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": "words",
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
+      "result_notes": "main: per-arm means — Main text comparing the message length of Human and LLM facilitators.",
+      "stats_quote": "yet the average human facilitator message was much shorter with a length of 9 words, compared to the average LLM ... message containing 79 words.",
+      "stats_page": 11,
+      "effect_quote": "yet the average human facilitator message was much shorter with a length of 9 words, compared to the average LLM ... message containing 79 words.",
+      "effect_page": 11,
+      "estimate_id": "E16_1",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "yet the average human facilitator message was much shorter with a length of 9 words, compared to the average LLM ... message containing 79 words.",
+        11
+       ]
+      ]
+     },
+     {
+      "measure": "Proportion of facilitator messages directly addressing a group member",
+      "measure_unit": "percentage",
+      "outcome_class": "behaviour",
+      "finding_type": {
+       "value": "other",
+       "proposed": "targeted communication"
+      },
+      "measure_kind": {
+       "value": null,
+       "proposed": null
+      },
+      "direction": "neutral",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "text",
+      "outcome": "O10",
+      "estimate": "E17_1",
+      "estimand_id": "E17",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from text"
+       }
+      },
+      "arm": "C3",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": 25,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm",
+      "stats_quote": "On average, 25% of a human facilitator’s messages in a discussion directly addressed a group member, while LLM facilitators did so in 68% of the messages they shared within a single discussion",
+      "stats_page": 12,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "E17_1",
+      "role": "reference",
+      "_quote_parts": [
+       [
+        "On average, 25% of a human facilitator’s messages in a discussion directly addressed a group member, while LLM facilitators did so in 68% of the messages they shared within a single discussion",
+        12
+       ]
+      ]
+     },
+     {
+      "measure": "Proportion of facilitator messages directly addressing a group member",
+      "measure_unit": "percentage",
+      "outcome_class": "behaviour",
+      "finding_type": {
+       "value": "other",
+       "proposed": "targeted communication"
+      },
+      "measure_kind": {
+       "value": null,
+       "proposed": null
+      },
+      "direction": "neutral",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "text",
+      "outcome": "O10",
+      "estimate": "E17_1",
+      "estimand_id": "E17",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from text"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C3",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": null,
+      "mean": 68,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": "percentage",
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
+      "result_notes": "main: per-arm means — Main text comparing direct addressing between facilitators.",
+      "stats_quote": "On average, 25% of a human facilitator’s messages in a discussion directly addressed a group member, while LLM facilitators did so in 68% of the messages they shared within a single discussion",
+      "stats_page": 12,
+      "effect_quote": "On average, 25% of a human facilitator’s messages in a discussion directly addressed a group member, while LLM facilitators did so in 68% of the messages they shared within a single discussion",
+      "effect_page": 12,
+      "estimate_id": "E17_1",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "On average, 25% of a human facilitator’s messages in a discussion directly addressed a group member, while LLM facilitators did so in 68% of the messages they shared within a single discussion",
+        12
+       ]
+      ]
+     },
+     {
+      "measure": "Proportion of groups selecting the optimal choice (Eldoron)",
+      "measure_unit": "percentage",
       "outcome_class": "performance",
       "finding_type": {
        "value": "productivity_quality",
@@ -1954,9 +2700,9 @@
       "cluster_level": null,
       "estimated": false,
       "source": "text",
-      "outcome": "O7",
-      "estimate": "E13_1",
-      "estimand_id": "E13",
+      "outcome": "O11",
+      "estimate": "E18_1",
+      "estimand_id": "E18",
       "confidence": {
        "results": {
         "level": "medium",
@@ -1988,22 +2734,22 @@
       "p_reported": null,
       "is_main": true,
       "result_notes": "reference arm",
-      "stats_quote": "Defining a group’s collective choice as the option chosen by a majority, Eldoron (the optimal choice) was chosen by 31% of unfacilitated groups, 21% of groups presented with the one-time message, 30% of groups facilitated by a human, and 23% of groups facilitated by an LLM; however, these proportions are not statistically distinguishable from one another (𝜒 2(3, 𝑁= 281) = 2.85, p = 0.42).",
+      "stats_quote": "Eldoron (the optimal choice) was chosen by 31% of unfacilitated groups, 21% of groups presented with the one-time message, 30% of groups facilitated by a human, and 23% of groups facilitated by an LLM",
       "stats_page": 13,
       "effect_quote": null,
       "effect_page": null,
-      "estimate_id": "E13_1",
+      "estimate_id": "E18_1",
       "role": "reference",
       "_quote_parts": [
        [
-        "Defining a group’s collective choice as the option chosen by a majority, Eldoron (the optimal choice) was chosen by 31% of unfacilitated groups, 21% of groups presented with the one-time message, 30% of groups facilitated by a human, and 23% of groups facilitated by an LLM; however, these proportions are not statistically distinguishable from one another (𝜒 2(3, 𝑁= 281) = 2.85, p = 0.42).",
+        "Eldoron (the optimal choice) was chosen by 31% of unfacilitated groups, 21% of groups presented with the one-time message, 30% of groups facilitated by a human, and 23% of groups facilitated by an LLM",
         13
        ]
       ]
      },
      {
-      "measure": "Selection of the optimal option (Eldoron)",
-      "measure_unit": "Share of groups",
+      "measure": "Proportion of groups selecting the optimal choice (Eldoron)",
+      "measure_unit": "percentage",
       "outcome_class": "performance",
       "finding_type": {
        "value": "productivity_quality",
@@ -2021,16 +2767,16 @@
       "cluster_level": null,
       "estimated": false,
       "source": "text",
-      "outcome": "O7",
-      "estimate": "E13_1",
-      "estimand_id": "E13",
+      "outcome": "O11",
+      "estimate": "E18_1",
+      "estimand_id": "E18",
       "confidence": {
        "results": {
         "level": "medium",
         "notes": "main; mapped from text"
        }
       },
-      "arm": "T3",
+      "arm": "T1",
       "vs_arm": "C",
       "contrast_type": {
        "value": "ai_vs_no_ai",
@@ -2047,30 +2793,444 @@
        "value": null,
        "proposed": null
       },
-      "effect_units": "percent",
+      "effect_units": "percentage",
       "se": null,
       "ci_low": null,
       "ci_high": null,
-      "p_value": 0.42,
+      "p_value": null,
       "p_reported": null,
       "is_main": true,
-      "result_notes": "main: Difference in proportions — Only estimate of optimal decision rate effect provided in the text",
-      "stats_quote": "Defining a group’s collective choice as the option chosen by a majority, Eldoron (the optimal choice) was chosen by 31% of unfacilitated groups, 21% of groups presented with the one-time message, 30% of groups facilitated by a human, and 23% of groups facilitated by an LLM; however, these proportions are not statistically distinguishable from one another (𝜒 2(3, 𝑁= 281) = 2.85, p = 0.42).",
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
+      "result_notes": "main: per-arm means — Text states the means for optimal choice selection.",
+      "stats_quote": "Eldoron (the optimal choice) was chosen by 31% of unfacilitated groups, 21% of groups presented with the one-time message, 30% of groups facilitated by a human, and 23% of groups facilitated by an LLM",
       "stats_page": 13,
-      "effect_quote": "Defining a group’s collective choice as the option chosen by a majority, Eldoron (the optimal choice) was chosen by 31% of unfacilitated groups, 21% of groups presented with the one-time message, 30% of groups facilitated by a human, and 23% of groups facilitated by an LLM; however, these proportions are not statistically distinguishable from one another (𝜒 2(3, 𝑁= 281) = 2.85, p = 0.42).",
+      "effect_quote": "Eldoron (the optimal choice) was chosen by 31% of unfacilitated groups, 21% of groups presented with the one-time message, 30% of groups facilitated by a human, and 23% of groups facilitated by an LLM",
       "effect_page": 13,
-      "estimate_id": "E13_1",
+      "estimate_id": "E18_1",
       "role": "main",
       "_quote_parts": [
        [
-        "Defining a group’s collective choice as the option chosen by a majority, Eldoron (the optimal choice) was chosen by 31% of unfacilitated groups, 21% of groups presented with the one-time message, 30% of groups facilitated by a human, and 23% of groups facilitated by an LLM; however, these proportions are not statistically distinguishable from one another (𝜒 2(3, 𝑁= 281) = 2.85, p = 0.42).",
+        "Eldoron (the optimal choice) was chosen by 31% of unfacilitated groups, 21% of groups presented with the one-time message, 30% of groups facilitated by a human, and 23% of groups facilitated by an LLM",
         13
        ]
       ]
      },
      {
-      "measure": "Facilitator encouraged sharing information",
-      "measure_unit": "Score (1-5)",
+      "measure": "Proportion of groups selecting the optimal choice (Eldoron)",
+      "measure_unit": "percentage",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "pass_rate",
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "text",
+      "outcome": "O11",
+      "estimate": "E19_1",
+      "estimand_id": "E19",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from text"
+       }
+      },
+      "arm": "C2",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": "no_ai_vs_no_ai"
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": null,
+      "mean": 21,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": "percentage",
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
+      "result_notes": "main: per-arm means — Text states the means for optimal choice selection.",
+      "stats_quote": "Eldoron (the optimal choice) was chosen by 31% of unfacilitated groups, 21% of groups presented with the one-time message, 30% of groups facilitated by a human, and 23% of groups facilitated by an LLM",
+      "stats_page": 13,
+      "effect_quote": "Eldoron (the optimal choice) was chosen by 31% of unfacilitated groups, 21% of groups presented with the one-time message, 30% of groups facilitated by a human, and 23% of groups facilitated by an LLM",
+      "effect_page": 13,
+      "estimate_id": "E19_1",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "Eldoron (the optimal choice) was chosen by 31% of unfacilitated groups, 21% of groups presented with the one-time message, 30% of groups facilitated by a human, and 23% of groups facilitated by an LLM",
+        13
+       ]
+      ]
+     },
+     {
+      "measure": "Proportion of groups selecting the optimal choice (Eldoron)",
+      "measure_unit": "percentage",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "pass_rate",
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "text",
+      "outcome": "O11",
+      "estimate": "E20_1",
+      "estimand_id": "E20",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from text"
+       }
+      },
+      "arm": "C3",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": "no_ai_vs_no_ai"
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": null,
+      "mean": 30,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": "percentage",
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
+      "result_notes": "main: per-arm means — Text states the means for optimal choice selection.",
+      "stats_quote": "Eldoron (the optimal choice) was chosen by 31% of unfacilitated groups, 21% of groups presented with the one-time message, 30% of groups facilitated by a human, and 23% of groups facilitated by an LLM",
+      "stats_page": 13,
+      "effect_quote": "Eldoron (the optimal choice) was chosen by 31% of unfacilitated groups, 21% of groups presented with the one-time message, 30% of groups facilitated by a human, and 23% of groups facilitated by an LLM",
+      "effect_page": 13,
+      "estimate_id": "E20_1",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "Eldoron (the optimal choice) was chosen by 31% of unfacilitated groups, 21% of groups presented with the one-time message, 30% of groups facilitated by a human, and 23% of groups facilitated by an LLM",
+        13
+       ]
+      ]
+     },
+     {
+      "measure": "Proportion of groups whose decision would be Eldoron under a UWLM",
+      "measure_unit": "percentage",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "pass_rate",
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "text",
+      "outcome": "O12",
+      "estimate": "E21_1",
+      "estimand_id": "E21",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from text"
+       }
+      },
+      "arm": "C",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": 60,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm",
+      "stats_quote": "If groups strictly followed UWLM to make their decision, Eldoron would have been chosen by 60% of unfacilitated groups, 48% of groups presented with the one-time message, 47% of groups facilitated by a human, and 63% of groups facilitated by an LLM",
+      "stats_page": 13,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "E21_1",
+      "role": "reference",
+      "_quote_parts": [
+       [
+        "If groups strictly followed UWLM to make their decision, Eldoron would have been chosen by 60% of unfacilitated groups, 48% of groups presented with the one-time message, 47% of groups facilitated by a human, and 63% of groups facilitated by an LLM",
+        13
+       ]
+      ]
+     },
+     {
+      "measure": "Proportion of groups whose decision would be Eldoron under a UWLM",
+      "measure_unit": "percentage",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "pass_rate",
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "text",
+      "outcome": "O12",
+      "estimate": "E21_1",
+      "estimand_id": "E21",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from text"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": null,
+      "mean": 63,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": "percentage",
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
+      "result_notes": "main: per-arm means — Text states the means for UWLM-derived optimal selection.",
+      "stats_quote": "If groups strictly followed UWLM to make their decision, Eldoron would have been chosen by 60% of unfacilitated groups, 48% of groups presented with the one-time message, 47% of groups facilitated by a human, and 63% of groups facilitated by an LLM",
+      "stats_page": 13,
+      "effect_quote": "If groups strictly followed UWLM to make their decision, Eldoron would have been chosen by 60% of unfacilitated groups, 48% of groups presented with the one-time message, 47% of groups facilitated by a human, and 63% of groups facilitated by an LLM",
+      "effect_page": 13,
+      "estimate_id": "E21_1",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "If groups strictly followed UWLM to make their decision, Eldoron would have been chosen by 60% of unfacilitated groups, 48% of groups presented with the one-time message, 47% of groups facilitated by a human, and 63% of groups facilitated by an LLM",
+        13
+       ]
+      ]
+     },
+     {
+      "measure": "Proportion of groups whose decision would be Eldoron under a UWLM",
+      "measure_unit": "percentage",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "pass_rate",
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "text",
+      "outcome": "O12",
+      "estimate": "E22_1",
+      "estimand_id": "E22",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from text"
+       }
+      },
+      "arm": "C2",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": "no_ai_vs_no_ai"
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": null,
+      "mean": 48,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": "percentage",
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
+      "result_notes": "main: per-arm means — Text states the means for UWLM-derived optimal selection.",
+      "stats_quote": "If groups strictly followed UWLM to make their decision, Eldoron would have been chosen by 60% of unfacilitated groups, 48% of groups presented with the one-time message, 47% of groups facilitated by a human, and 63% of groups facilitated by an LLM",
+      "stats_page": 13,
+      "effect_quote": "If groups strictly followed UWLM to make their decision, Eldoron would have been chosen by 60% of unfacilitated groups, 48% of groups presented with the one-time message, 47% of groups facilitated by a human, and 63% of groups facilitated by an LLM",
+      "effect_page": 13,
+      "estimate_id": "E22_1",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "If groups strictly followed UWLM to make their decision, Eldoron would have been chosen by 60% of unfacilitated groups, 48% of groups presented with the one-time message, 47% of groups facilitated by a human, and 63% of groups facilitated by an LLM",
+        13
+       ]
+      ]
+     },
+     {
+      "measure": "Proportion of groups whose decision would be Eldoron under a UWLM",
+      "measure_unit": "percentage",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "pass_rate",
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "text",
+      "outcome": "O12",
+      "estimate": "E23_1",
+      "estimand_id": "E23",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from text"
+       }
+      },
+      "arm": "C3",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": "no_ai_vs_no_ai"
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": null,
+      "mean": 47,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": "percentage",
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
+      "result_notes": "main: per-arm means — Text states the means for UWLM-derived optimal selection.",
+      "stats_quote": "If groups strictly followed UWLM to make their decision, Eldoron would have been chosen by 60% of unfacilitated groups, 48% of groups presented with the one-time message, 47% of groups facilitated by a human, and 63% of groups facilitated by an LLM",
+      "stats_page": 13,
+      "effect_quote": "If groups strictly followed UWLM to make their decision, Eldoron would have been chosen by 60% of unfacilitated groups, 48% of groups presented with the one-time message, 47% of groups facilitated by a human, and 63% of groups facilitated by an LLM",
+      "effect_page": 13,
+      "estimate_id": "E23_1",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "If groups strictly followed UWLM to make their decision, Eldoron would have been chosen by 60% of unfacilitated groups, 48% of groups presented with the one-time message, 47% of groups facilitated by a human, and 63% of groups facilitated by an LLM",
+        13
+       ]
+      ]
+     },
+     {
+      "measure": "Rating of facilitator encouraging information sharing",
+      "measure_unit": "scale (1-5)",
       "outcome_class": "subjective",
       "finding_type": {
        "value": "secondary_outcome",
@@ -2088,16 +3248,16 @@
       "cluster_level": null,
       "estimated": false,
       "source": "text",
-      "outcome": "O20",
-      "estimate": "E25_1",
-      "estimand_id": "E25",
+      "outcome": "O25",
+      "estimate": "E60_1",
+      "estimand_id": "E60",
       "confidence": {
        "results": {
         "level": "medium",
         "notes": "main; mapped from text"
        }
       },
-      "arm": "T2",
+      "arm": "C3",
       "vs_arm": null,
       "contrast_type": {
        "value": null,
@@ -2126,13 +3286,13 @@
       "stats_page": 5,
       "effect_quote": null,
       "effect_page": null,
-      "estimate_id": "E25_1",
+      "estimate_id": "E60_1",
       "role": "reference",
       "_quote_parts": []
      },
      {
-      "measure": "Facilitator encouraged sharing information",
-      "measure_unit": "Score (1-5)",
+      "measure": "Rating of facilitator encouraging information sharing",
+      "measure_unit": "scale (1-5)",
       "outcome_class": "subjective",
       "finding_type": {
        "value": "secondary_outcome",
@@ -2150,17 +3310,17 @@
       "cluster_level": null,
       "estimated": false,
       "source": "text",
-      "outcome": "O20",
-      "estimate": "E25_1",
-      "estimand_id": "E25",
+      "outcome": "O25",
+      "estimate": "E60_1",
+      "estimand_id": "E60",
       "confidence": {
        "results": {
         "level": "medium",
         "notes": "main; mapped from text"
        }
       },
-      "arm": "T3",
-      "vs_arm": "T2",
+      "arm": "T1",
+      "vs_arm": "C3",
       "contrast_type": {
        "value": "ai_vs_no_ai",
        "proposed": null
@@ -2176,19 +3336,21 @@
        "value": "mean_difference",
        "proposed": null
       },
-      "effect_units": "score",
+      "effect_units": null,
       "se": null,
       "ci_low": 0.22,
       "ci_high": 0.6,
       "p_value": null,
       "p_reported": "< 0.001",
       "is_main": true,
-      "result_notes": "main: Independent-samples t-test — Only estimate of elicitation rating difference provided in the text",
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
+      "result_notes": "main: difference in means — Main text reporting the specific LLM vs Human elicitation contrast.",
       "stats_quote": "The mean group rating of LLM facilitators was higher for both elicitation (Δ = 0.41, 95% CI [0.22, 0.60], t(138) = 4.18, p < 0.001)",
       "stats_page": 16,
       "effect_quote": "The mean group rating of LLM facilitators was higher for both elicitation (Δ = 0.41, 95% CI [0.22, 0.60], t(138) = 4.18, p < 0.001)",
       "effect_page": 16,
-      "estimate_id": "E25_1",
+      "estimate_id": "E60_1",
       "role": "main",
       "_quote_parts": [
        [
@@ -2198,8 +3360,8 @@
       ]
      },
      {
-      "measure": "Facilitator helped summarize the information",
-      "measure_unit": "Score (1-5)",
+      "measure": "Rating of facilitator helping summarize information",
+      "measure_unit": "scale (1-5)",
       "outcome_class": "subjective",
       "finding_type": {
        "value": "secondary_outcome",
@@ -2217,16 +3379,16 @@
       "cluster_level": null,
       "estimated": false,
       "source": "text",
-      "outcome": "O21",
-      "estimate": "E26_1",
-      "estimand_id": "E26",
+      "outcome": "O26",
+      "estimate": "E61_1",
+      "estimand_id": "E61",
       "confidence": {
        "results": {
         "level": "medium",
         "notes": "main; mapped from text"
        }
       },
-      "arm": "T2",
+      "arm": "C3",
       "vs_arm": null,
       "contrast_type": {
        "value": null,
@@ -2255,13 +3417,13 @@
       "stats_page": 5,
       "effect_quote": null,
       "effect_page": null,
-      "estimate_id": "E26_1",
+      "estimate_id": "E61_1",
       "role": "reference",
       "_quote_parts": []
      },
      {
-      "measure": "Facilitator helped summarize the information",
-      "measure_unit": "Score (1-5)",
+      "measure": "Rating of facilitator helping summarize information",
+      "measure_unit": "scale (1-5)",
       "outcome_class": "subjective",
       "finding_type": {
        "value": "secondary_outcome",
@@ -2279,17 +3441,17 @@
       "cluster_level": null,
       "estimated": false,
       "source": "text",
-      "outcome": "O21",
-      "estimate": "E26_1",
-      "estimand_id": "E26",
+      "outcome": "O26",
+      "estimate": "E61_1",
+      "estimand_id": "E61",
       "confidence": {
        "results": {
         "level": "medium",
         "notes": "main; mapped from text"
        }
       },
-      "arm": "T3",
-      "vs_arm": "T2",
+      "arm": "T1",
+      "vs_arm": "C3",
       "contrast_type": {
        "value": "ai_vs_no_ai",
        "proposed": null
@@ -2305,19 +3467,21 @@
        "value": "mean_difference",
        "proposed": null
       },
-      "effect_units": "score",
+      "effect_units": null,
       "se": null,
       "ci_low": 0.39,
       "ci_high": 0.79,
       "p_value": null,
       "p_reported": "< 0.001",
       "is_main": true,
-      "result_notes": "main: Independent-samples t-test — Only estimate of summarization rating difference provided in the text",
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
+      "result_notes": "main: difference in means — Main text reporting the specific LLM vs Human summarization contrast.",
       "stats_quote": "and summarization (Δ = 0.59, 95% CI [0.39, 0.79], t(138) = 5.87, p < 0.001)",
       "stats_page": 16,
       "effect_quote": "and summarization (Δ = 0.59, 95% CI [0.39, 0.79], t(138) = 5.87, p < 0.001)",
       "effect_page": 16,
-      "estimate_id": "E26_1",
+      "estimate_id": "E61_1",
       "role": "main",
       "_quote_parts": [
        [
@@ -2327,8 +3491,8 @@
       ]
      },
      {
-      "measure": "Facilitator was distracting",
-      "measure_unit": "Score (1-5)",
+      "measure": "Rating of facilitator being distracting",
+      "measure_unit": "scale (1-5)",
       "outcome_class": "subjective",
       "finding_type": {
        "value": "secondary_outcome",
@@ -2346,16 +3510,16 @@
       "cluster_level": null,
       "estimated": false,
       "source": "text",
-      "outcome": "O23",
-      "estimate": "E27_1",
-      "estimand_id": "E27",
+      "outcome": "O28",
+      "estimate": "E63_1",
+      "estimand_id": "E63",
       "confidence": {
        "results": {
         "level": "medium",
         "notes": "main; mapped from text"
        }
       },
-      "arm": "T2",
+      "arm": "C3",
       "vs_arm": null,
       "contrast_type": {
        "value": null,
@@ -2384,13 +3548,13 @@
       "stats_page": 5,
       "effect_quote": null,
       "effect_page": null,
-      "estimate_id": "E27_1",
+      "estimate_id": "E63_1",
       "role": "reference",
       "_quote_parts": []
      },
      {
-      "measure": "Facilitator was distracting",
-      "measure_unit": "Score (1-5)",
+      "measure": "Rating of facilitator being distracting",
+      "measure_unit": "scale (1-5)",
       "outcome_class": "subjective",
       "finding_type": {
        "value": "secondary_outcome",
@@ -2408,17 +3572,17 @@
       "cluster_level": null,
       "estimated": false,
       "source": "text",
-      "outcome": "O23",
-      "estimate": "E27_1",
-      "estimand_id": "E27",
+      "outcome": "O28",
+      "estimate": "E63_1",
+      "estimand_id": "E63",
       "confidence": {
        "results": {
         "level": "medium",
         "notes": "main; mapped from text"
        }
       },
-      "arm": "T3",
-      "vs_arm": "T2",
+      "arm": "T1",
+      "vs_arm": "C3",
       "contrast_type": {
        "value": "ai_vs_no_ai",
        "proposed": null
@@ -2434,19 +3598,21 @@
        "value": "mean_difference",
        "proposed": null
       },
-      "effect_units": "score",
+      "effect_units": null,
       "se": null,
       "ci_low": 0.21,
       "ci_high": 0.56,
       "p_value": null,
       "p_reported": "< 0.001",
       "is_main": true,
-      "result_notes": "main: Independent-samples t-test — Only estimate of distracting rating difference provided in the text",
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
+      "result_notes": "main: difference in means — Main text reporting the specific LLM vs Human distracting rating contrast.",
       "stats_quote": "but the LLM was rated as more distracting (Δ = 0.38, 95% CI [0.21, 0.56], t(138) = 4.29, p < 0.001)",
       "stats_page": 16,
       "effect_quote": "but the LLM was rated as more distracting (Δ = 0.38, 95% CI [0.21, 0.56], t(138) = 4.29, p < 0.001)",
       "effect_page": 16,
-      "estimate_id": "E27_1",
+      "estimate_id": "E63_1",
       "role": "main",
       "_quote_parts": [
        [
@@ -2464,62 +3630,50 @@
    "path": "study.scale",
    "quote": "groups of five decision makers completed a hidden profile task",
    "page": 2,
-   "check": "snapped",
-   "model_quote": "Groups of 5 decision makers completed a hidden profile task"
+   "check": "page"
   },
   {
    "path": "study.research_design",
-   "quote": "1,475 participants were recruited from Prolific and randomly assigned into groups of five decision makers (with a sixth participant added as facilitator in one treatment condition).",
+   "quote": "1,475 participants were recruited from Prolific and randomly assigned into groups",
    "page": 5,
    "check": "page"
   },
   {
    "path": "study.identification_strategy",
-   "quote": "pre-registered randomized experiment",
-   "page": 2,
+   "quote": "randomly assigned into groups of five decision makers",
+   "page": 5,
    "check": "page"
   },
   {
    "path": "study.experimental_design",
-   "quote": "each group was randomly assigned to receive one of four facilitation treatments",
+   "quote": "Each group was randomly assigned to receive one of four facilitation treatments",
    "page": 5,
    "check": "page"
   },
   {
    "path": "study.unit_of_analysis",
-   "quote": "281 groups of five decision makers completed a hidden profile task",
+   "quote": "pre-registered randomized experiment (AsPredicted #192061) in which 281 groups of five decision makers completed a hidden profile task",
    "page": 2,
-   "check": "page"
+   "check": "snapped",
+   "model_quote": "In this pre-registered experiment (AsPredicted #192061) in which 281 groups of five decision makers completed a hidden profile task"
   },
   {
    "path": "study.data_source",
-   "quote": "1,475 participants were recruited from Prolific",
-   "page": 5,
-   "check": "page"
-  },
-  {
-   "path": "study.period_start_year",
-   "quote": "1,475 participants were recruited from Prolific",
-   "page": 5,
-   "check": "page"
-  },
-  {
-   "path": "study.period_end_year",
-   "quote": "1,475 participants were recruited from Prolific",
+   "quote": "In this pre-registered experiment (AsPredicted #192061), 1,475 participants were recruited from Prolific and randomly assigned into groups",
    "page": 5,
    "check": "page"
   },
   {
    "path": "study.sample_size",
-   "quote": "1,475 participants were recruited from Prolific",
+   "quote": "1,475 participants were recruited from Prolific and randomly assigned into groups of five decision makers",
    "page": 5,
    "check": "page"
   },
   {
    "path": "study.preregistered",
-   "quote": "pre-registered experiment (AsPredicted #192061)",
-   "page": 5,
-   "check": "page"
+   "quote": "In this pre-registered experiment (AsPredicted #192061)",
+   "page": 2,
+   "check": "elsewhere"
   },
   {
    "path": "study.incentivized",
@@ -2529,28 +3683,21 @@
   },
   {
    "path": "study.focus_topic",
-   "quote": "impact of LLM facilitation on group decision making under asymmetric information",
-   "page": 3,
-   "check": "page"
-  },
-  {
-   "path": "study.focus_topic_secondary",
-   "quote": "impact of LLM facilitation on group decision making under asymmetric information",
-   "page": 3,
+   "quote": "we study the role of LLM-based facilitators in decision-making discussions in which critical information is asymmetrically distributed",
+   "page": 2,
    "check": "page"
   },
   {
    "path": "study.focus_dimension",
-   "quote": "impact of LLM facilitation on group behavior while completing a challenging hidden profile task",
-   "page": 3,
+   "quote": "we study the role of LLM-based facilitators in decision-making discussions in which critical information is asymmetrically distributed",
+   "page": 2,
    "check": "page"
   },
   {
    "path": "tasks[0].task_label",
-   "quote": "selecting one of three fictional cities—Eldoron, Myloria, and Cragnio—to host an international sporting event akin to the Olympics",
+   "quote": "groups were tasked with selecting one of three fictional cities—Eldoron, Myloria, and Cragnio—to host an international sporting event",
    "page": 6,
-   "check": "snapped",
-   "model_quote": "select one of three fictional cities—Eldoron, Myloria, and Cragnio—to host an international sporting event akin to the Olympics."
+   "check": "page"
   },
   {
    "path": "tasks[0].soc_major_group",
@@ -2560,40 +3707,39 @@
   },
   {
    "path": "tasks[0].task_structure",
-   "quote": "Under full information and a unit-weight linear model (UWLM) of utility ... Eldoron is the most favorable option",
+   "quote": "Under full information and a unit-weight linear model (UWLM) of utility [22] which assigns a score of 1 to positive facts, 0 to neutral facts, and -1 to negative facts, Eldoron is the most favorable option",
    "page": 6,
-   "check": "fragments"
+   "check": "page"
   },
   {
    "path": "tasks[0].task_embodiment",
-   "quote": "communicated through a shared chat window",
+   "quote": "communicated through a shared chat window; participants could use “@” tags to directly address others",
    "page": 9,
    "check": "snapped",
-   "model_quote": "communicate through a shared chat window"
+   "model_quote": "communicate through a shared chat window; participants could use “@” tags to directly address others"
   },
   {
    "path": "tasks[0].knowledge_education",
-   "quote": "all three cities are equally qualified and capable of hosting the event from a sports infrastructure perspective, but may differ in non-critical ways",
-   "page": 28,
+   "quote": "Each group member only had access to a subset of facts; facts could either be public (available to all group members), shared (available to multiple members), or private",
+   "page": 6,
    "check": "page"
   },
   {
    "path": "tasks[0].goal_path_specification",
-   "quote": "selecting one of three fictional cities—Eldoron, Myloria, and Cragnio—to host an international sporting event",
-   "page": 6,
-   "check": "snapped",
-   "model_quote": "select one of three fictional cities—Eldoron, Myloria, and Cragnio—to host an international sporting event"
+   "quote": "optimal group performance requires effective information exchange and integration rather than simple majority voting or averaging of individual preferences",
+   "page": 3,
+   "check": "page"
   },
   {
    "path": "tasks[0].interdependence",
-   "quote": "information about the options distributed among different group members, requiring effective information exchange and integration",
+   "quote": "information about the options distributed among different group members.",
    "page": 3,
-   "check": "not_found"
+   "check": "page"
   },
   {
    "path": "tasks[0].resources_context",
-   "quote": "Each group member receives a distinct information set (or “profile”) about the various options",
-   "page": 3,
+   "quote": "each participant is shown their personal information set, and the group is given 10 minutes to discuss the task.",
+   "page": 7,
    "check": "page"
   },
   {
@@ -2604,25 +3750,25 @@
   },
   {
    "path": "tasks[0].arms[0].sample_population",
-   "quote": "participants were recruited from Prolific",
+   "quote": "1,475 participants were recruited from Prolific and randomly assigned into groups",
    "page": 5,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[0].sample_population_type",
-   "quote": "participants were recruited from Prolific",
+   "quote": "1,475 participants were recruited from Prolific and randomly assigned into groups",
    "page": 5,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[0].sample_expertise",
-   "quote": "participants were recruited from Prolific",
+   "quote": "1,475 participants were recruited from Prolific and randomly assigned into groups",
    "page": 5,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[0].sample_representativeness",
-   "quote": "participants were recruited from Prolific",
+   "quote": "1,475 participants were recruited from Prolific and randomly assigned into groups",
    "page": 5,
    "check": "page"
   },
@@ -2634,7 +3780,7 @@
   },
   {
    "path": "tasks[0].arms[0].n_arm",
-   "quote": "No facilitation (“None”, N=70 groups), in which a group completed the task without any facilitative support.",
+   "quote": "No facilitation (“None”, N=70 groups)",
    "page": 5,
    "check": "page"
   },
@@ -2645,56 +3791,38 @@
    "check": "page"
   },
   {
-   "path": "tasks[0].arms[0].ai_model",
-   "quote": "completed the task without any facilitative support.",
-   "page": 5,
-   "check": "page"
-  },
-  {
    "path": "tasks[0].arms[0].ai_role",
-   "quote": "completed the task without any facilitative support.",
-   "page": 5,
-   "check": "page"
-  },
-  {
-   "path": "tasks[0].arms[0].is_agentic",
-   "quote": "completed the task without any facilitative support.",
-   "page": 5,
-   "check": "page"
-  },
-  {
-   "path": "tasks[0].arms[0].ai_measure",
-   "quote": "completed the task without any facilitative support.",
+   "quote": "No facilitation (“None”, N=70 groups), in which a group completed the task without any facilitative support.",
    "page": 5,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[1].control_type",
-   "quote": "A one-time message (“Message”, N=71 groups), in which the group was shown a message saying “People may have different information about what is being discussed in this meeting, so encourage everyone to share all of the relevant information they have.”",
+   "quote": "A one-time message (“Message”, N=71 groups), in which the group was shown a message saying “People may have different information",
    "page": 5,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[1].sample_population",
-   "quote": "participants were recruited from Prolific",
+   "quote": "1,475 participants were recruited from Prolific and randomly assigned into groups",
    "page": 5,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[1].sample_population_type",
-   "quote": "participants were recruited from Prolific",
+   "quote": "1,475 participants were recruited from Prolific and randomly assigned into groups",
    "page": 5,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[1].sample_expertise",
-   "quote": "participants were recruited from Prolific",
+   "quote": "1,475 participants were recruited from Prolific and randomly assigned into groups",
    "page": 5,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[1].sample_representativeness",
-   "quote": "participants were recruited from Prolific",
+   "quote": "1,475 participants were recruited from Prolific and randomly assigned into groups",
    "page": 5,
    "check": "page"
   },
@@ -2706,39 +3834,21 @@
   },
   {
    "path": "tasks[0].arms[1].n_arm",
-   "quote": "A one-time message (“Message”, N=71 groups), in which the group was shown a message saying “People may have different information about what is being discussed in this meeting, so encourage everyone to share all of the relevant information they have.”",
+   "quote": "A one-time message (“Message”, N=71 groups)",
    "page": 5,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[1].arm_description",
-   "quote": "A one-time message (“Message”, N=71 groups), in which the group was shown a message saying “People may have different information about what is being discussed in this meeting, so encourage everyone to share all of the relevant information they have.”",
+   "quote": "A one-time message (“Message”, N=71 groups), in which the group was shown a message saying “People may have different information",
    "page": 5,
    "check": "page"
   },
   {
-   "path": "tasks[0].arms[1].ai_model",
-   "quote": "A one-time message ... shown at the beginning of the group’s deliberation period",
-   "page": 5,
-   "check": "fragments"
-  },
-  {
    "path": "tasks[0].arms[1].ai_role",
-   "quote": "A one-time message ... shown at the beginning of the group’s deliberation period",
+   "quote": "A one-time message (“Message”, N=71 groups), in which the group was shown a message",
    "page": 5,
-   "check": "fragments"
-  },
-  {
-   "path": "tasks[0].arms[1].is_agentic",
-   "quote": "A one-time message ... shown at the beginning of the group’s deliberation period",
-   "page": 5,
-   "check": "fragments"
-  },
-  {
-   "path": "tasks[0].arms[1].ai_measure",
-   "quote": "A one-time message ... shown at the beginning of the group’s deliberation period",
-   "page": 5,
-   "check": "fragments"
+   "check": "page"
   },
   {
    "path": "tasks[0].arms[2].control_type",
@@ -2748,25 +3858,25 @@
   },
   {
    "path": "tasks[0].arms[2].sample_population",
-   "quote": "participants were recruited from Prolific",
+   "quote": "1,475 participants were recruited from Prolific and randomly assigned into groups",
    "page": 5,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[2].sample_population_type",
-   "quote": "participants were recruited from Prolific",
+   "quote": "1,475 participants were recruited from Prolific and randomly assigned into groups",
    "page": 5,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[2].sample_expertise",
-   "quote": "participants were recruited from Prolific",
+   "quote": "1,475 participants were recruited from Prolific and randomly assigned into groups",
    "page": 5,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[2].sample_representativeness",
-   "quote": "participants were recruited from Prolific",
+   "quote": "1,475 participants were recruited from Prolific and randomly assigned into groups",
    "page": 5,
    "check": "page"
   },
@@ -2778,7 +3888,7 @@
   },
   {
    "path": "tasks[0].arms[2].n_arm",
-   "quote": "Human facilitation (“Human”, N=70 groups), in which a sixth human participant was added to the group to act as a facilitator.",
+   "quote": "Human facilitation (“Human”, N=70 groups)",
    "page": 5,
    "check": "page"
   },
@@ -2789,26 +3899,8 @@
    "check": "page"
   },
   {
-   "path": "tasks[0].arms[2].ai_model",
-   "quote": "a sixth human participant was added to the group to act as a facilitator.",
-   "page": 5,
-   "check": "page"
-  },
-  {
    "path": "tasks[0].arms[2].ai_role",
-   "quote": "a sixth human participant was added to the group to act as a facilitator.",
-   "page": 5,
-   "check": "page"
-  },
-  {
-   "path": "tasks[0].arms[2].is_agentic",
-   "quote": "a sixth human participant was added to the group to act as a facilitator.",
-   "page": 5,
-   "check": "page"
-  },
-  {
-   "path": "tasks[0].arms[2].ai_measure",
-   "quote": "a sixth human participant was added to the group to act as a facilitator.",
+   "quote": "Human facilitation (“Human”, N=70 groups), in which a sixth human participant was added to the group to act as a facilitator.",
    "page": 5,
    "check": "page"
   },
@@ -2820,25 +3912,25 @@
   },
   {
    "path": "tasks[0].arms[3].sample_population",
-   "quote": "participants were recruited from Prolific",
+   "quote": "1,475 participants were recruited from Prolific and randomly assigned into groups",
    "page": 5,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[3].sample_population_type",
-   "quote": "participants were recruited from Prolific",
+   "quote": "1,475 participants were recruited from Prolific and randomly assigned into groups",
    "page": 5,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[3].sample_expertise",
-   "quote": "participants were recruited from Prolific",
+   "quote": "1,475 participants were recruited from Prolific and randomly assigned into groups",
    "page": 5,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[3].sample_representativeness",
-   "quote": "participants were recruited from Prolific",
+   "quote": "1,475 participants were recruited from Prolific and randomly assigned into groups",
    "page": 5,
    "check": "page"
   },
@@ -2850,7 +3942,7 @@
   },
   {
    "path": "tasks[0].arms[3].n_arm",
-   "quote": "LLM facilitation (“LLM”, N=70 groups), in which an LLM (GPT-4o) acted as a facilitator.",
+   "quote": "LLM facilitation (“LLM”, N=70 groups)",
    "page": 5,
    "check": "page"
   },
@@ -2874,13 +3966,13 @@
   },
   {
    "path": "tasks[0].arms[3].is_agentic",
-   "quote": "the LLM sent a message to the group every 90 seconds",
-   "page": 6,
+   "quote": "When given the transcript, you should respond with a JSON",
+   "page": 27,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[3].ai_measure",
-   "quote": "randomly assigned to receive one of four facilitation treatments",
+   "quote": "LLM facilitation (“LLM”, N=70 groups), in which an LLM (GPT-4o) acted as a facilitator.",
    "page": 5,
    "check": "page"
   },
@@ -2892,67 +3984,67 @@
   },
   {
    "path": "tasks[0].results[1].stats",
-   "quote": "However, we find that LLM facilitation increased information sharing relative to all other conditions: Δ = 2.9, t(138) = 3.58, p < 0.001 , B-H adjusted p = 0.001 for “None”",
+   "quote": "neither the one-time message treatment (Δ = 1.32, t(139) = 1.52, p = 0.066, Benjamini-Hochberg adjusted p = 0.082)... significantly increased the average number of facts shared relative to no facilitation.",
    "page": 11,
-   "check": "page"
+   "check": "fragments"
   },
   {
    "path": "tasks[0].results[1].effect",
-   "quote": "However, we find that LLM facilitation increased information sharing relative to all other conditions: Δ = 2.9, t(138) = 3.58, p < 0.001 , B-H adjusted p = 0.001 for “None”",
+   "quote": "neither the one-time message treatment (Δ = 1.32, t(139) = 1.52, p = 0.066, Benjamini-Hochberg adjusted p = 0.082)... significantly increased the average number of facts shared relative to no facilitation.",
    "page": 11,
-   "check": "page"
+   "check": "fragments"
   },
   {
    "path": "tasks[0].results[2].stats",
-   "quote": "To contextualize the observed increase in information coverage with LLM facilitation relative to no facilitation (“LLM” vs. “None”), the effect size (Cohen’s𝑑) is 0.61",
+   "quote": "nor human facilitation (Δ = 0.43, t(138) = 0.51, unadjusted and B-H adjusted p = 0.31) significantly increased the average number of facts shared relative to no facilitation.",
    "page": 11,
    "check": "page"
   },
   {
    "path": "tasks[0].results[2].effect",
-   "quote": "To contextualize the observed increase in information coverage with LLM facilitation relative to no facilitation (“LLM” vs. “None”), the effect size (Cohen’s𝑑) is 0.61",
+   "quote": "nor human facilitation (Δ = 0.43, t(138) = 0.51, unadjusted and B-H adjusted p = 0.31) significantly increased the average number of facts shared relative to no facilitation.",
    "page": 11,
    "check": "page"
   },
   {
    "path": "tasks[0].results[3].stats",
-   "quote": "As illustrated in Figure 3A, we find that neither the one-time message treatment (Δ = 1.32, t(139) = 1.52, p = 0.066, Benjamini-Hochberg adjusted p = 0.082)",
+   "quote": "However, we find that LLM facilitation increased information sharing relative to all other conditions: Δ = 2.9, t(138) = 3.58, p < 0.001 , B-H adjusted p = 0.001 for “None”;",
    "page": 11,
    "check": "page"
   },
   {
    "path": "tasks[0].results[3].effect",
-   "quote": "As illustrated in Figure 3A, we find that neither the one-time message treatment (Δ = 1.32, t(139) = 1.52, p = 0.066, Benjamini-Hochberg adjusted p = 0.082)",
+   "quote": "However, we find that LLM facilitation increased information sharing relative to all other conditions: Δ = 2.9, t(138) = 3.58, p < 0.001 , B-H adjusted p = 0.001 for “None”;",
    "page": 11,
    "check": "page"
   },
   {
    "path": "tasks[0].results[4].stats",
-   "quote": "nor human facilitation (Δ = 0.43, t(138) = 0.51, unadjusted and B-H adjusted p = 0.31) significantly increased the average number of facts shared relative to no facilitation.",
+   "quote": "To contextualize the observed increase in information coverage with LLM facilitation relative to no facilitation (“LLM” vs. “None”), the effect size (Cohen’s 𝑑) is 0.61, indicating a moderate-to-large practical effect of LLM facilitation on information coverage.",
    "page": 11,
    "check": "page"
   },
   {
    "path": "tasks[0].results[4].effect",
-   "quote": "nor human facilitation (Δ = 0.43, t(138) = 0.51, unadjusted and B-H adjusted p = 0.31) significantly increased the average number of facts shared relative to no facilitation.",
+   "quote": "To contextualize the observed increase in information coverage with LLM facilitation relative to no facilitation (“LLM” vs. “None”), the effect size (Cohen’s 𝑑) is 0.61, indicating a moderate-to-large practical effect of LLM facilitation on information coverage.",
    "page": 11,
    "check": "page"
   },
   {
    "path": "tasks[0].results[5].stats",
-   "quote": "A one-time message (“Message”, N=71 groups), in which the group was shown a message saying “People may have different information about what is being discussed in this meeting, so encourage everyone to share all of the relevant information they have.”",
+   "quote": "A one-time message (“Message”, N=71 groups), in which the group was shown a message saying “People may have different information",
    "page": 5,
    "check": "page"
   },
   {
    "path": "tasks[0].results[6].stats",
-   "quote": "Δ= 1.58, t(139) = 2.1, p = 0.021, B-H adjusted p = 0.035 for “Message”",
+   "quote": "Δ= 1.58, t(139) = 2.1, p = 0.021, B-H adjusted p = 0.035 for “Message”;",
    "page": 11,
    "check": "page"
   },
   {
    "path": "tasks[0].results[6].effect",
-   "quote": "Δ= 1.58, t(139) = 2.1, p = 0.021, B-H adjusted p = 0.035 for “Message”",
+   "quote": "Δ= 1.58, t(139) = 2.1, p = 0.021, B-H adjusted p = 0.035 for “Message”;",
    "page": 11,
    "check": "page"
   },
@@ -2964,13 +4056,13 @@
   },
   {
    "path": "tasks[0].results[8].stats",
-   "quote": "andΔ= 2.47, t(138) = 3.38, p < 0.001 , B-H adjusted p = 0.001 for “Human”",
+   "quote": "and Δ= 2.47, t(138) = 3.38, p < 0.001 , B-H adjusted p = 0.001 for “Human”.",
    "page": 11,
    "check": "page"
   },
   {
    "path": "tasks[0].results[8].effect",
-   "quote": "andΔ= 2.47, t(138) = 3.38, p < 0.001 , B-H adjusted p = 0.001 for “Human”",
+   "quote": "and Δ= 2.47, t(138) = 3.38, p < 0.001 , B-H adjusted p = 0.001 for “Human”.",
    "page": 11,
    "check": "page"
   },
@@ -2982,13 +4074,13 @@
   },
   {
    "path": "tasks[0].results[10].stats",
-   "quote": "ratio of covered facts to the number of non-facilitator messages in the discussion ( Δ = 0.067, 95% CI [0.025, 0.109], t(138) = 3.17, p = 0.002; see Figure 3B)",
+   "quote": "find that LLM-facilitated discussions were more information dense than unfacilitated discussions on average, where density is defined as the ratio of covered facts to the number of non-facilitator messages in the discussion ( Δ = 0.067, 95% CI [0.025, 0.109], t(138) = 3.17, p = 0.002; see Figure 3B)",
    "page": 11,
    "check": "page"
   },
   {
    "path": "tasks[0].results[10].effect",
-   "quote": "ratio of covered facts to the number of non-facilitator messages in the discussion ( Δ = 0.067, 95% CI [0.025, 0.109], t(138) = 3.17, p = 0.002; see Figure 3B)",
+   "quote": "find that LLM-facilitated discussions were more information dense than unfacilitated discussions on average, where density is defined as the ratio of covered facts to the number of non-facilitator messages in the discussion ( Δ = 0.067, 95% CI [0.025, 0.109], t(138) = 3.17, p = 0.002; see Figure 3B)",
    "page": 11,
    "check": "page"
   },
@@ -3000,13 +4092,13 @@
   },
   {
    "path": "tasks[0].results[12].stats",
-   "quote": "decrease in the average Gini coefficient of covered facts for each city (Δ = -0.05, 95% CI [-0.091, -0.009], t(138) = -2.42, p = 0.017; Figure 3C)",
+   "quote": "as suggested by the decrease in the average Gini coefficient of covered facts for each city (Δ = -0.05, 95% CI [-0.091, -0.009], t(138) = -2.42, p = 0.017; Figure 3C)",
    "page": 11,
    "check": "page"
   },
   {
    "path": "tasks[0].results[12].effect",
-   "quote": "decrease in the average Gini coefficient of covered facts for each city (Δ = -0.05, 95% CI [-0.091, -0.009], t(138) = -2.42, p = 0.017; Figure 3C)",
+   "quote": "as suggested by the decrease in the average Gini coefficient of covered facts for each city (Δ = -0.05, 95% CI [-0.091, -0.009], t(138) = -2.42, p = 0.017; Figure 3C)",
    "page": 11,
    "check": "page"
   },
@@ -3030,90 +4122,246 @@
   },
   {
    "path": "tasks[0].results[15].stats",
-   "quote": "However, while only 39%, 44%, and 47% of groups achieved contribution from all members in the “None”, “Message”, and “Human” conditions respectively, 61% of LLM-facilitated groups had all members contribute at least one new fact (𝜒 2(3, 𝑁= 281) = 8.10, p = 0.044)",
+   "quote": "However, while only 39%, 44%, and 47% of groups achieved contribution from all members in the “None”, “Message”, and “Human” conditions respectively, 61% of LLM-facilitated groups had all members contribute at least one new fact",
    "page": 13,
    "check": "page"
   },
   {
    "path": "tasks[0].results[16].stats",
-   "quote": "However, while only 39%, 44%, and 47% of groups achieved contribution from all members in the “None”, “Message”, and “Human” conditions respectively, 61% of LLM-facilitated groups had all members contribute at least one new fact (𝜒 2(3, 𝑁= 281) = 8.10, p = 0.044)",
+   "quote": "However, while only 39%, 44%, and 47% of groups achieved contribution from all members in the “None”, “Message”, and “Human” conditions respectively, 61% of LLM-facilitated groups had all members contribute at least one new fact",
    "page": 13,
    "check": "page"
   },
   {
    "path": "tasks[0].results[16].effect",
-   "quote": "However, while only 39%, 44%, and 47% of groups achieved contribution from all members in the “None”, “Message”, and “Human” conditions respectively, 61% of LLM-facilitated groups had all members contribute at least one new fact (𝜒 2(3, 𝑁= 281) = 8.10, p = 0.044)",
+   "quote": "However, while only 39%, 44%, and 47% of groups achieved contribution from all members in the “None”, “Message”, and “Human” conditions respectively, 61% of LLM-facilitated groups had all members contribute at least one new fact",
    "page": 13,
    "check": "page"
   },
   {
    "path": "tasks[0].results[17].stats",
-   "quote": "Defining a group’s collective choice as the option chosen by a majority, Eldoron (the optimal choice) was chosen by 31% of unfacilitated groups, 21% of groups presented with the one-time message, 30% of groups facilitated by a human, and 23% of groups facilitated by an LLM; however, these proportions are not statistically distinguishable from one another (𝜒 2(3, 𝑁= 281) = 2.85, p = 0.42).",
+   "quote": "However, while only 39%, 44%, and 47% of groups achieved contribution from all members in the “None”, “Message”, and “Human” conditions respectively, 61% of LLM-facilitated groups had all members contribute at least one new fact",
    "page": 13,
    "check": "page"
   },
   {
    "path": "tasks[0].results[18].stats",
-   "quote": "Defining a group’s collective choice as the option chosen by a majority, Eldoron (the optimal choice) was chosen by 31% of unfacilitated groups, 21% of groups presented with the one-time message, 30% of groups facilitated by a human, and 23% of groups facilitated by an LLM; however, these proportions are not statistically distinguishable from one another (𝜒 2(3, 𝑁= 281) = 2.85, p = 0.42).",
+   "quote": "However, while only 39%, 44%, and 47% of groups achieved contribution from all members in the “None”, “Message”, and “Human” conditions respectively, 61% of LLM-facilitated groups had all members contribute at least one new fact",
    "page": 13,
    "check": "page"
   },
   {
    "path": "tasks[0].results[18].effect",
-   "quote": "Defining a group’s collective choice as the option chosen by a majority, Eldoron (the optimal choice) was chosen by 31% of unfacilitated groups, 21% of groups presented with the one-time message, 30% of groups facilitated by a human, and 23% of groups facilitated by an LLM; however, these proportions are not statistically distinguishable from one another (𝜒 2(3, 𝑁= 281) = 2.85, p = 0.42).",
+   "quote": "However, while only 39%, 44%, and 47% of groups achieved contribution from all members in the “None”, “Message”, and “Human” conditions respectively, 61% of LLM-facilitated groups had all members contribute at least one new fact",
    "page": 13,
    "check": "page"
   },
   {
    "path": "tasks[0].results[19].stats",
-   "quote": "Human facilitation (“Human”, N=70 groups), in which a sixth human participant was added to the group to act as a facilitator.",
-   "page": 5,
+   "quote": "However, while only 39%, 44%, and 47% of groups achieved contribution from all members in the “None”, “Message”, and “Human” conditions respectively, 61% of LLM-facilitated groups had all members contribute at least one new fact",
+   "page": 13,
    "check": "page"
   },
   {
    "path": "tasks[0].results[20].stats",
-   "quote": "The mean group rating of LLM facilitators was higher for both elicitation (Δ = 0.41, 95% CI [0.22, 0.60], t(138) = 4.18, p < 0.001)",
-   "page": 16,
+   "quote": "However, while only 39%, 44%, and 47% of groups achieved contribution from all members in the “None”, “Message”, and “Human” conditions respectively, 61% of LLM-facilitated groups had all members contribute at least one new fact",
+   "page": 13,
    "check": "page"
   },
   {
    "path": "tasks[0].results[20].effect",
+   "quote": "However, while only 39%, 44%, and 47% of groups achieved contribution from all members in the “None”, “Message”, and “Human” conditions respectively, 61% of LLM-facilitated groups had all members contribute at least one new fact",
+   "page": 13,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[21].stats",
+   "quote": "Human facilitators communicated more frequently, sending 9 messages to their group on average, while the LLM facilitator sent an average of 7 messages (by design, as detailed in Appendix D; t(138) = 2.74, p = 0.007)",
+   "page": 11,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[22].stats",
+   "quote": "Human facilitators communicated more frequently, sending 9 messages to their group on average, while the LLM facilitator sent an average of 7 messages (by design, as detailed in Appendix D; t(138) = 2.74, p = 0.007)",
+   "page": 11,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[22].effect",
+   "quote": "Human facilitators communicated more frequently, sending 9 messages to their group on average, while the LLM facilitator sent an average of 7 messages (by design, as detailed in Appendix D; t(138) = 2.74, p = 0.007)",
+   "page": 11,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[23].stats",
+   "quote": "yet the average human facilitator message was much shorter with a length of 9 words, compared to the average LLM ... message containing 79 words.",
+   "page": 11,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].results[24].stats",
+   "quote": "yet the average human facilitator message was much shorter with a length of 9 words, compared to the average LLM ... message containing 79 words.",
+   "page": 11,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].results[24].effect",
+   "quote": "yet the average human facilitator message was much shorter with a length of 9 words, compared to the average LLM ... message containing 79 words.",
+   "page": 11,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].results[25].stats",
+   "quote": "On average, 25% of a human facilitator’s messages in a discussion directly addressed a group member, while LLM facilitators did so in 68% of the messages they shared within a single discussion",
+   "page": 12,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[26].stats",
+   "quote": "On average, 25% of a human facilitator’s messages in a discussion directly addressed a group member, while LLM facilitators did so in 68% of the messages they shared within a single discussion",
+   "page": 12,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[26].effect",
+   "quote": "On average, 25% of a human facilitator’s messages in a discussion directly addressed a group member, while LLM facilitators did so in 68% of the messages they shared within a single discussion",
+   "page": 12,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[27].stats",
+   "quote": "Eldoron (the optimal choice) was chosen by 31% of unfacilitated groups, 21% of groups presented with the one-time message, 30% of groups facilitated by a human, and 23% of groups facilitated by an LLM",
+   "page": 13,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[28].stats",
+   "quote": "Eldoron (the optimal choice) was chosen by 31% of unfacilitated groups, 21% of groups presented with the one-time message, 30% of groups facilitated by a human, and 23% of groups facilitated by an LLM",
+   "page": 13,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[28].effect",
+   "quote": "Eldoron (the optimal choice) was chosen by 31% of unfacilitated groups, 21% of groups presented with the one-time message, 30% of groups facilitated by a human, and 23% of groups facilitated by an LLM",
+   "page": 13,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[29].stats",
+   "quote": "Eldoron (the optimal choice) was chosen by 31% of unfacilitated groups, 21% of groups presented with the one-time message, 30% of groups facilitated by a human, and 23% of groups facilitated by an LLM",
+   "page": 13,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[29].effect",
+   "quote": "Eldoron (the optimal choice) was chosen by 31% of unfacilitated groups, 21% of groups presented with the one-time message, 30% of groups facilitated by a human, and 23% of groups facilitated by an LLM",
+   "page": 13,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[30].stats",
+   "quote": "Eldoron (the optimal choice) was chosen by 31% of unfacilitated groups, 21% of groups presented with the one-time message, 30% of groups facilitated by a human, and 23% of groups facilitated by an LLM",
+   "page": 13,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[30].effect",
+   "quote": "Eldoron (the optimal choice) was chosen by 31% of unfacilitated groups, 21% of groups presented with the one-time message, 30% of groups facilitated by a human, and 23% of groups facilitated by an LLM",
+   "page": 13,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[31].stats",
+   "quote": "If groups strictly followed UWLM to make their decision, Eldoron would have been chosen by 60% of unfacilitated groups, 48% of groups presented with the one-time message, 47% of groups facilitated by a human, and 63% of groups facilitated by an LLM",
+   "page": 13,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[32].stats",
+   "quote": "If groups strictly followed UWLM to make their decision, Eldoron would have been chosen by 60% of unfacilitated groups, 48% of groups presented with the one-time message, 47% of groups facilitated by a human, and 63% of groups facilitated by an LLM",
+   "page": 13,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[32].effect",
+   "quote": "If groups strictly followed UWLM to make their decision, Eldoron would have been chosen by 60% of unfacilitated groups, 48% of groups presented with the one-time message, 47% of groups facilitated by a human, and 63% of groups facilitated by an LLM",
+   "page": 13,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[33].stats",
+   "quote": "If groups strictly followed UWLM to make their decision, Eldoron would have been chosen by 60% of unfacilitated groups, 48% of groups presented with the one-time message, 47% of groups facilitated by a human, and 63% of groups facilitated by an LLM",
+   "page": 13,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[33].effect",
+   "quote": "If groups strictly followed UWLM to make their decision, Eldoron would have been chosen by 60% of unfacilitated groups, 48% of groups presented with the one-time message, 47% of groups facilitated by a human, and 63% of groups facilitated by an LLM",
+   "page": 13,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[34].stats",
+   "quote": "If groups strictly followed UWLM to make their decision, Eldoron would have been chosen by 60% of unfacilitated groups, 48% of groups presented with the one-time message, 47% of groups facilitated by a human, and 63% of groups facilitated by an LLM",
+   "page": 13,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[34].effect",
+   "quote": "If groups strictly followed UWLM to make their decision, Eldoron would have been chosen by 60% of unfacilitated groups, 48% of groups presented with the one-time message, 47% of groups facilitated by a human, and 63% of groups facilitated by an LLM",
+   "page": 13,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[35].stats",
+   "quote": "Human facilitation (“Human”, N=70 groups), in which a sixth human participant was added to the group to act as a facilitator.",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[36].stats",
    "quote": "The mean group rating of LLM facilitators was higher for both elicitation (Δ = 0.41, 95% CI [0.22, 0.60], t(138) = 4.18, p < 0.001)",
    "page": 16,
    "check": "page"
   },
   {
-   "path": "tasks[0].results[21].stats",
+   "path": "tasks[0].results[36].effect",
+   "quote": "The mean group rating of LLM facilitators was higher for both elicitation (Δ = 0.41, 95% CI [0.22, 0.60], t(138) = 4.18, p < 0.001)",
+   "page": 16,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[37].stats",
    "quote": "Human facilitation (“Human”, N=70 groups), in which a sixth human participant was added to the group to act as a facilitator.",
    "page": 5,
    "check": "page"
   },
   {
-   "path": "tasks[0].results[22].stats",
+   "path": "tasks[0].results[38].stats",
    "quote": "and summarization (Δ = 0.59, 95% CI [0.39, 0.79], t(138) = 5.87, p < 0.001)",
    "page": 16,
    "check": "page"
   },
   {
-   "path": "tasks[0].results[22].effect",
+   "path": "tasks[0].results[38].effect",
    "quote": "and summarization (Δ = 0.59, 95% CI [0.39, 0.79], t(138) = 5.87, p < 0.001)",
    "page": 16,
    "check": "page"
   },
   {
-   "path": "tasks[0].results[23].stats",
+   "path": "tasks[0].results[39].stats",
    "quote": "Human facilitation (“Human”, N=70 groups), in which a sixth human participant was added to the group to act as a facilitator.",
    "page": 5,
    "check": "page"
   },
   {
-   "path": "tasks[0].results[24].stats",
+   "path": "tasks[0].results[40].stats",
    "quote": "but the LLM was rated as more distracting (Δ = 0.38, 95% CI [0.21, 0.56], t(138) = 4.29, p < 0.001)",
    "page": 16,
    "check": "page"
   },
   {
-   "path": "tasks[0].results[24].effect",
+   "path": "tasks[0].results[40].effect",
    "quote": "but the LLM was rated as more distracting (Δ = 0.38, 95% CI [0.21, 0.56], t(138) = 4.29, p < 0.001)",
    "page": 16,
    "check": "page"
@@ -3121,190 +4369,10 @@
  ],
  "issues": [
   {
-   "path": "tasks[0].interdependence",
-   "code": "quote_not_found",
-   "severity": "fail",
-   "message": "quote not found in the PDF text (p. 3): \"information about the options distributed among different group members, requiring effective information exchange and in\""
-  },
-  {
-   "path": "tasks[0].results[3].contrast_type",
-   "code": "other_without_term",
-   "severity": "warn",
-   "message": "contrast_type is other without a proposed term"
-  },
-  {
-   "path": "tasks[0].results[4].contrast_type",
-   "code": "other_without_term",
-   "severity": "warn",
-   "message": "contrast_type is other without a proposed term"
-  },
-  {
-   "path": "tasks[0].results[9].finding_type",
-   "code": "other_without_term",
-   "severity": "warn",
-   "message": "finding_type is other without a proposed term"
-  },
-  {
-   "path": "tasks[0].results[9].measure_kind",
-   "code": "other_without_term",
-   "severity": "warn",
-   "message": "measure_kind is other without a proposed term"
-  },
-  {
-   "path": "tasks[0].results[10].finding_type",
-   "code": "other_without_term",
-   "severity": "warn",
-   "message": "finding_type is other without a proposed term"
-  },
-  {
-   "path": "tasks[0].results[10].measure_kind",
-   "code": "other_without_term",
-   "severity": "warn",
-   "message": "measure_kind is other without a proposed term"
-  },
-  {
-   "path": "tasks[0].results[13].finding_type",
-   "code": "other_without_term",
-   "severity": "warn",
-   "message": "finding_type is other without a proposed term"
-  },
-  {
-   "path": "tasks[0].results[14].finding_type",
-   "code": "other_without_term",
-   "severity": "warn",
-   "message": "finding_type is other without a proposed term"
-  },
-  {
-   "path": "tasks[0].results[15].finding_type",
-   "code": "other_without_term",
-   "severity": "warn",
-   "message": "finding_type is other without a proposed term"
-  },
-  {
-   "path": "tasks[0].results[16].finding_type",
-   "code": "other_without_term",
-   "severity": "warn",
-   "message": "finding_type is other without a proposed term"
-  },
-  {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T1 vs C on O14"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T1]",
-   "code": "grid_gap",
-   "message": "task T1: no estimand for T1 vs C on O13"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T1]",
-   "code": "grid_gap",
-   "message": "task T1: no estimand for T1 vs C on O22"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T1]",
-   "code": "grid_gap",
-   "message": "task T1: no estimand for T1 vs C on O12"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T1]",
-   "code": "grid_gap",
-   "message": "task T1: no estimand for T1 vs C on O7"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T1]",
-   "code": "grid_gap",
-   "message": "task T1: no estimand for T1 vs C on O9"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T1]",
-   "code": "grid_gap",
-   "message": "task T1: no estimand for T1 vs C on O5"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T1]",
-   "code": "grid_gap",
-   "message": "task T1: no estimand for T1 vs C on O6"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T1]",
-   "code": "grid_gap",
-   "message": "task T1: no estimand for T1 vs C on O20"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T1]",
-   "code": "grid_gap",
-   "message": "task T1: no estimand for T1 vs C on O11"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T1]",
-   "code": "grid_gap",
-   "message": "task T1: no estimand for T1 vs C on O3"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T1]",
-   "code": "grid_gap",
-   "message": "task T1: no estimand for T1 vs C on O24"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T1]",
-   "code": "grid_gap",
-   "message": "task T1: no estimand for T1 vs C on O2"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T1]",
-   "code": "grid_gap",
-   "message": "task T1: no estimand for T1 vs C on O17"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T1]",
-   "code": "grid_gap",
-   "message": "task T1: no estimand for T1 vs C on O18"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T1]",
-   "code": "grid_gap",
-   "message": "task T1: no estimand for T1 vs C on O21"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T1]",
-   "code": "grid_gap",
-   "message": "task T1: no estimand for T1 vs C on O19"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T1]",
-   "code": "grid_gap",
-   "message": "task T1: no estimand for T1 vs C on O4"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T1]",
-   "code": "grid_gap",
-   "message": "task T1: no estimand for T1 vs C on O8"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T1]",
-   "code": "grid_gap",
-   "message": "task T1: no estimand for T1 vs C on O23"
+   "message": "task T1: no estimand for T1 vs C on O28"
   },
   {
    "severity": "info",
@@ -3316,175 +4384,313 @@
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T1 vs C on O16"
+   "message": "task T1: no estimand for T1 vs C on O25"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T1 vs C on O15"
+   "message": "task T1: no estimand for T1 vs C on O8"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T2 vs C on O14"
+   "message": "task T1: no estimand for T1 vs C on O26"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T2 vs C on O13"
+   "message": "task T1: no estimand for T1 vs C on O9"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T2 vs C on O22"
+   "message": "task T1: no estimand for T1 vs C on O27"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T2 vs C on O12"
+   "message": "task T1: no estimand for T1 vs C2 on O2"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T2 vs C on O7"
+   "message": "task T1: no estimand for T1 vs C2 on O3"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T2 vs C on O9"
+   "message": "task T1: no estimand for T1 vs C2 on O15"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T2 vs C on O5"
+   "message": "task T1: no estimand for T1 vs C2 on O28"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T2 vs C on O6"
+   "message": "task T1: no estimand for T1 vs C2 on O11"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T2 vs C on O20"
+   "message": "task T1: no estimand for T1 vs C2 on O10"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T2 vs C on O11"
+   "message": "task T1: no estimand for T1 vs C2 on O25"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T2 vs C on O3"
+   "message": "task T1: no estimand for T1 vs C2 on O6"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T2 vs C on O24"
+   "message": "task T1: no estimand for T1 vs C2 on O4"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T2 vs C on O2"
+   "message": "task T1: no estimand for T1 vs C2 on O23"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T2 vs C on O17"
+   "message": "task T1: no estimand for T1 vs C2 on O13"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T2 vs C on O18"
+   "message": "task T1: no estimand for T1 vs C2 on O20"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T2 vs C on O21"
+   "message": "task T1: no estimand for T1 vs C2 on O22"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T2 vs C on O19"
+   "message": "task T1: no estimand for T1 vs C2 on O8"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T2 vs C on O4"
+   "message": "task T1: no estimand for T1 vs C2 on O26"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T2 vs C on O8"
+   "message": "task T1: no estimand for T1 vs C2 on O14"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T2 vs C on O23"
+   "message": "task T1: no estimand for T1 vs C2 on O12"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T2 vs C on O10"
+   "message": "task T1: no estimand for T1 vs C2 on O21"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T2 vs C on O16"
+   "message": "task T1: no estimand for T1 vs C2 on O9"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T2 vs C on O15"
+   "message": "task T1: no estimand for T1 vs C2 on O27"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T3 vs C on O22"
+   "message": "task T1: no estimand for T1 vs C2 on O19"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T3 vs C on O20"
+   "message": "task T1: no estimand for T1 vs C2 on O18"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T3 vs C on O21"
+   "message": "task T1: no estimand for T1 vs C2 on O29"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T3 vs C on O23"
+   "message": "task T1: no estimand for T1 vs C2 on O5"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T1 vs C2 on O17"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T1 vs C2 on O16"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T1 vs C2 on O24"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T1 vs C3 on O2"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T1 vs C3 on O3"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T1 vs C3 on O15"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T1 vs C3 on O11"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T1 vs C3 on O6"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T1 vs C3 on O4"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T1 vs C3 on O23"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T1 vs C3 on O13"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T1 vs C3 on O20"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T1 vs C3 on O22"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T1 vs C3 on O14"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T1 vs C3 on O12"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T1 vs C3 on O21"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T1 vs C3 on O19"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T1 vs C3 on O18"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T1 vs C3 on O29"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T1 vs C3 on O5"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T1 vs C3 on O17"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T1 vs C3 on O16"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T1 vs C3 on O24"
   }
  ]
 }

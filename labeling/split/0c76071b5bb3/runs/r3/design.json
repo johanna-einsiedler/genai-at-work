@@ -2,14 +2,14 @@
  "study": {
   "scale": {
    "value": "micro",
-   "quote": "we study the adoption of a generative AI tool that provides conversational guidance for customer support agents.",
-   "page": 3,
+   "quote": "We study the impact of generative AI on productivity and worker experience in the customer service sector",
+   "page": 4,
    "_check": "page"
   },
   "research_design": {
    "value": "natural_experiment",
-   "quote": "We examine the staggered deployment of a chat assistant using data from 5,000 agents working for a Fortune 500 software firm",
-   "page": 4,
+   "quote": "The AI assistant we study was gradually rolled out at the agent level after an initial seven-week randomized pilot",
+   "page": 13,
    "proposed": null,
    "_check": "page"
   },
@@ -22,13 +22,13 @@
   },
   "experimental_design": {
    "value": "within_person",
-   "quote": "pre-AI observations for those who are eventually given access (“treated, pre”), and post-AI observations (“treated, post”).",
-   "page": 13,
+   "quote": "In our preferred specification, we also include controls for time-invariant agent-level fixed effects",
+   "page": 15,
    "_check": "page"
   },
   "unit_of_analysis": {
    "value": "individual",
-   "quote": "aggregated to the agent-month level, which is our primary level of analysis.",
+   "quote": "all aggregated to the agent-month level, which is our primary level of analysis.",
    "page": 14,
    "proposed": null,
    "_check": "page"
@@ -64,9 +64,8 @@
   },
   "preregistered": {
    "value": "not_stated",
-   "quote": "we study the adoption of a generative AI tool that provides conversational guidance for customer support agents.",
-   "page": 3,
-   "_check": "page"
+   "quote": "",
+   "page": 1
   },
   "incentivized": {
    "value": "yes",
@@ -76,15 +75,14 @@
   },
   "focus_topic": {
    "value": "productivity",
-   "quote": "We find that access to AI assistance increases the productivity of agents by 14%",
+   "quote": "We find that access to AI assistance increases the productivity of agents by 14%, as measured by the number of customer issues they are able to resolve per hour.",
    "page": 3,
    "proposed": null,
    "_check": "page"
   },
   "focus_topic_secondary": {
    "value": [
-    "inequality",
-    "entry_level"
+    "inequality"
    ],
    "quote": "we find that these gains accrue disproportionately to less-experienced and lower-skill workers.",
    "page": 3,
@@ -99,46 +97,43 @@
    "page": 5,
    "_check": "page"
   },
-  "study_notes": null,
+  "study_notes": "Staggered rollout observational data of a generative AI tool on customer support agents at a Fortune 500 firm.",
   "confidence": {
    "design": {
     "level": "high",
-    "notes": "Study design is clearly stated as a staggered deployment evaluated with diff-in-diff."
+    "notes": "Clearly described as a staggered adoption with a diff-in-diff design."
    }
   }
  },
  "tasks": [
   {
    "task_id": "T1",
-   "task_name": "Customer support chats",
+   "task_name": "Customer Support Chat",
    "task_label": {
     "value": "customer_interaction",
-    "quote": "answering technical support questions from US-based small business owners. Chats",
+    "quote": "answering technical support questions from US-based small business owners.",
     "page": 11,
     "proposed": null,
-    "model_quote": "Answering technical support questions from US-based small business owners via online chat.",
-    "_check": "snapped"
+    "_check": "page"
    },
    "soc_major_group": {
     "value": "43",
-    "quote": "answering technical support questions from US-based small business owners. Chats",
+    "quote": "employs a variety of chat-based technical support agents, both directly and through third-party firms",
     "page": 11,
-    "model_quote": "Answering technical support questions from US-based small business owners via online chat.",
+    "model_quote": "employ a variety of chat-based technical support agents, both directly and through third-party firms.",
     "_check": "snapped"
    },
    "task_structure": {
     "value": "open_ended",
-    "quote": "requires a combination of detailed product knowledge, problem solving skills, and the ability to deal with frustrated customers",
+    "quote": "Our firm measures productivity using three metrics that are standard in the customer service industry: 'average handle time'... 'resolution rate'... and 'net promoter score'",
     "page": 12,
-    "model_quote": "The job requires a combination of detailed product knowledge, problem solving skills, and the ability to deal with frustrated customers.",
-    "_check": "snapped"
+    "_check": "fragments"
    },
    "task_embodiment": {
     "value": "remote",
-    "quote": "answering technical support questions from US-based small business owners. Chats",
+    "quote": "The majority of agents in our sample work from offices located in the Philippines... answering technical support questions from US-based small business owners.",
     "page": 11,
-    "model_quote": "Answering technical support questions from US-based small business owners via online chat.",
-    "_check": "snapped"
+    "_check": "fragments"
    },
    "knowledge_education": {
     "value": "The job requires a combination of detailed product knowledge, problem solving skills, and the ability to deal with frustrated customers.",
@@ -148,8 +143,8 @@
     "_check": "snapped"
    },
    "goal_path_specification": {
-    "value": "Agents must identify the likely cause of customer issues and decide on appropriate solutions to resolve them.",
-    "quote": "When confronted with an issue such as “I can’t login,” an AI/agent must identify which types of underlying problems are most likely to lead a customer to be unable to log in and think about which solutions typically resolve these problems",
+    "value": "An agent must identify the underlying problem preventing a customer from succeeding and figure out the corresponding solution.",
+    "quote": "When confronted with an issue such as 'I can't login,' an AI/agent must identify which types of underlying problems are most likely to lead a customer to be unable to log in and think about which solutions typically resolve these problems",
     "page": 11,
     "_check": "page"
    },
@@ -160,184 +155,346 @@
     "_check": "page"
    },
    "resources_context": {
-    "value": "Agents use an internal knowledge base acting as a repository for product and process information.",
-    "quote": "Our data firm has an extensive set of documentation for their technical support agents, known as the knowledge base, which is like an internal company Wikipedia for product and process information.",
-    "page": 56,
-    "_check": "elsewhere"
+    "value": "Agents use internal company technical documentation.",
+    "quote": "Our data firm has an extensive set of documentation for their technical support agents, known as the knowledge base, which is like an internal company Wikipedia",
+    "page": 58,
+    "_check": "page"
    },
-   "task_notes": null,
+   "task_notes": "Agents provide technical support for business process software via text-based chat.",
    "arms": [
     {
      "arm_id": "C",
-     "arm_label": "Control",
+     "arm_label": "Never Treated / Pre-AI Baseline",
      "is_baseline": true,
      "control_type": {
       "value": "no_ai_prior",
-      "quote": "agents who are never given access to the AI tool during our sample period (“never treated”), pre-AI observations for those who are eventually given access (“treated, pre”)",
+      "quote": "agents who are never given access to the AI tool during our sample period ('never treated'), pre-AI observations for those who are eventually given access",
       "page": 13,
       "proposed": null
      },
      "sample_population": {
-      "value": "agents who are never given access to the AI tool during our sample period (“never treated”), pre-AI observations for those who are eventually given access (“treated, pre”)",
-      "quote": "agents who are never given access to the AI tool during our sample period (“never treated”), pre-AI observations for those who are eventually given access (“treated, pre”)",
-      "page": 13,
+      "value": "chat-based technical support agents",
+      "quote": "employs a variety of chat-based technical support agents, both directly and through third-party firms.",
+      "page": 11,
       "_check": "page"
      },
      "sample_population_type": {
       "value": "professionals_in_domain",
-      "quote": "technical support agents at a Fortune 500 enterprise software company.",
+      "quote": "employs a variety of chat-based technical support agents",
       "page": 11,
       "proposed": null,
-      "_check": "table_cells"
+      "_check": "page"
      },
      "sample_expertise": {
       "value": "expert",
-      "quote": "technical support agents at a Fortune 500 enterprise software company.",
+      "quote": "chat-based technical support agents",
       "page": 11,
-      "_check": "table_cells"
+      "_check": "page"
      },
      "sample_representativeness": {
       "value": "non_representative_sample",
-      "quote": "technical support agents at a Fortune 500 enterprise software company.",
+      "quote": "We work with a company that provides AI-based customer service support software... to study the deployment of their tool at one of their client firms",
       "page": 11,
-      "_check": "table_cells"
+      "_check": "fragments"
      },
      "countries": {
       "value": [
        "Philippines",
        "United States"
       ],
-      "quote": "The majority of agents in our sample work from offices located in the Philippines, with a smaller group working in the United States and in other countries.",
+      "quote": "The majority of agents in our sample work from offices located in the Philippines, with a smaller group working in the United States",
       "page": 11,
       "_check": "page"
      },
      "n_arm": {
-      "value": 3523,
-      "quote": "Never Treated\nAgents 3,523",
-      "page": 51
+      "value": 5179,
+      "quote": "In total, we observe the conversation text and outcomes associated with 3 million chats by 5,179 agents.",
+      "page": 13
      },
      "arm_description": {
-      "value": "Agents working without access to the generative AI tool.",
-      "quote": "agents who are never given access to the AI tool during our sample period (“never treated”), pre-AI observations for those who are eventually given access (“treated, pre”)",
+      "value": "Control agents without access to the generative AI tool or pre-deployment observations of agents.",
+      "quote": "agents who are never given access to the AI tool during our sample period ('never treated'), pre-AI observations for those who are eventually given access ('treated, pre')",
       "page": 13
      },
      "arm_notes": null,
      "ai_model": {
       "value": null,
-      "quote": "agents who are never given access to the AI tool during our sample period",
-      "page": 13,
-      "_check": "page"
+      "quote": "",
+      "page": 1
      },
      "ai_role": {
       "value": "none",
-      "quote": "agents who are never given access to the AI tool during our sample period",
-      "page": 13,
-      "proposed": null,
-      "_check": "page"
+      "quote": "",
+      "page": 1,
+      "proposed": null
      },
      "is_agentic": {
       "value": null,
-      "quote": "agents who are never given access to the AI tool during our sample period",
-      "page": 13,
-      "_check": "page"
+      "quote": "",
+      "page": 1
      },
      "ai_measure": {
       "value": null,
-      "quote": "agents who are never given access to the AI tool during our sample period",
-      "page": 13,
-      "_check": "page"
+      "quote": "",
+      "page": 1
      },
      "confidence": {
       "arm": {
        "level": "high",
-       "notes": "Clear descriptions of control populations are provided."
+       "notes": "Clearly described reference arm"
       }
      }
     },
     {
      "arm_id": "T1",
-     "arm_label": "AI-assisted",
+     "arm_label": "Post-AI (Treated)",
      "is_baseline": false,
      "control_type": {
       "value": null,
-      "quote": "The system generates two main types of output: 1) real-time suggestions for how agents should respond to customers and 2) links to the data firm’s internal documentation",
-      "page": 12,
+      "quote": "",
+      "page": 1,
       "proposed": null
      },
      "sample_population": {
-      "value": "post-AI observations (“treated, post”).",
-      "quote": "post-AI observations (“treated, post”).",
-      "page": 13,
+      "value": "chat-based technical support agents",
+      "quote": "employs a variety of chat-based technical support agents",
+      "page": 11,
       "_check": "page"
      },
      "sample_population_type": {
       "value": "professionals_in_domain",
-      "quote": "technical support agents at a Fortune 500 enterprise software company.",
+      "quote": "employs a variety of chat-based technical support agents",
       "page": 11,
       "proposed": null,
-      "_check": "table_cells"
+      "_check": "page"
      },
      "sample_expertise": {
       "value": "expert",
-      "quote": "technical support agents at a Fortune 500 enterprise software company.",
+      "quote": "chat-based technical support agents",
       "page": 11,
-      "_check": "table_cells"
+      "_check": "page"
      },
      "sample_representativeness": {
       "value": "non_representative_sample",
-      "quote": "technical support agents at a Fortune 500 enterprise software company.",
+      "quote": "We work with a company that provides AI-based customer service support software... to study the deployment of their tool at one of their client firms",
       "page": 11,
-      "_check": "table_cells"
+      "_check": "fragments"
      },
      "countries": {
       "value": [
        "Philippines",
        "United States"
       ],
-      "quote": "The majority of agents in our sample work from offices located in the Philippines, with a smaller group working in the United States and in other countries.",
+      "quote": "The majority of agents in our sample work from offices located in the Philippines, with a smaller group working in the United States",
       "page": 11,
       "_check": "page"
      },
      "n_arm": {
       "value": 1636,
-      "quote": "we observe 1.2 million chats by 1,636 agents in the post-AI period.",
+      "quote": "Within this, we observe 1.2 million chats by 1,636 agents in the post-AI period.",
       "page": 13
      },
      "arm_description": {
-      "value": "Agents working with access to a generative AI assistant providing real-time suggestions.",
-      "quote": "The system generates two main types of output: 1) real-time suggestions for how agents should respond to customers and 2) links to the data firm’s internal documentation for relevant technical issues.",
+      "value": "Agents were given access to a generative AI chat assistant providing real-time suggested responses.",
+      "quote": "The AI system we study combines a recent version of GPT... generates two main types of output: 1) real-time suggestions for how agents should respond to customers",
       "page": 12
      },
      "arm_notes": null,
      "ai_model": {
-      "value": "Generative Pre-trained Transformer (GPT) family of large language models developed by OpenAI",
-      "quote": "Generative Pre-trained Transformer (GPT) family of large language models developed by OpenAI",
+      "value": "Generative Pre-trained Transformer (GPT)",
+      "quote": "built on a recent version of the Generative Pre-trained Transformer (GPT) family of large language models developed by OpenAI",
       "page": 4,
       "_check": "page"
      },
      "ai_role": {
-      "value": "ai_advice",
-      "quote": "The output is shown only to the agent, who has full discretion over whether to incorporate (fully or partially) the AI suggestions.",
-      "page": 13,
-      "proposed": null,
+      "value": "other",
+      "quote": "generates two main types of output: 1) real-time suggestions for how agents should respond to customers",
+      "page": 12,
+      "proposed": "real-time chat suggestions",
       "_check": "page"
      },
      "is_agentic": {
       "value": false,
-      "quote": "The output is shown only to the agent, who has full discretion over whether to incorporate (fully or partially) the AI suggestions.",
-      "page": 13,
+      "quote": "It is designed to augment agents, who remain responsible for the conversation and are free to ignore its suggestions.",
+      "page": 4,
       "_check": "page"
      },
      "ai_measure": {
       "value": "adoption",
-      "quote": "The AI assistant we study was gradually rolled out at the agent level after an initial seven-week randomized pilot",
+      "quote": "The AI assistant we study was gradually rolled out at the agent level",
       "page": 13,
       "_check": "page"
      },
      "confidence": {
       "arm": {
        "level": "high",
-       "notes": "Treatment specifics and AI tool characteristics are very well described."
+       "notes": "Clearly described generative AI treatment condition."
+      }
+     }
+    },
+    {
+     "arm_id": "C2",
+     "arm_label": "Outage Period",
+     "is_baseline": true,
+     "control_type": {
+      "value": "no_ai_after",
+      "quote": "periods in which they are not able to access AI-recommendations due to technical issues at the AI firm.",
+      "page": 22,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "chat-based technical support agents",
+      "quote": "employs a variety of chat-based technical support agents",
+      "page": 11,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "employs a variety of chat-based technical support agents",
+      "page": 11,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "chat-based technical support agents",
+      "page": 11,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "We work with a company that provides AI-based customer service support software... to study the deployment of their tool at one of their client firms",
+      "page": 11,
+      "_check": "fragments"
+     },
+     "countries": {
+      "value": [
+       "Philippines",
+       "United States"
+      ],
+      "quote": "The majority of agents in our sample work from offices located in the Philippines, with a smaller group working in the United States",
+      "page": 11,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "",
+      "page": 1
+     },
+     "arm_description": {
+      "value": "Observations during a software outage when the AI system was temporarily unavailable to treated agents.",
+      "quote": "periods in which they are not able to access AI-recommendations due to technical issues at the AI firm.",
+      "page": 22
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": null,
+      "quote": "",
+      "page": 1
+     },
+     "ai_role": {
+      "value": "none",
+      "quote": "",
+      "page": 1,
+      "proposed": null
+     },
+     "is_agentic": {
+      "value": null,
+      "quote": "",
+      "page": 1
+     },
+     "ai_measure": {
+      "value": null,
+      "quote": "",
+      "page": 1
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Clear description of the post-access outage baseline."
+      }
+     }
+    },
+    {
+     "arm_id": "C3",
+     "arm_label": "Descriptive / No Comparison",
+     "is_baseline": true,
+     "control_type": {
+      "value": "none",
+      "quote": "agents who are never given access to the AI tool during our sample period ('never treated')",
+      "page": 13,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "chat-based technical support agents",
+      "quote": "employs a variety of chat-based technical support agents",
+      "page": 11,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "employs a variety of chat-based technical support agents",
+      "page": 11,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "chat-based technical support agents",
+      "page": 11,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "We work with a company that provides AI-based customer service support software... to study the deployment of their tool at one of their client firms",
+      "page": 11,
+      "_check": "fragments"
+     },
+     "countries": {
+      "value": [
+       "Philippines",
+       "United States"
+      ],
+      "quote": "The majority of agents in our sample work from offices located in the Philippines, with a smaller group working in the United States",
+      "page": 11,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "",
+      "page": 1
+     },
+     "arm_description": {
+      "value": "Observations of baseline control workers used purely for descriptive analysis.",
+      "quote": "agents who are never given access to the AI tool during our sample period ('never treated')",
+      "page": 13
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": null,
+      "quote": "",
+      "page": 1
+     },
+     "ai_role": {
+      "value": "none",
+      "quote": "",
+      "page": 1,
+      "proposed": null
+     },
+     "is_agentic": {
+      "value": null,
+      "quote": "",
+      "page": 1
+     },
+     "ai_measure": {
+      "value": null,
+      "quote": "",
+      "page": 1
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Descriptive reference."
       }
      }
     }
@@ -345,11 +502,11 @@
    "confidence": {
     "task": {
      "level": "high",
-     "notes": "The nature of the technical support work is extensively detailed."
+     "notes": "Task correctly identified as customer service text-chat interaction."
     },
     "complexity": {
      "level": "high",
-     "notes": "Clear articulation of task demands and constraints from the paper."
+     "notes": "Clear descriptions for task structure and complexity fields."
     }
    }
   }

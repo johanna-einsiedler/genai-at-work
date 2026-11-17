@@ -2,15 +2,15 @@
  "record_id": "4c7d93af3d88",
  "title": "Does Generative AI Narrow Education-Based Productivity Gaps? Evidence from a Randomized Experiment",
  "status": "done",
- "at": "2026-11-01 08:10",
+ "at": "2026-11-17 06:57",
  "model": "gemini-3.1-pro-preview",
  "hash": "de773e57b5",
  "usage": {
-  "input_tokens": 18615,
-  "output_tokens": 1104,
-  "thinking_tokens": 9648
+  "input_tokens": 14396,
+  "output_tokens": 1186,
+  "thinking_tokens": 11712
  },
- "cost": 0.166254,
+ "cost": 0.183568,
  "abstract": {
   "source": "pdf",
   "how": "head",
@@ -135,19 +135,22 @@
    "intro_has_number": true,
    "note": null,
    "estimate_ids": [
-    "est_1_1_main",
-    "est_1_2_main",
-    "est_1_5_main"
+    "E1_Table1",
+    "E1_Figure1",
+    "E2_Table1",
+    "E2_Figure1",
+    "E3_Table1",
+    "E3_Figure1"
    ],
    "coverage": "exact",
-   "why": "1.242 and 0.834 match the effect values in est_1_1_main and est_1_2_main for overall task score.",
+   "why": "The 1.242 SD and 0.834 SD increases in overall task score for low- and high-education participants stated in the introduction are exactly matched by the effect values in E1_Table1 (and E1_Figure1) and E2_Table1 (and E2_Figure1).",
    "number_checks": [
     {
      "number": "1.242",
      "value": 1.242,
      "from": "I35",
      "found": "exact",
-     "in": "est_1_1_main",
+     "in": "E1_Table1",
      "field": "effect_reported"
     },
     {
@@ -203,27 +206,28 @@
    "intro_has_number": true,
    "note": null,
    "estimate_ids": [
-    "est_1_3_main",
-    "est_1_4_main"
+    "E1_Table1",
+    "E2_Table1",
+    "E3_Table1"
    ],
-   "coverage": "exact",
-   "why": "0.548 matches the effect value in est_1_3_main, and 0.139 matches the effect value in est_1_4_main.",
+   "coverage": "partial",
+   "why": "The baseline gap of 0.548 SD matches the control mean for high education in E2_Table1 (since the low education control mean is 0.0 in E1_Table1). However, the record does not explicitly print the remaining 0.139 SD gap or the 75% fraction (three-quarters) as estimates, although E3_Table1 shows a gap reduction of 0.408 SD.",
    "number_checks": [
     {
      "number": "0.548",
      "value": 0.548,
      "from": "abstract",
      "found": "exact",
-     "in": "est_1_3_main",
-     "field": "effect_reported"
+     "in": "E2_Table1",
+     "field": "mean_ref"
     },
     {
      "number": "0.139",
      "value": 0.139,
      "from": "abstract",
-     "found": "exact",
-     "in": "est_1_4_main",
-     "field": "effect_reported"
+     "found": null,
+     "in": null,
+     "field": null
     },
     {
      "number": "three",
@@ -238,24 +242,24 @@
      "value": 0.548,
      "from": "I37",
      "found": "exact",
-     "in": "est_1_3_main",
-     "field": "effect_reported"
+     "in": "E2_Table1",
+     "field": "mean_ref"
     },
     {
      "number": "0.139",
      "value": 0.139,
      "from": "I38",
-     "found": "exact",
-     "in": "est_1_4_main",
-     "field": "effect_reported"
+     "found": null,
+     "in": null,
+     "field": null
     },
     {
      "number": "75%",
      "value": 75.0,
      "from": "I38",
-     "found": "exact",
-     "in": "est_1_4_main",
-     "field": "text_quote"
+     "found": null,
+     "in": null,
+     "field": null
     },
     {
      "number": "three",
@@ -268,7 +272,7 @@
    ],
    "unknown_estimate_ids": [],
    "from_estimands": [],
-   "numbers_found": "5/7",
+   "numbers_found": "2/7",
    "flag": null
   },
   {
@@ -304,7 +308,7 @@
    "note": null,
    "estimate_ids": [],
    "coverage": "none",
-   "why": "The record does not contain chat-log measures or outcomes related to prompt detail and workflow structure.",
+   "why": "The record completely lacks chat-log measures and outcomes evaluating workflow structure, prompt detail, or how effectively participants used the AI tool.",
    "number_checks": [],
    "unknown_estimate_ids": [],
    "from_estimands": [],
@@ -342,26 +346,22 @@
    ],
    "intro_has_number": true,
    "note": null,
-   "estimate_ids": [
-    "est_6_1_main",
-    "est_6_2_main",
-    "est_6_4_main"
-   ],
-   "coverage": "exact",
-   "why": "0.171 matches the effect value in est_6_1_main and 0.200 matches the effect value in est_6_4_main; the small, non-significant gain for high-education participants is supported by est_6_2_main.",
+   "estimate_ids": [],
+   "coverage": "none",
+   "why": "The record lacks any outcomes measuring follow-up performance (when AI is removed), meaning there is no support for the follow-up comparisons or the stated 0.171 SD and 0.200 SD numbers.",
    "number_checks": [
     {
      "number": "0.171",
      "value": 0.171,
      "from": "I50",
-     "found": "exact",
-     "in": "est_6_1_main",
-     "field": "effect_reported"
+     "found": null,
+     "in": null,
+     "field": null
     }
    ],
    "unknown_estimate_ids": [],
    "from_estimands": [],
-   "numbers_found": "1/1",
+   "numbers_found": "0/1",
    "flag": null
   },
   {
@@ -387,7 +387,7 @@
    "note": null,
    "estimate_ids": [],
    "coverage": "none",
-   "why": "The record lacks subgroups or outcomes based on levels of AI assistance, time, or task engagement.",
+   "why": "The record lacks outcomes for follow-up performance and does not include any subgroups or estimates based on participants' intensity of AI assistance or task engagement.",
    "number_checks": [],
    "unknown_estimate_ids": [],
    "from_estimands": [],
@@ -1198,64 +1198,50 @@
   }
  ],
  "estimates_claimed": {
-  "est_1_1_main": [
-   "A5"
-  ],
-  "est_1_2_main": [
-   "A5"
-  ],
-  "est_1_5_main": [
-   "A5"
-  ],
-  "est_1_3_main": [
+  "E1_Table1": [
+   "A5",
    "A6"
   ],
-  "est_1_4_main": [
+  "E1_Figure1": [
+   "A5"
+  ],
+  "E2_Table1": [
+   "A5",
    "A6"
   ],
-  "est_6_1_main": [
-   "A8"
+  "E2_Figure1": [
+   "A5"
   ],
-  "est_6_2_main": [
-   "A8"
+  "E3_Table1": [
+   "A5",
+   "A6"
   ],
-  "est_6_4_main": [
-   "A8"
+  "E3_Figure1": [
+   "A5"
   ]
  },
  "main_unclaimed": [
-  "est_2_1_main",
-  "est_2_2_main",
-  "est_2_3_main",
-  "est_2_4_main",
-  "est_2_5_main",
-  "est_3_1_main",
-  "est_3_2_main",
-  "est_3_3_main",
-  "est_3_4_main",
-  "est_3_5_main",
-  "est_4_1_main",
-  "est_4_2_main",
-  "est_4_3_main",
-  "est_4_4_main",
-  "est_4_5_main",
-  "est_5_1_main",
-  "est_5_2_main",
-  "est_5_3_main",
-  "est_5_4_main",
-  "est_5_5_main",
-  "est_6_3_main",
-  "est_6_5_main",
-  "est_7_1_main",
-  "est_7_2_main",
-  "est_7_3_main",
-  "est_7_4_main",
-  "est_7_5_main",
-  "est_8_1_main",
-  "est_8_2_main",
-  "est_8_3_main",
-  "est_8_4_main",
-  "est_8_5_main"
+  "E4_Table1",
+  "E5_Table1",
+  "E6_Table1",
+  "E7_Table1",
+  "E8_Table1",
+  "E9_Table1",
+  "E10_Table1",
+  "E11_Table1",
+  "E12_Table1",
+  "E13_Table1",
+  "E14_Table1",
+  "E15_Table1",
+  "E16_text",
+  "E17_text",
+  "E19_text",
+  "E20_FigureA3",
+  "E21_FigureA3",
+  "E22_FigureA3",
+  "E23_FigA5",
+  "E24_FigA5",
+  "E25_text"
  ],
  "counts": {
   "sentences": 10,
@@ -1264,11 +1250,11 @@
   "without_number": 4,
   "intro_gives_number": 2,
   "restated": 5,
-  "exact": 3,
+  "exact": 1,
   "consistent": 0,
-  "partial": 0,
-  "none": 2,
+  "partial": 1,
+  "none": 3,
   "numbers_stated": 11,
-  "numbers_found": 7
+  "numbers_found": 3
  }
 }

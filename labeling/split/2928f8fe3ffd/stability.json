@@ -5,17 +5,17 @@
   "tasks_run": 1,
   "tasks_matched": 1,
   "arms_primary": 3,
-  "arms_matched": 2,
-  "outcomes_primary": 7,
+  "arms_matched": 3,
+  "outcomes_primary": 8,
   "outcomes_matched": 7,
-  "estimands_both": 6,
-  "estimands_only_primary": 4,
+  "estimands_both": 12,
+  "estimands_only_primary": 2,
   "estimands_only_run": 6,
-  "estimates_primary": 3,
-  "estimates_stable": 1,
+  "estimates_primary": 4,
+  "estimates_stable": 3,
   "estimates_differ": 1,
-  "estimates_missing": 1,
-  "estimates_extra_in_run": 1,
+  "estimates_missing": 0,
+  "estimates_extra_in_run": 2,
   "estimates_other_estimand": 0,
   "design_agreement": {
    "study": [
@@ -27,14 +27,14 @@
     4
    ],
    "arms": [
-    16,
-    16
+    24,
+    24
    ]
   },
-  "share_unstable_estimates": 0.6666666666666666,
+  "share_unstable_estimates": 0.25,
   "design_majority": {
    "agree": 41,
-   "settled": 1
+   "unsettled": 1
   }
  },
  "alignment": {
@@ -43,58 +43,73 @@
   },
   "aid_map": {
    "C": "C",
+   "C2": "C2",
    "T1": "T1"
   },
   "oid_map": {
-   "out_1": "out_quality_curve",
-   "out_4": "out_final_quality",
-   "out_3": "out_incremental_quality",
-   "out_5": "out_persistence",
-   "out_6": "out_similarity",
-   "out_2": "out_time_spent",
-   "out_7": "out_joint_change"
+   "O1": "O1",
+   "O3": "O3",
+   "O4": "O5",
+   "O8": "O7",
+   "O7": "O6",
+   "O2": "O2",
+   "O6": "O8"
   },
   "estimands": {
-   "est_time_spent_did": "est_3",
-   "est_time_spent_skill": "est_8",
-   "est_final_quality_did": "est_6",
-   "est_final_quality_skill": "est_9",
-   "est_persistence": "est_10",
-   "est_quality_curve_did": "est_2"
+   "E2": "E2",
+   "E6": "E7",
+   "E4": "E4",
+   "E11": "E17",
+   "E1": "E1",
+   "E14": "E15",
+   "E9": "E11",
+   "E10": "E14",
+   "E3": "E3",
+   "E7": "E8",
+   "E8": "E10",
+   "E5": "E5"
   },
   "estimands_only_primary": [
-   "est_quality_curve_adopters",
-   "est_incremental_quality_adopters",
-   "est_joint_change",
-   "est_similarity"
+   "E12",
+   "E13"
   ],
   "estimands_only_run": [
-   "est_1",
-   "est_4",
-   "est_5",
-   "est_7",
-   "est_11",
-   "est_12"
+   "E6",
+   "E9",
+   "E12",
+   "E13",
+   "E16",
+   "E18"
   ]
  },
  "estimates": {
-  "est_time_spent_did_1": {
+  "E3_main": {
    "status": "numbers_differ",
    "diff": {
-    "mean_ref": null
+    "mean_ref": null,
+    "effect_value": 24,
+    "p_value": null
    },
-   "run_estimate": "est_3_main",
+   "run_estimate": "est_E3_1",
    "other_estimand": false
   },
-  "est_final_quality_did_1": {
+  "E6_main": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_6_main",
+   "run_estimate": "est_E7_1",
    "other_estimand": false
   },
-  "est_joint_change_1": {
-   "status": "missing_in_run",
-   "diff": {}
+  "E8_main": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_E10_1",
+   "other_estimand": false
+  },
+  "E10_main": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_E14_1",
+   "other_estimand": false
   }
  },
  "design": {
@@ -153,9 +168,11 @@
    ],
    "focus_topic_secondary": [
     [
-     "inequality"
+     "other"
     ],
-    []
+    [
+     "inequality"
+    ]
    ],
    "focus_dimension": [
     [
@@ -191,6 +208,40 @@
     "control_type": [
      "no_ai_concurrent",
      "no_ai_concurrent"
+    ],
+    "sample_population_type": [
+     "other",
+     "other"
+    ],
+    "sample_expertise": [
+     "mixed",
+     "mixed"
+    ],
+    "sample_representativeness": [
+     "non_representative_sample",
+     "non_representative_sample"
+    ],
+    "ai_model": [
+     null,
+     null
+    ],
+    "ai_role": [
+     "none",
+     "none"
+    ],
+    "is_agentic": [
+     null,
+     null
+    ],
+    "ai_measure": [
+     null,
+     null
+    ]
+   },
+   "T1/C2": {
+    "control_type": [
+     "no_ai_prior",
+     "no_ai_prior"
     ],
     "sample_population_type": [
      "other",
@@ -263,6 +314,6 @@
  ],
  "design_majority": {
   "agree": 41,
-  "settled": 1
+  "unsettled": 1
  }
 }

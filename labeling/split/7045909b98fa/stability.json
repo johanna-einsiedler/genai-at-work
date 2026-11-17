@@ -10,16 +10,16 @@
   "outcomes_matched": 8,
   "estimands_both": 24,
   "estimands_only_primary": 2,
-  "estimands_only_run": 0,
+  "estimands_only_run": 56,
   "estimates_primary": 8,
-  "estimates_stable": 0,
-  "estimates_differ": 6,
+  "estimates_stable": 5,
+  "estimates_differ": 1,
   "estimates_missing": 2,
   "estimates_extra_in_run": 0,
   "estimates_other_estimand": 0,
   "design_agreement": {
    "study": [
-    14,
+    13,
     14
    ],
    "tasks": [
@@ -27,15 +27,14 @@
     4
    ],
    "arms": [
-    15,
+    16,
     16
    ]
   },
-  "share_unstable_estimates": 1.0,
+  "share_unstable_estimates": 0.375,
   "design_majority": {
    "agree": 39,
-   "settled": 2,
-   "wording": 1
+   "settled": 3
   }
  },
  "alignment": {
@@ -47,9 +46,9 @@
    "T1": "T1"
   },
   "oid_map": {
-   "know_degree": "O1",
-   "know_in_degree": "O2",
-   "know_out_degree": "O3",
+   "kn_degree": "O1",
+   "kn_in_degree": "O2",
+   "kn_out_degree": "O3",
    "col_degree": "O4",
    "col_in_degree": "O5",
    "col_out_degree": "O6",
@@ -57,91 +56,139 @@
    "projects": "O8"
   },
   "estimands": {
-   "E3": "E6",
-   "E11": "E22",
-   "E19": "E14",
-   "E1": "E4",
-   "E9": "E20",
-   "E17": "E12",
-   "E6": "E3",
-   "E14": "E19",
-   "E22": "E11",
-   "E2": "E5",
-   "E10": "E21",
-   "E18": "E13",
-   "E4": "E1",
-   "E12": "E17",
-   "E20": "E9",
-   "E7": "E7",
-   "E15": "E23",
-   "E23": "E15",
-   "E8": "E8",
-   "E16": "E24",
-   "E24": "E16",
-   "E5": "E2",
-   "E13": "E18",
-   "E21": "E10"
+   "E1": "est_kn_degree_3",
+   "E9": "est_kn_degree_8",
+   "E17": "est_kn_degree_10",
+   "E5": "est_col_in_degree_3",
+   "E13": "est_col_in_degree_8",
+   "E21": "est_col_in_degree_10",
+   "E8": "est_projects_3",
+   "E16": "est_projects_8",
+   "E24": "est_projects_10",
+   "E4": "est_col_degree_3",
+   "E12": "est_col_degree_8",
+   "E20": "est_col_degree_10",
+   "E2": "est_kn_in_degree_3",
+   "E10": "est_kn_in_degree_8",
+   "E18": "est_kn_in_degree_10",
+   "E3": "est_kn_out_degree_3",
+   "E11": "est_kn_out_degree_8",
+   "E19": "est_kn_out_degree_10",
+   "E7": "est_satisfaction_3",
+   "E15": "est_satisfaction_8",
+   "E23": "est_satisfaction_10",
+   "E6": "est_col_out_degree_3",
+   "E14": "est_col_out_degree_8",
+   "E22": "est_col_out_degree_10"
   },
   "estimands_only_primary": [
    "E25",
    "E26"
   ],
-  "estimands_only_run": []
+  "estimands_only_run": [
+   "est_kn_degree_1",
+   "est_kn_degree_2",
+   "est_kn_degree_4",
+   "est_kn_degree_5",
+   "est_kn_degree_6",
+   "est_kn_degree_7",
+   "est_kn_degree_9",
+   "est_kn_in_degree_1",
+   "est_kn_in_degree_2",
+   "est_kn_in_degree_4",
+   "est_kn_in_degree_5",
+   "est_kn_in_degree_6",
+   "est_kn_in_degree_7",
+   "est_kn_in_degree_9",
+   "est_kn_out_degree_1",
+   "est_kn_out_degree_2",
+   "est_kn_out_degree_4",
+   "est_kn_out_degree_5",
+   "est_kn_out_degree_6",
+   "est_kn_out_degree_7",
+   "est_kn_out_degree_9",
+   "est_col_degree_1",
+   "est_col_degree_2",
+   "est_col_degree_4",
+   "est_col_degree_5",
+   "est_col_degree_6",
+   "est_col_degree_7",
+   "est_col_degree_9",
+   "est_col_in_degree_1",
+   "est_col_in_degree_2",
+   "est_col_in_degree_4",
+   "est_col_in_degree_5",
+   "est_col_in_degree_6",
+   "est_col_in_degree_7",
+   "est_col_in_degree_9",
+   "est_col_out_degree_1",
+   "est_col_out_degree_2",
+   "est_col_out_degree_4",
+   "est_col_out_degree_5",
+   "est_col_out_degree_6",
+   "est_col_out_degree_7",
+   "est_col_out_degree_9",
+   "est_satisfaction_1",
+   "est_satisfaction_2",
+   "est_satisfaction_4",
+   "est_satisfaction_5",
+   "est_satisfaction_6",
+   "est_satisfaction_7",
+   "est_satisfaction_9",
+   "est_projects_1",
+   "est_projects_2",
+   "est_projects_4",
+   "est_projects_5",
+   "est_projects_6",
+   "est_projects_7",
+   "est_projects_9"
+  ]
  },
  "estimates": {
-  "est_E4_text": {
+  "est_E4": {
    "status": "numbers_differ",
    "diff": {
-    "n_obs": 316
+    "mean_ref": null,
+    "mean_treat": null
    },
-   "run_estimate": "est_E1_1",
+   "run_estimate": "est_col_degree_3_text",
    "other_estimand": false
   },
-  "est_E10_text": {
-   "status": "numbers_differ",
-   "diff": {
-    "n_obs": 282
-   },
-   "run_estimate": "est_E21_1",
+  "est_E10": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_kn_in_degree_8_text",
    "other_estimand": false
   },
-  "est_E12_text": {
-   "status": "numbers_differ",
-   "diff": {
-    "n_obs": 282
-   },
-   "run_estimate": "est_E17_1",
+  "est_E12": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_col_degree_8_text",
    "other_estimand": false
   },
-  "est_E13_text": {
-   "status": "numbers_differ",
-   "diff": {
-    "n_obs": 282
-   },
-   "run_estimate": "est_E18_1",
+  "est_E13": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_col_in_degree_8_text",
    "other_estimand": false
   },
-  "est_E14_text": {
-   "status": "numbers_differ",
-   "diff": {
-    "n_obs": 282
-   },
-   "run_estimate": "est_E19_1",
+  "est_E14": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_col_out_degree_8_text",
    "other_estimand": false
   },
-  "est_E16_text": {
-   "status": "numbers_differ",
-   "diff": {
-    "n_obs": 282
-   },
-   "run_estimate": "est_E24_1",
+  "est_E16": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_projects_8_text",
    "other_estimand": false
   },
-  "est_E25_text": {
+  "est_E25": {
    "status": "missing_in_run",
    "diff": {}
   },
-  "est_E26_text": {
+  "est_E26": {
    "status": "missing_in_run",
    "diff": {}
   }
@@ -182,7 +229,7 @@
    ],
    "period_end_year": [
     2024,
-    2024
+    null
    ],
    "sample_size": [
     316,
@@ -224,8 +271,8 @@
      "other"
     ],
     "soc_major_group": [
-     "not_applicable",
-     "41"
+     "41",
+     "not_applicable"
     ],
     "task_structure": [
      "open_ended",
@@ -290,7 +337,7 @@
      "non_representative_sample"
     ],
     "ai_model": [
-     "GPT-4 and GPT-4o",
+     "GPT-4 and eventually GPT-4o",
      "GPT-4 and eventually GPT-4o"
     ],
     "ai_role": [
@@ -314,7 +361,6 @@
  ],
  "design_majority": {
   "agree": 39,
-  "settled": 2,
-  "wording": 1
+  "settled": 3
  }
 }

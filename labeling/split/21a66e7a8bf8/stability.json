@@ -4,22 +4,22 @@
   "tasks_primary": 2,
   "tasks_run": 2,
   "tasks_matched": 2,
-  "arms_primary": 12,
-  "arms_matched": 11,
-  "outcomes_primary": 5,
-  "outcomes_matched": 5,
-  "estimands_both": 38,
-  "estimands_only_primary": 3,
-  "estimands_only_run": 11,
-  "estimates_primary": 80,
-  "estimates_stable": 3,
-  "estimates_differ": 31,
-  "estimates_missing": 46,
+  "arms_primary": 14,
+  "arms_matched": 14,
+  "outcomes_primary": 11,
+  "outcomes_matched": 7,
+  "estimands_both": 43,
+  "estimands_only_primary": 19,
+  "estimands_only_run": 2,
+  "estimates_primary": 87,
+  "estimates_stable": 11,
+  "estimates_differ": 21,
+  "estimates_missing": 55,
   "estimates_extra_in_run": 2,
-  "estimates_other_estimand": 3,
+  "estimates_other_estimand": 2,
   "design_agreement": {
    "study": [
-    12,
+    14,
     14
    ],
    "tasks": [
@@ -27,15 +27,15 @@
     8
    ],
    "arms": [
-    79,
-    88
+    94,
+    112
    ]
   },
-  "share_unstable_estimates": 0.9625,
+  "share_unstable_estimates": 0.8735632183908046,
   "design_majority": {
-   "agree": 104,
-   "settled": 12,
-   "unsettled": 2
+   "agree": 119,
+   "settled": 10,
+   "wording": 5
   }
  },
  "alignment": {
@@ -45,561 +45,616 @@
   },
   "aid_map": {
    "C": "C",
-   "T5": "C3",
-   "T4": "T1",
-   "T3": "T2",
-   "T2": "T3",
-   "T1": "T4",
-   "T10": "T5",
-   "T9": "T6",
-   "T7": "T7",
-   "T8": "T8",
-   "T6": "T9"
+   "C2": "C4",
+   "C3": "C5",
+   "C4": "C6",
+   "C5": "C7",
+   "T2": "T1",
+   "T1": "T2",
+   "T6": "T3",
+   "T5": "T4",
+   "T4": "C2",
+   "T3": "C3",
+   "T9": "C8",
+   "T7": "C9",
+   "T8": "C10"
   },
   "oid_map": {
-   "O1": "idea_quality",
-   "O2": "idea_diversity",
-   "O3": "perceived_ownership",
-   "O4": "cognitive_workload",
-   "O5": "purchase_intent"
+   "O_IQ": "O1",
+   "O_ID": "O2",
+   "O_PIO": "O3",
+   "O_PCW": "O4",
+   "O_ED": "O9",
+   "O_PI": "O10",
+   "O_ACT": "O11"
   },
   "estimands": {
-   "s2_h3b": "E28",
-   "s2_h4c": "E32",
-   "s2_h5b": "E34",
-   "s2_h2a": "E24",
-   "s2_h4a": "E30",
-   "s2_pi_v": "E40",
-   "s2_pi_q": "E36",
-   "s1_h1a": "E1",
-   "s1_h1c": "E3",
-   "s2_h1b": "E23",
-   "s1_cw_s_vs_m": "E15",
-   "s1_cw_q_vs_m": "E13",
-   "s2_h1c": "E21",
-   "s1_h1b": "E2",
-   "s1_h2a": "E5",
-   "s1_h3a": "E7",
-   "s2_h1d": "E22",
-   "s1_h4a": "E9",
-   "s2_h3a": "E27",
-   "s2_h3c": "E29",
-   "s1_h5a": "E11",
-   "s2_h2b": "E25",
-   "s2_h5c": "E35",
-   "s2_h5a": "E33",
-   "s2_h4b": "E31",
-   "s1_cw_s_vs_v": "E16",
-   "s2_pi_s": "E39",
-   "s1_cw_q_vs_v": "E14",
-   "s1_h1d": "E4",
-   "s2_pi_m1": "E37",
-   "s1_h2b": "E6",
-   "s1_h3b": "E8",
-   "s1_h4b": "E10",
-   "s2_h1a": "E20",
-   "s2_h1e": "E23b",
-   "s1_h5b": "E12",
-   "s2_pi_m2": "E38",
-   "s2_h2c": "E26"
+   "E6": "E_S1_ID_QvV",
+   "E10": "E_S1_PIO_QvV",
+   "E17": "E_S1_ID_PrePost_Q",
+   "E57": "E_S2_PCW_SvM",
+   "E50": "E_S2_PI_Q",
+   "E51": "E_S2_PI_S",
+   "E4": "E_S1_IQ_V",
+   "E40": "E_S2_ID_QvV",
+   "E54": "E_S2_PI_V",
+   "E46": "E_S2_PIO_QvV",
+   "E11": "E_S1_PIO_SvM",
+   "E2": "E_S1_IQ_S",
+   "E3": "E_S1_IQ_M",
+   "E7": "E_S1_ID_SvM",
+   "E55": "E_S2_PCW_QvM",
+   "E53": "E_S2_PI_MI",
+   "E13": "E_S1_PCW_QvM",
+   "E16": "E_S1_PCW_SvV",
+   "E33": "E_S2_IQ_Q",
+   "E34": "E_S2_IQ_S",
+   "E47": "E_S2_PIO_SvM",
+   "E18": "E_S1_ID_PrePost_M",
+   "E37": "E_S2_IQ_V",
+   "E52": "E_S2_PI_M",
+   "E41": "E_S2_ID_SvM",
+   "E58": "E_S2_ACT_SvM",
+   "E44": "E_S2_PIO_QvM",
+   "E36": "E_S2_IQ_MI",
+   "E48": "E_S2_PIO_SvMI",
+   "E38": "E_S2_ID_QvM",
+   "E56": "E_S2_ACT_QvM",
+   "E42": "E_S2_ID_SvMI",
+   "E1": "E_S1_IQ_Q",
+   "E9": "E_S1_PIO_QvM",
+   "E35": "E_S2_IQ_M",
+   "E12": "E_S1_PIO_SvV",
+   "E45": "E_S2_PIO_QvMI",
+   "E5": "E_S1_ID_QvM",
+   "E8": "E_S1_ID_SvV",
+   "E39": "E_S2_ID_QvMI",
+   "E19": "E_S1_ID_PrePost_S",
+   "E49": "E_S2_PIO_SvV",
+   "E43": "E_S2_ID_SvV"
   },
   "estimands_only_primary": [
-   "s1_pre_post_q",
-   "s1_pre_post_m",
-   "s1_pre_post_s"
+   "E14",
+   "E15",
+   "E20",
+   "E21",
+   "E22",
+   "E23",
+   "E24",
+   "E25",
+   "E26",
+   "E27",
+   "E28",
+   "E29",
+   "E30",
+   "E31",
+   "E32",
+   "E59",
+   "E60",
+   "E61",
+   "E62"
   ],
   "estimands_only_run": [
-   "E17",
-   "E18",
-   "E19",
-   "E41",
-   "E42",
-   "E43",
-   "E44",
-   "E45",
-   "E46",
-   "E47",
-   "E48"
+   "E_S1_PCW_QvV",
+   "E_S1_PCW_SvM"
   ]
  },
  "estimates": {
-  "est_s1_h1a_main": {
+  "est_E1_main": {
    "status": "numbers_differ",
    "diff": {
     "n_ref": null,
+    "mean_ref": null,
+    "sd_ref": null,
     "n_treat": null,
-    "n_obs": 486
+    "mean_treat": null,
+    "sd_treat": null
    },
-   "run_estimate": "est_E1_main",
+   "run_estimate": "EST_S1_IQ_Q_T3",
    "other_estimand": false
   },
-  "est_s1_h1a_rob": {
-   "status": "missing_in_run",
-   "diff": {}
-  },
-  "est_s1_h1b_main": {
-   "status": "numbers_differ",
-   "diff": {
-    "n_ref": null,
-    "n_treat": null,
-    "n_obs": 486
-   },
-   "run_estimate": "est_E2_main",
-   "other_estimand": false
-  },
-  "est_s1_h1b_rob": {
-   "status": "missing_in_run",
-   "diff": {}
-  },
-  "est_s1_h1c_main": {
-   "status": "numbers_differ",
-   "diff": {
-    "n_ref": null,
-    "n_treat": null,
-    "n_obs": 486
-   },
-   "run_estimate": "est_E3_main",
-   "other_estimand": false
-  },
-  "est_s1_h1c_rob": {
-   "status": "missing_in_run",
-   "diff": {}
-  },
-  "est_s1_h1d_main": {
-   "status": "numbers_differ",
-   "diff": {
-    "n_ref": null,
-    "n_treat": null,
-    "n_obs": 486
-   },
-   "run_estimate": "est_E4_main",
-   "other_estimand": false
-  },
-  "est_s1_h1d_rob": {
-   "status": "missing_in_run",
-   "diff": {}
-  },
-  "est_s1_h2a_main": {
-   "status": "numbers_differ",
-   "diff": {
-    "n_ref": null,
-    "n_treat": null,
-    "n_obs": 486
-   },
-   "run_estimate": "est_E5_main",
-   "other_estimand": false
-  },
-  "est_s1_h2a_rob_param": {
-   "status": "missing_in_run",
-   "diff": {}
-  },
-  "est_s1_h2a_rob_dunn": {
-   "status": "missing_in_run",
-   "diff": {}
-  },
-  "est_s1_h2b_main": {
-   "status": "numbers_differ",
-   "diff": {
-    "n_ref": null,
-    "n_treat": null,
-    "n_obs": 486
-   },
-   "run_estimate": "est_E6_main",
-   "other_estimand": false
-  },
-  "est_s1_h2b_rob_param": {
-   "status": "missing_in_run",
-   "diff": {}
-  },
-  "est_s1_h2b_rob_dunn": {
-   "status": "missing_in_run",
-   "diff": {}
-  },
-  "est_s1_h3a_main": {
-   "status": "numbers_differ",
-   "diff": {
-    "n_ref": null,
-    "n_treat": null,
-    "n_obs": 486
-   },
-   "run_estimate": "est_E7_main",
-   "other_estimand": false
-  },
-  "est_s1_h3a_rob_param": {
-   "status": "missing_in_run",
-   "diff": {}
-  },
-  "est_s1_h3a_rob_dunn": {
-   "status": "missing_in_run",
-   "diff": {}
-  },
-  "est_s1_h3b_main": {
-   "status": "numbers_differ",
-   "diff": {
-    "n_ref": null,
-    "n_treat": null,
-    "n_obs": 486
-   },
-   "run_estimate": "est_E8_main",
-   "other_estimand": false
-  },
-  "est_s1_h3b_rob_param": {
-   "status": "missing_in_run",
-   "diff": {}
-  },
-  "est_s1_h3b_rob_dunn": {
-   "status": "missing_in_run",
-   "diff": {}
-  },
-  "est_s1_h4a_main": {
-   "status": "numbers_differ",
-   "diff": {
-    "n_ref": null,
-    "n_treat": null,
-    "n_obs": 486
-   },
-   "run_estimate": "est_E9_main",
-   "other_estimand": false
-  },
-  "est_s1_h4a_rob": {
-   "status": "missing_in_run",
-   "diff": {}
-  },
-  "est_s1_h4b_main": {
-   "status": "numbers_differ",
-   "diff": {
-    "n_ref": null,
-    "n_treat": null,
-    "n_obs": 486
-   },
-   "run_estimate": "est_E10_main",
-   "other_estimand": false
-  },
-  "est_s1_h4b_rob": {
-   "status": "missing_in_run",
-   "diff": {}
-  },
-  "est_s1_h5a_main": {
-   "status": "numbers_differ",
-   "diff": {
-    "n_ref": null,
-    "n_treat": null,
-    "n_obs": 486
-   },
-   "run_estimate": "est_E11_main",
-   "other_estimand": false
-  },
-  "est_s1_h5a_rob": {
-   "status": "missing_in_run",
-   "diff": {}
-  },
-  "est_s1_h5b_main": {
-   "status": "numbers_differ",
-   "diff": {
-    "n_ref": null,
-    "n_treat": null,
-    "n_obs": 486
-   },
-   "run_estimate": "est_E12_main",
-   "other_estimand": false
-  },
-  "est_s1_h5b_rob": {
-   "status": "missing_in_run",
-   "diff": {}
-  },
-  "est_s1_cw_q_vs_m_main": {
-   "status": "numbers_differ",
-   "diff": {
-    "n_ref": null,
-    "n_treat": null,
-    "n_obs": 486,
-    "se": 3.16
-   },
-   "run_estimate": "est_E13_main",
-   "other_estimand": false
-  },
-  "est_s1_cw_q_vs_v_main": {
-   "status": "missing_in_run",
-   "diff": {}
-  },
-  "est_s1_cw_s_vs_m_main": {
-   "status": "missing_in_run",
-   "diff": {}
-  },
-  "est_s1_cw_s_vs_v_main": {
-   "status": "numbers_differ",
-   "diff": {
-    "n_ref": null,
-    "n_treat": null,
-    "n_obs": 486,
-    "se": 3.21
-   },
-   "run_estimate": "est_E16_main",
-   "other_estimand": false
-  },
-  "est_s1_pre_post_q_main": {
+  "est_E1_rob": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_E17_main",
-   "other_estimand": true
+   "run_estimate": "EST_S1_IQ_Q_T14",
+   "other_estimand": false
   },
-  "est_s1_pre_post_m_main": {
+  "est_E2_main": {
+   "status": "numbers_differ",
+   "diff": {
+    "n_ref": null,
+    "mean_ref": null,
+    "sd_ref": null,
+    "n_treat": null,
+    "mean_treat": null,
+    "sd_treat": null
+   },
+   "run_estimate": "EST_S1_IQ_S_T3",
+   "other_estimand": false
+  },
+  "est_E2_rob": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_E18_main",
-   "other_estimand": true
+   "run_estimate": "EST_S1_IQ_S_T14",
+   "other_estimand": false
   },
-  "est_s1_pre_post_s_main": {
+  "est_E3_main": {
+   "status": "numbers_differ",
+   "diff": {
+    "n_ref": null,
+    "mean_ref": null,
+    "sd_ref": null,
+    "n_treat": null,
+    "mean_treat": null,
+    "sd_treat": null,
+    "p_value": 0.001
+   },
+   "run_estimate": "EST_S1_IQ_M_T3",
+   "other_estimand": false
+  },
+  "est_E3_rob": {
+   "status": "numbers_differ",
+   "diff": {
+    "p_value": 0.001
+   },
+   "run_estimate": "EST_S1_IQ_M_T14",
+   "other_estimand": false
+  },
+  "est_E4_main": {
+   "status": "numbers_differ",
+   "diff": {
+    "n_ref": null,
+    "mean_ref": null,
+    "sd_ref": null,
+    "n_treat": null,
+    "mean_treat": null,
+    "sd_treat": null
+   },
+   "run_estimate": "EST_S1_IQ_V_T3",
+   "other_estimand": false
+  },
+  "est_E4_rob": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_E19_main",
+   "run_estimate": "EST_S1_IQ_V_T14",
+   "other_estimand": false
+  },
+  "est_E5_main": {
+   "status": "numbers_differ",
+   "diff": {
+    "n_ref": null,
+    "mean_ref": null,
+    "sd_ref": null,
+    "n_treat": null,
+    "mean_treat": null,
+    "sd_treat": null,
+    "p_value": 0.001
+   },
+   "run_estimate": "EST_S1_ID_QvM_T3",
+   "other_estimand": false
+  },
+  "est_E5_rob1": {
+   "status": "numbers_differ",
+   "diff": {
+    "p_value": 0.001
+   },
+   "run_estimate": "EST_S1_ID_QvM_T15_logit",
+   "other_estimand": false
+  },
+  "est_E5_rob2": {
+   "status": "numbers_differ",
+   "diff": {
+    "p_value": 0.001
+   },
+   "run_estimate": "EST_S1_ID_QvM_T15_Dunn",
+   "other_estimand": false
+  },
+  "est_E6_main": {
+   "status": "numbers_differ",
+   "diff": {
+    "n_ref": null,
+    "mean_ref": null,
+    "sd_ref": null,
+    "n_treat": null,
+    "mean_treat": null,
+    "sd_treat": null
+   },
+   "run_estimate": "EST_S1_ID_QvV_T3",
+   "other_estimand": false
+  },
+  "est_E6_rob1": {
+   "status": "missing_in_run",
+   "diff": {}
+  },
+  "est_E6_rob2": {
+   "status": "missing_in_run",
+   "diff": {}
+  },
+  "est_E7_main": {
+   "status": "numbers_differ",
+   "diff": {
+    "n_ref": null,
+    "mean_ref": null,
+    "sd_ref": null,
+    "n_treat": null,
+    "mean_treat": null,
+    "sd_treat": null
+   },
+   "run_estimate": "EST_S1_ID_SvM_T3",
+   "other_estimand": false
+  },
+  "est_E7_rob1": {
+   "status": "missing_in_run",
+   "diff": {}
+  },
+  "est_E7_rob2": {
+   "status": "missing_in_run",
+   "diff": {}
+  },
+  "est_E8_main": {
+   "status": "numbers_differ",
+   "diff": {
+    "n_ref": null,
+    "mean_ref": null,
+    "sd_ref": null,
+    "n_treat": null,
+    "mean_treat": null,
+    "sd_treat": null
+   },
+   "run_estimate": "EST_S1_ID_SvV_T3",
+   "other_estimand": false
+  },
+  "est_E8_rob1": {
+   "status": "missing_in_run",
+   "diff": {}
+  },
+  "est_E8_rob2": {
+   "status": "missing_in_run",
+   "diff": {}
+  },
+  "est_E9_main": {
+   "status": "numbers_differ",
+   "diff": {
+    "n_ref": null,
+    "mean_ref": null,
+    "sd_ref": null,
+    "n_treat": null,
+    "mean_treat": null,
+    "sd_treat": null,
+    "p_value": 0.001
+   },
+   "run_estimate": "EST_S1_PIO_QvM_T3",
+   "other_estimand": false
+  },
+  "est_E9_rob": {
+   "status": "missing_in_run",
+   "diff": {}
+  },
+  "est_E10_main": {
+   "status": "numbers_differ",
+   "diff": {
+    "n_ref": null,
+    "mean_ref": null,
+    "sd_ref": null,
+    "n_treat": null,
+    "mean_treat": null,
+    "sd_treat": null,
+    "p_value": 0.001
+   },
+   "run_estimate": "EST_S1_PIO_QvV_T3",
+   "other_estimand": false
+  },
+  "est_E10_rob": {
+   "status": "missing_in_run",
+   "diff": {}
+  },
+  "est_E11_main": {
+   "status": "numbers_differ",
+   "diff": {
+    "n_ref": null,
+    "mean_ref": null,
+    "sd_ref": null,
+    "n_treat": null,
+    "mean_treat": null,
+    "sd_treat": null
+   },
+   "run_estimate": "EST_S1_PIO_SvM_T3",
+   "other_estimand": false
+  },
+  "est_E11_rob": {
+   "status": "missing_in_run",
+   "diff": {}
+  },
+  "est_E12_main": {
+   "status": "numbers_differ",
+   "diff": {
+    "n_ref": null,
+    "mean_ref": null,
+    "sd_ref": null,
+    "n_treat": null,
+    "mean_treat": null,
+    "sd_treat": null
+   },
+   "run_estimate": "EST_S1_PIO_SvV_T3",
+   "other_estimand": false
+  },
+  "est_E12_rob": {
+   "status": "missing_in_run",
+   "diff": {}
+  },
+  "est_E13": {
+   "status": "numbers_differ",
+   "diff": {
+    "p_value": 0.0001
+   },
+   "run_estimate": "EST_S1_PCW_QvM_T10",
+   "other_estimand": false
+  },
+  "est_E14": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "EST_S1_PCW_QvV_T10",
    "other_estimand": true
   },
-  "est_s2_h1a_main": {
+  "est_E15": {
    "status": "numbers_differ",
    "diff": {
-    "n_obs": 640
+    "p_value": 0.0001
    },
-   "run_estimate": "est_E20_main",
+   "run_estimate": "EST_S1_PCW_SvM_T10",
+   "other_estimand": true
+  },
+  "est_E16": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "EST_S1_PCW_SvV_T10",
    "other_estimand": false
   },
-  "est_s2_h1a_rob": {
-   "status": "missing_in_run",
-   "diff": {}
-  },
-  "est_s2_h1b_main": {
+  "est_E17": {
    "status": "numbers_differ",
    "diff": {
-    "n_obs": 640
+    "p_value": 0.001
    },
-   "run_estimate": "est_E23_main",
+   "run_estimate": "EST_S1_ID_PrePost_Q_T13",
    "other_estimand": false
   },
-  "est_s2_h1b_rob": {
-   "status": "missing_in_run",
-   "diff": {}
-  },
-  "est_s2_h1c_main": {
+  "est_E18": {
    "status": "numbers_differ",
    "diff": {
-    "n_obs": 640
+    "p_value": 0.001
    },
-   "run_estimate": "est_E21_main",
+   "run_estimate": "EST_S1_ID_PrePost_M_T13",
    "other_estimand": false
   },
-  "est_s2_h1c_rob": {
+  "est_E19": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "EST_S1_ID_PrePost_S_T13",
+   "other_estimand": false
+  },
+  "est_E20": {
    "status": "missing_in_run",
    "diff": {}
   },
-  "est_s2_h1d_main": {
+  "est_E21": {
+   "status": "missing_in_run",
+   "diff": {}
+  },
+  "est_E33_main": {
    "status": "numbers_differ",
    "diff": {
-    "n_obs": 640
+    "p_value": 0.001
    },
-   "run_estimate": "est_E22_main",
+   "run_estimate": "EST_S2_IQ_Q_T4",
    "other_estimand": false
   },
-  "est_s2_h1d_rob": {
-   "status": "missing_in_run",
-   "diff": {}
-  },
-  "est_s2_h1e_main": {
+  "est_E33_rob": {
    "status": "numbers_differ",
    "diff": {
-    "n_obs": 640
+    "p_value": 0.001
    },
-   "run_estimate": "est_E23b_main",
+   "run_estimate": "EST_S2_IQ_Q_T17",
    "other_estimand": false
   },
-  "est_s2_h1e_rob": {
+  "est_E34_main": {
    "status": "missing_in_run",
    "diff": {}
   },
-  "est_s2_h2a_main": {
-   "status": "numbers_differ",
-   "diff": {
-    "n_obs": 640
-   },
-   "run_estimate": "est_E24_main",
+  "est_E34_rob": {
+   "status": "missing_in_run",
+   "diff": {}
+  },
+  "est_E35_main": {
+   "status": "missing_in_run",
+   "diff": {}
+  },
+  "est_E35_rob": {
+   "status": "missing_in_run",
+   "diff": {}
+  },
+  "est_E36_main": {
+   "status": "missing_in_run",
+   "diff": {}
+  },
+  "est_E36_rob": {
+   "status": "missing_in_run",
+   "diff": {}
+  },
+  "est_E37_main": {
+   "status": "missing_in_run",
+   "diff": {}
+  },
+  "est_E37_rob": {
+   "status": "missing_in_run",
+   "diff": {}
+  },
+  "est_E38_main": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "EST_S2_ID_QvM_T4",
    "other_estimand": false
   },
-  "est_s2_h2a_rob_param": {
-   "status": "missing_in_run",
-   "diff": {}
-  },
-  "est_s2_h2a_rob_dunn": {
-   "status": "missing_in_run",
-   "diff": {}
-  },
-  "est_s2_h2b_main": {
-   "status": "numbers_differ",
-   "diff": {
-    "n_obs": 640
-   },
-   "run_estimate": "est_E25_main",
+  "est_E38_rob1": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "EST_S2_ID_QvM_T18_logit",
    "other_estimand": false
   },
-  "est_s2_h2b_rob_param": {
-   "status": "missing_in_run",
-   "diff": {}
-  },
-  "est_s2_h2b_rob_dunn": {
-   "status": "missing_in_run",
-   "diff": {}
-  },
-  "est_s2_h2c_main": {
-   "status": "numbers_differ",
-   "diff": {
-    "n_obs": 640
-   },
-   "run_estimate": "est_E26_main",
+  "est_E38_rob2": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "EST_S2_ID_QvM_T18_Dunn",
    "other_estimand": false
   },
-  "est_s2_h2c_rob_param": {
+  "est_E39_main": {
    "status": "missing_in_run",
    "diff": {}
   },
-  "est_s2_h2c_rob_dunn": {
+  "est_E39_rob1": {
    "status": "missing_in_run",
    "diff": {}
   },
-  "est_s2_h3a_main": {
-   "status": "numbers_differ",
-   "diff": {
-    "n_obs": 640
-   },
-   "run_estimate": "est_E27_main",
+  "est_E39_rob2": {
+   "status": "missing_in_run",
+   "diff": {}
+  },
+  "est_E40_main": {
+   "status": "missing_in_run",
+   "diff": {}
+  },
+  "est_E40_rob1": {
+   "status": "missing_in_run",
+   "diff": {}
+  },
+  "est_E40_rob2": {
+   "status": "missing_in_run",
+   "diff": {}
+  },
+  "est_E41_main": {
+   "status": "missing_in_run",
+   "diff": {}
+  },
+  "est_E41_rob1": {
+   "status": "missing_in_run",
+   "diff": {}
+  },
+  "est_E41_rob2": {
+   "status": "missing_in_run",
+   "diff": {}
+  },
+  "est_E42_main": {
+   "status": "missing_in_run",
+   "diff": {}
+  },
+  "est_E42_rob1": {
+   "status": "missing_in_run",
+   "diff": {}
+  },
+  "est_E42_rob2": {
+   "status": "missing_in_run",
+   "diff": {}
+  },
+  "est_E43_main": {
+   "status": "missing_in_run",
+   "diff": {}
+  },
+  "est_E43_rob1": {
+   "status": "missing_in_run",
+   "diff": {}
+  },
+  "est_E43_rob2": {
+   "status": "missing_in_run",
+   "diff": {}
+  },
+  "est_E44_main": {
+   "status": "missing_in_run",
+   "diff": {}
+  },
+  "est_E44_rob": {
+   "status": "missing_in_run",
+   "diff": {}
+  },
+  "est_E45_main": {
+   "status": "missing_in_run",
+   "diff": {}
+  },
+  "est_E45_rob": {
+   "status": "missing_in_run",
+   "diff": {}
+  },
+  "est_E46_main": {
+   "status": "missing_in_run",
+   "diff": {}
+  },
+  "est_E46_rob": {
+   "status": "missing_in_run",
+   "diff": {}
+  },
+  "est_E47_main": {
+   "status": "missing_in_run",
+   "diff": {}
+  },
+  "est_E47_rob": {
+   "status": "missing_in_run",
+   "diff": {}
+  },
+  "est_E48_main": {
+   "status": "missing_in_run",
+   "diff": {}
+  },
+  "est_E48_rob": {
+   "status": "missing_in_run",
+   "diff": {}
+  },
+  "est_E49_main": {
+   "status": "missing_in_run",
+   "diff": {}
+  },
+  "est_E49_rob": {
+   "status": "missing_in_run",
+   "diff": {}
+  },
+  "est_E50": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "EST_S2_PI_Q_Text",
    "other_estimand": false
   },
-  "est_s2_h3a_rob_param": {
+  "est_E51": {
    "status": "missing_in_run",
    "diff": {}
   },
-  "est_s2_h3a_rob_dunn": {
+  "est_E52": {
    "status": "missing_in_run",
    "diff": {}
   },
-  "est_s2_h3b_main": {
-   "status": "numbers_differ",
-   "diff": {
-    "n_obs": 640
-   },
-   "run_estimate": "est_E28_main",
+  "est_E53": {
+   "status": "missing_in_run",
+   "diff": {}
+  },
+  "est_E54": {
+   "status": "missing_in_run",
+   "diff": {}
+  },
+  "est_E55": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "EST_S2_PCW_QvM_Text",
    "other_estimand": false
   },
-  "est_s2_h3b_rob_param": {
+  "est_E57": {
    "status": "missing_in_run",
    "diff": {}
   },
-  "est_s2_h3b_rob_dunn": {
+  "est_E58": {
    "status": "missing_in_run",
    "diff": {}
   },
-  "est_s2_h3c_main": {
-   "status": "numbers_differ",
-   "diff": {
-    "n_obs": 640
-   },
-   "run_estimate": "est_E29_main",
-   "other_estimand": false
-  },
-  "est_s2_h3c_rob_param": {
+  "est_E59": {
    "status": "missing_in_run",
    "diff": {}
   },
-  "est_s2_h3c_rob_dunn": {
-   "status": "missing_in_run",
-   "diff": {}
-  },
-  "est_s2_h4a_main": {
-   "status": "numbers_differ",
-   "diff": {
-    "n_obs": 640
-   },
-   "run_estimate": "est_E30_main",
-   "other_estimand": false
-  },
-  "est_s2_h4a_rob": {
-   "status": "missing_in_run",
-   "diff": {}
-  },
-  "est_s2_h4b_main": {
-   "status": "numbers_differ",
-   "diff": {
-    "n_obs": 640
-   },
-   "run_estimate": "est_E31_main",
-   "other_estimand": false
-  },
-  "est_s2_h4b_rob": {
-   "status": "missing_in_run",
-   "diff": {}
-  },
-  "est_s2_h4c_main": {
-   "status": "numbers_differ",
-   "diff": {
-    "n_obs": 640
-   },
-   "run_estimate": "est_E32_main",
-   "other_estimand": false
-  },
-  "est_s2_h4c_rob": {
-   "status": "missing_in_run",
-   "diff": {}
-  },
-  "est_s2_h5a_main": {
-   "status": "numbers_differ",
-   "diff": {
-    "n_obs": 640
-   },
-   "run_estimate": "est_E33_main",
-   "other_estimand": false
-  },
-  "est_s2_h5a_rob": {
-   "status": "missing_in_run",
-   "diff": {}
-  },
-  "est_s2_h5b_main": {
-   "status": "numbers_differ",
-   "diff": {
-    "n_obs": 640
-   },
-   "run_estimate": "est_E34_main",
-   "other_estimand": false
-  },
-  "est_s2_h5b_rob": {
-   "status": "missing_in_run",
-   "diff": {}
-  },
-  "est_s2_h5c_main": {
-   "status": "numbers_differ",
-   "diff": {
-    "n_obs": 640
-   },
-   "run_estimate": "est_E35_main",
-   "other_estimand": false
-  },
-  "est_s2_h5c_rob": {
-   "status": "missing_in_run",
-   "diff": {}
-  },
-  "est_s2_pi_q_main": {
-   "status": "missing_in_run",
-   "diff": {}
-  },
-  "est_s2_pi_s_main": {
-   "status": "missing_in_run",
-   "diff": {}
-  },
-  "est_s2_pi_m1_main": {
-   "status": "missing_in_run",
-   "diff": {}
-  },
-  "est_s2_pi_m2_main": {
-   "status": "missing_in_run",
-   "diff": {}
-  },
-  "est_s2_pi_v_main": {
+  "est_E61": {
    "status": "missing_in_run",
    "diff": {}
   }
@@ -643,8 +698,8 @@
     null
    ],
    "sample_size": [
-    1126,
-    1126
+    640,
+    640
    ],
    "preregistered": [
     "yes",
@@ -656,13 +711,11 @@
    ],
    "focus_topic": [
     "productivity",
-    "substitute_complement"
+    "productivity"
    ],
    "focus_topic_secondary": [
     [],
-    [
-     "productivity"
-    ]
+    []
    ],
    "focus_dimension": [
     [
@@ -746,6 +799,74 @@
      null
     ]
    },
+   "T1/C2": {
+    "control_type": [
+     "other_ai",
+     null
+    ],
+    "sample_population_type": [
+     "crowdworkers_online_panel",
+     "crowdworkers_online_panel"
+    ],
+    "sample_expertise": [
+     "novice",
+     "novice"
+    ],
+    "sample_representativeness": [
+     "non_representative_sample",
+     "non_representative_sample"
+    ],
+    "ai_model": [
+     "GPT-4.1 via the OpenAI API",
+     "GPT-4.1 via the OpenAI API (snapshot gpt-4.1-2025-04-14)"
+    ],
+    "ai_role": [
+     "open_ended_assistance",
+     "open_ended_assistance"
+    ],
+    "is_agentic": [
+     false,
+     false
+    ],
+    "ai_measure": [
+     "experimental_access",
+     "experimental_access"
+    ]
+   },
+   "T1/C3": {
+    "control_type": [
+     "other_ai",
+     null
+    ],
+    "sample_population_type": [
+     "crowdworkers_online_panel",
+     "crowdworkers_online_panel"
+    ],
+    "sample_expertise": [
+     "novice",
+     "novice"
+    ],
+    "sample_representativeness": [
+     "non_representative_sample",
+     "non_representative_sample"
+    ],
+    "ai_model": [
+     "GPT-4.1 via the OpenAI API",
+     "GPT-4.1 via the OpenAI API (snapshot gpt-4.1-2025-04-14)"
+    ],
+    "ai_role": [
+     "human_review",
+     "human_review"
+    ],
+    "is_agentic": [
+     false,
+     false
+    ],
+    "ai_measure": [
+     "experimental_access",
+     "experimental_access"
+    ]
+   },
    "T1/T1": {
     "control_type": [
      null,
@@ -764,12 +885,12 @@
      "non_representative_sample"
     ],
     "ai_model": [
-     "GPT-4.1",
-     "GPT-4.1 via the OpenAI API"
+     "GPT-4.1 via the OpenAI API",
+     "GPT-4.1 via the OpenAI API (snapshot gpt-4.1-2025-04-14)"
     ],
     "ai_role": [
      "ai_review",
-     "ai_review"
+     "other"
     ],
     "is_agentic": [
      false,
@@ -798,12 +919,12 @@
      "non_representative_sample"
     ],
     "ai_model": [
-     "GPT-4.1",
-     "GPT-4.1 via the OpenAI API"
+     "GPT-4.1 via the OpenAI API",
+     "GPT-4.1 via the OpenAI API (snapshot gpt-4.1-2025-04-14)"
     ],
     "ai_role": [
      "ai_review",
-     "ai_review"
+     "other"
     ],
     "is_agentic": [
      false,
@@ -814,10 +935,10 @@
      "experimental_access"
     ]
    },
-   "T1/T3": {
+   "T1/C4": {
     "control_type": [
-     null,
-     null
+     "no_ai_prior",
+     "no_ai_prior"
     ],
     "sample_population_type": [
      "crowdworkers_online_panel",
@@ -832,26 +953,26 @@
      "non_representative_sample"
     ],
     "ai_model": [
-     "GPT-4.1",
-     "GPT-4.1 via the OpenAI API"
-    ],
-    "ai_role": [
-     "human_review",
-     "human_review"
-    ],
-    "is_agentic": [
-     false,
-     false
-    ],
-    "ai_measure": [
-     "experimental_access",
-     "experimental_access"
-    ]
-   },
-   "T1/T4": {
-    "control_type": [
      null,
      null
+    ],
+    "ai_role": [
+     "none",
+     "none"
+    ],
+    "is_agentic": [
+     null,
+     null
+    ],
+    "ai_measure": [
+     null,
+     null
+    ]
+   },
+   "T1/C5": {
+    "control_type": [
+     "no_ai_prior",
+     "no_ai_prior"
     ],
     "sample_population_type": [
      "crowdworkers_online_panel",
@@ -866,23 +987,57 @@
      "non_representative_sample"
     ],
     "ai_model": [
-     "GPT-4.1",
-     "GPT-4.1 via the OpenAI API"
+     null,
+     null
     ],
     "ai_role": [
-     "open_ended_assistance",
-     "open_ended_assistance"
+     "none",
+     "none"
     ],
     "is_agentic": [
-     false,
-     false
+     null,
+     null
     ],
     "ai_measure": [
-     "experimental_access",
-     "experimental_access"
+     null,
+     null
     ]
    },
-   "T2/C3": {
+   "T1/C6": {
+    "control_type": [
+     "no_ai_prior",
+     "no_ai_prior"
+    ],
+    "sample_population_type": [
+     "crowdworkers_online_panel",
+     "crowdworkers_online_panel"
+    ],
+    "sample_expertise": [
+     "novice",
+     "novice"
+    ],
+    "sample_representativeness": [
+     "non_representative_sample",
+     "non_representative_sample"
+    ],
+    "ai_model": [
+     null,
+     null
+    ],
+    "ai_role": [
+     "none",
+     "none"
+    ],
+    "is_agentic": [
+     null,
+     null
+    ],
+    "ai_measure": [
+     null,
+     null
+    ]
+   },
+   "T2/C7": {
     "control_type": [
      "no_ai_concurrent",
      "no_ai_concurrent"
@@ -916,9 +1071,9 @@
      null
     ]
    },
-   "T2/T5": {
+   "T2/C8": {
     "control_type": [
-     null,
+     "other_ai",
      null
     ],
     "sample_population_type": [
@@ -934,148 +1089,148 @@
      "non_representative_sample"
     ],
     "ai_model": [
-     "GPT-4.1",
-     "GPT-4.1 via the OpenAI API"
-    ],
-    "ai_role": [
-     "ai_review",
-     "ai_review"
-    ],
-    "is_agentic": [
-     false,
-     false
-    ],
-    "ai_measure": [
-     "experimental_access",
-     "experimental_access"
-    ]
-   },
-   "T2/T6": {
-    "control_type": [
-     null,
-     null
-    ],
-    "sample_population_type": [
-     "crowdworkers_online_panel",
-     "crowdworkers_online_panel"
-    ],
-    "sample_expertise": [
-     "novice",
-     "novice"
-    ],
-    "sample_representativeness": [
-     "non_representative_sample",
-     "non_representative_sample"
-    ],
-    "ai_model": [
-     "GPT-4.1",
-     "GPT-4.1 via the OpenAI API"
-    ],
-    "ai_role": [
-     "ai_review",
-     "ai_review"
-    ],
-    "is_agentic": [
-     false,
-     false
-    ],
-    "ai_measure": [
-     "experimental_access",
-     "experimental_access"
-    ]
-   },
-   "T2/T7": {
-    "control_type": [
-     null,
-     null
-    ],
-    "sample_population_type": [
-     "crowdworkers_online_panel",
-     "crowdworkers_online_panel"
-    ],
-    "sample_expertise": [
-     "novice",
-     "novice"
-    ],
-    "sample_representativeness": [
-     "non_representative_sample",
-     "non_representative_sample"
-    ],
-    "ai_model": [
-     "GPT-4.1",
-     "GPT-4.1 via the OpenAI API"
-    ],
-    "ai_role": [
-     "human_review",
-     "human_review"
-    ],
-    "is_agentic": [
-     false,
-     false
-    ],
-    "ai_measure": [
-     "experimental_access",
-     "experimental_access"
-    ]
-   },
-   "T2/T8": {
-    "control_type": [
-     null,
-     null
-    ],
-    "sample_population_type": [
-     "crowdworkers_online_panel",
-     "crowdworkers_online_panel"
-    ],
-    "sample_expertise": [
-     "novice",
-     "novice"
-    ],
-    "sample_representativeness": [
-     "non_representative_sample",
-     "non_representative_sample"
-    ],
-    "ai_model": [
-     "GPT-4.1",
-     "GPT-4.1 via the OpenAI API"
-    ],
-    "ai_role": [
-     "human_review",
-     "human_review"
-    ],
-    "is_agentic": [
-     false,
-     false
-    ],
-    "ai_measure": [
-     "experimental_access",
-     "experimental_access"
-    ]
-   },
-   "T2/T9": {
-    "control_type": [
-     null,
-     null
-    ],
-    "sample_population_type": [
-     "crowdworkers_online_panel",
-     "crowdworkers_online_panel"
-    ],
-    "sample_expertise": [
-     "novice",
-     "novice"
-    ],
-    "sample_representativeness": [
-     "non_representative_sample",
-     "non_representative_sample"
-    ],
-    "ai_model": [
-     "GPT-4.1",
-     "GPT-4.1 via the OpenAI API"
+     "GPT-4.1 via the OpenAI API",
+     "GPT-4.1 with temperature=0.7"
     ],
     "ai_role": [
      "open_ended_assistance",
      "open_ended_assistance"
+    ],
+    "is_agentic": [
+     false,
+     false
+    ],
+    "ai_measure": [
+     "experimental_access",
+     "experimental_access"
+    ]
+   },
+   "T2/C9": {
+    "control_type": [
+     "other_ai",
+     null
+    ],
+    "sample_population_type": [
+     "crowdworkers_online_panel",
+     "crowdworkers_online_panel"
+    ],
+    "sample_expertise": [
+     "novice",
+     "novice"
+    ],
+    "sample_representativeness": [
+     "non_representative_sample",
+     "non_representative_sample"
+    ],
+    "ai_model": [
+     "GPT-4.1 via the OpenAI API",
+     "GPT-4.1 with temperature=0.7"
+    ],
+    "ai_role": [
+     "human_review",
+     "human_review"
+    ],
+    "is_agentic": [
+     false,
+     false
+    ],
+    "ai_measure": [
+     "experimental_access",
+     "experimental_access"
+    ]
+   },
+   "T2/C10": {
+    "control_type": [
+     "other_ai",
+     null
+    ],
+    "sample_population_type": [
+     "crowdworkers_online_panel",
+     "crowdworkers_online_panel"
+    ],
+    "sample_expertise": [
+     "novice",
+     "novice"
+    ],
+    "sample_representativeness": [
+     "non_representative_sample",
+     "non_representative_sample"
+    ],
+    "ai_model": [
+     "GPT-4.1 via the OpenAI API",
+     "GPT-4.1 with temperature=0.7"
+    ],
+    "ai_role": [
+     "human_review",
+     "human_review"
+    ],
+    "is_agentic": [
+     false,
+     false
+    ],
+    "ai_measure": [
+     "experimental_access",
+     "experimental_access"
+    ]
+   },
+   "T2/T3": {
+    "control_type": [
+     null,
+     null
+    ],
+    "sample_population_type": [
+     "crowdworkers_online_panel",
+     "crowdworkers_online_panel"
+    ],
+    "sample_expertise": [
+     "novice",
+     "novice"
+    ],
+    "sample_representativeness": [
+     "non_representative_sample",
+     "non_representative_sample"
+    ],
+    "ai_model": [
+     "GPT-4.1 via the OpenAI API",
+     "GPT-4.1 with temperature=0.7"
+    ],
+    "ai_role": [
+     "ai_review",
+     "other"
+    ],
+    "is_agentic": [
+     false,
+     false
+    ],
+    "ai_measure": [
+     "experimental_access",
+     "experimental_access"
+    ]
+   },
+   "T2/T4": {
+    "control_type": [
+     null,
+     null
+    ],
+    "sample_population_type": [
+     "crowdworkers_online_panel",
+     "crowdworkers_online_panel"
+    ],
+    "sample_expertise": [
+     "novice",
+     "novice"
+    ],
+    "sample_representativeness": [
+     "non_representative_sample",
+     "non_representative_sample"
+    ],
+    "ai_model": [
+     "GPT-4.1 via the OpenAI API",
+     "GPT-4.1 with temperature=0.7"
+    ],
+    "ai_role": [
+     "ai_review",
+     "other"
     ],
     "is_agentic": [
      false,
@@ -1093,8 +1248,8 @@
   "r3"
  ],
  "design_majority": {
-  "agree": 104,
-  "settled": 12,
-  "unsettled": 2
+  "agree": 119,
+  "settled": 10,
+  "wording": 5
  }
 }

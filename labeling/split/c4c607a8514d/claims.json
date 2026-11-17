@@ -2,15 +2,15 @@
  "record_id": "c4c607a8514d",
  "title": "Voice AI in Firms: A Natural Field Experiment on Automated Job Interviews",
  "status": "done",
- "at": "2026-11-01 08:46",
+ "at": "2026-11-17 07:01",
  "model": "gemini-3.1-pro-preview",
  "hash": "de773e57b5",
  "usage": {
-  "input_tokens": 25847,
-  "output_tokens": 823,
-  "thinking_tokens": 5843
+  "input_tokens": 22436,
+  "output_tokens": 787,
+  "thinking_tokens": 5820
  },
- "cost": 0.131686,
+ "cost": 0.124156,
  "abstract": {
   "source": "pdf",
   "how": "anchored",
@@ -145,66 +145,64 @@
    "intro_has_number": true,
    "note": null,
    "estimate_ids": [
-    "est_offer_unc_text",
-    "est_start_unc_text",
-    "est_ret2_unc_text",
-    "est_ret3_unc_text",
-    "est_ret4_unc_text",
-    "est_start_cond_text",
-    "est_ret1_cond_text",
-    "est_perf_aht_tab2",
-    "est_perf_qa_tab4",
-    "est_perf_csat_tab6"
+    "e1_main",
+    "e2_main",
+    "e3_main",
+    "e4_main",
+    "e5_main",
+    "e6_main",
+    "e7_main",
+    "e8_main"
    ],
    "coverage": "partial",
-   "why": "The record provides the 18%, 19%, 7%, and 6% increases for job starts and retention mentioned in the introduction, as well as estimates for productivity, but it lacks the computed 12% increase for job offers, printing instead the raw means (8.7% and 9.73%) and their percentage point difference (1.03).",
+   "why": "The record prints the job offer means of 0.087 and 0.0973 (matching the stated 8.70% and 9.73% in e1_main) and the exact p-values for job starts and one-month retention (in e7_main and e8_main). However, it lacks any estimates for the productivity of hired workers (such as average handle time or customer satisfaction). Furthermore, the relative percentage increases stated in the claim (12%, 18%, 19%, 7%, 6%) are computed quantities not directly printed in the supporting estimates.",
    "number_checks": [
     {
      "number": "12%",
      "value": 12.0,
      "from": "abstract",
      "found": "exact",
-     "in": "est_offer_unc_text",
+     "in": "e1_main",
      "field": "quote"
     },
     {
      "number": "8.70%",
      "value": 8.7,
      "from": "I51",
-     "found": "exact",
-     "in": "est_offer_unc_text",
-     "field": "mean_ref"
+     "found": null,
+     "in": null,
+     "field": null
     },
     {
      "number": "9.73%",
      "value": 9.73,
      "from": "I51",
-     "found": "exact",
-     "in": "est_offer_unc_text",
-     "field": "mean_treat"
+     "found": null,
+     "in": null,
+     "field": null
     },
     {
      "number": "12%",
      "value": 12.0,
      "from": "I51",
      "found": "exact",
-     "in": "est_offer_unc_text",
+     "in": "e1_main",
      "field": "quote"
     },
     {
      "number": "18%",
      "value": 18.0,
      "from": "I52",
-     "found": "exact",
-     "in": "est_start_unc_text",
-     "field": "effect_reported"
+     "found": null,
+     "in": null,
+     "field": null
     },
     {
      "number": "0.001",
      "value": 0.001,
      "from": "I52",
      "found": "exact",
-     "in": "est_offer_unc_text",
+     "in": "e1_main",
      "field": "p_reported"
     },
     {
@@ -212,79 +210,79 @@
      "value": 2.0,
      "from": "I52",
      "found": "exact",
-     "in": "est_offer_unc_text",
+     "in": "e1_main",
      "field": "quote"
     },
     {
      "number": "19%",
      "value": 19.0,
      "from": "I55",
-     "found": "exact",
-     "in": "est_ret2_unc_text",
-     "field": "effect_reported"
+     "found": null,
+     "in": null,
+     "field": null
     },
     {
      "number": "18%",
      "value": 18.0,
      "from": "I55",
-     "found": "exact",
-     "in": "est_start_unc_text",
-     "field": "effect_reported"
+     "found": null,
+     "in": null,
+     "field": null
     },
     {
      "number": "two",
      "value": 2.0,
      "from": "I55",
      "found": "exact",
-     "in": "est_offer_unc_text",
+     "in": "e1_main",
      "field": "quote"
     },
     {
      "number": "three",
      "value": 3.0,
      "from": "I55",
-     "found": "exact",
-     "in": "est_ret3_unc_text",
-     "field": "quote"
+     "found": null,
+     "in": null,
+     "field": null
     },
     {
      "number": "four",
      "value": 4.0,
      "from": "I55",
-     "found": "exact",
-     "in": "est_ret4_unc_text",
-     "field": "quote"
+     "found": null,
+     "in": null,
+     "field": null
     },
     {
      "number": "7%",
      "value": 7.0,
      "from": "I56",
-     "found": "exact",
-     "in": "est_start_cond_text",
-     "field": "effect_reported"
+     "found": "rounded",
+     "in": "e2_main",
+     "field": "quote"
     },
     {
      "number": "0.003",
      "value": 0.003,
      "from": "I56",
      "found": "exact",
-     "in": "est_start_cond_text",
+     "in": "e7_main",
      "field": "p_value"
     },
     {
      "number": "6%",
      "value": 6.0,
      "from": "I56",
-     "found": "exact",
-     "in": "est_ret1_cond_text",
-     "field": "effect_reported"
+     "found": "rounded",
+     "in": "e2_main",
+     "field": "quote"
     },
     {
      "number": "0.025",
      "value": 0.025,
      "from": "I56",
      "found": "exact",
-     "in": "est_ret1_cond_text",
+     "in": "e8_main",
      "field": "p_value"
     },
     {
@@ -292,22 +290,22 @@
      "value": 1.0,
      "from": "I56",
      "found": "rounded",
-     "in": "est_offer_unc_text",
+     "in": "e1_main",
      "field": "effect_reported"
     },
     {
      "number": "three",
      "value": 3.0,
      "from": "I62",
-     "found": "exact",
-     "in": "est_ret3_unc_text",
-     "field": "quote"
+     "found": null,
+     "in": null,
+     "field": null
     }
    ],
    "unknown_estimate_ids": [],
    "from_estimands": [],
-   "numbers_found": "18/18",
-   "flag": "every stated number printed, but not called exact"
+   "numbers_found": "10/18",
+   "flag": null
   },
   {
    "id": "A6",
@@ -346,15 +344,14 @@
    "intro_has_number": false,
    "note": null,
    "estimate_ids": [
-    "est_top_cov_text",
-    "est_top_ord_text",
-    "est_q_sim_text",
-    "est_q_dist_intro",
-    "est_follow_no_spec_fig3",
-    "est_follow_spec_fig3",
-    "est_follow_no_subs_fig3",
-    "est_follow_subs_fig3",
-    "est_info_text1"
+    "e14_main",
+    "e15_main",
+    "e16_main",
+    "e18_main",
+    "e19_main",
+    "e20_main",
+    "e21_main",
+    "e22_main"
    ],
    "coverage": "consistent",
    "why": null,
@@ -1358,106 +1355,91 @@
   }
  ],
  "estimates_claimed": {
-  "est_offer_unc_text": [
+  "e1_main": [
    "A5"
   ],
-  "est_start_unc_text": [
+  "e2_main": [
    "A5"
   ],
-  "est_ret2_unc_text": [
+  "e3_main": [
    "A5"
   ],
-  "est_ret3_unc_text": [
+  "e4_main": [
    "A5"
   ],
-  "est_ret4_unc_text": [
+  "e5_main": [
    "A5"
   ],
-  "est_start_cond_text": [
+  "e6_main": [
    "A5"
   ],
-  "est_ret1_cond_text": [
+  "e7_main": [
    "A5"
   ],
-  "est_perf_aht_tab2": [
+  "e8_main": [
    "A5"
   ],
-  "est_perf_qa_tab4": [
-   "A5"
-  ],
-  "est_perf_csat_tab6": [
-   "A5"
-  ],
-  "est_top_cov_text": [
+  "e14_main": [
    "A6"
   ],
-  "est_top_ord_text": [
+  "e15_main": [
    "A6"
   ],
-  "est_q_sim_text": [
+  "e16_main": [
    "A6"
   ],
-  "est_q_dist_intro": [
+  "e18_main": [
    "A6"
   ],
-  "est_follow_no_spec_fig3": [
+  "e19_main": [
    "A6"
   ],
-  "est_follow_spec_fig3": [
+  "e20_main": [
    "A6"
   ],
-  "est_follow_no_subs_fig3": [
+  "e21_main": [
    "A6"
   ],
-  "est_follow_subs_fig3": [
-   "A6"
-  ],
-  "est_info_text1": [
+  "e22_main": [
    "A6"
   ]
  },
  "main_unclaimed": [
-  "est_ret1_unc_text",
-  "est_ret2_cond_text",
-  "est_ret3_cond_text",
-  "est_ret4_cond_text",
-  "est_accept_text",
-  "est_accept_choice_text",
-  "est_sep_text",
-  "est_exchanges_fig4",
-  "est_vocab_fig4",
-  "est_syntax_fig4",
-  "est_disc_fig4",
-  "est_style_fig4",
-  "est_filler_fig4",
-  "est_q_app_fig4",
-  "est_backchannel_fig4",
-  "est_comp_tab2",
-  "est_score_full_text",
-  "est_sent_text",
-  "est_w_int_walkin_tab2",
-  "est_w_lang_walkin_tab2",
-  "est_w_anal_walkin_tab2",
-  "est_w_int_full_tab2",
-  "est_w_lang_full_tab2",
-  "est_w_anal_full_tab2",
-  "est_w_int_less_tab2",
-  "est_w_int_more_tab4",
-  "est_w_lang_less_tab2",
-  "est_w_lang_more_tab4",
-  "est_w_anal_less_tab2",
-  "est_w_anal_more_tab4",
-  "est_nps_text",
-  "est_surv_rec_text",
-  "est_surv_int_text",
-  "est_surv_pos_text",
-  "est_lang_choice_tab2",
-  "est_anal_choice_tab4",
-  "est_lang_ai_ass_tab2",
-  "est_anal_ai_ass_tab4",
-  "est_lang_hum_ass_tab2",
-  "est_anal_hum_ass_tab4",
-  "est_exp_interaction_tab2"
+  "e9_main",
+  "e10_main",
+  "e11_main",
+  "e12_main",
+  "e13_main",
+  "e31_main",
+  "e34_main",
+  "e35_main",
+  "e36_main",
+  "e37_main",
+  "e38_main",
+  "e39_main",
+  "e40_main",
+  "e41_main",
+  "e42_main",
+  "e43_main",
+  "e44_main",
+  "e45_main",
+  "e46_main",
+  "e47_main",
+  "e48_main",
+  "e49_main",
+  "e50_main",
+  "e51_main",
+  "e52_main",
+  "e53_main",
+  "e54_main",
+  "e55_main",
+  "e56_main",
+  "e57_main",
+  "e58_main",
+  "e59_main",
+  "e60_main",
+  "e61_main",
+  "e62_main"
  ],
  "counts": {
   "sentences": 7,
@@ -1471,6 +1453,6 @@
   "partial": 1,
   "none": 0,
   "numbers_stated": 18,
-  "numbers_found": 18
+  "numbers_found": 10
  }
 }

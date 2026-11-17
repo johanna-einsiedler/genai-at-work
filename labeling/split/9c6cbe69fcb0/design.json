@@ -2,43 +2,42 @@
  "study": {
   "scale": {
    "value": "micro",
-   "quote": "effects on documentation time and physician psychometrics",
+   "quote": "This trial, evaluating two AI scribes, aimed to investigate their effects on documentation time and physician psychometrics",
    "page": 2,
    "_check": "page"
   },
   "research_design": {
    "value": "field_rct",
-   "quote": "randomized controlled trial of LLM-powered ambient AI scribes",
-   "page": 8,
+   "quote": "Enrolled physicians (N=238) were randomly assigned 1:1:1 to either of two intervention groups... or to a contemporaneous control group",
+   "page": 2,
    "proposed": null,
-   "_check": "page"
+   "_check": "fragments"
   },
   "identification_strategy": {
    "value": "random_assignment",
-   "quote": "randomly assigned 1:1:1 to either of two intervention groups",
+   "quote": "Enrolled physicians (N=238) were randomly assigned 1:1:1 to either of two intervention groups",
    "page": 2,
    "proposed": null,
    "_check": "page"
   },
   "experimental_design": {
    "value": "across_person",
-   "quote": "randomly assigned 1:1:1 to either of two intervention groups... or to a contemporaneous control group",
+   "quote": "Enrolled physicians (N=238) were randomly assigned 1:1:1 to either of two intervention groups... or to a contemporaneous control group",
    "page": 2,
    "_check": "fragments"
   },
   "unit_of_analysis": {
    "value": "individual",
-   "quote": "physicians (N=238) were randomly assigned",
-   "page": 2,
+   "quote": "On a provider level, this metric represents the total number of minutes a physician spends writing notes",
+   "page": 3,
    "proposed": null,
    "_check": "page"
   },
   "data_source": {
    "value": [
-    "experimental_data",
-    "private_admin_data"
+    "experimental_data"
    ],
-   "quote": "measured by an Epic Signal EHR utilization metric",
+   "quote": "A prestudy Qualtrics survey characterized physician demographics and clinical time data.",
    "page": 3,
    "proposed": null,
    "_check": "page"
@@ -59,25 +58,25 @@
   "period_end_month": 1,
   "sample_size": {
    "value": 238,
-   "quote": "In total, 238 physicians representing 14 specialties were enrolled",
-   "page": 5,
+   "quote": "Enrolled physicians (N=238) were randomly assigned 1:1:1",
+   "page": 2,
    "_check": "page"
   },
   "preregistered": {
    "value": "yes",
-   "quote": "registered on ClinicalTrials.gov ( NCT06792890 )",
+   "quote": "The study protocol was developed in accordance with Standard Protocol Items... and registered on ClinicalTrials.gov (NCT06792890).",
    "page": 2,
-   "_check": "page"
+   "_check": "fragments"
   },
   "incentivized": {
    "value": "not_stated",
-   "quote": "physicians were recruited via department-wide emails",
+   "quote": "Physicians were recruited via department-wide emails and nominations from department leaders.",
    "page": 2,
    "_check": "page"
   },
   "focus_topic": {
    "value": "productivity",
-   "quote": "investigate their effects on documentation time and physician psychometrics",
+   "quote": "This trial, evaluating two AI scribes, aimed to investigate their effects on documentation time and physician psychometrics",
    "page": 2,
    "proposed": null,
    "_check": "page"
@@ -86,81 +85,83 @@
    "value": [
     "other"
    ],
-   "quote": "investigate their effects on documentation time and physician psychometrics",
-   "page": 2,
-   "proposed": "physician psychometrics and burnout",
+   "quote": "Secondary end points indicate potential improvement in burnout, cognitive task load, and work exhaustion",
+   "page": 8,
+   "proposed": "burnout and well-being",
    "_check": "page"
   },
   "focus_dimension": {
    "value": [
     "supply"
    ],
-   "quote": "investigate their effects on documentation time and physician psychometrics",
+   "quote": "investigate their effects on documentation time and physician psychometrics, as well as their usability, accuracy, and safety.",
    "page": 2,
    "_check": "page"
   },
-  "study_notes": null,
+  "study_notes": "The study registered its protocol retroactively but refers to the NCT registry explicitly. Epic Signal metrics do not account for time spent editing within the platform directly.",
   "confidence": {
    "design": {
     "level": "high",
-    "notes": "Randomized clinical trial clearly stated."
+    "notes": "Clear description of an RCT implemented in a real clinical setting with physicians randomly assigned."
    }
   }
  },
  "tasks": [
   {
    "task_id": "T1",
-   "task_name": "Routine clinical documentation",
+   "task_name": "Clinical Practice with Ambient AI Scribes",
    "task_label": {
     "value": "writing",
-    "quote": "amount of time spent writing each note",
+    "quote": "amount of time spent writing each note, routinely measured by an Epic Signal EHR utilization metric",
     "page": 3,
     "proposed": null,
     "_check": "page"
    },
    "soc_major_group": {
     "value": "29",
-    "quote": "physicians representing 14 specialties",
+    "quote": "In total, 238 physicians representing 14 specialties",
     "page": 5,
+    "model_quote": "Enrolled physicians representing 14 specialties",
     "_check": "page"
    },
    "task_structure": {
     "value": "open_ended",
-    "quote": "amount of time spent writing each note",
-    "page": 3,
+    "quote": "The tool generated notes at least as good as my own.",
+    "page": 7,
     "_check": "page"
    },
    "task_embodiment": {
     "value": "co_present",
-    "quote": "at least one half-day of clinic per week",
-    "page": 3,
+    "quote": "DAX was used at 8271 of 24,696 (33.5%) of patient visits",
+    "page": 6,
     "_check": "page"
    },
    "knowledge_education": {
-    "value": "Medical degree and specialty training required.",
-    "quote": "physicians representing 14 specialties",
+    "value": "Medical degree and specialty-specific clinical knowledge for producing patient visit documentation.",
+    "quote": "In total, 238 physicians representing 14 specialties",
     "page": 5,
+    "model_quote": "Enrolled physicians representing 14 specialties",
     "_check": "page"
    },
    "goal_path_specification": {
-    "value": "Documenting patient visits accurately in the EHR.",
-    "quote": "amount of time spent writing each note",
+    "value": "Physicians must conduct patient visits and accurately document the encounter in the electronic health record.",
+    "quote": "amount of time spent writing each note, routinely measured by an Epic Signal EHR utilization metric",
     "page": 3,
     "_check": "page"
    },
    "interdependence": {
-    "value": "Integrating clinical data into a cohesive medical note.",
-    "quote": "amount of time spent writing each note",
+    "value": "Each note is an independent document created per patient encounter.",
+    "quote": "total number of minutes a physician spends writing notes in a week, divided by the total number of notes.",
     "page": 3,
     "_check": "page"
    },
    "resources_context": {
-    "value": "EHR system and patient encounter.",
-    "quote": "integrated into the EHR, allowing AI scribe-produced text to populate Epic's native notes",
+    "value": "Physicians required access to patients in a clinical setting and the Epic EHR system.",
+    "quote": "integrated into the EHR, allowing AI scribe–produced text to populate Epic’s native notes.",
     "page": 3,
     "_check": "page"
    },
-   "task_notes": null,
+   "task_notes": "Physicians used DAX or Nabla ambient AI scribes to listen to patient visits and generate draft clinical documentation, which they edited and finalized.",
    "arms": [
     {
      "arm_id": "C",
@@ -173,54 +174,55 @@
       "proposed": null
      },
      "sample_population": {
-      "value": "physicians representing 14 specialties",
-      "quote": "physicians representing 14 specialties",
-      "page": 5,
+      "value": "Contemporaneous control group",
+      "quote": "contemporaneous control group",
+      "page": 2,
       "_check": "page"
      },
      "sample_population_type": {
       "value": "professionals_in_domain",
-      "quote": "physicians representing 14 specialties",
+      "quote": "In total, 238 physicians representing 14 specialties",
       "page": 5,
       "proposed": null,
+      "model_quote": "Enrolled physicians representing 14 specialties",
       "_check": "page"
      },
      "sample_expertise": {
       "value": "expert",
-      "quote": "physicians representing 14 specialties",
+      "quote": "In total, 238 physicians representing 14 specialties",
       "page": 5,
+      "model_quote": "Enrolled physicians representing 14 specialties",
       "_check": "page"
      },
      "sample_representativeness": {
       "value": "non_representative_sample",
-      "quote": "physicians representing 14 specialties",
-      "page": 5,
+      "quote": "conducted among 238 physicians at a single academic institution",
+      "page": 9,
       "_check": "page"
      },
      "countries": {
       "value": [
-       "USA"
+       "United States"
       ],
-      "quote": "University of California, Los Angeles",
+      "quote": "physicians in the United States",
       "page": 2,
       "_check": "page"
      },
      "n_arm": {
       "value": 80,
-      "quote": "Control (N=80)",
-      "page": 5
+      "quote": "contemporaneous control group (N=80)",
+      "page": 2
      },
      "arm_description": {
-      "value": "contemporaneous control group",
-      "quote": "contemporaneous control group",
+      "value": "Contemporaneous control group using standard EHR without ambient AI scribes",
+      "quote": "contemporaneous control group (N=80).",
       "page": 2
      },
      "arm_notes": null,
      "ai_model": {
       "value": null,
-      "quote": "contemporaneous control group",
-      "page": 2,
-      "_check": "page"
+      "quote": "",
+      "page": 2
      },
      "ai_role": {
       "value": "none",
@@ -231,75 +233,157 @@
      },
      "is_agentic": {
       "value": null,
-      "quote": "contemporaneous control group",
-      "page": 2,
-      "_check": "page"
+      "quote": "",
+      "page": 2
      },
      "ai_measure": {
       "value": null,
-      "quote": "contemporaneous control group",
-      "page": 2,
-      "_check": "page"
+      "quote": "",
+      "page": 2
      },
      "confidence": {
       "arm": {
        "level": "high",
-       "notes": "Clearly defined."
+       "notes": "Clearly described concurrent control arm."
       }
      }
     },
     {
-     "arm_id": "T1",
-     "arm_label": "Group A: DAX",
-     "is_baseline": false,
+     "arm_id": "C2",
+     "arm_label": "No comparison (descriptive)",
+     "is_baseline": true,
      "control_type": {
-      "value": null,
-      "quote": "provisioned with Microsoft DAX Copilot",
-      "page": 2,
+      "value": "none",
+      "quote": "For a baseline comparison, time-in-note data were collected",
+      "page": 3,
       "proposed": null
      },
      "sample_population": {
-      "value": "physicians representing 14 specialties",
-      "quote": "physicians representing 14 specialties",
-      "page": 5,
+      "value": "Physicians evaluating the tool descriptively",
+      "quote": "Enrolled physicians (N=238)",
+      "page": 2,
       "_check": "page"
      },
      "sample_population_type": {
       "value": "professionals_in_domain",
-      "quote": "physicians representing 14 specialties",
-      "page": 5,
+      "quote": "Enrolled physicians (N=238)",
+      "page": 2,
       "proposed": null,
       "_check": "page"
      },
      "sample_expertise": {
       "value": "expert",
-      "quote": "physicians representing 14 specialties",
-      "page": 5,
+      "quote": "Enrolled physicians (N=238)",
+      "page": 2,
       "_check": "page"
      },
      "sample_representativeness": {
       "value": "non_representative_sample",
-      "quote": "physicians representing 14 specialties",
-      "page": 5,
+      "quote": "conducted among 238 physicians at a single academic institution",
+      "page": 9,
       "_check": "page"
      },
      "countries": {
       "value": [
-       "USA"
+       "United States"
       ],
-      "quote": "University of California, Los Angeles",
+      "quote": "physicians in the United States",
+      "page": 2,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "For a baseline comparison, time-in-note data were collected for the 6 months preceding the study’s onset",
+      "page": 3
+     },
+     "arm_description": {
+      "value": "Descriptive baseline for single arm estimates",
+      "quote": "For a baseline comparison, time-in-note data were collected for the 6 months preceding the study’s onset",
+      "page": 3
+     },
+     "arm_notes": "Used for baseline or survey outcomes where no comparison group is specifically applied per the prompt.",
+     "ai_model": {
+      "value": null,
+      "quote": "",
+      "page": 3
+     },
+     "ai_role": {
+      "value": "none",
+      "quote": "For a baseline comparison, time-in-note data were collected",
+      "page": 3,
+      "proposed": null,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": null,
+      "quote": "",
+      "page": 3
+     },
+     "ai_measure": {
+      "value": null,
+      "quote": "",
+      "page": 3
+     },
+     "confidence": {
+      "arm": {
+       "level": "medium",
+       "notes": "Descriptive arm filled strictly based on instructions provided in the prompt."
+      }
+     }
+    },
+    {
+     "arm_id": "T1",
+     "arm_label": "DAX",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "",
+      "page": 2,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "Physicians provisioned with DAX Copilot",
+      "quote": "provisioned with Microsoft DAX Copilot",
+      "page": 2,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "provisioned with Microsoft DAX Copilot (N=79)",
+      "page": 2,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "In total, 238 physicians representing 14 specialties",
+      "page": 5,
+      "model_quote": "Enrolled physicians representing 14 specialties",
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "conducted among 238 physicians at a single academic institution",
+      "page": 9,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "United States"
+      ],
+      "quote": "physicians in the United States",
       "page": 2,
       "_check": "page"
      },
      "n_arm": {
       "value": 79,
-      "quote": "DAX (N=79)",
-      "page": 5
+      "quote": "provisioned with Microsoft DAX Copilot (N=79)",
+      "page": 2
      },
      "arm_description": {
-      "value": "provisioned with Microsoft DAX Copilot",
-      "quote": "provisioned with Microsoft DAX Copilot",
-      "page": 2
+      "value": "Provisioned with Microsoft DAX Copilot version 2.0",
+      "quote": "Microsoft DAX Copilot version 2.0",
+      "page": 3
      },
      "arm_notes": null,
      "ai_model": {
@@ -323,69 +407,70 @@
      },
      "ai_measure": {
       "value": "experimental_access",
-      "quote": "provisioned with Microsoft DAX Copilot",
+      "quote": "provisioned with Microsoft DAX Copilot (N=79)",
       "page": 2,
       "_check": "page"
      },
      "confidence": {
       "arm": {
        "level": "high",
-       "notes": "Clearly defined."
+       "notes": "Direct mention of DAX assignment, role, and model version."
       }
      }
     },
     {
      "arm_id": "T2",
-     "arm_label": "Group B: Nabla",
+     "arm_label": "Nabla",
      "is_baseline": false,
      "control_type": {
       "value": null,
-      "quote": "provisioned with Nabla",
+      "quote": "",
       "page": 2,
       "proposed": null
      },
      "sample_population": {
-      "value": "physicians representing 14 specialties",
-      "quote": "physicians representing 14 specialties",
-      "page": 5,
+      "value": "Physicians provisioned with Nabla",
+      "quote": "provisioned with Nabla",
+      "page": 2,
       "_check": "page"
      },
      "sample_population_type": {
       "value": "professionals_in_domain",
-      "quote": "physicians representing 14 specialties",
-      "page": 5,
+      "quote": "provisioned with Nabla",
+      "page": 2,
       "proposed": null,
       "_check": "page"
      },
      "sample_expertise": {
       "value": "expert",
-      "quote": "physicians representing 14 specialties",
+      "quote": "In total, 238 physicians representing 14 specialties",
       "page": 5,
+      "model_quote": "Enrolled physicians representing 14 specialties",
       "_check": "page"
      },
      "sample_representativeness": {
       "value": "non_representative_sample",
-      "quote": "physicians representing 14 specialties",
-      "page": 5,
+      "quote": "conducted among 238 physicians at a single academic institution",
+      "page": 9,
       "_check": "page"
      },
      "countries": {
       "value": [
-       "USA"
+       "United States"
       ],
-      "quote": "University of California, Los Angeles",
+      "quote": "physicians in the United States",
       "page": 2,
       "_check": "page"
      },
      "n_arm": {
       "value": 79,
-      "quote": "Nabla (N=79)",
-      "page": 5
+      "quote": "provisioned with Nabla (N=79)",
+      "page": 2
      },
      "arm_description": {
-      "value": "provisioned with Nabla",
-      "quote": "provisioned with Nabla",
-      "page": 2
+      "value": "Provisioned with Nabla version 1.5",
+      "quote": "Nabla version 1.5",
+      "page": 3
      },
      "arm_notes": null,
      "ai_model": {
@@ -409,14 +494,14 @@
      },
      "ai_measure": {
       "value": "experimental_access",
-      "quote": "provisioned with Nabla",
+      "quote": "provisioned with Nabla (N=79)",
       "page": 2,
       "_check": "page"
      },
      "confidence": {
       "arm": {
        "level": "high",
-       "notes": "Clearly defined."
+       "notes": "Direct mention of Nabla assignment, role, and model version."
       }
      }
     }
@@ -424,11 +509,11 @@
    "confidence": {
     "task": {
      "level": "high",
-     "notes": "Task is clearly described as clinical documentation."
+     "notes": "Task clearly described as clinical note charting using EHR."
     },
     "complexity": {
      "level": "high",
-     "notes": "Task complexity is standard for physicians."
+     "notes": "Routine physician clinical encounter charting, clearly defined."
     }
    }
   }

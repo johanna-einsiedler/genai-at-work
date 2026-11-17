@@ -8,8 +8,8 @@
   },
   "research_design": {
    "value": "observational",
-   "quote": "longitudinal within-subject quasi-experimental design",
-   "page": 3,
+   "quote": "these explanations cannot be fully disentangled using observational repository data.",
+   "page": 11,
    "proposed": null,
    "_check": "page"
   },
@@ -18,8 +18,7 @@
    "quote": "complemented with a DiD analysis [6] to better distinguish agent-related changes",
    "page": 3,
    "proposed": null,
-   "model_quote": "complemented with a (DiD) design to better distinguish agent-related changes",
-   "_check": "snapped"
+   "_check": "page"
   },
   "experimental_design": {
    "value": "within_person",
@@ -38,70 +37,65 @@
    "value": [
     "online_platform_data"
    ],
-   "quote": "Our analysis is based on the AIDev dataset",
+   "quote": "Our analysis is based on the AIDev dataset [11].",
    "page": 3,
    "proposed": null,
    "_check": "page"
   },
   "period_start_year": {
    "value": null,
-   "quote": "seven-month observation window",
-   "page": 4,
-   "_check": "page"
+   "quote": "",
+   "page": 1
   },
   "period_start_month": null,
   "period_end_year": {
    "value": null,
-   "quote": "seven-month observation window",
-   "page": 4,
-   "_check": "page"
+   "quote": "",
+   "page": 1
   },
   "period_end_month": null,
   "sample_size": {
    "value": 897,
-   "quote": "dataset comprises 669 developer–repository pairs from 103 treatment repositories and 228 pairs from 148 control repositories.",
+   "quote": "669 developer–repository pairs from 103 treatment repositories and 228 pairs from 148 control repositories.",
    "page": 4,
    "_check": "page"
   },
   "preregistered": {
-   "value": "not_stated",
-   "quote": "Dataset and Sampling",
-   "page": 3,
-   "_check": "page"
+   "value": null,
+   "quote": "",
+   "page": 1
   },
   "incentivized": {
-   "value": "not_stated",
-   "quote": "Dataset and Sampling",
-   "page": 3,
-   "_check": "page"
+   "value": null,
+   "quote": "",
+   "page": 1
   },
   "focus_topic": {
-   "value": "productivity",
+   "value": "other",
    "quote": "How does the observable adoption of AI coding agents reshape developers’ coding effort, testing practices, and code review behavior?",
    "page": 2,
-   "proposed": null,
+   "proposed": "developer behavior",
    "_check": "page"
   },
   "focus_topic_secondary": {
    "value": [],
-   "quote": "How does the observable adoption of AI coding agents reshape developers’ coding effort, testing practices, and code review behavior?",
-   "page": 2,
-   "proposed": null,
-   "_check": "page"
+   "quote": "",
+   "page": 1,
+   "proposed": null
   },
   "focus_dimension": {
    "value": [
     "supply"
    ],
-   "quote": "How does the observable adoption of AI coding agents reshape developers’ coding effort, testing practices, and code review behavior?",
-   "page": 2,
+   "quote": "investigate the effects of AI agent adoption on developer behavior",
+   "page": 3,
    "_check": "page"
   },
-  "study_notes": "Sample size is 669 + 228 = 897 developers.",
+  "study_notes": null,
   "confidence": {
    "design": {
     "level": "high",
-    "notes": "Study design is clearly stated as a longitudinal within-subject quasi-experiment with DiD."
+    "notes": "Design and sample size are clearly stated."
    }
   }
  },
@@ -111,96 +105,92 @@
    "task_name": "Software development on GitHub",
    "task_label": {
     "value": "programming",
-    "quote": "part of everyday software development workflows",
-    "page": 1,
+    "quote": "coding effort, testing practices, and code review behavior",
+    "page": 2,
     "proposed": null,
     "_check": "page"
    },
    "soc_major_group": {
     "value": "15",
-    "quote": "software development workflows",
+    "quote": "part of everyday software development workflows.",
     "page": 1,
     "_check": "page"
    },
    "task_structure": {
     "value": "open_ended",
-    "quote": "everyday software development workflows",
+    "quote": "part of everyday software development workflows.",
     "page": 1,
     "_check": "page"
    },
    "task_embodiment": {
     "value": "remote",
-    "quote": "submit pull requests (PRs), generate tests, and respond to developer feedback",
-    "page": 1,
-    "_check": "page"
-   },
-   "knowledge_education": {
-    "value": "Knowledge of software development, GitHub, and specific repository codebases.",
-    "quote": "developers who contributed at least five merged PRs",
-    "page": 3,
-    "_check": "page"
-   },
-   "goal_path_specification": {
-    "value": "Writing, testing, and reviewing code in a real-world repository environment.",
-    "quote": "coding effort, testing practices, and code review behavior",
+    "quote": "across 103 repositories using the AIDev dataset",
     "page": 2,
     "_check": "page"
    },
+   "knowledge_education": {
+    "value": "Familiarity with software development workflows, version control (GitHub), testing frameworks, and code review practices is required.",
+    "quote": "",
+    "page": 1
+   },
+   "goal_path_specification": {
+    "value": "Open-ended tasks involving code contribution and review where developers must determine the best implementation and feedback strategies without a single right answer.",
+    "quote": "",
+    "page": 1
+   },
    "interdependence": {
-    "value": "Code changes, testing, and code review involve interactions with tests and other developers.",
-    "quote": "co-change between production and test files",
-    "page": 3,
-    "_check": "page"
+    "value": "Highly interdependent; developers submit PRs, write tests for production code, and review others' code, meaning errors propagate.",
+    "quote": "",
+    "page": 1
    },
    "resources_context": {
-    "value": "GitHub repositories and existing code infrastructure.",
-    "quote": "repositories that exhibit sustained agent activity",
-    "page": 3,
-    "_check": "page"
+    "value": "Requires access to the repository's codebase, understanding of project-specific conventions, and testing frameworks.",
+    "quote": "",
+    "page": 1
    },
-   "task_notes": null,
+   "task_notes": "The study observes organic GitHub workflows over time.",
    "arms": [
     {
      "arm_id": "C",
-     "arm_label": "Pre-adoption period",
+     "arm_label": "Treatment group pre-adoption",
      "is_baseline": true,
      "control_type": {
       "value": "no_ai_prior",
-      "quote": "the adoption point as the timestamp of the first observable agent-authored pull request",
+      "quote": "timestamp of the first observable agent-authored pull request",
       "page": 3,
       "proposed": null
      },
      "sample_population": {
-      "value": "treatment repositories",
-      "quote": "103 treatment repositories",
-      "page": 3,
+      "value": "669 developer–repository pairs from 103 treatment repositories",
+      "quote": "669 developer–repository pairs from 103 treatment repositories",
+      "page": 4,
       "_check": "page"
      },
      "sample_population_type": {
       "value": "professionals_in_domain",
-      "quote": "developers who contributed at least five merged PRs",
-      "page": 3,
+      "quote": "part of everyday software development workflows.",
+      "page": 1,
       "proposed": null,
       "_check": "page"
      },
      "sample_expertise": {
       "value": "expert",
-      "quote": "developers who contributed at least five merged PRs",
-      "page": 3,
+      "quote": "part of everyday software development workflows.",
+      "page": 1,
       "_check": "page"
      },
      "sample_representativeness": {
       "value": "non_representative_sample",
-      "quote": "Our analysis is based on the AIDev dataset",
-      "page": 3,
+      "quote": "669 developer–repository pairs from 103 treatment repositories",
+      "page": 4,
       "_check": "page"
      },
      "countries": {
       "value": [
        "online, unspecified"
       ],
-      "quote": "Our analysis is based on the AIDev dataset",
-      "page": 3,
+      "quote": "across 103 repositories using the AIDev dataset",
+      "page": 2,
       "_check": "page"
      },
      "n_arm": {
@@ -209,84 +199,80 @@
       "page": 4
      },
      "arm_description": {
-      "value": "Development prior to the adoption of AI coding agents.",
-      "quote": "partition repository history into balanced pre- and post-periods",
+      "value": "Treatment developers contributing pull requests and reviews prior to the first observable agent-authored pull request.",
+      "quote": "timestamp of the first observable agent-authored pull request",
       "page": 3
      },
      "arm_notes": null,
      "ai_model": {
       "value": null,
-      "quote": "partition repository history into balanced pre- and post-periods",
-      "page": 3,
-      "_check": "page"
+      "quote": "",
+      "page": 1
      },
      "ai_role": {
       "value": "none",
-      "quote": "partition repository history into balanced pre- and post-periods",
-      "page": 3,
-      "proposed": null,
-      "_check": "page"
+      "quote": "",
+      "page": 1,
+      "proposed": null
      },
      "is_agentic": {
       "value": null,
-      "quote": "partition repository history into balanced pre- and post-periods",
-      "page": 3,
-      "_check": "page"
+      "quote": "",
+      "page": 1
      },
      "ai_measure": {
       "value": null,
-      "quote": "partition repository history into balanced pre- and post-periods",
-      "page": 3,
-      "_check": "page"
+      "quote": "",
+      "page": 1
      },
      "confidence": {
       "arm": {
        "level": "high",
-       "notes": "Clearly described as the pre-adoption period."
+       "notes": "Arm details are clear."
       }
      }
     },
     {
      "arm_id": "T1",
-     "arm_label": "Post-adoption period",
+     "arm_label": "Treatment group post-adoption",
      "is_baseline": false,
      "control_type": {
       "value": null,
-      "quote": "partition repository history into balanced pre- and post-periods",
-      "page": 3,
+      "quote": "",
+      "page": 1,
       "proposed": null
      },
      "sample_population": {
-      "value": "treatment repositories",
-      "quote": "103 treatment repositories",
-      "page": 3,
+      "value": "669 developer–repository pairs from 103 treatment repositories",
+      "quote": "669 developer–repository pairs from 103 treatment repositories",
+      "page": 4,
       "_check": "page"
      },
      "sample_population_type": {
       "value": "professionals_in_domain",
-      "quote": "developers who contributed at least five merged PRs",
-      "page": 3,
+      "quote": "part of everyday software development workflows.",
+      "page": 1,
       "proposed": null,
       "_check": "page"
      },
      "sample_expertise": {
       "value": "expert",
-      "quote": "developers who contributed at least five merged PRs",
-      "page": 3,
+      "quote": "part of everyday software development workflows.",
+      "page": 1,
       "_check": "page"
      },
      "sample_representativeness": {
       "value": "non_representative_sample",
-      "quote": "Our analysis is based on the AIDev dataset",
-      "page": 3,
+      "quote": "669 developer–repository pairs from 103 treatment repositories",
+      "page": 4,
       "_check": "page"
      },
      "countries": {
       "value": [
        "online, unspecified"
       ],
-      "quote": "Our analysis is based on the AIDev dataset",
-      "page": 3,
+      "quote": "across 103 repositories using the AIDev dataset",
+      "page": 2,
       "_check": "page"
      },
      "n_arm": {
@@ -295,298 +281,203 @@
       "page": 4
      },
      "arm_description": {
-      "value": "Working in a repository after the adoption of AI coding agents.",
-      "quote": "partition repository history into balanced pre- and post-periods",
-      "page": 3
+      "value": "Treatment developers contributing pull requests and reviews after the first observable agent-authored pull request.",
+      "quote": "following the first observable agent-authored pull request.",
+      "page": 5
      },
      "arm_notes": null,
      "ai_model": {
       "value": null,
-      "quote": "Our analysis is based on the AIDev dataset",
-      "page": 3,
-      "_check": "page"
+      "quote": "",
+      "page": 1
      },
      "ai_role": {
-      "value": "open_ended_assistance",
-      "quote": "sustained collaboration with AI agents",
-      "page": 2,
-      "proposed": null,
+      "value": "other",
+      "quote": "collaborators that submit pull requests (PRs), generate tests, and respond to developer feedback",
+      "page": 1,
+      "proposed": "ai_teammate",
       "_check": "page"
      },
      "is_agentic": {
       "value": true,
-      "quote": "autonomous coding agents",
-      "page": 12,
+      "quote": "autonomous AI-agent participation.",
+      "page": 3,
       "_check": "page"
      },
      "ai_measure": {
       "value": "adoption",
-      "quote": "adoption point as the timestamp of the first observable agent-authored pull request",
+      "quote": "effects of AI agent adoption on developer behavior",
       "page": 3,
       "_check": "page"
      },
      "confidence": {
       "arm": {
        "level": "high",
-       "notes": "Clearly described as the post-adoption period."
+       "notes": "Arm details are clear."
       }
      }
     },
     {
-     "arm_id": "T2",
-     "arm_label": "Control group",
+     "arm_id": "C2",
+     "arm_label": "Control group pre-adoption",
      "is_baseline": true,
      "control_type": {
-      "value": "no_ai_concurrent",
-      "quote": "control repositories that contain no agent activity",
+      "value": "no_ai_prior",
+      "quote": "median pull request creation date as a pseudo-adoption point",
       "page": 3,
       "proposed": null
      },
      "sample_population": {
-      "value": "control repositories",
-      "quote": "148 control repositories that contain no agent activity",
-      "page": 3,
+      "value": "228 control developers from repositories without agent activity",
+      "quote": "228 control developers from repositories without agent activity.",
+      "page": 2,
       "_check": "page"
      },
      "sample_population_type": {
       "value": "professionals_in_domain",
-      "quote": "control developers from repositories without agent activity",
-      "page": 3,
+      "quote": "part of everyday software development workflows.",
+      "page": 1,
       "proposed": null,
-      "_check": "other_page"
+      "_check": "page"
      },
      "sample_expertise": {
       "value": "expert",
-      "quote": "control developers from repositories without agent activity",
-      "page": 3,
-      "_check": "other_page"
+      "quote": "part of everyday software development workflows.",
+      "page": 1,
+      "_check": "page"
      },
      "sample_representativeness": {
       "value": "non_representative_sample",
-      "quote": "Our analysis is based on the AIDev dataset",
-      "page": 3,
+      "quote": "228 control developers from repositories without agent activity.",
+      "page": 2,
       "_check": "page"
      },
      "countries": {
       "value": [
        "online, unspecified"
       ],
-      "quote": "Our analysis is based on the AIDev dataset",
-      "page": 3,
+      "quote": "across 103 repositories using the AIDev dataset",
+      "page": 2,
       "_check": "page"
      },
      "n_arm": {
       "value": 228,
-      "quote": "228 pairs from 148 control repositories",
-      "page": 4
+      "quote": "228 control developers from repositories without agent activity.",
+      "page": 2
      },
      "arm_description": {
-      "value": "Working in a repository without AI coding agent activity.",
-      "quote": "148 control repositories that contain no agent activity",
+      "value": "Control developers in the period before the median pull request creation date.",
+      "quote": "median pull request creation date as a pseudo-adoption point to partition repository history",
       "page": 3
      },
      "arm_notes": null,
      "ai_model": {
       "value": null,
-      "quote": "no agent activity",
-      "page": 3,
-      "_check": "page"
+      "quote": "",
+      "page": 1
      },
      "ai_role": {
       "value": "none",
-      "quote": "no agent activity",
-      "page": 3,
-      "proposed": null,
-      "_check": "page"
+      "quote": "",
+      "page": 1,
+      "proposed": null
      },
      "is_agentic": {
       "value": null,
-      "quote": "no agent activity",
-      "page": 3,
-      "_check": "page"
+      "quote": "",
+      "page": 1
      },
      "ai_measure": {
       "value": null,
-      "quote": "no agent activity",
-      "page": 3,
-      "_check": "page"
+      "quote": "",
+      "page": 1
      },
      "confidence": {
       "arm": {
        "level": "high",
-       "notes": "Clearly described as a concurrent control group from repositories without agent activity."
+       "notes": "Arm details are clear."
       }
      }
     },
     {
-     "arm_id": "T3",
-     "arm_label": "Low AI agent exposure",
+     "arm_id": "C3",
+     "arm_label": "Control group post-adoption",
      "is_baseline": true,
      "control_type": {
-      "value": "other",
-      "quote": "repositories with lower versus higher levels of agent-authored PR activity",
-      "page": 6,
-      "proposed": "low_exposure"
-     },
-     "sample_population": {
-      "value": "low-exposure repositories",
-      "quote": "low-exposure repositories",
-      "page": 9,
-      "_check": "page"
-     },
-     "sample_population_type": {
-      "value": "professionals_in_domain",
-      "quote": "low-exposure repositories",
-      "page": 9,
-      "proposed": null,
-      "_check": "page"
-     },
-     "sample_expertise": {
-      "value": "expert",
-      "quote": "low-exposure repositories",
-      "page": 9,
-      "_check": "page"
-     },
-     "sample_representativeness": {
-      "value": "non_representative_sample",
-      "quote": "low-exposure repositories",
-      "page": 9,
-      "_check": "page"
-     },
-     "countries": {
-      "value": [
-       "online, unspecified"
-      ],
-      "quote": "Our analysis is based on the AIDev dataset",
+      "value": "no_ai_concurrent",
+      "quote": "complemented with a DiD analysis [6] to better distinguish agent-related changes",
       "page": 3,
-      "_check": "page"
-     },
-     "n_arm": {
-      "value": null,
-      "quote": "low exposure: ≤14 agent PRs",
-      "page": 6
-     },
-     "arm_description": {
-      "value": "Low exposure to AI agents (≤14 agent PRs).",
-      "quote": "low exposure: ≤14 agent PRs",
-      "page": 6
-     },
-     "arm_notes": null,
-     "ai_model": {
-      "value": null,
-      "quote": "low exposure: ≤14 agent PRs",
-      "page": 6,
-      "_check": "page"
-     },
-     "ai_role": {
-      "value": "open_ended_assistance",
-      "quote": "collaboration with AI agents",
-      "page": 2,
-      "proposed": null,
-      "_check": "page"
-     },
-     "is_agentic": {
-      "value": true,
-      "quote": "autonomous coding agents",
-      "page": 12,
-      "_check": "page"
-     },
-     "ai_measure": {
-      "value": "observed_usage",
-      "quote": "low exposure: ≤14 agent PRs",
-      "page": 6,
-      "_check": "page"
-     },
-     "confidence": {
-      "arm": {
-       "level": "high",
-       "notes": "Clearly described as the low exposure group for a dose-response analysis."
-      }
-     }
-    },
-    {
-     "arm_id": "T4",
-     "arm_label": "High AI agent exposure",
-     "is_baseline": false,
-     "control_type": {
-      "value": null,
-      "quote": "high exposure: >14",
-      "page": 6,
       "proposed": null
      },
      "sample_population": {
-      "value": "high-exposure repositories",
-      "quote": "high-exposure repositories",
-      "page": 9,
+      "value": "228 control developers from repositories without agent activity",
+      "quote": "228 control developers from repositories without agent activity.",
+      "page": 2,
       "_check": "page"
      },
      "sample_population_type": {
       "value": "professionals_in_domain",
-      "quote": "high-exposure repositories",
-      "page": 9,
+      "quote": "part of everyday software development workflows.",
+      "page": 1,
       "proposed": null,
       "_check": "page"
      },
      "sample_expertise": {
       "value": "expert",
-      "quote": "high-exposure repositories",
-      "page": 9,
+      "quote": "part of everyday software development workflows.",
+      "page": 1,
       "_check": "page"
      },
      "sample_representativeness": {
       "value": "non_representative_sample",
-      "quote": "high-exposure repositories",
-      "page": 9,
+      "quote": "228 control developers from repositories without agent activity.",
+      "page": 2,
       "_check": "page"
      },
      "countries": {
       "value": [
        "online, unspecified"
       ],
-      "quote": "Our analysis is based on the AIDev dataset",
-      "page": 3,
+      "quote": "across 103 repositories using the AIDev dataset",
+      "page": 2,
       "_check": "page"
      },
      "n_arm": {
-      "value": null,
-      "quote": "high exposure: >14",
-      "page": 6
+      "value": 228,
+      "quote": "228 control developers from repositories without agent activity.",
+      "page": 2
      },
      "arm_description": {
-      "value": "High exposure to AI agents (>14 agent PRs).",
-      "quote": "high exposure: >14",
-      "page": 6
+      "value": "Control developers in the period after the median pull request creation date.",
+      "quote": "median pull request creation date as a pseudo-adoption point to partition repository history",
+      "page": 3
      },
      "arm_notes": null,
      "ai_model": {
       "value": null,
-      "quote": "high exposure: >14",
-      "page": 6,
-      "_check": "page"
+      "quote": "",
+      "page": 1
      },
      "ai_role": {
-      "value": "open_ended_assistance",
-      "quote": "collaboration with AI agents",
-      "page": 2,
-      "proposed": null,
-      "_check": "page"
+      "value": "none",
+      "quote": "",
+      "page": 1,
+      "proposed": null
      },
      "is_agentic": {
-      "value": true,
-      "quote": "autonomous coding agents",
-      "page": 12,
-      "_check": "page"
+      "value": null,
+      "quote": "",
+      "page": 1
      },
      "ai_measure": {
-      "value": "observed_usage",
-      "quote": "high exposure: >14",
-      "page": 6,
-      "_check": "page"
+      "value": null,
+      "quote": "",
+      "page": 1
      },
      "confidence": {
       "arm": {
        "level": "high",
-       "notes": "Clearly described as the high exposure group for a dose-response analysis."
+       "notes": "Arm details are clear."
       }
      }
     }
@@ -594,11 +485,11 @@
    "confidence": {
     "task": {
      "level": "high",
-     "notes": "Task is coding on GitHub."
+     "notes": "Task characteristics are standard software engineering tasks."
     },
     "complexity": {
      "level": "medium",
-     "notes": "Requires domain expertise to develop code and review."
+     "notes": "Complexity scores derived from description of developer activities."
     }
    }
   }

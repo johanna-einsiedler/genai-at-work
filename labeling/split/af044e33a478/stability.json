@@ -1,40 +1,40 @@
 {
  "run": "r2",
  "metrics": {
-  "tasks_primary": 6,
-  "tasks_run": 6,
-  "tasks_matched": 6,
+  "tasks_primary": 4,
+  "tasks_run": 5,
+  "tasks_matched": 4,
   "arms_primary": 3,
   "arms_matched": 3,
-  "outcomes_primary": 31,
-  "outcomes_matched": 30,
-  "estimands_both": 53,
-  "estimands_only_primary": 33,
-  "estimands_only_run": 2,
-  "estimates_primary": 97,
-  "estimates_stable": 38,
-  "estimates_differ": 18,
-  "estimates_missing": 41,
-  "estimates_extra_in_run": 2,
-  "estimates_other_estimand": 12,
+  "outcomes_primary": 19,
+  "outcomes_matched": 18,
+  "estimands_both": 61,
+  "estimands_only_primary": 20,
+  "estimands_only_run": 10,
+  "estimates_primary": 56,
+  "estimates_stable": 27,
+  "estimates_differ": 15,
+  "estimates_missing": 14,
+  "estimates_extra_in_run": 0,
+  "estimates_other_estimand": 1,
   "design_agreement": {
    "study": [
-    13,
+    14,
     14
    ],
    "tasks": [
-    22,
-    24
+    12,
+    16
    ],
    "arms": [
-    120,
-    120
+    88,
+    88
    ]
   },
-  "share_unstable_estimates": 0.6082474226804123,
+  "share_unstable_estimates": 0.5178571428571429,
   "design_majority": {
-   "agree": 143,
-   "settled": 15
+   "agree": 114,
+   "settled": 4
   }
  },
  "alignment": {
@@ -42,717 +42,469 @@
    "T1": "T1",
    "T2": "T2",
    "T3": "T3",
-   "T5": "T4",
-   "T6": "T5",
-   "T4": "T6"
+   "T4": "T4"
   },
   "aid_map": {
    "C": "C",
-   "T2": "C2",
+   "C2": "C2",
    "T1": "T1"
   },
   "oid_map": {
-   "coding_time": "O_Sub_Coding",
-   "prediction_time": "O_Sub_Pred",
-   "prediction_submitted": "O_Min_Pred",
-   "coding_score": "O_Score_Coding",
-   "stats_score": "O_Score_Stats",
-   "prediction_score": "O_Score_Pred",
-   "stats_visual": "O_Stats_Visual",
-   "stats_prob": "O_Stats_Prob",
-   "stats_submitted": "O_Sub_Stats",
-   "coding_submitted": "O_Min_Coding",
-   "stats_errors": "O_Stats_Errors",
-   "prediction_mae": "O_Pred_MAE",
-   "task_submitted": "O_Sub_Task1",
-   "stats_time": "O_Min_Stats",
-   "coding_clean": "O_Coding_Clean",
-   "coding_correct": "O_Coding_Correct",
-   "coding_merge": "O_Coding_Merge",
-   "prediction_process": "O_Pred_Process",
-   "knowledge_3": "O_Know_1",
-   "knowledge_2": "O_Know_2",
-   "knowledge_4": "O_Know_3",
-   "knowledge_5": "O_Know_4",
-   "knowledge_1": "O_Know_5",
-   "capability_6": "O_Fore_1",
-   "capability_5": "O_Fore_2",
-   "capability_1": "O_Fore_3",
-   "capability_7": "O_Fore_4",
-   "capability_4": "O_Fore_5",
-   "capability_3": "O_Fore_6",
-   "capability_2": "O_Fore_7"
+   "O1": "out_1",
+   "O6": "out_2",
+   "O9": "out_3",
+   "O12": "out_4",
+   "O13": "out_5",
+   "O14": "out_6",
+   "O2": "out_7",
+   "O10": "out_9",
+   "O15": "out_10",
+   "O16": "out_11",
+   "O17": "out_12",
+   "O3": "out_13",
+   "O8": "out_14",
+   "O11": "out_15",
+   "O18": "out_16",
+   "O7": "out_8",
+   "O5": "out_17",
+   "O4": "out_18"
   },
   "estimands": {
-   "E_PQ_FS": "sta_pro_t_c",
-   "E_Min_Pred_FS": "pre_sub_t_c",
-   "E_Score_Coding_FS": "cod_sco_t_c",
-   "E_Score_Coding_Basic": "cod_sco_exp",
-   "E_Score_Coding_GPT": "cod_sco_kno",
-   "E_Score_Coding_Overconf": "cod_sco_ove",
-   "E_Score_Coding_Quant": "cod_sco_qua",
-   "E_Min_Stats_FS": "sta_tim_t_c",
-   "E_DC_FS": "cod_cle_t_c",
-   "E_Sub_Task1_FS": "tsk_sub1_t_c",
-   "E_Correct_FS": "cod_cor_t_c",
-   "E_Score_Stats_DS_Ctrl": "sta_sco_c_b",
-   "E_Sub_Pred_FS": "pre_tim_t_c",
-   "E_Score_Pred_DS_Ctrl": "pre_sco_c_b",
-   "E_Score_Pred_FS": "pre_sco_t_c",
-   "E_Score_Pred_Basic": "pre_sco_exp",
-   "E_Score_Pred_GPT": "pre_sco_kno",
-   "E_Score_Pred_Overconf": "pre_sco_ove",
-   "E_Score_Pred_Quant": "pre_sco_qua",
-   "E_Score_Stats_DS_Trt": "sta_sco_t_b",
-   "E_Fore4_FS": "cap_7_t_c",
-   "E_Fore7_FS": "cap_2_t_c",
-   "E_Score_Coding_DS_Ctrl": "cod_sco_c_b",
-   "E_Know1_FS": "kno_3_t_c",
-   "E_Know1_Pred": "kno_3_ass",
-   "E_Score_Coding_DS_Trt": "cod_sco_t_b",
-   "E_IE_FS": "sta_err_t_c",
-   "E_VM_FS": "sta_vis_t_c",
-   "E_Sub_Coding_FS": "cod_tim_t_c",
-   "E_Know4_FS": "kno_5_t_c",
-   "E_Know4_Pred": "kno_5_ass",
-   "E_MF_FS": "cod_mer_t_c",
-   "E_Know5_FS": "kno_1_t_c",
-   "E_Know5_Pred": "kno_1_ass",
-   "E_Fore2_FS": "cap_5_t_c",
-   "E_Know2_FS": "kno_2_t_c",
-   "E_Know2_Pred": "kno_2_ass",
-   "E_Fore1_FS": "cap_6_t_c",
-   "E_PS_FS": "pre_pro_t_c",
-   "E_Know3_FS": "kno_4_t_c",
-   "E_Know3_Pred": "kno_4_ass",
-   "E_Sub_Stats_FS": "sta_sub_t_c",
-   "E_MAE_FS": "pre_mae_t_c",
-   "E_Fore6_FS": "cap_3_t_c",
-   "E_Fore3_FS": "cap_1_t_c",
-   "E_Score_Stats_FS": "sta_sco_t_c",
-   "E_Score_Stats_Basic": "sta_sco_exp",
-   "E_Score_Stats_GPT": "sta_sco_kno",
-   "E_Score_Stats_Overconf": "sta_sco_ove",
-   "E_Score_Stats_Quant": "sta_sco_qua",
-   "E_Score_Pred_DS_Trt": "pre_sco_t_b",
-   "E_Min_Coding_FS": "cod_sub_t_c",
-   "E_Fore5_FS": "cap_4_t_c"
+   "est_20": "E17",
+   "est_51": "E45",
+   "est_61": "E54",
+   "est_50": "E43",
+   "est_49": "E44",
+   "est_2": "E2",
+   "est_5": "E4",
+   "est_29": "E26",
+   "est_27": "E25",
+   "est_80": "E70",
+   "est_58": "E52",
+   "est_53": "E46",
+   "est_1": "E1",
+   "est_52": "E47",
+   "est_25": "E21",
+   "est_3": "E3",
+   "est_6": "E6",
+   "est_12": "E8",
+   "est_16": "E10",
+   "est_18": "E14",
+   "est_9": "E7",
+   "est_15": "E9",
+   "est_17": "E12",
+   "est_19": "E16",
+   "est_21": "E19",
+   "est_23": "E20",
+   "est_76": "E67",
+   "est_54": "E48",
+   "est_77": "E69",
+   "est_30": "E27",
+   "est_28": "E24",
+   "est_31": "E28",
+   "est_34": "E31",
+   "est_40": "E33",
+   "est_44": "E35",
+   "est_46": "E39",
+   "est_37": "E32",
+   "est_43": "E34",
+   "est_45": "E37",
+   "est_47": "E41",
+   "est_56": "E49",
+   "est_55": "E50",
+   "est_4": "E5",
+   "est_59": "E53",
+   "est_62": "E56",
+   "est_68": "E58",
+   "est_72": "E60",
+   "est_74": "E64",
+   "est_65": "E57",
+   "est_71": "E59",
+   "est_73": "E62",
+   "est_75": "E66",
+   "est_60": "E55",
+   "est_33": "E29",
+   "est_32": "E30",
+   "est_22": "E18",
+   "est_24": "E22",
+   "est_26": "E23",
+   "est_57": "E51",
+   "est_78": "E68",
+   "est_48": "E42"
   },
   "estimands_only_primary": [
-   "E_Score_Coding_NeverCoded",
-   "E_Score_Coding_Competent",
-   "E_DC_DS_Trt",
-   "E_DC_DS_Ctrl",
-   "E_Correct_DS_Trt",
-   "E_Correct_DS_Ctrl",
-   "E_MF_DS_Trt",
-   "E_MF_DS_Ctrl",
-   "E_Score_Stats_NeverCoded",
-   "E_Score_Stats_Competent",
-   "E_IE_DS_Trt",
-   "E_IE_DS_Ctrl",
-   "E_VM_DS_Trt",
-   "E_VM_DS_Ctrl",
-   "E_PQ_DS_Trt",
-   "E_PQ_DS_Ctrl",
-   "E_Score_Pred_NeverCoded",
-   "E_Score_Pred_Competent",
-   "E_MAE_DS_Trt",
-   "E_MAE_DS_Ctrl",
-   "E_PS_DS_Trt",
-   "E_PS_DS_Ctrl",
-   "E_Know1_Coding",
-   "E_Know1_Stats",
-   "E_Know2_Coding",
-   "E_Know2_Stats",
-   "E_Know3_Coding",
-   "E_Know3_Stats",
-   "E_Know4_Coding",
-   "E_Know4_Stats",
-   "E_Know5_Coding",
-   "E_Know5_Stats",
-   "E_Sub_Task2_FS"
+   "est_7",
+   "est_8",
+   "est_10",
+   "est_11",
+   "est_13",
+   "est_14",
+   "est_35",
+   "est_36",
+   "est_38",
+   "est_39",
+   "est_41",
+   "est_42",
+   "est_63",
+   "est_64",
+   "est_66",
+   "est_67",
+   "est_69",
+   "est_70",
+   "est_79",
+   "est_81"
   ],
   "estimands_only_run": [
-   "tsk_sub2_t_c",
-   "pre_mae_exp"
+   "E11",
+   "E13",
+   "E15",
+   "E36",
+   "E38",
+   "E40",
+   "E61",
+   "E63",
+   "E65",
+   "E71"
   ]
  },
  "estimates": {
-  "est_Sub_Coding_FS_main": {
+  "est_1_1": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "cod_sub_t_c_b4",
-   "other_estimand": true
+   "run_estimate": "E1_main",
+   "other_estimand": false
   },
-  "est_Sub_Coding_FS_rob1": {
+  "est_1_2": {
    "status": "missing_in_run",
    "diff": {}
   },
-  "est_Min_Coding_FS_main": {
+  "est_2_1": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "cod_tim_t_c_b6",
-   "other_estimand": true
+   "run_estimate": "E2_main",
+   "other_estimand": false
   },
-  "est_Score_Coding_FS_main": {
+  "est_3_1": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "cod_sco_t_c_b3",
+   "run_estimate": "E3_main",
    "other_estimand": false
   },
-  "est_Score_Coding_FS_rob1": {
-   "status": "numbers_differ",
-   "diff": {
-    "effect_value": 0.491,
-    "se": 0.038,
-    "ci_low": 0.471,
-    "ci_high": 0.556
-   },
-   "run_estimate": "cod_sco_t_c_lee",
-   "other_estimand": false
-  },
-  "est_Score_Coding_FS_rob2": {
+  "est_3_2": {
    "status": "missing_in_run",
    "diff": {}
   },
-  "est_Score_Coding_FS_rob3": {
+  "est_3_3": {
    "status": "missing_in_run",
    "diff": {}
   },
-  "est_Score_Coding_FS_rob4": {
-   "status": "missing_in_run",
-   "diff": {}
-  },
-  "est_Score_Coding_FS_rob5": {
-   "status": "missing_in_run",
-   "diff": {}
-  },
-  "est_Score_Coding_DS_Trt_main": {
+  "est_4_1": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "cod_sco_t_b_b9",
+   "run_estimate": "E5_main",
    "other_estimand": false
   },
-  "est_Score_Coding_DS_Ctrl_main": {
+  "est_5_1": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "cod_sco_c_b_b9",
+   "run_estimate": "E4_main",
    "other_estimand": false
   },
-  "est_Score_Coding_NeverCoded_main": {
-   "status": "missing_in_run",
-   "diff": {}
-  },
-  "est_Score_Coding_NeverCoded_rob1": {
-   "status": "missing_in_run",
-   "diff": {}
-  },
-  "est_Score_Coding_NeverCoded_rob2": {
-   "status": "missing_in_run",
-   "diff": {}
-  },
-  "est_Score_Coding_Basic_main": {
-   "status": "numbers_differ",
-   "diff": {
-    "mean_ref": -0.63,
-    "role": "supporting"
-   },
-   "run_estimate": "cod_sco_exp_b11_basic",
+  "est_6_1": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "E6_main",
    "other_estimand": false
   },
-  "est_Score_Coding_Basic_rob1": {
+  "est_13_1": {
    "status": "missing_in_run",
    "diff": {}
   },
-  "est_Score_Coding_Basic_rob2": {
+  "est_14_1": {
    "status": "missing_in_run",
    "diff": {}
   },
-  "est_Score_Coding_Competent_main": {
+  "est_15_1": {
    "status": "numbers_differ",
    "diff": {
     "mean_ref": -0.63
    },
-   "run_estimate": "cod_sco_exp_b11_comp",
-   "other_estimand": true
-  },
-  "est_Score_Coding_Competent_rob1": {
-   "status": "missing_in_run",
-   "diff": {}
-  },
-  "est_Score_Coding_Competent_rob2": {
-   "status": "missing_in_run",
-   "diff": {}
-  },
-  "est_Score_Coding_GPT_main": {
-   "status": "stable",
-   "diff": {},
-   "run_estimate": "cod_sco_kno_b12",
+   "run_estimate": "E9_main",
    "other_estimand": false
   },
-  "est_Score_Coding_Overconf_main": {
-   "status": "stable",
-   "diff": {},
-   "run_estimate": "cod_sco_ove_b13",
+  "est_16_1": {
+   "status": "numbers_differ",
+   "diff": {
+    "mean_ref": -0.63
+   },
+   "run_estimate": "E10_main",
    "other_estimand": false
   },
-  "est_Score_Coding_Quant_main": {
-   "status": "stable",
-   "diff": {},
-   "run_estimate": "cod_sco_qua_b14",
+  "est_17_1": {
+   "status": "numbers_differ",
+   "diff": {
+    "mean_ref": -0.63
+   },
+   "run_estimate": "E12_main",
    "other_estimand": false
   },
-  "est_DC_FS_main": {
-   "status": "stable",
-   "diff": {},
-   "run_estimate": "cod_cle_t_c_b19",
+  "est_18_1": {
+   "status": "numbers_differ",
+   "diff": {
+    "mean_ref": -0.63
+   },
+   "run_estimate": "E14_main",
    "other_estimand": false
   },
-  "est_Correct_FS_main": {
-   "status": "stable",
-   "diff": {},
-   "run_estimate": "cod_cor_t_c_b19",
+  "est_19_1": {
+   "status": "numbers_differ",
+   "diff": {
+    "mean_ref": -0.63
+   },
+   "run_estimate": "E16_main",
    "other_estimand": false
   },
-  "est_MF_FS_main": {
+  "est_20_1": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "cod_mer_t_c_b19",
+   "run_estimate": "E17_main",
    "other_estimand": false
   },
-  "est_Sub_Stats_FS_main": {
+  "est_23_1": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "sta_sub_t_c_b4",
+   "run_estimate": "E20_main",
    "other_estimand": false
   },
-  "est_Sub_Stats_FS_rob1": {
-   "status": "missing_in_run",
-   "diff": {}
-  },
-  "est_Min_Stats_FS_main": {
+  "est_26_1": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "sta_tim_t_c_b6",
+   "run_estimate": "E23_main",
    "other_estimand": false
   },
-  "est_Score_Stats_FS_main": {
+  "est_29_1": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "sta_sco_t_c_b3",
+   "run_estimate": "E26_main",
    "other_estimand": false
   },
-  "est_Score_Stats_FS_rob1": {
+  "est_29_2": {
    "status": "missing_in_run",
    "diff": {}
   },
-  "est_Score_Stats_FS_rob2": {
-   "status": "missing_in_run",
-   "diff": {}
-  },
-  "est_Score_Stats_FS_rob3": {
-   "status": "missing_in_run",
-   "diff": {}
-  },
-  "est_Score_Stats_FS_rob4": {
-   "status": "missing_in_run",
-   "diff": {}
-  },
-  "est_Score_Stats_FS_rob5": {
-   "status": "missing_in_run",
-   "diff": {}
-  },
-  "est_Score_Stats_DS_Trt_main": {
+  "est_30_1": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "sta_sco_t_b_b9",
+   "run_estimate": "E27_main",
    "other_estimand": false
   },
-  "est_Score_Stats_DS_Ctrl_main": {
+  "est_31_1": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "sta_sco_c_b_b9",
+   "run_estimate": "E28_main",
    "other_estimand": false
   },
-  "est_Score_Stats_NeverCoded_main": {
+  "est_32_1": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "E30_main",
+   "other_estimand": false
+  },
+  "est_33_1": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "E29_main",
+   "other_estimand": false
+  },
+  "est_34_1": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "E31_main",
+   "other_estimand": false
+  },
+  "est_41_1": {
    "status": "missing_in_run",
    "diff": {}
   },
-  "est_Score_Stats_NeverCoded_rob1": {
+  "est_42_1": {
    "status": "missing_in_run",
    "diff": {}
   },
-  "est_Score_Stats_NeverCoded_rob2": {
-   "status": "missing_in_run",
-   "diff": {}
-  },
-  "est_Score_Stats_Basic_main": {
-   "status": "missing_in_run",
-   "diff": {}
-  },
-  "est_Score_Stats_Basic_rob1": {
-   "status": "missing_in_run",
-   "diff": {}
-  },
-  "est_Score_Stats_Basic_rob2": {
-   "status": "missing_in_run",
-   "diff": {}
-  },
-  "est_Score_Stats_Competent_main": {
+  "est_43_1": {
    "status": "numbers_differ",
    "diff": {
     "mean_ref": -0.32
    },
-   "run_estimate": "sta_sco_exp_b11_comp",
-   "other_estimand": true
-  },
-  "est_Score_Stats_Competent_rob1": {
-   "status": "missing_in_run",
-   "diff": {}
-  },
-  "est_Score_Stats_Competent_rob2": {
-   "status": "missing_in_run",
-   "diff": {}
-  },
-  "est_Score_Stats_GPT_main": {
-   "status": "stable",
-   "diff": {},
-   "run_estimate": "sta_sco_kno_b12",
+   "run_estimate": "E34_main",
    "other_estimand": false
   },
-  "est_Score_Stats_Overconf_main": {
-   "status": "stable",
-   "diff": {},
-   "run_estimate": "sta_sco_ove_b13",
+  "est_44_1": {
+   "status": "numbers_differ",
+   "diff": {
+    "mean_ref": -0.32
+   },
+   "run_estimate": "E35_main",
    "other_estimand": false
   },
-  "est_Score_Stats_Quant_main": {
-   "status": "stable",
-   "diff": {},
-   "run_estimate": "sta_sco_qua_b14",
+  "est_45_1": {
+   "status": "numbers_differ",
+   "diff": {
+    "mean_ref": -0.32
+   },
+   "run_estimate": "E37_main",
    "other_estimand": false
   },
-  "est_IE_FS_main": {
-   "status": "stable",
-   "diff": {},
-   "run_estimate": "sta_err_t_c_b20",
+  "est_46_1": {
+   "status": "numbers_differ",
+   "diff": {
+    "mean_ref": -0.32
+   },
+   "run_estimate": "E39_main",
    "other_estimand": false
   },
-  "est_VM_FS_main": {
-   "status": "stable",
-   "diff": {},
-   "run_estimate": "sta_vis_t_c_b20",
+  "est_47_1": {
+   "status": "numbers_differ",
+   "diff": {
+    "mean_ref": -0.32
+   },
+   "run_estimate": "E41_main",
    "other_estimand": false
   },
-  "est_PQ_FS_main": {
+  "est_48_1": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "sta_pro_t_c_b20",
+   "run_estimate": "E42_main",
    "other_estimand": false
   },
-  "est_Sub_Pred_FS_main": {
+  "est_51_1": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "pre_sub_t_c_b4",
-   "other_estimand": true
-  },
-  "est_Sub_Pred_FS_rob1": {
-   "status": "missing_in_run",
-   "diff": {}
-  },
-  "est_Min_Pred_FS_main": {
-   "status": "stable",
-   "diff": {},
-   "run_estimate": "pre_tim_t_c_b6",
-   "other_estimand": true
-  },
-  "est_Score_Pred_FS_main": {
-   "status": "stable",
-   "diff": {},
-   "run_estimate": "pre_sco_t_c_b3",
+   "run_estimate": "E45_main",
    "other_estimand": false
   },
-  "est_Score_Pred_FS_rob1": {
-   "status": "missing_in_run",
-   "diff": {}
-  },
-  "est_Score_Pred_FS_rob2": {
-   "status": "missing_in_run",
-   "diff": {}
-  },
-  "est_Score_Pred_FS_rob3": {
-   "status": "missing_in_run",
-   "diff": {}
-  },
-  "est_Score_Pred_FS_rob4": {
-   "status": "missing_in_run",
-   "diff": {}
-  },
-  "est_Score_Pred_FS_rob5": {
-   "status": "missing_in_run",
-   "diff": {}
-  },
-  "est_Score_Pred_DS_Trt_main": {
+  "est_54_1": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "pre_sco_t_b_b9",
+   "run_estimate": "E48_main",
    "other_estimand": false
   },
-  "est_Score_Pred_DS_Ctrl_main": {
+  "est_57_1": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "pre_sco_c_b_b9",
+   "run_estimate": "E51_main",
    "other_estimand": false
   },
-  "est_Score_Pred_NeverCoded_main": {
+  "est_57_2": {
    "status": "missing_in_run",
    "diff": {}
   },
-  "est_Score_Pred_NeverCoded_rob1": {
+  "est_58_1": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "E52_main",
+   "other_estimand": false
+  },
+  "est_59_1": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "E53_main",
+   "other_estimand": false
+  },
+  "est_60_1": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "E55_main",
+   "other_estimand": false
+  },
+  "est_61_1": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "E54_main",
+   "other_estimand": false
+  },
+  "est_62_1": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "E56_main",
+   "other_estimand": false
+  },
+  "est_68_1": {
    "status": "missing_in_run",
    "diff": {}
   },
-  "est_Score_Pred_NeverCoded_rob2": {
+  "est_69_1": {
    "status": "missing_in_run",
    "diff": {}
   },
-  "est_Score_Pred_Basic_main": {
-   "status": "missing_in_run",
-   "diff": {}
-  },
-  "est_Score_Pred_Basic_rob1": {
-   "status": "missing_in_run",
-   "diff": {}
-  },
-  "est_Score_Pred_Basic_rob2": {
-   "status": "missing_in_run",
-   "diff": {}
-  },
-  "est_Score_Pred_Competent_main": {
+  "est_71_1": {
    "status": "numbers_differ",
    "diff": {
     "mean_ref": -0.43
    },
-   "run_estimate": "pre_sco_exp_b11_comp",
-   "other_estimand": true
+   "run_estimate": "E59_main",
+   "other_estimand": false
   },
-  "est_Score_Pred_Competent_text": {
+  "est_72_1": {
+   "status": "numbers_differ",
+   "diff": {
+    "mean_ref": -0.43
+   },
+   "run_estimate": "E60_main",
+   "other_estimand": false
+  },
+  "est_73_1": {
+   "status": "numbers_differ",
+   "diff": {
+    "mean_ref": -0.43
+   },
+   "run_estimate": "E62_main",
+   "other_estimand": false
+  },
+  "est_74_1": {
+   "status": "numbers_differ",
+   "diff": {
+    "mean_ref": -0.43
+   },
+   "run_estimate": "E64_main",
+   "other_estimand": false
+  },
+  "est_75_1": {
+   "status": "numbers_differ",
+   "diff": {
+    "mean_ref": -0.43
+   },
+   "run_estimate": "E66_main",
+   "other_estimand": false
+  },
+  "est_76_1": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "E67_main",
+   "other_estimand": false
+  },
+  "est_79_1": {
    "status": "missing_in_run",
    "diff": {}
   },
-  "est_Score_Pred_Competent_rob1": {
-   "status": "numbers_differ",
-   "diff": {
-    "role": "main"
-   },
-   "run_estimate": "pre_mae_exp_b18_comp",
-   "other_estimand": true
+  "est_80_1": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "E70_main",
+   "other_estimand": false
   },
-  "est_Score_Pred_Competent_rob2": {
+  "est_80_2": {
    "status": "missing_in_run",
    "diff": {}
   },
-  "est_Score_Pred_GPT_main": {
+  "est_81_1": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "pre_sco_kno_b12",
-   "other_estimand": false
-  },
-  "est_Score_Pred_Overconf_main": {
-   "status": "stable",
-   "diff": {},
-   "run_estimate": "pre_sco_ove_b13",
-   "other_estimand": false
-  },
-  "est_Score_Pred_Quant_main": {
-   "status": "stable",
-   "diff": {},
-   "run_estimate": "pre_sco_qua_b14",
-   "other_estimand": false
-  },
-  "est_MAE_FS_main": {
-   "status": "stable",
-   "diff": {},
-   "run_estimate": "pre_mae_t_c_b21",
-   "other_estimand": false
-  },
-  "est_PS_FS_main": {
-   "status": "stable",
-   "diff": {},
-   "run_estimate": "pre_pro_t_c_b21",
-   "other_estimand": false
-  },
-  "est_Know1_FS_main": {
-   "status": "numbers_differ",
-   "diff": {
-    "mean_ref": 0.73,
-    "n_obs": 418,
-    "effect_value": 0.049,
-    "se": 0.027
-   },
-   "run_estimate": "kno_3_t_c_b7",
-   "other_estimand": false
-  },
-  "est_Know1_Pred_main": {
-   "status": "numbers_differ",
-   "diff": {
-    "n_obs": 418,
-    "effect_value": 0.09,
-    "se": 0.055
-   },
-   "run_estimate": "kno_3_ass_b10",
-   "other_estimand": false
-  },
-  "est_Know2_FS_main": {
-   "status": "numbers_differ",
-   "diff": {
-    "mean_ref": 0.91,
-    "n_obs": 399,
-    "effect_value": 0.025,
-    "se": 0.027
-   },
-   "run_estimate": "kno_2_t_c_b7",
-   "other_estimand": false
-  },
-  "est_Know2_Pred_main": {
-   "status": "stable",
-   "diff": {},
-   "run_estimate": "kno_4_ass_b10",
+   "run_estimate": "E71_main",
    "other_estimand": true
   },
-  "est_Know3_FS_main": {
-   "status": "numbers_differ",
-   "diff": {
-    "mean_ref": 0.8,
-    "n_obs": 253,
-    "effect_value": -0.004,
-    "se": 0.052
-   },
-   "run_estimate": "kno_4_t_c_b7",
-   "other_estimand": false
-  },
-  "est_Know3_Pred_main": {
+  "est_81_2": {
    "status": "missing_in_run",
    "diff": {}
-  },
-  "est_Know4_FS_main": {
-   "status": "numbers_differ",
-   "diff": {
-    "mean_ref": 0.78,
-    "n_obs": 408,
-    "effect_value": -0.075,
-    "se": 0.04
-   },
-   "run_estimate": "kno_5_t_c_b7",
-   "other_estimand": false
-  },
-  "est_Know4_Stats_main": {
-   "status": "stable",
-   "diff": {},
-   "run_estimate": "kno_2_ass_b10",
-   "other_estimand": true
-  },
-  "est_Know5_FS_main": {
-   "status": "stable",
-   "diff": {},
-   "run_estimate": "kno_1_t_c_b7",
-   "other_estimand": false
-  },
-  "est_Know5_Coding_main": {
-   "status": "stable",
-   "diff": {},
-   "run_estimate": "kno_1_ass_b10",
-   "other_estimand": true
-  },
-  "est_Fore1_FS_main": {
-   "status": "numbers_differ",
-   "diff": {
-    "mean_ref": 67.14,
-    "n_obs": 431,
-    "effect_value": 9.653,
-    "se": 2.48
-   },
-   "run_estimate": "cap_6_t_c_b8",
-   "other_estimand": false
-  },
-  "est_Fore2_FS_main": {
-   "status": "numbers_differ",
-   "diff": {
-    "mean_ref": 77.93,
-    "n_obs": 465,
-    "effect_value": 0.287,
-    "se": 2.348
-   },
-   "run_estimate": "cap_5_t_c_b8",
-   "other_estimand": false
-  },
-  "est_Fore3_FS_main": {
-   "status": "numbers_differ",
-   "diff": {
-    "mean_ref": 75.82,
-    "n_obs": 454,
-    "effect_value": 1.424,
-    "se": 2.001
-   },
-   "run_estimate": "cap_1_t_c_b8",
-   "other_estimand": false
-  },
-  "est_Fore4_FS_main": {
-   "status": "numbers_differ",
-   "diff": {
-    "mean_ref": 64.93,
-    "n_obs": 451,
-    "effect_value": 5.37,
-    "se": 2.576
-   },
-   "run_estimate": "cap_7_t_c_b8",
-   "other_estimand": false
-  },
-  "est_Fore5_FS_main": {
-   "status": "numbers_differ",
-   "diff": {
-    "mean_ref": 69.08,
-    "n_obs": 464,
-    "effect_value": 6.293,
-    "se": 2.286
-   },
-   "run_estimate": "cap_4_t_c_b8",
-   "other_estimand": false
-  },
-  "est_Fore6_FS_main": {
-   "status": "numbers_differ",
-   "diff": {
-    "mean_ref": 74.75,
-    "n_obs": 473,
-    "effect_value": 5.574,
-    "se": 2.427
-   },
-   "run_estimate": "cap_3_t_c_b8",
-   "other_estimand": false
-  },
-  "est_Fore7_FS_main": {
-   "status": "numbers_differ",
-   "diff": {
-    "mean_ref": 73.66,
-    "n_obs": 475,
-    "effect_value": 6.07,
-    "se": 2.352
-   },
-   "run_estimate": "cap_2_t_c_b8",
-   "other_estimand": false
-  },
-  "est_Sub_Task1_FS_main": {
-   "status": "stable",
-   "diff": {},
-   "run_estimate": "tsk_sub1_t_c_b5",
-   "other_estimand": false
-  },
-  "est_Sub_Task2_FS_main": {
-   "status": "stable",
-   "diff": {},
-   "run_estimate": "tsk_sub2_t_c_b5",
-   "other_estimand": true
   }
  },
  "design": {
@@ -795,7 +547,7 @@
    ],
    "sample_size": [
     487,
-    531
+    487
    ],
    "preregistered": [
     "yes",
@@ -847,7 +599,7 @@
    },
    "T2": {
     "task_label": [
-     "problem_solving_reasoning",
+     "data_analysis",
      "data_analysis"
     ],
     "soc_major_group": [
@@ -855,7 +607,7 @@
      "15"
     ],
     "task_structure": [
-     "closed",
+     "open_ended",
      "closed"
     ],
     "task_embodiment": [
@@ -866,7 +618,7 @@
    "T3": {
     "task_label": [
      "forecasting",
-     "forecasting"
+     "data_analysis"
     ],
     "soc_major_group": [
      "15",
@@ -883,47 +635,11 @@
    },
    "T4": {
     "task_label": [
-     "problem_solving_reasoning",
-     "problem_solving_reasoning"
-    ],
-    "soc_major_group": [
-     "15",
-     "15"
-    ],
-    "task_structure": [
-     "closed",
-     "closed"
-    ],
-    "task_embodiment": [
-     "remote",
-     "remote"
-    ]
-   },
-   "T5": {
-    "task_label": [
-     "forecasting",
-     "forecasting"
+     "other",
+     "data_analysis"
     ],
     "soc_major_group": [
      "not_applicable",
-     "not_applicable"
-    ],
-    "task_structure": [
-     "open_ended",
-     "closed"
-    ],
-    "task_embodiment": [
-     "remote",
-     "remote"
-    ]
-   },
-   "T6": {
-    "task_label": [
-     "other",
-     "other"
-    ],
-    "soc_major_group": [
-     "15",
      "15"
     ],
     "task_structure": [
@@ -1310,142 +1026,6 @@
      "experimental_access",
      "experimental_access"
     ]
-   },
-   "T5/C": {
-    "control_type": [
-     "placebo_tool",
-     "placebo_tool"
-    ],
-    "sample_population_type": [
-     "professionals_out_of_domain",
-     "professionals_out_of_domain"
-    ],
-    "sample_expertise": [
-     "novice",
-     "novice"
-    ],
-    "sample_representativeness": [
-     "non_representative_sample",
-     "non_representative_sample"
-    ],
-    "ai_model": [
-     null,
-     null
-    ],
-    "ai_role": [
-     "none",
-     "none"
-    ],
-    "is_agentic": [
-     null,
-     null
-    ],
-    "ai_measure": [
-     null,
-     null
-    ]
-   },
-   "T5/T1": {
-    "control_type": [
-     null,
-     null
-    ],
-    "sample_population_type": [
-     "professionals_out_of_domain",
-     "professionals_out_of_domain"
-    ],
-    "sample_expertise": [
-     "novice",
-     "novice"
-    ],
-    "sample_representativeness": [
-     "non_representative_sample",
-     "non_representative_sample"
-    ],
-    "ai_model": [
-     "GPT-4",
-     "GPT-4"
-    ],
-    "ai_role": [
-     "open_ended_assistance",
-     "open_ended_assistance"
-    ],
-    "is_agentic": [
-     false,
-     false
-    ],
-    "ai_measure": [
-     "experimental_access",
-     "experimental_access"
-    ]
-   },
-   "T6/C": {
-    "control_type": [
-     "placebo_tool",
-     "placebo_tool"
-    ],
-    "sample_population_type": [
-     "professionals_out_of_domain",
-     "professionals_out_of_domain"
-    ],
-    "sample_expertise": [
-     "novice",
-     "novice"
-    ],
-    "sample_representativeness": [
-     "non_representative_sample",
-     "non_representative_sample"
-    ],
-    "ai_model": [
-     null,
-     null
-    ],
-    "ai_role": [
-     "none",
-     "none"
-    ],
-    "is_agentic": [
-     null,
-     null
-    ],
-    "ai_measure": [
-     null,
-     null
-    ]
-   },
-   "T6/T1": {
-    "control_type": [
-     null,
-     null
-    ],
-    "sample_population_type": [
-     "professionals_out_of_domain",
-     "professionals_out_of_domain"
-    ],
-    "sample_expertise": [
-     "novice",
-     "novice"
-    ],
-    "sample_representativeness": [
-     "non_representative_sample",
-     "non_representative_sample"
-    ],
-    "ai_model": [
-     "GPT-4",
-     "GPT-4"
-    ],
-    "ai_role": [
-     "open_ended_assistance",
-     "open_ended_assistance"
-    ],
-    "is_agentic": [
-     false,
-     false
-    ],
-    "ai_measure": [
-     "experimental_access",
-     "experimental_access"
-    ]
    }
   }
  },
@@ -1454,7 +1034,7 @@
   "r3"
  ],
  "design_majority": {
-  "agree": 143,
-  "settled": 15
+  "agree": 114,
+  "settled": 4
  }
 }

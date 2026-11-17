@@ -1,12 +1,12 @@
 {
  "tasks": [
   {
-   "quote": "We test our predictions in a randomized field experiment at a technology services firm in Central Europe. We study 316 employees across 42 teams",
-   "page": 3,
+   "quote": "We randomly assigned each of the 42 teams in the organization to either the experimental condition (GenAI implementation) or the control condition (business as usual) using a computerized random draw to ensure impartial assignment.",
+   "page": 10,
    "task_id": "T1",
-   "name": "Daily knowledge-intensive and collaborative work",
-   "description": "Employees performed their regular daily tasks, including managing customer projects, providing technical support, and collaborating with colleagues, over a three-month period.",
-   "sample": "316 employees (generalists, specialists, and managers) at a technology services firm",
+   "name": "Three-month field experiment of regular work tasks",
+   "description": "Employees in technology services worked for three months. Surveys were administered before the intervention and three months after to self-report collaboration networks, knowledge networks, projects managed, and satisfaction.",
+   "sample": "316 employees across 42 teams",
    "check": "page"
   }
  ],
@@ -18,11 +18,11 @@
    "task_ids": [
     "T1"
    ],
-   "label": "Control",
+   "label": "Control group",
    "is_reference": true,
    "control_type": "no_ai_concurrent",
-   "treatment": "Business as usual without access to the GenAI tool, relying on traditional methods.",
-   "sample": "17 teams",
+   "treatment": "Business as usual without access to the AI tool",
+   "sample": "Employees in the control teams",
    "n": 121,
    "n_quote": "In total, 25 teams (197 employees) were randomly selected for the treatment group, and 17 teams (121 employees) for the control group.",
    "n_page": 10,
@@ -30,17 +30,17 @@
    "n_check": "page"
   },
   {
-   "quote": "The intervention, in the form of a grounded GenAI assistant, was introduced to the experimental teams in September 2024.",
+   "quote": "The intervention, in the form of a grounded GenAI assistant, was introduced to the experimental teams in September 2024. Training and awareness sessions were provided to teams",
    "page": 11,
    "arm_id": "T1",
    "task_ids": [
     "T1"
    ],
-   "label": "Grounded GenAI",
+   "label": "Treatment group",
    "is_reference": false,
    "control_type": null,
-   "treatment": "Access to a grounded GenAI assistant customized with organization-specific knowledge and connected to CRM and communication data.",
-   "sample": "25 teams",
+   "treatment": "Access to a grounded GenAI assistant customized with organization-specific knowledge",
+   "sample": "Employees in the experimental teams",
    "n": 197,
    "n_quote": "In total, 25 teams (197 employees) were randomly selected for the treatment group, and 17 teams (121 employees) for the control group.",
    "n_page": 10,
@@ -50,123 +50,722 @@
  ],
  "outcomes": [
   {
-   "quote": "Degree, out-degree and in-degree for collaboration networks were calculated from the survey data following standard network analysis definitions to understand the network structures and respective change in structure post-intervention",
+   "quote": "Degree captures an individual’s overall connectivity within a network and is defined as the number of direct ties an actor maintains relative to the total number of possible ties",
    "page": 13,
-   "outcome_id": "col_degree",
-   "measure": "Collaboration network degree centrality",
+   "outcome_id": "kn_degree",
+   "measure": "Knowledge networks degree centrality",
    "unit": "ties",
    "direction": "up",
-   "how_measured": "calculated from survey data on whom employees worked closely with",
+   "how_measured": "self-reported survey",
    "finding_type": "other",
    "measure_kind": null,
    "outcome_class": "behaviour",
    "measured_on": "worker",
+   "finding_type_proposed": "network_centrality",
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "In-degree measures the number of incoming ties to an actor. It indicates how many connections are directed towards a particular actor, reflecting their popularity or importance within the network",
+   "page": 13,
+   "outcome_id": "kn_in_degree",
+   "measure": "Knowledge networks in-degree centrality",
+   "unit": "ties",
+   "direction": "up",
+   "how_measured": "self-reported survey",
+   "finding_type": "other",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "finding_type_proposed": "network_centrality",
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Out-degree measures the number of outgoing ties from an individual . It shows how many connections an actor initiates, indicating their influence or activity within the network",
+   "page": 13,
+   "outcome_id": "kn_out_degree",
+   "measure": "Knowledge networks out-degree centrality",
+   "unit": "ties",
+   "direction": "up",
+   "how_measured": "self-reported survey",
+   "finding_type": "other",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "finding_type_proposed": "network_centrality",
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Degree, out-degree and in-degree for collaboration networks were calculated from the survey data following standard network analysis definitions to understand the network structures",
+   "page": 13,
+   "outcome_id": "col_degree",
+   "measure": "Collaboration networks degree centrality",
+   "unit": "ties",
+   "direction": "up",
+   "how_measured": "self-reported survey",
+   "finding_type": "other",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "finding_type_proposed": "network_centrality",
+   "measure_kind_proposed": null,
    "check": "page"
   },
   {
    "quote": "In-degree measures the number of incoming ties to an actor. It indicates how many connections are directed towards a particular actor, reflecting their popularity or importance within the network",
    "page": 13,
    "outcome_id": "col_in_degree",
-   "measure": "Collaboration network in-degree centrality",
-   "unit": "incoming ties",
-   "direction": "up",
-   "how_measured": "calculated from survey data on incoming collaboration connections",
-   "finding_type": "other",
-   "measure_kind": null,
-   "outcome_class": "behaviour",
-   "measured_on": "worker",
-   "check": "page"
-  },
-  {
-   "quote": "Out-degree measures the number of outgoing ties from an individual. It shows how many connections an actor initiates, indicating their influence or activity within the network",
-   "page": 13,
-   "outcome_id": "col_out_degree",
-   "measure": "Collaboration network out-degree centrality",
-   "unit": "outgoing ties",
-   "direction": "up",
-   "how_measured": "calculated from survey data on outgoing collaboration connections",
-   "finding_type": "other",
-   "measure_kind": null,
-   "outcome_class": "behaviour",
-   "measured_on": "worker",
-   "check": "page"
-  },
-  {
-   "quote": "Degree captures an individual’s overall connectivity within a network and is defined as the number of direct ties an actor maintains relative to the total number of possible ties",
-   "page": 13,
-   "outcome_id": "know_degree",
-   "measure": "Knowledge network degree centrality",
+   "measure": "Collaboration networks in-degree centrality",
    "unit": "ties",
    "direction": "up",
-   "how_measured": "calculated from survey data on whom employees reached out to for expert advice",
+   "how_measured": "self-reported survey",
    "finding_type": "other",
    "measure_kind": null,
    "outcome_class": "behaviour",
    "measured_on": "worker",
+   "finding_type_proposed": "network_centrality",
+   "measure_kind_proposed": null,
    "check": "page"
   },
   {
-   "quote": "In-degree measures the number of incoming ties to an actor. It indicates how many connections are directed towards a particular actor, reflecting their popularity or importance within the network",
+   "quote": "Out-degree measures the number of outgoing ties from an individual . It shows how many connections an actor initiates, indicating their influence or activity within the network",
    "page": 13,
-   "outcome_id": "know_in_degree",
-   "measure": "Knowledge network in-degree centrality",
-   "unit": "incoming ties",
+   "outcome_id": "col_out_degree",
+   "measure": "Collaboration networks out-degree centrality",
+   "unit": "ties",
    "direction": "up",
-   "how_measured": "calculated from survey data on incoming knowledge requests",
+   "how_measured": "self-reported survey",
    "finding_type": "other",
    "measure_kind": null,
    "outcome_class": "behaviour",
    "measured_on": "worker",
+   "finding_type_proposed": "network_centrality",
+   "measure_kind_proposed": null,
    "check": "page"
   },
   {
-   "quote": "Out-degree measures the number of outgoing ties from an individual. It shows how many connections an actor initiates, indicating their influence or activity within the network",
-   "page": 13,
-   "outcome_id": "know_out_degree",
-   "measure": "Knowledge network out-degree centrality",
-   "unit": "outgoing ties",
-   "direction": "up",
-   "how_measured": "calculated from survey data on outgoing knowledge requests",
-   "finding_type": "other",
-   "measure_kind": null,
-   "outcome_class": "behaviour",
-   "measured_on": "worker",
-   "check": "page"
-  },
-  {
-   "quote": "As an additional subjective measure of work-related outcomes, we also included a measure of participants’ satisfaction with their perceived knowledge access when requesting advice within their intra-organizational networks.",
+   "quote": "As an additional subjective measure of work-related outcomes, we also included a measure of participants’ satisfaction with their perceived knowledge access when requesting advice",
    "page": 17,
    "outcome_id": "satisfaction",
    "measure": "Satisfaction with knowledge access",
-   "unit": "rating",
+   "unit": "scale",
    "direction": "up",
    "how_measured": "self-reported survey",
    "finding_type": "secondary_outcome",
    "measure_kind": null,
    "outcome_class": "subjective",
    "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
    "check": "page"
   },
   {
    "quote": "We measured employee output by asking participants to report, based on their current CRM records, the number of projects they had worked on during the past three months",
    "page": 17,
    "outcome_id": "projects",
-   "measure": "Number of projects managed or supported",
+   "measure": "Projects managed",
    "unit": "projects",
    "direction": "up",
-   "how_measured": "self-reported based on current CRM reporting",
+   "how_measured": "self-reported survey based on CRM records",
    "finding_type": "productivity_time",
    "measure_kind": "output_count",
    "outcome_class": "performance",
    "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
    "check": "page"
   }
  ],
  "estimands": [
   {
+   "quote": "There were no significant differences between the treatment and control teams in key baseline measures such as average output or network metrics before intervention",
+   "page": 11,
+   "estimand_id": "est_kn_degree_1",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "kn_degree",
+   "subgroup": "full sample",
+   "horizon": "pre-treatment",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 1",
+    "Table 2a"
+   ],
+   "statement": "In task_1, T1 versus C on kn_degree, for full sample, at pre-treatment",
+   "check": "page"
+  },
+  {
+   "quote": "Participants completed a baseline survey prior to the intervention and a nearly identical survey three months later capturing the same key variables.",
+   "page": 11,
+   "estimand_id": "est_kn_degree_2",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "kn_degree",
+   "subgroup": "full sample",
+   "horizon": "post-treatment",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2a"
+   ],
+   "statement": "In task_1, T1 versus C on kn_degree, for full sample, at post-treatment",
+   "check": "page"
+  },
+  {
+   "quote": "For each dependent variable, we computed difference scores by subtracting pre-treatment from post-treatment values. We then estimated a series of linear regressions",
+   "page": 14,
+   "estimand_id": "est_kn_degree_3",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "kn_degree",
+   "subgroup": "full sample",
+   "horizon": "post-pre difference",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4a",
+    "Figure 2"
+   ],
+   "statement": "In task_1, T1 versus C on kn_degree, for full sample, at post-pre difference",
+   "check": "page"
+  },
+  {
+   "quote": "Participants completed a baseline survey prior to the intervention and a nearly identical survey three months later capturing the same key variables.",
+   "page": 11,
+   "estimand_id": "est_kn_degree_4",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "kn_degree",
+   "subgroup": "Generalists",
+   "horizon": "pre-treatment",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2b"
+   ],
+   "statement": "In task_1, T1 versus C on kn_degree, for Generalists, at pre-treatment",
+   "check": "page"
+  },
+  {
+   "quote": "Participants completed a baseline survey prior to the intervention and a nearly identical survey three months later capturing the same key variables.",
+   "page": 11,
+   "estimand_id": "est_kn_degree_5",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "kn_degree",
+   "subgroup": "Generalists",
+   "horizon": "post-treatment",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2b"
+   ],
+   "statement": "In task_1, T1 versus C on kn_degree, for Generalists, at post-treatment",
+   "check": "page"
+  },
+  {
+   "quote": "Participants completed a baseline survey prior to the intervention and a nearly identical survey three months later capturing the same key variables.",
+   "page": 11,
+   "estimand_id": "est_kn_degree_6",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "kn_degree",
+   "subgroup": "Specialists",
+   "horizon": "pre-treatment",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2c"
+   ],
+   "statement": "In task_1, T1 versus C on kn_degree, for Specialists, at pre-treatment",
+   "check": "page"
+  },
+  {
+   "quote": "Participants completed a baseline survey prior to the intervention and a nearly identical survey three months later capturing the same key variables.",
+   "page": 11,
+   "estimand_id": "est_kn_degree_7",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "kn_degree",
+   "subgroup": "Specialists",
+   "horizon": "post-treatment",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2c"
+   ],
+   "statement": "In task_1, T1 versus C on kn_degree, for Specialists, at post-treatment",
+   "check": "page"
+  },
+  {
+   "quote": "The primary independent variable was a binary indicator for treatment assignment, which we interacted with a dummy variable for generalist status to assess heterogeneous treatment effects.",
+   "page": 14,
+   "estimand_id": "est_kn_degree_8",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "kn_degree",
+   "subgroup": "Generalists vs Specialists",
+   "horizon": "post-pre difference",
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4b"
+   ],
+   "statement": "In task_1, T1 versus C on kn_degree, for Generalists vs Specialists, at post-pre difference",
+   "check": "page"
+  },
+  {
+   "quote": "There were no significant differences between the treatment and control teams in key baseline measures such as average output or network metrics before intervention",
+   "page": 11,
+   "estimand_id": "est_kn_degree_9",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "kn_degree",
+   "subgroup": "team level",
+   "horizon": "pre-treatment",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In task_1, T1 versus C on kn_degree, for team level, at pre-treatment",
+   "check": "page"
+  },
+  {
    "quote": "Analyses were conducted at the individual level (N = 316), and we qualitatively replicated the findings using team-level aggregated data (n = 42).",
    "page": 14,
-   "estimand_id": "E1",
+   "estimand_id": "est_kn_degree_10",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "kn_degree",
+   "subgroup": "team level",
+   "horizon": "post-pre difference",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In task_1, T1 versus C on kn_degree, for team level, at post-pre difference",
+   "check": "page"
+  },
+  {
+   "quote": "There were no significant differences between the treatment and control teams in key baseline measures such as average output or network metrics before intervention",
+   "page": 11,
+   "estimand_id": "est_kn_in_degree_1",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "kn_in_degree",
+   "subgroup": "full sample",
+   "horizon": "pre-treatment",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 1",
+    "Table 2a"
+   ],
+   "statement": "In task_1, T1 versus C on kn_in_degree, for full sample, at pre-treatment",
+   "check": "page"
+  },
+  {
+   "quote": "Participants completed a baseline survey prior to the intervention and a nearly identical survey three months later capturing the same key variables.",
+   "page": 11,
+   "estimand_id": "est_kn_in_degree_2",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "kn_in_degree",
+   "subgroup": "full sample",
+   "horizon": "post-treatment",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2a"
+   ],
+   "statement": "In task_1, T1 versus C on kn_in_degree, for full sample, at post-treatment",
+   "check": "page"
+  },
+  {
+   "quote": "For each dependent variable, we computed difference scores by subtracting pre-treatment from post-treatment values. We then estimated a series of linear regressions",
+   "page": 14,
+   "estimand_id": "est_kn_in_degree_3",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "kn_in_degree",
+   "subgroup": "full sample",
+   "horizon": "post-pre difference",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4a",
+    "Figure 2"
+   ],
+   "statement": "In task_1, T1 versus C on kn_in_degree, for full sample, at post-pre difference",
+   "check": "page"
+  },
+  {
+   "quote": "Participants completed a baseline survey prior to the intervention and a nearly identical survey three months later capturing the same key variables.",
+   "page": 11,
+   "estimand_id": "est_kn_in_degree_4",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "kn_in_degree",
+   "subgroup": "Generalists",
+   "horizon": "pre-treatment",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2b"
+   ],
+   "statement": "In task_1, T1 versus C on kn_in_degree, for Generalists, at pre-treatment",
+   "check": "page"
+  },
+  {
+   "quote": "Participants completed a baseline survey prior to the intervention and a nearly identical survey three months later capturing the same key variables.",
+   "page": 11,
+   "estimand_id": "est_kn_in_degree_5",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "kn_in_degree",
+   "subgroup": "Generalists",
+   "horizon": "post-treatment",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2b"
+   ],
+   "statement": "In task_1, T1 versus C on kn_in_degree, for Generalists, at post-treatment",
+   "check": "page"
+  },
+  {
+   "quote": "Participants completed a baseline survey prior to the intervention and a nearly identical survey three months later capturing the same key variables.",
+   "page": 11,
+   "estimand_id": "est_kn_in_degree_6",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "kn_in_degree",
+   "subgroup": "Specialists",
+   "horizon": "pre-treatment",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2c"
+   ],
+   "statement": "In task_1, T1 versus C on kn_in_degree, for Specialists, at pre-treatment",
+   "check": "page"
+  },
+  {
+   "quote": "Participants completed a baseline survey prior to the intervention and a nearly identical survey three months later capturing the same key variables.",
+   "page": 11,
+   "estimand_id": "est_kn_in_degree_7",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "kn_in_degree",
+   "subgroup": "Specialists",
+   "horizon": "post-treatment",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2c"
+   ],
+   "statement": "In task_1, T1 versus C on kn_in_degree, for Specialists, at post-treatment",
+   "check": "page"
+  },
+  {
+   "quote": "The primary independent variable was a binary indicator for treatment assignment, which we interacted with a dummy variable for generalist status to assess heterogeneous treatment effects.",
+   "page": 14,
+   "estimand_id": "est_kn_in_degree_8",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "kn_in_degree",
+   "subgroup": "Generalists vs Specialists",
+   "horizon": "post-pre difference",
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4b"
+   ],
+   "statement": "In task_1, T1 versus C on kn_in_degree, for Generalists vs Specialists, at post-pre difference",
+   "check": "page"
+  },
+  {
+   "quote": "There were no significant differences between the treatment and control teams in key baseline measures such as average output or network metrics before intervention",
+   "page": 11,
+   "estimand_id": "est_kn_in_degree_9",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "kn_in_degree",
+   "subgroup": "team level",
+   "horizon": "pre-treatment",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In task_1, T1 versus C on kn_in_degree, for team level, at pre-treatment",
+   "check": "page"
+  },
+  {
+   "quote": "Analyses were conducted at the individual level (N = 316), and we qualitatively replicated the findings using team-level aggregated data (n = 42).",
+   "page": 14,
+   "estimand_id": "est_kn_in_degree_10",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "kn_in_degree",
+   "subgroup": "team level",
+   "horizon": "post-pre difference",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In task_1, T1 versus C on kn_in_degree, for team level, at post-pre difference",
+   "check": "page"
+  },
+  {
+   "quote": "There were no significant differences between the treatment and control teams in key baseline measures such as average output or network metrics before intervention",
+   "page": 11,
+   "estimand_id": "est_kn_out_degree_1",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "kn_out_degree",
+   "subgroup": "full sample",
+   "horizon": "pre-treatment",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 1",
+    "Table 2a"
+   ],
+   "statement": "In task_1, T1 versus C on kn_out_degree, for full sample, at pre-treatment",
+   "check": "page"
+  },
+  {
+   "quote": "Participants completed a baseline survey prior to the intervention and a nearly identical survey three months later capturing the same key variables.",
+   "page": 11,
+   "estimand_id": "est_kn_out_degree_2",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "kn_out_degree",
+   "subgroup": "full sample",
+   "horizon": "post-treatment",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2a"
+   ],
+   "statement": "In task_1, T1 versus C on kn_out_degree, for full sample, at post-treatment",
+   "check": "page"
+  },
+  {
+   "quote": "For each dependent variable, we computed difference scores by subtracting pre-treatment from post-treatment values. We then estimated a series of linear regressions",
+   "page": 14,
+   "estimand_id": "est_kn_out_degree_3",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "kn_out_degree",
+   "subgroup": "full sample",
+   "horizon": "post-pre difference",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4a",
+    "Figure 2"
+   ],
+   "statement": "In task_1, T1 versus C on kn_out_degree, for full sample, at post-pre difference",
+   "check": "page"
+  },
+  {
+   "quote": "Participants completed a baseline survey prior to the intervention and a nearly identical survey three months later capturing the same key variables.",
+   "page": 11,
+   "estimand_id": "est_kn_out_degree_4",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "kn_out_degree",
+   "subgroup": "Generalists",
+   "horizon": "pre-treatment",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2b"
+   ],
+   "statement": "In task_1, T1 versus C on kn_out_degree, for Generalists, at pre-treatment",
+   "check": "page"
+  },
+  {
+   "quote": "Participants completed a baseline survey prior to the intervention and a nearly identical survey three months later capturing the same key variables.",
+   "page": 11,
+   "estimand_id": "est_kn_out_degree_5",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "kn_out_degree",
+   "subgroup": "Generalists",
+   "horizon": "post-treatment",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2b"
+   ],
+   "statement": "In task_1, T1 versus C on kn_out_degree, for Generalists, at post-treatment",
+   "check": "page"
+  },
+  {
+   "quote": "Participants completed a baseline survey prior to the intervention and a nearly identical survey three months later capturing the same key variables.",
+   "page": 11,
+   "estimand_id": "est_kn_out_degree_6",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "kn_out_degree",
+   "subgroup": "Specialists",
+   "horizon": "pre-treatment",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2c"
+   ],
+   "statement": "In task_1, T1 versus C on kn_out_degree, for Specialists, at pre-treatment",
+   "check": "page"
+  },
+  {
+   "quote": "Participants completed a baseline survey prior to the intervention and a nearly identical survey three months later capturing the same key variables.",
+   "page": 11,
+   "estimand_id": "est_kn_out_degree_7",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "kn_out_degree",
+   "subgroup": "Specialists",
+   "horizon": "post-treatment",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2c"
+   ],
+   "statement": "In task_1, T1 versus C on kn_out_degree, for Specialists, at post-treatment",
+   "check": "page"
+  },
+  {
+   "quote": "The primary independent variable was a binary indicator for treatment assignment, which we interacted with a dummy variable for generalist status to assess heterogeneous treatment effects.",
+   "page": 14,
+   "estimand_id": "est_kn_out_degree_8",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "kn_out_degree",
+   "subgroup": "Generalists vs Specialists",
+   "horizon": "post-pre difference",
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4b"
+   ],
+   "statement": "In task_1, T1 versus C on kn_out_degree, for Generalists vs Specialists, at post-pre difference",
+   "check": "page"
+  },
+  {
+   "quote": "There were no significant differences between the treatment and control teams in key baseline measures such as average output or network metrics before intervention",
+   "page": 11,
+   "estimand_id": "est_kn_out_degree_9",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "kn_out_degree",
+   "subgroup": "team level",
+   "horizon": "pre-treatment",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In task_1, T1 versus C on kn_out_degree, for team level, at pre-treatment",
+   "check": "page"
+  },
+  {
+   "quote": "Analyses were conducted at the individual level (N = 316), and we qualitatively replicated the findings using team-level aggregated data (n = 42).",
+   "page": 14,
+   "estimand_id": "est_kn_out_degree_10",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "kn_out_degree",
+   "subgroup": "team level",
+   "horizon": "post-pre difference",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In task_1, T1 versus C on kn_out_degree, for team level, at post-pre difference",
+   "check": "page"
+  },
+  {
+   "quote": "There were no significant differences between the treatment and control teams in key baseline measures such as average output or network metrics before intervention",
+   "page": 11,
+   "estimand_id": "est_col_degree_1",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "col_degree",
+   "subgroup": "full sample",
+   "horizon": "pre-treatment",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 1",
+    "Table 2a"
+   ],
+   "statement": "In task_1, T1 versus C on col_degree, for full sample, at pre-treatment",
+   "check": "page"
+  },
+  {
+   "quote": "Participants completed a baseline survey prior to the intervention and a nearly identical survey three months later capturing the same key variables.",
+   "page": 11,
+   "estimand_id": "est_col_degree_2",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "col_degree",
+   "subgroup": "full sample",
+   "horizon": "post-treatment",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2a"
+   ],
+   "statement": "In task_1, T1 versus C on col_degree, for full sample, at post-treatment",
+   "check": "page"
+  },
+  {
+   "quote": "For each dependent variable, we computed difference scores by subtracting pre-treatment from post-treatment values. We then estimated a series of linear regressions",
+   "page": 14,
+   "estimand_id": "est_col_degree_3",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
@@ -174,433 +773,866 @@
    "subgroup": "full sample",
    "horizon": "post-pre difference",
    "contrast_type": "ai_vs_no_ai",
-   "estimand_type": "itt",
+   "contrast_type_proposed": null,
    "exhibits": [
     "Table 4a",
     "Figure 2"
    ],
-   "statement": "In T1, T1 versus C on Collaboration network degree centrality, for full sample, at post-pre difference.",
+   "statement": "In task_1, T1 versus C on col_degree, for full sample, at post-pre difference",
    "check": "page"
   },
   {
-   "quote": "Analyses were conducted at the individual level (N = 316), and we qualitatively replicated the findings using team-level aggregated data (n = 42).",
-   "page": 14,
-   "estimand_id": "E2",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "col_in_degree",
-   "subgroup": "full sample",
-   "horizon": "post-pre difference",
-   "contrast_type": "ai_vs_no_ai",
-   "estimand_type": "itt",
-   "exhibits": [
-    "Table 4a",
-    "Figure 2"
-   ],
-   "statement": "In T1, T1 versus C on Collaboration network in-degree centrality, for full sample, at post-pre difference.",
-   "check": "page"
-  },
-  {
-   "quote": "Analyses were conducted at the individual level (N = 316), and we qualitatively replicated the findings using team-level aggregated data (n = 42).",
-   "page": 14,
-   "estimand_id": "E3",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "col_out_degree",
-   "subgroup": "full sample",
-   "horizon": "post-pre difference",
-   "contrast_type": "ai_vs_no_ai",
-   "estimand_type": "itt",
-   "exhibits": [
-    "Table 4a",
-    "Figure 2"
-   ],
-   "statement": "In T1, T1 versus C on Collaboration network out-degree centrality, for full sample, at post-pre difference.",
-   "check": "page"
-  },
-  {
-   "quote": "Analyses were conducted at the individual level (N = 316), and we qualitatively replicated the findings using team-level aggregated data (n = 42).",
-   "page": 14,
-   "estimand_id": "E4",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "know_degree",
-   "subgroup": "full sample",
-   "horizon": "post-pre difference",
-   "contrast_type": "ai_vs_no_ai",
-   "estimand_type": "itt",
-   "exhibits": [
-    "Table 4a",
-    "Figure 2"
-   ],
-   "statement": "In T1, T1 versus C on Knowledge network degree centrality, for full sample, at post-pre difference.",
-   "check": "page"
-  },
-  {
-   "quote": "Analyses were conducted at the individual level (N = 316), and we qualitatively replicated the findings using team-level aggregated data (n = 42).",
-   "page": 14,
-   "estimand_id": "E5",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "know_in_degree",
-   "subgroup": "full sample",
-   "horizon": "post-pre difference",
-   "contrast_type": "ai_vs_no_ai",
-   "estimand_type": "itt",
-   "exhibits": [
-    "Table 4a",
-    "Figure 2"
-   ],
-   "statement": "In T1, T1 versus C on Knowledge network in-degree centrality, for full sample, at post-pre difference.",
-   "check": "page"
-  },
-  {
-   "quote": "Analyses were conducted at the individual level (N = 316), and we qualitatively replicated the findings using team-level aggregated data (n = 42).",
-   "page": 14,
-   "estimand_id": "E6",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "know_out_degree",
-   "subgroup": "full sample",
-   "horizon": "post-pre difference",
-   "contrast_type": "ai_vs_no_ai",
-   "estimand_type": "itt",
-   "exhibits": [
-    "Table 4a",
-    "Figure 2"
-   ],
-   "statement": "In T1, T1 versus C on Knowledge network out-degree centrality, for full sample, at post-pre difference.",
-   "check": "page"
-  },
-  {
-   "quote": "Analyses were conducted at the individual level (N = 316), and we qualitatively replicated the findings using team-level aggregated data (n = 42).",
-   "page": 14,
-   "estimand_id": "E7",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "satisfaction",
-   "subgroup": "full sample",
-   "horizon": "post-pre difference",
-   "contrast_type": "ai_vs_no_ai",
-   "estimand_type": "itt",
-   "exhibits": [
-    "Table 4a",
-    "Figure 2"
-   ],
-   "statement": "In T1, T1 versus C on Satisfaction with knowledge access, for full sample, at post-pre difference.",
-   "check": "page"
-  },
-  {
-   "quote": "Analyses were conducted at the individual level (N = 316), and we qualitatively replicated the findings using team-level aggregated data (n = 42).",
-   "page": 14,
-   "estimand_id": "E8",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "projects",
-   "subgroup": "full sample",
-   "horizon": "post-pre difference",
-   "contrast_type": "ai_vs_no_ai",
-   "estimand_type": "itt",
-   "exhibits": [
-    "Table 4a",
-    "Figure 2"
-   ],
-   "statement": "In T1, T1 versus C on Number of projects managed or supported, for full sample, at post-pre difference.",
-   "check": "page"
-  },
-  {
-   "quote": "Analyses were conducted at the individual level (N = 316), and we qualitatively replicated the findings using team-level aggregated data (n = 42).",
-   "page": 14,
-   "estimand_id": "E9",
+   "quote": "Participants completed a baseline survey prior to the intervention and a nearly identical survey three months later capturing the same key variables.",
+   "page": 11,
+   "estimand_id": "est_col_degree_4",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
    "outcome_id": "col_degree",
-   "subgroup": "team-level aggregated",
-   "horizon": "post-pre difference",
+   "subgroup": "Generalists",
+   "horizon": "pre-treatment",
    "contrast_type": "ai_vs_no_ai",
-   "estimand_type": "itt",
+   "contrast_type_proposed": null,
    "exhibits": [
-    "Figure 2"
+    "Table 2b"
    ],
-   "statement": "In T1, T1 versus C on Collaboration network degree centrality, for team-level aggregated, at post-pre difference.",
+   "statement": "In task_1, T1 versus C on col_degree, for Generalists, at pre-treatment",
    "check": "page"
   },
   {
-   "quote": "Analyses were conducted at the individual level (N = 316), and we qualitatively replicated the findings using team-level aggregated data (n = 42).",
-   "page": 14,
-   "estimand_id": "E10",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "col_in_degree",
-   "subgroup": "team-level aggregated",
-   "horizon": "post-pre difference",
-   "contrast_type": "ai_vs_no_ai",
-   "estimand_type": "itt",
-   "exhibits": [
-    "Figure 2"
-   ],
-   "statement": "In T1, T1 versus C on Collaboration network in-degree centrality, for team-level aggregated, at post-pre difference.",
-   "check": "page"
-  },
-  {
-   "quote": "Analyses were conducted at the individual level (N = 316), and we qualitatively replicated the findings using team-level aggregated data (n = 42).",
-   "page": 14,
-   "estimand_id": "E11",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "col_out_degree",
-   "subgroup": "team-level aggregated",
-   "horizon": "post-pre difference",
-   "contrast_type": "ai_vs_no_ai",
-   "estimand_type": "itt",
-   "exhibits": [
-    "Figure 2"
-   ],
-   "statement": "In T1, T1 versus C on Collaboration network out-degree centrality, for team-level aggregated, at post-pre difference.",
-   "check": "page"
-  },
-  {
-   "quote": "Analyses were conducted at the individual level (N = 316), and we qualitatively replicated the findings using team-level aggregated data (n = 42).",
-   "page": 14,
-   "estimand_id": "E12",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "know_degree",
-   "subgroup": "team-level aggregated",
-   "horizon": "post-pre difference",
-   "contrast_type": "ai_vs_no_ai",
-   "estimand_type": "itt",
-   "exhibits": [
-    "Figure 2"
-   ],
-   "statement": "In T1, T1 versus C on Knowledge network degree centrality, for team-level aggregated, at post-pre difference.",
-   "check": "page"
-  },
-  {
-   "quote": "Analyses were conducted at the individual level (N = 316), and we qualitatively replicated the findings using team-level aggregated data (n = 42).",
-   "page": 14,
-   "estimand_id": "E13",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "know_in_degree",
-   "subgroup": "team-level aggregated",
-   "horizon": "post-pre difference",
-   "contrast_type": "ai_vs_no_ai",
-   "estimand_type": "itt",
-   "exhibits": [
-    "Figure 2"
-   ],
-   "statement": "In T1, T1 versus C on Knowledge network in-degree centrality, for team-level aggregated, at post-pre difference.",
-   "check": "page"
-  },
-  {
-   "quote": "Analyses were conducted at the individual level (N = 316), and we qualitatively replicated the findings using team-level aggregated data (n = 42).",
-   "page": 14,
-   "estimand_id": "E14",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "know_out_degree",
-   "subgroup": "team-level aggregated",
-   "horizon": "post-pre difference",
-   "contrast_type": "ai_vs_no_ai",
-   "estimand_type": "itt",
-   "exhibits": [
-    "Figure 2"
-   ],
-   "statement": "In T1, T1 versus C on Knowledge network out-degree centrality, for team-level aggregated, at post-pre difference.",
-   "check": "page"
-  },
-  {
-   "quote": "Analyses were conducted at the individual level (N = 316), and we qualitatively replicated the findings using team-level aggregated data (n = 42).",
-   "page": 14,
-   "estimand_id": "E15",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "satisfaction",
-   "subgroup": "team-level aggregated",
-   "horizon": "post-pre difference",
-   "contrast_type": "ai_vs_no_ai",
-   "estimand_type": "itt",
-   "exhibits": [
-    "Figure 2"
-   ],
-   "statement": "In T1, T1 versus C on Satisfaction with knowledge access, for team-level aggregated, at post-pre difference.",
-   "check": "page"
-  },
-  {
-   "quote": "Analyses were conducted at the individual level (N = 316), and we qualitatively replicated the findings using team-level aggregated data (n = 42).",
-   "page": 14,
-   "estimand_id": "E16",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "projects",
-   "subgroup": "team-level aggregated",
-   "horizon": "post-pre difference",
-   "contrast_type": "ai_vs_no_ai",
-   "estimand_type": "itt",
-   "exhibits": [
-    "Figure 2"
-   ],
-   "statement": "In T1, T1 versus C on Number of projects managed or supported, for team-level aggregated, at post-pre difference.",
-   "check": "page"
-  },
-  {
-   "quote": "The primary independent variable was a binary indicator for treatment assignment, which we interacted with a dummy variable for generalist status to assess heterogeneous treatment effects.",
-   "page": 14,
-   "estimand_id": "E17",
+   "quote": "Participants completed a baseline survey prior to the intervention and a nearly identical survey three months later capturing the same key variables.",
+   "page": 11,
+   "estimand_id": "est_col_degree_5",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
    "outcome_id": "col_degree",
-   "subgroup": "generalists and specialists",
-   "horizon": "post-pre difference",
-   "contrast_type": "interaction",
-   "estimand_type": "itt",
+   "subgroup": "Generalists",
+   "horizon": "post-treatment",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
    "exhibits": [
-    "Table 4b"
+    "Table 2b"
    ],
-   "statement": "In T1, T1 versus C on Collaboration network degree centrality, for generalists and specialists, at post-pre difference.",
+   "statement": "In task_1, T1 versus C on col_degree, for Generalists, at post-treatment",
+   "check": "page"
+  },
+  {
+   "quote": "Participants completed a baseline survey prior to the intervention and a nearly identical survey three months later capturing the same key variables.",
+   "page": 11,
+   "estimand_id": "est_col_degree_6",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "col_degree",
+   "subgroup": "Specialists",
+   "horizon": "pre-treatment",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2c"
+   ],
+   "statement": "In task_1, T1 versus C on col_degree, for Specialists, at pre-treatment",
+   "check": "page"
+  },
+  {
+   "quote": "Participants completed a baseline survey prior to the intervention and a nearly identical survey three months later capturing the same key variables.",
+   "page": 11,
+   "estimand_id": "est_col_degree_7",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "col_degree",
+   "subgroup": "Specialists",
+   "horizon": "post-treatment",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2c"
+   ],
+   "statement": "In task_1, T1 versus C on col_degree, for Specialists, at post-treatment",
    "check": "page"
   },
   {
    "quote": "The primary independent variable was a binary indicator for treatment assignment, which we interacted with a dummy variable for generalist status to assess heterogeneous treatment effects.",
    "page": 14,
-   "estimand_id": "E18",
+   "estimand_id": "est_col_degree_8",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "col_degree",
+   "subgroup": "Generalists vs Specialists",
+   "horizon": "post-pre difference",
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4b"
+   ],
+   "statement": "In task_1, T1 versus C on col_degree, for Generalists vs Specialists, at post-pre difference",
+   "check": "page"
+  },
+  {
+   "quote": "There were no significant differences between the treatment and control teams in key baseline measures such as average output or network metrics before intervention",
+   "page": 11,
+   "estimand_id": "est_col_degree_9",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "col_degree",
+   "subgroup": "team level",
+   "horizon": "pre-treatment",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In task_1, T1 versus C on col_degree, for team level, at pre-treatment",
+   "check": "page"
+  },
+  {
+   "quote": "Analyses were conducted at the individual level (N = 316), and we qualitatively replicated the findings using team-level aggregated data (n = 42).",
+   "page": 14,
+   "estimand_id": "est_col_degree_10",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "col_degree",
+   "subgroup": "team level",
+   "horizon": "post-pre difference",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In task_1, T1 versus C on col_degree, for team level, at post-pre difference",
+   "check": "page"
+  },
+  {
+   "quote": "There were no significant differences between the treatment and control teams in key baseline measures such as average output or network metrics before intervention",
+   "page": 11,
+   "estimand_id": "est_col_in_degree_1",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
    "outcome_id": "col_in_degree",
-   "subgroup": "generalists and specialists",
-   "horizon": "post-pre difference",
-   "contrast_type": "interaction",
-   "estimand_type": "itt",
+   "subgroup": "full sample",
+   "horizon": "pre-treatment",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
    "exhibits": [
-    "Table 4b"
+    "Table 1",
+    "Table 2a"
    ],
-   "statement": "In T1, T1 versus C on Collaboration network in-degree centrality, for generalists and specialists, at post-pre difference.",
+   "statement": "In task_1, T1 versus C on col_in_degree, for full sample, at pre-treatment",
+   "check": "page"
+  },
+  {
+   "quote": "Participants completed a baseline survey prior to the intervention and a nearly identical survey three months later capturing the same key variables.",
+   "page": 11,
+   "estimand_id": "est_col_in_degree_2",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "col_in_degree",
+   "subgroup": "full sample",
+   "horizon": "post-treatment",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2a"
+   ],
+   "statement": "In task_1, T1 versus C on col_in_degree, for full sample, at post-treatment",
+   "check": "page"
+  },
+  {
+   "quote": "For each dependent variable, we computed difference scores by subtracting pre-treatment from post-treatment values. We then estimated a series of linear regressions",
+   "page": 14,
+   "estimand_id": "est_col_in_degree_3",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "col_in_degree",
+   "subgroup": "full sample",
+   "horizon": "post-pre difference",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4a",
+    "Figure 2"
+   ],
+   "statement": "In task_1, T1 versus C on col_in_degree, for full sample, at post-pre difference",
+   "check": "page"
+  },
+  {
+   "quote": "Participants completed a baseline survey prior to the intervention and a nearly identical survey three months later capturing the same key variables.",
+   "page": 11,
+   "estimand_id": "est_col_in_degree_4",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "col_in_degree",
+   "subgroup": "Generalists",
+   "horizon": "pre-treatment",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2b"
+   ],
+   "statement": "In task_1, T1 versus C on col_in_degree, for Generalists, at pre-treatment",
+   "check": "page"
+  },
+  {
+   "quote": "Participants completed a baseline survey prior to the intervention and a nearly identical survey three months later capturing the same key variables.",
+   "page": 11,
+   "estimand_id": "est_col_in_degree_5",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "col_in_degree",
+   "subgroup": "Generalists",
+   "horizon": "post-treatment",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2b"
+   ],
+   "statement": "In task_1, T1 versus C on col_in_degree, for Generalists, at post-treatment",
+   "check": "page"
+  },
+  {
+   "quote": "Participants completed a baseline survey prior to the intervention and a nearly identical survey three months later capturing the same key variables.",
+   "page": 11,
+   "estimand_id": "est_col_in_degree_6",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "col_in_degree",
+   "subgroup": "Specialists",
+   "horizon": "pre-treatment",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2c"
+   ],
+   "statement": "In task_1, T1 versus C on col_in_degree, for Specialists, at pre-treatment",
+   "check": "page"
+  },
+  {
+   "quote": "Participants completed a baseline survey prior to the intervention and a nearly identical survey three months later capturing the same key variables.",
+   "page": 11,
+   "estimand_id": "est_col_in_degree_7",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "col_in_degree",
+   "subgroup": "Specialists",
+   "horizon": "post-treatment",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2c"
+   ],
+   "statement": "In task_1, T1 versus C on col_in_degree, for Specialists, at post-treatment",
    "check": "page"
   },
   {
    "quote": "The primary independent variable was a binary indicator for treatment assignment, which we interacted with a dummy variable for generalist status to assess heterogeneous treatment effects.",
    "page": 14,
-   "estimand_id": "E19",
+   "estimand_id": "est_col_in_degree_8",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "col_in_degree",
+   "subgroup": "Generalists vs Specialists",
+   "horizon": "post-pre difference",
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4b"
+   ],
+   "statement": "In task_1, T1 versus C on col_in_degree, for Generalists vs Specialists, at post-pre difference",
+   "check": "page"
+  },
+  {
+   "quote": "There were no significant differences between the treatment and control teams in key baseline measures such as average output or network metrics before intervention",
+   "page": 11,
+   "estimand_id": "est_col_in_degree_9",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "col_in_degree",
+   "subgroup": "team level",
+   "horizon": "pre-treatment",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In task_1, T1 versus C on col_in_degree, for team level, at pre-treatment",
+   "check": "page"
+  },
+  {
+   "quote": "Analyses were conducted at the individual level (N = 316), and we qualitatively replicated the findings using team-level aggregated data (n = 42).",
+   "page": 14,
+   "estimand_id": "est_col_in_degree_10",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "col_in_degree",
+   "subgroup": "team level",
+   "horizon": "post-pre difference",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In task_1, T1 versus C on col_in_degree, for team level, at post-pre difference",
+   "check": "page"
+  },
+  {
+   "quote": "There were no significant differences between the treatment and control teams in key baseline measures such as average output or network metrics before intervention",
+   "page": 11,
+   "estimand_id": "est_col_out_degree_1",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
    "outcome_id": "col_out_degree",
-   "subgroup": "generalists and specialists",
-   "horizon": "post-pre difference",
-   "contrast_type": "interaction",
-   "estimand_type": "itt",
+   "subgroup": "full sample",
+   "horizon": "pre-treatment",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
    "exhibits": [
-    "Table 4b"
+    "Table 1",
+    "Table 2a"
    ],
-   "statement": "In T1, T1 versus C on Collaboration network out-degree centrality, for generalists and specialists, at post-pre difference.",
+   "statement": "In task_1, T1 versus C on col_out_degree, for full sample, at pre-treatment",
    "check": "page"
   },
   {
-   "quote": "The primary independent variable was a binary indicator for treatment assignment, which we interacted with a dummy variable for generalist status to assess heterogeneous treatment effects.",
-   "page": 14,
-   "estimand_id": "E20",
+   "quote": "Participants completed a baseline survey prior to the intervention and a nearly identical survey three months later capturing the same key variables.",
+   "page": 11,
+   "estimand_id": "est_col_out_degree_2",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "know_degree",
-   "subgroup": "generalists and specialists",
-   "horizon": "post-pre difference",
-   "contrast_type": "interaction",
-   "estimand_type": "itt",
+   "outcome_id": "col_out_degree",
+   "subgroup": "full sample",
+   "horizon": "post-treatment",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
    "exhibits": [
-    "Table 4b"
+    "Table 2a"
    ],
-   "statement": "In T1, T1 versus C on Knowledge network degree centrality, for generalists and specialists, at post-pre difference.",
+   "statement": "In task_1, T1 versus C on col_out_degree, for full sample, at post-treatment",
    "check": "page"
   },
   {
-   "quote": "The primary independent variable was a binary indicator for treatment assignment, which we interacted with a dummy variable for generalist status to assess heterogeneous treatment effects.",
+   "quote": "For each dependent variable, we computed difference scores by subtracting pre-treatment from post-treatment values. We then estimated a series of linear regressions",
    "page": 14,
-   "estimand_id": "E21",
+   "estimand_id": "est_col_out_degree_3",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "know_in_degree",
-   "subgroup": "generalists and specialists",
+   "outcome_id": "col_out_degree",
+   "subgroup": "full sample",
    "horizon": "post-pre difference",
-   "contrast_type": "interaction",
-   "estimand_type": "itt",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
    "exhibits": [
-    "Table 4b"
+    "Table 4a",
+    "Figure 2"
    ],
-   "statement": "In T1, T1 versus C on Knowledge network in-degree centrality, for generalists and specialists, at post-pre difference.",
+   "statement": "In task_1, T1 versus C on col_out_degree, for full sample, at post-pre difference",
    "check": "page"
   },
   {
-   "quote": "The primary independent variable was a binary indicator for treatment assignment, which we interacted with a dummy variable for generalist status to assess heterogeneous treatment effects.",
-   "page": 14,
-   "estimand_id": "E22",
+   "quote": "Participants completed a baseline survey prior to the intervention and a nearly identical survey three months later capturing the same key variables.",
+   "page": 11,
+   "estimand_id": "est_col_out_degree_4",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "know_out_degree",
-   "subgroup": "generalists and specialists",
-   "horizon": "post-pre difference",
-   "contrast_type": "interaction",
-   "estimand_type": "itt",
+   "outcome_id": "col_out_degree",
+   "subgroup": "Generalists",
+   "horizon": "pre-treatment",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
    "exhibits": [
-    "Table 4b"
+    "Table 2b"
    ],
-   "statement": "In T1, T1 versus C on Knowledge network out-degree centrality, for generalists and specialists, at post-pre difference.",
+   "statement": "In task_1, T1 versus C on col_out_degree, for Generalists, at pre-treatment",
+   "check": "page"
+  },
+  {
+   "quote": "Participants completed a baseline survey prior to the intervention and a nearly identical survey three months later capturing the same key variables.",
+   "page": 11,
+   "estimand_id": "est_col_out_degree_5",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "col_out_degree",
+   "subgroup": "Generalists",
+   "horizon": "post-treatment",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2b"
+   ],
+   "statement": "In task_1, T1 versus C on col_out_degree, for Generalists, at post-treatment",
+   "check": "page"
+  },
+  {
+   "quote": "Participants completed a baseline survey prior to the intervention and a nearly identical survey three months later capturing the same key variables.",
+   "page": 11,
+   "estimand_id": "est_col_out_degree_6",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "col_out_degree",
+   "subgroup": "Specialists",
+   "horizon": "pre-treatment",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2c"
+   ],
+   "statement": "In task_1, T1 versus C on col_out_degree, for Specialists, at pre-treatment",
+   "check": "page"
+  },
+  {
+   "quote": "Participants completed a baseline survey prior to the intervention and a nearly identical survey three months later capturing the same key variables.",
+   "page": 11,
+   "estimand_id": "est_col_out_degree_7",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "col_out_degree",
+   "subgroup": "Specialists",
+   "horizon": "post-treatment",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2c"
+   ],
+   "statement": "In task_1, T1 versus C on col_out_degree, for Specialists, at post-treatment",
    "check": "page"
   },
   {
    "quote": "The primary independent variable was a binary indicator for treatment assignment, which we interacted with a dummy variable for generalist status to assess heterogeneous treatment effects.",
    "page": 14,
-   "estimand_id": "E23",
+   "estimand_id": "est_col_out_degree_8",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "col_out_degree",
+   "subgroup": "Generalists vs Specialists",
+   "horizon": "post-pre difference",
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4b"
+   ],
+   "statement": "In task_1, T1 versus C on col_out_degree, for Generalists vs Specialists, at post-pre difference",
+   "check": "page"
+  },
+  {
+   "quote": "There were no significant differences between the treatment and control teams in key baseline measures such as average output or network metrics before intervention",
+   "page": 11,
+   "estimand_id": "est_col_out_degree_9",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "col_out_degree",
+   "subgroup": "team level",
+   "horizon": "pre-treatment",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In task_1, T1 versus C on col_out_degree, for team level, at pre-treatment",
+   "check": "page"
+  },
+  {
+   "quote": "Analyses were conducted at the individual level (N = 316), and we qualitatively replicated the findings using team-level aggregated data (n = 42).",
+   "page": 14,
+   "estimand_id": "est_col_out_degree_10",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "col_out_degree",
+   "subgroup": "team level",
+   "horizon": "post-pre difference",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In task_1, T1 versus C on col_out_degree, for team level, at post-pre difference",
+   "check": "page"
+  },
+  {
+   "quote": "There were no significant differences between the treatment and control teams in key baseline measures such as average output or network metrics before intervention",
+   "page": 11,
+   "estimand_id": "est_satisfaction_1",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
    "outcome_id": "satisfaction",
-   "subgroup": "generalists and specialists",
-   "horizon": "post-pre difference",
-   "contrast_type": "interaction",
-   "estimand_type": "itt",
+   "subgroup": "full sample",
+   "horizon": "pre-treatment",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
    "exhibits": [
-    "Table 4b"
+    "Table 1",
+    "Table 2a"
    ],
-   "statement": "In T1, T1 versus C on Satisfaction with knowledge access, for generalists and specialists, at post-pre difference.",
+   "statement": "In task_1, T1 versus C on satisfaction, for full sample, at pre-treatment",
+   "check": "page"
+  },
+  {
+   "quote": "Participants completed a baseline survey prior to the intervention and a nearly identical survey three months later capturing the same key variables.",
+   "page": 11,
+   "estimand_id": "est_satisfaction_2",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "satisfaction",
+   "subgroup": "full sample",
+   "horizon": "post-treatment",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2a"
+   ],
+   "statement": "In task_1, T1 versus C on satisfaction, for full sample, at post-treatment",
+   "check": "page"
+  },
+  {
+   "quote": "For each dependent variable, we computed difference scores by subtracting pre-treatment from post-treatment values. We then estimated a series of linear regressions",
+   "page": 14,
+   "estimand_id": "est_satisfaction_3",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "satisfaction",
+   "subgroup": "full sample",
+   "horizon": "post-pre difference",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4a",
+    "Figure 2"
+   ],
+   "statement": "In task_1, T1 versus C on satisfaction, for full sample, at post-pre difference",
+   "check": "page"
+  },
+  {
+   "quote": "Participants completed a baseline survey prior to the intervention and a nearly identical survey three months later capturing the same key variables.",
+   "page": 11,
+   "estimand_id": "est_satisfaction_4",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "satisfaction",
+   "subgroup": "Generalists",
+   "horizon": "pre-treatment",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2b"
+   ],
+   "statement": "In task_1, T1 versus C on satisfaction, for Generalists, at pre-treatment",
+   "check": "page"
+  },
+  {
+   "quote": "Participants completed a baseline survey prior to the intervention and a nearly identical survey three months later capturing the same key variables.",
+   "page": 11,
+   "estimand_id": "est_satisfaction_5",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "satisfaction",
+   "subgroup": "Generalists",
+   "horizon": "post-treatment",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2b"
+   ],
+   "statement": "In task_1, T1 versus C on satisfaction, for Generalists, at post-treatment",
+   "check": "page"
+  },
+  {
+   "quote": "Participants completed a baseline survey prior to the intervention and a nearly identical survey three months later capturing the same key variables.",
+   "page": 11,
+   "estimand_id": "est_satisfaction_6",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "satisfaction",
+   "subgroup": "Specialists",
+   "horizon": "pre-treatment",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2c"
+   ],
+   "statement": "In task_1, T1 versus C on satisfaction, for Specialists, at pre-treatment",
+   "check": "page"
+  },
+  {
+   "quote": "Participants completed a baseline survey prior to the intervention and a nearly identical survey three months later capturing the same key variables.",
+   "page": 11,
+   "estimand_id": "est_satisfaction_7",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "satisfaction",
+   "subgroup": "Specialists",
+   "horizon": "post-treatment",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2c"
+   ],
+   "statement": "In task_1, T1 versus C on satisfaction, for Specialists, at post-treatment",
    "check": "page"
   },
   {
    "quote": "The primary independent variable was a binary indicator for treatment assignment, which we interacted with a dummy variable for generalist status to assess heterogeneous treatment effects.",
    "page": 14,
-   "estimand_id": "E24",
+   "estimand_id": "est_satisfaction_8",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "satisfaction",
+   "subgroup": "Generalists vs Specialists",
+   "horizon": "post-pre difference",
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4b"
+   ],
+   "statement": "In task_1, T1 versus C on satisfaction, for Generalists vs Specialists, at post-pre difference",
+   "check": "page"
+  },
+  {
+   "quote": "There were no significant differences between the treatment and control teams in key baseline measures such as average output or network metrics before intervention",
+   "page": 11,
+   "estimand_id": "est_satisfaction_9",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "satisfaction",
+   "subgroup": "team level",
+   "horizon": "pre-treatment",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In task_1, T1 versus C on satisfaction, for team level, at pre-treatment",
+   "check": "page"
+  },
+  {
+   "quote": "Analyses were conducted at the individual level (N = 316), and we qualitatively replicated the findings using team-level aggregated data (n = 42).",
+   "page": 14,
+   "estimand_id": "est_satisfaction_10",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "satisfaction",
+   "subgroup": "team level",
+   "horizon": "post-pre difference",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In task_1, T1 versus C on satisfaction, for team level, at post-pre difference",
+   "check": "page"
+  },
+  {
+   "quote": "There were no significant differences between the treatment and control teams in key baseline measures such as average output or network metrics before intervention",
+   "page": 11,
+   "estimand_id": "est_projects_1",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
    "outcome_id": "projects",
-   "subgroup": "generalists and specialists",
+   "subgroup": "full sample",
+   "horizon": "pre-treatment",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 1",
+    "Table 2a"
+   ],
+   "statement": "In task_1, T1 versus C on projects, for full sample, at pre-treatment",
+   "check": "page"
+  },
+  {
+   "quote": "Participants completed a baseline survey prior to the intervention and a nearly identical survey three months later capturing the same key variables.",
+   "page": 11,
+   "estimand_id": "est_projects_2",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "projects",
+   "subgroup": "full sample",
+   "horizon": "post-treatment",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2a"
+   ],
+   "statement": "In task_1, T1 versus C on projects, for full sample, at post-treatment",
+   "check": "page"
+  },
+  {
+   "quote": "For each dependent variable, we computed difference scores by subtracting pre-treatment from post-treatment values. We then estimated a series of linear regressions",
+   "page": 14,
+   "estimand_id": "est_projects_3",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "projects",
+   "subgroup": "full sample",
+   "horizon": "post-pre difference",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4a",
+    "Figure 2"
+   ],
+   "statement": "In task_1, T1 versus C on projects, for full sample, at post-pre difference",
+   "check": "page"
+  },
+  {
+   "quote": "Participants completed a baseline survey prior to the intervention and a nearly identical survey three months later capturing the same key variables.",
+   "page": 11,
+   "estimand_id": "est_projects_4",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "projects",
+   "subgroup": "Generalists",
+   "horizon": "pre-treatment",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2b"
+   ],
+   "statement": "In task_1, T1 versus C on projects, for Generalists, at pre-treatment",
+   "check": "page"
+  },
+  {
+   "quote": "Participants completed a baseline survey prior to the intervention and a nearly identical survey three months later capturing the same key variables.",
+   "page": 11,
+   "estimand_id": "est_projects_5",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "projects",
+   "subgroup": "Generalists",
+   "horizon": "post-treatment",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2b"
+   ],
+   "statement": "In task_1, T1 versus C on projects, for Generalists, at post-treatment",
+   "check": "page"
+  },
+  {
+   "quote": "Participants completed a baseline survey prior to the intervention and a nearly identical survey three months later capturing the same key variables.",
+   "page": 11,
+   "estimand_id": "est_projects_6",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "projects",
+   "subgroup": "Specialists",
+   "horizon": "pre-treatment",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2c"
+   ],
+   "statement": "In task_1, T1 versus C on projects, for Specialists, at pre-treatment",
+   "check": "page"
+  },
+  {
+   "quote": "Participants completed a baseline survey prior to the intervention and a nearly identical survey three months later capturing the same key variables.",
+   "page": 11,
+   "estimand_id": "est_projects_7",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "projects",
+   "subgroup": "Specialists",
+   "horizon": "post-treatment",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2c"
+   ],
+   "statement": "In task_1, T1 versus C on projects, for Specialists, at post-treatment",
+   "check": "page"
+  },
+  {
+   "quote": "The primary independent variable was a binary indicator for treatment assignment, which we interacted with a dummy variable for generalist status to assess heterogeneous treatment effects.",
+   "page": 14,
+   "estimand_id": "est_projects_8",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "projects",
+   "subgroup": "Generalists vs Specialists",
    "horizon": "post-pre difference",
    "contrast_type": "interaction",
-   "estimand_type": "itt",
+   "contrast_type_proposed": null,
    "exhibits": [
     "Table 4b"
    ],
-   "statement": "In T1, T1 versus C on Number of projects managed or supported, for generalists and specialists, at post-pre difference.",
+   "statement": "In task_1, T1 versus C on projects, for Generalists vs Specialists, at post-pre difference",
+   "check": "page"
+  },
+  {
+   "quote": "There were no significant differences between the treatment and control teams in key baseline measures such as average output or network metrics before intervention",
+   "page": 11,
+   "estimand_id": "est_projects_9",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "projects",
+   "subgroup": "team level",
+   "horizon": "pre-treatment",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In task_1, T1 versus C on projects, for team level, at pre-treatment",
+   "check": "page"
+  },
+  {
+   "quote": "Analyses were conducted at the individual level (N = 316), and we qualitatively replicated the findings using team-level aggregated data (n = 42).",
+   "page": 14,
+   "estimand_id": "est_projects_10",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "projects",
+   "subgroup": "team level",
+   "horizon": "post-pre difference",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In task_1, T1 versus C on projects, for team level, at post-pre difference",
    "check": "page"
   }
  ]

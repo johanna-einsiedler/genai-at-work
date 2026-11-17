@@ -2,29 +2,29 @@
  "study": {
   "scale": {
    "value": "micro",
-   "quote": "A total of 689 participants were assessed for eligibility, of whom 668 were enrolled as participants and randomly allocated into control and intervention groups.",
-   "page": 2,
+   "quote": "ophthalmologists with EyeFM copilot showed a significant increase in sensitivity for detecting common eye diseases",
+   "page": 3,
    "_check": "page"
   },
   "research_design": {
    "value": "field_rct",
-   "quote": "we conducted a double-masked RCT (ChiCTR2500095518) validating the real-world clinical utility of EyeFM copilot, with a focus on disease screening and management outcomes in resource-limited settings.",
-   "page": 3,
+   "quote": "we conducted a double-masked RCT in the scenario of fundus disease screening among a high-risk population.",
+   "page": 6,
    "proposed": null,
-   "_check": "page"
+   "_check": "other_page"
   },
   "identification_strategy": {
    "value": "random_assignment",
-   "quote": "668 participants were randomly assigned to each ophthalmologist by central randomization, blocked with a random block size of 4.",
+   "quote": "668 participants were randomly assigned to each ophthalmologist by central randomization",
    "page": 13,
    "proposed": null,
    "_check": "page"
   },
   "experimental_design": {
    "value": "across_person",
-   "quote": "Allocated to intervention group and received fundus disease screening from ophthalmologists with EyeFM copilot (n = 334)",
-   "page": 2,
-   "_check": "page"
+   "quote": "Sixteen ophthalmologists received training and baseline assessment before being stratified in a randomized manner into the intervention group... or the control group",
+   "page": 13,
+   "_check": "fragments"
   },
   "unit_of_analysis": {
    "value": "individual",
@@ -37,10 +37,10 @@
    "value": [
     "experimental_data"
    ],
-   "quote": "The trial was conducted at Shanghai Health and Medical Centre from 15 January to 21 March 2025",
-   "page": 13,
+   "quote": "we conducted a double-masked RCT in the scenario of fundus disease screening",
+   "page": 6,
    "proposed": null,
-   "_check": "page"
+   "_check": "other_page"
   },
   "period_start_year": {
    "value": 2025,
@@ -57,10 +57,10 @@
   },
   "period_end_month": 3,
   "sample_size": {
-   "value": 668,
-   "quote": "A total of 668 participants were included in the trial.",
-   "page": 6,
-   "_check": "other_page"
+   "value": 684,
+   "quote": "Sixteen ophthalmologists received training... and 668 participants were randomly assigned",
+   "page": 13,
+   "_check": "fragments"
   },
   "preregistered": {
    "value": "yes",
@@ -70,213 +70,207 @@
   },
   "incentivized": {
    "value": "not_stated",
-   "quote": "The clinical trial was registered in the Chinese Clinical Trial Registry (ChiCTR2500095518).",
-   "page": 11,
-   "_check": "page"
+   "quote": "",
+   "page": 1
   },
   "focus_topic": {
    "value": "productivity",
-   "quote": "EyeFM-assisted screening significantly improved the performance of ophthalmologists in diagnosis and report writing and enhanced patient compliance",
-   "page": 8,
+   "quote": "improve the performance of ophthalmologists and the outcome of patients when tested by real-world clinical implementation.",
+   "page": 3,
    "proposed": null,
    "_check": "page"
   },
   "focus_topic_secondary": {
    "value": [],
-   "quote": "EyeFM-assisted screening significantly improved the performance of ophthalmologists in diagnosis and report writing and enhanced patient compliance",
-   "page": 8,
-   "proposed": null,
-   "_check": "page"
+   "quote": "",
+   "page": 1,
+   "proposed": null
   },
   "focus_dimension": {
    "value": [
     "supply"
    ],
-   "quote": "EyeFM-assisted screening significantly improved the performance of ophthalmologists in diagnosis and report writing and enhanced patient compliance",
-   "page": 8,
+   "quote": "assess the combined performance of clinicians working collaboratively with AI as a copilot.",
+   "page": 1,
    "_check": "page"
   },
-  "study_notes": "The paper reports multiple experiments, including retrospective evaluations, reader studies, a real-world observational study, and a double-masked RCT. The RCT is coded as the main study design here.",
+  "study_notes": "The paper reports multiple validations: multi-country reader studies (within-person), real-world prospective evaluation (pre-post), and a double-masked field RCT (across-person). The study design captures the main RCT comparison. The experimental design for the reader studies is within-person.",
   "confidence": {
    "design": {
     "level": "high",
-    "notes": "Clear descriptions of the double-masked RCT design."
+    "notes": "The paper explicitly states the design, setting, and sample sizes."
    }
   }
  },
  "tasks": [
   {
    "task_id": "T1",
-   "task_name": "single-modality disease detection",
+   "task_name": "Vision question answering",
    "task_label": {
-    "value": "classification_detection",
-    "quote": "single-modality disease detection",
-    "page": 3,
+    "value": "problem_solving_reasoning",
+    "quote": "head-to-head comparison of answers to clinical questions generated by ophthalmologists versus EyeFM.",
+    "page": 2,
     "proposed": null,
-    "_check": "page"
+    "_check": "not_found"
    },
    "soc_major_group": {
     "value": "29",
-    "quote": "single-modality disease detection",
+    "quote": "head-to-head comparison for 300 pairs of VQA with ophthalmologists",
     "page": 3,
     "_check": "page"
    },
    "task_structure": {
-    "value": "closed",
-    "quote": "EyeFM achieved similar or better performance than the prior benchmarking models in single-modality disease detection",
-    "page": 3,
+    "value": "open_ended",
+    "quote": "Evaluation utilized five-class Likert scales on quality, empathy and potential harm.",
+    "page": 12,
     "_check": "page"
    },
    "task_embodiment": {
     "value": "remote",
-    "quote": "We first validated the performance of EyeFM in retrospective datasets.",
-    "page": 3,
-    "_check": "page"
+    "quote": "The VQA task consists of 15 questions... including disease definitions, etiology, visual impact",
+    "page": 12,
+    "_check": "fragments"
    },
    "knowledge_education": {
-    "value": "Medical knowledge of retinal diseases to establish the datasets and labels.",
-    "quote": "The ground truth diagnosis was either derived from corresponding public datasets or confirmed by the consensus of three senior ophthalmologists",
-    "page": 11,
-    "_check": "page"
+    "value": "Clinical knowledge in ophthalmology to answer complex questions from patients regarding disease definitions, etiology, and treatments.",
+    "quote": "questions... including disease definitions, etiology, visual impact, prevention measures, further examinations, treatment options",
+    "page": 12,
+    "_check": "fragments"
    },
    "goal_path_specification": {
-    "value": "Classify images into disease categories based on established criteria.",
-    "quote": "single-modality disease detection when validated in several common retinal diseases",
-    "page": 3,
-    "_check": "page"
+    "value": "Generate open-ended answers to clinical questions.",
+    "quote": "head-to-head comparison of answers to clinical questions generated by ophthalmologists versus EyeFM",
+    "page": 2,
+    "_check": "not_found"
    },
    "interdependence": {
-    "value": "Independent image classifications.",
-    "quote": "single-modality disease detection when validated in several common retinal diseases",
-    "page": 3,
+    "value": "Independent question answering.",
+    "quote": "The VQA task consists of 15 questions",
+    "page": 12,
     "_check": "page"
    },
    "resources_context": {
-    "value": "Retrospective multiethnic datasets.",
-    "quote": "We first validated the performance of EyeFM in retrospective datasets.",
-    "page": 3,
-    "_check": "page"
+    "value": "Clinical questions and general medical knowledge.",
+    "quote": "questions designed according to previous studies... disease definitions, etiology",
+    "page": 12,
+    "_check": "fragments"
    },
-   "task_notes": "Retrospective validation evaluating model performance.",
+   "task_notes": null,
    "arms": [
     {
      "arm_id": "C",
-     "arm_label": "Prior benchmarking models",
+     "arm_label": "Ophthalmologists alone",
      "is_baseline": true,
      "control_type": {
-      "value": "other_ai",
-      "quote": "Compared to the existing FMs, EyeFM achieved similar or better performance than the prior benchmarking models",
-      "page": 3,
+      "value": "expert_benchmark",
+      "quote": "head-to-head comparison of answers to clinical questions generated by ophthalmologists",
+      "page": 2,
       "proposed": null
      },
      "sample_population": {
-      "value": "Retrospective datasets",
-      "quote": "We first validated the performance of EyeFM in retrospective datasets.",
-      "page": 3,
+      "value": "Two junior ophthalmologists and two senior ophthalmologists",
+      "quote": "Two junior ophthalmologists and two senior ophthalmologists were invited to participate",
+      "page": 12,
       "_check": "page"
      },
      "sample_population_type": {
-      "value": "other",
-      "quote": "We first validated the performance of EyeFM in retrospective datasets.",
-      "page": 3,
-      "proposed": "retrospective datasets",
+      "value": "professionals_in_domain",
+      "quote": "Two junior ophthalmologists and two senior ophthalmologists",
+      "page": 12,
+      "proposed": null,
       "_check": "page"
      },
      "sample_expertise": {
-      "value": "not_applicable",
-      "quote": "We first validated the performance of EyeFM in retrospective datasets.",
-      "page": 3,
+      "value": "mixed",
+      "quote": "Two junior ophthalmologists and two senior ophthalmologists",
+      "page": 12,
       "_check": "page"
      },
      "sample_representativeness": {
       "value": "non_representative_sample",
-      "quote": "We first validated the performance of EyeFM in retrospective datasets.",
-      "page": 3,
+      "quote": "Two junior ophthalmologists and two senior ophthalmologists were invited",
+      "page": 12,
       "_check": "page"
      },
      "countries": {
       "value": [
-       "online, unspecified"
+       "China"
       ],
-      "quote": "We first validated the performance of EyeFM in retrospective datasets.",
-      "page": 3,
+      "quote": "randomly chosen from our hospital-derived cohort",
+      "page": 12,
       "_check": "page"
      },
      "n_arm": {
-      "value": null,
-      "quote": "We first validated the performance of EyeFM in retrospective datasets.",
-      "page": 3
+      "value": 4,
+      "quote": "Two junior ophthalmologists and two senior ophthalmologists were invited",
+      "page": 12
      },
      "arm_description": {
-      "value": "Existing foundation models",
-      "quote": "Compared to the existing FMs, EyeFM achieved similar or better performance than the prior benchmarking models",
-      "page": 3
+      "value": "Answers generated by ophthalmologists without assistance.",
+      "quote": "head-to-head comparison of answers to clinical questions generated by ophthalmologists",
+      "page": 2
      },
      "arm_notes": null,
      "ai_model": {
-      "value": "prior benchmarking models",
-      "quote": "Compared to the existing FMs, EyeFM achieved similar or better performance than the prior benchmarking models",
-      "page": 3,
-      "_check": "page"
+      "value": null,
+      "quote": "",
+      "page": 1
      },
      "ai_role": {
-      "value": "ai_only",
-      "quote": "Compared to the existing FMs, EyeFM achieved similar or better performance than the prior benchmarking models",
-      "page": 3,
-      "proposed": null,
-      "_check": "page"
+      "value": "none",
+      "quote": "",
+      "page": 1,
+      "proposed": null
      },
      "is_agentic": {
-      "value": false,
-      "quote": "Compared to the existing FMs, EyeFM achieved similar or better performance than the prior benchmarking models",
-      "page": 3,
-      "_check": "page"
+      "value": null,
+      "quote": "",
+      "page": 1
      },
      "ai_measure": {
-      "value": "experimental_access",
-      "quote": "Compared to the existing FMs, EyeFM achieved similar or better performance than the prior benchmarking models",
-      "page": 3,
-      "_check": "page"
+      "value": null,
+      "quote": "",
+      "page": 1
      },
      "confidence": {
       "arm": {
        "level": "high",
-       "notes": "Clear description of baseline models."
+       "notes": "Clearly described sample for the head-to-head comparison."
       }
      }
     },
     {
      "arm_id": "T1",
-     "arm_label": "EyeFM",
+     "arm_label": "EyeFM model",
      "is_baseline": false,
      "control_type": {
       "value": null,
-      "quote": "Compared to the existing FMs, EyeFM achieved similar or better performance than the prior benchmarking models",
-      "page": 3,
+      "quote": "",
+      "page": 1,
       "proposed": null
      },
      "sample_population": {
-      "value": "Retrospective datasets",
-      "quote": "We first validated the performance of EyeFM in retrospective datasets.",
-      "page": 3,
-      "_check": "page"
+      "value": "EyeFM model",
+      "quote": "head-to-head comparison of answers to clinical questions generated by ophthalmologists versus EyeFM.",
+      "page": 2,
+      "_check": "not_found"
      },
      "sample_population_type": {
       "value": "other",
-      "quote": "We first validated the performance of EyeFM in retrospective datasets.",
+      "quote": "EyeFM-generated answers",
       "page": 3,
-      "proposed": "retrospective datasets",
+      "proposed": "AI alone",
       "_check": "page"
      },
      "sample_expertise": {
       "value": "not_applicable",
-      "quote": "We first validated the performance of EyeFM in retrospective datasets.",
+      "quote": "EyeFM-generated answers",
       "page": 3,
       "_check": "page"
      },
      "sample_representativeness": {
       "value": "non_representative_sample",
-      "quote": "We first validated the performance of EyeFM in retrospective datasets.",
+      "quote": "EyeFM-generated answers",
       "page": 3,
       "_check": "page"
      },
@@ -284,50 +278,50 @@
       "value": [
        "online, unspecified"
       ],
-      "quote": "We first validated the performance of EyeFM in retrospective datasets.",
+      "quote": "EyeFM-generated answers",
       "page": 3,
       "_check": "page"
      },
      "n_arm": {
       "value": null,
-      "quote": "We first validated the performance of EyeFM in retrospective datasets.",
-      "page": 3
+      "quote": "",
+      "page": 1
      },
      "arm_description": {
-      "value": "EyeFM model",
-      "quote": "Compared to the existing FMs, EyeFM achieved similar or better performance than the prior benchmarking models",
+      "value": "Answers to the questions generated directly by the EyeFM model.",
+      "quote": "EyeFM-generated answers",
       "page": 3
      },
      "arm_notes": null,
      "ai_model": {
       "value": "EyeFM",
-      "quote": "Compared to the existing FMs, EyeFM achieved similar or better performance than the prior benchmarking models",
+      "quote": "EyeFM-generated answers",
       "page": 3,
       "_check": "page"
      },
      "ai_role": {
       "value": "ai_only",
-      "quote": "Compared to the existing FMs, EyeFM achieved similar or better performance than the prior benchmarking models",
+      "quote": "EyeFM-generated answers",
       "page": 3,
       "proposed": null,
       "_check": "page"
      },
      "is_agentic": {
       "value": false,
-      "quote": "Compared to the existing FMs, EyeFM achieved similar or better performance than the prior benchmarking models",
+      "quote": "EyeFM-generated answers",
       "page": 3,
       "_check": "page"
      },
      "ai_measure": {
       "value": "experimental_access",
-      "quote": "Compared to the existing FMs, EyeFM achieved similar or better performance than the prior benchmarking models",
+      "quote": "head-to-head comparison for 300 pairs of VQA with ophthalmologists, EyeFM-generated answers",
       "page": 3,
       "_check": "page"
      },
      "confidence": {
       "arm": {
        "level": "high",
-       "notes": "Clear."
+       "notes": "AI alone condition."
       }
      }
     }
@@ -335,237 +329,334 @@
    "confidence": {
     "task": {
      "level": "high",
-     "notes": "Task clearly defined."
+     "notes": "Described clearly in VQA subsection."
     },
     "complexity": {
      "level": "high",
-     "notes": "Simple image classification setup."
+     "notes": "Medical reasoning required to generate answers."
     }
    }
   },
   {
    "task_id": "T2",
-   "task_name": "lesion segmentation",
+   "task_name": "Single-modality disease detection",
    "task_label": {
     "value": "classification_detection",
-    "quote": "For the segmentation ability, EyeFM showed higher Dice similarity coefficients in lesion segmentation tasks on both CFP and OCT",
+    "quote": "disease detection and lesion segmentation from single-modality image",
     "page": 3,
     "proposed": null,
     "_check": "page"
    },
    "soc_major_group": {
     "value": "29",
-    "quote": "For the segmentation ability, EyeFM showed higher Dice similarity coefficients in lesion segmentation tasks on both CFP and OCT",
+    "quote": "A total of 44 ophthalmologists from six countries",
     "page": 3,
     "_check": "page"
    },
    "task_structure": {
     "value": "closed",
-    "quote": "For the segmentation ability, EyeFM showed higher Dice similarity coefficients in lesion segmentation tasks on both CFP and OCT",
-    "page": 3,
+    "quote": "Ground truth label was assessed through the ICD-10 codes and reviewed by three ophthalmologists independently.",
+    "page": 12,
     "_check": "page"
    },
    "task_embodiment": {
     "value": "remote",
-    "quote": "We first validated the performance of EyeFM in retrospective datasets.",
+    "quote": "multicountry reader studies (Experiment 2a)",
     "page": 3,
     "_check": "page"
    },
    "knowledge_education": {
-    "value": "Domain knowledge for lesion annotations.",
-    "quote": "For the segmentation ability, EyeFM showed higher Dice similarity coefficients in lesion segmentation tasks on both CFP and OCT",
+    "value": "Ophthalmology knowledge to detect diabetic retinopathy, glaucoma suspect, and AMD suspect.",
+    "quote": "detecting common eye diseases (including referable diabetic retinopathy, glaucoma suspect and AMD suspect) from CFP",
     "page": 3,
     "_check": "page"
    },
    "goal_path_specification": {
-    "value": "Segment pixels corresponding to specific lesions.",
-    "quote": "For the segmentation ability, EyeFM showed higher Dice similarity coefficients in lesion segmentation tasks on both CFP and OCT",
-    "page": 3,
+    "value": "Provide a binary prediction for the presence of common eye diseases.",
+    "quote": "binary prediction (yes/no) of each disease and diabetic retinopathy lesion segmentation result for each CFP",
+    "page": 12,
     "_check": "page"
    },
    "interdependence": {
-    "value": "Independent images.",
-    "quote": "For the segmentation ability, EyeFM showed higher Dice similarity coefficients in lesion segmentation tasks on both CFP and OCT",
-    "page": 3,
+    "value": "Independent image interpretations.",
+    "quote": "give a diagnosis to the same 200 eyes for three rounds",
+    "page": 12,
     "_check": "page"
    },
    "resources_context": {
-    "value": "Retrospective dataset of images.",
-    "quote": "For the segmentation ability, EyeFM showed higher Dice similarity coefficients in lesion segmentation tasks on both CFP and OCT",
+    "value": "Color fundus photos.",
+    "quote": "from CFP",
     "page": 3,
-    "_check": "page"
+    "_check": "empty"
    },
-   "task_notes": "Retrospective segmentation validation.",
+   "task_notes": "Within-person design across three rounds with washout periods.",
    "arms": [
     {
-     "arm_id": "T2",
-     "arm_label": "MedSAM",
+     "arm_id": "C2",
+     "arm_label": "No AI",
      "is_baseline": true,
      "control_type": {
-      "value": "other_ai",
-      "quote": "EyeFM showed higher Dice similarity coefficients in lesion segmentation tasks on both CFP and OCT compared to MedSAM",
-      "page": 3,
+      "value": "no_ai_concurrent",
+      "quote": "ophthalmologists performing without copilot.",
+      "page": 10,
       "proposed": null
      },
      "sample_population": {
-      "value": "Retrospective datasets",
-      "quote": "We first validated the performance of EyeFM in retrospective datasets.",
+      "value": "44 ophthalmologists from six countries",
+      "quote": "A total of 44 ophthalmologists from six countries across Asia, Africa, Europe and North America",
       "page": 3,
       "_check": "page"
      },
      "sample_population_type": {
-      "value": "other",
-      "quote": "We first validated the performance of EyeFM in retrospective datasets.",
+      "value": "professionals_in_domain",
+      "quote": "A total of 44 ophthalmologists from six countries",
       "page": 3,
-      "proposed": "retrospective datasets",
+      "proposed": null,
       "_check": "page"
      },
      "sample_expertise": {
-      "value": "not_applicable",
-      "quote": "We first validated the performance of EyeFM in retrospective datasets.",
-      "page": 3,
-      "_check": "page"
+      "value": "mixed",
+      "quote": "Three junior ophthalmologists... and three senior ophthalmologists... Four junior... and two senior... one junior... and one senior",
+      "page": 12,
+      "_check": "fragments"
      },
      "sample_representativeness": {
       "value": "non_representative_sample",
-      "quote": "We first validated the performance of EyeFM in retrospective datasets.",
+      "quote": "invited for the multicountry reader studies",
       "page": 3,
       "_check": "page"
      },
      "countries": {
       "value": [
-       "online, unspecified"
+       "United States",
+       "China",
+       "India",
+       "Malaysia",
+       "Denmark",
+       "Equatorial Guinea"
       ],
-      "quote": "We first validated the performance of EyeFM in retrospective datasets.",
-      "page": 3,
-      "_check": "page"
+      "quote": "The Ohio State University... United States; Shanghai... China; Sankara Nethralaya, India; and University of Malaya... Malaysia... Denmark... Equatorial Guinea.",
+      "page": 12,
+      "_check": "fragments"
      },
      "n_arm": {
-      "value": null,
-      "quote": "We first validated the performance of EyeFM in retrospective datasets.",
+      "value": 44,
+      "quote": "A total of 44 ophthalmologists from six countries",
       "page": 3
      },
      "arm_description": {
-      "value": "MedSAM model",
-      "quote": "EyeFM showed higher Dice similarity coefficients in lesion segmentation tasks on both CFP and OCT compared to MedSAM",
+      "value": "Ophthalmologists detecting diseases from CFP without AI assistance.",
+      "quote": "performing alone",
       "page": 3
      },
      "arm_notes": null,
      "ai_model": {
-      "value": "MedSAM",
-      "quote": "EyeFM showed higher Dice similarity coefficients in lesion segmentation tasks on both CFP and OCT compared to MedSAM",
+      "value": null,
+      "quote": "",
+      "page": 1
+     },
+     "ai_role": {
+      "value": "none",
+      "quote": "",
+      "page": 1,
+      "proposed": null
+     },
+     "is_agentic": {
+      "value": null,
+      "quote": "",
+      "page": 1
+     },
+     "ai_measure": {
+      "value": null,
+      "quote": "",
+      "page": 1
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Clearly described sample and condition."
+      }
+     }
+    },
+    {
+     "arm_id": "T2",
+     "arm_label": "EyeFM aided (original)",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "",
+      "page": 1,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "44 ophthalmologists from six countries",
+      "quote": "A total of 44 ophthalmologists from six countries",
       "page": 3,
       "_check": "page"
      },
-     "ai_role": {
-      "value": "ai_only",
-      "quote": "EyeFM showed higher Dice similarity coefficients in lesion segmentation tasks on both CFP and OCT compared to MedSAM",
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "A total of 44 ophthalmologists from six countries",
       "page": 3,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "mixed",
+      "quote": "Three junior ophthalmologists... and three senior ophthalmologists... Four junior... and two senior... one junior... and one senior",
+      "page": 12,
+      "_check": "fragments"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "invited for the multicountry reader studies",
+      "page": 3,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "United States",
+       "China",
+       "India",
+       "Malaysia",
+       "Denmark",
+       "Equatorial Guinea"
+      ],
+      "quote": "The Ohio State University... United States; Shanghai... China; Sankara Nethralaya, India; and University of Malaya... Malaysia... Denmark... Equatorial Guinea.",
+      "page": 12,
+      "_check": "fragments"
+     },
+     "n_arm": {
+      "value": 44,
+      "quote": "A total of 44 ophthalmologists from six countries",
+      "page": 3
+     },
+     "arm_description": {
+      "value": "Ophthalmologists conducting disease detection with the original EyeFM model.",
+      "quote": "ophthalmologists with the assistance of the EyeFM original version",
+      "page": 12
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "EyeFM original version",
+      "quote": "EyeFM original version",
+      "page": 12,
+      "_check": "elsewhere"
+     },
+     "ai_role": {
+      "value": "ai_advice",
+      "quote": "EyeFM copilot was provided with binary prediction (yes/no) of each disease and diabetic retinopathy lesion segmentation result",
+      "page": 12,
       "proposed": null,
       "_check": "page"
      },
      "is_agentic": {
       "value": false,
-      "quote": "EyeFM showed higher Dice similarity coefficients in lesion segmentation tasks on both CFP and OCT compared to MedSAM",
-      "page": 3,
+      "quote": "EyeFM copilot was provided with binary prediction",
+      "page": 12,
       "_check": "page"
      },
      "ai_measure": {
       "value": "experimental_access",
-      "quote": "EyeFM showed higher Dice similarity coefficients in lesion segmentation tasks on both CFP and OCT compared to MedSAM",
-      "page": 3,
-      "_check": "page"
+      "quote": "ophthalmologists with the assistance of the EyeFM original version",
+      "page": 12,
+      "_check": "elsewhere"
      },
      "confidence": {
       "arm": {
        "level": "high",
-       "notes": "Clear."
+       "notes": "Clearly described AI intervention."
       }
      }
     },
     {
      "arm_id": "T3",
-     "arm_label": "EyeFM",
+     "arm_label": "EyeFM aided (human-in-the-loop)",
      "is_baseline": false,
      "control_type": {
       "value": null,
-      "quote": "EyeFM showed higher Dice similarity coefficients in lesion segmentation tasks on both CFP and OCT compared to MedSAM",
-      "page": 3,
+      "quote": "",
+      "page": 1,
       "proposed": null
      },
      "sample_population": {
-      "value": "Retrospective datasets",
-      "quote": "We first validated the performance of EyeFM in retrospective datasets.",
+      "value": "44 ophthalmologists from six countries",
+      "quote": "A total of 44 ophthalmologists from six countries",
       "page": 3,
       "_check": "page"
      },
      "sample_population_type": {
-      "value": "other",
-      "quote": "We first validated the performance of EyeFM in retrospective datasets.",
+      "value": "professionals_in_domain",
+      "quote": "A total of 44 ophthalmologists from six countries",
       "page": 3,
-      "proposed": "retrospective datasets",
+      "proposed": null,
       "_check": "page"
      },
      "sample_expertise": {
-      "value": "not_applicable",
-      "quote": "We first validated the performance of EyeFM in retrospective datasets.",
-      "page": 3,
-      "_check": "page"
+      "value": "mixed",
+      "quote": "Three junior ophthalmologists... and three senior ophthalmologists... Four junior... and two senior... one junior... and one senior",
+      "page": 12,
+      "_check": "fragments"
      },
      "sample_representativeness": {
       "value": "non_representative_sample",
-      "quote": "We first validated the performance of EyeFM in retrospective datasets.",
+      "quote": "invited for the multicountry reader studies",
       "page": 3,
       "_check": "page"
      },
      "countries": {
       "value": [
-       "online, unspecified"
+       "United States",
+       "China",
+       "India",
+       "Malaysia",
+       "Denmark",
+       "Equatorial Guinea"
       ],
-      "quote": "We first validated the performance of EyeFM in retrospective datasets.",
-      "page": 3,
-      "_check": "page"
+      "quote": "The Ohio State University... United States; Shanghai... China; Sankara Nethralaya, India; and University of Malaya... Malaysia... Denmark... Equatorial Guinea.",
+      "page": 12,
+      "_check": "fragments"
      },
      "n_arm": {
-      "value": null,
-      "quote": "We first validated the performance of EyeFM in retrospective datasets.",
+      "value": 44,
+      "quote": "A total of 44 ophthalmologists from six countries",
       "page": 3
      },
      "arm_description": {
-      "value": "EyeFM model",
-      "quote": "EyeFM showed higher Dice similarity coefficients in lesion segmentation tasks on both CFP and OCT compared to MedSAM",
-      "page": 3
+      "value": "Ophthalmologists conducting disease detection with the human-in-the-loop version of EyeFM.",
+      "quote": "ophthalmologists with the assistance of EyeFM human-in-the-loop version",
+      "page": 12
      },
      "arm_notes": null,
      "ai_model": {
-      "value": "EyeFM",
-      "quote": "EyeFM showed higher Dice similarity coefficients in lesion segmentation tasks on both CFP and OCT compared to MedSAM",
-      "page": 3,
-      "_check": "page"
+      "value": "EyeFM human-in-the-loop version",
+      "quote": "EyeFM human-in-the-loop version",
+      "page": 12,
+      "_check": "other_page"
      },
      "ai_role": {
-      "value": "ai_only",
-      "quote": "EyeFM showed higher Dice similarity coefficients in lesion segmentation tasks on both CFP and OCT compared to MedSAM",
-      "page": 3,
+      "value": "ai_advice",
+      "quote": "ophthalmologists with the assistance of EyeFM human-in-the-loop version",
+      "page": 12,
       "proposed": null,
-      "_check": "page"
+      "_check": "elsewhere"
      },
      "is_agentic": {
       "value": false,
-      "quote": "EyeFM showed higher Dice similarity coefficients in lesion segmentation tasks on both CFP and OCT compared to MedSAM",
-      "page": 3,
-      "_check": "page"
+      "quote": "ophthalmologists with the assistance of EyeFM human-in-the-loop version",
+      "page": 12,
+      "_check": "elsewhere"
      },
      "ai_measure": {
       "value": "experimental_access",
-      "quote": "EyeFM showed higher Dice similarity coefficients in lesion segmentation tasks on both CFP and OCT compared to MedSAM",
-      "page": 3,
-      "_check": "page"
+      "quote": "ophthalmologists with the assistance of EyeFM human-in-the-loop version",
+      "page": 12,
+      "_check": "elsewhere"
      },
      "confidence": {
       "arm": {
        "level": "high",
-       "notes": "Clear."
+       "notes": "Clearly described AI intervention."
       }
      }
     }
@@ -573,237 +664,330 @@
    "confidence": {
     "task": {
      "level": "high",
-     "notes": "Task clearly defined."
+     "notes": "Clearly defined single-modality detection task."
     },
     "complexity": {
      "level": "high",
-     "notes": "Clear."
+     "notes": "Standard image interpretation."
     }
    }
   },
   {
    "task_id": "T3",
-   "task_name": "cross-modality disease detection",
+   "task_name": "Cross-modality disease detection",
    "task_label": {
     "value": "classification_detection",
-    "quote": "Multi-modality vision tasks include cross-modality disease detection",
+    "quote": "cross-modality disease detection",
     "page": 3,
     "proposed": null,
     "_check": "page"
    },
    "soc_major_group": {
     "value": "29",
-    "quote": "Multi-modality vision tasks include cross-modality disease detection",
+    "quote": "A total of 44 ophthalmologists from six countries",
     "page": 3,
     "_check": "page"
    },
    "task_structure": {
     "value": "closed",
-    "quote": "Multi-modality vision tasks include cross-modality disease detection",
-    "page": 3,
+    "quote": "Ground truth label was assessed through the ICD-10 codes and reviewed by three ophthalmologists independently.",
+    "page": 12,
     "_check": "page"
    },
    "task_embodiment": {
     "value": "remote",
-    "quote": "We first validated the performance of EyeFM in retrospective datasets.",
+    "quote": "multicountry reader studies",
     "page": 3,
     "_check": "page"
    },
    "knowledge_education": {
-    "value": "Medical knowledge.",
-    "quote": "Multi-modality vision tasks include cross-modality disease detection",
-    "page": 3,
+    "value": "Ophthalmology knowledge to detect diseases that typically require OCT using only CFP inputs.",
+    "quote": "detection of DME base on CFP with paired OCT.",
+    "page": 12,
     "_check": "page"
    },
    "goal_path_specification": {
-    "value": "Detect diseases using alternative modalities.",
-    "quote": "Cross-modality task was designed for resource-limited settings to use CFP to detect diseases that need OCT for diagnosis.",
-    "page": 3,
+    "value": "Detect central-involved diabetic macular edema (ciDME) from images.",
+    "quote": "detection of DME base on CFP with paired OCT.",
+    "page": 12,
     "_check": "page"
    },
    "interdependence": {
-    "value": "Independent.",
-    "quote": "Multi-modality vision tasks include cross-modality disease detection",
-    "page": 3,
+    "value": "Independent image interpretation.",
+    "quote": "give a diagnosis to the same 200 eyes for three rounds",
+    "page": 12,
     "_check": "page"
    },
    "resources_context": {
-    "value": "Retrospective datasets.",
-    "quote": "We first validated the performance of EyeFM in retrospective datasets.",
-    "page": 3,
+    "value": "CFP images.",
+    "quote": "detection of DME base on CFP",
+    "page": 12,
     "_check": "page"
    },
-   "task_notes": "Retrospective cross-modality.",
+   "task_notes": "Within-person design.",
    "arms": [
     {
-     "arm_id": "T4",
-     "arm_label": "ImageNET and RETFound",
+     "arm_id": "C3",
+     "arm_label": "No AI (CFP)",
      "is_baseline": true,
      "control_type": {
-      "value": "other_ai",
-      "quote": "EyeFM achieved the best performance compared to ImageNET and RETFound",
+      "value": "no_ai_concurrent",
+      "quote": "ophthalmologists alone",
       "page": 3,
       "proposed": null
      },
      "sample_population": {
-      "value": "Retrospective datasets",
-      "quote": "We first validated the performance of EyeFM in retrospective datasets.",
+      "value": "44 ophthalmologists from six countries",
+      "quote": "A total of 44 ophthalmologists from six countries",
       "page": 3,
       "_check": "page"
      },
      "sample_population_type": {
-      "value": "other",
-      "quote": "We first validated the performance of EyeFM in retrospective datasets.",
+      "value": "professionals_in_domain",
+      "quote": "A total of 44 ophthalmologists from six countries",
       "page": 3,
-      "proposed": "retrospective datasets",
+      "proposed": null,
       "_check": "page"
      },
      "sample_expertise": {
-      "value": "not_applicable",
-      "quote": "We first validated the performance of EyeFM in retrospective datasets.",
-      "page": 3,
-      "_check": "page"
+      "value": "mixed",
+      "quote": "Three junior ophthalmologists... and three senior ophthalmologists... Four junior... and two senior... one junior... and one senior",
+      "page": 12,
+      "_check": "fragments"
      },
      "sample_representativeness": {
       "value": "non_representative_sample",
-      "quote": "We first validated the performance of EyeFM in retrospective datasets.",
+      "quote": "invited for the multicountry reader studies",
       "page": 3,
       "_check": "page"
      },
      "countries": {
       "value": [
-       "online, unspecified"
+       "United States",
+       "China",
+       "India",
+       "Malaysia",
+       "Denmark",
+       "Equatorial Guinea"
       ],
-      "quote": "We first validated the performance of EyeFM in retrospective datasets.",
-      "page": 3,
-      "_check": "page"
+      "quote": "The Ohio State University... United States; Shanghai... China; Sankara Nethralaya, India; and University of Malaya... Malaysia... Denmark... Equatorial Guinea.",
+      "page": 12,
+      "_check": "fragments"
      },
      "n_arm": {
-      "value": null,
-      "quote": "We first validated the performance of EyeFM in retrospective datasets.",
+      "value": 44,
+      "quote": "A total of 44 ophthalmologists from six countries",
       "page": 3
      },
      "arm_description": {
-      "value": "ImageNET and RETFound models",
-      "quote": "EyeFM achieved the best performance compared to ImageNET and RETFound",
+      "value": "Ophthalmologists reading CFP alone.",
+      "quote": "ophthalmologists alone",
       "page": 3
      },
      "arm_notes": null,
      "ai_model": {
-      "value": "ImageNET and RETFound",
-      "quote": "EyeFM achieved the best performance compared to ImageNET and RETFound",
-      "page": 3,
-      "_check": "page"
+      "value": null,
+      "quote": "",
+      "page": 1
      },
      "ai_role": {
-      "value": "ai_only",
-      "quote": "EyeFM achieved the best performance compared to ImageNET and RETFound",
-      "page": 3,
-      "proposed": null,
-      "_check": "page"
+      "value": "none",
+      "quote": "",
+      "page": 1,
+      "proposed": null
      },
      "is_agentic": {
-      "value": false,
-      "quote": "EyeFM achieved the best performance compared to ImageNET and RETFound",
-      "page": 3,
-      "_check": "page"
+      "value": null,
+      "quote": "",
+      "page": 1
      },
      "ai_measure": {
-      "value": "experimental_access",
-      "quote": "EyeFM achieved the best performance compared to ImageNET and RETFound",
-      "page": 3,
-      "_check": "page"
+      "value": null,
+      "quote": "",
+      "page": 1
      },
      "confidence": {
       "arm": {
        "level": "high",
-       "notes": "Clear."
+       "notes": "Clearly described."
       }
      }
     },
     {
-     "arm_id": "T5",
-     "arm_label": "EyeFM",
-     "is_baseline": false,
+     "arm_id": "C4",
+     "arm_label": "Reading OCT alone",
+     "is_baseline": true,
      "control_type": {
-      "value": null,
-      "quote": "EyeFM achieved the best performance compared to ImageNET and RETFound",
-      "page": 3,
-      "proposed": null
+      "value": "other",
+      "quote": "reading OCT directly",
+      "page": 5,
+      "proposed": "another examination modality"
      },
      "sample_population": {
-      "value": "Retrospective datasets",
-      "quote": "We first validated the performance of EyeFM in retrospective datasets.",
+      "value": "44 ophthalmologists from six countries",
+      "quote": "A total of 44 ophthalmologists from six countries",
       "page": 3,
       "_check": "page"
      },
      "sample_population_type": {
-      "value": "other",
-      "quote": "We first validated the performance of EyeFM in retrospective datasets.",
+      "value": "professionals_in_domain",
+      "quote": "A total of 44 ophthalmologists from six countries",
       "page": 3,
-      "proposed": "retrospective datasets",
+      "proposed": null,
       "_check": "page"
      },
      "sample_expertise": {
-      "value": "not_applicable",
-      "quote": "We first validated the performance of EyeFM in retrospective datasets.",
-      "page": 3,
-      "_check": "page"
+      "value": "mixed",
+      "quote": "Three junior ophthalmologists... and three senior ophthalmologists... Four junior... and two senior... one junior... and one senior",
+      "page": 12,
+      "_check": "fragments"
      },
      "sample_representativeness": {
       "value": "non_representative_sample",
-      "quote": "We first validated the performance of EyeFM in retrospective datasets.",
+      "quote": "invited for the multicountry reader studies",
       "page": 3,
       "_check": "page"
      },
      "countries": {
       "value": [
-       "online, unspecified"
+       "United States",
+       "China",
+       "India",
+       "Malaysia",
+       "Denmark",
+       "Equatorial Guinea"
       ],
-      "quote": "We first validated the performance of EyeFM in retrospective datasets.",
-      "page": 3,
-      "_check": "page"
+      "quote": "The Ohio State University... United States; Shanghai... China; Sankara Nethralaya, India; and University of Malaya... Malaysia... Denmark... Equatorial Guinea.",
+      "page": 12,
+      "_check": "fragments"
      },
      "n_arm": {
-      "value": null,
-      "quote": "We first validated the performance of EyeFM in retrospective datasets.",
+      "value": 44,
+      "quote": "A total of 44 ophthalmologists from six countries",
       "page": 3
      },
      "arm_description": {
-      "value": "EyeFM model",
-      "quote": "EyeFM achieved the best performance compared to ImageNET and RETFound",
+      "value": "Ophthalmologists reading OCT directly.",
+      "quote": "reading OCT directly",
+      "page": 5
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": null,
+      "quote": "",
+      "page": 1
+     },
+     "ai_role": {
+      "value": "none",
+      "quote": "",
+      "page": 1,
+      "proposed": null
+     },
+     "is_agentic": {
+      "value": null,
+      "quote": "",
+      "page": 1
+     },
+     "ai_measure": {
+      "value": null,
+      "quote": "",
+      "page": 1
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Reference arm using OCT directly."
+      }
+     }
+    },
+    {
+     "arm_id": "T4",
+     "arm_label": "EyeFM aided",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "",
+      "page": 1,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "44 ophthalmologists from six countries",
+      "quote": "A total of 44 ophthalmologists from six countries",
+      "page": 3,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "A total of 44 ophthalmologists from six countries",
+      "page": 3,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "mixed",
+      "quote": "Three junior ophthalmologists... and three senior ophthalmologists... Four junior... and two senior... one junior... and one senior",
+      "page": 12,
+      "_check": "fragments"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "invited for the multicountry reader studies",
+      "page": 3,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "United States",
+       "China",
+       "India",
+       "Malaysia",
+       "Denmark",
+       "Equatorial Guinea"
+      ],
+      "quote": "The Ohio State University... United States; Shanghai... China; Sankara Nethralaya, India; and University of Malaya... Malaysia... Denmark... Equatorial Guinea.",
+      "page": 12,
+      "_check": "fragments"
+     },
+     "n_arm": {
+      "value": 44,
+      "quote": "A total of 44 ophthalmologists from six countries",
       "page": 3
+     },
+     "arm_description": {
+      "value": "Ophthalmologists reading CFP with EyeFM copilot.",
+      "quote": "reading CFP with EyeFM copilot",
+      "page": 5
      },
      "arm_notes": null,
      "ai_model": {
       "value": "EyeFM",
-      "quote": "EyeFM achieved the best performance compared to ImageNET and RETFound",
-      "page": 3,
+      "quote": "reading CFP with EyeFM copilot",
+      "page": 5,
       "_check": "page"
      },
      "ai_role": {
-      "value": "ai_only",
-      "quote": "EyeFM achieved the best performance compared to ImageNET and RETFound",
-      "page": 3,
+      "value": "ai_advice",
+      "quote": "reading CFP with EyeFM copilot",
+      "page": 5,
       "proposed": null,
       "_check": "page"
      },
      "is_agentic": {
       "value": false,
-      "quote": "EyeFM achieved the best performance compared to ImageNET and RETFound",
-      "page": 3,
+      "quote": "reading CFP with EyeFM copilot",
+      "page": 5,
       "_check": "page"
      },
      "ai_measure": {
       "value": "experimental_access",
-      "quote": "EyeFM achieved the best performance compared to ImageNET and RETFound",
-      "page": 3,
+      "quote": "reading CFP with EyeFM copilot",
+      "page": 5,
       "_check": "page"
      },
      "confidence": {
       "arm": {
        "level": "high",
-       "notes": "Clear."
+       "notes": "Clearly described AI condition."
       }
      }
     }
@@ -811,237 +995,233 @@
    "confidence": {
     "task": {
      "level": "high",
-     "notes": "Clear."
+     "notes": "Cross-modality task clearly described."
     },
     "complexity": {
      "level": "high",
-     "notes": "Clear."
+     "notes": "Diagnosis from limited modality."
     }
    }
   },
   {
    "task_id": "T4",
-   "task_name": "integrated-modality disease diagnosis",
+   "task_name": "Rare disease diagnosis test",
    "task_label": {
     "value": "classification_detection",
-    "quote": "integrated-modality disease diagnosis",
-    "page": 3,
+    "quote": "rare disease diagnosis test",
+    "page": 5,
     "proposed": null,
     "_check": "page"
    },
    "soc_major_group": {
     "value": "29",
-    "quote": "integrated-modality disease diagnosis",
-    "page": 3,
+    "quote": "ophthalmologists without copilot",
+    "page": 5,
     "_check": "page"
    },
    "task_structure": {
     "value": "closed",
-    "quote": "integrated-modality disease diagnosis",
-    "page": 3,
+    "quote": "evaluate whether the diagnosis was the same as the ground truth diagnosis in a correct/incorrect binary way.",
+    "page": 12,
     "_check": "page"
    },
    "task_embodiment": {
     "value": "remote",
-    "quote": "integrated-modality disease diagnosis",
-    "page": 3,
+    "quote": "Reader study for rare disease was conducted in PUMCH and SSPH",
+    "page": 12,
     "_check": "page"
    },
    "knowledge_education": {
-    "value": "Medical knowledge.",
-    "quote": "integrated-modality disease diagnosis",
-    "page": 3,
+    "value": "Ophthalmology knowledge of rare eye diseases.",
+    "quote": "Reader study for rare disease",
+    "page": 12,
     "_check": "page"
    },
    "goal_path_specification": {
-    "value": "Detect diseases using integrated modalities.",
-    "quote": "Integrated-modality task was designed for specialty settings, where multiple examinations are available, to test the model performance on disease detection with both CFP and OCT input.",
-    "page": 3,
+    "value": "Provide the top two possible diagnoses for each case.",
+    "quote": "give the top two possible diagnoses in an open-ended question way for 40 cases",
+    "page": 12,
     "_check": "page"
    },
    "interdependence": {
-    "value": "Independent.",
-    "quote": "disease detection with both CFP and OCT input.",
-    "page": 3,
+    "value": "Independent case evaluations.",
+    "quote": "for 40 cases",
+    "page": 12,
     "_check": "page"
    },
    "resources_context": {
-    "value": "Retrospective datasets.",
-    "quote": "We first validated the performance of EyeFM in retrospective datasets.",
-    "page": 3,
-    "_check": "page"
+    "value": "Medical records and color fundus photos.",
+    "quote": "With ophthalmic medical record information (including demographic information, history of present illness... ) and CFP as input",
+    "page": 12,
+    "_check": "fragments"
    },
-   "task_notes": "Retrospective.",
+   "task_notes": "Within-person design.",
    "arms": [
     {
-     "arm_id": "T6",
-     "arm_label": "Single-modality input",
+     "arm_id": "C5",
+     "arm_label": "Without copilot",
      "is_baseline": true,
      "control_type": {
-      "value": "other_ai",
-      "quote": "The performance of EyeFM in detecting AMD with integrated input... was better than single-modality input",
-      "page": 3,
+      "value": "no_ai_concurrent",
+      "quote": "ophthalmologists without copilot",
+      "page": 5,
       "proposed": null
      },
      "sample_population": {
-      "value": "Retrospective datasets",
-      "quote": "We first validated the performance of EyeFM in retrospective datasets.",
-      "page": 3,
+      "value": "six ophthalmologists (three junior and three senior)",
+      "quote": "inviting six ophthalmologists (three junior and three senior) to give diagnoses",
+      "page": 12,
       "_check": "page"
      },
      "sample_population_type": {
-      "value": "other",
-      "quote": "We first validated the performance of EyeFM in retrospective datasets.",
-      "page": 3,
-      "proposed": "retrospective datasets",
+      "value": "professionals_in_domain",
+      "quote": "inviting six ophthalmologists (three junior and three senior) to give diagnoses",
+      "page": 12,
+      "proposed": null,
       "_check": "page"
      },
      "sample_expertise": {
-      "value": "not_applicable",
-      "quote": "We first validated the performance of EyeFM in retrospective datasets.",
-      "page": 3,
+      "value": "mixed",
+      "quote": "six ophthalmologists (three junior and three senior)",
+      "page": 12,
       "_check": "page"
      },
      "sample_representativeness": {
       "value": "non_representative_sample",
-      "quote": "We first validated the performance of EyeFM in retrospective datasets.",
-      "page": 3,
+      "quote": "inviting six ophthalmologists (three junior and three senior) to give diagnoses",
+      "page": 12,
       "_check": "page"
      },
      "countries": {
       "value": [
-       "online, unspecified"
+       "China"
       ],
-      "quote": "We first validated the performance of EyeFM in retrospective datasets.",
-      "page": 3,
+      "quote": "Reader study for rare disease was conducted in PUMCH and SSPH",
+      "page": 12,
       "_check": "page"
      },
      "n_arm": {
-      "value": null,
-      "quote": "We first validated the performance of EyeFM in retrospective datasets.",
-      "page": 3
+      "value": 6,
+      "quote": "inviting six ophthalmologists",
+      "page": 12
      },
      "arm_description": {
-      "value": "Single-modality AI input",
-      "quote": "The performance of EyeFM in detecting AMD with integrated input... was better than single-modality input",
-      "page": 3
+      "value": "Ophthalmologists providing rare disease diagnoses without AI assistance.",
+      "quote": "ophthalmologists without copilot",
+      "page": 5
      },
      "arm_notes": null,
      "ai_model": {
-      "value": "single-modality input",
-      "quote": "The performance of EyeFM in detecting AMD with integrated input... was better than single-modality input",
-      "page": 3,
-      "_check": "fragments"
+      "value": null,
+      "quote": "",
+      "page": 1
      },
      "ai_role": {
-      "value": "ai_only",
-      "quote": "The performance of EyeFM in detecting AMD with integrated input... was better than single-modality input",
-      "page": 3,
-      "proposed": null,
-      "_check": "fragments"
+      "value": "none",
+      "quote": "",
+      "page": 1,
+      "proposed": null
      },
      "is_agentic": {
-      "value": false,
-      "quote": "The performance of EyeFM in detecting AMD with integrated input... was better than single-modality input",
-      "page": 3,
-      "_check": "fragments"
+      "value": null,
+      "quote": "",
+      "page": 1
      },
      "ai_measure": {
-      "value": "experimental_access",
-      "quote": "The performance of EyeFM in detecting AMD with integrated input... was better than single-modality input",
-      "page": 3,
-      "_check": "fragments"
+      "value": null,
+      "quote": "",
+      "page": 1
      },
      "confidence": {
       "arm": {
        "level": "high",
-       "notes": "Clear."
+       "notes": "Clearly described sample and condition."
       }
      }
     },
     {
-     "arm_id": "T7",
-     "arm_label": "EyeFM with integrated input",
+     "arm_id": "T5",
+     "arm_label": "With EyeFM copilot",
      "is_baseline": false,
      "control_type": {
       "value": null,
-      "quote": "The performance of EyeFM in detecting AMD with integrated input... was better than single-modality input",
-      "page": 3,
+      "quote": "",
+      "page": 1,
       "proposed": null
      },
      "sample_population": {
-      "value": "Retrospective datasets",
-      "quote": "We first validated the performance of EyeFM in retrospective datasets.",
-      "page": 3,
+      "value": "six ophthalmologists (three junior and three senior)",
+      "quote": "inviting six ophthalmologists (three junior and three senior) to give diagnoses",
+      "page": 12,
       "_check": "page"
      },
      "sample_population_type": {
-      "value": "other",
-      "quote": "We first validated the performance of EyeFM in retrospective datasets.",
-      "page": 3,
-      "proposed": "retrospective datasets",
+      "value": "professionals_in_domain",
+      "quote": "inviting six ophthalmologists (three junior and three senior) to give diagnoses",
+      "page": 12,
+      "proposed": null,
       "_check": "page"
      },
      "sample_expertise": {
-      "value": "not_applicable",
-      "quote": "We first validated the performance of EyeFM in retrospective datasets.",
-      "page": 3,
+      "value": "mixed",
+      "quote": "six ophthalmologists (three junior and three senior)",
+      "page": 12,
       "_check": "page"
      },
      "sample_representativeness": {
       "value": "non_representative_sample",
-      "quote": "We first validated the performance of EyeFM in retrospective datasets.",
-      "page": 3,
+      "quote": "inviting six ophthalmologists (three junior and three senior) to give diagnoses",
+      "page": 12,
       "_check": "page"
      },
      "countries": {
       "value": [
-       "online, unspecified"
+       "China"
       ],
-      "quote": "We first validated the performance of EyeFM in retrospective datasets.",
-      "page": 3,
+      "quote": "Reader study for rare disease was conducted in PUMCH and SSPH",
+      "page": 12,
       "_check": "page"
      },
      "n_arm": {
-      "value": null,
-      "quote": "We first validated the performance of EyeFM in retrospective datasets.",
-      "page": 3
+      "value": 6,
+      "quote": "inviting six ophthalmologists",
+      "page": 12
      },
      "arm_description": {
-      "value": "EyeFM with integrated input",
-      "quote": "The performance of EyeFM in detecting AMD with integrated input... was better than single-modality input",
-      "page": 3
+      "value": "Ophthalmologists providing diagnoses with the EyeFM copilot, which provides the top five likely diagnoses with descriptions.",
+      "quote": "EyeFM copilot was provided as open-ended text output about its top five likely diagnoses with description of findings",
+      "page": 12
      },
      "arm_notes": null,
      "ai_model": {
       "value": "EyeFM",
-      "quote": "The performance of EyeFM in detecting AMD with integrated input... was better than single-modality input",
-      "page": 3,
-      "_check": "fragments"
+      "quote": "EyeFM copilot",
+      "page": 12,
+      "_check": "page"
      },
      "ai_role": {
-      "value": "ai_only",
-      "quote": "The performance of EyeFM in detecting AMD with integrated input... was better than single-modality input",
-      "page": 3,
+      "value": "ai_advice",
+      "quote": "EyeFM copilot was provided as open-ended text output about its top five likely diagnoses",
+      "page": 12,
       "proposed": null,
-      "_check": "fragments"
+      "_check": "page"
      },
      "is_agentic": {
       "value": false,
-      "quote": "The performance of EyeFM in detecting AMD with integrated input... was better than single-modality input",
-      "page": 3,
-      "_check": "fragments"
+      "quote": "EyeFM copilot was provided as open-ended text output about its top five likely diagnoses",
+      "page": 12,
+      "_check": "page"
      },
      "ai_measure": {
       "value": "experimental_access",
-      "quote": "The performance of EyeFM in detecting AMD with integrated input... was better than single-modality input",
-      "page": 3,
-      "_check": "fragments"
+      "quote": "ophthalmologists with EyeFM copilot",
+      "page": 5,
+      "_check": "page"
      },
      "confidence": {
       "arm": {
        "level": "high",
-       "notes": "Clear."
+       "notes": "Clearly described AI intervention."
       }
      }
     }
@@ -1049,237 +1229,233 @@
    "confidence": {
     "task": {
      "level": "high",
-     "notes": "Clear."
+     "notes": "Rare disease reader study described."
     },
     "complexity": {
      "level": "high",
-     "notes": "Clear."
+     "notes": "Complex medical reasoning required."
     }
    }
   },
   {
    "task_id": "T5",
-   "task_name": "image report generation",
+   "task_name": "Image-report writing",
    "task_label": {
     "value": "writing",
-    "quote": "Vision–language tasks encompass image report generation",
-    "page": 3,
+    "quote": "image-report writing",
+    "page": 5,
     "proposed": null,
     "_check": "page"
    },
    "soc_major_group": {
     "value": "29",
-    "quote": "Vision–language tasks encompass image report generation",
-    "page": 3,
+    "quote": "image reports written by ophthalmologists",
+    "page": 5,
     "_check": "page"
    },
    "task_structure": {
     "value": "open_ended",
-    "quote": "For image report generation using original clinical reports as reference, EyeFM achieved higher automatic metrics scores",
-    "page": 3,
+    "quote": "Quality of image reports was measured in four axes",
+    "page": 5,
     "_check": "page"
    },
    "task_embodiment": {
     "value": "remote",
-    "quote": "Vision–language tasks encompass image report generation",
-    "page": 3,
+    "quote": "reader study for image report invited 12 ophthalmologists",
+    "page": 12,
     "_check": "page"
    },
    "knowledge_education": {
-    "value": "Medical knowledge.",
-    "quote": "For image report generation using original clinical reports as reference, EyeFM achieved higher automatic metrics scores",
-    "page": 3,
+    "value": "Ophthalmology knowledge to draft technical medical reports based on FFA images.",
+    "quote": "write FFA reports.",
+    "page": 12,
     "_check": "page"
    },
    "goal_path_specification": {
-    "value": "Draft an image report from visual findings.",
-    "quote": "For image report generation using original clinical reports as reference, EyeFM achieved higher automatic metrics scores",
-    "page": 3,
-    "_check": "page"
+    "value": "Draft an image report that minimizes unrelated information, factual errors, and potential harm.",
+    "quote": "image report writing... Quality of image reports was measured in four axes",
+    "page": 5,
+    "_check": "fragments"
    },
    "interdependence": {
-    "value": "Independent.",
-    "quote": "For image report generation using original clinical reports as reference, EyeFM achieved higher automatic metrics scores",
-    "page": 3,
-    "_check": "page"
+    "value": "Independent report writing per case.",
+    "quote": "Forty cases were randomly chosen... to be assessed by each ophthalmologist",
+    "page": 12,
+    "_check": "fragments"
    },
    "resources_context": {
-    "value": "Retrospective images.",
-    "quote": "For image report generation using original clinical reports as reference, EyeFM achieved higher automatic metrics scores",
-    "page": 3,
+    "value": "FFA images.",
+    "quote": "write FFA reports.",
+    "page": 12,
     "_check": "page"
    },
-   "task_notes": "Retrospective.",
+   "task_notes": "Within-person design where half the cases were aided and half unaided.",
    "arms": [
     {
-     "arm_id": "T8",
-     "arm_label": "LLaVA and Llama 3.2",
+     "arm_id": "C6",
+     "arm_label": "Ophthalmologists alone",
      "is_baseline": true,
      "control_type": {
-      "value": "other_ai",
-      "quote": "EyeFM achieved higher automatic metrics scores than LLaVA and Llama 3.2",
-      "page": 3,
+      "value": "no_ai_concurrent",
+      "quote": "image reports written by ophthalmologists alone",
+      "page": 5,
       "proposed": null
      },
      "sample_population": {
-      "value": "Retrospective datasets",
-      "quote": "We first validated the performance of EyeFM in retrospective datasets.",
-      "page": 3,
+      "value": "12 ophthalmologists (six junior and six senior)",
+      "quote": "reader study for image report invited 12 ophthalmologists (six junior and six senior) from seven Chinese centers",
+      "page": 12,
       "_check": "page"
      },
      "sample_population_type": {
-      "value": "other",
-      "quote": "We first validated the performance of EyeFM in retrospective datasets.",
-      "page": 3,
-      "proposed": "retrospective datasets",
+      "value": "professionals_in_domain",
+      "quote": "reader study for image report invited 12 ophthalmologists (six junior and six senior)",
+      "page": 12,
+      "proposed": null,
       "_check": "page"
      },
      "sample_expertise": {
-      "value": "not_applicable",
-      "quote": "We first validated the performance of EyeFM in retrospective datasets.",
-      "page": 3,
+      "value": "mixed",
+      "quote": "12 ophthalmologists (six junior and six senior)",
+      "page": 12,
       "_check": "page"
      },
      "sample_representativeness": {
       "value": "non_representative_sample",
-      "quote": "We first validated the performance of EyeFM in retrospective datasets.",
-      "page": 3,
+      "quote": "invited 12 ophthalmologists (six junior and six senior)",
+      "page": 12,
       "_check": "page"
      },
      "countries": {
       "value": [
-       "online, unspecified"
+       "China"
       ],
-      "quote": "We first validated the performance of EyeFM in retrospective datasets.",
-      "page": 3,
+      "quote": "from seven Chinese centers",
+      "page": 12,
       "_check": "page"
      },
      "n_arm": {
-      "value": null,
-      "quote": "We first validated the performance of EyeFM in retrospective datasets.",
-      "page": 3
+      "value": 12,
+      "quote": "invited 12 ophthalmologists",
+      "page": 12
      },
      "arm_description": {
-      "value": "LLaVA and Llama 3.2 models",
-      "quote": "EyeFM achieved higher automatic metrics scores than LLaVA and Llama 3.2",
-      "page": 3
+      "value": "Ophthalmologists writing unaided reports.",
+      "quote": "were left unaided",
+      "page": 12
      },
      "arm_notes": null,
      "ai_model": {
-      "value": "LLaVA and Llama 3.2",
-      "quote": "EyeFM achieved higher automatic metrics scores than LLaVA and Llama 3.2",
-      "page": 3,
-      "_check": "page"
+      "value": null,
+      "quote": "",
+      "page": 1
      },
      "ai_role": {
-      "value": "ai_only",
-      "quote": "EyeFM achieved higher automatic metrics scores than LLaVA and Llama 3.2",
-      "page": 3,
-      "proposed": null,
-      "_check": "page"
+      "value": "none",
+      "quote": "",
+      "page": 1,
+      "proposed": null
      },
      "is_agentic": {
-      "value": false,
-      "quote": "EyeFM achieved higher automatic metrics scores than LLaVA and Llama 3.2",
-      "page": 3,
-      "_check": "page"
+      "value": null,
+      "quote": "",
+      "page": 1
      },
      "ai_measure": {
-      "value": "experimental_access",
-      "quote": "EyeFM achieved higher automatic metrics scores than LLaVA and Llama 3.2",
-      "page": 3,
-      "_check": "page"
+      "value": null,
+      "quote": "",
+      "page": 1
      },
      "confidence": {
       "arm": {
        "level": "high",
-       "notes": "Clear."
+       "notes": "Clearly described sample and condition."
       }
      }
     },
     {
-     "arm_id": "T9",
-     "arm_label": "EyeFM",
+     "arm_id": "T6",
+     "arm_label": "EyeFM aided",
      "is_baseline": false,
      "control_type": {
       "value": null,
-      "quote": "EyeFM achieved higher automatic metrics scores than LLaVA and Llama 3.2",
-      "page": 3,
+      "quote": "",
+      "page": 1,
       "proposed": null
      },
      "sample_population": {
-      "value": "Retrospective datasets",
-      "quote": "We first validated the performance of EyeFM in retrospective datasets.",
-      "page": 3,
+      "value": "12 ophthalmologists (six junior and six senior)",
+      "quote": "reader study for image report invited 12 ophthalmologists (six junior and six senior) from seven Chinese centers",
+      "page": 12,
       "_check": "page"
      },
      "sample_population_type": {
-      "value": "other",
-      "quote": "We first validated the performance of EyeFM in retrospective datasets.",
-      "page": 3,
-      "proposed": "retrospective datasets",
+      "value": "professionals_in_domain",
+      "quote": "reader study for image report invited 12 ophthalmologists (six junior and six senior)",
+      "page": 12,
+      "proposed": null,
       "_check": "page"
      },
      "sample_expertise": {
-      "value": "not_applicable",
-      "quote": "We first validated the performance of EyeFM in retrospective datasets.",
-      "page": 3,
+      "value": "mixed",
+      "quote": "12 ophthalmologists (six junior and six senior)",
+      "page": 12,
       "_check": "page"
      },
      "sample_representativeness": {
       "value": "non_representative_sample",
-      "quote": "We first validated the performance of EyeFM in retrospective datasets.",
-      "page": 3,
+      "quote": "invited 12 ophthalmologists (six junior and six senior)",
+      "page": 12,
       "_check": "page"
      },
      "countries": {
       "value": [
-       "online, unspecified"
+       "China"
       ],
-      "quote": "We first validated the performance of EyeFM in retrospective datasets.",
-      "page": 3,
+      "quote": "from seven Chinese centers",
+      "page": 12,
       "_check": "page"
      },
      "n_arm": {
-      "value": null,
-      "quote": "We first validated the performance of EyeFM in retrospective datasets.",
-      "page": 3
+      "value": 12,
+      "quote": "invited 12 ophthalmologists",
+      "page": 12
      },
      "arm_description": {
-      "value": "EyeFM model",
-      "quote": "EyeFM achieved higher automatic metrics scores than LLaVA and Llama 3.2",
-      "page": 3
+      "value": "Ophthalmologists writing reports using EyeFM-generated reports as facilitation.",
+      "quote": "provided with EyeFM-generated reports as facilitation",
+      "page": 12
      },
      "arm_notes": null,
      "ai_model": {
       "value": "EyeFM",
-      "quote": "EyeFM achieved higher automatic metrics scores than LLaVA and Llama 3.2",
-      "page": 3,
+      "quote": "EyeFM-generated reports as facilitation",
+      "page": 12,
       "_check": "page"
      },
      "ai_role": {
-      "value": "ai_only",
-      "quote": "EyeFM achieved higher automatic metrics scores than LLaVA and Llama 3.2",
-      "page": 3,
+      "value": "open_ended_assistance",
+      "quote": "provided with EyeFM-generated reports as facilitation",
+      "page": 12,
       "proposed": null,
       "_check": "page"
      },
      "is_agentic": {
       "value": false,
-      "quote": "EyeFM achieved higher automatic metrics scores than LLaVA and Llama 3.2",
-      "page": 3,
+      "quote": "EyeFM-generated reports as facilitation",
+      "page": 12,
       "_check": "page"
      },
      "ai_measure": {
       "value": "experimental_access",
-      "quote": "EyeFM achieved higher automatic metrics scores than LLaVA and Llama 3.2",
-      "page": 3,
+      "quote": "provided with EyeFM-generated reports as facilitation",
+      "page": 12,
       "_check": "page"
      },
      "confidence": {
       "arm": {
        "level": "high",
-       "notes": "Clear."
+       "notes": "Clearly described AI intervention."
       }
      }
     }
@@ -1287,237 +1463,233 @@
    "confidence": {
     "task": {
      "level": "high",
-     "notes": "Clear."
+     "notes": "Report writing task clearly defined."
     },
     "complexity": {
      "level": "high",
-     "notes": "Clear."
+     "notes": "Producing medical documentation from images."
     }
    }
   },
   {
    "task_id": "T6",
-   "task_name": "vision question answering (VQA)",
+   "task_name": "Real-world study at primary care center",
    "task_label": {
-    "value": "problem_solving_reasoning",
-    "quote": "In the head-to-head comparison for 300 pairs of VQA with ophthalmologists, EyeFM-generated answers scored higher",
-    "page": 3,
+    "value": "classification_detection",
+    "quote": "vision-threatening eye disease screening by a junior PCP.",
+    "page": 6,
     "proposed": null,
     "_check": "page"
    },
    "soc_major_group": {
     "value": "29",
-    "quote": "In the head-to-head comparison for 300 pairs of VQA with ophthalmologists, EyeFM-generated answers scored higher",
-    "page": 3,
-    "_check": "page"
+    "quote": "assessed by junior eyecare providers",
+    "page": 8,
+    "_check": "elsewhere"
    },
    "task_structure": {
-    "value": "open_ended",
-    "quote": "In the head-to-head comparison for 300 pairs of VQA with ophthalmologists, EyeFM-generated answers scored higher",
-    "page": 3,
+    "value": "closed",
+    "quote": "The reference standard of diagnosis was the clinical diagnosis from senior ophthalmologists",
+    "page": 12,
     "_check": "page"
    },
    "task_embodiment": {
-    "value": "remote",
-    "quote": "In the head-to-head comparison for 300 pairs of VQA with ophthalmologists, EyeFM-generated answers scored higher",
-    "page": 3,
+    "value": "co_present",
+    "quote": "patients with known diabetes undergoing retinal examination by junior eyecare providers in the two centers",
+    "page": 12,
     "_check": "page"
    },
    "knowledge_education": {
-    "value": "Medical knowledge.",
-    "quote": "The VQA task consists of 15 questions designed according to previous studies26, including disease definitions, etiology, visual impact, prevention measures, further examinations, treatment options, prognosis, complications and post-test instructions",
-    "page": 12,
+    "value": "Primary care provider evaluating common eye diseases.",
+    "quote": "vision-threatening eye disease screening by a junior PCP.",
+    "page": 6,
     "_check": "page"
    },
    "goal_path_specification": {
-    "value": "Answer clinical questions based on images.",
-    "quote": "The VQA task consists of 15 questions designed according to previous studies26, including disease definitions, etiology, visual impact, prevention measures, further examinations, treatment options, prognosis, complications and post-test instructions",
-    "page": 12,
+    "value": "Detect diseases from CFP during prospective evaluations.",
+    "quote": "vision-threatening eye disease screening by a junior PCP.",
+    "page": 6,
     "_check": "page"
    },
    "interdependence": {
-    "value": "Independent questions.",
-    "quote": "The VQA task consists of 15 questions designed according to previous studies26, including disease definitions, etiology, visual impact, prevention measures, further examinations, treatment options, prognosis, complications and post-test instructions",
+    "value": "Independent patient evaluations.",
+    "quote": "patients with known diabetes undergoing retinal examination",
     "page": 12,
     "_check": "page"
    },
    "resources_context": {
-    "value": "Medical images.",
-    "quote": "The VQA task consists of 15 questions designed according to previous studies26, including disease definitions, etiology, visual impact, prevention measures, further examinations, treatment options, prognosis, complications and post-test instructions",
-    "page": 12,
+    "value": "CFP test in a real-world primary care center.",
+    "quote": "Participants at primary care center with CFP test",
+    "page": 6,
     "_check": "page"
    },
-   "task_notes": "Head to head against experts.",
+   "task_notes": "Pre/post (Jan vs Feb) real-world prospective study.",
    "arms": [
     {
-     "arm_id": "T10",
-     "arm_label": "Ophthalmologists",
+     "arm_id": "C7",
+     "arm_label": "Unassisted arm (Jan)",
      "is_baseline": true,
      "control_type": {
-      "value": "expert_benchmark",
-      "quote": "In the head-to-head comparison for 300 pairs of VQA with ophthalmologists, EyeFM-generated answers scored higher",
-      "page": 3,
+      "value": "no_ai_prior",
+      "quote": "assessed by junior eyecare providers alone",
+      "page": 8,
       "proposed": null
      },
      "sample_population": {
-      "value": "ophthalmologists",
-      "quote": "In the head-to-head comparison for 300 pairs of VQA with ophthalmologists, EyeFM-generated answers scored higher",
-      "page": 3,
+      "value": "One junior primary care provider",
+      "quote": "One junior primary care provider and three junior ophthalmologists participated, respectively.",
+      "page": 12,
       "_check": "page"
      },
      "sample_population_type": {
       "value": "professionals_in_domain",
-      "quote": "In the head-to-head comparison for 300 pairs of VQA with ophthalmologists, EyeFM-generated answers scored higher",
-      "page": 3,
+      "quote": "One junior primary care provider",
+      "page": 12,
       "proposed": null,
       "_check": "page"
      },
      "sample_expertise": {
-      "value": "mixed",
-      "quote": "Two junior ophthalmologists and two senior ophthalmologists were invited to participate in the head-to-head comparison",
+      "value": "intermediate",
+      "quote": "One junior primary care provider",
       "page": 12,
       "_check": "page"
      },
      "sample_representativeness": {
       "value": "non_representative_sample",
-      "quote": "Two junior ophthalmologists and two senior ophthalmologists were invited to participate in the head-to-head comparison",
+      "quote": "One junior primary care provider... participated",
       "page": 12,
-      "_check": "page"
+      "_check": "fragments"
      },
      "countries": {
       "value": [
-       "online, unspecified"
+       "China"
       ],
-      "quote": "Two junior ophthalmologists and two senior ophthalmologists were invited to participate in the head-to-head comparison",
+      "quote": "Real-world study (Experiment 2b) was conducted in a primary care center (Haikou Orthopaedics and Diabetes Hospital, China)",
       "page": 12,
       "_check": "page"
      },
      "n_arm": {
-      "value": 4,
-      "quote": "Two junior ophthalmologists and two senior ophthalmologists were invited to participate in the head-to-head comparison",
+      "value": 1,
+      "quote": "One junior primary care provider... participated",
       "page": 12
      },
      "arm_description": {
-      "value": "Unassisted experts",
-      "quote": "In the head-to-head comparison for 300 pairs of VQA with ophthalmologists, EyeFM-generated answers scored higher",
-      "page": 3
+      "value": "Evaluation of patients by the provider alone during the first month.",
+      "quote": "unassisted arm assessed by junior eyecare providers alone",
+      "page": 8
      },
      "arm_notes": null,
      "ai_model": {
       "value": null,
-      "quote": "In the head-to-head comparison for 300 pairs of VQA with ophthalmologists, EyeFM-generated answers scored higher",
-      "page": 3,
-      "_check": "page"
+      "quote": "",
+      "page": 1
      },
      "ai_role": {
       "value": "none",
-      "quote": "In the head-to-head comparison for 300 pairs of VQA with ophthalmologists, EyeFM-generated answers scored higher",
-      "page": 3,
-      "proposed": null,
-      "_check": "page"
+      "quote": "",
+      "page": 1,
+      "proposed": null
      },
      "is_agentic": {
       "value": null,
-      "quote": "In the head-to-head comparison for 300 pairs of VQA with ophthalmologists, EyeFM-generated answers scored higher",
-      "page": 3,
-      "_check": "page"
+      "quote": "",
+      "page": 1
      },
      "ai_measure": {
       "value": null,
-      "quote": "In the head-to-head comparison for 300 pairs of VQA with ophthalmologists, EyeFM-generated answers scored higher",
-      "page": 3,
-      "_check": "page"
+      "quote": "",
+      "page": 1
      },
      "confidence": {
       "arm": {
        "level": "high",
-       "notes": "Clear."
+       "notes": "Provider in the unassisted phase."
       }
      }
     },
     {
-     "arm_id": "T11",
-     "arm_label": "EyeFM",
+     "arm_id": "T7",
+     "arm_label": "EyeFM arm (Feb)",
      "is_baseline": false,
      "control_type": {
       "value": null,
-      "quote": "In the head-to-head comparison for 300 pairs of VQA with ophthalmologists, EyeFM-generated answers scored higher",
-      "page": 3,
+      "quote": "",
+      "page": 1,
       "proposed": null
      },
      "sample_population": {
-      "value": "Retrospective datasets",
-      "quote": "In the head-to-head comparison for 300 pairs of VQA with ophthalmologists, EyeFM-generated answers scored higher",
-      "page": 3,
+      "value": "One junior primary care provider",
+      "quote": "One junior primary care provider and three junior ophthalmologists participated, respectively.",
+      "page": 12,
       "_check": "page"
      },
      "sample_population_type": {
-      "value": "other",
-      "quote": "In the head-to-head comparison for 300 pairs of VQA with ophthalmologists, EyeFM-generated answers scored higher",
-      "page": 3,
-      "proposed": "retrospective datasets",
+      "value": "professionals_in_domain",
+      "quote": "One junior primary care provider",
+      "page": 12,
+      "proposed": null,
       "_check": "page"
      },
      "sample_expertise": {
-      "value": "not_applicable",
-      "quote": "In the head-to-head comparison for 300 pairs of VQA with ophthalmologists, EyeFM-generated answers scored higher",
-      "page": 3,
+      "value": "intermediate",
+      "quote": "One junior primary care provider",
+      "page": 12,
       "_check": "page"
      },
      "sample_representativeness": {
       "value": "non_representative_sample",
-      "quote": "In the head-to-head comparison for 300 pairs of VQA with ophthalmologists, EyeFM-generated answers scored higher",
-      "page": 3,
-      "_check": "page"
+      "quote": "One junior primary care provider... participated",
+      "page": 12,
+      "_check": "fragments"
      },
      "countries": {
       "value": [
-       "online, unspecified"
+       "China"
       ],
-      "quote": "In the head-to-head comparison for 300 pairs of VQA with ophthalmologists, EyeFM-generated answers scored higher",
-      "page": 3,
+      "quote": "primary care center (Haikou Orthopaedics and Diabetes Hospital, China)",
+      "page": 12,
       "_check": "page"
      },
      "n_arm": {
-      "value": null,
-      "quote": "In the head-to-head comparison for 300 pairs of VQA with ophthalmologists, EyeFM-generated answers scored higher",
-      "page": 3
+      "value": 1,
+      "quote": "One junior primary care provider... participated",
+      "page": 12
      },
      "arm_description": {
-      "value": "EyeFM model",
-      "quote": "In the head-to-head comparison for 300 pairs of VQA with ophthalmologists, EyeFM-generated answers scored higher",
-      "page": 3
+      "value": "Evaluation of patients by the provider with EyeFM copilot during the second month.",
+      "quote": "EyeFM arm assessed by junior eyecare providers with EyeFM copilot.",
+      "page": 8
      },
      "arm_notes": null,
      "ai_model": {
       "value": "EyeFM",
-      "quote": "In the head-to-head comparison for 300 pairs of VQA with ophthalmologists, EyeFM-generated answers scored higher",
-      "page": 3,
-      "_check": "page"
+      "quote": "assessed by junior eyecare providers with EyeFM copilot.",
+      "page": 8,
+      "_check": "elsewhere"
      },
      "ai_role": {
-      "value": "ai_only",
-      "quote": "In the head-to-head comparison for 300 pairs of VQA with ophthalmologists, EyeFM-generated answers scored higher",
-      "page": 3,
+      "value": "ai_advice",
+      "quote": "assessed by junior eyecare providers with EyeFM copilot.",
+      "page": 8,
       "proposed": null,
-      "_check": "page"
+      "_check": "elsewhere"
      },
      "is_agentic": {
       "value": false,
-      "quote": "In the head-to-head comparison for 300 pairs of VQA with ophthalmologists, EyeFM-generated answers scored higher",
-      "page": 3,
-      "_check": "page"
+      "quote": "assessed by junior eyecare providers with EyeFM copilot.",
+      "page": 8,
+      "_check": "elsewhere"
      },
      "ai_measure": {
       "value": "experimental_access",
-      "quote": "In the head-to-head comparison for 300 pairs of VQA with ophthalmologists, EyeFM-generated answers scored higher",
-      "page": 3,
-      "_check": "page"
+      "quote": "assessed by junior eyecare providers with EyeFM copilot.",
+      "page": 8,
+      "_check": "elsewhere"
      },
      "confidence": {
       "arm": {
        "level": "high",
-       "notes": "Clear."
+       "notes": "Provider in the AI-assisted phase."
       }
      }
     }
@@ -1525,237 +1697,233 @@
    "confidence": {
     "task": {
      "level": "high",
-     "notes": "Clear."
+     "notes": "Real-world primary care task clearly documented."
     },
     "complexity": {
      "level": "high",
-     "notes": "Clear."
+     "notes": "In-person clinical evaluation."
     }
    }
   },
   {
    "task_id": "T7",
-   "task_name": "rare disease diagnosis",
+   "task_name": "Real-world study at tertiary care center",
    "task_label": {
     "value": "classification_detection",
-    "quote": "zero-shot rare disease diagnosis as a special use case of VQA",
-    "page": 3,
+    "quote": "receiving CFP examination by junior ophthalmologists.",
+    "page": 6,
     "proposed": null,
     "_check": "page"
    },
    "soc_major_group": {
     "value": "29",
-    "quote": "zero-shot rare disease diagnosis as a special use case of VQA",
-    "page": 3,
+    "quote": "three junior ophthalmologists",
+    "page": 12,
     "_check": "page"
    },
    "task_structure": {
     "value": "closed",
-    "quote": "zero-shot rare disease diagnosis as a special use case of VQA, where EyeFM achieved significantly higher accuracy than LLaVA",
-    "page": 3,
+    "quote": "The reference standard of diagnosis was the clinical diagnosis from senior ophthalmologists",
+    "page": 12,
     "_check": "page"
    },
    "task_embodiment": {
-    "value": "remote",
-    "quote": "zero-shot rare disease diagnosis as a special use case of VQA, where EyeFM achieved significantly higher accuracy than LLaVA",
-    "page": 3,
+    "value": "co_present",
+    "quote": "patients with known diabetes undergoing retinal examination by junior eyecare providers",
+    "page": 12,
     "_check": "page"
    },
    "knowledge_education": {
-    "value": "Medical knowledge.",
-    "quote": "zero-shot rare disease diagnosis as a special use case of VQA, where EyeFM achieved significantly higher accuracy than LLaVA",
-    "page": 3,
+    "value": "Junior ophthalmologist evaluating patients for eye diseases.",
+    "quote": "receiving CFP examination by junior ophthalmologists.",
+    "page": 6,
     "_check": "page"
    },
    "goal_path_specification": {
-    "value": "Diagnose rare diseases.",
-    "quote": "zero-shot rare disease diagnosis as a special use case of VQA, where EyeFM achieved significantly higher accuracy than LLaVA",
-    "page": 3,
+    "value": "Detect diseases using CFP and OCT.",
+    "quote": "undergoing both CFP and OCT examination by junior ophthalmologists.",
+    "page": 6,
     "_check": "page"
    },
    "interdependence": {
-    "value": "Independent.",
-    "quote": "zero-shot rare disease diagnosis as a special use case of VQA, where EyeFM achieved significantly higher accuracy than LLaVA",
-    "page": 3,
+    "value": "Independent evaluations.",
+    "quote": "undergoing both CFP and OCT examination",
+    "page": 6,
     "_check": "page"
    },
    "resources_context": {
-    "value": "Medical images.",
-    "quote": "zero-shot rare disease diagnosis as a special use case of VQA, where EyeFM achieved significantly higher accuracy than LLaVA",
-    "page": 3,
+    "value": "CFP and OCT in a tertiary care center.",
+    "quote": "Participants at tertiary care center with both CFP and OCT tests",
+    "page": 6,
     "_check": "page"
    },
-   "task_notes": null,
+   "task_notes": "Pre/post (Jan vs Feb) real-world prospective study.",
    "arms": [
     {
-     "arm_id": "T12",
-     "arm_label": "LLaVA",
+     "arm_id": "C8",
+     "arm_label": "Unassisted arm (Jan)",
      "is_baseline": true,
      "control_type": {
-      "value": "other_ai",
-      "quote": "EyeFM achieved significantly higher accuracy than LLaVA",
-      "page": 3,
+      "value": "no_ai_prior",
+      "quote": "assessed by junior eyecare providers alone",
+      "page": 8,
       "proposed": null
      },
      "sample_population": {
-      "value": "Retrospective datasets",
-      "quote": "rare disease diagnosis test",
-      "page": 3,
-      "_check": "elsewhere"
-     },
-     "sample_population_type": {
-      "value": "other",
-      "quote": "rare disease diagnosis test",
-      "page": 3,
-      "proposed": "retrospective datasets",
-      "_check": "elsewhere"
-     },
-     "sample_expertise": {
-      "value": "not_applicable",
-      "quote": "rare disease diagnosis test",
-      "page": 3,
-      "_check": "elsewhere"
-     },
-     "sample_representativeness": {
-      "value": "non_representative_sample",
-      "quote": "rare disease diagnosis test",
-      "page": 3,
-      "_check": "elsewhere"
-     },
-     "countries": {
-      "value": [
-       "online, unspecified"
-      ],
-      "quote": "rare disease diagnosis test",
-      "page": 3,
-      "_check": "elsewhere"
-     },
-     "n_arm": {
-      "value": null,
-      "quote": "rare disease diagnosis test",
-      "page": 3
-     },
-     "arm_description": {
-      "value": "LLaVA model",
-      "quote": "EyeFM achieved significantly higher accuracy than LLaVA",
-      "page": 3
-     },
-     "arm_notes": null,
-     "ai_model": {
-      "value": "LLaVA",
-      "quote": "EyeFM achieved significantly higher accuracy than LLaVA",
-      "page": 3,
+      "value": "three junior ophthalmologists",
+      "quote": "three junior ophthalmologists participated, respectively.",
+      "page": 12,
       "_check": "page"
      },
-     "ai_role": {
-      "value": "ai_only",
-      "quote": "EyeFM achieved significantly higher accuracy than LLaVA",
-      "page": 3,
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "three junior ophthalmologists",
+      "page": 12,
       "proposed": null,
       "_check": "page"
      },
-     "is_agentic": {
-      "value": false,
-      "quote": "EyeFM achieved significantly higher accuracy than LLaVA",
-      "page": 3,
+     "sample_expertise": {
+      "value": "intermediate",
+      "quote": "three junior ophthalmologists",
+      "page": 12,
       "_check": "page"
      },
-     "ai_measure": {
-      "value": "experimental_access",
-      "quote": "EyeFM achieved significantly higher accuracy than LLaVA",
-      "page": 3,
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "three junior ophthalmologists participated",
+      "page": 12,
       "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "China"
+      ],
+      "quote": "tertiary care center (Shanghai Health and Medical Centre, China).",
+      "page": 12,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": 3,
+      "quote": "three junior ophthalmologists participated",
+      "page": 12
+     },
+     "arm_description": {
+      "value": "Evaluations conducted alone during the first month.",
+      "quote": "unassisted arm assessed by junior eyecare providers alone",
+      "page": 8
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": null,
+      "quote": "",
+      "page": 1
+     },
+     "ai_role": {
+      "value": "none",
+      "quote": "",
+      "page": 1,
+      "proposed": null
+     },
+     "is_agentic": {
+      "value": null,
+      "quote": "",
+      "page": 1
+     },
+     "ai_measure": {
+      "value": null,
+      "quote": "",
+      "page": 1
      },
      "confidence": {
       "arm": {
        "level": "high",
-       "notes": "Clear."
+       "notes": "Clearly described."
       }
      }
     },
     {
-     "arm_id": "T13",
-     "arm_label": "EyeFM",
+     "arm_id": "T8",
+     "arm_label": "EyeFM arm (Feb)",
      "is_baseline": false,
      "control_type": {
       "value": null,
-      "quote": "EyeFM achieved significantly higher accuracy than LLaVA",
-      "page": 3,
+      "quote": "",
+      "page": 1,
       "proposed": null
      },
      "sample_population": {
-      "value": "Retrospective datasets",
-      "quote": "rare disease diagnosis test",
-      "page": 3,
-      "_check": "elsewhere"
+      "value": "three junior ophthalmologists",
+      "quote": "three junior ophthalmologists participated",
+      "page": 12,
+      "_check": "page"
      },
      "sample_population_type": {
-      "value": "other",
-      "quote": "rare disease diagnosis test",
-      "page": 3,
-      "proposed": "retrospective datasets",
-      "_check": "elsewhere"
+      "value": "professionals_in_domain",
+      "quote": "three junior ophthalmologists",
+      "page": 12,
+      "proposed": null,
+      "_check": "page"
      },
      "sample_expertise": {
-      "value": "not_applicable",
-      "quote": "rare disease diagnosis test",
-      "page": 3,
-      "_check": "elsewhere"
+      "value": "intermediate",
+      "quote": "three junior ophthalmologists",
+      "page": 12,
+      "_check": "page"
      },
      "sample_representativeness": {
       "value": "non_representative_sample",
-      "quote": "rare disease diagnosis test",
-      "page": 3,
-      "_check": "elsewhere"
+      "quote": "three junior ophthalmologists participated",
+      "page": 12,
+      "_check": "page"
      },
      "countries": {
       "value": [
-       "online, unspecified"
+       "China"
       ],
-      "quote": "rare disease diagnosis test",
-      "page": 3,
-      "_check": "elsewhere"
+      "quote": "tertiary care center (Shanghai Health and Medical Centre, China).",
+      "page": 12,
+      "_check": "page"
      },
      "n_arm": {
-      "value": null,
-      "quote": "rare disease diagnosis test",
-      "page": 3
+      "value": 3,
+      "quote": "three junior ophthalmologists participated",
+      "page": 12
      },
      "arm_description": {
-      "value": "EyeFM model",
-      "quote": "EyeFM achieved significantly higher accuracy than LLaVA",
-      "page": 3
+      "value": "Evaluations conducted with the copilot during the second month.",
+      "quote": "EyeFM arm assessed by junior eyecare providers with EyeFM copilot.",
+      "page": 8
      },
      "arm_notes": null,
      "ai_model": {
       "value": "EyeFM",
-      "quote": "EyeFM achieved significantly higher accuracy than LLaVA",
-      "page": 3,
-      "_check": "page"
+      "quote": "assessed by junior eyecare providers with EyeFM copilot.",
+      "page": 8,
+      "_check": "elsewhere"
      },
      "ai_role": {
-      "value": "ai_only",
-      "quote": "EyeFM achieved significantly higher accuracy than LLaVA",
-      "page": 3,
+      "value": "ai_advice",
+      "quote": "assessed by junior eyecare providers with EyeFM copilot.",
+      "page": 8,
       "proposed": null,
-      "_check": "page"
+      "_check": "elsewhere"
      },
      "is_agentic": {
       "value": false,
-      "quote": "EyeFM achieved significantly higher accuracy than LLaVA",
-      "page": 3,
-      "_check": "page"
+      "quote": "assessed by junior eyecare providers with EyeFM copilot.",
+      "page": 8,
+      "_check": "elsewhere"
      },
      "ai_measure": {
       "value": "experimental_access",
-      "quote": "EyeFM achieved significantly higher accuracy than LLaVA",
-      "page": 3,
-      "_check": "page"
+      "quote": "assessed by junior eyecare providers with EyeFM copilot.",
+      "page": 8,
+      "_check": "elsewhere"
      },
      "confidence": {
       "arm": {
        "level": "high",
-       "notes": "Clear."
+       "notes": "Clearly described."
       }
      }
     }
@@ -1763,1672 +1931,103 @@
    "confidence": {
     "task": {
      "level": "high",
-     "notes": "Clear."
+     "notes": "Real-world tertiary care task explicitly detailed."
     },
     "complexity": {
      "level": "high",
-     "notes": "Clear."
+     "notes": "Clinical evaluations with multimodal tests."
     }
    }
   },
   {
    "task_id": "T8",
-   "task_name": "Multicountry reader study for single-modality disease detection",
+   "task_name": "Double-masked RCT",
    "task_label": {
     "value": "classification_detection",
-    "quote": "single- and cross-modality disease detection",
-    "page": 5,
+    "quote": "focus on disease screening and management",
+    "page": 3,
     "proposed": null,
-    "model_quote": "single-modality and cross-modality disease detection",
+    "model_quote": "fundus disease screening and management",
     "_check": "snapped"
    },
    "soc_major_group": {
     "value": "29",
-    "quote": "single- and cross-modality disease detection",
-    "page": 5,
-    "model_quote": "single-modality and cross-modality disease detection",
-    "_check": "snapped"
+    "quote": "standard screening by ophthalmologists alone",
+    "page": 4,
+    "_check": "elsewhere"
    },
    "task_structure": {
     "value": "closed",
-    "quote": "single- and cross-modality disease detection",
-    "page": 5,
-    "model_quote": "single-modality and cross-modality disease detection",
-    "_check": "snapped"
-   },
-   "task_embodiment": {
-    "value": "remote",
-    "quote": "A total of 44 ophthalmologists from six countries across Asia, Africa, Europe and North America were invited for the multicountry reader studies",
-    "page": 3,
-    "_check": "page"
-   },
-   "knowledge_education": {
-    "value": "Ophthalmological expertise.",
-    "quote": "A total of 44 ophthalmologists from six countries across Asia, Africa, Europe and North America were invited for the multicountry reader studies",
-    "page": 3,
-    "_check": "page"
-   },
-   "goal_path_specification": {
-    "value": "Detect diseases from cases.",
-    "quote": "single- and cross-modality disease detection",
-    "page": 5,
-    "model_quote": "single-modality and cross-modality disease detection",
-    "_check": "snapped"
-   },
-   "interdependence": {
-    "value": "Independent.",
-    "quote": "single- and cross-modality disease detection",
-    "page": 5,
-    "model_quote": "single-modality and cross-modality disease detection",
-    "_check": "snapped"
-   },
-   "resources_context": {
-    "value": "Cases in the reader study.",
-    "quote": "single- and cross-modality disease detection",
-    "page": 5,
-    "model_quote": "single-modality and cross-modality disease detection",
-    "_check": "snapped"
-   },
-   "task_notes": null,
-   "arms": [
-    {
-     "arm_id": "T14",
-     "arm_label": "Ophthalmologists alone",
-     "is_baseline": true,
-     "control_type": {
-      "value": "no_ai_concurrent",
-      "quote": "Compared to performing alone, ophthalmologists with EyeFM copilot showed a significant increase in sensitivity",
-      "page": 3,
-      "proposed": null
-     },
-     "sample_population": {
-      "value": "ophthalmologists",
-      "quote": "A total of 44 ophthalmologists from six countries across Asia, Africa, Europe and North America were invited for the multicountry reader studies",
-      "page": 3,
-      "_check": "page"
-     },
-     "sample_population_type": {
-      "value": "professionals_in_domain",
-      "quote": "A total of 44 ophthalmologists from six countries across Asia, Africa, Europe and North America were invited for the multicountry reader studies",
-      "page": 3,
-      "proposed": null,
-      "_check": "page"
-     },
-     "sample_expertise": {
-      "value": "mixed",
-      "quote": "Three junior ophthalmologists with fewer than 5 years of retinal image reading experience and three senior ophthalmologists with more than 5 years",
-      "page": 12,
-      "_check": "page"
-     },
-     "sample_representativeness": {
-      "value": "non_representative_sample",
-      "quote": "A total of 44 ophthalmologists from six countries across Asia, Africa, Europe and North America were invited for the multicountry reader studies",
-      "page": 3,
-      "_check": "page"
-     },
-     "countries": {
-      "value": [
-       "United States",
-       "China",
-       "India",
-       "Malaysia",
-       "Denmark",
-       "Equatorial Guinea"
-      ],
-      "quote": "United States; Shanghai Health and Medical Centre, China; Sankara Nethralaya, India; and University of Malaya Medical Centre, Malaysia. Four junior ophthalmologists and two senior ophthalmologists were recruited from Odense University Hospital, Denmark. Owing to the limited number of ophthalmologists, one junior ophthalmologist and one senior ophthalmologist were recruited from Malabo Regional Hospital, Equatorial Guinea.",
-      "page": 12,
-      "_check": "page"
-     },
-     "n_arm": {
-      "value": 32,
-      "quote": "we invited 32 ophthalmologists from six countries",
-      "page": 12
-     },
-     "arm_description": {
-      "value": "Performing alone",
-      "quote": "Compared to performing alone, ophthalmologists with EyeFM copilot showed a significant increase in sensitivity",
-      "page": 3
-     },
-     "arm_notes": null,
-     "ai_model": {
-      "value": null,
-      "quote": "Compared to performing alone, ophthalmologists with EyeFM copilot showed a significant increase in sensitivity",
-      "page": 3,
-      "_check": "page"
-     },
-     "ai_role": {
-      "value": "none",
-      "quote": "Compared to performing alone, ophthalmologists with EyeFM copilot showed a significant increase in sensitivity",
-      "page": 3,
-      "proposed": null,
-      "_check": "page"
-     },
-     "is_agentic": {
-      "value": null,
-      "quote": "Compared to performing alone, ophthalmologists with EyeFM copilot showed a significant increase in sensitivity",
-      "page": 3,
-      "_check": "page"
-     },
-     "ai_measure": {
-      "value": null,
-      "quote": "Compared to performing alone, ophthalmologists with EyeFM copilot showed a significant increase in sensitivity",
-      "page": 3,
-      "_check": "page"
-     },
-     "confidence": {
-      "arm": {
-       "level": "high",
-       "notes": "Clear."
-      }
-     }
-    },
-    {
-     "arm_id": "T15",
-     "arm_label": "EyeFM aided (original)",
-     "is_baseline": false,
-     "control_type": {
-      "value": null,
-      "quote": "Compared to performing alone, ophthalmologists with EyeFM copilot showed a significant increase in sensitivity",
-      "page": 3,
-      "proposed": null
-     },
-     "sample_population": {
-      "value": "ophthalmologists",
-      "quote": "A total of 44 ophthalmologists from six countries across Asia, Africa, Europe and North America were invited for the multicountry reader studies",
-      "page": 3,
-      "_check": "page"
-     },
-     "sample_population_type": {
-      "value": "professionals_in_domain",
-      "quote": "A total of 44 ophthalmologists from six countries across Asia, Africa, Europe and North America were invited for the multicountry reader studies",
-      "page": 3,
-      "proposed": null,
-      "_check": "page"
-     },
-     "sample_expertise": {
-      "value": "mixed",
-      "quote": "Three junior ophthalmologists with fewer than 5 years of retinal image reading experience and three senior ophthalmologists with more than 5 years",
-      "page": 12,
-      "_check": "page"
-     },
-     "sample_representativeness": {
-      "value": "non_representative_sample",
-      "quote": "A total of 44 ophthalmologists from six countries across Asia, Africa, Europe and North America were invited for the multicountry reader studies",
-      "page": 3,
-      "_check": "page"
-     },
-     "countries": {
-      "value": [
-       "United States",
-       "China",
-       "India",
-       "Malaysia",
-       "Denmark",
-       "Equatorial Guinea"
-      ],
-      "quote": "United States; Shanghai Health and Medical Centre, China; Sankara Nethralaya, India; and University of Malaya Medical Centre, Malaysia. Four junior ophthalmologists and two senior ophthalmologists were recruited from Odense University Hospital, Denmark. Owing to the limited number of ophthalmologists, one junior ophthalmologist and one senior ophthalmologist were recruited from Malabo Regional Hospital, Equatorial Guinea.",
-      "page": 12,
-      "_check": "page"
-     },
-     "n_arm": {
-      "value": 32,
-      "quote": "we invited 32 ophthalmologists from six countries",
-      "page": 12
-     },
-     "arm_description": {
-      "value": "EyeFM copilot (original version)",
-      "quote": "Compared to performing alone, ophthalmologists with EyeFM copilot showed a significant increase in sensitivity",
-      "page": 3
-     },
-     "arm_notes": null,
-     "ai_model": {
-      "value": "EyeFM original version",
-      "quote": "ophthalmologists with the assistance of the EyeFM original version",
-      "page": 8,
-      "_check": "page"
-     },
-     "ai_role": {
-      "value": "ai_advice",
-      "quote": "ophthalmologists with EyeFM copilot",
-      "page": 3,
-      "proposed": null,
-      "_check": "page"
-     },
-     "is_agentic": {
-      "value": false,
-      "quote": "ophthalmologists with EyeFM copilot",
-      "page": 3,
-      "_check": "page"
-     },
-     "ai_measure": {
-      "value": "experimental_access",
-      "quote": "ophthalmologists with EyeFM copilot",
-      "page": 3,
-      "_check": "page"
-     },
-     "confidence": {
-      "arm": {
-       "level": "high",
-       "notes": "Clear."
-      }
-     }
-    },
-    {
-     "arm_id": "T16",
-     "arm_label": "EyeFM aided (human-in-the-loop)",
-     "is_baseline": false,
-     "control_type": {
-      "value": null,
-      "quote": "increased sensitivity was found when ophthalmologists were copiloted by the human-in-the-loop version of EyeFM compared to the original version.",
-      "page": 3,
-      "proposed": null
-     },
-     "sample_population": {
-      "value": "ophthalmologists",
-      "quote": "A total of 44 ophthalmologists from six countries across Asia, Africa, Europe and North America were invited for the multicountry reader studies",
-      "page": 3,
-      "_check": "page"
-     },
-     "sample_population_type": {
-      "value": "professionals_in_domain",
-      "quote": "A total of 44 ophthalmologists from six countries across Asia, Africa, Europe and North America were invited for the multicountry reader studies",
-      "page": 3,
-      "proposed": null,
-      "_check": "page"
-     },
-     "sample_expertise": {
-      "value": "mixed",
-      "quote": "Three junior ophthalmologists with fewer than 5 years of retinal image reading experience and three senior ophthalmologists with more than 5 years",
-      "page": 12,
-      "_check": "page"
-     },
-     "sample_representativeness": {
-      "value": "non_representative_sample",
-      "quote": "A total of 44 ophthalmologists from six countries across Asia, Africa, Europe and North America were invited for the multicountry reader studies",
-      "page": 3,
-      "_check": "page"
-     },
-     "countries": {
-      "value": [
-       "United States",
-       "China",
-       "India",
-       "Malaysia",
-       "Denmark",
-       "Equatorial Guinea"
-      ],
-      "quote": "United States; Shanghai Health and Medical Centre, China; Sankara Nethralaya, India; and University of Malaya Medical Centre, Malaysia. Four junior ophthalmologists and two senior ophthalmologists were recruited from Odense University Hospital, Denmark. Owing to the limited number of ophthalmologists, one junior ophthalmologist and one senior ophthalmologist were recruited from Malabo Regional Hospital, Equatorial Guinea.",
-      "page": 12,
-      "_check": "page"
-     },
-     "n_arm": {
-      "value": 32,
-      "quote": "we invited 32 ophthalmologists from six countries",
-      "page": 12
-     },
-     "arm_description": {
-      "value": "EyeFM copilot (human-in-the-loop version)",
-      "quote": "increased sensitivity was found when ophthalmologists were copiloted by the human-in-the-loop version of EyeFM compared to the original version.",
-      "page": 3
-     },
-     "arm_notes": null,
-     "ai_model": {
-      "value": "human-in-the-loop version of EyeFM",
-      "quote": "increased sensitivity was found when ophthalmologists were copiloted by the human-in-the-loop version of EyeFM compared to the original version.",
-      "page": 3,
-      "_check": "page"
-     },
-     "ai_role": {
-      "value": "ai_advice",
-      "quote": "ophthalmologists were copiloted by the human-in-the-loop version of EyeFM",
-      "page": 3,
-      "proposed": null,
-      "_check": "page"
-     },
-     "is_agentic": {
-      "value": false,
-      "quote": "ophthalmologists were copiloted by the human-in-the-loop version of EyeFM",
-      "page": 3,
-      "_check": "page"
-     },
-     "ai_measure": {
-      "value": "experimental_access",
-      "quote": "ophthalmologists were copiloted by the human-in-the-loop version of EyeFM",
-      "page": 3,
-      "_check": "page"
-     },
-     "confidence": {
-      "arm": {
-       "level": "high",
-       "notes": "Clear."
-      }
-     }
-    },
-    {
-     "arm_id": "T17",
-     "arm_label": "EyeFM model (original)",
-     "is_baseline": true,
-     "control_type": {
-      "value": "other_ai",
-      "quote": "along with performance of the EyeFM original model",
-      "page": 5,
-      "proposed": null
-     },
-     "sample_population": {
-      "value": "Retrospective datasets",
-      "quote": "along with performance of the EyeFM original model",
-      "page": 5,
-      "_check": "page"
-     },
-     "sample_population_type": {
-      "value": "other",
-      "quote": "along with performance of the EyeFM original model",
-      "page": 5,
-      "proposed": "retrospective datasets",
-      "_check": "page"
-     },
-     "sample_expertise": {
-      "value": "not_applicable",
-      "quote": "along with performance of the EyeFM original model",
-      "page": 5,
-      "_check": "page"
-     },
-     "sample_representativeness": {
-      "value": "non_representative_sample",
-      "quote": "along with performance of the EyeFM original model",
-      "page": 5,
-      "_check": "page"
-     },
-     "countries": {
-      "value": [
-       "online, unspecified"
-      ],
-      "quote": "along with performance of the EyeFM original model",
-      "page": 5,
-      "_check": "page"
-     },
-     "n_arm": {
-      "value": null,
-      "quote": "along with performance of the EyeFM original model",
-      "page": 5
-     },
-     "arm_description": {
-      "value": "EyeFM model output without human",
-      "quote": "along with performance of the EyeFM original model",
-      "page": 5
-     },
-     "arm_notes": null,
-     "ai_model": {
-      "value": "EyeFM original model",
-      "quote": "along with performance of the EyeFM original model",
-      "page": 5,
-      "_check": "page"
-     },
-     "ai_role": {
-      "value": "ai_only",
-      "quote": "along with performance of the EyeFM original model",
-      "page": 5,
-      "proposed": null,
-      "_check": "page"
-     },
-     "is_agentic": {
-      "value": false,
-      "quote": "along with performance of the EyeFM original model",
-      "page": 5,
-      "_check": "page"
-     },
-     "ai_measure": {
-      "value": "experimental_access",
-      "quote": "along with performance of the EyeFM original model",
-      "page": 5,
-      "_check": "page"
-     },
-     "confidence": {
-      "arm": {
-       "level": "high",
-       "notes": "Clear."
-      }
-     }
-    },
-    {
-     "arm_id": "T18",
-     "arm_label": "EyeFM model (human-in-the-loop)",
-     "is_baseline": false,
-     "control_type": {
-      "value": null,
-      "quote": "along with performance of the EyeFM original model... and EyeFM human-in-the-loop",
-      "page": 5,
-      "proposed": null
-     },
-     "sample_population": {
-      "value": "Retrospective datasets",
-      "quote": "along with performance of the EyeFM original model... and EyeFM human-in-the-loop",
-      "page": 5,
-      "_check": "fragments"
-     },
-     "sample_population_type": {
-      "value": "other",
-      "quote": "along with performance of the EyeFM original model... and EyeFM human-in-the-loop",
-      "page": 5,
-      "proposed": "retrospective datasets",
-      "_check": "fragments"
-     },
-     "sample_expertise": {
-      "value": "not_applicable",
-      "quote": "along with performance of the EyeFM original model... and EyeFM human-in-the-loop",
-      "page": 5,
-      "_check": "fragments"
-     },
-     "sample_representativeness": {
-      "value": "non_representative_sample",
-      "quote": "along with performance of the EyeFM original model... and EyeFM human-in-the-loop",
-      "page": 5,
-      "_check": "fragments"
-     },
-     "countries": {
-      "value": [
-       "online, unspecified"
-      ],
-      "quote": "along with performance of the EyeFM original model... and EyeFM human-in-the-loop",
-      "page": 5,
-      "_check": "fragments"
-     },
-     "n_arm": {
-      "value": null,
-      "quote": "along with performance of the EyeFM original model... and EyeFM human-in-the-loop",
-      "page": 5
-     },
-     "arm_description": {
-      "value": "EyeFM human-in-the-loop model output",
-      "quote": "along with performance of the EyeFM original model... and EyeFM human-in-the-loop",
-      "page": 5
-     },
-     "arm_notes": null,
-     "ai_model": {
-      "value": "EyeFM human-in-the-loop",
-      "quote": "along with performance of the EyeFM original model... and EyeFM human-in-the-loop",
-      "page": 5,
-      "_check": "fragments"
-     },
-     "ai_role": {
-      "value": "ai_only",
-      "quote": "along with performance of the EyeFM original model... and EyeFM human-in-the-loop",
-      "page": 5,
-      "proposed": null,
-      "_check": "fragments"
-     },
-     "is_agentic": {
-      "value": false,
-      "quote": "along with performance of the EyeFM original model... and EyeFM human-in-the-loop",
-      "page": 5,
-      "_check": "fragments"
-     },
-     "ai_measure": {
-      "value": "experimental_access",
-      "quote": "along with performance of the EyeFM original model... and EyeFM human-in-the-loop",
-      "page": 5,
-      "_check": "fragments"
-     },
-     "confidence": {
-      "arm": {
-       "level": "high",
-       "notes": "Clear."
-      }
-     }
-    }
-   ],
-   "confidence": {
-    "task": {
-     "level": "high",
-     "notes": "Clear."
-    },
-    "complexity": {
-     "level": "high",
-     "notes": "Clear."
-    }
-   }
-  },
-  {
-   "task_id": "T9",
-   "task_name": "Multicountry reader study for cross-modality disease detection",
-   "task_label": {
-    "value": "classification_detection",
-    "quote": "For cross-modality disease detection, compared to ophthalmologists alone",
-    "page": 3,
-    "proposed": null,
-    "_check": "page"
-   },
-   "soc_major_group": {
-    "value": "29",
-    "quote": "For cross-modality disease detection, compared to ophthalmologists alone",
-    "page": 3,
-    "_check": "page"
-   },
-   "task_structure": {
-    "value": "closed",
-    "quote": "For cross-modality disease detection, compared to ophthalmologists alone",
-    "page": 3,
-    "_check": "page"
-   },
-   "task_embodiment": {
-    "value": "remote",
-    "quote": "For cross-modality disease detection, compared to ophthalmologists alone",
-    "page": 3,
-    "_check": "page"
-   },
-   "knowledge_education": {
-    "value": "Ophthalmological expertise.",
-    "quote": "For cross-modality disease detection, compared to ophthalmologists alone",
-    "page": 3,
-    "_check": "page"
-   },
-   "goal_path_specification": {
-    "value": "Detect diseases using cross-modality features.",
-    "quote": "For cross-modality disease detection, compared to ophthalmologists alone",
-    "page": 3,
-    "_check": "page"
-   },
-   "interdependence": {
-    "value": "Independent.",
-    "quote": "For cross-modality disease detection, compared to ophthalmologists alone",
-    "page": 3,
-    "_check": "page"
-   },
-   "resources_context": {
-    "value": "Reader study cases.",
-    "quote": "For cross-modality disease detection, compared to ophthalmologists alone",
-    "page": 3,
-    "_check": "page"
-   },
-   "task_notes": "Cross-modality.",
-   "arms": [
-    {
-     "arm_id": "T19",
-     "arm_label": "Ophthalmologists reading CFP alone",
-     "is_baseline": true,
-     "control_type": {
-      "value": "no_ai_concurrent",
-      "quote": "For cross-modality disease detection, compared to ophthalmologists alone",
-      "page": 3,
-      "proposed": null
-     },
-     "sample_population": {
-      "value": "ophthalmologists",
-      "quote": "For cross-modality disease detection, compared to ophthalmologists alone",
-      "page": 3,
-      "_check": "page"
-     },
-     "sample_population_type": {
-      "value": "professionals_in_domain",
-      "quote": "For cross-modality disease detection, compared to ophthalmologists alone",
-      "page": 3,
-      "proposed": null,
-      "_check": "page"
-     },
-     "sample_expertise": {
-      "value": "mixed",
-      "quote": "For cross-modality disease detection, compared to ophthalmologists alone",
-      "page": 3,
-      "_check": "page"
-     },
-     "sample_representativeness": {
-      "value": "non_representative_sample",
-      "quote": "For cross-modality disease detection, compared to ophthalmologists alone",
-      "page": 3,
-      "_check": "page"
-     },
-     "countries": {
-      "value": [
-       "United States",
-       "China",
-       "India",
-       "Malaysia",
-       "Denmark",
-       "Equatorial Guinea"
-      ],
-      "quote": "United States; Shanghai Health and Medical Centre, China; Sankara Nethralaya, India; and University of Malaya Medical Centre, Malaysia. Four junior ophthalmologists and two senior ophthalmologists were recruited from Odense University Hospital, Denmark. Owing to the limited number of ophthalmologists, one junior ophthalmologist and one senior ophthalmologist were recruited from Malabo Regional Hospital, Equatorial Guinea.",
-      "page": 12,
-      "_check": "page"
-     },
-     "n_arm": {
-      "value": 32,
-      "quote": "we invited 32 ophthalmologists from six countries",
-      "page": 12
-     },
-     "arm_description": {
-      "value": "Reading CFP alone",
-      "quote": "For cross-modality disease detection, compared to ophthalmologists alone",
-      "page": 3
-     },
-     "arm_notes": null,
-     "ai_model": {
-      "value": null,
-      "quote": "For cross-modality disease detection, compared to ophthalmologists alone",
-      "page": 3,
-      "_check": "page"
-     },
-     "ai_role": {
-      "value": "none",
-      "quote": "For cross-modality disease detection, compared to ophthalmologists alone",
-      "page": 3,
-      "proposed": null,
-      "_check": "page"
-     },
-     "is_agentic": {
-      "value": null,
-      "quote": "For cross-modality disease detection, compared to ophthalmologists alone",
-      "page": 3,
-      "_check": "page"
-     },
-     "ai_measure": {
-      "value": null,
-      "quote": "For cross-modality disease detection, compared to ophthalmologists alone",
-      "page": 3,
-      "_check": "page"
-     },
-     "confidence": {
-      "arm": {
-       "level": "high",
-       "notes": "Clear."
-      }
-     }
-    },
-    {
-     "arm_id": "T20",
-     "arm_label": "EyeFM aided (reading CFP)",
-     "is_baseline": false,
-     "control_type": {
-      "value": null,
-      "quote": "ophthalmologists reading CFP with EyeFM copilot",
-      "page": 5,
-      "proposed": null
-     },
-     "sample_population": {
-      "value": "ophthalmologists",
-      "quote": "ophthalmologists reading CFP with EyeFM copilot",
-      "page": 5,
-      "_check": "page"
-     },
-     "sample_population_type": {
-      "value": "professionals_in_domain",
-      "quote": "ophthalmologists reading CFP with EyeFM copilot",
-      "page": 5,
-      "proposed": null,
-      "_check": "page"
-     },
-     "sample_expertise": {
-      "value": "mixed",
-      "quote": "ophthalmologists reading CFP with EyeFM copilot",
-      "page": 5,
-      "_check": "page"
-     },
-     "sample_representativeness": {
-      "value": "non_representative_sample",
-      "quote": "ophthalmologists reading CFP with EyeFM copilot",
-      "page": 5,
-      "_check": "page"
-     },
-     "countries": {
-      "value": [
-       "United States",
-       "China",
-       "India",
-       "Malaysia",
-       "Denmark",
-       "Equatorial Guinea"
-      ],
-      "quote": "United States; Shanghai Health and Medical Centre, China; Sankara Nethralaya, India; and University of Malaya Medical Centre, Malaysia. Four junior ophthalmologists and two senior ophthalmologists were recruited from Odense University Hospital, Denmark. Owing to the limited number of ophthalmologists, one junior ophthalmologist and one senior ophthalmologist were recruited from Malabo Regional Hospital, Equatorial Guinea.",
-      "page": 12,
-      "_check": "page"
-     },
-     "n_arm": {
-      "value": 32,
-      "quote": "we invited 32 ophthalmologists from six countries",
-      "page": 12
-     },
-     "arm_description": {
-      "value": "Reading CFP with EyeFM copilot",
-      "quote": "ophthalmologists reading CFP with EyeFM copilot",
-      "page": 5
-     },
-     "arm_notes": null,
-     "ai_model": {
-      "value": "EyeFM",
-      "quote": "ophthalmologists reading CFP with EyeFM copilot",
-      "page": 5,
-      "_check": "page"
-     },
-     "ai_role": {
-      "value": "ai_advice",
-      "quote": "ophthalmologists reading CFP with EyeFM copilot",
-      "page": 5,
-      "proposed": null,
-      "_check": "page"
-     },
-     "is_agentic": {
-      "value": false,
-      "quote": "ophthalmologists reading CFP with EyeFM copilot",
-      "page": 5,
-      "_check": "page"
-     },
-     "ai_measure": {
-      "value": "experimental_access",
-      "quote": "ophthalmologists reading CFP with EyeFM copilot",
-      "page": 5,
-      "_check": "page"
-     },
-     "confidence": {
-      "arm": {
-       "level": "high",
-       "notes": "Clear."
-      }
-     }
-    },
-    {
-     "arm_id": "T21",
-     "arm_label": "Ophthalmologists reading OCT alone",
-     "is_baseline": true,
-     "control_type": {
-      "value": "expert_benchmark",
-      "quote": "Although this sensitivity was still lower than reading OCT directly",
-      "page": 5,
-      "proposed": null
-     },
-     "sample_population": {
-      "value": "ophthalmologists",
-      "quote": "Although this sensitivity was still lower than reading OCT directly",
-      "page": 5,
-      "_check": "page"
-     },
-     "sample_population_type": {
-      "value": "professionals_in_domain",
-      "quote": "Although this sensitivity was still lower than reading OCT directly",
-      "page": 5,
-      "proposed": null,
-      "_check": "page"
-     },
-     "sample_expertise": {
-      "value": "mixed",
-      "quote": "Although this sensitivity was still lower than reading OCT directly",
-      "page": 5,
-      "_check": "page"
-     },
-     "sample_representativeness": {
-      "value": "non_representative_sample",
-      "quote": "Although this sensitivity was still lower than reading OCT directly",
-      "page": 5,
-      "_check": "page"
-     },
-     "countries": {
-      "value": [
-       "United States",
-       "China",
-       "India",
-       "Malaysia",
-       "Denmark",
-       "Equatorial Guinea"
-      ],
-      "quote": "United States; Shanghai Health and Medical Centre, China; Sankara Nethralaya, India; and University of Malaya Medical Centre, Malaysia. Four junior ophthalmologists and two senior ophthalmologists were recruited from Odense University Hospital, Denmark. Owing to the limited number of ophthalmologists, one junior ophthalmologist and one senior ophthalmologist were recruited from Malabo Regional Hospital, Equatorial Guinea.",
-      "page": 12,
-      "_check": "page"
-     },
-     "n_arm": {
-      "value": 32,
-      "quote": "we invited 32 ophthalmologists from six countries",
-      "page": 12
-     },
-     "arm_description": {
-      "value": "Reading OCT alone",
-      "quote": "Although this sensitivity was still lower than reading OCT directly",
-      "page": 5
-     },
-     "arm_notes": null,
-     "ai_model": {
-      "value": null,
-      "quote": "Although this sensitivity was still lower than reading OCT directly",
-      "page": 5,
-      "_check": "page"
-     },
-     "ai_role": {
-      "value": "none",
-      "quote": "Although this sensitivity was still lower than reading OCT directly",
-      "page": 5,
-      "proposed": null,
-      "_check": "page"
-     },
-     "is_agentic": {
-      "value": null,
-      "quote": "Although this sensitivity was still lower than reading OCT directly",
-      "page": 5,
-      "_check": "page"
-     },
-     "ai_measure": {
-      "value": null,
-      "quote": "Although this sensitivity was still lower than reading OCT directly",
-      "page": 5,
-      "_check": "page"
-     },
-     "confidence": {
-      "arm": {
-       "level": "high",
-       "notes": "Clear."
-      }
-     }
-    }
-   ],
-   "confidence": {
-    "task": {
-     "level": "high",
-     "notes": "Clear."
-    },
-    "complexity": {
-     "level": "high",
-     "notes": "Clear."
-    }
-   }
-  },
-  {
-   "task_id": "T10",
-   "task_name": "Reader study for rare disease diagnosis",
-   "task_label": {
-    "value": "classification_detection",
-    "quote": "ophthalmologists with EyeFM copilot also showed increased accuracy in rare disease diagnosis test when compared to ophthalmologists without copilot",
-    "page": 5,
-    "proposed": null,
-    "_check": "page"
-   },
-   "soc_major_group": {
-    "value": "29",
-    "quote": "ophthalmologists with EyeFM copilot also showed increased accuracy in rare disease diagnosis test when compared to ophthalmologists without copilot",
-    "page": 5,
-    "_check": "page"
-   },
-   "task_structure": {
-    "value": "closed",
-    "quote": "ophthalmologists with EyeFM copilot also showed increased accuracy in rare disease diagnosis test when compared to ophthalmologists without copilot",
-    "page": 5,
-    "_check": "page"
-   },
-   "task_embodiment": {
-    "value": "remote",
-    "quote": "ophthalmologists with EyeFM copilot also showed increased accuracy in rare disease diagnosis test when compared to ophthalmologists without copilot",
-    "page": 5,
-    "_check": "page"
-   },
-   "knowledge_education": {
-    "value": "Ophthalmological expertise.",
-    "quote": "ophthalmologists with EyeFM copilot also showed increased accuracy in rare disease diagnosis test when compared to ophthalmologists without copilot",
-    "page": 5,
-    "_check": "page"
-   },
-   "goal_path_specification": {
-    "value": "Diagnose rare diseases.",
-    "quote": "ophthalmologists with EyeFM copilot also showed increased accuracy in rare disease diagnosis test when compared to ophthalmologists without copilot",
-    "page": 5,
-    "_check": "page"
-   },
-   "interdependence": {
-    "value": "Independent.",
-    "quote": "ophthalmologists with EyeFM copilot also showed increased accuracy in rare disease diagnosis test when compared to ophthalmologists without copilot",
-    "page": 5,
-    "_check": "page"
-   },
-   "resources_context": {
-    "value": "Cases in the reader study.",
-    "quote": "ophthalmologists with EyeFM copilot also showed increased accuracy in rare disease diagnosis test when compared to ophthalmologists without copilot",
-    "page": 5,
-    "_check": "page"
-   },
-   "task_notes": null,
-   "arms": [
-    {
-     "arm_id": "T22",
-     "arm_label": "Ophthalmologists without copilot",
-     "is_baseline": true,
-     "control_type": {
-      "value": "no_ai_concurrent",
-      "quote": "ophthalmologists with EyeFM copilot also showed increased accuracy in rare disease diagnosis test when compared to ophthalmologists without copilot",
-      "page": 5,
-      "proposed": null
-     },
-     "sample_population": {
-      "value": "ophthalmologists",
-      "quote": "ophthalmologists with EyeFM copilot also showed increased accuracy in rare disease diagnosis test when compared to ophthalmologists without copilot",
-      "page": 5,
-      "_check": "page"
-     },
-     "sample_population_type": {
-      "value": "professionals_in_domain",
-      "quote": "ophthalmologists with EyeFM copilot also showed increased accuracy in rare disease diagnosis test when compared to ophthalmologists without copilot",
-      "page": 5,
-      "proposed": null,
-      "_check": "page"
-     },
-     "sample_expertise": {
-      "value": "mixed",
-      "quote": "Reader study for rare disease was conducted in PUMCH and SSPH, inviting six ophthalmologists (three junior and three senior) to give diagnoses with or without EyeFM copilot.",
-      "page": 12,
-      "_check": "page"
-     },
-     "sample_representativeness": {
-      "value": "non_representative_sample",
-      "quote": "Reader study for rare disease was conducted in PUMCH and SSPH, inviting six ophthalmologists (three junior and three senior) to give diagnoses with or without EyeFM copilot.",
-      "page": 12,
-      "_check": "page"
-     },
-     "countries": {
-      "value": [
-       "China"
-      ],
-      "quote": "Reader study for rare disease was conducted in PUMCH and SSPH, inviting six ophthalmologists (three junior and three senior) to give diagnoses with or without EyeFM copilot.",
-      "page": 12,
-      "_check": "page"
-     },
-     "n_arm": {
-      "value": 6,
-      "quote": "Reader study for rare disease was conducted in PUMCH and SSPH, inviting six ophthalmologists (three junior and three senior) to give diagnoses with or without EyeFM copilot.",
-      "page": 12
-     },
-     "arm_description": {
-      "value": "Without copilot",
-      "quote": "ophthalmologists with EyeFM copilot also showed increased accuracy in rare disease diagnosis test when compared to ophthalmologists without copilot",
-      "page": 5
-     },
-     "arm_notes": null,
-     "ai_model": {
-      "value": null,
-      "quote": "ophthalmologists with EyeFM copilot also showed increased accuracy in rare disease diagnosis test when compared to ophthalmologists without copilot",
-      "page": 5,
-      "_check": "page"
-     },
-     "ai_role": {
-      "value": "none",
-      "quote": "ophthalmologists with EyeFM copilot also showed increased accuracy in rare disease diagnosis test when compared to ophthalmologists without copilot",
-      "page": 5,
-      "proposed": null,
-      "_check": "page"
-     },
-     "is_agentic": {
-      "value": null,
-      "quote": "ophthalmologists with EyeFM copilot also showed increased accuracy in rare disease diagnosis test when compared to ophthalmologists without copilot",
-      "page": 5,
-      "_check": "page"
-     },
-     "ai_measure": {
-      "value": null,
-      "quote": "ophthalmologists with EyeFM copilot also showed increased accuracy in rare disease diagnosis test when compared to ophthalmologists without copilot",
-      "page": 5,
-      "_check": "page"
-     },
-     "confidence": {
-      "arm": {
-       "level": "high",
-       "notes": "Clear."
-      }
-     }
-    },
-    {
-     "arm_id": "T23",
-     "arm_label": "Ophthalmologists with EyeFM copilot",
-     "is_baseline": false,
-     "control_type": {
-      "value": null,
-      "quote": "ophthalmologists with EyeFM copilot also showed increased accuracy in rare disease diagnosis test when compared to ophthalmologists without copilot",
-      "page": 5,
-      "proposed": null
-     },
-     "sample_population": {
-      "value": "ophthalmologists",
-      "quote": "ophthalmologists with EyeFM copilot also showed increased accuracy in rare disease diagnosis test when compared to ophthalmologists without copilot",
-      "page": 5,
-      "_check": "page"
-     },
-     "sample_population_type": {
-      "value": "professionals_in_domain",
-      "quote": "ophthalmologists with EyeFM copilot also showed increased accuracy in rare disease diagnosis test when compared to ophthalmologists without copilot",
-      "page": 5,
-      "proposed": null,
-      "_check": "page"
-     },
-     "sample_expertise": {
-      "value": "mixed",
-      "quote": "Reader study for rare disease was conducted in PUMCH and SSPH, inviting six ophthalmologists (three junior and three senior) to give diagnoses with or without EyeFM copilot.",
-      "page": 12,
-      "_check": "page"
-     },
-     "sample_representativeness": {
-      "value": "non_representative_sample",
-      "quote": "Reader study for rare disease was conducted in PUMCH and SSPH, inviting six ophthalmologists (three junior and three senior) to give diagnoses with or without EyeFM copilot.",
-      "page": 12,
-      "_check": "page"
-     },
-     "countries": {
-      "value": [
-       "China"
-      ],
-      "quote": "Reader study for rare disease was conducted in PUMCH and SSPH, inviting six ophthalmologists (three junior and three senior) to give diagnoses with or without EyeFM copilot.",
-      "page": 12,
-      "_check": "page"
-     },
-     "n_arm": {
-      "value": 6,
-      "quote": "Reader study for rare disease was conducted in PUMCH and SSPH, inviting six ophthalmologists (three junior and three senior) to give diagnoses with or without EyeFM copilot.",
-      "page": 12
-     },
-     "arm_description": {
-      "value": "EyeFM copilot",
-      "quote": "ophthalmologists with EyeFM copilot also showed increased accuracy in rare disease diagnosis test when compared to ophthalmologists without copilot",
-      "page": 5
-     },
-     "arm_notes": null,
-     "ai_model": {
-      "value": "EyeFM",
-      "quote": "ophthalmologists with EyeFM copilot also showed increased accuracy in rare disease diagnosis test when compared to ophthalmologists without copilot",
-      "page": 5,
-      "_check": "page"
-     },
-     "ai_role": {
-      "value": "ai_advice",
-      "quote": "ophthalmologists with EyeFM copilot also showed increased accuracy in rare disease diagnosis test when compared to ophthalmologists without copilot",
-      "page": 5,
-      "proposed": null,
-      "_check": "page"
-     },
-     "is_agentic": {
-      "value": false,
-      "quote": "ophthalmologists with EyeFM copilot also showed increased accuracy in rare disease diagnosis test when compared to ophthalmologists without copilot",
-      "page": 5,
-      "_check": "page"
-     },
-     "ai_measure": {
-      "value": "experimental_access",
-      "quote": "ophthalmologists with EyeFM copilot also showed increased accuracy in rare disease diagnosis test when compared to ophthalmologists without copilot",
-      "page": 5,
-      "_check": "page"
-     },
-     "confidence": {
-      "arm": {
-       "level": "high",
-       "notes": "Clear."
-      }
-     }
-    }
-   ],
-   "confidence": {
-    "task": {
-     "level": "high",
-     "notes": "Clear."
-    },
-    "complexity": {
-     "level": "high",
-     "notes": "Clear."
-    }
-   }
-  },
-  {
-   "task_id": "T11",
-   "task_name": "Reader study for image report writing",
-   "task_label": {
-    "value": "writing",
-    "quote": "image reports written by ophthalmologists with EyeFM copilot showed higher summed rating",
-    "page": 5,
-    "proposed": null,
-    "_check": "page"
-   },
-   "soc_major_group": {
-    "value": "29",
-    "quote": "image reports written by ophthalmologists with EyeFM copilot showed higher summed rating",
-    "page": 5,
-    "_check": "page"
-   },
-   "task_structure": {
-    "value": "open_ended",
-    "quote": "image reports written by ophthalmologists with EyeFM copilot showed higher summed rating",
-    "page": 5,
-    "_check": "page"
-   },
-   "task_embodiment": {
-    "value": "remote",
-    "quote": "image reports written by ophthalmologists with EyeFM copilot showed higher summed rating",
-    "page": 5,
-    "_check": "page"
-   },
-   "knowledge_education": {
-    "value": "Ophthalmological expertise.",
-    "quote": "image reports written by ophthalmologists with EyeFM copilot showed higher summed rating",
-    "page": 5,
-    "_check": "page"
-   },
-   "goal_path_specification": {
-    "value": "Write reports based on images.",
-    "quote": "image reports written by ophthalmologists with EyeFM copilot showed higher summed rating",
-    "page": 5,
-    "_check": "page"
-   },
-   "interdependence": {
-    "value": "Independent.",
-    "quote": "image reports written by ophthalmologists with EyeFM copilot showed higher summed rating",
-    "page": 5,
-    "_check": "page"
-   },
-   "resources_context": {
-    "value": "Cases in the reader study.",
-    "quote": "image reports written by ophthalmologists with EyeFM copilot showed higher summed rating",
-    "page": 5,
-    "_check": "page"
-   },
-   "task_notes": null,
-   "arms": [
-    {
-     "arm_id": "T24",
-     "arm_label": "Ophthalmologists alone",
-     "is_baseline": true,
-     "control_type": {
-      "value": "no_ai_concurrent",
-      "quote": "compared to those written by ophthalmologists alone, with an average of 63.3... fewer seconds taken for each report.",
-      "page": 5,
-      "proposed": null
-     },
-     "sample_population": {
-      "value": "ophthalmologists",
-      "quote": "compared to those written by ophthalmologists alone, with an average of 63.3... fewer seconds taken for each report.",
-      "page": 5,
-      "_check": "fragments"
-     },
-     "sample_population_type": {
-      "value": "professionals_in_domain",
-      "quote": "compared to those written by ophthalmologists alone, with an average of 63.3... fewer seconds taken for each report.",
-      "page": 5,
-      "proposed": null,
-      "_check": "fragments"
-     },
-     "sample_expertise": {
-      "value": "mixed",
-      "quote": "The reader study for image report invited 12 ophthalmologists (six junior and six senior) from seven Chinese centers",
-      "page": 12,
-      "_check": "page"
-     },
-     "sample_representativeness": {
-      "value": "non_representative_sample",
-      "quote": "The reader study for image report invited 12 ophthalmologists (six junior and six senior) from seven Chinese centers",
-      "page": 12,
-      "_check": "page"
-     },
-     "countries": {
-      "value": [
-       "China"
-      ],
-      "quote": "The reader study for image report invited 12 ophthalmologists (six junior and six senior) from seven Chinese centers",
-      "page": 12,
-      "_check": "page"
-     },
-     "n_arm": {
-      "value": 12,
-      "quote": "The reader study for image report invited 12 ophthalmologists (six junior and six senior) from seven Chinese centers",
-      "page": 12
-     },
-     "arm_description": {
-      "value": "Writing reports alone",
-      "quote": "compared to those written by ophthalmologists alone, with an average of 63.3... fewer seconds taken for each report.",
-      "page": 5
-     },
-     "arm_notes": null,
-     "ai_model": {
-      "value": null,
-      "quote": "compared to those written by ophthalmologists alone, with an average of 63.3... fewer seconds taken for each report.",
-      "page": 5,
-      "_check": "fragments"
-     },
-     "ai_role": {
-      "value": "none",
-      "quote": "compared to those written by ophthalmologists alone, with an average of 63.3... fewer seconds taken for each report.",
-      "page": 5,
-      "proposed": null,
-      "_check": "fragments"
-     },
-     "is_agentic": {
-      "value": null,
-      "quote": "compared to those written by ophthalmologists alone, with an average of 63.3... fewer seconds taken for each report.",
-      "page": 5,
-      "_check": "fragments"
-     },
-     "ai_measure": {
-      "value": null,
-      "quote": "compared to those written by ophthalmologists alone, with an average of 63.3... fewer seconds taken for each report.",
-      "page": 5,
-      "_check": "fragments"
-     },
-     "confidence": {
-      "arm": {
-       "level": "high",
-       "notes": "Clear."
-      }
-     }
-    },
-    {
-     "arm_id": "T25",
-     "arm_label": "Ophthalmologists with EyeFM copilot",
-     "is_baseline": false,
-     "control_type": {
-      "value": null,
-      "quote": "image reports written by ophthalmologists with EyeFM copilot showed higher summed rating",
-      "page": 5,
-      "proposed": null
-     },
-     "sample_population": {
-      "value": "ophthalmologists",
-      "quote": "image reports written by ophthalmologists with EyeFM copilot showed higher summed rating",
-      "page": 5,
-      "_check": "page"
-     },
-     "sample_population_type": {
-      "value": "professionals_in_domain",
-      "quote": "image reports written by ophthalmologists with EyeFM copilot showed higher summed rating",
-      "page": 5,
-      "proposed": null,
-      "_check": "page"
-     },
-     "sample_expertise": {
-      "value": "mixed",
-      "quote": "The reader study for image report invited 12 ophthalmologists (six junior and six senior) from seven Chinese centers",
-      "page": 12,
-      "_check": "page"
-     },
-     "sample_representativeness": {
-      "value": "non_representative_sample",
-      "quote": "The reader study for image report invited 12 ophthalmologists (six junior and six senior) from seven Chinese centers",
-      "page": 12,
-      "_check": "page"
-     },
-     "countries": {
-      "value": [
-       "China"
-      ],
-      "quote": "The reader study for image report invited 12 ophthalmologists (six junior and six senior) from seven Chinese centers",
-      "page": 12,
-      "_check": "page"
-     },
-     "n_arm": {
-      "value": 12,
-      "quote": "The reader study for image report invited 12 ophthalmologists (six junior and six senior) from seven Chinese centers",
-      "page": 12
-     },
-     "arm_description": {
-      "value": "Writing reports with EyeFM copilot",
-      "quote": "image reports written by ophthalmologists with EyeFM copilot showed higher summed rating",
-      "page": 5
-     },
-     "arm_notes": null,
-     "ai_model": {
-      "value": "EyeFM",
-      "quote": "image reports written by ophthalmologists with EyeFM copilot showed higher summed rating",
-      "page": 5,
-      "_check": "page"
-     },
-     "ai_role": {
-      "value": "ai_advice",
-      "quote": "image reports written by ophthalmologists with EyeFM copilot showed higher summed rating",
-      "page": 5,
-      "proposed": null,
-      "_check": "page"
-     },
-     "is_agentic": {
-      "value": false,
-      "quote": "image reports written by ophthalmologists with EyeFM copilot showed higher summed rating",
-      "page": 5,
-      "_check": "page"
-     },
-     "ai_measure": {
-      "value": "experimental_access",
-      "quote": "image reports written by ophthalmologists with EyeFM copilot showed higher summed rating",
-      "page": 5,
-      "_check": "page"
-     },
-     "confidence": {
-      "arm": {
-       "level": "high",
-       "notes": "Clear."
-      }
-     }
-    }
-   ],
-   "confidence": {
-    "task": {
-     "level": "high",
-     "notes": "Clear."
-    },
-    "complexity": {
-     "level": "high",
-     "notes": "Clear."
-    }
-   }
-  },
-  {
-   "task_id": "T12",
-   "task_name": "Multicenter real-world study",
-   "task_label": {
-    "value": "classification_detection",
-    "quote": "Real-world study (Experiment 2b) was conducted in a primary care center and a tertiary care center.",
-    "page": 5,
-    "proposed": null,
-    "_check": "page"
-   },
-   "soc_major_group": {
-    "value": "29",
-    "quote": "Real-world study (Experiment 2b) was conducted in a primary care center and a tertiary care center.",
-    "page": 5,
-    "_check": "page"
-   },
-   "task_structure": {
-    "value": "closed",
-    "quote": "Real-world study (Experiment 2b) was conducted in a primary care center and a tertiary care center.",
-    "page": 5,
+    "quote": "The reference for diagnosis and referral was by consultant-level reviewer based on CFP+OCT.",
+    "page": 7,
     "_check": "page"
    },
    "task_embodiment": {
     "value": "co_present",
-    "quote": "patients with known diabetes undergoing retinal examination by junior eyecare providers in the two centers were included in this study.",
-    "page": 12,
-    "_check": "page"
-   },
-   "knowledge_education": {
-    "value": "Ophthalmological expertise.",
-    "quote": "Real-world study (Experiment 2b) was conducted in a primary care center and a tertiary care center.",
-    "page": 5,
-    "_check": "page"
-   },
-   "goal_path_specification": {
-    "value": "Assess patients in real world.",
-    "quote": "Real-world study (Experiment 2b) was conducted in a primary care center and a tertiary care center.",
-    "page": 5,
-    "_check": "page"
-   },
-   "interdependence": {
-    "value": "Independent.",
-    "quote": "Real-world study (Experiment 2b) was conducted in a primary care center and a tertiary care center.",
-    "page": 5,
-    "_check": "page"
-   },
-   "resources_context": {
-    "value": "Clinical environment and patients.",
-    "quote": "Real-world study (Experiment 2b) was conducted in a primary care center and a tertiary care center.",
-    "page": 5,
-    "_check": "page"
-   },
-   "task_notes": null,
-   "arms": [
-    {
-     "arm_id": "T26",
-     "arm_label": "Unassisted arm (Jan.)",
-     "is_baseline": true,
-     "control_type": {
-      "value": "no_ai_prior",
-      "quote": "Participants evaluated from 1 January to 31 January 2024 (the first month of the study period) were included in the unassisted arm, receiving diagnosis by junior eyecare providers alone",
-      "page": 12,
-      "proposed": null
-     },
-     "sample_population": {
-      "value": "junior eyecare providers",
-      "quote": "receiving diagnosis by junior eyecare providers alone",
-      "page": 12,
-      "_check": "page"
-     },
-     "sample_population_type": {
-      "value": "professionals_in_domain",
-      "quote": "receiving diagnosis by junior eyecare providers alone",
-      "page": 12,
-      "proposed": null,
-      "_check": "page"
-     },
-     "sample_expertise": {
-      "value": "intermediate",
-      "quote": "receiving diagnosis by junior eyecare providers alone",
-      "page": 12,
-      "_check": "page"
-     },
-     "sample_representativeness": {
-      "value": "non_representative_sample",
-      "quote": "receiving diagnosis by junior eyecare providers alone",
-      "page": 12,
-      "_check": "page"
-     },
-     "countries": {
-      "value": [
-       "China"
-      ],
-      "quote": "Real-world study (Experiment 2b) was conducted in a primary care center (Haikou Orthopaedics and Diabetes Hospital, China) and a tertiary care center (Shanghai Health and Medical Centre, China).",
-      "page": 12,
-      "_check": "page"
-     },
-     "n_arm": {
-      "value": 4,
-      "quote": "One junior primary care provider and three junior ophthalmologists participated, respectively.",
-      "page": 12
-     },
-     "arm_description": {
-      "value": "Assessed by junior eyecare providers alone",
-      "quote": "Participants evaluated from 1 January to 31 January 2024 (the first month of the study period) were included in the unassisted arm, receiving diagnosis by junior eyecare providers alone",
-      "page": 12
-     },
-     "arm_notes": null,
-     "ai_model": {
-      "value": null,
-      "quote": "Participants evaluated from 1 January to 31 January 2024 (the first month of the study period) were included in the unassisted arm, receiving diagnosis by junior eyecare providers alone",
-      "page": 12,
-      "_check": "page"
-     },
-     "ai_role": {
-      "value": "none",
-      "quote": "Participants evaluated from 1 January to 31 January 2024 (the first month of the study period) were included in the unassisted arm, receiving diagnosis by junior eyecare providers alone",
-      "page": 12,
-      "proposed": null,
-      "_check": "page"
-     },
-     "is_agentic": {
-      "value": null,
-      "quote": "Participants evaluated from 1 January to 31 January 2024 (the first month of the study period) were included in the unassisted arm, receiving diagnosis by junior eyecare providers alone",
-      "page": 12,
-      "_check": "page"
-     },
-     "ai_measure": {
-      "value": null,
-      "quote": "Participants evaluated from 1 January to 31 January 2024 (the first month of the study period) were included in the unassisted arm, receiving diagnosis by junior eyecare providers alone",
-      "page": 12,
-      "_check": "page"
-     },
-     "confidence": {
-      "arm": {
-       "level": "high",
-       "notes": "Clear."
-      }
-     }
-    },
-    {
-     "arm_id": "T27",
-     "arm_label": "EyeFM arm (Feb.)",
-     "is_baseline": false,
-     "control_type": {
-      "value": null,
-      "quote": "Participants evaluated from 1 February to 29 February 2024 (the later month of the study period) were included in the EyeFM arm, receiving diagnosis by junior eyecare providers with EyeFM copilot.",
-      "page": 12,
-      "proposed": null
-     },
-     "sample_population": {
-      "value": "junior eyecare providers",
-      "quote": "Participants evaluated from 1 February to 29 February 2024 (the later month of the study period) were included in the EyeFM arm, receiving diagnosis by junior eyecare providers with EyeFM copilot.",
-      "page": 12,
-      "_check": "page"
-     },
-     "sample_population_type": {
-      "value": "professionals_in_domain",
-      "quote": "Participants evaluated from 1 February to 29 February 2024 (the later month of the study period) were included in the EyeFM arm, receiving diagnosis by junior eyecare providers with EyeFM copilot.",
-      "page": 12,
-      "proposed": null,
-      "_check": "page"
-     },
-     "sample_expertise": {
-      "value": "intermediate",
-      "quote": "Participants evaluated from 1 February to 29 February 2024 (the later month of the study period) were included in the EyeFM arm, receiving diagnosis by junior eyecare providers with EyeFM copilot.",
-      "page": 12,
-      "_check": "page"
-     },
-     "sample_representativeness": {
-      "value": "non_representative_sample",
-      "quote": "Participants evaluated from 1 February to 29 February 2024 (the later month of the study period) were included in the EyeFM arm, receiving diagnosis by junior eyecare providers with EyeFM copilot.",
-      "page": 12,
-      "_check": "page"
-     },
-     "countries": {
-      "value": [
-       "China"
-      ],
-      "quote": "Real-world study (Experiment 2b) was conducted in a primary care center (Haikou Orthopaedics and Diabetes Hospital, China) and a tertiary care center (Shanghai Health and Medical Centre, China).",
-      "page": 12,
-      "_check": "page"
-     },
-     "n_arm": {
-      "value": 4,
-      "quote": "One junior primary care provider and three junior ophthalmologists participated, respectively.",
-      "page": 12
-     },
-     "arm_description": {
-      "value": "Assessed by junior eyecare providers with EyeFM copilot",
-      "quote": "Participants evaluated from 1 February to 29 February 2024 (the later month of the study period) were included in the EyeFM arm, receiving diagnosis by junior eyecare providers with EyeFM copilot.",
-      "page": 12
-     },
-     "arm_notes": null,
-     "ai_model": {
-      "value": "EyeFM",
-      "quote": "Participants evaluated from 1 February to 29 February 2024 (the later month of the study period) were included in the EyeFM arm, receiving diagnosis by junior eyecare providers with EyeFM copilot.",
-      "page": 12,
-      "_check": "page"
-     },
-     "ai_role": {
-      "value": "ai_advice",
-      "quote": "Participants evaluated from 1 February to 29 February 2024 (the later month of the study period) were included in the EyeFM arm, receiving diagnosis by junior eyecare providers with EyeFM copilot.",
-      "page": 12,
-      "proposed": null,
-      "_check": "page"
-     },
-     "is_agentic": {
-      "value": false,
-      "quote": "Participants evaluated from 1 February to 29 February 2024 (the later month of the study period) were included in the EyeFM arm, receiving diagnosis by junior eyecare providers with EyeFM copilot.",
-      "page": 12,
-      "_check": "page"
-     },
-     "ai_measure": {
-      "value": "experimental_access",
-      "quote": "Participants evaluated from 1 February to 29 February 2024 (the later month of the study period) were included in the EyeFM arm, receiving diagnosis by junior eyecare providers with EyeFM copilot.",
-      "page": 12,
-      "_check": "page"
-     },
-     "confidence": {
-      "arm": {
-       "level": "high",
-       "notes": "Clear."
-      }
-     }
-    }
-   ],
-   "confidence": {
-    "task": {
-     "level": "high",
-     "notes": "Clear."
-    },
-    "complexity": {
-     "level": "high",
-     "notes": "Clear."
-    }
-   }
-  },
-  {
-   "task_id": "T13",
-   "task_name": "Double-masked RCT for disease screening",
-   "task_label": {
-    "value": "classification_detection",
-    "quote": "The RCT was designed as a single-center RCT with participants and outcome assessors masked",
-    "page": 13,
-    "proposed": null,
-    "_check": "page"
-   },
-   "soc_major_group": {
-    "value": "29",
-    "quote": "The RCT was designed as a single-center RCT with participants and outcome assessors masked",
-    "page": 13,
-    "_check": "page"
-   },
-   "task_structure": {
-    "value": "closed",
-    "quote": "The RCT was designed as a single-center RCT with participants and outcome assessors masked",
-    "page": 13,
-    "_check": "page"
-   },
-   "task_embodiment": {
-    "value": "co_present",
-    "quote": "The trial was conducted at Shanghai Health and Medical Centre",
+    "quote": "participants attending ocular screening at the center with risk factors of retinal diseases",
     "page": 13,
     "_check": "page"
    },
    "knowledge_education": {
-    "value": "Ophthalmological expertise for screening.",
-    "quote": "The trial was conducted at Shanghai Health and Medical Centre",
+    "value": "Ophthalmologists screening patients, drafting diagnostic reports, and making referral and management suggestions.",
+    "quote": "screening from ophthalmologists... lesion description... diagnosis decision... referral decision and... suggestion (including examination and management).",
     "page": 13,
-    "_check": "page"
+    "_check": "fragments"
    },
    "goal_path_specification": {
-    "value": "Conduct standard screening.",
-    "quote": "The trial was conducted at Shanghai Health and Medical Centre",
+    "value": "Diagnose diseases, formulate a screening report, and provide management and referral suggestions.",
+    "quote": "All diagnoses and suggestions were given by ophthalmologists in an open-ended way",
     "page": 13,
     "_check": "page"
    },
    "interdependence": {
-    "value": "Independent.",
-    "quote": "The trial was conducted at Shanghai Health and Medical Centre",
+    "value": "Independent patient screenings.",
+    "quote": "participants attending ocular screening at the center",
     "page": 13,
     "_check": "page"
    },
    "resources_context": {
-    "value": "Clinical environment.",
-    "quote": "The trial was conducted at Shanghai Health and Medical Centre",
+    "value": "Color fundus photos and patient clinical information.",
+    "quote": "The input data for each case include (1) CFP and (2) text about basic clinical information, including sex, age, systemic disease history",
     "page": 13,
     "_check": "page"
    },
-   "task_notes": "Main RCT of the study.",
+   "task_notes": "Both worker outcomes (diagnosis accuracy, report quality) and recipient outcomes (patient compliance) are measured.",
    "arms": [
     {
-     "arm_id": "T28",
+     "arm_id": "C9",
      "arm_label": "Control group",
      "is_baseline": true,
      "control_type": {
       "value": "no_ai_concurrent",
-      "quote": "the control group (standard screening by ophthalmologists alone)",
+      "quote": "standard screening by ophthalmologists alone",
       "page": 13,
       "proposed": null
      },
      "sample_population": {
-      "value": "Participants in the RCT",
-      "quote": "A total of 668 participants were included in the trial.",
-      "page": 6,
-      "_check": "other_page"
+      "value": "ophthalmologists and participants",
+      "quote": "participants attending ocular screening at the center with risk factors of retinal diseases",
+      "page": 13,
+      "_check": "page"
      },
      "sample_population_type": {
-      "value": "general_population",
-      "quote": "A total of 668 participants were included in the trial.",
-      "page": 6,
+      "value": "professionals_in_domain",
+      "quote": "Sixteen ophthalmologists received training",
+      "page": 13,
       "proposed": null,
-      "_check": "other_page"
+      "_check": "page"
      },
      "sample_expertise": {
-      "value": "novice",
-      "quote": "A total of 668 participants were included in the trial.",
-      "page": 6,
-      "_check": "other_page"
+      "value": "expert",
+      "quote": "Sixteen ophthalmologists received training",
+      "page": 13,
+      "_check": "page"
      },
      "sample_representativeness": {
       "value": "non_representative_sample",
-      "quote": "A total of 668 participants were included in the trial.",
-      "page": 6,
-      "_check": "other_page"
+      "quote": "participants attending ocular screening at the center with risk factors of retinal diseases",
+      "page": 13,
+      "_check": "page"
      },
      "countries": {
       "value": [
@@ -3444,76 +2043,72 @@
       "page": 2
      },
      "arm_description": {
-      "value": "Standard screening by ophthalmologists alone",
-      "quote": "the control group (standard screening by ophthalmologists alone)",
+      "value": "Screening performed by ophthalmologists alone without AI copilot.",
+      "quote": "standard screening by ophthalmologists alone",
       "page": 13
      },
      "arm_notes": null,
      "ai_model": {
       "value": null,
-      "quote": "the control group (standard screening by ophthalmologists alone)",
-      "page": 13,
-      "_check": "page"
+      "quote": "",
+      "page": 1
      },
      "ai_role": {
       "value": "none",
-      "quote": "the control group (standard screening by ophthalmologists alone)",
-      "page": 13,
-      "proposed": null,
-      "_check": "page"
+      "quote": "",
+      "page": 1,
+      "proposed": null
      },
      "is_agentic": {
       "value": null,
-      "quote": "the control group (standard screening by ophthalmologists alone)",
-      "page": 13,
-      "_check": "page"
+      "quote": "",
+      "page": 1
      },
      "ai_measure": {
       "value": null,
-      "quote": "the control group (standard screening by ophthalmologists alone)",
-      "page": 13,
-      "_check": "page"
+      "quote": "",
+      "page": 1
      },
      "confidence": {
       "arm": {
        "level": "high",
-       "notes": "Clear."
+       "notes": "Field RCT control group details strictly defined."
       }
      }
     },
     {
-     "arm_id": "T29",
+     "arm_id": "T9",
      "arm_label": "Intervention group",
      "is_baseline": false,
      "control_type": {
       "value": null,
-      "quote": "Allocated to intervention group and received fundus disease screening from ophthalmologists with EyeFM copilot (n = 334)",
-      "page": 2,
+      "quote": "",
+      "page": 1,
       "proposed": null
      },
      "sample_population": {
-      "value": "Participants in the RCT",
-      "quote": "Allocated to intervention group and received fundus disease screening from ophthalmologists with EyeFM copilot (n = 334)",
-      "page": 2,
+      "value": "ophthalmologists and participants",
+      "quote": "participants attending ocular screening at the center with risk factors of retinal diseases",
+      "page": 13,
       "_check": "page"
      },
      "sample_population_type": {
-      "value": "general_population",
-      "quote": "Allocated to intervention group and received fundus disease screening from ophthalmologists with EyeFM copilot (n = 334)",
-      "page": 2,
+      "value": "professionals_in_domain",
+      "quote": "Sixteen ophthalmologists received training",
+      "page": 13,
       "proposed": null,
       "_check": "page"
      },
      "sample_expertise": {
-      "value": "novice",
-      "quote": "Allocated to intervention group and received fundus disease screening from ophthalmologists with EyeFM copilot (n = 334)",
-      "page": 2,
+      "value": "expert",
+      "quote": "Sixteen ophthalmologists received training",
+      "page": 13,
       "_check": "page"
      },
      "sample_representativeness": {
       "value": "non_representative_sample",
-      "quote": "Allocated to intervention group and received fundus disease screening from ophthalmologists with EyeFM copilot (n = 334)",
-      "page": 2,
+      "quote": "participants attending ocular screening at the center with risk factors of retinal diseases",
+      "page": 13,
       "_check": "page"
      },
      "countries": {
@@ -3530,40 +2125,40 @@
       "page": 2
      },
      "arm_description": {
-      "value": "Screening with EyeFM copilot",
-      "quote": "Allocated to intervention group and received fundus disease screening from ophthalmologists with EyeFM copilot (n = 334)",
-      "page": 2
+      "value": "Screening performed by ophthalmologists assisted by EyeFM copilot.",
+      "quote": "perform screening with EyeFM copilot",
+      "page": 13
      },
      "arm_notes": null,
      "ai_model": {
       "value": "EyeFM",
-      "quote": "Allocated to intervention group and received fundus disease screening from ophthalmologists with EyeFM copilot (n = 334)",
-      "page": 2,
+      "quote": "perform screening with EyeFM copilot",
+      "page": 13,
       "_check": "page"
      },
      "ai_role": {
       "value": "ai_advice",
-      "quote": "Allocated to intervention group and received fundus disease screening from ophthalmologists with EyeFM copilot (n = 334)",
-      "page": 2,
+      "quote": "provide diagnostic assistance for ophthalmologists for seven major eye diseases",
+      "page": 13,
       "proposed": null,
       "_check": "page"
      },
      "is_agentic": {
       "value": false,
-      "quote": "Allocated to intervention group and received fundus disease screening from ophthalmologists with EyeFM copilot (n = 334)",
-      "page": 2,
+      "quote": "The output of EyeFM includes open-ended text about (1) lesion description",
+      "page": 13,
       "_check": "page"
      },
      "ai_measure": {
       "value": "experimental_access",
-      "quote": "Allocated to intervention group and received fundus disease screening from ophthalmologists with EyeFM copilot (n = 334)",
-      "page": 2,
+      "quote": "perform screening with EyeFM copilot",
+      "page": 13,
       "_check": "page"
      },
      "confidence": {
       "arm": {
        "level": "high",
-       "notes": "Clear."
+       "notes": "Field RCT intervention group details precisely outlined."
       }
      }
     }
@@ -3571,11 +2166,11 @@
    "confidence": {
     "task": {
      "level": "high",
-     "notes": "Clear."
+     "notes": "Main RCT experiment explicitly stated."
     },
     "complexity": {
      "level": "high",
-     "notes": "Clear."
+     "notes": "Real-world patient evaluation."
     }
    }
   }

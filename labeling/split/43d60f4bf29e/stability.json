@@ -4,37 +4,37 @@
   "tasks_primary": 2,
   "tasks_run": 2,
   "tasks_matched": 2,
-  "arms_primary": 6,
-  "arms_matched": 6,
+  "arms_primary": 5,
+  "arms_matched": 5,
   "outcomes_primary": 9,
   "outcomes_matched": 9,
-  "estimands_both": 33,
-  "estimands_only_primary": 0,
-  "estimands_only_run": 0,
-  "estimates_primary": 90,
-  "estimates_stable": 29,
-  "estimates_differ": 61,
-  "estimates_missing": 0,
-  "estimates_extra_in_run": 0,
-  "estimates_other_estimand": 0,
+  "estimands_both": 18,
+  "estimands_only_primary": 18,
+  "estimands_only_run": 34,
+  "estimates_primary": 33,
+  "estimates_stable": 27,
+  "estimates_differ": 5,
+  "estimates_missing": 1,
+  "estimates_extra_in_run": 9,
+  "estimates_other_estimand": 15,
   "design_agreement": {
    "study": [
-    12,
+    13,
     14
    ],
    "tasks": [
-    7,
+    8,
     8
    ],
    "arms": [
-    48,
-    48
+    40,
+    40
    ]
   },
-  "share_unstable_estimates": 0.6777777777777778,
+  "share_unstable_estimates": 0.18181818181818182,
   "design_majority": {
-   "agree": 67,
-   "settled": 3
+   "agree": 85,
+   "unsettled": 1
   }
  },
  "alignment": {
@@ -44,740 +44,310 @@
   },
   "aid_map": {
    "C": "C",
-   "T3": "C2",
+   "C3": "C2",
    "T1": "T1",
    "T2": "T2",
-   "T4": "T3",
-   "T5": "T4"
+   "T5": "T3"
   },
   "oid_map": {
-   "O2_coherence": "Out_Coherence",
-   "O1_quality_experts": "Out_Quality_Design",
-   "O1_quality": "Out_Quality",
-   "O1_quality_gpt": "Out_Quality_GPT",
-   "O1_completion": "Out_Completion",
-   "O1_timing": "Out_Timing_In",
-   "O2_correctness": "Out_Correctness",
-   "O2_timing": "Out_Timing_Out",
-   "O1_quality_ideas": "Out_Quality_Ideas"
+   "out_comp": "O_Comp",
+   "out_time_in": "O_Time_in",
+   "out_corr": "O_Corr",
+   "out_time_out": "O_Time_out",
+   "out_coh": "O_Subj_Coh",
+   "out_qual_des": "O_Qual_Des",
+   "out_qual_gpt": "O_Qual",
+   "out_qual": "O_Qual_GPT",
+   "out_qual_ind_ideas": "O_Qual_Ind"
   },
   "estimands": {
-   "E17": "E_T2_time_gpto_vs_c",
-   "E19": "E_T2_coh_gpt_vs_c",
-   "E22": "E_T2_coh_inc_gpt_vs_c",
-   "E25": "E_T2_coh_cor_gpt_vs_c",
-   "E31": "E_T1_exp_gpt_vs_c",
-   "E33": "E_T1_exp_gpto_vs_gpt",
-   "E18": "E_T2_time_gpto_vs_gpt",
-   "E13": "E_T2_corr_gpt_vs_c",
-   "E32": "E_T1_exp_gpto_vs_c",
-   "E7": "E_T1_comp_gpt_vs_c",
-   "E28": "E_T1_ideas_gpt_vs_c",
-   "E30": "E_T1_ideas_gpto_vs_gpt",
-   "E1": "E_T1_quality_gpt_vs_c",
-   "E9": "E_T1_comp_gpto_vs_gpt",
-   "E3": "E_T1_quality_gpto_vs_gpt",
-   "E8": "E_T1_comp_gpto_vs_c",
-   "E29": "E_T1_ideas_gpto_vs_c",
-   "E10": "E_T1_time_gpt_vs_c",
-   "E12": "E_T1_time_gpto_vs_gpt",
-   "E2": "E_T1_quality_gpto_vs_c",
-   "E20": "E_T2_coh_gpto_vs_c",
-   "E23": "E_T2_coh_inc_gpto_vs_c",
-   "E26": "E_T2_coh_cor_gpto_vs_c",
-   "E16": "E_T2_time_gpt_vs_c",
-   "E4": "E_T1_quality_gpt_gpt_vs_c",
-   "E6": "E_T1_quality_gpt_gpto_vs_gpt",
-   "E14": "E_T2_corr_gpto_vs_c",
-   "E11": "E_T1_time_gpto_vs_c",
-   "E21": "E_T2_coh_gpto_vs_gpt",
-   "E24": "E_T2_coh_inc_gpto_vs_gpt",
-   "E27": "E_T2_coh_cor_gpto_vs_gpt",
-   "E5": "E_T1_quality_gpt_gpto_vs_c",
-   "E15": "E_T2_corr_gpto_vs_gpt"
+   "E33": "est_qual_des_t2_vs_c",
+   "E35": "est_qual_des_t2_vs_t1",
+   "E31": "est_qual_ind_t1_vs_c",
+   "E7": "est_comp_t2_vs_c",
+   "E5": "est_qual_t1_vs_c",
+   "E9": "est_comp_t2_vs_t1",
+   "E11": "est_time_in_t1_vs_c",
+   "E2": "est_qual_gpt_t1_vs_c",
+   "E34": "est_qual_des_t1_vs_c",
+   "E30": "est_qual_ind_t2_vs_c",
+   "E32": "est_qual_ind_t2_vs_t1",
+   "E10": "est_time_in_t2_vs_c",
+   "E4": "est_qual_t2_vs_c",
+   "E6": "est_qual_t2_vs_t1",
+   "E8": "est_comp_t1_vs_c",
+   "E12": "est_time_in_t2_vs_t1",
+   "E1": "est_qual_gpt_t2_vs_c",
+   "E3": "est_qual_gpt_t2_vs_t1"
   },
-  "estimands_only_primary": [],
-  "estimands_only_run": []
+  "estimands_only_primary": [
+   "E13",
+   "E14",
+   "E15",
+   "E16",
+   "E17",
+   "E18",
+   "E19",
+   "E20",
+   "E21",
+   "E22",
+   "E23",
+   "E24",
+   "E25",
+   "E26",
+   "E27",
+   "E28",
+   "E29",
+   "E29b"
+  ],
+  "estimands_only_run": [
+   "est_cat_creat_t2_vs_c",
+   "est_cat_creat_t1_vs_c",
+   "est_cat_analyt_t2_vs_c",
+   "est_cat_analyt_t1_vs_c",
+   "est_cat_writ_t2_vs_c",
+   "est_cat_writ_t1_vs_c",
+   "est_cat_persu_t2_vs_c",
+   "est_cat_persu_t1_vs_c",
+   "est_qual_prepost_bottom",
+   "est_qual_prepost_top",
+   "est_qual_prepost_interact",
+   "est_qual_des_creat_t2_vs_c",
+   "est_qual_des_creat_t1_vs_c",
+   "est_qual_des_analyt_t2_vs_c",
+   "est_qual_des_analyt_t1_vs_c",
+   "est_qual_des_writ_t2_vs_c",
+   "est_qual_des_writ_t1_vs_c",
+   "est_qual_des_persu_t2_vs_c",
+   "est_qual_des_persu_t1_vs_c",
+   "est_corr_t2_vs_c",
+   "est_corr_t1_vs_c",
+   "est_corr_t2_vs_t1",
+   "est_time_out_t2_vs_c",
+   "est_time_out_t1_vs_c",
+   "est_time_out_t2_vs_t1",
+   "est_coh_t2_vs_c",
+   "est_coh_t1_vs_c",
+   "est_coh_t2_vs_t1",
+   "est_coh_inc_t2_vs_c",
+   "est_coh_inc_t1_vs_c",
+   "est_coh_inc_t2_vs_t1",
+   "est_coh_cor_t2_vs_c",
+   "est_coh_cor_t1_vs_c",
+   "est_coh_cor_t2_vs_t1"
+  ]
  },
  "estimates": {
-  "E1_1": {
+  "E1_main": {
+   "status": "numbers_differ",
+   "diff": {
+    "mean_ref": 7.098,
+    "effect_value": 1.349,
+    "se": 0.058
+   },
+   "run_estimate": "est_qual_gpt_t2_vs_c_t4_c4",
+   "other_estimand": false
+  },
+  "E2_main": {
+   "status": "numbers_differ",
+   "diff": {
+    "mean_ref": 7.098,
+    "effect_value": 1.216,
+    "se": 0.059
+   },
+   "run_estimate": "est_qual_gpt_t1_vs_c_t4_c4",
+   "other_estimand": false
+  },
+  "E3_main": {
+   "status": "numbers_differ",
+   "diff": {
+    "p_value": 0.049
+   },
+   "run_estimate": "est_qual_gpt_t2_vs_t1_t4_c4",
+   "other_estimand": false
+  },
+  "E4_main": {
+   "status": "missing_in_run",
+   "diff": {}
+  },
+  "E5_main": {
+   "status": "numbers_differ",
+   "diff": {
+    "mean_ref": 4.375,
+    "effect_value": 1.307,
+    "se": 0.067
+   },
+   "run_estimate": "est_qual_t1_vs_c_t4_c1",
+   "other_estimand": false
+  },
+  "E6_main": {
+   "status": "numbers_differ",
+   "diff": {
+    "p_value": 0.014
+   },
+   "run_estimate": "est_qual_t2_vs_t1_t4_c1",
+   "other_estimand": false
+  },
+  "E7_main": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "E_T1_quality_gpt_vs_c_main",
+   "run_estimate": "est_comp_t2_vs_c_t5_c1",
    "other_estimand": false
   },
-  "E1_2": {
-   "status": "numbers_differ",
-   "diff": {
-    "role": "supporting"
-   },
-   "run_estimate": "E_T1_quality_gpt_vs_c_sup1",
-   "other_estimand": false
-  },
-  "E1_3": {
-   "status": "numbers_differ",
-   "diff": {
-    "role": "supporting"
-   },
-   "run_estimate": "E_T1_quality_gpt_vs_c_sup2",
-   "other_estimand": false
-  },
-  "E1_4": {
-   "status": "numbers_differ",
-   "diff": {
-    "p_value": 0.0,
-    "role": "robustness"
-   },
-   "run_estimate": "E_T1_quality_gpt_vs_c_rob",
-   "other_estimand": false
-  },
-  "E2_1": {
+  "E8_main": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "E_T1_quality_gpto_vs_c_main",
+   "run_estimate": "est_comp_t1_vs_c_t5_c1",
    "other_estimand": false
   },
-  "E2_2": {
-   "status": "numbers_differ",
-   "diff": {
-    "role": "supporting"
-   },
-   "run_estimate": "E_T1_quality_gpto_vs_c_sup1",
-   "other_estimand": false
-  },
-  "E2_3": {
-   "status": "numbers_differ",
-   "diff": {
-    "role": "supporting"
-   },
-   "run_estimate": "E_T1_quality_gpto_vs_c_sup2",
-   "other_estimand": false
-  },
-  "E2_4": {
-   "status": "numbers_differ",
-   "diff": {
-    "p_value": 0.0,
-    "role": "robustness"
-   },
-   "run_estimate": "E_T1_quality_gpto_vs_c_rob",
-   "other_estimand": false
-  },
-  "E3_1": {
+  "E9_main": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "E_T1_quality_gpto_vs_gpt_main",
+   "run_estimate": "est_comp_t2_vs_t1_t5_c1",
    "other_estimand": false
   },
-  "E3_2": {
-   "status": "numbers_differ",
-   "diff": {
-    "role": "supporting"
-   },
-   "run_estimate": "E_T1_quality_gpto_vs_gpt_sup1",
-   "other_estimand": false
-  },
-  "E3_3": {
-   "status": "numbers_differ",
-   "diff": {
-    "role": "supporting"
-   },
-   "run_estimate": "E_T1_quality_gpto_vs_gpt_sup2",
-   "other_estimand": false
-  },
-  "E4_1": {
+  "E10_main": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "E_T1_quality_gpt_gpt_vs_c_main",
+   "run_estimate": "est_time_in_t2_vs_c_t6_c1",
    "other_estimand": false
   },
-  "E5_1": {
+  "E11_main": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "E_T1_quality_gpt_gpto_vs_c_main",
+   "run_estimate": "est_time_in_t1_vs_c_t6_c1",
    "other_estimand": false
   },
-  "E6_1": {
+  "E12_main": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "E_T1_quality_gpt_gpto_vs_gpt_main",
+   "run_estimate": "est_time_in_t2_vs_t1_t6_c1",
    "other_estimand": false
   },
-  "E7_1": {
+  "E13_main": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "E_T1_comp_gpt_vs_c_main",
-   "other_estimand": false
+   "run_estimate": "est_corr_t2_vs_c_t7_c1",
+   "other_estimand": true
   },
-  "E7_2": {
-   "status": "numbers_differ",
-   "diff": {
-    "role": "supporting"
-   },
-   "run_estimate": "E_T1_comp_gpt_vs_c_sup1",
-   "other_estimand": false
-  },
-  "E7_3": {
-   "status": "numbers_differ",
-   "diff": {
-    "role": "supporting"
-   },
-   "run_estimate": "E_T1_comp_gpt_vs_c_sup2",
-   "other_estimand": false
-  },
-  "E7_4": {
-   "status": "numbers_differ",
-   "diff": {
-    "p_value": 0.0,
-    "role": "robustness"
-   },
-   "run_estimate": "E_T1_comp_gpt_vs_c_rob",
-   "other_estimand": false
-  },
-  "E8_1": {
+  "E14_main": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "E_T1_comp_gpto_vs_c_main",
-   "other_estimand": false
+   "run_estimate": "est_corr_t1_vs_c_t7_c1",
+   "other_estimand": true
   },
-  "E8_2": {
-   "status": "numbers_differ",
-   "diff": {
-    "role": "supporting"
-   },
-   "run_estimate": "E_T1_comp_gpto_vs_c_sup1",
-   "other_estimand": false
-  },
-  "E8_3": {
-   "status": "numbers_differ",
-   "diff": {
-    "role": "supporting"
-   },
-   "run_estimate": "E_T1_comp_gpto_vs_c_sup2",
-   "other_estimand": false
-  },
-  "E8_4": {
-   "status": "numbers_differ",
-   "diff": {
-    "p_value": 0.0,
-    "role": "robustness"
-   },
-   "run_estimate": "E_T1_comp_gpto_vs_c_rob",
-   "other_estimand": false
-  },
-  "E9_1": {
+  "E15_main": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "E_T1_comp_gpto_vs_gpt_main",
-   "other_estimand": false
+   "run_estimate": "est_corr_t2_vs_t1_t7_c1",
+   "other_estimand": true
   },
-  "E9_2": {
-   "status": "numbers_differ",
-   "diff": {
-    "role": "supporting"
-   },
-   "run_estimate": "E_T1_comp_gpto_vs_gpt_sup1",
-   "other_estimand": false
-  },
-  "E9_3": {
-   "status": "numbers_differ",
-   "diff": {
-    "role": "supporting"
-   },
-   "run_estimate": "E_T1_comp_gpto_vs_gpt_sup2",
-   "other_estimand": false
-  },
-  "E10_1": {
-   "status": "numbers_differ",
-   "diff": {
-    "mean_ref": 5023.0
-   },
-   "run_estimate": "E_T1_time_gpt_vs_c_main",
-   "other_estimand": false
-  },
-  "E10_2": {
-   "status": "numbers_differ",
-   "diff": {
-    "mean_ref": 5023.0,
-    "role": "supporting"
-   },
-   "run_estimate": "E_T1_time_gpt_vs_c_sup1",
-   "other_estimand": false
-  },
-  "E10_3": {
-   "status": "numbers_differ",
-   "diff": {
-    "mean_ref": 5023.0,
-    "role": "supporting"
-   },
-   "run_estimate": "E_T1_time_gpt_vs_c_sup2",
-   "other_estimand": false
-  },
-  "E10_4": {
-   "status": "numbers_differ",
-   "diff": {
-    "p_value": 0.0,
-    "role": "robustness"
-   },
-   "run_estimate": "E_T1_time_gpt_vs_c_rob",
-   "other_estimand": false
-  },
-  "E11_1": {
-   "status": "numbers_differ",
-   "diff": {
-    "mean_ref": 5023.0
-   },
-   "run_estimate": "E_T1_time_gpto_vs_c_main",
-   "other_estimand": false
-  },
-  "E11_2": {
-   "status": "numbers_differ",
-   "diff": {
-    "mean_ref": 5023.0,
-    "role": "supporting"
-   },
-   "run_estimate": "E_T1_time_gpto_vs_c_sup1",
-   "other_estimand": false
-  },
-  "E11_3": {
-   "status": "numbers_differ",
-   "diff": {
-    "mean_ref": 5023.0,
-    "role": "supporting"
-   },
-   "run_estimate": "E_T1_time_gpto_vs_c_sup2",
-   "other_estimand": false
-  },
-  "E11_4": {
-   "status": "numbers_differ",
-   "diff": {
-    "p_value": 0.0,
-    "role": "robustness"
-   },
-   "run_estimate": "E_T1_time_gpto_vs_c_rob",
-   "other_estimand": false
-  },
-  "E12_1": {
+  "E16_main": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "E_T1_time_gpto_vs_gpt_main",
-   "other_estimand": false
+   "run_estimate": "est_time_out_t2_vs_c_t8_c1",
+   "other_estimand": true
   },
-  "E12_2": {
-   "status": "numbers_differ",
-   "diff": {
-    "role": "supporting"
-   },
-   "run_estimate": "E_T1_time_gpto_vs_gpt_sup1",
-   "other_estimand": false
-  },
-  "E12_3": {
-   "status": "numbers_differ",
-   "diff": {
-    "role": "supporting"
-   },
-   "run_estimate": "E_T1_time_gpto_vs_gpt_sup2",
-   "other_estimand": false
-  },
-  "E13_1": {
+  "E17_main": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "E_T2_corr_gpt_vs_c_main",
-   "other_estimand": false
+   "run_estimate": "est_time_out_t1_vs_c_t8_c1",
+   "other_estimand": true
   },
-  "E13_2": {
-   "status": "numbers_differ",
-   "diff": {
-    "role": "supporting"
-   },
-   "run_estimate": "E_T2_corr_gpt_vs_c_sup1",
-   "other_estimand": false
-  },
-  "E13_3": {
-   "status": "numbers_differ",
-   "diff": {
-    "role": "supporting"
-   },
-   "run_estimate": "E_T2_corr_gpt_vs_c_sup2",
-   "other_estimand": false
-  },
-  "E13_4": {
-   "status": "numbers_differ",
-   "diff": {
-    "role": "robustness"
-   },
-   "run_estimate": "E_T2_corr_gpt_vs_c_rob",
-   "other_estimand": false
-  },
-  "E14_1": {
+  "E18_main": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "E_T2_corr_gpto_vs_c_main",
-   "other_estimand": false
+   "run_estimate": "est_time_out_t2_vs_t1_t8_c1",
+   "other_estimand": true
   },
-  "E14_2": {
-   "status": "numbers_differ",
-   "diff": {
-    "role": "supporting"
-   },
-   "run_estimate": "E_T2_corr_gpto_vs_c_sup1",
-   "other_estimand": false
-  },
-  "E14_3": {
-   "status": "numbers_differ",
-   "diff": {
-    "role": "supporting"
-   },
-   "run_estimate": "E_T2_corr_gpto_vs_c_sup2",
-   "other_estimand": false
-  },
-  "E14_4": {
-   "status": "numbers_differ",
-   "diff": {
-    "p_value": 0.0,
-    "role": "robustness"
-   },
-   "run_estimate": "E_T2_corr_gpto_vs_c_rob",
-   "other_estimand": false
-  },
-  "E15_1": {
+  "E19_main": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "E_T2_corr_gpto_vs_gpt_main",
-   "other_estimand": false
+   "run_estimate": "est_coh_t2_vs_c_t9_c1",
+   "other_estimand": true
   },
-  "E15_2": {
-   "status": "numbers_differ",
-   "diff": {
-    "role": "supporting"
-   },
-   "run_estimate": "E_T2_corr_gpto_vs_gpt_sup1",
-   "other_estimand": false
-  },
-  "E15_3": {
-   "status": "numbers_differ",
-   "diff": {
-    "role": "supporting"
-   },
-   "run_estimate": "E_T2_corr_gpto_vs_gpt_sup2",
-   "other_estimand": false
-  },
-  "E16_1": {
-   "status": "numbers_differ",
-   "diff": {
-    "mean_ref": 2260.0
-   },
-   "run_estimate": "E_T2_time_gpt_vs_c_main",
-   "other_estimand": false
-  },
-  "E16_2": {
-   "status": "numbers_differ",
-   "diff": {
-    "mean_ref": 2260.0,
-    "role": "supporting"
-   },
-   "run_estimate": "E_T2_time_gpt_vs_c_sup1",
-   "other_estimand": false
-  },
-  "E16_3": {
-   "status": "numbers_differ",
-   "diff": {
-    "mean_ref": 2260.0,
-    "role": "supporting"
-   },
-   "run_estimate": "E_T2_time_gpt_vs_c_sup2",
-   "other_estimand": false
-  },
-  "E16_4": {
-   "status": "numbers_differ",
-   "diff": {
-    "role": "robustness"
-   },
-   "run_estimate": "E_T2_time_gpt_vs_c_rob",
-   "other_estimand": false
-  },
-  "E17_1": {
-   "status": "numbers_differ",
-   "diff": {
-    "mean_ref": 2260.0
-   },
-   "run_estimate": "E_T2_time_gpto_vs_c_main",
-   "other_estimand": false
-  },
-  "E17_2": {
-   "status": "numbers_differ",
-   "diff": {
-    "mean_ref": 2260.0,
-    "role": "supporting"
-   },
-   "run_estimate": "E_T2_time_gpto_vs_c_sup1",
-   "other_estimand": false
-  },
-  "E17_3": {
-   "status": "numbers_differ",
-   "diff": {
-    "mean_ref": 2260.0,
-    "role": "supporting"
-   },
-   "run_estimate": "E_T2_time_gpto_vs_c_sup2",
-   "other_estimand": false
-  },
-  "E17_4": {
-   "status": "numbers_differ",
-   "diff": {
-    "p_value": 0.0,
-    "role": "robustness"
-   },
-   "run_estimate": "E_T2_time_gpto_vs_c_rob",
-   "other_estimand": false
-  },
-  "E18_1": {
+  "E20_main": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "E_T2_time_gpto_vs_gpt_main",
-   "other_estimand": false
+   "run_estimate": "est_coh_t1_vs_c_t9_c1",
+   "other_estimand": true
   },
-  "E18_2": {
-   "status": "numbers_differ",
-   "diff": {
-    "role": "supporting"
-   },
-   "run_estimate": "E_T2_time_gpto_vs_gpt_sup1",
-   "other_estimand": false
-  },
-  "E18_3": {
-   "status": "numbers_differ",
-   "diff": {
-    "role": "supporting"
-   },
-   "run_estimate": "E_T2_time_gpto_vs_gpt_sup2",
-   "other_estimand": false
-  },
-  "E19_1": {
+  "E21_main": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "E_T2_coh_gpt_vs_c_main",
-   "other_estimand": false
+   "run_estimate": "est_coh_t2_vs_t1_t9_c1",
+   "other_estimand": true
   },
-  "E19_2": {
-   "status": "numbers_differ",
-   "diff": {
-    "role": "supporting"
-   },
-   "run_estimate": "E_T2_coh_gpt_vs_c_sup1",
-   "other_estimand": false
-  },
-  "E19_3": {
-   "status": "numbers_differ",
-   "diff": {
-    "p_value": 0.0,
-    "role": "robustness"
-   },
-   "run_estimate": "E_T2_coh_gpt_vs_c_rob",
-   "other_estimand": false
-  },
-  "E20_1": {
+  "E22_main": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "E_T2_coh_gpto_vs_c_main",
-   "other_estimand": false
+   "run_estimate": "est_coh_inc_t2_vs_c_t9_c3",
+   "other_estimand": true
   },
-  "E20_2": {
-   "status": "numbers_differ",
-   "diff": {
-    "role": "supporting"
-   },
-   "run_estimate": "E_T2_coh_gpto_vs_c_sup1",
-   "other_estimand": false
-  },
-  "E20_3": {
-   "status": "numbers_differ",
-   "diff": {
-    "p_value": 0.0,
-    "role": "robustness"
-   },
-   "run_estimate": "E_T2_coh_gpto_vs_c_rob",
-   "other_estimand": false
-  },
-  "E21_1": {
+  "E23_main": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "E_T2_coh_gpto_vs_gpt_main",
-   "other_estimand": false
+   "run_estimate": "est_coh_inc_t1_vs_c_t9_c3",
+   "other_estimand": true
   },
-  "E21_2": {
-   "status": "numbers_differ",
-   "diff": {
-    "role": "supporting"
-   },
-   "run_estimate": "E_T2_coh_gpto_vs_gpt_sup1",
-   "other_estimand": false
-  },
-  "E22_1": {
+  "E24_main": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "E_T2_coh_inc_gpt_vs_c_main",
-   "other_estimand": false
+   "run_estimate": "est_coh_inc_t2_vs_t1_t9_c3",
+   "other_estimand": true
   },
-  "E23_1": {
+  "E25_main": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "E_T2_coh_inc_gpto_vs_c_main",
-   "other_estimand": false
+   "run_estimate": "est_coh_cor_t2_vs_c_t9_c4",
+   "other_estimand": true
   },
-  "E24_1": {
+  "E26_main": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "E_T2_coh_inc_gpto_vs_gpt_main",
-   "other_estimand": false
+   "run_estimate": "est_coh_cor_t1_vs_c_t9_c4",
+   "other_estimand": true
   },
-  "E25_1": {
+  "E27_main": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "E_T2_coh_cor_gpt_vs_c_main",
-   "other_estimand": false
+   "run_estimate": "est_coh_cor_t2_vs_t1_t9_c4",
+   "other_estimand": true
   },
-  "E26_1": {
+  "E30_main": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "E_T2_coh_cor_gpto_vs_c_main",
+   "run_estimate": "est_qual_ind_t2_vs_c_t11_c1",
    "other_estimand": false
   },
-  "E27_1": {
+  "E31_main": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "E_T2_coh_cor_gpto_vs_gpt_main",
+   "run_estimate": "est_qual_ind_t1_vs_c_t11_c1",
    "other_estimand": false
   },
-  "E28_1": {
+  "E32_main": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "E_T1_ideas_gpt_vs_c_main",
+   "run_estimate": "est_qual_ind_t2_vs_t1_t11_c1",
    "other_estimand": false
   },
-  "E28_2": {
-   "status": "numbers_differ",
-   "diff": {
-    "role": "supporting"
-   },
-   "run_estimate": "E_T1_ideas_gpt_vs_c_sup1",
-   "other_estimand": false
-  },
-  "E28_3": {
-   "status": "numbers_differ",
-   "diff": {
-    "role": "supporting"
-   },
-   "run_estimate": "E_T1_ideas_gpt_vs_c_sup2",
-   "other_estimand": false
-  },
-  "E29_1": {
+  "E33_main": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "E_T1_ideas_gpto_vs_c_main",
+   "run_estimate": "est_qual_des_t2_vs_c_t12_c1",
    "other_estimand": false
   },
-  "E29_2": {
-   "status": "numbers_differ",
-   "diff": {
-    "role": "supporting"
-   },
-   "run_estimate": "E_T1_ideas_gpto_vs_c_sup1",
-   "other_estimand": false
-  },
-  "E29_3": {
-   "status": "numbers_differ",
-   "diff": {
-    "role": "supporting"
-   },
-   "run_estimate": "E_T1_ideas_gpto_vs_c_sup2",
-   "other_estimand": false
-  },
-  "E30_1": {
+  "E34_main": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "E_T1_ideas_gpto_vs_gpt_main",
+   "run_estimate": "est_qual_des_t1_vs_c_t12_c1",
    "other_estimand": false
   },
-  "E30_2": {
-   "status": "numbers_differ",
-   "diff": {
-    "role": "supporting"
-   },
-   "run_estimate": "E_T1_ideas_gpto_vs_gpt_sup1",
-   "other_estimand": false
-  },
-  "E30_3": {
-   "status": "numbers_differ",
-   "diff": {
-    "role": "supporting"
-   },
-   "run_estimate": "E_T1_ideas_gpto_vs_gpt_sup2",
-   "other_estimand": false
-  },
-  "E31_1": {
+  "E35_main": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "E_T1_exp_gpt_vs_c_main",
-   "other_estimand": false
-  },
-  "E31_2": {
-   "status": "numbers_differ",
-   "diff": {
-    "role": "supporting"
-   },
-   "run_estimate": "E_T1_exp_gpt_vs_c_sup1",
-   "other_estimand": false
-  },
-  "E31_3": {
-   "status": "numbers_differ",
-   "diff": {
-    "role": "supporting"
-   },
-   "run_estimate": "E_T1_exp_gpt_vs_c_sup2",
-   "other_estimand": false
-  },
-  "E32_1": {
-   "status": "stable",
-   "diff": {},
-   "run_estimate": "E_T1_exp_gpto_vs_c_main",
-   "other_estimand": false
-  },
-  "E32_2": {
-   "status": "numbers_differ",
-   "diff": {
-    "role": "supporting"
-   },
-   "run_estimate": "E_T1_exp_gpto_vs_c_sup1",
-   "other_estimand": false
-  },
-  "E32_3": {
-   "status": "numbers_differ",
-   "diff": {
-    "role": "supporting"
-   },
-   "run_estimate": "E_T1_exp_gpto_vs_c_sup2",
-   "other_estimand": false
-  },
-  "E33_1": {
-   "status": "stable",
-   "diff": {},
-   "run_estimate": "E_T1_exp_gpto_vs_gpt_main",
-   "other_estimand": false
-  },
-  "E33_2": {
-   "status": "numbers_differ",
-   "diff": {
-    "role": "supporting"
-   },
-   "run_estimate": "E_T1_exp_gpto_vs_gpt_sup1",
-   "other_estimand": false
-  },
-  "E33_3": {
-   "status": "numbers_differ",
-   "diff": {
-    "role": "supporting"
-   },
-   "run_estimate": "E_T1_exp_gpto_vs_gpt_sup2",
+   "run_estimate": "est_qual_des_t2_vs_t1_t12_c1",
    "other_estimand": false
   }
  },
@@ -788,7 +358,7 @@
     "micro"
    ],
    "research_design": [
-    "other",
+    "field_rct",
     "field_rct"
    ],
    "identification_strategy": [
@@ -839,7 +409,9 @@
     [
      "substitute_complement"
     ],
-    []
+    [
+     "inequality"
+    ]
    ],
    "focus_dimension": [
     [
@@ -853,7 +425,7 @@
   "tasks": {
    "T1": {
     "task_label": [
-     "other",
+     "ideation",
      "ideation"
     ],
     "soc_major_group": [
@@ -893,6 +465,40 @@
     "control_type": [
      "no_ai_concurrent",
      "no_ai_concurrent"
+    ],
+    "sample_population_type": [
+     "professionals_in_domain",
+     "professionals_in_domain"
+    ],
+    "sample_expertise": [
+     "expert",
+     "expert"
+    ],
+    "sample_representativeness": [
+     "non_representative_sample",
+     "non_representative_sample"
+    ],
+    "ai_model": [
+     null,
+     null
+    ],
+    "ai_role": [
+     "none",
+     "none"
+    ],
+    "is_agentic": [
+     null,
+     null
+    ],
+    "ai_measure": [
+     null,
+     null
+    ]
+   },
+   "T1/C2": {
+    "control_type": [
+     "no_ai_prior",
+     "no_ai_prior"
     ],
     "sample_population_type": [
      "professionals_in_domain",
@@ -991,75 +597,7 @@
      "experimental_access"
     ]
    },
-   "T2/C2": {
-    "control_type": [
-     "no_ai_concurrent",
-     "no_ai_concurrent"
-    ],
-    "sample_population_type": [
-     "professionals_in_domain",
-     "professionals_in_domain"
-    ],
-    "sample_expertise": [
-     "expert",
-     "expert"
-    ],
-    "sample_representativeness": [
-     "non_representative_sample",
-     "non_representative_sample"
-    ],
-    "ai_model": [
-     null,
-     null
-    ],
-    "ai_role": [
-     "none",
-     "none"
-    ],
-    "is_agentic": [
-     null,
-     null
-    ],
-    "ai_measure": [
-     null,
-     null
-    ]
-   },
-   "T2/T3": {
-    "control_type": [
-     null,
-     null
-    ],
-    "sample_population_type": [
-     "professionals_in_domain",
-     "professionals_in_domain"
-    ],
-    "sample_expertise": [
-     "expert",
-     "expert"
-    ],
-    "sample_representativeness": [
-     "non_representative_sample",
-     "non_representative_sample"
-    ],
-    "ai_model": [
-     "GPT-4",
-     "GPT-4"
-    ],
-    "ai_role": [
-     "open_ended_assistance",
-     "open_ended_assistance"
-    ],
-    "is_agentic": [
-     false,
-     false
-    ],
-    "ai_measure": [
-     "experimental_access",
-     "experimental_access"
-    ]
-   },
-   "T2/T4": {
+   "T1/T3": {
     "control_type": [
      null,
      null
@@ -1100,7 +638,7 @@
   "r3"
  ],
  "design_majority": {
-  "agree": 67,
-  "settled": 3
+  "agree": 85,
+  "unsettled": 1
  }
 }

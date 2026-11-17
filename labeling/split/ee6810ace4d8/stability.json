@@ -6,17 +6,17 @@
   "tasks_matched": 3,
   "arms_primary": 2,
   "arms_matched": 2,
-  "outcomes_primary": 5,
-  "outcomes_matched": 3,
-  "estimands_both": 102,
-  "estimands_only_primary": 84,
-  "estimands_only_run": 0,
-  "estimates_primary": 135,
-  "estimates_stable": 36,
-  "estimates_differ": 3,
-  "estimates_missing": 96,
-  "estimates_extra_in_run": 27,
-  "estimates_other_estimand": 0,
+  "outcomes_primary": 15,
+  "outcomes_matched": 5,
+  "estimands_both": 39,
+  "estimands_only_primary": 78,
+  "estimands_only_run": 150,
+  "estimates_primary": 37,
+  "estimates_stable": 17,
+  "estimates_differ": 2,
+  "estimates_missing": 18,
+  "estimates_extra_in_run": 1,
+  "estimates_other_estimand": 5,
   "design_agreement": {
    "study": [
     12,
@@ -27,14 +27,14 @@
     12
    ],
    "arms": [
-    36,
+    42,
     48
    ]
   },
-  "share_unstable_estimates": 0.7333333333333333,
+  "share_unstable_estimates": 0.5405405405405406,
   "design_majority": {
-   "agree": 60,
-   "settled": 14
+   "agree": 66,
+   "settled": 8
   }
  },
  "alignment": {
@@ -48,832 +48,476 @@
    "T1": "T1"
   },
   "oid_map": {
-   "score": "O2",
-   "time": "O1",
-   "cv": "O3"
+   "O_TURNITIN": "O13",
+   "O_GRADE": "O4",
+   "O_TIME": "O1",
+   "O_CV": "O7",
+   "O_USE": "O10"
   },
   "estimands": {
-   "E178": "e75",
-   "E179": "e98",
-   "E180": "e99",
-   "E181": "e100",
-   "E182": "e101",
-   "E183": "e102",
-   "E50": "e36",
-   "E52": "e38",
-   "E54": "e40",
-   "E68": "e47",
-   "E70": "e49",
-   "E86": "e53",
-   "E88": "e55",
-   "E94": "e57",
-   "E96": "e59",
-   "E60": "e43",
-   "E62": "e45",
-   "E76": "e51",
-   "E78": "e61",
-   "E80": "e63",
-   "E166": "e7",
-   "E167": "e30",
-   "E168": "e31",
-   "E169": "e32",
-   "E170": "e33",
-   "E171": "e34",
-   "E1": "e1",
-   "E3": "e3",
-   "E5": "e5",
-   "E19": "e12",
-   "E21": "e14",
-   "E37": "e18",
-   "E39": "e20",
-   "E45": "e22",
-   "E47": "e24",
-   "E11": "e8",
-   "E13": "e10",
-   "E27": "e16",
-   "E29": "e26",
-   "E31": "e28",
-   "E172": "e41",
-   "E173": "e64",
-   "E174": "e65",
-   "E175": "e66",
-   "E176": "e67",
-   "E177": "e68",
-   "E97": "e69",
-   "E99": "e71",
-   "E101": "e73",
-   "E115": "e80",
-   "E117": "e82",
-   "E133": "e86",
-   "E135": "e88",
-   "E141": "e90",
-   "E143": "e92",
-   "E107": "e76",
-   "E109": "e78",
-   "E123": "e84",
-   "E125": "e94",
-   "E127": "e96",
-   "E2": "e2",
-   "E4": "e4",
-   "E6": "e6",
-   "E20": "e13",
-   "E22": "e15",
-   "E38": "e19",
-   "E40": "e21",
-   "E46": "e23",
-   "E48": "e25",
-   "E12": "e9",
-   "E14": "e11",
-   "E28": "e17",
-   "E30": "e27",
-   "E32": "e29",
-   "E98": "e70",
-   "E100": "e72",
-   "E102": "e74",
-   "E116": "e81",
-   "E118": "e83",
-   "E134": "e87",
-   "E136": "e89",
-   "E142": "e91",
-   "E144": "e93",
-   "E108": "e77",
-   "E110": "e79",
-   "E124": "e85",
-   "E126": "e95",
-   "E128": "e97",
-   "E49": "e35",
-   "E51": "e37",
-   "E53": "e39",
-   "E67": "e46",
-   "E69": "e48",
-   "E85": "e52",
-   "E87": "e54",
-   "E93": "e56",
-   "E95": "e58",
-   "E59": "e42",
-   "E61": "e44",
-   "E75": "e50",
-   "E77": "e60",
-   "E79": "e62"
+   "E1": "E_T1_TIME_Full",
+   "E5": "E_T1_TIME_FemaleVsMale",
+   "E7": "E_T1_TIME_Under40Vs40Plus",
+   "E9": "E_T1_TIME_DegreeVsNoDegree",
+   "E11": "E_T1_TIME_ProfVsNonProf",
+   "E13": "E_T1_TIME_Under50Vs50Plus",
+   "E15": "E_T1_TIME_ComplierVsNonComplier",
+   "E34": "E_T1_TIME_Mobile",
+   "E3": "E_T1_TIME_FreqVsInfreq",
+   "E35": "E_T1_TIME_NoDegree",
+   "E39": "E_T1_TURNITIN_Full",
+   "E2": "E_T1_GRADE_Full",
+   "E6": "E_T1_GRADE_FemaleVsMale",
+   "E8": "E_T1_GRADE_Under40Vs40Plus",
+   "E10": "E_T1_GRADE_DegreeVsNoDegree",
+   "E12": "E_T1_GRADE_ProfVsNonProf",
+   "E14": "E_T1_GRADE_Under50Vs50Plus",
+   "E16": "E_T1_GRADE_ComplierVsNonComplier",
+   "E32": "E_T1_GRADE_Mobile",
+   "E33": "E_T1_GRADE_OtherDevice",
+   "E4": "E_T1_GRADE_FreqVsInfreq",
+   "E17": "E_T1_CV_Full",
+   "E18": "E_T1_CV_Professionals",
+   "E19": "E_T1_CV_Managers",
+   "E20": "E_T1_CV_ClericalService",
+   "E21": "E_T1_CV_Manual",
+   "E22": "E_T1_CV_Other",
+   "E23": "E_T1_USE_Full",
+   "E25": "E_T1_USE_FemaleVsMale",
+   "E26": "E_T1_USE_Under40Vs40Plus",
+   "E27": "E_T1_USE_DegreeVsNoDegree",
+   "E28": "E_T1_USE_ProfVsNonProf",
+   "E29": "E_T1_USE_Under50Vs50Plus",
+   "E30": "E_T1_USE_Mobile",
+   "E31": "E_T1_USE_OtherDevice",
+   "E24": "E_T1_USE_FreqVsInfreq",
+   "E36": "E_T1_USE_Age15_35",
+   "E37": "E_T1_USE_Age36_50",
+   "E38": "E_T1_USE_Age51Plus"
   },
   "estimands_only_primary": [
-   "E7",
-   "E8",
-   "E9",
-   "E10",
-   "E15",
-   "E16",
-   "E17",
-   "E18",
-   "E23",
-   "E24",
-   "E25",
-   "E26",
-   "E33",
-   "E34",
-   "E35",
-   "E36",
+   "E40",
    "E41",
    "E42",
    "E43",
    "E44",
+   "E45",
+   "E46",
+   "E47",
+   "E48",
+   "E49",
+   "E50",
+   "E51",
+   "E52",
+   "E53",
+   "E54",
    "E55",
    "E56",
    "E57",
    "E58",
+   "E59",
+   "E60",
+   "E61",
+   "E62",
    "E63",
    "E64",
    "E65",
    "E66",
+   "E67",
+   "E68",
+   "E69",
+   "E70",
    "E71",
    "E72",
    "E73",
    "E74",
+   "E75",
+   "E76",
+   "E77",
+   "E78",
+   "E79",
+   "E80",
    "E81",
    "E82",
    "E83",
    "E84",
+   "E85",
+   "E86",
+   "E87",
+   "E88",
    "E89",
    "E90",
    "E91",
    "E92",
+   "E93",
+   "E94",
+   "E95",
+   "E96",
+   "E97",
+   "E98",
+   "E99",
+   "E100",
+   "E101",
+   "E102",
    "E103",
    "E104",
    "E105",
    "E106",
+   "E107",
+   "E108",
+   "E109",
+   "E110",
    "E111",
    "E112",
    "E113",
    "E114",
-   "E119",
-   "E120",
-   "E121",
-   "E122",
-   "E129",
-   "E130",
-   "E131",
-   "E132",
-   "E137",
-   "E138",
-   "E139",
-   "E140",
-   "E145",
-   "E146",
-   "E147",
-   "E148",
-   "E149",
-   "E150",
-   "E151",
-   "E152",
-   "E153",
-   "E154",
-   "E155",
-   "E156",
-   "E157",
-   "E158",
-   "E159",
-   "E160",
-   "E161",
-   "E162",
-   "E163",
-   "E164",
-   "E165",
-   "E184",
-   "E185",
-   "E186"
+   "E115",
+   "E116",
+   "E117"
   ],
-  "estimands_only_run": []
+  "estimands_only_run": [
+   "E_T1_TIME_Freq",
+   "E_T1_TIME_Infreq",
+   "E_T1_TIME_Female",
+   "E_T1_TIME_Male",
+   "E_T1_TIME_Under40",
+   "E_T1_TIME_40Plus",
+   "E_T1_TIME_Degree",
+   "E_T1_TIME_Professional",
+   "E_T1_TIME_NonProfessional",
+   "E_T1_TIME_Complier",
+   "E_T1_TIME_NonComplier",
+   "E_T1_GRADE_Freq",
+   "E_T1_GRADE_Infreq",
+   "E_T1_GRADE_Female",
+   "E_T1_GRADE_Male",
+   "E_T1_GRADE_Under40",
+   "E_T1_GRADE_40Plus",
+   "E_T1_GRADE_Degree",
+   "E_T1_GRADE_NoDegree",
+   "E_T1_GRADE_Professional",
+   "E_T1_GRADE_NonProfessional",
+   "E_T1_GRADE_Complier",
+   "E_T1_GRADE_NonComplier",
+   "E_T1_GRADE_InterCoder",
+   "E_T2_TIME_Full",
+   "E_T2_TIME_Freq",
+   "E_T2_TIME_Infreq",
+   "E_T2_TIME_FreqVsInfreq",
+   "E_T2_TIME_Female",
+   "E_T2_TIME_Male",
+   "E_T2_TIME_FemaleVsMale",
+   "E_T2_TIME_Under40",
+   "E_T2_TIME_40Plus",
+   "E_T2_TIME_Under40Vs40Plus",
+   "E_T2_TIME_Degree",
+   "E_T2_TIME_NoDegree",
+   "E_T2_TIME_DegreeVsNoDegree",
+   "E_T2_TIME_Professional",
+   "E_T2_TIME_NonProfessional",
+   "E_T2_TIME_ProfVsNonProf",
+   "E_T2_TIME_Under50Vs50Plus",
+   "E_T2_TIME_Complier",
+   "E_T2_TIME_NonComplier",
+   "E_T2_TIME_ComplierVsNonComplier",
+   "E_T2_TIME_Mobile",
+   "E_T2_GRADE_Full",
+   "E_T2_GRADE_Freq",
+   "E_T2_GRADE_Infreq",
+   "E_T2_GRADE_FreqVsInfreq",
+   "E_T2_GRADE_Female",
+   "E_T2_GRADE_Male",
+   "E_T2_GRADE_FemaleVsMale",
+   "E_T2_GRADE_Under40",
+   "E_T2_GRADE_40Plus",
+   "E_T2_GRADE_Under40Vs40Plus",
+   "E_T2_GRADE_Degree",
+   "E_T2_GRADE_NoDegree",
+   "E_T2_GRADE_DegreeVsNoDegree",
+   "E_T2_GRADE_Professional",
+   "E_T2_GRADE_NonProfessional",
+   "E_T2_GRADE_ProfVsNonProf",
+   "E_T2_GRADE_Under50Vs50Plus",
+   "E_T2_GRADE_Complier",
+   "E_T2_GRADE_NonComplier",
+   "E_T2_GRADE_ComplierVsNonComplier",
+   "E_T2_GRADE_Mobile",
+   "E_T2_GRADE_OtherDevice",
+   "E_T2_GRADE_InterCoder",
+   "E_T2_CV_Full",
+   "E_T2_CV_Professionals",
+   "E_T2_CV_Managers",
+   "E_T2_CV_ClericalService",
+   "E_T2_CV_Manual",
+   "E_T2_CV_Other",
+   "E_T2_USE_Full",
+   "E_T2_USE_FreqVsInfreq",
+   "E_T2_USE_FemaleVsMale",
+   "E_T2_USE_Under40Vs40Plus",
+   "E_T2_USE_DegreeVsNoDegree",
+   "E_T2_USE_ProfVsNonProf",
+   "E_T2_USE_Under50Vs50Plus",
+   "E_T2_USE_Mobile",
+   "E_T2_USE_OtherDevice",
+   "E_T2_USE_Age15_35",
+   "E_T2_USE_Age36_50",
+   "E_T2_USE_Age51Plus",
+   "E_T2_TURNITIN_Full",
+   "E_T3_TIME_Full",
+   "E_T3_TIME_Freq",
+   "E_T3_TIME_Infreq",
+   "E_T3_TIME_FreqVsInfreq",
+   "E_T3_TIME_Female",
+   "E_T3_TIME_Male",
+   "E_T3_TIME_FemaleVsMale",
+   "E_T3_TIME_Under40",
+   "E_T3_TIME_40Plus",
+   "E_T3_TIME_Under40Vs40Plus",
+   "E_T3_TIME_Degree",
+   "E_T3_TIME_NoDegree",
+   "E_T3_TIME_DegreeVsNoDegree",
+   "E_T3_TIME_Professional",
+   "E_T3_TIME_NonProfessional",
+   "E_T3_TIME_ProfVsNonProf",
+   "E_T3_TIME_Under50Vs50Plus",
+   "E_T3_TIME_Complier",
+   "E_T3_TIME_NonComplier",
+   "E_T3_TIME_ComplierVsNonComplier",
+   "E_T3_TIME_Mobile",
+   "E_T3_GRADE_Full",
+   "E_T3_GRADE_Freq",
+   "E_T3_GRADE_Infreq",
+   "E_T3_GRADE_FreqVsInfreq",
+   "E_T3_GRADE_Female",
+   "E_T3_GRADE_Male",
+   "E_T3_GRADE_FemaleVsMale",
+   "E_T3_GRADE_Under40",
+   "E_T3_GRADE_40Plus",
+   "E_T3_GRADE_Under40Vs40Plus",
+   "E_T3_GRADE_Degree",
+   "E_T3_GRADE_NoDegree",
+   "E_T3_GRADE_DegreeVsNoDegree",
+   "E_T3_GRADE_Professional",
+   "E_T3_GRADE_NonProfessional",
+   "E_T3_GRADE_ProfVsNonProf",
+   "E_T3_GRADE_Under50Vs50Plus",
+   "E_T3_GRADE_Complier",
+   "E_T3_GRADE_NonComplier",
+   "E_T3_GRADE_ComplierVsNonComplier",
+   "E_T3_GRADE_Mobile",
+   "E_T3_GRADE_OtherDevice",
+   "E_T3_GRADE_InterCoder",
+   "E_T3_CV_Full",
+   "E_T3_CV_Professionals",
+   "E_T3_CV_Managers",
+   "E_T3_CV_ClericalService",
+   "E_T3_CV_Manual",
+   "E_T3_CV_Other",
+   "E_T3_USE_Full",
+   "E_T3_USE_FreqVsInfreq",
+   "E_T3_USE_FemaleVsMale",
+   "E_T3_USE_Under40Vs40Plus",
+   "E_T3_USE_DegreeVsNoDegree",
+   "E_T3_USE_ProfVsNonProf",
+   "E_T3_USE_Under50Vs50Plus",
+   "E_T3_USE_Mobile",
+   "E_T3_USE_OtherDevice",
+   "E_T3_USE_Age15_35",
+   "E_T3_USE_Age36_50",
+   "E_T3_USE_Age51Plus",
+   "E_T3_TURNITIN_Full"
+  ]
  },
  "estimates": {
-  "E1_main": {
+  "E1_S1": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "e1_main",
+   "run_estimate": "est_T1_TIME_Full_S1",
    "other_estimand": false
   },
-  "E2_main": {
+  "E1_S11": {
+   "status": "missing_in_run",
+   "diff": {}
+  },
+  "E1_S19A": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "e2_main",
+   "run_estimate": "est_T1_TIME_Full_S19",
    "other_estimand": false
   },
-  "E7_main": {
-   "status": "missing_in_run",
-   "diff": {}
-  },
-  "E8_main": {
-   "status": "missing_in_run",
-   "diff": {}
-  },
-  "E9_main": {
-   "status": "missing_in_run",
-   "diff": {}
-  },
-  "E10_main": {
-   "status": "missing_in_run",
-   "diff": {}
-  },
-  "E11_main": {
-   "status": "stable",
-   "diff": {},
-   "run_estimate": "e8_main",
-   "other_estimand": false
-  },
-  "E12_main": {
-   "status": "stable",
-   "diff": {},
-   "run_estimate": "e9_main",
-   "other_estimand": false
-  },
-  "E15_main": {
-   "status": "missing_in_run",
-   "diff": {}
-  },
-  "E16_main": {
-   "status": "missing_in_run",
-   "diff": {}
-  },
-  "E17_main": {
-   "status": "missing_in_run",
-   "diff": {}
-  },
-  "E18_main": {
-   "status": "missing_in_run",
-   "diff": {}
-  },
-  "E19_main": {
-   "status": "stable",
-   "diff": {},
-   "run_estimate": "e12_main",
-   "other_estimand": false
-  },
-  "E20_main": {
-   "status": "stable",
-   "diff": {},
-   "run_estimate": "e13_main",
-   "other_estimand": false
-  },
-  "E23_main": {
-   "status": "missing_in_run",
-   "diff": {}
-  },
-  "E24_main": {
-   "status": "missing_in_run",
-   "diff": {}
-  },
-  "E25_main": {
-   "status": "missing_in_run",
-   "diff": {}
-  },
-  "E26_main": {
-   "status": "missing_in_run",
-   "diff": {}
-  },
-  "E27_main": {
-   "status": "stable",
-   "diff": {},
-   "run_estimate": "e16_main",
-   "other_estimand": false
-  },
-  "E28_main": {
-   "status": "stable",
-   "diff": {},
-   "run_estimate": "e17_main",
-   "other_estimand": false
-  },
-  "E33_main": {
-   "status": "missing_in_run",
-   "diff": {}
-  },
-  "E34_main": {
-   "status": "missing_in_run",
-   "diff": {}
-  },
-  "E35_main": {
-   "status": "missing_in_run",
-   "diff": {}
-  },
-  "E36_main": {
-   "status": "missing_in_run",
-   "diff": {}
-  },
-  "E37_main": {
-   "status": "stable",
-   "diff": {},
-   "run_estimate": "e18_main",
-   "other_estimand": false
-  },
-  "E38_main": {
-   "status": "stable",
-   "diff": {},
-   "run_estimate": "e19_main",
-   "other_estimand": false
-  },
-  "E41_main": {
-   "status": "missing_in_run",
-   "diff": {}
-  },
-  "E42_main": {
-   "status": "missing_in_run",
-   "diff": {}
-  },
-  "E43_main": {
-   "status": "missing_in_run",
-   "diff": {}
-  },
-  "E44_main": {
-   "status": "missing_in_run",
-   "diff": {}
-  },
-  "E45_main": {
-   "status": "stable",
-   "diff": {},
-   "run_estimate": "e22_main",
-   "other_estimand": false
-  },
-  "E46_main": {
-   "status": "stable",
-   "diff": {},
-   "run_estimate": "e23_main",
-   "other_estimand": false
-  },
-  "E49_main": {
-   "status": "stable",
-   "diff": {},
-   "run_estimate": "e35_main",
-   "other_estimand": false
-  },
-  "E50_main": {
-   "status": "stable",
-   "diff": {},
-   "run_estimate": "e36_main",
-   "other_estimand": false
-  },
-  "E55_main": {
-   "status": "missing_in_run",
-   "diff": {}
-  },
-  "E56_main": {
-   "status": "missing_in_run",
-   "diff": {}
-  },
-  "E57_main": {
-   "status": "missing_in_run",
-   "diff": {}
-  },
-  "E58_main": {
-   "status": "missing_in_run",
-   "diff": {}
-  },
-  "E59_main": {
-   "status": "stable",
-   "diff": {},
-   "run_estimate": "e42_main",
-   "other_estimand": false
-  },
-  "E60_main": {
-   "status": "stable",
-   "diff": {},
-   "run_estimate": "e43_main",
-   "other_estimand": false
-  },
-  "E63_main": {
-   "status": "missing_in_run",
-   "diff": {}
-  },
-  "E64_main": {
-   "status": "missing_in_run",
-   "diff": {}
-  },
-  "E65_main": {
-   "status": "missing_in_run",
-   "diff": {}
-  },
-  "E66_main": {
-   "status": "missing_in_run",
-   "diff": {}
-  },
-  "E67_main": {
-   "status": "stable",
-   "diff": {},
-   "run_estimate": "e46_main",
-   "other_estimand": false
-  },
-  "E68_main": {
-   "status": "stable",
-   "diff": {},
-   "run_estimate": "e47_main",
-   "other_estimand": false
-  },
-  "E71_main": {
-   "status": "missing_in_run",
-   "diff": {}
-  },
-  "E72_main": {
-   "status": "missing_in_run",
-   "diff": {}
-  },
-  "E73_main": {
-   "status": "missing_in_run",
-   "diff": {}
-  },
-  "E74_main": {
-   "status": "missing_in_run",
-   "diff": {}
-  },
-  "E75_main": {
-   "status": "stable",
-   "diff": {},
-   "run_estimate": "e50_main",
-   "other_estimand": false
-  },
-  "E76_main": {
-   "status": "stable",
-   "diff": {},
-   "run_estimate": "e51_main",
-   "other_estimand": false
-  },
-  "E81_main": {
-   "status": "missing_in_run",
-   "diff": {}
-  },
-  "E82_main": {
-   "status": "missing_in_run",
-   "diff": {}
-  },
-  "E83_main": {
-   "status": "missing_in_run",
-   "diff": {}
-  },
-  "E84_main": {
-   "status": "missing_in_run",
-   "diff": {}
-  },
-  "E85_main": {
-   "status": "stable",
-   "diff": {},
-   "run_estimate": "e52_main",
-   "other_estimand": false
-  },
-  "E86_main": {
-   "status": "stable",
-   "diff": {},
-   "run_estimate": "e53_main",
-   "other_estimand": false
-  },
-  "E89_main": {
-   "status": "missing_in_run",
-   "diff": {}
-  },
-  "E90_main": {
-   "status": "missing_in_run",
-   "diff": {}
-  },
-  "E91_main": {
-   "status": "missing_in_run",
-   "diff": {}
-  },
-  "E92_main": {
-   "status": "missing_in_run",
-   "diff": {}
-  },
-  "E93_main": {
-   "status": "stable",
-   "diff": {},
-   "run_estimate": "e56_main",
-   "other_estimand": false
-  },
-  "E94_main": {
-   "status": "stable",
-   "diff": {},
-   "run_estimate": "e57_main",
-   "other_estimand": false
-  },
-  "E97_main": {
-   "status": "stable",
-   "diff": {},
-   "run_estimate": "e69_main",
-   "other_estimand": false
-  },
-  "E98_main": {
-   "status": "stable",
-   "diff": {},
-   "run_estimate": "e70_main",
-   "other_estimand": false
-  },
-  "E103_main": {
-   "status": "missing_in_run",
-   "diff": {}
-  },
-  "E104_main": {
-   "status": "missing_in_run",
-   "diff": {}
-  },
-  "E105_main": {
-   "status": "missing_in_run",
-   "diff": {}
-  },
-  "E106_main": {
-   "status": "missing_in_run",
-   "diff": {}
-  },
-  "E107_main": {
-   "status": "stable",
-   "diff": {},
-   "run_estimate": "e76_main",
-   "other_estimand": false
-  },
-  "E108_main": {
-   "status": "stable",
-   "diff": {},
-   "run_estimate": "e77_main",
-   "other_estimand": false
-  },
-  "E111_main": {
-   "status": "missing_in_run",
-   "diff": {}
-  },
-  "E112_main": {
-   "status": "missing_in_run",
-   "diff": {}
-  },
-  "E113_main": {
-   "status": "missing_in_run",
-   "diff": {}
-  },
-  "E114_main": {
-   "status": "missing_in_run",
-   "diff": {}
-  },
-  "E115_main": {
-   "status": "stable",
-   "diff": {},
-   "run_estimate": "e80_main",
-   "other_estimand": false
-  },
-  "E116_main": {
-   "status": "stable",
-   "diff": {},
-   "run_estimate": "e81_main",
-   "other_estimand": false
-  },
-  "E119_main": {
-   "status": "missing_in_run",
-   "diff": {}
-  },
-  "E120_main": {
-   "status": "missing_in_run",
-   "diff": {}
-  },
-  "E121_main": {
-   "status": "missing_in_run",
-   "diff": {}
-  },
-  "E122_main": {
-   "status": "missing_in_run",
-   "diff": {}
-  },
-  "E123_main": {
-   "status": "stable",
-   "diff": {},
-   "run_estimate": "e84_main",
-   "other_estimand": false
-  },
-  "E124_main": {
-   "status": "stable",
-   "diff": {},
-   "run_estimate": "e85_main",
-   "other_estimand": false
-  },
-  "E129_main": {
-   "status": "missing_in_run",
-   "diff": {}
-  },
-  "E130_main": {
-   "status": "missing_in_run",
-   "diff": {}
-  },
-  "E131_main": {
-   "status": "missing_in_run",
-   "diff": {}
-  },
-  "E132_main": {
-   "status": "missing_in_run",
-   "diff": {}
-  },
-  "E133_main": {
-   "status": "stable",
-   "diff": {},
-   "run_estimate": "e86_main",
-   "other_estimand": false
-  },
-  "E134_main": {
-   "status": "stable",
-   "diff": {},
-   "run_estimate": "e87_main",
-   "other_estimand": false
-  },
-  "E137_main": {
-   "status": "missing_in_run",
-   "diff": {}
-  },
-  "E138_main": {
-   "status": "missing_in_run",
-   "diff": {}
-  },
-  "E139_main": {
-   "status": "missing_in_run",
-   "diff": {}
-  },
-  "E140_main": {
-   "status": "missing_in_run",
-   "diff": {}
-  },
-  "E141_main": {
-   "status": "stable",
-   "diff": {},
-   "run_estimate": "e90_main",
-   "other_estimand": false
-  },
-  "E142_main": {
-   "status": "stable",
-   "diff": {},
-   "run_estimate": "e91_main",
-   "other_estimand": false
-  },
-  "E145_main": {
-   "status": "missing_in_run",
-   "diff": {}
-  },
-  "E146_main": {
-   "status": "missing_in_run",
-   "diff": {}
-  },
-  "E147_main": {
-   "status": "missing_in_run",
-   "diff": {}
-  },
-  "E148_main": {
-   "status": "missing_in_run",
-   "diff": {}
-  },
-  "E150_main": {
-   "status": "missing_in_run",
-   "diff": {}
-  },
-  "E151_main": {
-   "status": "missing_in_run",
-   "diff": {}
-  },
-  "E152_main": {
-   "status": "missing_in_run",
-   "diff": {}
-  },
-  "E153_main": {
-   "status": "missing_in_run",
-   "diff": {}
-  },
-  "E154_main": {
-   "status": "missing_in_run",
-   "diff": {}
-  },
-  "E155_main": {
-   "status": "missing_in_run",
-   "diff": {}
-  },
-  "E157_main": {
-   "status": "missing_in_run",
-   "diff": {}
-  },
-  "E158_main": {
-   "status": "missing_in_run",
-   "diff": {}
-  },
-  "E159_main": {
-   "status": "missing_in_run",
-   "diff": {}
-  },
-  "E160_main": {
-   "status": "missing_in_run",
-   "diff": {}
-  },
-  "E161_main": {
-   "status": "missing_in_run",
-   "diff": {}
-  },
-  "E162_main": {
-   "status": "missing_in_run",
-   "diff": {}
-  },
-  "E164_main": {
-   "status": "missing_in_run",
-   "diff": {}
-  },
-  "E165_main": {
-   "status": "missing_in_run",
-   "diff": {}
-  },
-  "E166_main": {
+  "E1_S19C": {
    "status": "numbers_differ",
    "diff": {
-    "mean_ref": 38.344,
-    "mean_treat": 36.227,
-    "effect_value": null
+    "role": "main"
    },
-   "run_estimate": "e7_main",
+   "run_estimate": "est_T1_TIME_Complier_S19",
+   "other_estimand": true
+  },
+  "E1_S21": {
+   "status": "missing_in_run",
+   "diff": {}
+  },
+  "E1_S22": {
+   "status": "missing_in_run",
+   "diff": {}
+  },
+  "E1_S23": {
+   "status": "missing_in_run",
+   "diff": {}
+  },
+  "E1_S24": {
+   "status": "missing_in_run",
+   "diff": {}
+  },
+  "E2_S1": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_T1_GRADE_Full_S1",
    "other_estimand": false
   },
-  "E167_main": {
-   "status": "missing_in_run",
-   "diff": {}
-  },
-  "E168_main": {
-   "status": "missing_in_run",
-   "diff": {}
-  },
-  "E169_main": {
-   "status": "missing_in_run",
-   "diff": {}
-  },
-  "E170_main": {
-   "status": "missing_in_run",
-   "diff": {}
-  },
-  "E171_main": {
-   "status": "missing_in_run",
-   "diff": {}
-  },
-  "E172_main": {
+  "E2_S11": {
    "status": "numbers_differ",
    "diff": {
-    "mean_ref": 35.552,
-    "mean_treat": 41.525,
-    "effect_value": null
+    "role": "robustness"
    },
-   "run_estimate": "e41_main",
+   "run_estimate": "est_T1_GRADE_Full_S11",
    "other_estimand": false
   },
-  "E173_main": {
-   "status": "missing_in_run",
-   "diff": {}
-  },
-  "E174_main": {
-   "status": "missing_in_run",
-   "diff": {}
-  },
-  "E175_main": {
-   "status": "missing_in_run",
-   "diff": {}
-  },
-  "E176_main": {
-   "status": "missing_in_run",
-   "diff": {}
-  },
-  "E177_main": {
-   "status": "missing_in_run",
-   "diff": {}
-  },
-  "E178_main": {
-   "status": "numbers_differ",
-   "diff": {
-    "mean_ref": 50.028,
-    "mean_treat": 46.412,
-    "effect_value": null
-   },
-   "run_estimate": "e75_main",
+  "E3_S2": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_T1_TIME_FreqVsInfreq_S2",
    "other_estimand": false
   },
-  "E179_main": {
+  "E4_S2": {
    "status": "missing_in_run",
    "diff": {}
   },
-  "E180_main": {
+  "E5_S3": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_T1_TIME_FemaleVsMale_S3",
+   "other_estimand": false
+  },
+  "E6_S3": {
    "status": "missing_in_run",
    "diff": {}
   },
-  "E181_main": {
+  "E7_S4": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_T1_TIME_Under40Vs40Plus_S4",
+   "other_estimand": false
+  },
+  "E8_S4": {
    "status": "missing_in_run",
    "diff": {}
   },
-  "E182_main": {
+  "E9_S5": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_T1_TIME_DegreeVsNoDegree_S5",
+   "other_estimand": false
+  },
+  "E10_S5": {
    "status": "missing_in_run",
    "diff": {}
   },
-  "E183_main": {
+  "E11_S6": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_T1_TIME_ProfVsNonProf_S6",
+   "other_estimand": false
+  },
+  "E12_S6": {
    "status": "missing_in_run",
    "diff": {}
   },
-  "E184_main": {
+  "E13_S25": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_T1_TIME_Under50Vs50Plus_S25",
+   "other_estimand": false
+  },
+  "E14_S25": {
    "status": "missing_in_run",
    "diff": {}
   },
-  "E185_main": {
+  "E15_S19": {
    "status": "missing_in_run",
    "diff": {}
   },
-  "E186_main": {
+  "E16_S19": {
    "status": "missing_in_run",
    "diff": {}
+  },
+  "E17_Tab2": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_T1_CV_Full_T2",
+   "other_estimand": false
+  },
+  "E18_S18": {
+   "status": "missing_in_run",
+   "diff": {}
+  },
+  "E23_S1": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_T1_USE_Full_S1",
+   "other_estimand": false
+  },
+  "E23_S12": {
+   "status": "missing_in_run",
+   "diff": {}
+  },
+  "E24_S2": {
+   "status": "missing_in_run",
+   "diff": {}
+  },
+  "E30_S12": {
+   "status": "missing_in_run",
+   "diff": {}
+  },
+  "E32_S12": {
+   "status": "missing_in_run",
+   "diff": {}
+  },
+  "E36_S16": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_T1_USE_Age15_35_S16",
+   "other_estimand": false
+  },
+  "E39_S17": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_T1_TURNITIN_Full_S17",
+   "other_estimand": false
+  },
+  "E40_S1": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_T2_TIME_Full_S1",
+   "other_estimand": true
+  },
+  "E41_S1": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_T2_GRADE_Full_S1",
+   "other_estimand": true
+  },
+  "E79_S1": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_T3_TIME_Full_S1",
+   "other_estimand": true
+  },
+  "E80_S1": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_T3_GRADE_Full_S1",
+   "other_estimand": true
   }
  },
  "design": {
@@ -887,8 +531,8 @@
     "online_rct"
    ],
    "identification_strategy": [
-    "random_assignment",
-    "instrumental_variable"
+    "instrumental_variable",
+    "random_assignment"
    ],
    "experimental_design": [
     "across_person",
@@ -900,11 +544,11 @@
    ],
    "data_source": [
     [
-     "experimental_data",
-     "worker_household_survey"
+     "experimental_data"
     ],
     [
-     "experimental_data"
+     "experimental_data",
+     "worker_household_survey"
     ]
    ],
    "period_start_year": [
@@ -928,15 +572,15 @@
     "yes"
    ],
    "focus_topic": [
-    "productivity",
-    "productivity"
+    "inequality",
+    "inequality"
    ],
    "focus_topic_secondary": [
     [
-     "inequality"
+     "productivity"
     ],
     [
-     "inequality"
+     "productivity"
     ]
    ],
    "focus_dimension": [
@@ -1012,14 +656,14 @@
     ],
     "sample_population_type": [
      "general_population",
-     "general_population"
+     "crowdworkers_online_panel"
     ],
     "sample_expertise": [
-     "not_applicable",
+     "novice",
      "novice"
     ],
     "sample_representativeness": [
-     "representative_sample",
+     "non_representative_sample",
      "non_representative_sample"
     ],
     "ai_model": [
@@ -1046,14 +690,14 @@
     ],
     "sample_population_type": [
      "general_population",
-     "general_population"
+     "crowdworkers_online_panel"
     ],
     "sample_expertise": [
-     "not_applicable",
+     "novice",
      "novice"
     ],
     "sample_representativeness": [
-     "representative_sample",
+     "non_representative_sample",
      "non_representative_sample"
     ],
     "ai_model": [
@@ -1080,14 +724,14 @@
     ],
     "sample_population_type": [
      "general_population",
-     "general_population"
+     "crowdworkers_online_panel"
     ],
     "sample_expertise": [
-     "not_applicable",
+     "novice",
      "novice"
     ],
     "sample_representativeness": [
-     "representative_sample",
+     "non_representative_sample",
      "non_representative_sample"
     ],
     "ai_model": [
@@ -1114,14 +758,14 @@
     ],
     "sample_population_type": [
      "general_population",
-     "general_population"
+     "crowdworkers_online_panel"
     ],
     "sample_expertise": [
-     "not_applicable",
+     "novice",
      "novice"
     ],
     "sample_representativeness": [
-     "representative_sample",
+     "non_representative_sample",
      "non_representative_sample"
     ],
     "ai_model": [
@@ -1148,14 +792,14 @@
     ],
     "sample_population_type": [
      "general_population",
-     "general_population"
+     "crowdworkers_online_panel"
     ],
     "sample_expertise": [
-     "not_applicable",
+     "novice",
      "novice"
     ],
     "sample_representativeness": [
-     "representative_sample",
+     "non_representative_sample",
      "non_representative_sample"
     ],
     "ai_model": [
@@ -1182,14 +826,14 @@
     ],
     "sample_population_type": [
      "general_population",
-     "general_population"
+     "crowdworkers_online_panel"
     ],
     "sample_expertise": [
-     "not_applicable",
+     "novice",
      "novice"
     ],
     "sample_representativeness": [
-     "representative_sample",
+     "non_representative_sample",
      "non_representative_sample"
     ],
     "ai_model": [
@@ -1216,7 +860,7 @@
   "r3"
  ],
  "design_majority": {
-  "agree": 60,
-  "settled": 14
+  "agree": 66,
+  "settled": 8
  }
 }

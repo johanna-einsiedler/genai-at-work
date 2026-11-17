@@ -1,217 +1,217 @@
 {
  "tasks": [
   {
-   "quote": "The experiment at Microsoft started in the first week of September 2022",
+   "quote": "The experiment at Microsoft started in the first week of September 2022, involving 1,746 developers primarily located in the United States.",
    "page": 5,
    "task_id": "T1",
-   "name": "Microsoft",
-   "description": "Software dev at Microsoft.",
-   "sample": "1,746 devs.",
+   "name": "Microsoft Experiment",
+   "description": "A randomized controlled trial among Microsoft software developers assessing the impact of GitHub Copilot on productivity and code quality.",
+   "sample": "Software developers at Microsoft",
    "check": "page"
   },
   {
-   "quote": "The Accenture experiment started in the last week of July 2023",
+   "quote": "The Accenture experiment started in the last week of July 2023 and included a number of Accenture offices located in Southeast Asia.",
    "page": 6,
    "task_id": "T2",
-   "name": "Accenture",
-   "description": "Client software dev at Accenture.",
-   "sample": "320 devs.",
+   "name": "Accenture Experiment",
+   "description": "A randomized controlled trial among Accenture software developers to evaluate GitHub Copilot.",
+   "sample": "Software developers at Accenture",
    "check": "page"
   },
   {
-   "quote": "The Anonymous Company experiment started in October 2023",
+   "quote": "The Anonymous Company experiment started in October 2023. It involved 3,054 developers who were all eventually invited to use Copilot.",
    "page": 6,
    "task_id": "T3",
-   "name": "Anonymous Co",
-   "description": "Dev work at a manufacturing firm.",
-   "sample": "3,054 devs.",
+   "name": "Anonymous Company Experiment",
+   "description": "A randomized staggered rollout experiment among software developers at an anonymous Fortune 100 electronics manufacturing company.",
+   "sample": "Software developers at Anonymous Company",
    "check": "page"
   },
   {
-   "quote": "subset to the 204 developers who were not let go for our analysis",
-   "page": 32,
-   "task_id": "T4",
-   "name": "Accenture First",
-   "description": "Abandoned first experiment.",
-   "sample": "204 devs.",
-   "check": "page"
-  },
-  {
-   "quote": "we combine estimates across experiments in the final column",
+   "quote": "To obtain a more precise estimate, we combine estimates across experiments in the final column, taking the precision-weighted average across the three separate estimates.",
    "page": 12,
-   "task_id": "T5",
-   "name": "Pooled",
-   "description": "Combined estimates across companies.",
-   "sample": "All devs.",
+   "task_id": "T4",
+   "name": "Pooled Analysis",
+   "description": "An analysis pooling data from the Microsoft, Accenture, and Anonymous Company experiments.",
+   "sample": "Software developers across Microsoft, Accenture, and Anonymous Company",
    "check": "page"
+  },
+  {
+   "quote": "We do not discuss in detail in the main text another experiment conducted by Accenture in April 2023... subset to the 204 developers who were not let go for our analysis",
+   "page": 32,
+   "task_id": "T5",
+   "name": "First Accenture Experiment",
+   "description": "An earlier experiment at Accenture that was abandoned due to layoffs, analyzed separately.",
+   "sample": "Software developers in Southeast Asia at Accenture not affected by layoffs",
+   "check": "fragments"
   }
  ],
  "arms": [
   {
-   "quote": "the control group did not have access for eight",
+   "quote": "Control group participants did not receive any communication as part of the study, even when they were eventually allowed access.",
    "page": 5,
    "arm_id": "C",
    "task_ids": [
     "T1"
    ],
-   "label": "MS Control",
+   "label": "Microsoft Control",
    "is_reference": true,
    "control_type": "no_ai_concurrent",
-   "treatment": "No access initially.",
-   "sample": "MS devs",
+   "treatment": "No initial access to GitHub Copilot (granted later)",
+   "sample": "Randomly assigned software developers at Microsoft",
    "n": null,
    "n_quote": null,
    "n_page": null,
    "check": "page"
   },
   {
-   "quote": "randomly selected to receive access to GitHub Copilot",
+   "quote": "Of these developers, 50.4% were randomly selected to receive access to GitHub Copilot.",
    "page": 5,
    "arm_id": "T1",
    "task_ids": [
     "T1"
    ],
-   "label": "MS Treatment",
+   "label": "Microsoft Treatment",
    "is_reference": false,
    "control_type": null,
-   "treatment": "Copilot access.",
-   "sample": "MS devs",
+   "treatment": "Access to and encouragement to use GitHub Copilot",
+   "sample": "Randomly assigned software developers at Microsoft",
    "n": null,
    "n_quote": null,
    "n_page": null,
    "check": "page"
   },
   {
-   "quote": "the control group did not have access for eight (Microsoft) or five (Accenture) months.",
+   "quote": "the other group (the control group) did not have access for eight (Microsoft) or five (Accenture) months.",
    "page": 5,
+   "arm_id": "C2",
+   "task_ids": [
+    "T2"
+   ],
+   "label": "Accenture Control",
+   "is_reference": true,
+   "control_type": "no_ai_concurrent",
+   "treatment": "No access to GitHub Copilot for five months",
+   "sample": "Randomly assigned software developers at Accenture",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "Randomization occurred at the developer level, with 61.3% of the 320 developers assigned to the treatment group.",
+   "page": 6,
    "arm_id": "T2",
    "task_ids": [
     "T2"
    ],
-   "label": "Acc Control",
-   "is_reference": true,
-   "control_type": "no_ai_concurrent",
-   "treatment": "No access initially.",
-   "sample": "Acc devs",
+   "label": "Accenture Treatment",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Access to GitHub Copilot, training, and nudges",
+   "sample": "Randomly assigned software developers at Accenture",
    "n": null,
    "n_quote": null,
    "n_page": null,
    "check": "page"
   },
   {
-   "quote": "assigned to the treatment group.",
-   "page": 6,
+   "quote": "access dates were randomized, with some teams gaining access six weeks before others.",
+   "page": 5,
+   "arm_id": "C3",
+   "task_ids": [
+    "T3"
+   ],
+   "label": "Anonymous Co Control",
+   "is_reference": true,
+   "control_type": "no_ai_concurrent",
+   "treatment": "Later access to GitHub Copilot in the staggered rollout",
+   "sample": "Teams of software developers at Anonymous Company assigned to later access",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "access dates were randomized, with some teams gaining access six weeks before others.",
+   "page": 5,
    "arm_id": "T3",
    "task_ids": [
-    "T2"
-   ],
-   "label": "Acc Treatment",
-   "is_reference": false,
-   "control_type": null,
-   "treatment": "Copilot access.",
-   "sample": "Acc devs",
-   "n": null,
-   "n_quote": null,
-   "n_page": null,
-   "check": "page"
-  },
-  {
-   "quote": "invitation dates were randomized",
-   "page": 6,
-   "arm_id": "T4",
-   "task_ids": [
     "T3"
    ],
-   "label": "Ano Control",
-   "is_reference": true,
-   "control_type": "no_ai_concurrent",
-   "treatment": "Later access.",
-   "sample": "Ano devs",
-   "n": null,
-   "n_quote": null,
-   "n_page": null,
-   "check": "page"
-  },
-  {
-   "quote": "some teams gaining access six weeks before others.",
-   "page": 6,
-   "arm_id": "T5",
-   "task_ids": [
-    "T3"
-   ],
-   "label": "Ano Treatment",
+   "label": "Anonymous Co Treatment",
    "is_reference": false,
    "control_type": null,
-   "treatment": "Early access.",
-   "sample": "Ano devs",
-   "n": null,
-   "n_quote": null,
-   "n_page": null,
-   "check": "other_page"
-  },
-  {
-   "quote": "we lack adoption data for the control group until October 23",
-   "page": 32,
-   "arm_id": "T6",
-   "task_ids": [
-    "T4"
-   ],
-   "label": "Acc1 Control",
-   "is_reference": true,
-   "control_type": "no_ai_concurrent",
-   "treatment": "No access.",
-   "sample": "Acc1 devs",
+   "treatment": "Earlier access to GitHub Copilot in the staggered rollout",
+   "sample": "Teams of software developers at Anonymous Company assigned to earlier access",
    "n": null,
    "n_quote": null,
    "n_page": null,
    "check": "page"
   },
   {
-   "quote": "treatment and control are still balanced.",
-   "page": 32,
-   "arm_id": "T7",
-   "task_ids": [
-    "T4"
-   ],
-   "label": "Acc1 Treatment",
-   "is_reference": false,
-   "control_type": null,
-   "treatment": "Access.",
-   "sample": "Acc1 devs",
-   "n": null,
-   "n_quote": null,
-   "n_page": null,
-   "check": "page"
-  },
-  {
-   "quote": "taking the precision-weighted average across the three separate estimates",
+   "quote": "To obtain a more precise estimate, we combine estimates across experiments in the final column, taking the precision-weighted average across the three separate estimates.",
    "page": 12,
-   "arm_id": "T8",
+   "arm_id": "C4",
    "task_ids": [
-    "T5"
+    "T4"
    ],
    "label": "Pooled Control",
    "is_reference": true,
    "control_type": "no_ai_concurrent",
-   "treatment": "Control access.",
-   "sample": "All devs",
+   "treatment": "Control group conditions from all three experiments",
+   "sample": "Control group software developers across all three experiments",
    "n": null,
    "n_quote": null,
    "n_page": null,
    "check": "page"
   },
   {
-   "quote": "taking the precision-weighted average across the three separate estimates",
+   "quote": "To obtain a more precise estimate, we combine estimates across experiments in the final column, taking the precision-weighted average across the three separate estimates.",
    "page": 12,
-   "arm_id": "T9",
+   "arm_id": "T4",
    "task_ids": [
-    "T5"
+    "T4"
    ],
    "label": "Pooled Treatment",
    "is_reference": false,
    "control_type": null,
-   "treatment": "Treatment access.",
-   "sample": "All devs",
+   "treatment": "Treatment conditions (access to GitHub Copilot) from all three experiments",
+   "sample": "Treatment group software developers across all three experiments",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "we lack adoption data for the control group until October ’23.",
+   "page": 32,
+   "arm_id": "C5",
+   "task_ids": [
+    "T5"
+   ],
+   "label": "First Accenture Control",
+   "is_reference": true,
+   "control_type": "no_ai_concurrent",
+   "treatment": "No access to GitHub Copilot (assumed until October 2023)",
+   "sample": "Randomly assigned software developers at Accenture not laid off",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "we can thus subset to the 204 developers who were not let go for our analysis",
+   "page": 32,
+   "arm_id": "T5",
+   "task_ids": [
+    "T5"
+   ],
+   "label": "First Accenture Treatment",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Access to GitHub Copilot",
+   "sample": "Randomly assigned software developers at Accenture not laid off",
    "n": null,
    "n_quote": null,
    "n_page": null,
@@ -220,1431 +220,2565 @@
  ],
  "outcomes": [
   {
-   "quote": "the number of completed pull requests.",
+   "quote": "A main outcome of interest is the number of “pull requests”.",
    "page": 6,
-   "outcome_id": "o_pr",
+   "outcome_id": "O_PR",
    "measure": "Pull Requests",
-   "unit": "count",
+   "unit": "Count",
    "direction": "up",
-   "how_measured": "GitHub logs",
+   "how_measured": "Observed via GitHub activity",
    "finding_type": "productivity_time",
    "measure_kind": "output_count",
    "outcome_class": "performance",
    "measured_on": "worker",
-   "check": "other_page"
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
   },
   {
-   "quote": "tracking smaller changes through commits.",
+   "quote": "Before submitting a pull request, a developer will work separately on her code, tracking smaller changes through “commits.”",
    "page": 6,
-   "outcome_id": "o_co",
+   "outcome_id": "O_CM",
    "measure": "Commits",
-   "unit": "count",
+   "unit": "Count",
    "direction": "up",
-   "how_measured": "GitHub logs",
+   "how_measured": "Observed via GitHub activity",
    "finding_type": "productivity_time",
    "measure_kind": "output_count",
    "outcome_class": "performance",
    "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
    "check": "page"
   },
   {
-   "quote": "periodically the developer will build the code they are working on",
+   "quote": "Periodically, the developer will “build” the code they are working on, and we can observe whether it compiled successfully.",
    "page": 6,
-   "outcome_id": "o_bu",
+   "outcome_id": "O_BU",
    "measure": "Builds",
-   "unit": "count",
+   "unit": "Count",
    "direction": "up",
-   "how_measured": "GitHub logs",
+   "how_measured": "Observed via GitHub activity",
    "finding_type": "productivity_time",
    "measure_kind": "output_count",
    "outcome_class": "performance",
    "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
    "check": "page"
   },
   {
-   "quote": "we can observe whether it compiled successfully.",
+   "quote": "Periodically, the developer will “build” the code they are working on, and we can observe whether it compiled successfully.",
    "page": 6,
-   "outcome_id": "o_bsr",
+   "outcome_id": "O_BSR",
    "measure": "Build Success Rate",
-   "unit": "rate",
+   "unit": "Rate",
    "direction": "up",
-   "how_measured": "GitHub logs",
+   "how_measured": "Observed via GitHub activity",
    "finding_type": "productivity_quality",
    "measure_kind": "pass_rate",
    "outcome_class": "performance",
-   "measured_on": "output",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
    "check": "page"
   },
   {
-   "quote": "the fraction of reviewers who approved a given PR",
+   "quote": "From this, we construct an approval rate—the fraction of reviewers who approved a given PR",
    "page": 13,
-   "outcome_id": "o_ar",
+   "outcome_id": "O_AR",
    "measure": "Approval Rate",
-   "unit": "rate",
+   "unit": "Rate",
    "direction": "up",
-   "how_measured": "GitHub logs",
+   "how_measured": "Observed via GitHub PR reviews",
    "finding_type": "productivity_quality",
    "measure_kind": "pass_rate",
    "outcome_class": "performance",
    "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
    "check": "page"
   },
   {
-   "quote": "a binary indicator of whether the PR received at least one approval.",
+   "quote": "as well as a binary indicator of whether the PR received at least one approval.",
    "page": 13,
-   "outcome_id": "o_aa",
-   "measure": "Any Approver",
-   "unit": "indicator",
+   "outcome_id": "O_AA",
+   "measure": "Any Approver?",
+   "unit": "Dummy",
    "direction": "up",
-   "how_measured": "GitHub logs",
+   "how_measured": "Observed via GitHub PR reviews",
    "finding_type": "productivity_quality",
    "measure_kind": "pass_rate",
    "outcome_class": "performance",
    "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
    "check": "page"
   },
   {
-   "quote": "total number of comments a PR receives",
+   "quote": "We also observe the total number of comments a PR receives, which may reflect the level of controversy or the extent of revisions needed",
    "page": 13,
-   "outcome_id": "o_cr",
-   "measure": "Comments Received",
-   "unit": "count",
+   "outcome_id": "O_CR",
+   "measure": "# Comments Received",
+   "unit": "Count",
    "direction": "down",
-   "how_measured": "GitHub logs",
+   "how_measured": "Observed via GitHub PR reviews",
    "finding_type": "productivity_quality",
    "measure_kind": "error_count",
    "outcome_class": "performance",
    "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
    "check": "page"
   },
   {
-   "quote": "the number of merge conflicts, either per PR or per file",
+   "quote": "In addition, we track the number of merge conflicts, either per PR or per file, as a proxy for code modularity.",
    "page": 13,
-   "outcome_id": "o_cf",
-   "measure": "Conflicts",
-   "unit": "count",
+   "outcome_id": "O_CF",
+   "measure": "# Conflicts",
+   "unit": "Count",
    "direction": "down",
-   "how_measured": "GitHub logs",
+   "how_measured": "Observed via GitHub PR data",
    "finding_type": "productivity_quality",
    "measure_kind": "error_count",
    "outcome_class": "performance",
    "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
    "check": "page"
   },
   {
-   "quote": "divides by the number of files touched to correct for a potential change",
-   "page": 14,
-   "outcome_id": "o_cpf",
-   "measure": "Conflicts Per File",
-   "unit": "count",
+   "quote": "In addition, we track the number of merge conflicts, either per PR or per file, as a proxy for code modularity.",
+   "page": 13,
+   "outcome_id": "O_CFF",
+   "measure": "# Conflicts Per File",
+   "unit": "Count",
    "direction": "down",
-   "how_measured": "GitHub logs",
+   "how_measured": "Observed via GitHub PR data",
    "finding_type": "productivity_quality",
    "measure_kind": "error_count",
    "outcome_class": "performance",
    "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
    "check": "page"
   },
   {
-   "quote": "time elapsed between a PRs initial submission and its eventual incorporation",
+   "quote": "Finally, we measure the time elapsed between a PR’s initial submission and its eventual incorporation into the codebase.",
    "page": 13,
-   "outcome_id": "o_hrs",
+   "outcome_id": "O_HPR",
    "measure": "Hours To PR Completion",
-   "unit": "hours",
+   "unit": "Hours",
    "direction": "down",
-   "how_measured": "GitHub logs",
+   "how_measured": "Observed via GitHub timestamps",
    "finding_type": "productivity_time",
    "measure_kind": "duration",
    "outcome_class": "performance",
-   "measured_on": "output",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "We define the adoption period as the first time a developer uses GitHub Copilot and consider the developer as having adopted the tool",
+   "page": 8,
+   "outcome_id": "O_AD",
+   "measure": "Adoption of Copilot",
+   "unit": "Rate",
+   "direction": "up",
+   "how_measured": "Observed usage data",
+   "finding_type": "adoption_usage",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
    "check": "page"
   }
  ],
  "estimands": [
   {
-   "quote": "difference-in-difference estimates",
-   "page": 12,
-   "estimand_id": "e1",
+   "quote": "Table 2 shows summary statistics for the treatment and control groups across all three experiments, as well as balance tests for the key outcome variables.",
+   "page": 8,
+   "estimand_id": "E_M_BAL_1",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "o_pr",
+   "outcome_id": "O_PR",
    "subgroup": "Full sample",
-   "horizon": null,
+   "horizon": "pre-treatment",
    "contrast_type": "ai_vs_no_ai",
-   "estimand_type": "per_protocol",
+   "contrast_type_proposed": "balance check",
    "exhibits": [
-    "Table 3",
-    "Table 9"
+    "Table 2"
    ],
-   "statement": "MS T vs C on PR.",
-   "check": "page"
+   "statement": "In Microsoft Experiment, Microsoft Treatment versus Microsoft Control on Pull Requests, for Full sample, at pre-treatment",
+   "check": "page",
+   "contrast_type_model": "other"
   },
   {
-   "quote": "difference-in-difference estimates",
-   "page": 12,
-   "estimand_id": "e2",
+   "quote": "Table 2 shows summary statistics for the treatment and control groups across all three experiments, as well as balance tests for the key outcome variables.",
+   "page": 8,
+   "estimand_id": "E_M_BAL_2",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "o_co",
+   "outcome_id": "O_CM",
    "subgroup": "Full sample",
-   "horizon": null,
+   "horizon": "pre-treatment",
    "contrast_type": "ai_vs_no_ai",
-   "estimand_type": "per_protocol",
+   "contrast_type_proposed": "balance check",
    "exhibits": [
-    "Table 3",
-    "Table 9"
+    "Table 2"
    ],
-   "statement": "MS T vs C on Commits.",
-   "check": "page"
+   "statement": "In Microsoft Experiment, Microsoft Treatment versus Microsoft Control on Commits, for Full sample, at pre-treatment",
+   "check": "page",
+   "contrast_type_model": "other"
   },
   {
-   "quote": "difference-in-difference estimates",
-   "page": 12,
-   "estimand_id": "e3",
+   "quote": "Table 2 shows summary statistics for the treatment and control groups across all three experiments, as well as balance tests for the key outcome variables.",
+   "page": 8,
+   "estimand_id": "E_M_BAL_3",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "o_bu",
+   "outcome_id": "O_BU",
    "subgroup": "Full sample",
-   "horizon": null,
+   "horizon": "pre-treatment",
    "contrast_type": "ai_vs_no_ai",
-   "estimand_type": "per_protocol",
+   "contrast_type_proposed": "balance check",
    "exhibits": [
-    "Table 3",
-    "Table 9"
+    "Table 2"
    ],
-   "statement": "MS T vs C on Builds.",
-   "check": "page"
+   "statement": "In Microsoft Experiment, Microsoft Treatment versus Microsoft Control on Builds, for Full sample, at pre-treatment",
+   "check": "page",
+   "contrast_type_model": "other"
   },
   {
-   "quote": "difference-in-difference estimates",
-   "page": 12,
-   "estimand_id": "e4",
+   "quote": "Table 2 shows summary statistics for the treatment and control groups across all three experiments, as well as balance tests for the key outcome variables.",
+   "page": 8,
+   "estimand_id": "E_M_BAL_4",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "o_bsr",
+   "outcome_id": "O_BSR",
    "subgroup": "Full sample",
-   "horizon": null,
+   "horizon": "pre-treatment",
    "contrast_type": "ai_vs_no_ai",
-   "estimand_type": "per_protocol",
+   "contrast_type_proposed": "balance check",
    "exhibits": [
-    "Table 3",
-    "Table 9"
+    "Table 2"
    ],
-   "statement": "MS T vs C on BSR.",
-   "check": "page"
+   "statement": "In Microsoft Experiment, Microsoft Treatment versus Microsoft Control on Build Success Rate, for Full sample, at pre-treatment",
+   "check": "page",
+   "contrast_type_model": "other"
   },
   {
-   "quote": "weighted IV estimates",
-   "page": 12,
-   "estimand_id": "e5",
+   "quote": "We present our results in Table 3, split by experiment.",
+   "page": 11,
+   "estimand_id": "E_M_EFF_1",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "o_pr",
+   "outcome_id": "O_PR",
    "subgroup": "Full sample",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
-   "estimand_type": "tot",
+   "contrast_type_proposed": null,
    "exhibits": [
     "Table 3",
     "Table 9"
    ],
-   "statement": "MS T vs C on PR.",
-   "check": "other_page"
+   "statement": "In Microsoft Experiment, Microsoft Treatment versus Microsoft Control on Pull Requests, for Full sample",
+   "check": "page"
   },
   {
-   "quote": "weighted IV estimates",
-   "page": 12,
-   "estimand_id": "e6",
+   "quote": "We present our results in Table 3, split by experiment.",
+   "page": 11,
+   "estimand_id": "E_M_EFF_2",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "o_co",
+   "outcome_id": "O_CM",
    "subgroup": "Full sample",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
-   "estimand_type": "tot",
+   "contrast_type_proposed": null,
    "exhibits": [
     "Table 3",
     "Table 9"
    ],
-   "statement": "MS T vs C on Commits.",
-   "check": "other_page"
+   "statement": "In Microsoft Experiment, Microsoft Treatment versus Microsoft Control on Commits, for Full sample",
+   "check": "page"
   },
   {
-   "quote": "weighted IV estimates",
-   "page": 12,
-   "estimand_id": "e7",
+   "quote": "We present our results in Table 3, split by experiment.",
+   "page": 11,
+   "estimand_id": "E_M_EFF_3",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "o_bu",
+   "outcome_id": "O_BU",
    "subgroup": "Full sample",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
-   "estimand_type": "tot",
+   "contrast_type_proposed": null,
    "exhibits": [
     "Table 3",
     "Table 9"
    ],
-   "statement": "MS T vs C on Builds.",
-   "check": "other_page"
+   "statement": "In Microsoft Experiment, Microsoft Treatment versus Microsoft Control on Builds, for Full sample",
+   "check": "page"
   },
   {
-   "quote": "weighted IV estimates",
-   "page": 12,
-   "estimand_id": "e8",
+   "quote": "We present our results in Table 3, split by experiment.",
+   "page": 11,
+   "estimand_id": "E_M_EFF_4",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "o_bsr",
+   "outcome_id": "O_BSR",
    "subgroup": "Full sample",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
-   "estimand_type": "tot",
+   "contrast_type_proposed": null,
    "exhibits": [
     "Table 3",
     "Table 9"
    ],
-   "statement": "MS T vs C on BSR.",
-   "check": "other_page"
-  },
-  {
-   "quote": "difference-in-difference estimates",
-   "page": 12,
-   "estimand_id": "e9",
-   "task_id": "T2",
-   "arm_id": "T3",
-   "vs_arm_id": "T2",
-   "outcome_id": "o_pr",
-   "subgroup": "Full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "estimand_type": "per_protocol",
-   "exhibits": [
-    "Table 3",
-    "Table 9"
-   ],
-   "statement": "Acc T vs C on PR.",
+   "statement": "In Microsoft Experiment, Microsoft Treatment versus Microsoft Control on Build Success Rate, for Full sample",
    "check": "page"
   },
   {
-   "quote": "difference-in-difference estimates",
-   "page": 12,
-   "estimand_id": "e10",
-   "task_id": "T2",
-   "arm_id": "T3",
-   "vs_arm_id": "T2",
-   "outcome_id": "o_co",
-   "subgroup": "Full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "estimand_type": "per_protocol",
-   "exhibits": [
-    "Table 3",
-    "Table 9"
-   ],
-   "statement": "Acc T vs C on Commits.",
-   "check": "page"
-  },
-  {
-   "quote": "difference-in-difference estimates",
-   "page": 12,
-   "estimand_id": "e11",
-   "task_id": "T2",
-   "arm_id": "T3",
-   "vs_arm_id": "T2",
-   "outcome_id": "o_bu",
-   "subgroup": "Full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "estimand_type": "per_protocol",
-   "exhibits": [
-    "Table 3",
-    "Table 9"
-   ],
-   "statement": "Acc T vs C on Builds.",
-   "check": "page"
-  },
-  {
-   "quote": "difference-in-difference estimates",
-   "page": 12,
-   "estimand_id": "e12",
-   "task_id": "T2",
-   "arm_id": "T3",
-   "vs_arm_id": "T2",
-   "outcome_id": "o_bsr",
-   "subgroup": "Full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "estimand_type": "per_protocol",
-   "exhibits": [
-    "Table 3",
-    "Table 9"
-   ],
-   "statement": "Acc T vs C on BSR.",
-   "check": "page"
-  },
-  {
-   "quote": "weighted IV estimates",
-   "page": 12,
-   "estimand_id": "e13",
-   "task_id": "T2",
-   "arm_id": "T3",
-   "vs_arm_id": "T2",
-   "outcome_id": "o_pr",
-   "subgroup": "Full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "estimand_type": "tot",
-   "exhibits": [
-    "Table 3",
-    "Table 9"
-   ],
-   "statement": "Acc T vs C on PR.",
-   "check": "other_page"
-  },
-  {
-   "quote": "weighted IV estimates",
-   "page": 12,
-   "estimand_id": "e14",
-   "task_id": "T2",
-   "arm_id": "T3",
-   "vs_arm_id": "T2",
-   "outcome_id": "o_co",
-   "subgroup": "Full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "estimand_type": "tot",
-   "exhibits": [
-    "Table 3",
-    "Table 9"
-   ],
-   "statement": "Acc T vs C on Commits.",
-   "check": "other_page"
-  },
-  {
-   "quote": "weighted IV estimates",
-   "page": 12,
-   "estimand_id": "e15",
-   "task_id": "T2",
-   "arm_id": "T3",
-   "vs_arm_id": "T2",
-   "outcome_id": "o_bu",
-   "subgroup": "Full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "estimand_type": "tot",
-   "exhibits": [
-    "Table 3",
-    "Table 9"
-   ],
-   "statement": "Acc T vs C on Builds.",
-   "check": "other_page"
-  },
-  {
-   "quote": "weighted IV estimates",
-   "page": 12,
-   "estimand_id": "e16",
-   "task_id": "T2",
-   "arm_id": "T3",
-   "vs_arm_id": "T2",
-   "outcome_id": "o_bsr",
-   "subgroup": "Full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "estimand_type": "tot",
-   "exhibits": [
-    "Table 3",
-    "Table 9"
-   ],
-   "statement": "Acc T vs C on BSR.",
-   "check": "other_page"
-  },
-  {
-   "quote": "difference-in-difference estimates",
-   "page": 12,
-   "estimand_id": "e17",
-   "task_id": "T3",
-   "arm_id": "T5",
-   "vs_arm_id": "T4",
-   "outcome_id": "o_pr",
-   "subgroup": "Full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "estimand_type": "per_protocol",
-   "exhibits": [
-    "Table 3",
-    "Table 9"
-   ],
-   "statement": "Ano T vs C on PR.",
-   "check": "page"
-  },
-  {
-   "quote": "weighted IV estimates",
-   "page": 12,
-   "estimand_id": "e18",
-   "task_id": "T3",
-   "arm_id": "T5",
-   "vs_arm_id": "T4",
-   "outcome_id": "o_pr",
-   "subgroup": "Full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "estimand_type": "tot",
-   "exhibits": [
-    "Table 3",
-    "Table 9"
-   ],
-   "statement": "Ano T vs C on PR.",
-   "check": "other_page"
-  },
-  {
-   "quote": "difference-in-difference estimates",
-   "page": 12,
-   "estimand_id": "e19",
-   "task_id": "T5",
-   "arm_id": "T9",
-   "vs_arm_id": "T8",
-   "outcome_id": "o_pr",
-   "subgroup": "Full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "estimand_type": "per_protocol",
-   "exhibits": [
-    "Table 3",
-    "Table 9"
-   ],
-   "statement": "Pol T vs C on PR.",
-   "check": "page"
-  },
-  {
-   "quote": "difference-in-difference estimates",
-   "page": 12,
-   "estimand_id": "e20",
-   "task_id": "T5",
-   "arm_id": "T9",
-   "vs_arm_id": "T8",
-   "outcome_id": "o_co",
-   "subgroup": "Full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "estimand_type": "per_protocol",
-   "exhibits": [
-    "Table 3",
-    "Table 9"
-   ],
-   "statement": "Pol T vs C on Commits.",
-   "check": "page"
-  },
-  {
-   "quote": "difference-in-difference estimates",
-   "page": 12,
-   "estimand_id": "e21",
-   "task_id": "T5",
-   "arm_id": "T9",
-   "vs_arm_id": "T8",
-   "outcome_id": "o_bu",
-   "subgroup": "Full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "estimand_type": "per_protocol",
-   "exhibits": [
-    "Table 3",
-    "Table 9"
-   ],
-   "statement": "Pol T vs C on Builds.",
-   "check": "page"
-  },
-  {
-   "quote": "difference-in-difference estimates",
-   "page": 12,
-   "estimand_id": "e22",
-   "task_id": "T5",
-   "arm_id": "T9",
-   "vs_arm_id": "T8",
-   "outcome_id": "o_bsr",
-   "subgroup": "Full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "estimand_type": "per_protocol",
-   "exhibits": [
-    "Table 3",
-    "Table 9"
-   ],
-   "statement": "Pol T vs C on BSR.",
-   "check": "page"
-  },
-  {
-   "quote": "weighted IV estimates",
-   "page": 12,
-   "estimand_id": "e23",
-   "task_id": "T5",
-   "arm_id": "T9",
-   "vs_arm_id": "T8",
-   "outcome_id": "o_pr",
-   "subgroup": "Full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "estimand_type": "tot",
-   "exhibits": [
-    "Table 3",
-    "Table 9"
-   ],
-   "statement": "Pol T vs C on PR.",
-   "check": "other_page"
-  },
-  {
-   "quote": "weighted IV estimates",
-   "page": 12,
-   "estimand_id": "e24",
-   "task_id": "T5",
-   "arm_id": "T9",
-   "vs_arm_id": "T8",
-   "outcome_id": "o_co",
-   "subgroup": "Full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "estimand_type": "tot",
-   "exhibits": [
-    "Table 3",
-    "Table 9"
-   ],
-   "statement": "Pol T vs C on Commits.",
-   "check": "other_page"
-  },
-  {
-   "quote": "weighted IV estimates",
-   "page": 12,
-   "estimand_id": "e25",
-   "task_id": "T5",
-   "arm_id": "T9",
-   "vs_arm_id": "T8",
-   "outcome_id": "o_bu",
-   "subgroup": "Full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "estimand_type": "tot",
-   "exhibits": [
-    "Table 3",
-    "Table 9"
-   ],
-   "statement": "Pol T vs C on Builds.",
-   "check": "other_page"
-  },
-  {
-   "quote": "weighted IV estimates",
-   "page": 12,
-   "estimand_id": "e26",
-   "task_id": "T5",
-   "arm_id": "T9",
-   "vs_arm_id": "T8",
-   "outcome_id": "o_bsr",
-   "subgroup": "Full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "estimand_type": "tot",
-   "exhibits": [
-    "Table 3",
-    "Table 9"
-   ],
-   "statement": "Pol T vs C on BSR.",
-   "check": "other_page"
-  },
-  {
-   "quote": "effects of GitHub Copilot adoption on various measures of code quality",
-   "page": 14,
-   "estimand_id": "e27",
+   "quote": "We present our results in Table 4. We find that the approval rate of pull requests goes up by about 10%",
+   "page": 13,
+   "estimand_id": "E_M_Q_1",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "o_ar",
+   "outcome_id": "O_AR",
    "subgroup": "Full sample",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
-   "estimand_type": "itt",
+   "contrast_type_proposed": null,
    "exhibits": [
     "Table 4"
    ],
-   "statement": "MS T vs C on AR ITT.",
+   "statement": "In Microsoft Experiment, Microsoft Treatment versus Microsoft Control on Approval Rate, for Full sample",
    "check": "page"
   },
   {
-   "quote": "effects of GitHub Copilot adoption on various measures of code quality",
-   "page": 14,
-   "estimand_id": "e28",
+   "quote": "We present our results in Table 4. We find that the approval rate of pull requests goes up by about 10%",
+   "page": 13,
+   "estimand_id": "E_M_Q_2",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "o_ar",
+   "outcome_id": "O_AA",
    "subgroup": "Full sample",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
-   "estimand_type": "tot",
+   "contrast_type_proposed": null,
    "exhibits": [
     "Table 4"
    ],
-   "statement": "MS T vs C on AR TOT.",
+   "statement": "In Microsoft Experiment, Microsoft Treatment versus Microsoft Control on Any Approver?, for Full sample",
    "check": "page"
   },
   {
-   "quote": "effects of GitHub Copilot adoption on various measures of code quality",
-   "page": 14,
-   "estimand_id": "e29",
+   "quote": "We present our results in Table 4. We find that the approval rate of pull requests goes up by about 10%",
+   "page": 13,
+   "estimand_id": "E_M_Q_3",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "o_aa",
+   "outcome_id": "O_CR",
    "subgroup": "Full sample",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
-   "estimand_type": "itt",
+   "contrast_type_proposed": null,
    "exhibits": [
     "Table 4"
    ],
-   "statement": "MS T vs C on Any Approver ITT.",
+   "statement": "In Microsoft Experiment, Microsoft Treatment versus Microsoft Control on # Comments Received, for Full sample",
    "check": "page"
   },
   {
-   "quote": "effects of GitHub Copilot adoption on various measures of code quality",
-   "page": 14,
-   "estimand_id": "e30",
+   "quote": "We present our results in Table 4. We find that the approval rate of pull requests goes up by about 10%",
+   "page": 13,
+   "estimand_id": "E_M_Q_4",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "o_aa",
+   "outcome_id": "O_CF",
    "subgroup": "Full sample",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
-   "estimand_type": "tot",
+   "contrast_type_proposed": null,
    "exhibits": [
     "Table 4"
    ],
-   "statement": "MS T vs C on Any Approver TOT.",
+   "statement": "In Microsoft Experiment, Microsoft Treatment versus Microsoft Control on # Conflicts, for Full sample",
    "check": "page"
   },
   {
-   "quote": "effects of GitHub Copilot adoption on various measures of code quality",
-   "page": 14,
-   "estimand_id": "e31",
+   "quote": "We present our results in Table 4. We find that the approval rate of pull requests goes up by about 10%",
+   "page": 13,
+   "estimand_id": "E_M_Q_5",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "o_cr",
+   "outcome_id": "O_CFF",
    "subgroup": "Full sample",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
-   "estimand_type": "itt",
+   "contrast_type_proposed": null,
    "exhibits": [
     "Table 4"
    ],
-   "statement": "MS T vs C on Comments ITT.",
+   "statement": "In Microsoft Experiment, Microsoft Treatment versus Microsoft Control on # Conflicts Per File, for Full sample",
    "check": "page"
   },
   {
-   "quote": "effects of GitHub Copilot adoption on various measures of code quality",
-   "page": 14,
-   "estimand_id": "e32",
+   "quote": "We present our results in Table 4. We find that the approval rate of pull requests goes up by about 10%",
+   "page": 13,
+   "estimand_id": "E_M_Q_6",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "o_cr",
+   "outcome_id": "O_HPR",
    "subgroup": "Full sample",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
-   "estimand_type": "tot",
+   "contrast_type_proposed": null,
    "exhibits": [
     "Table 4"
    ],
-   "statement": "MS T vs C on Comments TOT.",
+   "statement": "In Microsoft Experiment, Microsoft Treatment versus Microsoft Control on Hours To PR Completion, for Full sample",
    "check": "page"
   },
   {
-   "quote": "effects of GitHub Copilot adoption on various measures of code quality",
-   "page": 14,
-   "estimand_id": "e33",
+   "quote": "We restrict attention to the first 29 weeks for the Microsoft experiment and the first 21 weeks for the Accenture experiment. We report the effects... in Table 5.",
+   "page": 25,
+   "estimand_id": "E_M_ITT_1",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "o_cf",
+   "outcome_id": "O_PR",
    "subgroup": "Full sample",
-   "horizon": null,
+   "horizon": "early phase",
    "contrast_type": "ai_vs_no_ai",
-   "estimand_type": "itt",
+   "contrast_type_proposed": null,
    "exhibits": [
-    "Table 4"
+    "Table 5"
    ],
-   "statement": "MS T vs C on Conflicts ITT.",
-   "check": "page"
+   "statement": "In Microsoft Experiment, Microsoft Treatment versus Microsoft Control on Pull Requests, for Full sample, at early phase",
+   "check": "fragments"
   },
   {
-   "quote": "effects of GitHub Copilot adoption on various measures of code quality",
-   "page": 14,
-   "estimand_id": "e34",
+   "quote": "We restrict attention to the first 29 weeks for the Microsoft experiment and the first 21 weeks for the Accenture experiment. We report the effects... in Table 5.",
+   "page": 25,
+   "estimand_id": "E_M_ITT_2",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "o_cf",
+   "outcome_id": "O_CM",
    "subgroup": "Full sample",
-   "horizon": null,
+   "horizon": "early phase",
    "contrast_type": "ai_vs_no_ai",
-   "estimand_type": "tot",
+   "contrast_type_proposed": null,
    "exhibits": [
-    "Table 4"
+    "Table 5"
    ],
-   "statement": "MS T vs C on Conflicts TOT.",
-   "check": "page"
+   "statement": "In Microsoft Experiment, Microsoft Treatment versus Microsoft Control on Commits, for Full sample, at early phase",
+   "check": "fragments"
   },
   {
-   "quote": "effects of GitHub Copilot adoption on various measures of code quality",
-   "page": 14,
-   "estimand_id": "e35",
+   "quote": "We restrict attention to the first 29 weeks for the Microsoft experiment and the first 21 weeks for the Accenture experiment. We report the effects... in Table 5.",
+   "page": 25,
+   "estimand_id": "E_M_ITT_3",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "o_cpf",
+   "outcome_id": "O_BU",
    "subgroup": "Full sample",
-   "horizon": null,
+   "horizon": "early phase",
    "contrast_type": "ai_vs_no_ai",
-   "estimand_type": "itt",
+   "contrast_type_proposed": null,
    "exhibits": [
-    "Table 4"
+    "Table 5"
    ],
-   "statement": "MS T vs C on CPF ITT.",
-   "check": "page"
+   "statement": "In Microsoft Experiment, Microsoft Treatment versus Microsoft Control on Builds, for Full sample, at early phase",
+   "check": "fragments"
   },
   {
-   "quote": "effects of GitHub Copilot adoption on various measures of code quality",
-   "page": 14,
-   "estimand_id": "e36",
+   "quote": "We restrict attention to the first 29 weeks for the Microsoft experiment and the first 21 weeks for the Accenture experiment. We report the effects... in Table 5.",
+   "page": 25,
+   "estimand_id": "E_M_ITT_4",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "o_cpf",
+   "outcome_id": "O_BSR",
    "subgroup": "Full sample",
-   "horizon": null,
+   "horizon": "early phase",
    "contrast_type": "ai_vs_no_ai",
-   "estimand_type": "tot",
-   "exhibits": [
-    "Table 4"
-   ],
-   "statement": "MS T vs C on CPF TOT.",
-   "check": "page"
-  },
-  {
-   "quote": "effects of GitHub Copilot adoption on various measures of code quality",
-   "page": 14,
-   "estimand_id": "e37",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "o_hrs",
-   "subgroup": "Full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "estimand_type": "itt",
-   "exhibits": [
-    "Table 4"
-   ],
-   "statement": "MS T vs C on Hrs ITT.",
-   "check": "page"
-  },
-  {
-   "quote": "effects of GitHub Copilot adoption on various measures of code quality",
-   "page": 14,
-   "estimand_id": "e38",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "o_hrs",
-   "subgroup": "Full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "estimand_type": "tot",
-   "exhibits": [
-    "Table 4"
-   ],
-   "statement": "MS T vs C on Hrs TOT.",
-   "check": "page"
-  },
-  {
-   "quote": "ITT Estimates of Effect of Copilot.",
-   "page": 25,
-   "estimand_id": "e39",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "o_pr",
-   "subgroup": "Full sample",
-   "horizon": "First 29 weeks",
-   "contrast_type": "ai_vs_no_ai",
-   "estimand_type": "itt",
+   "contrast_type_proposed": null,
    "exhibits": [
     "Table 5"
    ],
-   "statement": "MS ITT PR.",
-   "check": "page"
+   "statement": "In Microsoft Experiment, Microsoft Treatment versus Microsoft Control on Build Success Rate, for Full sample, at early phase",
+   "check": "fragments"
   },
   {
-   "quote": "ITT Estimates of Effect of Copilot.",
-   "page": 25,
-   "estimand_id": "e40",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "o_co",
-   "subgroup": "Full sample",
-   "horizon": "First 29 weeks",
-   "contrast_type": "ai_vs_no_ai",
-   "estimand_type": "itt",
-   "exhibits": [
-    "Table 5"
-   ],
-   "statement": "MS ITT Commits.",
-   "check": "page"
-  },
-  {
-   "quote": "ITT Estimates of Effect of Copilot.",
-   "page": 25,
-   "estimand_id": "e41",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "o_bu",
-   "subgroup": "Full sample",
-   "horizon": "First 29 weeks",
-   "contrast_type": "ai_vs_no_ai",
-   "estimand_type": "itt",
-   "exhibits": [
-    "Table 5"
-   ],
-   "statement": "MS ITT Builds.",
-   "check": "page"
-  },
-  {
-   "quote": "ITT Estimates of Effect of Copilot.",
-   "page": 25,
-   "estimand_id": "e42",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "o_bsr",
-   "subgroup": "Full sample",
-   "horizon": "First 29 weeks",
-   "contrast_type": "ai_vs_no_ai",
-   "estimand_type": "itt",
-   "exhibits": [
-    "Table 5"
-   ],
-   "statement": "MS ITT BSR.",
-   "check": "page"
-  },
-  {
-   "quote": "ITT Estimates of Effect of Copilot.",
-   "page": 25,
-   "estimand_id": "e43",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "o_pr",
-   "subgroup": "Full sample",
-   "horizon": "First 29 weeks",
-   "contrast_type": "ai_vs_no_ai",
-   "estimand_type": "tot",
-   "exhibits": [
-    "Table 5"
-   ],
-   "statement": "MS IV PR.",
-   "check": "page"
-  },
-  {
-   "quote": "ITT Estimates of Effect of Copilot.",
-   "page": 25,
-   "estimand_id": "e44",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "o_co",
-   "subgroup": "Full sample",
-   "horizon": "First 29 weeks",
-   "contrast_type": "ai_vs_no_ai",
-   "estimand_type": "tot",
-   "exhibits": [
-    "Table 5"
-   ],
-   "statement": "MS IV Commits.",
-   "check": "page"
-  },
-  {
-   "quote": "ITT Estimates of Effect of Copilot.",
-   "page": 25,
-   "estimand_id": "e45",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "o_bu",
-   "subgroup": "Full sample",
-   "horizon": "First 29 weeks",
-   "contrast_type": "ai_vs_no_ai",
-   "estimand_type": "tot",
-   "exhibits": [
-    "Table 5"
-   ],
-   "statement": "MS IV Builds.",
-   "check": "page"
-  },
-  {
-   "quote": "ITT Estimates of Effect of Copilot.",
-   "page": 25,
-   "estimand_id": "e46",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "o_bsr",
-   "subgroup": "Full sample",
-   "horizon": "First 29 weeks",
-   "contrast_type": "ai_vs_no_ai",
-   "estimand_type": "tot",
-   "exhibits": [
-    "Table 5"
-   ],
-   "statement": "MS IV BSR.",
-   "check": "page"
-  },
-  {
-   "quote": "ITT Estimates of Effect of Copilot.",
-   "page": 25,
-   "estimand_id": "e47",
-   "task_id": "T2",
-   "arm_id": "T3",
-   "vs_arm_id": "T2",
-   "outcome_id": "o_pr",
-   "subgroup": "Full sample",
-   "horizon": "First 21 weeks",
-   "contrast_type": "ai_vs_no_ai",
-   "estimand_type": "itt",
-   "exhibits": [
-    "Table 5"
-   ],
-   "statement": "Acc ITT PR.",
-   "check": "page"
-  },
-  {
-   "quote": "ITT Estimates of Effect of Copilot.",
-   "page": 25,
-   "estimand_id": "e48",
-   "task_id": "T2",
-   "arm_id": "T3",
-   "vs_arm_id": "T2",
-   "outcome_id": "o_co",
-   "subgroup": "Full sample",
-   "horizon": "First 21 weeks",
-   "contrast_type": "ai_vs_no_ai",
-   "estimand_type": "itt",
-   "exhibits": [
-    "Table 5"
-   ],
-   "statement": "Acc ITT Commits.",
-   "check": "page"
-  },
-  {
-   "quote": "ITT Estimates of Effect of Copilot.",
-   "page": 25,
-   "estimand_id": "e49",
-   "task_id": "T2",
-   "arm_id": "T3",
-   "vs_arm_id": "T2",
-   "outcome_id": "o_bu",
-   "subgroup": "Full sample",
-   "horizon": "First 21 weeks",
-   "contrast_type": "ai_vs_no_ai",
-   "estimand_type": "itt",
-   "exhibits": [
-    "Table 5"
-   ],
-   "statement": "Acc ITT Builds.",
-   "check": "page"
-  },
-  {
-   "quote": "ITT Estimates of Effect of Copilot.",
-   "page": 25,
-   "estimand_id": "e50",
-   "task_id": "T2",
-   "arm_id": "T3",
-   "vs_arm_id": "T2",
-   "outcome_id": "o_bsr",
-   "subgroup": "Full sample",
-   "horizon": "First 21 weeks",
-   "contrast_type": "ai_vs_no_ai",
-   "estimand_type": "itt",
-   "exhibits": [
-    "Table 5"
-   ],
-   "statement": "Acc ITT BSR.",
-   "check": "page"
-  },
-  {
-   "quote": "ITT Estimates of Effect of Copilot.",
-   "page": 25,
-   "estimand_id": "e51",
-   "task_id": "T2",
-   "arm_id": "T3",
-   "vs_arm_id": "T2",
-   "outcome_id": "o_pr",
-   "subgroup": "Full sample",
-   "horizon": "First 21 weeks",
-   "contrast_type": "ai_vs_no_ai",
-   "estimand_type": "tot",
-   "exhibits": [
-    "Table 5"
-   ],
-   "statement": "Acc IV PR.",
-   "check": "page"
-  },
-  {
-   "quote": "ITT Estimates of Effect of Copilot.",
-   "page": 25,
-   "estimand_id": "e52",
-   "task_id": "T2",
-   "arm_id": "T3",
-   "vs_arm_id": "T2",
-   "outcome_id": "o_co",
-   "subgroup": "Full sample",
-   "horizon": "First 21 weeks",
-   "contrast_type": "ai_vs_no_ai",
-   "estimand_type": "tot",
-   "exhibits": [
-    "Table 5"
-   ],
-   "statement": "Acc IV Commits.",
-   "check": "page"
-  },
-  {
-   "quote": "ITT Estimates of Effect of Copilot.",
-   "page": 25,
-   "estimand_id": "e53",
-   "task_id": "T2",
-   "arm_id": "T3",
-   "vs_arm_id": "T2",
-   "outcome_id": "o_bu",
-   "subgroup": "Full sample",
-   "horizon": "First 21 weeks",
-   "contrast_type": "ai_vs_no_ai",
-   "estimand_type": "tot",
-   "exhibits": [
-    "Table 5"
-   ],
-   "statement": "Acc IV Builds.",
-   "check": "page"
-  },
-  {
-   "quote": "ITT Estimates of Effect of Copilot.",
-   "page": 25,
-   "estimand_id": "e54",
-   "task_id": "T2",
-   "arm_id": "T3",
-   "vs_arm_id": "T2",
-   "outcome_id": "o_bsr",
-   "subgroup": "Full sample",
-   "horizon": "First 21 weeks",
-   "contrast_type": "ai_vs_no_ai",
-   "estimand_type": "tot",
-   "exhibits": [
-    "Table 5"
-   ],
-   "statement": "Acc IV BSR.",
-   "check": "page"
-  },
-  {
-   "quote": "ITT Estimates of Effect of Copilot.",
-   "page": 25,
-   "estimand_id": "e55",
-   "task_id": "T5",
-   "arm_id": "T9",
-   "vs_arm_id": "T8",
-   "outcome_id": "o_pr",
-   "subgroup": "Full sample",
-   "horizon": "Initial Phase",
-   "contrast_type": "ai_vs_no_ai",
-   "estimand_type": "itt",
-   "exhibits": [
-    "Table 5"
-   ],
-   "statement": "Pol ITT PR.",
-   "check": "page"
-  },
-  {
-   "quote": "ITT Estimates of Effect of Copilot.",
-   "page": 25,
-   "estimand_id": "e56",
-   "task_id": "T5",
-   "arm_id": "T9",
-   "vs_arm_id": "T8",
-   "outcome_id": "o_pr",
-   "subgroup": "Full sample",
-   "horizon": "Initial Phase",
-   "contrast_type": "ai_vs_no_ai",
-   "estimand_type": "tot",
-   "exhibits": [
-    "Table 5"
-   ],
-   "statement": "Pol IV PR.",
-   "check": "page"
-  },
-  {
-   "quote": "Dynamic Treatment Effects",
+   "quote": "We then estimate the DiD model and the weighted IV models, allowing for different effect sizes across these periods (but estimate jointly across periods) in Table 6.",
    "page": 27,
-   "estimand_id": "e57",
+   "estimand_id": "E_M_DYN_1",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "o_pr",
+   "outcome_id": "O_PR",
    "subgroup": "Full sample",
    "horizon": "Short Term",
    "contrast_type": "ai_vs_no_ai",
-   "estimand_type": "per_protocol",
+   "contrast_type_proposed": null,
    "exhibits": [
     "Table 6"
    ],
-   "statement": "MS Short Term DiD.",
+   "statement": "In Microsoft Experiment, Microsoft Treatment versus Microsoft Control on Pull Requests, for Full sample, at Short Term",
    "check": "page"
   },
   {
-   "quote": "Dynamic Treatment Effects",
+   "quote": "We then estimate the DiD model and the weighted IV models, allowing for different effect sizes across these periods (but estimate jointly across periods) in Table 6.",
    "page": 27,
-   "estimand_id": "e58",
+   "estimand_id": "E_M_DYN_2",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "o_pr",
+   "outcome_id": "O_CM",
    "subgroup": "Full sample",
    "horizon": "Short Term",
    "contrast_type": "ai_vs_no_ai",
-   "estimand_type": "tot",
+   "contrast_type_proposed": null,
    "exhibits": [
     "Table 6"
    ],
-   "statement": "MS Short Term WIV.",
+   "statement": "In Microsoft Experiment, Microsoft Treatment versus Microsoft Control on Commits, for Full sample, at Short Term",
    "check": "page"
   },
   {
-   "quote": "Dynamic Treatment Effects",
+   "quote": "We then estimate the DiD model and the weighted IV models, allowing for different effect sizes across these periods (but estimate jointly across periods) in Table 6.",
    "page": 27,
-   "estimand_id": "e59",
+   "estimand_id": "E_M_DYN_3",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "o_pr",
+   "outcome_id": "O_BU",
    "subgroup": "Full sample",
-   "horizon": "Long Term",
+   "horizon": "Short Term",
    "contrast_type": "ai_vs_no_ai",
-   "estimand_type": "per_protocol",
+   "contrast_type_proposed": null,
    "exhibits": [
     "Table 6"
    ],
-   "statement": "MS Long Term DiD.",
+   "statement": "In Microsoft Experiment, Microsoft Treatment versus Microsoft Control on Builds, for Full sample, at Short Term",
    "check": "page"
   },
   {
-   "quote": "Dynamic Treatment Effects",
+   "quote": "We then estimate the DiD model and the weighted IV models, allowing for different effect sizes across these periods (but estimate jointly across periods) in Table 6.",
    "page": 27,
-   "estimand_id": "e60",
+   "estimand_id": "E_M_DYN_4",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "o_pr",
+   "outcome_id": "O_BSR",
    "subgroup": "Full sample",
-   "horizon": "Long Term",
+   "horizon": "Short Term",
    "contrast_type": "ai_vs_no_ai",
-   "estimand_type": "tot",
+   "contrast_type_proposed": null,
    "exhibits": [
     "Table 6"
    ],
-   "statement": "MS Long Term WIV.",
+   "statement": "In Microsoft Experiment, Microsoft Treatment versus Microsoft Control on Build Success Rate, for Full sample, at Short Term",
    "check": "page"
   },
   {
-   "quote": "Weighted IV Results for First Accenture Experiment",
-   "page": 33,
-   "estimand_id": "e61",
+   "quote": "We then estimate the DiD model and the weighted IV models, allowing for different effect sizes across these periods (but estimate jointly across periods) in Table 6.",
+   "page": 27,
+   "estimand_id": "E_M_DYN_5",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_PR",
+   "subgroup": "Full sample",
+   "horizon": "Long Term",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 6"
+   ],
+   "statement": "In Microsoft Experiment, Microsoft Treatment versus Microsoft Control on Pull Requests, for Full sample, at Long Term",
+   "check": "page"
+  },
+  {
+   "quote": "We then estimate the DiD model and the weighted IV models, allowing for different effect sizes across these periods (but estimate jointly across periods) in Table 6.",
+   "page": 27,
+   "estimand_id": "E_M_DYN_6",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_CM",
+   "subgroup": "Full sample",
+   "horizon": "Long Term",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 6"
+   ],
+   "statement": "In Microsoft Experiment, Microsoft Treatment versus Microsoft Control on Commits, for Full sample, at Long Term",
+   "check": "page"
+  },
+  {
+   "quote": "We then estimate the DiD model and the weighted IV models, allowing for different effect sizes across these periods (but estimate jointly across periods) in Table 6.",
+   "page": 27,
+   "estimand_id": "E_M_DYN_7",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_BU",
+   "subgroup": "Full sample",
+   "horizon": "Long Term",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 6"
+   ],
+   "statement": "In Microsoft Experiment, Microsoft Treatment versus Microsoft Control on Builds, for Full sample, at Long Term",
+   "check": "page"
+  },
+  {
+   "quote": "We then estimate the DiD model and the weighted IV models, allowing for different effect sizes across these periods (but estimate jointly across periods) in Table 6.",
+   "page": 27,
+   "estimand_id": "E_M_DYN_8",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_BSR",
+   "subgroup": "Full sample",
+   "horizon": "Long Term",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 6"
+   ],
+   "statement": "In Microsoft Experiment, Microsoft Treatment versus Microsoft Control on Build Success Rate, for Full sample, at Long Term",
+   "check": "page"
+  },
+  {
+   "quote": "Figure 2 presents the cumulative adoption rates for the three experiments.",
+   "page": 8,
+   "estimand_id": "E_M_ADOPT",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_AD",
+   "subgroup": "Full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Microsoft Experiment, Microsoft Treatment versus Microsoft Control on Adoption of Copilot, for Full sample",
+   "check": "page"
+  },
+  {
+   "quote": "Moving on to output measures, Figure 6 reports the results from weighted IV regressions.",
+   "page": 19,
+   "estimand_id": "E_M_SUB_PR_1",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_PR",
+   "subgroup": "Short Tenure",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 6",
+    "Figure 7",
+    "Figure 10"
+   ],
+   "statement": "In Microsoft Experiment, Microsoft Treatment versus Microsoft Control on Pull Requests, for Short Tenure",
+   "check": "page"
+  },
+  {
+   "quote": "Moving on to output measures, Figure 6 reports the results from weighted IV regressions.",
+   "page": 19,
+   "estimand_id": "E_M_SUB_PR_2",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_PR",
+   "subgroup": "Long Tenure",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 6",
+    "Figure 7",
+    "Figure 10"
+   ],
+   "statement": "In Microsoft Experiment, Microsoft Treatment versus Microsoft Control on Pull Requests, for Long Tenure",
+   "check": "page"
+  },
+  {
+   "quote": "the effects on productivity are stronger for short-tenure/junior/less productive developers, though the difference is typically not statistically significant.",
+   "page": 18,
+   "estimand_id": "E_M_SUB_PR_3",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_PR",
+   "subgroup": "Short vs Long Tenure",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 6",
+    "Figure 7",
+    "Figure 10"
+   ],
+   "statement": "In Microsoft Experiment, Microsoft Treatment versus Microsoft Control on Pull Requests, for Short vs Long Tenure",
+   "check": "page"
+  },
+  {
+   "quote": "Moving on to output measures, Figure 6 reports the results from weighted IV regressions.",
+   "page": 19,
+   "estimand_id": "E_M_SUB_PR_4",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_PR",
+   "subgroup": "Junior Level",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 6",
+    "Figure 7",
+    "Figure 10"
+   ],
+   "statement": "In Microsoft Experiment, Microsoft Treatment versus Microsoft Control on Pull Requests, for Junior Level",
+   "check": "page"
+  },
+  {
+   "quote": "Moving on to output measures, Figure 6 reports the results from weighted IV regressions.",
+   "page": 19,
+   "estimand_id": "E_M_SUB_PR_5",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_PR",
+   "subgroup": "Senior Level",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 6",
+    "Figure 7",
+    "Figure 10"
+   ],
+   "statement": "In Microsoft Experiment, Microsoft Treatment versus Microsoft Control on Pull Requests, for Senior Level",
+   "check": "page"
+  },
+  {
+   "quote": "the effects on productivity are stronger for short-tenure/junior/less productive developers, though the difference is typically not statistically significant.",
+   "page": 18,
+   "estimand_id": "E_M_SUB_PR_6",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_PR",
+   "subgroup": "Junior vs Senior Level",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 6",
+    "Figure 7",
+    "Figure 10"
+   ],
+   "statement": "In Microsoft Experiment, Microsoft Treatment versus Microsoft Control on Pull Requests, for Junior vs Senior Level",
+   "check": "page"
+  },
+  {
+   "quote": "Moving on to output measures, Figure 6 reports the results from weighted IV regressions.",
+   "page": 19,
+   "estimand_id": "E_M_SUB_PR_7",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_PR",
+   "subgroup": "Low Pre-Productivity",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 6",
+    "Figure 7",
+    "Figure 10"
+   ],
+   "statement": "In Microsoft Experiment, Microsoft Treatment versus Microsoft Control on Pull Requests, for Low Pre-Productivity",
+   "check": "page"
+  },
+  {
+   "quote": "Moving on to output measures, Figure 6 reports the results from weighted IV regressions.",
+   "page": 19,
+   "estimand_id": "E_M_SUB_PR_8",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_PR",
+   "subgroup": "High Pre-Productivity",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 6",
+    "Figure 7",
+    "Figure 10"
+   ],
+   "statement": "In Microsoft Experiment, Microsoft Treatment versus Microsoft Control on Pull Requests, for High Pre-Productivity",
+   "check": "page"
+  },
+  {
+   "quote": "the effects on productivity are stronger for short-tenure/junior/less productive developers, though the difference is typically not statistically significant.",
+   "page": 18,
+   "estimand_id": "E_M_SUB_PR_9",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_PR",
+   "subgroup": "Low vs High Pre-Productivity",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 6",
+    "Figure 7",
+    "Figure 10"
+   ],
+   "statement": "In Microsoft Experiment, Microsoft Treatment versus Microsoft Control on Pull Requests, for Low vs High Pre-Productivity",
+   "check": "page"
+  },
+  {
+   "quote": "We report the heterogeneous effects based on tenure and pre-experiment productivity using a quartile instead of a median split in Figure 12 in the Appendix.",
+   "page": 19,
+   "estimand_id": "E_M_SUB_PR_10",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_PR",
+   "subgroup": "Tenure Q1",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 12"
+   ],
+   "statement": "In Microsoft Experiment, Microsoft Treatment versus Microsoft Control on Pull Requests, for Tenure Q1",
+   "check": "page"
+  },
+  {
+   "quote": "We report the heterogeneous effects based on tenure and pre-experiment productivity using a quartile instead of a median split in Figure 12 in the Appendix.",
+   "page": 19,
+   "estimand_id": "E_M_SUB_PR_11",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_PR",
+   "subgroup": "Tenure Q2",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 12"
+   ],
+   "statement": "In Microsoft Experiment, Microsoft Treatment versus Microsoft Control on Pull Requests, for Tenure Q2",
+   "check": "page"
+  },
+  {
+   "quote": "We report the heterogeneous effects based on tenure and pre-experiment productivity using a quartile instead of a median split in Figure 12 in the Appendix.",
+   "page": 19,
+   "estimand_id": "E_M_SUB_PR_12",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_PR",
+   "subgroup": "Tenure Q3",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 12"
+   ],
+   "statement": "In Microsoft Experiment, Microsoft Treatment versus Microsoft Control on Pull Requests, for Tenure Q3",
+   "check": "page"
+  },
+  {
+   "quote": "We report the heterogeneous effects based on tenure and pre-experiment productivity using a quartile instead of a median split in Figure 12 in the Appendix.",
+   "page": 19,
+   "estimand_id": "E_M_SUB_PR_13",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_PR",
+   "subgroup": "Tenure Q4",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 12"
+   ],
+   "statement": "In Microsoft Experiment, Microsoft Treatment versus Microsoft Control on Pull Requests, for Tenure Q4",
+   "check": "page"
+  },
+  {
+   "quote": "We report the heterogeneous effects based on tenure and pre-experiment productivity using a quartile instead of a median split in Figure 12 in the Appendix.",
+   "page": 19,
+   "estimand_id": "E_M_SUB_PR_14",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_PR",
+   "subgroup": "Pre-Productivity Q1",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 12"
+   ],
+   "statement": "In Microsoft Experiment, Microsoft Treatment versus Microsoft Control on Pull Requests, for Pre-Productivity Q1",
+   "check": "page"
+  },
+  {
+   "quote": "We report the heterogeneous effects based on tenure and pre-experiment productivity using a quartile instead of a median split in Figure 12 in the Appendix.",
+   "page": 19,
+   "estimand_id": "E_M_SUB_PR_15",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_PR",
+   "subgroup": "Pre-Productivity Q2",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 12"
+   ],
+   "statement": "In Microsoft Experiment, Microsoft Treatment versus Microsoft Control on Pull Requests, for Pre-Productivity Q2",
+   "check": "page"
+  },
+  {
+   "quote": "We report the heterogeneous effects based on tenure and pre-experiment productivity using a quartile instead of a median split in Figure 12 in the Appendix.",
+   "page": 19,
+   "estimand_id": "E_M_SUB_PR_16",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_PR",
+   "subgroup": "Pre-Productivity Q3",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 12"
+   ],
+   "statement": "In Microsoft Experiment, Microsoft Treatment versus Microsoft Control on Pull Requests, for Pre-Productivity Q3",
+   "check": "page"
+  },
+  {
+   "quote": "We report the heterogeneous effects based on tenure and pre-experiment productivity using a quartile instead of a median split in Figure 12 in the Appendix.",
+   "page": 19,
+   "estimand_id": "E_M_SUB_PR_17",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_PR",
+   "subgroup": "Pre-Productivity Q4",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 12"
+   ],
+   "statement": "In Microsoft Experiment, Microsoft Treatment versus Microsoft Control on Pull Requests, for Pre-Productivity Q4",
+   "check": "page"
+  },
+  {
+   "quote": "Moving on to output measures, Figure 6 reports the results from weighted IV regressions.",
+   "page": 19,
+   "estimand_id": "E_M_SUB_CM_1",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_CM",
+   "subgroup": "Short Tenure",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 6",
+    "Figure 7",
+    "Figure 10"
+   ],
+   "statement": "In Microsoft Experiment, Microsoft Treatment versus Microsoft Control on Commits, for Short Tenure",
+   "check": "page"
+  },
+  {
+   "quote": "Moving on to output measures, Figure 6 reports the results from weighted IV regressions.",
+   "page": 19,
+   "estimand_id": "E_M_SUB_CM_2",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_CM",
+   "subgroup": "Long Tenure",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 6",
+    "Figure 7",
+    "Figure 10"
+   ],
+   "statement": "In Microsoft Experiment, Microsoft Treatment versus Microsoft Control on Commits, for Long Tenure",
+   "check": "page"
+  },
+  {
+   "quote": "the effects on productivity are stronger for short-tenure/junior/less productive developers, though the difference is typically not statistically significant.",
+   "page": 18,
+   "estimand_id": "E_M_SUB_CM_3",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_CM",
+   "subgroup": "Short vs Long Tenure",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 6",
+    "Figure 7",
+    "Figure 10"
+   ],
+   "statement": "In Microsoft Experiment, Microsoft Treatment versus Microsoft Control on Commits, for Short vs Long Tenure",
+   "check": "page"
+  },
+  {
+   "quote": "Moving on to output measures, Figure 6 reports the results from weighted IV regressions.",
+   "page": 19,
+   "estimand_id": "E_M_SUB_CM_4",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_CM",
+   "subgroup": "Junior Level",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 6",
+    "Figure 7",
+    "Figure 10"
+   ],
+   "statement": "In Microsoft Experiment, Microsoft Treatment versus Microsoft Control on Commits, for Junior Level",
+   "check": "page"
+  },
+  {
+   "quote": "Moving on to output measures, Figure 6 reports the results from weighted IV regressions.",
+   "page": 19,
+   "estimand_id": "E_M_SUB_CM_5",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_CM",
+   "subgroup": "Senior Level",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 6",
+    "Figure 7",
+    "Figure 10"
+   ],
+   "statement": "In Microsoft Experiment, Microsoft Treatment versus Microsoft Control on Commits, for Senior Level",
+   "check": "page"
+  },
+  {
+   "quote": "the effects on productivity are stronger for short-tenure/junior/less productive developers, though the difference is typically not statistically significant.",
+   "page": 18,
+   "estimand_id": "E_M_SUB_CM_6",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_CM",
+   "subgroup": "Junior vs Senior Level",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 6",
+    "Figure 7",
+    "Figure 10"
+   ],
+   "statement": "In Microsoft Experiment, Microsoft Treatment versus Microsoft Control on Commits, for Junior vs Senior Level",
+   "check": "page"
+  },
+  {
+   "quote": "Moving on to output measures, Figure 6 reports the results from weighted IV regressions.",
+   "page": 19,
+   "estimand_id": "E_M_SUB_CM_7",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_CM",
+   "subgroup": "Low Pre-Productivity",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 6",
+    "Figure 7",
+    "Figure 10"
+   ],
+   "statement": "In Microsoft Experiment, Microsoft Treatment versus Microsoft Control on Commits, for Low Pre-Productivity",
+   "check": "page"
+  },
+  {
+   "quote": "Moving on to output measures, Figure 6 reports the results from weighted IV regressions.",
+   "page": 19,
+   "estimand_id": "E_M_SUB_CM_8",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_CM",
+   "subgroup": "High Pre-Productivity",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 6",
+    "Figure 7",
+    "Figure 10"
+   ],
+   "statement": "In Microsoft Experiment, Microsoft Treatment versus Microsoft Control on Commits, for High Pre-Productivity",
+   "check": "page"
+  },
+  {
+   "quote": "the effects on productivity are stronger for short-tenure/junior/less productive developers, though the difference is typically not statistically significant.",
+   "page": 18,
+   "estimand_id": "E_M_SUB_CM_9",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_CM",
+   "subgroup": "Low vs High Pre-Productivity",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 6",
+    "Figure 7",
+    "Figure 10"
+   ],
+   "statement": "In Microsoft Experiment, Microsoft Treatment versus Microsoft Control on Commits, for Low vs High Pre-Productivity",
+   "check": "page"
+  },
+  {
+   "quote": "We report the heterogeneous effects based on tenure and pre-experiment productivity using a quartile instead of a median split in Figure 12 in the Appendix.",
+   "page": 19,
+   "estimand_id": "E_M_SUB_CM_10",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_CM",
+   "subgroup": "Tenure Q1",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 12"
+   ],
+   "statement": "In Microsoft Experiment, Microsoft Treatment versus Microsoft Control on Commits, for Tenure Q1",
+   "check": "page"
+  },
+  {
+   "quote": "We report the heterogeneous effects based on tenure and pre-experiment productivity using a quartile instead of a median split in Figure 12 in the Appendix.",
+   "page": 19,
+   "estimand_id": "E_M_SUB_CM_11",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_CM",
+   "subgroup": "Tenure Q2",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 12"
+   ],
+   "statement": "In Microsoft Experiment, Microsoft Treatment versus Microsoft Control on Commits, for Tenure Q2",
+   "check": "page"
+  },
+  {
+   "quote": "We report the heterogeneous effects based on tenure and pre-experiment productivity using a quartile instead of a median split in Figure 12 in the Appendix.",
+   "page": 19,
+   "estimand_id": "E_M_SUB_CM_12",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_CM",
+   "subgroup": "Tenure Q3",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 12"
+   ],
+   "statement": "In Microsoft Experiment, Microsoft Treatment versus Microsoft Control on Commits, for Tenure Q3",
+   "check": "page"
+  },
+  {
+   "quote": "We report the heterogeneous effects based on tenure and pre-experiment productivity using a quartile instead of a median split in Figure 12 in the Appendix.",
+   "page": 19,
+   "estimand_id": "E_M_SUB_CM_13",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_CM",
+   "subgroup": "Tenure Q4",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 12"
+   ],
+   "statement": "In Microsoft Experiment, Microsoft Treatment versus Microsoft Control on Commits, for Tenure Q4",
+   "check": "page"
+  },
+  {
+   "quote": "We report the heterogeneous effects based on tenure and pre-experiment productivity using a quartile instead of a median split in Figure 12 in the Appendix.",
+   "page": 19,
+   "estimand_id": "E_M_SUB_CM_14",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_CM",
+   "subgroup": "Pre-Productivity Q1",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 12"
+   ],
+   "statement": "In Microsoft Experiment, Microsoft Treatment versus Microsoft Control on Commits, for Pre-Productivity Q1",
+   "check": "page"
+  },
+  {
+   "quote": "We report the heterogeneous effects based on tenure and pre-experiment productivity using a quartile instead of a median split in Figure 12 in the Appendix.",
+   "page": 19,
+   "estimand_id": "E_M_SUB_CM_15",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_CM",
+   "subgroup": "Pre-Productivity Q2",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 12"
+   ],
+   "statement": "In Microsoft Experiment, Microsoft Treatment versus Microsoft Control on Commits, for Pre-Productivity Q2",
+   "check": "page"
+  },
+  {
+   "quote": "We report the heterogeneous effects based on tenure and pre-experiment productivity using a quartile instead of a median split in Figure 12 in the Appendix.",
+   "page": 19,
+   "estimand_id": "E_M_SUB_CM_16",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_CM",
+   "subgroup": "Pre-Productivity Q3",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 12"
+   ],
+   "statement": "In Microsoft Experiment, Microsoft Treatment versus Microsoft Control on Commits, for Pre-Productivity Q3",
+   "check": "page"
+  },
+  {
+   "quote": "We report the heterogeneous effects based on tenure and pre-experiment productivity using a quartile instead of a median split in Figure 12 in the Appendix.",
+   "page": 19,
+   "estimand_id": "E_M_SUB_CM_17",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_CM",
+   "subgroup": "Pre-Productivity Q4",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 12"
+   ],
+   "statement": "In Microsoft Experiment, Microsoft Treatment versus Microsoft Control on Commits, for Pre-Productivity Q4",
+   "check": "page"
+  },
+  {
+   "quote": "Moving on to output measures, Figure 6 reports the results from weighted IV regressions.",
+   "page": 19,
+   "estimand_id": "E_M_SUB_BU_1",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_BU",
+   "subgroup": "Short Tenure",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 6",
+    "Figure 7",
+    "Figure 10"
+   ],
+   "statement": "In Microsoft Experiment, Microsoft Treatment versus Microsoft Control on Builds, for Short Tenure",
+   "check": "page"
+  },
+  {
+   "quote": "Moving on to output measures, Figure 6 reports the results from weighted IV regressions.",
+   "page": 19,
+   "estimand_id": "E_M_SUB_BU_2",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_BU",
+   "subgroup": "Long Tenure",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 6",
+    "Figure 7",
+    "Figure 10"
+   ],
+   "statement": "In Microsoft Experiment, Microsoft Treatment versus Microsoft Control on Builds, for Long Tenure",
+   "check": "page"
+  },
+  {
+   "quote": "the effects on productivity are stronger for short-tenure/junior/less productive developers, though the difference is typically not statistically significant.",
+   "page": 18,
+   "estimand_id": "E_M_SUB_BU_3",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_BU",
+   "subgroup": "Short vs Long Tenure",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 6",
+    "Figure 7",
+    "Figure 10"
+   ],
+   "statement": "In Microsoft Experiment, Microsoft Treatment versus Microsoft Control on Builds, for Short vs Long Tenure",
+   "check": "page"
+  },
+  {
+   "quote": "Moving on to output measures, Figure 6 reports the results from weighted IV regressions.",
+   "page": 19,
+   "estimand_id": "E_M_SUB_BU_4",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_BU",
+   "subgroup": "Junior Level",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 6",
+    "Figure 7",
+    "Figure 10"
+   ],
+   "statement": "In Microsoft Experiment, Microsoft Treatment versus Microsoft Control on Builds, for Junior Level",
+   "check": "page"
+  },
+  {
+   "quote": "Moving on to output measures, Figure 6 reports the results from weighted IV regressions.",
+   "page": 19,
+   "estimand_id": "E_M_SUB_BU_5",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_BU",
+   "subgroup": "Senior Level",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 6",
+    "Figure 7",
+    "Figure 10"
+   ],
+   "statement": "In Microsoft Experiment, Microsoft Treatment versus Microsoft Control on Builds, for Senior Level",
+   "check": "page"
+  },
+  {
+   "quote": "the effects on productivity are stronger for short-tenure/junior/less productive developers, though the difference is typically not statistically significant.",
+   "page": 18,
+   "estimand_id": "E_M_SUB_BU_6",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_BU",
+   "subgroup": "Junior vs Senior Level",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 6",
+    "Figure 7",
+    "Figure 10"
+   ],
+   "statement": "In Microsoft Experiment, Microsoft Treatment versus Microsoft Control on Builds, for Junior vs Senior Level",
+   "check": "page"
+  },
+  {
+   "quote": "Moving on to output measures, Figure 6 reports the results from weighted IV regressions.",
+   "page": 19,
+   "estimand_id": "E_M_SUB_BU_7",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_BU",
+   "subgroup": "Low Pre-Productivity",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 6",
+    "Figure 7",
+    "Figure 10"
+   ],
+   "statement": "In Microsoft Experiment, Microsoft Treatment versus Microsoft Control on Builds, for Low Pre-Productivity",
+   "check": "page"
+  },
+  {
+   "quote": "Moving on to output measures, Figure 6 reports the results from weighted IV regressions.",
+   "page": 19,
+   "estimand_id": "E_M_SUB_BU_8",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_BU",
+   "subgroup": "High Pre-Productivity",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 6",
+    "Figure 7",
+    "Figure 10"
+   ],
+   "statement": "In Microsoft Experiment, Microsoft Treatment versus Microsoft Control on Builds, for High Pre-Productivity",
+   "check": "page"
+  },
+  {
+   "quote": "the effects on productivity are stronger for short-tenure/junior/less productive developers, though the difference is typically not statistically significant.",
+   "page": 18,
+   "estimand_id": "E_M_SUB_BU_9",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_BU",
+   "subgroup": "Low vs High Pre-Productivity",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 6",
+    "Figure 7",
+    "Figure 10"
+   ],
+   "statement": "In Microsoft Experiment, Microsoft Treatment versus Microsoft Control on Builds, for Low vs High Pre-Productivity",
+   "check": "page"
+  },
+  {
+   "quote": "We report the heterogeneous effects based on tenure and pre-experiment productivity using a quartile instead of a median split in Figure 12 in the Appendix.",
+   "page": 19,
+   "estimand_id": "E_M_SUB_BU_10",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_BU",
+   "subgroup": "Tenure Q1",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 12"
+   ],
+   "statement": "In Microsoft Experiment, Microsoft Treatment versus Microsoft Control on Builds, for Tenure Q1",
+   "check": "page"
+  },
+  {
+   "quote": "We report the heterogeneous effects based on tenure and pre-experiment productivity using a quartile instead of a median split in Figure 12 in the Appendix.",
+   "page": 19,
+   "estimand_id": "E_M_SUB_BU_11",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_BU",
+   "subgroup": "Tenure Q2",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 12"
+   ],
+   "statement": "In Microsoft Experiment, Microsoft Treatment versus Microsoft Control on Builds, for Tenure Q2",
+   "check": "page"
+  },
+  {
+   "quote": "We report the heterogeneous effects based on tenure and pre-experiment productivity using a quartile instead of a median split in Figure 12 in the Appendix.",
+   "page": 19,
+   "estimand_id": "E_M_SUB_BU_12",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_BU",
+   "subgroup": "Tenure Q3",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 12"
+   ],
+   "statement": "In Microsoft Experiment, Microsoft Treatment versus Microsoft Control on Builds, for Tenure Q3",
+   "check": "page"
+  },
+  {
+   "quote": "We report the heterogeneous effects based on tenure and pre-experiment productivity using a quartile instead of a median split in Figure 12 in the Appendix.",
+   "page": 19,
+   "estimand_id": "E_M_SUB_BU_13",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_BU",
+   "subgroup": "Tenure Q4",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 12"
+   ],
+   "statement": "In Microsoft Experiment, Microsoft Treatment versus Microsoft Control on Builds, for Tenure Q4",
+   "check": "page"
+  },
+  {
+   "quote": "We report the heterogeneous effects based on tenure and pre-experiment productivity using a quartile instead of a median split in Figure 12 in the Appendix.",
+   "page": 19,
+   "estimand_id": "E_M_SUB_BU_14",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_BU",
+   "subgroup": "Pre-Productivity Q1",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 12"
+   ],
+   "statement": "In Microsoft Experiment, Microsoft Treatment versus Microsoft Control on Builds, for Pre-Productivity Q1",
+   "check": "page"
+  },
+  {
+   "quote": "We report the heterogeneous effects based on tenure and pre-experiment productivity using a quartile instead of a median split in Figure 12 in the Appendix.",
+   "page": 19,
+   "estimand_id": "E_M_SUB_BU_15",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_BU",
+   "subgroup": "Pre-Productivity Q2",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 12"
+   ],
+   "statement": "In Microsoft Experiment, Microsoft Treatment versus Microsoft Control on Builds, for Pre-Productivity Q2",
+   "check": "page"
+  },
+  {
+   "quote": "We report the heterogeneous effects based on tenure and pre-experiment productivity using a quartile instead of a median split in Figure 12 in the Appendix.",
+   "page": 19,
+   "estimand_id": "E_M_SUB_BU_16",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_BU",
+   "subgroup": "Pre-Productivity Q3",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 12"
+   ],
+   "statement": "In Microsoft Experiment, Microsoft Treatment versus Microsoft Control on Builds, for Pre-Productivity Q3",
+   "check": "page"
+  },
+  {
+   "quote": "We report the heterogeneous effects based on tenure and pre-experiment productivity using a quartile instead of a median split in Figure 12 in the Appendix.",
+   "page": 19,
+   "estimand_id": "E_M_SUB_BU_17",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_BU",
+   "subgroup": "Pre-Productivity Q4",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 12"
+   ],
+   "statement": "In Microsoft Experiment, Microsoft Treatment versus Microsoft Control on Builds, for Pre-Productivity Q4",
+   "check": "page"
+  },
+  {
+   "quote": "Moving on to output measures, Figure 6 reports the results from weighted IV regressions.",
+   "page": 19,
+   "estimand_id": "E_M_SUB_BSR_1",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_BSR",
+   "subgroup": "Short Tenure",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 6",
+    "Figure 7",
+    "Figure 10"
+   ],
+   "statement": "In Microsoft Experiment, Microsoft Treatment versus Microsoft Control on Build Success Rate, for Short Tenure",
+   "check": "page"
+  },
+  {
+   "quote": "Moving on to output measures, Figure 6 reports the results from weighted IV regressions.",
+   "page": 19,
+   "estimand_id": "E_M_SUB_BSR_2",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_BSR",
+   "subgroup": "Long Tenure",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 6",
+    "Figure 7",
+    "Figure 10"
+   ],
+   "statement": "In Microsoft Experiment, Microsoft Treatment versus Microsoft Control on Build Success Rate, for Long Tenure",
+   "check": "page"
+  },
+  {
+   "quote": "the effects on productivity are stronger for short-tenure/junior/less productive developers, though the difference is typically not statistically significant.",
+   "page": 18,
+   "estimand_id": "E_M_SUB_BSR_3",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_BSR",
+   "subgroup": "Short vs Long Tenure",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 6",
+    "Figure 7",
+    "Figure 10"
+   ],
+   "statement": "In Microsoft Experiment, Microsoft Treatment versus Microsoft Control on Build Success Rate, for Short vs Long Tenure",
+   "check": "page"
+  },
+  {
+   "quote": "Moving on to output measures, Figure 6 reports the results from weighted IV regressions.",
+   "page": 19,
+   "estimand_id": "E_M_SUB_BSR_4",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_BSR",
+   "subgroup": "Junior Level",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 6",
+    "Figure 7",
+    "Figure 10"
+   ],
+   "statement": "In Microsoft Experiment, Microsoft Treatment versus Microsoft Control on Build Success Rate, for Junior Level",
+   "check": "page"
+  },
+  {
+   "quote": "Moving on to output measures, Figure 6 reports the results from weighted IV regressions.",
+   "page": 19,
+   "estimand_id": "E_M_SUB_BSR_5",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_BSR",
+   "subgroup": "Senior Level",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 6",
+    "Figure 7",
+    "Figure 10"
+   ],
+   "statement": "In Microsoft Experiment, Microsoft Treatment versus Microsoft Control on Build Success Rate, for Senior Level",
+   "check": "page"
+  },
+  {
+   "quote": "the effects on productivity are stronger for short-tenure/junior/less productive developers, though the difference is typically not statistically significant.",
+   "page": 18,
+   "estimand_id": "E_M_SUB_BSR_6",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_BSR",
+   "subgroup": "Junior vs Senior Level",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 6",
+    "Figure 7",
+    "Figure 10"
+   ],
+   "statement": "In Microsoft Experiment, Microsoft Treatment versus Microsoft Control on Build Success Rate, for Junior vs Senior Level",
+   "check": "page"
+  },
+  {
+   "quote": "Moving on to output measures, Figure 6 reports the results from weighted IV regressions.",
+   "page": 19,
+   "estimand_id": "E_M_SUB_BSR_7",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_BSR",
+   "subgroup": "Low Pre-Productivity",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 6",
+    "Figure 7",
+    "Figure 10"
+   ],
+   "statement": "In Microsoft Experiment, Microsoft Treatment versus Microsoft Control on Build Success Rate, for Low Pre-Productivity",
+   "check": "page"
+  },
+  {
+   "quote": "Moving on to output measures, Figure 6 reports the results from weighted IV regressions.",
+   "page": 19,
+   "estimand_id": "E_M_SUB_BSR_8",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_BSR",
+   "subgroup": "High Pre-Productivity",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 6",
+    "Figure 7",
+    "Figure 10"
+   ],
+   "statement": "In Microsoft Experiment, Microsoft Treatment versus Microsoft Control on Build Success Rate, for High Pre-Productivity",
+   "check": "page"
+  },
+  {
+   "quote": "the effects on productivity are stronger for short-tenure/junior/less productive developers, though the difference is typically not statistically significant.",
+   "page": 18,
+   "estimand_id": "E_M_SUB_BSR_9",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_BSR",
+   "subgroup": "Low vs High Pre-Productivity",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 6",
+    "Figure 7",
+    "Figure 10"
+   ],
+   "statement": "In Microsoft Experiment, Microsoft Treatment versus Microsoft Control on Build Success Rate, for Low vs High Pre-Productivity",
+   "check": "page"
+  },
+  {
+   "quote": "We report the heterogeneous effects based on tenure and pre-experiment productivity using a quartile instead of a median split in Figure 12 in the Appendix.",
+   "page": 19,
+   "estimand_id": "E_M_SUB_BSR_10",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_BSR",
+   "subgroup": "Tenure Q1",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 12"
+   ],
+   "statement": "In Microsoft Experiment, Microsoft Treatment versus Microsoft Control on Build Success Rate, for Tenure Q1",
+   "check": "page"
+  },
+  {
+   "quote": "We report the heterogeneous effects based on tenure and pre-experiment productivity using a quartile instead of a median split in Figure 12 in the Appendix.",
+   "page": 19,
+   "estimand_id": "E_M_SUB_BSR_11",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_BSR",
+   "subgroup": "Tenure Q2",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 12"
+   ],
+   "statement": "In Microsoft Experiment, Microsoft Treatment versus Microsoft Control on Build Success Rate, for Tenure Q2",
+   "check": "page"
+  },
+  {
+   "quote": "We report the heterogeneous effects based on tenure and pre-experiment productivity using a quartile instead of a median split in Figure 12 in the Appendix.",
+   "page": 19,
+   "estimand_id": "E_M_SUB_BSR_12",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_BSR",
+   "subgroup": "Tenure Q3",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 12"
+   ],
+   "statement": "In Microsoft Experiment, Microsoft Treatment versus Microsoft Control on Build Success Rate, for Tenure Q3",
+   "check": "page"
+  },
+  {
+   "quote": "We report the heterogeneous effects based on tenure and pre-experiment productivity using a quartile instead of a median split in Figure 12 in the Appendix.",
+   "page": 19,
+   "estimand_id": "E_M_SUB_BSR_13",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_BSR",
+   "subgroup": "Tenure Q4",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 12"
+   ],
+   "statement": "In Microsoft Experiment, Microsoft Treatment versus Microsoft Control on Build Success Rate, for Tenure Q4",
+   "check": "page"
+  },
+  {
+   "quote": "We report the heterogeneous effects based on tenure and pre-experiment productivity using a quartile instead of a median split in Figure 12 in the Appendix.",
+   "page": 19,
+   "estimand_id": "E_M_SUB_BSR_14",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_BSR",
+   "subgroup": "Pre-Productivity Q1",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 12"
+   ],
+   "statement": "In Microsoft Experiment, Microsoft Treatment versus Microsoft Control on Build Success Rate, for Pre-Productivity Q1",
+   "check": "page"
+  },
+  {
+   "quote": "We report the heterogeneous effects based on tenure and pre-experiment productivity using a quartile instead of a median split in Figure 12 in the Appendix.",
+   "page": 19,
+   "estimand_id": "E_M_SUB_BSR_15",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_BSR",
+   "subgroup": "Pre-Productivity Q2",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 12"
+   ],
+   "statement": "In Microsoft Experiment, Microsoft Treatment versus Microsoft Control on Build Success Rate, for Pre-Productivity Q2",
+   "check": "page"
+  },
+  {
+   "quote": "We report the heterogeneous effects based on tenure and pre-experiment productivity using a quartile instead of a median split in Figure 12 in the Appendix.",
+   "page": 19,
+   "estimand_id": "E_M_SUB_BSR_16",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_BSR",
+   "subgroup": "Pre-Productivity Q3",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 12"
+   ],
+   "statement": "In Microsoft Experiment, Microsoft Treatment versus Microsoft Control on Build Success Rate, for Pre-Productivity Q3",
+   "check": "page"
+  },
+  {
+   "quote": "We report the heterogeneous effects based on tenure and pre-experiment productivity using a quartile instead of a median split in Figure 12 in the Appendix.",
+   "page": 19,
+   "estimand_id": "E_M_SUB_BSR_17",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_BSR",
+   "subgroup": "Pre-Productivity Q4",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 12"
+   ],
+   "statement": "In Microsoft Experiment, Microsoft Treatment versus Microsoft Control on Build Success Rate, for Pre-Productivity Q4",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 shows summary statistics for the treatment and control groups across all three experiments, as well as balance tests for the key outcome variables.",
+   "page": 8,
+   "estimand_id": "E_A_BAL_1",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O_PR",
+   "subgroup": "Full sample",
+   "horizon": "pre-treatment",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "balance check",
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Accenture Experiment, Accenture Treatment versus Accenture Control on Pull Requests, for Full sample, at pre-treatment",
+   "check": "page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "Table 2 shows summary statistics for the treatment and control groups across all three experiments, as well as balance tests for the key outcome variables.",
+   "page": 8,
+   "estimand_id": "E_A_BAL_2",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O_CM",
+   "subgroup": "Full sample",
+   "horizon": "pre-treatment",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "balance check",
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Accenture Experiment, Accenture Treatment versus Accenture Control on Commits, for Full sample, at pre-treatment",
+   "check": "page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "Table 2 shows summary statistics for the treatment and control groups across all three experiments, as well as balance tests for the key outcome variables.",
+   "page": 8,
+   "estimand_id": "E_A_BAL_3",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O_BU",
+   "subgroup": "Full sample",
+   "horizon": "pre-treatment",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "balance check",
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Accenture Experiment, Accenture Treatment versus Accenture Control on Builds, for Full sample, at pre-treatment",
+   "check": "page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "Table 2 shows summary statistics for the treatment and control groups across all three experiments, as well as balance tests for the key outcome variables.",
+   "page": 8,
+   "estimand_id": "E_A_BAL_4",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O_BSR",
+   "subgroup": "Full sample",
+   "horizon": "pre-treatment",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "balance check",
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Accenture Experiment, Accenture Treatment versus Accenture Control on Build Success Rate, for Full sample, at pre-treatment",
+   "check": "page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "We present our results in Table 3, split by experiment.",
+   "page": 11,
+   "estimand_id": "E_A_EFF_1",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O_PR",
+   "subgroup": "Full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3",
+    "Table 9"
+   ],
+   "statement": "In Accenture Experiment, Accenture Treatment versus Accenture Control on Pull Requests, for Full sample",
+   "check": "page"
+  },
+  {
+   "quote": "We present our results in Table 3, split by experiment.",
+   "page": 11,
+   "estimand_id": "E_A_EFF_2",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O_CM",
+   "subgroup": "Full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3",
+    "Table 9"
+   ],
+   "statement": "In Accenture Experiment, Accenture Treatment versus Accenture Control on Commits, for Full sample",
+   "check": "page"
+  },
+  {
+   "quote": "We present our results in Table 3, split by experiment.",
+   "page": 11,
+   "estimand_id": "E_A_EFF_3",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O_BU",
+   "subgroup": "Full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3",
+    "Table 9"
+   ],
+   "statement": "In Accenture Experiment, Accenture Treatment versus Accenture Control on Builds, for Full sample",
+   "check": "page"
+  },
+  {
+   "quote": "We present our results in Table 3, split by experiment.",
+   "page": 11,
+   "estimand_id": "E_A_EFF_4",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O_BSR",
+   "subgroup": "Full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3",
+    "Table 9"
+   ],
+   "statement": "In Accenture Experiment, Accenture Treatment versus Accenture Control on Build Success Rate, for Full sample",
+   "check": "page"
+  },
+  {
+   "quote": "We restrict attention to the first 29 weeks for the Microsoft experiment and the first 21 weeks for the Accenture experiment. We report the effects... in Table 5.",
+   "page": 25,
+   "estimand_id": "E_A_ITT_1",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O_PR",
+   "subgroup": "Full sample",
+   "horizon": "early phase",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "In Accenture Experiment, Accenture Treatment versus Accenture Control on Pull Requests, for Full sample, at early phase",
+   "check": "fragments"
+  },
+  {
+   "quote": "We restrict attention to the first 29 weeks for the Microsoft experiment and the first 21 weeks for the Accenture experiment. We report the effects... in Table 5.",
+   "page": 25,
+   "estimand_id": "E_A_ITT_2",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O_CM",
+   "subgroup": "Full sample",
+   "horizon": "early phase",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "In Accenture Experiment, Accenture Treatment versus Accenture Control on Commits, for Full sample, at early phase",
+   "check": "fragments"
+  },
+  {
+   "quote": "We restrict attention to the first 29 weeks for the Microsoft experiment and the first 21 weeks for the Accenture experiment. We report the effects... in Table 5.",
+   "page": 25,
+   "estimand_id": "E_A_ITT_3",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O_BU",
+   "subgroup": "Full sample",
+   "horizon": "early phase",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "In Accenture Experiment, Accenture Treatment versus Accenture Control on Builds, for Full sample, at early phase",
+   "check": "fragments"
+  },
+  {
+   "quote": "We restrict attention to the first 29 weeks for the Microsoft experiment and the first 21 weeks for the Accenture experiment. We report the effects... in Table 5.",
+   "page": 25,
+   "estimand_id": "E_A_ITT_4",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O_BSR",
+   "subgroup": "Full sample",
+   "horizon": "early phase",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "In Accenture Experiment, Accenture Treatment versus Accenture Control on Build Success Rate, for Full sample, at early phase",
+   "check": "fragments"
+  },
+  {
+   "quote": "Figure 2 presents the cumulative adoption rates for the three experiments.",
+   "page": 8,
+   "estimand_id": "E_A_ADOPT",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O_AD",
+   "subgroup": "Full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Accenture Experiment, Accenture Treatment versus Accenture Control on Adoption of Copilot, for Full sample",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 shows summary statistics for the treatment and control groups across all three experiments, as well as balance tests for the key outcome variables.",
+   "page": 8,
+   "estimand_id": "E_AN_BAL_1",
+   "task_id": "T3",
+   "arm_id": "T3",
+   "vs_arm_id": "C3",
+   "outcome_id": "O_PR",
+   "subgroup": "Full sample",
+   "horizon": "pre-treatment",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "balance check",
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Anonymous Company Experiment, Anonymous Co Treatment versus Anonymous Co Control on Pull Requests, for Full sample, at pre-treatment",
+   "check": "page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "We present our results in Table 3, split by experiment.",
+   "page": 11,
+   "estimand_id": "E_AN_EFF_1",
+   "task_id": "T3",
+   "arm_id": "T3",
+   "vs_arm_id": "C3",
+   "outcome_id": "O_PR",
+   "subgroup": "Full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3",
+    "Table 9"
+   ],
+   "statement": "In Anonymous Company Experiment, Anonymous Co Treatment versus Anonymous Co Control on Pull Requests, for Full sample",
+   "check": "page"
+  },
+  {
+   "quote": "We present our results in Table 3, split by experiment.",
+   "page": 11,
+   "estimand_id": "E_P_EFF_1",
    "task_id": "T4",
-   "arm_id": "T7",
-   "vs_arm_id": "T6",
-   "outcome_id": "o_pr",
+   "arm_id": "T4",
+   "vs_arm_id": "C4",
+   "outcome_id": "O_PR",
    "subgroup": "Full sample",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
-   "estimand_type": "tot",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3",
+    "Table 9"
+   ],
+   "statement": "In Pooled Analysis, Pooled Treatment versus Pooled Control on Pull Requests, for Full sample",
+   "check": "page"
+  },
+  {
+   "quote": "We present our results in Table 3, split by experiment.",
+   "page": 11,
+   "estimand_id": "E_P_EFF_2",
+   "task_id": "T4",
+   "arm_id": "T4",
+   "vs_arm_id": "C4",
+   "outcome_id": "O_CM",
+   "subgroup": "Full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3",
+    "Table 9"
+   ],
+   "statement": "In Pooled Analysis, Pooled Treatment versus Pooled Control on Commits, for Full sample",
+   "check": "page"
+  },
+  {
+   "quote": "We present our results in Table 3, split by experiment.",
+   "page": 11,
+   "estimand_id": "E_P_EFF_3",
+   "task_id": "T4",
+   "arm_id": "T4",
+   "vs_arm_id": "C4",
+   "outcome_id": "O_BU",
+   "subgroup": "Full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3",
+    "Table 9"
+   ],
+   "statement": "In Pooled Analysis, Pooled Treatment versus Pooled Control on Builds, for Full sample",
+   "check": "page"
+  },
+  {
+   "quote": "We present our results in Table 3, split by experiment.",
+   "page": 11,
+   "estimand_id": "E_P_EFF_4",
+   "task_id": "T4",
+   "arm_id": "T4",
+   "vs_arm_id": "C4",
+   "outcome_id": "O_BSR",
+   "subgroup": "Full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3",
+    "Table 9"
+   ],
+   "statement": "In Pooled Analysis, Pooled Treatment versus Pooled Control on Build Success Rate, for Full sample",
+   "check": "page"
+  },
+  {
+   "quote": "We restrict attention to the first 29 weeks for the Microsoft experiment and the first 21 weeks for the Accenture experiment. We report the effects... in Table 5.",
+   "page": 25,
+   "estimand_id": "E_P_ITT_1",
+   "task_id": "T4",
+   "arm_id": "T4",
+   "vs_arm_id": "C4",
+   "outcome_id": "O_PR",
+   "subgroup": "Full sample",
+   "horizon": "early phase",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "In Pooled Analysis, Pooled Treatment versus Pooled Control on Pull Requests, for Full sample, at early phase",
+   "check": "fragments"
+  },
+  {
+   "quote": "We restrict attention to the first 29 weeks for the Microsoft experiment and the first 21 weeks for the Accenture experiment. We report the effects... in Table 5.",
+   "page": 25,
+   "estimand_id": "E_P_ITT_2",
+   "task_id": "T4",
+   "arm_id": "T4",
+   "vs_arm_id": "C4",
+   "outcome_id": "O_CM",
+   "subgroup": "Full sample",
+   "horizon": "early phase",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "In Pooled Analysis, Pooled Treatment versus Pooled Control on Commits, for Full sample, at early phase",
+   "check": "fragments"
+  },
+  {
+   "quote": "We restrict attention to the first 29 weeks for the Microsoft experiment and the first 21 weeks for the Accenture experiment. We report the effects... in Table 5.",
+   "page": 25,
+   "estimand_id": "E_P_ITT_3",
+   "task_id": "T4",
+   "arm_id": "T4",
+   "vs_arm_id": "C4",
+   "outcome_id": "O_BU",
+   "subgroup": "Full sample",
+   "horizon": "early phase",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "In Pooled Analysis, Pooled Treatment versus Pooled Control on Builds, for Full sample, at early phase",
+   "check": "fragments"
+  },
+  {
+   "quote": "We restrict attention to the first 29 weeks for the Microsoft experiment and the first 21 weeks for the Accenture experiment. We report the effects... in Table 5.",
+   "page": 25,
+   "estimand_id": "E_P_ITT_4",
+   "task_id": "T4",
+   "arm_id": "T4",
+   "vs_arm_id": "C4",
+   "outcome_id": "O_BSR",
+   "subgroup": "Full sample",
+   "horizon": "early phase",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "In Pooled Analysis, Pooled Treatment versus Pooled Control on Build Success Rate, for Full sample, at early phase",
+   "check": "fragments"
+  },
+  {
+   "quote": "Table 7 confirms that after this subsetting, treatment and control are still balanced.",
+   "page": 32,
+   "estimand_id": "E_A1_BAL_1",
+   "task_id": "T5",
+   "arm_id": "T5",
+   "vs_arm_id": "C5",
+   "outcome_id": "O_PR",
+   "subgroup": "Full sample",
+   "horizon": "pre-treatment",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "balance check",
+   "exhibits": [
+    "Table 7"
+   ],
+   "statement": "In First Accenture Experiment, First Accenture Treatment versus First Accenture Control on Pull Requests, for Full sample, at pre-treatment",
+   "check": "page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "Table 7 confirms that after this subsetting, treatment and control are still balanced.",
+   "page": 32,
+   "estimand_id": "E_A1_BAL_2",
+   "task_id": "T5",
+   "arm_id": "T5",
+   "vs_arm_id": "C5",
+   "outcome_id": "O_CM",
+   "subgroup": "Full sample",
+   "horizon": "pre-treatment",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "balance check",
+   "exhibits": [
+    "Table 7"
+   ],
+   "statement": "In First Accenture Experiment, First Accenture Treatment versus First Accenture Control on Commits, for Full sample, at pre-treatment",
+   "check": "page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "Table 7 confirms that after this subsetting, treatment and control are still balanced.",
+   "page": 32,
+   "estimand_id": "E_A1_BAL_3",
+   "task_id": "T5",
+   "arm_id": "T5",
+   "vs_arm_id": "C5",
+   "outcome_id": "O_BU",
+   "subgroup": "Full sample",
+   "horizon": "pre-treatment",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "balance check",
+   "exhibits": [
+    "Table 7"
+   ],
+   "statement": "In First Accenture Experiment, First Accenture Treatment versus First Accenture Control on Builds, for Full sample, at pre-treatment",
+   "check": "page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "Table 7 confirms that after this subsetting, treatment and control are still balanced.",
+   "page": 32,
+   "estimand_id": "E_A1_BAL_4",
+   "task_id": "T5",
+   "arm_id": "T5",
+   "vs_arm_id": "C5",
+   "outcome_id": "O_BSR",
+   "subgroup": "Full sample",
+   "horizon": "pre-treatment",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "balance check",
+   "exhibits": [
+    "Table 7"
+   ],
+   "statement": "In First Accenture Experiment, First Accenture Treatment versus First Accenture Control on Build Success Rate, for Full sample, at pre-treatment",
+   "check": "page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "we report the results from this first Accenture experiment in Table 8. We find a negative point estimate",
+   "page": 32,
+   "estimand_id": "E_A1_EFF_1",
+   "task_id": "T5",
+   "arm_id": "T5",
+   "vs_arm_id": "C5",
+   "outcome_id": "O_PR",
+   "subgroup": "Full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
    "exhibits": [
     "Table 8"
    ],
-   "statement": "Acc1 PR WIV.",
+   "statement": "In First Accenture Experiment, First Accenture Treatment versus First Accenture Control on Pull Requests, for Full sample",
    "check": "page"
   },
   {
-   "quote": "provides weighted IV estimates of the effect of adopting Copilot",
-   "page": 18,
-   "estimand_id": "e62",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "o_pr",
-   "subgroup": "Short tenure",
+   "quote": "we report the results from this first Accenture experiment in Table 8. We find a negative point estimate",
+   "page": 32,
+   "estimand_id": "E_A1_EFF_2",
+   "task_id": "T5",
+   "arm_id": "T5",
+   "vs_arm_id": "C5",
+   "outcome_id": "O_CM",
+   "subgroup": "Full sample",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
-   "estimand_type": "tot",
+   "contrast_type_proposed": null,
    "exhibits": [
-    "Figure 6"
+    "Table 8"
    ],
-   "statement": "MS WIV PR Short Tenure.",
+   "statement": "In First Accenture Experiment, First Accenture Treatment versus First Accenture Control on Commits, for Full sample",
    "check": "page"
   },
   {
-   "quote": "provides weighted IV estimates of the effect of adopting Copilot",
-   "page": 18,
-   "estimand_id": "e63",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "o_pr",
-   "subgroup": "Long tenure",
+   "quote": "we report the results from this first Accenture experiment in Table 8. We find a negative point estimate",
+   "page": 32,
+   "estimand_id": "E_A1_EFF_3",
+   "task_id": "T5",
+   "arm_id": "T5",
+   "vs_arm_id": "C5",
+   "outcome_id": "O_BU",
+   "subgroup": "Full sample",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
-   "estimand_type": "tot",
+   "contrast_type_proposed": null,
    "exhibits": [
-    "Figure 6"
+    "Table 8"
    ],
-   "statement": "MS WIV PR Long Tenure.",
+   "statement": "In First Accenture Experiment, First Accenture Treatment versus First Accenture Control on Builds, for Full sample",
    "check": "page"
   },
   {
-   "quote": "provides weighted IV estimates of the effect of adopting Copilot",
-   "page": 18,
-   "estimand_id": "e64",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "o_pr",
-   "subgroup": "Junior level",
+   "quote": "we report the results from this first Accenture experiment in Table 8. We find a negative point estimate",
+   "page": 32,
+   "estimand_id": "E_A1_EFF_4",
+   "task_id": "T5",
+   "arm_id": "T5",
+   "vs_arm_id": "C5",
+   "outcome_id": "O_BSR",
+   "subgroup": "Full sample",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
-   "estimand_type": "tot",
+   "contrast_type_proposed": null,
    "exhibits": [
-    "Figure 6"
+    "Table 8"
    ],
-   "statement": "MS WIV PR Junior.",
+   "statement": "In First Accenture Experiment, First Accenture Treatment versus First Accenture Control on Build Success Rate, for Full sample",
    "check": "page"
   },
   {
-   "quote": "provides weighted IV estimates of the effect of adopting Copilot",
-   "page": 18,
-   "estimand_id": "e65",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "o_pr",
-   "subgroup": "Senior level",
+   "quote": "nobody in the Control group adopts Copilot until October ’23, yielding the adoption path in Figure 8.",
+   "page": 32,
+   "estimand_id": "E_A1_ADOPT",
+   "task_id": "T5",
+   "arm_id": "T5",
+   "vs_arm_id": "C5",
+   "outcome_id": "O_AD",
+   "subgroup": "Full sample",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
-   "estimand_type": "tot",
+   "contrast_type_proposed": null,
    "exhibits": [
-    "Figure 6"
+    "Figure 8"
    ],
-   "statement": "MS WIV PR Senior.",
-   "check": "page"
-  },
-  {
-   "quote": "provides weighted IV estimates of the effect of adopting Copilot",
-   "page": 18,
-   "estimand_id": "e66",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "o_pr",
-   "subgroup": "Low pre-productivity",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "estimand_type": "tot",
-   "exhibits": [
-    "Figure 6"
-   ],
-   "statement": "MS WIV PR Low PreProd.",
-   "check": "page"
-  },
-  {
-   "quote": "provides weighted IV estimates of the effect of adopting Copilot",
-   "page": 18,
-   "estimand_id": "e67",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "o_pr",
-   "subgroup": "High pre-productivity",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "estimand_type": "tot",
-   "exhibits": [
-    "Figure 6"
-   ],
-   "statement": "MS WIV PR High PreProd.",
-   "check": "page"
-  },
-  {
-   "quote": "provides ITT estimates of the effect of adopting Copilot",
-   "page": 26,
-   "estimand_id": "e68",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "o_pr",
-   "subgroup": "Short tenure",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "estimand_type": "itt",
-   "exhibits": [
-    "Figure 7"
-   ],
-   "statement": "MS ITT PR Short Tenure.",
-   "check": "page"
-  },
-  {
-   "quote": "provides ITT estimates of the effect of adopting Copilot",
-   "page": 26,
-   "estimand_id": "e69",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "o_pr",
-   "subgroup": "Long tenure",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "estimand_type": "itt",
-   "exhibits": [
-    "Figure 7"
-   ],
-   "statement": "MS ITT PR Long Tenure.",
-   "check": "page"
-  },
-  {
-   "quote": "provides unweighted IV estimates of the effect of adopting Copilot",
-   "page": 36,
-   "estimand_id": "e70",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "o_pr",
-   "subgroup": "Short tenure",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "estimand_type": "tot",
-   "exhibits": [
-    "Figure 10"
-   ],
-   "statement": "MS IV PR Short Tenure.",
+   "statement": "In First Accenture Experiment, First Accenture Treatment versus First Accenture Control on Adoption of Copilot, for Full sample",
    "check": "page"
   }
  ]

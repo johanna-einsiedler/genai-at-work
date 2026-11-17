@@ -1,20 +1,20 @@
 {
  "run": "r2",
  "metrics": {
-  "tasks_primary": 7,
-  "tasks_run": 8,
+  "tasks_primary": 8,
+  "tasks_run": 7,
   "tasks_matched": 7,
   "arms_primary": 3,
   "arms_matched": 3,
-  "outcomes_primary": 15,
-  "outcomes_matched": 15,
-  "estimands_both": 120,
-  "estimands_only_primary": 18,
-  "estimands_only_run": 12,
-  "estimates_primary": 113,
-  "estimates_stable": 55,
-  "estimates_differ": 53,
-  "estimates_missing": 5,
+  "outcomes_primary": 19,
+  "outcomes_matched": 16,
+  "estimands_both": 132,
+  "estimands_only_primary": 17,
+  "estimands_only_run": 30,
+  "estimates_primary": 108,
+  "estimates_stable": 108,
+  "estimates_differ": 0,
+  "estimates_missing": 0,
   "estimates_extra_in_run": 0,
   "estimates_other_estimand": 0,
   "design_agreement": {
@@ -23,7 +23,7 @@
     14
    ],
    "tasks": [
-    26,
+    27,
     28
    ],
    "arms": [
@@ -31,10 +31,11 @@
     168
    ]
   },
-  "share_unstable_estimates": 0.5132743362831859,
+  "share_unstable_estimates": 0.0,
   "design_majority": {
-   "agree": 207,
-   "settled": 3
+   "agree": 228,
+   "settled": 1,
+   "unsettled": 1
   }
  },
  "alignment": {
@@ -53,1005 +54,856 @@
    "T2": "T2"
   },
   "oid_map": {
-   "out_accuracy": "o_acc",
-   "out_analysis": "o_anal",
-   "out_organization": "o_org",
-   "out_clarity": "o_clar",
-   "out_professionalism": "o_prof",
-   "out_time_spent": "o_time",
-   "out_productivity": "o_prod",
-   "out_hallucinations": "o_hal",
-   "out_perceived_quality": "o_sq",
-   "out_perceived_speed": "o_ss",
-   "out_future_use": "o_sfut",
-   "out_helpfulness": "o_shelp",
-   "out_mean_score": "o_qual",
-   "out_satisfaction": "o_ssat",
-   "out_self_improvement": "o_simp"
+   "O1": "O1",
+   "O3": "O2",
+   "O4": "O3",
+   "O5": "O4",
+   "O6": "O5",
+   "O7": "O6",
+   "O9": "O8",
+   "O11": "O9",
+   "O10": "O10",
+   "O17": "O14",
+   "O16": "O15",
+   "O13": "O17",
+   "O14": "O18",
+   "O18": "O19",
+   "O8": "O7",
+   "O15": "O16"
   },
   "estimands": {
-   "e_t2_o1": "est_pool_2",
-   "e_t7_t4_v": "est_t4_7",
-   "e_t4_t2_v": "est_t2_1",
-   "e_t12_t2_v": "est_t2_15",
-   "e_t10_t6_v": "est_t6_13",
-   "e_t10_t2_o": "est_t2_14",
-   "e_t5_t1_o": "est_t1_4",
-   "e_t10_t4_o": "est_t4_14",
-   "e_t3_prof_o1": "est_pool_12",
-   "e_t6_t2_o": "est_t2_6",
-   "e_t10_t3_v": "est_t3_13",
-   "e_t6_t5_o": "est_t5_6",
-   "e_t9_t2_v": "est_t2_11",
-   "e_t6_t1_v": "est_t1_5",
-   "e_t4_t4_v": "est_t4_1",
-   "e_t10_t1_o": "est_t1_14",
-   "e_t5_t5_v": "est_t5_3",
-   "e_t7_t1_o": "est_t1_8",
-   "e_t6_t6_o": "est_t6_6",
-   "e_t9_t4_v": "est_t4_11",
-   "e_t10_t3_o": "est_t3_14",
-   "e_t10_t5_v": "est_t5_13",
-   "e_t3_clar_o1": "est_pool_10",
-   "e_t5_t6_v": "est_t6_3",
-   "e_t4_t4_o": "est_t4_2",
-   "e_t3_anal_vincent": "est_pool_5",
-   "e_t6_t3_o": "est_t3_6",
-   "e_t5_t2_o": "est_t2_4",
-   "e_t8_t2_v": "est_t2_9",
-   "e_t4_t3_v": "est_t3_1",
-   "e_t7_t5_v": "est_t5_7",
-   "e_f7_t4_v": "est_t4_17",
-   "e_t5_t4_o": "est_t4_4",
-   "e_t5_t1_v": "est_t1_3",
-   "e_t5_t3_v": "est_t3_3",
-   "e_t4_t1_o": "est_t1_2",
-   "e_t10_t5_o": "est_t5_14",
-   "e_t8_t4_v": "est_t4_9",
-   "e_f7_t6_v": "est_t6_17",
-   "e_t10_t1_v": "est_t1_13",
-   "e_t5_t6_o": "est_t6_4",
-   "e_t7_t6_v": "est_t6_7",
-   "e_f7_t2_o": "est_t2_18",
-   "e_t7_t2_o": "est_t2_8",
-   "e_t4_t5_v": "est_t5_1",
-   "e_f7_t4_o": "est_t4_18",
-   "e_t7_t4_o": "est_t4_8",
-   "e_f7_t3_v": "est_t3_17",
-   "e_t12_t4_v": "est_t4_15",
-   "e_t3_acc_vincent": "est_pool_3",
-   "e_t5_t3_o": "est_t3_4",
-   "e_t7_t3_v": "est_t3_7",
-   "e_t10_t6_o": "est_t6_14",
-   "e_f7_t1_o": "est_t1_18",
-   "e_t4_t6_v": "est_t6_1",
-   "e_t7_t6_o": "est_t6_8",
-   "e_t12_t6_v": "est_t6_15",
-   "e_t4_t2_o": "est_t2_2",
-   "e_t12_t2_o": "est_t2_16",
-   "e_t4_t5_o": "est_t5_2",
-   "e_t4_t1_v": "est_t1_1",
-   "e_t12_t4_o": "est_t4_16",
-   "e_t8_t1_o": "est_t1_10",
-   "e_t7_t3_o": "est_t3_8",
-   "e_f7_t5_v": "est_t5_17",
-   "e_t5_t5_o": "est_t5_4",
-   "e_t12_t3_v": "est_t3_15",
-   "e_t9_t6_v": "est_t6_11",
-   "e_t9_t2_o": "est_t2_12",
-   "e_t12_t1_o": "est_t1_16",
-   "e_t4_t6_o": "est_t6_2",
-   "e_t9_t4_o": "est_t4_12",
-   "e_t8_t5_v": "est_t5_9",
-   "e_t9_t3_v": "est_t3_11",
-   "e_t10_t2_v": "est_t2_13",
-   "e_t3_anal_o1": "est_pool_6",
-   "e_t2_vincent": "est_pool_1",
-   "e_t4_t3_o": "est_t3_2",
-   "e_f7_t5_o": "est_t5_18",
-   "e_t12_t3_o": "est_t3_16",
-   "e_t7_t5_o": "est_t5_8",
-   "e_t9_t1_o": "est_t1_12",
-   "e_t6_t2_v": "est_t2_5",
-   "e_t12_t5_v": "est_t5_15",
-   "e_f7_t1_v": "est_t1_17",
-   "e_t7_t1_v": "est_t1_7",
-   "e_t9_t6_o": "est_t6_12",
-   "e_t8_t6_v": "est_t6_9",
-   "e_t8_t2_o": "est_t2_10",
-   "e_t9_t3_o": "est_t3_12",
-   "e_t8_t4_o": "est_t4_10",
-   "e_f7_t6_o": "est_t6_18",
-   "e_t9_t5_v": "est_t5_11",
-   "e_t8_t3_v": "est_t3_9",
-   "e_t6_t4_v": "est_t4_5",
-   "e_t12_t5_o": "est_t5_16",
-   "e_f7_t3_o": "est_t3_18",
-   "e_t3_acc_o1": "est_pool_4",
-   "e_t12_t1_v": "est_t1_15",
-   "e_t3_org_vincent": "est_pool_7",
-   "e_t8_t6_o": "est_t6_10",
-   "e_t5_t2_v": "est_t2_3",
-   "e_t6_t6_v": "est_t6_5",
-   "e_t9_t5_o": "est_t5_12",
-   "e_t3_clar_vincent": "est_pool_9",
-   "e_t8_t3_o": "est_t3_10",
-   "e_t6_t4_o": "est_t4_6",
-   "e_t9_t1_v": "est_t1_11",
-   "e_t12_t6_o": "est_t6_16",
-   "e_t6_t3_v": "est_t3_5",
-   "e_t3_org_o1": "est_pool_8",
-   "e_t5_t4_v": "est_t4_3",
-   "e_f7_t2_v": "est_t2_17",
-   "e_t6_t1_o": "est_t1_6",
-   "e_t7_t2_v": "est_t2_7",
-   "e_t10_t4_v": "est_t4_13",
-   "e_t8_t5_o": "est_t5_10",
-   "e_t3_prof_vincent": "est_pool_11",
-   "e_t8_t1_v": "est_t1_9",
-   "e_t6_t5_v": "est_t5_5"
+   "E66": "E78",
+   "E115": "E103",
+   "E43": "E55",
+   "E10": "E22",
+   "E127": "E1",
+   "E104": "E128",
+   "E119": "E107",
+   "E77": "E89",
+   "E130": "E8",
+   "E111": "E99",
+   "E39": "E51",
+   "E7": "E19",
+   "E94": "E142",
+   "E114": "E102",
+   "E42": "E54",
+   "E25": "E37",
+   "E3": "E15",
+   "E138": "E12",
+   "E80": "E92",
+   "E81": "E93",
+   "E49": "E61",
+   "E72": "E84",
+   "E106": "E130",
+   "E6": "E18",
+   "E29": "E41",
+   "E87": "E135",
+   "E89": "E137",
+   "E53": "E65",
+   "E84": "E96",
+   "E16": "E28",
+   "E134": "E10",
+   "E99": "E123",
+   "E14": "E26",
+   "E48": "E60",
+   "E32": "E44",
+   "E33": "E45",
+   "E71": "E83",
+   "E101": "E125",
+   "E56": "E68",
+   "E79": "E91",
+   "E93": "E141",
+   "E128": "E2",
+   "E64": "E76",
+   "E12": "E24",
+   "E83": "E95",
+   "E75": "E87",
+   "E105": "E129",
+   "E34": "E46",
+   "E96": "E144",
+   "E47": "E59",
+   "E131": "E4",
+   "E78": "E90",
+   "E58": "E70",
+   "E112": "E100",
+   "E135": "E6",
+   "E13": "E25",
+   "E40": "E52",
+   "E31": "E43",
+   "E11": "E23",
+   "E110": "E98",
+   "E108": "E132",
+   "E38": "E50",
+   "E91": "E139",
+   "E4": "E16",
+   "E27": "E39",
+   "E95": "E143",
+   "E2": "E14",
+   "E51": "E63",
+   "E103": "E127",
+   "E30": "E42",
+   "E88": "E136",
+   "E90": "E138",
+   "E54": "E66",
+   "E107": "E131",
+   "E109": "E97",
+   "E100": "E124",
+   "E57": "E69",
+   "E102": "E126",
+   "E132": "E9",
+   "E62": "E74",
+   "E36": "E48",
+   "E22": "E34",
+   "E129": "E3",
+   "E60": "E72",
+   "E76": "E88",
+   "E74": "E86",
+   "E55": "E67",
+   "E35": "E47",
+   "E17": "E29",
+   "E59": "E71",
+   "E61": "E73",
+   "E28": "E40",
+   "E118": "E106",
+   "E26": "E38",
+   "E52": "E64",
+   "E65": "E77",
+   "E86": "E134",
+   "E20": "E32",
+   "E21": "E33",
+   "E73": "E85",
+   "E37": "E49",
+   "E98": "E122",
+   "E68": "E80",
+   "E24": "E36",
+   "E69": "E81",
+   "E113": "E101",
+   "E1": "E13",
+   "E41": "E53",
+   "E136": "E11",
+   "E85": "E133",
+   "E19": "E31",
+   "E5": "E17",
+   "E116": "E104",
+   "E117": "E105",
+   "E44": "E56",
+   "E70": "E82",
+   "E45": "E57",
+   "E137": "E7",
+   "E23": "E35",
+   "E15": "E27",
+   "E97": "E121",
+   "E67": "E79",
+   "E8": "E20",
+   "E9": "E21",
+   "E82": "E94",
+   "E18": "E30",
+   "E120": "E108",
+   "E63": "E75",
+   "E46": "E58",
+   "E92": "E140",
+   "E133": "E5",
+   "E50": "E62"
   },
   "estimands_only_primary": [
-   "e_f14",
-   "e_f16",
-   "e_f15",
-   "e_f17",
-   "e_f18",
-   "e_f19",
-   "e_f20_sq",
-   "e_f20_ss",
-   "e_f20_ssat",
-   "e_f20_simp",
-   "e_f20_sfut",
-   "e_f20_shelp",
-   "e_f21_t1",
-   "e_f21_t2",
-   "e_f21_t3",
-   "e_f21_t4",
-   "e_f21_t5",
-   "e_f21_t6"
+   "E121",
+   "E122",
+   "E123",
+   "E124",
+   "E125",
+   "E126",
+   "E139",
+   "E140",
+   "E141",
+   "E142",
+   "E143",
+   "E144",
+   "E145",
+   "E146",
+   "E147",
+   "E148",
+   "E149"
   ],
   "estimands_only_run": [
-   "est_t1_19",
-   "est_t2_19",
-   "est_t3_19",
-   "est_t4_19",
-   "est_t5_19",
-   "est_t6_19",
-   "est_surv_1",
-   "est_surv_2",
-   "est_surv_3",
-   "est_surv_4",
-   "est_surv_5",
-   "est_surv_6"
+   "E109",
+   "E110",
+   "E111",
+   "E112",
+   "E113",
+   "E114",
+   "E115",
+   "E116",
+   "E117",
+   "E118",
+   "E119",
+   "E120",
+   "E145",
+   "E146",
+   "E147",
+   "E148",
+   "E149",
+   "E150",
+   "E151",
+   "E152",
+   "E153",
+   "E154",
+   "E155",
+   "E156",
+   "E157",
+   "E158",
+   "E159",
+   "E160",
+   "E161",
+   "E162"
   ]
  },
  "estimates": {
-  "e_t2_vincent_1": {
+  "est_1": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_pool_1_main",
+   "run_estimate": "est_E13_main",
    "other_estimand": false
   },
-  "e_t2_vincent_2": {
-   "status": "missing_in_run",
-   "diff": {}
-  },
-  "e_t2_o1_1": {
+  "est_2": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_pool_2_main",
+   "run_estimate": "est_E14_main",
    "other_estimand": false
   },
-  "e_t2_o1_2": {
-   "status": "missing_in_run",
-   "diff": {}
-  },
-  "e_t3_acc_vincent_1": {
+  "est_3": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_pool_3_main",
+   "run_estimate": "est_E15_main",
    "other_estimand": false
   },
-  "e_t3_acc_vincent_2": {
-   "status": "missing_in_run",
-   "diff": {}
-  },
-  "e_t3_acc_o1_1": {
-   "status": "numbers_differ",
-   "diff": {
-    "mean_ref": null,
-    "sd_ref": null
-   },
-   "run_estimate": "est_pool_4_main",
-   "other_estimand": false
-  },
-  "e_t3_acc_o1_2": {
-   "status": "missing_in_run",
-   "diff": {}
-  },
-  "e_t3_anal_vincent_1": {
+  "est_4": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_pool_5_main",
+   "run_estimate": "est_E16_main",
    "other_estimand": false
   },
-  "e_t3_anal_o1_1": {
-   "status": "numbers_differ",
-   "diff": {
-    "mean_ref": null,
-    "sd_ref": null
-   },
-   "run_estimate": "est_pool_6_main",
-   "other_estimand": false
-  },
-  "e_t3_org_vincent_1": {
+  "est_5": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_pool_7_main",
+   "run_estimate": "est_E17_main",
    "other_estimand": false
   },
-  "e_t3_org_o1_1": {
-   "status": "numbers_differ",
-   "diff": {
-    "mean_ref": null,
-    "sd_ref": null
-   },
-   "run_estimate": "est_pool_8_main",
-   "other_estimand": false
-  },
-  "e_t3_clar_vincent_1": {
+  "est_6": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_pool_9_main",
+   "run_estimate": "est_E18_main",
    "other_estimand": false
   },
-  "e_t3_clar_o1_1": {
-   "status": "numbers_differ",
-   "diff": {
-    "mean_ref": null,
-    "sd_ref": null
-   },
-   "run_estimate": "est_pool_10_main",
-   "other_estimand": false
-  },
-  "e_t3_prof_vincent_1": {
+  "est_7": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_pool_11_main",
+   "run_estimate": "est_E19_main",
    "other_estimand": false
   },
-  "e_t3_prof_o1_1": {
-   "status": "numbers_differ",
-   "diff": {
-    "mean_ref": null,
-    "sd_ref": null
-   },
-   "run_estimate": "est_pool_12_main",
-   "other_estimand": false
-  },
-  "e_t4_t1_v_1": {
+  "est_8": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_t1_1_main",
+   "run_estimate": "est_E20_main",
    "other_estimand": false
   },
-  "e_t4_t1_o_1": {
-   "status": "numbers_differ",
-   "diff": {
-    "mean_ref": null,
-    "sd_ref": null
-   },
-   "run_estimate": "est_t1_2_main",
-   "other_estimand": false
-  },
-  "e_t4_t2_v_1": {
+  "est_9": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_t2_1_main",
+   "run_estimate": "est_E21_main",
    "other_estimand": false
   },
-  "e_t4_t2_o_1": {
-   "status": "numbers_differ",
-   "diff": {
-    "mean_ref": null,
-    "sd_ref": null
-   },
-   "run_estimate": "est_t2_2_main",
-   "other_estimand": false
-  },
-  "e_t4_t3_v_1": {
+  "est_10": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_t3_1_main",
+   "run_estimate": "est_E22_main",
    "other_estimand": false
   },
-  "e_t4_t3_o_1": {
-   "status": "numbers_differ",
-   "diff": {
-    "mean_ref": null,
-    "sd_ref": null
-   },
-   "run_estimate": "est_t3_2_main",
-   "other_estimand": false
-  },
-  "e_t4_t4_v_1": {
+  "est_11": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_t4_1_main",
+   "run_estimate": "est_E23_main",
    "other_estimand": false
   },
-  "e_t4_t4_o_1": {
-   "status": "numbers_differ",
-   "diff": {
-    "mean_ref": null,
-    "sd_ref": null
-   },
-   "run_estimate": "est_t4_2_main",
-   "other_estimand": false
-  },
-  "e_t4_t5_v_1": {
+  "est_12": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_t5_1_main",
+   "run_estimate": "est_E24_main",
    "other_estimand": false
   },
-  "e_t4_t5_o_1": {
-   "status": "numbers_differ",
-   "diff": {
-    "mean_ref": null,
-    "sd_ref": null
-   },
-   "run_estimate": "est_t5_2_main",
-   "other_estimand": false
-  },
-  "e_t4_t6_v_1": {
+  "est_13": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_t6_1_main",
+   "run_estimate": "est_E25_main",
    "other_estimand": false
   },
-  "e_t4_t6_o_1": {
-   "status": "numbers_differ",
-   "diff": {
-    "mean_ref": null,
-    "sd_ref": null
-   },
-   "run_estimate": "est_t6_2_main",
-   "other_estimand": false
-  },
-  "e_t5_t1_v_1": {
+  "est_14": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_t1_3_main",
+   "run_estimate": "est_E26_main",
    "other_estimand": false
   },
-  "e_t5_t1_v_2": {
-   "status": "missing_in_run",
-   "diff": {}
-  },
-  "e_t5_t1_o_1": {
-   "status": "numbers_differ",
-   "diff": {
-    "mean_ref": null,
-    "sd_ref": null
-   },
-   "run_estimate": "est_t1_4_main",
-   "other_estimand": false
-  },
-  "e_t5_t2_v_1": {
+  "est_15": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_t2_3_main",
+   "run_estimate": "est_E27_main",
    "other_estimand": false
   },
-  "e_t5_t2_o_1": {
-   "status": "numbers_differ",
-   "diff": {
-    "mean_ref": null,
-    "sd_ref": null
-   },
-   "run_estimate": "est_t2_4_main",
-   "other_estimand": false
-  },
-  "e_t5_t3_v_1": {
+  "est_16": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_t3_3_main",
+   "run_estimate": "est_E28_main",
    "other_estimand": false
   },
-  "e_t5_t3_o_1": {
-   "status": "numbers_differ",
-   "diff": {
-    "mean_ref": null,
-    "sd_ref": null
-   },
-   "run_estimate": "est_t3_4_main",
-   "other_estimand": false
-  },
-  "e_t5_t4_v_1": {
+  "est_17": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_t4_3_main",
+   "run_estimate": "est_E29_main",
    "other_estimand": false
   },
-  "e_t5_t4_o_1": {
-   "status": "numbers_differ",
-   "diff": {
-    "mean_ref": null,
-    "sd_ref": null
-   },
-   "run_estimate": "est_t4_4_main",
-   "other_estimand": false
-  },
-  "e_t5_t5_v_1": {
+  "est_18": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_t5_3_main",
+   "run_estimate": "est_E30_main",
    "other_estimand": false
   },
-  "e_t5_t5_o_1": {
-   "status": "numbers_differ",
-   "diff": {
-    "mean_ref": null,
-    "sd_ref": null
-   },
-   "run_estimate": "est_t5_4_main",
-   "other_estimand": false
-  },
-  "e_t5_t6_v_1": {
+  "est_19": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_t6_3_main",
+   "run_estimate": "est_E31_main",
    "other_estimand": false
   },
-  "e_t5_t6_o_1": {
-   "status": "numbers_differ",
-   "diff": {
-    "mean_ref": null,
-    "sd_ref": null
-   },
-   "run_estimate": "est_t6_4_main",
-   "other_estimand": false
-  },
-  "e_t6_t1_v_1": {
+  "est_20": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_t1_5_main",
+   "run_estimate": "est_E32_main",
    "other_estimand": false
   },
-  "e_t6_t1_o_1": {
-   "status": "numbers_differ",
-   "diff": {
-    "mean_ref": null,
-    "sd_ref": null
-   },
-   "run_estimate": "est_t1_6_main",
-   "other_estimand": false
-  },
-  "e_t6_t2_v_1": {
+  "est_21": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_t2_5_main",
+   "run_estimate": "est_E33_main",
    "other_estimand": false
   },
-  "e_t6_t2_o_1": {
-   "status": "numbers_differ",
-   "diff": {
-    "mean_ref": null,
-    "sd_ref": null
-   },
-   "run_estimate": "est_t2_6_main",
-   "other_estimand": false
-  },
-  "e_t6_t3_v_1": {
+  "est_22": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_t3_5_main",
+   "run_estimate": "est_E34_main",
    "other_estimand": false
   },
-  "e_t6_t3_o_1": {
-   "status": "numbers_differ",
-   "diff": {
-    "mean_ref": null,
-    "sd_ref": null
-   },
-   "run_estimate": "est_t3_6_main",
-   "other_estimand": false
-  },
-  "e_t6_t4_v_1": {
+  "est_23": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_t4_5_main",
+   "run_estimate": "est_E35_main",
    "other_estimand": false
   },
-  "e_t6_t4_o_1": {
-   "status": "numbers_differ",
-   "diff": {
-    "mean_ref": null,
-    "sd_ref": null
-   },
-   "run_estimate": "est_t4_6_main",
-   "other_estimand": false
-  },
-  "e_t6_t5_v_1": {
+  "est_24": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_t5_5_main",
+   "run_estimate": "est_E36_main",
    "other_estimand": false
   },
-  "e_t6_t5_o_1": {
-   "status": "numbers_differ",
-   "diff": {
-    "mean_ref": null,
-    "sd_ref": null
-   },
-   "run_estimate": "est_t5_6_main",
-   "other_estimand": false
-  },
-  "e_t6_t6_v_1": {
+  "est_25": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_t6_5_main",
+   "run_estimate": "est_E37_main",
    "other_estimand": false
   },
-  "e_t6_t6_o_1": {
-   "status": "numbers_differ",
-   "diff": {
-    "mean_ref": null,
-    "sd_ref": null
-   },
-   "run_estimate": "est_t6_6_main",
-   "other_estimand": false
-  },
-  "e_t7_t1_v_1": {
+  "est_26": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_t1_7_main",
+   "run_estimate": "est_E38_main",
    "other_estimand": false
   },
-  "e_t7_t1_o_1": {
-   "status": "numbers_differ",
-   "diff": {
-    "mean_ref": null,
-    "sd_ref": null
-   },
-   "run_estimate": "est_t1_8_main",
-   "other_estimand": false
-  },
-  "e_t7_t2_v_1": {
+  "est_27": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_t2_7_main",
+   "run_estimate": "est_E39_main",
    "other_estimand": false
   },
-  "e_t7_t2_o_1": {
-   "status": "numbers_differ",
-   "diff": {
-    "mean_ref": null,
-    "sd_ref": null
-   },
-   "run_estimate": "est_t2_8_main",
-   "other_estimand": false
-  },
-  "e_t7_t3_v_1": {
+  "est_28": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_t3_7_main",
+   "run_estimate": "est_E40_main",
    "other_estimand": false
   },
-  "e_t7_t3_o_1": {
-   "status": "numbers_differ",
-   "diff": {
-    "mean_ref": null,
-    "sd_ref": null
-   },
-   "run_estimate": "est_t3_8_main",
-   "other_estimand": false
-  },
-  "e_t7_t4_v_1": {
+  "est_29": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_t4_7_main",
+   "run_estimate": "est_E41_main",
    "other_estimand": false
   },
-  "e_t7_t4_o_1": {
-   "status": "numbers_differ",
-   "diff": {
-    "mean_ref": null,
-    "sd_ref": null
-   },
-   "run_estimate": "est_t4_8_main",
-   "other_estimand": false
-  },
-  "e_t7_t5_v_1": {
+  "est_30": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_t5_7_main",
+   "run_estimate": "est_E42_main",
    "other_estimand": false
   },
-  "e_t7_t5_o_1": {
-   "status": "numbers_differ",
-   "diff": {
-    "mean_ref": null,
-    "sd_ref": null
-   },
-   "run_estimate": "est_t5_8_main",
-   "other_estimand": false
-  },
-  "e_t7_t6_v_1": {
+  "est_31": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_t6_7_main",
+   "run_estimate": "est_E43_main",
    "other_estimand": false
   },
-  "e_t7_t6_o_1": {
-   "status": "numbers_differ",
-   "diff": {
-    "mean_ref": null,
-    "sd_ref": null
-   },
-   "run_estimate": "est_t6_8_main",
-   "other_estimand": false
-  },
-  "e_t8_t1_v_1": {
+  "est_32": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_t1_9_main",
+   "run_estimate": "est_E44_main",
    "other_estimand": false
   },
-  "e_t8_t1_o_1": {
-   "status": "numbers_differ",
-   "diff": {
-    "mean_ref": null,
-    "sd_ref": null
-   },
-   "run_estimate": "est_t1_10_main",
-   "other_estimand": false
-  },
-  "e_t8_t2_v_1": {
+  "est_33": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_t2_9_main",
+   "run_estimate": "est_E45_main",
    "other_estimand": false
   },
-  "e_t8_t2_o_1": {
-   "status": "numbers_differ",
-   "diff": {
-    "mean_ref": null,
-    "sd_ref": null
-   },
-   "run_estimate": "est_t2_10_main",
-   "other_estimand": false
-  },
-  "e_t8_t3_v_1": {
+  "est_34": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_t3_9_main",
+   "run_estimate": "est_E46_main",
    "other_estimand": false
   },
-  "e_t8_t3_o_1": {
-   "status": "numbers_differ",
-   "diff": {
-    "mean_ref": null,
-    "sd_ref": null
-   },
-   "run_estimate": "est_t3_10_main",
-   "other_estimand": false
-  },
-  "e_t8_t4_v_1": {
+  "est_35": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_t4_9_main",
+   "run_estimate": "est_E47_main",
    "other_estimand": false
   },
-  "e_t8_t4_o_1": {
-   "status": "numbers_differ",
-   "diff": {
-    "mean_ref": null,
-    "sd_ref": null
-   },
-   "run_estimate": "est_t4_10_main",
-   "other_estimand": false
-  },
-  "e_t8_t5_v_1": {
+  "est_36": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_t5_9_main",
+   "run_estimate": "est_E48_main",
    "other_estimand": false
   },
-  "e_t8_t5_o_1": {
-   "status": "numbers_differ",
-   "diff": {
-    "mean_ref": null,
-    "sd_ref": null
-   },
-   "run_estimate": "est_t5_10_main",
-   "other_estimand": false
-  },
-  "e_t8_t6_v_1": {
+  "est_37": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_t6_9_main",
+   "run_estimate": "est_E49_main",
    "other_estimand": false
   },
-  "e_t8_t6_o_1": {
-   "status": "numbers_differ",
-   "diff": {
-    "mean_ref": null,
-    "sd_ref": null
-   },
-   "run_estimate": "est_t6_10_main",
-   "other_estimand": false
-  },
-  "e_t9_t1_v_1": {
+  "est_38": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_t1_11_main",
+   "run_estimate": "est_E50_main",
    "other_estimand": false
   },
-  "e_t9_t1_o_1": {
-   "status": "numbers_differ",
-   "diff": {
-    "mean_ref": null,
-    "sd_ref": null
-   },
-   "run_estimate": "est_t1_12_main",
-   "other_estimand": false
-  },
-  "e_t9_t2_v_1": {
+  "est_39": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_t2_11_main",
+   "run_estimate": "est_E51_main",
    "other_estimand": false
   },
-  "e_t9_t2_o_1": {
-   "status": "numbers_differ",
-   "diff": {
-    "mean_ref": null,
-    "sd_ref": null
-   },
-   "run_estimate": "est_t2_12_main",
-   "other_estimand": false
-  },
-  "e_t9_t3_v_1": {
+  "est_40": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_t3_11_main",
+   "run_estimate": "est_E52_main",
    "other_estimand": false
   },
-  "e_t9_t3_o_1": {
-   "status": "numbers_differ",
-   "diff": {
-    "mean_ref": null,
-    "sd_ref": null
-   },
-   "run_estimate": "est_t3_12_main",
-   "other_estimand": false
-  },
-  "e_t9_t4_v_1": {
+  "est_41": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_t4_11_main",
+   "run_estimate": "est_E53_main",
    "other_estimand": false
   },
-  "e_t9_t4_o_1": {
-   "status": "numbers_differ",
-   "diff": {
-    "mean_ref": null,
-    "sd_ref": null
-   },
-   "run_estimate": "est_t4_12_main",
-   "other_estimand": false
-  },
-  "e_t9_t5_v_1": {
+  "est_42": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_t5_11_main",
+   "run_estimate": "est_E54_main",
    "other_estimand": false
   },
-  "e_t9_t5_o_1": {
-   "status": "numbers_differ",
-   "diff": {
-    "mean_ref": null,
-    "sd_ref": null
-   },
-   "run_estimate": "est_t5_12_main",
-   "other_estimand": false
-  },
-  "e_t9_t6_v_1": {
+  "est_43": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_t6_11_main",
+   "run_estimate": "est_E55_main",
    "other_estimand": false
   },
-  "e_t9_t6_o_1": {
-   "status": "numbers_differ",
-   "diff": {
-    "mean_ref": null,
-    "sd_ref": null
-   },
-   "run_estimate": "est_t6_12_main",
-   "other_estimand": false
-  },
-  "e_t10_t1_v_1": {
+  "est_44": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_t1_13_main",
+   "run_estimate": "est_E56_main",
    "other_estimand": false
   },
-  "e_t10_t1_o_1": {
-   "status": "numbers_differ",
-   "diff": {
-    "mean_ref": null,
-    "sd_ref": null
-   },
-   "run_estimate": "est_t1_14_main",
-   "other_estimand": false
-  },
-  "e_t10_t2_v_1": {
+  "est_45": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_t2_13_main",
+   "run_estimate": "est_E57_main",
    "other_estimand": false
   },
-  "e_t10_t2_o_1": {
-   "status": "numbers_differ",
-   "diff": {
-    "mean_ref": null,
-    "sd_ref": null
-   },
-   "run_estimate": "est_t2_14_main",
-   "other_estimand": false
-  },
-  "e_t10_t3_v_1": {
+  "est_46": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_t3_13_main",
+   "run_estimate": "est_E58_main",
    "other_estimand": false
   },
-  "e_t10_t3_o_1": {
-   "status": "numbers_differ",
-   "diff": {
-    "mean_ref": null,
-    "sd_ref": null
-   },
-   "run_estimate": "est_t3_14_main",
-   "other_estimand": false
-  },
-  "e_t10_t4_v_1": {
+  "est_47": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_t4_13_main",
+   "run_estimate": "est_E59_main",
    "other_estimand": false
   },
-  "e_t10_t4_o_1": {
-   "status": "numbers_differ",
-   "diff": {
-    "mean_ref": null,
-    "sd_ref": null
-   },
-   "run_estimate": "est_t4_14_main",
-   "other_estimand": false
-  },
-  "e_t10_t5_v_1": {
+  "est_48": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_t5_13_main",
+   "run_estimate": "est_E60_main",
    "other_estimand": false
   },
-  "e_t10_t5_o_1": {
-   "status": "numbers_differ",
-   "diff": {
-    "mean_ref": null,
-    "sd_ref": null
-   },
-   "run_estimate": "est_t5_14_main",
-   "other_estimand": false
-  },
-  "e_t10_t6_v_1": {
+  "est_49": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_t6_13_main",
+   "run_estimate": "est_E61_main",
    "other_estimand": false
   },
-  "e_t10_t6_o_1": {
-   "status": "numbers_differ",
-   "diff": {
-    "mean_ref": null,
-    "sd_ref": null
-   },
-   "run_estimate": "est_t6_14_main",
-   "other_estimand": false
-  },
-  "e_t12_t1_v_1": {
+  "est_50": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_t1_15_main",
+   "run_estimate": "est_E62_main",
    "other_estimand": false
   },
-  "e_t12_t1_o_1": {
-   "status": "numbers_differ",
-   "diff": {
-    "mean_ref": null,
-    "sd_ref": null
-   },
-   "run_estimate": "est_t1_16_main",
-   "other_estimand": false
-  },
-  "e_t12_t2_v_1": {
+  "est_51": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_t2_15_main",
+   "run_estimate": "est_E63_main",
    "other_estimand": false
   },
-  "e_t12_t2_o_1": {
-   "status": "numbers_differ",
-   "diff": {
-    "mean_ref": null,
-    "sd_ref": null
-   },
-   "run_estimate": "est_t2_16_main",
-   "other_estimand": false
-  },
-  "e_t12_t3_v_1": {
+  "est_52": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_t3_15_main",
+   "run_estimate": "est_E64_main",
    "other_estimand": false
   },
-  "e_t12_t3_o_1": {
-   "status": "numbers_differ",
-   "diff": {
-    "mean_ref": null,
-    "sd_ref": null
-   },
-   "run_estimate": "est_t3_16_main",
-   "other_estimand": false
-  },
-  "e_t12_t4_v_1": {
+  "est_53": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_t4_15_main",
+   "run_estimate": "est_E65_main",
    "other_estimand": false
   },
-  "e_t12_t4_o_1": {
-   "status": "numbers_differ",
-   "diff": {
-    "mean_ref": null,
-    "sd_ref": null
-   },
-   "run_estimate": "est_t4_16_main",
-   "other_estimand": false
-  },
-  "e_t12_t5_v_1": {
+  "est_54": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_t5_15_main",
+   "run_estimate": "est_E66_main",
    "other_estimand": false
   },
-  "e_t12_t5_o_1": {
-   "status": "numbers_differ",
-   "diff": {
-    "mean_ref": null,
-    "sd_ref": null
-   },
-   "run_estimate": "est_t5_16_main",
-   "other_estimand": false
-  },
-  "e_t12_t6_v_1": {
+  "est_55": {
    "status": "stable",
    "diff": {},
-   "run_estimate": "est_t6_15_main",
+   "run_estimate": "est_E67_main",
    "other_estimand": false
   },
-  "e_t12_t6_o_1": {
-   "status": "numbers_differ",
-   "diff": {
-    "mean_ref": null,
-    "sd_ref": null
-   },
-   "run_estimate": "est_t6_16_main",
+  "est_56": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_E68_main",
+   "other_estimand": false
+  },
+  "est_57": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_E69_main",
+   "other_estimand": false
+  },
+  "est_58": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_E70_main",
+   "other_estimand": false
+  },
+  "est_59": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_E71_main",
+   "other_estimand": false
+  },
+  "est_60": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_E72_main",
+   "other_estimand": false
+  },
+  "est_61": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_E73_main",
+   "other_estimand": false
+  },
+  "est_62": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_E74_main",
+   "other_estimand": false
+  },
+  "est_63": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_E75_main",
+   "other_estimand": false
+  },
+  "est_64": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_E76_main",
+   "other_estimand": false
+  },
+  "est_65": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_E77_main",
+   "other_estimand": false
+  },
+  "est_66": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_E78_main",
+   "other_estimand": false
+  },
+  "est_67": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_E79_main",
+   "other_estimand": false
+  },
+  "est_68": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_E80_main",
+   "other_estimand": false
+  },
+  "est_69": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_E81_main",
+   "other_estimand": false
+  },
+  "est_70": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_E82_main",
+   "other_estimand": false
+  },
+  "est_71": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_E83_main",
+   "other_estimand": false
+  },
+  "est_72": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_E84_main",
+   "other_estimand": false
+  },
+  "est_73": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_E85_main",
+   "other_estimand": false
+  },
+  "est_74": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_E86_main",
+   "other_estimand": false
+  },
+  "est_75": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_E87_main",
+   "other_estimand": false
+  },
+  "est_76": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_E88_main",
+   "other_estimand": false
+  },
+  "est_77": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_E89_main",
+   "other_estimand": false
+  },
+  "est_78": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_E90_main",
+   "other_estimand": false
+  },
+  "est_79": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_E91_main",
+   "other_estimand": false
+  },
+  "est_80": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_E92_main",
+   "other_estimand": false
+  },
+  "est_81": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_E93_main",
+   "other_estimand": false
+  },
+  "est_82": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_E94_main",
+   "other_estimand": false
+  },
+  "est_83": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_E95_main",
+   "other_estimand": false
+  },
+  "est_84": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_E96_main",
+   "other_estimand": false
+  },
+  "est_85": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_E97_main",
+   "other_estimand": false
+  },
+  "est_86": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_E98_main",
+   "other_estimand": false
+  },
+  "est_87": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_E99_main",
+   "other_estimand": false
+  },
+  "est_88": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_E100_main",
+   "other_estimand": false
+  },
+  "est_89": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_E101_main",
+   "other_estimand": false
+  },
+  "est_90": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_E102_main",
+   "other_estimand": false
+  },
+  "est_91": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_E103_main",
+   "other_estimand": false
+  },
+  "est_92": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_E104_main",
+   "other_estimand": false
+  },
+  "est_93": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_E105_main",
+   "other_estimand": false
+  },
+  "est_94": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_E106_main",
+   "other_estimand": false
+  },
+  "est_95": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_E107_main",
+   "other_estimand": false
+  },
+  "est_96": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_E108_main",
+   "other_estimand": false
+  },
+  "est_97": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_E1_main",
+   "other_estimand": false
+  },
+  "est_98": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_E2_main",
+   "other_estimand": false
+  },
+  "est_99": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_E3_main",
+   "other_estimand": false
+  },
+  "est_100": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_E8_main",
+   "other_estimand": false
+  },
+  "est_101": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_E4_main",
+   "other_estimand": false
+  },
+  "est_102": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_E9_main",
+   "other_estimand": false
+  },
+  "est_103": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_E5_main",
+   "other_estimand": false
+  },
+  "est_104": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_E10_main",
+   "other_estimand": false
+  },
+  "est_105": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_E6_main",
+   "other_estimand": false
+  },
+  "est_106": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_E11_main",
+   "other_estimand": false
+  },
+  "est_107": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_E7_main",
+   "other_estimand": false
+  },
+  "est_108": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_E12_main",
    "other_estimand": false
   }
  },
@@ -1143,8 +995,8 @@
    },
    "T2": {
     "task_label": [
-     "problem_solving_reasoning",
-     "writing"
+     "writing",
+     "problem_solving_reasoning"
     ],
     "soc_major_group": [
      "23",
@@ -1197,7 +1049,7 @@
    },
    "T5": {
     "task_label": [
-     "persuasion_negotiation",
+     "writing",
      "writing"
     ],
     "soc_major_group": [
@@ -1972,7 +1824,8 @@
   "r3"
  ],
  "design_majority": {
-  "agree": 207,
-  "settled": 3
+  "agree": 228,
+  "settled": 1,
+  "unsettled": 1
  }
 }

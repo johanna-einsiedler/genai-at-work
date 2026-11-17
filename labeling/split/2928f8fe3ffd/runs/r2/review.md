@@ -1,6 +1,6 @@
 # Split extraction, a trial — Better Technology, Worse Motivation: Generative Artificial Intelligence’s Mediocrity Trap (2928f8fe3ffd)
 
-Four passes run 2026-11-04 05:45 with gemini-3.1-pro-preview, prompt version 6c23d30a34+f236623eff; 35,225 input and 5,995 output tokens, about $0.14. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-17 05:20 with gemini-3.1-pro-preview, prompt version 810861b1ac+afbb8492d2; 83,886 input and 60,506 output tokens, about $0.89. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -8,47 +8,56 @@ Four passes run 2026-11-04 05:45 with gemini-3.1-pro-preview, prompt version 6c2
 
 | id | name | description | sample | quote |
 |---|---|---|---|---|
-| T1 | Illustration task | Creating illustrations based on textual excerpts from novels. | 219 professional and student artists | p. 7 ✓ “Each participant completed two illustrations based on novel excerpts, a creative task familiar from prior academic or professional experience.” |
+| T1 | Illustration task based on novel excerpts | Participants completed two illustration tasks based on textual excerpts from novels, with a 2.5-hour time limit per task. The first task was completed without AI, and the second task with AI access (for the treatment group) or without AI (for the control group). | 219 professional and student artists | p. 7 ✓ “We conducted an experiment involving 219 professional and student artists. Each participant completed two illustrations based on novel excerpts” |
 
 ### Arms
 
 | id | tasks | reference | control type | label | got | sample | n | n printed in | quote |
 |---|---|---|---|---|---|---|---|---|---|
-| C | T1 | yes | no_ai_concurrent | Control group | Completed both illustration tasks without AI access | Professional and student artists randomly assigned to control | 51 | p. 7 ✓ “A randomly assigned control group (N=51) completed both tasks without AI to account for potential order effects between tasks.” | p. 7 ✓ “A randomly assigned control group (N=51) completed both tasks without AI to account for potential order effects between tasks.” |
-| T1 | T1 |  |  | Treatment group | Completed the first illustration task without AI and the second task with free access to an AI tool | Professional and student artists randomly assigned to treatment | 168 | p. 7 ✓ “the treatment group (N=168) completed their first illustration task without AI and their second task with free access to an AI tool.” | p. 7 ✓ “the treatment group (N=168) completed their first illustration task without AI and their second task with free access to an AI tool.” |
+| C | T1 | yes | no_ai_concurrent | Control group | No AI access for both illustration tasks | Professional and student artists | 51 | p. 7 ✓ “A randomly assigned control group (N=51) completed both tasks without AI” | p. 7 ✓ “A randomly assigned control group (N=51) completed both tasks without AI to account for potential order effects between tasks.” |
+| C2 | T1 | yes | no_ai_prior | Treatment group (Task 1) | No AI access for the first illustration task | Professional and student artists | 168 | p. 7 ✓ “the treatment group (N=168) completed their first illustration task without AI” | p. 7 ✓ “the treatment group (N=168) completed their first illustration task without AI and their second task with free access to an AI tool.” |
+| T1 | T1 |  |  | Treatment group (Task 2) | Free access to an AI tool (Tiamat, a text-to-image AI system) for the second illustration task | Professional and student artists | 168 | p. 7 ✓ “the treatment group (N=168) completed their first illustration task without AI” | p. 7 ✓ “the treatment group (N=168) completed their first illustration task without AI and their second task with free access to an AI tool.” |
 
 ### Outcomes
 
 | id | measure | unit | better | class | kind | finding type | measured on | how measured | quote |
 |---|---|---|---|---|---|---|---|---|---|
-| out_1 | Quality at 15-minute intervals | score | up | performance | rating | productivity_quality | output | Evaluated by expert judges on a 0-100 scale of overall quality | p. 9 ✓ “From each video, we extracted static snapshots at 15-minute intervals. These snapshots captured the states of the work at fixed times and, together with the final outputs, served as the materials for evaluation.” |
-| out_2 | Time spent | minutes | down | performance | duration | productivity_time | worker | Minutes worked to finish each task | p. 22 ✓ “Panel A reports the mean minutes worked to finish each task for the treatment and control groups; error bars are 95% confidence intervals.” |
-| out_3 | Incremental quality gain | score points | up | performance | rating | productivity_quality | output | Change in rated quality between adjacent snapshots at each 15-minute interval | p. 23 ✓ “Panel A plots the mean change in rated quality between adjacent snapshots at each 15-minute interval for the same adopters across tasks.” |
-| out_4 | Final output quality | normalized score points | up | performance | rating | productivity_quality | output | Expert score at completion, normalized within judge-topic before averaging | p. 24 ✓ “Quality is the expert score at completion, normalized within judge-topic before averaging.” |
-| out_5 | Performance persistence between tasks | slope | neutral | performance | dispersion | performance_dispersion | worker | Slope from regressing Task-2 quality on Task-1 quality | p. 13 ✓ “In the control group, creators who perform better on the first illustration also tend to perform better on the second; the slope from regressing Task-2 quality on Task-1 quality is 0.26” |
-| out_6 | Collective output diversity | cosine similarity | down | performance |  | output_diversity | output | Within-topic cosine similarity between Sentence-BERT embeddings of one-sentence captions | p. 12 ✓ “The distribution of pairwise cosine similarities is very similar to the baseline, suggesting that collective diversity is preserved despite reduced time spent” |
-| out_7 | Slope of final quality on time spent | quality points per 10 minutes | neutral | performance | dispersion | performance_dispersion | worker | Correlation and slope of final quality on time spent | p. 12 ✓ “Without AI, additional time is positively correlated with final quality (approximately 0.3 quality points per 10 minutes, p = 0.05). With AI, this slope drops to nearly zero” |
+| O1 | Mean quality at 15-minute intervals | 0-100 scale | up | performance | rating | productivity_quality | output | Evaluated by expert judges on a 0-100 scale of overall quality from static snapshots extracted at 15-minute intervals from video recordings. | p. 9 ✓ “Illustrations were evaluated by expert judges (university professors and industry professionals) on a 0–100 scale of overall quality.” |
+| O2 | Time spent | minutes | down | performance | duration | productivity_time | worker | Measured by the total minutes worked to finish each task before submission, up to a 150-minute limit. | p. 22 ✓ “Panel A reports the mean minutes worked to finish each task for the treatment and control groups” |
+| O3 | Incremental quality gain | points | up | performance | rating | productivity_quality | output | Calculated as the change in rated quality (on a 0-100 scale) between adjacent 15-minute snapshots. | p. 23 ✓ “Panel A plots the mean change in rated quality between adjacent snapshots at each 15-minute interval” |
+| O4 | Final output quality | normalized score points | up | performance | rating | productivity_quality | output | Expert score at completion, normalized within judge–topic before averaging. | p. 24 ✓ “Quality is the expert score at completion, normalized within judge–topic before averaging.” |
+| O5 | Sensitivity of stopping probability to prior quality gain | percentage points | neutral | behaviour |  | other | worker | Regression coefficient of the probability of stopping in the next 15-minute interval on the prior 15-minute quality gain. | p. 15 ✓ “Figure 3B relates the probability of stopping in the next 15-minute interval to the incremental quality change over the prior 15 minutes.” |
+| O6 | Joint distribution of time spent and final quality | share of participants | neutral | performance | other | other | worker | Classification of participants based on the joint observation of time spent and final quality. | p. 25 ✓ “This figure plots the change in time spent (x-axis, minutes) and the change in final quality (y-axis, normalized score points)” |
+| O7 | Output similarity | score | neutral | performance | dispersion | performance_dispersion (from the kind; the model said output_diversity) | output | Pairwise cosine similarities between Sentence-BERT embeddings of one-sentence captions generated by BLIP-2 for each illustration. | p. 12 ✓ “We measure similarity by computing within-topic cosine similarity between Sentence-BERT embeddings of one-sentence captions” |
+| O8 | Performance persistence between tasks | slope | neutral | performance | dispersion | performance_dispersion | worker | The slope from regressing Task-2 final quality on Task-1 final quality. | p. 13 ✓ “the slope from regressing Task-2 quality on Task-1 quality” |
+| O9 | Correlation between time spent and final quality | quality points per 10 minutes | neutral | performance | dispersion | performance_dispersion | worker | The slope from regressing final quality on time spent. | p. 12 ✓ “With AI, this slope drops to nearly zero (0.06 quality points per 10 minutes, p = 0.672)” |
 
 ### Estimands
 
 | id | task | arm vs ref | outcome | subgroup | horizon | contrast | estimand type | exhibits | statement | quote |
 |---|---|---|---|---|---|---|---|---|---|---|
-| est_1 | T1 | T1 vs T1 | out_1 | adopters | at 15-minute intervals | pre_vs_post | per_protocol | Figure 1 | In Illustration task, Treatment group versus Treatment group on Quality at 15-minute intervals, for adopters, at 15-minute intervals. | p. 21 ✓ “Panel A plots mean quality at 15-minute intervals for the same creators with and without AI using the sample of adopters.” |
-| est_2 | T1 | T1 vs C | out_1 | full sample | at 15-minute intervals | ai_vs_no_ai | itt | Figure 1 | In Illustration task, Treatment group versus Control group on Quality at 15-minute intervals, for full sample, at 15-minute intervals. | p. 21 ✓ “Panel B reports coefficients from the DID specification with participant and task fixed effects, estimated on the pooled randomized sample (treatment and control).” |
-| est_3 | T1 | T1 vs C | out_2 | full sample |  | ai_vs_no_ai | itt | Figure 2 | In Illustration task, Treatment group versus Control group on Time spent, for full sample. | p. 22 ✓ “The treatment effect is estimated from a task level difference-in-differences with participant fixed effects (Treatment × Task 2; intention to treat since treatment is access” |
-| est_4 | T1 | T1 vs T1 | out_2 | treatment group | Task 2 vs Task 1 | pre_vs_post | itt | Figure 2 | In Illustration task, Treatment group versus Treatment group on Time spent, for treatment group, at Task 2 vs Task 1. | p. 22 ✓ “Panel B shows the distribution of minutes worked for all participants in the treatment group, comparing Task 1 (without AI) and Task 2 (AI access)” |
-| est_5 | T1 | T1 vs T1 | out_3 | adopters | at 15-minute intervals | pre_vs_post | per_protocol | Figure 3 | In Illustration task, Treatment group versus Treatment group on Incremental quality gain, for adopters, at 15-minute intervals. | p. 23 ✓ “Panel A plots the mean change in rated quality between adjacent snapshots at each 15-minute interval for the same adopters across tasks.” |
-| est_6 | T1 | T1 vs C | out_4 | full sample |  | ai_vs_no_ai | itt | Figure 4 | In Illustration task, Treatment group versus Control group on Final output quality, for full sample. | p. 24 ✓ “The treatment effect is estimated from a task level difference-in-differences with participant fixed effects (Treatment × Task 2; intent to treat since treatment is access” |
-| est_7 | T1 | T1 vs T1 | out_4 | treatment group | Task 2 vs Task 1 | pre_vs_post | itt | Figure 4 | In Illustration task, Treatment group versus Treatment group on Final output quality, for treatment group, at Task 2 vs Task 1. | p. 24 ✓ “Panel B shows the kernel density of final quality for all participants in the treatment group, comparing Task 1 (without AI) and Task 2 (AI access).” |
-| est_8 | T1 | T1 vs C | out_2 | baseline skill quartiles |  | interaction | itt |  | In Illustration task, Treatment group versus Control group on Time spent, for baseline skill quartiles. | p. 13 ✓ “Heterogeneity analyses reveal that reductions in time spent on tasks are broadly similar across baseline skill quartiles” |
-| est_9 | T1 | T1 vs C | out_4 | baseline skill quartiles |  | interaction | itt |  | In Illustration task, Treatment group versus Control group on Final output quality, for baseline skill quartiles. | p. 13 ✓ “quality gains are directionally larger for lower-skilled creators, although these differences are not statistically significant.” |
-| est_10 | T1 | T1 vs C | out_5 | AI adopters vs control group |  | ai_vs_no_ai | per_protocol |  | In Illustration task, Treatment group versus Control group on Performance persistence between tasks, for AI adopters vs control group. | p. 13 ✓ “In the control group, creators who perform better on the first illustration also tend to perform better on the second ... In contrast, among AI adopters, this slope falls to just 0.09” |
-| est_11 | T1 | T1 vs T1 | out_6 | treatment group | Task 2 vs Task 1 | pre_vs_post | itt |  | In Illustration task, Treatment group versus Treatment group on Collective output diversity, for treatment group, at Task 2 vs Task 1. | p. 12 ✓ “The distribution of pairwise cosine similarities is very similar to the baseline, suggesting that collective diversity is preserved despite reduced time spent” |
-| est_12 | T1 | T1 vs T1 | out_7 | treatment group | Task 2 vs Task 1 | pre_vs_post | itt |  | In Illustration task, Treatment group versus Treatment group on Slope of final quality on time spent, for treatment group, at Task 2 vs Task 1. | p. 12 ✓ “Without AI, additional time is positively correlated with final quality (approximately 0.3 quality points per 10 minutes, p = 0.05). With AI, this slope drops to nearly zero” |
+| E1 | T1 | T1 vs C2 | O1 | adopters | at 15-minute intervals | pre_vs_post |  | Figure 1 | In T1, T1 versus C2 on Mean quality at 15-minute intervals, for adopters, at 15-minute intervals | p. 9 ✓ “Figure 1A plots average quality scores at 15-minute intervals for the same creators across tasks, comparing their performance without AI (Task 1, blue curve) and with AI (Task 2, red curve).” |
+| E2 | T1 | T1 vs C | O1 | full sample | each 15-minute interval | ai_vs_no_ai |  | Figure 1 | In T1, T1 versus C1 on Mean quality at 15-minute intervals, for full sample, at each 15-minute interval | p. 21 ✓ “Panel B reports coefficients from the DID specification with participant and task fixed effects, estimated on the pooled randomized sample (treatment and control).” |
+| E3 | T1 | T1 vs C | O2 | full sample | Task 2 | ai_vs_no_ai |  | Figure 2 | In T1, T1 versus C1 on Time spent, for full sample, at Task 2 | p. 22 ✓ “The treatment effect is estimated from a task level difference-in-differences with participant fixed effects (Treatment × Task 2; intention to treat since treatment is access” |
+| E4 | T1 | T1 vs C2 | O2 | treatment group |  | pre_vs_post |  | Figure 2 | In T1, T1 versus C2 on Time spent, for treatment group | p. 22 ✓ “Panel B shows the distribution of minutes worked for all participants in the treatment group, comparing Task 1 (without AI) and Task 2 (AI access)” |
+| E5 | T1 | T1 vs C2 | O3 | adopters | at each 15-minute interval | pre_vs_post |  | Figure 3 | In T1, T1 versus C2 on Incremental quality gain, for adopters, at each 15-minute interval | p. 23 ✓ “Panel A plots the mean change in rated quality between adjacent snapshots at each 15-minute interval for the same adopters across tasks.” |
+| E6 | T1 | T1 vs C | O5 | full sample |  | ai_vs_no_ai |  |  | In T1, T1 versus C1 on Sensitivity of stopping probability to prior quality gain, for full sample | p. 12 ✓ “Strikingly, the estimated coefficients are similar across all treatment conditions and tasks (Appendix Table A.1).” |
+| E7 | T1 | T1 vs C | O4 | full sample | Task 2 | ai_vs_no_ai |  | Figure 4 | In T1, T1 versus C1 on Final output quality, for full sample, at Task 2 | p. 24 ✓ “The treatment effect is estimated from a task level difference-in-differences with participant fixed effects (Treatment × Task 2; intent to treat since treatment is access” |
+| E8 | T1 | T1 vs C2 | O4 | treatment group |  | pre_vs_post |  | Figure 4 | In T1, T1 versus C2 on Final output quality, for treatment group | p. 24 ✓ “Panel B shows the kernel density of final quality for all participants in the treatment group, comparing Task 1 (without AI) and Task 2 (AI access).” |
+| E9 | T1 | T1 vs C2 | O6 | treatment group |  | pre_vs_post |  | Figure 5 | In T1, T1 versus C2 on Joint distribution of time spent and final quality, for treatment group | p. 25 ✓ “This figure plots the change in time spent (x-axis, minutes) and the change in final quality (y-axis, normalized score points) from Task 1 to Task 2” |
+| E10 | T1 | T1 vs C | O6 | full sample |  | ai_vs_no_ai |  |  | In T1, T1 versus C1 on Joint distribution of time spent and final quality, for full sample | p. 13 ✓ “A formal comparison confirmed that this joint pattern of changes in time and quality within the treatment group was significantly different from the pattern observed in the control group” |
+| E11 | T1 | T1 vs C2 | O7 | treatment group |  | pre_vs_post |  |  | In T1, T1 versus C2 on Output similarity, for treatment group | p. 12 ✓ “The distribution of pairwise cosine similarities is very similar to the baseline, suggesting that collective diversity is preserved despite reduced time spent” |
+| E12 | T1 | T1 vs C | O4 | lower baseline performance quartiles vs higher |  | interaction |  |  | In T1, T1 versus C1 on Final output quality, for lower baseline performance quartiles vs higher | p. 13 ✓ “quality gains from AI are larger for lower baseline performance quartiles, although these differences across quartiles are not statistically significant.” |
+| E13 | T1 | T1 vs C | O2 | lower baseline performance quartiles vs higher |  | interaction |  |  | In T1, T1 versus C1 on Time spent, for lower baseline performance quartiles vs higher | p. 13 ✓ “the average reduction in time spent is similar across baseline skill quartiles” |
+| E14 | T1 | T1 vs C | O8 | adopters vs control |  | ai_vs_no_ai |  |  | In T1, T1 versus C1 on Performance persistence between tasks, for adopters vs control | p. 13 ✓ “In contrast, among AI adopters, this slope falls to just 0.09 and is statistically insignificant (p = 0.343)” |
+| E15 | T1 | T1 vs C2 | O1 | early stoppers | at 15-minute intervals | pre_vs_post |  |  | In T1, T1 versus C2 on Mean quality at 15-minute intervals, for early stoppers, at 15-minute intervals | p. 10 ✓ “We divide creators into early stoppers and late stoppers at the median baseline work duration. Both groups show the same pattern of an initial acceleration with AI” |
+| E16 | T1 | T1 vs C2 | O1 | late stoppers | at 15-minute intervals | pre_vs_post |  |  | In T1, T1 versus C2 on Mean quality at 15-minute intervals, for late stoppers, at 15-minute intervals | p. 10 ✓ “We divide creators into early stoppers and late stoppers at the median baseline work duration. Both groups show the same pattern of an initial acceleration with AI” |
+| E17 | T1 | T1 vs C2 | O2 | nonadopters |  | pre_vs_post |  |  | In T1, T1 versus C2 on Time spent, for nonadopters | p. 11 ✓ “In contrast, time distributions of nonadopters and the control group remain unimodal across both tasks” |
+| E18 | T1 | T1 vs C2 | O9 | treatment group |  | pre_vs_post |  |  | In T1, T1 versus C2 on Correlation between time spent and final quality, for treatment group | p. 12 ✓ “With AI, this slope drops to nearly zero (0.06 quality points per 10 minutes, p = 0.672), suggesting that the final quality of the output depends mainly on the initial idea generation” |
 
 ## b. The exhibits as printed
 
-### Table 1 (p. 20) — Table 1: Summary Statistics
+### Table 1 (p. 20) — Summary Statistics
 
 Cells found on the page: 40/40 (table_cells).
 
@@ -67,156 +76,181 @@ Cells found on the page: 40/40 (table_cells).
 
 *Notes:* AI = artificial intelligence, LLM = large language model. Notes. This table reports the raw means for the treatment and control groups, along with the differences in means and corresponding p-values. “Employed” equals 1 if the participant is currently employed. “Took art exam for college” equals 1 if the participant took the art track entrance exam for college, and 0 otherwise. “Ever full-time in art/design” indicates whether the respondent has ever held a full-time job in an art or design-related field. “Used graphic AI” and “Used LLM” refer to self-reported use of generative AI tools for visual and language-based tasks, respectively. Source: Authors’ calculations.
 
-### Figure 1 (p. 21) — Figure 1: Effects of Artificial Intelligence on Quality–Time Trajectory
+### Figure 1 (p. 21) — Effects of Artificial Intelligence on Quality–Time Trajectory
 
-Panel A plots mean quality at 15-minute intervals for the same creators with and without AI using the sample of adopters. “Adopters” are treated participants who used AI in Task 2, identified by self-report and video verification. Points show means; error bars are 95% confidence intervals. Panel B reports coefficients from the DID specification with participant and task fixed effects, estimated on the pooled randomized sample (treatment and control). Each coefficient is from the AI × time–dummy interaction and measures the effect of AI access on the quality achieved at that interval. Source: Authors’ calculations.
+AI =artificial intelligence, DID = difference-in-differences. Notes: Panel A plots mean quality at 15-minute intervals for the same creators with and without AI using the sample of adopters. “Adopters” are treated participants who used AI in Task 2, identified by self-report and video verification. Points show means; error bars are 95% confidence intervals. Panel B reports coefficients from the DID specification with participant and task fixed effects, estimated on the pooled randomized sample (treatment and control). Each coefficient is from the AI × time–dummy interaction and measures the effect of AI access on the quality achieved at that interval. Source: Authors’ calculations.
 
-### Figure 2 (p. 22) — Figure 2: Effects of Artificial Intelligence Access on Time Spent
+### Figure 2 (p. 22) — Effects of Artificial Intelligence Access on Time Spent
 
-Panel A reports the mean minutes worked to finish each task for the treatment and control groups; error bars are 95% confidence intervals. The treatment effect is estimated from a task level difference-in-differences with participant fixed effects (Treatment × Task 2; intention to treat since treatment is access). Panel B shows the distribution of minutes worked for all participants in the treatment group, comparing Task 1 (without AI) and Task 2 (AI access); curves are kernel density estimates. Source: Authors’ calculations.
+AI=artificial intelligence, SD = standard deviation. Notes: Panel A reports the mean minutes worked to finish each task for the treatment and control groups; error bars are 95% confidence intervals. The treatment effect is estimated from a task level difference-in-differences with participant fixed effects (Treatment × Task 2; intention to treat since treatment is access). Panel B shows the distribution of minutes worked for all participants in the treatment group, comparing Task 1 (without AI) and Task 2 (AI access); curves are kernel density estimates. Source: Authors’ calculations.
 
-### Figure 3 (p. 23) — Figure 3: Incremental Quality Gains and Stopping Decisions
+### Figure 3 (p. 23) — Incremental Quality Gains and Stopping Decisions
 
-Panel A plots the mean change in rated quality between adjacent snapshots at each 15-minute interval for the same adopters across tasks. “Adopters” are treated participants who used AI in Task 2 (self-report and video verification). Points are means; error bars are 95% confidence intervals. Panel B shows the relationship between the probability of stopping in the next 15 minutes and the prior 15-minute quality gain. Observations are creator–task intervals for all participants; dots are binned means. Source: Authors’ calculations.
+AI = artificial intelligence. Notes: Panel A plots the mean change in rated quality between adjacent snapshots at each 15-minute interval for the same adopters across tasks. “Adopters” are treated participants who used AI in Task 2 (self-report and video verification). Points are means; error bars are 95% confidence intervals. Panel B shows the relationship between the probability of stopping in the next 15 minutes and the prior 15-minute quality gain. Observations are creator–task intervals for all participants; dots are binned means. Source: Authors’ calculations.
 
-### Figure 4 (p. 24) — Figure 4: Effects of Artificial Intelligence on Final Output Quality
+### Figure 4 (p. 24) — Effects of Artificial Intelligence on Final Output Quality
 
-Panel A plots mean final quality for treatment and control groups; error bars are 95% confidence intervals. The treatment effect is estimated from a task level difference-in-differences with participant fixed effects (Treatment × Task 2; intent to treat since treatment is access). Quality is the expert score at completion, normalized within judge–topic before averaging. Panel B shows the kernel density of final quality for all participants in the treatment group, comparing Task 1 (without AI) and Task 2 (AI access). Source: Authors’ calculations.
+AI = artificial intelligence, SD = standard deviation. Notes: Panel A plots mean final quality for treatment and control groups; error bars are 95% confidence intervals. The treatment effect is estimated from a task level difference-in-differences with participant fixed effects (Treatment × Task 2; intent to treat since treatment is access). Quality is the expert score at completion, normalized within judge–topic before averaging. Panel B shows the kernel density of final quality for all participants in the treatment group, comparing Task 1 (without AI) and Task 2 (AI access). Source: Authors’ calculations.
 
-### Figure 5 (p. 25) — Figure 5: Within-Creator Change in Time and Quality (Task 2 – Task 1)
+### Figure 5 (p. 25) — Within-Creator Change in Time and Quality (Task 2 – Task 1)
 
-This figure plots the change in time spent (x-axis, minutes) and the change in final quality (y-axis, normalized score points) from Task 1 to Task 2 for each treatment participant. Each point represents one participant. Vertical and horizontal zero lines partition the four quadrants; shares by quadrant reported in text. Source: Authors’ calculations.
+Notes: This figure plots the change in time spent (x-axis, minutes) and the change in final quality (y-axis, normalized score points) from Task 1 to Task 2 for each treatment participant. Each point represents one participant. Vertical and horizontal zero lines partition the four quadrants; shares by quadrant reported in text. Source: Authors’ calculations.
 
 ### Numbers stated in the text
 
-- p. 6 ✓ “The negative effect on motivation results in shorter work sessions for 77% of illustrators.” — Percentage of illustrators with shorter work sessions due to AI
-- p. 6 ✓ “Without generative AI, illustrators are most likely to work until the time limit (at the 150-minute mark), creating a single peak in the time distribution.” — Time limit without generative AI
-- p. 6 ✓ “The new peak around the 60-minute mark is precisely where the quality curve associated with generative AI assistance starts to flatten, indicating that additional time yields minimal further improvement.” — Time mark where quality curve flattens
-- p. 6 ✓ “For 38% of the illustrators, the detrimental impact of generative AI on motivation outweighs its direct productivity benefits.” — Percentage of illustrators whose final quality is lower with AI
-- p. 6 ✓ “Further analysis reveals that most of these creators (32% of 38%) also shorten their time spent on tasks, pointing to a strategic decision to stop earlier in response to the flattening of the quality curve.” — Percentage of creators who shortened time spent among those with lower quality
+- p. 6 ✓ “The negative effect on motivation results in shorter work sessions for 77% of illustrators.” — Effect on work session length
+- p. 6 ✓ “Without generative AI, illustrators are most likely to work until the time limit (at the 150-minute mark), creating a single peak in the time distribution.” — Outcome of time distribution
+- p. 6 ✓ “The new peak around the 60-minute mark is precisely where the quality curve associated with generative AI assistance starts to flatten, indicating that additional time yields minimal further improvement.” — Outcome of time distribution shift
+- p. 6 ✓ “For 38% of the illustrators, the detrimental impact of generative AI on motivation outweighs its direct productivity benefits.” — Effect on motivation and quality trade-off
+- p. 6 ✓ “Further analysis reveals that most of these creators (32% of 38%) also shorten their time spent on tasks, pointing to a strategic decision to stop earlier in response to the flattening of the quality curve.” — Effect on time spent
 - p. 7 ✓ “We conducted an experiment involving 219 professional and student artists.” — Total sample size
-- p. 7 ✓ “We employed a within-subject design where the treatment group (N=168) completed their first illustration task without AI and their second task with free access to an AI tool.” — Treatment group sample size
-- p. 7 ✓ “A randomly assigned control group (N=51) completed both tasks without AI to account for potential order effects between tasks.” — Control group sample size
-- p. 7 ✓ “We implemented a 1:3 allocation ratio (control:treatment) to allow for more detailed analysis within the treatment group, while maintaining sufficient statistical power in the control group to account for potential order effects between the two tasks.” — Randomization allocation ratio
-- p. 7 ✓ “Each participant had a 25% probability of being assigned to the control group and a 75% probability of being assigned to the treatment group.” — Probability of assignment to treatment and control groups
-- p. 8 ✓ “The sample consisted of over 70% female participants, reflecting the gender composition commonly observed in the fields of art and visual design.” — Percentage of female participants
-- p. 8 ✓ “Approximately 74% of the participants were college students majoring in art and design, while the remaining participants were employed full-time.” — Percentage of college students in sample
-- p. 8 ✓ “On average, the participants had 16 years of education and were 23 years old.” — Average education and age of participants
-- p. 8 ✓ “Notably, more than 80% of the participants reported previous experience with AI tools such as large language models and text-to-image systems.” — Percentage of participants with prior AI experience
-- p. 8 ✓ “We prepared 12 distinct topics based on paragraphs extracted from four well-known novels.” — Number of distinct topics and novels used
-- p. 8 ✓ “Each task was capped at a 2.5-hour time limit for comparability.” — Time limit for each task
-- p. 8 ✓ “To facilitate effective use of the AI tool, participants in the treatment group were granted access to the platform 30 minutes before their second illustration task, while the task topic itself was released only at the official start time.” — Advance access time to AI tool
-- p. 8 ✓ “We set the limit at 150 minutes to reflect practice.” — Time limit in minutes
-- p. 9 ✓ “Each participant received a base payment of CNY100, and performance bonuses were awarded for the best submissions: one top prize (CNY10,000), two second-tier prizes (CNY5,000 each) and five third-tier prizes (CNY2,000 each).” — Base payment and prize structure
-- p. 9 ✓ “From each video, we extracted static snapshots at 15-minute intervals.” — Interval for extracting video snapshots
-- p. 9 ✓ “Illustrations were evaluated by expert judges (university professors and industry professionals) on a 0–100 scale of overall quality.” — Quality evaluation scale
+- p. 7 ✓ “We employed a within-subject design where the treatment group (N=168) completed their first illustration task without AI and their second task with free access to an AI tool.” — Treatment arm size and task structure
+- p. 7 ✓ “A randomly assigned control group (N=51) completed both tasks without AI to account for potential order effects between tasks.” — Control arm size
+- p. 7 ✓ “We implemented a 1:3 allocation ratio (control:treatment) to allow for more detailed analysis within the treatment group, while maintaining sufficient statistical power in the control group to account for potential order effects between the two tasks.” — Assignment ratio
+- p. 8 ✓ “The sample consisted of over 70% female participants, reflecting the gender composition commonly observed in the fields of art and visual design.” — Sample demographics (female)
+- p. 8 ✓ “Approximately 74% of the participants were college students majoring in art and design, while the remaining participants were employed full-time.” — Sample demographics (students)
+- p. 8 ✓ “On average, the participants had 16 years of education and were 23 years old.” — Sample demographics (age and education)
+- p. 8 ✓ “Notably, more than 80% of the participants reported previous experience with AI tools such as large language models and text-to-image systems.” — Sample baseline AI experience
+- p. 8 ✓ “We prepared 12 distinct topics based on paragraphs extracted from four well-known novels.” — Number of illustration topics and sources
+- p. 8 ✓ “Each task was capped at a 2.5-hour time limit for comparability.” — Time limit for tasks
+- p. 8 ✓ “To facilitate effective use of the AI tool, participants in the treatment group were granted access to the platform 30 minutes before their second illustration task, while the task topic itself was released only at the official start time.” — Treatment arm procedural timing
+- p. 9 ✓ “Each participant received a base payment of CNY100, and performance bonuses were awarded for the best submissions: one top prize (CNY10,000), two second-tier prizes (CNY5,000 each) and five third-tier prizes (CNY2,000 each).” — Participant compensation and incentives
+- p. 9 ✓ “From each video, we extracted static snapshots at 15-minute intervals.” — Data extraction intervals
+- p. 9 ✓ “Illustrations were evaluated by expert judges (university professors and industry professionals) on a 0–100 scale of overall quality.” — Outcome measure scale
 - p. 10 ✓ “Each image (final or snapshot) was rated by at least five independent judges.” — Number of judges per image
-- p. 10 ✓ “For robustness, a smaller group of expert judges also assessed four subdimensions—–originality, logic, technical skill, and emotional expression—–for exploratory purposes.” — Number of subdimensions assessed
-- p. 12 ✓ “This analysis uses the within-subject design and compares the same creator’s quality scores at 15-minute intervals without AI (Task 1) and with AI (Task 2).” — Interval for comparing quality scores
-- p. 13 ✓ “Within the treatment group, 79% adopted the AI tool during their second task.” — AI tool adoption rate in treatment group
-- p. 13 ✓ “For quality curve analysis, usable video data are available for 146 participants; 73 participants were excluded due to recording failures or corrupted files.” — Number of participants with and without usable video data
-- p. 13 ✓ “For analyses of the time spent and final quality, we have complete data for all 219 participants.” — Number of participants in time spent and final quality analysis
-- p. 13 ✓ “The single-judge ICC is 0.48; with about 5 judges per picture, the implied reliability of the mean score is about 0.82 (similar when including topic and time interval fixed effects).” — Inter-judge reliability scores
-- p. 14 ✓ “There is a rapid, almost immediate surge in quality: AI users reach an average quality score of 50 points in just 15 minutes, a level that requires 60 minutes without AI.” — Quality score and time milestones with and without AI
-- p. 14 ✓ “Conditional on working the full 150 minutes, the quality differences are no longer statistically significant.” — Time threshold where quality differences are insignificant
-- p. 14 ✓ “Figure 1B plots the coefficients of the interactions AI × 15-minute interval from a regression of output quality, confirming that AI access significantly increases quality during the first 60 minutes; thereafter, the magnitude of the improvement decreases and becomes statistically insignificant after 90 minutes.” — Time bounds for significant quality improvement from AI
+- p. 12 ✓ “Within the treatment group, 79% adopted the AI tool during their second task.” — AI tool adoption rate
+- p. 13 ✓ “For quality curve analysis, usable video data are available for 146 participants; 73 participants were excluded due to recording failures or corrupted files.” — Sample size for video analysis
+- p. 13 ✓ “The single-judge ICC is 0.48; with about 5 judges per picture, the implied reliability of the mean score is about 0.82 (similar when including topic and time interval fixed effects).” — Reliability score of quality measure
+- p. 13 ✓ “There is a rapid, almost immediate surge in quality: AI users reach an average quality score of 50 points in just 15 minutes, a level that requires 60 minutes without AI.” — Effect of AI on initial quality speed
+- p. 14 ✓ “Figure 1B plots the coefficients of the interactions AI × 15-minute interval from a regression of output quality, confirming that AI access significantly increases quality during the first 60 minutes; thereafter, the magnitude of the improvement decreases and becomes statistically insignificant after 90 minutes.” — Effect of AI on quality over time
 - p. 15 ✓ “Without AI (Task 1), creators spend 122 minutes on average.” — Average time spent without AI
-- p. 15 ✓ “Using difference-in-differences estimation with creator fixed effects, we find that AI access reduces the time spent by 24 minutes (0.63 SD, p < 0.001).” — Reduction in time spent due to AI access
-- p. 15 ✓ “Without AI (Task 1), the distribution is unimodal, with most creators working up to the maximum allowed time of 150 minutes.” — Time limit frequently reached without AI
-- p. 15 ✓ “With AI (Task 2), the distribution becomes distinctly bimodal, with a new peak emerging around the 60-minute mark.” — New time spent peak with AI
-- p. 15 ✓ “Without AI, incremental quality gains remain strictly positive until the 120-minute mark.” — Time mark for positive incremental quality gains without AI
-- p. 15 ✓ “With AI, quality improvements are consistently lower and become statistically indistinguishable from zero by the 60-minute mark.” — Time mark where quality improvements become zero with AI
-- p. 15 ✓ “Figure3B relates the probability of stopping in the next 15-minute interval to the incremental quality change over the prior 15 minutes.” — Interval for measuring stopping probability and quality change
-- p. 16 ✗ “The relationship is clearly negative: creators are significantly more likely to stop working when incremental quality gains are small, with most stopping occurring when gains fall below 10 points.” — Quality gain threshold for stopping
-- p. 16 ✓ “A small subset (7%) stopped after achieving high incremental gains, suggesting some creators may act as “target earners“ who stop once reaching desired quality levels, a behavior observed primarily in AI-assisted tasks.” — Percentage of early stoppers with high gains
-- p. 16 ✓ “Controlling for creator fixed effects, a 10-point decrease in the prior interval’s quality gain is associated with a 3-percentage-point increase in the probability of stopping ( p < 0.001).” — Effect of quality gain decrease on stopping probability
-- p. 16 ✓ “On average, the final quality increases by 0.11 SD, a modest and statistically insignificant change ( p = 0.363).” — Average increase in final quality
+- p. 15 ✓ “Using difference-in-differences estimation with creator fixed effects, we find that AI access reduces the time spent by 24 minutes (0.63 SD, p < 0.001).” — Effect of AI on time spent
+- p. 15 ✓ “Without AI, incremental quality gains remain strictly positive until the 120-minute mark.” — Outcome time trend without AI
+- p. 15 ✓ “With AI, quality improvements are consistently lower and become statistically indistinguishable from zero by the 60-minute mark.” — Effect of AI on incremental quality
+- p. 16 ✓ “Controlling for creator fixed effects, a 10-point decrease in the prior interval’s quality gain is associated with a 3-percentage-point increase in the probability of stopping ( p < 0.001).” — Effect of marginal return on stopping probability
+- p. 16 ✓ “On average, the final quality increases by 0.11 SD, a modest and statistically insignificant change ( p = 0.363).” — Effect of AI on average final quality
 - p. 16 ✓ “Without AI, additional time is positively correlated with final quality (approximately 0.3 quality points per 10 minutes, p = 0 .05).” — Correlation between time and quality without AI
 - p. 16 ✓ “With AI, this slope drops to nearly zero (0.06 quality points per 10 minutes, p = 0.672), suggesting that the final quality of the output depends mainly on the initial idea generation and conceptualization, rather than on the implementation.” — Correlation between time and quality with AI
-- p. 17 ✓ “We find that 77% of creators reduced the time they spent compared to their earlier work without AI, and approximately 62% achieved higher output quality.” — Percentage of creators reducing time and achieving higher quality
-- p. 17 ✓ “Among creators who experienced lower quality, the vast majority (32% out of 38%) also reduced their time spent on the task.” — Percentage of creators with lower quality who reduced time
-- p. 17 ✓ “A formal comparison confirmed that this joint pattern of changes in time and quality within the treatment group was significantly different from the pattern observed in the control group (chi-square test, p = 0.007).” — P-value for joint change pattern difference
-- p. 17 ✓ “If creators were randomly deciding how long to spend on the task, around 50% of the creators would reduce their time input, and the other 50% would increase.” — Hypothetical percentage of creators changing time input randomly
-- p. 17 ✓ “In this case, there would probably be more than 62% of creators who would obtain higher quality: after all, the quality curve with AI lies entirely above the curve without AI.” — Hypothetical percentage obtaining higher quality
-- p. 17 ✓ “In addition, if creators were solely targeting a specific quality level independent of time considerations, one would expect that half of the creators would experience a quality decline after adopting AI.” — Hypothetical percentage experiencing quality decline
-- p. 17 ✓ “In the control group, creators who perform better on the first illustration also tend to perform better on the second; the slope from regressing Task-2 quality on Task-1 quality is 0.26 ( p = 0 .09).” — Slope of Task-2 vs Task-1 quality in control group
-- p. 17 ✓ “In contrast, among AI adopters, this slope falls to just 0.09 and is statistically insignificant ( p = 0.343) (Appendix Figures A.7, Panels C and D).” — Slope of Task-2 vs Task-1 quality among AI adopters
+- p. 17 ✓ “We find that 77% of creators reduced the time they spent compared to their earlier work without AI, and approximately 62% achieved higher output quality.” — Joint effect of AI on time and quality
+- p. 17 ✓ “Among creators who experienced lower quality, the vast majority (32% out of 38%) also reduced their time spent on the task.” — Proportion reducing time among those with lower quality
+- p. 17 ✓ “In the control group, creators who perform better on the first illustration also tend to perform better on the second; the slope from regressing Task-2 quality on Task-1 quality is 0.26 ( p = 0 .09).” — Performance persistence in control group
+- p. 17 ✓ “In contrast, among AI adopters, this slope falls to just 0.09 and is statistically insignificant ( p = 0.343) (Appendix Figures A.7, Panels C and D).” — Performance persistence among AI adopters
 
 ## c. The estimates mapped to the estimands
 
-### est_1 — In Illustration task, Treatment group versus Treatment group on Quality at 15-minute intervals, for adopters, at 15-minute intervals.
-
-*No estimate mapped.*
-
-### est_2 — In Illustration task, Treatment group versus Control group on Quality at 15-minute intervals, for full sample, at 15-minute intervals.
-
-*No estimate mapped.*
-
-### est_3 — In Illustration task, Treatment group versus Control group on Time spent, for full sample.
+### E1 — In T1, T1 versus C2 on Mean quality at 15-minute intervals, for adopters, at 15-minute intervals
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_3_main | main | text | Difference-in-differences with creator fixed effects |  |  |  |  |  |  |  | 24 | -24 | difference_in_differences | minutes |  |  |  | < 0.001 |  |  | p. 15 ✓ “Using difference-in-differences estimation with creator fixed effects, we find that AI access reduces the time spent by 24 minutes (0.63 SD, p < 0.001).” |  |
-| est_3_sd | supporting | text | Difference-in-differences with creator fixed effects, standardized |  |  |  |  |  |  |  | 0.63 | -0.63 | standardized_difference | SD |  |  |  | < 0.001 |  |  | p. 15 ✓ “Using difference-in-differences estimation with creator fixed effects, we find that AI access reduces the time spent by 24 minutes (0.63 SD, p < 0.001).” |  |
+| est_E1_1 | main | text | mean quality at 15 minutes |  |  |  |  | 50 |  |  |  |  |  |  |  |  |  |  |  |  | p. 13 ✓ “There is a rapid, almost immediate surge in quality: AI users reach an average quality score of 50 points in just 15 minutes, a level that requires 60 minutes without AI.” |  |
 
-*Why est_3_main is the main estimate:* This is the main difference-in-differences estimate of the effect of AI on time spent presented in the text.
+*Why est_E1_1 is the main estimate:* The text highlights this early quality level to demonstrate the rapid initial productivity gain of the AI tool.
 
-### est_4 — In Illustration task, Treatment group versus Treatment group on Time spent, for treatment group, at Task 2 vs Task 1.
-
-*No estimate mapped.*
-
-### est_5 — In Illustration task, Treatment group versus Treatment group on Incremental quality gain, for adopters, at 15-minute intervals.
+### E2 — In T1, T1 versus C1 on Mean quality at 15-minute intervals, for full sample, at each 15-minute interval
 
 *No estimate mapped.*
 
-### est_6 — In Illustration task, Treatment group versus Control group on Final output quality, for full sample.
+### E3 — In T1, T1 versus C1 on Time spent, for full sample, at Task 2
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_6_main | main | text | Difference-in-differences with creator fixed effects |  |  |  |  |  |  |  | 0.11 | 0.11 | difference_in_differences | SD |  |  | 0.363 |  |  |  | p. 16 ✓ “On average, the final quality increases by 0.11 SD, a modest and statistically insignificant change ( p = 0.363).” |  |
+| est_E3_1 | main | text | difference-in-differences estimation with creator fixed effects |  |  |  |  |  |  |  | 24 | 24 | difference_in_differences | minutes |  |  |  | < 0.001 |  |  | p. 15 ✓ “Using difference-in-differences estimation with creator fixed effects, we find that AI access reduces the time spent by 24 minutes (0.63 SD, p < 0.001).” |  |
 
-*Why est_6_main is the main estimate:* This is the primary difference-in-differences estimate of the effect of AI on final output quality presented in the text.
+*Why est_E3_1 is the main estimate:* Main text presents this DID regression estimate as the primary causal effect on time spent.
 
-### est_7 — In Illustration task, Treatment group versus Treatment group on Final output quality, for treatment group, at Task 2 vs Task 1.
+### E4 — In T1, T1 versus C2 on Time spent, for treatment group
 
-*No estimate mapped.*
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_E4_1 | main | text | average time spent in Task 1 |  | 122 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | p. 15 ✓ “Without AI (Task 1), creators spend 122 minutes on average.” |  |
 
-### est_8 — In Illustration task, Treatment group versus Control group on Time spent, for baseline skill quartiles.
+*Why est_E4_1 is the main estimate:* Main text provides the baseline mean time spent to ground the subsequent effect sizes.
 
-*No estimate mapped.*
-
-### est_9 — In Illustration task, Treatment group versus Control group on Final output quality, for baseline skill quartiles.
-
-*No estimate mapped.*
-
-### est_10 — In Illustration task, Treatment group versus Control group on Performance persistence between tasks, for AI adopters vs control group.
+### E5 — In T1, T1 versus C2 on Incremental quality gain, for adopters, at each 15-minute interval
 
 *No estimate mapped.*
 
-### est_11 — In Illustration task, Treatment group versus Treatment group on Collective output diversity, for treatment group, at Task 2 vs Task 1.
+### E6 — In T1, T1 versus C1 on Sensitivity of stopping probability to prior quality gain, for full sample
 
 *No estimate mapped.*
 
-### est_12 — In Illustration task, Treatment group versus Treatment group on Slope of final quality on time spent, for treatment group, at Task 2 vs Task 1.
+### E7 — In T1, T1 versus C1 on Final output quality, for full sample, at Task 2
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_E7_1 | main | text | difference-in-differences estimation with creator fixed effects |  |  |  |  |  |  |  | 0.11 | 0.11 | difference_in_differences | SD |  |  | 0.363 | 0.363 |  |  | p. 16 ✓ “On average, the final quality increases by 0.11 SD, a modest and statistically insignificant change ( p = 0.363).” |  |
+
+*Why est_E7_1 is the main estimate:* Main text presents this DID regression estimate as the primary causal effect on final quality.
+
+### E8 — In T1, T1 versus C2 on Final output quality, for treatment group
 
 *No estimate mapped.*
+
+### E9 — In T1, T1 versus C2 on Joint distribution of time spent and final quality, for treatment group
+
+*No estimate mapped.*
+
+### E10 — In T1, T1 versus C1 on Joint distribution of time spent and final quality, for full sample
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_E10_1 | main | text | chi-square test comparing joint pattern between treatment and control groups |  |  |  |  |  |  |  |  |  |  |  |  |  | 0.007 | 0.007 |  |  | p. 17 ✓ “A formal comparison confirmed that this joint pattern of changes in time and quality within the treatment group was significantly different from the pattern observed in the control group (chi-square test, p = 0.007).” |  |
+
+*Why est_E10_1 is the main estimate:* Main text presents this as the formal test confirming that the joint pattern of time and quality adjustments is a treatment effect.
+
+### E11 — In T1, T1 versus C2 on Output similarity, for treatment group
+
+*No estimate mapped.*
+
+### E12 — In T1, T1 versus C1 on Final output quality, for lower baseline performance quartiles vs higher
+
+*No estimate mapped.*
+
+### E13 — In T1, T1 versus C1 on Time spent, for lower baseline performance quartiles vs higher
+
+*No estimate mapped.*
+
+### E14 — In T1, T1 versus C1 on Performance persistence between tasks, for adopters vs control
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_E14_1 | main | text | slope from regressing Task-2 quality on Task-1 quality |  | 0.26 |  |  | 0.09 |  |  |  |  |  |  |  |  |  |  |  |  | p. 17 ✓ “In the control group, creators who perform better on the first illustration also tend to perform better on the second; the slope from regressing Task-2 quality on Task-1 quality is 0.26 ( p = 0 .09). In contrast, among AI adopters, this slope falls to just 0.09 and is statistically insignificant ( p = 0.343)” |  |
+
+*Why est_E14_1 is the main estimate:* Main text compares these arm-level slopes to show how AI access eliminates the persistence of performance advantages across tasks.
+
+### E15 — In T1, T1 versus C2 on Mean quality at 15-minute intervals, for early stoppers, at 15-minute intervals
+
+*No estimate mapped.*
+
+### E16 — In T1, T1 versus C2 on Mean quality at 15-minute intervals, for late stoppers, at 15-minute intervals
+
+*No estimate mapped.*
+
+### E17 — In T1, T1 versus C2 on Time spent, for nonadopters
+
+*No estimate mapped.*
+
+### E18 — In T1, T1 versus C2 on Correlation between time spent and final quality, for treatment group
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_E18_1 | main | text | slope from regressing final quality on time spent |  | 0.3 |  |  | 0.06 |  |  |  |  |  |  |  |  |  |  |  |  | p. 16 ✓ “Without AI, additional time is positively correlated with final quality (approximately 0.3 quality points per 10 minutes, p = 0 .05). With AI, this slope drops to nearly zero (0.06 quality points per 10 minutes, p = 0.672)” |  |
+
+*Why est_E18_1 is the main estimate:* Main text contrasts these arm-level slopes to argue that AI usage decouples final output quality from time spent.
 
 ### Estimands without a number
 
-- est_1: The paper does not report a numerical estimate for the difference in quality at 15-minute intervals between tasks for adopters.
-- est_2: Figure 1B plots the DID coefficients graphically but their exact numerical values are not reported in the text or exhibits.
-- est_4: The paper discusses average time and proportions graphically and in text, but reports no numerical treatment effect on within-person change in time spent.
-- est_5: Figure 3A plots mean incremental quality gains but provides no numerical effect estimates.
-- est_7: No numerical effect is reported for the within-person difference in final output quality.
-- est_8: The paper discusses heterogeneity in time spent qualitatively but reports no numerical estimates by skill quartiles.
-- est_9: The paper mentions heterogeneity in quality gains qualitatively but does not report exact numerical estimates by skill quartiles.
-- est_10: The paper reports the slopes for the control group and AI adopters separately, but does not numerically estimate the difference between the two.
-- est_11: Output diversity is only discussed qualitatively in the text; no numerical effect is reported.
-- est_12: The paper reports the slope of quality on time spent separately for tasks with and without AI, but does not provide an estimate for the difference.
-
-### Effect estimates in the exhibits that belong to no estimand
-
-- text, page 16: Effect of a 10-point decrease in prior interval's quality gain on the probability of stopping
+- E2: Figure 1 Panel B plots the difference-in-differences coefficients but prints no numbers.
+- E5: Figure 3 Panel A plots the mean change in rated quality but prints no numeric labels.
+- E6: The text points to Appendix Table A.1 for the estimated coefficients across treatment conditions.
+- E8: Figure 4 Panel B shows the kernel density of final quality but reports no point estimates.
+- E9: Figure 5 plots within-creator changes as a scatterplot without labeling the effect sizes.
+- E11: The text references Appendix Figure A.6 for the output similarity distribution.
+- E12: The text references Appendix Figure A.7, Panels A and B for the quality gains by baseline skill quartile.
+- E13: The text references Appendix Figure A.7, Panels A and B for the time adjustments by baseline skill quartile.
+- E15: The text references Appendix Figure A.3 for the quality curve of early stoppers.
+- E16: The text references Appendix Figure A.3 for the quality curve of late stoppers.
+- E17: The text references Appendix Figure A.5 for the time distribution of nonadopters.
 
 ## d. Study, task and arm variables
 
@@ -226,31 +260,31 @@ This figure plots the change in time spent (x-axis, minutes) and the change in f
 | research_design | "online_rct" (p. 7 ✓) |
 | identification_strategy | "random_assignment" (p. 7 ✓) |
 | experimental_design | "within_person" (p. 7 ✓) |
-| unit_of_analysis | "individual" (p. 8 ✓) |
+| unit_of_analysis | "individual" (p. 7 ✓) |
 | data_source | ["experimental_data"] (p. 7 ✓) |
 | period_start_year | 2024 (p. 7 ✓) |
 | period_start_month | 8 |
 | period_end_year | 2024 (p. 7 ✓) |
 | period_end_month | 9 |
 | sample_size | 219 (p. 7 ✓) |
-| preregistered | "not_stated" (p. 7 ✓) |
+| preregistered | "not_stated" |
 | incentivized | "yes" (p. 9 ✓) |
-| focus_topic | "productivity" (p. 5 ✓) |
-| focus_topic_secondary | [] (p. 5 ✓) |
+| focus_topic | "productivity" (p. 4 ✓) |
+| focus_topic_secondary | ["inequality"] (p. 13 ✓) |
 | focus_dimension | ["supply"] (p. 5 ✓) |
-| study_notes | null |
+| study_notes | "The study relies heavily on a within-subject comparison tracking time and quality at 15-minute intervals for the same participants, but also has a concurrent control group to rule out task order effects." |
 
 ### Task T1
 
 | field | value |
 |---|---|
 | task_id | "T1" |
-| task_name | "Creating illustrations based on textual excerpts from novels." |
+| task_name | "illustration tasks based on textual excerpts from novels" |
 | task_label | "visual_design" (p. 8 ✓) |
-| soc_major_group | "27" (p. 7 ✓) |
+| soc_major_group | "27" (p. 8 ✓) |
 | task_structure | "open_ended" (p. 9 ✓) |
 | task_embodiment | "remote" (p. 7 ✓) |
-| task_notes | null |
+| task_notes | "All participants completed two tasks; the first task was always without AI, while the second varied between access and no access by condition." |
 
 **Arm C**
 
@@ -266,19 +300,40 @@ This figure plots the change in time spent (x-axis, minutes) and the change in f
 | sample_representativeness | "non_representative_sample" (p. 7 ✓) |
 | countries | ["China"] (p. 7 ✓) |
 | n_arm | 51 (p. 7 ✓) |
-| arm_description | "Completed both illustration tasks without AI access" (p. 7 ✓) |
+| arm_description | "No AI access for both illustration tasks" (p. 7 ✓) |
 | arm_notes | null |
-| ai_model | null (p. 7 ✓) |
-| ai_role | "none" (p. 7 ✓) |
-| is_agentic | null (p. 7 ✓) |
-| ai_measure | null (p. 7 ✓) |
+| ai_model | null |
+| ai_role | "none" |
+| is_agentic | null |
+| ai_measure | null |
+
+**Arm C2**
+
+| field | value |
+|---|---|
+| arm_id | "C2" |
+| arm_label | "Treatment group (Task 1)" |
+| is_baseline | true |
+| control_type | "no_ai_prior" (p. 7 ✓) |
+| sample_population | "professional and student artists" (p. 7 ✓) |
+| sample_population_type | "other" [proposed: art students and professionals] (p. 8 ✓) |
+| sample_expertise | "mixed" (p. 8 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 7 ✓) |
+| countries | ["China"] (p. 7 ✓) |
+| n_arm | 168 (p. 7 ✓) |
+| arm_description | "No AI access for the first illustration task" (p. 7 ✓) |
+| arm_notes | null |
+| ai_model | null |
+| ai_role | "none" |
+| is_agentic | null |
+| ai_measure | null |
 
 **Arm T1**
 
 | field | value |
 |---|---|
 | arm_id | "T1" |
-| arm_label | "Treatment group" |
+| arm_label | "Treatment group (Task 2)" |
 | is_baseline | false |
 | control_type | null (p. 7 ✓) |
 | sample_population | "professional and student artists" (p. 7 ✓) |
@@ -287,29 +342,40 @@ This figure plots the change in time spent (x-axis, minutes) and the change in f
 | sample_representativeness | "non_representative_sample" (p. 7 ✓) |
 | countries | ["China"] (p. 7 ✓) |
 | n_arm | 168 (p. 7 ✓) |
-| arm_description | "Completed the first illustration task without AI and the second task with free access to an AI tool" (p. 7 ✓) |
+| arm_description | "Free access to an AI tool (Tiamat, a text-to-image AI system) for the second illustration task" (p. 7 ✓) |
 | arm_notes | null |
 | ai_model | "Tiamat" (p. 9 ✓) |
-| ai_role | "open_ended_assistance" (p. 7 ✓) |
+| ai_role | "open_ended_assistance" (p. 9 ✓) |
 | is_agentic | false (p. 9 ✓) |
-| ai_measure | "experimental_access" (p. 7 ✓) |
+| ai_measure | "experimental_access" (p. 8 ✓) |
 
 ## The assembled record and its checks
 
-1 task(s), 2 arm(s), 5 result row(s) (2 reference-arm rows, 4 marked main). Quotes found: 54/54.
+1 task(s), 3 arm(s), 14 result row(s) (7 reference-arm rows, 14 marked main). Quotes found: 70/70.
 
 ### Result rows
 
 | task | arm | vs | measure | subgroup | horizon | role | main | n | mean | sd | effect | se | p | source |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| T1 | C |  | Time spent | full sample |  | reference | ✓ |  |  |  |  |  |  | text |
-| T1 | T1 | C | Time spent | full sample |  | main | ✓ |  |  |  | 24 |  | < 0.001 | text |
-| T1 | T1 | C | Time spent | full sample |  | supporting |  |  |  |  | 0.63 |  | < 0.001 | text |
-| T1 | C |  | Final output quality | full sample |  | reference | ✓ |  |  |  |  |  |  | text |
-| T1 | T1 | C | Final output quality | full sample |  | main | ✓ |  |  |  | 0.11 |  | 0.363 | text |
+| T1 | C2 |  | Mean quality at 15-minute intervals | adopters | at 15-minute intervals | reference | ✓ |  |  |  |  |  |  | text |
+| T1 | T1 | C2 | Mean quality at 15-minute intervals | adopters | at 15-minute intervals | main | ✓ |  | 50 |  |  |  |  | text |
+| T1 | C |  | Time spent | full sample | Task 2 | reference | ✓ |  |  |  |  |  |  | text |
+| T1 | T1 | C | Time spent | full sample | Task 2 | main | ✓ |  |  |  | 24 |  | < 0.001 | text |
+| T1 | C2 |  | Time spent | treatment group |  | reference | ✓ |  | 122 |  |  |  |  | text |
+| T1 | T1 | C2 | Time spent | treatment group |  | main | ✓ |  |  |  |  |  |  | text |
+| T1 | C |  | Final output quality | full sample | Task 2 | reference | ✓ |  |  |  |  |  |  | text |
+| T1 | T1 | C | Final output quality | full sample | Task 2 | main | ✓ |  |  |  | 0.11 |  | 0.363 | text |
+| T1 | C |  | Joint distribution of time spent and final quality | full sample |  | reference | ✓ |  |  |  |  |  |  | text |
+| T1 | T1 | C | Joint distribution of time spent and final quality | full sample |  | main | ✓ |  |  |  |  |  | 0.007 | text |
+| T1 | C |  | Performance persistence between tasks | adopters vs control |  | reference | ✓ |  | 0.26 |  |  |  |  | text |
+| T1 | T1 | C | Performance persistence between tasks | adopters vs control |  | main | ✓ |  | 0.09 |  |  |  |  | text |
+| T1 | C2 |  | Correlation between time spent and final quality | treatment group |  | reference | ✓ |  | 0.3 |  |  |  |  | text |
+| T1 | T1 | C2 | Correlation between time spent and final quality | treatment group |  | main | ✓ |  | 0.06 |  |  |  |  | text |
 
-### Checks: 0 failing, 3 warnings
+### Checks: 0 failing, 5 warnings
 
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on out_3
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on out_7
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on out_6
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O7
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O3
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O9
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O8
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O5

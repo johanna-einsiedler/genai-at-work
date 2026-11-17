@@ -2,15 +2,15 @@
  "record_id": "8f5f0d2e244d",
  "title": "AI in Performance Management: AI as a Tool for Instant Assessments and Feedback in the Flow of Employee Transactions",
  "status": "done",
- "at": "2026-11-01 08:13",
+ "at": "2026-11-17 06:59",
  "model": "gemini-3.1-pro-preview",
  "hash": "de773e57b5",
  "usage": {
-  "input_tokens": 8072,
-  "output_tokens": 340,
-  "thinking_tokens": 3224
+  "input_tokens": 6777,
+  "output_tokens": 318,
+  "thinking_tokens": 2260
  },
- "cost": 0.058912,
+ "cost": 0.04449,
  "abstract": {
   "source": "pool",
   "how": "pdf abstract cut short at line 26 (1696 of 739 characters)",
@@ -81,19 +81,18 @@
    "intro_has_number": false,
    "note": null,
    "estimate_ids": [
-    "est_t5_between_k1_main",
-    "est_t5_between_k4_main",
-    "est_t4_k4_main"
+    "Est_k1_between_main",
+    "Est_k4_within_text"
    ],
-   "coverage": "partial",
-   "why": "The means 481.03 and 292.28 are printed exactly for the number of processed applications, but the 4.25 minutes faster is a computed quantity derived from the experimental group's pre- and post-intervention means in seconds, not printed as such in the estimates.",
+   "coverage": "exact",
+   "why": "Est_k1_between_main contains the exact means for processed applications (481.03 for the experimental group and 292.28 for the control group) and Est_k4_within_text contains the exact difference in processing time (4.25 minutes).",
    "number_checks": [
     {
      "number": "481.03",
      "value": 481.03,
      "from": "abstract",
      "found": "exact",
-     "in": "est_t5_between_k1_main",
+     "in": "Est_k1_between_main",
      "field": "mean_treat"
     },
     {
@@ -101,21 +100,21 @@
      "value": 292.28,
      "from": "abstract",
      "found": "exact",
-     "in": "est_t5_between_k1_main",
+     "in": "Est_k1_between_main",
      "field": "mean_ref"
     },
     {
      "number": "4.25",
      "value": 4.25,
      "from": "abstract",
-     "found": null,
-     "in": null,
-     "field": null
+     "found": "exact",
+     "in": "Est_k4_within_text",
+     "field": "effect_reported"
     }
    ],
    "unknown_estimate_ids": [],
    "from_estimands": [],
-   "numbers_found": "2/3",
+   "numbers_found": "3/3",
    "flag": null
   }
  ],
@@ -372,38 +371,27 @@
   }
  ],
  "estimates_claimed": {
-  "est_t5_between_k1_main": [
+  "Est_k1_between_main": [
    "A3"
   ],
-  "est_t5_between_k4_main": [
-   "A3"
-  ],
-  "est_t4_k4_main": [
+  "Est_k4_within_text": [
    "A3"
   ]
  },
  "main_unclaimed": [
-  "est_t4_k1_main",
-  "est_t4_k2_main",
-  "est_t4_k3_main",
-  "est_t4_task_main",
-  "est_t4_contextual_main",
-  "est_t4_cwb_main",
-  "est_t5_between_k2_main",
-  "est_t5_between_k3_main",
-  "est_t5_between_task_main",
-  "est_t5_between_contextual_main",
-  "est_t5_between_cwb_main",
-  "est_t5_within_k1_main",
-  "est_t5_within_k2_main",
-  "est_t5_within_k3_main",
-  "est_t5_within_k4_main",
-  "est_t5_within_task_main",
-  "est_t5_within_contextual_main",
-  "est_t5_within_cwb_main",
-  "est_t6_task_main",
-  "est_t6_contextual_main",
-  "est_t6_cwb_main"
+  "Est_k1_within_main",
+  "Est_k2_between_main",
+  "Est_k2_within_main",
+  "Est_k3_between_main",
+  "Est_k3_within_main",
+  "Est_k4_between_main",
+  "Est_k4_within_main",
+  "Est_tp_between_main",
+  "Est_tp_within_main",
+  "Est_cp_between_main",
+  "Est_cp_within_main",
+  "Est_cwb_between_main",
+  "Est_cwb_within_main"
  ],
  "counts": {
   "sentences": 3,
@@ -412,11 +400,11 @@
   "without_number": 0,
   "intro_gives_number": 0,
   "restated": 0,
-  "exact": 0,
+  "exact": 1,
   "consistent": 0,
-  "partial": 1,
+  "partial": 0,
   "none": 0,
   "numbers_stated": 3,
-  "numbers_found": 2
+  "numbers_found": 3
  }
 }

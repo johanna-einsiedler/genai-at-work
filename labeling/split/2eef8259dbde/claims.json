@@ -2,15 +2,15 @@
  "record_id": "2eef8259dbde",
  "title": "Shifting Work Patterns with Generative AI",
  "status": "done",
- "at": "2026-10-31 03:06",
+ "at": "2026-11-17 06:55",
  "model": "gemini-3.1-pro-preview",
  "hash": "de773e57b5",
  "usage": {
-  "input_tokens": 16068,
-  "output_tokens": 551,
-  "thinking_tokens": 5639
+  "input_tokens": 17969,
+  "output_tokens": 543,
+  "thinking_tokens": 5277
  },
- "cost": 0.106416,
+ "cost": 0.105778,
  "abstract": {
   "source": "pdf",
   "how": "anchored",
@@ -92,11 +92,12 @@
    "intro_has_number": true,
    "note": "The abstract mentions 80% of treated workers used the tool, but the introduction states over 90% used it at least once and usage stabilized at just under 40%.",
    "estimate_ids": [
-    "est_e_o1_t2_iv",
-    "est_e_o18_t2_ols"
+    "E1_1_T2_IV",
+    "E18_1_T2_IV",
+    "E18_1_T2_OLS"
    ],
    "coverage": "partial",
-   "why": "The record prints the 2-hour reduction in email time (Outlook) and the 0.25-hour reduction in total out-of-hours time, but lacks the 80% usage rate among treated workers.",
+   "why": "The record supports the reduction in time with a 2.03-hour IV estimate for Outlook time (rounded to two) and a 0.25-hour OLS estimate for out-of-hours session time, but it lacks the 80% adoption rate among treated workers.",
    "number_checks": [
     {
      "number": "80%",
@@ -111,7 +112,7 @@
      "value": 2.0,
      "from": "abstract",
      "found": "exact",
-     "in": "est_e_o1_t2_iv",
+     "in": "E1_1_T2_IV",
      "field": "text_quote"
     },
     {
@@ -119,7 +120,7 @@
      "value": 2.0,
      "from": "I30",
      "found": "exact",
-     "in": "est_e_o1_t2_iv",
+     "in": "E1_1_T2_IV",
      "field": "text_quote"
     },
     {
@@ -127,7 +128,7 @@
      "value": 17.0,
      "from": "I30",
      "found": "exact",
-     "in": "est_e_o1_t2_iv",
+     "in": "E1_1_T2_IV",
      "field": "text_quote"
     },
     {
@@ -135,21 +136,21 @@
      "value": 0.25,
      "from": "I34",
      "found": "exact",
-     "in": "est_e_o18_t2_ols",
-     "field": "effect_reported"
+     "in": "E18_1_T2_IV",
+     "field": "quote"
     },
     {
      "number": "9%",
      "value": 9.0,
      "from": "I34",
-     "found": "exact",
-     "in": "est_e_o18_t2_ols",
-     "field": "text_quote"
+     "found": null,
+     "in": null,
+     "field": null
     }
    ],
    "unknown_estimate_ids": [],
    "from_estimands": [],
-   "numbers_found": "5/6",
+   "numbers_found": "4/6",
    "flag": null
   },
   {
@@ -174,15 +175,11 @@
    "intro_has_number": false,
    "note": null,
    "estimate_ids": [
-    "est_e_o6_t2_ols",
-    "est_e_o6_t2_iv",
-    "est_e_o9_t2_ols",
-    "est_e_o9_t2_iv",
-    "est_e_o16_t2_ols",
-    "est_e_o16_t2_iv"
+    "E6_1_T2_OLS",
+    "E6_1_T2_IV"
    ],
-   "coverage": "consistent",
-   "why": null,
+   "coverage": "partial",
+   "why": "The record shows no significant effect on the number of unique email threads replied to, but lacks the estimates for Teams meetings and Word documents, which were omitted from the record.",
    "number_checks": [],
    "unknown_estimate_ids": [],
    "from_estimands": [],
@@ -433,64 +430,37 @@
   }
  ],
  "estimates_claimed": {
-  "est_e_o1_t2_iv": [
+  "E1_1_T2_IV": [
    "A3"
   ],
-  "est_e_o18_t2_ols": [
+  "E18_1_T2_IV": [
    "A3"
   ],
-  "est_e_o6_t2_ols": [
+  "E18_1_T2_OLS": [
+   "A3"
+  ],
+  "E6_1_T2_OLS": [
    "A4"
   ],
-  "est_e_o6_t2_iv": [
-   "A4"
-  ],
-  "est_e_o9_t2_ols": [
-   "A4"
-  ],
-  "est_e_o9_t2_iv": [
-   "A4"
-  ],
-  "est_e_o16_t2_ols": [
-   "A4"
-  ],
-  "est_e_o16_t2_iv": [
+  "E6_1_T2_IV": [
    "A4"
   ]
  },
  "main_unclaimed": [
-  "est_e_o1_t2_ols",
-  "est_e_o2_t2_ols",
-  "est_e_o3_t2_ols",
-  "est_e_o4_t2_ols",
-  "est_e_o5_t2_ols",
-  "est_e_o7_t2_ols",
-  "est_e_o8_t2_ols",
-  "est_e_o10_t2_ols",
-  "est_e_o11_t2_ols",
-  "est_e_o12_t2_ols",
-  "est_e_o13_t2_ols",
-  "est_e_o14_t2_ols",
-  "est_e_o15_t2_ols",
-  "est_e_o17_t2_ols",
-  "est_e_o1_t3_dir",
-  "est_e_o1_t3_team",
-  "est_e_o1_t3_int",
-  "est_e_o2_t3_dir",
-  "est_e_o2_t3_team",
-  "est_e_o2_t3_int",
-  "est_e_o3_t3_dir",
-  "est_e_o3_t3_team",
-  "est_e_o3_t3_int",
-  "est_e_o19_td2_ols",
-  "est_e_o20_td2_ols",
-  "est_e_o21_td2_ols",
-  "est_e_o22_td2_ols",
-  "est_e_o23_td2_ols",
-  "est_e_o24_td2_ols",
-  "est_e_o25_td2_ols",
-  "est_e_o26_td2_ols",
-  "est_e_o27_td2_ols"
+  "E1_1_T2_OLS",
+  "E1_7_D4",
+  "E1_8_D4",
+  "E1_9_D4",
+  "E1_10_D4",
+  "E1_11_D4",
+  "E1_12_D4",
+  "E2_1_T2_OLS",
+  "E3_1_T2_OLS",
+  "E4_1_T2_OLS",
+  "E5_1_T2_OLS",
+  "E7_1_T2_OLS",
+  "E8_1_T2_OLS",
+  "E12_1_T2_OLS"
  ],
  "counts": {
   "sentences": 4,
@@ -500,10 +470,10 @@
   "intro_gives_number": 0,
   "restated": 2,
   "exact": 0,
-  "consistent": 1,
-  "partial": 1,
+  "consistent": 0,
+  "partial": 2,
   "none": 0,
   "numbers_stated": 6,
-  "numbers_found": 5
+  "numbers_found": 4
  }
 }

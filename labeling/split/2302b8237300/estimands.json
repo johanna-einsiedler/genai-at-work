@@ -5,14 +5,14 @@
    "page": 5,
    "task_id": "T1",
    "name": "Open-ended innovation challenge",
-   "description": "Participants completed a 90-minute open-ended innovation challenge either individually or in teams, such as developing a novel digital product or reimagining customer service processes.",
-   "sample": "371 mid-career professionals",
+   "description": "Participants completed a 90-minute open-ended innovation challenge (e.g., developing a novel digital product, reimagining customer service processes) either individually or in teams of two, with or without GPT-4 support.",
+   "sample": "371 mid-career professionals in South Korea",
    "check": "page"
   }
  ],
  "arms": [
   {
-   "quote": "Participants completed an open-ended innovation challenge either individually or in teams, with or without GenAI support.",
+   "quote": "Participants completed an open-ended innovation challenge either individually or in teams, with or without GenAI support",
    "page": 2,
    "arm_id": "C",
    "task_ids": [
@@ -21,28 +21,48 @@
    "label": "Individual No AI",
    "is_reference": true,
    "control_type": "no_ai_concurrent",
-   "treatment": "Working individually without GenAI support.",
-   "sample": "Mid-career professionals",
+   "treatment": "Participants worked individually without GenAI support.",
+   "sample": "Mid-career professionals working individually",
    "n": 92,
-   "n_quote": "Individual No AI 92 6.2 / 0.8",
+   "n_quote": "Individual No AI 92",
    "n_page": 6,
-   "check": "page",
+   "model_quote": "Participants engaged in a complex, open-ended innovation challenge either individually or in teams, with or without GenAI support.",
+   "check": "snapped",
    "n_check": "page"
   },
   {
-   "quote": "Participants completed an open-ended innovation challenge either individually or in teams, with or without GenAI support.",
+   "quote": "Participants completed an open-ended innovation challenge either individually or in teams, with or without GenAI support",
    "page": 2,
-   "arm_id": "T1",
+   "arm_id": "C2",
    "task_ids": [
     "T1"
    ],
    "label": "Team No AI",
+   "is_reference": true,
+   "control_type": "no_ai_concurrent",
+   "treatment": "Participants worked in dyads without GenAI support.",
+   "sample": "Mid-career professionals working in dyads",
+   "n": 95,
+   "n_quote": "Team No AI 95",
+   "n_page": 6,
+   "model_quote": "Participants engaged in a complex, open-ended innovation challenge either individually or in teams, with or without GenAI support.",
+   "check": "snapped",
+   "n_check": "page"
+  },
+  {
+   "quote": "Those assigned to the AI condition then undertook a 45-minute training module on prompt engineering and hands-on interaction with GPT-4.",
+   "page": 5,
+   "arm_id": "T1",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Individual AI",
    "is_reference": false,
    "control_type": null,
-   "treatment": "Working in dyads without GenAI support.",
-   "sample": "Mid-career professionals",
-   "n": 95,
-   "n_quote": "Team No AI 95 6.5 / 0.9",
+   "treatment": "Participants received a 45-minute training module on prompt engineering and worked individually with hands-on interaction with GPT-4.",
+   "sample": "Mid-career professionals working individually",
+   "n": 90,
+   "n_quote": "Individual AI 90",
    "n_page": 6,
    "check": "page",
    "n_check": "page"
@@ -54,31 +74,13 @@
    "task_ids": [
     "T1"
    ],
-   "label": "Individual AI",
-   "is_reference": false,
-   "control_type": null,
-   "treatment": "Working individually with a 45-minute training module on prompt engineering and access to GPT-4.",
-   "sample": "Mid-career professionals",
-   "n": 90,
-   "n_quote": "Individual AI 90 7.3 / 0.7",
-   "n_page": 6,
-   "check": "page",
-   "n_check": "page"
-  },
-  {
-   "quote": "Those assigned to the AI condition then undertook a 45-minute training module on prompt engineering and hands-on interaction with GPT-4.",
-   "page": 5,
-   "arm_id": "T3",
-   "task_ids": [
-    "T1"
-   ],
    "label": "Team AI",
    "is_reference": false,
    "control_type": null,
-   "treatment": "Working in dyads with a 45-minute training module on prompt engineering and access to GPT-4.",
-   "sample": "Mid-career professionals",
+   "treatment": "Participants received a 45-minute training module on prompt engineering and worked in dyads with hands-on interaction with GPT-4.",
+   "sample": "Mid-career professionals working in dyads",
    "n": 94,
-   "n_quote": "Team AI 94 7.5 / 0.6",
+   "n_quote": "Team AI 94",
    "n_page": 6,
    "check": "page",
    "n_check": "page"
@@ -89,7 +91,7 @@
    "quote": "Innovation outcomes were assessed by independent expert raters who evaluated each solution based on quality, novelty, and feasibility using a 10-point Likert scale",
    "page": 5,
    "outcome_id": "O1",
-   "measure": "Quality",
+   "measure": "Solution quality",
    "unit": "10-point Likert scale",
    "direction": "up",
    "how_measured": "Evaluated by independent expert raters blind to participant conditions.",
@@ -97,13 +99,15 @@
    "measure_kind": "rating",
    "outcome_class": "performance",
    "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
    "check": "page"
   },
   {
    "quote": "Innovation outcomes were assessed by independent expert raters who evaluated each solution based on quality, novelty, and feasibility using a 10-point Likert scale",
    "page": 5,
    "outcome_id": "O2",
-   "measure": "Novelty",
+   "measure": "Solution novelty",
    "unit": "10-point Likert scale",
    "direction": "up",
    "how_measured": "Evaluated by independent expert raters blind to participant conditions.",
@@ -111,13 +115,15 @@
    "measure_kind": "rating",
    "outcome_class": "performance",
    "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
    "check": "page"
   },
   {
    "quote": "Innovation outcomes were assessed by independent expert raters who evaluated each solution based on quality, novelty, and feasibility using a 10-point Likert scale",
    "page": 5,
    "outcome_id": "O3",
-   "measure": "Feasibility",
+   "measure": "Solution feasibility",
    "unit": "10-point Likert scale",
    "direction": "up",
    "how_measured": "Evaluated by independent expert raters blind to participant conditions.",
@@ -125,414 +131,628 @@
    "measure_kind": "rating",
    "outcome_class": "performance",
    "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
    "check": "page"
   },
   {
    "quote": "Cross-functional knowledge integration was also evaluated by experts, who judged the extent to which technical and commercial perspectives were jointly represented.",
    "page": 5,
    "outcome_id": "O4",
-   "measure": "Integration",
-   "unit": "1 to 7 index",
+   "measure": "Cross-functional knowledge integration",
+   "unit": "1 to 7 scale",
    "direction": "up",
-   "how_measured": "Evaluated by experts rating the balance of functional integration.",
+   "how_measured": "Evaluated by experts using a balance index from 1 (functionally skewed) to 7 (fully integrated).",
    "finding_type": "productivity_quality",
    "measure_kind": "rating",
    "outcome_class": "performance",
    "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
    "check": "page"
   },
   {
-   "quote": "Emotional engagement was measured by comparing participants’ pre- and post-task self-reports of affective states. Positive emotions like excitement and motivation",
+   "quote": "Positive emotions like excitement and motivation, as well as negative emotions such as frustration and anxiety, were assessed on a 7-point Likert scale.",
    "page": 6,
    "outcome_id": "O5",
-   "measure": "Positive Emotion Change",
-   "unit": "7-point Likert scale change",
+   "measure": "Positive emotional engagement",
+   "unit": "Change score on a 7-point Likert scale",
    "direction": "up",
-   "how_measured": "Change scores computed from pre- and post-task self-reports.",
+   "how_measured": "Computed from pre- and post-task self-reports of affective states.",
    "finding_type": "secondary_outcome",
    "measure_kind": null,
    "outcome_class": "subjective",
    "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
    "check": "page"
   },
   {
-   "quote": "Emotional engagement was measured by comparing participants’ pre- and post-task self-reports of affective states. ... negative emotions such as frustration and anxiety",
+   "quote": "Positive emotions like excitement and motivation, as well as negative emotions such as frustration and anxiety, were assessed on a 7-point Likert scale.",
    "page": 6,
    "outcome_id": "O6",
-   "measure": "Negative Emotion Change",
-   "unit": "7-point Likert scale change",
+   "measure": "Negative emotional engagement",
+   "unit": "Change score on a 7-point Likert scale",
    "direction": "down",
-   "how_measured": "Change scores computed from pre- and post-task self-reports.",
+   "how_measured": "Computed from pre- and post-task self-reports of affective states.",
    "finding_type": "secondary_outcome",
    "measure_kind": null,
    "outcome_class": "subjective",
    "measured_on": "worker",
-   "check": "fragments"
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
   }
  ],
  "estimands": [
   {
-   "quote": "Individuals using GenAI outperformed those without it (β = 0.41, p < .01), and teams using GenAI achieved the strongest results overall (β = 0.58, p < .001).",
+   "quote": "Two-way ANOVA and regression analyses confirmed that GenAI significantly improved performance outcomes (see Table 3).",
    "page": 6,
-   "estimand_id": "E1",
-   "task_id": "T1",
-   "arm_id": "T2",
-   "vs_arm_id": "C",
-   "outcome_id": "O1",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "estimand_type": "itt",
-   "exhibits": [
-    "Table 3"
-   ],
-   "statement": "In T1, T2 versus C1 on Quality, for full sample",
-   "check": "page"
-  },
-  {
-   "quote": "Teams without GenAI did not significantly outperform individuals without it (β = 0.11, n.s.), suggesting that collaboration alone does not drive performance gains.",
-   "page": 6,
-   "estimand_id": "E2",
+   "estimand_id": "E1_1",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
    "outcome_id": "O1",
-   "subgroup": "full sample",
+   "subgroup": "Full sample",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
-   "estimand_type": "itt",
+   "contrast_type_proposed": null,
    "exhibits": [
-    "Table 3"
+    "Table 2",
+    "Table 3",
+    "Table 6"
    ],
-   "statement": "In T1, T1 versus C1 on Quality, for full sample",
-   "check": "page",
-   "contrast_type_model": "other"
+   "statement": "In Open-ended innovation challenge, Individual AI versus Individual No AI on Solution quality, for Full sample",
+   "check": "page"
   },
   {
-   "quote": "Notably, participants using GenAI consistently outperformed those in non-AI conditions in terms of solution quality, novelty, feasibility, and cross-functional knowledge integration.",
+   "quote": "Table 2 summarizes the descriptive results across the four experimental conditions. Notably, participants using GenAI consistently outperformed those in non-AI conditions",
    "page": 6,
-   "estimand_id": "E3",
+   "estimand_id": "E1_2",
    "task_id": "T1",
-   "arm_id": "T3",
-   "vs_arm_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
    "outcome_id": "O1",
-   "subgroup": "full sample",
+   "subgroup": "Full sample",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
-   "estimand_type": "itt",
+   "contrast_type_proposed": null,
    "exhibits": [
-    "Table 2"
+    "Table 2",
+    "Table 6"
    ],
-   "statement": "In T1, T3 versus T1 on Quality, for full sample",
-   "check": "page"
-  },
-  {
-   "quote": "Two-way ANOVA and regression analyses confirmed that GenAI significantly improved performance outcomes (see Table 3).",
-   "page": 6,
-   "estimand_id": "E4",
-   "task_id": "T1",
-   "arm_id": "T2",
-   "vs_arm_id": "C",
-   "outcome_id": "O2",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "estimand_type": "itt",
-   "exhibits": [
-    "Table 3"
-   ],
-   "statement": "In T1, T2 versus C1 on Novelty, for full sample",
-   "check": "page"
-  },
-  {
-   "quote": "Two-way ANOVA and regression analyses confirmed that GenAI significantly improved performance outcomes (see Table 3).",
-   "page": 6,
-   "estimand_id": "E5",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O2",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "estimand_type": "itt",
-   "exhibits": [
-    "Table 3"
-   ],
-   "statement": "In T1, T1 versus C1 on Novelty, for full sample",
-   "check": "page",
-   "contrast_type_model": "other"
-  },
-  {
-   "quote": "Notably, participants using GenAI consistently outperformed those in non-AI conditions in terms of solution quality, novelty, feasibility, and cross-functional knowledge integration.",
-   "page": 6,
-   "estimand_id": "E6",
-   "task_id": "T1",
-   "arm_id": "T3",
-   "vs_arm_id": "T1",
-   "outcome_id": "O2",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "estimand_type": "itt",
-   "exhibits": [
-    "Table 2"
-   ],
-   "statement": "In T1, T3 versus T1 on Novelty, for full sample",
-   "check": "page"
-  },
-  {
-   "quote": "Two-way ANOVA and regression analyses confirmed that GenAI significantly improved performance outcomes (see Table 3).",
-   "page": 6,
-   "estimand_id": "E7",
-   "task_id": "T1",
-   "arm_id": "T2",
-   "vs_arm_id": "C",
-   "outcome_id": "O3",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "estimand_type": "itt",
-   "exhibits": [
-    "Table 3"
-   ],
-   "statement": "In T1, T2 versus C1 on Feasibility, for full sample",
-   "check": "page"
-  },
-  {
-   "quote": "Two-way ANOVA and regression analyses confirmed that GenAI significantly improved performance outcomes (see Table 3).",
-   "page": 6,
-   "estimand_id": "E8",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O3",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "estimand_type": "itt",
-   "exhibits": [
-    "Table 3"
-   ],
-   "statement": "In T1, T1 versus C1 on Feasibility, for full sample",
-   "check": "page",
-   "contrast_type_model": "other"
-  },
-  {
-   "quote": "Notably, participants using GenAI consistently outperformed those in non-AI conditions in terms of solution quality, novelty, feasibility, and cross-functional knowledge integration.",
-   "page": 6,
-   "estimand_id": "E9",
-   "task_id": "T1",
-   "arm_id": "T3",
-   "vs_arm_id": "T1",
-   "outcome_id": "O3",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "estimand_type": "itt",
-   "exhibits": [
-    "Table 2"
-   ],
-   "statement": "In T1, T3 versus T1 on Feasibility, for full sample",
-   "check": "page"
-  },
-  {
-   "quote": "Two-way ANOVA and regression analyses confirmed that GenAI significantly improved performance outcomes (see Table 3).",
-   "page": 6,
-   "estimand_id": "E10",
-   "task_id": "T1",
-   "arm_id": "T2",
-   "vs_arm_id": "C",
-   "outcome_id": "O4",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "estimand_type": "itt",
-   "exhibits": [
-    "Table 3"
-   ],
-   "statement": "In T1, T2 versus C1 on Integration, for full sample",
-   "check": "page"
-  },
-  {
-   "quote": "Two-way ANOVA and regression analyses confirmed that GenAI significantly improved performance outcomes (see Table 3).",
-   "page": 6,
-   "estimand_id": "E11",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O4",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "estimand_type": "itt",
-   "exhibits": [
-    "Table 3"
-   ],
-   "statement": "In T1, T1 versus C1 on Integration, for full sample",
-   "check": "page",
-   "contrast_type_model": "other"
-  },
-  {
-   "quote": "Notably, participants using GenAI consistently outperformed those in non-AI conditions in terms of solution quality, novelty, feasibility, and cross-functional knowledge integration.",
-   "page": 6,
-   "estimand_id": "E12",
-   "task_id": "T1",
-   "arm_id": "T3",
-   "vs_arm_id": "T1",
-   "outcome_id": "O4",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "estimand_type": "itt",
-   "exhibits": [
-    "Table 2"
-   ],
-   "statement": "In T1, T3 versus T1 on Integration, for full sample",
-   "check": "page"
-  },
-  {
-   "quote": "Emotional engagement also systematically differed, as individuals and teams using GenAI reported substantial increases in positive emotions.",
-   "page": 6,
-   "estimand_id": "E13",
-   "task_id": "T1",
-   "arm_id": "T2",
-   "vs_arm_id": "C",
-   "outcome_id": "O5",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "estimand_type": "itt",
-   "exhibits": [
-    "Table 2"
-   ],
-   "statement": "In T1, T2 versus C1 on Positive Emotion Change, for full sample",
-   "check": "page"
-  },
-  {
-   "quote": "Emotional engagement also systematically differed, as individuals and teams using GenAI reported substantial increases in positive emotions.",
-   "page": 6,
-   "estimand_id": "E14",
-   "task_id": "T1",
-   "arm_id": "T3",
-   "vs_arm_id": "T1",
-   "outcome_id": "O5",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "estimand_type": "itt",
-   "exhibits": [
-    "Table 2"
-   ],
-   "statement": "In T1, T3 versus T1 on Positive Emotion Change, for full sample",
-   "check": "page"
-  },
-  {
-   "quote": "However, they also experienced somewhat greater frustration and anxiety compared to the baseline, reflecting the emotionally complex nature of accommodation.",
-   "page": 6,
-   "estimand_id": "E15",
-   "task_id": "T1",
-   "arm_id": "T2",
-   "vs_arm_id": "C",
-   "outcome_id": "O6",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "estimand_type": "itt",
-   "exhibits": [
-    "Table 2"
-   ],
-   "statement": "In T1, T2 versus C1 on Negative Emotion Change, for full sample",
-   "check": "page"
-  },
-  {
-   "quote": "However, they also experienced somewhat greater frustration and anxiety compared to the baseline, reflecting the emotionally complex nature of accommodation.",
-   "page": 6,
-   "estimand_id": "E16",
-   "task_id": "T1",
-   "arm_id": "T3",
-   "vs_arm_id": "T1",
-   "outcome_id": "O6",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "estimand_type": "itt",
-   "exhibits": [
-    "Table 2"
-   ],
-   "statement": "In T1, T3 versus T1 on Negative Emotion Change, for full sample",
+   "statement": "In Open-ended innovation challenge, Team AI versus Team No AI on Solution quality, for Full sample",
    "check": "page"
   },
   {
    "quote": "Individuals using GenAI outperformed those without it (β = 0.41, p < .01), and teams using GenAI achieved the strongest results overall (β = 0.58, p < .001).",
    "page": 6,
-   "estimand_id": "E17",
+   "estimand_id": "E1_3",
    "task_id": "T1",
-   "arm_id": "T3",
-   "vs_arm_id": "T2",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
    "outcome_id": "O1",
-   "subgroup": "full sample",
+   "subgroup": "Team vs Individual",
    "horizon": null,
    "contrast_type": "interaction",
-   "estimand_type": "itt",
+   "contrast_type_proposed": null,
    "exhibits": [
     "Table 3"
    ],
-   "statement": "In T1, T3 versus T2 on Quality, for full sample",
+   "statement": "In Open-ended innovation challenge, Individual AI versus Individual No AI on Solution quality, for Team vs Individual",
+   "check": "page"
+  },
+  {
+   "quote": "Causal mediation analysis revealed that accommodation mediated the relationship between GenAI use and innovation outcomes (see Table 4).",
+   "page": 6,
+   "estimand_id": "E1_4",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Indirect effect via Accommodation",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4",
+    "Table 6"
+   ],
+   "statement": "In Open-ended innovation challenge, Individual AI versus Individual No AI on Solution quality, for Indirect effect via Accommodation",
+   "check": "page"
+  },
+  {
+   "quote": "Causal mediation analysis revealed that accommodation mediated the relationship between GenAI use and innovation outcomes (see Table 4).",
+   "page": 6,
+   "estimand_id": "E1_5",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Direct effect of GenAI",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In Open-ended innovation challenge, Individual AI versus Individual No AI on Solution quality, for Direct effect of GenAI",
+   "check": "page"
+  },
+  {
+   "quote": "Moderated mediation analysis showed that positive emotional engagement amplified the effects of accommodation (see Table 5).",
+   "page": 7,
+   "estimand_id": "E1_6",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Moderated indirect effect by positive emotional engagement",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "In Open-ended innovation challenge, Individual AI versus Individual No AI on Solution quality, for Moderated indirect effect by positive emotional engagement",
    "check": "page"
   },
   {
    "quote": "Two-way ANOVA and regression analyses confirmed that GenAI significantly improved performance outcomes (see Table 3).",
    "page": 6,
-   "estimand_id": "E18",
+   "estimand_id": "E2_1",
    "task_id": "T1",
-   "arm_id": "T3",
-   "vs_arm_id": "T2",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
    "outcome_id": "O2",
-   "subgroup": "full sample",
+   "subgroup": "Full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2",
+    "Table 3"
+   ],
+   "statement": "In Open-ended innovation challenge, Individual AI versus Individual No AI on Solution novelty, for Full sample",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 summarizes the descriptive results across the four experimental conditions. Notably, participants using GenAI consistently outperformed those in non-AI conditions",
+   "page": 6,
+   "estimand_id": "E2_2",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O2",
+   "subgroup": "Full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Open-ended innovation challenge, Team AI versus Team No AI on Solution novelty, for Full sample",
+   "check": "page"
+  },
+  {
+   "quote": "Individuals using GenAI outperformed those without it (β = 0.41, p < .01), and teams using GenAI achieved the strongest results overall (β = 0.58, p < .001).",
+   "page": 6,
+   "estimand_id": "E2_3",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "Team vs Individual",
    "horizon": null,
    "contrast_type": "interaction",
-   "estimand_type": "itt",
+   "contrast_type_proposed": null,
    "exhibits": [
     "Table 3"
    ],
-   "statement": "In T1, T3 versus T2 on Novelty, for full sample",
+   "statement": "In Open-ended innovation challenge, Individual AI versus Individual No AI on Solution novelty, for Team vs Individual",
+   "check": "page"
+  },
+  {
+   "quote": "Specifically, accommodation explained 37 % of GenAI ’ s indirect effect on novelty and 29 % of its effect on integration.",
+   "page": 6,
+   "estimand_id": "E2_4",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "Indirect effect via Accommodation",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4",
+    "Table 6"
+   ],
+   "statement": "In Open-ended innovation challenge, Individual AI versus Individual No AI on Solution novelty, for Indirect effect via Accommodation",
+   "check": "page"
+  },
+  {
+   "quote": "Causal mediation analysis revealed that accommodation mediated the relationship between GenAI use and innovation outcomes (see Table 4).",
+   "page": 6,
+   "estimand_id": "E2_5",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "Direct effect of GenAI",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In Open-ended innovation challenge, Individual AI versus Individual No AI on Solution novelty, for Direct effect of GenAI",
+   "check": "page"
+  },
+  {
+   "quote": "Moderated mediation analysis showed that positive emotional engagement amplified the effects of accommodation (see Table 5).",
+   "page": 7,
+   "estimand_id": "E2_6",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "Moderated indirect effect by positive emotional engagement",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "In Open-ended innovation challenge, Individual AI versus Individual No AI on Solution novelty, for Moderated indirect effect by positive emotional engagement",
    "check": "page"
   },
   {
    "quote": "Two-way ANOVA and regression analyses confirmed that GenAI significantly improved performance outcomes (see Table 3).",
    "page": 6,
-   "estimand_id": "E19",
+   "estimand_id": "E3_1",
    "task_id": "T1",
-   "arm_id": "T3",
-   "vs_arm_id": "T2",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
    "outcome_id": "O3",
-   "subgroup": "full sample",
+   "subgroup": "Full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2",
+    "Table 3"
+   ],
+   "statement": "In Open-ended innovation challenge, Individual AI versus Individual No AI on Solution feasibility, for Full sample",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 summarizes the descriptive results across the four experimental conditions. Notably, participants using GenAI consistently outperformed those in non-AI conditions",
+   "page": 6,
+   "estimand_id": "E3_2",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O3",
+   "subgroup": "Full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Open-ended innovation challenge, Team AI versus Team No AI on Solution feasibility, for Full sample",
+   "check": "page"
+  },
+  {
+   "quote": "Individuals using GenAI outperformed those without it (β = 0.41, p < .01), and teams using GenAI achieved the strongest results overall (β = 0.58, p < .001).",
+   "page": 6,
+   "estimand_id": "E3_3",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "Team vs Individual",
    "horizon": null,
    "contrast_type": "interaction",
-   "estimand_type": "itt",
+   "contrast_type_proposed": null,
    "exhibits": [
     "Table 3"
    ],
-   "statement": "In T1, T3 versus T2 on Feasibility, for full sample",
+   "statement": "In Open-ended innovation challenge, Individual AI versus Individual No AI on Solution feasibility, for Team vs Individual",
+   "check": "page"
+  },
+  {
+   "quote": "Causal mediation analysis revealed that accommodation mediated the relationship between GenAI use and innovation outcomes (see Table 4).",
+   "page": 6,
+   "estimand_id": "E3_4",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "Indirect effect via Accommodation",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In Open-ended innovation challenge, Individual AI versus Individual No AI on Solution feasibility, for Indirect effect via Accommodation",
+   "check": "page"
+  },
+  {
+   "quote": "Causal mediation analysis revealed that accommodation mediated the relationship between GenAI use and innovation outcomes (see Table 4).",
+   "page": 6,
+   "estimand_id": "E3_5",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "Direct effect of GenAI",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In Open-ended innovation challenge, Individual AI versus Individual No AI on Solution feasibility, for Direct effect of GenAI",
+   "check": "page"
+  },
+  {
+   "quote": "Moderated mediation analysis showed that positive emotional engagement amplified the effects of accommodation (see Table 5).",
+   "page": 7,
+   "estimand_id": "E3_6",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "Moderated indirect effect by positive emotional engagement",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "In Open-ended innovation challenge, Individual AI versus Individual No AI on Solution feasibility, for Moderated indirect effect by positive emotional engagement",
+   "check": "page"
+  },
+  {
+   "quote": "In contrast, assimilation did not significantly mediate novelty but was linked to feasibility.",
+   "page": 6,
+   "estimand_id": "E3_7",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "Indirect effect via Assimilation",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In Open-ended innovation challenge, Individual AI versus Individual No AI on Solution feasibility, for Indirect effect via Assimilation",
    "check": "page"
   },
   {
    "quote": "Two-way ANOVA and regression analyses confirmed that GenAI significantly improved performance outcomes (see Table 3).",
    "page": 6,
-   "estimand_id": "E20",
+   "estimand_id": "E4_1",
    "task_id": "T1",
-   "arm_id": "T3",
-   "vs_arm_id": "T2",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
    "outcome_id": "O4",
-   "subgroup": "full sample",
+   "subgroup": "Full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2",
+    "Table 3",
+    "Table 6"
+   ],
+   "statement": "In Open-ended innovation challenge, Individual AI versus Individual No AI on Cross-functional knowledge integration, for Full sample",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 summarizes the descriptive results across the four experimental conditions. Notably, participants using GenAI consistently outperformed those in non-AI conditions",
+   "page": 6,
+   "estimand_id": "E4_2",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O4",
+   "subgroup": "Full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2",
+    "Table 6"
+   ],
+   "statement": "In Open-ended innovation challenge, Team AI versus Team No AI on Cross-functional knowledge integration, for Full sample",
+   "check": "page"
+  },
+  {
+   "quote": "Individuals using GenAI outperformed those without it (β = 0.41, p < .01), and teams using GenAI achieved the strongest results overall (β = 0.58, p < .001).",
+   "page": 6,
+   "estimand_id": "E4_3",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "Team vs Individual",
    "horizon": null,
    "contrast_type": "interaction",
-   "estimand_type": "itt",
+   "contrast_type_proposed": null,
    "exhibits": [
     "Table 3"
    ],
-   "statement": "In T1, T3 versus T2 on Integration, for full sample",
+   "statement": "In Open-ended innovation challenge, Individual AI versus Individual No AI on Cross-functional knowledge integration, for Team vs Individual",
+   "check": "page"
+  },
+  {
+   "quote": "Specifically, accommodation explained 37 % of GenAI ’ s indirect effect on novelty and 29 % of its effect on integration.",
+   "page": 6,
+   "estimand_id": "E4_4",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "Indirect effect via Accommodation",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4",
+    "Table 6"
+   ],
+   "statement": "In Open-ended innovation challenge, Individual AI versus Individual No AI on Cross-functional knowledge integration, for Indirect effect via Accommodation",
+   "check": "page"
+  },
+  {
+   "quote": "Causal mediation analysis revealed that accommodation mediated the relationship between GenAI use and innovation outcomes (see Table 4).",
+   "page": 6,
+   "estimand_id": "E4_5",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "Direct effect of GenAI",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In Open-ended innovation challenge, Individual AI versus Individual No AI on Cross-functional knowledge integration, for Direct effect of GenAI",
+   "check": "page"
+  },
+  {
+   "quote": "Moderated mediation analysis showed that positive emotional engagement amplified the effects of accommodation (see Table 5).",
+   "page": 7,
+   "estimand_id": "E4_6",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "Moderated indirect effect by positive emotional engagement",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "In Open-ended innovation challenge, Individual AI versus Individual No AI on Cross-functional knowledge integration, for Moderated indirect effect by positive emotional engagement",
+   "check": "page"
+  },
+  {
+   "quote": "Contrary to our expectations, H2 – 3 was not supported, as team accommodation did not produce significantly higher levels of cross-functional knowledge integration than individual accommodation.",
+   "page": 7,
+   "estimand_id": "E4_7",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "T1",
+   "outcome_id": "O4",
+   "subgroup": "Accommodative users",
+   "horizon": null,
+   "contrast_type": "other",
+   "contrast_type_proposed": "team_vs_individual_with_ai",
+   "exhibits": [
+    "Table 6"
+   ],
+   "statement": "In Open-ended innovation challenge, Team AI versus Individual AI on Cross-functional knowledge integration, for Accommodative users",
+   "check": "page"
+  },
+  {
+   "quote": "Emotional engagement also systematically differed, as individuals and teams using GenAI reported substantial increases in positive emotions.",
+   "page": 6,
+   "estimand_id": "E5_1",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O5",
+   "subgroup": "Full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Open-ended innovation challenge, Individual AI versus Individual No AI on Positive emotional engagement, for Full sample",
+   "check": "page"
+  },
+  {
+   "quote": "As shown in Table 2 , team-based GenAI users exhibited the strongest outcomes overall, combining the highest quality solution... with the largest positive emotional shift",
+   "page": 6,
+   "estimand_id": "E5_2",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O5",
+   "subgroup": "Full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2",
+    "Table 6"
+   ],
+   "statement": "In Open-ended innovation challenge, Team AI versus Team No AI on Positive emotional engagement, for Full sample",
+   "check": "fragments"
+  },
+  {
+   "quote": "These emotional shifts were analyzed as both outcomes and moderators of cognitive strategies. Consistent with theory, we anticipated that accommodation would produce more emotionally activating experiences than assimilation.",
+   "page": 6,
+   "estimand_id": "E5_3",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O5",
+   "subgroup": "Accommodative vs Assimilative strategies",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 6"
+   ],
+   "statement": "In Open-ended innovation challenge, Individual AI versus Individual No AI on Positive emotional engagement, for Accommodative vs Assimilative strategies",
+   "check": "page"
+  },
+  {
+   "quote": "However, they also experienced somewhat greater frustration and anxiety compared to the baseline, reflecting the emotionally complex nature of accommodation.",
+   "page": 6,
+   "estimand_id": "E6_1",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O6",
+   "subgroup": "Full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Open-ended innovation challenge, Individual AI versus Individual No AI on Negative emotional engagement, for Full sample",
+   "check": "page"
+  },
+  {
+   "quote": "However, they also experienced somewhat greater frustration and anxiety compared to the baseline, reflecting the emotionally complex nature of accommodation.",
+   "page": 6,
+   "estimand_id": "E6_2",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O6",
+   "subgroup": "Full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Open-ended innovation challenge, Team AI versus Team No AI on Negative emotional engagement, for Full sample",
    "check": "page"
   }
  ]

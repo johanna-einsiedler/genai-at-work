@@ -1,51 +1,51 @@
 {
  "tasks": [
   {
-   "quote": "we designed a randomized online experiment outside firms in which high school-educated and postsecondary-educated adults complete the same incentivized business problem-solving task either with or without access to a GPT-based assistant.",
-   "page": 2,
+   "quote": "The task involves solving a realistic hypothetical business scenario: participants receive an email from their boss, and to answer it they must analyze several sources of information. They must write a reply to the email that diagnoses the problem and proposes a solution.",
+   "page": 3,
    "task_id": "T1",
    "name": "Business problem-solving task",
-   "description": "An incentivized, workplace-relevant task where participants diagnose a business problem and propose a solution based on an email and an attached report, followed by a non-AI-assisted module with recall and diagnostic questions.",
-   "sample": "1,174 adults aged 25-45 from Argentina (low and high education)",
+   "description": "Participants complete a simulated workplace scenario by analyzing attached data and replying to an email to diagnose a business problem and propose a solution. Immediately after the task, all participants completed a non-AI-assisted follow-up module to measure short-run unassisted performance on the root cause and recall questions.",
+   "sample": "1,174 adults aged 25 to 45 from Argentina (low and high education)",
    "check": "page"
   }
  ],
  "arms": [
   {
-   "quote": "those in the control group completed the same task without access to the assistant.",
-   "page": 7,
+   "quote": "while those in the control group completed the same task without access to the assistant.",
+   "page": 8,
    "arm_id": "C",
    "task_ids": [
     "T1"
    ],
-   "label": "Control",
+   "label": "Control group",
    "is_reference": true,
    "control_type": "no_ai_concurrent",
    "treatment": "Completed the task without access to the AI assistant.",
    "sample": "Adults aged 25-45 from Argentina",
    "n": 612,
-   "n_quote": "Observations 612",
+   "n_quote": "Observations 612 562",
    "n_page": 38,
    "check": "not_found",
    "n_check": "other_page"
   },
   {
    "quote": "those in the treatment group had access to an AI assistant to complete the task",
-   "page": 7,
+   "page": 8,
    "arm_id": "T1",
    "task_ids": [
     "T1"
    ],
-   "label": "Treatment",
+   "label": "Treatment group",
    "is_reference": false,
    "control_type": null,
-   "treatment": "Completed the task with access to an OpenAI GPT-4.1-based AI assistant embedded in the experiment interface.",
+   "treatment": "Completed the task with access to an OpenAI GPT-4-mini-based AI assistant embedded in the experimental platform.",
    "sample": "Adults aged 25-45 from Argentina",
    "n": 562,
-   "n_quote": "Observations 562",
+   "n_quote": "Observations 612 562",
    "n_page": 38,
-   "check": "other_page",
-   "n_check": "elsewhere"
+   "check": "page",
+   "n_check": "other_page"
   }
  ],
  "outcomes": [
@@ -53,14 +53,16 @@
    "quote": "The main performance measure is an overall score, calculated as a weighted average of the two components (two thirds content, one third writing).",
    "page": 9,
    "outcome_id": "O1",
-   "measure": "Overall score",
+   "measure": "Overall task score",
    "unit": "z-score",
    "direction": "up",
-   "how_measured": "AI-assisted scoring (weighted average of content and writing)",
+   "how_measured": "AI-assisted scoring procedure grading the content and writing on a rubric.",
    "finding_type": "productivity_quality",
    "measure_kind": "rating",
    "outcome_class": "performance",
    "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
    "check": "other_page"
   },
   {
@@ -70,11 +72,13 @@
    "measure": "Writing score",
    "unit": "z-score",
    "direction": "up",
-   "how_measured": "AI-assisted scoring based on spelling, clarity, organization, and tone",
+   "how_measured": "AI-assisted scoring procedure assessing spelling, clarity, organization, and tone.",
    "finding_type": "productivity_quality",
    "measure_kind": "rating",
    "outcome_class": "performance",
    "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
    "check": "other_page"
   },
   {
@@ -84,25 +88,29 @@
    "measure": "Content score",
    "unit": "z-score",
    "direction": "up",
-   "how_measured": "AI-assisted scoring for diagnosing the problem and proposing a solution",
+   "how_measured": "AI-assisted scoring procedure assessing problem diagnosis and proposed solution.",
    "finding_type": "productivity_quality",
    "measure_kind": "rating",
    "outcome_class": "performance",
    "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
    "check": "fragments"
   },
   {
-   "quote": "we also analyze each dimension (content and writing) separately, and construct an indicator variable for whether the participant correctly identified the root cause of the problem.",
+   "quote": "construct an indicator variable for whether the participant correctly identified the root cause of the problem.",
    "page": 9,
    "outcome_id": "O4",
    "measure": "Detected root cause",
-   "unit": "indicator",
+   "unit": "0/1",
    "direction": "up",
-   "how_measured": "AI-assisted scoring of correctly identifying the problem's root cause",
+   "how_measured": "Binary indicator based on AI-assisted grading of the response.",
    "finding_type": "productivity_quality",
    "measure_kind": "pass_rate",
    "outcome_class": "performance",
    "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
    "check": "other_page"
   },
   {
@@ -112,136 +120,108 @@
    "measure": "Duration",
    "unit": "minutes",
    "direction": "down",
-   "how_measured": "Time spent on the experimental platform",
+   "how_measured": "Time recorded by the experimental platform.",
    "finding_type": "productivity_time",
    "measure_kind": "duration",
    "outcome_class": "performance",
    "measured_on": "worker",
-   "check": "other_page"
-  },
-  {
-   "quote": "we construct an overall follow-up score that assigns half the weight to the performance in the open-ended question and one quarter to each multiple-choice question.",
-   "page": 10,
-   "outcome_id": "O6",
-   "measure": "Overall score",
-   "unit": "z-score",
-   "direction": "up",
-   "how_measured": "Weighted average of follow-up open-ended and multiple-choice answers",
-   "finding_type": "productivity_quality",
-   "measure_kind": null,
-   "outcome_class": "learning",
-   "measured_on": "output",
-   "check": "other_page"
-  },
-  {
-   "quote": "a weighted average of the score on an open-ended question (graded on a 0–2 scale) and two binary indicators for correct answers to multiple-choice questions.",
-   "page": 10,
-   "outcome_id": "O7",
-   "measure": "Open-ended score",
-   "unit": "z-score",
-   "direction": "up",
-   "how_measured": "AI-assisted scoring of follow-up open-ended response",
-   "finding_type": "productivity_quality",
-   "measure_kind": null,
-   "outcome_class": "learning",
-   "measured_on": "output",
-   "check": "other_page"
-  },
-  {
-   "quote": "they were presented with two multiple-choice questions: one assessing their interpretation of the figure from the task, and another probing factual recall",
-   "page": 9,
-   "outcome_id": "O8",
-   "measure": "Multiple-choice score",
-   "unit": "z-score",
-   "direction": "up",
-   "how_measured": "Sum of correct answers on follow-up multiple-choice questions",
-   "finding_type": "productivity_quality",
-   "measure_kind": null,
-   "outcome_class": "learning",
-   "measured_on": "worker",
-   "check": "other_page"
-  },
-  {
-   "quote": "Completion rates are similar across treatment arms (64% in the treatment group and 66% in the control group, p-value=0.373) and are also balanced between treatment and control within each education group",
-   "page": 11,
-   "outcome_id": "O9",
-   "measure": "Experiment completion rate",
-   "unit": "share",
-   "direction": "up",
-   "how_measured": "Share of participants who finished the experiment",
-   "finding_type": "other",
-   "measure_kind": null,
-   "outcome_class": "behaviour",
-   "measured_on": "worker",
-   "check": "other_page"
-  },
-  {
-   "quote": "implying a 70 and 71 percentage point difference in AI use between treatment and control in the low- and high-education groups, respectively",
-   "page": 13,
-   "outcome_id": "O10",
-   "measure": "AI use",
-   "unit": "share",
-   "direction": "up",
-   "how_measured": "Interaction with virtual assistant (treatment) or detected non-compliance (control)",
-   "finding_type": "adoption_usage",
-   "measure_kind": null,
-   "outcome_class": "behaviour",
-   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
    "check": "other_page"
   },
   {
    "quote": "we preregistered as a secondary outcome participants’ perceived difficulty of the task, measured by means of a five-point Likert scale question.",
    "page": 10,
-   "outcome_id": "O11",
-   "measure": "Probability of reporting task as very easy or easy",
-   "unit": "probability",
-   "direction": "up",
-   "how_measured": "Self-reported on a five-point Likert scale",
+   "outcome_id": "O6",
+   "measure": "Perceived task difficulty",
+   "unit": "5-point Likert scale",
+   "direction": "down",
+   "how_measured": "Self-reported through a survey question.",
    "finding_type": "secondary_outcome",
    "measure_kind": null,
    "outcome_class": "subjective",
    "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "other_page"
+  },
+  {
+   "quote": "Completion rates are similar across treatment arms (64% in the treatment group and 66% in the control group, p-value=0.373)",
+   "page": 11,
+   "outcome_id": "O7",
+   "measure": "Experiment completion rate",
+   "unit": "share",
+   "direction": "neutral",
+   "how_measured": "Proportion of participants completing the survey experiment.",
+   "finding_type": "other",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "finding_type_proposed": "survey_completion",
+   "measure_kind_proposed": null,
+   "check": "other_page"
+  },
+  {
+   "quote": "implying a 70 and 71 percentage point difference in AI use between treatment and control in the low- and high-education groups, respectively",
+   "page": 13,
+   "outcome_id": "O8",
+   "measure": "AI use",
+   "unit": "share",
+   "direction": "neutral",
+   "how_measured": "Recorded interactions with the AI assistant for treated participants; word count jumps and external page visits for the control group.",
+   "finding_type": "adoption_usage",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
    "check": "other_page"
   }
  ],
  "estimands": [
   {
-   "quote": "AI access increases the overall task score (our main outcome of interest) by 1.242 SD for low-education individuals and by 0.834 SD for high-education individuals.",
-   "page": 3,
+   "quote": "The overall score increases by 1.242 SD for those in the low-education group, whereas the impact of the assistant for high-education subjects is 0.834 SD",
+   "page": 14,
    "estimand_id": "E1",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
    "outcome_id": "O1",
    "subgroup": "Low education",
-   "horizon": "task",
+   "horizon": null,
    "contrast_type": "ai_vs_no_ai",
-   "estimand_type": "itt",
+   "contrast_type_proposed": null,
    "exhibits": [
     "Table 1",
-    "Figure 1"
+    "Figure 1",
+    "Figure A.6",
+    "Figure A.7",
+    "Figure A.8"
    ],
-   "statement": "In T1, Treatment versus Control on Overall score, for Low education, at task",
-   "check": "page"
+   "statement": "In T1, T versus C on Overall task score, for Low education",
+   "check": "other_page"
   },
   {
-   "quote": "AI access increases the overall task score (our main outcome of interest) by 1.242 SD for low-education individuals and by 0.834 SD for high-education individuals.",
-   "page": 3,
+   "quote": "The overall score increases by 1.242 SD for those in the low-education group, whereas the impact of the assistant for high-education subjects is 0.834 SD",
+   "page": 14,
    "estimand_id": "E2",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
    "outcome_id": "O1",
    "subgroup": "High education",
-   "horizon": "task",
+   "horizon": null,
    "contrast_type": "ai_vs_no_ai",
-   "estimand_type": "itt",
+   "contrast_type_proposed": null,
    "exhibits": [
     "Table 1",
-    "Figure 1"
+    "Figure 1",
+    "Figure A.6",
+    "Figure A.7",
+    "Figure A.8"
    ],
-   "statement": "In T1, Treatment versus Control on Overall score, for High education, at task",
-   "check": "page"
+   "statement": "In T1, T versus C on Overall task score, for High education",
+   "check": "other_page"
   },
   {
    "quote": "The treatment effect of access to the AI assistant is 0.408 SD higher for the low-education group with respect to that of the high-education group.",
@@ -252,126 +232,129 @@
    "vs_arm_id": "C",
    "outcome_id": "O1",
    "subgroup": "High vs. Low education",
-   "horizon": "task",
+   "horizon": null,
    "contrast_type": "interaction",
-   "estimand_type": "itt",
+   "contrast_type_proposed": null,
    "exhibits": [
     "Table 1",
-    "Figure 1"
+    "Figure 1",
+    "Figure A.6",
+    "Figure A.7",
+    "Figure A.8"
    ],
-   "statement": "In T1, Treatment versus Control on Overall score, for High vs. Low education, at task",
+   "statement": "In T1, T versus C on Overall task score, for High vs. Low education",
    "check": "other_page"
   },
   {
    "quote": "the treatment effect for low-education participants exceeds that for high-education participants by 0.382 SD in writing and 0.389 SD in content",
-   "page": 20,
+   "page": 16,
    "estimand_id": "E4",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
    "outcome_id": "O2",
    "subgroup": "Low education",
-   "horizon": "task",
+   "horizon": null,
    "contrast_type": "ai_vs_no_ai",
-   "estimand_type": "itt",
+   "contrast_type_proposed": null,
    "exhibits": [
     "Table 1"
    ],
-   "statement": "In T1, Treatment versus Control on Writing score, for Low education, at task",
+   "statement": "In T1, T versus C on Writing score, for Low education",
    "check": "elsewhere"
   },
   {
    "quote": "the treatment effect for low-education participants exceeds that for high-education participants by 0.382 SD in writing and 0.389 SD in content",
-   "page": 20,
+   "page": 16,
    "estimand_id": "E5",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
    "outcome_id": "O2",
    "subgroup": "High education",
-   "horizon": "task",
+   "horizon": null,
    "contrast_type": "ai_vs_no_ai",
-   "estimand_type": "itt",
+   "contrast_type_proposed": null,
    "exhibits": [
     "Table 1"
    ],
-   "statement": "In T1, Treatment versus Control on Writing score, for High education, at task",
+   "statement": "In T1, T versus C on Writing score, for High education",
    "check": "elsewhere"
   },
   {
-   "quote": "the treatment effect for low-education participants exceeds that for high-education participants by 0.382 SD in writing and 0.389 SD in content, and both differences are statistically significant",
-   "page": 20,
+   "quote": "the treatment effect for low-education participants exceeds that for high-education participants by 0.382 SD in writing and 0.389 SD in content",
+   "page": 16,
    "estimand_id": "E6",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
    "outcome_id": "O2",
    "subgroup": "High vs. Low education",
-   "horizon": "task",
+   "horizon": null,
    "contrast_type": "interaction",
-   "estimand_type": "itt",
+   "contrast_type_proposed": null,
    "exhibits": [
     "Table 1"
    ],
-   "statement": "In T1, Treatment versus Control on Writing score, for High vs. Low education, at task",
+   "statement": "In T1, T versus C on Writing score, for High vs. Low education",
    "check": "elsewhere"
   },
   {
    "quote": "the treatment effect for low-education participants exceeds that for high-education participants by 0.382 SD in writing and 0.389 SD in content",
-   "page": 20,
+   "page": 16,
    "estimand_id": "E7",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
    "outcome_id": "O3",
    "subgroup": "Low education",
-   "horizon": "task",
+   "horizon": null,
    "contrast_type": "ai_vs_no_ai",
-   "estimand_type": "itt",
+   "contrast_type_proposed": null,
    "exhibits": [
     "Table 1"
    ],
-   "statement": "In T1, Treatment versus Control on Content score, for Low education, at task",
+   "statement": "In T1, T versus C on Content score, for Low education",
    "check": "elsewhere"
   },
   {
    "quote": "the treatment effect for low-education participants exceeds that for high-education participants by 0.382 SD in writing and 0.389 SD in content",
-   "page": 20,
+   "page": 16,
    "estimand_id": "E8",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
    "outcome_id": "O3",
    "subgroup": "High education",
-   "horizon": "task",
+   "horizon": null,
    "contrast_type": "ai_vs_no_ai",
-   "estimand_type": "itt",
+   "contrast_type_proposed": null,
    "exhibits": [
     "Table 1"
    ],
-   "statement": "In T1, Treatment versus Control on Content score, for High education, at task",
+   "statement": "In T1, T versus C on Content score, for High education",
    "check": "elsewhere"
   },
   {
-   "quote": "the treatment effect for low-education participants exceeds that for high-education participants by 0.382 SD in writing and 0.389 SD in content, and both differences are statistically significant",
-   "page": 20,
+   "quote": "the treatment effect for low-education participants exceeds that for high-education participants by 0.382 SD in writing and 0.389 SD in content",
+   "page": 16,
    "estimand_id": "E9",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
    "outcome_id": "O3",
    "subgroup": "High vs. Low education",
-   "horizon": "task",
+   "horizon": null,
    "contrast_type": "interaction",
-   "estimand_type": "itt",
+   "contrast_type_proposed": null,
    "exhibits": [
     "Table 1"
    ],
-   "statement": "In T1, Treatment versus Control on Content score, for High vs. Low education, at task",
+   "statement": "In T1, T versus C on Content score, for High vs. Low education",
    "check": "elsewhere"
   },
   {
-   "quote": "Access to the AI assistant substantially raises the probability of correctly identifying the root cause for both education groups, with larger gains for low-education participants",
+   "quote": "the difference in treatment effects across education groups is -11.2 percentage points, statistically significant at the 5% level.",
    "page": 16,
    "estimand_id": "E10",
    "task_id": "T1",
@@ -379,17 +362,17 @@
    "vs_arm_id": "C",
    "outcome_id": "O4",
    "subgroup": "Low education",
-   "horizon": "task",
+   "horizon": null,
    "contrast_type": "ai_vs_no_ai",
-   "estimand_type": "itt",
+   "contrast_type_proposed": null,
    "exhibits": [
     "Table 1"
    ],
-   "statement": "In T1, Treatment versus Control on Detected root cause, for Low education, at task",
-   "check": "other_page"
+   "statement": "In T1, T versus C on Detected root cause, for Low education",
+   "check": "elsewhere"
   },
   {
-   "quote": "Access to the AI assistant substantially raises the probability of correctly identifying the root cause for both education groups, with larger gains for low-education participants",
+   "quote": "the difference in treatment effects across education groups is -11.2 percentage points, statistically significant at the 5% level.",
    "page": 16,
    "estimand_id": "E11",
    "task_id": "T1",
@@ -397,35 +380,35 @@
    "vs_arm_id": "C",
    "outcome_id": "O4",
    "subgroup": "High education",
-   "horizon": "task",
+   "horizon": null,
    "contrast_type": "ai_vs_no_ai",
-   "estimand_type": "itt",
+   "contrast_type_proposed": null,
    "exhibits": [
     "Table 1"
    ],
-   "statement": "In T1, Treatment versus Control on Detected root cause, for High education, at task",
-   "check": "other_page"
+   "statement": "In T1, T versus C on Detected root cause, for High education",
+   "check": "elsewhere"
   },
   {
    "quote": "the difference in treatment effects across education groups is -11.2 percentage points, statistically significant at the 5% level.",
-   "page": 20,
+   "page": 16,
    "estimand_id": "E12",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
    "outcome_id": "O4",
    "subgroup": "High vs. Low education",
-   "horizon": "task",
+   "horizon": null,
    "contrast_type": "interaction",
-   "estimand_type": "itt",
+   "contrast_type_proposed": null,
    "exhibits": [
     "Table 1"
    ],
-   "statement": "In T1, Treatment versus Control on Detected root cause, for High vs. Low education, at task",
+   "statement": "In T1, T versus C on Detected root cause, for High vs. Low education",
    "check": "elsewhere"
   },
   {
-   "quote": "Among low-education subjects, time falls by 0.961 minutes relative to a control-group average of 10.697 minutes (significant at the 10% level).",
+   "quote": "Among low-education subjects, time falls by 0.961 minutes relative to a control-group average of 10.697 minutes",
    "page": 16,
    "estimand_id": "E13",
    "task_id": "T1",
@@ -433,17 +416,17 @@
    "vs_arm_id": "C",
    "outcome_id": "O5",
    "subgroup": "Low education",
-   "horizon": "task",
+   "horizon": null,
    "contrast_type": "ai_vs_no_ai",
-   "estimand_type": "itt",
+   "contrast_type_proposed": null,
    "exhibits": [
     "Table 1"
    ],
-   "statement": "In T1, Treatment versus Control on Duration, for Low education, at task",
+   "statement": "In T1, T versus C on Duration, for Low education",
    "check": "other_page"
   },
   {
-   "quote": "Among high-education participants, the reduction is larger at 1.514 minutes relative to a control-group average of 10.423 minutes (significant at the 1% level).",
+   "quote": "Among high-education participants, the reduction is larger at 1.514 minutes relative to a control-group average of 10.423 minutes",
    "page": 16,
    "estimand_id": "E14",
    "task_id": "T1",
@@ -451,339 +434,407 @@
    "vs_arm_id": "C",
    "outcome_id": "O5",
    "subgroup": "High education",
-   "horizon": "task",
+   "horizon": null,
    "contrast_type": "ai_vs_no_ai",
-   "estimand_type": "itt",
+   "contrast_type_proposed": null,
    "exhibits": [
     "Table 1"
    ],
-   "statement": "In T1, Treatment versus Control on Duration, for High education, at task",
+   "statement": "In T1, T versus C on Duration, for High education",
    "check": "other_page"
   },
   {
-   "quote": "the difference in treatment effects across groups is not statistically significant.",
-   "page": 17,
+   "quote": "the difference in treatment effects across groups is not statistically significant",
+   "page": 18,
    "estimand_id": "E15",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
    "outcome_id": "O5",
    "subgroup": "High vs. Low education",
-   "horizon": "task",
+   "horizon": null,
    "contrast_type": "interaction",
-   "estimand_type": "itt",
+   "contrast_type_proposed": null,
    "exhibits": [
     "Table 1"
    ],
-   "statement": "In T1, Treatment versus Control on Duration, for High vs. Low education, at task",
-   "check": "other_page"
+   "statement": "In T1, T versus C on Duration, for High vs. Low education",
+   "model_quote": "However, the difference in treatment effects across groups is not statistically significant.",
+   "check": "snapped"
   },
   {
-   "quote": "access to AI during the task leads to modest improvements in follow-up performance for low-education participants. As shown in Table 1, their follow-up score rises by 0.171 SD",
-   "page": 18,
+   "quote": "treated participants in both education groups are about 7 percentage points more likely to report that the task was “very easy” or “easy”",
+   "page": 17,
    "estimand_id": "E16",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
    "outcome_id": "O6",
    "subgroup": "Low education",
-   "horizon": "follow-up",
+   "horizon": null,
    "contrast_type": "ai_vs_no_ai",
-   "estimand_type": "itt",
+   "contrast_type_proposed": null,
    "exhibits": [
-    "Table 1",
-    "Table A.5"
+    "Figure A.1"
    ],
-   "statement": "In T1, Treatment versus Control on Overall score, for Low education, at follow-up",
+   "statement": "In T1, T versus C on Perceived task difficulty, for Low education",
    "check": "other_page"
   },
   {
-   "quote": "For high-education individuals, the estimated treatment effect is smaller (0.071 SD) and not statistically significant.",
-   "page": 18,
+   "quote": "treated participants in both education groups are about 7 percentage points more likely to report that the task was “very easy” or “easy”",
+   "page": 17,
    "estimand_id": "E17",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
    "outcome_id": "O6",
    "subgroup": "High education",
-   "horizon": "follow-up",
+   "horizon": null,
    "contrast_type": "ai_vs_no_ai",
-   "estimand_type": "itt",
+   "contrast_type_proposed": null,
    "exhibits": [
-    "Table 1",
-    "Table A.5"
+    "Figure A.1"
    ],
-   "statement": "In T1, Treatment versus Control on Overall score, for High education, at follow-up",
+   "statement": "In T1, T versus C on Perceived task difficulty, for High education",
    "check": "other_page"
   },
   {
-   "quote": "the estimated difference in treatment effects across education groups of -0.100 is not statistically distinguishable from zero (p-value=0.398).",
-   "page": 18,
+   "quote": "treated participants in both education groups are about 7 percentage points more likely to report that the task was “very easy” or “easy” (statistically significant at the 10% level), with no differential effect by education.",
+   "page": 17,
    "estimand_id": "E18",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
    "outcome_id": "O6",
    "subgroup": "High vs. Low education",
-   "horizon": "follow-up",
+   "horizon": null,
    "contrast_type": "interaction",
-   "estimand_type": "itt",
-   "exhibits": [
-    "Table 1",
-    "Table A.5"
-   ],
-   "statement": "In T1, Treatment versus Control on Overall score, for High vs. Low education, at follow-up",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In T1, T versus C on Perceived task difficulty, for High vs. Low education",
    "check": "other_page"
   },
   {
-   "quote": "For the open-ended question, we only find a positive and statistically significant treatment effect among low-education individuals, with a point estimate of 0.237 SD",
-   "page": 21,
+   "quote": "Completion rates are similar across treatment arms (64% in the treatment group and 66% in the control group, p-value=0.373)",
+   "page": 11,
    "estimand_id": "E19",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
    "outcome_id": "O7",
-   "subgroup": "Low education",
-   "horizon": "follow-up",
+   "subgroup": "Full sample",
+   "horizon": null,
    "contrast_type": "ai_vs_no_ai",
-   "estimand_type": "itt",
+   "contrast_type_proposed": null,
    "exhibits": [
-    "Table A.5"
+    "Figure A.3"
    ],
-   "statement": "In T1, Treatment versus Control on Open-ended score, for Low education, at follow-up",
-   "check": "elsewhere"
+   "statement": "In T1, T versus C on Experiment completion rate, for Full sample",
+   "check": "other_page"
   },
   {
-   "quote": "For high-education individuals, the estimated effect is smaller (0.118 SD) and not statistically different from zero.",
-   "page": 21,
+   "quote": "In the low-education group, the difference in completion rates between treatment and control is 0.321 percentage points; in the high-education group it is 3.681 percentage points.",
+   "page": 11,
    "estimand_id": "E20",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
    "outcome_id": "O7",
-   "subgroup": "High education",
-   "horizon": "follow-up",
+   "subgroup": "Low education",
+   "horizon": null,
    "contrast_type": "ai_vs_no_ai",
-   "estimand_type": "itt",
+   "contrast_type_proposed": null,
    "exhibits": [
-    "Table A.5"
+    "Figure A.3"
    ],
-   "statement": "In T1, Treatment versus Control on Open-ended score, for High education, at follow-up",
-   "check": "elsewhere"
+   "statement": "In T1, T versus C on Experiment completion rate, for Low education",
+   "check": "other_page"
   },
   {
-   "quote": "the estimated difference in treatment effects across education groups of -0.119 is again not statistically significant.",
-   "page": 21,
+   "quote": "In the low-education group, the difference in completion rates between treatment and control is 0.321 percentage points; in the high-education group it is 3.681 percentage points.",
+   "page": 11,
    "estimand_id": "E21",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
    "outcome_id": "O7",
-   "subgroup": "High vs. Low education",
-   "horizon": "follow-up",
-   "contrast_type": "interaction",
-   "estimand_type": "itt",
-   "exhibits": [
-    "Table A.5"
-   ],
-   "statement": "In T1, Treatment versus Control on Open-ended score, for High vs. Low education, at follow-up",
-   "check": "elsewhere"
-  },
-  {
-   "quote": "The estimated effects, equal to -0.078 SD for low-education participants and -0.075 SD for high-education participants, are relatively smaller, statistically insignificant",
-   "page": 21,
-   "estimand_id": "E22",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O8",
-   "subgroup": "Low education",
-   "horizon": "follow-up",
-   "contrast_type": "ai_vs_no_ai",
-   "estimand_type": "itt",
-   "exhibits": [
-    "Table A.5"
-   ],
-   "statement": "In T1, Treatment versus Control on Multiple-choice score, for Low education, at follow-up",
-   "check": "elsewhere"
-  },
-  {
-   "quote": "The estimated effects, equal to -0.078 SD for low-education participants and -0.075 SD for high-education participants, are relatively smaller, statistically insignificant",
-   "page": 21,
-   "estimand_id": "E23",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O8",
    "subgroup": "High education",
-   "horizon": "follow-up",
+   "horizon": null,
    "contrast_type": "ai_vs_no_ai",
-   "estimand_type": "itt",
-   "exhibits": [
-    "Table A.5"
-   ],
-   "statement": "In T1, Treatment versus Control on Multiple-choice score, for High education, at follow-up",
-   "check": "elsewhere"
-  },
-  {
-   "quote": "The estimated effects, equal to -0.078 SD for low-education participants and -0.075 SD for high-education participants, are relatively smaller, statistically insignificant, and nearly identical across groups.",
-   "page": 21,
-   "estimand_id": "E24",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O8",
-   "subgroup": "High vs. Low education",
-   "horizon": "follow-up",
-   "contrast_type": "interaction",
-   "estimand_type": "itt",
-   "exhibits": [
-    "Table A.5"
-   ],
-   "statement": "In T1, Treatment versus Control on Multiple-choice score, for High vs. Low education, at follow-up",
-   "check": "elsewhere"
-  },
-  {
-   "quote": "Completion rates are similar across treatment arms (64% in the treatment group and 66% in the control group, p-value=0.373)",
-   "page": 11,
-   "estimand_id": "E25",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O9",
-   "subgroup": "Full sample",
-   "horizon": "task",
-   "contrast_type": "ai_vs_no_ai",
-   "estimand_type": "itt",
-   "exhibits": [],
-   "statement": "In T1, Treatment versus Control on Experiment completion rate, for Full sample, at task",
-   "check": "other_page"
-  },
-  {
-   "quote": "In the low-education group, the difference in completion rates between treatment and control is 0.321 percentage points",
-   "page": 11,
-   "estimand_id": "E26",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O9",
-   "subgroup": "Low education",
-   "horizon": "task",
-   "contrast_type": "ai_vs_no_ai",
-   "estimand_type": "itt",
+   "contrast_type_proposed": null,
    "exhibits": [
     "Figure A.3"
    ],
-   "statement": "In T1, Treatment versus Control on Experiment completion rate, for Low education, at task",
-   "check": "other_page"
-  },
-  {
-   "quote": "in the high-education group it is 3.681 percentage points.",
-   "page": 11,
-   "estimand_id": "E27",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O9",
-   "subgroup": "High education",
-   "horizon": "task",
-   "contrast_type": "ai_vs_no_ai",
-   "estimand_type": "itt",
-   "exhibits": [
-    "Figure A.3"
-   ],
-   "statement": "In T1, Treatment versus Control on Experiment completion rate, for High education, at task",
+   "statement": "In T1, T versus C on Experiment completion rate, for High education",
    "check": "other_page"
   },
   {
    "quote": "We also cannot reject equality of completion rates across all four treatment-by-education cells (p-value=0.531).",
    "page": 11,
+   "estimand_id": "E22",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O7",
+   "subgroup": "High vs. Low education",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In T1, T versus C on Experiment completion rate, for High vs. Low education",
+   "check": "other_page"
+  },
+  {
+   "quote": "implying a 70 and 71 percentage point difference in AI use between treatment and control in the low- and high-education groups, respectively",
+   "page": 13,
+   "estimand_id": "E23",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O8",
+   "subgroup": "Low education",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure A.5"
+   ],
+   "statement": "In T1, T versus C on AI use, for Low education",
+   "check": "other_page"
+  },
+  {
+   "quote": "implying a 70 and 71 percentage point difference in AI use between treatment and control in the low- and high-education groups, respectively",
+   "page": 13,
+   "estimand_id": "E24",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O8",
+   "subgroup": "High education",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure A.5"
+   ],
+   "statement": "In T1, T versus C on AI use, for High education",
+   "check": "other_page"
+  },
+  {
+   "quote": "The figure reports the estimated treatment effects for low-education participants, high-education participants, and the difference between these effects",
+   "page": 50,
+   "estimand_id": "E25",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Low education (removing low-quality responses)",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure A.8"
+   ],
+   "statement": "In T1, T versus C on Overall task score, for Low education (removing low-quality responses)",
+   "check": "page"
+  },
+  {
+   "quote": "The figure reports the estimated treatment effects for low-education participants, high-education participants, and the difference between these effects",
+   "page": 50,
+   "estimand_id": "E26",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "High education (removing low-quality responses)",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure A.8"
+   ],
+   "statement": "In T1, T versus C on Overall task score, for High education (removing low-quality responses)",
+   "check": "page"
+  },
+  {
+   "quote": "The figure reports the estimated treatment effects for low-education participants, high-education participants, and the difference between these effects",
+   "page": 50,
+   "estimand_id": "E27",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "High vs. Low education (removing low-quality responses)",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure A.8"
+   ],
+   "statement": "In T1, T versus C on Overall task score, for High vs. Low education (removing low-quality responses)",
+   "check": "page"
+  },
+  {
+   "quote": "The figure reports the estimated treatment effects for low-education participants, high-education participants, and the difference between these effects",
+   "page": 50,
    "estimand_id": "E28",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O9",
-   "subgroup": "High vs. Low education",
-   "horizon": "task",
-   "contrast_type": "interaction",
-   "estimand_type": "itt",
+   "outcome_id": "O1",
+   "subgroup": "Low education (removing incomplete education)",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
    "exhibits": [
-    "Figure A.3"
+    "Figure A.8"
    ],
-   "statement": "In T1, Treatment versus Control on Experiment completion rate, for High vs. Low education, at task",
-   "check": "other_page"
+   "statement": "In T1, T versus C on Overall task score, for Low education (removing incomplete education)",
+   "check": "page"
   },
   {
-   "quote": "implying a 70 and 71 percentage point difference in AI use between treatment and control in the low- and high-education groups, respectively",
-   "page": 13,
+   "quote": "The figure reports the estimated treatment effects for low-education participants, high-education participants, and the difference between these effects",
+   "page": 50,
    "estimand_id": "E29",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O10",
-   "subgroup": "Low education",
-   "horizon": "task",
+   "outcome_id": "O1",
+   "subgroup": "High education (removing incomplete education)",
+   "horizon": null,
    "contrast_type": "ai_vs_no_ai",
-   "estimand_type": "itt",
+   "contrast_type_proposed": null,
    "exhibits": [
-    "Figure A.5"
+    "Figure A.8"
    ],
-   "statement": "In T1, Treatment versus Control on AI use, for Low education, at task",
-   "check": "other_page"
+   "statement": "In T1, T versus C on Overall task score, for High education (removing incomplete education)",
+   "check": "page"
   },
   {
-   "quote": "implying a 70 and 71 percentage point difference in AI use between treatment and control in the low- and high-education groups, respectively",
-   "page": 13,
+   "quote": "The figure reports the estimated treatment effects for low-education participants, high-education participants, and the difference between these effects",
+   "page": 50,
    "estimand_id": "E30",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O10",
-   "subgroup": "High education",
-   "horizon": "task",
-   "contrast_type": "ai_vs_no_ai",
-   "estimand_type": "itt",
+   "outcome_id": "O1",
+   "subgroup": "High vs. Low education (removing incomplete education)",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
    "exhibits": [
-    "Figure A.5"
+    "Figure A.8"
    ],
-   "statement": "In T1, Treatment versus Control on AI use, for High education, at task",
-   "check": "other_page"
+   "statement": "In T1, T versus C on Overall task score, for High vs. Low education (removing incomplete education)",
+   "check": "page"
   },
   {
-   "quote": "treated participants in both education groups are about 7 percentage points more likely to report that the task was “very easy” or “easy” (statistically significant at the 10% level)",
-   "page": 17,
+   "quote": "The figure reports the estimated treatment effects for low-education participants, high-education participants, and the difference between these effects",
+   "page": 50,
    "estimand_id": "E31",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O11",
-   "subgroup": "Full sample",
-   "horizon": "task",
+   "outcome_id": "O1",
+   "subgroup": "Low education (High education if more than high school)",
+   "horizon": null,
    "contrast_type": "ai_vs_no_ai",
-   "estimand_type": "itt",
+   "contrast_type_proposed": null,
    "exhibits": [
-    "Figure A.1"
+    "Figure A.8"
    ],
-   "statement": "In T1, Treatment versus Control on Probability of reporting task as very easy or easy, for Full sample, at task",
-   "check": "other_page"
+   "statement": "In T1, T versus C on Overall task score, for Low education (High education if more than high school)",
+   "check": "page"
   },
   {
-   "quote": "treated participants in both education groups are about 7 percentage points more likely to report that the task was “very easy” or “easy” (statistically significant at the 10% level), with no differential effect by education.",
-   "page": 17,
+   "quote": "The figure reports the estimated treatment effects for low-education participants, high-education participants, and the difference between these effects",
+   "page": 50,
    "estimand_id": "E32",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O11",
-   "subgroup": "High vs. Low education",
-   "horizon": "task",
-   "contrast_type": "interaction",
-   "estimand_type": "itt",
+   "outcome_id": "O1",
+   "subgroup": "High education (High education if more than high school)",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
    "exhibits": [
-    "Figure A.1"
+    "Figure A.8"
    ],
-   "statement": "In T1, Treatment versus Control on Probability of reporting task as very easy or easy, for High vs. Low education, at task",
-   "check": "other_page"
+   "statement": "In T1, T versus C on Overall task score, for High education (High education if more than high school)",
+   "check": "page"
+  },
+  {
+   "quote": "The figure reports the estimated treatment effects for low-education participants, high-education participants, and the difference between these effects",
+   "page": 50,
+   "estimand_id": "E33",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "High vs. Low education (High education if more than high school)",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure A.8"
+   ],
+   "statement": "In T1, T versus C on Overall task score, for High vs. Low education (High education if more than high school)",
+   "check": "page"
+  },
+  {
+   "quote": "The figure reports the estimated treatment effects for low-education participants, high-education participants, and the difference between these effects",
+   "page": 50,
+   "estimand_id": "E34",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Low education (High education if complete postsecondary)",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure A.8"
+   ],
+   "statement": "In T1, T versus C on Overall task score, for Low education (High education if complete postsecondary)",
+   "check": "page"
+  },
+  {
+   "quote": "The figure reports the estimated treatment effects for low-education participants, high-education participants, and the difference between these effects",
+   "page": 50,
+   "estimand_id": "E35",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "High education (High education if complete postsecondary)",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure A.8"
+   ],
+   "statement": "In T1, T versus C on Overall task score, for High education (High education if complete postsecondary)",
+   "check": "page"
+  },
+  {
+   "quote": "The figure reports the estimated treatment effects for low-education participants, high-education participants, and the difference between these effects",
+   "page": 50,
+   "estimand_id": "E36",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "High vs. Low education (High education if complete postsecondary)",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure A.8"
+   ],
+   "statement": "In T1, T versus C on Overall task score, for High vs. Low education (High education if complete postsecondary)",
+   "check": "page"
   }
  ]
 }

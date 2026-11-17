@@ -4,59 +4,64 @@
  "status": "done",
  "mode": "split",
  "model": "gemini-3.1-pro-preview",
- "prompt_hash": "6c23d30a34",
+ "prompt_hash": "810861b1ac",
  "run": "r2",
- "schema_hash": "b5d92dfcbc",
- "extracted_at": "2026-11-04 05:45",
+ "schema_hash": "b5ed1ca67c",
+ "extracted_at": "2026-11-17 05:34",
+ "rescored": false,
  "abstract_withheld": true,
  "n_tasks": 1,
  "n_arms": 2,
- "n_results": 24,
+ "n_results": 30,
  "quotes_total": 85,
- "quotes_failed": 1,
- "issues_fail": 19,
- "issues_warn": 84,
+ "quotes_failed": 0,
+ "issues_fail": 10,
+ "issues_warn": 39,
  "exhibit_coverage": {
   "coefficient_rows_in_use": 3,
   "referenced": 3,
   "ratio": 1.0
  },
+ "unmatched_reasons": {
+  "not_estimated": 3,
+  "figure_no_numbers": 9
+ },
  "usage": {
-  "input_tokens": 51115,
-  "output_tokens": 3009,
-  "thinking_tokens": 7084
+  "input_tokens": 151677,
+  "output_tokens": 26603,
+  "thinking_tokens": 38246
  },
  "record": {
   "study": {
    "scale": {
     "value": "micro",
-    "quote": "panel data includes many entities (users) observed over multiple time periods",
-    "page": 30,
+    "quote": "focuses on the dimensions of collaboration, code quality, and coding efficiency among developers.",
+    "page": 8,
     "_check": "page"
    },
    "research_design": {
     "value": "natural_experiment",
-    "quote": "leveraging the ban of ChatGPT in Italy from 01. April 2023 to 28. April 2024 to measure how the restricted access to the Chatbot affected Italian developers",
+    "quote": "This thesis therefore applies a Difference in Difference analysis, leveraging the ban of ChatGPT in Italy from 01. April 2023 to 28. April 2024",
     "page": 7,
     "proposed": null,
     "_check": "page"
    },
    "identification_strategy": {
     "value": "difference_in_differences",
-    "quote": "analyzed by means of a quasi -experimental approach, the Difference-in-Differences (DID) analysis.",
-    "page": 29,
+    "quote": "In the following analysis, the effect of the introduction of ChatGPT on GitHub is analyzed by means of a quasi -experimental approach, the Difference-in-Differences (DID) analysis.",
+    "page": 28,
     "proposed": null,
-    "_check": "page"
+    "_check": "other_page"
    },
    "experimental_design": {
-    "value": "across_person",
-    "quote": "contrasts Italian developers (Treatment group) with German ones (Control group) to quantify the ban's effect",
-    "page": 59,
+    "value": "within_person",
+    "quote": "Our panel data includes many entities (users) observed over multiple time periods",
+    "page": 30,
     "_check": "page"
    },
    "unit_of_analysis": {
     "value": "individual",
-    "quote": "our panel data includes many entities (users) observed over multiple time periods",
+    "quote": "In this model, 𝑌𝑖𝑡 is the dependent variable, which denotes the outcome of interest for user i at time t.",
     "page": 30,
     "proposed": null,
     "_check": "page"
@@ -65,56 +70,54 @@
     "value": [
      "online_platform_data"
     ],
-    "quote": "GitHub Archive serves as an essential resource for examining the public undertakings on GitHub",
+    "quote": "GitHub Archive serves as an essential resource for examining the public undertakings on GitHub, essential for software development research",
     "page": 27,
     "proposed": null,
     "_check": "page"
    },
    "period_start_year": {
     "value": 2023,
-    "quote": "18/03/2023 00:00 – 31/03/2023 23:59",
+    "quote": "before the ban took effect (18/03/2023 00:00 – 31/03/2023 23:59)",
     "page": 34,
     "_check": "page"
    },
    "period_start_month": 3,
    "period_end_year": {
     "value": 2023,
-    "quote": "14/04/2023 23:59",
+    "quote": "and during the ban ( 01/04/2023 00:00 – 14/04/2023 23:59).",
     "page": 34,
     "_check": "page"
    },
    "period_end_month": 4,
    "sample_size": {
     "value": 10520,
-    "quote": "A dataset spanning 244,401 commits from 10,520 individual users",
+    "quote": "A dataset spanning 244,401 commits from 10,520 individual users contrasts Italian developers (Treatment group) with German ones (Control group)",
     "page": 59,
     "_check": "page"
    },
    "preregistered": {
     "value": "not_stated",
-    "quote": "A Work Project, presented as part of the requirements for the Award of a Master’s degree",
-    "page": 1,
-    "_check": "page"
+    "quote": "",
+    "page": 1
    },
    "incentivized": {
-    "value": "not_stated",
-    "quote": "GitHub presented a suitable data basis for our research",
-    "page": 22,
+    "value": "no",
+    "quote": "GitHub is a collaborative software platform that serves as a hub, hence the name, for developers to work together, either by sharing code or managing version control for software projects.",
+    "page": 23,
     "_check": "page"
    },
    "focus_topic": {
     "value": "productivity",
-    "quote": "focuses on the dimensions of collaboration, code quality, and coding efficiency among developers.",
-    "page": 8,
+    "quote": "specifically, how the rise of ChatGPT impacted Software Development. ... focuses on the dimensions of collaboration, code quality, and coding efficiency among developers.",
+    "page": 7,
     "proposed": null,
-    "_check": "page"
+    "_check": "fragments"
    },
    "focus_topic_secondary": {
     "value": [],
-    "quote": "focuses on the dimensions of collaboration, code quality, and coding efficiency among developers.",
-    "page": 8,
-    "proposed": null,
-    "_check": "page"
+    "quote": "",
+    "page": 1,
+    "proposed": null
    },
    "focus_dimension": {
     "value": [
@@ -124,107 +127,107 @@
     "page": 8,
     "_check": "page"
    },
-   "study_notes": "The paper uses the ban of ChatGPT in Italy as a natural experiment to measure its impact on software development outcomes on GitHub, using a Difference-in-Differences design with German users as the control group.",
+   "study_notes": "The study analyzes GitHub user activity before and during the ChatGPT ban in Italy, comparing Italian developers to German developers as a control group using a Difference-in-Differences model.",
    "confidence": {
     "design": {
      "level": "high",
-     "notes": "Research design and identification strategy clearly stated by the authors."
+     "notes": "The paper explicitly states the DID design, unit of analysis, and sample size."
     }
    }
   },
   "tasks": [
    {
     "task_id": "T1",
-    "task_name": "GitHub user activity",
+    "task_name": "Difference-in-differences analysis of GitHub user activity around the ChatGPT ban",
     "task_label": {
      "value": "programming",
-     "quote": "influence on GitHub user activity and software development more generally",
-     "page": 59,
+     "quote": "The community-driven approach of GitHub is highlighted, encouraging sharing, learning, and collective problem-solving, thus serving as an incubator for innovation and a repository of a vast array of software solutions",
+     "page": 23,
      "proposed": null,
-     "model_quote": "impact on GitHub user activity and software development more generally",
-     "_check": "snapped"
+     "_check": "page"
     },
     "soc_major_group": {
      "value": "15",
-     "quote": "In the realm of software development",
-     "page": 12,
+     "quote": "Both countries have mature software development industries and share comparable levels of technological infrastructure and access to digital tools, which is crucial for such a comparison.",
+     "page": 29,
      "_check": "page"
     },
     "task_structure": {
      "value": "open_ended",
-     "quote": "contribute code, suggesting changes, or reviewing code via pull requests",
-     "page": 23,
+     "quote": "A commit represents a specific snapshot or a point-in-time version of a repository, encapsulating changes made to files within the repository at that specific moment.",
+     "page": 24,
      "_check": "page"
     },
     "task_embodiment": {
      "value": "remote",
-     "quote": "GitHub is a collaborative software platform that serves as a hub",
+     "quote": "GitHub is a collaborative software platform that serves as a hub, hence the name, for developers to work together, either by sharing code or managing version control for software projects.",
      "page": 23,
      "_check": "page"
     },
     "knowledge_education": {
-     "value": "Requires software engineering knowledge, programming skills (such as Python), and familiarity with version control systems to effectively contribute code.",
-     "quote": "In the realm of software development, AI automation plays a crucial role in two key phases of the development process: integrating specific pieces of code into a larger framework and problem-solving during the coding phase",
-     "page": 12,
+     "value": "Software development and programming in Python.",
+     "quote": "This approach yields a total of 5,372 Python repositories. Subsequently, these repositories can be used to filter the full dataframe",
+     "page": 35,
      "_check": "page"
     },
     "goal_path_specification": {
-     "value": "Developers identify issues, write code to address them, and create pull requests to merge their changes into the main codebase.",
-     "quote": "contribute code, suggesting changes, or reviewing code via pull requests",
+     "value": "Developers decide their own paths to complete their coding tasks or open source contributions.",
+     "quote": "Developers often fork repositories to experiment, test changes, or explore new features without affecting the original codebase, serving as a sandbox for personal the Wiki, such as page",
+     "page": 26,
+     "model_quote": "Developers often fork repositories to experiment, test changes, or explore new features without affecting the original codebase, serving as a sandbox for personal development.",
+     "_check": "snapped"
+    },
+    "interdependence": {
+     "value": "Changes are merged into repositories, which can affect other components or require reviews.",
+     "quote": "users or organizations to create repositories to store their projects , manage access control, and contribute code, suggesting changes, or reviewing code via pull requests",
      "page": 23,
      "_check": "page"
     },
-    "interdependence": {
-     "value": "The work is highly interdependent. Changes made by one developer can conflict with others, potentially leading to build failures or merge conflicts in the shared repository.",
-     "quote": "ensuring that multiple developers can collaborate without overwriting each other's work.",
-     "page": 10,
-     "_check": "page"
-    },
     "resources_context": {
-     "value": "Requires access to GitHub, the specific Python repository being worked on, and typically a local environment configured for programming and testing.",
-     "quote": "GitHub Archive serves as an essential resource for examining the public undertakings on GitHub",
-     "page": 27,
+     "value": "GitHub repositories, existing codebases, issues, and internet access.",
+     "quote": "It includes information about the modified files, additions, deletions, or updates made to specific lines within those files.",
+     "page": 25,
      "_check": "page"
     },
-    "task_notes": "The task encompasses general software development activities recorded as events on GitHub, evaluated for collaboration, code quality, and efficiency.",
+    "task_notes": "The study observes natural GitHub commits and events.",
     "confidence": {
      "task": {
       "level": "high",
-      "notes": "Task correctly identified as general programming on GitHub."
+      "notes": "Task and complexity well described in the methodology."
      },
      "complexity": {
       "level": "high",
-      "notes": "Complexity based on the nature of collaborative programming on GitHub."
+      "notes": "Complexity is clear since it involves real-world open-ended programming."
      }
     },
     "outcomes": [
      {
-      "outcome_id": "out_collab",
-      "outcome_name": "Collaboration (l_collab)",
-      "how_measured": "Log-transformed number of daily collaboration-related events on GitHub",
-      "outcome_unit": "log events",
-      "outcome_direction": "neutral",
+      "outcome_id": "O1",
+      "outcome_name": "Collaboration activity",
+      "how_measured": "daily GitHub collaboration events (log-transformed)",
+      "outcome_unit": "log collaboration activity-level",
+      "outcome_direction": "up",
       "outcome_type": "behaviour",
-      "outcome_finding": "other",
+      "outcome_finding": "behaviour",
       "outcome_measure_kind": null,
       "outcome_measured_on": "worker"
      },
      {
-      "outcome_id": "out_error",
-      "outcome_name": "Code quality (l_error)",
-      "how_measured": "Log-transformed number of error commits",
-      "outcome_unit": "log events",
+      "outcome_id": "O2",
+      "outcome_name": "Code quality",
+      "how_measured": "daily GitHub log error commits",
+      "outcome_unit": "log error commits",
       "outcome_direction": "down",
       "outcome_type": "performance",
       "outcome_finding": "productivity_quality",
       "outcome_measure_kind": "error_count",
-      "outcome_measured_on": "worker"
+      "outcome_measured_on": "output"
      },
      {
-      "outcome_id": "out_efficiency",
-      "outcome_name": "Code efficiency (l_totalEvents)",
-      "how_measured": "Log-transformed total number of efficiency-related events",
-      "outcome_unit": "log events",
+      "outcome_id": "O3",
+      "outcome_name": "Code efficiency",
+      "how_measured": "sum of different event types, including IssueEvents, log-transformed",
+      "outcome_unit": "log total efficiency events",
       "outcome_direction": "down",
       "outcome_type": "performance",
       "outcome_finding": "productivity_time",
@@ -235,126 +238,37 @@
     "arms": [
      {
       "arm_id": "C",
-      "arm_label": "German users",
+      "arm_label": "Italian developers during the ChatGPT ban",
       "is_baseline": true,
       "control_type": {
-       "value": "other",
-       "quote": "Germany was selected to be the control group due to several reasons. Primarily, Germany’s economic and technological landscape is closely aligned with Italy’s",
-       "page": 29,
-       "proposed": null,
-       "_check": "page"
-      },
-      "sample_population": {
-       "value": "German ones (Control group)",
-       "quote": "German ones (Control group)",
-       "page": 59,
-       "_check": "page"
-      },
-      "sample_population_type": {
-       "value": "professionals_in_domain",
-       "quote": "German ones (Control group)",
-       "page": 59,
-       "proposed": null,
-       "_check": "page"
-      },
-      "sample_expertise": {
-       "value": "mixed",
-       "quote": "The software development community includes both individual developers and larger organizations.",
-       "page": 20,
-       "_check": "other_page"
-      },
-      "sample_representativeness": {
-       "value": "non_representative_sample",
-       "quote": "only comprises a small subset of public GitHub repositories in the python programming language",
-       "page": 61,
-       "_check": "page"
-      },
-      "countries": {
-       "value": [
-        "Germany"
-       ],
-       "quote": "German ones (Control group)",
-       "page": 59,
-       "_check": "page"
-      },
-      "n_arm": {
-       "value": null,
-       "quote": "Germany was selected to be the control group due to several reasons. Primarily, Germany’s economic and technological landscape is closely aligned with Italy’s",
-       "page": 29,
-       "_check": "page"
-      },
-      "arm_description": {
-       "value": "ChatGPT accessible",
-       "quote": "Germany was selected to be the control group due to several reasons. Primarily, Germany’s economic and technological landscape is closely aligned with Italy’s",
-       "page": 29,
-       "_check": "page"
-      },
-      "arm_notes": "German users were used as the control group because they maintained access to ChatGPT throughout the observation period.",
-      "ai_model": {
-       "value": "ChatGPT",
-       "quote": "ChatGPT",
-       "page": 59,
-       "_check": "empty"
-      },
-      "ai_role": {
-       "value": "open_ended_assistance",
-       "quote": "code explanation, suggesting alternative problem-solving methods with code, and translating code",
-       "page": 19,
-       "proposed": null,
-       "_check": "page"
-      },
-      "is_agentic": {
-       "value": false,
-       "quote": "respond to prompts with detailed answers",
-       "page": 14,
-       "_check": "page"
-      },
-      "ai_measure": {
-       "value": "adoption",
-       "quote": "reliance on ChatGPT in everyday practices",
-       "page": 40,
-       "_check": "page"
-      },
-      "confidence": {
-       "arm": {
-        "level": "high",
-        "notes": "Arm description and population properly documented."
-       }
-      }
-     },
-     {
-      "arm_id": "T1",
-      "arm_label": "Italian users",
-      "is_baseline": false,
-      "control_type": {
-       "value": null,
-       "quote": "The unexpected regulatory decision by Italy on April 1st, 2023, to ban ChatGPT over concerns of consent and privacy of personal data has provided just such an opportunity.",
-       "page": 28,
+       "value": "no_ai_after",
+       "quote": "Starting on April 1st, 2023, the one-month ban, which remained in effect until April 28th, 2023, provides a clearly defined timeframe for assessing its impact",
+       "page": 22,
        "proposed": null,
        "_check": "page"
       },
       "sample_population": {
        "value": "Italian developers (Treatment group)",
-       "quote": "Italian developers (Treatment group)",
+       "quote": "contrasts Italian developers (Treatment group) with German ones (Control group)",
        "page": 59,
        "_check": "page"
       },
       "sample_population_type": {
        "value": "professionals_in_domain",
-       "quote": "Italian developers (Treatment group)",
-       "page": 59,
+       "quote": "Organizations, as a proxy for professional software development practices, imply firm reliance on the latest state -of-the-art technology for enhanced productivity",
+       "page": 40,
        "proposed": null,
        "_check": "page"
       },
       "sample_expertise": {
-       "value": "mixed",
-       "quote": "The software development community includes both individual developers and larger organizations.",
-       "page": 20,
-       "_check": "other_page"
+       "value": "not_stated",
+       "quote": "anyone can create a repository free of cost, which might negatively impact the quality of information in the dataset. For example, find that most projects are personal or inactive",
+       "page": 40,
+       "_check": "page"
       },
       "sample_representativeness": {
        "value": "non_representative_sample",
-       "quote": "only comprises a small subset of public GitHub repositories in the python programming language",
+       "quote": "only comprises a small subset of public GitHub repositories in the python programming language.",
        "page": 61,
        "_check": "page"
       },
@@ -367,276 +281,160 @@
        "_check": "page"
       },
       "n_arm": {
-       "value": null,
-       "quote": "The unexpected regulatory decision by Italy on April 1st, 2023, to ban ChatGPT over concerns of consent and privacy of personal data has provided just such an opportunity.",
-       "page": 28,
+       "value": 10520,
+       "quote": "A dataset spanning 244,401 commits from 10,520 individual users contrasts Italian developers (Treatment group) with German ones (Control group)",
+       "page": 59,
        "_check": "page"
       },
       "arm_description": {
-       "value": "ChatGPT banned",
-       "quote": "The unexpected regulatory decision by Italy on April 1st, 2023, to ban ChatGPT over concerns of consent and privacy of personal data has provided just such an opportunity.",
-       "page": 28,
+       "value": "No access to ChatGPT due to Italy's ban",
+       "quote": "Starting on April 1st, 2023, the one-month ban, which remained in effect until April 28th, 2023, provides a clearly defined timeframe for assessing its impact",
+       "page": 22,
        "_check": "page"
       },
-      "arm_notes": "This group consists of users situated in Italy who were affected by the sudden ban on ChatGPT.",
+      "arm_notes": "German developers are also used as a control group to estimate the effect via Difference-in-Differences.",
       "ai_model": {
        "value": null,
-       "quote": "ban of ChatGPT in Italy from 01. April 2023 to 28. April",
-       "page": 7,
-       "_check": "page"
+       "quote": "",
+       "page": 1
       },
       "ai_role": {
        "value": "none",
-       "quote": "ban of ChatGPT in Italy from 01. April 2023 to 28. April",
-       "page": 7,
+       "quote": "",
+       "page": 1,
+       "proposed": null
+      },
+      "is_agentic": {
+       "value": null,
+       "quote": "",
+       "page": 1
+      },
+      "ai_measure": {
+       "value": null,
+       "quote": "",
+       "page": 1
+      },
+      "confidence": {
+       "arm": {
+        "level": "high",
+        "notes": "Arm properties are well detailed in the methodology section."
+       }
+      }
+     },
+     {
+      "arm_id": "T1",
+      "arm_label": "Italian developers before the ChatGPT ban",
+      "is_baseline": false,
+      "control_type": {
+       "value": null,
+       "quote": "For the purpose of this study the timeframe which will be examined is defined for before the ban took effect (18/03/2023 00:00 – 31/03/2023 23:59)",
+       "page": 34,
+       "proposed": null,
+       "_check": "page"
+      },
+      "sample_population": {
+       "value": "Italian developers (Treatment group)",
+       "quote": "contrasts Italian developers (Treatment group) with German ones (Control group)",
+       "page": 59,
+       "_check": "page"
+      },
+      "sample_population_type": {
+       "value": "professionals_in_domain",
+       "quote": "Organizations, as a proxy for professional software development practices, imply firm reliance on the latest state -of-the-art technology for enhanced productivity",
+       "page": 40,
+       "proposed": null,
+       "_check": "page"
+      },
+      "sample_expertise": {
+       "value": "not_stated",
+       "quote": "anyone can create a repository free of cost, which might negatively impact the quality of information in the dataset. For example, find that most projects are personal or inactive",
+       "page": 40,
+       "_check": "page"
+      },
+      "sample_representativeness": {
+       "value": "non_representative_sample",
+       "quote": "only comprises a small subset of public GitHub repositories in the python programming language.",
+       "page": 61,
+       "_check": "page"
+      },
+      "countries": {
+       "value": [
+        "Italy"
+       ],
+       "quote": "Italian developers (Treatment group)",
+       "page": 59,
+       "_check": "page"
+      },
+      "n_arm": {
+       "value": 10520,
+       "quote": "A dataset spanning 244,401 commits from 10,520 individual users contrasts Italian developers (Treatment group) with German ones (Control group)",
+       "page": 59,
+       "_check": "page"
+      },
+      "arm_description": {
+       "value": "Access to ChatGPT",
+       "quote": "For the purpose of this study the timeframe which will be examined is defined for before the ban took effect (18/03/2023 00:00 – 31/03/2023 23:59)",
+       "page": 34,
+       "_check": "page"
+      },
+      "arm_notes": "This group had access to ChatGPT prior to the regulatory ban in Italy.",
+      "ai_model": {
+       "value": "ChatGPT",
+       "quote": "ChatGPT's influence on GitHub user activity and software development",
+       "page": 59,
+       "_check": "page"
+      },
+      "ai_role": {
+       "value": "open_ended_assistance",
+       "quote": "The model's ability to analyze such high-level requirements and translate them into code snippets capable of executing the intended functionality generally presents a paradigm shift in software development",
+       "page": 19,
        "proposed": null,
        "_check": "page"
       },
       "is_agentic": {
-       "value": null,
-       "quote": "ban of ChatGPT in Italy from 01. April 2023 to 28. April",
-       "page": 7,
+       "value": false,
+       "quote": "ChatGPT is an AI language model that provides answers and assistance through a combination of supervised and reinforcement learning techniques.",
+       "page": 16,
        "_check": "page"
       },
       "ai_measure": {
-       "value": null,
-       "quote": "ban of ChatGPT in Italy from 01. April 2023 to 28. April",
-       "page": 7,
+       "value": "adoption",
+       "quote": "The unexpected regulatory decision by Italy on April 1st, 2023, to ban ChatGPT over concerns of consent and privacy of personal data has provided just such an opportunity.",
+       "page": 28,
        "_check": "page"
       },
       "confidence": {
        "arm": {
         "level": "high",
-        "notes": "Treatment group properties and absence of AI during treatment well specified."
+        "notes": "Arm properties and AI treatment are clearly specified."
        }
       }
      }
     ],
     "results": [
      {
-      "measure": "Collaboration (l_collab)",
-      "measure_unit": "log events",
+      "measure": "Collaboration activity",
+      "measure_unit": "log collaboration activity-level",
       "outcome_class": "behaviour",
       "finding_type": {
-       "value": "other",
+       "value": "behaviour",
        "proposed": null
       },
       "measure_kind": {
        "value": null,
        "proposed": null
       },
-      "direction": "neutral",
+      "direction": "up",
       "subgroup": "Individual users",
       "horizon": null,
       "measured_on": "worker",
       "statistic": null,
       "cluster_level": "user level",
       "estimated": false,
-      "source": "Table 3, col l_collab, row Italy_x_After_ban",
-      "outcome": "out_collab",
-      "estimate": "est_4_1",
-      "estimand_id": "est_4",
-      "confidence": {
-       "results": {
-        "level": "medium",
-        "notes": "supporting; mapped from Table 3"
-       }
-      },
-      "arm": "T1",
-      "vs_arm": "C",
-      "contrast_type": {
-       "value": "other",
-       "proposed": null
-      },
-      "estimand_type": "itt",
-      "n": null,
-      "n_obs": 29008,
-      "mean": null,
-      "sd": null,
-      "effect_reported": "0.052",
-      "effect_value": 0.052,
-      "effect_type": {
-       "value": "difference_in_differences",
-       "proposed": null
-      },
-      "effect_units": "log events",
-      "se": 0.0363,
-      "ci_low": null,
-      "ci_high": null,
-      "p_value": null,
-      "p_reported": null,
-      "is_main": false,
-      "result_notes": "supporting: Two-way fixed effects DID regression for individual users.",
-      "stats_quote": "Italy_x_After_ban | 0.052 | 0.0512 | 0.0385 | 0.0740* | 0.1850*** | 0.1139***",
-      "stats_page": 44,
-      "effect_quote": "Italy_x_After_ban | 0.052 | 0.0512 | 0.0385 | 0.0740* | 0.1850*** | 0.1139***",
-      "effect_page": 44,
-      "estimate_id": "est_4_1",
-      "role": "supporting",
-      "_quote_parts": [
-       [
-        "Italy_x_After_ban | 0.052 | 0.0512 | 0.0385 | 0.0740* | 0.1850*** | 0.1139***",
-        44
-       ]
-      ]
-     },
-     {
-      "measure": "Code quality (l_error)",
-      "measure_unit": "log events",
-      "outcome_class": "performance",
-      "finding_type": {
-       "value": "productivity_quality",
-       "proposed": null
-      },
-      "measure_kind": {
-       "value": "error_count",
-       "proposed": null
-      },
-      "direction": "down",
-      "subgroup": "Individual users",
-      "horizon": null,
-      "measured_on": "worker",
-      "statistic": null,
-      "cluster_level": "user level",
-      "estimated": false,
-      "source": "Table 3, col l_error, row Italy_x_After_ban",
-      "outcome": "out_error",
-      "estimate": "est_5_1",
-      "estimand_id": "est_5",
-      "confidence": {
-       "results": {
-        "level": "medium",
-        "notes": "supporting; mapped from Table 3"
-       }
-      },
-      "arm": "T1",
-      "vs_arm": "C",
-      "contrast_type": {
-       "value": "other",
-       "proposed": null
-      },
-      "estimand_type": "itt",
-      "n": null,
-      "n_obs": 18858,
-      "mean": null,
-      "sd": null,
-      "effect_reported": "0.0512",
-      "effect_value": 0.0512,
-      "effect_type": {
-       "value": "difference_in_differences",
-       "proposed": null
-      },
-      "effect_units": "log events",
-      "se": 0.0459,
-      "ci_low": null,
-      "ci_high": null,
-      "p_value": null,
-      "p_reported": null,
-      "is_main": false,
-      "result_notes": "supporting: Two-way fixed effects DID regression for individual users.",
-      "stats_quote": "Italy_x_After_ban | 0.052 | 0.0512 | 0.0385 | 0.0740* | 0.1850*** | 0.1139***",
-      "stats_page": 44,
-      "effect_quote": "Italy_x_After_ban | 0.052 | 0.0512 | 0.0385 | 0.0740* | 0.1850*** | 0.1139***",
-      "effect_page": 44,
-      "estimate_id": "est_5_1",
-      "role": "supporting",
-      "_quote_parts": [
-       [
-        "Italy_x_After_ban | 0.052 | 0.0512 | 0.0385 | 0.0740* | 0.1850*** | 0.1139***",
-        44
-       ]
-      ]
-     },
-     {
-      "measure": "Code efficiency (l_totalEvents)",
-      "measure_unit": "log events",
-      "outcome_class": "performance",
-      "finding_type": {
-       "value": "productivity_time",
-       "proposed": null
-      },
-      "measure_kind": {
-       "value": "output_count",
-       "proposed": null
-      },
-      "direction": "down",
-      "subgroup": "Individual users",
-      "horizon": null,
-      "measured_on": "worker",
-      "statistic": null,
-      "cluster_level": "user level",
-      "estimated": false,
-      "source": "Table 3, col l_totalEvents, row Italy_x_After_ban",
-      "outcome": "out_efficiency",
-      "estimate": "est_6_1",
-      "estimand_id": "est_6",
-      "confidence": {
-       "results": {
-        "level": "medium",
-        "notes": "supporting; mapped from Table 3"
-       }
-      },
-      "arm": "T1",
-      "vs_arm": "C",
-      "contrast_type": {
-       "value": "other",
-       "proposed": null
-      },
-      "estimand_type": "itt",
-      "n": null,
-      "n_obs": 24118,
-      "mean": null,
-      "sd": null,
-      "effect_reported": "0.0385",
-      "effect_value": 0.0385,
-      "effect_type": {
-       "value": "difference_in_differences",
-       "proposed": null
-      },
-      "effect_units": "log events",
-      "se": 0.0253,
-      "ci_low": null,
-      "ci_high": null,
-      "p_value": null,
-      "p_reported": null,
-      "is_main": false,
-      "result_notes": "supporting: Two-way fixed effects DID regression for individual users.",
-      "stats_quote": "Italy_x_After_ban | 0.052 | 0.0512 | 0.0385 | 0.0740* | 0.1850*** | 0.1139***",
-      "stats_page": 44,
-      "effect_quote": "Italy_x_After_ban | 0.052 | 0.0512 | 0.0385 | 0.0740* | 0.1850*** | 0.1139***",
-      "effect_page": 44,
-      "estimate_id": "est_6_1",
-      "role": "supporting",
-      "_quote_parts": [
-       [
-        "Italy_x_After_ban | 0.052 | 0.0512 | 0.0385 | 0.0740* | 0.1850*** | 0.1139***",
-        44
-       ]
-      ]
-     },
-     {
-      "measure": "Collaboration (l_collab)",
-      "measure_unit": "log events",
-      "outcome_class": "behaviour",
-      "finding_type": {
-       "value": "other",
-       "proposed": null
-      },
-      "measure_kind": {
-       "value": null,
-       "proposed": null
-      },
-      "direction": "neutral",
-      "subgroup": "Organization users",
-      "horizon": null,
-      "measured_on": "worker",
-      "statistic": null,
-      "cluster_level": "user level",
-      "estimated": false,
-      "source": "Table 3, col l_collab, row Italy_x_After_ban",
-      "outcome": "out_collab",
-      "estimate": "est_7_1",
-      "estimand_id": "est_7",
+      "source": "Table 3, col l_collab (1), row Italy_x_After_ban",
+      "outcome": "O1",
+      "estimate": "E4_1",
+      "estimand_id": "E4",
       "confidence": {
        "results": {
         "level": "medium",
@@ -668,37 +466,37 @@
       "p_reported": null,
       "is_main": true,
       "result_notes": "reference arm; no reference statistics printed",
-      "stats_quote": "Germany was selected to be the control group due to several reasons. Primarily, Germany’s economic and technological landscape is closely aligned with Italy’s",
-      "stats_page": 29,
+      "stats_quote": "Starting on April 1st, 2023, the one-month ban, which remained in effect until April 28th, 2023, provides a clearly defined timeframe for assessing its impact",
+      "stats_page": 22,
       "effect_quote": null,
       "effect_page": null,
-      "estimate_id": "est_7_1",
+      "estimate_id": "E4_1",
       "role": "reference",
       "_quote_parts": []
      },
      {
-      "measure": "Collaboration (l_collab)",
-      "measure_unit": "log events",
+      "measure": "Collaboration activity",
+      "measure_unit": "log collaboration activity-level",
       "outcome_class": "behaviour",
       "finding_type": {
-       "value": "other",
+       "value": "behaviour",
        "proposed": null
       },
       "measure_kind": {
        "value": null,
        "proposed": null
       },
-      "direction": "neutral",
-      "subgroup": "Organization users",
+      "direction": "up",
+      "subgroup": "Individual users",
       "horizon": null,
       "measured_on": "worker",
       "statistic": null,
       "cluster_level": "user level",
-      "estimated": false,
-      "source": "Table 3, col l_collab, row Italy_x_After_ban",
-      "outcome": "out_collab",
-      "estimate": "est_7_1",
-      "estimand_id": "est_7",
+      "estimated": true,
+      "source": "Table 3, col l_collab (1), row Italy_x_After_ban",
+      "outcome": "O1",
+      "estimate": "E4_1",
+      "estimand_id": "E4",
       "confidence": {
        "results": {
         "level": "medium",
@@ -708,7 +506,412 @@
       "arm": "T1",
       "vs_arm": "C",
       "contrast_type": {
-       "value": "other",
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": 29008,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "0.052",
+      "effect_value": -0.052,
+      "effect_type": {
+       "value": "difference_in_differences",
+       "proposed": null
+      },
+      "effect_units": "log points",
+      "se": 0.0363,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": 0.1522,
+      "p_reported": null,
+      "is_main": true,
+      "_cell_as_printed": "0.052",
+      "_se_cell_as_printed": "(0.0363)",
+      "result_notes": "main: Two-way fixed effects model for Individual users — Main estimate for the Individual users subgroup reported in Table 3. — sign reversed: the paper reports the effect of removal",
+      "stats_quote": "| Italy_x_After_ban | 0.052 | 0.0512 | 0.0385 | 0.0740* | 0.1850*** | 0.1139*** | | none of the three results for the Italy_X_After_ban coefficient is statistically significant for individual users, with p-values of 0.1522, 0.2649, and 0.1331, respectively.",
+      "stats_page": 44,
+      "effect_quote": "| Italy_x_After_ban | 0.052 | 0.0512 | 0.0385 | 0.0740* | 0.1850*** | 0.1139*** | | none of the three results for the Italy_X_After_ban coefficient is statistically significant for individual users, with p-values of 0.1522, 0.2649, and 0.1331, respectively.",
+      "effect_page": 44,
+      "estimate_id": "E4_1",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "| Italy_x_After_ban | 0.052 | 0.0512 | 0.0385 | 0.0740* | 0.1850*** | 0.1139*** |",
+        44
+       ],
+       [
+        "none of the three results for the Italy_X_After_ban coefficient is statistically significant for individual users, with p-values of 0.1522, 0.2649, and 0.1331, respectively.",
+        44
+       ]
+      ]
+     },
+     {
+      "measure": "Code quality",
+      "measure_unit": "log error commits",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "error_count",
+       "proposed": null
+      },
+      "direction": "down",
+      "subgroup": "Individual users",
+      "horizon": null,
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": "user level",
+      "estimated": false,
+      "source": "Table 3, col l_error (2), row Italy_x_After_ban",
+      "outcome": "O2",
+      "estimate": "E5_1",
+      "estimand_id": "E5",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 3"
+       }
+      },
+      "arm": "C",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm; no reference statistics printed",
+      "stats_quote": "Starting on April 1st, 2023, the one-month ban, which remained in effect until April 28th, 2023, provides a clearly defined timeframe for assessing its impact",
+      "stats_page": 22,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "E5_1",
+      "role": "reference",
+      "_quote_parts": []
+     },
+     {
+      "measure": "Code quality",
+      "measure_unit": "log error commits",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "error_count",
+       "proposed": null
+      },
+      "direction": "down",
+      "subgroup": "Individual users",
+      "horizon": null,
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": "user level",
+      "estimated": true,
+      "source": "Table 3, col l_error (2), row Italy_x_After_ban",
+      "outcome": "O2",
+      "estimate": "E5_1",
+      "estimand_id": "E5",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 3"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": 18858,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "0.0512",
+      "effect_value": -0.0512,
+      "effect_type": {
+       "value": "difference_in_differences",
+       "proposed": null
+      },
+      "effect_units": "log points",
+      "se": 0.0459,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": 0.2649,
+      "p_reported": null,
+      "is_main": true,
+      "_cell_as_printed": "0.0512",
+      "_se_cell_as_printed": "(0.0459)",
+      "result_notes": "main: Two-way fixed effects model for Individual users — Main estimate for the Individual users subgroup reported in Table 3. — sign reversed: the paper reports the effect of removal",
+      "stats_quote": "| Italy_x_After_ban | 0.052 | 0.0512 | 0.0385 | 0.0740* | 0.1850*** | 0.1139*** | | none of the three results for the Italy_X_After_ban coefficient is statistically significant for individual users, with p-values of 0.1522, 0.2649, and 0.1331, respectively.",
+      "stats_page": 44,
+      "effect_quote": "| Italy_x_After_ban | 0.052 | 0.0512 | 0.0385 | 0.0740* | 0.1850*** | 0.1139*** | | none of the three results for the Italy_X_After_ban coefficient is statistically significant for individual users, with p-values of 0.1522, 0.2649, and 0.1331, respectively.",
+      "effect_page": 44,
+      "estimate_id": "E5_1",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "| Italy_x_After_ban | 0.052 | 0.0512 | 0.0385 | 0.0740* | 0.1850*** | 0.1139*** |",
+        44
+       ],
+       [
+        "none of the three results for the Italy_X_After_ban coefficient is statistically significant for individual users, with p-values of 0.1522, 0.2649, and 0.1331, respectively.",
+        44
+       ]
+      ]
+     },
+     {
+      "measure": "Code efficiency",
+      "measure_unit": "log total efficiency events",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "output_count",
+       "proposed": null
+      },
+      "direction": "down",
+      "subgroup": "Individual users",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": "user level",
+      "estimated": false,
+      "source": "Table 3, col l_totalEvents (3), row Italy_x_After_ban",
+      "outcome": "O3",
+      "estimate": "E6_1",
+      "estimand_id": "E6",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 3"
+       }
+      },
+      "arm": "C",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm; no reference statistics printed",
+      "stats_quote": "Starting on April 1st, 2023, the one-month ban, which remained in effect until April 28th, 2023, provides a clearly defined timeframe for assessing its impact",
+      "stats_page": 22,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "E6_1",
+      "role": "reference",
+      "_quote_parts": []
+     },
+     {
+      "measure": "Code efficiency",
+      "measure_unit": "log total efficiency events",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "output_count",
+       "proposed": null
+      },
+      "direction": "down",
+      "subgroup": "Individual users",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": "user level",
+      "estimated": true,
+      "source": "Table 3, col l_totalEvents (3), row Italy_x_After_ban",
+      "outcome": "O3",
+      "estimate": "E6_1",
+      "estimand_id": "E6",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 3"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": 24118,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "0.0385",
+      "effect_value": -0.0385,
+      "effect_type": {
+       "value": "difference_in_differences",
+       "proposed": null
+      },
+      "effect_units": "log points",
+      "se": 0.0253,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": 0.1331,
+      "p_reported": null,
+      "is_main": true,
+      "_cell_as_printed": "0.0385",
+      "_se_cell_as_printed": "(0.0253)",
+      "result_notes": "main: Two-way fixed effects model for Individual users — Main estimate for the Individual users subgroup reported in Table 3. — sign reversed: the paper reports the effect of removal",
+      "stats_quote": "| Italy_x_After_ban | 0.052 | 0.0512 | 0.0385 | 0.0740* | 0.1850*** | 0.1139*** | | none of the three results for the Italy_X_After_ban coefficient is statistically significant for individual users, with p-values of 0.1522, 0.2649, and 0.1331, respectively.",
+      "stats_page": 44,
+      "effect_quote": "| Italy_x_After_ban | 0.052 | 0.0512 | 0.0385 | 0.0740* | 0.1850*** | 0.1139*** | | none of the three results for the Italy_X_After_ban coefficient is statistically significant for individual users, with p-values of 0.1522, 0.2649, and 0.1331, respectively.",
+      "effect_page": 44,
+      "estimate_id": "E6_1",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "| Italy_x_After_ban | 0.052 | 0.0512 | 0.0385 | 0.0740* | 0.1850*** | 0.1139*** |",
+        44
+       ],
+       [
+        "none of the three results for the Italy_X_After_ban coefficient is statistically significant for individual users, with p-values of 0.1522, 0.2649, and 0.1331, respectively.",
+        44
+       ]
+      ]
+     },
+     {
+      "measure": "Collaboration activity",
+      "measure_unit": "log collaboration activity-level",
+      "outcome_class": "behaviour",
+      "finding_type": {
+       "value": "behaviour",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": null,
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "Organization users",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": "user level",
+      "estimated": false,
+      "source": "Table 3, col l_collab (4), row Italy_x_After_ban",
+      "outcome": "O1",
+      "estimate": "E7_1",
+      "estimand_id": "E7",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 3"
+       }
+      },
+      "arm": "C",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm; no reference statistics printed",
+      "stats_quote": "Starting on April 1st, 2023, the one-month ban, which remained in effect until April 28th, 2023, provides a clearly defined timeframe for assessing its impact",
+      "stats_page": 22,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "E7_1",
+      "role": "reference",
+      "_quote_parts": []
+     },
+     {
+      "measure": "Collaboration activity",
+      "measure_unit": "log collaboration activity-level",
+      "outcome_class": "behaviour",
+      "finding_type": {
+       "value": "behaviour",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": null,
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "Organization users",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": "user level",
+      "estimated": true,
+      "source": "Table 3, col l_collab (4), row Italy_x_After_ban",
+      "outcome": "O1",
+      "estimate": "E7_1",
+      "estimand_id": "E7",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 3"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
        "proposed": null
       },
       "estimand_type": "itt",
@@ -717,28 +920,30 @@
       "mean": null,
       "sd": null,
       "effect_reported": "0.0740*",
-      "effect_value": 0.074,
+      "effect_value": -0.074,
       "effect_type": {
        "value": "difference_in_differences",
        "proposed": null
       },
-      "effect_units": "log events",
+      "effect_units": "log points",
       "se": 0.0443,
       "ci_low": null,
       "ci_high": null,
-      "p_value": null,
-      "p_reported": "*p<0.1",
+      "p_value": 0.0947,
+      "p_reported": null,
       "is_main": true,
-      "result_notes": "main: Two-way fixed effects DID regression for organization users. — The text highlights the significance of the results for organization-related users, confirming the hypothesis that organizations depend more on ChatGPT.",
-      "stats_quote": "Italy_x_After_ban | 0.052 | 0.0512 | 0.0385 | 0.0740* | 0.1850*** | 0.1139*** | Specifically, Model (4) regarding collaboration is important at the 10% level (𝛽1 = 0.0740, p-value = 0.0947)",
+      "_cell_as_printed": "0.0740*",
+      "_se_cell_as_printed": "(0.0443)",
+      "result_notes": "main: Two-way fixed effects model for Organization users — Main estimate for the Organization users subgroup reported in Table 3. — sign reversed: the paper reports the effect of removal",
+      "stats_quote": "| Italy_x_After_ban | 0.052 | 0.0512 | 0.0385 | 0.0740* | 0.1850*** | 0.1139*** | | Specifically, Model (4) regarding collaboration is important at the 10% level (𝛽1 = 0.0740, p-value = 0.0947)",
       "stats_page": 44,
-      "effect_quote": "Italy_x_After_ban | 0.052 | 0.0512 | 0.0385 | 0.0740* | 0.1850*** | 0.1139*** | Specifically, Model (4) regarding collaboration is important at the 10% level (𝛽1 = 0.0740, p-value = 0.0947)",
+      "effect_quote": "| Italy_x_After_ban | 0.052 | 0.0512 | 0.0385 | 0.0740* | 0.1850*** | 0.1139*** | | Specifically, Model (4) regarding collaboration is important at the 10% level (𝛽1 = 0.0740, p-value = 0.0947)",
       "effect_page": 44,
-      "estimate_id": "est_7_1",
+      "estimate_id": "E7_1",
       "role": "main",
       "_quote_parts": [
        [
-        "Italy_x_After_ban | 0.052 | 0.0512 | 0.0385 | 0.0740* | 0.1850*** | 0.1139***",
+        "| Italy_x_After_ban | 0.052 | 0.0512 | 0.0385 | 0.0740* | 0.1850*** | 0.1139*** |",
         44
        ],
        [
@@ -748,8 +953,8 @@
       ]
      },
      {
-      "measure": "Code quality (l_error)",
-      "measure_unit": "log events",
+      "measure": "Code quality",
+      "measure_unit": "log error commits",
       "outcome_class": "performance",
       "finding_type": {
        "value": "productivity_quality",
@@ -762,14 +967,14 @@
       "direction": "down",
       "subgroup": "Organization users",
       "horizon": null,
-      "measured_on": "worker",
+      "measured_on": "output",
       "statistic": null,
       "cluster_level": "user level",
       "estimated": false,
-      "source": "Table 3, col l_error, row Italy_x_After_ban",
-      "outcome": "out_error",
-      "estimate": "est_8_1",
-      "estimand_id": "est_8",
+      "source": "Table 3, col l_error (5), row Italy_x_After_ban",
+      "outcome": "O2",
+      "estimate": "E8_1",
+      "estimand_id": "E8",
       "confidence": {
        "results": {
         "level": "medium",
@@ -801,17 +1006,17 @@
       "p_reported": null,
       "is_main": true,
       "result_notes": "reference arm; no reference statistics printed",
-      "stats_quote": "Germany was selected to be the control group due to several reasons. Primarily, Germany’s economic and technological landscape is closely aligned with Italy’s",
-      "stats_page": 29,
+      "stats_quote": "Starting on April 1st, 2023, the one-month ban, which remained in effect until April 28th, 2023, provides a clearly defined timeframe for assessing its impact",
+      "stats_page": 22,
       "effect_quote": null,
       "effect_page": null,
-      "estimate_id": "est_8_1",
+      "estimate_id": "E8_1",
       "role": "reference",
       "_quote_parts": []
      },
      {
-      "measure": "Code quality (l_error)",
-      "measure_unit": "log events",
+      "measure": "Code quality",
+      "measure_unit": "log error commits",
       "outcome_class": "performance",
       "finding_type": {
        "value": "productivity_quality",
@@ -824,14 +1029,14 @@
       "direction": "down",
       "subgroup": "Organization users",
       "horizon": null,
-      "measured_on": "worker",
+      "measured_on": "output",
       "statistic": null,
       "cluster_level": "user level",
-      "estimated": false,
-      "source": "Table 3, col l_error, row Italy_x_After_ban",
-      "outcome": "out_error",
-      "estimate": "est_8_1",
-      "estimand_id": "est_8",
+      "estimated": true,
+      "source": "Table 3, col l_error (5), row Italy_x_After_ban",
+      "outcome": "O2",
+      "estimate": "E8_1",
+      "estimand_id": "E8",
       "confidence": {
        "results": {
         "level": "medium",
@@ -841,7 +1046,7 @@
       "arm": "T1",
       "vs_arm": "C",
       "contrast_type": {
-       "value": "other",
+       "value": "ai_vs_no_ai",
        "proposed": null
       },
       "estimand_type": "itt",
@@ -850,28 +1055,30 @@
       "mean": null,
       "sd": null,
       "effect_reported": "0.1850***",
-      "effect_value": 0.185,
+      "effect_value": -0.185,
       "effect_type": {
        "value": "difference_in_differences",
        "proposed": null
       },
-      "effect_units": "log events",
+      "effect_units": "log points",
       "se": 0.0591,
       "ci_low": null,
       "ci_high": null,
-      "p_value": null,
-      "p_reported": "***p<0.01",
+      "p_value": 0.0017,
+      "p_reported": null,
       "is_main": true,
-      "result_notes": "main: Two-way fixed effects DID regression for organization users. — The text highlights the significance of the results for organization-related users, confirming the hypothesis that organizations depend more on ChatGPT.",
-      "stats_quote": "Italy_x_After_ban | 0.052 | 0.0512 | 0.0385 | 0.0740* | 0.1850*** | 0.1139*** | Model ( 5) analyzing code quality is significant at the 1% level ( 𝛽1 = 0.1850, p -value = 0.0017",
+      "_cell_as_printed": "0.1850***",
+      "_se_cell_as_printed": "(0.0591)",
+      "result_notes": "main: Two-way fixed effects model for Organization users — Main estimate for the Organization users subgroup reported in Table 3. — sign reversed: the paper reports the effect of removal",
+      "stats_quote": "| Italy_x_After_ban | 0.052 | 0.0512 | 0.0385 | 0.0740* | 0.1850*** | 0.1139*** | | Model ( 5) analyzing code quality is significant at the 1% level ( 𝛽1 = 0.1850, p -value = 0.0017",
       "stats_page": 44,
-      "effect_quote": "Italy_x_After_ban | 0.052 | 0.0512 | 0.0385 | 0.0740* | 0.1850*** | 0.1139*** | Model ( 5) analyzing code quality is significant at the 1% level ( 𝛽1 = 0.1850, p -value = 0.0017",
+      "effect_quote": "| Italy_x_After_ban | 0.052 | 0.0512 | 0.0385 | 0.0740* | 0.1850*** | 0.1139*** | | Model ( 5) analyzing code quality is significant at the 1% level ( 𝛽1 = 0.1850, p -value = 0.0017",
       "effect_page": 44,
-      "estimate_id": "est_8_1",
+      "estimate_id": "E8_1",
       "role": "main",
       "_quote_parts": [
        [
-        "Italy_x_After_ban | 0.052 | 0.0512 | 0.0385 | 0.0740* | 0.1850*** | 0.1139***",
+        "| Italy_x_After_ban | 0.052 | 0.0512 | 0.0385 | 0.0740* | 0.1850*** | 0.1139*** |",
         44
        ],
        [
@@ -881,8 +1088,8 @@
       ]
      },
      {
-      "measure": "Code efficiency (l_totalEvents)",
-      "measure_unit": "log events",
+      "measure": "Code efficiency",
+      "measure_unit": "log total efficiency events",
       "outcome_class": "performance",
       "finding_type": {
        "value": "productivity_time",
@@ -899,10 +1106,10 @@
       "statistic": null,
       "cluster_level": "user level",
       "estimated": false,
-      "source": "Table 3, col l_totalEvents, row Italy_x_After_ban",
-      "outcome": "out_efficiency",
-      "estimate": "est_9_1",
-      "estimand_id": "est_9",
+      "source": "Table 3, col l_totalEvents (6), row Italy_x_After_ban",
+      "outcome": "O3",
+      "estimate": "E9_1",
+      "estimand_id": "E9",
       "confidence": {
        "results": {
         "level": "medium",
@@ -934,17 +1141,17 @@
       "p_reported": null,
       "is_main": true,
       "result_notes": "reference arm; no reference statistics printed",
-      "stats_quote": "Germany was selected to be the control group due to several reasons. Primarily, Germany’s economic and technological landscape is closely aligned with Italy’s",
-      "stats_page": 29,
+      "stats_quote": "Starting on April 1st, 2023, the one-month ban, which remained in effect until April 28th, 2023, provides a clearly defined timeframe for assessing its impact",
+      "stats_page": 22,
       "effect_quote": null,
       "effect_page": null,
-      "estimate_id": "est_9_1",
+      "estimate_id": "E9_1",
       "role": "reference",
       "_quote_parts": []
      },
      {
-      "measure": "Code efficiency (l_totalEvents)",
-      "measure_unit": "log events",
+      "measure": "Code efficiency",
+      "measure_unit": "log total efficiency events",
       "outcome_class": "performance",
       "finding_type": {
        "value": "productivity_time",
@@ -960,11 +1167,11 @@
       "measured_on": "worker",
       "statistic": null,
       "cluster_level": "user level",
-      "estimated": false,
-      "source": "Table 3, col l_totalEvents, row Italy_x_After_ban",
-      "outcome": "out_efficiency",
-      "estimate": "est_9_1",
-      "estimand_id": "est_9",
+      "estimated": true,
+      "source": "Table 3, col l_totalEvents (6), row Italy_x_After_ban",
+      "outcome": "O3",
+      "estimate": "E9_1",
+      "estimand_id": "E9",
       "confidence": {
        "results": {
         "level": "medium",
@@ -974,7 +1181,7 @@
       "arm": "T1",
       "vs_arm": "C",
       "contrast_type": {
-       "value": "other",
+       "value": "ai_vs_no_ai",
        "proposed": null
       },
       "estimand_type": "itt",
@@ -983,28 +1190,30 @@
       "mean": null,
       "sd": null,
       "effect_reported": "0.1139***",
-      "effect_value": 0.1139,
+      "effect_value": -0.1139,
       "effect_type": {
        "value": "difference_in_differences",
        "proposed": null
       },
-      "effect_units": "log events",
+      "effect_units": "log points",
       "se": 0.032,
       "ci_low": null,
       "ci_high": null,
-      "p_value": null,
-      "p_reported": "***p<0.01",
+      "p_value": 0.0004,
+      "p_reported": null,
       "is_main": true,
-      "result_notes": "main: Two-way fixed effects DID regression for organization users. — The text highlights the significance of the results for organization-related users, confirming the hypothesis that organizations depend more on ChatGPT.",
-      "stats_quote": "Italy_x_After_ban | 0.052 | 0.0512 | 0.0385 | 0.0740* | 0.1850*** | 0.1139*** | Model (6) for code efficiency is even significant at the 1% level (𝛽1 = 0.11390, p-value = 0.0004).",
+      "_cell_as_printed": "0.1139***",
+      "_se_cell_as_printed": "(0.0320)",
+      "result_notes": "main: Two-way fixed effects model for Organization users — Main estimate for the Organization users subgroup reported in Table 3. — sign reversed: the paper reports the effect of removal",
+      "stats_quote": "| Italy_x_After_ban | 0.052 | 0.0512 | 0.0385 | 0.0740* | 0.1850*** | 0.1139*** | | Model (6) for code efficiency is even significant at the 1% level (𝛽1 = 0.11390, p-value = 0.0004).",
       "stats_page": 44,
-      "effect_quote": "Italy_x_After_ban | 0.052 | 0.0512 | 0.0385 | 0.0740* | 0.1850*** | 0.1139*** | Model (6) for code efficiency is even significant at the 1% level (𝛽1 = 0.11390, p-value = 0.0004).",
+      "effect_quote": "| Italy_x_After_ban | 0.052 | 0.0512 | 0.0385 | 0.0740* | 0.1850*** | 0.1139*** | | Model (6) for code efficiency is even significant at the 1% level (𝛽1 = 0.11390, p-value = 0.0004).",
       "effect_page": 44,
-      "estimate_id": "est_9_1",
+      "estimate_id": "E9_1",
       "role": "main",
       "_quote_parts": [
        [
-        "Italy_x_After_ban | 0.052 | 0.0512 | 0.0385 | 0.0740* | 0.1850*** | 0.1139***",
+        "| Italy_x_After_ban | 0.052 | 0.0512 | 0.0385 | 0.0740* | 0.1850*** | 0.1139*** |",
         44
        ],
        [
@@ -1014,229 +1223,28 @@
       ]
      },
      {
-      "measure": "Collaboration (l_collab)",
-      "measure_unit": "log events",
+      "measure": "Collaboration activity",
+      "measure_unit": "log collaboration activity-level",
       "outcome_class": "behaviour",
       "finding_type": {
-       "value": "other",
+       "value": "behaviour",
        "proposed": null
       },
       "measure_kind": {
        "value": null,
        "proposed": null
       },
-      "direction": "neutral",
-      "subgroup": "Weekends and holidays",
+      "direction": "up",
+      "subgroup": "Weekends & Holidays",
       "horizon": null,
       "measured_on": "worker",
       "statistic": null,
       "cluster_level": "user level",
       "estimated": false,
-      "source": "Table 4, col l_collab, row Italy_x_After_ban",
-      "outcome": "out_collab",
-      "estimate": "est_10_1",
-      "estimand_id": "est_10",
-      "confidence": {
-       "results": {
-        "level": "medium",
-        "notes": "supporting; mapped from Table 4"
-       }
-      },
-      "arm": "T1",
-      "vs_arm": "C",
-      "contrast_type": {
-       "value": "other",
-       "proposed": null
-      },
-      "estimand_type": "itt",
-      "n": null,
-      "n_obs": 15034,
-      "mean": null,
-      "sd": null,
-      "effect_reported": "0.0671",
-      "effect_value": 0.0671,
-      "effect_type": {
-       "value": "difference_in_differences",
-       "proposed": null
-      },
-      "effect_units": "log events",
-      "se": 0.0724,
-      "ci_low": null,
-      "ci_high": null,
-      "p_value": null,
-      "p_reported": null,
-      "is_main": false,
-      "result_notes": "supporting: Two-way fixed effects DID regression for weekends and holidays.",
-      "stats_quote": "Italy_x_After_ban | 0.0671 | 0.1009 | 0.0322 | 0.0656** | 0.0859** | 0.0703***",
-      "stats_page": 48,
-      "effect_quote": "Italy_x_After_ban | 0.0671 | 0.1009 | 0.0322 | 0.0656** | 0.0859** | 0.0703***",
-      "effect_page": 48,
-      "estimate_id": "est_10_1",
-      "role": "supporting",
-      "_quote_parts": [
-       [
-        "Italy_x_After_ban | 0.0671 | 0.1009 | 0.0322 | 0.0656** | 0.0859** | 0.0703***",
-        48
-       ]
-      ]
-     },
-     {
-      "measure": "Code quality (l_error)",
-      "measure_unit": "log events",
-      "outcome_class": "performance",
-      "finding_type": {
-       "value": "productivity_quality",
-       "proposed": null
-      },
-      "measure_kind": {
-       "value": "error_count",
-       "proposed": null
-      },
-      "direction": "down",
-      "subgroup": "Weekends and holidays",
-      "horizon": null,
-      "measured_on": "worker",
-      "statistic": null,
-      "cluster_level": "user level",
-      "estimated": false,
-      "source": "Table 4, col l_error, row Italy_x_After_ban",
-      "outcome": "out_error",
-      "estimate": "est_11_1",
-      "estimand_id": "est_11",
-      "confidence": {
-       "results": {
-        "level": "medium",
-        "notes": "supporting; mapped from Table 4"
-       }
-      },
-      "arm": "T1",
-      "vs_arm": "C",
-      "contrast_type": {
-       "value": "other",
-       "proposed": null
-      },
-      "estimand_type": "itt",
-      "n": null,
-      "n_obs": 8097,
-      "mean": null,
-      "sd": null,
-      "effect_reported": "0.1009",
-      "effect_value": 0.1009,
-      "effect_type": {
-       "value": "difference_in_differences",
-       "proposed": null
-      },
-      "effect_units": "log events",
-      "se": 0.1042,
-      "ci_low": null,
-      "ci_high": null,
-      "p_value": null,
-      "p_reported": null,
-      "is_main": false,
-      "result_notes": "supporting: Two-way fixed effects DID regression for weekends and holidays.",
-      "stats_quote": "Italy_x_After_ban | 0.0671 | 0.1009 | 0.0322 | 0.0656** | 0.0859** | 0.0703***",
-      "stats_page": 48,
-      "effect_quote": "Italy_x_After_ban | 0.0671 | 0.1009 | 0.0322 | 0.0656** | 0.0859** | 0.0703***",
-      "effect_page": 48,
-      "estimate_id": "est_11_1",
-      "role": "supporting",
-      "_quote_parts": [
-       [
-        "Italy_x_After_ban | 0.0671 | 0.1009 | 0.0322 | 0.0656** | 0.0859** | 0.0703***",
-        48
-       ]
-      ]
-     },
-     {
-      "measure": "Code efficiency (l_totalEvents)",
-      "measure_unit": "log events",
-      "outcome_class": "performance",
-      "finding_type": {
-       "value": "productivity_time",
-       "proposed": null
-      },
-      "measure_kind": {
-       "value": "output_count",
-       "proposed": null
-      },
-      "direction": "down",
-      "subgroup": "Weekends and holidays",
-      "horizon": null,
-      "measured_on": "worker",
-      "statistic": null,
-      "cluster_level": "user level",
-      "estimated": false,
-      "source": "Table 4, col l_totalEvents, row Italy_x_After_ban",
-      "outcome": "out_efficiency",
-      "estimate": "est_12_1",
-      "estimand_id": "est_12",
-      "confidence": {
-       "results": {
-        "level": "medium",
-        "notes": "supporting; mapped from Table 4"
-       }
-      },
-      "arm": "T1",
-      "vs_arm": "C",
-      "contrast_type": {
-       "value": "other",
-       "proposed": null
-      },
-      "estimand_type": "itt",
-      "n": null,
-      "n_obs": 9988,
-      "mean": null,
-      "sd": null,
-      "effect_reported": "0.0322",
-      "effect_value": 0.0322,
-      "effect_type": {
-       "value": "difference_in_differences",
-       "proposed": null
-      },
-      "effect_units": "log events",
-      "se": 0.0379,
-      "ci_low": null,
-      "ci_high": null,
-      "p_value": null,
-      "p_reported": null,
-      "is_main": false,
-      "result_notes": "supporting: Two-way fixed effects DID regression for weekends and holidays.",
-      "stats_quote": "Italy_x_After_ban | 0.0671 | 0.1009 | 0.0322 | 0.0656** | 0.0859** | 0.0703***",
-      "stats_page": 48,
-      "effect_quote": "Italy_x_After_ban | 0.0671 | 0.1009 | 0.0322 | 0.0656** | 0.0859** | 0.0703***",
-      "effect_page": 48,
-      "estimate_id": "est_12_1",
-      "role": "supporting",
-      "_quote_parts": [
-       [
-        "Italy_x_After_ban | 0.0671 | 0.1009 | 0.0322 | 0.0656** | 0.0859** | 0.0703***",
-        48
-       ]
-      ]
-     },
-     {
-      "measure": "Collaboration (l_collab)",
-      "measure_unit": "log events",
-      "outcome_class": "behaviour",
-      "finding_type": {
-       "value": "other",
-       "proposed": null
-      },
-      "measure_kind": {
-       "value": null,
-       "proposed": null
-      },
-      "direction": "neutral",
-      "subgroup": "Business days",
-      "horizon": null,
-      "measured_on": "worker",
-      "statistic": null,
-      "cluster_level": "user level",
-      "estimated": false,
-      "source": "Table 4, col l_collab, row Italy_x_After_ban",
-      "outcome": "out_collab",
-      "estimate": "est_13_1",
-      "estimand_id": "est_13",
+      "source": "Table 4, col l_collab (1), row Italy_x_After_ban",
+      "outcome": "O1",
+      "estimate": "E13_1",
+      "estimand_id": "E13",
       "confidence": {
        "results": {
         "level": "medium",
@@ -1268,37 +1276,37 @@
       "p_reported": null,
       "is_main": true,
       "result_notes": "reference arm; no reference statistics printed",
-      "stats_quote": "Germany was selected to be the control group due to several reasons. Primarily, Germany’s economic and technological landscape is closely aligned with Italy’s",
-      "stats_page": 29,
+      "stats_quote": "Starting on April 1st, 2023, the one-month ban, which remained in effect until April 28th, 2023, provides a clearly defined timeframe for assessing its impact",
+      "stats_page": 22,
       "effect_quote": null,
       "effect_page": null,
-      "estimate_id": "est_13_1",
+      "estimate_id": "E13_1",
       "role": "reference",
       "_quote_parts": []
      },
      {
-      "measure": "Collaboration (l_collab)",
-      "measure_unit": "log events",
+      "measure": "Collaboration activity",
+      "measure_unit": "log collaboration activity-level",
       "outcome_class": "behaviour",
       "finding_type": {
-       "value": "other",
+       "value": "behaviour",
        "proposed": null
       },
       "measure_kind": {
        "value": null,
        "proposed": null
       },
-      "direction": "neutral",
-      "subgroup": "Business days",
+      "direction": "up",
+      "subgroup": "Weekends & Holidays",
       "horizon": null,
       "measured_on": "worker",
       "statistic": null,
       "cluster_level": "user level",
-      "estimated": false,
-      "source": "Table 4, col l_collab, row Italy_x_After_ban",
-      "outcome": "out_collab",
-      "estimate": "est_13_1",
-      "estimand_id": "est_13",
+      "estimated": true,
+      "source": "Table 4, col l_collab (1), row Italy_x_After_ban",
+      "outcome": "O1",
+      "estimate": "E13_1",
+      "estimand_id": "E13",
       "confidence": {
        "results": {
         "level": "medium",
@@ -1308,7 +1316,400 @@
       "arm": "T1",
       "vs_arm": "C",
       "contrast_type": {
-       "value": "other",
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": 15034,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "0.0671",
+      "effect_value": -0.0671,
+      "effect_type": {
+       "value": "difference_in_differences",
+       "proposed": null
+      },
+      "effect_units": "log points",
+      "se": 0.0724,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "_cell_as_printed": "0.0671",
+      "_se_cell_as_printed": "(0.0724)",
+      "result_notes": "main: Two-way fixed effects model for Weekends and Holidays — Main estimate for the Weekends and Holidays subgroup reported in Table 4. — sign reversed: the paper reports the effect of removal",
+      "stats_quote": "| Italy_x_After_ban | 0.0671 | 0.1009 | 0.0322 | 0.0656** | 0.0859** | 0.0703*** |",
+      "stats_page": 48,
+      "effect_quote": "| Italy_x_After_ban | 0.0671 | 0.1009 | 0.0322 | 0.0656** | 0.0859** | 0.0703*** |",
+      "effect_page": 48,
+      "estimate_id": "E13_1",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "| Italy_x_After_ban | 0.0671 | 0.1009 | 0.0322 | 0.0656** | 0.0859** | 0.0703*** |",
+        48
+       ]
+      ]
+     },
+     {
+      "measure": "Code quality",
+      "measure_unit": "log error commits",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "error_count",
+       "proposed": null
+      },
+      "direction": "down",
+      "subgroup": "Weekends & Holidays",
+      "horizon": null,
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": "user level",
+      "estimated": false,
+      "source": "Table 4, col l_error (2), row Italy_x_After_ban",
+      "outcome": "O2",
+      "estimate": "E14_1",
+      "estimand_id": "E14",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 4"
+       }
+      },
+      "arm": "C",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm; no reference statistics printed",
+      "stats_quote": "Starting on April 1st, 2023, the one-month ban, which remained in effect until April 28th, 2023, provides a clearly defined timeframe for assessing its impact",
+      "stats_page": 22,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "E14_1",
+      "role": "reference",
+      "_quote_parts": []
+     },
+     {
+      "measure": "Code quality",
+      "measure_unit": "log error commits",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "error_count",
+       "proposed": null
+      },
+      "direction": "down",
+      "subgroup": "Weekends & Holidays",
+      "horizon": null,
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": "user level",
+      "estimated": true,
+      "source": "Table 4, col l_error (2), row Italy_x_After_ban",
+      "outcome": "O2",
+      "estimate": "E14_1",
+      "estimand_id": "E14",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 4"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": 8097,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "0.1009",
+      "effect_value": -0.1009,
+      "effect_type": {
+       "value": "difference_in_differences",
+       "proposed": null
+      },
+      "effect_units": "log points",
+      "se": 0.1042,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "_cell_as_printed": "0.1009",
+      "_se_cell_as_printed": "(0.1042)",
+      "result_notes": "main: Two-way fixed effects model for Weekends and Holidays — Main estimate for the Weekends and Holidays subgroup reported in Table 4. — sign reversed: the paper reports the effect of removal",
+      "stats_quote": "| Italy_x_After_ban | 0.0671 | 0.1009 | 0.0322 | 0.0656** | 0.0859** | 0.0703*** |",
+      "stats_page": 48,
+      "effect_quote": "| Italy_x_After_ban | 0.0671 | 0.1009 | 0.0322 | 0.0656** | 0.0859** | 0.0703*** |",
+      "effect_page": 48,
+      "estimate_id": "E14_1",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "| Italy_x_After_ban | 0.0671 | 0.1009 | 0.0322 | 0.0656** | 0.0859** | 0.0703*** |",
+        48
+       ]
+      ]
+     },
+     {
+      "measure": "Code efficiency",
+      "measure_unit": "log total efficiency events",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "output_count",
+       "proposed": null
+      },
+      "direction": "down",
+      "subgroup": "Weekends & Holidays",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": "user level",
+      "estimated": false,
+      "source": "Table 4, col l_totalEvents (3), row Italy_x_After_ban",
+      "outcome": "O3",
+      "estimate": "E15_1",
+      "estimand_id": "E15",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 4"
+       }
+      },
+      "arm": "C",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm; no reference statistics printed",
+      "stats_quote": "Starting on April 1st, 2023, the one-month ban, which remained in effect until April 28th, 2023, provides a clearly defined timeframe for assessing its impact",
+      "stats_page": 22,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "E15_1",
+      "role": "reference",
+      "_quote_parts": []
+     },
+     {
+      "measure": "Code efficiency",
+      "measure_unit": "log total efficiency events",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "output_count",
+       "proposed": null
+      },
+      "direction": "down",
+      "subgroup": "Weekends & Holidays",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": "user level",
+      "estimated": true,
+      "source": "Table 4, col l_totalEvents (3), row Italy_x_After_ban",
+      "outcome": "O3",
+      "estimate": "E15_1",
+      "estimand_id": "E15",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 4"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": 9988,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "0.0322",
+      "effect_value": -0.0322,
+      "effect_type": {
+       "value": "difference_in_differences",
+       "proposed": null
+      },
+      "effect_units": "log points",
+      "se": 0.0379,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "_cell_as_printed": "0.0322",
+      "_se_cell_as_printed": "(0.0379)",
+      "result_notes": "main: Two-way fixed effects model for Weekends and Holidays — Main estimate for the Weekends and Holidays subgroup reported in Table 4. — sign reversed: the paper reports the effect of removal",
+      "stats_quote": "| Italy_x_After_ban | 0.0671 | 0.1009 | 0.0322 | 0.0656** | 0.0859** | 0.0703*** |",
+      "stats_page": 48,
+      "effect_quote": "| Italy_x_After_ban | 0.0671 | 0.1009 | 0.0322 | 0.0656** | 0.0859** | 0.0703*** |",
+      "effect_page": 48,
+      "estimate_id": "E15_1",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "| Italy_x_After_ban | 0.0671 | 0.1009 | 0.0322 | 0.0656** | 0.0859** | 0.0703*** |",
+        48
+       ]
+      ]
+     },
+     {
+      "measure": "Collaboration activity",
+      "measure_unit": "log collaboration activity-level",
+      "outcome_class": "behaviour",
+      "finding_type": {
+       "value": "behaviour",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": null,
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "Business days",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": "user level",
+      "estimated": false,
+      "source": "Table 4, col l_collab (4), row Italy_x_After_ban",
+      "outcome": "O1",
+      "estimate": "E16_1",
+      "estimand_id": "E16",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 4"
+       }
+      },
+      "arm": "C",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm; no reference statistics printed",
+      "stats_quote": "Starting on April 1st, 2023, the one-month ban, which remained in effect until April 28th, 2023, provides a clearly defined timeframe for assessing its impact",
+      "stats_page": 22,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "E16_1",
+      "role": "reference",
+      "_quote_parts": []
+     },
+     {
+      "measure": "Collaboration activity",
+      "measure_unit": "log collaboration activity-level",
+      "outcome_class": "behaviour",
+      "finding_type": {
+       "value": "behaviour",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": null,
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "Business days",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": "user level",
+      "estimated": true,
+      "source": "Table 4, col l_collab (4), row Italy_x_After_ban",
+      "outcome": "O1",
+      "estimate": "E16_1",
+      "estimand_id": "E16",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 4"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
        "proposed": null
       },
       "estimand_type": "itt",
@@ -1317,28 +1718,30 @@
       "mean": null,
       "sd": null,
       "effect_reported": "0.0656**",
-      "effect_value": 0.0656,
+      "effect_value": -0.0656,
       "effect_type": {
        "value": "difference_in_differences",
        "proposed": null
       },
-      "effect_units": "log events",
+      "effect_units": "log points",
       "se": 0.0309,
       "ci_low": null,
       "ci_high": null,
-      "p_value": null,
-      "p_reported": "**p<0.05",
+      "p_value": 0.0338,
+      "p_reported": null,
       "is_main": true,
-      "result_notes": "main: Two-way fixed effects DID regression for business days. — Main results for business days indicating significant changes during professional work hours.",
-      "stats_quote": "Italy_x_After_ban | 0.0671 | 0.1009 | 0.0322 | 0.0656** | 0.0859** | 0.0703*** | Specifically, Model (4) regarding collaboration is significant at the 5% level (𝛽1 = 0.0656, p-value = 0.0338)",
+      "_cell_as_printed": "0.0656**",
+      "_se_cell_as_printed": "(0.0309)",
+      "result_notes": "main: Two-way fixed effects model for Business days — Main estimate for the Business days subgroup reported in Table 4. — sign reversed: the paper reports the effect of removal",
+      "stats_quote": "| Italy_x_After_ban | 0.0671 | 0.1009 | 0.0322 | 0.0656** | 0.0859** | 0.0703*** | | Specifically, Model (4) regarding collaboration is significant at the 5% level (𝛽1 = 0.0656, p-value = 0.0338)",
       "stats_page": 48,
-      "effect_quote": "Italy_x_After_ban | 0.0671 | 0.1009 | 0.0322 | 0.0656** | 0.0859** | 0.0703*** | Specifically, Model (4) regarding collaboration is significant at the 5% level (𝛽1 = 0.0656, p-value = 0.0338)",
+      "effect_quote": "| Italy_x_After_ban | 0.0671 | 0.1009 | 0.0322 | 0.0656** | 0.0859** | 0.0703*** | | Specifically, Model (4) regarding collaboration is significant at the 5% level (𝛽1 = 0.0656, p-value = 0.0338)",
       "effect_page": 48,
-      "estimate_id": "est_13_1",
+      "estimate_id": "E16_1",
       "role": "main",
       "_quote_parts": [
        [
-        "Italy_x_After_ban | 0.0671 | 0.1009 | 0.0322 | 0.0656** | 0.0859** | 0.0703***",
+        "| Italy_x_After_ban | 0.0671 | 0.1009 | 0.0322 | 0.0656** | 0.0859** | 0.0703*** |",
         48
        ],
        [
@@ -1348,8 +1751,8 @@
       ]
      },
      {
-      "measure": "Code quality (l_error)",
-      "measure_unit": "log events",
+      "measure": "Code quality",
+      "measure_unit": "log error commits",
       "outcome_class": "performance",
       "finding_type": {
        "value": "productivity_quality",
@@ -1362,14 +1765,14 @@
       "direction": "down",
       "subgroup": "Business days",
       "horizon": null,
-      "measured_on": "worker",
+      "measured_on": "output",
       "statistic": null,
       "cluster_level": "user level",
       "estimated": false,
-      "source": "Table 4, col l_error, row Italy_x_After_ban",
-      "outcome": "out_error",
-      "estimate": "est_14_1",
-      "estimand_id": "est_14",
+      "source": "Table 4, col l_error (5), row Italy_x_After_ban",
+      "outcome": "O2",
+      "estimate": "E17_1",
+      "estimand_id": "E17",
       "confidence": {
        "results": {
         "level": "medium",
@@ -1401,17 +1804,17 @@
       "p_reported": null,
       "is_main": true,
       "result_notes": "reference arm; no reference statistics printed",
-      "stats_quote": "Germany was selected to be the control group due to several reasons. Primarily, Germany’s economic and technological landscape is closely aligned with Italy’s",
-      "stats_page": 29,
+      "stats_quote": "Starting on April 1st, 2023, the one-month ban, which remained in effect until April 28th, 2023, provides a clearly defined timeframe for assessing its impact",
+      "stats_page": 22,
       "effect_quote": null,
       "effect_page": null,
-      "estimate_id": "est_14_1",
+      "estimate_id": "E17_1",
       "role": "reference",
       "_quote_parts": []
      },
      {
-      "measure": "Code quality (l_error)",
-      "measure_unit": "log events",
+      "measure": "Code quality",
+      "measure_unit": "log error commits",
       "outcome_class": "performance",
       "finding_type": {
        "value": "productivity_quality",
@@ -1424,14 +1827,14 @@
       "direction": "down",
       "subgroup": "Business days",
       "horizon": null,
-      "measured_on": "worker",
+      "measured_on": "output",
       "statistic": null,
       "cluster_level": "user level",
-      "estimated": false,
-      "source": "Table 4, col l_error, row Italy_x_After_ban",
-      "outcome": "out_error",
-      "estimate": "est_14_1",
-      "estimand_id": "est_14",
+      "estimated": true,
+      "source": "Table 4, col l_error (5), row Italy_x_After_ban",
+      "outcome": "O2",
+      "estimate": "E17_1",
+      "estimand_id": "E17",
       "confidence": {
        "results": {
         "level": "medium",
@@ -1441,7 +1844,7 @@
       "arm": "T1",
       "vs_arm": "C",
       "contrast_type": {
-       "value": "other",
+       "value": "ai_vs_no_ai",
        "proposed": null
       },
       "estimand_type": "itt",
@@ -1450,28 +1853,30 @@
       "mean": null,
       "sd": null,
       "effect_reported": "0.0859**",
-      "effect_value": 0.0859,
+      "effect_value": -0.0859,
       "effect_type": {
        "value": "difference_in_differences",
        "proposed": null
       },
-      "effect_units": "log events",
+      "effect_units": "log points",
       "se": 0.0411,
       "ci_low": null,
       "ci_high": null,
-      "p_value": null,
-      "p_reported": "**p<0.05",
+      "p_value": 0.0364,
+      "p_reported": null,
       "is_main": true,
-      "result_notes": "main: Two-way fixed effects DID regression for business days. — Main results for business days indicating significant changes during professional work hours.",
-      "stats_quote": "Italy_x_After_ban | 0.0671 | 0.1009 | 0.0322 | 0.0656** | 0.0859** | 0.0703*** | Model ( 5) analyzing code quality is also significant at the 5% level ( 𝛽1 = 0.0859, p -value = 0.0364",
+      "_cell_as_printed": "0.0859**",
+      "_se_cell_as_printed": "(0.0411)",
+      "result_notes": "main: Two-way fixed effects model for Business days — Main estimate for the Business days subgroup reported in Table 4. — sign reversed: the paper reports the effect of removal",
+      "stats_quote": "| Italy_x_After_ban | 0.0671 | 0.1009 | 0.0322 | 0.0656** | 0.0859** | 0.0703*** | | Model ( 5) analyzing code quality is also significant at the 5% level ( 𝛽1 = 0.0859, p -value = 0.0364",
       "stats_page": 48,
-      "effect_quote": "Italy_x_After_ban | 0.0671 | 0.1009 | 0.0322 | 0.0656** | 0.0859** | 0.0703*** | Model ( 5) analyzing code quality is also significant at the 5% level ( 𝛽1 = 0.0859, p -value = 0.0364",
+      "effect_quote": "| Italy_x_After_ban | 0.0671 | 0.1009 | 0.0322 | 0.0656** | 0.0859** | 0.0703*** | | Model ( 5) analyzing code quality is also significant at the 5% level ( 𝛽1 = 0.0859, p -value = 0.0364",
       "effect_page": 48,
-      "estimate_id": "est_14_1",
+      "estimate_id": "E17_1",
       "role": "main",
       "_quote_parts": [
        [
-        "Italy_x_After_ban | 0.0671 | 0.1009 | 0.0322 | 0.0656** | 0.0859** | 0.0703***",
+        "| Italy_x_After_ban | 0.0671 | 0.1009 | 0.0322 | 0.0656** | 0.0859** | 0.0703*** |",
         48
        ],
        [
@@ -1481,8 +1886,8 @@
       ]
      },
      {
-      "measure": "Code efficiency (l_totalEvents)",
-      "measure_unit": "log events",
+      "measure": "Code efficiency",
+      "measure_unit": "log total efficiency events",
       "outcome_class": "performance",
       "finding_type": {
        "value": "productivity_time",
@@ -1499,10 +1904,10 @@
       "statistic": null,
       "cluster_level": "user level",
       "estimated": false,
-      "source": "Table 4, col l_totalEvents, row Italy_x_After_ban",
-      "outcome": "out_efficiency",
-      "estimate": "est_15_1",
-      "estimand_id": "est_15",
+      "source": "Table 4, col l_totalEvents (6), row Italy_x_After_ban",
+      "outcome": "O3",
+      "estimate": "E18_1",
+      "estimand_id": "E18",
       "confidence": {
        "results": {
         "level": "medium",
@@ -1534,17 +1939,17 @@
       "p_reported": null,
       "is_main": true,
       "result_notes": "reference arm; no reference statistics printed",
-      "stats_quote": "Germany was selected to be the control group due to several reasons. Primarily, Germany’s economic and technological landscape is closely aligned with Italy’s",
-      "stats_page": 29,
+      "stats_quote": "Starting on April 1st, 2023, the one-month ban, which remained in effect until April 28th, 2023, provides a clearly defined timeframe for assessing its impact",
+      "stats_page": 22,
       "effect_quote": null,
       "effect_page": null,
-      "estimate_id": "est_15_1",
+      "estimate_id": "E18_1",
       "role": "reference",
       "_quote_parts": []
      },
      {
-      "measure": "Code efficiency (l_totalEvents)",
-      "measure_unit": "log events",
+      "measure": "Code efficiency",
+      "measure_unit": "log total efficiency events",
       "outcome_class": "performance",
       "finding_type": {
        "value": "productivity_time",
@@ -1560,11 +1965,11 @@
       "measured_on": "worker",
       "statistic": null,
       "cluster_level": "user level",
-      "estimated": false,
-      "source": "Table 4, col l_totalEvents, row Italy_x_After_ban",
-      "outcome": "out_efficiency",
-      "estimate": "est_15_1",
-      "estimand_id": "est_15",
+      "estimated": true,
+      "source": "Table 4, col l_totalEvents (6), row Italy_x_After_ban",
+      "outcome": "O3",
+      "estimate": "E18_1",
+      "estimand_id": "E18",
       "confidence": {
        "results": {
         "level": "medium",
@@ -1574,7 +1979,7 @@
       "arm": "T1",
       "vs_arm": "C",
       "contrast_type": {
-       "value": "other",
+       "value": "ai_vs_no_ai",
        "proposed": null
       },
       "estimand_type": "itt",
@@ -1583,28 +1988,30 @@
       "mean": null,
       "sd": null,
       "effect_reported": "0.0703***",
-      "effect_value": 0.0703,
+      "effect_value": -0.0703,
       "effect_type": {
        "value": "difference_in_differences",
        "proposed": null
       },
-      "effect_units": "log events",
+      "effect_units": "log points",
       "se": 0.0261,
       "ci_low": null,
       "ci_high": null,
-      "p_value": null,
-      "p_reported": "***p<0.01",
+      "p_value": 0.0072,
+      "p_reported": null,
       "is_main": true,
-      "result_notes": "main: Two-way fixed effects DID regression for business days. — Main results for business days indicating significant changes during professional work hours.",
-      "stats_quote": "Italy_x_After_ban | 0.0671 | 0.1009 | 0.0322 | 0.0656** | 0.0859** | 0.0703*** | Model ( 6) for coding efficiency is even significant at the 1% level (𝛽1 = 0.0703, p-value = 0.0072).",
+      "_cell_as_printed": "0.0703***",
+      "_se_cell_as_printed": "(0.0261)",
+      "result_notes": "main: Two-way fixed effects model for Business days — Main estimate for the Business days subgroup reported in Table 4. — sign reversed: the paper reports the effect of removal",
+      "stats_quote": "| Italy_x_After_ban | 0.0671 | 0.1009 | 0.0322 | 0.0656** | 0.0859** | 0.0703*** | | Model ( 6) for coding efficiency is even significant at the 1% level (𝛽1 = 0.0703, p-value = 0.0072).",
       "stats_page": 48,
-      "effect_quote": "Italy_x_After_ban | 0.0671 | 0.1009 | 0.0322 | 0.0656** | 0.0859** | 0.0703*** | Model ( 6) for coding efficiency is even significant at the 1% level (𝛽1 = 0.0703, p-value = 0.0072).",
+      "effect_quote": "| Italy_x_After_ban | 0.0671 | 0.1009 | 0.0322 | 0.0656** | 0.0859** | 0.0703*** | | Model ( 6) for coding efficiency is even significant at the 1% level (𝛽1 = 0.0703, p-value = 0.0072).",
       "effect_page": 48,
-      "estimate_id": "est_15_1",
+      "estimate_id": "E18_1",
       "role": "main",
       "_quote_parts": [
        [
-        "Italy_x_After_ban | 0.0671 | 0.1009 | 0.0322 | 0.0656** | 0.0859** | 0.0703***",
+        "| Italy_x_After_ban | 0.0671 | 0.1009 | 0.0322 | 0.0656** | 0.0859** | 0.0703*** |",
         48
        ],
        [
@@ -1614,28 +2021,28 @@
       ]
      },
      {
-      "measure": "Collaboration (l_collab)",
-      "measure_unit": "log events",
+      "measure": "Collaboration activity",
+      "measure_unit": "log collaboration activity-level",
       "outcome_class": "behaviour",
       "finding_type": {
-       "value": "other",
+       "value": "behaviour",
        "proposed": null
       },
       "measure_kind": {
        "value": null,
        "proposed": null
       },
-      "direction": "neutral",
-      "subgroup": "Organization users on business days",
+      "direction": "up",
+      "subgroup": "Organization users on Business days",
       "horizon": null,
       "measured_on": "worker",
       "statistic": null,
       "cluster_level": "user level",
       "estimated": false,
-      "source": "Table 5, col l_collab, row Italy_x_After_ban",
-      "outcome": "out_collab",
-      "estimate": "est_16_1",
-      "estimand_id": "est_16",
+      "source": "Table 5, col l_collab (1), row Italy_x_After_ban",
+      "outcome": "O1",
+      "estimate": "E22_1",
+      "estimand_id": "E22",
       "confidence": {
        "results": {
         "level": "medium",
@@ -1667,37 +2074,37 @@
       "p_reported": null,
       "is_main": true,
       "result_notes": "reference arm; no reference statistics printed",
-      "stats_quote": "Germany was selected to be the control group due to several reasons. Primarily, Germany’s economic and technological landscape is closely aligned with Italy’s",
-      "stats_page": 29,
+      "stats_quote": "Starting on April 1st, 2023, the one-month ban, which remained in effect until April 28th, 2023, provides a clearly defined timeframe for assessing its impact",
+      "stats_page": 22,
       "effect_quote": null,
       "effect_page": null,
-      "estimate_id": "est_16_1",
+      "estimate_id": "E22_1",
       "role": "reference",
       "_quote_parts": []
      },
      {
-      "measure": "Collaboration (l_collab)",
-      "measure_unit": "log events",
+      "measure": "Collaboration activity",
+      "measure_unit": "log collaboration activity-level",
       "outcome_class": "behaviour",
       "finding_type": {
-       "value": "other",
+       "value": "behaviour",
        "proposed": null
       },
       "measure_kind": {
        "value": null,
        "proposed": null
       },
-      "direction": "neutral",
-      "subgroup": "Organization users on business days",
+      "direction": "up",
+      "subgroup": "Organization users on Business days",
       "horizon": null,
       "measured_on": "worker",
       "statistic": null,
       "cluster_level": "user level",
-      "estimated": false,
-      "source": "Table 5, col l_collab, row Italy_x_After_ban",
-      "outcome": "out_collab",
-      "estimate": "est_16_1",
-      "estimand_id": "est_16",
+      "estimated": true,
+      "source": "Table 5, col l_collab (1), row Italy_x_After_ban",
+      "outcome": "O1",
+      "estimate": "E22_1",
+      "estimand_id": "E22",
       "confidence": {
        "results": {
         "level": "medium",
@@ -1707,37 +2114,39 @@
       "arm": "T1",
       "vs_arm": "C",
       "contrast_type": {
-       "value": "other",
+       "value": "ai_vs_no_ai",
        "proposed": null
       },
       "estimand_type": "itt",
       "n": null,
-      "n_obs": 22095,
+      "n_obs": null,
       "mean": null,
       "sd": null,
       "effect_reported": "0.0882*",
-      "effect_value": 0.0882,
+      "effect_value": -0.0882,
       "effect_type": {
        "value": "difference_in_differences",
        "proposed": null
       },
-      "effect_units": "log events",
+      "effect_units": "log points",
       "se": -0.0507,
       "ci_low": null,
       "ci_high": null,
-      "p_value": null,
-      "p_reported": "*p<0.1",
+      "p_value": 0.0817,
+      "p_reported": null,
       "is_main": true,
-      "result_notes": "main: Two-way fixed effects DID regression for organization users on business days. — Main results isolating organizational users on business days to focus tightly on professional developers.",
-      "stats_quote": "Italy_x_After_ban | 0.0882* | 0.1830*** | 0.1252*** | Regarding Model ( 1), the collaboration measure seemingly increased by 8.82% after the ChatGPT ban in Italy (𝛽1 = 0.0882, p-value = 0.0817).",
+      "_cell_as_printed": "0.0882*",
+      "_se_cell_as_printed": "-0.0507",
+      "result_notes": "main: Two-way fixed effects model for Organization users on Business days — Main estimate for the Organization users on Business days subgroup reported in Table 5. — sign reversed: the paper reports the effect of removal",
+      "stats_quote": "| Italy_x_After_ban | 0.0882* | 0.1830*** | 0.1252*** | | Regarding Model ( 1), the collaboration measure seemingly increased by 8.82% after the ChatGPT ban in Italy (𝛽1 = 0.0882, p-value = 0.0817).",
       "stats_page": 52,
-      "effect_quote": "Italy_x_After_ban | 0.0882* | 0.1830*** | 0.1252*** | Regarding Model ( 1), the collaboration measure seemingly increased by 8.82% after the ChatGPT ban in Italy (𝛽1 = 0.0882, p-value = 0.0817).",
+      "effect_quote": "| Italy_x_After_ban | 0.0882* | 0.1830*** | 0.1252*** | | Regarding Model ( 1), the collaboration measure seemingly increased by 8.82% after the ChatGPT ban in Italy (𝛽1 = 0.0882, p-value = 0.0817).",
       "effect_page": 52,
-      "estimate_id": "est_16_1",
+      "estimate_id": "E22_1",
       "role": "main",
       "_quote_parts": [
        [
-        "Italy_x_After_ban | 0.0882* | 0.1830*** | 0.1252***",
+        "| Italy_x_After_ban | 0.0882* | 0.1830*** | 0.1252*** |",
         52
        ],
        [
@@ -1747,8 +2156,8 @@
       ]
      },
      {
-      "measure": "Code quality (l_error)",
-      "measure_unit": "log events",
+      "measure": "Code quality",
+      "measure_unit": "log error commits",
       "outcome_class": "performance",
       "finding_type": {
        "value": "productivity_quality",
@@ -1759,16 +2168,16 @@
        "proposed": null
       },
       "direction": "down",
-      "subgroup": "Organization users on business days",
+      "subgroup": "Organization users on Business days",
       "horizon": null,
-      "measured_on": "worker",
+      "measured_on": "output",
       "statistic": null,
       "cluster_level": "user level",
       "estimated": false,
-      "source": "Table 5, col l_error, row Italy_x_After_ban",
-      "outcome": "out_error",
-      "estimate": "est_17_1",
-      "estimand_id": "est_17",
+      "source": "Table 5, col l_error (2), row Italy_x_After_ban",
+      "outcome": "O2",
+      "estimate": "E23_1",
+      "estimand_id": "E23",
       "confidence": {
        "results": {
         "level": "medium",
@@ -1800,17 +2209,17 @@
       "p_reported": null,
       "is_main": true,
       "result_notes": "reference arm; no reference statistics printed",
-      "stats_quote": "Germany was selected to be the control group due to several reasons. Primarily, Germany’s economic and technological landscape is closely aligned with Italy’s",
-      "stats_page": 29,
+      "stats_quote": "Starting on April 1st, 2023, the one-month ban, which remained in effect until April 28th, 2023, provides a clearly defined timeframe for assessing its impact",
+      "stats_page": 22,
       "effect_quote": null,
       "effect_page": null,
-      "estimate_id": "est_17_1",
+      "estimate_id": "E23_1",
       "role": "reference",
       "_quote_parts": []
      },
      {
-      "measure": "Code quality (l_error)",
-      "measure_unit": "log events",
+      "measure": "Code quality",
+      "measure_unit": "log error commits",
       "outcome_class": "performance",
       "finding_type": {
        "value": "productivity_quality",
@@ -1821,16 +2230,16 @@
        "proposed": null
       },
       "direction": "down",
-      "subgroup": "Organization users on business days",
+      "subgroup": "Organization users on Business days",
       "horizon": null,
-      "measured_on": "worker",
+      "measured_on": "output",
       "statistic": null,
       "cluster_level": "user level",
-      "estimated": false,
-      "source": "Table 5, col l_error, row Italy_x_After_ban",
-      "outcome": "out_error",
-      "estimate": "est_17_1",
-      "estimand_id": "est_17",
+      "estimated": true,
+      "source": "Table 5, col l_error (2), row Italy_x_After_ban",
+      "outcome": "O2",
+      "estimate": "E23_1",
+      "estimand_id": "E23",
       "confidence": {
        "results": {
         "level": "medium",
@@ -1840,37 +2249,39 @@
       "arm": "T1",
       "vs_arm": "C",
       "contrast_type": {
-       "value": "other",
+       "value": "ai_vs_no_ai",
        "proposed": null
       },
       "estimand_type": "itt",
       "n": null,
-      "n_obs": 10842,
+      "n_obs": null,
       "mean": null,
       "sd": null,
       "effect_reported": "0.1830***",
-      "effect_value": 0.183,
+      "effect_value": -0.183,
       "effect_type": {
        "value": "difference_in_differences",
        "proposed": null
       },
-      "effect_units": "log events",
+      "effect_units": "log points",
       "se": -0.0685,
       "ci_low": null,
       "ci_high": null,
-      "p_value": null,
-      "p_reported": "***p<0.01",
+      "p_value": 0.0076,
+      "p_reported": null,
       "is_main": true,
-      "result_notes": "main: Two-way fixed effects DID regression for organization users on business days. — Main results isolating organizational users on business days to focus tightly on professional developers.",
-      "stats_quote": "Italy_x_After_ban | 0.0882* | 0.1830*** | 0.1252*** | Regarding code quality, a 𝛽1 of 0.1830, presents a slightly lower DID coefficient compared to pure organization results (p-value = 0.0076).",
+      "_cell_as_printed": "0.1830***",
+      "_se_cell_as_printed": "-0.0685",
+      "result_notes": "main: Two-way fixed effects model for Organization users on Business days — Main estimate for the Organization users on Business days subgroup reported in Table 5. — sign reversed: the paper reports the effect of removal",
+      "stats_quote": "| Italy_x_After_ban | 0.0882* | 0.1830*** | 0.1252*** | | Regarding code quality, a 𝛽1 of 0.1830, presents a slightly lower DID coefficient compared to pure organization results (p-value = 0.0076).",
       "stats_page": 52,
-      "effect_quote": "Italy_x_After_ban | 0.0882* | 0.1830*** | 0.1252*** | Regarding code quality, a 𝛽1 of 0.1830, presents a slightly lower DID coefficient compared to pure organization results (p-value = 0.0076).",
+      "effect_quote": "| Italy_x_After_ban | 0.0882* | 0.1830*** | 0.1252*** | | Regarding code quality, a 𝛽1 of 0.1830, presents a slightly lower DID coefficient compared to pure organization results (p-value = 0.0076).",
       "effect_page": 52,
-      "estimate_id": "est_17_1",
+      "estimate_id": "E23_1",
       "role": "main",
       "_quote_parts": [
        [
-        "Italy_x_After_ban | 0.0882* | 0.1830*** | 0.1252***",
+        "| Italy_x_After_ban | 0.0882* | 0.1830*** | 0.1252*** |",
         52
        ],
        [
@@ -1880,8 +2291,8 @@
       ]
      },
      {
-      "measure": "Code efficiency (l_totalEvents)",
-      "measure_unit": "log events",
+      "measure": "Code efficiency",
+      "measure_unit": "log total efficiency events",
       "outcome_class": "performance",
       "finding_type": {
        "value": "productivity_time",
@@ -1892,16 +2303,16 @@
        "proposed": null
       },
       "direction": "down",
-      "subgroup": "Organization users on business days",
+      "subgroup": "Organization users on Business days",
       "horizon": null,
       "measured_on": "worker",
       "statistic": null,
       "cluster_level": "user level",
       "estimated": false,
-      "source": "Table 5, col l_totalEvents, row Italy_x_After_ban",
-      "outcome": "out_efficiency",
-      "estimate": "est_18_1",
-      "estimand_id": "est_18",
+      "source": "Table 5, col l_totalEvents (3), row Italy_x_After_ban",
+      "outcome": "O3",
+      "estimate": "E24_1",
+      "estimand_id": "E24",
       "confidence": {
        "results": {
         "level": "medium",
@@ -1933,17 +2344,17 @@
       "p_reported": null,
       "is_main": true,
       "result_notes": "reference arm; no reference statistics printed",
-      "stats_quote": "Germany was selected to be the control group due to several reasons. Primarily, Germany’s economic and technological landscape is closely aligned with Italy’s",
-      "stats_page": 29,
+      "stats_quote": "Starting on April 1st, 2023, the one-month ban, which remained in effect until April 28th, 2023, provides a clearly defined timeframe for assessing its impact",
+      "stats_page": 22,
       "effect_quote": null,
       "effect_page": null,
-      "estimate_id": "est_18_1",
+      "estimate_id": "E24_1",
       "role": "reference",
       "_quote_parts": []
      },
      {
-      "measure": "Code efficiency (l_totalEvents)",
-      "measure_unit": "log events",
+      "measure": "Code efficiency",
+      "measure_unit": "log total efficiency events",
       "outcome_class": "performance",
       "finding_type": {
        "value": "productivity_time",
@@ -1954,16 +2365,16 @@
        "proposed": null
       },
       "direction": "down",
-      "subgroup": "Organization users on business days",
+      "subgroup": "Organization users on Business days",
       "horizon": null,
       "measured_on": "worker",
       "statistic": null,
       "cluster_level": "user level",
-      "estimated": false,
-      "source": "Table 5, col l_totalEvents, row Italy_x_After_ban",
-      "outcome": "out_efficiency",
-      "estimate": "est_18_1",
-      "estimand_id": "est_18",
+      "estimated": true,
+      "source": "Table 5, col l_totalEvents (3), row Italy_x_After_ban",
+      "outcome": "O3",
+      "estimate": "E24_1",
+      "estimand_id": "E24",
       "confidence": {
        "results": {
         "level": "medium",
@@ -1973,37 +2384,39 @@
       "arm": "T1",
       "vs_arm": "C",
       "contrast_type": {
-       "value": "other",
+       "value": "ai_vs_no_ai",
        "proposed": null
       },
       "estimand_type": "itt",
       "n": null,
-      "n_obs": 12966,
+      "n_obs": null,
       "mean": null,
       "sd": null,
       "effect_reported": "0.1252***",
-      "effect_value": 0.1252,
+      "effect_value": -0.1252,
       "effect_type": {
        "value": "difference_in_differences",
        "proposed": null
       },
-      "effect_units": "log events",
+      "effect_units": "log points",
       "se": -0.0404,
       "ci_low": null,
       "ci_high": null,
-      "p_value": null,
-      "p_reported": "***p<0.01",
+      "p_value": 0.0019,
+      "p_reported": null,
       "is_main": true,
-      "result_notes": "main: Two-way fixed effects DID regression for organization users on business days. — Main results isolating organizational users on business days to focus tightly on professional developers.",
-      "stats_quote": "Italy_x_After_ban | 0.0882* | 0.1830*** | 0.1252*** | Similarly, for l_TotalEvents, the coefficient for this subset ( 𝛽1 = 0.1252, p -value = 0.0019) is the highest obtained for all model specifications in this study.",
+      "_cell_as_printed": "0.1252***",
+      "_se_cell_as_printed": "-0.0404",
+      "result_notes": "main: Two-way fixed effects model for Organization users on Business days — Main estimate for the Organization users on Business days subgroup reported in Table 5. — sign reversed: the paper reports the effect of removal",
+      "stats_quote": "| Italy_x_After_ban | 0.0882* | 0.1830*** | 0.1252*** | | Similarly, for l_TotalEvents, the coefficient for this subset ( 𝛽1 = 0.1252, p -value = 0.0019) is the highest obtained for all model specifications in this study.",
       "stats_page": 52,
-      "effect_quote": "Italy_x_After_ban | 0.0882* | 0.1830*** | 0.1252*** | Similarly, for l_TotalEvents, the coefficient for this subset ( 𝛽1 = 0.1252, p -value = 0.0019) is the highest obtained for all model specifications in this study.",
+      "effect_quote": "| Italy_x_After_ban | 0.0882* | 0.1830*** | 0.1252*** | | Similarly, for l_TotalEvents, the coefficient for this subset ( 𝛽1 = 0.1252, p -value = 0.0019) is the highest obtained for all model specifications in this study.",
       "effect_page": 52,
-      "estimate_id": "est_18_1",
+      "estimate_id": "E24_1",
       "role": "main",
       "_quote_parts": [
        [
-        "Italy_x_After_ban | 0.0882* | 0.1830*** | 0.1252***",
+        "| Italy_x_After_ban | 0.0882* | 0.1830*** | 0.1252*** |",
         52
        ],
        [
@@ -2019,81 +2432,69 @@
  "quotes": [
   {
    "path": "study.scale",
-   "quote": "panel data includes many entities (users) observed over multiple time periods",
-   "page": 30,
+   "quote": "focuses on the dimensions of collaboration, code quality, and coding efficiency among developers.",
+   "page": 8,
    "check": "page"
   },
   {
    "path": "study.research_design",
-   "quote": "leveraging the ban of ChatGPT in Italy from 01. April 2023 to 28. April 2024 to measure how the restricted access to the Chatbot affected Italian developers",
+   "quote": "This thesis therefore applies a Difference in Difference analysis, leveraging the ban of ChatGPT in Italy from 01. April 2023 to 28. April 2024",
    "page": 7,
    "check": "page"
   },
   {
    "path": "study.identification_strategy",
-   "quote": "analyzed by means of a quasi -experimental approach, the Difference-in-Differences (DID) analysis.",
-   "page": 29,
-   "check": "page"
+   "quote": "In the following analysis, the effect of the introduction of ChatGPT on GitHub is analyzed by means of a quasi -experimental approach, the Difference-in-Differences (DID) analysis.",
+   "page": 28,
+   "check": "other_page"
   },
   {
    "path": "study.experimental_design",
-   "quote": "contrasts Italian developers (Treatment group) with German ones (Control group) to quantify the ban's effect",
-   "page": 59,
+   "quote": "Our panel data includes many entities (users) observed over multiple time periods",
+   "page": 30,
    "check": "page"
   },
   {
    "path": "study.unit_of_analysis",
-   "quote": "our panel data includes many entities (users) observed over multiple time periods",
+   "quote": "In this model, 𝑌𝑖𝑡 is the dependent variable, which denotes the outcome of interest for user i at time t.",
    "page": 30,
    "check": "page"
   },
   {
    "path": "study.data_source",
-   "quote": "GitHub Archive serves as an essential resource for examining the public undertakings on GitHub",
+   "quote": "GitHub Archive serves as an essential resource for examining the public undertakings on GitHub, essential for software development research",
    "page": 27,
    "check": "page"
   },
   {
    "path": "study.period_start_year",
-   "quote": "18/03/2023 00:00 – 31/03/2023 23:59",
+   "quote": "before the ban took effect (18/03/2023 00:00 – 31/03/2023 23:59)",
    "page": 34,
    "check": "page"
   },
   {
    "path": "study.period_end_year",
-   "quote": "14/04/2023 23:59",
+   "quote": "and during the ban ( 01/04/2023 00:00 – 14/04/2023 23:59).",
    "page": 34,
    "check": "page"
   },
   {
    "path": "study.sample_size",
-   "quote": "A dataset spanning 244,401 commits from 10,520 individual users",
+   "quote": "A dataset spanning 244,401 commits from 10,520 individual users contrasts Italian developers (Treatment group) with German ones (Control group)",
    "page": 59,
    "check": "page"
   },
   {
-   "path": "study.preregistered",
-   "quote": "A Work Project, presented as part of the requirements for the Award of a Master’s degree",
-   "page": 1,
-   "check": "page"
-  },
-  {
    "path": "study.incentivized",
-   "quote": "GitHub presented a suitable data basis for our research",
-   "page": 22,
+   "quote": "GitHub is a collaborative software platform that serves as a hub, hence the name, for developers to work together, either by sharing code or managing version control for software projects.",
+   "page": 23,
    "check": "page"
   },
   {
    "path": "study.focus_topic",
-   "quote": "focuses on the dimensions of collaboration, code quality, and coding efficiency among developers.",
-   "page": 8,
-   "check": "page"
-  },
-  {
-   "path": "study.focus_topic_secondary",
-   "quote": "focuses on the dimensions of collaboration, code quality, and coding efficiency among developers.",
-   "page": 8,
-   "check": "page"
+   "quote": "specifically, how the rise of ChatGPT impacted Software Development. ... focuses on the dimensions of collaboration, code quality, and coding efficiency among developers.",
+   "page": 7,
+   "check": "fragments"
   },
   {
    "path": "study.focus_dimension",
@@ -2103,152 +2504,128 @@
   },
   {
    "path": "tasks[0].task_label",
-   "quote": "influence on GitHub user activity and software development more generally",
-   "page": 59,
-   "check": "snapped",
-   "model_quote": "impact on GitHub user activity and software development more generally"
-  },
-  {
-   "path": "tasks[0].soc_major_group",
-   "quote": "In the realm of software development",
-   "page": 12,
-   "check": "page"
-  },
-  {
-   "path": "tasks[0].task_structure",
-   "quote": "contribute code, suggesting changes, or reviewing code via pull requests",
+   "quote": "The community-driven approach of GitHub is highlighted, encouraging sharing, learning, and collective problem-solving, thus serving as an incubator for innovation and a repository of a vast array of software solutions",
    "page": 23,
    "check": "page"
   },
   {
+   "path": "tasks[0].soc_major_group",
+   "quote": "Both countries have mature software development industries and share comparable levels of technological infrastructure and access to digital tools, which is crucial for such a comparison.",
+   "page": 29,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].task_structure",
+   "quote": "A commit represents a specific snapshot or a point-in-time version of a repository, encapsulating changes made to files within the repository at that specific moment.",
+   "page": 24,
+   "check": "page"
+  },
+  {
    "path": "tasks[0].task_embodiment",
-   "quote": "GitHub is a collaborative software platform that serves as a hub",
+   "quote": "GitHub is a collaborative software platform that serves as a hub, hence the name, for developers to work together, either by sharing code or managing version control for software projects.",
    "page": 23,
    "check": "page"
   },
   {
    "path": "tasks[0].knowledge_education",
-   "quote": "In the realm of software development, AI automation plays a crucial role in two key phases of the development process: integrating specific pieces of code into a larger framework and problem-solving during the coding phase",
-   "page": 12,
+   "quote": "This approach yields a total of 5,372 Python repositories. Subsequently, these repositories can be used to filter the full dataframe",
+   "page": 35,
    "check": "page"
   },
   {
    "path": "tasks[0].goal_path_specification",
-   "quote": "contribute code, suggesting changes, or reviewing code via pull requests",
+   "quote": "Developers often fork repositories to experiment, test changes, or explore new features without affecting the original codebase, serving as a sandbox for personal the Wiki, such as page",
+   "page": 26,
+   "check": "snapped",
+   "model_quote": "Developers often fork repositories to experiment, test changes, or explore new features without affecting the original codebase, serving as a sandbox for personal development."
+  },
+  {
+   "path": "tasks[0].interdependence",
+   "quote": "users or organizations to create repositories to store their projects , manage access control, and contribute code, suggesting changes, or reviewing code via pull requests",
    "page": 23,
    "check": "page"
   },
   {
-   "path": "tasks[0].interdependence",
-   "quote": "ensuring that multiple developers can collaborate without overwriting each other's work.",
-   "page": 10,
-   "check": "page"
-  },
-  {
    "path": "tasks[0].resources_context",
-   "quote": "GitHub Archive serves as an essential resource for examining the public undertakings on GitHub",
-   "page": 27,
+   "quote": "It includes information about the modified files, additions, deletions, or updates made to specific lines within those files.",
+   "page": 25,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[0].control_type",
-   "quote": "Germany was selected to be the control group due to several reasons. Primarily, Germany’s economic and technological landscape is closely aligned with Italy’s",
-   "page": 29,
+   "quote": "Starting on April 1st, 2023, the one-month ban, which remained in effect until April 28th, 2023, provides a clearly defined timeframe for assessing its impact",
+   "page": 22,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[0].sample_population",
-   "quote": "German ones (Control group)",
+   "quote": "contrasts Italian developers (Treatment group) with German ones (Control group)",
    "page": 59,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[0].sample_population_type",
-   "quote": "German ones (Control group)",
-   "page": 59,
+   "quote": "Organizations, as a proxy for professional software development practices, imply firm reliance on the latest state -of-the-art technology for enhanced productivity",
+   "page": 40,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[0].sample_expertise",
-   "quote": "The software development community includes both individual developers and larger organizations.",
-   "page": 20,
-   "check": "other_page"
+   "quote": "anyone can create a repository free of cost, which might negatively impact the quality of information in the dataset. For example, find that most projects are personal or inactive",
+   "page": 40,
+   "check": "page"
   },
   {
    "path": "tasks[0].arms[0].sample_representativeness",
-   "quote": "only comprises a small subset of public GitHub repositories in the python programming language",
+   "quote": "only comprises a small subset of public GitHub repositories in the python programming language.",
    "page": 61,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[0].countries",
-   "quote": "German ones (Control group)",
+   "quote": "Italian developers (Treatment group)",
    "page": 59,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[0].n_arm",
-   "quote": "Germany was selected to be the control group due to several reasons. Primarily, Germany’s economic and technological landscape is closely aligned with Italy’s",
-   "page": 29,
+   "quote": "A dataset spanning 244,401 commits from 10,520 individual users contrasts Italian developers (Treatment group) with German ones (Control group)",
+   "page": 59,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[0].arm_description",
-   "quote": "Germany was selected to be the control group due to several reasons. Primarily, Germany’s economic and technological landscape is closely aligned with Italy’s",
-   "page": 29,
-   "check": "page"
-  },
-  {
-   "path": "tasks[0].arms[0].ai_model",
-   "quote": "ChatGPT",
-   "page": 59,
-   "check": "empty"
-  },
-  {
-   "path": "tasks[0].arms[0].ai_role",
-   "quote": "code explanation, suggesting alternative problem-solving methods with code, and translating code",
-   "page": 19,
-   "check": "page"
-  },
-  {
-   "path": "tasks[0].arms[0].is_agentic",
-   "quote": "respond to prompts with detailed answers",
-   "page": 14,
-   "check": "page"
-  },
-  {
-   "path": "tasks[0].arms[0].ai_measure",
-   "quote": "reliance on ChatGPT in everyday practices",
-   "page": 40,
+   "quote": "Starting on April 1st, 2023, the one-month ban, which remained in effect until April 28th, 2023, provides a clearly defined timeframe for assessing its impact",
+   "page": 22,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[1].control_type",
-   "quote": "The unexpected regulatory decision by Italy on April 1st, 2023, to ban ChatGPT over concerns of consent and privacy of personal data has provided just such an opportunity.",
-   "page": 28,
+   "quote": "For the purpose of this study the timeframe which will be examined is defined for before the ban took effect (18/03/2023 00:00 – 31/03/2023 23:59)",
+   "page": 34,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[1].sample_population",
-   "quote": "Italian developers (Treatment group)",
+   "quote": "contrasts Italian developers (Treatment group) with German ones (Control group)",
    "page": 59,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[1].sample_population_type",
-   "quote": "Italian developers (Treatment group)",
-   "page": 59,
+   "quote": "Organizations, as a proxy for professional software development practices, imply firm reliance on the latest state -of-the-art technology for enhanced productivity",
+   "page": 40,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[1].sample_expertise",
-   "quote": "The software development community includes both individual developers and larger organizations.",
-   "page": 20,
-   "check": "other_page"
+   "quote": "anyone can create a repository free of cost, which might negatively impact the quality of information in the dataset. For example, find that most projects are personal or inactive",
+   "page": 40,
+   "check": "page"
   },
   {
    "path": "tasks[0].arms[1].sample_representativeness",
-   "quote": "only comprises a small subset of public GitHub repositories in the python programming language",
+   "quote": "only comprises a small subset of public GitHub repositories in the python programming language.",
    "page": 61,
    "check": "page"
   },
@@ -2260,893 +2637,605 @@
   },
   {
    "path": "tasks[0].arms[1].n_arm",
-   "quote": "The unexpected regulatory decision by Italy on April 1st, 2023, to ban ChatGPT over concerns of consent and privacy of personal data has provided just such an opportunity.",
-   "page": 28,
+   "quote": "A dataset spanning 244,401 commits from 10,520 individual users contrasts Italian developers (Treatment group) with German ones (Control group)",
+   "page": 59,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[1].arm_description",
+   "quote": "For the purpose of this study the timeframe which will be examined is defined for before the ban took effect (18/03/2023 00:00 – 31/03/2023 23:59)",
+   "page": 34,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[1].ai_model",
+   "quote": "ChatGPT's influence on GitHub user activity and software development",
+   "page": 59,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[1].ai_role",
+   "quote": "The model's ability to analyze such high-level requirements and translate them into code snippets capable of executing the intended functionality generally presents a paradigm shift in software development",
+   "page": 19,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[1].is_agentic",
+   "quote": "ChatGPT is an AI language model that provides answers and assistance through a combination of supervised and reinforcement learning techniques.",
+   "page": 16,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[1].ai_measure",
    "quote": "The unexpected regulatory decision by Italy on April 1st, 2023, to ban ChatGPT over concerns of consent and privacy of personal data has provided just such an opportunity.",
    "page": 28,
    "check": "page"
   },
   {
-   "path": "tasks[0].arms[1].ai_model",
-   "quote": "ban of ChatGPT in Italy from 01. April 2023 to 28. April",
-   "page": 7,
-   "check": "page"
-  },
-  {
-   "path": "tasks[0].arms[1].ai_role",
-   "quote": "ban of ChatGPT in Italy from 01. April 2023 to 28. April",
-   "page": 7,
-   "check": "page"
-  },
-  {
-   "path": "tasks[0].arms[1].is_agentic",
-   "quote": "ban of ChatGPT in Italy from 01. April 2023 to 28. April",
-   "page": 7,
-   "check": "page"
-  },
-  {
-   "path": "tasks[0].arms[1].ai_measure",
-   "quote": "ban of ChatGPT in Italy from 01. April 2023 to 28. April",
-   "page": 7,
-   "check": "page"
-  },
-  {
    "path": "tasks[0].results[0].stats",
-   "quote": "Italy_x_After_ban | 0.052 | 0.0512 | 0.0385 | 0.0740* | 0.1850*** | 0.1139***",
-   "page": 44,
-   "check": "page"
-  },
-  {
-   "path": "tasks[0].results[0].effect",
-   "quote": "Italy_x_After_ban | 0.052 | 0.0512 | 0.0385 | 0.0740* | 0.1850*** | 0.1139***",
-   "page": 44,
+   "quote": "Starting on April 1st, 2023, the one-month ban, which remained in effect until April 28th, 2023, provides a clearly defined timeframe for assessing its impact",
+   "page": 22,
    "check": "page"
   },
   {
    "path": "tasks[0].results[1].stats",
-   "quote": "Italy_x_After_ban | 0.052 | 0.0512 | 0.0385 | 0.0740* | 0.1850*** | 0.1139***",
+   "quote": "| Italy_x_After_ban | 0.052 | 0.0512 | 0.0385 | 0.0740* | 0.1850*** | 0.1139*** | | none of the three results for the Italy_X_After_ban coefficient is statistically significant for individual users, with p-values of 0.1522, 0.2649, and 0.1331, respectively.",
    "page": 44,
-   "check": "page"
+   "check": "fragments"
   },
   {
    "path": "tasks[0].results[1].effect",
-   "quote": "Italy_x_After_ban | 0.052 | 0.0512 | 0.0385 | 0.0740* | 0.1850*** | 0.1139***",
+   "quote": "| Italy_x_After_ban | 0.052 | 0.0512 | 0.0385 | 0.0740* | 0.1850*** | 0.1139*** | | none of the three results for the Italy_X_After_ban coefficient is statistically significant for individual users, with p-values of 0.1522, 0.2649, and 0.1331, respectively.",
    "page": 44,
-   "check": "page"
+   "check": "fragments"
   },
   {
    "path": "tasks[0].results[2].stats",
-   "quote": "Italy_x_After_ban | 0.052 | 0.0512 | 0.0385 | 0.0740* | 0.1850*** | 0.1139***",
-   "page": 44,
-   "check": "page"
-  },
-  {
-   "path": "tasks[0].results[2].effect",
-   "quote": "Italy_x_After_ban | 0.052 | 0.0512 | 0.0385 | 0.0740* | 0.1850*** | 0.1139***",
-   "page": 44,
+   "quote": "Starting on April 1st, 2023, the one-month ban, which remained in effect until April 28th, 2023, provides a clearly defined timeframe for assessing its impact",
+   "page": 22,
    "check": "page"
   },
   {
    "path": "tasks[0].results[3].stats",
-   "quote": "Germany was selected to be the control group due to several reasons. Primarily, Germany’s economic and technological landscape is closely aligned with Italy’s",
-   "page": 29,
-   "check": "page"
+   "quote": "| Italy_x_After_ban | 0.052 | 0.0512 | 0.0385 | 0.0740* | 0.1850*** | 0.1139*** | | none of the three results for the Italy_X_After_ban coefficient is statistically significant for individual users, with p-values of 0.1522, 0.2649, and 0.1331, respectively.",
+   "page": 44,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].results[3].effect",
+   "quote": "| Italy_x_After_ban | 0.052 | 0.0512 | 0.0385 | 0.0740* | 0.1850*** | 0.1139*** | | none of the three results for the Italy_X_After_ban coefficient is statistically significant for individual users, with p-values of 0.1522, 0.2649, and 0.1331, respectively.",
+   "page": 44,
+   "check": "fragments"
   },
   {
    "path": "tasks[0].results[4].stats",
-   "quote": "Italy_x_After_ban | 0.052 | 0.0512 | 0.0385 | 0.0740* | 0.1850*** | 0.1139*** | Specifically, Model (4) regarding collaboration is important at the 10% level (𝛽1 = 0.0740, p-value = 0.0947)",
-   "page": 44,
-   "check": "fragments"
-  },
-  {
-   "path": "tasks[0].results[4].effect",
-   "quote": "Italy_x_After_ban | 0.052 | 0.0512 | 0.0385 | 0.0740* | 0.1850*** | 0.1139*** | Specifically, Model (4) regarding collaboration is important at the 10% level (𝛽1 = 0.0740, p-value = 0.0947)",
-   "page": 44,
-   "check": "fragments"
+   "quote": "Starting on April 1st, 2023, the one-month ban, which remained in effect until April 28th, 2023, provides a clearly defined timeframe for assessing its impact",
+   "page": 22,
+   "check": "page"
   },
   {
    "path": "tasks[0].results[5].stats",
-   "quote": "Germany was selected to be the control group due to several reasons. Primarily, Germany’s economic and technological landscape is closely aligned with Italy’s",
-   "page": 29,
-   "check": "page"
+   "quote": "| Italy_x_After_ban | 0.052 | 0.0512 | 0.0385 | 0.0740* | 0.1850*** | 0.1139*** | | none of the three results for the Italy_X_After_ban coefficient is statistically significant for individual users, with p-values of 0.1522, 0.2649, and 0.1331, respectively.",
+   "page": 44,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].results[5].effect",
+   "quote": "| Italy_x_After_ban | 0.052 | 0.0512 | 0.0385 | 0.0740* | 0.1850*** | 0.1139*** | | none of the three results for the Italy_X_After_ban coefficient is statistically significant for individual users, with p-values of 0.1522, 0.2649, and 0.1331, respectively.",
+   "page": 44,
+   "check": "fragments"
   },
   {
    "path": "tasks[0].results[6].stats",
-   "quote": "Italy_x_After_ban | 0.052 | 0.0512 | 0.0385 | 0.0740* | 0.1850*** | 0.1139*** | Model ( 5) analyzing code quality is significant at the 1% level ( 𝛽1 = 0.1850, p -value = 0.0017",
-   "page": 44,
-   "check": "fragments"
-  },
-  {
-   "path": "tasks[0].results[6].effect",
-   "quote": "Italy_x_After_ban | 0.052 | 0.0512 | 0.0385 | 0.0740* | 0.1850*** | 0.1139*** | Model ( 5) analyzing code quality is significant at the 1% level ( 𝛽1 = 0.1850, p -value = 0.0017",
-   "page": 44,
-   "check": "fragments"
+   "quote": "Starting on April 1st, 2023, the one-month ban, which remained in effect until April 28th, 2023, provides a clearly defined timeframe for assessing its impact",
+   "page": 22,
+   "check": "page"
   },
   {
    "path": "tasks[0].results[7].stats",
-   "quote": "Germany was selected to be the control group due to several reasons. Primarily, Germany’s economic and technological landscape is closely aligned with Italy’s",
-   "page": 29,
-   "check": "page"
+   "quote": "| Italy_x_After_ban | 0.052 | 0.0512 | 0.0385 | 0.0740* | 0.1850*** | 0.1139*** | | Specifically, Model (4) regarding collaboration is important at the 10% level (𝛽1 = 0.0740, p-value = 0.0947)",
+   "page": 44,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].results[7].effect",
+   "quote": "| Italy_x_After_ban | 0.052 | 0.0512 | 0.0385 | 0.0740* | 0.1850*** | 0.1139*** | | Specifically, Model (4) regarding collaboration is important at the 10% level (𝛽1 = 0.0740, p-value = 0.0947)",
+   "page": 44,
+   "check": "fragments"
   },
   {
    "path": "tasks[0].results[8].stats",
-   "quote": "Italy_x_After_ban | 0.052 | 0.0512 | 0.0385 | 0.0740* | 0.1850*** | 0.1139*** | Model (6) for code efficiency is even significant at the 1% level (𝛽1 = 0.11390, p-value = 0.0004).",
-   "page": 44,
-   "check": "fragments"
-  },
-  {
-   "path": "tasks[0].results[8].effect",
-   "quote": "Italy_x_After_ban | 0.052 | 0.0512 | 0.0385 | 0.0740* | 0.1850*** | 0.1139*** | Model (6) for code efficiency is even significant at the 1% level (𝛽1 = 0.11390, p-value = 0.0004).",
-   "page": 44,
-   "check": "fragments"
+   "quote": "Starting on April 1st, 2023, the one-month ban, which remained in effect until April 28th, 2023, provides a clearly defined timeframe for assessing its impact",
+   "page": 22,
+   "check": "page"
   },
   {
    "path": "tasks[0].results[9].stats",
-   "quote": "Italy_x_After_ban | 0.0671 | 0.1009 | 0.0322 | 0.0656** | 0.0859** | 0.0703***",
-   "page": 48,
-   "check": "page"
+   "quote": "| Italy_x_After_ban | 0.052 | 0.0512 | 0.0385 | 0.0740* | 0.1850*** | 0.1139*** | | Model ( 5) analyzing code quality is significant at the 1% level ( 𝛽1 = 0.1850, p -value = 0.0017",
+   "page": 44,
+   "check": "fragments"
   },
   {
    "path": "tasks[0].results[9].effect",
-   "quote": "Italy_x_After_ban | 0.0671 | 0.1009 | 0.0322 | 0.0656** | 0.0859** | 0.0703***",
-   "page": 48,
-   "check": "page"
+   "quote": "| Italy_x_After_ban | 0.052 | 0.0512 | 0.0385 | 0.0740* | 0.1850*** | 0.1139*** | | Model ( 5) analyzing code quality is significant at the 1% level ( 𝛽1 = 0.1850, p -value = 0.0017",
+   "page": 44,
+   "check": "fragments"
   },
   {
    "path": "tasks[0].results[10].stats",
-   "quote": "Italy_x_After_ban | 0.0671 | 0.1009 | 0.0322 | 0.0656** | 0.0859** | 0.0703***",
-   "page": 48,
-   "check": "page"
-  },
-  {
-   "path": "tasks[0].results[10].effect",
-   "quote": "Italy_x_After_ban | 0.0671 | 0.1009 | 0.0322 | 0.0656** | 0.0859** | 0.0703***",
-   "page": 48,
+   "quote": "Starting on April 1st, 2023, the one-month ban, which remained in effect until April 28th, 2023, provides a clearly defined timeframe for assessing its impact",
+   "page": 22,
    "check": "page"
   },
   {
    "path": "tasks[0].results[11].stats",
-   "quote": "Italy_x_After_ban | 0.0671 | 0.1009 | 0.0322 | 0.0656** | 0.0859** | 0.0703***",
-   "page": 48,
-   "check": "page"
+   "quote": "| Italy_x_After_ban | 0.052 | 0.0512 | 0.0385 | 0.0740* | 0.1850*** | 0.1139*** | | Model (6) for code efficiency is even significant at the 1% level (𝛽1 = 0.11390, p-value = 0.0004).",
+   "page": 44,
+   "check": "fragments"
   },
   {
    "path": "tasks[0].results[11].effect",
-   "quote": "Italy_x_After_ban | 0.0671 | 0.1009 | 0.0322 | 0.0656** | 0.0859** | 0.0703***",
-   "page": 48,
-   "check": "page"
+   "quote": "| Italy_x_After_ban | 0.052 | 0.0512 | 0.0385 | 0.0740* | 0.1850*** | 0.1139*** | | Model (6) for code efficiency is even significant at the 1% level (𝛽1 = 0.11390, p-value = 0.0004).",
+   "page": 44,
+   "check": "fragments"
   },
   {
    "path": "tasks[0].results[12].stats",
-   "quote": "Germany was selected to be the control group due to several reasons. Primarily, Germany’s economic and technological landscape is closely aligned with Italy’s",
-   "page": 29,
+   "quote": "Starting on April 1st, 2023, the one-month ban, which remained in effect until April 28th, 2023, provides a clearly defined timeframe for assessing its impact",
+   "page": 22,
    "check": "page"
   },
   {
    "path": "tasks[0].results[13].stats",
-   "quote": "Italy_x_After_ban | 0.0671 | 0.1009 | 0.0322 | 0.0656** | 0.0859** | 0.0703*** | Specifically, Model (4) regarding collaboration is significant at the 5% level (𝛽1 = 0.0656, p-value = 0.0338)",
+   "quote": "| Italy_x_After_ban | 0.0671 | 0.1009 | 0.0322 | 0.0656** | 0.0859** | 0.0703*** |",
    "page": 48,
-   "check": "fragments"
+   "check": "page"
   },
   {
    "path": "tasks[0].results[13].effect",
-   "quote": "Italy_x_After_ban | 0.0671 | 0.1009 | 0.0322 | 0.0656** | 0.0859** | 0.0703*** | Specifically, Model (4) regarding collaboration is significant at the 5% level (𝛽1 = 0.0656, p-value = 0.0338)",
+   "quote": "| Italy_x_After_ban | 0.0671 | 0.1009 | 0.0322 | 0.0656** | 0.0859** | 0.0703*** |",
    "page": 48,
-   "check": "fragments"
+   "check": "page"
   },
   {
    "path": "tasks[0].results[14].stats",
-   "quote": "Germany was selected to be the control group due to several reasons. Primarily, Germany’s economic and technological landscape is closely aligned with Italy’s",
-   "page": 29,
+   "quote": "Starting on April 1st, 2023, the one-month ban, which remained in effect until April 28th, 2023, provides a clearly defined timeframe for assessing its impact",
+   "page": 22,
    "check": "page"
   },
   {
    "path": "tasks[0].results[15].stats",
-   "quote": "Italy_x_After_ban | 0.0671 | 0.1009 | 0.0322 | 0.0656** | 0.0859** | 0.0703*** | Model ( 5) analyzing code quality is also significant at the 5% level ( 𝛽1 = 0.0859, p -value = 0.0364",
+   "quote": "| Italy_x_After_ban | 0.0671 | 0.1009 | 0.0322 | 0.0656** | 0.0859** | 0.0703*** |",
    "page": 48,
-   "check": "fragments"
+   "check": "page"
   },
   {
    "path": "tasks[0].results[15].effect",
-   "quote": "Italy_x_After_ban | 0.0671 | 0.1009 | 0.0322 | 0.0656** | 0.0859** | 0.0703*** | Model ( 5) analyzing code quality is also significant at the 5% level ( 𝛽1 = 0.0859, p -value = 0.0364",
+   "quote": "| Italy_x_After_ban | 0.0671 | 0.1009 | 0.0322 | 0.0656** | 0.0859** | 0.0703*** |",
    "page": 48,
-   "check": "fragments"
+   "check": "page"
   },
   {
    "path": "tasks[0].results[16].stats",
-   "quote": "Germany was selected to be the control group due to several reasons. Primarily, Germany’s economic and technological landscape is closely aligned with Italy’s",
-   "page": 29,
+   "quote": "Starting on April 1st, 2023, the one-month ban, which remained in effect until April 28th, 2023, provides a clearly defined timeframe for assessing its impact",
+   "page": 22,
    "check": "page"
   },
   {
    "path": "tasks[0].results[17].stats",
-   "quote": "Italy_x_After_ban | 0.0671 | 0.1009 | 0.0322 | 0.0656** | 0.0859** | 0.0703*** | Model ( 6) for coding efficiency is even significant at the 1% level (𝛽1 = 0.0703, p-value = 0.0072).",
+   "quote": "| Italy_x_After_ban | 0.0671 | 0.1009 | 0.0322 | 0.0656** | 0.0859** | 0.0703*** |",
    "page": 48,
-   "check": "fragments"
+   "check": "page"
   },
   {
    "path": "tasks[0].results[17].effect",
-   "quote": "Italy_x_After_ban | 0.0671 | 0.1009 | 0.0322 | 0.0656** | 0.0859** | 0.0703*** | Model ( 6) for coding efficiency is even significant at the 1% level (𝛽1 = 0.0703, p-value = 0.0072).",
+   "quote": "| Italy_x_After_ban | 0.0671 | 0.1009 | 0.0322 | 0.0656** | 0.0859** | 0.0703*** |",
    "page": 48,
-   "check": "fragments"
+   "check": "page"
   },
   {
    "path": "tasks[0].results[18].stats",
-   "quote": "Germany was selected to be the control group due to several reasons. Primarily, Germany’s economic and technological landscape is closely aligned with Italy’s",
-   "page": 29,
+   "quote": "Starting on April 1st, 2023, the one-month ban, which remained in effect until April 28th, 2023, provides a clearly defined timeframe for assessing its impact",
+   "page": 22,
    "check": "page"
   },
   {
    "path": "tasks[0].results[19].stats",
-   "quote": "Italy_x_After_ban | 0.0882* | 0.1830*** | 0.1252*** | Regarding Model ( 1), the collaboration measure seemingly increased by 8.82% after the ChatGPT ban in Italy (𝛽1 = 0.0882, p-value = 0.0817).",
-   "page": 52,
+   "quote": "| Italy_x_After_ban | 0.0671 | 0.1009 | 0.0322 | 0.0656** | 0.0859** | 0.0703*** | | Specifically, Model (4) regarding collaboration is significant at the 5% level (𝛽1 = 0.0656, p-value = 0.0338)",
+   "page": 48,
    "check": "fragments"
   },
   {
    "path": "tasks[0].results[19].effect",
-   "quote": "Italy_x_After_ban | 0.0882* | 0.1830*** | 0.1252*** | Regarding Model ( 1), the collaboration measure seemingly increased by 8.82% after the ChatGPT ban in Italy (𝛽1 = 0.0882, p-value = 0.0817).",
-   "page": 52,
+   "quote": "| Italy_x_After_ban | 0.0671 | 0.1009 | 0.0322 | 0.0656** | 0.0859** | 0.0703*** | | Specifically, Model (4) regarding collaboration is significant at the 5% level (𝛽1 = 0.0656, p-value = 0.0338)",
+   "page": 48,
    "check": "fragments"
   },
   {
    "path": "tasks[0].results[20].stats",
-   "quote": "Germany was selected to be the control group due to several reasons. Primarily, Germany’s economic and technological landscape is closely aligned with Italy’s",
-   "page": 29,
+   "quote": "Starting on April 1st, 2023, the one-month ban, which remained in effect until April 28th, 2023, provides a clearly defined timeframe for assessing its impact",
+   "page": 22,
    "check": "page"
   },
   {
    "path": "tasks[0].results[21].stats",
-   "quote": "Italy_x_After_ban | 0.0882* | 0.1830*** | 0.1252*** | Regarding code quality, a 𝛽1 of 0.1830, presents a slightly lower DID coefficient compared to pure organization results (p-value = 0.0076).",
-   "page": 52,
+   "quote": "| Italy_x_After_ban | 0.0671 | 0.1009 | 0.0322 | 0.0656** | 0.0859** | 0.0703*** | | Model ( 5) analyzing code quality is also significant at the 5% level ( 𝛽1 = 0.0859, p -value = 0.0364",
+   "page": 48,
    "check": "fragments"
   },
   {
    "path": "tasks[0].results[21].effect",
-   "quote": "Italy_x_After_ban | 0.0882* | 0.1830*** | 0.1252*** | Regarding code quality, a 𝛽1 of 0.1830, presents a slightly lower DID coefficient compared to pure organization results (p-value = 0.0076).",
-   "page": 52,
+   "quote": "| Italy_x_After_ban | 0.0671 | 0.1009 | 0.0322 | 0.0656** | 0.0859** | 0.0703*** | | Model ( 5) analyzing code quality is also significant at the 5% level ( 𝛽1 = 0.0859, p -value = 0.0364",
+   "page": 48,
    "check": "fragments"
   },
   {
    "path": "tasks[0].results[22].stats",
-   "quote": "Germany was selected to be the control group due to several reasons. Primarily, Germany’s economic and technological landscape is closely aligned with Italy’s",
-   "page": 29,
+   "quote": "Starting on April 1st, 2023, the one-month ban, which remained in effect until April 28th, 2023, provides a clearly defined timeframe for assessing its impact",
+   "page": 22,
    "check": "page"
   },
   {
    "path": "tasks[0].results[23].stats",
-   "quote": "Italy_x_After_ban | 0.0882* | 0.1830*** | 0.1252*** | Similarly, for l_TotalEvents, the coefficient for this subset ( 𝛽1 = 0.1252, p -value = 0.0019) is the highest obtained for all model specifications in this study.",
-   "page": 52,
+   "quote": "| Italy_x_After_ban | 0.0671 | 0.1009 | 0.0322 | 0.0656** | 0.0859** | 0.0703*** | | Model ( 6) for coding efficiency is even significant at the 1% level (𝛽1 = 0.0703, p-value = 0.0072).",
+   "page": 48,
    "check": "fragments"
   },
   {
    "path": "tasks[0].results[23].effect",
-   "quote": "Italy_x_After_ban | 0.0882* | 0.1830*** | 0.1252*** | Similarly, for l_TotalEvents, the coefficient for this subset ( 𝛽1 = 0.1252, p -value = 0.0019) is the highest obtained for all model specifications in this study.",
+   "quote": "| Italy_x_After_ban | 0.0671 | 0.1009 | 0.0322 | 0.0656** | 0.0859** | 0.0703*** | | Model ( 6) for coding efficiency is even significant at the 1% level (𝛽1 = 0.0703, p-value = 0.0072).",
+   "page": 48,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].results[24].stats",
+   "quote": "Starting on April 1st, 2023, the one-month ban, which remained in effect until April 28th, 2023, provides a clearly defined timeframe for assessing its impact",
+   "page": 22,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[25].stats",
+   "quote": "| Italy_x_After_ban | 0.0882* | 0.1830*** | 0.1252*** | | Regarding Model ( 1), the collaboration measure seemingly increased by 8.82% after the ChatGPT ban in Italy (𝛽1 = 0.0882, p-value = 0.0817).",
+   "page": 52,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].results[25].effect",
+   "quote": "| Italy_x_After_ban | 0.0882* | 0.1830*** | 0.1252*** | | Regarding Model ( 1), the collaboration measure seemingly increased by 8.82% after the ChatGPT ban in Italy (𝛽1 = 0.0882, p-value = 0.0817).",
+   "page": 52,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].results[26].stats",
+   "quote": "Starting on April 1st, 2023, the one-month ban, which remained in effect until April 28th, 2023, provides a clearly defined timeframe for assessing its impact",
+   "page": 22,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[27].stats",
+   "quote": "| Italy_x_After_ban | 0.0882* | 0.1830*** | 0.1252*** | | Regarding code quality, a 𝛽1 of 0.1830, presents a slightly lower DID coefficient compared to pure organization results (p-value = 0.0076).",
+   "page": 52,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].results[27].effect",
+   "quote": "| Italy_x_After_ban | 0.0882* | 0.1830*** | 0.1252*** | | Regarding code quality, a 𝛽1 of 0.1830, presents a slightly lower DID coefficient compared to pure organization results (p-value = 0.0076).",
+   "page": 52,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].results[28].stats",
+   "quote": "Starting on April 1st, 2023, the one-month ban, which remained in effect until April 28th, 2023, provides a clearly defined timeframe for assessing its impact",
+   "page": 22,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[29].stats",
+   "quote": "| Italy_x_After_ban | 0.0882* | 0.1830*** | 0.1252*** | | Similarly, for l_TotalEvents, the coefficient for this subset ( 𝛽1 = 0.1252, p -value = 0.0019) is the highest obtained for all model specifications in this study.",
+   "page": 52,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].results[29].effect",
+   "quote": "| Italy_x_After_ban | 0.0882* | 0.1830*** | 0.1252*** | | Similarly, for l_TotalEvents, the coefficient for this subset ( 𝛽1 = 0.1252, p -value = 0.0019) is the highest obtained for all model specifications in this study.",
    "page": 52,
    "check": "fragments"
   }
  ],
  "issues": [
   {
-   "path": "tasks[0].arms[0].ai_model",
-   "code": "quote_not_found",
-   "severity": "fail",
-   "message": "quote not found in the PDF text (p. 59): \"ChatGPT\""
-  },
-  {
-   "path": "tasks[0].results[0].effect:n_obs",
+   "path": "tasks[0].results[1].effect:n_obs",
    "code": "number_on_page_not_in_quote",
    "severity": "warn",
    "message": "n_obs = 29008 is on the cited page but not in the quote"
   },
   {
-   "path": "tasks[0].results[0].effect:se",
+   "path": "tasks[0].results[1].effect:se",
    "code": "number_on_page_not_in_quote",
    "severity": "warn",
    "message": "se = 0.0363 is on the cited page but not in the quote"
   },
   {
-   "path": "tasks[0].results[1].effect:n_obs",
+   "path": "tasks[0].results[3].effect:n_obs",
    "code": "number_on_page_not_in_quote",
    "severity": "warn",
    "message": "n_obs = 18858 is on the cited page but not in the quote"
   },
   {
-   "path": "tasks[0].results[1].effect:se",
+   "path": "tasks[0].results[3].effect:se",
    "code": "number_on_page_not_in_quote",
    "severity": "warn",
    "message": "se = 0.0459 is on the cited page but not in the quote"
   },
   {
-   "path": "tasks[0].results[2].effect:n_obs",
+   "path": "tasks[0].results[5].effect:n_obs",
    "code": "number_on_page_not_in_quote",
    "severity": "warn",
    "message": "n_obs = 24118 is on the cited page but not in the quote"
   },
   {
-   "path": "tasks[0].results[2].effect:se",
+   "path": "tasks[0].results[5].effect:se",
    "code": "number_on_page_not_in_quote",
    "severity": "warn",
    "message": "se = 0.0253 is on the cited page but not in the quote"
   },
   {
-   "path": "tasks[0].results[4].effect:n_obs",
+   "path": "tasks[0].results[7].effect:n_obs",
    "code": "number_on_page_not_in_quote",
    "severity": "warn",
    "message": "n_obs = 28512 is on the cited page but not in the quote"
   },
   {
-   "path": "tasks[0].results[4].effect:se",
+   "path": "tasks[0].results[7].effect:se",
    "code": "number_on_page_not_in_quote",
    "severity": "warn",
    "message": "se = 0.0443 is on the cited page but not in the quote"
   },
   {
-   "path": "tasks[0].results[6].effect:n_obs",
+   "path": "tasks[0].results[9].effect:n_obs",
    "code": "number_on_page_not_in_quote",
    "severity": "warn",
    "message": "n_obs = 13429 is on the cited page but not in the quote"
   },
   {
-   "path": "tasks[0].results[6].effect:se",
+   "path": "tasks[0].results[9].effect:se",
    "code": "number_on_page_not_in_quote",
    "severity": "warn",
    "message": "se = 0.0591 is on the cited page but not in the quote"
   },
   {
-   "path": "tasks[0].results[8].effect:n_obs",
+   "path": "tasks[0].results[11].effect:n_obs",
    "code": "number_on_page_not_in_quote",
    "severity": "warn",
    "message": "n_obs = 16210 is on the cited page but not in the quote"
   },
   {
-   "path": "tasks[0].results[8].effect:se",
+   "path": "tasks[0].results[11].effect:se",
    "code": "number_on_page_not_in_quote",
    "severity": "warn",
    "message": "se = 0.032 is on the cited page but not in the quote"
   },
   {
-   "path": "tasks[0].results[9].effect:n_obs",
+   "path": "tasks[0].results[13].effect:n_obs",
    "code": "number_on_page_not_in_quote",
    "severity": "warn",
    "message": "n_obs = 15034 is on the cited page but not in the quote"
   },
   {
-   "path": "tasks[0].results[9].effect:se",
+   "path": "tasks[0].results[13].effect:se",
    "code": "number_on_page_not_in_quote",
    "severity": "warn",
    "message": "se = 0.0724 is on the cited page but not in the quote"
   },
   {
-   "path": "tasks[0].results[10].effect:n_obs",
+   "path": "tasks[0].results[15].effect:n_obs",
    "code": "number_on_page_not_in_quote",
    "severity": "warn",
    "message": "n_obs = 8097 is on the cited page but not in the quote"
   },
   {
-   "path": "tasks[0].results[10].effect:se",
+   "path": "tasks[0].results[15].effect:se",
    "code": "number_on_page_not_in_quote",
    "severity": "warn",
    "message": "se = 0.1042 is on the cited page but not in the quote"
   },
   {
-   "path": "tasks[0].results[11].effect:n_obs",
+   "path": "tasks[0].results[17].effect:n_obs",
    "code": "number_on_page_not_in_quote",
    "severity": "warn",
    "message": "n_obs = 9988 is on the cited page but not in the quote"
   },
   {
-   "path": "tasks[0].results[11].effect:se",
+   "path": "tasks[0].results[17].effect:se",
    "code": "number_on_page_not_in_quote",
    "severity": "warn",
    "message": "se = 0.0379 is on the cited page but not in the quote"
   },
   {
-   "path": "tasks[0].results[13].effect:n_obs",
+   "path": "tasks[0].results[19].effect:n_obs",
    "code": "number_on_page_not_in_quote",
    "severity": "warn",
    "message": "n_obs = 42486 is on the cited page but not in the quote"
   },
   {
-   "path": "tasks[0].results[13].effect:se",
+   "path": "tasks[0].results[19].effect:se",
    "code": "number_on_page_not_in_quote",
    "severity": "warn",
    "message": "se = 0.0309 is on the cited page but not in the quote"
   },
   {
-   "path": "tasks[0].results[15].effect:n_obs",
+   "path": "tasks[0].results[21].effect:n_obs",
    "code": "number_on_page_not_in_quote",
    "severity": "warn",
    "message": "n_obs = 24190 is on the cited page but not in the quote"
   },
   {
-   "path": "tasks[0].results[15].effect:se",
+   "path": "tasks[0].results[21].effect:se",
    "code": "number_on_page_not_in_quote",
    "severity": "warn",
    "message": "se = 0.0411 is on the cited page but not in the quote"
   },
   {
-   "path": "tasks[0].results[17].effect:n_obs",
+   "path": "tasks[0].results[23].effect:n_obs",
    "code": "number_on_page_not_in_quote",
    "severity": "warn",
    "message": "n_obs = 30330 is on the cited page but not in the quote"
   },
   {
-   "path": "tasks[0].results[17].effect:se",
+   "path": "tasks[0].results[23].effect:se",
    "code": "number_on_page_not_in_quote",
    "severity": "warn",
    "message": "se = 0.0261 is on the cited page but not in the quote"
   },
   {
-   "path": "tasks[0].results[19].effect:n_obs",
-   "code": "number_on_page_not_in_quote",
-   "severity": "warn",
-   "message": "n_obs = 22095 is on the cited page but not in the quote"
-  },
-  {
-   "path": "tasks[0].results[19].effect:se",
+   "path": "tasks[0].results[25].effect:se",
    "code": "number_on_page_not_in_quote",
    "severity": "warn",
    "message": "se = -0.0507 is on the cited page but not in the quote"
   },
   {
-   "path": "tasks[0].results[21].effect:n_obs",
-   "code": "number_on_page_not_in_quote",
-   "severity": "warn",
-   "message": "n_obs = 10842 is on the cited page but not in the quote"
-  },
-  {
-   "path": "tasks[0].results[21].effect:se",
+   "path": "tasks[0].results[27].effect:se",
    "code": "number_on_page_not_in_quote",
    "severity": "warn",
    "message": "se = -0.0685 is on the cited page but not in the quote"
   },
   {
-   "path": "tasks[0].results[23].effect:n_obs",
-   "code": "number_on_page_not_in_quote",
-   "severity": "warn",
-   "message": "n_obs = 12966 is on the cited page but not in the quote"
-  },
-  {
-   "path": "tasks[0].results[23].effect:se",
+   "path": "tasks[0].results[29].effect:se",
    "code": "number_on_page_not_in_quote",
    "severity": "warn",
    "message": "se = -0.0404 is on the cited page but not in the quote"
   },
   {
-   "path": "tasks[0].arms[0].control_type",
-   "code": "other_without_term",
-   "severity": "warn",
-   "message": "control_type is other without a proposed term"
-  },
-  {
    "path": "tasks[0].results[0].finding_type",
-   "code": "other_without_term",
-   "severity": "warn",
-   "message": "finding_type is other without a proposed term"
+   "code": "not_in_options",
+   "severity": "fail",
+   "message": "'behaviour' is not a category of finding_type"
   },
   {
-   "path": "tasks[0].results[0].contrast_type",
-   "code": "other_without_term",
-   "severity": "warn",
-   "message": "contrast_type is other without a proposed term"
+   "path": "tasks[0].results[1].finding_type",
+   "code": "not_in_options",
+   "severity": "fail",
+   "message": "'behaviour' is not a category of finding_type"
   },
   {
-   "path": "tasks[0].results[1].contrast_type",
-   "code": "other_without_term",
-   "severity": "warn",
-   "message": "contrast_type is other without a proposed term"
+   "path": "tasks[0].results[6].finding_type",
+   "code": "not_in_options",
+   "severity": "fail",
+   "message": "'behaviour' is not a category of finding_type"
   },
   {
-   "path": "tasks[0].results[2].contrast_type",
-   "code": "other_without_term",
-   "severity": "warn",
-   "message": "contrast_type is other without a proposed term"
-  },
-  {
-   "path": "tasks[0].results[3].finding_type",
-   "code": "other_without_term",
-   "severity": "warn",
-   "message": "finding_type is other without a proposed term"
-  },
-  {
-   "path": "tasks[0].results[4].finding_type",
-   "code": "other_without_term",
-   "severity": "warn",
-   "message": "finding_type is other without a proposed term"
-  },
-  {
-   "path": "tasks[0].results[4].contrast_type",
-   "code": "other_without_term",
-   "severity": "warn",
-   "message": "contrast_type is other without a proposed term"
-  },
-  {
-   "path": "tasks[0].results[6].contrast_type",
-   "code": "other_without_term",
-   "severity": "warn",
-   "message": "contrast_type is other without a proposed term"
-  },
-  {
-   "path": "tasks[0].results[8].contrast_type",
-   "code": "other_without_term",
-   "severity": "warn",
-   "message": "contrast_type is other without a proposed term"
-  },
-  {
-   "path": "tasks[0].results[9].finding_type",
-   "code": "other_without_term",
-   "severity": "warn",
-   "message": "finding_type is other without a proposed term"
-  },
-  {
-   "path": "tasks[0].results[9].contrast_type",
-   "code": "other_without_term",
-   "severity": "warn",
-   "message": "contrast_type is other without a proposed term"
-  },
-  {
-   "path": "tasks[0].results[10].contrast_type",
-   "code": "other_without_term",
-   "severity": "warn",
-   "message": "contrast_type is other without a proposed term"
-  },
-  {
-   "path": "tasks[0].results[11].contrast_type",
-   "code": "other_without_term",
-   "severity": "warn",
-   "message": "contrast_type is other without a proposed term"
+   "path": "tasks[0].results[7].finding_type",
+   "code": "not_in_options",
+   "severity": "fail",
+   "message": "'behaviour' is not a category of finding_type"
   },
   {
    "path": "tasks[0].results[12].finding_type",
-   "code": "other_without_term",
-   "severity": "warn",
-   "message": "finding_type is other without a proposed term"
+   "code": "not_in_options",
+   "severity": "fail",
+   "message": "'behaviour' is not a category of finding_type"
   },
   {
    "path": "tasks[0].results[13].finding_type",
-   "code": "other_without_term",
-   "severity": "warn",
-   "message": "finding_type is other without a proposed term"
-  },
-  {
-   "path": "tasks[0].results[13].contrast_type",
-   "code": "other_without_term",
-   "severity": "warn",
-   "message": "contrast_type is other without a proposed term"
-  },
-  {
-   "path": "tasks[0].results[15].contrast_type",
-   "code": "other_without_term",
-   "severity": "warn",
-   "message": "contrast_type is other without a proposed term"
-  },
-  {
-   "path": "tasks[0].results[17].contrast_type",
-   "code": "other_without_term",
-   "severity": "warn",
-   "message": "contrast_type is other without a proposed term"
+   "code": "not_in_options",
+   "severity": "fail",
+   "message": "'behaviour' is not a category of finding_type"
   },
   {
    "path": "tasks[0].results[18].finding_type",
-   "code": "other_without_term",
-   "severity": "warn",
-   "message": "finding_type is other without a proposed term"
+   "code": "not_in_options",
+   "severity": "fail",
+   "message": "'behaviour' is not a category of finding_type"
   },
   {
    "path": "tasks[0].results[19].finding_type",
-   "code": "other_without_term",
-   "severity": "warn",
-   "message": "finding_type is other without a proposed term"
-  },
-  {
-   "path": "tasks[0].results[19].contrast_type",
-   "code": "other_without_term",
-   "severity": "warn",
-   "message": "contrast_type is other without a proposed term"
-  },
-  {
-   "path": "tasks[0].results[21].contrast_type",
-   "code": "other_without_term",
-   "severity": "warn",
-   "message": "contrast_type is other without a proposed term"
-  },
-  {
-   "path": "tasks[0].results[23].contrast_type",
-   "code": "other_without_term",
-   "severity": "warn",
-   "message": "contrast_type is other without a proposed term"
-  },
-  {
+   "code": "not_in_options",
    "severity": "fail",
-   "path": "estimates[est_7_1]",
-   "code": "source_cell_mismatch",
-   "message": "effect 0.074 is not printed in the cited cell “0.052” (Table 3, row “Italy_x_After_ban”, column “l_collab”)"
+   "message": "'behaviour' is not a category of finding_type"
+  },
+  {
+   "path": "tasks[0].results[24].finding_type",
+   "code": "not_in_options",
+   "severity": "fail",
+   "message": "'behaviour' is not a category of finding_type"
+  },
+  {
+   "path": "tasks[0].results[25].finding_type",
+   "code": "not_in_options",
+   "severity": "fail",
+   "message": "'behaviour' is not a category of finding_type"
   },
   {
    "severity": "warn",
-   "path": "estimates[est_7_1]",
+   "path": "estimates[E4_1]",
+   "code": "number_not_in_source_row",
+   "message": "p_value = 0.1522 is not in the cited row “Italy_x_After_ban” nor its SE row"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[E5_1]",
+   "code": "number_not_in_source_row",
+   "message": "p_value = 0.2649 is not in the cited row “Italy_x_After_ban” nor its SE row"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[E6_1]",
+   "code": "number_not_in_source_row",
+   "message": "p_value = 0.1331 is not in the cited row “Italy_x_After_ban” nor its SE row"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[E7_1]",
    "code": "number_not_in_source_row",
    "message": "p_value = 0.0947 is not in the cited row “Italy_x_After_ban” nor its SE row"
   },
   {
-   "severity": "fail",
-   "path": "estimates[est_8_1]",
-   "code": "source_cell_mismatch",
-   "message": "effect 0.185 is not printed in the cited cell “0.0512” (Table 3, row “Italy_x_After_ban”, column “l_error”)"
-  },
-  {
    "severity": "warn",
-   "path": "estimates[est_8_1]",
+   "path": "estimates[E8_1]",
    "code": "number_not_in_source_row",
    "message": "p_value = 0.0017 is not in the cited row “Italy_x_After_ban” nor its SE row"
   },
   {
-   "severity": "fail",
-   "path": "estimates[est_9_1]",
-   "code": "source_cell_mismatch",
-   "message": "effect 0.1139 is not printed in the cited cell “0.0385” (Table 3, row “Italy_x_After_ban”, column “l_totalEvents”)"
-  },
-  {
    "severity": "warn",
-   "path": "estimates[est_9_1]",
+   "path": "estimates[E9_1]",
    "code": "number_not_in_source_row",
    "message": "p_value = 0.0004 is not in the cited row “Italy_x_After_ban” nor its SE row"
   },
   {
-   "severity": "fail",
-   "path": "estimates[est_13_1]",
-   "code": "source_cell_mismatch",
-   "message": "effect 0.0656 is not printed in the cited cell “0.0671” (Table 4, row “Italy_x_After_ban”, column “l_collab”)"
-  },
-  {
    "severity": "warn",
-   "path": "estimates[est_13_1]",
+   "path": "estimates[E16_1]",
    "code": "number_not_in_source_row",
    "message": "p_value = 0.0338 is not in the cited row “Italy_x_After_ban” nor its SE row"
   },
   {
-   "severity": "fail",
-   "path": "estimates[est_14_1]",
-   "code": "source_cell_mismatch",
-   "message": "effect 0.0859 is not printed in the cited cell “0.1009” (Table 4, row “Italy_x_After_ban”, column “l_error”)"
-  },
-  {
    "severity": "warn",
-   "path": "estimates[est_14_1]",
+   "path": "estimates[E17_1]",
    "code": "number_not_in_source_row",
    "message": "p_value = 0.0364 is not in the cited row “Italy_x_After_ban” nor its SE row"
   },
   {
-   "severity": "fail",
-   "path": "estimates[est_15_1]",
-   "code": "source_cell_mismatch",
-   "message": "effect 0.0703 is not printed in the cited cell “0.0322” (Table 4, row “Italy_x_After_ban”, column “l_totalEvents”)"
-  },
-  {
    "severity": "warn",
-   "path": "estimates[est_15_1]",
+   "path": "estimates[E18_1]",
    "code": "number_not_in_source_row",
    "message": "p_value = 0.0072 is not in the cited row “Italy_x_After_ban” nor its SE row"
   },
   {
    "severity": "warn",
-   "path": "estimates[est_16_1]",
+   "path": "estimates[E22_1]",
    "code": "number_not_in_source_row",
    "message": "p_value = 0.0817 is not in the cited row “Italy_x_After_ban” nor its SE row"
   },
   {
    "severity": "warn",
-   "path": "estimates[est_17_1]",
+   "path": "estimates[E23_1]",
    "code": "number_not_in_source_row",
    "message": "p_value = 0.0076 is not in the cited row “Italy_x_After_ban” nor its SE row"
   },
   {
    "severity": "warn",
-   "path": "estimates[est_18_1]",
+   "path": "estimates[E24_1]",
    "code": "number_not_in_source_row",
    "message": "p_value = 0.0019 is not in the cited row “Italy_x_After_ban” nor its SE row"
-  },
-  {
-   "severity": "warn",
-   "path": "exhibits[Table 3].panels[0].header[4]",
-   "code": "exhibit_column_unreferenced",
-   "message": "column “l_collab” of Table 3 is never cited although the panel is in use"
-  },
-  {
-   "severity": "warn",
-   "path": "exhibits[Table 3].panels[0].header[5]",
-   "code": "exhibit_column_unreferenced",
-   "message": "column “l_error” of Table 3 is never cited although the panel is in use"
-  },
-  {
-   "severity": "warn",
-   "path": "exhibits[Table 3].panels[0].header[6]",
-   "code": "exhibit_column_unreferenced",
-   "message": "column “l_totalEvents” of Table 3 is never cited although the panel is in use"
-  },
-  {
-   "severity": "warn",
-   "path": "exhibits[Table 4].panels[0].header[4]",
-   "code": "exhibit_column_unreferenced",
-   "message": "column “l_collab” of Table 4 is never cited although the panel is in use"
-  },
-  {
-   "severity": "warn",
-   "path": "exhibits[Table 4].panels[0].header[5]",
-   "code": "exhibit_column_unreferenced",
-   "message": "column “l_error” of Table 4 is never cited although the panel is in use"
-  },
-  {
-   "severity": "warn",
-   "path": "exhibits[Table 4].panels[0].header[6]",
-   "code": "exhibit_column_unreferenced",
-   "message": "column “l_totalEvents” of Table 4 is never cited although the panel is in use"
-  },
-  {
-   "severity": "warn",
-   "path": "estimands[est_4]",
-   "code": "no_main",
-   "message": "1 estimates, none marked main"
-  },
-  {
-   "severity": "warn",
-   "path": "estimands[est_5]",
-   "code": "no_main",
-   "message": "1 estimates, none marked main"
-  },
-  {
-   "severity": "warn",
-   "path": "estimands[est_6]",
-   "code": "no_main",
-   "message": "1 estimates, none marked main"
-  },
-  {
-   "severity": "warn",
-   "path": "estimands[est_10]",
-   "code": "no_main",
-   "message": "1 estimates, none marked main"
-  },
-  {
-   "severity": "warn",
-   "path": "estimands[est_11]",
-   "code": "no_main",
-   "message": "1 estimates, none marked main"
-  },
-  {
-   "severity": "warn",
-   "path": "estimands[est_12]",
-   "code": "no_main",
-   "message": "1 estimates, none marked main"
-  },
-  {
-   "severity": "fail",
-   "path": "estimates[est_4_1]",
-   "code": "duplicate_source_cell",
-   "message": "2 estimates cite the same cell (Table 3, row 0, column 1): est_4_1, est_7_1"
-  },
-  {
-   "severity": "fail",
-   "path": "estimates[est_5_1]",
-   "code": "duplicate_source_cell",
-   "message": "2 estimates cite the same cell (Table 3, row 0, column 2): est_5_1, est_8_1"
-  },
-  {
-   "severity": "fail",
-   "path": "estimates[est_6_1]",
-   "code": "duplicate_source_cell",
-   "message": "2 estimates cite the same cell (Table 3, row 0, column 3): est_6_1, est_9_1"
-  },
-  {
-   "severity": "fail",
-   "path": "estimates[est_10_1]",
-   "code": "duplicate_source_cell",
-   "message": "2 estimates cite the same cell (Table 4, row 0, column 1): est_10_1, est_13_1"
-  },
-  {
-   "severity": "fail",
-   "path": "estimates[est_11_1]",
-   "code": "duplicate_source_cell",
-   "message": "2 estimates cite the same cell (Table 4, row 0, column 2): est_11_1, est_14_1"
-  },
-  {
-   "severity": "fail",
-   "path": "estimates[est_12_1]",
-   "code": "duplicate_source_cell",
-   "message": "2 estimates cite the same cell (Table 4, row 0, column 3): est_12_1, est_15_1"
-  },
-  {
-   "severity": "fail",
-   "path": "estimates[est_7_1]",
-   "code": "se_differs_from_table",
-   "message": "se 0.0443 but the table prints “(0.0363)”"
-  },
-  {
-   "severity": "warn",
-   "path": "estimates[est_7_1]",
-   "code": "n_obs_differs_from_table",
-   "message": "n_obs 28512 but the Observations row prints 29,008"
-  },
-  {
-   "severity": "fail",
-   "path": "estimates[est_8_1]",
-   "code": "se_differs_from_table",
-   "message": "se 0.0591 but the table prints “(0.0459)”"
-  },
-  {
-   "severity": "warn",
-   "path": "estimates[est_8_1]",
-   "code": "n_obs_differs_from_table",
-   "message": "n_obs 13429 but the Observations row prints 18,858"
-  },
-  {
-   "severity": "fail",
-   "path": "estimates[est_9_1]",
-   "code": "se_differs_from_table",
-   "message": "se 0.032 but the table prints “(0.0253)”"
-  },
-  {
-   "severity": "warn",
-   "path": "estimates[est_9_1]",
-   "code": "n_obs_differs_from_table",
-   "message": "n_obs 16210 but the Observations row prints 24,118"
-  },
-  {
-   "severity": "fail",
-   "path": "estimates[est_13_1]",
-   "code": "se_differs_from_table",
-   "message": "se 0.0309 but the table prints “(0.0724)”"
-  },
-  {
-   "severity": "warn",
-   "path": "estimates[est_13_1]",
-   "code": "n_obs_differs_from_table",
-   "message": "n_obs 42486 but the Observations row prints 15,034"
-  },
-  {
-   "severity": "fail",
-   "path": "estimates[est_14_1]",
-   "code": "se_differs_from_table",
-   "message": "se 0.0411 but the table prints “(0.1042)”"
-  },
-  {
-   "severity": "warn",
-   "path": "estimates[est_14_1]",
-   "code": "n_obs_differs_from_table",
-   "message": "n_obs 24190 but the Observations row prints 8,097"
-  },
-  {
-   "severity": "fail",
-   "path": "estimates[est_15_1]",
-   "code": "se_differs_from_table",
-   "message": "se 0.0261 but the table prints “(0.0379)”"
-  },
-  {
-   "severity": "warn",
-   "path": "estimates[est_15_1]",
-   "code": "n_obs_differs_from_table",
-   "message": "n_obs 30330 but the Observations row prints 9,988"
-  },
-  {
-   "severity": "warn",
-   "path": "estimates[est_16_1]",
-   "code": "n_obs_differs_from_table",
-   "message": "n_obs 22095 but the Observations row prints 0.0006"
-  },
-  {
-   "severity": "warn",
-   "path": "estimates[est_17_1]",
-   "code": "n_obs_differs_from_table",
-   "message": "n_obs 10842 but the Observations row prints 0.002"
-  },
-  {
-   "severity": "warn",
-   "path": "estimates[est_18_1]",
-   "code": "n_obs_differs_from_table",
-   "message": "n_obs 12966 but the Observations row prints 0.0015"
   }
  ]
 }

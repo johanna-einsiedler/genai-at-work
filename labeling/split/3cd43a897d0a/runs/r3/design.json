@@ -2,27 +2,28 @@
  "study": {
   "scale": {
    "value": "micro",
-   "quote": "We study these gains by analyzing results from two experiments conducted at Microsoft and Accenture. ... We study the impact of generative AI tools on software development",
-   "page": 2,
-   "_check": "fragments"
+   "quote": "us to measure the effect of Copilot assistance on the quantity of output, review time, and several measures of the quality of developers’ work",
+   "page": 3,
+   "model_quote": "we measure the effect of Copilot assistance on the quantity of output, review time, and several measures of the quality of developers’ work.",
+   "_check": "snapped"
   },
   "research_design": {
    "value": "field_rct",
-   "quote": "We analyze two randomized experiments conducted with software developers at Microsoft and Accenture.",
+   "quote": "In each experiment, one group of developers (the treated group) was randomly assigned to be able to access GitHub Copilot, whereas the other group (the control group) did not have access to the tool.",
    "page": 5,
    "proposed": null,
    "_check": "page"
   },
   "identification_strategy": {
    "value": "instrumental_variable",
-   "quote": "thus, our identification strategy relies on an encouragement design and hence employs instrument variables regressions rather than simple comparisons of means",
+   "quote": "our identification strategy relies on an encouragement design and hence employs instrument variables regressions rather than simple comparisons of means across treatment and control.",
    "page": 5,
    "proposed": null,
    "_check": "page"
   },
   "experimental_design": {
    "value": "across_person",
-   "quote": "In each experiment, one group of developers (the treated group) was randomly assigned to be able to access GitHub Copilot, whereas the other group (the control group) did not have access to the tool.",
+   "quote": "In each experiment, one group of developers (the treated group) was randomly assigned to be able to access GitHub Copilot, whereas the other group (the control group) did not have access",
    "page": 5,
    "_check": "page"
   },
@@ -45,11 +46,11 @@
   },
   "period_start_year": {
    "value": 2022,
-   "quote": "The Microsoft experiment started in September 2022 and included 1,663 developers.",
+   "quote": "The Accenture experiment started in July 2022",
    "page": 3,
    "_check": "page"
   },
-  "period_start_month": 9,
+  "period_start_month": 7,
   "period_end_year": {
    "value": 2023,
    "quote": "Data from the Accenture experiment is available from July 2022 to November 2023.",
@@ -58,22 +59,20 @@
   },
   "period_end_month": 11,
   "sample_size": {
-   "value": 1974,
-   "quote": "The Microsoft experiment started in September 2022 and included 1,663 developers. The Accenture experiment started in July 2022 and included 311 developers.",
-   "page": 3,
+   "value": 1749,
+   "quote": "involving a sample size of 1,749 developers",
+   "page": 6,
    "_check": "page"
   },
   "preregistered": {
    "value": "not_stated",
-   "quote": "We analyze two randomized experiments conducted with software developers at Microsoft and Accenture.",
-   "page": 5,
-   "_check": "page"
+   "quote": "",
+   "page": 1
   },
   "incentivized": {
    "value": "not_stated",
-   "quote": "They occupy various positions in the company, ranging from entry-level developers to team managers.",
-   "page": 6,
-   "_check": "page"
+   "quote": "",
+   "page": 1
   },
   "focus_topic": {
    "value": "productivity",
@@ -84,10 +83,9 @@
   },
   "focus_topic_secondary": {
    "value": [],
-   "quote": "aiming to gain insights into how GitHub Copilot impacts software developer productivity.",
-   "page": 5,
-   "proposed": null,
-   "_check": "page"
+   "quote": "",
+   "page": 1,
+   "proposed": null
   },
   "focus_dimension": {
    "value": [
@@ -97,18 +95,18 @@
    "page": 5,
    "_check": "page"
   },
-  "study_notes": "The Microsoft total sample sizes differ slightly in the text (1,663 on page 3 vs 1,749 on page 6). Extracted 1,974 derived from page 3 for consistency.",
+  "study_notes": "The paper reports two distinct field experiments (Microsoft and Accenture). The Microsoft experiment analysed sample is either 1663 or 1749; we record 1749 as explicitly stated on page 6.",
   "confidence": {
    "design": {
     "level": "high",
-    "notes": "The paper explicitly states the experimental design, sample size, and estimation strategy."
+    "notes": "Clear field RCT with IV regressions to handle imperfect compliance."
    }
   }
  },
  "tasks": [
   {
    "task_id": "T1",
-   "task_name": "Software development tasks",
+   "task_name": "building a wide range of software within Microsoft",
    "task_label": {
     "value": "programming",
     "quote": "The developers work on building a wide range of software within Microsoft, with tasks that include engineering, designing, and testing software products and services.",
@@ -118,67 +116,67 @@
    },
    "soc_major_group": {
     "value": "15",
-    "quote": "The developers work on building a wide range of software within Microsoft, with tasks that include engineering, designing, and testing software products and services.",
+    "quote": "The developers work on building a wide range of software within Microsoft",
     "page": 6,
     "_check": "page"
    },
    "task_structure": {
     "value": "open_ended",
-    "quote": "The pull request will lead to a review of this code, often by a more senior software developer.",
-    "page": 10,
+    "quote": "They occupy various positions in the company, ranging from entry-level developers to team managers. They may work in a team or individually, depending on their task and team structure.",
+    "page": 6,
     "_check": "page"
    },
    "task_embodiment": {
     "value": "remote",
-    "quote": "The developers work on building a wide range of software within Microsoft, with tasks that include engineering, designing, and testing software products and services.",
-    "page": 6,
+    "quote": "Modern software development is organized through version control software.",
+    "page": 9,
     "_check": "page"
    },
    "knowledge_education": {
-    "value": "Professional software development requires extensive knowledge of programming languages, frameworks, and software engineering principles.",
+    "value": "Professional software development requiring specialized programming skills and familiarity with company tools.",
     "quote": "The developers work on building a wide range of software within Microsoft, with tasks that include engineering, designing, and testing software products and services.",
     "page": 6,
     "_check": "page"
    },
    "goal_path_specification": {
-    "value": "Tasks are assigned beforehand and tracked via version control systems.",
+    "value": "Software tasks are defined via pull requests but the internal path for writing code is completely open to the developer.",
     "quote": "almost all professional software development follows a highly structured workflow, where specific tasks are defined ex-ante, and the progress of these tasks is tracked through version control software.",
     "page": 3,
     "_check": "page"
    },
    "interdependence": {
-    "value": "Software code development is highly interdependent; code is committed, reviewed via pull requests by senior developers, and merged into a larger project.",
+    "value": "Software code is interdependent; tasks are merged via pull requests into a larger software project and reviewed.",
     "quote": "The pull request will lead to a review of this code, often by a more senior software developer. If this review is passed, the code will be merged and thereby become part of the larger software project.",
     "page": 10,
     "_check": "page"
    },
    "resources_context": {
-    "value": "Developers require access to the firm's codebase, version control software, and development environments.",
-    "quote": "Modern software development is organized through version control software. This has the advantage that internally defined goals and tasks are tracked and made visible to outside observers. Both participating organizations use GitHub",
+    "value": "Familiarity with the company's large internal codebases, specific organizational norms, and version control tools.",
+    "quote": "Both participating organizations use GitHub, a version control software offered by Microsoft.",
     "page": 9,
     "_check": "page"
    },
-   "task_notes": "Real-world software development tasks performed by Microsoft developers.",
+   "task_notes": "Real-world software engineering task measured on commits, pull requests, and builds.",
    "arms": [
     {
      "arm_id": "C",
-     "arm_label": "Control group (Microsoft)",
+     "arm_label": "Control group",
      "is_baseline": true,
      "control_type": {
       "value": "no_ai_concurrent",
-      "quote": "whereas the other group (the control group) did not have access to the tool.",
-      "page": 5,
+      "quote": "Control group participants did not receive any communication as part of the study.",
+      "page": 6,
       "proposed": null
      },
      "sample_population": {
-      "value": "software developers at Microsoft",
-      "quote": "experiment at Microsoft started in the first week of September 2022, involving a sample size of 1,749 developers",
+      "value": "software developers",
+      "quote": "The developers work on building a wide range of software within Microsoft",
       "page": 6,
       "_check": "page"
      },
      "sample_population_type": {
       "value": "professionals_in_domain",
-      "quote": "The developers work on building a wide range of software within Microsoft, with tasks that include engineering, designing, and testing software products and services.",
+      "quote": "The developers work on building a wide range of software within Microsoft",
       "page": 6,
       "proposed": null,
       "_check": "page"
@@ -191,7 +189,7 @@
      },
      "sample_representativeness": {
       "value": "non_representative_sample",
-      "quote": "involving a sample size of 1,749 developers",
+      "quote": "The developers work on building a wide range of software within Microsoft",
       "page": 6,
       "_check": "page"
      },
@@ -199,7 +197,7 @@
       "value": [
        "online, unspecified"
       ],
-      "quote": "experiment at Microsoft started in the first week of September 2022",
+      "quote": "The developers work on building a wide range of software within Microsoft",
       "page": 6,
       "_check": "page"
      },
@@ -209,62 +207,59 @@
       "page": 6
      },
      "arm_description": {
-      "value": "Control group participants did not receive any communication as part of the study.",
+      "value": "Did not receive access to Copilot during the experiment period (though given access at the very end).",
       "quote": "Control group participants did not receive any communication as part of the study.",
       "page": 6
      },
      "arm_notes": null,
      "ai_model": {
       "value": null,
-      "quote": "whereas the other group (the control group) did not have access to the tool.",
-      "page": 5,
-      "_check": "page"
+      "quote": "",
+      "page": 1
      },
      "ai_role": {
       "value": "none",
-      "quote": "whereas the other group (the control group) did not have access to the tool.",
-      "page": 5,
+      "quote": "Control group participants did not receive any communication as part of the study.",
+      "page": 6,
       "proposed": null,
       "_check": "page"
      },
      "is_agentic": {
       "value": null,
-      "quote": "whereas the other group (the control group) did not have access to the tool.",
-      "page": 5,
-      "_check": "page"
+      "quote": "",
+      "page": 1
      },
      "ai_measure": {
       "value": null,
-      "quote": "whereas the other group (the control group) did not have access to the tool.",
-      "page": 5,
-      "_check": "page"
+      "quote": "",
+      "page": 1
      },
      "confidence": {
       "arm": {
        "level": "high",
-       "notes": "Arm assignments and characteristics clearly described."
+       "notes": "Clear control condition without Copilot."
       }
      }
     },
     {
      "arm_id": "T1",
-     "arm_label": "Treated group (Microsoft)",
+     "arm_label": "Treated group",
      "is_baseline": false,
      "control_type": {
       "value": null,
-      "quote": "Participants in the treated group were informed via email about the opportunity to sign up for GitHub Copilot.",
-      "page": 6,
+      "quote": "",
+      "page": 1,
       "proposed": null
      },
      "sample_population": {
-      "value": "software developers at Microsoft",
-      "quote": "experiment at Microsoft started in the first week of September 2022, involving a sample size of 1,749 developers",
+      "value": "software developers",
+      "quote": "The developers work on building a wide range of software within Microsoft",
       "page": 6,
       "_check": "page"
      },
      "sample_population_type": {
       "value": "professionals_in_domain",
-      "quote": "The developers work on building a wide range of software within Microsoft, with tasks that include engineering, designing, and testing software products and services.",
+      "quote": "The developers work on building a wide range of software within Microsoft",
       "page": 6,
       "proposed": null,
       "_check": "page"
@@ -277,7 +272,7 @@
      },
      "sample_representativeness": {
       "value": "non_representative_sample",
-      "quote": "involving a sample size of 1,749 developers",
+      "quote": "The developers work on building a wide range of software within Microsoft",
       "page": 6,
       "_check": "page"
      },
@@ -285,7 +280,7 @@
       "value": [
        "online, unspecified"
       ],
-      "quote": "experiment at Microsoft started in the first week of September 2022",
+      "quote": "The developers work on building a wide range of software within Microsoft",
       "page": 6,
       "_check": "page"
      },
@@ -295,40 +290,40 @@
       "page": 6
      },
      "arm_description": {
-      "value": "Participants in the treated group were informed via email about the opportunity to sign up for GitHub Copilot.",
+      "value": "Informed about the opportunity to use GitHub Copilot.",
       "quote": "Participants in the treated group were informed via email about the opportunity to sign up for GitHub Copilot.",
       "page": 6
      },
      "arm_notes": null,
      "ai_model": {
       "value": "GitHub Copilot",
-      "quote": "one group of developers (the treated group) was randomly assigned to be able to access GitHub Copilot",
-      "page": 5,
+      "quote": "opportunity to sign up for GitHub Copilot.",
+      "page": 6,
       "_check": "page"
      },
      "ai_role": {
       "value": "open_ended_assistance",
-      "quote": "offering intelligent code suggestions and autocompletions within integrated development environments",
-      "page": 4,
+      "quote": "ensure they use GitHub Copilot in their natural work environment.",
+      "page": 6,
       "proposed": null,
       "_check": "page"
      },
      "is_agentic": {
       "value": false,
-      "quote": "offering intelligent code suggestions and autocompletions within integrated development environments",
+      "quote": "offering intelligent code suggestions and autocompletions within integrated development environments.",
       "page": 4,
       "_check": "page"
      },
      "ai_measure": {
       "value": "experimental_access",
-      "quote": "In each experiment, one group of developers (the treated group) was randomly assigned to be able to access GitHub Copilot",
+      "quote": "randomly assigned to be able to access GitHub Copilot",
       "page": 5,
       "_check": "page"
      },
      "confidence": {
       "arm": {
        "level": "high",
-       "notes": "Clear descriptions for the treated group."
+       "notes": "Clear assigned treatment arm with experimental access."
       }
      }
     }
@@ -336,17 +331,17 @@
    "confidence": {
     "task": {
      "level": "high",
-     "notes": "Task type and details easily identified."
+     "notes": "Task and context are well described."
     },
     "complexity": {
      "level": "high",
-     "notes": "Complexity scores follow directly from the description of professional software engineering processes."
+     "notes": "Standard software engineering tasks."
     }
    }
   },
   {
    "task_id": "T2",
-   "task_name": "Software development tasks",
+   "task_name": "software development at Accenture",
    "task_label": {
     "value": "programming",
     "quote": "metrics that capture the workflow of software development and allow us to measure their productivity",
@@ -356,80 +351,80 @@
    },
    "soc_major_group": {
     "value": "15",
-    "quote": "metrics that capture the workflow of software development and allow us to measure their productivity",
+    "quote": "metrics that capture the workflow of software development",
     "page": 8,
     "_check": "page"
    },
    "task_structure": {
     "value": "open_ended",
-    "quote": "unlike at Microsoft, pull requests at Accenture are usually conducted by a manager, and hence they may be a less reliable indicator of individual developer performance",
-    "page": 13,
+    "quote": "metrics that capture the workflow of software development and allow us to measure their productivity both in quantitative and qualitative terms.",
+    "page": 8,
     "_check": "page"
    },
    "task_embodiment": {
     "value": "remote",
-    "quote": "metrics that capture the workflow of software development and allow us to measure their productivity",
-    "page": 8,
+    "quote": "Modern software development is organized through version control software.",
+    "page": 9,
     "_check": "page"
    },
    "knowledge_education": {
-    "value": "Requires programming and software engineering skills.",
-    "quote": "metrics that capture the workflow of software development and allow us to measure their productivity",
+    "value": "Professional software development requiring coding and testing skills.",
+    "quote": "metrics that capture the workflow of software development",
     "page": 8,
     "_check": "page"
    },
    "goal_path_specification": {
-    "value": "Specific software development tasks managed and tracked via version control systems.",
-    "quote": "metrics that capture the workflow of software development and allow us to measure their productivity",
+    "value": "Writing and deploying code pieces tracked via pull requests and builds.",
+    "quote": "metrics that capture the workflow of software development",
     "page": 8,
     "_check": "page"
    },
    "interdependence": {
-    "value": "Managers review pull requests before finalizing them.",
-    "quote": "pull requests at Accenture are usually conducted by a manager, and hence they may be a less reliable indicator of individual developer performance",
-    "page": 13,
+    "value": "Work is integrated and reviewed before becoming part of the main codebase.",
+    "quote": "The pull request will lead to a review of this code, often by a more senior software developer.",
+    "page": 10,
     "_check": "page"
    },
    "resources_context": {
-    "value": "Access to Accenture codebase and specific work environment.",
-    "quote": "metrics that capture the workflow of software development and allow us to measure their productivity",
+    "value": "Access to Accenture tools, codebase, and corporate software stack.",
+    "quote": "Accenture offices located in Southeast Asia",
     "page": 8,
     "_check": "page"
    },
-   "task_notes": "Real-world software development tasks performed by Accenture developers in Southeast Asia.",
+   "task_notes": "Similar task structure to T1, but measured differently and on Accenture developers.",
    "arms": [
     {
-     "arm_id": "T2",
-     "arm_label": "Control group (Accenture)",
+     "arm_id": "C2",
+     "arm_label": "Control group",
      "is_baseline": true,
      "control_type": {
       "value": "no_ai_concurrent",
-      "quote": "whereas the other group (the control group) did not have access to the tool.",
-      "page": 5,
+      "quote": "no developers in the control group were granted access to GitHub Copilot.",
+      "page": 8,
       "proposed": null
      },
      "sample_population": {
       "value": "software developers at Accenture",
-      "quote": "The Accenture experiment started in the last week of July 2023 and included a number of Accenture offices located in Southeast Asia.",
-      "page": 8,
-      "_check": "page"
+      "quote": "software developers at Accenture",
+      "page": 5,
+      "_check": "elsewhere"
      },
      "sample_population_type": {
       "value": "professionals_in_domain",
       "quote": "software developers at Accenture",
-      "page": 8,
+      "page": 5,
       "proposed": null,
-      "_check": "other_page"
+      "_check": "elsewhere"
      },
      "sample_expertise": {
       "value": "expert",
       "quote": "software developers at Accenture",
-      "page": 8,
-      "_check": "other_page"
+      "page": 5,
+      "_check": "elsewhere"
      },
      "sample_representativeness": {
       "value": "non_representative_sample",
-      "quote": "a sample of 311 developers",
+      "quote": "Accenture offices located in Southeast Asia.",
       "page": 8,
       "_check": "page"
      },
@@ -443,79 +438,76 @@
      },
      "n_arm": {
       "value": null,
-      "quote": "with 60% of developers assigned to the treatment group.",
+      "quote": "sample of 311 developers... 60% of developers assigned to the treatment group",
       "page": 8
      },
      "arm_description": {
-      "value": "no developers in the control group were granted access to GitHub Copilot.",
+      "value": "No access to GitHub Copilot.",
       "quote": "no developers in the control group were granted access to GitHub Copilot.",
-      "page": 9
+      "page": 8
      },
      "arm_notes": null,
      "ai_model": {
       "value": null,
-      "quote": "whereas the other group (the control group) did not have access to the tool.",
-      "page": 5,
-      "_check": "page"
+      "quote": "",
+      "page": 1
      },
      "ai_role": {
       "value": "none",
-      "quote": "whereas the other group (the control group) did not have access to the tool.",
-      "page": 5,
+      "quote": "no developers in the control group were granted access to GitHub Copilot.",
+      "page": 8,
       "proposed": null,
-      "_check": "page"
+      "_check": "not_found"
      },
      "is_agentic": {
       "value": null,
-      "quote": "whereas the other group (the control group) did not have access to the tool.",
-      "page": 5,
-      "_check": "page"
+      "quote": "",
+      "page": 1
      },
      "ai_measure": {
       "value": null,
-      "quote": "whereas the other group (the control group) did not have access to the tool.",
-      "page": 5,
-      "_check": "page"
+      "quote": "",
+      "page": 1
      },
      "confidence": {
       "arm": {
        "level": "high",
-       "notes": "Arm description is clearly identified."
+       "notes": "Clear control arm."
       }
      }
     },
     {
-     "arm_id": "T3",
-     "arm_label": "Treated group (Accenture)",
+     "arm_id": "T2",
+     "arm_label": "Treated group",
      "is_baseline": false,
      "control_type": {
       "value": null,
-      "quote": "Treatment group participants were informed over email that they were eligible to sign up for GitHub Copilot. They also participated in a training session",
-      "page": 8,
+      "quote": "",
+      "page": 1,
       "proposed": null
      },
      "sample_population": {
       "value": "software developers at Accenture",
-      "quote": "The Accenture experiment started in the last week of July 2023 and included a number of Accenture offices located in Southeast Asia.",
-      "page": 8,
-      "_check": "page"
+      "quote": "software developers at Accenture",
+      "page": 5,
+      "_check": "elsewhere"
      },
      "sample_population_type": {
       "value": "professionals_in_domain",
       "quote": "software developers at Accenture",
-      "page": 8,
+      "page": 5,
       "proposed": null,
-      "_check": "other_page"
+      "_check": "elsewhere"
      },
      "sample_expertise": {
       "value": "expert",
       "quote": "software developers at Accenture",
-      "page": 8,
-      "_check": "other_page"
+      "page": 5,
+      "_check": "elsewhere"
      },
      "sample_representativeness": {
       "value": "non_representative_sample",
-      "quote": "a sample of 311 developers",
+      "quote": "Accenture offices located in Southeast Asia.",
       "page": 8,
       "_check": "page"
      },
@@ -529,44 +521,44 @@
      },
      "n_arm": {
       "value": null,
-      "quote": "with 60% of developers assigned to the treatment group.",
+      "quote": "sample of 311 developers... 60% of developers assigned to the treatment group",
       "page": 8
      },
      "arm_description": {
-      "value": "Treatment group participants were informed over email that they were eligible to sign up for GitHub Copilot. They also participated in a training session",
+      "value": "Offered Copilot and provided a training session on how to use it.",
       "quote": "Treatment group participants were informed over email that they were eligible to sign up for GitHub Copilot. They also participated in a training session",
       "page": 8
      },
      "arm_notes": null,
      "ai_model": {
       "value": "GitHub Copilot",
-      "quote": "Treatment group participants were informed over email that they were eligible to sign up for GitHub Copilot.",
+      "quote": "eligible to sign up for GitHub Copilot.",
       "page": 8,
       "_check": "page"
      },
      "ai_role": {
       "value": "open_ended_assistance",
-      "quote": "offering intelligent code suggestions and autocompletions within integrated development environments",
-      "page": 4,
+      "quote": "incorporate GitHub Copilot in their daily workflow.",
+      "page": 8,
       "proposed": null,
       "_check": "page"
      },
      "is_agentic": {
       "value": false,
-      "quote": "offering intelligent code suggestions and autocompletions within integrated development environments",
+      "quote": "offering intelligent code suggestions and autocompletions within integrated development environments.",
       "page": 4,
       "_check": "page"
      },
      "ai_measure": {
       "value": "experimental_access",
-      "quote": "Treatment group participants were informed over email that they were eligible to sign up for GitHub Copilot.",
+      "quote": "eligible to sign up for GitHub Copilot.",
       "page": 8,
       "_check": "page"
      },
      "confidence": {
       "arm": {
        "level": "high",
-       "notes": "Arm description is clearly identified."
+       "notes": "Clear treated arm."
       }
      }
     }
@@ -574,11 +566,11 @@
    "confidence": {
     "task": {
      "level": "high",
-     "notes": "Task type and details easily identified."
+     "notes": "Task and context are well described."
     },
     "complexity": {
      "level": "high",
-     "notes": "Complexity follows programming workflow logic."
+     "notes": "Standard software engineering tasks."
     }
    }
   }

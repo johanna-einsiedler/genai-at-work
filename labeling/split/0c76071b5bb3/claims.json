@@ -2,15 +2,15 @@
  "record_id": "0c76071b5bb3",
  "title": "Generative AI at Work",
  "status": "done",
- "at": "2026-11-01 08:39",
+ "at": "2026-11-17 06:52",
  "model": "gemini-3.1-pro-preview",
  "hash": "de773e57b5",
  "usage": {
-  "input_tokens": 13616,
-  "output_tokens": 834,
-  "thinking_tokens": 6566
+  "input_tokens": 15642,
+  "output_tokens": 829,
+  "thinking_tokens": 9083
  },
- "cost": 0.116032,
+ "cost": 0.150228,
  "abstract": {
   "source": "pdf",
   "how": "anchored",
@@ -101,19 +101,18 @@
    "intro_has_number": true,
    "note": null,
    "estimate_ids": [
-    "est_rph_t2_c6",
-    "est_rph_skill_q1_text",
-    "est_rph_tenure_0_text"
+    "est_E1_table2_col6",
+    "est_E16_text_q1"
    ],
    "coverage": "partial",
-   "why": "The stated 14% and 34% are computed quantities derived from the printed log point estimates (0.138 and 0.29), and the record lacks numerical estimates for the minimal impact on experienced and highly skilled workers.",
+   "why": "The claim rests on computed percentage changes (14% and 34%) that are not printed as such in the record, which instead provides the underlying regression coefficients of 0.138 and 0.29 log points; additionally, the record lacks estimates for the impact on experienced and highly skilled workers.",
    "number_checks": [
     {
      "number": "14%",
      "value": 14.0,
      "from": "abstract",
-     "found": "rounded",
-     "in": "est_rph_t2_c6",
+     "found": "exact",
+     "in": "est_E1_table2_col6",
      "field": "text_quote"
     },
     {
@@ -121,23 +120,23 @@
      "value": 34.0,
      "from": "abstract",
      "found": "exact",
-     "in": "est_rph_skill_q1_text",
+     "in": "est_E16_text_q1",
      "field": "quote"
     },
     {
      "number": "14%",
      "value": 14.0,
      "from": "I5",
-     "found": "rounded",
-     "in": "est_rph_t2_c6",
+     "found": "exact",
+     "in": "est_E1_table2_col6",
      "field": "text_quote"
     },
     {
      "number": "14%",
      "value": 14.0,
      "from": "I31",
-     "found": "rounded",
-     "in": "est_rph_t2_c6",
+     "found": "exact",
+     "in": "est_E1_table2_col6",
      "field": "text_quote"
     },
     {
@@ -145,7 +144,7 @@
      "value": 34.0,
      "from": "I34",
      "found": "exact",
-     "in": "est_rph_skill_q1_text",
+     "in": "est_E16_text_q1",
      "field": "quote"
     }
    ],
@@ -181,11 +180,10 @@
    "intro_has_number": true,
    "note": null,
    "estimate_ids": [
-    "est_rph_tenure_0_text",
-    "est_rph_skill_q1_text"
+    "est_E50_text"
    ],
    "coverage": "partial",
-   "why": "The record shows productivity gains for new and low-skilled workers (consistent with moving down the experience curve), but it lacks estimates for changes in communication patterns or the explicit comparison between agents with two versus six months of tenure.",
+   "why": "The record supports the dissemination of best practices with a descriptive increase in text similarity between high- and low-skill workers (from 0.55 to 0.61), but it lacks a direct contrast estimate showing that newer agents with two months of tenure perform as well as untreated agents with six months of tenure.",
    "number_checks": [
     {
      "number": "two",
@@ -241,11 +239,13 @@
    "intro_has_number": false,
    "note": null,
    "estimate_ids": [
-    "est_csent_t4_c1",
-    "est_attr_tenure_0_text"
+    "est_E11_table4_col1",
+    "est_E31_text",
+    "est_E45_text",
+    "est_E46_text"
    ],
-   "coverage": "partial",
-   "why": "The record supports the improvements in customer sentiment and employee retention, but lacks any outcomes or estimates directly capturing worker learning.",
+   "coverage": "consistent",
+   "why": null,
    "number_checks": [],
    "unknown_estimate_ids": [],
    "from_estimands": [],
@@ -274,9 +274,9 @@
    "intro_has_number": false,
    "note": null,
    "estimate_ids": [
-    "est_rph_t2_c6",
-    "est_rph_skill_q1_text",
-    "est_rph_tenure_0_text"
+    "est_E1_table2_col6",
+    "est_E16_text_q1",
+    "est_E24_text_q1"
    ],
    "coverage": "consistent",
    "why": null,
@@ -930,35 +930,41 @@
   }
  ],
  "estimates_claimed": {
-  "est_rph_t2_c6": [
+  "est_E1_table2_col6": [
    "A3",
    "A6"
   ],
-  "est_rph_skill_q1_text": [
+  "est_E16_text_q1": [
    "A3",
-   "A4",
    "A6"
   ],
-  "est_rph_tenure_0_text": [
-   "A3",
-   "A4",
-   "A6"
+  "est_E50_text": [
+   "A4"
   ],
-  "est_csent_t4_c1": [
+  "est_E11_table4_col1": [
    "A5"
   ],
-  "est_attr_tenure_0_text": [
+  "est_E31_text": [
    "A5"
+  ],
+  "est_E45_text": [
+   "A5"
+  ],
+  "est_E46_text": [
+   "A5"
+  ],
+  "est_E24_text_q1": [
+   "A6"
   ]
  },
  "main_unclaimed": [
-  "est_aht_t3_c1",
-  "est_cph_t3_c2",
-  "est_rr_t3_c3",
-  "est_nps_t3_c4",
-  "est_asent_t4_c2",
-  "est_rph_adh_q1_text",
-  "est_rph_adh_q5_text"
+  "est_E3_table3_col5",
+  "est_E4_table3_col6",
+  "est_E5_table3_col7",
+  "est_E6_table3_col8",
+  "est_E12_table4_col2",
+  "est_E15_text",
+  "est_E37_text_q1"
  ],
  "counts": {
   "sentences": 6,
@@ -968,8 +974,8 @@
   "intro_gives_number": 1,
   "restated": 4,
   "exact": 0,
-  "consistent": 1,
-  "partial": 3,
+  "consistent": 2,
+  "partial": 2,
   "none": 0,
   "numbers_stated": 7,
   "numbers_found": 5

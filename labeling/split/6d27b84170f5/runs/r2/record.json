@@ -4,27 +4,32 @@
  "status": "done",
  "mode": "split",
  "model": "gemini-3.1-pro-preview",
- "prompt_hash": "6c23d30a34",
+ "prompt_hash": "810861b1ac",
  "run": "r2",
- "schema_hash": "b5d92dfcbc",
- "extracted_at": "2026-11-04 05:47",
+ "schema_hash": "b5ed1ca67c",
+ "extracted_at": "2026-11-17 05:35",
+ "rescored": false,
  "abstract_withheld": true,
  "n_tasks": 1,
  "n_arms": 2,
- "n_results": 24,
- "quotes_total": 74,
- "quotes_failed": 2,
- "issues_fail": 4,
- "issues_warn": 7,
+ "n_results": 37,
+ "quotes_total": 102,
+ "quotes_failed": 0,
+ "issues_fail": 0,
+ "issues_warn": 54,
  "exhibit_coverage": {
   "coefficient_rows_in_use": 11,
   "referenced": 10,
   "ratio": 0.9090909090909091
  },
+ "unmatched_reasons": {
+  "text_without_number": 1,
+  "figure_no_numbers": 4
+ },
  "usage": {
-  "input_tokens": 45221,
-  "output_tokens": 3045,
-  "thinking_tokens": 9102
+  "input_tokens": 127264,
+  "output_tokens": 30374,
+  "thinking_tokens": 43660
  },
  "record": {
   "study": {
@@ -36,14 +41,14 @@
    },
    "research_design": {
     "value": "lab_rct",
-    "quote": "The experiment was conducted in a laboratory environment equipped with audio and screen recording software",
-    "page": 13,
+    "quote": "This study employed a comparative experimental design to investigate the differences between human-human and human-human-AI collaboration models.",
+    "page": 12,
     "proposed": null,
     "_check": "page"
    },
    "identification_strategy": {
     "value": "random_assignment",
-    "quote": "A total of 124 collaborative teams, each consisting of three students, were randomly assigned to one of two conditions.",
+    "quote": "A total of 372 students were recruited and randomly assigned to 124 three-person collaborative groups.",
     "page": 12,
     "proposed": null,
     "_check": "page"
@@ -56,7 +61,7 @@
    },
    "unit_of_analysis": {
     "value": "team",
-    "quote": "124 collaborative teams, each consisting of three students, were randomly assigned to one of two conditions.",
+    "quote": "A total of 124 collaborative teams, each consisting of three students, were randomly assigned to one of two conditions.",
     "page": 12,
     "proposed": null,
     "_check": "page"
@@ -73,13 +78,13 @@
    "period_start_year": {
     "value": null,
     "quote": "",
-    "page": 12
+    "page": 0
    },
    "period_start_month": null,
    "period_end_year": {
     "value": null,
     "quote": "",
-    "page": 12
+    "page": 0
    },
    "period_end_month": null,
    "sample_size": {
@@ -90,117 +95,116 @@
    },
    "preregistered": {
     "value": "not_stated",
-    "quote": "",
-    "page": 12
+    "quote": "This study employed a comparative experimental design to investigate the differences between human-human and human-human-AI collaboration models.",
+    "page": 12,
+    "_check": "page"
    },
    "incentivized": {
     "value": "not_stated",
-    "quote": "",
-    "page": 12
+    "quote": "Before the experiment commenced, all participants were formally briefed on the research objectives, the procedural steps, and their voluntary rights.",
+    "page": 12,
+    "_check": "page"
    },
    "focus_topic": {
     "value": "other",
-    "quote": "provides an in-depth investigation into the impact of an LLM’s intervention on the collaborative processes and final outcomes within a higher education context",
-    "page": 5,
-    "proposed": "collaborative learning processes and outcomes",
-    "model_quote": "provide an in-depth investigation into the impact of an LLM’s intervention on the collaborative processes and final outcomes within a higher education context",
-    "_check": "snapped"
+    "quote": "RQ1: How does the intervention of an LLM reshape the team interaction processes and knowledge construction patterns in collaborative English translation learning as compared to traditional human-only teams?",
+    "page": 11,
+    "proposed": "collaborative learning",
+    "_check": "page"
    },
    "focus_topic_secondary": {
     "value": [],
     "quote": "",
-    "page": 5,
+    "page": 0,
     "proposed": null
    },
    "focus_dimension": {
     "value": [
      "supply"
     ],
-    "quote": "impact of an LLM’s intervention on the collaborative processes and final outcomes within a higher education context",
-    "page": 5,
+    "quote": "RQ2: What is the impact of the human-AI collaborative model on the final learning outcomes and the students’ subjective experience?",
+    "page": 11,
     "_check": "page"
    },
-   "study_notes": "372 students randomized into 124 teams of 3.",
+   "study_notes": null,
    "confidence": {
     "design": {
      "level": "high",
-     "notes": "Clear randomized lab experiment."
+     "notes": "Design is clearly stated as a randomized lab experiment."
     }
    }
   },
   "tasks": [
    {
     "task_id": "T1",
-    "task_name": "Collaborative business translation task",
+    "task_name": "Collaborative English translation task",
     "task_label": {
      "value": "translation",
-     "quote": "complete the collaborative translation task",
+     "quote": "The task material for both conditions consisted of a 500-word business text, selected for its inclusion of technical terminology",
      "page": 13,
      "proposed": null,
      "_check": "page"
     },
     "soc_major_group": {
      "value": "27",
-     "quote": "complete the collaborative translation task",
+     "quote": "The task material for both conditions consisted of a 500-word business text, selected for its inclusion of technical terminology",
      "page": 13,
      "_check": "page"
     },
     "task_structure": {
      "value": "open_ended",
-     "quote": "The quality of the submitted translations was anonymously and independently rated by two experienced business English ACCEPTED MANUSCRIPT ARTICLE IN PRESSARTICLE",
-     "page": 15,
-     "model_quote": "The quality of the submitted translations was anonymously and independently rated by two experienced business English translation teachers based on a rubric",
+     "quote": "teachers based on a rubric encompassing four dimensions: fidelity, fluency, terminology accuracy, and pragmatic style appropriateness",
+     "page": 16,
+     "model_quote": "evaluated by independent experts based on a rubric encompassing four dimensions: fidelity, fluency, terminology accuracy, and pragmatic style appropriateness.",
      "_check": "snapped"
     },
     "task_embodiment": {
-     "value": "co_present",
-     "quote": "The experiment was conducted in a laboratory environment",
+     "value": "remote",
+     "quote": "The experiment was conducted in a laboratory environment equipped with audio and screen recording software",
      "page": 13,
      "_check": "page"
     },
     "knowledge_education": {
-     "value": "senior undergraduate students (consisting of third-year and fourth-year students) and graduate students majoring in English who had successfully completed at least one semester of specialized coursework in ”Written Translation” or ”Business English Translation.”",
-     "quote": "senior undergraduate students (consisting of third-year and fourth-year students) and graduate students majoring in English who had successfully completed at least one semester ACCEPTED MANUSCRIPT ARTICLE IN PRESSARTICLE IN",
+     "value": "Requires English language proficiency and business translation knowledge.",
+     "quote": "recruitment targets were primarily senior undergraduate students (consisting of third-year and fourth-year students) and graduate students majoring in English",
      "page": 11,
-     "model_quote": "senior undergraduate students (consisting of third-year and fourth-year students) and graduate students majoring in English who had successfully completed at least one semester of specialized coursework in ”Written Translation” or ”Business English Translation.”",
-     "_check": "snapped"
+     "_check": "page"
     },
     "goal_path_specification": {
-     "value": "translate a 500-word business text, selected for its inclusion of technical terminology, specific business pragmatics, and persuasive strategies intended to stimulate in-depth discussion.",
-     "quote": "consisted of a 500-word business text, selected for its inclusion of technical terminology, specific business pragmatics, and persuasive strategies intended to stimulate in-depth discussion",
+     "value": "Translate a 500-word business text within 90 minutes. Route involves negotiating meaning and generating text.",
+     "quote": "teams were directed to complete the collaborative translation task within the specified timeframe.",
      "page": 13,
-     "model_quote": "translate a 500-word business text, selected for its inclusion of technical terminology, specific business pragmatics, and persuasive strategies intended to stimulate in-depth discussion.",
-     "_check": "snapped"
+     "_check": "page"
     },
     "interdependence": {
-     "value": "complex cognitive and social process involving nuanced cultural interpretation, the negotiation of meaning, and creative problem-solving",
-     "quote": "complex cognitive and social process involving nuanced cultural interpretation, the negotiation of meaning, and creative problem-solving",
-     "page": 3,
+     "value": "Task involves translating a text which could be decomposed, but members collaborate and evaluate continuously.",
+     "quote": "teams were directed to complete the collaborative translation task within the specified timeframe.",
+     "page": 13,
      "_check": "page"
     },
     "resources_context": {
-     "value": "standard tools such as online dictionaries and terminology databases",
-     "quote": "standard tools such as online dictionaries and terminology databases",
+     "value": "Standard tools such as online dictionaries and terminology databases.",
+     "quote": "permitted to use only standard tools such as online dictionaries and terminology databases.",
      "page": 12,
      "_check": "page"
     },
-    "task_notes": "Teams of three students collaboratively translate a 500-word business text within a 90-minute time limit.",
+    "task_notes": "Participants worked in groups of three.",
     "confidence": {
      "task": {
       "level": "high",
-      "notes": "Clearly described task"
+      "notes": "Task details clearly described."
      },
      "complexity": {
       "level": "high",
-      "notes": "Clearly described task requirements"
+      "notes": "Complexity factors are evident from the translation task description."
      }
     },
     "outcomes": [
      {
       "outcome_id": "O1",
-      "outcome_name": "Translation quality score",
-      "how_measured": "anonymously and independently rated by two experienced business English translation teachers based on a rubric",
-      "outcome_unit": "Points",
+      "outcome_name": "Translation quality",
+      "how_measured": "rated by independent experts",
+      "outcome_unit": "score",
       "outcome_direction": "up",
       "outcome_type": "performance",
       "outcome_finding": "productivity_quality",
@@ -210,8 +214,8 @@
      {
       "outcome_id": "O2",
       "outcome_name": "Perceived Collaboration Efficiency",
-      "how_measured": "post-task questionnaire",
-      "outcome_unit": "5-point Likert scale",
+      "how_measured": "self-reported via post-task questionnaire",
+      "outcome_unit": "score",
       "outcome_direction": "up",
       "outcome_type": "subjective",
       "outcome_finding": "secondary_outcome",
@@ -221,8 +225,8 @@
      {
       "outcome_id": "O3",
       "outcome_name": "Task Satisfaction",
-      "how_measured": "post-task questionnaire",
-      "outcome_unit": "5-point Likert scale",
+      "how_measured": "self-reported via post-task questionnaire",
+      "outcome_unit": "score",
       "outcome_direction": "up",
       "outcome_type": "subjective",
       "outcome_finding": "secondary_outcome",
@@ -232,8 +236,8 @@
      {
       "outcome_id": "O4",
       "outcome_name": "Cognitive Load",
-      "how_measured": "post-task questionnaire",
-      "outcome_unit": "5-point Likert scale",
+      "how_measured": "self-reported via post-task questionnaire",
+      "outcome_unit": "score",
       "outcome_direction": "down",
       "outcome_type": "subjective",
       "outcome_finding": "secondary_outcome",
@@ -242,9 +246,9 @@
      },
      {
       "outcome_id": "O5",
-      "outcome_name": "Momentary Cognitive Load",
-      "how_measured": "single-item momentary cognitive load scale administered every 15 minutes during the task",
-      "outcome_unit": "7-point scale",
+      "outcome_name": "Momentary cognitive load",
+      "how_measured": "self-reported on a single-item scale administered every 15 minutes",
+      "outcome_unit": "score",
       "outcome_direction": "down",
       "outcome_type": "subjective",
       "outcome_finding": "secondary_outcome",
@@ -253,14 +257,36 @@
      },
      {
       "outcome_id": "O6",
-      "outcome_name": "Knowledge authority sources in decision-making",
-      "how_measured": "coded the ultimate basis for each key translation decision in the audio transcripts",
-      "outcome_unit": "Percentage of decisions",
+      "outcome_name": "Decisions based on peer consultation",
+      "how_measured": "coded from audio transcripts of collaborative sessions",
+      "outcome_unit": "percentage",
       "outcome_direction": "neutral",
       "outcome_type": "behaviour",
       "outcome_finding": "other",
       "outcome_measure_kind": null,
       "outcome_measured_on": "worker"
+     },
+     {
+      "outcome_id": "O7",
+      "outcome_name": "Decisions based on external resources",
+      "how_measured": "coded from audio transcripts of collaborative sessions",
+      "outcome_unit": "percentage",
+      "outcome_direction": "neutral",
+      "outcome_type": "behaviour",
+      "outcome_finding": "other",
+      "outcome_measure_kind": null,
+      "outcome_measured_on": "worker"
+     },
+     {
+      "outcome_id": "O8",
+      "outcome_name": "Variance of translation quality scores",
+      "how_measured": "dispersion of expert-rated scores",
+      "outcome_unit": "score dispersion",
+      "outcome_direction": "neutral",
+      "outcome_type": "performance",
+      "outcome_finding": "performance_dispersion",
+      "outcome_measure_kind": "dispersion",
+      "outcome_measured_on": "output"
      }
     ],
     "arms": [
@@ -276,24 +302,23 @@
        "_check": "page"
       },
       "sample_population": {
-       "value": "senior undergraduate students (consisting of third-year and fourth-year students) and graduate students majoring in English",
-       "quote": "senior undergraduate students (consisting of third-year and fourth-year students) and graduate students majoring in English",
-       "page": 11,
+       "value": "collaborative teams, each consisting of three students",
+       "quote": "The control group (62 teams), representing traditional human-human collaboration, was permitted to use only standard tools",
+       "page": 12,
        "_check": "page"
       },
       "sample_population_type": {
        "value": "students",
-       "quote": "senior undergraduate students (consisting of third-year and fourth-year students) and graduate students majoring in English",
+       "quote": "recruitment targets were primarily senior undergraduate students (consisting of third-year and fourth-year students) and graduate students majoring in English",
        "page": 11,
        "proposed": null,
        "_check": "page"
       },
       "sample_expertise": {
        "value": "intermediate",
-       "quote": "senior undergraduate students (consisting of third-year and fourth-year students) and graduate students majoring in English who had successfully completed at least one semester ACCEPTED MANUSCRIPT ARTICLE",
+       "quote": "senior undergraduate students (consisting of third-year and fourth-year students) and graduate students majoring in English",
        "page": 11,
-       "model_quote": "senior undergraduate students (consisting of third-year and fourth-year students) and graduate students majoring in English who had successfully completed at least one semester of specialized coursework",
-       "_check": "snapped"
+       "_check": "page"
       },
       "sample_representativeness": {
        "value": "non_representative_sample",
@@ -305,7 +330,7 @@
        "value": [
         "China"
        ],
-       "quote": "School of Foreign Languages, Anqing Normal University, Anhui, China",
+       "quote": "School of Foreign Languages, Anqing Normal University, Anqing, 246133, Anhui, China.",
        "page": 2,
        "_check": "page"
       },
@@ -316,20 +341,20 @@
        "_check": "page"
       },
       "arm_description": {
-       "value": "permitted to use only standard tools such as online dictionaries and terminology databases",
+       "value": "traditional tools such as online dictionaries and terminology databases",
        "quote": "The control group (62 teams), representing traditional human-human collaboration, was permitted to use only standard tools such as online dictionaries and terminology databases.",
        "page": 12,
        "_check": "page"
       },
-      "arm_notes": "62 teams of 3 students.",
+      "arm_notes": null,
       "ai_model": {
        "value": null,
        "quote": "",
-       "page": 12
+       "page": 0
       },
       "ai_role": {
        "value": "none",
-       "quote": "permitted to use only standard tools such as online dictionaries and terminology databases.",
+       "quote": "The control group (62 teams), representing traditional human-human collaboration, was permitted to use only standard tools",
        "page": 12,
        "proposed": null,
        "_check": "page"
@@ -337,17 +362,17 @@
       "is_agentic": {
        "value": null,
        "quote": "",
-       "page": 12
+       "page": 0
       },
       "ai_measure": {
        "value": null,
        "quote": "",
-       "page": 12
+       "page": 0
       },
       "confidence": {
        "arm": {
         "level": "high",
-        "notes": "Clear control group descriptions."
+        "notes": "Arm C clearly defined as the control group without AI."
        }
       }
      },
@@ -357,30 +382,29 @@
       "is_baseline": false,
       "control_type": {
        "value": null,
-       "quote": "In contrast, the experimental group (62 teams), representing the human-human-AI collaboration model, was provided with the same traditional tools in addition to a shared LLM (ChatGPT-4) account, which was framed as a ”third collaborator”.",
+       "quote": "In contrast, the experimental group (62 teams), representing the human-human-AI collaboration model, was provided with the same traditional tools in addition to a shared LLM (ChatGPT-4) account",
        "page": 12,
        "proposed": null,
        "_check": "page"
       },
       "sample_population": {
-       "value": "senior undergraduate students (consisting of third-year and fourth-year students) and graduate students majoring in English",
-       "quote": "senior undergraduate students (consisting of third-year and fourth-year students) and graduate students majoring in English",
-       "page": 11,
+       "value": "collaborative teams, each consisting of three students",
+       "quote": "The experimental group (62 teams), representing the human-human-AI collaboration model, was provided with the same traditional tools",
+       "page": 12,
        "_check": "page"
       },
       "sample_population_type": {
        "value": "students",
-       "quote": "senior undergraduate students (consisting of third-year and fourth-year students) and graduate students majoring in English",
+       "quote": "recruitment targets were primarily senior undergraduate students (consisting of third-year and fourth-year students) and graduate students majoring in English",
        "page": 11,
        "proposed": null,
        "_check": "page"
       },
       "sample_expertise": {
        "value": "intermediate",
-       "quote": "senior undergraduate students (consisting of third-year and fourth-year students) and graduate students majoring in English who had successfully completed at least one semester ACCEPTED MANUSCRIPT ARTICLE",
+       "quote": "senior undergraduate students (consisting of third-year and fourth-year students) and graduate students majoring in English",
        "page": 11,
-       "model_quote": "senior undergraduate students (consisting of third-year and fourth-year students) and graduate students majoring in English who had successfully completed at least one semester of specialized coursework",
-       "_check": "snapped"
+       "_check": "page"
       },
       "sample_representativeness": {
        "value": "non_representative_sample",
@@ -392,7 +416,7 @@
        "value": [
         "China"
        ],
-       "quote": "School of Foreign Languages, Anqing Normal University, Anhui, China",
+       "quote": "School of Foreign Languages, Anqing Normal University, Anqing, 246133, Anhui, China.",
        "page": 2,
        "_check": "page"
       },
@@ -403,49 +427,49 @@
        "_check": "page"
       },
       "arm_description": {
-       "value": "provided with the same traditional tools in addition to a shared LLM (ChatGPT-4) account",
-       "quote": "In contrast, the experimental group (62 teams), representing the human-human-AI collaboration model, was provided with the same traditional tools in addition to a shared LLM (ChatGPT-4) account, which was framed as a ”third collaborator”.",
+       "value": "traditional tools in addition to a shared LLM (ChatGPT-4) account",
+       "quote": "In contrast, the experimental group (62 teams), representing the human-human-AI collaboration model, was provided with the same traditional tools in addition to a shared LLM (ChatGPT-4) account",
        "page": 12,
        "_check": "page"
       },
-      "arm_notes": "62 teams of 3 students.",
+      "arm_notes": null,
       "ai_model": {
        "value": "GPT-4o (May 2024)",
-       "quote": "GPT-4o (May 2024)",
-       "page": 15,
+       "quote": "provided with the same traditional tools in addition to a shared LLM (ChatGPT-4) account, which was framed as a ”third collaborator”.",
+       "page": 12,
        "_check": "page"
       },
       "ai_role": {
        "value": "open_ended_assistance",
-       "quote": "a shared LLM (ChatGPT-4) account, which was framed as a ”third collaborator”.",
+       "quote": "provided with the same traditional tools in addition to a shared LLM (ChatGPT-4) account, which was framed as a ”third collaborator”.",
        "page": 12,
        "proposed": null,
        "_check": "page"
       },
       "is_agentic": {
        "value": false,
-       "quote": "a shared LLM (ChatGPT-4) account",
+       "quote": "provided with the same traditional tools in addition to a shared LLM (ChatGPT-4) account, which was framed as a ”third collaborator”.",
        "page": 12,
        "_check": "page"
       },
       "ai_measure": {
        "value": "experimental_access",
-       "quote": "provided with the same traditional tools in addition to a shared LLM (ChatGPT-4) account",
+       "quote": "provided with the same traditional tools in addition to a shared LLM (ChatGPT-4) account, which was framed as a ”third collaborator”.",
        "page": 12,
        "_check": "page"
       },
       "confidence": {
        "arm": {
         "level": "high",
-        "notes": "Clear treatment group."
+        "notes": "Arm T1 clearly defined with GPT-4 usage details."
        }
       }
      }
     ],
     "results": [
      {
-      "measure": "Translation quality score",
-      "measure_unit": "Points",
+      "measure": "Translation quality",
+      "measure_unit": "score",
       "outcome_class": "performance",
       "finding_type": {
        "value": "productivity_quality",
@@ -464,7 +488,7 @@
       "estimated": false,
       "source": "text",
       "outcome": "O1",
-      "estimate": "E1",
+      "estimate": "est_E1_1",
       "estimand_id": "E1",
       "confidence": {
        "results": {
@@ -501,7 +525,7 @@
       "stats_page": 18,
       "effect_quote": null,
       "effect_page": null,
-      "estimate_id": "E1",
+      "estimate_id": "est_E1_1",
       "role": "reference",
       "_quote_parts": [
        [
@@ -511,8 +535,8 @@
       ]
      },
      {
-      "measure": "Translation quality score",
-      "measure_unit": "Points",
+      "measure": "Translation quality",
+      "measure_unit": "score",
       "outcome_class": "performance",
       "finding_type": {
        "value": "productivity_quality",
@@ -531,7 +555,7 @@
       "estimated": false,
       "source": "text",
       "outcome": "O1",
-      "estimate": "E1",
+      "estimate": "est_E1_1",
       "estimand_id": "E1",
       "confidence": {
        "results": {
@@ -547,10 +571,10 @@
       },
       "estimand_type": "itt",
       "n": null,
-      "n_obs": null,
+      "n_obs": 124,
       "mean": 85.2,
       "sd": 5.4,
-      "effect_reported": null,
+      "effect_reported": "0.12",
       "effect_value": 0.12,
       "effect_type": {
        "value": "standardized_difference",
@@ -561,14 +585,16 @@
       "ci_low": null,
       "ci_high": null,
       "p_value": 0.437,
-      "p_reported": null,
+      "p_reported": ".437",
       "is_main": true,
-      "result_notes": "main: Independent samples t-test comparing translation quality scores — It is the sole numerical estimate reported in the text for the translation quality difference between the main experimental and control groups.",
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
+      "result_notes": "main: Independent samples t-test — This is the primary statistical test and effect size reported for the main translation quality outcome.",
       "stats_quote": "The results revealed no statistically significant difference between the experimental group (M = 85.2, SD = 5.4) and the control group (M = 84.5, SD = 5.9), with t(122) = 0.78 and p = .437. The calculated Cohen’s d was 0.12, representing a negligible effect size (Cohen, 1988).",
       "stats_page": 18,
       "effect_quote": "The results revealed no statistically significant difference between the experimental group (M = 85.2, SD = 5.4) and the control group (M = 84.5, SD = 5.9), with t(122) = 0.78 and p = .437. The calculated Cohen’s d was 0.12, representing a negligible effect size (Cohen, 1988).",
       "effect_page": 18,
-      "estimate_id": "E1",
+      "estimate_id": "est_E1_1",
       "role": "main",
       "_quote_parts": [
        [
@@ -579,7 +605,7 @@
      },
      {
       "measure": "Perceived Collaboration Efficiency",
-      "measure_unit": "5-point Likert scale",
+      "measure_unit": "score",
       "outcome_class": "subjective",
       "finding_type": {
        "value": "secondary_outcome",
@@ -596,10 +622,10 @@
       "statistic": null,
       "cluster_level": null,
       "estimated": false,
-      "source": "Table 3, row Perceived Collaboration Efficiency",
+      "source": "Table 3, col t-statistic (df=370), row Perceived Collaboration Efficiency",
       "outcome": "O2",
-      "estimate": "E2",
-      "estimand_id": "E2",
+      "estimate": "est_E3_1",
+      "estimand_id": "E3",
       "confidence": {
        "results": {
         "level": "medium",
@@ -635,7 +661,7 @@
       "stats_page": 20,
       "effect_quote": null,
       "effect_page": null,
-      "estimate_id": "E2",
+      "estimate_id": "est_E3_1",
       "role": "reference",
       "_quote_parts": [
        [
@@ -650,7 +676,7 @@
      },
      {
       "measure": "Perceived Collaboration Efficiency",
-      "measure_unit": "5-point Likert scale",
+      "measure_unit": "score",
       "outcome_class": "subjective",
       "finding_type": {
        "value": "secondary_outcome",
@@ -667,10 +693,10 @@
       "statistic": null,
       "cluster_level": null,
       "estimated": false,
-      "source": "Table 3, row Perceived Collaboration Efficiency",
+      "source": "Table 3, col t-statistic (df=370), row Perceived Collaboration Efficiency",
       "outcome": "O2",
-      "estimate": "E2",
-      "estimand_id": "E2",
+      "estimate": "est_E3_1",
+      "estimand_id": "E3",
       "confidence": {
        "results": {
         "level": "medium",
@@ -701,12 +727,14 @@
       "p_value": null,
       "p_reported": "p < 0.001",
       "is_main": true,
-      "result_notes": "main: Comparison of means — Main table result for the overall effect on Perceived Collaboration Efficiency.",
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
+      "result_notes": "main: Independent t-test without covariates — This is the primary unconditional estimate of the treatment effect on perceived collaboration efficiency presented in the main results table.",
       "stats_quote": "Perceived Collaboration Efficiency | 3.52 ± 0.81 | 4.41 ± 0.75 | 6.89 | p < 0.001 | As shown in Table 3, the experimental group scored significantly higher than the control group on the dimensions of ”Perceived Collaboration Efficiency” and ”Task Satisfaction” (p < 0.01).",
       "stats_page": 20,
       "effect_quote": "Perceived Collaboration Efficiency | 3.52 ± 0.81 | 4.41 ± 0.75 | 6.89 | p < 0.001 | As shown in Table 3, the experimental group scored significantly higher than the control group on the dimensions of ”Perceived Collaboration Efficiency” and ”Task Satisfaction” (p < 0.01).",
       "effect_page": 19,
-      "estimate_id": "E2",
+      "estimate_id": "est_E3_1",
       "role": "main",
       "_quote_parts": [
        [
@@ -720,8 +748,8 @@
       ]
      },
      {
-      "measure": "Task Satisfaction",
-      "measure_unit": "5-point Likert scale",
+      "measure": "Perceived Collaboration Efficiency",
+      "measure_unit": "score",
       "outcome_class": "subjective",
       "finding_type": {
        "value": "secondary_outcome",
@@ -738,10 +766,217 @@
       "statistic": null,
       "cluster_level": null,
       "estimated": false,
-      "source": "Table 3, row Task Satisfaction",
-      "outcome": "O3",
-      "estimate": "E3",
+      "source": "Table 6, panel Gender, col 2ph, row Group (Main)",
+      "outcome": "O2",
+      "estimate": "est_E3_2",
       "estimand_id": "E3",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "robustness; mapped from Table 6"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "0.109",
+      "effect_value": 0.109,
+      "effect_type": {
+       "value": "other",
+       "proposed": "partial eta-squared"
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": "<.001",
+      "is_main": false,
+      "_cell_as_printed": "0.109",
+      "_se_cell_as_printed": null,
+      "result_notes": "robustness: ANOVA main effect of Group controlling for Gender",
+      "stats_quote": "Male | 3.55 ± 0.85 | 4.51 ± 0.78 | Group (Main) | 45.12 | (1, 368) | <.001 | 0.109",
+      "stats_page": 28,
+      "effect_quote": "Male | 3.55 ± 0.85 | 4.51 ± 0.78 | Group (Main) | 45.12 | (1, 368) | <.001 | 0.109",
+      "effect_page": 28,
+      "estimate_id": "est_E3_2",
+      "role": "robustness",
+      "_quote_parts": [
+       [
+        "Male | 3.55 ± 0.85 | 4.51 ± 0.78 | Group (Main) | 45.12 | (1, 368) | <.001 | 0.109",
+        28
+       ]
+      ]
+     },
+     {
+      "measure": "Perceived Collaboration Efficiency",
+      "measure_unit": "score",
+      "outcome_class": "subjective",
+      "finding_type": {
+       "value": "secondary_outcome",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": null,
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Table 6, panel Grade Level, col 2ph, row Group (Main)",
+      "outcome": "O2",
+      "estimate": "est_E3_3",
+      "estimand_id": "E3",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "robustness; mapped from Table 6"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "0.126",
+      "effect_value": 0.126,
+      "effect_type": {
+       "value": "other",
+       "proposed": "partial eta-squared"
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": "<.001",
+      "is_main": false,
+      "_cell_as_printed": "0.126",
+      "_se_cell_as_printed": null,
+      "result_notes": "robustness: ANOVA main effect of Group controlling for Grade",
+      "stats_quote": "Third-year undergraduate students | 3.50 ± 0.83 | 3.80 ± 0.79 | Group (Main) | 52.34 | (1, 364) | <.001 | 0.126",
+      "stats_page": 28,
+      "effect_quote": "Third-year undergraduate students | 3.50 ± 0.83 | 3.80 ± 0.79 | Group (Main) | 52.34 | (1, 364) | <.001 | 0.126",
+      "effect_page": 28,
+      "estimate_id": "est_E3_3",
+      "role": "robustness",
+      "_quote_parts": [
+       [
+        "Third-year undergraduate students | 3.50 ± 0.83 | 3.80 ± 0.79 | Group (Main) | 52.34 | (1, 364) | <.001 | 0.126",
+        28
+       ]
+      ]
+     },
+     {
+      "measure": "Perceived Collaboration Efficiency",
+      "measure_unit": "score",
+      "outcome_class": "subjective",
+      "finding_type": {
+       "value": "secondary_outcome",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": null,
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Table 2, col t-statistic, row Perceived Collaboration Efficiency",
+      "outcome": "O2",
+      "estimate": "est_E3_4",
+      "estimand_id": "E3",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "robustness; mapped from Table 2"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": null,
+      "mean": 4.41,
+      "sd": 0.75,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": "p < 0.001",
+      "is_main": false,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
+      "result_notes": "robustness: Independent t-test without covariates (appendix duplicate)",
+      "stats_quote": "Perceived Collaboration Efficiency | 3.52 ± 0.81 | 4.41 ± 0.75 | 6.89 | p < 0.001",
+      "stats_page": 57,
+      "effect_quote": "Perceived Collaboration Efficiency | 3.52 ± 0.81 | 4.41 ± 0.75 | 6.89 | p < 0.001",
+      "effect_page": 57,
+      "estimate_id": "est_E3_4",
+      "role": "robustness",
+      "_quote_parts": [
+       [
+        "Perceived Collaboration Efficiency | 3.52 ± 0.81 | 4.41 ± 0.75 | 6.89 | p < 0.001",
+        57
+       ]
+      ]
+     },
+     {
+      "measure": "Task Satisfaction",
+      "measure_unit": "score",
+      "outcome_class": "subjective",
+      "finding_type": {
+       "value": "secondary_outcome",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": null,
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Table 3, col t-statistic (df=370), row Task Satisfaction",
+      "outcome": "O3",
+      "estimate": "est_E4_1",
+      "estimand_id": "E4",
       "confidence": {
        "results": {
         "level": "medium",
@@ -777,7 +1012,7 @@
       "stats_page": 19,
       "effect_quote": null,
       "effect_page": null,
-      "estimate_id": "E3",
+      "estimate_id": "est_E4_1",
       "role": "reference",
       "_quote_parts": [
        [
@@ -792,7 +1027,7 @@
      },
      {
       "measure": "Task Satisfaction",
-      "measure_unit": "5-point Likert scale",
+      "measure_unit": "score",
       "outcome_class": "subjective",
       "finding_type": {
        "value": "secondary_outcome",
@@ -809,10 +1044,10 @@
       "statistic": null,
       "cluster_level": null,
       "estimated": false,
-      "source": "Table 3, row Task Satisfaction",
+      "source": "Table 3, col t-statistic (df=370), row Task Satisfaction",
       "outcome": "O3",
-      "estimate": "E3",
-      "estimand_id": "E3",
+      "estimate": "est_E4_1",
+      "estimand_id": "E4",
       "confidence": {
        "results": {
         "level": "medium",
@@ -843,12 +1078,14 @@
       "p_value": null,
       "p_reported": "p < 0.001",
       "is_main": true,
-      "result_notes": "main: Comparison of means — Main table result for the overall effect on Task Satisfaction.",
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
+      "result_notes": "main: Independent t-test without covariates — This is the primary specification for task satisfaction in the full sample.",
       "stats_quote": "Task Satisfaction | 3.61 ± 0.93 | 4.55 ± 0.68 | 7.52 | p < 0.001 | As shown in Table 3, the experimental group scored significantly higher than the control group on the dimensions of ”Perceived Collaboration Efficiency” and ”Task Satisfaction” (p < 0.01).",
       "stats_page": 19,
       "effect_quote": "Task Satisfaction | 3.61 ± 0.93 | 4.55 ± 0.68 | 7.52 | p < 0.001 | As shown in Table 3, the experimental group scored significantly higher than the control group on the dimensions of ”Perceived Collaboration Efficiency” and ”Task Satisfaction” (p < 0.01).",
       "effect_page": 19,
-      "estimate_id": "E3",
+      "estimate_id": "est_E4_1",
       "role": "main",
       "_quote_parts": [
        [
@@ -862,8 +1099,77 @@
       ]
      },
      {
+      "measure": "Task Satisfaction",
+      "measure_unit": "score",
+      "outcome_class": "subjective",
+      "finding_type": {
+       "value": "secondary_outcome",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": null,
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Table 2, col t-statistic, row Task Satisfaction",
+      "outcome": "O3",
+      "estimate": "est_E4_2",
+      "estimand_id": "E4",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "robustness; mapped from Table 2"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": null,
+      "mean": 4.55,
+      "sd": 0.68,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": "p < 0.001",
+      "is_main": false,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
+      "result_notes": "robustness: Independent t-test without covariates (appendix duplicate)",
+      "stats_quote": "Task Satisfaction | 3.61 ± 0.93 | 4.55 ± 0.68 | 7.52 | p < 0.001",
+      "stats_page": 57,
+      "effect_quote": "Task Satisfaction | 3.61 ± 0.93 | 4.55 ± 0.68 | 7.52 | p < 0.001",
+      "effect_page": 57,
+      "estimate_id": "est_E4_2",
+      "role": "robustness",
+      "_quote_parts": [
+       [
+        "Task Satisfaction | 3.61 ± 0.93 | 4.55 ± 0.68 | 7.52 | p < 0.001",
+        57
+       ]
+      ]
+     },
+     {
       "measure": "Cognitive Load",
-      "measure_unit": "5-point Likert scale",
+      "measure_unit": "score",
       "outcome_class": "subjective",
       "finding_type": {
        "value": "secondary_outcome",
@@ -880,10 +1186,10 @@
       "statistic": null,
       "cluster_level": null,
       "estimated": false,
-      "source": "Table 3, row Cognitive Load",
+      "source": "Table 3, col t-statistic (df=370), row Cognitive Load",
       "outcome": "O4",
-      "estimate": "E4",
-      "estimand_id": "E4",
+      "estimate": "est_E5_1",
+      "estimand_id": "E5",
       "confidence": {
        "results": {
         "level": "medium",
@@ -919,7 +1225,7 @@
       "stats_page": 19,
       "effect_quote": null,
       "effect_page": null,
-      "estimate_id": "E4",
+      "estimate_id": "est_E5_1",
       "role": "reference",
       "_quote_parts": [
        [
@@ -934,7 +1240,7 @@
      },
      {
       "measure": "Cognitive Load",
-      "measure_unit": "5-point Likert scale",
+      "measure_unit": "score",
       "outcome_class": "subjective",
       "finding_type": {
        "value": "secondary_outcome",
@@ -951,10 +1257,10 @@
       "statistic": null,
       "cluster_level": null,
       "estimated": false,
-      "source": "Table 3, row Cognitive Load",
+      "source": "Table 3, col t-statistic (df=370), row Cognitive Load",
       "outcome": "O4",
-      "estimate": "E4",
-      "estimand_id": "E4",
+      "estimate": "est_E5_1",
+      "estimand_id": "E5",
       "confidence": {
        "results": {
         "level": "medium",
@@ -985,12 +1291,14 @@
       "p_value": 0.65,
       "p_reported": "p = 0.65",
       "is_main": true,
-      "result_notes": "main: Comparison of means — Main table result for the overall effect on Cognitive Load.",
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
+      "result_notes": "main: Independent t-test without covariates — This is the primary specification for cognitive load in the full sample.",
       "stats_quote": "Cognitive Load | 2.84 ± 1.05 | 2.77 ± 1.12 | 0.45 | p = 0.65 | Meanwhile, no significant difference was found between the two groups on the dimension of ”Cognitive Load” (p > 0.05), indicating that the introduction of LLM did not impose additional cognitive burden on learners.",
       "stats_page": 19,
       "effect_quote": "Cognitive Load | 2.84 ± 1.05 | 2.77 ± 1.12 | 0.45 | p = 0.65 | Meanwhile, no significant difference was found between the two groups on the dimension of ”Cognitive Load” (p > 0.05), indicating that the introduction of LLM did not impose additional cognitive burden on learners.",
       "effect_page": 19,
-      "estimate_id": "E4",
+      "estimate_id": "est_E5_1",
       "role": "main",
       "_quote_parts": [
        [
@@ -1004,8 +1312,349 @@
       ]
      },
      {
+      "measure": "Cognitive Load",
+      "measure_unit": "score",
+      "outcome_class": "subjective",
+      "finding_type": {
+       "value": "secondary_outcome",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": null,
+       "proposed": null
+      },
+      "direction": "down",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Table 2, col t-statistic, row Cognitive Load",
+      "outcome": "O4",
+      "estimate": "est_E5_2",
+      "estimand_id": "E5",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "robustness; mapped from Table 2"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": null,
+      "mean": 2.77,
+      "sd": 1.12,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": 0.65,
+      "p_reported": "p = 0.65",
+      "is_main": false,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
+      "result_notes": "robustness: Independent t-test without covariates (appendix duplicate)",
+      "stats_quote": "Cognitive Load | 2.84 ± 1.05 | 2.77 ± 1.12 | 0.45 | p = 0.65",
+      "stats_page": 57,
+      "effect_quote": "Cognitive Load | 2.84 ± 1.05 | 2.77 ± 1.12 | 0.45 | p = 0.65",
+      "effect_page": 57,
+      "estimate_id": "est_E5_2",
+      "role": "robustness",
+      "_quote_parts": [
+       [
+        "Cognitive Load | 2.84 ± 1.05 | 2.77 ± 1.12 | 0.45 | p = 0.65",
+        57
+       ]
+      ]
+     },
+     {
+      "measure": "Decisions based on peer consultation",
+      "measure_unit": "percentage",
+      "outcome_class": "behaviour",
+      "finding_type": {
+       "value": "other",
+       "proposed": "decision-making authority source"
+      },
+      "measure_kind": {
+       "value": null,
+       "proposed": null
+      },
+      "direction": "neutral",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "text",
+      "outcome": "O6",
+      "estimate": "est_E6_1",
+      "estimand_id": "E6",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from text"
+       }
+      },
+      "arm": "C",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": 58.7,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm",
+      "stats_quote": "In the control group, the vast majority of decisions were based on ”peer consultation” (58.7%) and ”external resources” (41.3%). ... However, in the experimental group, ”AI recommendations” became the primary source of authority, accounting for 50.4% of decision-making, while ”peer consultation” dropped significantly to 28.4%, and the use of ”external resources” also dropped to 21.2%.",
+      "stats_page": 23,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "est_E6_1",
+      "role": "reference",
+      "_quote_parts": [
+       [
+        "In the control group, the vast majority of decisions were based on ”peer consultation” (58.7%) and ”external resources” (41.3%). ... However, in the experimental group, ”AI recommendations” became the primary source of authority, accounting for 50.4% of decision-making, while ”peer consultation” dropped significantly to 28.4%, and the use of ”external resources” also dropped to 21.2%.",
+        23
+       ]
+      ]
+     },
+     {
+      "measure": "Decisions based on peer consultation",
+      "measure_unit": "percentage",
+      "outcome_class": "behaviour",
+      "finding_type": {
+       "value": "other",
+       "proposed": "decision-making authority source"
+      },
+      "measure_kind": {
+       "value": null,
+       "proposed": null
+      },
+      "direction": "neutral",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "text",
+      "outcome": "O6",
+      "estimate": "est_E6_1",
+      "estimand_id": "E6",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from text"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": null,
+      "mean": 28.4,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
+      "result_notes": "main: Raw difference in means — This is the only estimate provided for peer consultation decisions.",
+      "stats_quote": "In the control group, the vast majority of decisions were based on ”peer consultation” (58.7%) and ”external resources” (41.3%). ... However, in the experimental group, ”AI recommendations” became the primary source of authority, accounting for 50.4% of decision-making, while ”peer consultation” dropped significantly to 28.4%, and the use of ”external resources” also dropped to 21.2%.",
+      "stats_page": 23,
+      "effect_quote": "In the control group, the vast majority of decisions were based on ”peer consultation” (58.7%) and ”external resources” (41.3%). ... However, in the experimental group, ”AI recommendations” became the primary source of authority, accounting for 50.4% of decision-making, while ”peer consultation” dropped significantly to 28.4%, and the use of ”external resources” also dropped to 21.2%.",
+      "effect_page": 23,
+      "estimate_id": "est_E6_1",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "In the control group, the vast majority of decisions were based on ”peer consultation” (58.7%) and ”external resources” (41.3%). ... However, in the experimental group, ”AI recommendations” became the primary source of authority, accounting for 50.4% of decision-making, while ”peer consultation” dropped significantly to 28.4%, and the use of ”external resources” also dropped to 21.2%.",
+        23
+       ]
+      ]
+     },
+     {
+      "measure": "Decisions based on external resources",
+      "measure_unit": "percentage",
+      "outcome_class": "behaviour",
+      "finding_type": {
+       "value": "other",
+       "proposed": "decision-making authority source"
+      },
+      "measure_kind": {
+       "value": null,
+       "proposed": null
+      },
+      "direction": "neutral",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "text",
+      "outcome": "O7",
+      "estimate": "est_E7_1",
+      "estimand_id": "E7",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from text"
+       }
+      },
+      "arm": "C",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": 41.3,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm",
+      "stats_quote": "In the control group, the vast majority of decisions were based on ”peer consultation” (58.7%) and ”external resources” (41.3%). ... However, in the experimental group, ”AI recommendations” became the primary source of authority, accounting for 50.4% of decision-making, while ”peer consultation” dropped significantly to 28.4%, and the use of ”external resources” also dropped to 21.2%.",
+      "stats_page": 23,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "est_E7_1",
+      "role": "reference",
+      "_quote_parts": [
+       [
+        "In the control group, the vast majority of decisions were based on ”peer consultation” (58.7%) and ”external resources” (41.3%). ... However, in the experimental group, ”AI recommendations” became the primary source of authority, accounting for 50.4% of decision-making, while ”peer consultation” dropped significantly to 28.4%, and the use of ”external resources” also dropped to 21.2%.",
+        23
+       ]
+      ]
+     },
+     {
+      "measure": "Decisions based on external resources",
+      "measure_unit": "percentage",
+      "outcome_class": "behaviour",
+      "finding_type": {
+       "value": "other",
+       "proposed": "decision-making authority source"
+      },
+      "measure_kind": {
+       "value": null,
+       "proposed": null
+      },
+      "direction": "neutral",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "text",
+      "outcome": "O7",
+      "estimate": "est_E7_1",
+      "estimand_id": "E7",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from text"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": null,
+      "mean": 21.2,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
+      "result_notes": "main: Raw difference in means — This is the only estimate provided for external resources decisions.",
+      "stats_quote": "In the control group, the vast majority of decisions were based on ”peer consultation” (58.7%) and ”external resources” (41.3%). ... However, in the experimental group, ”AI recommendations” became the primary source of authority, accounting for 50.4% of decision-making, while ”peer consultation” dropped significantly to 28.4%, and the use of ”external resources” also dropped to 21.2%.",
+      "stats_page": 23,
+      "effect_quote": "In the control group, the vast majority of decisions were based on ”peer consultation” (58.7%) and ”external resources” (41.3%). ... However, in the experimental group, ”AI recommendations” became the primary source of authority, accounting for 50.4% of decision-making, while ”peer consultation” dropped significantly to 28.4%, and the use of ”external resources” also dropped to 21.2%.",
+      "effect_page": 23,
+      "estimate_id": "est_E7_1",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "In the control group, the vast majority of decisions were based on ”peer consultation” (58.7%) and ”external resources” (41.3%). ... However, in the experimental group, ”AI recommendations” became the primary source of authority, accounting for 50.4% of decision-making, while ”peer consultation” dropped significantly to 28.4%, and the use of ”external resources” also dropped to 21.2%.",
+        23
+       ]
+      ]
+     },
+     {
       "measure": "Perceived Collaboration Efficiency",
-      "measure_unit": "5-point Likert scale",
+      "measure_unit": "score",
       "outcome_class": "subjective",
       "finding_type": {
        "value": "secondary_outcome",
@@ -1022,14 +1671,14 @@
       "statistic": null,
       "cluster_level": null,
       "estimated": false,
-      "source": "Table 6, panel Gender, row Male",
+      "source": "Table 6, panel Gender, col Control Group (H-H) (M ± SD), row Male",
       "outcome": "O2",
-      "estimate": "E7",
-      "estimand_id": "E7",
+      "estimate": "est_E12_1",
+      "estimand_id": "E12",
       "confidence": {
        "results": {
         "level": "medium",
-        "notes": "main; mapped from Table 6"
+        "notes": "supporting; mapped from Table 6"
        }
       },
       "arm": "C",
@@ -1055,28 +1704,28 @@
       "ci_high": null,
       "p_value": null,
       "p_reported": null,
-      "is_main": true,
+      "is_main": false,
       "result_notes": "reference arm",
-      "stats_quote": "Male | 3.55 ± 0.85 | 4.51 ± 0.78 | The mean scores for both male (M = 4.51±0.78) and female (M = 4.56±0.72) participants in the experimental group showed a similar, significant increase compared to their control group counterparts.",
+      "stats_quote": "Male | 3.55 ± 0.85 | 4.51 ± 0.78 | Group (Main) | 45.12 | (1, 368) | <.001 | 0.109 | The mean scores for both male (M = 4.51±0.78) and female (M = 4.56±0.72) participants in the experimental group showed a similar, significant increase compared to their control group counterparts.",
       "stats_page": 28,
       "effect_quote": null,
       "effect_page": null,
-      "estimate_id": "E7",
+      "estimate_id": "est_E12_1",
       "role": "reference",
       "_quote_parts": [
        [
-        "Male | 3.55 ± 0.85 | 4.51 ± 0.78",
+        "Male | 3.55 ± 0.85 | 4.51 ± 0.78 | Group (Main) | 45.12 | (1, 368) | <.001 | 0.109",
         28
        ],
        [
         "The mean scores for both male (M = 4.51±0.78) and female (M = 4.56±0.72) participants in the experimental group showed a similar, significant increase compared to their control group counterparts.",
-        28
+        27
        ]
       ]
      },
      {
       "measure": "Perceived Collaboration Efficiency",
-      "measure_unit": "5-point Likert scale",
+      "measure_unit": "score",
       "outcome_class": "subjective",
       "finding_type": {
        "value": "secondary_outcome",
@@ -1093,14 +1742,14 @@
       "statistic": null,
       "cluster_level": null,
       "estimated": false,
-      "source": "Table 6, panel Gender, row Male",
+      "source": "Table 6, panel Gender, col Control Group (H-H) (M ± SD), row Male",
       "outcome": "O2",
-      "estimate": "E7",
-      "estimand_id": "E7",
+      "estimate": "est_E12_1",
+      "estimand_id": "E12",
       "confidence": {
        "results": {
         "level": "medium",
-        "notes": "main; mapped from Table 6"
+        "notes": "supporting; mapped from Table 6"
        }
       },
       "arm": "T1",
@@ -1126,28 +1775,99 @@
       "ci_high": null,
       "p_value": null,
       "p_reported": null,
-      "is_main": true,
-      "result_notes": "main: Subgroup mean comparison — Main descriptive result for the male subgroup in the moderation analysis.",
-      "stats_quote": "Male | 3.55 ± 0.85 | 4.51 ± 0.78 | The mean scores for both male (M = 4.51±0.78) and female (M = 4.56±0.72) participants in the experimental group showed a similar, significant increase compared to their control group counterparts.",
+      "is_main": false,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
+      "result_notes": "supporting: Raw subgroup means",
+      "stats_quote": "Male | 3.55 ± 0.85 | 4.51 ± 0.78 | Group (Main) | 45.12 | (1, 368) | <.001 | 0.109 | The mean scores for both male (M = 4.51±0.78) and female (M = 4.56±0.72) participants in the experimental group showed a similar, significant increase compared to their control group counterparts.",
       "stats_page": 28,
-      "effect_quote": "Male | 3.55 ± 0.85 | 4.51 ± 0.78 | The mean scores for both male (M = 4.51±0.78) and female (M = 4.56±0.72) participants in the experimental group showed a similar, significant increase compared to their control group counterparts.",
+      "effect_quote": "Male | 3.55 ± 0.85 | 4.51 ± 0.78 | Group (Main) | 45.12 | (1, 368) | <.001 | 0.109 | The mean scores for both male (M = 4.51±0.78) and female (M = 4.56±0.72) participants in the experimental group showed a similar, significant increase compared to their control group counterparts.",
       "effect_page": 28,
-      "estimate_id": "E7",
-      "role": "main",
+      "estimate_id": "est_E12_1",
+      "role": "supporting",
       "_quote_parts": [
        [
-        "Male | 3.55 ± 0.85 | 4.51 ± 0.78",
+        "Male | 3.55 ± 0.85 | 4.51 ± 0.78 | Group (Main) | 45.12 | (1, 368) | <.001 | 0.109",
         28
        ],
        [
         "The mean scores for both male (M = 4.51±0.78) and female (M = 4.56±0.72) participants in the experimental group showed a similar, significant increase compared to their control group counterparts.",
-        28
+        27
        ]
       ]
      },
      {
       "measure": "Perceived Collaboration Efficiency",
-      "measure_unit": "5-point Likert scale",
+      "measure_unit": "score",
+      "outcome_class": "subjective",
+      "finding_type": {
+       "value": "secondary_outcome",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": null,
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "Male",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Table 4, panel Gender, col Control Group (H-H) (M ± SD), row Male",
+      "outcome": "O2",
+      "estimate": "est_E12_2",
+      "estimand_id": "E12",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "robustness; mapped from Table 4"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": null,
+      "mean": 4.51,
+      "sd": 0.78,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": false,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
+      "result_notes": "robustness: Raw subgroup means (appendix duplicate)",
+      "stats_quote": "Male | 3.55 ± 0.85 | 4.51 ± 0.78",
+      "stats_page": 60,
+      "effect_quote": "Male | 3.55 ± 0.85 | 4.51 ± 0.78",
+      "effect_page": 60,
+      "estimate_id": "est_E12_2",
+      "role": "robustness",
+      "_quote_parts": [
+       [
+        "Male | 3.55 ± 0.85 | 4.51 ± 0.78",
+        60
+       ]
+      ]
+     },
+     {
+      "measure": "Perceived Collaboration Efficiency",
+      "measure_unit": "score",
       "outcome_class": "subjective",
       "finding_type": {
        "value": "secondary_outcome",
@@ -1164,14 +1884,14 @@
       "statistic": null,
       "cluster_level": null,
       "estimated": false,
-      "source": "Table 6, panel Gender, row Female",
+      "source": "Table 6, panel Gender, col Control Group (H-H) (M ± SD), row Female",
       "outcome": "O2",
-      "estimate": "E8",
-      "estimand_id": "E8",
+      "estimate": "est_E13_1",
+      "estimand_id": "E13",
       "confidence": {
        "results": {
         "level": "medium",
-        "notes": "main; mapped from Table 6"
+        "notes": "supporting; mapped from Table 6"
        }
       },
       "arm": "C",
@@ -1197,28 +1917,28 @@
       "ci_high": null,
       "p_value": null,
       "p_reported": null,
-      "is_main": true,
+      "is_main": false,
       "result_notes": "reference arm",
-      "stats_quote": "Female | 3.58 ± 0.90 | 4.56 ± 0.72 | The mean scores for both male (M = 4.51±0.78) and female (M = 4.56±0.72) participants in the experimental group showed a similar, significant increase compared to their control group counterparts.",
+      "stats_quote": "Female | 3.58 ± 0.90 | 4.56 ± 0.72 | Gender (Main) | 0.45 | (1, 368) | 0.503 | 0.001 | The mean scores for both male (M = 4.51±0.78) and female (M = 4.56±0.72) participants in the experimental group showed a similar, significant increase compared to their control group counterparts.",
       "stats_page": 28,
       "effect_quote": null,
       "effect_page": null,
-      "estimate_id": "E8",
+      "estimate_id": "est_E13_1",
       "role": "reference",
       "_quote_parts": [
        [
-        "Female | 3.58 ± 0.90 | 4.56 ± 0.72",
+        "Female | 3.58 ± 0.90 | 4.56 ± 0.72 | Gender (Main) | 0.45 | (1, 368) | 0.503 | 0.001",
         28
        ],
        [
         "The mean scores for both male (M = 4.51±0.78) and female (M = 4.56±0.72) participants in the experimental group showed a similar, significant increase compared to their control group counterparts.",
-        28
+        27
        ]
       ]
      },
      {
       "measure": "Perceived Collaboration Efficiency",
-      "measure_unit": "5-point Likert scale",
+      "measure_unit": "score",
       "outcome_class": "subjective",
       "finding_type": {
        "value": "secondary_outcome",
@@ -1235,14 +1955,14 @@
       "statistic": null,
       "cluster_level": null,
       "estimated": false,
-      "source": "Table 6, panel Gender, row Female",
+      "source": "Table 6, panel Gender, col Control Group (H-H) (M ± SD), row Female",
       "outcome": "O2",
-      "estimate": "E8",
-      "estimand_id": "E8",
+      "estimate": "est_E13_1",
+      "estimand_id": "E13",
       "confidence": {
        "results": {
         "level": "medium",
-        "notes": "main; mapped from Table 6"
+        "notes": "supporting; mapped from Table 6"
        }
       },
       "arm": "T1",
@@ -1268,28 +1988,30 @@
       "ci_high": null,
       "p_value": null,
       "p_reported": null,
-      "is_main": true,
-      "result_notes": "main: Subgroup mean comparison — Main descriptive result for the female subgroup in the moderation analysis.",
-      "stats_quote": "Female | 3.58 ± 0.90 | 4.56 ± 0.72 | The mean scores for both male (M = 4.51±0.78) and female (M = 4.56±0.72) participants in the experimental group showed a similar, significant increase compared to their control group counterparts.",
+      "is_main": false,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
+      "result_notes": "supporting: Raw subgroup means",
+      "stats_quote": "Female | 3.58 ± 0.90 | 4.56 ± 0.72 | Gender (Main) | 0.45 | (1, 368) | 0.503 | 0.001 | The mean scores for both male (M = 4.51±0.78) and female (M = 4.56±0.72) participants in the experimental group showed a similar, significant increase compared to their control group counterparts.",
       "stats_page": 28,
-      "effect_quote": "Female | 3.58 ± 0.90 | 4.56 ± 0.72 | The mean scores for both male (M = 4.51±0.78) and female (M = 4.56±0.72) participants in the experimental group showed a similar, significant increase compared to their control group counterparts.",
+      "effect_quote": "Female | 3.58 ± 0.90 | 4.56 ± 0.72 | Gender (Main) | 0.45 | (1, 368) | 0.503 | 0.001 | The mean scores for both male (M = 4.51±0.78) and female (M = 4.56±0.72) participants in the experimental group showed a similar, significant increase compared to their control group counterparts.",
       "effect_page": 28,
-      "estimate_id": "E8",
-      "role": "main",
+      "estimate_id": "est_E13_1",
+      "role": "supporting",
       "_quote_parts": [
        [
-        "Female | 3.58 ± 0.90 | 4.56 ± 0.72",
+        "Female | 3.58 ± 0.90 | 4.56 ± 0.72 | Gender (Main) | 0.45 | (1, 368) | 0.503 | 0.001",
         28
        ],
        [
         "The mean scores for both male (M = 4.51±0.78) and female (M = 4.56±0.72) participants in the experimental group showed a similar, significant increase compared to their control group counterparts.",
-        28
+        27
        ]
       ]
      },
      {
       "measure": "Perceived Collaboration Efficiency",
-      "measure_unit": "5-point Likert scale",
+      "measure_unit": "score",
       "outcome_class": "subjective",
       "finding_type": {
        "value": "secondary_outcome",
@@ -1300,33 +2022,33 @@
        "proposed": null
       },
       "direction": "up",
-      "subgroup": "Gender",
+      "subgroup": "Female",
       "horizon": null,
       "measured_on": "worker",
       "statistic": null,
       "cluster_level": null,
       "estimated": false,
-      "source": "Table 6, panel Gender, col 2ph, row Group × Gender",
+      "source": "Table 4, panel Gender, col Control Group (H-H) (M ± SD), row Female",
       "outcome": "O2",
-      "estimate": "E9",
-      "estimand_id": "E9",
+      "estimate": "est_E13_2",
+      "estimand_id": "E13",
       "confidence": {
        "results": {
         "level": "medium",
-        "notes": "main; mapped from Table 6"
+        "notes": "robustness; mapped from Table 4"
        }
       },
-      "arm": "C",
-      "vs_arm": null,
+      "arm": "T1",
+      "vs_arm": "C",
       "contrast_type": {
-       "value": null,
+       "value": "ai_vs_no_ai",
        "proposed": null
       },
-      "estimand_type": null,
+      "estimand_type": "itt",
       "n": null,
       "n_obs": null,
-      "mean": null,
-      "sd": null,
+      "mean": 4.56,
+      "sd": 0.72,
       "effect_reported": null,
       "effect_value": null,
       "effect_type": {
@@ -1339,19 +2061,26 @@
       "ci_high": null,
       "p_value": null,
       "p_reported": null,
-      "is_main": true,
-      "result_notes": "reference arm; no reference statistics printed",
-      "stats_quote": "The control group (62 teams), representing traditional human-human collaboration, was permitted to use only standard tools such as online dictionaries and terminology databases.",
-      "stats_page": 12,
-      "effect_quote": null,
-      "effect_page": null,
-      "estimate_id": "E9",
-      "role": "reference",
-      "_quote_parts": []
+      "is_main": false,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
+      "result_notes": "robustness: Raw subgroup means (appendix duplicate)",
+      "stats_quote": "Female | 3.58 ± 0.90 | 4.56 ± 0.72",
+      "stats_page": 60,
+      "effect_quote": "Female | 3.58 ± 0.90 | 4.56 ± 0.72",
+      "effect_page": 60,
+      "estimate_id": "est_E13_2",
+      "role": "robustness",
+      "_quote_parts": [
+       [
+        "Female | 3.58 ± 0.90 | 4.56 ± 0.72",
+        60
+       ]
+      ]
      },
      {
       "measure": "Perceived Collaboration Efficiency",
-      "measure_unit": "5-point Likert scale",
+      "measure_unit": "score",
       "outcome_class": "subjective",
       "finding_type": {
        "value": "secondary_outcome",
@@ -1362,7 +2091,7 @@
        "proposed": null
       },
       "direction": "up",
-      "subgroup": "Gender",
+      "subgroup": "Male vs Female",
       "horizon": null,
       "measured_on": "worker",
       "statistic": null,
@@ -1370,12 +2099,12 @@
       "estimated": false,
       "source": "Table 6, panel Gender, col 2ph, row Group × Gender",
       "outcome": "O2",
-      "estimate": "E9",
-      "estimand_id": "E9",
+      "estimate": "est_E14_1",
+      "estimand_id": "E14",
       "confidence": {
        "results": {
         "level": "medium",
-        "notes": "main; mapped from Table 6"
+        "notes": "supporting; mapped from Table 6"
        }
       },
       "arm": "T1",
@@ -1389,29 +2118,31 @@
       "n_obs": null,
       "mean": null,
       "sd": null,
-      "effect_reported": null,
+      "effect_reported": "0.002",
       "effect_value": 0.002,
       "effect_type": {
-       "value": "partial eta-squared",
-       "proposed": null
+       "value": "interaction",
+       "proposed": "partial eta-squared"
       },
       "effect_units": null,
       "se": null,
       "ci_low": null,
       "ci_high": null,
       "p_value": 0.366,
-      "p_reported": null,
-      "is_main": true,
-      "result_notes": "main: ANOVA interaction effect — Interaction term estimate for gender moderation.",
-      "stats_quote": "Group × Gender | 0.82 | (1, 368) | 0.366 | 0.002 | Regarding gender, the analysis revealed no significant interaction effect between the experimental condition and gender, F(1, 368) = 0.82, p = .366, 2hp= .002.",
+      "p_reported": "0.366",
+      "is_main": false,
+      "_cell_as_printed": "0.002",
+      "_se_cell_as_printed": null,
+      "result_notes": "supporting: ANOVA interaction term",
+      "stats_quote": "Gender | | | Group × Gender | 0.82 | (1, 368) | 0.366 | 0.002 | Regarding gender, the analysis revealed no significant interaction effect between the experimental condition and gender, F(1, 368) = 0.82, p = .366, 2hp= .002.",
       "stats_page": 28,
-      "effect_quote": "Group × Gender | 0.82 | (1, 368) | 0.366 | 0.002 | Regarding gender, the analysis revealed no significant interaction effect between the experimental condition and gender, F(1, 368) = 0.82, p = .366, 2hp= .002.",
+      "effect_quote": "Gender | | | Group × Gender | 0.82 | (1, 368) | 0.366 | 0.002 | Regarding gender, the analysis revealed no significant interaction effect between the experimental condition and gender, F(1, 368) = 0.82, p = .366, 2hp= .002.",
       "effect_page": 28,
-      "estimate_id": "E9",
-      "role": "main",
+      "estimate_id": "est_E14_1",
+      "role": "supporting",
       "_quote_parts": [
        [
-        "Group × Gender | 0.82 | (1, 368) | 0.366 | 0.002",
+        "Gender | | | Group × Gender | 0.82 | (1, 368) | 0.366 | 0.002",
         28
        ],
        [
@@ -1422,7 +2153,7 @@
      },
      {
       "measure": "Perceived Collaboration Efficiency",
-      "measure_unit": "5-point Likert scale",
+      "measure_unit": "score",
       "outcome_class": "subjective",
       "finding_type": {
        "value": "secondary_outcome",
@@ -1439,14 +2170,14 @@
       "statistic": null,
       "cluster_level": null,
       "estimated": false,
-      "source": "Table 6, panel Grade Level, row Third-year undergraduate students",
+      "source": "Table 6, panel Grade Level, col Control Group (H-H) (M ± SD), row Third-year undergraduate students",
       "outcome": "O2",
-      "estimate": "E10",
-      "estimand_id": "E10",
+      "estimate": "est_E15_1",
+      "estimand_id": "E15",
       "confidence": {
        "results": {
         "level": "medium",
-        "notes": "main; mapped from Table 6"
+        "notes": "supporting; mapped from Table 6"
        }
       },
       "arm": "C",
@@ -1472,28 +2203,28 @@
       "ci_high": null,
       "p_value": null,
       "p_reported": null,
-      "is_main": true,
+      "is_main": false,
       "result_notes": "reference arm",
-      "stats_quote": "Third-year undergraduate students | 3.50 ± 0.83 | 3.80 ± 0.79 | The efficiency gain was minimal for third-year undergraduates (3.80 vs. 3.50)...",
-      "stats_page": 29,
+      "stats_quote": "Third-year undergraduate students | 3.50 ± 0.83 | 3.80 ± 0.79 | Group (Main) | 52.34 | (1, 364) | <.001 | 0.126 | The efficiency gain was minimal for third-year undergraduates (3.80 vs. 3.50), but this gap progressively widened for fourth-year undergraduates (4.20 vs. 3.55), and was most pronounced for first-year (4.70 vs. 3.60) and second-year graduate student (4.95 vs. 3.65).",
+      "stats_page": 28,
       "effect_quote": null,
       "effect_page": null,
-      "estimate_id": "E10",
+      "estimate_id": "est_E15_1",
       "role": "reference",
       "_quote_parts": [
        [
-        "Third-year undergraduate students | 3.50 ± 0.83 | 3.80 ± 0.79",
+        "Third-year undergraduate students | 3.50 ± 0.83 | 3.80 ± 0.79 | Group (Main) | 52.34 | (1, 364) | <.001 | 0.126",
         28
        ],
        [
-        "The efficiency gain was minimal for third-year undergraduates (3.80 vs. 3.50)...",
+        "The efficiency gain was minimal for third-year undergraduates (3.80 vs. 3.50), but this gap progressively widened for fourth-year undergraduates (4.20 vs. 3.55), and was most pronounced for first-year (4.70 vs. 3.60) and second-year graduate student (4.95 vs. 3.65).",
         28
        ]
       ]
      },
      {
       "measure": "Perceived Collaboration Efficiency",
-      "measure_unit": "5-point Likert scale",
+      "measure_unit": "score",
       "outcome_class": "subjective",
       "finding_type": {
        "value": "secondary_outcome",
@@ -1510,14 +2241,14 @@
       "statistic": null,
       "cluster_level": null,
       "estimated": false,
-      "source": "Table 6, panel Grade Level, row Third-year undergraduate students",
+      "source": "Table 6, panel Grade Level, col Control Group (H-H) (M ± SD), row Third-year undergraduate students",
       "outcome": "O2",
-      "estimate": "E10",
-      "estimand_id": "E10",
+      "estimate": "est_E15_1",
+      "estimand_id": "E15",
       "confidence": {
        "results": {
         "level": "medium",
-        "notes": "main; mapped from Table 6"
+        "notes": "supporting; mapped from Table 6"
        }
       },
       "arm": "T1",
@@ -1543,28 +2274,99 @@
       "ci_high": null,
       "p_value": null,
       "p_reported": null,
-      "is_main": true,
-      "result_notes": "main: Subgroup mean comparison — Main descriptive result for the third-year undergraduate subgroup in the moderation analysis.",
-      "stats_quote": "Third-year undergraduate students | 3.50 ± 0.83 | 3.80 ± 0.79 | The efficiency gain was minimal for third-year undergraduates (3.80 vs. 3.50)...",
-      "stats_page": 29,
-      "effect_quote": "Third-year undergraduate students | 3.50 ± 0.83 | 3.80 ± 0.79 | The efficiency gain was minimal for third-year undergraduates (3.80 vs. 3.50)...",
-      "effect_page": 29,
-      "estimate_id": "E10",
-      "role": "main",
+      "is_main": false,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
+      "result_notes": "supporting: Raw subgroup means",
+      "stats_quote": "Third-year undergraduate students | 3.50 ± 0.83 | 3.80 ± 0.79 | Group (Main) | 52.34 | (1, 364) | <.001 | 0.126 | The efficiency gain was minimal for third-year undergraduates (3.80 vs. 3.50), but this gap progressively widened for fourth-year undergraduates (4.20 vs. 3.55), and was most pronounced for first-year (4.70 vs. 3.60) and second-year graduate student (4.95 vs. 3.65).",
+      "stats_page": 28,
+      "effect_quote": "Third-year undergraduate students | 3.50 ± 0.83 | 3.80 ± 0.79 | Group (Main) | 52.34 | (1, 364) | <.001 | 0.126 | The efficiency gain was minimal for third-year undergraduates (3.80 vs. 3.50), but this gap progressively widened for fourth-year undergraduates (4.20 vs. 3.55), and was most pronounced for first-year (4.70 vs. 3.60) and second-year graduate student (4.95 vs. 3.65).",
+      "effect_page": 28,
+      "estimate_id": "est_E15_1",
+      "role": "supporting",
       "_quote_parts": [
        [
-        "Third-year undergraduate students | 3.50 ± 0.83 | 3.80 ± 0.79",
+        "Third-year undergraduate students | 3.50 ± 0.83 | 3.80 ± 0.79 | Group (Main) | 52.34 | (1, 364) | <.001 | 0.126",
         28
        ],
        [
-        "The efficiency gain was minimal for third-year undergraduates (3.80 vs. 3.50)...",
+        "The efficiency gain was minimal for third-year undergraduates (3.80 vs. 3.50), but this gap progressively widened for fourth-year undergraduates (4.20 vs. 3.55), and was most pronounced for first-year (4.70 vs. 3.60) and second-year graduate student (4.95 vs. 3.65).",
         28
        ]
       ]
      },
      {
       "measure": "Perceived Collaboration Efficiency",
-      "measure_unit": "5-point Likert scale",
+      "measure_unit": "score",
+      "outcome_class": "subjective",
+      "finding_type": {
+       "value": "secondary_outcome",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": null,
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "Third-year undergraduate students",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Table 4, panel Grade, col Control Group (H-H) (M ± SD), row Third-year undergraduate students",
+      "outcome": "O2",
+      "estimate": "est_E15_2",
+      "estimand_id": "E15",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "robustness; mapped from Table 4"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": null,
+      "mean": 3.8,
+      "sd": 0.79,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": false,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
+      "result_notes": "robustness: Raw subgroup means (appendix duplicate)",
+      "stats_quote": "Third-year undergraduate students | 3.50 ± 0.83 | 3.80 ± 0.79",
+      "stats_page": 60,
+      "effect_quote": "Third-year undergraduate students | 3.50 ± 0.83 | 3.80 ± 0.79",
+      "effect_page": 60,
+      "estimate_id": "est_E15_2",
+      "role": "robustness",
+      "_quote_parts": [
+       [
+        "Third-year undergraduate students | 3.50 ± 0.83 | 3.80 ± 0.79",
+        60
+       ]
+      ]
+     },
+     {
+      "measure": "Perceived Collaboration Efficiency",
+      "measure_unit": "score",
       "outcome_class": "subjective",
       "finding_type": {
        "value": "secondary_outcome",
@@ -1581,14 +2383,14 @@
       "statistic": null,
       "cluster_level": null,
       "estimated": false,
-      "source": "Table 6, panel Grade Level, row Fourth-year undergraduate students",
+      "source": "Table 6, panel Grade Level, col Control Group (H-H) (M ± SD), row Fourth-year undergraduate students",
       "outcome": "O2",
-      "estimate": "E11",
-      "estimand_id": "E11",
+      "estimate": "est_E16_1",
+      "estimand_id": "E16",
       "confidence": {
        "results": {
         "level": "medium",
-        "notes": "main; mapped from Table 6"
+        "notes": "supporting; mapped from Table 6"
        }
       },
       "arm": "C",
@@ -1614,28 +2416,28 @@
       "ci_high": null,
       "p_value": null,
       "p_reported": null,
-      "is_main": true,
+      "is_main": false,
       "result_notes": "reference arm",
-      "stats_quote": "Fourth-year undergraduate students | 3.55 ± 0.81 | 4.20 ± 0.75 | ...but this gap progressively widened for fourth-year undergraduates (4.20 vs. 3.55)...",
+      "stats_quote": "Fourth-year undergraduate students | 3.55 ± 0.81 | 4.20 ± 0.75 | Grade (Main) | 8.12 | (3, 364) | <.001 | 0.063 | The efficiency gain was minimal for third-year undergraduates (3.80 vs. 3.50), but this gap progressively widened for fourth-year undergraduates (4.20 vs. 3.55), and was most pronounced for first-year (4.70 vs. 3.60) and second-year graduate student (4.95 vs. 3.65).",
       "stats_page": 28,
       "effect_quote": null,
       "effect_page": null,
-      "estimate_id": "E11",
+      "estimate_id": "est_E16_1",
       "role": "reference",
       "_quote_parts": [
        [
-        "Fourth-year undergraduate students | 3.55 ± 0.81 | 4.20 ± 0.75",
+        "Fourth-year undergraduate students | 3.55 ± 0.81 | 4.20 ± 0.75 | Grade (Main) | 8.12 | (3, 364) | <.001 | 0.063",
         28
        ],
        [
-        "...but this gap progressively widened for fourth-year undergraduates (4.20 vs. 3.55)...",
+        "The efficiency gain was minimal for third-year undergraduates (3.80 vs. 3.50), but this gap progressively widened for fourth-year undergraduates (4.20 vs. 3.55), and was most pronounced for first-year (4.70 vs. 3.60) and second-year graduate student (4.95 vs. 3.65).",
         28
        ]
       ]
      },
      {
       "measure": "Perceived Collaboration Efficiency",
-      "measure_unit": "5-point Likert scale",
+      "measure_unit": "score",
       "outcome_class": "subjective",
       "finding_type": {
        "value": "secondary_outcome",
@@ -1652,14 +2454,14 @@
       "statistic": null,
       "cluster_level": null,
       "estimated": false,
-      "source": "Table 6, panel Grade Level, row Fourth-year undergraduate students",
+      "source": "Table 6, panel Grade Level, col Control Group (H-H) (M ± SD), row Fourth-year undergraduate students",
       "outcome": "O2",
-      "estimate": "E11",
-      "estimand_id": "E11",
+      "estimate": "est_E16_1",
+      "estimand_id": "E16",
       "confidence": {
        "results": {
         "level": "medium",
-        "notes": "main; mapped from Table 6"
+        "notes": "supporting; mapped from Table 6"
        }
       },
       "arm": "T1",
@@ -1685,28 +2487,99 @@
       "ci_high": null,
       "p_value": null,
       "p_reported": null,
-      "is_main": true,
-      "result_notes": "main: Subgroup mean comparison — Main descriptive result for the fourth-year undergraduate subgroup in the moderation analysis.",
-      "stats_quote": "Fourth-year undergraduate students | 3.55 ± 0.81 | 4.20 ± 0.75 | ...but this gap progressively widened for fourth-year undergraduates (4.20 vs. 3.55)...",
+      "is_main": false,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
+      "result_notes": "supporting: Raw subgroup means",
+      "stats_quote": "Fourth-year undergraduate students | 3.55 ± 0.81 | 4.20 ± 0.75 | Grade (Main) | 8.12 | (3, 364) | <.001 | 0.063 | The efficiency gain was minimal for third-year undergraduates (3.80 vs. 3.50), but this gap progressively widened for fourth-year undergraduates (4.20 vs. 3.55), and was most pronounced for first-year (4.70 vs. 3.60) and second-year graduate student (4.95 vs. 3.65).",
       "stats_page": 28,
-      "effect_quote": "Fourth-year undergraduate students | 3.55 ± 0.81 | 4.20 ± 0.75 | ...but this gap progressively widened for fourth-year undergraduates (4.20 vs. 3.55)...",
+      "effect_quote": "Fourth-year undergraduate students | 3.55 ± 0.81 | 4.20 ± 0.75 | Grade (Main) | 8.12 | (3, 364) | <.001 | 0.063 | The efficiency gain was minimal for third-year undergraduates (3.80 vs. 3.50), but this gap progressively widened for fourth-year undergraduates (4.20 vs. 3.55), and was most pronounced for first-year (4.70 vs. 3.60) and second-year graduate student (4.95 vs. 3.65).",
       "effect_page": 28,
-      "estimate_id": "E11",
-      "role": "main",
+      "estimate_id": "est_E16_1",
+      "role": "supporting",
       "_quote_parts": [
        [
-        "Fourth-year undergraduate students | 3.55 ± 0.81 | 4.20 ± 0.75",
+        "Fourth-year undergraduate students | 3.55 ± 0.81 | 4.20 ± 0.75 | Grade (Main) | 8.12 | (3, 364) | <.001 | 0.063",
         28
        ],
        [
-        "...but this gap progressively widened for fourth-year undergraduates (4.20 vs. 3.55)...",
+        "The efficiency gain was minimal for third-year undergraduates (3.80 vs. 3.50), but this gap progressively widened for fourth-year undergraduates (4.20 vs. 3.55), and was most pronounced for first-year (4.70 vs. 3.60) and second-year graduate student (4.95 vs. 3.65).",
         28
        ]
       ]
      },
      {
       "measure": "Perceived Collaboration Efficiency",
-      "measure_unit": "5-point Likert scale",
+      "measure_unit": "score",
+      "outcome_class": "subjective",
+      "finding_type": {
+       "value": "secondary_outcome",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": null,
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "Fourth-year undergraduate students",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Table 4, panel Grade, col Control Group (H-H) (M ± SD), row Fourth-year undergraduate students",
+      "outcome": "O2",
+      "estimate": "est_E16_2",
+      "estimand_id": "E16",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "robustness; mapped from Table 4"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": null,
+      "mean": 4.2,
+      "sd": 0.75,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": false,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
+      "result_notes": "robustness: Raw subgroup means (appendix duplicate)",
+      "stats_quote": "Fourth-year undergraduate students | 3.55 ± 0.81 | 4.20 ± 0.75",
+      "stats_page": 60,
+      "effect_quote": "Fourth-year undergraduate students | 3.55 ± 0.81 | 4.20 ± 0.75",
+      "effect_page": 60,
+      "estimate_id": "est_E16_2",
+      "role": "robustness",
+      "_quote_parts": [
+       [
+        "Fourth-year undergraduate students | 3.55 ± 0.81 | 4.20 ± 0.75",
+        60
+       ]
+      ]
+     },
+     {
+      "measure": "Perceived Collaboration Efficiency",
+      "measure_unit": "score",
       "outcome_class": "subjective",
       "finding_type": {
        "value": "secondary_outcome",
@@ -1723,14 +2596,14 @@
       "statistic": null,
       "cluster_level": null,
       "estimated": false,
-      "source": "Table 6, panel Grade Level, row First-year graduate",
+      "source": "Table 6, panel Grade Level, col Control Group (H-H) (M ± SD), row First-year graduate",
       "outcome": "O2",
-      "estimate": "E12",
-      "estimand_id": "E12",
+      "estimate": "est_E17_1",
+      "estimand_id": "E17",
       "confidence": {
        "results": {
         "level": "medium",
-        "notes": "main; mapped from Table 6"
+        "notes": "supporting; mapped from Table 6"
        }
       },
       "arm": "C",
@@ -1756,13 +2629,13 @@
       "ci_high": null,
       "p_value": null,
       "p_reported": null,
-      "is_main": true,
+      "is_main": false,
       "result_notes": "reference arm",
-      "stats_quote": "First-year graduate | 3.60 ± 0.92 | 4.70 ± 0.85 | ...and was most pronounced for first-year (4.70 vs. 3.60)...",
-      "stats_page": 28,
+      "stats_quote": "First-year graduate | 3.60 ± 0.92 | 4.70 ± 0.85 | The efficiency gain was minimal for third-year undergraduates (3.80 vs. 3.50), but this gap progressively widened for fourth-year undergraduates (4.20 vs. 3.55), and was most pronounced for first-year (4.70 vs. 3.60) and second-year graduate student (4.95 vs. 3.65).",
+      "stats_page": 29,
       "effect_quote": null,
       "effect_page": null,
-      "estimate_id": "E12",
+      "estimate_id": "est_E17_1",
       "role": "reference",
       "_quote_parts": [
        [
@@ -1770,14 +2643,14 @@
         28
        ],
        [
-        "...and was most pronounced for first-year (4.70 vs. 3.60)...",
+        "The efficiency gain was minimal for third-year undergraduates (3.80 vs. 3.50), but this gap progressively widened for fourth-year undergraduates (4.20 vs. 3.55), and was most pronounced for first-year (4.70 vs. 3.60) and second-year graduate student (4.95 vs. 3.65).",
         28
        ]
       ]
      },
      {
       "measure": "Perceived Collaboration Efficiency",
-      "measure_unit": "5-point Likert scale",
+      "measure_unit": "score",
       "outcome_class": "subjective",
       "finding_type": {
        "value": "secondary_outcome",
@@ -1794,14 +2667,14 @@
       "statistic": null,
       "cluster_level": null,
       "estimated": false,
-      "source": "Table 6, panel Grade Level, row First-year graduate",
+      "source": "Table 6, panel Grade Level, col Control Group (H-H) (M ± SD), row First-year graduate",
       "outcome": "O2",
-      "estimate": "E12",
-      "estimand_id": "E12",
+      "estimate": "est_E17_1",
+      "estimand_id": "E17",
       "confidence": {
        "results": {
         "level": "medium",
-        "notes": "main; mapped from Table 6"
+        "notes": "supporting; mapped from Table 6"
        }
       },
       "arm": "T1",
@@ -1827,28 +2700,99 @@
       "ci_high": null,
       "p_value": null,
       "p_reported": null,
-      "is_main": true,
-      "result_notes": "main: Subgroup mean comparison — Main descriptive result for the first-year graduate subgroup in the moderation analysis.",
-      "stats_quote": "First-year graduate | 3.60 ± 0.92 | 4.70 ± 0.85 | ...and was most pronounced for first-year (4.70 vs. 3.60)...",
-      "stats_page": 28,
-      "effect_quote": "First-year graduate | 3.60 ± 0.92 | 4.70 ± 0.85 | ...and was most pronounced for first-year (4.70 vs. 3.60)...",
+      "is_main": false,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
+      "result_notes": "supporting: Raw subgroup means",
+      "stats_quote": "First-year graduate | 3.60 ± 0.92 | 4.70 ± 0.85 | The efficiency gain was minimal for third-year undergraduates (3.80 vs. 3.50), but this gap progressively widened for fourth-year undergraduates (4.20 vs. 3.55), and was most pronounced for first-year (4.70 vs. 3.60) and second-year graduate student (4.95 vs. 3.65).",
+      "stats_page": 29,
+      "effect_quote": "First-year graduate | 3.60 ± 0.92 | 4.70 ± 0.85 | The efficiency gain was minimal for third-year undergraduates (3.80 vs. 3.50), but this gap progressively widened for fourth-year undergraduates (4.20 vs. 3.55), and was most pronounced for first-year (4.70 vs. 3.60) and second-year graduate student (4.95 vs. 3.65).",
       "effect_page": 28,
-      "estimate_id": "E12",
-      "role": "main",
+      "estimate_id": "est_E17_1",
+      "role": "supporting",
       "_quote_parts": [
        [
         "First-year graduate | 3.60 ± 0.92 | 4.70 ± 0.85",
         28
        ],
        [
-        "...and was most pronounced for first-year (4.70 vs. 3.60)...",
+        "The efficiency gain was minimal for third-year undergraduates (3.80 vs. 3.50), but this gap progressively widened for fourth-year undergraduates (4.20 vs. 3.55), and was most pronounced for first-year (4.70 vs. 3.60) and second-year graduate student (4.95 vs. 3.65).",
         28
        ]
       ]
      },
      {
       "measure": "Perceived Collaboration Efficiency",
-      "measure_unit": "5-point Likert scale",
+      "measure_unit": "score",
+      "outcome_class": "subjective",
+      "finding_type": {
+       "value": "secondary_outcome",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": null,
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "First-year graduate",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Table 4, panel Grade, col Control Group (H-H) (M ± SD), row First-year graduate",
+      "outcome": "O2",
+      "estimate": "est_E17_2",
+      "estimand_id": "E17",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "robustness; mapped from Table 4"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": null,
+      "mean": 4.7,
+      "sd": 0.85,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": false,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
+      "result_notes": "robustness: Raw subgroup means (appendix duplicate)",
+      "stats_quote": "First-year graduate | 3.60 ± 0.92 | 4.70 ± 0.85",
+      "stats_page": 60,
+      "effect_quote": "First-year graduate | 3.60 ± 0.92 | 4.70 ± 0.85",
+      "effect_page": 60,
+      "estimate_id": "est_E17_2",
+      "role": "robustness",
+      "_quote_parts": [
+       [
+        "First-year graduate | 3.60 ± 0.92 | 4.70 ± 0.85",
+        60
+       ]
+      ]
+     },
+     {
+      "measure": "Perceived Collaboration Efficiency",
+      "measure_unit": "score",
       "outcome_class": "subjective",
       "finding_type": {
        "value": "secondary_outcome",
@@ -1865,14 +2809,14 @@
       "statistic": null,
       "cluster_level": null,
       "estimated": false,
-      "source": "Table 6, panel Grade Level, row Second-year graduate",
+      "source": "Table 6, panel Grade Level, col Control Group (H-H) (M ± SD), row Second-year graduate",
       "outcome": "O2",
-      "estimate": "E13",
-      "estimand_id": "E13",
+      "estimate": "est_E18_1",
+      "estimand_id": "E18",
       "confidence": {
        "results": {
         "level": "medium",
-        "notes": "main; mapped from Table 6"
+        "notes": "supporting; mapped from Table 6"
        }
       },
       "arm": "C",
@@ -1898,13 +2842,13 @@
       "ci_high": null,
       "p_value": null,
       "p_reported": null,
-      "is_main": true,
+      "is_main": false,
       "result_notes": "reference arm",
-      "stats_quote": "Second-year graduate | 3.65 ± 0.95 | 4.95 ± 0.65 | ...and second-year graduate student (4.95 vs. 3.65).",
-      "stats_page": 28,
+      "stats_quote": "Second-year graduate | 3.65 ± 0.95 | 4.95 ± 0.65 | The efficiency gain was minimal for third-year undergraduates (3.80 vs. 3.50), but this gap progressively widened for fourth-year undergraduates (4.20 vs. 3.55), and was most pronounced for first-year (4.70 vs. 3.60) and second-year graduate student (4.95 vs. 3.65).",
+      "stats_page": 29,
       "effect_quote": null,
       "effect_page": null,
-      "estimate_id": "E13",
+      "estimate_id": "est_E18_1",
       "role": "reference",
       "_quote_parts": [
        [
@@ -1912,14 +2856,14 @@
         28
        ],
        [
-        "...and second-year graduate student (4.95 vs. 3.65).",
+        "The efficiency gain was minimal for third-year undergraduates (3.80 vs. 3.50), but this gap progressively widened for fourth-year undergraduates (4.20 vs. 3.55), and was most pronounced for first-year (4.70 vs. 3.60) and second-year graduate student (4.95 vs. 3.65).",
         28
        ]
       ]
      },
      {
       "measure": "Perceived Collaboration Efficiency",
-      "measure_unit": "5-point Likert scale",
+      "measure_unit": "score",
       "outcome_class": "subjective",
       "finding_type": {
        "value": "secondary_outcome",
@@ -1936,14 +2880,14 @@
       "statistic": null,
       "cluster_level": null,
       "estimated": false,
-      "source": "Table 6, panel Grade Level, row Second-year graduate",
+      "source": "Table 6, panel Grade Level, col Control Group (H-H) (M ± SD), row Second-year graduate",
       "outcome": "O2",
-      "estimate": "E13",
-      "estimand_id": "E13",
+      "estimate": "est_E18_1",
+      "estimand_id": "E18",
       "confidence": {
        "results": {
         "level": "medium",
-        "notes": "main; mapped from Table 6"
+        "notes": "supporting; mapped from Table 6"
        }
       },
       "arm": "T1",
@@ -1969,28 +2913,30 @@
       "ci_high": null,
       "p_value": null,
       "p_reported": null,
-      "is_main": true,
-      "result_notes": "main: Subgroup mean comparison — Main descriptive result for the second-year graduate subgroup in the moderation analysis.",
-      "stats_quote": "Second-year graduate | 3.65 ± 0.95 | 4.95 ± 0.65 | ...and second-year graduate student (4.95 vs. 3.65).",
-      "stats_page": 28,
-      "effect_quote": "Second-year graduate | 3.65 ± 0.95 | 4.95 ± 0.65 | ...and second-year graduate student (4.95 vs. 3.65).",
+      "is_main": false,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
+      "result_notes": "supporting: Raw subgroup means",
+      "stats_quote": "Second-year graduate | 3.65 ± 0.95 | 4.95 ± 0.65 | The efficiency gain was minimal for third-year undergraduates (3.80 vs. 3.50), but this gap progressively widened for fourth-year undergraduates (4.20 vs. 3.55), and was most pronounced for first-year (4.70 vs. 3.60) and second-year graduate student (4.95 vs. 3.65).",
+      "stats_page": 29,
+      "effect_quote": "Second-year graduate | 3.65 ± 0.95 | 4.95 ± 0.65 | The efficiency gain was minimal for third-year undergraduates (3.80 vs. 3.50), but this gap progressively widened for fourth-year undergraduates (4.20 vs. 3.55), and was most pronounced for first-year (4.70 vs. 3.60) and second-year graduate student (4.95 vs. 3.65).",
       "effect_page": 28,
-      "estimate_id": "E13",
-      "role": "main",
+      "estimate_id": "est_E18_1",
+      "role": "supporting",
       "_quote_parts": [
        [
         "Second-year graduate | 3.65 ± 0.95 | 4.95 ± 0.65",
         28
        ],
        [
-        "...and second-year graduate student (4.95 vs. 3.65).",
+        "The efficiency gain was minimal for third-year undergraduates (3.80 vs. 3.50), but this gap progressively widened for fourth-year undergraduates (4.20 vs. 3.55), and was most pronounced for first-year (4.70 vs. 3.60) and second-year graduate student (4.95 vs. 3.65).",
         28
        ]
       ]
      },
      {
       "measure": "Perceived Collaboration Efficiency",
-      "measure_unit": "5-point Likert scale",
+      "measure_unit": "score",
       "outcome_class": "subjective",
       "finding_type": {
        "value": "secondary_outcome",
@@ -2001,33 +2947,33 @@
        "proposed": null
       },
       "direction": "up",
-      "subgroup": "Grade Level",
+      "subgroup": "Second-year graduate",
       "horizon": null,
       "measured_on": "worker",
       "statistic": null,
       "cluster_level": null,
       "estimated": false,
-      "source": "Table 6, panel Grade Level, col 2ph, row Group × Grade",
+      "source": "Table 4, panel Grade, col Control Group (H-H) (M ± SD), row Second-year graduate",
       "outcome": "O2",
-      "estimate": "E14",
-      "estimand_id": "E14",
+      "estimate": "est_E18_2",
+      "estimand_id": "E18",
       "confidence": {
        "results": {
         "level": "medium",
-        "notes": "main; mapped from Table 6"
+        "notes": "robustness; mapped from Table 4"
        }
       },
-      "arm": "C",
-      "vs_arm": null,
+      "arm": "T1",
+      "vs_arm": "C",
       "contrast_type": {
-       "value": null,
+       "value": "ai_vs_no_ai",
        "proposed": null
       },
-      "estimand_type": null,
+      "estimand_type": "itt",
       "n": null,
       "n_obs": null,
-      "mean": null,
-      "sd": null,
+      "mean": 4.95,
+      "sd": 0.65,
       "effect_reported": null,
       "effect_value": null,
       "effect_type": {
@@ -2040,19 +2986,26 @@
       "ci_high": null,
       "p_value": null,
       "p_reported": null,
-      "is_main": true,
-      "result_notes": "reference arm; no reference statistics printed",
-      "stats_quote": "The control group (62 teams), representing traditional human-human collaboration, was permitted to use only standard tools such as online dictionaries and terminology databases.",
-      "stats_page": 12,
-      "effect_quote": null,
-      "effect_page": null,
-      "estimate_id": "E14",
-      "role": "reference",
-      "_quote_parts": []
+      "is_main": false,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
+      "result_notes": "robustness: Raw subgroup means (appendix duplicate)",
+      "stats_quote": "Second-year graduate | 3.65 ± 0.95 | 4.95 ± 0.65",
+      "stats_page": 60,
+      "effect_quote": "Second-year graduate | 3.65 ± 0.95 | 4.95 ± 0.65",
+      "effect_page": 60,
+      "estimate_id": "est_E18_2",
+      "role": "robustness",
+      "_quote_parts": [
+       [
+        "Second-year graduate | 3.65 ± 0.95 | 4.95 ± 0.65",
+        60
+       ]
+      ]
      },
      {
       "measure": "Perceived Collaboration Efficiency",
-      "measure_unit": "5-point Likert scale",
+      "measure_unit": "score",
       "outcome_class": "subjective",
       "finding_type": {
        "value": "secondary_outcome",
@@ -2063,7 +3016,7 @@
        "proposed": null
       },
       "direction": "up",
-      "subgroup": "Grade Level",
+      "subgroup": "Third-year vs Fourth-year vs First-year grad vs Second-year grad",
       "horizon": null,
       "measured_on": "worker",
       "statistic": null,
@@ -2071,12 +3024,12 @@
       "estimated": false,
       "source": "Table 6, panel Grade Level, col 2ph, row Group × Grade",
       "outcome": "O2",
-      "estimate": "E14",
-      "estimand_id": "E14",
+      "estimate": "est_E19_1",
+      "estimand_id": "E19",
       "confidence": {
        "results": {
         "level": "medium",
-        "notes": "main; mapped from Table 6"
+        "notes": "supporting; mapped from Table 6"
        }
       },
       "arm": "T1",
@@ -2090,11 +3043,11 @@
       "n_obs": null,
       "mean": null,
       "sd": null,
-      "effect_reported": null,
+      "effect_reported": "0.093",
       "effect_value": 0.093,
       "effect_type": {
-       "value": "partial eta-squared",
-       "proposed": null
+       "value": "interaction",
+       "proposed": "partial eta-squared"
       },
       "effect_units": null,
       "se": null,
@@ -2102,17 +3055,19 @@
       "ci_high": null,
       "p_value": null,
       "p_reported": "<.001",
-      "is_main": true,
-      "result_notes": "main: ANOVA interaction effect — Interaction term estimate for grade level moderation.",
-      "stats_quote": "Group × Grade | 12.45 | (3, 364) | <.001 | 0.093 | In contrast, a significant interaction effect was found between the experimental group and grade level, F(3, 364) = 12.45, p < .001, 2hp= .093 suggesting that the LLM’s impact was moderated by academic seniority.",
+      "is_main": false,
+      "_cell_as_printed": "0.093",
+      "_se_cell_as_printed": null,
+      "result_notes": "supporting: ANOVA interaction term",
+      "stats_quote": "Grade Level | | | Group × Grade | 12.45 | (3, 364) | <.001 | 0.093 | In contrast, a significant interaction effect was found between the experimental group and grade level, F(3, 364) = 12.45, p < .001, 2hp= .093 suggesting that the LLM’s impact was moderated by academic seniority.",
       "stats_page": 28,
-      "effect_quote": "Group × Grade | 12.45 | (3, 364) | <.001 | 0.093 | In contrast, a significant interaction effect was found between the experimental group and grade level, F(3, 364) = 12.45, p < .001, 2hp= .093 suggesting that the LLM’s impact was moderated by academic seniority.",
+      "effect_quote": "Grade Level | | | Group × Grade | 12.45 | (3, 364) | <.001 | 0.093 | In contrast, a significant interaction effect was found between the experimental group and grade level, F(3, 364) = 12.45, p < .001, 2hp= .093 suggesting that the LLM’s impact was moderated by academic seniority.",
       "effect_page": 28,
-      "estimate_id": "E14",
-      "role": "main",
+      "estimate_id": "est_E19_1",
+      "role": "supporting",
       "_quote_parts": [
        [
-        "Group × Grade | 12.45 | (3, 364) | <.001 | 0.093",
+        "Grade Level | | | Group × Grade | 12.45 | (3, 364) | <.001 | 0.093",
         28
        ],
        [
@@ -2134,13 +3089,13 @@
   },
   {
    "path": "study.research_design",
-   "quote": "The experiment was conducted in a laboratory environment equipped with audio and screen recording software",
-   "page": 13,
+   "quote": "This study employed a comparative experimental design to investigate the differences between human-human and human-human-AI collaboration models.",
+   "page": 12,
    "check": "page"
   },
   {
    "path": "study.identification_strategy",
-   "quote": "A total of 124 collaborative teams, each consisting of three students, were randomly assigned to one of two conditions.",
+   "quote": "A total of 372 students were recruited and randomly assigned to 124 three-person collaborative groups.",
    "page": 12,
    "check": "page"
   },
@@ -2152,7 +3107,7 @@
   },
   {
    "path": "study.unit_of_analysis",
-   "quote": "124 collaborative teams, each consisting of three students, were randomly assigned to one of two conditions.",
+   "quote": "A total of 124 collaborative teams, each consisting of three students, were randomly assigned to one of two conditions.",
    "page": 12,
    "check": "page"
   },
@@ -2169,66 +3124,75 @@
    "check": "page"
   },
   {
+   "path": "study.preregistered",
+   "quote": "This study employed a comparative experimental design to investigate the differences between human-human and human-human-AI collaboration models.",
+   "page": 12,
+   "check": "page"
+  },
+  {
+   "path": "study.incentivized",
+   "quote": "Before the experiment commenced, all participants were formally briefed on the research objectives, the procedural steps, and their voluntary rights.",
+   "page": 12,
+   "check": "page"
+  },
+  {
    "path": "study.focus_topic",
-   "quote": "provides an in-depth investigation into the impact of an LLM’s intervention on the collaborative processes and final outcomes within a higher education context",
-   "page": 5,
-   "check": "snapped",
-   "model_quote": "provide an in-depth investigation into the impact of an LLM’s intervention on the collaborative processes and final outcomes within a higher education context"
+   "quote": "RQ1: How does the intervention of an LLM reshape the team interaction processes and knowledge construction patterns in collaborative English translation learning as compared to traditional human-only teams?",
+   "page": 11,
+   "check": "page"
   },
   {
    "path": "study.focus_dimension",
-   "quote": "impact of an LLM’s intervention on the collaborative processes and final outcomes within a higher education context",
-   "page": 5,
+   "quote": "RQ2: What is the impact of the human-AI collaborative model on the final learning outcomes and the students’ subjective experience?",
+   "page": 11,
    "check": "page"
   },
   {
    "path": "tasks[0].task_label",
-   "quote": "complete the collaborative translation task",
+   "quote": "The task material for both conditions consisted of a 500-word business text, selected for its inclusion of technical terminology",
    "page": 13,
    "check": "page"
   },
   {
    "path": "tasks[0].soc_major_group",
-   "quote": "complete the collaborative translation task",
+   "quote": "The task material for both conditions consisted of a 500-word business text, selected for its inclusion of technical terminology",
    "page": 13,
    "check": "page"
   },
   {
    "path": "tasks[0].task_structure",
-   "quote": "The quality of the submitted translations was anonymously and independently rated by two experienced business English ACCEPTED MANUSCRIPT ARTICLE IN PRESSARTICLE",
-   "page": 15,
+   "quote": "teachers based on a rubric encompassing four dimensions: fidelity, fluency, terminology accuracy, and pragmatic style appropriateness",
+   "page": 16,
    "check": "snapped",
-   "model_quote": "The quality of the submitted translations was anonymously and independently rated by two experienced business English translation teachers based on a rubric"
+   "model_quote": "evaluated by independent experts based on a rubric encompassing four dimensions: fidelity, fluency, terminology accuracy, and pragmatic style appropriateness."
   },
   {
    "path": "tasks[0].task_embodiment",
-   "quote": "The experiment was conducted in a laboratory environment",
+   "quote": "The experiment was conducted in a laboratory environment equipped with audio and screen recording software",
    "page": 13,
    "check": "page"
   },
   {
    "path": "tasks[0].knowledge_education",
-   "quote": "senior undergraduate students (consisting of third-year and fourth-year students) and graduate students majoring in English who had successfully completed at least one semester ACCEPTED MANUSCRIPT ARTICLE IN PRESSARTICLE IN",
+   "quote": "recruitment targets were primarily senior undergraduate students (consisting of third-year and fourth-year students) and graduate students majoring in English",
    "page": 11,
-   "check": "snapped",
-   "model_quote": "senior undergraduate students (consisting of third-year and fourth-year students) and graduate students majoring in English who had successfully completed at least one semester of specialized coursework in ”Written Translation” or ”Business English Translation.”"
+   "check": "page"
   },
   {
    "path": "tasks[0].goal_path_specification",
-   "quote": "consisted of a 500-word business text, selected for its inclusion of technical terminology, specific business pragmatics, and persuasive strategies intended to stimulate in-depth discussion",
+   "quote": "teams were directed to complete the collaborative translation task within the specified timeframe.",
    "page": 13,
-   "check": "snapped",
-   "model_quote": "translate a 500-word business text, selected for its inclusion of technical terminology, specific business pragmatics, and persuasive strategies intended to stimulate in-depth discussion."
+   "check": "page"
   },
   {
    "path": "tasks[0].interdependence",
-   "quote": "complex cognitive and social process involving nuanced cultural interpretation, the negotiation of meaning, and creative problem-solving",
-   "page": 3,
+   "quote": "teams were directed to complete the collaborative translation task within the specified timeframe.",
+   "page": 13,
    "check": "page"
   },
   {
    "path": "tasks[0].resources_context",
-   "quote": "standard tools such as online dictionaries and terminology databases",
+   "quote": "permitted to use only standard tools such as online dictionaries and terminology databases.",
    "page": 12,
    "check": "page"
   },
@@ -2240,22 +3204,21 @@
   },
   {
    "path": "tasks[0].arms[0].sample_population",
-   "quote": "senior undergraduate students (consisting of third-year and fourth-year students) and graduate students majoring in English",
-   "page": 11,
+   "quote": "The control group (62 teams), representing traditional human-human collaboration, was permitted to use only standard tools",
+   "page": 12,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[0].sample_population_type",
-   "quote": "senior undergraduate students (consisting of third-year and fourth-year students) and graduate students majoring in English",
+   "quote": "recruitment targets were primarily senior undergraduate students (consisting of third-year and fourth-year students) and graduate students majoring in English",
    "page": 11,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[0].sample_expertise",
-   "quote": "senior undergraduate students (consisting of third-year and fourth-year students) and graduate students majoring in English who had successfully completed at least one semester ACCEPTED MANUSCRIPT ARTICLE",
+   "quote": "senior undergraduate students (consisting of third-year and fourth-year students) and graduate students majoring in English",
    "page": 11,
-   "check": "snapped",
-   "model_quote": "senior undergraduate students (consisting of third-year and fourth-year students) and graduate students majoring in English who had successfully completed at least one semester of specialized coursework"
+   "check": "page"
   },
   {
    "path": "tasks[0].arms[0].sample_representativeness",
@@ -2265,7 +3228,7 @@
   },
   {
    "path": "tasks[0].arms[0].countries",
-   "quote": "School of Foreign Languages, Anqing Normal University, Anhui, China",
+   "quote": "School of Foreign Languages, Anqing Normal University, Anqing, 246133, Anhui, China.",
    "page": 2,
    "check": "page"
   },
@@ -2283,34 +3246,33 @@
   },
   {
    "path": "tasks[0].arms[0].ai_role",
-   "quote": "permitted to use only standard tools such as online dictionaries and terminology databases.",
+   "quote": "The control group (62 teams), representing traditional human-human collaboration, was permitted to use only standard tools",
    "page": 12,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[1].control_type",
-   "quote": "In contrast, the experimental group (62 teams), representing the human-human-AI collaboration model, was provided with the same traditional tools in addition to a shared LLM (ChatGPT-4) account, which was framed as a ”third collaborator”.",
+   "quote": "In contrast, the experimental group (62 teams), representing the human-human-AI collaboration model, was provided with the same traditional tools in addition to a shared LLM (ChatGPT-4) account",
    "page": 12,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[1].sample_population",
-   "quote": "senior undergraduate students (consisting of third-year and fourth-year students) and graduate students majoring in English",
-   "page": 11,
+   "quote": "The experimental group (62 teams), representing the human-human-AI collaboration model, was provided with the same traditional tools",
+   "page": 12,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[1].sample_population_type",
-   "quote": "senior undergraduate students (consisting of third-year and fourth-year students) and graduate students majoring in English",
+   "quote": "recruitment targets were primarily senior undergraduate students (consisting of third-year and fourth-year students) and graduate students majoring in English",
    "page": 11,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[1].sample_expertise",
-   "quote": "senior undergraduate students (consisting of third-year and fourth-year students) and graduate students majoring in English who had successfully completed at least one semester ACCEPTED MANUSCRIPT ARTICLE",
+   "quote": "senior undergraduate students (consisting of third-year and fourth-year students) and graduate students majoring in English",
    "page": 11,
-   "check": "snapped",
-   "model_quote": "senior undergraduate students (consisting of third-year and fourth-year students) and graduate students majoring in English who had successfully completed at least one semester of specialized coursework"
+   "check": "page"
   },
   {
    "path": "tasks[0].arms[1].sample_representativeness",
@@ -2320,7 +3282,7 @@
   },
   {
    "path": "tasks[0].arms[1].countries",
-   "quote": "School of Foreign Languages, Anqing Normal University, Anhui, China",
+   "quote": "School of Foreign Languages, Anqing Normal University, Anqing, 246133, Anhui, China.",
    "page": 2,
    "check": "page"
   },
@@ -2332,31 +3294,31 @@
   },
   {
    "path": "tasks[0].arms[1].arm_description",
-   "quote": "In contrast, the experimental group (62 teams), representing the human-human-AI collaboration model, was provided with the same traditional tools in addition to a shared LLM (ChatGPT-4) account, which was framed as a ”third collaborator”.",
+   "quote": "In contrast, the experimental group (62 teams), representing the human-human-AI collaboration model, was provided with the same traditional tools in addition to a shared LLM (ChatGPT-4) account",
    "page": 12,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[1].ai_model",
-   "quote": "GPT-4o (May 2024)",
-   "page": 15,
+   "quote": "provided with the same traditional tools in addition to a shared LLM (ChatGPT-4) account, which was framed as a ”third collaborator”.",
+   "page": 12,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[1].ai_role",
-   "quote": "a shared LLM (ChatGPT-4) account, which was framed as a ”third collaborator”.",
+   "quote": "provided with the same traditional tools in addition to a shared LLM (ChatGPT-4) account, which was framed as a ”third collaborator”.",
    "page": 12,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[1].is_agentic",
-   "quote": "a shared LLM (ChatGPT-4) account",
+   "quote": "provided with the same traditional tools in addition to a shared LLM (ChatGPT-4) account, which was framed as a ”third collaborator”.",
    "page": 12,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[1].ai_measure",
-   "quote": "provided with the same traditional tools in addition to a shared LLM (ChatGPT-4) account",
+   "quote": "provided with the same traditional tools in addition to a shared LLM (ChatGPT-4) account, which was framed as a ”third collaborator”.",
    "page": 12,
    "check": "page"
   },
@@ -2398,213 +3360,525 @@
   },
   {
    "path": "tasks[0].results[4].stats",
-   "quote": "Task Satisfaction | 3.61 ± 0.93 | 4.55 ± 0.68 | 7.52 | p < 0.001 | As shown in Table 3, the experimental group scored significantly higher than the control group on the dimensions of ”Perceived Collaboration Efficiency” and ”Task Satisfaction” (p < 0.01).",
-   "page": 19,
-   "check": "fragments"
+   "quote": "Male | 3.55 ± 0.85 | 4.51 ± 0.78 | Group (Main) | 45.12 | (1, 368) | <.001 | 0.109",
+   "page": 28,
+   "check": "other_page"
+  },
+  {
+   "path": "tasks[0].results[4].effect",
+   "quote": "Male | 3.55 ± 0.85 | 4.51 ± 0.78 | Group (Main) | 45.12 | (1, 368) | <.001 | 0.109",
+   "page": 28,
+   "check": "other_page"
   },
   {
    "path": "tasks[0].results[5].stats",
-   "quote": "Task Satisfaction | 3.61 ± 0.93 | 4.55 ± 0.68 | 7.52 | p < 0.001 | As shown in Table 3, the experimental group scored significantly higher than the control group on the dimensions of ”Perceived Collaboration Efficiency” and ”Task Satisfaction” (p < 0.01).",
-   "page": 19,
-   "check": "fragments"
+   "quote": "Third-year undergraduate students | 3.50 ± 0.83 | 3.80 ± 0.79 | Group (Main) | 52.34 | (1, 364) | <.001 | 0.126",
+   "page": 28,
+   "check": "other_page"
   },
   {
    "path": "tasks[0].results[5].effect",
-   "quote": "Task Satisfaction | 3.61 ± 0.93 | 4.55 ± 0.68 | 7.52 | p < 0.001 | As shown in Table 3, the experimental group scored significantly higher than the control group on the dimensions of ”Perceived Collaboration Efficiency” and ”Task Satisfaction” (p < 0.01).",
-   "page": 19,
-   "check": "fragments"
+   "quote": "Third-year undergraduate students | 3.50 ± 0.83 | 3.80 ± 0.79 | Group (Main) | 52.34 | (1, 364) | <.001 | 0.126",
+   "page": 28,
+   "check": "other_page"
   },
   {
    "path": "tasks[0].results[6].stats",
-   "quote": "Cognitive Load | 2.84 ± 1.05 | 2.77 ± 1.12 | 0.45 | p = 0.65 | Meanwhile, no significant difference was found between the two groups on the dimension of ”Cognitive Load” (p > 0.05), indicating that the introduction of LLM did not impose additional cognitive burden on learners.",
-   "page": 19,
-   "check": "fragments"
+   "quote": "Perceived Collaboration Efficiency | 3.52 ± 0.81 | 4.41 ± 0.75 | 6.89 | p < 0.001",
+   "page": 57,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[6].effect",
+   "quote": "Perceived Collaboration Efficiency | 3.52 ± 0.81 | 4.41 ± 0.75 | 6.89 | p < 0.001",
+   "page": 57,
+   "check": "page"
   },
   {
    "path": "tasks[0].results[7].stats",
-   "quote": "Cognitive Load | 2.84 ± 1.05 | 2.77 ± 1.12 | 0.45 | p = 0.65 | Meanwhile, no significant difference was found between the two groups on the dimension of ”Cognitive Load” (p > 0.05), indicating that the introduction of LLM did not impose additional cognitive burden on learners.",
-   "page": 19,
-   "check": "fragments"
-  },
-  {
-   "path": "tasks[0].results[7].effect",
-   "quote": "Cognitive Load | 2.84 ± 1.05 | 2.77 ± 1.12 | 0.45 | p = 0.65 | Meanwhile, no significant difference was found between the two groups on the dimension of ”Cognitive Load” (p > 0.05), indicating that the introduction of LLM did not impose additional cognitive burden on learners.",
+   "quote": "Task Satisfaction | 3.61 ± 0.93 | 4.55 ± 0.68 | 7.52 | p < 0.001 | As shown in Table 3, the experimental group scored significantly higher than the control group on the dimensions of ”Perceived Collaboration Efficiency” and ”Task Satisfaction” (p < 0.01).",
    "page": 19,
    "check": "fragments"
   },
   {
    "path": "tasks[0].results[8].stats",
-   "quote": "Male | 3.55 ± 0.85 | 4.51 ± 0.78 | The mean scores for both male (M = 4.51±0.78) and female (M = 4.56±0.72) participants in the experimental group showed a similar, significant increase compared to their control group counterparts.",
-   "page": 28,
+   "quote": "Task Satisfaction | 3.61 ± 0.93 | 4.55 ± 0.68 | 7.52 | p < 0.001 | As shown in Table 3, the experimental group scored significantly higher than the control group on the dimensions of ”Perceived Collaboration Efficiency” and ”Task Satisfaction” (p < 0.01).",
+   "page": 19,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].results[8].effect",
+   "quote": "Task Satisfaction | 3.61 ± 0.93 | 4.55 ± 0.68 | 7.52 | p < 0.001 | As shown in Table 3, the experimental group scored significantly higher than the control group on the dimensions of ”Perceived Collaboration Efficiency” and ”Task Satisfaction” (p < 0.01).",
+   "page": 19,
    "check": "fragments"
   },
   {
    "path": "tasks[0].results[9].stats",
-   "quote": "Male | 3.55 ± 0.85 | 4.51 ± 0.78 | The mean scores for both male (M = 4.51±0.78) and female (M = 4.56±0.72) participants in the experimental group showed a similar, significant increase compared to their control group counterparts.",
-   "page": 28,
-   "check": "fragments"
+   "quote": "Task Satisfaction | 3.61 ± 0.93 | 4.55 ± 0.68 | 7.52 | p < 0.001",
+   "page": 57,
+   "check": "page"
   },
   {
    "path": "tasks[0].results[9].effect",
-   "quote": "Male | 3.55 ± 0.85 | 4.51 ± 0.78 | The mean scores for both male (M = 4.51±0.78) and female (M = 4.56±0.72) participants in the experimental group showed a similar, significant increase compared to their control group counterparts.",
-   "page": 28,
-   "check": "fragments"
+   "quote": "Task Satisfaction | 3.61 ± 0.93 | 4.55 ± 0.68 | 7.52 | p < 0.001",
+   "page": 57,
+   "check": "page"
   },
   {
    "path": "tasks[0].results[10].stats",
-   "quote": "Female | 3.58 ± 0.90 | 4.56 ± 0.72 | The mean scores for both male (M = 4.51±0.78) and female (M = 4.56±0.72) participants in the experimental group showed a similar, significant increase compared to their control group counterparts.",
-   "page": 28,
+   "quote": "Cognitive Load | 2.84 ± 1.05 | 2.77 ± 1.12 | 0.45 | p = 0.65 | Meanwhile, no significant difference was found between the two groups on the dimension of ”Cognitive Load” (p > 0.05), indicating that the introduction of LLM did not impose additional cognitive burden on learners.",
+   "page": 19,
    "check": "fragments"
   },
   {
    "path": "tasks[0].results[11].stats",
-   "quote": "Female | 3.58 ± 0.90 | 4.56 ± 0.72 | The mean scores for both male (M = 4.51±0.78) and female (M = 4.56±0.72) participants in the experimental group showed a similar, significant increase compared to their control group counterparts.",
-   "page": 28,
+   "quote": "Cognitive Load | 2.84 ± 1.05 | 2.77 ± 1.12 | 0.45 | p = 0.65 | Meanwhile, no significant difference was found between the two groups on the dimension of ”Cognitive Load” (p > 0.05), indicating that the introduction of LLM did not impose additional cognitive burden on learners.",
+   "page": 19,
    "check": "fragments"
   },
   {
    "path": "tasks[0].results[11].effect",
-   "quote": "Female | 3.58 ± 0.90 | 4.56 ± 0.72 | The mean scores for both male (M = 4.51±0.78) and female (M = 4.56±0.72) participants in the experimental group showed a similar, significant increase compared to their control group counterparts.",
-   "page": 28,
+   "quote": "Cognitive Load | 2.84 ± 1.05 | 2.77 ± 1.12 | 0.45 | p = 0.65 | Meanwhile, no significant difference was found between the two groups on the dimension of ”Cognitive Load” (p > 0.05), indicating that the introduction of LLM did not impose additional cognitive burden on learners.",
+   "page": 19,
    "check": "fragments"
   },
   {
    "path": "tasks[0].results[12].stats",
-   "quote": "The control group (62 teams), representing traditional human-human collaboration, was permitted to use only standard tools such as online dictionaries and terminology databases.",
-   "page": 12,
+   "quote": "Cognitive Load | 2.84 ± 1.05 | 2.77 ± 1.12 | 0.45 | p = 0.65",
+   "page": 57,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[12].effect",
+   "quote": "Cognitive Load | 2.84 ± 1.05 | 2.77 ± 1.12 | 0.45 | p = 0.65",
+   "page": 57,
    "check": "page"
   },
   {
    "path": "tasks[0].results[13].stats",
-   "quote": "Group × Gender | 0.82 | (1, 368) | 0.366 | 0.002 | Regarding gender, the analysis revealed no significant interaction effect between the experimental condition and gender, F(1, 368) = 0.82, p = .366, 2hp= .002.",
-   "page": 28,
-   "check": "not_found"
-  },
-  {
-   "path": "tasks[0].results[13].effect",
-   "quote": "Group × Gender | 0.82 | (1, 368) | 0.366 | 0.002 | Regarding gender, the analysis revealed no significant interaction effect between the experimental condition and gender, F(1, 368) = 0.82, p = .366, 2hp= .002.",
-   "page": 28,
-   "check": "not_found"
+   "quote": "In the control group, the vast majority of decisions were based on ”peer consultation” (58.7%) and ”external resources” (41.3%). ... However, in the experimental group, ”AI recommendations” became the primary source of authority, accounting for 50.4% of decision-making, while ”peer consultation” dropped significantly to 28.4%, and the use of ”external resources” also dropped to 21.2%.",
+   "page": 23,
+   "check": "fragments"
   },
   {
    "path": "tasks[0].results[14].stats",
-   "quote": "Third-year undergraduate students | 3.50 ± 0.83 | 3.80 ± 0.79 | The efficiency gain was minimal for third-year undergraduates (3.80 vs. 3.50)...",
-   "page": 29,
+   "quote": "In the control group, the vast majority of decisions were based on ”peer consultation” (58.7%) and ”external resources” (41.3%). ... However, in the experimental group, ”AI recommendations” became the primary source of authority, accounting for 50.4% of decision-making, while ”peer consultation” dropped significantly to 28.4%, and the use of ”external resources” also dropped to 21.2%.",
+   "page": 23,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].results[14].effect",
+   "quote": "In the control group, the vast majority of decisions were based on ”peer consultation” (58.7%) and ”external resources” (41.3%). ... However, in the experimental group, ”AI recommendations” became the primary source of authority, accounting for 50.4% of decision-making, while ”peer consultation” dropped significantly to 28.4%, and the use of ”external resources” also dropped to 21.2%.",
+   "page": 23,
    "check": "fragments"
   },
   {
    "path": "tasks[0].results[15].stats",
-   "quote": "Third-year undergraduate students | 3.50 ± 0.83 | 3.80 ± 0.79 | The efficiency gain was minimal for third-year undergraduates (3.80 vs. 3.50)...",
-   "page": 29,
-   "check": "fragments"
-  },
-  {
-   "path": "tasks[0].results[15].effect",
-   "quote": "Third-year undergraduate students | 3.50 ± 0.83 | 3.80 ± 0.79 | The efficiency gain was minimal for third-year undergraduates (3.80 vs. 3.50)...",
-   "page": 29,
+   "quote": "In the control group, the vast majority of decisions were based on ”peer consultation” (58.7%) and ”external resources” (41.3%). ... However, in the experimental group, ”AI recommendations” became the primary source of authority, accounting for 50.4% of decision-making, while ”peer consultation” dropped significantly to 28.4%, and the use of ”external resources” also dropped to 21.2%.",
+   "page": 23,
    "check": "fragments"
   },
   {
    "path": "tasks[0].results[16].stats",
-   "quote": "Fourth-year undergraduate students | 3.55 ± 0.81 | 4.20 ± 0.75 | ...but this gap progressively widened for fourth-year undergraduates (4.20 vs. 3.55)...",
-   "page": 28,
+   "quote": "In the control group, the vast majority of decisions were based on ”peer consultation” (58.7%) and ”external resources” (41.3%). ... However, in the experimental group, ”AI recommendations” became the primary source of authority, accounting for 50.4% of decision-making, while ”peer consultation” dropped significantly to 28.4%, and the use of ”external resources” also dropped to 21.2%.",
+   "page": 23,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].results[16].effect",
+   "quote": "In the control group, the vast majority of decisions were based on ”peer consultation” (58.7%) and ”external resources” (41.3%). ... However, in the experimental group, ”AI recommendations” became the primary source of authority, accounting for 50.4% of decision-making, while ”peer consultation” dropped significantly to 28.4%, and the use of ”external resources” also dropped to 21.2%.",
+   "page": 23,
    "check": "fragments"
   },
   {
    "path": "tasks[0].results[17].stats",
-   "quote": "Fourth-year undergraduate students | 3.55 ± 0.81 | 4.20 ± 0.75 | ...but this gap progressively widened for fourth-year undergraduates (4.20 vs. 3.55)...",
-   "page": 28,
-   "check": "fragments"
-  },
-  {
-   "path": "tasks[0].results[17].effect",
-   "quote": "Fourth-year undergraduate students | 3.55 ± 0.81 | 4.20 ± 0.75 | ...but this gap progressively widened for fourth-year undergraduates (4.20 vs. 3.55)...",
+   "quote": "Male | 3.55 ± 0.85 | 4.51 ± 0.78 | Group (Main) | 45.12 | (1, 368) | <.001 | 0.109 | The mean scores for both male (M = 4.51±0.78) and female (M = 4.56±0.72) participants in the experimental group showed a similar, significant increase compared to their control group counterparts.",
    "page": 28,
    "check": "fragments"
   },
   {
    "path": "tasks[0].results[18].stats",
-   "quote": "First-year graduate | 3.60 ± 0.92 | 4.70 ± 0.85 | ...and was most pronounced for first-year (4.70 vs. 3.60)...",
+   "quote": "Male | 3.55 ± 0.85 | 4.51 ± 0.78 | Group (Main) | 45.12 | (1, 368) | <.001 | 0.109 | The mean scores for both male (M = 4.51±0.78) and female (M = 4.56±0.72) participants in the experimental group showed a similar, significant increase compared to their control group counterparts.",
+   "page": 28,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].results[18].effect",
+   "quote": "Male | 3.55 ± 0.85 | 4.51 ± 0.78 | Group (Main) | 45.12 | (1, 368) | <.001 | 0.109 | The mean scores for both male (M = 4.51±0.78) and female (M = 4.56±0.72) participants in the experimental group showed a similar, significant increase compared to their control group counterparts.",
    "page": 28,
    "check": "fragments"
   },
   {
    "path": "tasks[0].results[19].stats",
-   "quote": "First-year graduate | 3.60 ± 0.92 | 4.70 ± 0.85 | ...and was most pronounced for first-year (4.70 vs. 3.60)...",
-   "page": 28,
-   "check": "fragments"
+   "quote": "Male | 3.55 ± 0.85 | 4.51 ± 0.78",
+   "page": 60,
+   "check": "page"
   },
   {
    "path": "tasks[0].results[19].effect",
-   "quote": "First-year graduate | 3.60 ± 0.92 | 4.70 ± 0.85 | ...and was most pronounced for first-year (4.70 vs. 3.60)...",
-   "page": 28,
-   "check": "fragments"
+   "quote": "Male | 3.55 ± 0.85 | 4.51 ± 0.78",
+   "page": 60,
+   "check": "page"
   },
   {
    "path": "tasks[0].results[20].stats",
-   "quote": "Second-year graduate | 3.65 ± 0.95 | 4.95 ± 0.65 | ...and second-year graduate student (4.95 vs. 3.65).",
+   "quote": "Female | 3.58 ± 0.90 | 4.56 ± 0.72 | Gender (Main) | 0.45 | (1, 368) | 0.503 | 0.001 | The mean scores for both male (M = 4.51±0.78) and female (M = 4.56±0.72) participants in the experimental group showed a similar, significant increase compared to their control group counterparts.",
    "page": 28,
    "check": "fragments"
   },
   {
    "path": "tasks[0].results[21].stats",
-   "quote": "Second-year graduate | 3.65 ± 0.95 | 4.95 ± 0.65 | ...and second-year graduate student (4.95 vs. 3.65).",
+   "quote": "Female | 3.58 ± 0.90 | 4.56 ± 0.72 | Gender (Main) | 0.45 | (1, 368) | 0.503 | 0.001 | The mean scores for both male (M = 4.51±0.78) and female (M = 4.56±0.72) participants in the experimental group showed a similar, significant increase compared to their control group counterparts.",
    "page": 28,
    "check": "fragments"
   },
   {
    "path": "tasks[0].results[21].effect",
-   "quote": "Second-year graduate | 3.65 ± 0.95 | 4.95 ± 0.65 | ...and second-year graduate student (4.95 vs. 3.65).",
+   "quote": "Female | 3.58 ± 0.90 | 4.56 ± 0.72 | Gender (Main) | 0.45 | (1, 368) | 0.503 | 0.001 | The mean scores for both male (M = 4.51±0.78) and female (M = 4.56±0.72) participants in the experimental group showed a similar, significant increase compared to their control group counterparts.",
    "page": 28,
    "check": "fragments"
   },
   {
    "path": "tasks[0].results[22].stats",
-   "quote": "The control group (62 teams), representing traditional human-human collaboration, was permitted to use only standard tools such as online dictionaries and terminology databases.",
-   "page": 12,
+   "quote": "Female | 3.58 ± 0.90 | 4.56 ± 0.72",
+   "page": 60,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[22].effect",
+   "quote": "Female | 3.58 ± 0.90 | 4.56 ± 0.72",
+   "page": 60,
    "check": "page"
   },
   {
    "path": "tasks[0].results[23].stats",
-   "quote": "Group × Grade | 12.45 | (3, 364) | <.001 | 0.093 | In contrast, a significant interaction effect was found between the experimental group and grade level, F(3, 364) = 12.45, p < .001, 2hp= .093 suggesting that the LLM’s impact was moderated by academic seniority.",
+   "quote": "Gender | | | Group × Gender | 0.82 | (1, 368) | 0.366 | 0.002 | Regarding gender, the analysis revealed no significant interaction effect between the experimental condition and gender, F(1, 368) = 0.82, p = .366, 2hp= .002.",
+   "page": 28,
+   "check": "table_cells"
+  },
+  {
+   "path": "tasks[0].results[23].effect",
+   "quote": "Gender | | | Group × Gender | 0.82 | (1, 368) | 0.366 | 0.002 | Regarding gender, the analysis revealed no significant interaction effect between the experimental condition and gender, F(1, 368) = 0.82, p = .366, 2hp= .002.",
+   "page": 28,
+   "check": "table_cells"
+  },
+  {
+   "path": "tasks[0].results[24].stats",
+   "quote": "Third-year undergraduate students | 3.50 ± 0.83 | 3.80 ± 0.79 | Group (Main) | 52.34 | (1, 364) | <.001 | 0.126 | The efficiency gain was minimal for third-year undergraduates (3.80 vs. 3.50), but this gap progressively widened for fourth-year undergraduates (4.20 vs. 3.55), and was most pronounced for first-year (4.70 vs. 3.60) and second-year graduate student (4.95 vs. 3.65).",
    "page": 28,
    "check": "fragments"
   },
   {
-   "path": "tasks[0].results[23].effect",
-   "quote": "Group × Grade | 12.45 | (3, 364) | <.001 | 0.093 | In contrast, a significant interaction effect was found between the experimental group and grade level, F(3, 364) = 12.45, p < .001, 2hp= .093 suggesting that the LLM’s impact was moderated by academic seniority.",
+   "path": "tasks[0].results[25].stats",
+   "quote": "Third-year undergraduate students | 3.50 ± 0.83 | 3.80 ± 0.79 | Group (Main) | 52.34 | (1, 364) | <.001 | 0.126 | The efficiency gain was minimal for third-year undergraduates (3.80 vs. 3.50), but this gap progressively widened for fourth-year undergraduates (4.20 vs. 3.55), and was most pronounced for first-year (4.70 vs. 3.60) and second-year graduate student (4.95 vs. 3.65).",
+   "page": 28,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].results[25].effect",
+   "quote": "Third-year undergraduate students | 3.50 ± 0.83 | 3.80 ± 0.79 | Group (Main) | 52.34 | (1, 364) | <.001 | 0.126 | The efficiency gain was minimal for third-year undergraduates (3.80 vs. 3.50), but this gap progressively widened for fourth-year undergraduates (4.20 vs. 3.55), and was most pronounced for first-year (4.70 vs. 3.60) and second-year graduate student (4.95 vs. 3.65).",
+   "page": 28,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].results[26].stats",
+   "quote": "Third-year undergraduate students | 3.50 ± 0.83 | 3.80 ± 0.79",
+   "page": 60,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[26].effect",
+   "quote": "Third-year undergraduate students | 3.50 ± 0.83 | 3.80 ± 0.79",
+   "page": 60,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[27].stats",
+   "quote": "Fourth-year undergraduate students | 3.55 ± 0.81 | 4.20 ± 0.75 | Grade (Main) | 8.12 | (3, 364) | <.001 | 0.063 | The efficiency gain was minimal for third-year undergraduates (3.80 vs. 3.50), but this gap progressively widened for fourth-year undergraduates (4.20 vs. 3.55), and was most pronounced for first-year (4.70 vs. 3.60) and second-year graduate student (4.95 vs. 3.65).",
+   "page": 28,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].results[28].stats",
+   "quote": "Fourth-year undergraduate students | 3.55 ± 0.81 | 4.20 ± 0.75 | Grade (Main) | 8.12 | (3, 364) | <.001 | 0.063 | The efficiency gain was minimal for third-year undergraduates (3.80 vs. 3.50), but this gap progressively widened for fourth-year undergraduates (4.20 vs. 3.55), and was most pronounced for first-year (4.70 vs. 3.60) and second-year graduate student (4.95 vs. 3.65).",
+   "page": 28,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].results[28].effect",
+   "quote": "Fourth-year undergraduate students | 3.55 ± 0.81 | 4.20 ± 0.75 | Grade (Main) | 8.12 | (3, 364) | <.001 | 0.063 | The efficiency gain was minimal for third-year undergraduates (3.80 vs. 3.50), but this gap progressively widened for fourth-year undergraduates (4.20 vs. 3.55), and was most pronounced for first-year (4.70 vs. 3.60) and second-year graduate student (4.95 vs. 3.65).",
+   "page": 28,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].results[29].stats",
+   "quote": "Fourth-year undergraduate students | 3.55 ± 0.81 | 4.20 ± 0.75",
+   "page": 60,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[29].effect",
+   "quote": "Fourth-year undergraduate students | 3.55 ± 0.81 | 4.20 ± 0.75",
+   "page": 60,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[30].stats",
+   "quote": "First-year graduate | 3.60 ± 0.92 | 4.70 ± 0.85 | The efficiency gain was minimal for third-year undergraduates (3.80 vs. 3.50), but this gap progressively widened for fourth-year undergraduates (4.20 vs. 3.55), and was most pronounced for first-year (4.70 vs. 3.60) and second-year graduate student (4.95 vs. 3.65).",
+   "page": 29,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].results[31].stats",
+   "quote": "First-year graduate | 3.60 ± 0.92 | 4.70 ± 0.85 | The efficiency gain was minimal for third-year undergraduates (3.80 vs. 3.50), but this gap progressively widened for fourth-year undergraduates (4.20 vs. 3.55), and was most pronounced for first-year (4.70 vs. 3.60) and second-year graduate student (4.95 vs. 3.65).",
+   "page": 29,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].results[31].effect",
+   "quote": "First-year graduate | 3.60 ± 0.92 | 4.70 ± 0.85 | The efficiency gain was minimal for third-year undergraduates (3.80 vs. 3.50), but this gap progressively widened for fourth-year undergraduates (4.20 vs. 3.55), and was most pronounced for first-year (4.70 vs. 3.60) and second-year graduate student (4.95 vs. 3.65).",
+   "page": 28,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].results[32].stats",
+   "quote": "First-year graduate | 3.60 ± 0.92 | 4.70 ± 0.85",
+   "page": 60,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[32].effect",
+   "quote": "First-year graduate | 3.60 ± 0.92 | 4.70 ± 0.85",
+   "page": 60,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[33].stats",
+   "quote": "Second-year graduate | 3.65 ± 0.95 | 4.95 ± 0.65 | The efficiency gain was minimal for third-year undergraduates (3.80 vs. 3.50), but this gap progressively widened for fourth-year undergraduates (4.20 vs. 3.55), and was most pronounced for first-year (4.70 vs. 3.60) and second-year graduate student (4.95 vs. 3.65).",
+   "page": 29,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].results[34].stats",
+   "quote": "Second-year graduate | 3.65 ± 0.95 | 4.95 ± 0.65 | The efficiency gain was minimal for third-year undergraduates (3.80 vs. 3.50), but this gap progressively widened for fourth-year undergraduates (4.20 vs. 3.55), and was most pronounced for first-year (4.70 vs. 3.60) and second-year graduate student (4.95 vs. 3.65).",
+   "page": 29,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].results[34].effect",
+   "quote": "Second-year graduate | 3.65 ± 0.95 | 4.95 ± 0.65 | The efficiency gain was minimal for third-year undergraduates (3.80 vs. 3.50), but this gap progressively widened for fourth-year undergraduates (4.20 vs. 3.55), and was most pronounced for first-year (4.70 vs. 3.60) and second-year graduate student (4.95 vs. 3.65).",
+   "page": 28,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].results[35].stats",
+   "quote": "Second-year graduate | 3.65 ± 0.95 | 4.95 ± 0.65",
+   "page": 60,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[35].effect",
+   "quote": "Second-year graduate | 3.65 ± 0.95 | 4.95 ± 0.65",
+   "page": 60,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[36].stats",
+   "quote": "Grade Level | | | Group × Grade | 12.45 | (3, 364) | <.001 | 0.093 | In contrast, a significant interaction effect was found between the experimental group and grade level, F(3, 364) = 12.45, p < .001, 2hp= .093 suggesting that the LLM’s impact was moderated by academic seniority.",
+   "page": 28,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].results[36].effect",
+   "quote": "Grade Level | | | Group × Grade | 12.45 | (3, 364) | <.001 | 0.093 | In contrast, a significant interaction effect was found between the experimental group and grade level, F(3, 364) = 12.45, p < .001, 2hp= .093 suggesting that the LLM’s impact was moderated by academic seniority.",
    "page": 28,
    "check": "fragments"
   }
  ],
  "issues": [
   {
-   "path": "tasks[0].results[13].stats",
-   "code": "quote_not_found",
-   "severity": "fail",
-   "message": "quote not found in the PDF text (p. 28): \"Group × Gender | 0.82 | (1, 368) | 0.366 | 0.002 | Regarding gender, the analysis revealed no significant interaction ef\""
-  },
-  {
-   "path": "tasks[0].results[13].effect",
-   "code": "quote_not_found",
-   "severity": "fail",
-   "message": "quote not found in the PDF text (p. 28): \"Group × Gender | 0.82 | (1, 368) | 0.366 | 0.002 | Regarding gender, the analysis revealed no significant interaction ef\""
-  },
-  {
-   "path": "tasks[0].results[13].effect_type",
-   "code": "not_in_options",
-   "severity": "fail",
-   "message": "'partial eta-squared' is not a category of effect_type"
-  },
-  {
-   "path": "tasks[0].results[23].effect_type",
-   "code": "not_in_options",
-   "severity": "fail",
-   "message": "'partial eta-squared' is not a category of effect_type"
+   "path": "tasks[0].results[1].effect:n_obs",
+   "code": "n_not_in_quote",
+   "severity": "warn",
+   "message": "n_obs = 124 is not in the quote (counts are often stated elsewhere)"
   },
   {
    "severity": "warn",
-   "path": "estimates[E14]",
+   "path": "estimates[est_E3_2]",
+   "code": "source_row_unresolved",
+   "message": "source row unresolved: {'exhibit': 'Table 6', 'panel': 'Gender', 'column': '2ph', 'row': 'Group (Main)', 'page': 28}"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[est_E3_3]",
+   "code": "source_row_unresolved",
+   "message": "source row unresolved: {'exhibit': 'Table 6', 'panel': 'Grade Level', 'column': '2ph', 'row': 'Group (Main)', 'page': 28}"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[est_E3_4]",
+   "code": "source_row_unresolved",
+   "message": "source row unresolved: {'exhibit': 'Table 2', 'panel': None, 'column': 't-statistic', 'row': 'Perceived Collaboration Efficiency', 'page': 57}"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[est_E3_4]",
+   "code": "source_column_unresolved",
+   "message": "source column unresolved: {'exhibit': 'Table 2', 'panel': None, 'column': 't-statistic', 'row': 'Perceived Collaboration Efficiency', 'page': 57}"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[est_E3_4]",
+   "code": "source_page_off",
+   "message": "source page off: {'exhibit': 'Table 2', 'panel': None, 'column': 't-statistic', 'row': 'Perceived Collaboration Efficiency', 'page': 57}"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[est_E4_2]",
+   "code": "source_row_unresolved",
+   "message": "source row unresolved: {'exhibit': 'Table 2', 'panel': None, 'column': 't-statistic', 'row': 'Task Satisfaction', 'page': 57}"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[est_E4_2]",
+   "code": "source_column_unresolved",
+   "message": "source column unresolved: {'exhibit': 'Table 2', 'panel': None, 'column': 't-statistic', 'row': 'Task Satisfaction', 'page': 57}"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[est_E4_2]",
+   "code": "source_page_off",
+   "message": "source page off: {'exhibit': 'Table 2', 'panel': None, 'column': 't-statistic', 'row': 'Task Satisfaction', 'page': 57}"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[est_E5_2]",
+   "code": "source_row_unresolved",
+   "message": "source row unresolved: {'exhibit': 'Table 2', 'panel': None, 'column': 't-statistic', 'row': 'Cognitive Load', 'page': 57}"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[est_E5_2]",
+   "code": "source_column_unresolved",
+   "message": "source column unresolved: {'exhibit': 'Table 2', 'panel': None, 'column': 't-statistic', 'row': 'Cognitive Load', 'page': 57}"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[est_E5_2]",
+   "code": "source_page_off",
+   "message": "source page off: {'exhibit': 'Table 2', 'panel': None, 'column': 't-statistic', 'row': 'Cognitive Load', 'page': 57}"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[est_E12_2]",
+   "code": "source_row_unresolved",
+   "message": "source row unresolved: {'exhibit': 'Table 4', 'panel': 'Gender', 'column': 'Control Group (H-H) (M ± SD)', 'row': 'Male', 'page': 60}"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[est_E12_2]",
+   "code": "source_column_unresolved",
+   "message": "source column unresolved: {'exhibit': 'Table 4', 'panel': 'Gender', 'column': 'Control Group (H-H) (M ± SD)', 'row': 'Male', 'page': 60}"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[est_E12_2]",
+   "code": "source_page_off",
+   "message": "source page off: {'exhibit': 'Table 4', 'panel': 'Gender', 'column': 'Control Group (H-H) (M ± SD)', 'row': 'Male', 'page': 60}"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[est_E13_2]",
+   "code": "source_row_unresolved",
+   "message": "source row unresolved: {'exhibit': 'Table 4', 'panel': 'Gender', 'column': 'Control Group (H-H) (M ± SD)', 'row': 'Female', 'page': 60}"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[est_E13_2]",
+   "code": "source_column_unresolved",
+   "message": "source column unresolved: {'exhibit': 'Table 4', 'panel': 'Gender', 'column': 'Control Group (H-H) (M ± SD)', 'row': 'Female', 'page': 60}"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[est_E13_2]",
+   "code": "source_page_off",
+   "message": "source page off: {'exhibit': 'Table 4', 'panel': 'Gender', 'column': 'Control Group (H-H) (M ± SD)', 'row': 'Female', 'page': 60}"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[est_E15_2]",
+   "code": "source_row_unresolved",
+   "message": "source row unresolved: {'exhibit': 'Table 4', 'panel': 'Grade', 'column': 'Control Group (H-H) (M ± SD)', 'row': 'Third-year undergraduate students', 'page': 60}"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[est_E15_2]",
+   "code": "source_column_unresolved",
+   "message": "source column unresolved: {'exhibit': 'Table 4', 'panel': 'Grade', 'column': 'Control Group (H-H) (M ± SD)', 'row': 'Third-year undergraduate students', 'page': 60}"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[est_E15_2]",
+   "code": "source_page_off",
+   "message": "source page off: {'exhibit': 'Table 4', 'panel': 'Grade', 'column': 'Control Group (H-H) (M ± SD)', 'row': 'Third-year undergraduate students', 'page': 60}"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[est_E16_2]",
+   "code": "source_row_unresolved",
+   "message": "source row unresolved: {'exhibit': 'Table 4', 'panel': 'Grade', 'column': 'Control Group (H-H) (M ± SD)', 'row': 'Fourth-year undergraduate students', 'page': 60}"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[est_E16_2]",
+   "code": "source_column_unresolved",
+   "message": "source column unresolved: {'exhibit': 'Table 4', 'panel': 'Grade', 'column': 'Control Group (H-H) (M ± SD)', 'row': 'Fourth-year undergraduate students', 'page': 60}"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[est_E16_2]",
+   "code": "source_page_off",
+   "message": "source page off: {'exhibit': 'Table 4', 'panel': 'Grade', 'column': 'Control Group (H-H) (M ± SD)', 'row': 'Fourth-year undergraduate students', 'page': 60}"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[est_E17_2]",
+   "code": "source_row_unresolved",
+   "message": "source row unresolved: {'exhibit': 'Table 4', 'panel': 'Grade', 'column': 'Control Group (H-H) (M ± SD)', 'row': 'First-year graduate', 'page': 60}"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[est_E17_2]",
+   "code": "source_column_unresolved",
+   "message": "source column unresolved: {'exhibit': 'Table 4', 'panel': 'Grade', 'column': 'Control Group (H-H) (M ± SD)', 'row': 'First-year graduate', 'page': 60}"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[est_E17_2]",
+   "code": "source_page_off",
+   "message": "source page off: {'exhibit': 'Table 4', 'panel': 'Grade', 'column': 'Control Group (H-H) (M ± SD)', 'row': 'First-year graduate', 'page': 60}"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[est_E18_2]",
+   "code": "source_row_unresolved",
+   "message": "source row unresolved: {'exhibit': 'Table 4', 'panel': 'Grade', 'column': 'Control Group (H-H) (M ± SD)', 'row': 'Second-year graduate', 'page': 60}"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[est_E18_2]",
+   "code": "source_column_unresolved",
+   "message": "source column unresolved: {'exhibit': 'Table 4', 'panel': 'Grade', 'column': 'Control Group (H-H) (M ± SD)', 'row': 'Second-year graduate', 'page': 60}"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[est_E18_2]",
+   "code": "source_page_off",
+   "message": "source page off: {'exhibit': 'Table 4', 'panel': 'Grade', 'column': 'Control Group (H-H) (M ± SD)', 'row': 'Second-year graduate', 'page': 60}"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[est_E19_1]",
    "code": "source_row_unresolved",
    "message": "source row unresolved: {'exhibit': 'Table 6', 'panel': 'Grade Level', 'column': '2ph', 'row': 'Group × Grade', 'page': 28}"
   },
@@ -2621,16 +3895,10 @@
    "message": "column “Experimental Group (H-H-AI) (M ± SD)” of Table 3 is never cited although the panel is in use"
   },
   {
-   "severity": "info",
+   "severity": "warn",
    "path": "exhibits[Table 6].panels[0].rows[3]",
    "code": "exhibit_row_unreferenced",
    "message": "row “Grade Level” of Table 6 carries coefficients but no estimate cites it"
-  },
-  {
-   "severity": "warn",
-   "path": "exhibits[Table 6].panels[0].header[1]",
-   "code": "exhibit_column_unreferenced",
-   "message": "column “Control Group (H-H) (M ± SD)” of Table 6 is never cited although the panel is in use"
   },
   {
    "severity": "warn",
@@ -2649,6 +3917,108 @@
    "path": "exhibits[Table 6].panels[0].header[4]",
    "code": "exhibit_column_unreferenced",
    "message": "column “F” of Table 6 is never cited although the panel is in use"
+  },
+  {
+   "severity": "warn",
+   "path": "estimands[E12]",
+   "code": "no_main",
+   "message": "2 estimates, none marked main"
+  },
+  {
+   "severity": "warn",
+   "path": "estimands[E13]",
+   "code": "no_main",
+   "message": "2 estimates, none marked main"
+  },
+  {
+   "severity": "warn",
+   "path": "estimands[E14]",
+   "code": "no_main",
+   "message": "1 estimates, none marked main"
+  },
+  {
+   "severity": "warn",
+   "path": "estimands[E15]",
+   "code": "no_main",
+   "message": "2 estimates, none marked main"
+  },
+  {
+   "severity": "warn",
+   "path": "estimands[E16]",
+   "code": "no_main",
+   "message": "2 estimates, none marked main"
+  },
+  {
+   "severity": "warn",
+   "path": "estimands[E17]",
+   "code": "no_main",
+   "message": "2 estimates, none marked main"
+  },
+  {
+   "severity": "warn",
+   "path": "estimands[E18]",
+   "code": "no_main",
+   "message": "2 estimates, none marked main"
+  },
+  {
+   "severity": "warn",
+   "path": "estimands[E19]",
+   "code": "no_main",
+   "message": "1 estimates, none marked main"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[est_E3_4]",
+   "code": "duplicate_estimate",
+   "message": "same numbers as est_E3_1 under estimand E3"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[est_E4_2]",
+   "code": "duplicate_estimate",
+   "message": "same numbers as est_E4_1 under estimand E4"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[est_E5_2]",
+   "code": "duplicate_estimate",
+   "message": "same numbers as est_E5_1 under estimand E5"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[est_E12_2]",
+   "code": "duplicate_estimate",
+   "message": "same numbers as est_E12_1 under estimand E12"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[est_E13_2]",
+   "code": "duplicate_estimate",
+   "message": "same numbers as est_E13_1 under estimand E13"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[est_E15_2]",
+   "code": "duplicate_estimate",
+   "message": "same numbers as est_E15_1 under estimand E15"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[est_E16_2]",
+   "code": "duplicate_estimate",
+   "message": "same numbers as est_E16_1 under estimand E16"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[est_E17_2]",
+   "code": "duplicate_estimate",
+   "message": "same numbers as est_E17_1 under estimand E17"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[est_E18_2]",
+   "code": "duplicate_estimate",
+   "message": "same numbers as est_E18_1 under estimand E18"
   }
  ]
 }

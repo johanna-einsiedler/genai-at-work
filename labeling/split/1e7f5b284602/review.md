@@ -1,6 +1,6 @@
 # Split extraction, a trial — An eyecare foundation model for clinical assistance: a randomized controlled trial (1e7f5b284602)
 
-Four passes run 2026-11-17 02:04 with gemini-3.1-pro-preview, prompt version 6c23d30a34+afbb8492d2; 154,419 input and 128,569 output tokens, about $1.85. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-17 04:56 with gemini-3.1-pro-preview, prompt version 810861b1ac+afbb8492d2; 147,320 input and 119,422 output tokens, about $1.73. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -8,128 +8,141 @@ Four passes run 2026-11-17 02:04 with gemini-3.1-pro-preview, prompt version 6c2
 
 | id | name | description | sample | quote |
 |---|---|---|---|---|
-| T1 | Head-to-head VQA comparison | EyeFM-generated answers were compared with ophthalmologists' answers for visual question answering. | 300 pairs of VQA and ophthalmologists | p. 3 ✓ “In the head-to-head comparison for 300 pairs of VQA with ophthalmologists, EyeFM-generated answers scored higher summed rating” |
-| T2 | Multicountry reader study for common diseases | Ophthalmologists evaluated CFPs for vision-threatening eye diseases and DME, with or without AI assistance. | 32 ophthalmologists from six countries | p. 12 ✓ “The multicountry reader study included two tasks designed for imitating disease screening conducted in primary care settings.” |
-| T3 | Reader study for rare disease | Ophthalmologists diagnosed rare eye diseases from CFPs with or without EyeFM. | 6 ophthalmologists | p. 12 ✓ “Reader study for rare disease was conducted in PUMCH and SSPH, inviting six ophthalmologists (three junior and three senior) to give diagnoses” |
-| T4 | Reader study for image report writing | Ophthalmologists drafted FFA reports with or without EyeFM copilot. | 12 ophthalmologists | p. 12 ✓ “The reader study for image report invited 12 ophthalmologists ... to write FFA reports.” |
-| T5 | Real-world study in primary care center | Prospective real-world study for eye disease detection by a junior PCP. | 1 junior primary care provider and 137 participants | p. 5 ✓ “Real-world study (Experiment 2b) was conducted in a primary care center and a tertiary care center.” |
-| T6 | Real-world study in tertiary care center (CFP) | Prospective real-world study for eye disease detection by junior ophthalmologists using CFP. | 3 junior ophthalmologists and 504 participants | p. 6 ✓ “Confusion matrix of participants at tertiary care center receiving CFP examination by junior ophthalmologists.” |
-| T7 | Real-world study in tertiary care center (CFP + OCT) | Prospective real-world study for eye disease detection using both CFP and OCT. | 3 junior ophthalmologists and 180 participants | p. 5 ✓ “Among participants who underwent both CFP and OCT examination at the tertiary care center” |
-| T8 | Double-masked RCT for clinical evidence of EyeFM copilot | Randomized controlled trial evaluating the real-world clinical utility of EyeFM copilot in fundus disease screening and management. | 16 ophthalmologists and 668 participants | p. 5 ✓ “To provide evidence for the effectiveness of EyeFM copilot ... we conducted a double-masked RCT in the scenario of fundus disease screening” |
+| T1 | Multicountry reader study - Single-modality disease detection | Ophthalmologists conducted vision-threatening eye disease screening using single-modality color fundus photos. | 32 ophthalmologists | p. 12 ✓ “The multicountry reader study included two tasks... Task 1 is to conduct vision-threatening eye disease screening (including referable diabetic retinopathy, glaucoma suspect and AMD suspect) for each CFP” |
+| T2 | Multicountry reader study - Cross-modality DME detection | Ophthalmologists detected diabetic macular edema using color fundus photos or OCT images. | 32 ophthalmologists | p. 12 ✓ “task 2 is for detection of DME base on CFP with paired OCT. In both tasks, each ophthalmologist was required to give a diagnosis to the same 200 eyes” |
+| T3 | Reader study for rare disease diagnosis | Ophthalmologists provided the top two possible diagnoses for rare disease cases. | 6 ophthalmologists | p. 12 ✓ “Reader study for rare disease was conducted in PUMCH and SSPH, inviting six ophthalmologists (three junior and three senior) to give diagnoses with or without EyeFM copilot.” |
+| T4 | Reader study for image report writing | Ophthalmologists wrote fundus fluorescein angiography reports with and without AI assistance. | 12 ophthalmologists | p. 12 ✓ “The reader study for image report invited 12 ophthalmologists (six junior and six senior) from seven Chinese centers... to write FFA reports.” |
+| T5 | Real-world study - Primary care center CFP test | A junior primary care provider screened patients for common eye diseases using CFP. | 1 junior primary care provider and 137 participants | p. 12 ✓ “Real-world study (Experiment 2b) was conducted in a primary care center (Haikou Orthopaedics and Diabetes Hospital, China)... One junior primary care provider... participated” |
+| T6 | Real-world study - Tertiary care center CFP test | Junior ophthalmologists screened patients for common eye diseases using CFP only. | 3 junior ophthalmologists and 504 participants | p. 12 ✓ “a tertiary care center (Shanghai Health and Medical Centre, China). One junior primary care provider and three junior ophthalmologists participated, respectively.” |
+| T7 | Real-world study - Tertiary care center CFP + OCT test | Junior ophthalmologists diagnosed patients using both CFP and OCT examinations. | 3 junior ophthalmologists and 180 participants | p. 12 ✓ “a tertiary care center (Shanghai Health and Medical Centre, China). One junior primary care provider and three junior ophthalmologists participated, respectively.” |
+| T8 | Randomized Controlled Trial for fundus disease screening | Ophthalmologists screened and managed patients for fundus diseases using standard care or the EyeFM copilot. | 16 ophthalmologists and 668 participants | p. 5 ✓ “we conducted a double-masked RCT in the scenario of fundus disease screening among a high-risk population. A total of 668 participants were included in the trial.” |
+| T9 | Vision question answering comparison | Comparison of vision-related question answering performance between human experts and the EyeFM model. | 4 ophthalmologists | p. 3 ✓ “In the head-to-head comparison for 300 pairs of VQA with ophthalmologists, EyeFM-generated answers scored higher summed rating” |
 
 ### Arms
 
 | id | tasks | reference | control type | label | got | sample | n | n printed in | quote |
 |---|---|---|---|---|---|---|---|---|---|
-| C | T1 | yes | expert_benchmark | Ophthalmologists | Ophthalmologists answering visually based questions without AI assistance | Ophthalmologists | 1200 | p. 3 ✗ “n = 1200” | p. 3 ✓ “In the head-to-head comparison for 300 pairs of VQA with ophthalmologists” |
-| T1 | T1 |  |  | EyeFM | EyeFM generating answers alone | AI model | 300 | p. 3 ✗ “n = 300” | p. 3 ✓ “EyeFM-generated answers scored higher summed rating” |
-| C2 | T2 | yes | no_ai_concurrent | No AI | Ophthalmologists reading CFPs without AI assistance | 32 ophthalmologists |  |  | p. 3 ✓ “Compared to performing alone, ophthalmologists with EyeFM copilot showed a significant increase in sensitivity” |
-| C3 | T2 | yes | no_ai_concurrent | OCT alone | Ophthalmologists reading OCT directly without AI | 32 ophthalmologists |  |  | p. 5 ✓ “ophthalmologists reading CFP with EyeFM copilot showed higher specificity ... and spent less time comparing with reading OCT alone” |
-| T2 | T2 |  |  | EyeFM aided (original) | Ophthalmologists reading CFPs with original EyeFM copilot | 32 ophthalmologists |  |  | p. 8 ✓ “ophthalmologists with the assistance of the EyeFM original version” |
-| T3 | T2 |  |  | EyeFM aided (human-in-the-loop) | Ophthalmologists reading CFPs with human-in-the-loop EyeFM copilot | 32 ophthalmologists |  |  | p. 3 ✓ “increased sensitivity was found when ophthalmologists were copiloted by the human-in-the-loop version of EyeFM compared to the original version.” |
-| C4 | T2 | yes | ai_alone | EyeFM model (original) | Original EyeFM model predicting alone | AI model |  |  | p. 8 ✓ “the human-in-the-loop feedback allows EyeFM to evolve continually (65.0% versus 57.1% for glaucoma, P < 0.001) by learning from clinicians in practice.” |
-| T4 | T2 |  |  | EyeFM model (human-in-the-loop) | Human-in-the-loop EyeFM model predicting alone | AI model |  |  | p. 8 ✓ “the human-in-the-loop feedback allows EyeFM to evolve continually (65.0% versus 57.1% for glaucoma, P < 0.001) by learning from clinicians in practice.” |
-| C5 | T3 | yes | no_ai_concurrent | No AI | Ophthalmologists diagnosing rare diseases without copilot | 6 ophthalmologists |  |  | p. 5 ✓ “ophthalmologists with EyeFM copilot also showed increased accuracy in rare disease diagnosis test when compared to ophthalmologists without copilot” |
-| T5 | T3 |  |  | EyeFM aided | Ophthalmologists diagnosing rare diseases with EyeFM copilot | 6 ophthalmologists |  |  | p. 5 ✓ “ophthalmologists with EyeFM copilot also showed increased accuracy in rare disease diagnosis test” |
-| C6 | T4 | yes | no_ai_concurrent | No AI | Ophthalmologists drafting reports without AI | 12 ophthalmologists |  |  | p. 5 ✓ “image reports written by ophthalmologists with EyeFM copilot showed higher summed rating ... compared to those written by ophthalmologists alone” |
-| T6 | T4 |  |  | EyeFM aided | Ophthalmologists drafting reports with EyeFM copilot | 12 ophthalmologists |  |  | p. 5 ✓ “image reports written by ophthalmologists with EyeFM copilot showed higher summed rating” |
-| C7 | T5 | yes | no_ai_prior | Unassisted arm (Jan) | Diagnosis by junior primary care provider without AI | 1 junior primary care provider |  |  | p. 12 ✓ “Participants evaluated from 1 January to 31 January 2024 (the first month of the study period) were included in the unassisted arm, receiving diagnosis by junior eyecare providers alone” |
-| T7 | T5 |  |  | EyeFM arm (Feb) | Diagnosis by junior primary care provider with EyeFM | 1 junior primary care provider |  |  | p. 12 ✓ “Participants evaluated from 1 February to 29 February 2024 (the later month of the study period) were included in the EyeFM arm, receiving diagnosis by junior eyecare providers with EyeFM copilot.” |
-| C8 | T6 | yes | no_ai_prior | Unassisted arm (Jan) | Diagnosis by junior ophthalmologists using CFP without AI | 3 junior ophthalmologists | 308 | p. 6 ✓ “CFP only: 308 participants, 504 eyes” | p. 6 ✓ “Confusion matrix of participants at tertiary care center receiving CFP examination by junior ophthalmologists.” |
-| T8 | T6 |  |  | EyeFM arm (Feb) | Diagnosis by junior ophthalmologists using CFP with EyeFM | 3 junior ophthalmologists | 196 | p. 6 ✓ “CFP only: 196 participants, 325 eyes” | p. 6 ✓ “EyeFM arm” |
-| C9 | T7 | yes | no_ai_prior | Unassisted arm (Jan) | Diagnosis by junior ophthalmologists using CFP and OCT without AI | 3 junior ophthalmologists | 205 | p. 5 ✓ “unassisted arm (n = 205)” | p. 5 ✓ “those in the EyeFM arm (n = 133) had higher diagnosis accuracy for all three diseases when compared to those in the unassisted arm (n = 205)” |
-| T9 | T7 |  |  | EyeFM arm (Feb) | Diagnosis by junior ophthalmologists using CFP and OCT with EyeFM | 3 junior ophthalmologists | 133 | p. 5 ✓ “EyeFM arm (n = 133)” | p. 5 ✓ “those in the EyeFM arm (n = 133) had higher diagnosis accuracy” |
-| C10 | T8 | yes | no_ai_concurrent | Control group | Standard screening by ophthalmologists alone | 16 ophthalmologists | 334 | p. 2 ✓ “Allocated to control group and received fundus disease screening from ophthalmologists (n = 334)” | p. 2 ✓ “Allocated to control group and received fundus disease screening from ophthalmologists (n = 334)” |
-| T10 | T8 |  |  | Intervention group | Screening by ophthalmologists with EyeFM copilot | 16 ophthalmologists | 334 | p. 2 ✓ “Allocated to intervention group and received fundus disease screening from ophthalmologists with EyeFM copilot (n = 334)” | p. 2 ✓ “Allocated to intervention group and received fundus disease screening from ophthalmologists with EyeFM copilot (n = 334)” |
+| C | T1 | yes | no_ai_concurrent | No AI | Ophthalmologists performing alone without copilot | Ophthalmologists | 32 | p. 12 ✓ “we invited 32 ophthalmologists from six countries” | p. 3 ✓ “Compared to performing alone, ophthalmologists with EyeFM copilot showed a significant increase in sensitivity” |
+| T1 | T1 |  |  | EyeFM aided (original) | Ophthalmologists assisted by the original version of EyeFM copilot | Ophthalmologists | 32 | p. 12 ✓ “we invited 32 ophthalmologists from six countries” | p. 3 ✓ “increased sensitivity was found when ophthalmologists were copiloted by the human-in-the-loop version of EyeFM compared to the original version.” |
+| T2 | T1 |  |  | EyeFM aided (human-in-the-loop) | Ophthalmologists assisted by the human-in-the-loop version of EyeFM copilot | Ophthalmologists | 32 | p. 12 ✓ “we invited 32 ophthalmologists from six countries” | p. 3 ✓ “increased sensitivity was found when ophthalmologists were copiloted by the human-in-the-loop version of EyeFM compared to the original version.” |
+| C2 | T2 | yes | no_ai_concurrent | No AI (CFP) | Ophthalmologists reading CFP alone without copilot | Ophthalmologists | 32 | p. 12 ✓ “we invited 32 ophthalmologists from six countries” | p. 3 ✓ “For cross-modality disease detection, compared to ophthalmologists alone... ophthalmologists with EyeFM copilot showed increased sensitivity” |
+| C3 | T2 | yes | placebo_tool | OCT directly | Ophthalmologists reading OCT directly | Ophthalmologists | 32 | p. 12 ✓ “we invited 32 ophthalmologists from six countries” | p. 5 ✓ “Although this sensitivity was still lower than reading OCT directly, ophthalmologists reading CFP with EyeFM copilot showed higher specificity” |
+| T3 | T2 |  |  | CFP + EyeFM | Ophthalmologists reading CFP with EyeFM copilot | Ophthalmologists | 32 | p. 12 ✓ “we invited 32 ophthalmologists from six countries” | p. 5 ✓ “ophthalmologists reading CFP with EyeFM copilot showed higher specificity... and spent less time comparing with reading OCT alone” |
+| C4 | T3 | yes | no_ai_concurrent | Without copilot | Ophthalmologists without EyeFM copilot | Ophthalmologists | 6 | p. 12 ✓ “inviting six ophthalmologists (three junior and three senior)” | p. 5 ✓ “when compared to ophthalmologists without copilot (Supplementary Table 9).” |
+| T4 | T3 |  |  | With EyeFM copilot | Ophthalmologists with EyeFM copilot | Ophthalmologists | 6 | p. 12 ✓ “inviting six ophthalmologists (three junior and three senior)” | p. 5 ✓ “ophthalmologists with EyeFM copilot also showed increased accuracy in rare disease diagnosis test” |
+| C5 | T4 | yes | no_ai_concurrent | Unaided | Ophthalmologists writing reports unaided | Ophthalmologists | 12 | p. 12 ✓ “invited 12 ophthalmologists (six junior and six senior)” | p. 12 ✓ “20 were randomly chosen to be provided with EyeFM-generated reports as facilitation, whereas the other 20 were left unaided.” |
+| T5 | T4 |  |  | EyeFM aided | Ophthalmologists writing reports with EyeFM copilot | Ophthalmologists | 12 | p. 12 ✓ “invited 12 ophthalmologists (six junior and six senior)” | p. 5 ✓ “image reports written by ophthalmologists with EyeFM copilot showed higher summed rating” |
+| C6 | T5 | yes | no_ai_prior | Unassisted arm (Jan.) | Primary care provider evaluating patients without AI assistance in January | Primary care provider and participants | 77 | p. 6 ✓ “Unassisted arm (Jan.) 77 participants, 133 eyes” | p. 12 ✓ “Participants evaluated from 1 January to 31 January 2024 (the first month of the study period) were included in the unassisted arm” |
+| T6 | T5 |  |  | EyeFM arm (Feb.) | Primary care provider evaluating patients with EyeFM assistance in February | Primary care provider and participants | 60 | p. 6 ✓ “EyeFM arm (Feb.) 60 participants, 98 eyes” | p. 12 ✓ “Participants evaluated from 1 February to 29 February 2024 (the later month of the study period) were included in the EyeFM arm” |
+| C7 | T6 | yes | no_ai_prior | Unassisted arm (CFP only) | Junior ophthalmologists evaluating CFP patients without AI in January | Junior ophthalmologists and participants | 308 | p. 6 ✓ “CFP only: 308 participants, 504 eyes” | p. 5 ✓ “Among participants who underwent CFP examination only, the sensitivity for common eye diseases was higher in the EyeFM arm than in the unassisted arm” |
+| T7 | T6 |  |  | EyeFM arm (CFP only) | Junior ophthalmologists evaluating CFP patients with EyeFM in February | Junior ophthalmologists and participants | 196 | p. 6 ✓ “CFP only: 196 participants, 325 eyes” | p. 5 ✓ “the sensitivity for common eye diseases was higher in the EyeFM arm than in the unassisted arm at both centers” |
+| C8 | T7 | yes | no_ai_prior | Unassisted arm (CFP + OCT) | Junior ophthalmologists evaluating CFP and OCT patients without AI in January | Junior ophthalmologists and participants | 205 | p. 5 ✓ “unassisted arm (n = 205)” | p. 5 ✓ “Among participants who underwent both CFP and OCT examination at the tertiary care center, those in the EyeFM arm (n = 133) had higher diagnosis accuracy for all three diseases when compared to those in the unassisted arm (n = 205)” |
+| T8 | T7 |  |  | EyeFM arm (CFP + OCT) | Junior ophthalmologists evaluating CFP and OCT patients with EyeFM in February | Junior ophthalmologists and participants | 133 | p. 5 ✓ “those in the EyeFM arm (n = 133)” | p. 5 ✓ “those in the EyeFM arm (n = 133) had higher diagnosis accuracy” |
+| C9 | T8 | yes | no_ai_concurrent | Control group | Standard fundus disease screening from ophthalmologists without EyeFM | Ophthalmologists and participants | 334 | p. 2 ✓ “Allocated to control group and received fundus disease screening from ophthalmologists (n = 334)” | p. 2 ✓ “Allocated to control group and received fundus disease screening from ophthalmologists (n = 334)” |
+| T9 | T8 |  |  | Intervention group | Fundus disease screening from ophthalmologists using EyeFM copilot | Ophthalmologists and participants | 334 | p. 2 ✓ “Allocated to intervention group and received fundus disease screening from ophthalmologists with EyeFM copilot (n = 334)” | p. 2 ✓ “Allocated to intervention group and received fundus disease screening from ophthalmologists with EyeFM copilot (n = 334)” |
+| C10 | T9 | yes | expert_benchmark | Ophthalmologists | Ophthalmologists performing VQA without AI | Ophthalmologists | 4 | p. 12 ✓ “Two junior ophthalmologists and two senior ophthalmologists” | p. 12 ✓ “Two junior ophthalmologists and two senior ophthalmologists were invited to participate in the head-to-head comparison with EyeFM.” |
+| T10 | T9 |  |  | EyeFM model | Answers generated by the EyeFM model autonomously | AI Model |  |  | p. 3 ✓ “EyeFM-generated answers scored higher summed rating” |
 
 ### Outcomes
 
 | id | measure | unit | better | class | kind | finding type | measured on | how measured | quote |
 |---|---|---|---|---|---|---|---|---|---|
-| o_vqa_rating | Summed rating | score | up | performance | rating | productivity_quality | output | five-class Likert scales evaluated by an expert panel | p. 3 ✓ “scored higher summed rating (15 (interquartile range (IQR) 12–15), n = 300 versus 13 (IQR 11–15), n = 1200; P < 0.001), owing to higher empathy” |
-| o_2a_sens_amd | Sensitivity for AMD suspect | % | up | performance | pass_rate | productivity_quality | worker | assessed through ICD-10 codes and reviewed by three ophthalmologists | p. 3 ✓ “ophthalmologists with EyeFM copilot showed a significant increase in sensitivity for detecting common eye diseases (including referable diabetic retinopathy, glaucoma suspect and AMD suspect) from CFP” |
-| o_2a_spec_amd | Specificity for AMD suspect | % | up | performance | pass_rate | productivity_quality | worker | assessed through ICD-10 codes and reviewed by three ophthalmologists | p. 3 ✓ “with no significant difference in specificity” |
-| o_2a_sens_gla | Sensitivity for glaucoma suspect | % | up | performance | pass_rate | productivity_quality | worker | assessed through ICD-10 codes and reviewed by three ophthalmologists | p. 3 ✓ “ophthalmologists with EyeFM copilot showed a significant increase in sensitivity for detecting common eye diseases (including referable diabetic retinopathy, glaucoma suspect and AMD suspect) from CFP” |
-| o_2a_spec_gla | Specificity for glaucoma suspect | % | up | performance | pass_rate | productivity_quality | worker | assessed through ICD-10 codes and reviewed by three ophthalmologists | p. 3 ✓ “with no significant difference in specificity” |
-| o_2a_sens_dr | Sensitivity for referable diabetic retinopathy | % | up | performance | pass_rate | productivity_quality | worker | assessed through ICD-10 codes and reviewed by three ophthalmologists | p. 3 ✓ “ophthalmologists with EyeFM copilot showed a significant increase in sensitivity for detecting common eye diseases (including referable diabetic retinopathy, glaucoma suspect and AMD suspect) from CFP” |
-| o_2a_spec_dr | Specificity for referable diabetic retinopathy | % | up | performance | pass_rate | productivity_quality | worker | assessed through ICD-10 codes and reviewed by three ophthalmologists | p. 3 ✓ “with no significant difference in specificity” |
-| o_2a_sens_dme | Sensitivity for cross-modality DME detection | % | up | performance | pass_rate | productivity_quality | worker | assessed through ICD-10 codes and reviewed by three ophthalmologists | p. 3 ✓ “ophthalmologists with EyeFM copilot showed increased sensitivity (59.0% ... ) for ciDME, which was difficult to detect on CFP.” |
-| o_2a_spec_dme | Specificity for cross-modality DME detection | % | up | performance | pass_rate | productivity_quality | worker | assessed through ICD-10 codes and reviewed by three ophthalmologists | p. 5 ✓ “ophthalmologists reading CFP with EyeFM copilot showed higher specificity (94.3% ... versus 90.5% ...)” |
-| o_2a_time | Time taken to assess each eye | seconds | down | performance | duration | productivity_time | worker | timer | p. 5 ✓ “spent less time comparing with reading OCT alone” |
-| o_rare_acc | Accuracy in rare disease diagnosis test | % | up | performance | pass_rate | productivity_quality | worker | correct/incorrect binary evaluation by two ophthalmologists against ground truth | p. 5 ✓ “showed increased accuracy in rare disease diagnosis test when compared to ophthalmologists without copilot” |
-| o_report_rating | Summed rating for image reports | score | up | performance | rating | productivity_quality | output | graded by an expert panel | p. 5 ✓ “image reports written by ophthalmologists with EyeFM copilot showed higher summed rating (Fig. 3b and Supplementary Table 10)” |
-| o_report_time | Time taken to write each report | seconds | down | performance | duration | productivity_time | worker | timer | p. 5 ✓ “with an average of 63.3 ... fewer seconds taken for each report.” |
-| o_report_factual | Factual error rating | proportion graded as class | up | performance | rating | productivity_quality | output | graded into three classes by expert panel | p. 5 ✓ “Quality of image reports was measured in four axes ... Factual error” |
-| o_report_harm | Potential harm rating | proportion graded as class | up | performance | rating | productivity_quality | output | graded into three classes by expert panel | p. 5 ✓ “Quality of image reports was measured in four axes ... Potential harm” |
-| o_report_incomplete | Incomplete information rating | proportion graded as class | up | performance | rating | productivity_quality | output | graded into three classes by expert panel | p. 5 ✓ “Quality of image reports was measured in four axes ... Incomplete information” |
-| o_report_unrelated | Unrelated information rating | proportion graded as class | up | performance | rating | productivity_quality | output | graded into three classes by expert panel | p. 5 ✓ “Quality of image reports was measured in four axes ... Unrelated information” |
-| o_2b_sens_common | Sensitivity for common eye diseases | % | up | performance | pass_rate | productivity_quality | worker | clinical diagnosis from senior ophthalmologists as supervisors | p. 5 ✓ “Among participants who underwent CFP examination only, the sensitivity for common eye diseases was higher in the EyeFM arm than in the unassisted arm at both centers” |
-| o_2b_acc_dr | Diagnosis accuracy for referable diabetic retinopathy | % | up | performance | pass_rate | productivity_quality | worker | clinical diagnosis from senior ophthalmologists | p. 5 ✓ “had higher diagnosis accuracy for all three diseases ... P = 0.022 for referable diabetic retinopathy” |
-| o_2b_acc_gla | Diagnosis accuracy for glaucoma | % | up | performance | pass_rate | productivity_quality | worker | clinical diagnosis from senior ophthalmologists | p. 5 ✓ “P = 0.043 for glaucoma” |
-| o_2b_acc_amd | Diagnosis accuracy for AMD | % | up | performance | pass_rate | productivity_quality | worker | clinical diagnosis from senior ophthalmologists | p. 5 ✓ “P = 0.035 for AMD” |
-| o_2b_time | Decreased time consumption | seconds | down | performance | duration | productivity_time | worker | timer | p. 5 ✓ “Decreased time consumption was found in both conditions” |
-| o_3_correct_diag | Correct diagnosis rate | % | up | performance | pass_rate | productivity_quality | worker | assessment by consultant-level reviewers based on CFP+OCT | p. 6 ✓ “the correct diagnosis rate was significantly higher in the intervention group ... compared to the control group” |
-| o_3_correct_ref | Correct referral rate | % | up | performance | pass_rate | productivity_quality | worker | assessment by consultant-level reviewers based on CFP+OCT | p. 6 ✓ “the correct referral rate showed the same trend” |
-| o_3_correct_combined | Correct diagnosis rate for participants with combined diseases | % | up | performance | pass_rate | productivity_quality | worker | assessment by consultant-level reviewers based on CFP+OCT | p. 6 ✓ “the intervention group showed a higher correct diagnosis rate for participants with combined diseases” |
-| o_3_sens_dr | Diagnosis sensitivity for DR | % | up | performance | pass_rate | productivity_quality | worker | assessment by consultant-level reviewers based on CFP+OCT | p. 7 ✓ “Detailed diagnosis sensitivity for the seven major eye diseases among all participants in the control and intervention groups.” |
-| o_3_sens_gla | Diagnosis sensitivity for GLA | % | up | performance | pass_rate | productivity_quality | worker | assessment by consultant-level reviewers based on CFP+OCT | p. 7 ✓ “Detailed diagnosis sensitivity for the seven major eye diseases among all participants in the control and intervention groups.” |
-| o_3_sens_amd | Diagnosis sensitivity for AMD | % | up | performance | pass_rate | productivity_quality | worker | assessment by consultant-level reviewers based on CFP+OCT | p. 7 ✓ “Detailed diagnosis sensitivity for the seven major eye diseases among all participants in the control and intervention groups.” |
-| o_3_sens_mmd | Diagnosis sensitivity for MMD | % | up | performance | pass_rate | productivity_quality | worker | assessment by consultant-level reviewers based on CFP+OCT | p. 7 ✓ “Detailed diagnosis sensitivity for the seven major eye diseases among all participants in the control and intervention groups.” |
-| o_3_sens_dme | Diagnosis sensitivity for DME | % | up | performance | pass_rate | productivity_quality | worker | assessment by consultant-level reviewers based on CFP+OCT | p. 7 ✓ “Detailed diagnosis sensitivity for the seven major eye diseases among all participants in the control and intervention groups.” |
-| o_3_sens_em | Diagnosis sensitivity for EM | % | up | performance | pass_rate | productivity_quality | worker | assessment by consultant-level reviewers based on CFP+OCT | p. 7 ✓ “Detailed diagnosis sensitivity for the seven major eye diseases among all participants in the control and intervention groups.” |
-| o_3_sens_mh | Diagnosis sensitivity for MH | % | up | performance | pass_rate | productivity_quality | worker | assessment by consultant-level reviewers based on CFP+OCT | p. 7 ✓ “Detailed diagnosis sensitivity for the seven major eye diseases among all participants in the control and intervention groups.” |
-| o_3_score_overall | Standardization score of reports | score | up | performance | rating | productivity_quality | output | graded according to clinical guidelines by three graders | p. 6 ✓ “the standardization score of reports was significantly higher in the intervention group compared to the control group” |
-| o_3_score_exam_comp | Completeness score for examination suggestion | score | up | performance | rating | productivity_quality | output | five-class Likert scales by three graders | p. 6 ✓ “Improvement was significant for both examination suggestions and management suggestions in all four grading axes, including completeness, correctness, necessity and safety” |
-| o_3_score_exam_corr | Correctness score for examination suggestion | score | up | performance | rating | productivity_quality | output | five-class Likert scales by three graders | p. 6 ✓ “Improvement was significant for both examination suggestions and management suggestions in all four grading axes, including completeness, correctness, necessity and safety” |
-| o_3_score_exam_nec | Necessity score for examination suggestion | score | up | performance | rating | productivity_quality | output | five-class Likert scales by three graders | p. 6 ✓ “Improvement was significant for both examination suggestions and management suggestions in all four grading axes, including completeness, correctness, necessity and safety” |
-| o_3_score_exam_safe | Safety score for examination suggestion | score | up | performance | rating | productivity_quality | output | five-class Likert scales by three graders | p. 6 ✓ “Improvement was significant for both examination suggestions and management suggestions in all four grading axes, including completeness, correctness, necessity and safety” |
-| o_3_score_mgmt_comp | Completeness score for management suggestion | score | up | performance | rating | productivity_quality | output | five-class Likert scales by three graders | p. 6 ✓ “Improvement was significant for both examination suggestions and management suggestions in all four grading axes, including completeness, correctness, necessity and safety” |
-| o_3_score_mgmt_corr | Correctness score for management suggestion | score | up | performance | rating | productivity_quality | output | five-class Likert scales by three graders | p. 6 ✓ “Improvement was significant for both examination suggestions and management suggestions in all four grading axes, including completeness, correctness, necessity and safety” |
-| o_3_score_mgmt_nec | Necessity score for management suggestion | score | up | performance | rating | productivity_quality | output | five-class Likert scales by three graders | p. 6 ✓ “Improvement was significant for both examination suggestions and management suggestions in all four grading axes, including completeness, correctness, necessity and safety” |
-| o_3_score_mgmt_safe | Safety score for management suggestion | score | up | performance | rating | productivity_quality | output | five-class Likert scales by three graders | p. 6 ✓ “Improvement was significant for both examination suggestions and management suggestions in all four grading axes, including completeness, correctness, necessity and safety” |
-| o_3_satisfaction | Patient satisfaction with the screening experience | score | up | subjective |  | secondary_outcome | recipient | self-reported on a five-class Likert scale | p. 6 ✓ “Participants in the intervention and control groups expressed similar satisfaction regarding the screening experience (P = 0.911).” |
-| o_3_comp_mgmt | Patient compliance with self-management suggestions | % | up | behaviour |  | other | recipient | self-reported via telephone follow-up | p. 6 ✓ “Participants in the intervention group showed significantly higher compliance with self-management suggestions compared to the control group” |
-| o_3_comp_ref | Patient compliance with referral suggestion | % | up | behaviour |  | other | recipient | self-reported via telephone follow-up | p. 6 ✓ “as well as higher compliance with referral suggestion” |
+| O_Sens | Sensitivity | Rate | up | performance | pass_rate | productivity_quality | worker | calculated by comparing diagnoses with the reference standard | p. 3 ✓ “increase in sensitivity for detecting common eye diseases” |
+| O_Spec | Specificity | Rate | up | performance | pass_rate | productivity_quality | worker | calculated by comparing diagnoses with the reference standard | p. 3 ✓ “with no significant difference in specificity” |
+| O_Time | Time taken | Seconds | down | performance | duration | productivity_time | worker | measured in seconds using a timer or system log | p. 5 ✓ “Time taken for each ophthalmologist to assess each eye” |
+| O_Acc | Accuracy | Rate | up | performance | pass_rate | productivity_quality | worker | calculated by comparing diagnoses with the reference standard | p. 5 ✓ “increased accuracy in rare disease diagnosis test” |
+| O_Sum_Rat | Summed rating | Score | up | performance | rating | productivity_quality | output | graded on three classes for four axes by an expert panel | p. 5 ✓ “image reports written by ophthalmologists with EyeFM copilot showed higher summed rating” |
+| O_Fac_Err | Factual error | Proportion | down | performance | error_count | productivity_quality | output | graded into three classes by an expert panel | p. 5 ✓ “Quality of image reports was measured in four axes... Factual error” |
+| O_Pot_Harm | Potential harm | Proportion | down | performance | rating | productivity_quality | output | graded into three classes by an expert panel | p. 5 ✓ “Quality of image reports was measured in four axes... Potential harm” |
+| O_Inc_Info | Incomplete information | Proportion | down | performance | rating | productivity_quality | output | graded into three classes by an expert panel | p. 5 ✓ “Quality of image reports was measured in four axes... Incomplete information” |
+| O_Unr_Info | Unrelated information | Proportion | down | performance | rating | productivity_quality | output | graded into three classes by an expert panel | p. 5 ✓ “Quality of image reports was measured in four axes... Unrelated information” |
+| O_Diag_Acc | Diagnosis accuracy | Rate | up | performance | pass_rate | productivity_quality | worker | calculated by comparing diagnoses with the clinical diagnosis reference | p. 5 ✓ “had higher diagnosis accuracy for all three diseases” |
+| O_Cor_Diag | Correct diagnosis rate | Rate | up | performance | pass_rate | productivity_quality | worker | calculated by comparing diagnosis with consultant-level reviewer standard | p. 6 ✓ “the correct diagnosis rate was significantly higher in the intervention group” |
+| O_Cor_Ref | Correct referral rate | Rate | up | performance | pass_rate | productivity_quality | worker | calculated by comparing referral with consultant-level reviewer standard | p. 6 ✓ “and the correct referral rate showed the same trend” |
+| O_Diag_Sens | Diagnosis sensitivity | Rate | up | performance | pass_rate | productivity_quality | worker | calculated by comparing diagnoses with consultant-level reviewer standard | p. 6 ✓ “The intervention group showed significant improvement in diagnostic accuracy... Diagnosis sensitivity for each of the seven major eye diseases” |
+| O_Std_Score | Standardization score of reports | Score | up | performance | rating | productivity_quality | output | graded by three graders on five-class Likert scales | p. 6 ✓ “the standardization score of reports was significantly higher in the intervention group” |
+| O_Comp | Completeness | Score | up | performance | rating | productivity_quality | output | graded on a five-class Likert scale by graders | p. 6 ✓ “in all four grading axes, including completeness, correctness, necessity and safety” |
+| O_Corr | Correctness | Score | up | performance | rating | productivity_quality | output | graded on a five-class Likert scale by graders | p. 6 ✓ “in all four grading axes, including completeness, correctness, necessity and safety” |
+| O_Nec | Necessity | Score | up | performance | rating | productivity_quality | output | graded on a five-class Likert scale by graders | p. 6 ✓ “in all four grading axes, including completeness, correctness, necessity and safety” |
+| O_Saf | Safety | Score | up | performance | rating | productivity_quality | output | graded on a five-class Likert scale by graders | p. 6 ✓ “in all four grading axes, including completeness, correctness, necessity and safety” |
+| O_Pat_Sat | Patient satisfaction | Score | up | subjective |  | secondary_outcome | recipient | self-reported on a five-class Likert scale | p. 6 ✓ “Participants in the intervention and control groups expressed similar satisfaction regarding the screening experience” |
+| O_Comp_Man | Compliance with self-management suggestions | Rate | up | behaviour |  | other | recipient | self-reported via mobile follow-up | p. 6 ✓ “higher compliance with self-management suggestions compared to the control group” |
+| O_Comp_Ref | Compliance with referral suggestion | Rate | up | behaviour |  | other | recipient | self-reported via mobile follow-up | p. 6 ✓ “as well as higher compliance with referral suggestion” |
+| O_VQA_Emp | Empathy | Score | up | performance | rating | productivity_quality | output | evaluated on a five-class Likert scale | p. 3 ✓ “scored higher summed rating... owing to higher empathy... and similar quality and potential harm” |
+| O_VQA_Qua | Quality | Score | up | performance | rating | productivity_quality | output | evaluated on a five-class Likert scale | p. 3 ✓ “and similar quality and potential harm” |
 
 ### Estimands
 
 | id | task | arm vs ref | outcome | subgroup | horizon | contrast | estimand type | exhibits | statement | quote |
 |---|---|---|---|---|---|---|---|---|---|---|
-| e_1_vqa_rating | T1 | T1 vs C | o_vqa_rating | full sample |  | vs_benchmark | not_applicable |  | In Head-to-head VQA comparison, EyeFM versus Ophthalmologists on Summed rating, for full sample. | p. 3 ✓ “In the head-to-head comparison for 300 pairs of VQA with ophthalmologists, EyeFM-generated answers scored higher summed rating (15 (interquartile range (IQR) 12–15), n = 300 versus 13 (IQR 11–15), n = 1200; P < 0.001), owing to higher empathy” |
-| e_2a_sens_amd | T2 | T2 vs C2 | o_2a_sens_amd | full sample |  | ai_vs_no_ai | itt | Fig. 3a | In Multicountry reader study for common diseases, EyeFM aided (original) versus No AI on Sensitivity for AMD suspect, for full sample. | p. 3 ✓ “Compared to performing alone, ophthalmologists with EyeFM copilot showed a significant increase in sensitivity for detecting common eye diseases (including referable diabetic retinopathy, glaucoma suspect and AMD suspect) from CFP, with no significant difference in specificity (Fig. 3a).” |
-| e_2a_spec_amd | T2 | T2 vs C2 | o_2a_spec_amd | full sample |  | ai_vs_no_ai | itt | Fig. 3a | In Multicountry reader study for common diseases, EyeFM aided (original) versus No AI on Specificity for AMD suspect, for full sample. | p. 3 ✓ “Compared to performing alone, ophthalmologists with EyeFM copilot showed a significant increase in sensitivity for detecting common eye diseases (including referable diabetic retinopathy, glaucoma suspect and AMD suspect) from CFP, with no significant difference in specificity (Fig. 3a).” |
-| e_2a_sens_gla | T2 | T2 vs C2 | o_2a_sens_gla | full sample |  | ai_vs_no_ai | itt | Fig. 3a | In Multicountry reader study for common diseases, EyeFM aided (original) versus No AI on Sensitivity for glaucoma suspect, for full sample. | p. 3 ✓ “Compared to performing alone, ophthalmologists with EyeFM copilot showed a significant increase in sensitivity for detecting common eye diseases (including referable diabetic retinopathy, glaucoma suspect and AMD suspect) from CFP, with no significant difference in specificity (Fig. 3a).” |
-| e_2a_spec_gla | T2 | T2 vs C2 | o_2a_spec_gla | full sample |  | ai_vs_no_ai | itt | Fig. 3a | In Multicountry reader study for common diseases, EyeFM aided (original) versus No AI on Specificity for glaucoma suspect, for full sample. | p. 3 ✓ “Compared to performing alone, ophthalmologists with EyeFM copilot showed a significant increase in sensitivity for detecting common eye diseases (including referable diabetic retinopathy, glaucoma suspect and AMD suspect) from CFP, with no significant difference in specificity (Fig. 3a).” |
-| e_2a_sens_dr | T2 | T2 vs C2 | o_2a_sens_dr | full sample |  | ai_vs_no_ai | itt | Fig. 3a | In Multicountry reader study for common diseases, EyeFM aided (original) versus No AI on Sensitivity for referable diabetic retinopathy, for full sample. | p. 3 ✓ “Compared to performing alone, ophthalmologists with EyeFM copilot showed a significant increase in sensitivity for detecting common eye diseases (including referable diabetic retinopathy, glaucoma suspect and AMD suspect) from CFP, with no significant difference in specificity (Fig. 3a).” |
-| e_2a_spec_dr | T2 | T2 vs C2 | o_2a_spec_dr | full sample |  | ai_vs_no_ai | itt | Fig. 3a | In Multicountry reader study for common diseases, EyeFM aided (original) versus No AI on Specificity for referable diabetic retinopathy, for full sample. | p. 3 ✓ “Compared to performing alone, ophthalmologists with EyeFM copilot showed a significant increase in sensitivity for detecting common eye diseases (including referable diabetic retinopathy, glaucoma suspect and AMD suspect) from CFP, with no significant difference in specificity (Fig. 3a).” |
-| e_2a_sens_dme | T2 | T2 vs C2 | o_2a_sens_dme | full sample |  | ai_vs_no_ai | itt | Fig. 3a | In Multicountry reader study for common diseases, EyeFM aided (original) versus No AI on Sensitivity for cross-modality DME detection, for full sample. | p. 3 ✓ “For cross-modality disease detection, compared to ophthalmologists alone (45.3% (95% CI: 43.0–47.5%), n = 1,920), ophthalmologists with EyeFM copilot showed increased sensitivity (59.0% (95% CI: 56.8–61.2%), n = 1,920; P < 0.001) for ciDME” |
-| e_2a_spec_dme_oct | T2 | T2 vs C3 | o_2a_spec_dme | full sample |  | ai_vs_no_ai | itt | Fig. 3a | In Multicountry reader study for common diseases, EyeFM aided (original) versus OCT alone on Specificity for cross-modality DME detection, for full sample. | p. 5 ✓ “Although this sensitivity was still lower than reading OCT directly, ophthalmologists reading CFP with EyeFM copilot showed higher specificity (94.3% (95% CI: 93.6–95.0%) versus 90.5% (95% CI: 89.6–91.4%), n = 4,060, P < 0.001) and spent less time comparing with reading OCT alone” |
-| e_2a_time_oct | T2 | T2 vs C3 | o_2a_time | full sample |  | ai_vs_no_ai | itt | Fig. 3a | In Multicountry reader study for common diseases, EyeFM aided (original) versus OCT alone on Time taken to assess each eye, for full sample. | p. 5 ✓ “Although this sensitivity was still lower than reading OCT directly, ophthalmologists reading CFP with EyeFM copilot showed higher specificity (94.3% (95% CI: 93.6–95.0%) versus 90.5% (95% CI: 89.6–91.4%), n = 4,060, P < 0.001) and spent less time comparing with reading OCT alone” |
-| e_2a_hitl_vs_orig_gla | T2 | T3 vs T2 | o_2a_sens_gla | full sample |  | ai_variant | itt | Fig. 3a | In Multicountry reader study for common diseases, EyeFM aided (human-in-the-loop) versus EyeFM aided (original) on Sensitivity for glaucoma suspect, for full sample. | p. 8 ✓ “ophthalmologists with the assistance of EyeFM human-in-the-loop version (76.5%, 95% CI: 72.5–80.6% for glaucoma) showed tendency to be higher than ophthalmologists with the assistance of the EyeFM original version (65.0%, 95% CI: 60.3–69.6%, P < 0.001).” |
-| e_2a_model_hitl_vs_orig_gla | T2 | T4 vs C4 | o_2a_sens_gla | full sample |  | human_ai_vs_ai | not_applicable | Fig. 3a | In Multicountry reader study for common diseases, EyeFM model (human-in-the-loop) versus EyeFM model (original) on Sensitivity for glaucoma suspect, for full sample. | p. 8 ✓ “the human-in-the-loop feedback allows EyeFM to evolve continually (65.0% versus 57.1% for glaucoma, P < 0.001) by learning from clinicians in practice.” |
-| e_rare_acc | T3 | T5 vs C5 | o_rare_acc | full sample |  | ai_vs_no_ai | itt |  | In Reader study for rare disease, EyeFM aided versus No AI on Accuracy in rare disease diagnosis test, for full sample. | p. 5 ✓ “In addition to the common retinal diseases, ophthalmologists with EyeFM copilot also showed increased accuracy in rare disease diagnosis test when compared to ophthalmologists without copilot (Supplementary Table 9).” |
-| e_report_rating | T4 | T6 vs C6 | o_report_rating | full sample |  | ai_vs_no_ai | itt | Fig. 3b | In Reader study for image report writing, EyeFM aided versus No AI on Summed rating for image reports, for full sample. | p. 5 ✓ “image reports written by ophthalmologists with EyeFM copilot showed higher summed rating (Fig. 3b and Supplementary Table 10) compared to those written by ophthalmologists alone, with an average of 63.3 (95% CI: 37.9–88.6, n = 5,980) fewer seconds taken for each report.” |
-| e_report_time | T4 | T6 vs C6 | o_report_time | full sample |  | ai_vs_no_ai | itt | Fig. 3b | In Reader study for image report writing, EyeFM aided versus No AI on Time taken to write each report, for full sample. | p. 5 ✓ “image reports written by ophthalmologists with EyeFM copilot showed higher summed rating (Fig. 3b and Supplementary Table 10) compared to those written by ophthalmologists alone, with an average of 63.3 (95% CI: 37.9–88.6, n = 5,980) fewer seconds taken for each report.” |
-| e_2b_pri_sens | T5 | T7 vs C7 | o_2b_sens_common | full sample |  | ai_vs_no_ai | itt | Fig. 4b | In Real-world study in primary care center, EyeFM arm (Feb) versus Unassisted arm (Jan) on Sensitivity for common eye diseases, for full sample. | p. 5 ✓ “Among participants who underwent CFP examination only, the sensitivity for common eye diseases was higher in the EyeFM arm than in the unassisted arm at both centers (Fig. 4b,c).” |
-| e_2b_ter_cfp_sens | T6 | T8 vs C8 | o_2b_sens_common | full sample |  | ai_vs_no_ai | itt | Fig. 4c | In Real-world study in tertiary care center (CFP), EyeFM arm (Feb) versus Unassisted arm (Jan) on Sensitivity for common eye diseases, for full sample. | p. 5 ✓ “Among participants who underwent CFP examination only, the sensitivity for common eye diseases was higher in the EyeFM arm than in the unassisted arm at both centers (Fig. 4b,c).” |
-| e_2b_ter_oct_dr | T7 | T9 vs C9 | o_2b_acc_dr | full sample |  | ai_vs_no_ai | itt | Fig. 4d | In Real-world study in tertiary care center (CFP + OCT), EyeFM arm (Feb) versus Unassisted arm (Jan) on Diagnosis accuracy for referable diabetic retinopathy, for full sample. | p. 5 ✓ “Among participants who underwent both CFP and OCT examination at the tertiary care center, those in the EyeFM arm (n = 133) had higher diagnosis accuracy for all three diseases when compared to those in the unassisted arm (n = 205)” |
-| e_2b_ter_oct_gla | T7 | T9 vs C9 | o_2b_acc_gla | full sample |  | ai_vs_no_ai | itt | Fig. 4d | In Real-world study in tertiary care center (CFP + OCT), EyeFM arm (Feb) versus Unassisted arm (Jan) on Diagnosis accuracy for glaucoma, for full sample. | p. 5 ✓ “Among participants who underwent both CFP and OCT examination at the tertiary care center, those in the EyeFM arm (n = 133) had higher diagnosis accuracy for all three diseases when compared to those in the unassisted arm (n = 205)” |
-| e_2b_ter_oct_amd | T7 | T9 vs C9 | o_2b_acc_amd | full sample |  | ai_vs_no_ai | itt | Fig. 4d | In Real-world study in tertiary care center (CFP + OCT), EyeFM arm (Feb) versus Unassisted arm (Jan) on Diagnosis accuracy for AMD, for full sample. | p. 5 ✓ “Among participants who underwent both CFP and OCT examination at the tertiary care center, those in the EyeFM arm (n = 133) had higher diagnosis accuracy for all three diseases when compared to those in the unassisted arm (n = 205)” |
-| e_2b_ter_oct_time | T7 | T9 vs C9 | o_2b_time | full sample |  | ai_vs_no_ai | itt |  | In Real-world study in tertiary care center (CFP + OCT), EyeFM arm (Feb) versus Unassisted arm (Jan) on Decreased time consumption, for full sample. | p. 5 ✓ “Decreased time consumption was found in both conditions (Supplementary Table 14), providing further evidence of EyeFM copilot’s improvement to the efficiency of clinical works.” |
-| e_3_diag_full | T8 | T10 vs C10 | o_3_correct_diag | full sample |  | ai_vs_no_ai | itt | Fig. 5a | In Double-masked RCT for clinical evidence of EyeFM copilot, Intervention group versus Control group on Correct diagnosis rate, for full sample. | p. 6 ✓ “For the primary outcomes, the correct diagnosis rate was significantly higher in the intervention group (92.2% (95% CI: 89.8–94.6%), n = 334) compared to the control group (75.4% (95% CI: 71.1–79.8%, n = 334), P < 0.001)” |
-| e_3_diag_sex | T8 | T10 vs C10 | o_3_correct_diag | sex subgroup |  | ai_vs_no_ai | itt |  | In Double-masked RCT for clinical evidence of EyeFM copilot, Intervention group versus Control group on Correct diagnosis rate, for sex subgroup. | p. 6 ✓ “These results remained consistent across sex and age subgroups (Supplementary Table 19).” |
-| e_3_diag_age | T8 | T10 vs C10 | o_3_correct_diag | age subgroup |  | ai_vs_no_ai | itt |  | In Double-masked RCT for clinical evidence of EyeFM copilot, Intervention group versus Control group on Correct diagnosis rate, for age subgroup. | p. 6 ✓ “These results remained consistent across sex and age subgroups (Supplementary Table 19).” |
-| e_3_ref_full | T8 | T10 vs C10 | o_3_correct_ref | full sample |  | ai_vs_no_ai | itt | Fig. 5a | In Double-masked RCT for clinical evidence of EyeFM copilot, Intervention group versus Control group on Correct referral rate, for full sample. | p. 6 ✓ “the correct referral rate showed the same trend (92.2% (95% CI: 89.8–94.6%, n = 334) versus 80.5% (95% CI: 76.7–84.4%, n = 334), P < 0.001) (Fig. 5a).” |
-| e_3_diag_combined | T8 | T10 vs C10 | o_3_correct_combined | participants with combined diseases |  | ai_vs_no_ai | itt |  | In Double-masked RCT for clinical evidence of EyeFM copilot, Intervention group versus Control group on Correct diagnosis rate for participants with combined diseases, for participants with combined diseases. | p. 6 ✓ “the intervention group showed a higher correct diagnosis rate for participants with combined diseases (16/22 for the intervention group versus 7/19 for the control group, P = 0.021).” |
-| e_3_sens_dr | T8 | T10 vs C10 | o_3_sens_dr | full sample |  | ai_vs_no_ai | itt | Fig. 5b | In Double-masked RCT for clinical evidence of EyeFM copilot, Intervention group versus Control group on Diagnosis sensitivity for DR, for full sample. | p. 6 ✓ “The intervention group showed significant improvement in diagnostic accuracy, especially for referable macular diseases that commonly require OCT for accurate diagnosis (Fig. 5b and Supplementary Table 20).” |
-| e_3_sens_gla | T8 | T10 vs C10 | o_3_sens_gla | full sample |  | ai_vs_no_ai | itt | Fig. 5b | In Double-masked RCT for clinical evidence of EyeFM copilot, Intervention group versus Control group on Diagnosis sensitivity for GLA, for full sample. | p. 6 ✓ “The intervention group showed significant improvement in diagnostic accuracy, especially for referable macular diseases that commonly require OCT for accurate diagnosis (Fig. 5b and Supplementary Table 20).” |
-| e_3_sens_amd | T8 | T10 vs C10 | o_3_sens_amd | full sample |  | ai_vs_no_ai | itt | Fig. 5b | In Double-masked RCT for clinical evidence of EyeFM copilot, Intervention group versus Control group on Diagnosis sensitivity for AMD, for full sample. | p. 6 ✓ “The intervention group showed significant improvement in diagnostic accuracy, especially for referable macular diseases that commonly require OCT for accurate diagnosis (Fig. 5b and Supplementary Table 20).” |
-| e_3_score_overall | T8 | T10 vs C10 | o_3_score_overall | full sample |  | ai_vs_no_ai | itt | Fig. 5c | In Double-masked RCT for clinical evidence of EyeFM copilot, Intervention group versus Control group on Standardization score of reports, for full sample. | p. 6 ✓ “For secondary outcomes, the standardization score of reports was significantly higher in the intervention group compared to the control group (37 (IQR 33–40), n = 334 versus 33 (IQR 27.25–40), n = 334, P < 0.001) (Fig. 5c).” |
-| e_3_score_exam_comp | T8 | T10 vs C10 | o_3_score_exam_comp | full sample |  | ai_vs_no_ai | itt | Fig. 5d | In Double-masked RCT for clinical evidence of EyeFM copilot, Intervention group versus Control group on Completeness score for examination suggestion, for full sample. | p. 6 ✓ “Improvement was significant for both examination suggestions and management suggestions in all four grading axes, including completeness, correctness, necessity and safety (Fig. 5d and Supplementary Table 21).” |
-| e_3_score_exam_corr | T8 | T10 vs C10 | o_3_score_exam_corr | full sample |  | ai_vs_no_ai | itt | Fig. 5d | In Double-masked RCT for clinical evidence of EyeFM copilot, Intervention group versus Control group on Correctness score for examination suggestion, for full sample. | p. 6 ✓ “Improvement was significant for both examination suggestions and management suggestions in all four grading axes, including completeness, correctness, necessity and safety (Fig. 5d and Supplementary Table 21).” |
-| e_3_satisfaction | T8 | T10 vs C10 | o_3_satisfaction | full sample |  | ai_vs_no_ai | itt |  | In Double-masked RCT for clinical evidence of EyeFM copilot, Intervention group versus Control group on Patient satisfaction with the screening experience, for full sample. | p. 6 ✓ “Participants in the intervention and control groups expressed similar satisfaction regarding the screening experience (P = 0.911).” |
-| e_3_comp_mgmt | T8 | T10 vs C10 | o_3_comp_mgmt | participants with retinal abnormalities | 2-week follow-up | ai_vs_no_ai | itt | Fig. 5e | In Double-masked RCT for clinical evidence of EyeFM copilot, Intervention group versus Control group on Patient compliance with self-management suggestions, for participants with retinal abnormalities, at 2-week follow-up. | p. 6 ✓ “Participants in the intervention group showed significantly higher compliance with self-management suggestions compared to the control group (70.1% (95% CI: 63.6–76.5%, n = 167) versus 49.1% (95% CI: 41.7–56.5%, n = 173), P < 0.001)” |
-| e_3_comp_ref | T8 | T10 vs C10 | o_3_comp_ref | participants with retinal abnormalities | 2-week follow-up | ai_vs_no_ai | itt | Fig. 5e | In Double-masked RCT for clinical evidence of EyeFM copilot, Intervention group versus Control group on Patient compliance with referral suggestion, for participants with retinal abnormalities, at 2-week follow-up. | p. 6 ✓ “as well as higher compliance with referral suggestion (37.7% (95% CI: 30.2–45.3%, n = 167) versus 20.2% (95% CI: 13.6–26.8%, n = 173), P < 0.001)” |
+| E1 | T1 | T1 vs C | O_Sens | Referable DR |  | ai_vs_no_ai |  | Fig. 3 | In Multicountry reader study - Single-modality disease detection, EyeFM aided (original) versus No AI on Sensitivity, for Referable DR | p. 3 ✓ “Compared to performing alone, ophthalmologists with EyeFM copilot showed a significant increase in sensitivity” |
+| E2 | T1 | T1 vs C | O_Sens | Glaucoma suspect |  | ai_vs_no_ai |  | Fig. 3 | In Multicountry reader study - Single-modality disease detection, EyeFM aided (original) versus No AI on Sensitivity, for Glaucoma suspect | p. 3 ✓ “Compared to performing alone, ophthalmologists with EyeFM copilot showed a significant increase in sensitivity” |
+| E3 | T1 | T1 vs C | O_Sens | AMD suspect |  | ai_vs_no_ai |  | Fig. 3 | In Multicountry reader study - Single-modality disease detection, EyeFM aided (original) versus No AI on Sensitivity, for AMD suspect | p. 3 ✓ “Compared to performing alone, ophthalmologists with EyeFM copilot showed a significant increase in sensitivity” |
+| E4 | T1 | T2 vs C | O_Sens | Referable DR |  | ai_vs_no_ai |  | Fig. 3 | In Multicountry reader study - Single-modality disease detection, EyeFM aided (human-in-the-loop) versus No AI on Sensitivity, for Referable DR | p. 3 ✓ “increased sensitivity was found when ophthalmologists were copiloted by the human-in-the-loop version of EyeFM compared to the original version.” |
+| E5 | T1 | T2 vs C | O_Sens | Glaucoma suspect |  | ai_vs_no_ai |  | Fig. 3 | In Multicountry reader study - Single-modality disease detection, EyeFM aided (human-in-the-loop) versus No AI on Sensitivity, for Glaucoma suspect | p. 3 ✓ “increased sensitivity was found when ophthalmologists were copiloted by the human-in-the-loop version of EyeFM compared to the original version.” |
+| E6 | T1 | T2 vs C | O_Sens | AMD suspect |  | ai_vs_no_ai |  | Fig. 3 | In Multicountry reader study - Single-modality disease detection, EyeFM aided (human-in-the-loop) versus No AI on Sensitivity, for AMD suspect | p. 3 ✓ “increased sensitivity was found when ophthalmologists were copiloted by the human-in-the-loop version of EyeFM compared to the original version.” |
+| E7 | T1 | T2 vs T1 | O_Sens | glaucoma |  | ai_variant |  |  | In Multicountry reader study - Single-modality disease detection, EyeFM aided (human-in-the-loop) versus EyeFM aided (original) on Sensitivity, for glaucoma | p. 8 ✓ “ophthalmologists with the assistance of the EyeFM original version (65.0%, 95% CI: 60.3–69.6%, P < 0.001).” |
+| E8 | T1 | T1 vs C | O_Spec | Referable DR |  | ai_vs_no_ai |  | Fig. 3 | In Multicountry reader study - Single-modality disease detection, EyeFM aided (original) versus No AI on Specificity, for Referable DR | p. 3 ✓ “with no significant difference in specificity” |
+| E9 | T1 | T1 vs C | O_Spec | Glaucoma suspect |  | ai_vs_no_ai |  | Fig. 3 | In Multicountry reader study - Single-modality disease detection, EyeFM aided (original) versus No AI on Specificity, for Glaucoma suspect | p. 3 ✓ “with no significant difference in specificity” |
+| E10 | T1 | T1 vs C | O_Spec | AMD suspect |  | ai_vs_no_ai |  | Fig. 3 | In Multicountry reader study - Single-modality disease detection, EyeFM aided (original) versus No AI on Specificity, for AMD suspect | p. 3 ✓ “with no significant difference in specificity” |
+| E11 | T1 | T2 vs C | O_Spec | Referable DR |  | ai_vs_no_ai |  | Fig. 3 | In Multicountry reader study - Single-modality disease detection, EyeFM aided (human-in-the-loop) versus No AI on Specificity, for Referable DR | p. 3 ✓ “with no significant difference in specificity” |
+| E12 | T1 | T2 vs C | O_Spec | Glaucoma suspect |  | ai_vs_no_ai |  | Fig. 3 | In Multicountry reader study - Single-modality disease detection, EyeFM aided (human-in-the-loop) versus No AI on Specificity, for Glaucoma suspect | p. 3 ✓ “with no significant difference in specificity” |
+| E13 | T1 | T2 vs C | O_Spec | AMD suspect |  | ai_vs_no_ai |  | Fig. 3 | In Multicountry reader study - Single-modality disease detection, EyeFM aided (human-in-the-loop) versus No AI on Specificity, for AMD suspect | p. 3 ✓ “with no significant difference in specificity” |
+| E14 | T1 | T1 vs C | O_Time | full sample |  | ai_vs_no_ai |  | Fig. 3 | In Multicountry reader study - Single-modality disease detection, EyeFM aided (original) versus No AI on Time taken | p. 5 ✓ “Time taken for each ophthalmologist to assess each eye” |
+| E15 | T1 | T2 vs C | O_Time | full sample |  | ai_vs_no_ai |  | Fig. 3 | In Multicountry reader study - Single-modality disease detection, EyeFM aided (human-in-the-loop) versus No AI on Time taken | p. 5 ✓ “Time taken for each ophthalmologist to assess each eye” |
+| E16 | T2 | T3 vs C2 | O_Sens | ciDME |  | ai_vs_no_ai |  | Fig. 3 | In Multicountry reader study - Cross-modality DME detection, CFP + EyeFM versus No AI (CFP) on Sensitivity, for ciDME | p. 3 ✓ “For cross-modality disease detection, compared to ophthalmologists alone... ophthalmologists with EyeFM copilot showed increased sensitivity” |
+| E17 | T2 | T3 vs C3 | O_Sens | ciDME |  | ai_vs_no_ai |  |  | In Multicountry reader study - Cross-modality DME detection, CFP + EyeFM versus OCT directly on Sensitivity, for ciDME | p. 5 ✓ “Although this sensitivity was still lower than reading OCT directly, ophthalmologists reading CFP with EyeFM copilot showed higher specificity” |
+| E18 | T2 | C3 vs C2 | O_Sens | ciDME |  | ai_vs_no_ai |  |  | In Multicountry reader study - Cross-modality DME detection, OCT directly versus No AI (CFP) on Sensitivity, for ciDME | p. 5 ✓ “Although this sensitivity was still lower than reading OCT directly, ophthalmologists reading CFP with EyeFM copilot showed higher specificity” |
+| E19 | T2 | T3 vs C2 | O_Spec | ciDME |  | ai_vs_no_ai |  | Fig. 3 | In Multicountry reader study - Cross-modality DME detection, CFP + EyeFM versus No AI (CFP) on Specificity, for ciDME | p. 5 ✓ “ophthalmologists reading CFP with EyeFM copilot showed higher specificity... and spent less time comparing with reading OCT alone” |
+| E20 | T2 | T3 vs C3 | O_Time | ciDME |  | ai_vs_no_ai |  | Fig. 3 | In Multicountry reader study - Cross-modality DME detection, CFP + EyeFM versus OCT directly on Time taken, for ciDME | p. 5 ✓ “ophthalmologists reading CFP with EyeFM copilot showed higher specificity... and spent less time comparing with reading OCT alone” |
+| E21 | T2 | T3 vs C2 | O_Time | ciDME |  | ai_vs_no_ai |  | Fig. 3 | In Multicountry reader study - Cross-modality DME detection, CFP + EyeFM versus No AI (CFP) on Time taken, for ciDME | p. 5 ✓ “ophthalmologists reading CFP with EyeFM copilot showed higher specificity... and spent less time comparing with reading OCT alone” |
+| E22 | T3 | T4 vs C4 | O_Acc | full sample |  | ai_vs_no_ai |  |  | In Reader study for rare disease diagnosis, With EyeFM copilot versus Without copilot on Accuracy | p. 5 ✓ “ophthalmologists with EyeFM copilot also showed increased accuracy in rare disease diagnosis test” |
+| E23 | T4 | T5 vs C5 | O_Sum_Rat | full sample |  | ai_vs_no_ai |  | Fig. 3 | In Reader study for image report writing, EyeFM aided versus Unaided on Summed rating | p. 5 ✓ “image reports written by ophthalmologists with EyeFM copilot showed higher summed rating” |
+| E24 | T4 | T5 vs C5 | O_Time | full sample |  | ai_vs_no_ai |  | Fig. 3 | In Reader study for image report writing, EyeFM aided versus Unaided on Time taken | p. 5 ✓ “fewer seconds taken for each report.” |
+| E25 | T4 | T5 vs C5 | O_Fac_Err | full sample |  | ai_vs_no_ai |  | Fig. 3 | In Reader study for image report writing, EyeFM aided versus Unaided on Factual error | p. 5 ✓ “Quality of image reports was measured in four axes as shown in the x axis, and each axis was graded into three classes.” |
+| E26 | T4 | T5 vs C5 | O_Pot_Harm | full sample |  | ai_vs_no_ai |  | Fig. 3 | In Reader study for image report writing, EyeFM aided versus Unaided on Potential harm | p. 5 ✓ “Quality of image reports was measured in four axes as shown in the x axis, and each axis was graded into three classes.” |
+| E27 | T4 | T5 vs C5 | O_Inc_Info | full sample |  | ai_vs_no_ai |  | Fig. 3 | In Reader study for image report writing, EyeFM aided versus Unaided on Incomplete information | p. 5 ✓ “Quality of image reports was measured in four axes as shown in the x axis, and each axis was graded into three classes.” |
+| E28 | T4 | T5 vs C5 | O_Unr_Info | full sample |  | ai_vs_no_ai |  | Fig. 3 | In Reader study for image report writing, EyeFM aided versus Unaided on Unrelated information | p. 5 ✓ “Quality of image reports was measured in four axes as shown in the x axis, and each axis was graded into three classes.” |
+| E29 | T5 | T6 vs C6 | O_Sens | Referable DR |  | pre_vs_post |  | Fig. 4 | In Real-world study - Primary care center CFP test, EyeFM arm (Feb.) versus Unassisted arm (Jan.) on Sensitivity, for Referable DR | p. 5 ✓ “the sensitivity for common eye diseases was higher in the EyeFM arm than in the unassisted arm at both centers” |
+| E30 | T5 | T6 vs C6 | O_Sens | Glaucoma suspect |  | pre_vs_post |  | Fig. 4 | In Real-world study - Primary care center CFP test, EyeFM arm (Feb.) versus Unassisted arm (Jan.) on Sensitivity, for Glaucoma suspect | p. 5 ✓ “the sensitivity for common eye diseases was higher in the EyeFM arm than in the unassisted arm at both centers” |
+| E31 | T5 | T6 vs C6 | O_Sens | AMD suspect |  | pre_vs_post |  | Fig. 4 | In Real-world study - Primary care center CFP test, EyeFM arm (Feb.) versus Unassisted arm (Jan.) on Sensitivity, for AMD suspect | p. 5 ✓ “the sensitivity for common eye diseases was higher in the EyeFM arm than in the unassisted arm at both centers” |
+| E32 | T5 | T6 vs C6 | O_Time | full sample |  | pre_vs_post |  |  | In Real-world study - Primary care center CFP test, EyeFM arm (Feb.) versus Unassisted arm (Jan.) on Time taken | p. 5 ✓ “Decreased time consumption was found in both conditions” |
+| E33 | T6 | T7 vs C7 | O_Sens | Referable DR |  | pre_vs_post |  | Fig. 4 | In Real-world study - Tertiary care center CFP test, EyeFM arm (CFP only) versus Unassisted arm (CFP only) on Sensitivity, for Referable DR | p. 5 ✓ “the sensitivity for common eye diseases was higher in the EyeFM arm than in the unassisted arm at both centers” |
+| E34 | T6 | T7 vs C7 | O_Sens | Glaucoma suspect |  | pre_vs_post |  | Fig. 4 | In Real-world study - Tertiary care center CFP test, EyeFM arm (CFP only) versus Unassisted arm (CFP only) on Sensitivity, for Glaucoma suspect | p. 5 ✓ “the sensitivity for common eye diseases was higher in the EyeFM arm than in the unassisted arm at both centers” |
+| E35 | T6 | T7 vs C7 | O_Sens | AMD suspect |  | pre_vs_post |  | Fig. 4 | In Real-world study - Tertiary care center CFP test, EyeFM arm (CFP only) versus Unassisted arm (CFP only) on Sensitivity, for AMD suspect | p. 5 ✓ “the sensitivity for common eye diseases was higher in the EyeFM arm than in the unassisted arm at both centers” |
+| E36 | T6 | T7 vs C7 | O_Time | full sample |  | pre_vs_post |  |  | In Real-world study - Tertiary care center CFP test, EyeFM arm (CFP only) versus Unassisted arm (CFP only) on Time taken | p. 5 ✓ “Decreased time consumption was found in both conditions” |
+| E37 | T7 | T8 vs C8 | O_Diag_Acc | Referable DR |  | pre_vs_post |  | Fig. 4 | In Real-world study - Tertiary care center CFP + OCT test, EyeFM arm (CFP + OCT) versus Unassisted arm (CFP + OCT) on Diagnosis accuracy, for Referable DR | p. 5 ✓ “those in the EyeFM arm (n = 133) had higher diagnosis accuracy for all three diseases when compared to those in the unassisted arm (n = 205)” |
+| E38 | T7 | T8 vs C8 | O_Diag_Acc | Glaucoma |  | pre_vs_post |  | Fig. 4 | In Real-world study - Tertiary care center CFP + OCT test, EyeFM arm (CFP + OCT) versus Unassisted arm (CFP + OCT) on Diagnosis accuracy, for Glaucoma | p. 5 ✓ “those in the EyeFM arm (n = 133) had higher diagnosis accuracy for all three diseases when compared to those in the unassisted arm (n = 205)” |
+| E39 | T7 | T8 vs C8 | O_Diag_Acc | AMD |  | pre_vs_post |  | Fig. 4 | In Real-world study - Tertiary care center CFP + OCT test, EyeFM arm (CFP + OCT) versus Unassisted arm (CFP + OCT) on Diagnosis accuracy, for AMD | p. 5 ✓ “those in the EyeFM arm (n = 133) had higher diagnosis accuracy for all three diseases when compared to those in the unassisted arm (n = 205)” |
+| E40 | T7 | T8 vs C8 | O_Time | full sample |  | pre_vs_post |  |  | In Real-world study - Tertiary care center CFP + OCT test, EyeFM arm (CFP + OCT) versus Unassisted arm (CFP + OCT) on Time taken | p. 5 ✓ “Decreased time consumption was found in both conditions” |
+| E41 | T8 | T9 vs C9 | O_Cor_Diag | full sample |  | ai_vs_no_ai |  | Fig. 5 | In Randomized Controlled Trial for fundus disease screening, Intervention group versus Control group on Correct diagnosis rate | p. 6 ✓ “the correct diagnosis rate was significantly higher in the intervention group” |
+| E42 | T8 | T9 vs C9 | O_Cor_Diag | sex |  | ai_vs_no_ai |  |  | In Randomized Controlled Trial for fundus disease screening, Intervention group versus Control group on Correct diagnosis rate, for sex | p. 6 ✓ “These results remained consistent across sex and age subgroups” |
+| E43 | T8 | T9 vs C9 | O_Cor_Diag | age |  | ai_vs_no_ai |  |  | In Randomized Controlled Trial for fundus disease screening, Intervention group versus Control group on Correct diagnosis rate, for age | p. 6 ✓ “These results remained consistent across sex and age subgroups” |
+| E44 | T8 | T9 vs C9 | O_Cor_Diag | participants with combined diseases |  | ai_vs_no_ai |  |  | In Randomized Controlled Trial for fundus disease screening, Intervention group versus Control group on Correct diagnosis rate, for participants with combined diseases | p. 6 ✓ “the intervention group showed a higher correct diagnosis rate for participants with combined diseases” |
+| E45 | T8 | T9 vs C9 | O_Cor_Ref | full sample |  | ai_vs_no_ai |  | Fig. 5 | In Randomized Controlled Trial for fundus disease screening, Intervention group versus Control group on Correct referral rate | p. 6 ✓ “and the correct referral rate showed the same trend” |
+| E46 | T8 | T9 vs C9 | O_Diag_Sens | DR |  | ai_vs_no_ai |  | Fig. 5 | In Randomized Controlled Trial for fundus disease screening, Intervention group versus Control group on Diagnosis sensitivity, for DR | p. 6 ✓ “Diagnosis sensitivity for each of the seven major eye diseases” |
+| E47 | T8 | T9 vs C9 | O_Diag_Sens | GLA |  | ai_vs_no_ai |  | Fig. 5 | In Randomized Controlled Trial for fundus disease screening, Intervention group versus Control group on Diagnosis sensitivity, for GLA | p. 6 ✓ “Diagnosis sensitivity for each of the seven major eye diseases” |
+| E48 | T8 | T9 vs C9 | O_Diag_Sens | AMD |  | ai_vs_no_ai |  | Fig. 5 | In Randomized Controlled Trial for fundus disease screening, Intervention group versus Control group on Diagnosis sensitivity, for AMD | p. 6 ✓ “Diagnosis sensitivity for each of the seven major eye diseases” |
+| E49 | T8 | T9 vs C9 | O_Diag_Sens | MMD |  | ai_vs_no_ai |  | Fig. 5 | In Randomized Controlled Trial for fundus disease screening, Intervention group versus Control group on Diagnosis sensitivity, for MMD | p. 6 ✓ “Diagnosis sensitivity for each of the seven major eye diseases” |
+| E50 | T8 | T9 vs C9 | O_Diag_Sens | DME |  | ai_vs_no_ai |  | Fig. 5 | In Randomized Controlled Trial for fundus disease screening, Intervention group versus Control group on Diagnosis sensitivity, for DME | p. 6 ✓ “Diagnosis sensitivity for each of the seven major eye diseases” |
+| E51 | T8 | T9 vs C9 | O_Diag_Sens | EM |  | ai_vs_no_ai |  | Fig. 5 | In Randomized Controlled Trial for fundus disease screening, Intervention group versus Control group on Diagnosis sensitivity, for EM | p. 6 ✓ “Diagnosis sensitivity for each of the seven major eye diseases” |
+| E52 | T8 | T9 vs C9 | O_Diag_Sens | MH |  | ai_vs_no_ai |  | Fig. 5 | In Randomized Controlled Trial for fundus disease screening, Intervention group versus Control group on Diagnosis sensitivity, for MH | p. 6 ✓ “Diagnosis sensitivity for each of the seven major eye diseases” |
+| E53 | T8 | T9 vs C9 | O_Std_Score | full sample |  | ai_vs_no_ai |  | Fig. 5 | In Randomized Controlled Trial for fundus disease screening, Intervention group versus Control group on Standardization score of reports | p. 6 ✓ “the standardization score of reports was significantly higher in the intervention group” |
+| E54 | T8 | T9 vs C9 | O_Comp | Examination suggestion |  | ai_vs_no_ai |  | Fig. 5 | In Randomized Controlled Trial for fundus disease screening, Intervention group versus Control group on Completeness, for Examination suggestion | p. 6 ✓ “in all four grading axes, including completeness, correctness, necessity and safety” |
+| E55 | T8 | T9 vs C9 | O_Comp | Management suggestion |  | ai_vs_no_ai |  | Fig. 5 | In Randomized Controlled Trial for fundus disease screening, Intervention group versus Control group on Completeness, for Management suggestion | p. 6 ✓ “in all four grading axes, including completeness, correctness, necessity and safety” |
+| E56 | T8 | T9 vs C9 | O_Corr | Examination suggestion |  | ai_vs_no_ai |  | Fig. 5 | In Randomized Controlled Trial for fundus disease screening, Intervention group versus Control group on Correctness, for Examination suggestion | p. 6 ✓ “in all four grading axes, including completeness, correctness, necessity and safety” |
+| E57 | T8 | T9 vs C9 | O_Corr | Management suggestion |  | ai_vs_no_ai |  | Fig. 5 | In Randomized Controlled Trial for fundus disease screening, Intervention group versus Control group on Correctness, for Management suggestion | p. 6 ✓ “in all four grading axes, including completeness, correctness, necessity and safety” |
+| E58 | T8 | T9 vs C9 | O_Nec | Examination suggestion |  | ai_vs_no_ai |  | Fig. 5 | In Randomized Controlled Trial for fundus disease screening, Intervention group versus Control group on Necessity, for Examination suggestion | p. 6 ✓ “in all four grading axes, including completeness, correctness, necessity and safety” |
+| E59 | T8 | T9 vs C9 | O_Nec | Management suggestion |  | ai_vs_no_ai |  | Fig. 5 | In Randomized Controlled Trial for fundus disease screening, Intervention group versus Control group on Necessity, for Management suggestion | p. 6 ✓ “in all four grading axes, including completeness, correctness, necessity and safety” |
+| E60 | T8 | T9 vs C9 | O_Saf | Examination suggestion |  | ai_vs_no_ai |  | Fig. 5 | In Randomized Controlled Trial for fundus disease screening, Intervention group versus Control group on Safety, for Examination suggestion | p. 6 ✓ “in all four grading axes, including completeness, correctness, necessity and safety” |
+| E61 | T8 | T9 vs C9 | O_Saf | Management suggestion |  | ai_vs_no_ai |  | Fig. 5 | In Randomized Controlled Trial for fundus disease screening, Intervention group versus Control group on Safety, for Management suggestion | p. 6 ✓ “in all four grading axes, including completeness, correctness, necessity and safety” |
+| E62 | T8 | T9 vs C9 | O_Pat_Sat | full sample |  | ai_vs_no_ai |  |  | In Randomized Controlled Trial for fundus disease screening, Intervention group versus Control group on Patient satisfaction | p. 6 ✓ “Participants in the intervention and control groups expressed similar satisfaction regarding the screening experience” |
+| E63 | T8 | T9 vs C9 | O_Comp_Man | full sample | 2-week follow-up | ai_vs_no_ai |  | Fig. 5 | In Randomized Controlled Trial for fundus disease screening, Intervention group versus Control group on Compliance with self-management suggestions, at 2-week follow-up | p. 6 ✓ “higher compliance with self-management suggestions compared to the control group” |
+| E64 | T8 | T9 vs C9 | O_Comp_Ref | full sample | 2-week follow-up | ai_vs_no_ai |  | Fig. 5 | In Randomized Controlled Trial for fundus disease screening, Intervention group versus Control group on Compliance with referral suggestion, at 2-week follow-up | p. 6 ✓ “as well as higher compliance with referral suggestion” |
+| E65 | T9 | T10 vs C10 | O_Sum_Rat | full sample |  | vs_benchmark |  |  | In Vision question answering comparison, EyeFM model versus Ophthalmologists on Summed rating | p. 3 ✓ “scored higher summed rating... owing to higher empathy... and similar quality and potential harm” |
+| E66 | T9 | T10 vs C10 | O_VQA_Emp | full sample |  | vs_benchmark |  |  | In Vision question answering comparison, EyeFM model versus Ophthalmologists on Empathy | p. 3 ✓ “scored higher summed rating... owing to higher empathy... and similar quality and potential harm” |
+| E67 | T9 | T10 vs C10 | O_VQA_Qua | full sample |  | vs_benchmark |  |  | In Vision question answering comparison, EyeFM model versus Ophthalmologists on Quality | p. 3 ✓ “scored higher summed rating... owing to higher empathy... and similar quality and potential harm” |
+| E68 | T9 | T10 vs C10 | O_Pot_Harm | full sample |  | vs_benchmark |  |  | In Vision question answering comparison, EyeFM model versus Ophthalmologists on Potential harm | p. 3 ✓ “scored higher summed rating... owing to higher empathy... and similar quality and potential harm” |
 
 ## b. The exhibits as printed
 
@@ -146,632 +159,603 @@ Cells found on the page: 11/11 (table_cells).
 
 *Notes:* aP value was calculated with t-test for independent samples. bP values were calculated with chi-square tests.
 
-### Fig. 1 (p. 2) — CONSORT diagram of the RCT . A total of 689 participants were assessed for eligibility, of whom 668 were enrolled as participants and randomly allocated into control and intervention groups. All participants received screening reports and were analyzed for primary outcomes and secondary outcomes 1 and 2. In total, 318 of the participants ended the trial after that because they had no retinal diseases for further referral or management. T en of the remaining 350 participants were lost to follow-up. All 340 participants who received follow-up were analyzed for secondary outcome 3.
+### Fig. 1 (p. 2) — CONSORT diagram of the RCT .
 
-Flowchart representing trial participant inclusion, randomization, follow-up, and analysis.
+Flow diagram showing participant progression through the randomized controlled trial.
 
 | label | value |
 |---|---|
-| Assessed for eligibility n = | 689 |
-| Excluded (n = ... participants) | 21 |
-| Not meeting inclusion criteria (n =) | 15 |
-| Declined to participate (n =) | 6 |
-| Allocated to control group (n =) | 334 |
-| Did not receive allocated intervention (n =) | 0 |
-| Randomization in patient level N = | 668 |
-| Allocated to intervention group (n =) | 334 |
-| Did not receive allocated intervention (n =) | 0 |
-| Follow-up (n =) | 178 |
-| End the trial (n =) | 156 |
-| Without fundus abnormality, n = | 156 |
-| Lost to follow-up (n =) | 5 |
-| Received follow-up (n =) | 173 |
-| Follow-up (n =) | 172 |
-| End the trial (n =) | 162 |
-| Without fundus abnormality, n = | 162 |
-| Lost to follow-up (n =) | 5 |
-| Received follow-up (n =) | 167 |
-| Analyzed (n =) | 334 |
-| Excluded from analysis (n =) | 0 |
-| Analyzed (n =) | 334 |
-| Excluded from analysis (n =) | 0 |
-| Analyzed (n =) | 173 |
-| Excluded from analysis (n =) | 0 |
-| Analyzed (n =) | 167 |
-| Excluded from analysis (n =) | 0 |
+| Assessed for eligibility | n = 689 |
+| Excluded | n = 21 |
+| Not meeting inclusion criteria | n = 15 |
+| Declined to participate | n = 6 |
+| Allocated to control group | n = 334 |
+| Did not receive allocated intervention | n = 0 |
+| Randomization in patient level | N = 668 |
+| Allocated to intervention group | n = 334 |
+| Did not receive allocated intervention | n = 0 |
+| Follow-up | n = 178 |
+| End the trial | n = 156 |
+| Without fundus abnormality | n = 156 |
+| Lost to follow-up | n = 5 |
+| Received follow-up | n = 173 |
+| Follow-up | n = 172 |
+| End the trial | n = 162 |
+| Without fundus abnormality | n = 162 |
+| Lost to follow-up | n = 5 |
+| Received follow-up | n = 167 |
+| Analyzed | n = 334 |
+| Excluded from analysis | n = 0 |
+| Analyzed | n = 334 |
+| Excluded from analysis | n = 0 |
+| Analyzed | n = 173 |
+| Excluded from analysis | n = 0 |
+| Analyzed | n = 167 |
+| Excluded from analysis | n = 0 |
 
 Numbers found on the page: 27/27.
 
-### Fig. 2 (p. 3) — Overview of EyeFM model structure and validation experiments. As a multimodality vision–language FM, EyeFM was pretrained with 14.5 million images in five modalities aligned with clinical text from a multiethnic dataset. EyeFM contains an image module for single-modality and multi-modality vision tasks, a language module for vision–language tasks and a human-in-the-loop design for collecting clinical feedback (Methods and Extended Data Fig. 2). EyeFM was validated for the below tasks to facilitate eyecare providers for different clinical needs under different clinical settings...
+### Fig. 2 (p. 3) — Overview of EyeFM model structure and validation experiments.
 
-Diagram reporting the sample sizes involved in the experiment design and training sets.
+Diagram showing the model structure, technical pathway, and clinical use scenarios.
 
 | label | value |
 |---|---|
-| C o n t r o l g r o u p n = | 334 |
-| I n t e r v e n t i o n g r o u p n = | 334 |
-| Masked a n d r a n d o m i z e d n = | 668 |
-| million images of fiv e modalities | 14.5 |
-| million clinical texts | 0.4 |
+| images of fiv e modalities | 14.5 million |
+| clinical texts | 0.4 million |
+| C o n t r o l g r o u p | n = 334 |
+| I n t e r v e n t i o n g r o u p | n = 334 |
+| Masked a n d r a n d o m i z e d | n = 668 |
 
 Numbers found on the page: 5/5.
 
-### Fig. 3 (p. 5) — Experiment 2a: reader studies to validate the EyeFM copilot. a, Sensitivity and specificity of ophthalmologists conducting reader study with or without EyeFM aided (bar representing rate and error bar representing 95% CI), along with performance of the EyeFM original model (represented with dashed line) and EyeFM human-in-the-loop (dot with 95% CI)... b, Quality of image reports was measured in four axes as shown in the x axis, and each axis was graded into three classes. The stacked bar plots reflect proportion of reports graded as each class. In total, 240 reports were written by each group. Time taken for each ophthalmologist to write each report (bar representing mean and error bar representing 95% CI) was compared with paired two-sided t-test.
+### Fig. 3 (p. 5) — Experiment 2a: reader studies to validate the EyeFM copilot.
 
-Bar charts plotting the effect estimates (rates, specificities, times, and quality proportions) of the experiments testing the clinical copilot.
-
-| label | value |
-|---|---|
-| Rate | 1.0 |
-| Rate | 0.8 |
-| Rate | 0.6 |
-| Rate | 0.4 |
-| Rate | 0.2 |
-| Rate | 0 |
-| Bar value | 39.6 |
-| Bar value | 47.5 |
-| Bar value | 90.4 |
-| Bar value | 95.0 |
-| Bar value | 67.9 |
-| Bar value | 76.6 |
-| Bar value | 51.7 |
-| Bar value | 69.2 |
-| Bar value | 44.2 |
-| Bar value | 50.4 |
-| Eﬀiciency Time (s) | 7.5 |
-| Eﬀiciency Time (s) | 4.3 |
-| Eﬀiciency Time (s) | 20.8 |
-| Eﬀiciency Time (s) | 19.6 |
-| Eﬀiciency Time (s) | 29.6 |
-| Eﬀiciency Time (s) | 27.5 |
-| Eﬀiciency Time (s) | 16.3 |
-| Eﬀiciency Time (s) | 2.1 |
-| Eﬀiciency Time (s) | 2.1 |
-| Eﬀiciency Time (s) | 0.8 |
-| Eﬀiciency Time (s) | 11.3 |
-| Eﬀiciency Time (s) | 3.8 |
-| Eﬀiciency Time (s) | 18.8 |
-| Eﬀiciency Time (s) | 3.3 |
-| Time (s) | 0 |
-| Time (s) | 5 |
-| Time (s) | 10 |
-| Time (s) | 15 |
-| Time (s) | 20 |
-| Time (s) | 25 |
-| Proportion (%) | 0 |
-| Proportion (%) | 50 |
-| Proportion (%) | 100 |
-| Time (s) | 0 |
-| Time (s) | 100 |
-| Time (s) | 200 |
-| Time (s) | 300 |
-| Time (s) | 400 |
-
-Numbers found on the page: 40/40.
-
-### Fig. 4 (p. 6) — Experiment 2b: multicenter real-world study to validate EyeFM copilot. a, Prospective real-world study was conducted in a primary care center and a tertiary care center. Participants in each center were separated into two arms (unassisted arm and EyeFM arm) to receive eye examination provided by junior PCPs or ophthalmologists for eye disease detection. b, Confusion matrix of participants at primary care center undergoing CFP examination for vision-threatening eye disease screening by a junior PCP. The y axis represents reference diagnosis, and the x axis represents the results given by the PCP. c, Confusion matrix of participants at tertiary care center receiving CFP examination by junior ophthalmologists. d, Confusion matrix of participants at tertiary care center undergoing both CFP and OCT examination by junior ophthalmologists. DR, diabetic retinopathy; PCP, primary care provider. Analysis was conducted at eye level.
-
-Flowchart and confusion matrices detailing the population sizes, arms, and proportional results in multicenter real-world validation of the intervention.
+Bar charts and dot plots showing sensitivity, specificity, efficiency, and report quality.
 
 | label | value |
 |---|---|
-| Unassisted arm (Jan.) participants | 77 |
-| Unassisted arm (Jan.) eyes | 133 |
-| EyeFM arm (Feb.) participants | 60 |
-| EyeFM arm (Feb.) eyes | 98 |
-| Unassisted arm (Jan.) participants | 418 |
-| Unassisted arm (Jan.) eyes | 709 |
-| EyeFM arm (Feb.) participants | 266 |
-| EyeFM arm (Feb.) eyes | 458 |
-| CFP only: participants | 308 |
-| CFP only: eyes | 504 |
-| CFP + OCT: participants | 110 |
-| CFP + OCT: eyes | 205 |
-| CFP only: participants | 196 |
-| CFP only: eyes | 325 |
-| CFP + OCT: participants | 70 |
-| CFP + OCT: eyes | 133 |
-| Proportion | 1.0 |
-| Proportion | 0.8 |
-| Proportion | 0.6 |
-| Proportion | 0.4 |
-| Proportion | 0.2 |
-| Proportion | 0 |
-| Proportion % | 81.58 |
-| n = | 31 |
-| Proportion % | 18.42 |
-| n = | 7 |
-| Proportion % | 96.84 |
-| n = | 92 |
-| Proportion % | 3.16 |
-| n = | 3 |
-| Proportion % | 97.06 |
-| n = | 33 |
-| Proportion % | 2.94 |
-| n = | 1 |
-| Proportion % | 100.00 |
-| n = | 64 |
-| Proportion % | 0.00 |
-| n = | 0 |
-| Proportion % | 52.94 |
-| n = | 9 |
-| Proportion % | 47.06 |
-| n = | 8 |
-| Proportion % | 87.93 |
-| n = | 102 |
-| Proportion % | 12.07 |
-| n = | 14 |
-| Proportion % | 81.25 |
-| n = | 13 |
-| Proportion % | 18.75 |
-| n = | 3 |
-| Proportion % | 87.80 |
-| n = | 72 |
-| Proportion % | 12.20 |
-| n = | 10 |
-| Proportion % | 22.22 |
-| n = | 2 |
-| Proportion % | 77.78 |
-| n = | 7 |
-| Proportion % | 97.58 |
-| n = | 121 |
-| Proportion % | 2.42 |
-| n = | 3 |
-| Proportion % | 71.43 |
-| n = | 5 |
-| Proportion % | 28.57 |
-| n = | 2 |
-| Proportion % | 97.80 |
-| n = | 89 |
-| Proportion % | 2.20 |
-| n = | 2 |
-| Proportion % | 72.73 |
-| n = | 32 |
-| Proportion % | 27.27 |
-| n = | 12 |
-| Proportion % | 98.91 |
-| n = | 455 |
-| Proportion % | 1.09 |
-| n = | 5 |
-| Proportion % | 89.74 |
-| n = | 35 |
-| Proportion % | 10.26 |
-| n = | 4 |
-| Proportion % | 97.55 |
-| n = | 279 |
-| Proportion % | 2.45 |
-| n = | 7 |
-| Proportion % | 63.33 |
-| n = | 19 |
-| Proportion % | 36.67 |
-| n = | 11 |
-| Proportion % | 97.68 |
-| n = | 463 |
-| Proportion % | 2.32 |
-| n = | 11 |
-| Proportion % | 90.91 |
-| n = | 20 |
-| Proportion % | 9.09 |
-| n = | 2 |
-| Proportion % | 99.34 |
-| n = | 301 |
-| Proportion % | 0.66 |
-| n = | 2 |
-| Proportion % | 46.15 |
-| n = | 6 |
-| Proportion % | 53.85 |
-| n = | 7 |
-| Proportion % | 98.57 |
-| n = | 484 |
-| Proportion % | 1.43 |
-| n = | 7 |
-| Proportion % | 81.82 |
-| n = | 9 |
-| Proportion % | 18.18 |
-| n = | 2 |
-| Proportion % | 99.36 |
-| n = | 312 |
-| Proportion % | 0.64 |
-| n = | 2 |
-| Proportion % | 74.07 |
-| n = | 20 |
-| Proportion % | 25.93 |
-| n = | 7 |
-| Proportion % | 94.38 |
-| n = | 168 |
-| Proportion % | 5.62 |
-| n = | 10 |
-| Proportion % | 95.45 |
-| n = | 21 |
-| Proportion % | 4.55 |
-| n = | 1 |
-| Proportion % | 98.20 |
-| n = | 109 |
-| Proportion % | 1.80 |
-| n = | 2 |
-| Proportion % | 65.22 |
-| n = | 15 |
-| Proportion % | 34.78 |
-| n = | 8 |
-| Proportion % | 96.15 |
-| n = | 175 |
-| Proportion % | 3.85 |
-| n = | 7 |
-| Proportion % | 93.33 |
-| n = | 14 |
-| Proportion % | 6.67 |
-| n = | 1 |
-| Proportion % | 98.31 |
-| n = | 116 |
-| Proportion % | 1.69 |
-| n = | 2 |
-| Proportion % | 45.45 |
-| n = | 5 |
-| Proportion % | 54.55 |
-| n = | 6 |
-| Proportion % | 96.39 |
-| n = | 187 |
-| Proportion % | 3.61 |
-| n = | 7 |
-| Proportion % | 88.89 |
-| n = | 8 |
-| Proportion % | 11.11 |
-| n = | 1 |
-| Proportion % | 99.19 |
-| n = | 123 |
-| Proportion % | 0.81 |
-| n = | 1 |
+| Sensitivity referable DR sample size | 1,856 |
+| Sensitivity glaucoma suspect sample size | 374 |
+| Sensitivity AMD suspect sample size | 464 |
+| Specificity referable DR sample size | 3,944 |
+| Specificity glaucoma suspect sample size | 5,426 |
+| Specificity AMD suspect sample size | 5,336 |
+| Cross-modality DME sensitivity sample size | 1,920 |
+| Cross-modality DME specificity sample size | 4,060 |
+| Reports written by each group | 240 |
+| Sensitivity No AI | 39.6 |
+| Sensitivity EyeFM aided | 47.5 |
+| Specificity No AI | 90.4 |
+| Specificity EyeFM aided | 95.0 |
+| Sensitivity CFP | 67.9 |
+| Sensitivity OCT | 76.6 |
+| Sensitivity CFP+EyeFM | 51.7 |
+| Specificity CFP | 69.2 |
+| Specificity OCT | 44.2 |
+| Specificity CFP+EyeFM | 50.4 |
 
-Numbers found on the page: 40/40.
+Numbers found on the page: 19/19.
 
-### Fig. 5 (p. 7) — Experiment 3: RCT for clinical evidence of EyeFM copilot. a, Primary outcomes of the RCT, the correct diagnosis rate and the correct referral rate for all participants in the control and intervention groups. Correct diagnosis rate was defined as the proportion of participants correctly diagnosed with any of the seven diseases among all participants. The reference for diagnosis and referral was by consultant-level reviewer based on CFP+OCT. The sample size was 334 for each group. b, Detailed diagnosis sensitivity for the seven major eye diseases among all participants in the control and intervention groups. * represented P values are 0.029, 0.044 and 0.025, respectively; ** represented P values are 0.005 and 0.009, respectively. The sample sizes for the sensitivity of seven diseases were 52, 34, 38, 17, 10, 24 and 13, representatively, for the control group and 47, 38, 33, 16, 10, 28 and 15, representatively, for the intervention group. c, Kernal density plot presenting the standardized score of the reports. The sample size was 334 for each group. d, Detailed scores for each axis of the two parts of the report. Four axes, including completeness, correctness, necessity and safety, were graded for each part of the report, and each axis was graded in a five-class Likert scale. The sample size was 334 for each group. e, Patient compliance with the suggestions of the report, measured for examination and management, respectively. The sample size was 173 for the control group and 167 for the intervention group. *** denotes P < 0.001. The error bars show the Clopper–Pearson 95% CI. P values were calculated with chi-square tests. DR, diabetic retinopathy; EM, epiretinal membrane; GLA, glaucoma; MH, macular hole. Analysis was conducted at individual level.
+### Fig. 4 (p. 6) — Experiment 2b: multicenter real-world study to validate EyeFM copilot.
 
-Bar charts, density plots, and axis details estimating clinical performance effect parameters.
+Flow diagram and confusion matrices of participants in the multicenter real-world study.
 
 | label | value |
 |---|---|
-| Density | 0 |
-| Density | 0.01 |
-| Density | 0.02 |
-| Density | 0.03 |
-| Density | 0.04 |
-| Density | 0.05 |
-| Density | 0.06 |
-| Density | 0.07 |
-| Density | 0.08 |
-| Score | 8 |
-| Score | 14 |
-| Score | 20 |
-| Score | 27 |
-| Score | 33 |
-| Score | 40 |
-| Correct rate | 0 |
-| Correct rate | 0.2 |
-| Correct rate | 0.4 |
-| Correct rate | 0.6 |
-| Correct rate | 0.8 |
-| Correct rate | 1.0 |
-| Sensitivity rate | 0.5 |
-| Sensitivity rate | 0.6 |
-| Sensitivity rate | 0.7 |
-| Sensitivity rate | 0.8 |
-| Sensitivity rate | 0.9 |
-| Sensitivity rate | 1.0 |
-| Compliance rate | 0 |
-| Compliance rate | 0.2 |
-| Compliance rate | 0.4 |
-| Compliance rate | 0.6 |
-| Compliance rate | 0.8 |
-| Compliance rate | 1.0 |
-| Score axis | 0 |
-| Score axis | 0.5 |
-| Score axis | 1 |
-| Score axis | 2 |
-| Score axis | 3 |
-| Score axis | 4 |
-| Score axis | 5 |
+| Unassisted arm (Jan.) Primary care center participants | 77 |
+| Unassisted arm (Jan.) Primary care center eyes | 133 |
+| EyeFM arm (Feb.) Primary care center participants | 60 |
+| EyeFM arm (Feb.) Primary care center eyes | 98 |
+| Unassisted arm (Jan.) Tertiary care center participants | 418 |
+| Unassisted arm (Jan.) Tertiary care center eyes | 709 |
+| EyeFM arm (Feb.) Tertiary care center participants | 266 |
+| EyeFM arm (Feb.) Tertiary care center eyes | 458 |
+| Tertiary CFP only participants | 308 |
+| Tertiary CFP only eyes | 504 |
+| Tertiary CFP + OCT participants | 110 |
+| Tertiary CFP + OCT eyes | 205 |
+| Tertiary CFP only (EyeFM arm) participants | 196 |
+| Tertiary CFP only (EyeFM arm) eyes | 325 |
+| Tertiary CFP + OCT (EyeFM arm) participants | 70 |
+| Tertiary CFP + OCT (EyeFM arm) eyes | 133 |
 
-Numbers found on the page: 40/40.
+Numbers found on the page: 16/16.
 
-### Extended Data Fig. 4 (p. 19) — Experiment 1 – Retrospective validation of EyeFM on multi-ethnic datasets. a) For disease detection on CFP, the sample sizes and P values are: DR (n = 1501, P = 0.042), glaucoma suspect (n = 405, P = 0.533), AMD suspect (n = 370, P = 0.627), MMD (n = 643, P = 0.030). For disease detection on OCT, the sample sizes and P values are: ciDME (n = 523, P = 0.002), glaucoma (n = 412, P = 0.333), AMD (n = 379, n = 0.036). The sample size for cataract detection on external eye photo was 198 and the P value was 0.102. Error bars represent 95% CI. b)Segmentation dice similarity coefficient. The sample size for segmentation on CFP are: HE (n = 13), SE (n = 14), HM (n = 27) and MA (n = 27). The P value for haemorrhages was 0.083. The sample size was 759 for OCT segmentation. Error bars represent 95% CI. c) Cross-modality disease detection of ciDME that usually need to be diagnosed by OCT with CFP inputs only (left), the sample size was 405 and the P value was <0.001. Cross-modality disease detection of wet-AMD that usually need to be diagnosed by CFP with external eye photo inputs (right) the sample size was 332 and the P value was 0.583. Boxes indicate quartile values and whiskers indicate 1.5×the interquartile range. d) Image-report generation, model performance was evaluated by automatic metrics labelled as the x-axis. The sample size was 500. Boxes indicate quartile values and whiskers indicate 1.5× the interquartile range. e) Head-to-head comparison of answers generated by EyeFM and ophthalmologists, the measurement was summed score for quality, safety and empathy, ranged from 3–15 scores. Presented as Kernel Density Plot. The sample size was 300 for EyeFM and 1200 for ophthalmologists. P values were calculated with two-sided t-test between EyeFM and the better-performed reference model. *** denotes P < 0.001, n.s. represents P > 0.05. CFP, colour fundus photo; OCT, optical coherence tomography; EEP, external eye photo; DR, diabetic retinopathy; DME, diabetic macular oedema; AMD, age-related macular degeneration; MMD, myopic macular degeneration; MA, microaneurysms; HE, hard exudates; HM, haemorrhages; SE, soft exudates.
+### Fig. 5 (p. 7) — Experiment 3: RCT for clinical evidence of EyeFM copilot.
 
-Metrics printed in the caption associated with outcomes for validation across numerous modalities and tests.
+Bar charts and density plots showing correct diagnosis and referral rates, diagnosis sensitivity, report scores, and patient compliance.
 
 | label | value |
 |---|---|
-| DR (n =) | 1501 |
-| DR (P =) | 0.042 |
-| glaucoma suspect (n =) | 405 |
-| glaucoma suspect (P =) | 0.533 |
-| AMD suspect (n =) | 370 |
-| AMD suspect (P =) | 0.627 |
-| MMD (n =) | 643 |
-| MMD (P =) | 0.030 |
-| ciDME (n =) | 523 |
-| ciDME (P =) | 0.002 |
-| glaucoma (n =) | 412 |
-| glaucoma (P =) | 0.333 |
-| AMD (n =) | 379 |
-| AMD (n =) | 0.036 |
-| cataract detection sample size | 198 |
-| cataract detection P value | 0.102 |
-| HE (n =) | 13 |
-| SE (n =) | 14 |
-| HM (n =) | 27 |
-| MA (n =) | 27 |
-| haemorrhages P value | 0.083 |
+| Sample size each group | 334 |
+| Sensitivity seven diseases control group | 52, 34, 38, 17, 10, 24 and 13 |
+| Sensitivity seven diseases intervention group | 47, 38, 33, 16, 10, 28 and 15 |
+| Standardization score sample size each group | 334 |
+| Detailed scores sample size each group | 334 |
+| Patient compliance control group sample size | 173 |
+| Patient compliance intervention group sample size | 167 |
+
+Numbers found on the page: 7/7.
+
+### Extended Data Fig. 4 (p. 19) — Experiment 1 – Retrospective validation of EyeFM on multi-ethnic datasets.
+
+Statistical results and sample sizes for retrospective validation of EyeFM.
+
+| label | value |
+|---|---|
+| DR sample size | n=1501 |
+| DR P value | P=0.042 |
+| Glaucoma suspect sample size | n=405 |
+| Glaucoma suspect P value | P=0.533 |
+| AMD suspect sample size | n=370 |
+| AMD suspect P value | P=0.627 |
+| MMD sample size | n=643 |
+| MMD P value | P=0.030 |
+| ciDME sample size | n=523 |
+| ciDME P value | P=0.002 |
+| Glaucoma sample size | n=412 |
+| Glaucoma P value | P=0.333 |
+| AMD sample size | n=379 |
+| AMD P value | P=0.036 |
+| Cataract detection sample size | 198 |
+| Cataract detection P value | 0.102 |
+| HE sample size | n=13 |
+| SE sample size | n=14 |
+| HM sample size | n=27 |
+| MA sample size | n=27 |
+| Haemorrhages P value | 0.083 |
 | OCT segmentation sample size | 759 |
-| ciDME sample size | 405 |
-| ciDME P value | <0.001 |
-| wet-AMD sample size | 332 |
-| wet-AMD P value | 0.583 |
+| Cross-modality ciDME sample size | 405 |
+| Cross-modality ciDME P value | <0.001 |
+| Cross-modality wet-AMD sample size | 332 |
+| Cross-modality wet-AMD P value | 0.583 |
 | Image-report generation sample size | 500 |
-| summed score range min | 3 |
-| summed score range max | 15 |
-| EyeFM sample size | 300 |
-| ophthalmologists sample size | 1200 |
+| EyeFM VQA sample size | 300 |
+| Ophthalmologists VQA sample size | 1200 |
 
-Numbers found on the page: 31/31.
-
-### Extended Data Fig. 5 (p. 20) — Workflow for the diagnostic study and management study in the RCT. Participants included in the trial will first receive diagnosis and report by ophthalmologists by CFP, then receive additional OCT examinations for consultant-level reviewers to assess and revise the diagnosis and report. All diagnosis and reports before revision by consultant-level reviewers will be included in the analysis for correct diagnosis rate, correct referral rate and standardization score of reports. Only participants that are correctly diagnosed as ‘with fundus abnormality’ will be included in the follow-up for patient compliance analysis. CFP, colour fundus photo; OCT, optical coherence tomography.
-
-Diagram illustrating the workflow stages without printed numbers detailing samples or estimates.
+Numbers found on the page: 29/29.
 
 ### Numbers stated in the text
 
-- p. 2 ✓ “Specifically, EyeFM used 14.5 million ocular images from five imaging modalities and 0.4 million correlated clinical texts sourced from multiethnic datasets for development (Extended Data Fig. 2 and Supplementary Table 1).” — Sample size for model development
-- p. 3 ✓ “A total of 44 ophthalmologists from six countries across Asia, Africa, Europe and North America were invited for the multicountry reader studies (Experiment 2a).” — Sample size for the multicountry reader studies
-- p. 3 ✓ “Using central-involved diabetic macular edema (ciDME) (area under the receiver operating characteristic curve (AUROC): 0.883, 95% confidence interval (CI): 0.872–0.893, n = 405) as an example (Extended Data Fig. 4c), EyeFM achieved the best performance compared to ImageNET and RETFound (P < 0.001).” — Performance of EyeFM in detecting ciDME
-- p. 3 ✓ “The performance of EyeFM in detecting AMD with integrated input (AUROC: 0.932, 95% CI: 0.927–0.937, n = 243) was better than single-modality input (P < 0.001), with the results for ciDME (AUROC: 0.845, 95% CI: 0.833–0.857, n = 291) and glaucoma (AUROC: 0.821, 95% CI: 0.810–0.833, n = 245) showing the same trend (Supplementary Fig. 1).” — Performance of EyeFM in detecting AMD, ciDME, and glaucoma
-- p. 3 ✓ “In the head-to-head comparison for 300 pairs of VQA with ophthalmologists, EyeFM-generated answers scored higher summed rating (15 (interquartile range (IQR) 12–15), n = 300 versus 13 (IQR 11–15), n = 1200; P < 0.001), owing to higher empathy (5 (IQR 5–5) versus 4 (IQR 3–5), P < 0.001), and similar quality and potential harm (Supplementary Fig. 1).” — VQA performance comparison
-- p. 5 ✓ “Although this sensitivity was still lower than reading OCT directly, ophthalmologists reading CFP with EyeFM copilot showed higher specificity (94.3% (95% CI: 93.6–95.0%) versus 90.5% (95% CI: 89.6–91.4%), n = 4,060, P < 0.001) and spent less time comparing with reading OCT alone (Fig. 3a).” — Specificity and time spent by ophthalmologists with EyeFM copilot
-- p. 5 ✓ “For the vision–language task, image reports written by ophthalmologists with EyeFM copilot showed higher summed rating (Fig. 3b and Supplementary Table 10) compared to those written by ophthalmologists alone, with an average of 63.3 (95% CI: 37.9–88.6, n = 5,980) fewer seconds taken for each report.” — Efficiency and quality of image reports written with EyeFM copilot
-- p. 5 ✓ “A total of 821 participants (Fig. 4a and Supplementary Table 13) were allocated into two arms, with the unassisted arm assessed by junior eyecare providers alone and the EyeFM arm assessed by junior eyecare providers with EyeFM copilot.” — Sample size for the real-world study arms
-- p. 5 ✓ “Among participants who underwent both CFP and OCT examination at the tertiary care center, those in the EyeFM arm (n = 133) had higher diagnosis accuracy for all three diseases when compared to those in the unassisted arm (n = 205) (97.7% (95% CI: 96.3–99.2%) versus 91.7% (95% CI 88.7–94.8%), P = 0.022 for referable diabetic retinopathy; 97.7% (95% CI: 96.3–99.2%) versus 92.7% (95% CI: 89.8–95.5%), P = 0.043 for glaucoma; 98.5% (95% CI: 97.4–99.6%) versus 93.7% (95% CI: 91.1–96.3%), P = 0.035 for AMD) (Fig. 4d).” — Diagnosis accuracy in the tertiary care center
-- p. 5 ✓ “A total of 668 participants were included in the trial.” — Total participants in the RCT
-- p. 6 ✓ “For the primary outcomes, the correct diagnosis rate was significantly higher in the intervention group (92.2% (95% CI: 89.8–94.6%), n = 334) compared to the control group (75.4% (95% CI: 71.1–79.8%, n = 334), P < 0.001), and the correct referral rate showed the same trend (92.2% (95% CI: 89.8–94.6%, n = 334) versus 80.5% (95% CI: 76.7–84.4%, n = 334), P < 0.001) (Fig. 5a).” — Primary outcomes of the RCT
-- p. 6 ✓ “Moreover, additional analysis revealed that the intervention group showed a higher correct diagnosis rate for participants with combined diseases (16/22 for the intervention group versus 7/19 for the control group, P = 0.021).” — Correct diagnosis rate for combined diseases
-- p. 6 ✓ “For secondary outcomes, the standardization score of reports was significantly higher in the intervention group compared to the control group (37 (IQR 33–40), n = 334 versus 33 (IQR 27.25–40), n = 334, P < 0.001) (Fig. 5c).” — Standardization score of reports
-- p. 6 ✓ “Mobile follow-up was conducted among the 350 participants with retinal abnormalities, and 340 received the follow-up, resulting in a 2.9% (95% CI: 0.5–5.2%) loss rate.” — Follow-up rate among participants with retinal abnormalities
-- p. 6 ✓ “Participants in the intervention group showed significantly higher compliance with self-management suggestions compared to the control group (70.1% (95% CI: 63.6–76.5%, n = 167) versus 49.1% (95% CI: 41.7–56.5%, n = 173), P < 0.001) as well as higher compliance with referral suggestion (37.7% (95% CI: 30.2–45.3%, n = 167) versus 20.2% (95% CI: 13.6–26.8%, n = 173), P < 0.001) (Fig. 5e and Supplementary Table 25).” — Patient compliance with self-management and referral suggestions
-- p. 7 ✓ “Among 334 cases, ophthalmologists made 25 diagnoses that differed from the EyeFM copilot’s results (Supplementary Table 27).” — Number of differing diagnoses between ophthalmologists and EyeFM
-- p. 7 ✓ “Of these, ophthalmologists were correct in 11 cases, which were primarily no fundus abnormalities, whereas EyeFM copilot was correct in 12 cases, which involved fundus diseases.” — Correct diagnoses among the differing cases
-- p. 7 ✓ “Moreover, in the post-deployment interview (Supplementary Tables 28 and 29), ophthalmologists graded 92.5 out of 100 for EyeFM in the Standard Usability Scale, which demonstrates good usability and acceptability of EyeFM as a clinical copilot when implemented in this trial.” — Usability score for EyeFM copilot
-- p. 8 ✓ “On the other hand, ophthalmologists with the assistance of EyeFM human-in-the-loop version (76.5%, 95% CI: 72.5–80.6% for glaucoma) showed tendency to be higher than ophthalmologists with the assistance of the EyeFM original version (65.0%, 95% CI: 60.3–69.6%, P < 0.001).” — Performance comparison between EyeFM human-in-the-loop and original versions
-- p. 8 ✓ “Particularly for the detection of referable macular degeneration diseases20 where OCTs are usually required, the cross-modality capabilities of EyeFM significantly increased the correct diagnosis rate of clinicians using CFPs alone (57.5% (95% CI: 47.8–66.5%) for the control group and 85.9% (95% CI: 80.2–91.6%) for the intervention group, P < 0.001).” — Cross-modality correct diagnosis rate for referable macular degeneration diseases
+- p. 2 ✓ “Specifically, EyeFM used 14.5 million ocular images from five imaging modalities and 0.4 million correlated clinical texts sourced from multiethnic datasets for development (Extended Data Fig. 2 and Supplementary Table 1).” — Sample size for model development.
+- p. 3 ✓ “Using central-involved diabetic macular edema (ciDME) (area under the receiver operating characteristic curve (AUROC): 0.883, 95% confidence interval (CI): 0.872–0.893, n = 405) as an example (Extended Data Fig. 4c), EyeFM achieved the best performance compared to ImageNET and RETFound (P  < 0.001).” — EyeFM cross-modality detection performance for ciDME.
+- p. 3 ✓ “The performance of EyeFM in detecting AMD with integrated input (AUROC: 0.932, 95% CI: 0.927–0.937, n = 243) was better than single-modality input (P < 0.001), with the results for ciDME (AUROC: 0.845, 95% CI: 0.833–0.857, n = 291) and glaucoma (AUROC: 0.821, 95% CI: 0.810–0.833, n  = 245) showing the same trend (Supplementary Fig. 1).” — EyeFM integrated-modality detection performance.
+- p. 3 ✓ “EyeFM showed good performance (AUROC: 0.907, 95% CI: 0.890–0.925, n  = 386).” — EyeFM unseen-modality detection performance for proliferative diabetic retinopathy.
+- p. 3 ✓ “In the head-to-head comparison for 300 pairs of VQA with ophthalmologists, EyeFM-generated answers scored higher summed rating (15 (interquartile range (IQR) 12–15), n  = 300 versus 13 (IQR 11–15), n = 1200; P < 0.001), owing to higher empathy (5 (IQR 5–5) versus 4 (IQR 3–5), P  < 0.001), and similar quality and potential harm (Supplementary Fig. 1).” — Comparison of VQA answers between EyeFM and ophthalmologists.
+- p. 3 ✓ “A total of 44 ophthalmologists from six countries across Asia, Africa, Europe and North America were invited for the multicountry reader studies (Experiment 2a).” — Number of ophthalmologists participating in reader studies.
+- p. 3 ✓ “For cross-modality disease detection, compared to ophthalmologists alone (45.3% (95% CI: 43.0–47.5%), n = 1,920), ophthalmologists with EyeFM copilot showed increased sensitivity (59.0% (95% CI: 56.8–61.2%), n = 1,920; P < 0.001) for ciDME, which Fig. 2 | Overview of EyeFM model structure” — Sensitivity of cross-modality disease detection with vs without EyeFM copilot.
+- p. 5 ✓ “Although this sensitivity was still lower than reading OCT directly, ophthalmologists reading CFP with EyeFM copilot showed higher specificity (94.3% (95% CI: 93.6–95.0%) versus 90.5% (95% CI: 89.6–91.4%), n  = 4,060, P < 0.001) and spent less time comparing with reading OCT alone (Fig. 3a).” — Specificity of cross-modality disease detection with EyeFM copilot.
+- p. 5 ✓ “For the vision–language task, image reports written by ophthalmologists with EyeFM copilot showed higher summed rating (Fig. 3b and Supplementary Table 10) compared to those written by ophthalmologists alone, with an average of 63.3 (95% CI: 37.9–88.6, n  = 5,980) fewer seconds taken for each report.” — Time saved per image report when using EyeFM copilot.
+- p. 5 ✓ “A total of 821 participants (Fig. 4a and Supplementary Table 13) were allocated into two arms, with the unassisted arm assessed by junior eyecare providers alone and the EyeFM arm assessed by junior eyecare providers with EyeFM copilot.” — Number of participants in the real-world study.
+- p. 5 ✓ “Among participants who underwent both CFP and OCT examination at the tertiary care center, those in the EyeFM arm (n = 133) had higher diagnosis accuracy for all three diseases when compared to those in the unassisted arm (n = 205) (97.7% (95% CI: 96.3–99.2%) versus 91.7% (95% CI 88.7–94.8%), P = 0.022 for referable diabetic retinopathy; 97.7% (95% CI: 96.3–99.2%) versus 92.7% (95% CI: 89.8–95.5%), P  = 0.043 for glaucoma; 98.5% (95% CI: 97.4–99.6%) versus 93.7% (95% CI: 91.1–96.3%), P  = 0.035 for AMD) (Fig. 4d).” — Diagnosis accuracy in the tertiary care center with EyeFM vs unassisted.
+- p. 5 ✓ “A total of 668 participants were included in the trial.” — Total number of participants in the double-masked RCT.
+- p. 6 ✓ “For the primary outcomes, the correct diagnosis rate was significantly higher in the intervention group (92.2% (95% CI: 89.8–94.6%), n = 334) compared to the control group (75.4% (95% CI: 71.1–79.8%, n = 334), P < 0.001), and the correct referral rate showed the same trend (92.2% (95% CI: 89.8–94.6%, n = 334) versus 80.5% (95% CI: 76.7–84.4%, n = 334), P < 0.001) (Fig. 5a).” — Correct diagnosis and referral rates in the RCT intervention and control groups.
+- p. 6 ✓ “Moreover, additional analysis revealed that the intervention group showed a higher correct diagnosis rate for participants with combined diseases (16/22 for the intervention group versus 7/19 for the control group, P = 0.021).” — Correct diagnosis rate for participants with combined diseases.
+- p. 6 ✓ “For secondary outcomes, the standardization score of reports was significantly higher in the intervention group compared to the control group (37 (IQR 33–40), n  = 334 versus 33 (IQR 27.25–40), n = 334, P < 0.001) (Fig. 5c).” — Standardization score of reports in the intervention vs control group.
+- p. 6 ✓ “Mobile follow-up was conducted among the 350 participants with retinal abnormalities, and 340 received the follow-up, resulting in a 2.9% (95% CI: 0.5–5.2%) loss rate.” — Number of participants receiving follow-up and loss to follow-up rate.
+- p. 6 ✓ “Participants in the intervention group showed significantly higher compliance with self-management suggestions compared to the control group (70.1% (95% CI: 63.6–76.5%, n  = 167) versus 49.1% (95% CI: 41.7–56.5%, n = 173), P < 0.001) as well as higher compliance with referral suggestion (37.7% (95% CI: 30.2–45.3%, n = 167) versus 20.2% (95% CI: 13.6–26.8%, n = 173), P < 0.001) (Fig. 5e and Supplementary Table 25).” — Patient compliance with management and referral suggestions by group.
+- p. 6 ✓ “Exploratory analysis revealed that the overall score of report was correlated with compliance among all participants with follow-up (r = 0.24, P < 0.001 for compliance with referral and further examination; r = 0.32, P < 0.001 for compliance with treatment and management).” — Correlation between overall report score and patient compliance.
+- p. 7 ✗ “Especially for participants with follow-up in the intervention group, completeness of the suggestions for management was found significantly correlated with compliance to management (r = 0.27, P = 0.001) (Supplementary Table 26).” — Correlation between completeness of management suggestions and compliance in the intervention group.
+- p. 7 ✓ “Among 334 cases, ophthalmologists made 25 diagnoses that differed from the EyeFM copilot’s results (Supplementary Table 27).” — Number of differing diagnoses between ophthalmologists and EyeFM copilot.
+- p. 7 ✓ “Of these, ophthalmologists were correct in 11 cases, which were primarily no fundus abnormalities, whereas EyeFM copilot was correct in 12 cases, which involved fundus diseases.” — Correctness of differing diagnoses between ophthalmologists and EyeFM copilot.
+- p. 7 ✓ “Moreover, in the post-deployment interview (Supplementary Tables 28 and 29), ophthalmologists graded 92.5 out of 100 for EyeFM in the Standard Usability Scale, which demonstrates good usability and acceptability of EyeFM as a clinical copilot when implemented in this trial.” — Usability score of EyeFM rated by ophthalmologists.
+- p. 8 ✓ “In prospective validations involving ophthalmologists from the United States, China, Denmark, Equatorial Guinea, India and Malaysia, the human-in-the-loop feedback allows EyeFM to evolve continually (65.0% versus 57.1% for glaucoma, P < 0.001) by learning from clinicians in practice.” — Improvement of EyeFM performance through human-in-the-loop feedback.
+- p. 8 ✓ “On the other hand, ophthalmologists with the assistance of EyeFM human-in-the-loop version (76.5%, 95% CI: 72.5–80.6% for glaucoma) showed tendency to be higher than ophthalmologists with the assistance of the EyeFM original version (65.0%, 95% CI: 60.3–69.6%, P < 0.001).” — Performance of ophthalmologists assisted by human-in-the-loop vs original EyeFM.
+- p. 8 ✓ “Particularly for the detection of referable macular degeneration diseases20 where OCTs are usually required, the cross-modality capabilities of EyeFM significantly increased the correct diagnosis rate of clinicians using CFPs alone (57.5% (95% CI: 47.8–66.5%) for the control group and 85.9% (95% CI: 80.2–91.6%) for the intervention group, P < 0.001).” — Correct diagnosis rate for referable macular degeneration diseases using CFPs alone, control vs intervention.
+- p. 11 ✓ “During model pretraining, the mask ratio is 0.85 for OCT and 0.75 for the other modalities.” — Mask ratio used during image module pretraining.
+- p. 11 ✓ “For ophthalmology vocabulary alignment, the training epoch is five with a batch size of 16.” — Training parameters for ophthalmology vocabulary alignment.
+- p. 11 ✓ “The initial learning rate is set at 2 × 10−3 , and a cosine schedule is used to adjust the learning rate during training.” — Initial learning rate for vocabulary alignment.
+- p. 11 ✓ “For ophthalmology visual instruction tuning, the training also lasts five epochs but with a batch size of eight.” — Training parameters for visual instruction tuning.
+- p. 11 ✓ “The initial learning rate for this phase is 2 × 10−5 with learning rate adjustments using a cosine schedule.” — Initial learning rate for visual instruction tuning.
+- p. 11 ✓ “The total training epoch is 50 with a batch size of 16.” — Training epochs and batch size for downstream image classification tasks.
+- p. 11 ✓ “The first 10 epochs involve learning rate warming up from 0 to 5 × 10−4 , followed by a cosine annealing schedule reducing the learning rate from 5 × 10−4 to 1 × 10−6 over the remaining 40 epochs.” — Learning rate schedule for downstream tasks.
+- p. 12 ✓ “Each axis was graded into three classes (‘no’ , 3 points; ‘yes with little clinical significance’ , 2 points; and ‘yes with important clinical significance’ , 1 point).” — Grading system for image-to-report generation evaluation.
+- p. 12 ✓ “The VQA task consists of 15 questions designed according to previous studies26, including disease definitions, etiology, visual impact, prevention measures, further examinations, treatment options, prognosis, complications and post-test instructions (Supplementary Table 30).” — Number of questions in the VQA task.
+- p. 12 ✓ “Twenty cases were randomly chosen from our hospital-derived cohort for FFA image VQA.” — Number of cases used for FFA image VQA.
+- p. 12 ✓ “Rare disease diagnosis was tested on an independent dataset consisting of 200 cases randomly chosen from cases collected in Peking Union Medical College Hospital (PUMCH) and Shanghai Sixth People’s Hospital (SSPH) during June 2012 and June 2023 for rare diseases with clinical ground truth diagnosis.” — Dataset size for rare disease diagnosis testing.
+- p. 12 ✓ “The dataset used in this experiment included 400 CFPs and 200 paired OCTs randomly chosen from the UK Biobank from patients with diabetes (Supplementary Fig. 3).” — Dataset size for the multicountry reader study.
+- p. 12 ✓ “In both tasks, each ophthalmologist was required to give a diagnosis to the same 200 eyes for three rounds, with washout periods designed to avoid memory effects.” — Number of eyes evaluated by each ophthalmologist in reader study tasks.
+- p. 12 ✓ “Forty cases were randomly chosen from our hospital-derived retrospective cohort from Wuhan Bright Eye Hospital.” — Number of cases selected for the reader study on image report writing.
+- p. 12 ✓ “Among the 40 cases required to be assessed by each ophthalmologist, 20 were randomly chosen to be provided with EyeFM-generated reports as facilitation, whereas the other 20 were left unaided.” — Distribution of aided vs unaided cases in the image report writing study.
+- p. 13 ✓ “Sixteen ophthalmologists received training and baseline assessment before being stratified in a randomized manner into the intervention group (perform screening with EyeFM copilot) or the control group (standard screening by ophthalmologists alone) in a 1:1 ratio according to clinical experience, and 668 participants were randomly assigned to each ophthalmologist by central randomization, blocked with a random block size of 4.” — Randomization of ophthalmologists and participants in the RCT.
 
 ## c. The estimates mapped to the estimands
 
-### e_1_vqa_rating — In Head-to-head VQA comparison, EyeFM versus Ophthalmologists on Summed rating, for full sample.
+### E1 — In Multicountry reader study - Single-modality disease detection, EyeFM aided (original) versus No AI on Sensitivity, for Referable DR
+
+*No estimate mapped.*
+
+### E2 — In Multicountry reader study - Single-modality disease detection, EyeFM aided (original) versus No AI on Sensitivity, for Glaucoma suspect
+
+*No estimate mapped.*
+
+### E3 — In Multicountry reader study - Single-modality disease detection, EyeFM aided (original) versus No AI on Sensitivity, for AMD suspect
+
+*No estimate mapped.*
+
+### E4 — In Multicountry reader study - Single-modality disease detection, EyeFM aided (human-in-the-loop) versus No AI on Sensitivity, for Referable DR
+
+*No estimate mapped.*
+
+### E5 — In Multicountry reader study - Single-modality disease detection, EyeFM aided (human-in-the-loop) versus No AI on Sensitivity, for Glaucoma suspect
+
+*No estimate mapped.*
+
+### E6 — In Multicountry reader study - Single-modality disease detection, EyeFM aided (human-in-the-loop) versus No AI on Sensitivity, for AMD suspect
+
+*No estimate mapped.*
+
+### E7 — In Multicountry reader study - Single-modality disease detection, EyeFM aided (human-in-the-loop) versus EyeFM aided (original) on Sensitivity, for glaucoma
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_1_vqa_rating | main | text | VQA pairs rating by expert panel | 1200 | 13 |  | 300 | 15 |  |  |  |  | mean_difference | score |  |  |  | <0.01 |  |  | p. 3 ✓ “In the head-to-head comparison for 300 pairs of VQA with ophthalmologists, EyeFM-generated answers scored higher summed rating (15 (interquartile range (IQR) 12–15), n = 300 versus 13 (IQR 11–15), n = 1200; P < 0.001)” |  |
+| est_E7_text | main | text | unadjusted comparison of means |  | 65.0 |  |  | 76.5 |  |  |  |  |  |  |  |  | 0.001 | <0.001 |  |  | p. 8 ✓ “On the other hand, ophthalmologists with the assistance of EyeFM human-in-the-loop version (76.5%, 95% CI: 72.5–80.6% for glaucoma) showed tendency to be higher than ophthalmologists with the assistance of the EyeFM original version (65.0%, 95% CI: 60.3–69.6%, P < 0.001).” |  |
 
-*Why est_1_vqa_rating is the main estimate:* Primary comparison for the VQA task explicitly reported in the text.
+*Why est_E7_text is the main estimate:* Reported in text as main result
 
-### e_2a_sens_amd — In Multicountry reader study for common diseases, EyeFM aided (original) versus No AI on Sensitivity for AMD suspect, for full sample.
-
-*No estimate mapped.*
-
-### e_2a_spec_amd — In Multicountry reader study for common diseases, EyeFM aided (original) versus No AI on Specificity for AMD suspect, for full sample.
+### E8 — In Multicountry reader study - Single-modality disease detection, EyeFM aided (original) versus No AI on Specificity, for Referable DR
 
 *No estimate mapped.*
 
-### e_2a_sens_gla — In Multicountry reader study for common diseases, EyeFM aided (original) versus No AI on Sensitivity for glaucoma suspect, for full sample.
+### E9 — In Multicountry reader study - Single-modality disease detection, EyeFM aided (original) versus No AI on Specificity, for Glaucoma suspect
 
 *No estimate mapped.*
 
-### e_2a_spec_gla — In Multicountry reader study for common diseases, EyeFM aided (original) versus No AI on Specificity for glaucoma suspect, for full sample.
+### E10 — In Multicountry reader study - Single-modality disease detection, EyeFM aided (original) versus No AI on Specificity, for AMD suspect
 
 *No estimate mapped.*
 
-### e_2a_sens_dr — In Multicountry reader study for common diseases, EyeFM aided (original) versus No AI on Sensitivity for referable diabetic retinopathy, for full sample.
+### E11 — In Multicountry reader study - Single-modality disease detection, EyeFM aided (human-in-the-loop) versus No AI on Specificity, for Referable DR
 
 *No estimate mapped.*
 
-### e_2a_spec_dr — In Multicountry reader study for common diseases, EyeFM aided (original) versus No AI on Specificity for referable diabetic retinopathy, for full sample.
+### E12 — In Multicountry reader study - Single-modality disease detection, EyeFM aided (human-in-the-loop) versus No AI on Specificity, for Glaucoma suspect
 
 *No estimate mapped.*
 
-### e_2a_sens_dme — In Multicountry reader study for common diseases, EyeFM aided (original) versus No AI on Sensitivity for cross-modality DME detection, for full sample.
+### E13 — In Multicountry reader study - Single-modality disease detection, EyeFM aided (human-in-the-loop) versus No AI on Specificity, for AMD suspect
+
+*No estimate mapped.*
+
+### E14 — In Multicountry reader study - Single-modality disease detection, EyeFM aided (original) versus No AI on Time taken
+
+*No estimate mapped.*
+
+### E15 — In Multicountry reader study - Single-modality disease detection, EyeFM aided (human-in-the-loop) versus No AI on Time taken
+
+*No estimate mapped.*
+
+### E16 — In Multicountry reader study - Cross-modality DME detection, CFP + EyeFM versus No AI (CFP) on Sensitivity, for ciDME
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_2a_sens_dme | main | text | Cross-modality ciDME detection sensitivity | 1920 | 45.3 |  | 1920 | 59.0 |  |  |  |  | mean_difference | percent |  |  |  | <0.01 |  |  | p. 3 ✓ “For cross-modality disease detection, compared to ophthalmologists alone (45.3% (95% CI: 43.0–47.5%), n = 1,920), ophthalmologists with EyeFM copilot showed increased sensitivity (59.0% (95% CI: 56.8–61.2%), n = 1,920; P < 0.001) for ciDME” |  |
+| est_E16_text | main | text | unadjusted comparison of means | 1920 | 45.3 |  | 1920 | 59.0 |  |  |  |  |  |  |  |  | 0.001 | <0.001 |  |  | p. 3 ✓ “For cross-modality disease detection, compared to ophthalmologists alone (45.3% (95% CI: 43.0–47.5%), n = 1,920), ophthalmologists with EyeFM copilot showed increased sensitivity (59.0% (95% CI: 56.8–61.2%), n = 1,920; P < 0.001) for ciDME” |  |
 
-*Why est_2a_sens_dme is the main estimate:* Primary cross-modality sensitivity estimate highlighted in the text.
+*Why est_E16_text is the main estimate:* Reported in text as main result
 
-### e_2a_spec_dme_oct — In Multicountry reader study for common diseases, EyeFM aided (original) versus OCT alone on Specificity for cross-modality DME detection, for full sample.
+### E17 — In Multicountry reader study - Cross-modality DME detection, CFP + EyeFM versus OCT directly on Sensitivity, for ciDME
+
+*No estimate mapped.*
+
+### E18 — In Multicountry reader study - Cross-modality DME detection, OCT directly versus No AI (CFP) on Sensitivity, for ciDME
+
+*No estimate mapped.*
+
+### E19 — In Multicountry reader study - Cross-modality DME detection, CFP + EyeFM versus No AI (CFP) on Specificity, for ciDME
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_2a_spec_dme_oct | main | text | Cross-modality ciDME specificity compared to OCT reading alone |  | 90.5 |  |  | 94.3 |  | 4060 |  |  | mean_difference | percent |  |  |  | <0.01 |  |  | p. 5 ✓ “ophthalmologists reading CFP with EyeFM copilot showed higher specificity (94.3% (95% CI: 93.6–95.0%) versus 90.5% (95% CI: 89.6–91.4%), n = 4,060, P < 0.001)” |  |
+| est_E19_text | main | text | unadjusted comparison of means |  | 90.5 |  |  | 94.3 |  | 4060 |  |  |  |  |  |  | 0.001 | <0.001 |  |  | p. 5 ✓ “ophthalmologists reading CFP with EyeFM copilot showed higher specificity (94.3% (95% CI: 93.6–95.0%) versus 90.5% (95% CI: 89.6–91.4%), n = 4,060, P < 0.001)” |  |
 
-*Why est_2a_spec_dme_oct is the main estimate:* Primary comparison against reading OCT alone reported in the text.
+*Why est_E19_text is the main estimate:* Reported in text as main result
 
-### e_2a_time_oct — In Multicountry reader study for common diseases, EyeFM aided (original) versus OCT alone on Time taken to assess each eye, for full sample.
+### E20 — In Multicountry reader study - Cross-modality DME detection, CFP + EyeFM versus OCT directly on Time taken, for ciDME
 
 *No estimate mapped.*
 
-### e_2a_hitl_vs_orig_gla — In Multicountry reader study for common diseases, EyeFM aided (human-in-the-loop) versus EyeFM aided (original) on Sensitivity for glaucoma suspect, for full sample.
+### E21 — In Multicountry reader study - Cross-modality DME detection, CFP + EyeFM versus No AI (CFP) on Time taken, for ciDME
+
+*No estimate mapped.*
+
+### E22 — In Reader study for rare disease diagnosis, With EyeFM copilot versus Without copilot on Accuracy
+
+*No estimate mapped.*
+
+### E23 — In Reader study for image report writing, EyeFM aided versus Unaided on Summed rating
+
+*No estimate mapped.*
+
+### E24 — In Reader study for image report writing, EyeFM aided versus Unaided on Time taken
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_2a_hitl_vs_orig_gla | main | text | Human-in-the-loop vs original copilot for glaucoma sensitivity |  | 65.0 |  |  | 76.5 |  |  |  |  | mean_difference | percent |  |  |  | <0.01 |  |  | p. 8 ✓ “ophthalmologists with the assistance of EyeFM human-in-the-loop version (76.5%, 95% CI: 72.5–80.6% for glaucoma) showed tendency to be higher than ophthalmologists with the assistance of the EyeFM original version (65.0%, 95% CI: 60.3–69.6%, P < 0.001).” |  |
+| est_E24_text | main | text | unadjusted difference |  |  |  |  |  |  | 5980 | 63.3 | 63.3 | mean_difference | seconds |  | [37.9, 88.6] |  |  |  |  | p. 5 ✓ “with an average of 63.3 (95% CI: 37.9–88.6, n = 5,980) fewer seconds taken for each report.” |  |
 
-*Why est_2a_hitl_vs_orig_gla is the main estimate:* Only estimate quantifying the hitl vs original copilot performance for glaucoma in the text.
+*Why est_E24_text is the main estimate:* Reported in text as main result
 
-### e_2a_model_hitl_vs_orig_gla — In Multicountry reader study for common diseases, EyeFM model (human-in-the-loop) versus EyeFM model (original) on Sensitivity for glaucoma suspect, for full sample.
+### E25 — In Reader study for image report writing, EyeFM aided versus Unaided on Factual error
+
+*No estimate mapped.*
+
+### E26 — In Reader study for image report writing, EyeFM aided versus Unaided on Potential harm
+
+*No estimate mapped.*
+
+### E27 — In Reader study for image report writing, EyeFM aided versus Unaided on Incomplete information
+
+*No estimate mapped.*
+
+### E28 — In Reader study for image report writing, EyeFM aided versus Unaided on Unrelated information
+
+*No estimate mapped.*
+
+### E29 — In Real-world study - Primary care center CFP test, EyeFM arm (Feb.) versus Unassisted arm (Jan.) on Sensitivity, for Referable DR
+
+*No estimate mapped.*
+
+### E30 — In Real-world study - Primary care center CFP test, EyeFM arm (Feb.) versus Unassisted arm (Jan.) on Sensitivity, for Glaucoma suspect
+
+*No estimate mapped.*
+
+### E31 — In Real-world study - Primary care center CFP test, EyeFM arm (Feb.) versus Unassisted arm (Jan.) on Sensitivity, for AMD suspect
+
+*No estimate mapped.*
+
+### E32 — In Real-world study - Primary care center CFP test, EyeFM arm (Feb.) versus Unassisted arm (Jan.) on Time taken
+
+*No estimate mapped.*
+
+### E33 — In Real-world study - Tertiary care center CFP test, EyeFM arm (CFP only) versus Unassisted arm (CFP only) on Sensitivity, for Referable DR
+
+*No estimate mapped.*
+
+### E34 — In Real-world study - Tertiary care center CFP test, EyeFM arm (CFP only) versus Unassisted arm (CFP only) on Sensitivity, for Glaucoma suspect
+
+*No estimate mapped.*
+
+### E35 — In Real-world study - Tertiary care center CFP test, EyeFM arm (CFP only) versus Unassisted arm (CFP only) on Sensitivity, for AMD suspect
+
+*No estimate mapped.*
+
+### E36 — In Real-world study - Tertiary care center CFP test, EyeFM arm (CFP only) versus Unassisted arm (CFP only) on Time taken
+
+*No estimate mapped.*
+
+### E37 — In Real-world study - Tertiary care center CFP + OCT test, EyeFM arm (CFP + OCT) versus Unassisted arm (CFP + OCT) on Diagnosis accuracy, for Referable DR
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_2a_model_hitl_vs_orig_gla | main | text | Model evolution feedback (HITL vs original) for glaucoma |  | 57.1 |  |  | 65.0 |  |  |  |  | mean_difference | percent |  |  |  | <0.01 |  |  | p. 8 ✓ “the human-in-the-loop feedback allows EyeFM to evolve continually (65.0% versus 57.1% for glaucoma, P < 0.001) by learning from clinicians in practice.” |  |
+| est_E37_text | main | text | unadjusted comparison of means | 205 | 91.7 |  | 133 | 97.7 |  |  |  |  |  |  |  |  | 0.022 |  |  |  | p. 5 ✓ “Among participants who underwent both CFP and OCT examination at the tertiary care center, those in the EyeFM arm (n = 133) had higher diagnosis accuracy for all three diseases when compared to those in the unassisted arm (n = 205) (97.7% (95% CI: 96.3–99.2%) versus 91.7% (95% CI 88.7–94.8%), P = 0.022 for referable diabetic retinopathy” |  |
 
-*Why est_2a_model_hitl_vs_orig_gla is the main estimate:* Only estimate for pure model evolution explicitly reported in the text.
+*Why est_E37_text is the main estimate:* Reported in text as main result
 
-### e_rare_acc — In Reader study for rare disease, EyeFM aided versus No AI on Accuracy in rare disease diagnosis test, for full sample.
-
-*No estimate mapped.*
-
-### e_report_rating — In Reader study for image report writing, EyeFM aided versus No AI on Summed rating for image reports, for full sample.
-
-*No estimate mapped.*
-
-### e_report_time — In Reader study for image report writing, EyeFM aided versus No AI on Time taken to write each report, for full sample.
+### E38 — In Real-world study - Tertiary care center CFP + OCT test, EyeFM arm (CFP + OCT) versus Unassisted arm (CFP + OCT) on Diagnosis accuracy, for Glaucoma
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_report_time | main | text | Difference in time taken to write image reports |  |  |  |  |  |  | 5980 | 63.3 | 63.3 | mean_difference | seconds |  | [37.9, 88.6] |  |  |  |  | p. 5 ✓ “with an average of 63.3 (95% CI: 37.9–88.6, n = 5,980) fewer seconds taken for each report.” |  |
+| est_E38_text | main | text | unadjusted comparison of means |  | 92.7 |  |  | 97.7 |  |  |  |  |  |  |  |  | 0.043 |  |  |  | p. 5 ✓ “97.7% (95% CI: 96.3–99.2%) versus 92.7% (95% CI: 89.8–95.5%), P = 0.043 for glaucoma” |  |
 
-*Why est_report_time is the main estimate:* Primary estimate for time saved reported explicitly in the text.
+*Why est_E38_text is the main estimate:* Reported in text as main result
 
-### e_2b_pri_sens — In Real-world study in primary care center, EyeFM arm (Feb) versus Unassisted arm (Jan) on Sensitivity for common eye diseases, for full sample.
-
-*No estimate mapped.*
-
-### e_2b_ter_cfp_sens — In Real-world study in tertiary care center (CFP), EyeFM arm (Feb) versus Unassisted arm (Jan) on Sensitivity for common eye diseases, for full sample.
-
-*No estimate mapped.*
-
-### e_2b_ter_oct_dr — In Real-world study in tertiary care center (CFP + OCT), EyeFM arm (Feb) versus Unassisted arm (Jan) on Diagnosis accuracy for referable diabetic retinopathy, for full sample.
+### E39 — In Real-world study - Tertiary care center CFP + OCT test, EyeFM arm (CFP + OCT) versus Unassisted arm (CFP + OCT) on Diagnosis accuracy, for AMD
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_2b_ter_oct_dr | main | text | Diagnosis accuracy for referable diabetic retinopathy (CFP + OCT) | 205 | 91.7 |  | 133 | 97.7 |  |  |  |  | mean_difference | percent |  |  | 0.022 |  |  |  | p. 5 ✓ “97.7% (95% CI: 96.3–99.2%) versus 91.7% (95% CI 88.7–94.8%), P = 0.022 for referable diabetic retinopathy” |  |
+| est_E39_text | main | text | unadjusted comparison of means |  | 93.7 |  |  | 98.5 |  |  |  |  |  |  |  |  | 0.035 |  |  |  | p. 5 ✓ “98.5% (95% CI: 97.4–99.6%) versus 93.7% (95% CI: 91.1–96.3%), P = 0.035 for AMD” |  |
 
-*Why est_2b_ter_oct_dr is the main estimate:* Primary accuracy estimate for referable DR at tertiary center in the text.
+*Why est_E39_text is the main estimate:* Reported in text as main result
 
-### e_2b_ter_oct_gla — In Real-world study in tertiary care center (CFP + OCT), EyeFM arm (Feb) versus Unassisted arm (Jan) on Diagnosis accuracy for glaucoma, for full sample.
+### E40 — In Real-world study - Tertiary care center CFP + OCT test, EyeFM arm (CFP + OCT) versus Unassisted arm (CFP + OCT) on Time taken
+
+*No estimate mapped.*
+
+### E41 — In Randomized Controlled Trial for fundus disease screening, Intervention group versus Control group on Correct diagnosis rate
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_2b_ter_oct_gla | main | text | Diagnosis accuracy for glaucoma (CFP + OCT) | 205 | 92.7 |  | 133 | 97.7 |  |  |  |  | mean_difference | percent |  |  | 0.043 |  |  |  | p. 5 ✓ “97.7% (95% CI: 96.3–99.2%) versus 92.7% (95% CI: 89.8–95.5%), P = 0.043 for glaucoma” |  |
+| est_E41_text | main | text | unadjusted comparison of means | 334 | 75.4 |  | 334 | 92.2 |  |  |  |  |  |  |  |  | 0.001 | <0.001 |  |  | p. 6 ✓ “the correct diagnosis rate was significantly higher in the intervention group (92.2% (95% CI: 89.8–94.6%), n = 334) compared to the control group (75.4% (95% CI: 71.1–79.8%, n = 334), P < 0.001)” |  |
 
-*Why est_2b_ter_oct_gla is the main estimate:* Primary accuracy estimate for glaucoma at tertiary center in the text.
+*Why est_E41_text is the main estimate:* Reported in text as main result
 
-### e_2b_ter_oct_amd — In Real-world study in tertiary care center (CFP + OCT), EyeFM arm (Feb) versus Unassisted arm (Jan) on Diagnosis accuracy for AMD, for full sample.
+### E42 — In Randomized Controlled Trial for fundus disease screening, Intervention group versus Control group on Correct diagnosis rate, for sex
+
+*No estimate mapped.*
+
+### E43 — In Randomized Controlled Trial for fundus disease screening, Intervention group versus Control group on Correct diagnosis rate, for age
+
+*No estimate mapped.*
+
+### E44 — In Randomized Controlled Trial for fundus disease screening, Intervention group versus Control group on Correct diagnosis rate, for participants with combined diseases
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_2b_ter_oct_amd | main | text | Diagnosis accuracy for AMD (CFP + OCT) | 205 | 93.7 |  | 133 | 98.5 |  |  |  |  | mean_difference | percent |  |  | 0.035 |  |  |  | p. 5 ✓ “98.5% (95% CI: 97.4–99.6%) versus 93.7% (95% CI: 91.1–96.3%), P = 0.035 for AMD” |  |
+| est_E44_text | main | text | unadjusted comparison |  |  |  |  |  |  |  |  |  |  |  |  |  | 0.021 |  |  |  | p. 6 ✓ “the intervention group showed a higher correct diagnosis rate for participants with combined diseases (16/22 for the intervention group versus 7/19 for the control group, P = 0.021).” |  |
 
-*Why est_2b_ter_oct_amd is the main estimate:* Primary accuracy estimate for AMD at tertiary center in the text.
+*Why est_E44_text is the main estimate:* Reported in text as main result
 
-### e_2b_ter_oct_time — In Real-world study in tertiary care center (CFP + OCT), EyeFM arm (Feb) versus Unassisted arm (Jan) on Decreased time consumption, for full sample.
-
-*No estimate mapped.*
-
-### e_3_diag_full — In Double-masked RCT for clinical evidence of EyeFM copilot, Intervention group versus Control group on Correct diagnosis rate, for full sample.
+### E45 — In Randomized Controlled Trial for fundus disease screening, Intervention group versus Control group on Correct referral rate
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_3_diag_full | main | text | Correct diagnosis rate for the full RCT sample | 334 | 75.4 |  | 334 | 92.2 |  |  |  |  | mean_difference | percent |  |  |  | <0.01 |  |  | p. 6 ✓ “the correct diagnosis rate was significantly higher in the intervention group (92.2% (95% CI: 89.8–94.6%), n = 334) compared to the control group (75.4% (95% CI: 71.1–79.8%, n = 334), P < 0.001)” |  |
+| est_E45_text | main | text | unadjusted comparison of means | 334 | 80.5 |  | 334 | 92.2 |  |  |  |  |  |  |  |  | 0.001 | <0.001 |  |  | p. 6 ✓ “the correct referral rate showed the same trend (92.2% (95% CI: 89.8–94.6%, n = 334) versus 80.5% (95% CI: 76.7–84.4%, n = 334), P < 0.001)” |  |
 
-*Why est_3_diag_full is the main estimate:* Main primary outcome of the RCT reported in the text.
+*Why est_E45_text is the main estimate:* Reported in text as main result
 
-### e_3_diag_sex — In Double-masked RCT for clinical evidence of EyeFM copilot, Intervention group versus Control group on Correct diagnosis rate, for sex subgroup.
-
-*No estimate mapped.*
-
-### e_3_diag_age — In Double-masked RCT for clinical evidence of EyeFM copilot, Intervention group versus Control group on Correct diagnosis rate, for age subgroup.
+### E46 — In Randomized Controlled Trial for fundus disease screening, Intervention group versus Control group on Diagnosis sensitivity, for DR
 
 *No estimate mapped.*
 
-### e_3_ref_full — In Double-masked RCT for clinical evidence of EyeFM copilot, Intervention group versus Control group on Correct referral rate, for full sample.
+### E47 — In Randomized Controlled Trial for fundus disease screening, Intervention group versus Control group on Diagnosis sensitivity, for GLA
+
+*No estimate mapped.*
+
+### E48 — In Randomized Controlled Trial for fundus disease screening, Intervention group versus Control group on Diagnosis sensitivity, for AMD
+
+*No estimate mapped.*
+
+### E49 — In Randomized Controlled Trial for fundus disease screening, Intervention group versus Control group on Diagnosis sensitivity, for MMD
+
+*No estimate mapped.*
+
+### E50 — In Randomized Controlled Trial for fundus disease screening, Intervention group versus Control group on Diagnosis sensitivity, for DME
+
+*No estimate mapped.*
+
+### E51 — In Randomized Controlled Trial for fundus disease screening, Intervention group versus Control group on Diagnosis sensitivity, for EM
+
+*No estimate mapped.*
+
+### E52 — In Randomized Controlled Trial for fundus disease screening, Intervention group versus Control group on Diagnosis sensitivity, for MH
+
+*No estimate mapped.*
+
+### E53 — In Randomized Controlled Trial for fundus disease screening, Intervention group versus Control group on Standardization score of reports
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_3_ref_full | main | text | Correct referral rate for the full RCT sample | 334 | 80.5 |  | 334 | 92.2 |  |  |  |  | mean_difference | percent |  |  |  | <0.01 |  |  | p. 6 ✓ “and the correct referral rate showed the same trend (92.2% (95% CI: 89.8–94.6%, n = 334) versus 80.5% (95% CI: 76.7–84.4%, n = 334), P < 0.001)” |  |
+| est_E53_text | main | text | unadjusted comparison of means | 334 | 33.0 |  | 334 | 37.0 |  |  |  |  |  |  |  |  | 0.001 | <0.001 |  |  | p. 6 ✓ “the standardization score of reports was significantly higher in the intervention group compared to the control group (37 (IQR 33–40), n = 334 versus 33 (IQR 27.25–40), n = 334, P < 0.001)” |  |
 
-*Why est_3_ref_full is the main estimate:* Main primary outcome of the RCT reported in the text.
+*Why est_E53_text is the main estimate:* Reported in text as main result
 
-### e_3_diag_combined — In Double-masked RCT for clinical evidence of EyeFM copilot, Intervention group versus Control group on Correct diagnosis rate for participants with combined diseases, for participants with combined diseases.
+### E54 — In Randomized Controlled Trial for fundus disease screening, Intervention group versus Control group on Completeness, for Examination suggestion
+
+*No estimate mapped.*
+
+### E55 — In Randomized Controlled Trial for fundus disease screening, Intervention group versus Control group on Completeness, for Management suggestion
+
+*No estimate mapped.*
+
+### E56 — In Randomized Controlled Trial for fundus disease screening, Intervention group versus Control group on Correctness, for Examination suggestion
+
+*No estimate mapped.*
+
+### E57 — In Randomized Controlled Trial for fundus disease screening, Intervention group versus Control group on Correctness, for Management suggestion
+
+*No estimate mapped.*
+
+### E58 — In Randomized Controlled Trial for fundus disease screening, Intervention group versus Control group on Necessity, for Examination suggestion
+
+*No estimate mapped.*
+
+### E59 — In Randomized Controlled Trial for fundus disease screening, Intervention group versus Control group on Necessity, for Management suggestion
+
+*No estimate mapped.*
+
+### E60 — In Randomized Controlled Trial for fundus disease screening, Intervention group versus Control group on Safety, for Examination suggestion
+
+*No estimate mapped.*
+
+### E61 — In Randomized Controlled Trial for fundus disease screening, Intervention group versus Control group on Safety, for Management suggestion
+
+*No estimate mapped.*
+
+### E62 — In Randomized Controlled Trial for fundus disease screening, Intervention group versus Control group on Patient satisfaction
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_3_diag_combined | main | text | Diagnosis accuracy for patients with combined diseases | 19 |  |  | 22 |  |  |  | 16/22 vs 7/19 |  | ratio | proportion |  |  | 0.021 |  |  |  | p. 6 ✓ “the intervention group showed a higher correct diagnosis rate for participants with combined diseases (16/22 for the intervention group versus 7/19 for the control group, P = 0.021).” |  |
+| est_E62_text | main | text | unadjusted comparison |  |  |  |  |  |  |  |  |  |  |  |  |  | 0.911 |  |  |  | p. 6 ✓ “Participants in the intervention and control groups expressed similar satisfaction regarding the screening experience (P = 0.911).” |  |
 
-*Why est_3_diag_combined is the main estimate:* Subgroup analysis result explicitly detailed in the text.
+*Why est_E62_text is the main estimate:* Reported in text as main result
 
-### e_3_sens_dr — In Double-masked RCT for clinical evidence of EyeFM copilot, Intervention group versus Control group on Diagnosis sensitivity for DR, for full sample.
-
-*No estimate mapped.*
-
-### e_3_sens_gla — In Double-masked RCT for clinical evidence of EyeFM copilot, Intervention group versus Control group on Diagnosis sensitivity for GLA, for full sample.
-
-*No estimate mapped.*
-
-### e_3_sens_amd — In Double-masked RCT for clinical evidence of EyeFM copilot, Intervention group versus Control group on Diagnosis sensitivity for AMD, for full sample.
-
-*No estimate mapped.*
-
-### e_3_score_overall — In Double-masked RCT for clinical evidence of EyeFM copilot, Intervention group versus Control group on Standardization score of reports, for full sample.
+### E63 — In Randomized Controlled Trial for fundus disease screening, Intervention group versus Control group on Compliance with self-management suggestions, at 2-week follow-up
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_3_score_overall | main | text | Standardization score of reports | 334 | 33 |  | 334 | 37 |  |  |  |  | mean_difference | score |  |  |  | <0.01 |  |  | p. 6 ✓ “the standardization score of reports was significantly higher in the intervention group compared to the control group (37 (IQR 33–40), n = 334 versus 33 (IQR 27.25–40), n = 334, P < 0.001)” |  |
+| est_E63_text | main | text | unadjusted comparison of means | 173 | 49.1 |  | 167 | 70.1 |  |  |  |  |  |  |  |  | 0.001 | <0.001 |  |  | p. 6 ✓ “Participants in the intervention group showed significantly higher compliance with self-management suggestions compared to the control group (70.1% (95% CI: 63.6–76.5%, n = 167) versus 49.1% (95% CI: 41.7–56.5%, n = 173), P < 0.001)” |  |
 
-*Why est_3_score_overall is the main estimate:* Primary secondary outcome reported in the text.
+*Why est_E63_text is the main estimate:* Reported in text as main result
 
-### e_3_score_exam_comp — In Double-masked RCT for clinical evidence of EyeFM copilot, Intervention group versus Control group on Completeness score for examination suggestion, for full sample.
-
-*No estimate mapped.*
-
-### e_3_score_exam_corr — In Double-masked RCT for clinical evidence of EyeFM copilot, Intervention group versus Control group on Correctness score for examination suggestion, for full sample.
-
-*No estimate mapped.*
-
-### e_3_satisfaction — In Double-masked RCT for clinical evidence of EyeFM copilot, Intervention group versus Control group on Patient satisfaction with the screening experience, for full sample.
-
-*No estimate mapped.*
-
-### e_3_comp_mgmt — In Double-masked RCT for clinical evidence of EyeFM copilot, Intervention group versus Control group on Patient compliance with self-management suggestions, for participants with retinal abnormalities, at 2-week follow-up.
+### E64 — In Randomized Controlled Trial for fundus disease screening, Intervention group versus Control group on Compliance with referral suggestion, at 2-week follow-up
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_3_comp_mgmt | main | text | Patient compliance with self-management suggestions | 173 | 49.1 |  | 167 | 70.1 |  |  |  |  | mean_difference | percent |  |  |  | <0.01 |  |  | p. 6 ✓ “Participants in the intervention group showed significantly higher compliance with self-management suggestions compared to the control group (70.1% (95% CI: 63.6–76.5%, n = 167) versus 49.1% (95% CI: 41.7–56.5%, n = 173), P < 0.001)” |  |
+| est_E64_text | main | text | unadjusted comparison of means | 173 | 20.2 |  | 167 | 37.7 |  |  |  |  |  |  |  |  | 0.001 | <0.001 |  |  | p. 6 ✓ “as well as higher compliance with referral suggestion (37.7% (95% CI: 30.2–45.3%, n = 167) versus 20.2% (95% CI: 13.6–26.8%, n = 173), P < 0.001)” |  |
 
-*Why est_3_comp_mgmt is the main estimate:* Primary secondary outcome for compliance reported in the text.
+*Why est_E64_text is the main estimate:* Reported in text as main result
 
-### e_3_comp_ref — In Double-masked RCT for clinical evidence of EyeFM copilot, Intervention group versus Control group on Patient compliance with referral suggestion, for participants with retinal abnormalities, at 2-week follow-up.
+### E65 — In Vision question answering comparison, EyeFM model versus Ophthalmologists on Summed rating
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_3_comp_ref | main | text | Patient compliance with referral suggestion | 173 | 20.2 |  | 167 | 37.7 |  |  |  |  | mean_difference | percent |  |  |  | <0.01 |  |  | p. 6 ✓ “higher compliance with referral suggestion (37.7% (95% CI: 30.2–45.3%, n = 167) versus 20.2% (95% CI: 13.6–26.8%, n = 173), P < 0.001)” |  |
+| est_E65_text | main | text | unadjusted comparison of means | 1200 | 13.0 |  | 300 | 15.0 |  |  |  |  |  |  |  |  | 0.001 | <0.001 |  |  | p. 3 ✓ “EyeFM-generated answers scored higher summed rating (15 (interquartile range (IQR) 12–15), n = 300 versus 13 (IQR 11–15), n = 1200; P < 0.001)” |  |
 
-*Why est_3_comp_ref is the main estimate:* Primary secondary outcome for compliance reported in the text.
+*Why est_E65_text is the main estimate:* Reported in text as main result
+
+### E66 — In Vision question answering comparison, EyeFM model versus Ophthalmologists on Empathy
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_E66_text | main | text | unadjusted comparison of means |  | 4.0 |  |  | 5.0 |  |  |  |  |  |  |  |  | 0.001 | <0.001 |  |  | p. 3 ✓ “owing to higher empathy (5 (IQR 5–5) versus 4 (IQR 3–5), P < 0.001)” |  |
+
+*Why est_E66_text is the main estimate:* Reported in text as main result
+
+### E67 — In Vision question answering comparison, EyeFM model versus Ophthalmologists on Quality
+
+*No estimate mapped.*
+
+### E68 — In Vision question answering comparison, EyeFM model versus Ophthalmologists on Potential harm
+
+*No estimate mapped.*
 
 ### Estimands without a number
 
-- e_2a_sens_amd: Bars are present in Fig 3a without specific data labels linking perfectly to the text/caption for this disease.
-- e_2a_spec_amd: Bars are present in Fig 3a without specific data labels linking perfectly to the text/caption for this disease.
-- e_2a_sens_gla: Bars are present in Fig 3a without specific data labels linking perfectly to the text/caption for this disease.
-- e_2a_spec_gla: Bars are present in Fig 3a without specific data labels linking perfectly to the text/caption for this disease.
-- e_2a_sens_dr: Bars are present in Fig 3a without specific data labels linking perfectly to the text/caption for this disease.
-- e_2a_spec_dr: Bars are present in Fig 3a without specific data labels linking perfectly to the text/caption for this disease.
-- e_2a_time_oct: No specific numerical differences or values compared directly to OCT alone are reported in the text or exhibits for time taken.
-- e_rare_acc: The text mentions increased accuracy but does not supply the quantitative estimates in the main manuscript.
-- e_report_rating: Numerical values for the summed rating for image reports are not reported in the text, and bars are plotted without data labels.
-- e_2b_pri_sens: Confusion matrices separately report rates for specific diseases (DR, GLA, AMD), but an overall pooled sensitivity for common eye diseases is not explicitly provided.
-- e_2b_ter_cfp_sens: Confusion matrices separately report counts for specific diseases, but no explicit single sensitivity estimate for all common eye diseases is printed.
-- e_2b_ter_oct_time: No numbers reported for time consumption in the tertiary care center.
-- e_3_diag_sex: No specific subgroup estimates printed for the sex subgroup.
-- e_3_diag_age: No specific subgroup estimates printed for the age subgroup.
-- e_3_sens_dr: Bars are presented in Fig 5b but explicit numerical values for sensitivity are absent.
-- e_3_sens_gla: Bars are presented in Fig 5b but explicit numerical values for sensitivity are absent.
-- e_3_sens_amd: Bars are presented in Fig 5b but explicit numerical values for sensitivity are absent.
-- e_3_score_exam_comp: Stacked bars are presented in Fig 5d without explicit data labels.
-- e_3_score_exam_corr: Stacked bars are presented in Fig 5d without explicit data labels.
-- e_3_satisfaction: Text reports 'similar satisfaction' and a P value, but no numerical effect estimates.
+- E1: The bar chart in Fig 3 does not print numbers for this subgroup.
+- E2: The bar chart in Fig 3 does not print numbers for this subgroup.
+- E3: The bar chart in Fig 3 does not print numbers for this subgroup.
+- E4: The bar chart in Fig 3 does not print numbers for this subgroup.
+- E5: The bar chart in Fig 3 does not print numbers for this subgroup.
+- E6: The bar chart in Fig 3 does not print numbers for this subgroup.
+- E8: The bar chart in Fig 3 does not print numbers for this subgroup.
+- E9: The bar chart in Fig 3 does not print numbers for this subgroup.
+- E10: The bar chart in Fig 3 does not print numbers for this subgroup.
+- E11: The bar chart in Fig 3 does not print numbers for this subgroup.
+- E12: The bar chart in Fig 3 does not print numbers for this subgroup.
+- E13: The bar chart in Fig 3 does not print numbers for this subgroup.
+- E14: The bar chart in Fig 3 does not print numbers for this subgroup.
+- E15: The bar chart in Fig 3 does not print numbers for this subgroup.
+- E17: The text qualitatively states lower sensitivity compared to OCT directly without printing a number.
+- E18: The text only implicitly mentions the comparison without reporting numbers.
+- E20: The bar chart in Fig 3a prints no numbers for time taken on this task.
+- E21: The bar chart in Fig 3a prints no numbers for time taken on this task.
+- E22: The text directs readers to Supplementary Table 9 for accuracy results in the rare disease test.
+- E23: Fig 3b provides stacked bars without total summed rating scores explicitly printed.
+- E25: Fig 3b shows stacked bars without numbers printed for factual errors.
+- E26: Fig 3b shows stacked bars without numbers printed for potential harm.
+- E27: Fig 3b shows stacked bars without numbers printed for incomplete information.
+- E28: Fig 3b shows stacked bars without numbers printed for unrelated information.
+- E29: The transcription of Fig 4 contains percentages and counts in a flat list without labels for subgroups and arms, preventing reliable assignment.
+- E30: The transcription of Fig 4 contains percentages and counts in a flat list without labels for subgroups and arms, preventing reliable assignment.
+- E31: The transcription of Fig 4 contains percentages and counts in a flat list without labels for subgroups and arms, preventing reliable assignment.
+- E32: Decreased time consumption results are provided in Supplementary Table 14.
+- E33: The transcription of Fig 4 contains percentages and counts in a flat list without labels for subgroups and arms, preventing reliable assignment.
+- E34: The transcription of Fig 4 contains percentages and counts in a flat list without labels for subgroups and arms, preventing reliable assignment.
+- E35: The transcription of Fig 4 contains percentages and counts in a flat list without labels for subgroups and arms, preventing reliable assignment.
+- E36: Decreased time consumption results are provided in Supplementary Table 14.
+- E40: Decreased time consumption results are provided in Supplementary Table 14.
+- E42: Subgroup analysis results are provided in Supplementary Table 19.
+- E43: Subgroup analysis results are provided in Supplementary Table 19.
+- E46: The chart in Fig 5b prints no sensitivity numbers; only sample sizes are transcribed.
+- E47: The chart in Fig 5b prints no sensitivity numbers; only sample sizes are transcribed.
+- E48: The chart in Fig 5b prints no sensitivity numbers; only sample sizes are transcribed.
+- E49: The chart in Fig 5b prints no sensitivity numbers; only sample sizes are transcribed.
+- E50: The chart in Fig 5b prints no sensitivity numbers; only sample sizes are transcribed.
+- E51: The chart in Fig 5b prints no sensitivity numbers; only sample sizes are transcribed.
+- E52: The chart in Fig 5b prints no sensitivity numbers; only sample sizes are transcribed.
+- E54: Fig 5d bars present Detailed scores but do not print actual numbers for Completeness.
+- E55: Fig 5d bars present Detailed scores but do not print actual numbers for Completeness.
+- E56: Fig 5d bars present Detailed scores but do not print actual numbers for Correctness.
+- E57: Fig 5d bars present Detailed scores but do not print actual numbers for Correctness.
+- E58: Fig 5d bars present Detailed scores but do not print actual numbers for Necessity.
+- E59: Fig 5d bars present Detailed scores but do not print actual numbers for Necessity.
+- E60: Fig 5d bars present Detailed scores but do not print actual numbers for Safety.
+- E61: Fig 5d bars present Detailed scores but do not print actual numbers for Safety.
+- E67: Results point to Supplementary Fig 1 without numbers given.
+- E68: Results point to Supplementary Fig 1 without numbers given.
 
 ### Effect estimates in the exhibits that belong to no estimand
 
-- Fig. 3, Panel a: Sensitivity and specificity rates of ophthalmologists with or without EyeFM aided
-- Fig. 4, Panel b: Confusion matrix TP/TN counts and proportions for primary care center (Sensitivity and Specificity components)
-- Fig. 4, Panel c: Confusion matrix TP/TN counts and proportions for tertiary care center using CFP (Sensitivity and Specificity components)
-- Fig. 4, Panel d: Confusion matrix TP/TN counts and proportions for tertiary care center using CFP + OCT (Sensitivity and Specificity components)
-- text, Discussion (p. 8): Cross-modality correct diagnosis rate for referable macular degeneration diseases in the RCT
+- text, p. 8: correct diagnosis rate for referable macular degeneration diseases, intervention vs control group (T8 RCT)
 
 ## d. Study, task and arm variables
 
@@ -780,263 +764,221 @@ Diagram illustrating the workflow stages without printed numbers detailing sampl
 | scale | "micro" (p. 3 ✓) |
 | research_design | "field_rct" (p. 3 ✓) |
 | identification_strategy | "random_assignment" (p. 13 ✓) |
-| experimental_design | "across_person" (p. 2 ✓) |
-| unit_of_analysis | "individual" (p. 2 ✓) |
-| data_source | ["experimental_data"] (p. 2 ✓) |
+| experimental_design | "across_person" (p. 13 ✓) |
+| unit_of_analysis | "individual" (p. 13 ✓) |
+| data_source | ["experimental_data"] (p. 3 ✓) |
 | period_start_year | 2025 (p. 13 ✓) |
 | period_start_month | 1 |
 | period_end_year | 2025 (p. 13 ✓) |
 | period_end_month | 3 |
-| sample_size | 668 (p. 2 ✓) |
+| sample_size | 668 (p. 5 ✓) |
 | preregistered | "yes" (p. 11 ✓) |
-| incentivized | "not_stated" (p. 13 ✓) |
-| focus_topic | "productivity" (p. 10 ✓) |
-| focus_topic_secondary | [] (p. 10 ✓) |
+| incentivized | "not_stated" |
+| focus_topic | "productivity" (p. 1 ✓) |
+| focus_topic_secondary | [] |
 | focus_dimension | ["supply"] (p. 1 ✓) |
-| study_notes | "The paper presents multiple tasks across a multi-stage validation including a multi-country reader study, real-world observational pre-post studies, and a randomized controlled trial. The study variables capture the overall field RCT." |
+| study_notes | "The paper includes multiple validation tasks (retrospective, reader studies, real-world pilot tests, and a main RCT). The study-level fields are populated based on the main field RCT evaluating the clinical utility." |
 
 ### Task T1
 
 | field | value |
 |---|---|
 | task_id | "T1" |
-| task_name | "vision question answering (VQA)" |
-| task_label | "advising_recommending" (p. 12 ✓) |
-| soc_major_group | "29" (p. 3 ✓) |
-| task_structure | "open_ended" (p. 12 ✓) |
-| task_embodiment | "remote" (p. 3 ✓) |
-| task_notes | "A head-to-head reader study comparing answers generated by the AI alone versus human ophthalmologists on image-based questions." |
+| task_name | "Multicountry reader study - Single-modality disease detection" |
+| task_label | "classification_detection" (p. 12 ✓) |
+| soc_major_group | "29" (p. 12 ✓) |
+| task_structure | "closed" (p. 12 ✓) |
+| task_embodiment | "remote" (p. 12 ✓) |
+| task_notes | null |
 
 **Arm C**
 
 | field | value |
 |---|---|
 | arm_id | "C" |
-| arm_label | "Ophthalmologists" |
+| arm_label | "No AI" |
 | is_baseline | true |
-| control_type | "expert_benchmark" (p. 3 ✓) |
-| sample_population | "Two junior ophthalmologists and two senior ophthalmologists" (p. 12 ✓) |
+| control_type | "no_ai_concurrent" (p. 3 ✓) |
+| sample_population | "ophthalmologists" (p. 12 ✓) |
 | sample_population_type | "professionals_in_domain" (p. 12 ✓) |
 | sample_expertise | "mixed" (p. 12 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 12 ✓) |
-| countries | ["China"] (p. 12 ✓) |
-| n_arm | 1200 (p. 3 ✓) |
-| arm_description | "Ophthalmologists answering visually based questions without AI assistance" (p. 3 ✓) |
+| countries | ["United States", "China", "Denmark", "Equatorial Guinea", "India", "Malaysia"] (p. 8 ✓) |
+| n_arm | 32 (p. 12 ✓) |
+| arm_description | "Ophthalmologists performing alone without copilot" (p. 3 ✓) |
 | arm_notes | null |
-| ai_model | null (p. 12 ✓) |
-| ai_role | "none" (p. 12 ✓) |
-| is_agentic | null (p. 12 ✓) |
-| ai_measure | null (p. 12 ✓) |
+| ai_model | null |
+| ai_role | "none" (p. 3 ✓) |
+| is_agentic | null |
+| ai_measure | null |
 
 **Arm T1**
 
 | field | value |
 |---|---|
 | arm_id | "T1" |
-| arm_label | "EyeFM" |
+| arm_label | "EyeFM aided (original)" |
 | is_baseline | false |
 | control_type | null (p. 3 ✓) |
-| sample_population | "AI model" (p. 3 ✓) |
-| sample_population_type | "other" [proposed: AI model alone] (p. 3 ✓) |
-| sample_expertise | "not_applicable" (p. 3 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 3 ✓) |
-| countries | ["China"] (p. 12 ✓) |
-| n_arm | 300 (p. 3 ✓) |
-| arm_description | "EyeFM generating answers alone" (p. 3 ✓) |
-| arm_notes | null |
-| ai_model | "EyeFM" (p. 3 ✓) |
-| ai_role | "ai_only" (p. 3 ✓) |
-| is_agentic | false (p. 3 ✓) |
-| ai_measure | "experimental_access" (p. 3 ✓) |
-
-### Task T2
-
-| field | value |
-|---|---|
-| task_id | "T2" |
-| task_name | "Multicountry reader study for common diseases" |
-| task_label | "classification_detection" (p. 12 ✓) |
-| soc_major_group | "29" (p. 12 ✓) |
-| task_structure | "closed" (p. 12 ✓) |
-| task_embodiment | "remote" (p. 12 ✓) |
-| task_notes | "Within-subject randomized reader study across different AI assistance types and AI models." |
-
-**Arm C2**
-
-| field | value |
-|---|---|
-| arm_id | "C2" |
-| arm_label | "No AI" |
-| is_baseline | true |
-| control_type | "no_ai_concurrent" (p. 3 ✓) |
-| sample_population | "32 ophthalmologists" (p. 12 ✓) |
+| sample_population | "ophthalmologists" (p. 12 ✓) |
 | sample_population_type | "professionals_in_domain" (p. 12 ✓) |
 | sample_expertise | "mixed" (p. 12 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 12 ✓) |
-| countries | ["United States", "China", "India", "Malaysia", "Denmark", "Equatorial Guinea"] (p. 12 ✓) |
-| n_arm | null (p. 3 ✓) |
-| arm_description | "Ophthalmologists reading CFPs without AI assistance" (p. 3 ✓) |
+| countries | ["United States", "China", "Denmark", "Equatorial Guinea", "India", "Malaysia"] (p. 8 ✓) |
+| n_arm | 32 (p. 12 ✓) |
+| arm_description | "Ophthalmologists assisted by the original version of EyeFM copilot" (p. 3 ✓) |
 | arm_notes | null |
-| ai_model | null (p. 5 ✓) |
-| ai_role | "none" (p. 5 ✓) |
-| is_agentic | null (p. 5 ✓) |
-| ai_measure | null (p. 5 ✓) |
-
-**Arm C3**
-
-| field | value |
-|---|---|
-| arm_id | "C3" |
-| arm_label | "OCT alone" |
-| is_baseline | true |
-| control_type | "no_ai_concurrent" (p. 5 ✓) |
-| sample_population | "32 ophthalmologists" (p. 12 ✓) |
-| sample_population_type | "professionals_in_domain" (p. 12 ✓) |
-| sample_expertise | "mixed" (p. 12 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 12 ✓) |
-| countries | ["United States", "China", "India", "Malaysia", "Denmark", "Equatorial Guinea"] (p. 12 ✓) |
-| n_arm | null (p. 5 ✓) |
-| arm_description | "Ophthalmologists reading OCT directly without AI" (p. 5 ✓) |
-| arm_notes | null |
-| ai_model | null (p. 5 ✓) |
-| ai_role | "none" (p. 5 ✓) |
-| is_agentic | null (p. 5 ✓) |
-| ai_measure | null (p. 5 ✓) |
+| ai_model | "EyeFM original version" (p. 11 ✓) |
+| ai_role | "ai_advice" (p. 12 ✓) |
+| is_agentic | false (p. 12 ✓) |
+| ai_measure | "experimental_access" (p. 12 ✓) |
 
 **Arm T2**
 
 | field | value |
 |---|---|
 | arm_id | "T2" |
-| arm_label | "EyeFM aided (original)" |
+| arm_label | "EyeFM aided (human-in-the-loop)" |
 | is_baseline | false |
-| control_type | null (p. 8 ✓) |
-| sample_population | "32 ophthalmologists" (p. 12 ✓) |
+| control_type | null (p. 3 ✓) |
+| sample_population | "ophthalmologists" (p. 12 ✓) |
 | sample_population_type | "professionals_in_domain" (p. 12 ✓) |
 | sample_expertise | "mixed" (p. 12 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 12 ✓) |
-| countries | ["United States", "China", "India", "Malaysia", "Denmark", "Equatorial Guinea"] (p. 12 ✓) |
-| n_arm | null (p. 8 ✓) |
-| arm_description | "Ophthalmologists reading CFPs with original EyeFM copilot" (p. 8 ✓) |
+| countries | ["United States", "China", "Denmark", "Equatorial Guinea", "India", "Malaysia"] (p. 8 ✓) |
+| n_arm | 32 (p. 12 ✓) |
+| arm_description | "Ophthalmologists assisted by the human-in-the-loop version of EyeFM copilot" (p. 3 ✓) |
 | arm_notes | null |
-| ai_model | "EyeFM original version" (p. 8 ✓) |
+| ai_model | "EyeFM human-in-the-loop version" (p. 11 ✓) |
 | ai_role | "ai_advice" (p. 12 ✓) |
 | is_agentic | false (p. 12 ✓) |
 | ai_measure | "experimental_access" (p. 12 ✓) |
+
+### Task T2
+
+| field | value |
+|---|---|
+| task_id | "T2" |
+| task_name | "Multicountry reader study - Cross-modality DME detection" |
+| task_label | "classification_detection" (p. 12 ✓) |
+| soc_major_group | "29" (p. 12 ✓) |
+| task_structure | "closed" (p. 12 ✓) |
+| task_embodiment | "remote" (p. 12 ✓) |
+| task_notes | null |
+
+**Arm C2**
+
+| field | value |
+|---|---|
+| arm_id | "C2" |
+| arm_label | "No AI (CFP)" |
+| is_baseline | true |
+| control_type | "no_ai_concurrent" (p. 3 ✓) |
+| sample_population | "ophthalmologists" (p. 12 ✓) |
+| sample_population_type | "professionals_in_domain" (p. 12 ✓) |
+| sample_expertise | "mixed" (p. 12 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 12 ✓) |
+| countries | ["United States", "China", "Denmark", "Equatorial Guinea", "India", "Malaysia"] (p. 8 ✓) |
+| n_arm | 32 (p. 12 ✓) |
+| arm_description | "Ophthalmologists reading CFP alone without copilot" (p. 3 ✓) |
+| arm_notes | null |
+| ai_model | null |
+| ai_role | "none" (p. 3 ✓) |
+| is_agentic | null |
+| ai_measure | null |
+
+**Arm C3**
+
+| field | value |
+|---|---|
+| arm_id | "C3" |
+| arm_label | "OCT directly" |
+| is_baseline | true |
+| control_type | "placebo_tool" (p. 5 ✓) |
+| sample_population | "ophthalmologists" (p. 12 ✓) |
+| sample_population_type | "professionals_in_domain" (p. 12 ✓) |
+| sample_expertise | "mixed" (p. 12 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 12 ✓) |
+| countries | ["United States", "China", "Denmark", "Equatorial Guinea", "India", "Malaysia"] (p. 8 ✓) |
+| n_arm | 32 (p. 12 ✓) |
+| arm_description | "Ophthalmologists reading OCT directly" (p. 5 ✓) |
+| arm_notes | null |
+| ai_model | null |
+| ai_role | "none" (p. 5 ✓) |
+| is_agentic | null |
+| ai_measure | null |
 
 **Arm T3**
 
 | field | value |
 |---|---|
 | arm_id | "T3" |
-| arm_label | "EyeFM aided (human-in-the-loop)" |
+| arm_label | "CFP + EyeFM" |
 | is_baseline | false |
-| control_type | null (p. 3 ✓) |
-| sample_population | "32 ophthalmologists" (p. 12 ✓) |
+| control_type | null (p. 5 ✓) |
+| sample_population | "ophthalmologists" (p. 12 ✓) |
 | sample_population_type | "professionals_in_domain" (p. 12 ✓) |
 | sample_expertise | "mixed" (p. 12 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 12 ✓) |
-| countries | ["United States", "China", "India", "Malaysia", "Denmark", "Equatorial Guinea"] (p. 12 ✓) |
-| n_arm | null (p. 3 ✓) |
-| arm_description | "Ophthalmologists reading CFPs with human-in-the-loop EyeFM copilot" (p. 3 ✓) |
+| countries | ["United States", "China", "Denmark", "Equatorial Guinea", "India", "Malaysia"] (p. 8 ✓) |
+| n_arm | 32 (p. 12 ✓) |
+| arm_description | "Ophthalmologists reading CFP with EyeFM copilot" (p. 5 ✓) |
 | arm_notes | null |
-| ai_model | "EyeFM human-in-the-loop version" (p. 8 ✓) |
+| ai_model | "EyeFM" (p. 5 ✓) |
 | ai_role | "ai_advice" (p. 12 ✓) |
 | is_agentic | false (p. 12 ✓) |
 | ai_measure | "experimental_access" (p. 12 ✓) |
-
-**Arm C4**
-
-| field | value |
-|---|---|
-| arm_id | "C4" |
-| arm_label | "EyeFM model (original)" |
-| is_baseline | true |
-| control_type | "ai_alone" (p. 8 ✓) |
-| sample_population | "AI model" (p. 5 ✓) |
-| sample_population_type | "other" [proposed: AI model alone] (p. 5 ✓) |
-| sample_expertise | "not_applicable" (p. 5 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 5 ✓) |
-| countries | ["United States", "China", "India", "Malaysia", "Denmark", "Equatorial Guinea"] (p. 12 ✓) |
-| n_arm | null (p. 8 ✓) |
-| arm_description | "Original EyeFM model predicting alone" (p. 8 ✓) |
-| arm_notes | null |
-| ai_model | "EyeFM original version" (p. 5 ✓) |
-| ai_role | "ai_only" (p. 5 ✓) |
-| is_agentic | false (p. 5 ✓) |
-| ai_measure | "experimental_access" (p. 5 ✓) |
-
-**Arm T4**
-
-| field | value |
-|---|---|
-| arm_id | "T4" |
-| arm_label | "EyeFM model (human-in-the-loop)" |
-| is_baseline | false |
-| control_type | null (p. 8 ✓) |
-| sample_population | "AI model" (p. 5 ✓) |
-| sample_population_type | "other" [proposed: AI model alone] (p. 5 ✓) |
-| sample_expertise | "not_applicable" (p. 5 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 5 ✓) |
-| countries | ["United States", "China", "India", "Malaysia", "Denmark", "Equatorial Guinea"] (p. 12 ✓) |
-| n_arm | null (p. 8 ✓) |
-| arm_description | "Human-in-the-loop EyeFM model predicting alone" (p. 8 ✓) |
-| arm_notes | null |
-| ai_model | "EyeFM human-in-the-loop version" (p. 5 ✓) |
-| ai_role | "ai_only" (p. 5 ✓) |
-| is_agentic | false (p. 5 ✓) |
-| ai_measure | "experimental_access" (p. 5 ✓) |
 
 ### Task T3
 
 | field | value |
 |---|---|
 | task_id | "T3" |
-| task_name | "Reader study for rare disease" |
-| task_label | "problem_solving_reasoning" (p. 12 ✓) |
+| task_name | "Reader study for rare disease diagnosis" |
+| task_label | "classification_detection" (p. 12 ✓) |
 | soc_major_group | "29" (p. 12 ✓) |
 | task_structure | "closed" (p. 12 ✓) |
 | task_embodiment | "remote" (p. 12 ✓) |
 | task_notes | null |
 
-**Arm C5**
+**Arm C4**
 
 | field | value |
 |---|---|
-| arm_id | "C5" |
-| arm_label | "No AI" |
+| arm_id | "C4" |
+| arm_label | "Without copilot" |
 | is_baseline | true |
 | control_type | "no_ai_concurrent" (p. 5 ✓) |
-| sample_population | "six ophthalmologists (three junior and three senior)" (p. 12 ✓) |
+| sample_population | "ophthalmologists" (p. 12 ✓) |
 | sample_population_type | "professionals_in_domain" (p. 12 ✓) |
 | sample_expertise | "mixed" (p. 12 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 12 ✓) |
 | countries | ["China"] (p. 12 ✓) |
-| n_arm | null (p. 5 ✓) |
-| arm_description | "Ophthalmologists diagnosing rare diseases without copilot" (p. 5 ✓) |
+| n_arm | 6 (p. 12 ✓) |
+| arm_description | "Ophthalmologists without EyeFM copilot" (p. 5 ✓) |
 | arm_notes | null |
-| ai_model | null (p. 12 ✓) |
+| ai_model | null |
 | ai_role | "none" (p. 12 ✓) |
-| is_agentic | null (p. 12 ✓) |
-| ai_measure | null (p. 12 ✓) |
+| is_agentic | null |
+| ai_measure | null |
 
-**Arm T5**
+**Arm T4**
 
 | field | value |
 |---|---|
-| arm_id | "T5" |
-| arm_label | "EyeFM aided" |
+| arm_id | "T4" |
+| arm_label | "With EyeFM copilot" |
 | is_baseline | false |
 | control_type | null (p. 5 ✓) |
-| sample_population | "six ophthalmologists (three junior and three senior)" (p. 12 ✓) |
+| sample_population | "ophthalmologists" (p. 12 ✓) |
 | sample_population_type | "professionals_in_domain" (p. 12 ✓) |
 | sample_expertise | "mixed" (p. 12 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 12 ✓) |
 | countries | ["China"] (p. 12 ✓) |
-| n_arm | null (p. 5 ✓) |
-| arm_description | "Ophthalmologists diagnosing rare diseases with EyeFM copilot" (p. 5 ✓) |
+| n_arm | 6 (p. 12 ✓) |
+| arm_description | "Ophthalmologists with EyeFM copilot" (p. 5 ✓) |
 | arm_notes | null |
-| ai_model | "EyeFM copilot" (p. 12 ✓) |
+| ai_model | "EyeFM" (p. 12 ✓) |
 | ai_role | "ai_advice" (p. 12 ✓) |
 | is_agentic | false (p. 12 ✓) |
 | ai_measure | "experimental_access" (p. 12 ✓) |
@@ -1047,51 +989,51 @@ Diagram illustrating the workflow stages without printed numbers detailing sampl
 |---|---|
 | task_id | "T4" |
 | task_name | "Reader study for image report writing" |
-| task_label | "writing" (p. 5 ✓) |
+| task_label | "writing" (p. 12 ✓) |
 | soc_major_group | "29" (p. 12 ✓) |
-| task_structure | "open_ended" (p. 5 ✓) |
+| task_structure | "open_ended" (p. 12 ✓) |
 | task_embodiment | "remote" (p. 12 ✓) |
 | task_notes | null |
 
-**Arm C6**
+**Arm C5**
 
 | field | value |
 |---|---|
-| arm_id | "C6" |
-| arm_label | "No AI" |
+| arm_id | "C5" |
+| arm_label | "Unaided" |
 | is_baseline | true |
-| control_type | "no_ai_concurrent" (p. 5 ✓) |
-| sample_population | "12 ophthalmologists (six junior and six senior)" (p. 12 ✓) |
+| control_type | "no_ai_concurrent" (p. 12 ✓) |
+| sample_population | "ophthalmologists" (p. 12 ✓) |
 | sample_population_type | "professionals_in_domain" (p. 12 ✓) |
 | sample_expertise | "mixed" (p. 12 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 12 ✓) |
 | countries | ["China"] (p. 12 ✓) |
-| n_arm | null (p. 5 ✓) |
-| arm_description | "Ophthalmologists drafting reports without AI" (p. 5 ✓) |
+| n_arm | 12 (p. 12 ✓) |
+| arm_description | "Ophthalmologists writing reports unaided" (p. 12 ✓) |
 | arm_notes | null |
-| ai_model | null (p. 12 ✓) |
+| ai_model | null |
 | ai_role | "none" (p. 12 ✓) |
-| is_agentic | null (p. 12 ✓) |
-| ai_measure | null (p. 12 ✓) |
+| is_agentic | null |
+| ai_measure | null |
 
-**Arm T6**
+**Arm T5**
 
 | field | value |
 |---|---|
-| arm_id | "T6" |
+| arm_id | "T5" |
 | arm_label | "EyeFM aided" |
 | is_baseline | false |
 | control_type | null (p. 5 ✓) |
-| sample_population | "12 ophthalmologists (six junior and six senior)" (p. 12 ✓) |
+| sample_population | "ophthalmologists" (p. 12 ✓) |
 | sample_population_type | "professionals_in_domain" (p. 12 ✓) |
 | sample_expertise | "mixed" (p. 12 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 12 ✓) |
 | countries | ["China"] (p. 12 ✓) |
-| n_arm | null (p. 5 ✓) |
-| arm_description | "Ophthalmologists drafting reports with EyeFM copilot" (p. 5 ✓) |
+| n_arm | 12 (p. 12 ✓) |
+| arm_description | "Ophthalmologists writing reports with EyeFM copilot" (p. 5 ✓) |
 | arm_notes | null |
-| ai_model | "EyeFM-generated reports" (p. 12 ✓) |
-| ai_role | "ai_advice" (p. 12 ✓) |
+| ai_model | "EyeFM" (p. 12 ✓) |
+| ai_role | "open_ended_assistance" (p. 12 ✓) |
 | is_agentic | false (p. 12 ✓) |
 | ai_measure | "experimental_access" (p. 12 ✓) |
 
@@ -1100,19 +1042,19 @@ Diagram illustrating the workflow stages without printed numbers detailing sampl
 | field | value |
 |---|---|
 | task_id | "T5" |
-| task_name | "Real-world study in primary care center" |
-| task_label | "classification_detection" (p. 6 ✓) |
+| task_name | "Real-world study - Primary care center CFP test" |
+| task_label | "classification_detection" (p. 12 ✓) |
 | soc_major_group | "29" (p. 12 ✓) |
 | task_structure | "closed" (p. 12 ✓) |
-| task_embodiment | "co_present" (p. 12 ✓) |
-| task_notes | "A real-world prospective study where patients examined in January served as the unassisted arm, and patients in February as the AI arm." |
+| task_embodiment | "co_present" (p. 6 ✓) |
+| task_notes | null |
 
-**Arm C7**
+**Arm C6**
 
 | field | value |
 |---|---|
-| arm_id | "C7" |
-| arm_label | "Unassisted arm (Jan)" |
+| arm_id | "C6" |
+| arm_label | "Unassisted arm (Jan.)" |
 | is_baseline | true |
 | control_type | "no_ai_prior" (p. 12 ✓) |
 | sample_population | "junior primary care provider" (p. 12 ✓) |
@@ -1120,20 +1062,20 @@ Diagram illustrating the workflow stages without printed numbers detailing sampl
 | sample_expertise | "intermediate" (p. 12 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 12 ✓) |
 | countries | ["China"] (p. 12 ✓) |
-| n_arm | null (p. 12 ✓) |
-| arm_description | "Diagnosis by junior primary care provider without AI" (p. 12 ✓) |
+| n_arm | 77 (p. 6 ✓) |
+| arm_description | "Primary care provider evaluating patients without AI assistance in January" (p. 12 ✓) |
 | arm_notes | null |
-| ai_model | null (p. 12 ✓) |
+| ai_model | null |
 | ai_role | "none" (p. 12 ✓) |
-| is_agentic | null (p. 12 ✓) |
-| ai_measure | null (p. 12 ✓) |
+| is_agentic | null |
+| ai_measure | null |
 
-**Arm T7**
+**Arm T6**
 
 | field | value |
 |---|---|
-| arm_id | "T7" |
-| arm_label | "EyeFM arm (Feb)" |
+| arm_id | "T6" |
+| arm_label | "EyeFM arm (Feb.)" |
 | is_baseline | false |
 | control_type | null (p. 12 ✓) |
 | sample_population | "junior primary care provider" (p. 12 ✓) |
@@ -1141,10 +1083,10 @@ Diagram illustrating the workflow stages without printed numbers detailing sampl
 | sample_expertise | "intermediate" (p. 12 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 12 ✓) |
 | countries | ["China"] (p. 12 ✓) |
-| n_arm | null (p. 12 ✓) |
-| arm_description | "Diagnosis by junior primary care provider with EyeFM" (p. 12 ✓) |
+| n_arm | 60 (p. 6 ✓) |
+| arm_description | "Primary care provider evaluating patients with EyeFM assistance in February" (p. 12 ✓) |
 | arm_notes | null |
-| ai_model | "EyeFM copilot" (p. 12 ✓) |
+| ai_model | "EyeFM" (p. 12 ✓) |
 | ai_role | "ai_advice" (p. 12 ✓) |
 | is_agentic | false (p. 12 ✓) |
 | ai_measure | "experimental_access" (p. 12 ✓) |
@@ -1154,51 +1096,51 @@ Diagram illustrating the workflow stages without printed numbers detailing sampl
 | field | value |
 |---|---|
 | task_id | "T6" |
-| task_name | "Real-world study in tertiary care center (CFP)" |
-| task_label | "classification_detection" (p. 6 ✓) |
+| task_name | "Real-world study - Tertiary care center CFP test" |
+| task_label | "classification_detection" (p. 12 ✓) |
 | soc_major_group | "29" (p. 12 ✓) |
 | task_structure | "closed" (p. 12 ✓) |
-| task_embodiment | "co_present" (p. 12 ✓) |
+| task_embodiment | "co_present" (p. 6 ✓) |
 | task_notes | null |
 
-**Arm C8**
+**Arm C7**
 
 | field | value |
 |---|---|
-| arm_id | "C8" |
-| arm_label | "Unassisted arm (Jan)" |
+| arm_id | "C7" |
+| arm_label | "Unassisted arm (CFP only)" |
 | is_baseline | true |
-| control_type | "no_ai_prior" (p. 6 ✓) |
-| sample_population | "three junior ophthalmologists" (p. 12 ✓) |
+| control_type | "no_ai_prior" (p. 5 ✓) |
+| sample_population | "junior ophthalmologists" (p. 12 ✓) |
 | sample_population_type | "professionals_in_domain" (p. 12 ✓) |
 | sample_expertise | "intermediate" (p. 12 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 12 ✓) |
 | countries | ["China"] (p. 12 ✓) |
 | n_arm | 308 (p. 6 ✓) |
-| arm_description | "Diagnosis by junior ophthalmologists using CFP without AI" (p. 6 ✓) |
+| arm_description | "Junior ophthalmologists evaluating CFP patients without AI in January" (p. 5 ✓) |
 | arm_notes | null |
-| ai_model | null (p. 12 ✓) |
+| ai_model | null |
 | ai_role | "none" (p. 12 ✓) |
-| is_agentic | null (p. 12 ✓) |
-| ai_measure | null (p. 12 ✓) |
+| is_agentic | null |
+| ai_measure | null |
 
-**Arm T8**
+**Arm T7**
 
 | field | value |
 |---|---|
-| arm_id | "T8" |
-| arm_label | "EyeFM arm (Feb)" |
+| arm_id | "T7" |
+| arm_label | "EyeFM arm (CFP only)" |
 | is_baseline | false |
-| control_type | null (p. 6 ✓) |
-| sample_population | "three junior ophthalmologists" (p. 12 ✓) |
+| control_type | null (p. 5 ✓) |
+| sample_population | "junior ophthalmologists" (p. 12 ✓) |
 | sample_population_type | "professionals_in_domain" (p. 12 ✓) |
 | sample_expertise | "intermediate" (p. 12 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 12 ✓) |
 | countries | ["China"] (p. 12 ✓) |
 | n_arm | 196 (p. 6 ✓) |
-| arm_description | "Diagnosis by junior ophthalmologists using CFP with EyeFM" (p. 6 ✓) |
+| arm_description | "Junior ophthalmologists evaluating CFP patients with EyeFM in February" (p. 5 ✓) |
 | arm_notes | null |
-| ai_model | "EyeFM copilot" (p. 12 ✓) |
+| ai_model | "EyeFM" (p. 12 ✓) |
 | ai_role | "ai_advice" (p. 12 ✓) |
 | is_agentic | false (p. 12 ✓) |
 | ai_measure | "experimental_access" (p. 12 ✓) |
@@ -1208,51 +1150,51 @@ Diagram illustrating the workflow stages without printed numbers detailing sampl
 | field | value |
 |---|---|
 | task_id | "T7" |
-| task_name | "Real-world study in tertiary care center (CFP + OCT)" |
-| task_label | "classification_detection" (p. 6 ✓) |
+| task_name | "Real-world study - Tertiary care center CFP + OCT test" |
+| task_label | "classification_detection" (p. 12 ✓) |
 | soc_major_group | "29" (p. 12 ✓) |
 | task_structure | "closed" (p. 12 ✓) |
-| task_embodiment | "co_present" (p. 12 ✓) |
-| task_notes | "Subset of patients that underwent both types of examination." |
+| task_embodiment | "co_present" (p. 6 ✓) |
+| task_notes | null |
 
-**Arm C9**
+**Arm C8**
 
 | field | value |
 |---|---|
-| arm_id | "C9" |
-| arm_label | "Unassisted arm (Jan)" |
+| arm_id | "C8" |
+| arm_label | "Unassisted arm (CFP + OCT)" |
 | is_baseline | true |
 | control_type | "no_ai_prior" (p. 5 ✓) |
-| sample_population | "three junior ophthalmologists" (p. 12 ✓) |
+| sample_population | "junior ophthalmologists" (p. 12 ✓) |
 | sample_population_type | "professionals_in_domain" (p. 12 ✓) |
 | sample_expertise | "intermediate" (p. 12 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 12 ✓) |
 | countries | ["China"] (p. 12 ✓) |
 | n_arm | 205 (p. 5 ✓) |
-| arm_description | "Diagnosis by junior ophthalmologists using CFP and OCT without AI" (p. 5 ✓) |
+| arm_description | "Junior ophthalmologists evaluating CFP and OCT patients without AI in January" (p. 5 ✓) |
 | arm_notes | null |
-| ai_model | null (p. 12 ✓) |
+| ai_model | null |
 | ai_role | "none" (p. 12 ✓) |
-| is_agentic | null (p. 12 ✓) |
-| ai_measure | null (p. 12 ✓) |
+| is_agentic | null |
+| ai_measure | null |
 
-**Arm T9**
+**Arm T8**
 
 | field | value |
 |---|---|
-| arm_id | "T9" |
-| arm_label | "EyeFM arm (Feb)" |
+| arm_id | "T8" |
+| arm_label | "EyeFM arm (CFP + OCT)" |
 | is_baseline | false |
 | control_type | null (p. 5 ✓) |
-| sample_population | "three junior ophthalmologists" (p. 12 ✓) |
+| sample_population | "junior ophthalmologists" (p. 12 ✓) |
 | sample_population_type | "professionals_in_domain" (p. 12 ✓) |
 | sample_expertise | "intermediate" (p. 12 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 12 ✓) |
 | countries | ["China"] (p. 12 ✓) |
 | n_arm | 133 (p. 5 ✓) |
-| arm_description | "Diagnosis by junior ophthalmologists using CFP and OCT with EyeFM" (p. 5 ✓) |
+| arm_description | "Junior ophthalmologists evaluating CFP and OCT patients with EyeFM in February" (p. 5 ✓) |
 | arm_notes | null |
-| ai_model | "EyeFM copilot" (p. 12 ✓) |
+| ai_model | "EyeFM" (p. 12 ✓) |
 | ai_role | "ai_advice" (p. 12 ✓) |
 | is_agentic | false (p. 12 ✓) |
 | ai_measure | "experimental_access" (p. 12 ✓) |
@@ -1262,191 +1204,177 @@ Diagram illustrating the workflow stages without printed numbers detailing sampl
 | field | value |
 |---|---|
 | task_id | "T8" |
-| task_name | "Double-masked RCT for clinical evidence of EyeFM copilot" |
-| task_label | "classification_detection" (p. 1 ✓) |
+| task_name | "Double-masked RCT for fundus disease screening" |
+| task_label | "classification_detection" (p. 13 ✓) |
 | soc_major_group | "29" (p. 13 ✓) |
 | task_structure | "closed" (p. 13 ✓) |
-| task_embodiment | "co_present" (p. 1 ✓) |
-| task_notes | "Main experiment of the paper examining the clinical outcomes, diagnosis accuracy, report standardization, and subsequent patient compliance." |
+| task_embodiment | "co_present" (p. 13 ✓) |
+| task_notes | null |
+
+**Arm C9**
+
+| field | value |
+|---|---|
+| arm_id | "C9" |
+| arm_label | "Control group" |
+| is_baseline | true |
+| control_type | "no_ai_concurrent" (p. 2 ✓) |
+| sample_population | "ophthalmologists" (p. 13 ✓) |
+| sample_population_type | "professionals_in_domain" (p. 13 ✓) |
+| sample_expertise | "expert" (p. 13 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 13 ✓) |
+| countries | ["China"] (p. 13 ✓) |
+| n_arm | 334 (p. 2 ✓) |
+| arm_description | "Standard fundus disease screening from ophthalmologists without EyeFM" (p. 2 ✓) |
+| arm_notes | null |
+| ai_model | null |
+| ai_role | "none" (p. 13 ✓) |
+| is_agentic | null |
+| ai_measure | null |
+
+**Arm T9**
+
+| field | value |
+|---|---|
+| arm_id | "T9" |
+| arm_label | "Intervention group" |
+| is_baseline | false |
+| control_type | null (p. 2 ✓) |
+| sample_population | "ophthalmologists" (p. 13 ✓) |
+| sample_population_type | "professionals_in_domain" (p. 13 ✓) |
+| sample_expertise | "expert" (p. 13 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 13 ✓) |
+| countries | ["China"] (p. 13 ✓) |
+| n_arm | 334 (p. 2 ✓) |
+| arm_description | "Fundus disease screening from ophthalmologists using EyeFM copilot" (p. 2 ✓) |
+| arm_notes | null |
+| ai_model | "EyeFM" (p. 13 ✓) |
+| ai_role | "ai_advice" (p. 13 ✓) |
+| is_agentic | false (p. 13 ✓) |
+| ai_measure | "experimental_access" (p. 13 ✓) |
+
+### Task T9
+
+| field | value |
+|---|---|
+| task_id | "T9" |
+| task_name | "Vision question answering" |
+| task_label | "problem_solving_reasoning" (p. 12 ✓) |
+| soc_major_group | "29" (p. 12 ✓) |
+| task_structure | "open_ended" (p. 12 ✓) |
+| task_embodiment | "remote" (p. 3 ✓) |
+| task_notes | null |
 
 **Arm C10**
 
 | field | value |
 |---|---|
 | arm_id | "C10" |
-| arm_label | "Control group" |
+| arm_label | "Ophthalmologists" |
 | is_baseline | true |
-| control_type | "no_ai_concurrent" (p. 2 ✓) |
-| sample_population | "ophthalmologists" (p. 13 ✓) |
-| sample_population_type | "professionals_in_domain" (p. 13 ✓) |
-| sample_expertise | "mixed" (p. 13 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 13 ✓) |
-| countries | ["China"] (p. 13 ✓) |
-| n_arm | 334 (p. 2 ✓) |
-| arm_description | "Standard screening by ophthalmologists alone" (p. 2 ✓) |
+| control_type | "expert_benchmark" (p. 12 ✓) |
+| sample_population | "Two junior ophthalmologists and two senior ophthalmologists" (p. 12 ✓) |
+| sample_population_type | "professionals_in_domain" (p. 12 ✓) |
+| sample_expertise | "mixed" (p. 12 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 12 ✓) |
+| countries | ["online, unspecified"] (p. 12 ✓) |
+| n_arm | 4 (p. 12 ✓) |
+| arm_description | "Ophthalmologists performing VQA without AI" (p. 12 ✓) |
 | arm_notes | null |
-| ai_model | null (p. 13 ✓) |
-| ai_role | "none" (p. 13 ✓) |
-| is_agentic | null (p. 13 ✓) |
-| ai_measure | null (p. 13 ✓) |
+| ai_model | null |
+| ai_role | "none" (p. 19 ✓) |
+| is_agentic | null |
+| ai_measure | null |
 
 **Arm T10**
 
 | field | value |
 |---|---|
 | arm_id | "T10" |
-| arm_label | "Intervention group" |
+| arm_label | "EyeFM model" |
 | is_baseline | false |
-| control_type | null (p. 2 ✓) |
-| sample_population | "ophthalmologists" (p. 13 ✓) |
-| sample_population_type | "professionals_in_domain" (p. 13 ✓) |
-| sample_expertise | "mixed" (p. 13 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 13 ✓) |
-| countries | ["China"] (p. 13 ✓) |
-| n_arm | 334 (p. 2 ✓) |
-| arm_description | "Screening by ophthalmologists with EyeFM copilot" (p. 2 ✓) |
+| control_type | null (p. 3 ✓) |
+| sample_population | "EyeFM" (p. 19 ✓) |
+| sample_population_type | "other" [proposed: AI Model] (p. 19 ✓) |
+| sample_expertise | "not_applicable" (p. 19 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 19 ✓) |
+| countries | ["online, unspecified"] (p. 19 ✓) |
+| n_arm | null (p. 3 ✓) |
+| arm_description | "Answers generated by the EyeFM model autonomously" (p. 3 ✓) |
 | arm_notes | null |
-| ai_model | "EyeFM copilot" (p. 13 ✓) |
-| ai_role | "ai_advice" (p. 13 ✓) |
-| is_agentic | false (p. 13 ✓) |
-| ai_measure | "experimental_access" (p. 13 ✓) |
+| ai_model | "EyeFM" (p. 19 ✓) |
+| ai_role | "ai_only" (p. 19 ✓) |
+| is_agentic | false (p. 19 ✓) |
+| ai_measure | "experimental_access" (p. 19 ✓) |
 
 ## The assembled record and its checks
 
-8 task(s), 20 arm(s), 30 result row(s) (15 reference-arm rows, 30 marked main). Quotes found: 363/363.
+9 task(s), 20 arm(s), 32 result row(s) (16 reference-arm rows, 32 marked main). Quotes found: 342/342.
 
 ### Result rows
 
 | task | arm | vs | measure | subgroup | horizon | role | main | n | mean | sd | effect | se | p | source |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| T1 | C |  | Summed rating | full sample |  | reference | ✓ | 1200 | 13 |  |  |  |  | text |
-| T1 | T1 | C | Summed rating | full sample |  | main | ✓ | 300 | 15 |  |  |  | <0.01 | text |
-| T2 | C2 |  | Sensitivity for cross-modality DME detection | full sample |  | reference | ✓ | 1920 | 45.3 |  |  |  |  | text |
-| T2 | T2 | C2 | Sensitivity for cross-modality DME detection | full sample |  | main | ✓ | 1920 | 59.0 |  |  |  | <0.01 | text |
-| T2 | C3 |  | Specificity for cross-modality DME detection | full sample |  | reference | ✓ |  | 90.5 |  |  |  |  | text |
-| T2 | T2 | C3 | Specificity for cross-modality DME detection | full sample |  | main | ✓ |  | 94.3 |  |  |  | <0.01 | text |
-| T2 | T2 |  | Sensitivity for glaucoma suspect | full sample |  | reference | ✓ |  | 65.0 |  |  |  |  | text |
-| T2 | T3 | T2 | Sensitivity for glaucoma suspect | full sample |  | main | ✓ |  | 76.5 |  |  |  | <0.01 | text |
-| T2 | C4 |  | Sensitivity for glaucoma suspect | full sample |  | reference | ✓ |  | 57.1 |  |  |  |  | text |
-| T2 | T4 | C4 | Sensitivity for glaucoma suspect | full sample |  | main | ✓ |  | 65.0 |  |  |  | <0.01 | text |
-| T4 | C6 |  | Time taken to write each report | full sample |  | reference | ✓ |  |  |  |  |  |  | text |
-| T4 | T6 | C6 | Time taken to write each report | full sample |  | main | ✓ |  |  |  | 63.3 |  |  | text |
-| T7 | C9 |  | Diagnosis accuracy for referable diabetic retinopathy | full sample |  | reference | ✓ | 205 | 91.7 |  |  |  |  | text |
-| T7 | T9 | C9 | Diagnosis accuracy for referable diabetic retinopathy | full sample |  | main | ✓ | 133 | 97.7 |  |  |  | 0.022 | text |
-| T7 | C9 |  | Diagnosis accuracy for glaucoma | full sample |  | reference | ✓ | 205 | 92.7 |  |  |  |  | text |
-| T7 | T9 | C9 | Diagnosis accuracy for glaucoma | full sample |  | main | ✓ | 133 | 97.7 |  |  |  | 0.043 | text |
-| T7 | C9 |  | Diagnosis accuracy for AMD | full sample |  | reference | ✓ | 205 | 93.7 |  |  |  |  | text |
-| T7 | T9 | C9 | Diagnosis accuracy for AMD | full sample |  | main | ✓ | 133 | 98.5 |  |  |  | 0.035 | text |
-| T8 | C10 |  | Correct diagnosis rate | full sample |  | reference | ✓ | 334 | 75.4 |  |  |  |  | text |
-| T8 | T10 | C10 | Correct diagnosis rate | full sample |  | main | ✓ | 334 | 92.2 |  |  |  | <0.01 | text |
-| T8 | C10 |  | Correct referral rate | full sample |  | reference | ✓ | 334 | 80.5 |  |  |  |  | text |
-| T8 | T10 | C10 | Correct referral rate | full sample |  | main | ✓ | 334 | 92.2 |  |  |  | <0.01 | text |
-| T8 | C10 |  | Correct diagnosis rate for participants with combined diseases | participants with combined diseases |  | reference | ✓ | 19 |  |  |  |  |  | text |
-| T8 | T10 | C10 | Correct diagnosis rate for participants with combined diseases | participants with combined diseases |  | main | ✓ | 22 |  |  | 16/22 vs 7/19 |  | 0.021 | text |
-| T8 | C10 |  | Standardization score of reports | full sample |  | reference | ✓ | 334 | 33 |  |  |  |  | text |
-| T8 | T10 | C10 | Standardization score of reports | full sample |  | main | ✓ | 334 | 37 |  |  |  | <0.01 | text |
-| T8 | C10 |  | Patient compliance with self-management suggestions | participants with retinal abnormalities | 2-week follow-up | reference | ✓ | 173 | 49.1 |  |  |  |  | text |
-| T8 | T10 | C10 | Patient compliance with self-management suggestions | participants with retinal abnormalities | 2-week follow-up | main | ✓ | 167 | 70.1 |  |  |  | <0.01 | text |
-| T8 | C10 |  | Patient compliance with referral suggestion | participants with retinal abnormalities | 2-week follow-up | reference | ✓ | 173 | 20.2 |  |  |  |  | text |
-| T8 | T10 | C10 | Patient compliance with referral suggestion | participants with retinal abnormalities | 2-week follow-up | main | ✓ | 167 | 37.7 |  |  |  | <0.01 | text |
+| T1 | T1 |  | Sensitivity | glaucoma |  | reference | ✓ |  | 65.0 |  |  |  |  | text |
+| T1 | T2 | T1 | Sensitivity | glaucoma |  | main | ✓ |  | 76.5 |  |  |  | <0.001 | text |
+| T2 | C2 |  | Sensitivity | ciDME |  | reference | ✓ | 1920 | 45.3 |  |  |  |  | text |
+| T2 | T3 | C2 | Sensitivity | ciDME |  | main | ✓ | 1920 | 59.0 |  |  |  | <0.001 | text |
+| T2 | C2 |  | Specificity | ciDME |  | reference | ✓ |  | 90.5 |  |  |  |  | text |
+| T2 | T3 | C2 | Specificity | ciDME |  | main | ✓ |  | 94.3 |  |  |  | <0.001 | text |
+| T4 | C5 |  | Time taken | full sample |  | reference | ✓ |  |  |  |  |  |  | text |
+| T4 | T5 | C5 | Time taken | full sample |  | main | ✓ |  |  |  | 63.3 |  |  | text |
+| T7 | C8 |  | Diagnosis accuracy | Referable DR |  | reference | ✓ | 205 | 91.7 |  |  |  |  | text |
+| T7 | T8 | C8 | Diagnosis accuracy | Referable DR |  | main | ✓ | 133 | 97.7 |  |  |  | 0.022 | text |
+| T7 | C8 |  | Diagnosis accuracy | Glaucoma |  | reference | ✓ |  | 92.7 |  |  |  |  | text |
+| T7 | T8 | C8 | Diagnosis accuracy | Glaucoma |  | main | ✓ |  | 97.7 |  |  |  | 0.043 | text |
+| T7 | C8 |  | Diagnosis accuracy | AMD |  | reference | ✓ |  | 93.7 |  |  |  |  | text |
+| T7 | T8 | C8 | Diagnosis accuracy | AMD |  | main | ✓ |  | 98.5 |  |  |  | 0.035 | text |
+| T8 | C9 |  | Correct diagnosis rate | full sample |  | reference | ✓ | 334 | 75.4 |  |  |  |  | text |
+| T8 | T9 | C9 | Correct diagnosis rate | full sample |  | main | ✓ | 334 | 92.2 |  |  |  | <0.001 | text |
+| T8 | C9 |  | Correct diagnosis rate | participants with combined diseases |  | reference | ✓ |  |  |  |  |  |  | text |
+| T8 | T9 | C9 | Correct diagnosis rate | participants with combined diseases |  | main | ✓ |  |  |  |  |  | 0.021 | text |
+| T8 | C9 |  | Correct referral rate | full sample |  | reference | ✓ | 334 | 80.5 |  |  |  |  | text |
+| T8 | T9 | C9 | Correct referral rate | full sample |  | main | ✓ | 334 | 92.2 |  |  |  | <0.001 | text |
+| T8 | C9 |  | Standardization score of reports | full sample |  | reference | ✓ | 334 | 33.0 |  |  |  |  | text |
+| T8 | T9 | C9 | Standardization score of reports | full sample |  | main | ✓ | 334 | 37.0 |  |  |  | <0.001 | text |
+| T8 | C9 |  | Patient satisfaction | full sample |  | reference | ✓ |  |  |  |  |  |  | text |
+| T8 | T9 | C9 | Patient satisfaction | full sample |  | main | ✓ |  |  |  |  |  | 0.911 | text |
+| T8 | C9 |  | Compliance with self-management suggestions | full sample | 2-week follow-up | reference | ✓ | 173 | 49.1 |  |  |  |  | text |
+| T8 | T9 | C9 | Compliance with self-management suggestions | full sample | 2-week follow-up | main | ✓ | 167 | 70.1 |  |  |  | <0.001 | text |
+| T8 | C9 |  | Compliance with referral suggestion | full sample | 2-week follow-up | reference | ✓ | 173 | 20.2 |  |  |  |  | text |
+| T8 | T9 | C9 | Compliance with referral suggestion | full sample | 2-week follow-up | main | ✓ | 167 | 37.7 |  |  |  | <0.001 | text |
+| T9 | C10 |  | Summed rating | full sample |  | reference | ✓ | 1200 | 13.0 |  |  |  |  | text |
+| T9 | T10 | C10 | Summed rating | full sample |  | main | ✓ | 300 | 15.0 |  |  |  | <0.001 | text |
+| T9 | C10 |  | Empathy | full sample |  | reference | ✓ |  | 4.0 |  |  |  |  | text |
+| T9 | T10 | C10 | Empathy | full sample |  | main | ✓ |  | 5.0 |  |  |  | <0.001 | text |
 
-### Checks: 1 failing, 82 warnings
+### Checks: 3 failing, 4 warnings
 
-- **fail** `tasks[0].arms` n_arm_exceeds_sample: sum of n_arm 1500 exceeds sample_size 668
-- **warn** `tasks[6].results[0].stats:n` number_on_page_not_in_quote: n = 205 is on the cited page but not in the quote
-- **warn** `tasks[6].results[1].stats:n` number_on_page_not_in_quote: n = 133 is on the cited page but not in the quote
-- **warn** `tasks[6].results[2].stats:n` number_on_page_not_in_quote: n = 205 is on the cited page but not in the quote
-- **warn** `tasks[6].results[3].stats:n` number_on_page_not_in_quote: n = 133 is on the cited page but not in the quote
-- **warn** `tasks[6].results[4].stats:n` number_on_page_not_in_quote: n = 205 is on the cited page but not in the quote
-- **warn** `tasks[6].results[5].stats:n` number_on_page_not_in_quote: n = 133 is on the cited page but not in the quote
-- **warn** `tasks[1].arms` several_baselines: 3 reference arms and rows compared with a non-reference arm: ['T2']
-- **warn** `tasks[7].results[8].finding_type` other_without_term: finding_type is other without a proposed term
-- **warn** `tasks[7].results[9].finding_type` other_without_term: finding_type is other without a proposed term
-- **warn** `tasks[7].results[10].finding_type` other_without_term: finding_type is other without a proposed term
-- **warn** `tasks[7].results[11].finding_type` other_without_term: finding_type is other without a proposed term
-- **info** `estimands[T2]` grid_gap: task T2: no estimand for T2 vs C2 on o_2a_time
-- **info** `estimands[T2]` grid_gap: task T2: no estimand for T2 vs C2 on o_2a_spec_dme
-- **info** `estimands[T2]` grid_gap: task T2: no estimand for T2 vs C3 on o_2a_sens_gla
-- **info** `estimands[T2]` grid_gap: task T2: no estimand for T2 vs C3 on o_2a_sens_amd
-- **info** `estimands[T2]` grid_gap: task T2: no estimand for T2 vs C3 on o_2a_spec_dr
-- **info** `estimands[T2]` grid_gap: task T2: no estimand for T2 vs C3 on o_2a_spec_amd
-- **info** `estimands[T2]` grid_gap: task T2: no estimand for T2 vs C3 on o_2a_sens_dme
-- **info** `estimands[T2]` grid_gap: task T2: no estimand for T2 vs C3 on o_2a_sens_dr
-- **info** `estimands[T2]` grid_gap: task T2: no estimand for T2 vs C3 on o_2a_spec_gla
-- **info** `estimands[T2]` grid_gap: task T2: no estimand for T2 vs C4 on o_2a_sens_gla
-- **info** `estimands[T2]` grid_gap: task T2: no estimand for T2 vs C4 on o_2a_time
-- **info** `estimands[T2]` grid_gap: task T2: no estimand for T2 vs C4 on o_2a_sens_amd
-- **info** `estimands[T2]` grid_gap: task T2: no estimand for T2 vs C4 on o_2a_spec_dr
-- **info** `estimands[T2]` grid_gap: task T2: no estimand for T2 vs C4 on o_2a_spec_amd
-- **info** `estimands[T2]` grid_gap: task T2: no estimand for T2 vs C4 on o_2a_sens_dme
-- **info** `estimands[T2]` grid_gap: task T2: no estimand for T2 vs C4 on o_2a_sens_dr
-- **info** `estimands[T2]` grid_gap: task T2: no estimand for T2 vs C4 on o_2a_spec_dme
-- **info** `estimands[T2]` grid_gap: task T2: no estimand for T2 vs C4 on o_2a_spec_gla
-- **info** `estimands[T2]` grid_gap: task T2: no estimand for T3 vs C2 on o_2a_sens_gla
-- **info** `estimands[T2]` grid_gap: task T2: no estimand for T3 vs C2 on o_2a_time
-- **info** `estimands[T2]` grid_gap: task T2: no estimand for T3 vs C2 on o_2a_sens_amd
-- **info** `estimands[T2]` grid_gap: task T2: no estimand for T3 vs C2 on o_2a_spec_dr
-- **info** `estimands[T2]` grid_gap: task T2: no estimand for T3 vs C2 on o_2a_spec_amd
-- **info** `estimands[T2]` grid_gap: task T2: no estimand for T3 vs C2 on o_2a_sens_dme
-- **info** `estimands[T2]` grid_gap: task T2: no estimand for T3 vs C2 on o_2a_sens_dr
-- **info** `estimands[T2]` grid_gap: task T2: no estimand for T3 vs C2 on o_2a_spec_dme
-- **info** `estimands[T2]` grid_gap: task T2: no estimand for T3 vs C2 on o_2a_spec_gla
-- **info** `estimands[T2]` grid_gap: task T2: no estimand for T3 vs C3 on o_2a_sens_gla
-- **info** `estimands[T2]` grid_gap: task T2: no estimand for T3 vs C3 on o_2a_time
-- **info** `estimands[T2]` grid_gap: task T2: no estimand for T3 vs C3 on o_2a_sens_amd
-- **info** `estimands[T2]` grid_gap: task T2: no estimand for T3 vs C3 on o_2a_spec_dr
-- **info** `estimands[T2]` grid_gap: task T2: no estimand for T3 vs C3 on o_2a_spec_amd
-- **info** `estimands[T2]` grid_gap: task T2: no estimand for T3 vs C3 on o_2a_sens_dme
-- **info** `estimands[T2]` grid_gap: task T2: no estimand for T3 vs C3 on o_2a_sens_dr
-- **info** `estimands[T2]` grid_gap: task T2: no estimand for T3 vs C3 on o_2a_spec_dme
-- **info** `estimands[T2]` grid_gap: task T2: no estimand for T3 vs C3 on o_2a_spec_gla
-- **info** `estimands[T2]` grid_gap: task T2: no estimand for T3 vs C4 on o_2a_sens_gla
-- **info** `estimands[T2]` grid_gap: task T2: no estimand for T3 vs C4 on o_2a_time
-- **info** `estimands[T2]` grid_gap: task T2: no estimand for T3 vs C4 on o_2a_sens_amd
-- **info** `estimands[T2]` grid_gap: task T2: no estimand for T3 vs C4 on o_2a_spec_dr
-- **info** `estimands[T2]` grid_gap: task T2: no estimand for T3 vs C4 on o_2a_spec_amd
-- **info** `estimands[T2]` grid_gap: task T2: no estimand for T3 vs C4 on o_2a_sens_dme
-- **info** `estimands[T2]` grid_gap: task T2: no estimand for T3 vs C4 on o_2a_sens_dr
-- **info** `estimands[T2]` grid_gap: task T2: no estimand for T3 vs C4 on o_2a_spec_dme
-- **info** `estimands[T2]` grid_gap: task T2: no estimand for T3 vs C4 on o_2a_spec_gla
-- **info** `estimands[T2]` grid_gap: task T2: no estimand for T4 vs C2 on o_2a_sens_gla
-- **info** `estimands[T2]` grid_gap: task T2: no estimand for T4 vs C2 on o_2a_time
-- **info** `estimands[T2]` grid_gap: task T2: no estimand for T4 vs C2 on o_2a_sens_amd
-- **info** `estimands[T2]` grid_gap: task T2: no estimand for T4 vs C2 on o_2a_spec_dr
-- …
+- **fail** `tasks[2].arms[0].n_arm` number_not_in_quote: n_arm = 6 does not appear in its quote
+- **fail** `tasks[2].arms[1].n_arm` number_not_in_quote: n_arm = 6 does not appear in its quote
+- **fail** `tasks[8].arms[0].n_arm` number_not_in_quote: n_arm = 4 does not appear in its quote
+- **warn** `tasks[1].results[0]` n_exceeds_arm: n 1920 exceeds the arm's n_arm 32
+- **warn** `tasks[1].results[1]` n_exceeds_arm: n 1920 exceeds the arm's n_arm 32
+- **warn** `tasks[8].results[0]` n_exceeds_arm: n 1200 exceeds the arm's n_arm 4
+- **info** `estimands[T2]` grid_gap: task T2: no estimand for T3 vs C3 on O_Spec
 
 ## Stability across runs (primary vs r2)
 
-- tasks: 7 of 8 aligned (13 in r2); arms 19 of 20; outcomes 21 of 44
-- estimands: 9 in both runs, 26 only here, 33 only in r2
-- estimates: 5 stable, 2 with a differing field, 8 without a counterpart in r2, 1 extra in r2 (1 matched by their cell under another estimand)
-- design cells equal: study 14/14, tasks 25/28, arms 50/56
-- design cells over 0 runs and the primary: 184 agree, 10 settled by a majority (uncertainty marker), 12 unsettled (for a coder)
+- tasks: 8 of 9 aligned (8 in r2); arms 18 of 20; outcomes 23 of 23
+- estimands: 29 in both runs, 39 only here, 44 only in r2
+- estimates: 0 stable, 2 with a differing field, 14 without a counterpart in r2, 10 extra in r2
+- design cells equal: study 13/14, tasks 32/32, arms 127/128
+- design cells over 0 runs and the primary: 201 agree, 7 settled by a majority (uncertainty marker), 0 unsettled (for a coder)
 
 Disagreements:
 
-- `tasks[0].results[1]`: estimate est_1_vqa_rating: run r2 gives mean_ref=13.0, mean_treat=15.0
-- `tasks[7].results[7]`: estimate est_3_score_overall: run r2 gives mean_ref=33.0, mean_treat=37.0
-- `tasks`: 8 tasks in the primary run, 13 in run r2
-- `study.period_start_year`: 2025 by 2 of 3 readings; also 2024 (1)
-- `tasks[0].task_label`: 'problem_solving_reasoning' by 2 of 3 readings; also advising_recommending (1)
-- `tasks[0].arms[0].control_type`: 'expert_benchmark' by 2 of 3 readings; also no_ai_concurrent (1)
-- `tasks[0].arms[0].sample_expertise`: 'mixed' by 2 of 3 readings; also expert (1)
-- `tasks[0].arms[1].sample_representativeness`: 'non_representative_sample' by 2 of 3 readings; also not_applicable (1)
-- `tasks[1].arms[0].sample_expertise`: 'mixed' by 2 of 3 readings; also expert (1)
-- `tasks[1].arms[1].sample_expertise`: 2 readings, no majority: mixed (1), expert (1)
-- `tasks[1].arms[2].sample_expertise`: 2 readings, no majority: mixed (1), expert (1)
-- `tasks[1].arms[3].sample_expertise`: 2 readings, no majority: mixed (1), expert (1)
-- `tasks[1].arms[4].sample_representativeness`: 2 readings, no majority: non_representative_sample (1), not_applicable (1)
-- `tasks[1].arms[5].sample_representativeness`: 2 readings, no majority: non_representative_sample (1), not_applicable (1)
-- `tasks[2].task_label`: 'classification_detection' by 2 of 3 readings; also problem_solving_reasoning (1)
-- `tasks[2].arms[0].sample_expertise`: 2 readings, no majority: mixed (1), expert (1)
-- `tasks[2].arms[1].sample_expertise`: 2 readings, no majority: mixed (1), expert (1)
-- `tasks[3].arms[0].sample_expertise`: 2 readings, no majority: mixed (1), expert (1)
-- `tasks[3].arms[1].sample_expertise`: 2 readings, no majority: mixed (1), expert (1)
-- `tasks[3].arms[1].ai_role`: 2 readings, no majority: ai_advice (1), human_review (1)
-- `tasks[5].task_embodiment`: 'co_present' by 2 of 3 readings; also remote (1)
-- `tasks[7].arms[0].sample_population_type`: 'professionals_in_domain' by 2 of 3 readings; also general_population (1)
-- `tasks[7].arms[0].sample_expertise`: 3 readings, no majority: mixed (1), novice (1), expert (1)
-- `tasks[7].arms[1].sample_population_type`: 'professionals_in_domain' by 2 of 3 readings; also general_population (1)
-- `tasks[7].arms[1].sample_expertise`: 3 readings, no majority: mixed (1), novice (1), expert (1)
+- `tasks[8].results[1]`: estimate est_E65_text: run r2 gives mean_ref=13, mean_treat=15, n_obs=1500
+- `tasks[8].results[3]`: estimate est_E66_text: run r2 gives mean_ref=4, mean_treat=5
+- `tasks`: 9 tasks in the primary run, 8 in run r2
+- `study.sample_size`: 668 by 2 of 3 readings; also 684 (1)
+- `study.focus_topic`: 'productivity' by 2 of 3 readings; also other (1)
+- `study.focus_topic_secondary`: () by 2 of 3 readings; also ('productivity',) (1)
+- `tasks[1].arms[1].control_type`: 'placebo_tool' by 2 of 3 readings; also other (1)
+- `tasks[8].arms[1].sample_population_type`: 'other' by 2 of 3 readings; also None (1)
+- `tasks[8].arms[1].sample_expertise`: 'not_applicable' by 2 of 3 readings; also None (1)
+- `tasks[8].arms[1].sample_representativeness`: 'non_representative_sample' by 2 of 3 readings; also None (1)

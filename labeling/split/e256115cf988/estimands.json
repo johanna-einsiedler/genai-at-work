@@ -4,18 +4,18 @@
    "quote": "We collected data from 3,668 physicians specializing in cardiology, cerebrovascular diseases, and malignant tumors.",
    "page": 8,
    "task_id": "T1",
-   "name": "Providing online consultations (main sample)",
-   "description": "Providing online consultations by physicians specializing in cardiology, cerebrovascular diseases, and malignant tumors.",
+   "name": "Primary sample analysis",
+   "description": "Evaluating the impact of AI assistants on physician consultation volume in cardiology, cerebrovascular diseases, and malignant tumors over an 11-month period.",
    "sample": "3,668 physicians specializing in cardiology, cerebrovascular diseases, and malignant tumors",
    "check": "page"
   },
   {
-   "quote": "Specifically, we collected data from 4,810 physicians across three high-risk specialties (cardiology, cerebrovascular diseases, and leukemia) and three low-risk specialties (gynecological diseases, anemia, and tuberculosis)",
+   "quote": "we re-estimated the models using an expanded sample covering a broader range of specialties. Specifically, we collected data from 4,810 physicians",
    "page": 11,
    "task_id": "T2",
-   "name": "Providing online consultations (expanded sample)",
-   "description": "Providing online consultations by physicians across a broader range of specialties, including high-risk and low-risk diseases.",
-   "sample": "4,810 physicians across three high-risk specialties and three low-risk specialties",
+   "name": "Expanded sample analysis",
+   "description": "Evaluating the impact of AI assistants on consultation volume among a broader range of specialties, including high-risk and low-risk diseases, over a 16-week period.",
+   "sample": "4,810 physicians across three high-risk and three low-risk specialties",
    "check": "page"
   }
  ],
@@ -27,11 +27,11 @@
    "task_ids": [
     "T1"
    ],
-   "label": "Control group (No AI assistant)",
+   "label": "Control group (Primary sample)",
    "is_reference": true,
    "control_type": "no_ai_concurrent",
-   "treatment": "Providing online consultations without an AI assistant.",
-   "sample": "Physicians in the main sample without AI assistants.",
+   "treatment": "Did not receive an AI assistant",
+   "sample": "Physicians specializing in cardiology, cerebrovascular diseases, and malignant tumors without AI assistants",
    "n": 2926,
    "n_quote": "while 2,926 physicians were not.",
    "n_page": 8,
@@ -39,25 +39,25 @@
    "n_check": "page"
   },
   {
-   "quote": "Among these physicians, 742 were equipped with AI assistants following the introduction of the feature",
+   "quote": "Among these physicians, 742 were equipped with AI assistants following the introduction of the feature, while 2,926 physicians were not.",
    "page": 8,
    "arm_id": "T1",
    "task_ids": [
     "T1"
    ],
-   "label": "Treatment group (AI assistant)",
+   "label": "Treatment group (Primary sample)",
    "is_reference": false,
    "control_type": null,
-   "treatment": "Providing online consultations with a physician-specific AI assistant.",
-   "sample": "Physicians in the main sample with AI assistants.",
+   "treatment": "Equipped with AI assistants trained on the individual physician's historical medical data and embedded in their profile",
+   "sample": "Physicians specializing in cardiology, cerebrovascular diseases, and malignant tumors with AI assistants",
    "n": 742,
-   "n_quote": "Among these physicians, 742 were equipped with AI assistants following the introduction of the feature",
+   "n_quote": "Among these physicians, 742 were equipped with AI assistants",
    "n_page": 8,
    "check": "page",
    "n_check": "page"
   },
   {
-   "quote": "In the first week of November 2025, the platform implemented a large-scale rollout of AI assistants, providing a suitable setting for a DID design.",
+   "quote": "Specifically, we collected data from 4,810 physicians across three high-risk specialties ... and three low-risk specialties ... Within our sample, 685 high-risk physicians and 1,091 low-risk physicians received the AI assistant feature",
    "page": 11,
    "arm_id": "C2",
    "task_ids": [
@@ -66,12 +66,13 @@
    "label": "Control group (Expanded sample)",
    "is_reference": true,
    "control_type": "no_ai_concurrent",
-   "treatment": "Providing online consultations without an AI assistant in the expanded sample.",
-   "sample": "Physicians in the expanded sample without AI assistants.",
+   "treatment": "Did not receive an AI assistant",
+   "sample": "Physicians across three high-risk and three low-risk specialties without AI assistants",
    "n": 3034,
-   "n_quote": null,
-   "n_page": null,
-   "check": "page"
+   "n_quote": "4,810 physicians ... Within our sample, 685 high-risk physicians and 1,091 low-risk physicians received the AI assistant feature",
+   "n_page": 11,
+   "check": "fragments",
+   "n_check": "fragments"
   },
   {
    "quote": "Within our sample, 685 high-risk physicians and 1,091 low-risk physicians received the AI assistant feature and constituted the treatment group.",
@@ -83,8 +84,8 @@
    "label": "Treatment group (Expanded sample)",
    "is_reference": false,
    "control_type": null,
-   "treatment": "Providing online consultations with a physician-specific AI assistant in the expanded sample.",
-   "sample": "Physicians in the expanded sample with AI assistants.",
+   "treatment": "Received the AI assistant feature",
+   "sample": "Physicians across three high-risk and three low-risk specialties with AI assistants",
    "n": 1776,
    "n_quote": "Within our sample, 685 high-risk physicians and 1,091 low-risk physicians received the AI assistant feature",
    "n_page": 11,
@@ -94,17 +95,19 @@
  ],
  "outcomes": [
   {
-   "quote": "The dependent variable ConVol_i,t represents the monthly consultation volume of a physician (Ren et al., 2024).",
+   "quote": "The dependent variable ConVol i,t represents the monthly consultation volume of a physician",
    "page": 8,
    "outcome_id": "O1",
    "measure": "Monthly consultation volume",
    "unit": "Log-transformed count",
    "direction": "up",
-   "how_measured": "The number of online consultation orders the physician received per month, log-transformed.",
+   "how_measured": "Log-transformed number of online consultation orders the physician received per month.",
    "finding_type": "productivity_time",
    "measure_kind": "output_count",
    "outcome_class": "performance",
    "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
    "check": "page"
   },
   {
@@ -114,11 +117,13 @@
    "measure": "Monthly review volume",
    "unit": "Log-transformed count",
    "direction": "up",
-   "how_measured": "The monthly review volume of physicians, log-transformed.",
+   "how_measured": "Log-transformed number of patient reviews the physician received per month.",
    "finding_type": "productivity_time",
    "measure_kind": "output_count",
    "outcome_class": "performance",
    "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
    "check": "page"
   }
  ],
@@ -131,15 +136,15 @@
    "arm_id": "T1",
    "vs_arm_id": "C",
    "outcome_id": "O1",
-   "subgroup": "full sample",
-   "horizon": "post-treatment",
+   "subgroup": "Full sample",
+   "horizon": "Post-introduction",
    "contrast_type": "ai_vs_no_ai",
-   "estimand_type": "itt",
+   "contrast_type_proposed": null,
    "exhibits": [
     "Table 2",
-    "Figure 4"
+    "Table 4"
    ],
-   "statement": "In Providing online consultations (main sample), Treatment group (AI assistant) versus Control group (No AI assistant) on Monthly consultation volume, for full sample, at post-treatment.",
+   "statement": "In Task1, T1 versus C1 on Monthly consultation volume, for Full sample, at Post-introduction",
    "check": "page"
   },
   {
@@ -150,383 +155,447 @@
    "arm_id": "T1",
    "vs_arm_id": "C",
    "outcome_id": "O1",
-   "subgroup": "matched sample",
-   "horizon": "post-treatment",
+   "subgroup": "Matched samples",
+   "horizon": "Post-introduction",
    "contrast_type": "ai_vs_no_ai",
-   "estimand_type": "itt",
+   "contrast_type_proposed": null,
    "exhibits": [
-    "Table 2",
-    "Figure 4"
+    "Table 2"
    ],
-   "statement": "In Providing online consultations (main sample), Treatment group (AI assistant) versus Control group (No AI assistant) on Monthly consultation volume, for matched sample, at post-treatment.",
-   "check": "page"
-  },
-  {
-   "quote": "We re-estimated the DID and PSM-DID models using the full expanded sample as well as subsamples grouped by disease risk.",
-   "page": 11,
-   "estimand_id": "E3",
-   "task_id": "T2",
-   "arm_id": "T2",
-   "vs_arm_id": "C2",
-   "outcome_id": "O1",
-   "subgroup": "full expanded sample",
-   "horizon": "post-treatment",
-   "contrast_type": "ai_vs_no_ai",
-   "estimand_type": "itt",
-   "exhibits": [
-    "Table 3",
-    "Figure A1"
-   ],
-   "statement": "In Providing online consultations (expanded sample), Treatment group (Expanded sample) versus Control group (Expanded sample) on Monthly consultation volume, for full expanded sample, at post-treatment.",
-   "check": "page"
-  },
-  {
-   "quote": "We re-estimated the DID and PSM-DID models using the full expanded sample as well as subsamples grouped by disease risk.",
-   "page": 11,
-   "estimand_id": "E4",
-   "task_id": "T2",
-   "arm_id": "T2",
-   "vs_arm_id": "C2",
-   "outcome_id": "O1",
-   "subgroup": "matched expanded sample",
-   "horizon": "post-treatment",
-   "contrast_type": "ai_vs_no_ai",
-   "estimand_type": "itt",
-   "exhibits": [
-    "Table 3",
-    "Figure A1"
-   ],
-   "statement": "In Providing online consultations (expanded sample), Treatment group (Expanded sample) versus Control group (Expanded sample) on Monthly consultation volume, for matched expanded sample, at post-treatment.",
-   "check": "page"
-  },
-  {
-   "quote": "We re-estimated the DID and PSM-DID models using the full expanded sample as well as subsamples grouped by disease risk.",
-   "page": 11,
-   "estimand_id": "E5",
-   "task_id": "T2",
-   "arm_id": "T2",
-   "vs_arm_id": "C2",
-   "outcome_id": "O1",
-   "subgroup": "high-risk full sample",
-   "horizon": "post-treatment",
-   "contrast_type": "ai_vs_no_ai",
-   "estimand_type": "itt",
-   "exhibits": [
-    "Table 3",
-    "Figure A2"
-   ],
-   "statement": "In Providing online consultations (expanded sample), Treatment group (Expanded sample) versus Control group (Expanded sample) on Monthly consultation volume, for high-risk full sample, at post-treatment.",
-   "check": "page"
-  },
-  {
-   "quote": "We re-estimated the DID and PSM-DID models using the full expanded sample as well as subsamples grouped by disease risk.",
-   "page": 11,
-   "estimand_id": "E6",
-   "task_id": "T2",
-   "arm_id": "T2",
-   "vs_arm_id": "C2",
-   "outcome_id": "O1",
-   "subgroup": "high-risk matched sample",
-   "horizon": "post-treatment",
-   "contrast_type": "ai_vs_no_ai",
-   "estimand_type": "itt",
-   "exhibits": [
-    "Table 3",
-    "Figure A2"
-   ],
-   "statement": "In Providing online consultations (expanded sample), Treatment group (Expanded sample) versus Control group (Expanded sample) on Monthly consultation volume, for high-risk matched sample, at post-treatment.",
-   "check": "page"
-  },
-  {
-   "quote": "We re-estimated the DID and PSM-DID models using the full expanded sample as well as subsamples grouped by disease risk.",
-   "page": 11,
-   "estimand_id": "E7",
-   "task_id": "T2",
-   "arm_id": "T2",
-   "vs_arm_id": "C2",
-   "outcome_id": "O1",
-   "subgroup": "low-risk full sample",
-   "horizon": "post-treatment",
-   "contrast_type": "ai_vs_no_ai",
-   "estimand_type": "itt",
-   "exhibits": [
-    "Table 3",
-    "Figure A2"
-   ],
-   "statement": "In Providing online consultations (expanded sample), Treatment group (Expanded sample) versus Control group (Expanded sample) on Monthly consultation volume, for low-risk full sample, at post-treatment.",
-   "check": "page"
-  },
-  {
-   "quote": "We re-estimated the DID and PSM-DID models using the full expanded sample as well as subsamples grouped by disease risk.",
-   "page": 11,
-   "estimand_id": "E8",
-   "task_id": "T2",
-   "arm_id": "T2",
-   "vs_arm_id": "C2",
-   "outcome_id": "O1",
-   "subgroup": "low-risk matched sample",
-   "horizon": "post-treatment",
-   "contrast_type": "ai_vs_no_ai",
-   "estimand_type": "itt",
-   "exhibits": [
-    "Table 3",
-    "Figure A2"
-   ],
-   "statement": "In Providing online consultations (expanded sample), Treatment group (Expanded sample) versus Control group (Expanded sample) on Monthly consultation volume, for low-risk matched sample, at post-treatment.",
+   "statement": "In Task1, T1 versus C1 on Monthly consultation volume, for Matched samples, at Post-introduction",
    "check": "page"
   },
   {
    "quote": "First, to address potential self-selection arising from both the platform’s assignment criteria and physicians’ consent, we conducted a look-ahead PSM (LA-PSM) analysis.",
    "page": 12,
+   "estimand_id": "E3",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "LA-PSM",
+   "horizon": "Post-introduction",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In Task1, T1 versus C1 on Monthly consultation volume, for LA-PSM, at Post-introduction",
+   "check": "page"
+  },
+  {
+   "quote": "Second, to verify that the results are not driven by a specific matching strategy, we re-estimated the model using one-to-one nearest neighbor PSM matching.",
+   "page": 13,
+   "estimand_id": "E4",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "One-to-one matching",
+   "horizon": "Post-introduction",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In Task1, T1 versus C1 on Monthly consultation volume, for One-to-one matching, at Post-introduction",
+   "check": "page"
+  },
+  {
+   "quote": "Third, we used the coarsened exact matching (CEM) method to match physician samples and re-estimated the treatment effect.",
+   "page": 13,
+   "estimand_id": "E5",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "CEM",
+   "horizon": "Post-introduction",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In Task1, T1 versus C1 on Monthly consultation volume, for CEM, at Post-introduction",
+   "check": "page"
+  },
+  {
+   "quote": "We added hospital and time interactive fixed effects (Hospital-Time FE) to the model to absorb changes at the hospital level.",
+   "page": 13,
+   "estimand_id": "E6",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Hospital-time FE",
+   "horizon": "Post-introduction",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In Task1, T1 versus C1 on Monthly consultation volume, for Hospital-time FE, at Post-introduction",
+   "check": "page"
+  },
+  {
+   "quote": "Model 1 in Table 5 examines the moderating effect of physician reputation.",
+   "page": 13,
+   "estimand_id": "E7",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Difference by Reputation",
+   "horizon": "Post-introduction",
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "In Task1, T1 versus C1 on Monthly consultation volume, for Difference by Reputation, at Post-introduction",
+   "check": "page"
+  },
+  {
+   "quote": "Model 2 in Table 5 adds the moderating effect of physician knowledge breadth.",
+   "page": 13,
+   "estimand_id": "E8",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Difference by KnowBreadth",
+   "horizon": "Post-introduction",
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "In Task1, T1 versus C1 on Monthly consultation volume, for Difference by KnowBreadth, at Post-introduction",
+   "check": "page"
+  },
+  {
+   "quote": "We defined a dummy variable, Gender, which equals 1 if the physician is male and 0 otherwise.",
+   "page": 13,
    "estimand_id": "E9",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
    "outcome_id": "O1",
-   "subgroup": "look-ahead PSM matched sample",
-   "horizon": "post-treatment",
+   "subgroup": "Male",
+   "horizon": "Post-introduction",
    "contrast_type": "ai_vs_no_ai",
-   "estimand_type": "itt",
+   "contrast_type_proposed": null,
    "exhibits": [
-    "Table 4"
+    "Table 6"
    ],
-   "statement": "In Providing online consultations (main sample), Treatment group (AI assistant) versus Control group (No AI assistant) on Monthly consultation volume, for look-ahead PSM matched sample, at post-treatment.",
+   "statement": "In Task1, T1 versus C1 on Monthly consultation volume, for Male, at Post-introduction",
    "check": "page"
   },
   {
-   "quote": "Second, to verify that the results are not driven by a specific matching strategy, we re-estimated the model using one-to-one nearest neighbor PSM matching.",
+   "quote": "The results of Models 1 to 3 in Table 6 show that while the subsample regressions suggest no significant impact on female physicians",
    "page": 13,
    "estimand_id": "E10",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
    "outcome_id": "O1",
-   "subgroup": "one-to-one matched sample",
-   "horizon": "post-treatment",
+   "subgroup": "Female",
+   "horizon": "Post-introduction",
    "contrast_type": "ai_vs_no_ai",
-   "estimand_type": "itt",
+   "contrast_type_proposed": null,
    "exhibits": [
-    "Table 4"
+    "Table 6"
    ],
-   "statement": "In Providing online consultations (main sample), Treatment group (AI assistant) versus Control group (No AI assistant) on Monthly consultation volume, for one-to-one matched sample, at post-treatment.",
+   "statement": "In Task1, T1 versus C1 on Monthly consultation volume, for Female, at Post-introduction",
    "check": "page"
   },
   {
-   "quote": "Third, we used the coarsened exact matching (CEM) method to match physician samples and re-estimated the treatment effect.",
+   "quote": "the interaction term between the introduction of AI assistants and gender is statistically insignificant",
    "page": 13,
    "estimand_id": "E11",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
    "outcome_id": "O1",
-   "subgroup": "CEM matched sample",
-   "horizon": "post-treatment",
-   "contrast_type": "ai_vs_no_ai",
-   "estimand_type": "itt",
+   "subgroup": "Difference by Gender",
+   "horizon": "Post-introduction",
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
    "exhibits": [
-    "Table 4"
+    "Table 6"
    ],
-   "statement": "In Providing online consultations (main sample), Treatment group (AI assistant) versus Control group (No AI assistant) on Monthly consultation volume, for CEM matched sample, at post-treatment.",
+   "statement": "In Task1, T1 versus C1 on Monthly consultation volume, for Difference by Gender, at Post-introduction",
    "check": "page"
   },
   {
-   "quote": "Fourth, we used the monthly review volume of physicians (RevVol) as an alternative measure of performance.",
+   "quote": "We therefore defined a dummy variable, City, which equals 1 if the physician practices in a first-tier city and 0 otherwise.",
    "page": 13,
    "estimand_id": "E12",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O2",
-   "subgroup": "full sample",
-   "horizon": "post-treatment",
+   "outcome_id": "O1",
+   "subgroup": "First-tier city",
+   "horizon": "Post-introduction",
    "contrast_type": "ai_vs_no_ai",
-   "estimand_type": "itt",
+   "contrast_type_proposed": null,
    "exhibits": [
-    "Table 4"
+    "Table 6"
    ],
-   "statement": "In Providing online consultations (main sample), Treatment group (AI assistant) versus Control group (No AI assistant) on Monthly review volume, for full sample, at post-treatment.",
+   "statement": "In Task1, T1 versus C1 on Monthly consultation volume, for First-tier city, at Post-introduction",
    "check": "page"
   },
   {
-   "quote": "We added hospital and time interactive fixed effects (Hospital-Time FE) to the model to absorb changes at the hospital level.",
+   "quote": "The results of Models 4 to 6 in Table 6 show that the effect of AI assistants is significant for physicians in non-first-tier cities",
    "page": 13,
    "estimand_id": "E13",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
    "outcome_id": "O1",
-   "subgroup": "full sample (Hospital-Time FE)",
-   "horizon": "post-treatment",
+   "subgroup": "Non-first-tier city",
+   "horizon": "Post-introduction",
    "contrast_type": "ai_vs_no_ai",
-   "estimand_type": "itt",
+   "contrast_type_proposed": null,
    "exhibits": [
-    "Table 4"
+    "Table 6"
    ],
-   "statement": "In Providing online consultations (main sample), Treatment group (AI assistant) versus Control group (No AI assistant) on Monthly consultation volume, for full sample (Hospital-Time FE), at post-treatment.",
+   "statement": "In Task1, T1 versus C1 on Monthly consultation volume, for Non-first-tier city, at Post-introduction",
    "check": "page"
   },
   {
-   "quote": "Finally, given that consultation volume is a count variable, we re-estimated the treatment effect using a negative binomial model.",
+   "quote": "The statistically significant interaction term ... further confirms that the positive effect of AI assistants on consultation volume is concentrated among physicians practicing in non-first-tier cities.",
    "page": 13,
    "estimand_id": "E14",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
    "outcome_id": "O1",
-   "subgroup": "full sample (Negative binomial)",
-   "horizon": "post-treatment",
-   "contrast_type": "ai_vs_no_ai",
-   "estimand_type": "itt",
+   "subgroup": "Difference by City",
+   "horizon": "Post-introduction",
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
    "exhibits": [
-    "Table 4"
+    "Table 6"
    ],
-   "statement": "In Providing online consultations (main sample), Treatment group (AI assistant) versus Control group (No AI assistant) on Monthly consultation volume, for full sample (Negative binomial), at post-treatment.",
-   "check": "page"
+   "statement": "In Task1, T1 versus C1 on Monthly consultation volume, for Difference by City, at Post-introduction",
+   "check": "fragments"
   },
   {
-   "quote": "Model 1 in Table 5 examines the moderating effect of physician reputation.",
+   "quote": "Fourth, we used the monthly review volume of physicians (RevVol) as an alternative measure of performance.",
    "page": 13,
    "estimand_id": "E15",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O1",
-   "subgroup": "reputation interaction",
-   "horizon": "post-treatment",
-   "contrast_type": "interaction",
-   "estimand_type": "itt",
+   "outcome_id": "O2",
+   "subgroup": "Full sample",
+   "horizon": "Post-introduction",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
    "exhibits": [
-    "Table 5"
+    "Table 4"
    ],
-   "statement": "In Providing online consultations (main sample), Treatment group (AI assistant) versus Control group (No AI assistant) on Monthly consultation volume, for reputation interaction, at post-treatment.",
+   "statement": "In Task1, T1 versus C1 on Monthly review volume, for Full sample, at Post-introduction",
    "check": "page"
   },
   {
-   "quote": "Model 2 in Table 5 adds the moderating effect of physician knowledge breadth.",
-   "page": 13,
+   "quote": "We re-estimated the DID and PSM-DID models using the full expanded sample as well as subsamples grouped by disease risk.",
+   "page": 11,
    "estimand_id": "E16",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
    "outcome_id": "O1",
-   "subgroup": "knowledge breadth interaction",
-   "horizon": "post-treatment",
-   "contrast_type": "interaction",
-   "estimand_type": "itt",
+   "subgroup": "Full sample",
+   "horizon": "Post-introduction",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
    "exhibits": [
-    "Table 5"
+    "Table 3"
    ],
-   "statement": "In Providing online consultations (main sample), Treatment group (AI assistant) versus Control group (No AI assistant) on Monthly consultation volume, for knowledge breadth interaction, at post-treatment.",
+   "statement": "In Task2, T2 versus C2 on Monthly consultation volume, for Full sample, at Post-introduction",
    "check": "page"
   },
   {
-   "quote": "The results of Models 1 to 3 in Table 6 show that while the subsample regressions suggest no significant impact on female physicians",
-   "page": 13,
+   "quote": "We re-estimated the DID and PSM-DID models using the full expanded sample as well as subsamples grouped by disease risk.",
+   "page": 11,
    "estimand_id": "E17",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
    "outcome_id": "O1",
-   "subgroup": "male physicians",
-   "horizon": "post-treatment",
+   "subgroup": "Matched samples",
+   "horizon": "Post-introduction",
    "contrast_type": "ai_vs_no_ai",
-   "estimand_type": "itt",
+   "contrast_type_proposed": null,
    "exhibits": [
-    "Table 6"
+    "Table 3"
    ],
-   "statement": "In Providing online consultations (main sample), Treatment group (AI assistant) versus Control group (No AI assistant) on Monthly consultation volume, for male physicians, at post-treatment.",
+   "statement": "In Task2, T2 versus C2 on Monthly consultation volume, for Matched samples, at Post-introduction",
    "check": "page"
   },
   {
-   "quote": "The results of Models 1 to 3 in Table 6 show that while the subsample regressions suggest no significant impact on female physicians",
-   "page": 13,
+   "quote": "We re-estimated the DID and PSM-DID models using the full expanded sample as well as subsamples grouped by disease risk.",
+   "page": 11,
    "estimand_id": "E18",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
    "outcome_id": "O1",
-   "subgroup": "female physicians",
-   "horizon": "post-treatment",
+   "subgroup": "High-risk full samples",
+   "horizon": "Post-introduction",
    "contrast_type": "ai_vs_no_ai",
-   "estimand_type": "itt",
+   "contrast_type_proposed": null,
    "exhibits": [
-    "Table 6"
+    "Table 3"
    ],
-   "statement": "In Providing online consultations (main sample), Treatment group (AI assistant) versus Control group (No AI assistant) on Monthly consultation volume, for female physicians, at post-treatment.",
+   "statement": "In Task2, T2 versus C2 on Monthly consultation volume, for High-risk full samples, at Post-introduction",
    "check": "page"
   },
   {
-   "quote": "the interaction term between the introduction of AI assistants and gender is statistically insignificant",
-   "page": 13,
+   "quote": "We re-estimated the DID and PSM-DID models using the full expanded sample as well as subsamples grouped by disease risk.",
+   "page": 11,
    "estimand_id": "E19",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
    "outcome_id": "O1",
-   "subgroup": "gender interaction",
-   "horizon": "post-treatment",
-   "contrast_type": "interaction",
-   "estimand_type": "itt",
+   "subgroup": "High-risk matched samples",
+   "horizon": "Post-introduction",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
    "exhibits": [
-    "Table 6"
+    "Table 3"
    ],
-   "statement": "In Providing online consultations (main sample), Treatment group (AI assistant) versus Control group (No AI assistant) on Monthly consultation volume, for gender interaction, at post-treatment.",
+   "statement": "In Task2, T2 versus C2 on Monthly consultation volume, for High-risk matched samples, at Post-introduction",
    "check": "page"
   },
   {
-   "quote": "The results of Models 4 to 6 in Table 6 show that the effect of AI assistants is significant for physicians in non-first-tier cities",
-   "page": 13,
+   "quote": "We re-estimated the DID and PSM-DID models using the full expanded sample as well as subsamples grouped by disease risk.",
+   "page": 11,
    "estimand_id": "E20",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
    "outcome_id": "O1",
-   "subgroup": "first-tier city physicians",
-   "horizon": "post-treatment",
+   "subgroup": "Low-risk full samples",
+   "horizon": "Post-introduction",
    "contrast_type": "ai_vs_no_ai",
-   "estimand_type": "itt",
+   "contrast_type_proposed": null,
    "exhibits": [
-    "Table 6"
+    "Table 3"
    ],
-   "statement": "In Providing online consultations (main sample), Treatment group (AI assistant) versus Control group (No AI assistant) on Monthly consultation volume, for first-tier city physicians, at post-treatment.",
+   "statement": "In Task2, T2 versus C2 on Monthly consultation volume, for Low-risk full samples, at Post-introduction",
    "check": "page"
   },
   {
-   "quote": "The results of Models 4 to 6 in Table 6 show that the effect of AI assistants is significant for physicians in non-first-tier cities",
-   "page": 13,
+   "quote": "We re-estimated the DID and PSM-DID models using the full expanded sample as well as subsamples grouped by disease risk.",
+   "page": 11,
    "estimand_id": "E21",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
    "outcome_id": "O1",
-   "subgroup": "non-first-tier city physicians",
-   "horizon": "post-treatment",
+   "subgroup": "Low-risk matched samples",
+   "horizon": "Post-introduction",
    "contrast_type": "ai_vs_no_ai",
-   "estimand_type": "itt",
+   "contrast_type_proposed": null,
    "exhibits": [
-    "Table 6"
+    "Table 3"
    ],
-   "statement": "In Providing online consultations (main sample), Treatment group (AI assistant) versus Control group (No AI assistant) on Monthly consultation volume, for non-first-tier city physicians, at post-treatment.",
+   "statement": "In Task2, T2 versus C2 on Monthly consultation volume, for Low-risk matched samples, at Post-introduction",
    "check": "page"
   },
   {
-   "quote": "The statistically significant interaction term (β 5 � 0.076, p < 0.1) further confirms that the positive effect of AI assistants on consultation volume is concentrated among physicians practicing in non-first-tier cities",
-   "page": 13,
+   "quote": "The results of the parallel trend test are shown in Figure 4(a) and 4(b).",
+   "page": 11,
    "estimand_id": "E22",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
    "outcome_id": "O1",
-   "subgroup": "city interaction",
-   "horizon": "post-treatment",
-   "contrast_type": "interaction",
-   "estimand_type": "itt",
+   "subgroup": "Full sample",
+   "horizon": "Pre- and post-treatment periods",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
    "exhibits": [
-    "Table 6"
+    "Figure 4"
    ],
-   "statement": "In Providing online consultations (main sample), Treatment group (AI assistant) versus Control group (No AI assistant) on Monthly consultation volume, for city interaction, at post-treatment.",
-   "model_quote": "The statistically significant interaction term (β = -0.076, p < 0.1) further confirms that the positive effect of AI assistants on consultation volume is concentrated among physicians practicing in non-first-tier cities.",
-   "check": "snapped"
+   "statement": "In Task1, T1 versus C1 on Monthly consultation volume, for Full sample, at Pre- and post-treatment periods",
+   "check": "page"
+  },
+  {
+   "quote": "There is no significant difference in the trends between the treatment and control groups during the pretreatment period, either before or after matching.",
+   "page": 11,
+   "estimand_id": "E23",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Matched samples",
+   "horizon": "Pre- and post-treatment periods",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 4"
+   ],
+   "statement": "In Task1, T1 versus C1 on Monthly consultation volume, for Matched samples, at Pre- and post-treatment periods",
+   "check": "page"
+  },
+  {
+   "quote": "The results of the parallel trend test, shown in Figure A1, indicate that there was no significant difference in the number of online consultations",
+   "page": 20,
+   "estimand_id": "E24",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O1",
+   "subgroup": "Matched samples",
+   "horizon": "Pre- and post-treatment periods",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure A1"
+   ],
+   "statement": "In Task2, T2 versus C2 on Monthly consultation volume, for Matched samples, at Pre- and post-treatment periods",
+   "check": "page"
+  },
+  {
+   "quote": "As shown in Figure A2, the samples from both subgroups passed the parallel trend test.",
+   "page": 21,
+   "estimand_id": "E25",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O1",
+   "subgroup": "High-risk matched samples",
+   "horizon": "Pre- and post-treatment periods",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure A2"
+   ],
+   "statement": "In Task2, T2 versus C2 on Monthly consultation volume, for High-risk matched samples, at Pre- and post-treatment periods",
+   "check": "page"
+  },
+  {
+   "quote": "As shown in Figure A2, the samples from both subgroups passed the parallel trend test.",
+   "page": 21,
+   "estimand_id": "E26",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O1",
+   "subgroup": "Low-risk matched samples",
+   "horizon": "Pre- and post-treatment periods",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure A2"
+   ],
+   "statement": "In Task2, T2 versus C2 on Monthly consultation volume, for Low-risk matched samples, at Pre- and post-treatment periods",
+   "check": "page"
   }
  ]
 }

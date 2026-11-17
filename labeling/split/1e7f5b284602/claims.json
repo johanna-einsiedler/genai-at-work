@@ -2,15 +2,15 @@
  "record_id": "1e7f5b284602",
  "title": "An eyecare foundation model for clinical assistance: a randomized controlled trial",
  "status": "done",
- "at": "2026-11-01 08:42",
+ "at": "2026-11-17 06:54",
  "model": "gemini-3.1-pro-preview",
  "hash": "de773e57b5",
  "usage": {
-  "input_tokens": 8916,
-  "output_tokens": 1309,
-  "thinking_tokens": 5471
+  "input_tokens": 10093,
+  "output_tokens": 1367,
+  "thinking_tokens": 4848
  },
- "cost": 0.099192,
+ "cost": 0.094766,
  "abstract": {
   "source": "pdf",
   "how": "head",
@@ -137,18 +137,18 @@
    "intro_has_number": false,
    "note": null,
    "estimate_ids": [
-    "est_3_diag_full",
-    "est_3_ref_full"
+    "est_E41_text",
+    "est_E45_text"
    ],
    "coverage": "exact",
-   "why": "92.2 and 75.4 in est_3_diag_full; 92.2 and 80.5 in est_3_ref_full",
+   "why": "92.2% vs 75.4%, p < 0.001 in est_E41_text and 92.2% vs 80.5%, p < 0.001 in est_E45_text",
    "number_checks": [
     {
      "number": "92.2%",
      "value": 92.2,
      "from": "abstract",
      "found": "exact",
-     "in": "est_3_diag_full",
+     "in": "est_E41_text",
      "field": "mean_treat"
     },
     {
@@ -156,7 +156,7 @@
      "value": 75.4,
      "from": "abstract",
      "found": "exact",
-     "in": "est_3_diag_full",
+     "in": "est_E41_text",
      "field": "mean_ref"
     },
     {
@@ -164,15 +164,15 @@
      "value": 0.001,
      "from": "abstract",
      "found": "exact",
-     "in": "est_3_diag_full",
-     "field": "quote"
+     "in": "est_E41_text",
+     "field": "p_value"
     },
     {
      "number": "80.5%",
      "value": 80.5,
      "from": "abstract",
      "found": "exact",
-     "in": "est_3_ref_full",
+     "in": "est_E45_text",
      "field": "mean_ref"
     }
    ],
@@ -196,17 +196,17 @@
    "intro_has_number": false,
    "note": null,
    "estimate_ids": [
-    "est_3_score_overall"
+    "est_E53_text"
    ],
    "coverage": "exact",
-   "why": "33 and 37 in est_3_score_overall",
+   "why": "37 vs 33, p < 0.001 in est_E53_text",
    "number_checks": [
     {
      "number": "33",
      "value": 33.0,
      "from": "abstract",
      "found": "exact",
-     "in": "est_3_score_overall",
+     "in": "est_E53_text",
      "field": "mean_ref"
     },
     {
@@ -214,7 +214,7 @@
      "value": 37.0,
      "from": "abstract",
      "found": "exact",
-     "in": "est_3_score_overall",
+     "in": "est_E53_text",
      "field": "mean_treat"
     },
     {
@@ -222,8 +222,8 @@
      "value": 0.001,
      "from": "abstract",
      "found": "exact",
-     "in": "est_3_score_overall",
-     "field": "quote"
+     "in": "est_E53_text",
+     "field": "p_value"
     }
    ],
    "unknown_estimate_ids": [],
@@ -249,18 +249,19 @@
    "intro_has_number": false,
    "note": null,
    "estimate_ids": [
-    "est_3_comp_mgmt",
-    "est_3_comp_ref"
+    "est_E62_text",
+    "est_E63_text",
+    "est_E64_text"
    ],
    "coverage": "partial",
-   "why": "The record lacks an estimate for participant satisfaction, and it prints 37.7% instead of 33.7% for compliance with referral suggestions in the intervention group.",
+   "why": "The record matches the numbers for self-management compliance and shows similar patient satisfaction (p=0.911), but reports 37.7% instead of the claimed 33.7% for compliance with referral suggestions in the intervention group.",
    "number_checks": [
     {
      "number": "70.1%",
      "value": 70.1,
      "from": "abstract",
      "found": "exact",
-     "in": "est_3_comp_mgmt",
+     "in": "est_E63_text",
      "field": "mean_treat"
     },
     {
@@ -268,7 +269,7 @@
      "value": 49.1,
      "from": "abstract",
      "found": "exact",
-     "in": "est_3_comp_mgmt",
+     "in": "est_E63_text",
      "field": "mean_ref"
     },
     {
@@ -276,8 +277,8 @@
      "value": 0.001,
      "from": "abstract",
      "found": "exact",
-     "in": "est_3_comp_mgmt",
-     "field": "quote"
+     "in": "est_E63_text",
+     "field": "p_value"
     },
     {
      "number": "33.7%",
@@ -292,7 +293,7 @@
      "value": 20.2,
      "from": "abstract",
      "found": "exact",
-     "in": "est_3_comp_ref",
+     "in": "est_E64_text",
      "field": "mean_ref"
     }
    ],
@@ -313,7 +314,7 @@
    "note": null,
    "estimate_ids": [],
    "coverage": "none",
-   "why": "The record lacks estimates for post-deployment user acceptance.",
+   "why": "The record does not include an outcome or estimate for user acceptance.",
    "number_checks": [],
    "unknown_estimate_ids": [],
    "from_estimands": [],
@@ -504,33 +505,36 @@
   }
  ],
  "estimates_claimed": {
-  "est_3_diag_full": [
+  "est_E41_text": [
    "A6"
   ],
-  "est_3_ref_full": [
+  "est_E45_text": [
    "A6"
   ],
-  "est_3_score_overall": [
+  "est_E53_text": [
    "A7"
   ],
-  "est_3_comp_mgmt": [
+  "est_E62_text": [
    "A8"
   ],
-  "est_3_comp_ref": [
+  "est_E63_text": [
+   "A8"
+  ],
+  "est_E64_text": [
    "A8"
   ]
  },
  "main_unclaimed": [
-  "est_1_vqa_rating",
-  "est_2a_sens_dme",
-  "est_2a_spec_dme_oct",
-  "est_2a_hitl_vs_orig_gla",
-  "est_2a_model_hitl_vs_orig_gla",
-  "est_report_time",
-  "est_2b_ter_oct_dr",
-  "est_2b_ter_oct_gla",
-  "est_2b_ter_oct_amd",
-  "est_3_diag_combined"
+  "est_E7_text",
+  "est_E16_text",
+  "est_E19_text",
+  "est_E24_text",
+  "est_E37_text",
+  "est_E38_text",
+  "est_E39_text",
+  "est_E44_text",
+  "est_E65_text",
+  "est_E66_text"
  ],
  "counts": {
   "sentences": 18,

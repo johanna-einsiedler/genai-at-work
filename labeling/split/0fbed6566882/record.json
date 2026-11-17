@@ -4,37 +4,37 @@
  "status": "done",
  "mode": "split",
  "model": "gemini-3.1-pro-preview",
- "prompt_hash": "6c23d30a34",
+ "prompt_hash": "810861b1ac",
  "run": null,
  "schema_hash": "b5ed1ca67c",
- "extracted_at": "2026-11-17 02:03",
+ "extracted_at": "2026-11-17 04:56",
  "rescored": true,
  "abstract_withheld": true,
  "n_tasks": 1,
- "n_arms": 3,
- "n_results": 29,
- "quotes_total": 103,
+ "n_arms": 2,
+ "n_results": 21,
+ "quotes_total": 79,
  "quotes_failed": 0,
- "issues_fail": 0,
- "issues_warn": 71,
+ "issues_fail": 1,
+ "issues_warn": 45,
  "exhibit_coverage": {
   "coefficient_rows_in_use": 32,
   "referenced": 4,
   "ratio": 0.125
  },
  "unmatched_reasons": {
-  "unstated": 14
+  "online_appendix": 24
  },
  "usage": {
-  "input_tokens": 147527,
-  "output_tokens": 28344,
-  "thinking_tokens": 37372
+  "input_tokens": 143017,
+  "output_tokens": 27965,
+  "thinking_tokens": 44531
  },
  "record": {
   "study": {
    "scale": {
     "value": "micro",
-    "quote": "our study sheds light on how generative AI influences individual learning processes and behavioral shifts",
+    "quote": "we focus on understanding the subsequent individual-level impact of prior experience with generative AI usage",
     "page": 7,
     "_check": "page"
    },
@@ -47,20 +47,20 @@
    },
    "identification_strategy": {
     "value": "difference_in_differences",
-    "quote": "we employ a difference-in-differences (DID) estimation strategy",
+    "quote": "we employ a difference-in-differences (DID) estimation strategy, taking advantage of the launch of ChatGPT as a natural experiment.",
     "page": 16,
     "proposed": null,
     "_check": "page"
    },
    "experimental_design": {
     "value": "within_person",
-    "quote": "accommodates the switching of treatment for individual users",
+    "quote": "our DID analysis is a special case that accommodates the switching of treatment for individual users",
     "page": 16,
     "_check": "page"
    },
    "unit_of_analysis": {
     "value": "individual",
-    "quote": "considering individual users as the unit of analysis",
+    "quote": "considering individual users as the unit of analysis and days as the time unit.",
     "page": 16,
     "proposed": null,
     "_check": "page"
@@ -69,21 +69,21 @@
     "value": [
      "online_platform_data"
     ],
-    "quote": "Our data were drawn directly from the Stack Overflow platform",
+    "quote": "Our data were drawn directly from the Stack Overflow platform between September 1, 2022, and December 4, 2022.",
     "page": 14,
     "proposed": null,
     "_check": "page"
    },
    "period_start_year": {
     "value": 2022,
-    "quote": "between September 1, 2022, and December 4, 2022.",
+    "quote": "Our data were drawn directly from the Stack Overflow platform between September 1, 2022, and December 4, 2022.",
     "page": 14,
     "_check": "page"
    },
    "period_start_month": 9,
    "period_end_year": {
     "value": 2022,
-    "quote": "between September 1, 2022, and December 4, 2022.",
+    "quote": "Our data were drawn directly from the Stack Overflow platform between September 1, 2022, and December 4, 2022.",
     "page": 14,
     "_check": "page"
    },
@@ -96,13 +96,13 @@
    },
    "preregistered": {
     "value": "not_stated",
-    "quote": "The dataset collected contains 3,238,381 questions and 1,254,841 answers from 223,696 users.",
+    "quote": "Our data were drawn directly from the Stack Overflow platform",
     "page": 14,
     "_check": "page"
    },
    "incentivized": {
     "value": "no",
-    "quote": "Examining the Impact of Generative AI on Users' Voluntary Knowledge Contribution",
+    "quote": "Voluntary knowledge contribution on online platforms has become increasingly important",
     "page": 1,
     "_check": "page"
    },
@@ -124,26 +124,31 @@
     "value": [
      "supply"
     ],
-    "quote": "Does generative AI use affect users' voluntary knowledge contribution regarding the number of answers, answer length, and readability on Q&A platforms?",
-    "page": 3,
+    "quote": "how using generative AI affects users' voluntary knowledge contribution on Q&A platforms",
+    "page": 4,
     "_check": "page"
    },
-   "study_notes": null,
+   "study_notes": "The paper identifies users relying on ChatGPT via text matching/AI detection tools. Treatment switches at the user-day level.",
    "confidence": {
     "design": {
      "level": "high",
-     "notes": "Clear descriptions of data, research design, and identification strategy."
+     "notes": "Research design and details are explicitly stated."
     }
+   },
+   "_runs": {
+    "found": 3,
+    "of": 3,
+    "alt": {}
    }
   },
   "tasks": [
    {
     "task_id": "T1",
-    "task_name": "Generating answers to questions posted on the Stack Overflow platform",
+    "task_name": "Voluntary knowledge contribution on Stack Overflow",
     "task_label": {
      "value": "programming",
-     "quote": "This learning process is particularly critical for coding questions, as Stack Overflow users typically seek direct, efficient answers that solve specific programming issues.",
-     "page": 10,
+     "quote": "Stack Overflow is a well-established Q&A platform for developers",
+     "page": 12,
      "proposed": null,
      "_check": "page"
     },
@@ -155,57 +160,57 @@
     },
     "task_structure": {
      "value": "open_ended",
-     "quote": "To measure the quality of contribution, we use answer length and readability... We also use answer scores, measured by the number of upvotes",
+     "quote": "To measure the quality of contribution, we use answer length and readability",
      "page": 14,
-     "_check": "fragments"
+     "_check": "page"
     },
     "task_embodiment": {
      "value": "remote",
-     "quote": "voluntary knowledge contribution on online platforms",
-     "page": 1,
+     "quote": "Our data were drawn directly from the Stack Overflow platform",
+     "page": 14,
      "_check": "page"
     },
     "knowledge_education": {
-     "value": "The task requires programming and technical knowledge specific to the developer questions asked on the platform.",
-     "quote": "This learning process is particularly critical for coding questions, as Stack Overflow users typically seek direct, efficient answers that solve specific programming issues.",
-     "page": 10,
+     "value": "Domain knowledge in programming or software development is necessary to read technical questions and formulate correct solutions.",
+     "quote": "Stack Overflow is a well-established Q&A platform for developers",
+     "page": 12,
      "_check": "page"
     },
     "goal_path_specification": {
-     "value": "The goal is to provide a helpful answer to a user's question, but the route can vary depending on the coding problem.",
+     "value": "Users find unanswered questions on the platform and decide how best to explain the solution, writing text and code snippets to address the issue.",
      "quote": "users are often tasked with providing solutions that must be both technically accurate and easy to understand.",
      "page": 10,
      "_check": "page"
     },
     "interdependence": {
-     "value": "Answering questions on the platform is an independent activity, although it contributes to a shared community repository.",
-     "quote": "users generate more answers on a Q&A knowledge platform after using generative AI.",
-     "page": 9,
-     "_check": "page"
-    },
-    "resources_context": {
-     "value": "Users require access to the Stack Overflow platform and potentially outside documentation to verify programming solutions.",
-     "quote": "Our data were drawn directly from the Stack Overflow platform",
+     "value": "Each answer is written independently by a user for a specific question, but they receive feedback and evaluation through community upvotes later.",
+     "quote": "indicate the quality of answers evaluated by other users",
      "page": 14,
      "_check": "page"
     },
-    "task_notes": null,
+    "resources_context": {
+     "value": "Users use the Stack Overflow platform and can access external programming documentation or their own development environments to test solutions.",
+     "quote": "Stack Overflow is a well-established Q&A platform for developers",
+     "page": 12,
+     "_check": "page"
+    },
+    "task_notes": "The task consists of generating textual answers and code for developer questions on the platform.",
     "confidence": {
      "task": {
       "level": "high",
-      "notes": "Well detailed context and platform."
+      "notes": "Task correctly maps to developers coding and answering questions."
      },
      "complexity": {
       "level": "high",
-      "notes": "Stack overflow is a clear setting for these variables."
+      "notes": "Descriptions are straightforward."
      }
     },
     "outcomes": [
      {
       "outcome_id": "O1",
-      "outcome_name": "Number of answers generated (log transformed)",
-      "how_measured": "Log transformation of the number of answers generated by user i on day t.",
-      "outcome_unit": "log count",
+      "outcome_name": "Number of answers generated",
+      "how_measured": "Recorded automatically by the Stack Overflow platform at the user-day level.",
+      "outcome_unit": "Count (log transformed)",
       "outcome_direction": "up",
       "outcome_type": "performance",
       "outcome_finding": "productivity_time",
@@ -215,19 +220,8 @@
      {
       "outcome_id": "O2",
       "outcome_name": "Answer length",
-      "how_measured": "The average length in terms of the number of words of answers generated.",
-      "outcome_unit": "words",
-      "outcome_direction": "neutral",
-      "outcome_type": "performance",
-      "outcome_finding": "productivity_quality",
-      "outcome_measure_kind": "other",
-      "outcome_measured_on": "output"
-     },
-     {
-      "outcome_id": "O3",
-      "outcome_name": "Readability",
-      "how_measured": "Gunning-fog measure, indicating the years of formal education needed to understand the answers.",
-      "outcome_unit": "years of education",
+      "how_measured": "Calculated by counting the number of words in the generated answers.",
+      "outcome_unit": "Number of words",
       "outcome_direction": "down",
       "outcome_type": "performance",
       "outcome_finding": "productivity_quality",
@@ -235,10 +229,21 @@
       "outcome_measured_on": "output"
      },
      {
+      "outcome_id": "O3",
+      "outcome_name": "Answer readability",
+      "how_measured": "Calculated using the gunning-fog index on the text of the generated answers.",
+      "outcome_unit": "Years of formal education (gunning-fog index)",
+      "outcome_direction": "down",
+      "outcome_type": "performance",
+      "outcome_finding": "productivity_quality",
+      "outcome_measure_kind": "rating",
+      "outcome_measured_on": "output"
+     },
+     {
       "outcome_id": "O4",
-      "outcome_name": "Score (upvotes)",
-      "how_measured": "Average upvotes of answers generated by a user on a day.",
-      "outcome_unit": "upvotes",
+      "outcome_name": "Answer score",
+      "how_measured": "Aggregated by tallying upvotes received by the answers on the platform.",
+      "outcome_unit": "Number of upvotes",
       "outcome_direction": "up",
       "outcome_type": "performance",
       "outcome_finding": "productivity_quality",
@@ -247,42 +252,9 @@
      },
      {
       "outcome_id": "O5",
-      "outcome_name": "Number of organic answers generated",
-      "how_measured": "Number of answers generated excluding those generated by ChatGPT.",
-      "outcome_unit": "count",
-      "outcome_direction": "up",
-      "outcome_type": "performance",
-      "outcome_finding": "productivity_time",
-      "outcome_measure_kind": "output_count",
-      "outcome_measured_on": "worker"
-     },
-     {
-      "outcome_id": "O6",
-      "outcome_name": "Length of organic answers",
-      "how_measured": "Average length of answers generated excluding those generated by ChatGPT.",
-      "outcome_unit": "words",
-      "outcome_direction": "neutral",
-      "outcome_type": "performance",
-      "outcome_finding": "productivity_quality",
-      "outcome_measure_kind": "other",
-      "outcome_measured_on": "output"
-     },
-     {
-      "outcome_id": "O7",
-      "outcome_name": "Readability of organic answers",
-      "how_measured": "Readability score of answers generated excluding those generated by ChatGPT.",
-      "outcome_unit": "years of education",
-      "outcome_direction": "down",
-      "outcome_type": "performance",
-      "outcome_finding": "productivity_quality",
-      "outcome_measure_kind": "other",
-      "outcome_measured_on": "output"
-     },
-     {
-      "outcome_id": "O8",
       "outcome_name": "Inter-answer duration",
-      "how_measured": "Cox proportional hazard model measuring time between answers.",
-      "outcome_unit": "time",
+      "how_measured": "Derived through a hazard model predicting the time elapsed between answer posts.",
+      "outcome_unit": "Time",
       "outcome_direction": "down",
       "outcome_type": "performance",
       "outcome_finding": "productivity_time",
@@ -290,78 +262,121 @@
       "outcome_measured_on": "worker"
      },
      {
-      "outcome_id": "O9",
-      "outcome_name": "Difference in answer length from ChatGPT style",
-      "how_measured": "Shift toward the style of ChatGPT-generated content in length.",
-      "outcome_unit": "words",
+      "outcome_id": "O6",
+      "outcome_name": "Sentiment of generated answers",
+      "how_measured": "Computed using text analysis on the generated answers.",
+      "outcome_unit": "Sentiment score",
       "outcome_direction": "neutral",
       "outcome_type": "performance",
       "outcome_finding": "other",
       "outcome_measure_kind": null,
       "outcome_measured_on": "output"
+     },
+     {
+      "outcome_id": "O7",
+      "outcome_name": "Subjectivity of generated answers",
+      "how_measured": "Computed using text analysis on the generated answers.",
+      "outcome_unit": "Subjectivity score",
+      "outcome_direction": "neutral",
+      "outcome_type": "performance",
+      "outcome_finding": "other",
+      "outcome_measure_kind": null,
+      "outcome_measured_on": "output"
+     },
+     {
+      "outcome_id": "O8",
+      "outcome_name": "Use of political language",
+      "how_measured": "Determined via text analysis processing on the answers.",
+      "outcome_unit": "Political language frequency/score",
+      "outcome_direction": "neutral",
+      "outcome_type": "performance",
+      "outcome_finding": "other",
+      "outcome_measure_kind": null,
+      "outcome_measured_on": "output"
+     },
+     {
+      "outcome_id": "O9",
+      "outcome_name": "Subsequent generative AI usage",
+      "how_measured": "Count of future occurrences where the user leverages ChatGPT on the platform.",
+      "outcome_unit": "Usage count/rate",
+      "outcome_direction": "up",
+      "outcome_type": "behaviour",
+      "outcome_finding": "adoption_usage",
+      "outcome_measure_kind": null,
+      "outcome_measured_on": "worker"
      },
      {
       "outcome_id": "O10",
-      "outcome_name": "Difference in polarity from ChatGPT style",
-      "how_measured": "Shift toward the style of ChatGPT-generated content in polarity.",
-      "outcome_unit": "index",
-      "outcome_direction": "neutral",
-      "outcome_type": "performance",
-      "outcome_finding": "other",
-      "outcome_measure_kind": null,
-      "outcome_measured_on": "output"
-     },
-     {
-      "outcome_id": "O11",
-      "outcome_name": "Difference in subjectivity from ChatGPT style",
-      "how_measured": "Shift toward the style of ChatGPT-generated content in subjectivity.",
-      "outcome_unit": "index",
-      "outcome_direction": "neutral",
-      "outcome_type": "performance",
-      "outcome_finding": "other",
-      "outcome_measure_kind": null,
-      "outcome_measured_on": "output"
-     },
-     {
-      "outcome_id": "O12",
-      "outcome_name": "Difference in readability from ChatGPT style",
-      "how_measured": "Shift toward the style of ChatGPT-generated content in readability.",
-      "outcome_unit": "years of education",
-      "outcome_direction": "neutral",
-      "outcome_type": "performance",
-      "outcome_finding": "other",
-      "outcome_measure_kind": null,
-      "outcome_measured_on": "output"
-     },
-     {
-      "outcome_id": "O13",
-      "outcome_name": "Number of ChatGPT-generated answers",
-      "how_measured": "Count of answers identified as generated by ChatGPT.",
-      "outcome_unit": "count",
+      "outcome_name": "Number of organic answers",
+      "how_measured": "Recorded automatically for human-written answers natively, excluding ChatGPT-generated ones.",
+      "outcome_unit": "Count",
       "outcome_direction": "up",
       "outcome_type": "performance",
       "outcome_finding": "productivity_time",
       "outcome_measure_kind": "output_count",
       "outcome_measured_on": "worker"
+     },
+     {
+      "outcome_id": "O11",
+      "outcome_name": "Number of questions asked",
+      "how_measured": "Tally of questions published by the user on the platform.",
+      "outcome_unit": "Count",
+      "outcome_direction": "up",
+      "outcome_type": "performance",
+      "outcome_finding": "productivity_time",
+      "outcome_measure_kind": "output_count",
+      "outcome_measured_on": "worker"
+     },
+     {
+      "outcome_id": "O12",
+      "outcome_name": "Length of questions asked",
+      "how_measured": "Calculated by counting the total words in the text of asked questions.",
+      "outcome_unit": "Word count",
+      "outcome_direction": "neutral",
+      "outcome_type": "performance",
+      "outcome_finding": "productivity_quality",
+      "outcome_measure_kind": "other",
+      "outcome_measured_on": "output"
+     },
+     {
+      "outcome_id": "O13",
+      "outcome_name": "Question bookmark votes",
+      "how_measured": "Number of bookmark votes received for questions authored by the user.",
+      "outcome_unit": "Count",
+      "outcome_direction": "up",
+      "outcome_type": "performance",
+      "outcome_finding": "productivity_quality",
+      "outcome_measure_kind": "rating",
+      "outcome_measured_on": "output"
+     },
+     {
+      "outcome_id": "O14",
+      "outcome_name": "Question readability",
+      "how_measured": "Calculated via readability grading on text applied to asked questions.",
+      "outcome_unit": "Readability index",
+      "outcome_direction": "down",
+      "outcome_type": "performance",
+      "outcome_finding": "productivity_quality",
+      "outcome_measure_kind": "rating",
+      "outcome_measured_on": "output"
      }
     ],
     "arms": [
      {
       "arm_id": "C",
-      "arm_label": "Did not use generative AI",
+      "arm_label": "Control users (no generative AI)",
       "is_baseline": true,
       "control_type": {
        "value": "no_ai_concurrent",
-       "quote": "who did not employ ChatGPT served as control users",
-       "page": 13,
+       "quote": "we prepared the control group (users who did not use generative AI tools) matching the treatment",
+       "page": 21,
        "proposed": null,
        "_check": "page"
       },
       "sample_population": {
-       "value": "users who did not employ ChatGPT",
-       "quote": "who did not employ ChatGPT served as control users",
-       "page": 13,
-       "model_quote": "users who did not employ ChatGPT served as control users.",
+       "value": "Stack Overflow users",
+       "quote": "Stack Overflow is a well-established Q&A platform for developers",
+       "page": 12,
        "_check": "page"
       },
       "sample_population_type": {
@@ -379,7 +394,7 @@
       },
       "sample_representativeness": {
        "value": "non_representative_sample",
-       "quote": "The dataset collected contains 3,238,381 questions and 1,254,841 answers from 223,696 users.",
+       "quote": "Our data were drawn directly from the Stack Overflow platform",
        "page": 14,
        "_check": "page"
       },
@@ -393,166 +408,72 @@
       },
       "n_arm": {
        "value": null,
-       "quote": "who did not employ ChatGPT served as control users",
-       "page": 13,
-       "_check": "page"
-      },
-      "arm_description": {
-       "value": "Users who did not employ ChatGPT to generate answers.",
-       "quote": "who did not employ ChatGPT served as control users",
-       "page": 13,
-       "_check": "page"
-      },
-      "arm_notes": "The number of users specifically in the control condition at any time is not explicitly broken down, as it is a staggered DID panel.",
-      "ai_model": {
-       "value": null,
-       "quote": "who did not employ ChatGPT served as control users",
-       "page": 13,
-       "model_quote": "users who did not employ ChatGPT served as control users.",
-       "_check": "page"
-      },
-      "ai_role": {
-       "value": "none",
-       "quote": "who did not employ ChatGPT served as control users",
-       "page": 13,
-       "proposed": null,
-       "model_quote": "users who did not employ ChatGPT served as control users.",
-       "_check": "page"
-      },
-      "is_agentic": {
-       "value": null,
-       "quote": "who did not employ ChatGPT served as control users",
-       "page": 13,
-       "model_quote": "users who did not employ ChatGPT served as control users.",
-       "_check": "page"
-      },
-      "ai_measure": {
-       "value": null,
-       "quote": "who did not employ ChatGPT served as control users",
-       "page": 13,
-       "model_quote": "users who did not employ ChatGPT served as control users.",
-       "_check": "page"
-      },
-      "confidence": {
-       "arm": {
-        "level": "high",
-        "notes": "Clearly described as non-adopters."
-       }
-      },
-      "_runs": {
-       "found": 2,
-       "of": 2,
-       "alt": {}
-      }
-     },
-     {
-      "arm_id": "C2",
-      "arm_label": "Pre-ChatGPT baseline",
-      "is_baseline": true,
-      "control_type": {
-       "value": "no_ai_prior",
-       "quote": "Compared to their pre-ChatGPT writing, the differences in these metrics are reduced by 4.807 (length), 0.0579 (polarity), 0.100 (subjectivity), and 1.868 (readability)",
-       "page": 30,
-       "proposed": null,
-       "_check": "page"
-      },
-      "sample_population": {
-       "value": "users in the pretreatment period",
-       "quote": "the outcome variable of the treated units in the pretreatment period.",
+       "quote": "we prepared the control group (users who did not use generative AI tools) matching the treatment",
        "page": 21,
        "_check": "page"
       },
-      "sample_population_type": {
-       "value": "professionals_in_domain",
-       "quote": "Stack Overflow is a well-established Q&A platform for developers",
-       "page": 12,
-       "proposed": null,
-       "_check": "page"
-      },
-      "sample_expertise": {
-       "value": "expert",
-       "quote": "Stack Overflow is a well-established Q&A platform for developers",
-       "page": 12,
-       "_check": "page"
-      },
-      "sample_representativeness": {
-       "value": "non_representative_sample",
-       "quote": "The dataset collected contains 3,238,381 questions and 1,254,841 answers from 223,696 users.",
-       "page": 14,
-       "_check": "page"
-      },
-      "countries": {
-       "value": [
-        "online, unspecified"
-       ],
-       "quote": "Our data were drawn directly from the Stack Overflow platform",
-       "page": 14,
-       "_check": "page"
-      },
-      "n_arm": {
-       "value": null,
-       "quote": "Compared to their pre-ChatGPT writing, the differences in these metrics are reduced by 4.807 (length), 0.0579 (polarity), 0.100 (subjectivity), and 1.868 (readability)",
-       "page": 30,
-       "_check": "page"
-      },
       "arm_description": {
-       "value": "Users' writing before utilizing ChatGPT.",
-       "quote": "Compared to their pre-ChatGPT writing, the differences in these metrics are reduced by 4.807 (length), 0.0579 (polarity), 0.100 (subjectivity), and 1.868 (readability)",
-       "page": 30,
+       "value": "Did not use ChatGPT or generate similar answers to those produced by generative AI tools.",
+       "quote": "we prepared the control group (users who did not use generative AI tools) matching the treatment",
+       "page": 21,
        "_check": "page"
       },
-      "arm_notes": "Data before Nov 30, 2022.",
+      "arm_notes": null,
       "ai_model": {
        "value": null,
-       "quote": "data from Stack Overflow three months prior to the launch of ChatGPT",
-       "page": 14,
+       "quote": "who did not employ ChatGPT served as control users",
+       "page": 13,
+       "model_quote": "users who did not employ ChatGPT served as control users.",
        "_check": "page"
       },
       "ai_role": {
        "value": "none",
-       "quote": "data from Stack Overflow three months prior to the launch of ChatGPT",
-       "page": 14,
+       "quote": "who did not employ ChatGPT served as control users",
+       "page": 13,
        "proposed": null,
+       "model_quote": "users who did not employ ChatGPT served as control users.",
        "_check": "page"
       },
       "is_agentic": {
        "value": null,
-       "quote": "data from Stack Overflow three months prior to the launch of ChatGPT",
-       "page": 14,
+       "quote": "who did not employ ChatGPT served as control users",
+       "page": 13,
+       "model_quote": "users who did not employ ChatGPT served as control users.",
        "_check": "page"
       },
       "ai_measure": {
        "value": null,
-       "quote": "data from Stack Overflow three months prior to the launch of ChatGPT",
-       "page": 14,
+       "quote": "who did not employ ChatGPT served as control users",
+       "page": 13,
+       "model_quote": "users who did not employ ChatGPT served as control users.",
        "_check": "page"
       },
       "confidence": {
        "arm": {
         "level": "high",
-        "notes": "Pre-treatment baseline clearly established."
+        "notes": "Clearly described control arm."
        }
       },
       "_runs": {
-       "found": 1,
-       "of": 2,
+       "found": 3,
+       "of": 3,
        "alt": {}
       }
      },
      {
       "arm_id": "T1",
-      "arm_label": "Used generative AI",
+      "arm_label": "Treated users (generative AI)",
       "is_baseline": false,
       "control_type": {
        "value": null,
-       "quote": "identified users who generated answers similar to those produced by ChatGPT as treated users",
-       "page": 12,
+       "quote": "Treatmentit It shows whether user i generates similar answers to those produced by generative AI tools on day t.",
+       "page": 14,
        "proposed": null,
        "_check": "page"
       },
       "sample_population": {
-       "value": "users who generated answers similar to those produced by ChatGPT as treated users",
-       "quote": "we identified users who generated answers similar to those produced by ChatGPT as treated users",
+       "value": "treated users",
+       "quote": "users who generated answers similar to those produced by ChatGPT as treated users",
        "page": 12,
        "_check": "page"
       },
@@ -571,7 +492,7 @@
       },
       "sample_representativeness": {
        "value": "non_representative_sample",
-       "quote": "The dataset collected contains 3,238,381 questions and 1,254,841 answers from 223,696 users.",
+       "quote": "Our data were drawn directly from the Stack Overflow platform",
        "page": 14,
        "_check": "page"
       },
@@ -585,61 +506,59 @@
       },
       "n_arm": {
        "value": 29478,
-       "quote": "5.1% of observations (=29,478) involve using generative AI to answer questions.",
+       "quote": "From Table 2, the mean value of treatment is 0.051, indicating that 5.1% of observations (=29,478) involve using generative AI to answer questions.",
        "page": 15,
        "_check": "page"
       },
       "arm_description": {
-       "value": "Users who utilized ChatGPT to provide answers.",
-       "quote": "identified users who generated answers similar to those produced by ChatGPT as treated users",
-       "page": 12,
+       "value": "Used ChatGPT to generate answers (identified via GPT-2 Output Detector and API).",
+       "quote": "Treatmentit It shows whether user i generates similar answers to those produced by generative AI tools on day t.",
+       "page": 14,
        "_check": "page"
       },
-      "arm_notes": "Number of users assigned to treatment dynamically switches.",
+      "arm_notes": "The paper only reports the number of treated observations (user-days), not the precise number of treated individuals.",
       "ai_model": {
        "value": "ChatGPT",
-       "quote": "using ChatGPT to generate answers",
-       "page": 16,
+       "quote": "users who generated answers similar to those produced by ChatGPT as treated users",
+       "page": 12,
        "_check": "page"
       },
       "ai_role": {
        "value": "open_ended_assistance",
-       "quote": "utilizing ChatGPT to provide answers",
+       "quote": "users who generated answers similar to those produced by ChatGPT as treated users",
        "page": 12,
        "proposed": null,
-       "model_quote": "users who utilized ChatGPT to provide answers",
        "_check": "page"
       },
       "is_agentic": {
        "value": false,
-       "quote": "utilizing ChatGPT to provide answers",
+       "quote": "users who generated answers similar to those produced by ChatGPT as treated users",
        "page": 12,
-       "model_quote": "users who utilized ChatGPT to provide answers",
        "_check": "page"
       },
       "ai_measure": {
        "value": "observed_usage",
-       "quote": "using ChatGPT to generate answers",
-       "page": 16,
+       "quote": "We identified users who generated answers similar to those produced by ChatGPT as treated users",
+       "page": 12,
        "_check": "page"
       },
       "confidence": {
        "arm": {
         "level": "high",
-        "notes": "Clearly described as observed users generating answers via ChatGPT."
+        "notes": "Treatment characteristics fully described."
        }
       },
       "_runs": {
-       "found": 2,
-       "of": 2,
+       "found": 3,
+       "of": 3,
        "alt": {}
       }
      }
     ],
     "results": [
      {
-      "measure": "Number of answers generated (log transformed)",
-      "measure_unit": "log count",
+      "measure": "Number of answers generated",
+      "measure_unit": "Count (log transformed)",
       "outcome_class": "performance",
       "finding_type": {
        "value": "productivity_time",
@@ -650,7 +569,7 @@
        "proposed": null
       },
       "direction": "up",
-      "subgroup": "Full sample",
+      "subgroup": "full sample",
       "horizon": null,
       "measured_on": "worker",
       "statistic": null,
@@ -658,7 +577,7 @@
       "estimated": false,
       "source": "Table 5, col (1) Log(NumAnswer), row Treatment",
       "outcome": "O1",
-      "estimate": "E1_T5_1",
+      "estimate": "est_1",
       "estimand_id": "E1",
       "confidence": {
        "results": {
@@ -691,17 +610,17 @@
       "p_reported": null,
       "is_main": true,
       "result_notes": "reference arm; no reference statistics printed",
-      "stats_quote": "who did not employ ChatGPT served as control users",
-      "stats_page": 13,
+      "stats_quote": "we prepared the control group (users who did not use generative AI tools) matching the treatment",
+      "stats_page": 21,
       "effect_quote": null,
       "effect_page": null,
-      "estimate_id": "E1_T5_1",
+      "estimate_id": "est_1",
       "role": "reference",
       "_quote_parts": []
      },
      {
-      "measure": "Number of answers generated (log transformed)",
-      "measure_unit": "log count",
+      "measure": "Number of answers generated",
+      "measure_unit": "Count (log transformed)",
       "outcome_class": "performance",
       "finding_type": {
        "value": "productivity_time",
@@ -712,7 +631,7 @@
        "proposed": null
       },
       "direction": "up",
-      "subgroup": "Full sample",
+      "subgroup": "full sample",
       "horizon": null,
       "measured_on": "worker",
       "statistic": null,
@@ -720,7 +639,7 @@
       "estimated": false,
       "source": "Table 5, col (1) Log(NumAnswer), row Treatment",
       "outcome": "O1",
-      "estimate": "E1_T5_1",
+      "estimate": "est_1",
       "estimand_id": "E1",
       "confidence": {
        "results": {
@@ -734,7 +653,7 @@
        "value": "ai_vs_no_ai",
        "proposed": null
       },
-      "estimand_type": "per_protocol",
+      "estimand_type": "itt",
       "n": null,
       "n_obs": 578480,
       "mean": null,
@@ -742,28 +661,28 @@
       "effect_reported": "0.155***",
       "effect_value": 0.155,
       "effect_type": {
-       "value": "regression_coefficient",
+       "value": "difference_in_differences",
        "proposed": null
       },
-      "effect_units": "log points",
+      "effect_units": null,
       "se": 0.01,
       "ci_low": null,
       "ci_high": null,
       "p_value": null,
       "p_reported": "***",
       "is_main": true,
-      "_cell_as_printed": null,
-      "_se_cell_as_printed": null,
-      "result_notes": "main: Two-way fixed effects DID model with controls — It is the main baseline DID model estimation.",
-      "stats_quote": "Treatment | 0.155*** | (0.01) | Specifically, we observe that using generative AI tools correlates with users' generation of 16.77% (=exp(0.155)-1) more answers every day, on average.",
+      "_cell_as_printed": "0.155***",
+      "_se_cell_as_printed": "(0.01)",
+      "result_notes": "main: Baseline DID model with two-way fixed effects and controls — This is the primary specification for the baseline DID model on the number of generated answers, heavily discussed in the text.",
+      "stats_quote": "Treatment | 0.155*** | Specifically, we observe that using generative AI tools correlates with users' generation of 16.77% (=exp(0.155)-1) more answers every day, on average.",
       "stats_page": 18,
-      "effect_quote": "Treatment | 0.155*** | (0.01) | Specifically, we observe that using generative AI tools correlates with users' generation of 16.77% (=exp(0.155)-1) more answers every day, on average.",
+      "effect_quote": "Treatment | 0.155*** | Specifically, we observe that using generative AI tools correlates with users' generation of 16.77% (=exp(0.155)-1) more answers every day, on average.",
       "effect_page": 18,
-      "estimate_id": "E1_T5_1",
+      "estimate_id": "est_1",
       "role": "main",
       "_quote_parts": [
        [
-        "Treatment | 0.155*** | (0.01)",
+        "Treatment | 0.155***",
         17
        ],
        [
@@ -778,8 +697,8 @@
       }
      },
      {
-      "measure": "Number of answers generated (log transformed)",
-      "measure_unit": "log count",
+      "measure": "Number of answers generated",
+      "measure_unit": "Count (log transformed)",
       "outcome_class": "performance",
       "finding_type": {
        "value": "productivity_time",
@@ -790,7 +709,7 @@
        "proposed": null
       },
       "direction": "up",
-      "subgroup": "Full sample",
+      "subgroup": "full sample",
       "horizon": null,
       "measured_on": "worker",
       "statistic": null,
@@ -798,7 +717,7 @@
       "estimated": false,
       "source": "Table 6, col (1) Log(NumAnswer), row Treatment",
       "outcome": "O1",
-      "estimate": "E1_T6_1",
+      "estimate": "est_2",
       "estimand_id": "E1",
       "confidence": {
        "results": {
@@ -812,7 +731,7 @@
        "value": "ai_vs_no_ai",
        "proposed": null
       },
-      "estimand_type": "per_protocol",
+      "estimand_type": "itt",
       "n": null,
       "n_obs": null,
       "mean": null,
@@ -820,28 +739,28 @@
       "effect_reported": "0.182***",
       "effect_value": 0.182,
       "effect_type": {
-       "value": "regression_coefficient",
+       "value": "difference_in_differences",
        "proposed": null
       },
-      "effect_units": "log points",
+      "effect_units": null,
       "se": 0.01,
       "ci_low": null,
       "ci_high": null,
       "p_value": null,
       "p_reported": "***",
       "is_main": false,
-      "_cell_as_printed": null,
-      "_se_cell_as_printed": null,
-      "result_notes": "robustness: Imputation estimator",
-      "stats_quote": "Treatment | 0.182*** | (0.01)",
+      "_cell_as_printed": "0.182***",
+      "_se_cell_as_printed": "(0.01)",
+      "result_notes": "robustness: Imputation estimator with control variables",
+      "stats_quote": "Treatment | 0.182***",
       "stats_page": 19,
-      "effect_quote": "Treatment | 0.182*** | (0.01)",
+      "effect_quote": "Treatment | 0.182***",
       "effect_page": 19,
-      "estimate_id": "E1_T6_1",
+      "estimate_id": "est_2",
       "role": "robustness",
       "_quote_parts": [
        [
-        "Treatment | 0.182*** | (0.01)",
+        "Treatment | 0.182***",
         19
        ]
       ],
@@ -853,7 +772,7 @@
      },
      {
       "measure": "Answer length",
-      "measure_unit": "words",
+      "measure_unit": "Number of words",
       "outcome_class": "performance",
       "finding_type": {
        "value": "productivity_quality",
@@ -861,10 +780,10 @@
       },
       "measure_kind": {
        "value": "other",
-       "proposed": null
+       "proposed": "word count"
       },
-      "direction": "neutral",
-      "subgroup": "Full sample",
+      "direction": "down",
+      "subgroup": "full sample",
       "horizon": null,
       "measured_on": "output",
       "statistic": null,
@@ -872,7 +791,7 @@
       "estimated": false,
       "source": "Table 5, col (2) Length, row Treatment",
       "outcome": "O2",
-      "estimate": "E2_T5_2",
+      "estimate": "est_3",
       "estimand_id": "E2",
       "confidence": {
        "results": {
@@ -905,17 +824,17 @@
       "p_reported": null,
       "is_main": true,
       "result_notes": "reference arm; no reference statistics printed",
-      "stats_quote": "who did not employ ChatGPT served as control users",
-      "stats_page": 13,
+      "stats_quote": "we prepared the control group (users who did not use generative AI tools) matching the treatment",
+      "stats_page": 21,
       "effect_quote": null,
       "effect_page": null,
-      "estimate_id": "E2_T5_2",
+      "estimate_id": "est_3",
       "role": "reference",
       "_quote_parts": []
      },
      {
       "measure": "Answer length",
-      "measure_unit": "words",
+      "measure_unit": "Number of words",
       "outcome_class": "performance",
       "finding_type": {
        "value": "productivity_quality",
@@ -923,10 +842,10 @@
       },
       "measure_kind": {
        "value": "other",
-       "proposed": null
+       "proposed": "word count"
       },
-      "direction": "neutral",
-      "subgroup": "Full sample",
+      "direction": "down",
+      "subgroup": "full sample",
       "horizon": null,
       "measured_on": "output",
       "statistic": null,
@@ -934,7 +853,7 @@
       "estimated": false,
       "source": "Table 5, col (2) Length, row Treatment",
       "outcome": "O2",
-      "estimate": "E2_T5_2",
+      "estimate": "est_3",
       "estimand_id": "E2",
       "confidence": {
        "results": {
@@ -948,7 +867,7 @@
        "value": "ai_vs_no_ai",
        "proposed": null
       },
-      "estimand_type": "per_protocol",
+      "estimand_type": "itt",
       "n": null,
       "n_obs": 578480,
       "mean": null,
@@ -956,28 +875,28 @@
       "effect_reported": "-22.64***",
       "effect_value": -22.64,
       "effect_type": {
-       "value": "regression_coefficient",
+       "value": "difference_in_differences",
        "proposed": null
       },
-      "effect_units": "words",
+      "effect_units": null,
       "se": 0.75,
       "ci_low": null,
       "ci_high": null,
       "p_value": null,
       "p_reported": "***",
       "is_main": true,
-      "_cell_as_printed": null,
-      "_se_cell_as_printed": null,
-      "result_notes": "main: Two-way fixed effects DID model with controls — It is the main baseline DID model estimation.",
-      "stats_quote": "Treatment | -22.64*** | (0.75) | However, the answer length decreases by 22.64 while answers will be easier to read by reducing the 2.165 years of education needed to understand the answers, on average.",
+      "_cell_as_printed": "-22.64***",
+      "_se_cell_as_printed": "(0.75)",
+      "result_notes": "main: Baseline DID model with two-way fixed effects and controls — Primary estimate of the baseline DID effect on answer length, quoted in the main text.",
+      "stats_quote": "Treatment | -22.64*** | However, the answer length decreases by 22.64 while answers will be easier to read by reducing the 2.165 years of education needed to understand the answers, on average.",
       "stats_page": 18,
-      "effect_quote": "Treatment | -22.64*** | (0.75) | However, the answer length decreases by 22.64 while answers will be easier to read by reducing the 2.165 years of education needed to understand the answers, on average.",
-      "effect_page": 17,
-      "estimate_id": "E2_T5_2",
+      "effect_quote": "Treatment | -22.64*** | However, the answer length decreases by 22.64 while answers will be easier to read by reducing the 2.165 years of education needed to understand the answers, on average.",
+      "effect_page": 18,
+      "estimate_id": "est_3",
       "role": "main",
       "_quote_parts": [
        [
-        "Treatment | -22.64*** | (0.75)",
+        "Treatment | -22.64***",
         17
        ],
        [
@@ -993,7 +912,7 @@
      },
      {
       "measure": "Answer length",
-      "measure_unit": "words",
+      "measure_unit": "Number of words",
       "outcome_class": "performance",
       "finding_type": {
        "value": "productivity_quality",
@@ -1001,10 +920,10 @@
       },
       "measure_kind": {
        "value": "other",
-       "proposed": null
+       "proposed": "word count"
       },
-      "direction": "neutral",
-      "subgroup": "Full sample",
+      "direction": "down",
+      "subgroup": "full sample",
       "horizon": null,
       "measured_on": "output",
       "statistic": null,
@@ -1012,7 +931,7 @@
       "estimated": false,
       "source": "Table 6, col (2) Length, row Treatment",
       "outcome": "O2",
-      "estimate": "E2_T6_2",
+      "estimate": "est_4",
       "estimand_id": "E2",
       "confidence": {
        "results": {
@@ -1026,7 +945,7 @@
        "value": "ai_vs_no_ai",
        "proposed": null
       },
-      "estimand_type": "per_protocol",
+      "estimand_type": "itt",
       "n": null,
       "n_obs": null,
       "mean": null,
@@ -1034,28 +953,28 @@
       "effect_reported": "-22.228***",
       "effect_value": -22.228,
       "effect_type": {
-       "value": "regression_coefficient",
+       "value": "difference_in_differences",
        "proposed": null
       },
-      "effect_units": "words",
+      "effect_units": null,
       "se": 0.96,
       "ci_low": null,
       "ci_high": null,
       "p_value": null,
       "p_reported": "***",
       "is_main": false,
-      "_cell_as_printed": null,
-      "_se_cell_as_printed": null,
-      "result_notes": "robustness: Imputation estimator",
-      "stats_quote": "Treatment | -22.228*** | (0.96)",
+      "_cell_as_printed": "-22.228***",
+      "_se_cell_as_printed": "(0.96)",
+      "result_notes": "robustness: Imputation estimator with control variables",
+      "stats_quote": "Treatment | -22.228***",
       "stats_page": 19,
-      "effect_quote": "Treatment | -22.228*** | (0.96)",
+      "effect_quote": "Treatment | -22.228***",
       "effect_page": 19,
-      "estimate_id": "E2_T6_2",
+      "estimate_id": "est_4",
       "role": "robustness",
       "_quote_parts": [
        [
-        "Treatment | -22.228*** | (0.96)",
+        "Treatment | -22.228***",
         19
        ]
       ],
@@ -1066,19 +985,19 @@
       }
      },
      {
-      "measure": "Readability",
-      "measure_unit": "years of education",
+      "measure": "Answer readability",
+      "measure_unit": "Years of formal education (gunning-fog index)",
       "outcome_class": "performance",
       "finding_type": {
        "value": "productivity_quality",
        "proposed": null
       },
       "measure_kind": {
-       "value": "other",
+       "value": "rating",
        "proposed": null
       },
       "direction": "down",
-      "subgroup": "Full sample",
+      "subgroup": "full sample",
       "horizon": null,
       "measured_on": "output",
       "statistic": null,
@@ -1086,7 +1005,7 @@
       "estimated": false,
       "source": "Table 5, col (3) Readability, row Treatment",
       "outcome": "O3",
-      "estimate": "E3_T5_3",
+      "estimate": "est_5",
       "estimand_id": "E3",
       "confidence": {
        "results": {
@@ -1119,28 +1038,28 @@
       "p_reported": null,
       "is_main": true,
       "result_notes": "reference arm; no reference statistics printed",
-      "stats_quote": "who did not employ ChatGPT served as control users",
-      "stats_page": 13,
+      "stats_quote": "we prepared the control group (users who did not use generative AI tools) matching the treatment",
+      "stats_page": 21,
       "effect_quote": null,
       "effect_page": null,
-      "estimate_id": "E3_T5_3",
+      "estimate_id": "est_5",
       "role": "reference",
       "_quote_parts": []
      },
      {
-      "measure": "Readability",
-      "measure_unit": "years of education",
+      "measure": "Answer readability",
+      "measure_unit": "Years of formal education (gunning-fog index)",
       "outcome_class": "performance",
       "finding_type": {
        "value": "productivity_quality",
        "proposed": null
       },
       "measure_kind": {
-       "value": "other",
+       "value": "rating",
        "proposed": null
       },
       "direction": "down",
-      "subgroup": "Full sample",
+      "subgroup": "full sample",
       "horizon": null,
       "measured_on": "output",
       "statistic": null,
@@ -1148,7 +1067,7 @@
       "estimated": false,
       "source": "Table 5, col (3) Readability, row Treatment",
       "outcome": "O3",
-      "estimate": "E3_T5_3",
+      "estimate": "est_5",
       "estimand_id": "E3",
       "confidence": {
        "results": {
@@ -1162,7 +1081,7 @@
        "value": "ai_vs_no_ai",
        "proposed": null
       },
-      "estimand_type": "per_protocol",
+      "estimand_type": "itt",
       "n": null,
       "n_obs": 578480,
       "mean": null,
@@ -1170,28 +1089,28 @@
       "effect_reported": "-2.165***",
       "effect_value": -2.165,
       "effect_type": {
-       "value": "regression_coefficient",
+       "value": "difference_in_differences",
        "proposed": null
       },
-      "effect_units": "years of education",
+      "effect_units": null,
       "se": 0.21,
       "ci_low": null,
       "ci_high": null,
       "p_value": null,
       "p_reported": "***",
       "is_main": true,
-      "_cell_as_printed": null,
-      "_se_cell_as_printed": null,
-      "result_notes": "main: Two-way fixed effects DID model with controls — It is the main baseline DID model estimation.",
-      "stats_quote": "Treatment | -2.165*** | (0.21) | However, the answer length decreases by 22.64 while answers will be easier to read by reducing the 2.165 years of education needed to understand the answers, on average.",
+      "_cell_as_printed": "-2.165***",
+      "_se_cell_as_printed": "(0.21)",
+      "result_notes": "main: Baseline DID model with two-way fixed effects and controls — Primary estimate of the baseline DID effect on answer readability, quoted in the main text.",
+      "stats_quote": "Treatment | -2.165*** | However, the answer length decreases by 22.64 while answers will be easier to read by reducing the 2.165 years of education needed to understand the answers, on average.",
       "stats_page": 18,
-      "effect_quote": "Treatment | -2.165*** | (0.21) | However, the answer length decreases by 22.64 while answers will be easier to read by reducing the 2.165 years of education needed to understand the answers, on average.",
+      "effect_quote": "Treatment | -2.165*** | However, the answer length decreases by 22.64 while answers will be easier to read by reducing the 2.165 years of education needed to understand the answers, on average.",
       "effect_page": 18,
-      "estimate_id": "E3_T5_3",
+      "estimate_id": "est_5",
       "role": "main",
       "_quote_parts": [
        [
-        "Treatment | -2.165*** | (0.21)",
+        "Treatment | -2.165***",
         17
        ],
        [
@@ -1206,19 +1125,19 @@
       }
      },
      {
-      "measure": "Readability",
-      "measure_unit": "years of education",
+      "measure": "Answer readability",
+      "measure_unit": "Years of formal education (gunning-fog index)",
       "outcome_class": "performance",
       "finding_type": {
        "value": "productivity_quality",
        "proposed": null
       },
       "measure_kind": {
-       "value": "other",
+       "value": "rating",
        "proposed": null
       },
       "direction": "down",
-      "subgroup": "Full sample",
+      "subgroup": "full sample",
       "horizon": null,
       "measured_on": "output",
       "statistic": null,
@@ -1226,7 +1145,7 @@
       "estimated": false,
       "source": "Table 6, col (3) Readability, row Treatment",
       "outcome": "O3",
-      "estimate": "E3_T6_3",
+      "estimate": "est_6",
       "estimand_id": "E3",
       "confidence": {
        "results": {
@@ -1240,7 +1159,7 @@
        "value": "ai_vs_no_ai",
        "proposed": null
       },
-      "estimand_type": "per_protocol",
+      "estimand_type": "itt",
       "n": null,
       "n_obs": null,
       "mean": null,
@@ -1248,28 +1167,28 @@
       "effect_reported": "-2.122***",
       "effect_value": -2.122,
       "effect_type": {
-       "value": "regression_coefficient",
+       "value": "difference_in_differences",
        "proposed": null
       },
-      "effect_units": "years of education",
+      "effect_units": null,
       "se": 0.32,
       "ci_low": null,
       "ci_high": null,
       "p_value": null,
       "p_reported": "***",
       "is_main": false,
-      "_cell_as_printed": null,
-      "_se_cell_as_printed": null,
-      "result_notes": "robustness: Imputation estimator",
-      "stats_quote": "Treatment | -2.122*** | (0.32)",
+      "_cell_as_printed": "-2.122***",
+      "_se_cell_as_printed": "(0.32)",
+      "result_notes": "robustness: Imputation estimator with control variables",
+      "stats_quote": "Treatment | -2.122***",
       "stats_page": 19,
-      "effect_quote": "Treatment | -2.122*** | (0.32)",
+      "effect_quote": "Treatment | -2.122***",
       "effect_page": 19,
-      "estimate_id": "E3_T6_3",
+      "estimate_id": "est_6",
       "role": "robustness",
       "_quote_parts": [
        [
-        "Treatment | -2.122*** | (0.32)",
+        "Treatment | -2.122***",
         19
        ]
       ],
@@ -1280,8 +1199,8 @@
       }
      },
      {
-      "measure": "Number of answers generated (log transformed)",
-      "measure_unit": "log count",
+      "measure": "Number of answers generated",
+      "measure_unit": "Count (log transformed)",
       "outcome_class": "performance",
       "finding_type": {
        "value": "productivity_time",
@@ -1292,7 +1211,7 @@
        "proposed": null
       },
       "direction": "up",
-      "subgroup": "Matched sample, by cumulative usage",
+      "subgroup": "by cumulative usage",
       "horizon": null,
       "measured_on": "worker",
       "statistic": null,
@@ -1300,7 +1219,7 @@
       "estimated": false,
       "source": "Table 7, col (1) Log(NumAnswer), row Treatment * Cumu_usage",
       "outcome": "O1",
-      "estimate": "E5_T7_1",
+      "estimate": "est_7",
       "estimand_id": "E5",
       "confidence": {
        "results": {
@@ -1333,17 +1252,17 @@
       "p_reported": null,
       "is_main": true,
       "result_notes": "reference arm; no reference statistics printed",
-      "stats_quote": "who did not employ ChatGPT served as control users",
-      "stats_page": 13,
+      "stats_quote": "we prepared the control group (users who did not use generative AI tools) matching the treatment",
+      "stats_page": 21,
       "effect_quote": null,
       "effect_page": null,
-      "estimate_id": "E5_T7_1",
+      "estimate_id": "est_7",
       "role": "reference",
       "_quote_parts": []
      },
      {
-      "measure": "Number of answers generated (log transformed)",
-      "measure_unit": "log count",
+      "measure": "Number of answers generated",
+      "measure_unit": "Count (log transformed)",
       "outcome_class": "performance",
       "finding_type": {
        "value": "productivity_time",
@@ -1354,7 +1273,7 @@
        "proposed": null
       },
       "direction": "up",
-      "subgroup": "Matched sample, by cumulative usage",
+      "subgroup": "by cumulative usage",
       "horizon": null,
       "measured_on": "worker",
       "statistic": null,
@@ -1362,7 +1281,7 @@
       "estimated": false,
       "source": "Table 7, col (1) Log(NumAnswer), row Treatment * Cumu_usage",
       "outcome": "O1",
-      "estimate": "E5_T7_1",
+      "estimate": "est_7",
       "estimand_id": "E5",
       "confidence": {
        "results": {
@@ -1376,7 +1295,7 @@
        "value": "interaction",
        "proposed": null
       },
-      "estimand_type": "per_protocol",
+      "estimand_type": "itt",
       "n": null,
       "n_obs": 59194,
       "mean": null,
@@ -1387,41 +1306,41 @@
        "value": "interaction",
        "proposed": null
       },
-      "effect_units": "log points",
+      "effect_units": null,
       "se": 0.00509,
       "ci_low": null,
       "ci_high": null,
       "p_value": null,
       "p_reported": "***",
       "is_main": true,
-      "_cell_as_printed": null,
-      "_se_cell_as_printed": null,
-      "result_notes": "main: Two-way fixed effects DID interaction model with matched sample — It is the main model for examining the moderation effect of cumulative usage.",
-      "stats_quote": "Treatment * Cumu_usage 0.296*** -2.582*** -0.490*** (0.00509 | Specifically, when users have a higher cumulative usage , we observe a notable increase in the impact on the logarithm of the number of generated answers, with an average increase of 0.296.",
+      "_cell_as_printed": "0.296***",
+      "_se_cell_as_printed": "(0.00509)",
+      "result_notes": "main: Interaction model on matched sample with fixed effects and controls — Primary specification for the interaction effect of cumulative usage, quoted in the main text.",
+      "stats_quote": "Treatment * Cumu_usage | 0.296*** | Specifically, when users have a higher cumulative usage, we observe a notable increase in the impact on the logarithm of the number of generated answers, with an average increase of 0.296.",
       "stats_page": 26,
-      "effect_quote": "Treatment * Cumu_usage 0.296*** -2.582*** -0.490*** (0.00509 | Specifically, when users have a higher cumulative usage , we observe a notable increase in the impact on the logarithm of the number of generated answers, with an average increase of 0.296.",
+      "effect_quote": "Treatment * Cumu_usage | 0.296*** | Specifically, when users have a higher cumulative usage, we observe a notable increase in the impact on the logarithm of the number of generated answers, with an average increase of 0.296.",
       "effect_page": 26,
-      "estimate_id": "E5_T7_1",
+      "estimate_id": "est_7",
       "role": "main",
       "_quote_parts": [
        [
-        "Treatment * Cumu_usage 0.296*** -2.582*** -0.490*** (0.00509",
+        "Treatment * Cumu_usage | 0.296***",
         26
        ],
        [
-        "Specifically, when users have a higher cumulative usage , we observe a notable increase in the impact on the logarithm of the number of generated answers, with an average increase of 0.296.",
+        "Specifically, when users have a higher cumulative usage, we observe a notable increase in the impact on the logarithm of the number of generated answers, with an average increase of 0.296.",
         26
        ]
       ],
       "_runs": {
-       "found": 1,
+       "found": 2,
        "of": 2,
        "alt": {}
       }
      },
      {
       "measure": "Answer length",
-      "measure_unit": "words",
+      "measure_unit": "Number of words",
       "outcome_class": "performance",
       "finding_type": {
        "value": "productivity_quality",
@@ -1429,10 +1348,10 @@
       },
       "measure_kind": {
        "value": "other",
-       "proposed": null
+       "proposed": "word count"
       },
-      "direction": "neutral",
-      "subgroup": "Matched sample, by cumulative usage",
+      "direction": "down",
+      "subgroup": "by cumulative usage",
       "horizon": null,
       "measured_on": "output",
       "statistic": null,
@@ -1440,7 +1359,7 @@
       "estimated": false,
       "source": "Table 7, col (2) Length, row Treatment * Cumu_usage",
       "outcome": "O2",
-      "estimate": "E6_T7_2",
+      "estimate": "est_8",
       "estimand_id": "E6",
       "confidence": {
        "results": {
@@ -1473,17 +1392,17 @@
       "p_reported": null,
       "is_main": true,
       "result_notes": "reference arm; no reference statistics printed",
-      "stats_quote": "who did not employ ChatGPT served as control users",
-      "stats_page": 13,
+      "stats_quote": "we prepared the control group (users who did not use generative AI tools) matching the treatment",
+      "stats_page": 21,
       "effect_quote": null,
       "effect_page": null,
-      "estimate_id": "E6_T7_2",
+      "estimate_id": "est_8",
       "role": "reference",
       "_quote_parts": []
      },
      {
       "measure": "Answer length",
-      "measure_unit": "words",
+      "measure_unit": "Number of words",
       "outcome_class": "performance",
       "finding_type": {
        "value": "productivity_quality",
@@ -1491,10 +1410,10 @@
       },
       "measure_kind": {
        "value": "other",
-       "proposed": null
+       "proposed": "word count"
       },
-      "direction": "neutral",
-      "subgroup": "Matched sample, by cumulative usage",
+      "direction": "down",
+      "subgroup": "by cumulative usage",
       "horizon": null,
       "measured_on": "output",
       "statistic": null,
@@ -1502,7 +1421,7 @@
       "estimated": false,
       "source": "Table 7, col (2) Length, row Treatment * Cumu_usage",
       "outcome": "O2",
-      "estimate": "E6_T7_2",
+      "estimate": "est_8",
       "estimand_id": "E6",
       "confidence": {
        "results": {
@@ -1516,7 +1435,7 @@
        "value": "interaction",
        "proposed": null
       },
-      "estimand_type": "per_protocol",
+      "estimand_type": "itt",
       "n": null,
       "n_obs": 59194,
       "mean": null,
@@ -1527,21 +1446,161 @@
        "value": "interaction",
        "proposed": null
       },
-      "effect_units": "words",
+      "effect_units": null,
       "se": 0.232,
       "ci_low": null,
       "ci_high": null,
       "p_value": null,
       "p_reported": "***",
       "is_main": true,
-      "_cell_as_printed": null,
-      "_se_cell_as_printed": null,
-      "result_notes": "main: Two-way fixed effects DID interaction model with matched sample — It is the main model for examining the moderation effect of cumulative usage.",
+      "_cell_as_printed": "-2.582***",
+      "_se_cell_as_printed": "(0.232)",
+      "result_notes": "main: Interaction model on matched sample with fixed effects and controls — Primary specification for the interaction effect of cumulative usage, quoted in the main text.",
+      "stats_quote": "Treatment * Cumu_usage 0.296*** -2.582 | Moreover, the impact on the length and readability of the generated answers also sees an accentuation of 2.582 and 0.490, respectively.",
+      "stats_page": 26,
+      "effect_quote": "Treatment * Cumu_usage 0.296*** -2.582 | Moreover, the impact on the length and readability of the generated answers also sees an accentuation of 2.582 and 0.490, respectively.",
+      "effect_page": 26,
+      "estimate_id": "est_8",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "Treatment * Cumu_usage 0.296*** -2.582",
+        26
+       ],
+       [
+        "Moreover, the impact on the length and readability of the generated answers also sees an accentuation of 2.582 and 0.490, respectively.",
+        26
+       ]
+      ],
+      "_runs": {
+       "found": 2,
+       "of": 2,
+       "alt": {}
+      }
+     },
+     {
+      "measure": "Answer readability",
+      "measure_unit": "Years of formal education (gunning-fog index)",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "rating",
+       "proposed": null
+      },
+      "direction": "down",
+      "subgroup": "by cumulative usage",
+      "horizon": null,
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": "User",
+      "estimated": false,
+      "source": "Table 7, col (3) Readability, row Treatment * Cumu_usage",
+      "outcome": "O3",
+      "estimate": "est_9",
+      "estimand_id": "E7",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 7"
+       }
+      },
+      "arm": "C",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm; no reference statistics printed",
+      "stats_quote": "we prepared the control group (users who did not use generative AI tools) matching the treatment",
+      "stats_page": 21,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "est_9",
+      "role": "reference",
+      "_quote_parts": []
+     },
+     {
+      "measure": "Answer readability",
+      "measure_unit": "Years of formal education (gunning-fog index)",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "rating",
+       "proposed": null
+      },
+      "direction": "down",
+      "subgroup": "by cumulative usage",
+      "horizon": null,
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": "User",
+      "estimated": false,
+      "source": "Table 7, col (3) Readability, row Treatment * Cumu_usage",
+      "outcome": "O3",
+      "estimate": "est_9",
+      "estimand_id": "E7",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 7"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "interaction",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": 59194,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "-0.490***",
+      "effect_value": -0.49,
+      "effect_type": {
+       "value": "interaction",
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": 0.0898,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": "***",
+      "is_main": true,
+      "_cell_as_printed": "-0.490***",
+      "_se_cell_as_printed": "(0.0898)",
+      "result_notes": "main: Interaction model on matched sample with fixed effects and controls — Primary specification for the interaction effect of cumulative usage, quoted in the main text.",
       "stats_quote": "Treatment * Cumu_usage 0.296*** -2.582*** -0 | Moreover, the impact on the length and readability of the generated answers also sees an accentuation of 2.582 and 0.490, respectively.",
       "stats_page": 26,
       "effect_quote": "Treatment * Cumu_usage 0.296*** -2.582*** -0 | Moreover, the impact on the length and readability of the generated answers also sees an accentuation of 2.582 and 0.490, respectively.",
       "effect_page": 26,
-      "estimate_id": "E6_T7_2",
+      "estimate_id": "est_9",
       "role": "main",
       "_quote_parts": [
        [
@@ -1554,154 +1613,14 @@
        ]
       ],
       "_runs": {
-       "found": 1,
+       "found": 2,
        "of": 2,
        "alt": {}
       }
      },
      {
-      "measure": "Readability",
-      "measure_unit": "years of education",
-      "outcome_class": "performance",
-      "finding_type": {
-       "value": "productivity_quality",
-       "proposed": null
-      },
-      "measure_kind": {
-       "value": "other",
-       "proposed": null
-      },
-      "direction": "down",
-      "subgroup": "Matched sample, by cumulative usage",
-      "horizon": null,
-      "measured_on": "output",
-      "statistic": null,
-      "cluster_level": "User",
-      "estimated": false,
-      "source": "Table 7, col (3) Readability, row Treatment * Cumu_usage",
-      "outcome": "O3",
-      "estimate": "E7_T7_3",
-      "estimand_id": "E7",
-      "confidence": {
-       "results": {
-        "level": "medium",
-        "notes": "main; mapped from Table 7"
-       }
-      },
-      "arm": "C",
-      "vs_arm": null,
-      "contrast_type": {
-       "value": null,
-       "proposed": null
-      },
-      "estimand_type": null,
-      "n": null,
-      "n_obs": null,
-      "mean": null,
-      "sd": null,
-      "effect_reported": null,
-      "effect_value": null,
-      "effect_type": {
-       "value": null,
-       "proposed": null
-      },
-      "effect_units": null,
-      "se": null,
-      "ci_low": null,
-      "ci_high": null,
-      "p_value": null,
-      "p_reported": null,
-      "is_main": true,
-      "result_notes": "reference arm; no reference statistics printed",
-      "stats_quote": "who did not employ ChatGPT served as control users",
-      "stats_page": 13,
-      "effect_quote": null,
-      "effect_page": null,
-      "estimate_id": "E7_T7_3",
-      "role": "reference",
-      "_quote_parts": []
-     },
-     {
-      "measure": "Readability",
-      "measure_unit": "years of education",
-      "outcome_class": "performance",
-      "finding_type": {
-       "value": "productivity_quality",
-       "proposed": null
-      },
-      "measure_kind": {
-       "value": "other",
-       "proposed": null
-      },
-      "direction": "down",
-      "subgroup": "Matched sample, by cumulative usage",
-      "horizon": null,
-      "measured_on": "output",
-      "statistic": null,
-      "cluster_level": "User",
-      "estimated": false,
-      "source": "Table 7, col (3) Readability, row Treatment * Cumu_usage",
-      "outcome": "O3",
-      "estimate": "E7_T7_3",
-      "estimand_id": "E7",
-      "confidence": {
-       "results": {
-        "level": "medium",
-        "notes": "main; mapped from Table 7"
-       }
-      },
-      "arm": "T1",
-      "vs_arm": "C",
-      "contrast_type": {
-       "value": "interaction",
-       "proposed": null
-      },
-      "estimand_type": "per_protocol",
-      "n": null,
-      "n_obs": 59194,
-      "mean": null,
-      "sd": null,
-      "effect_reported": "-0.490***",
-      "effect_value": -0.49,
-      "effect_type": {
-       "value": "interaction",
-       "proposed": null
-      },
-      "effect_units": "years of education",
-      "se": 0.0898,
-      "ci_low": null,
-      "ci_high": null,
-      "p_value": null,
-      "p_reported": "***",
-      "is_main": true,
-      "_cell_as_printed": null,
-      "_se_cell_as_printed": null,
-      "result_notes": "main: Two-way fixed effects DID interaction model with matched sample — It is the main model for examining the moderation effect of cumulative usage.",
-      "stats_quote": "Treatment * Cumu_usage 0.296*** -2.582*** -0.490*** (0.00509 | Moreover, the impact on the length and readability of the generated answers also sees an accentuation of 2.582 and 0.490, respectively.",
-      "stats_page": 26,
-      "effect_quote": "Treatment * Cumu_usage 0.296*** -2.582*** -0.490*** (0.00509 | Moreover, the impact on the length and readability of the generated answers also sees an accentuation of 2.582 and 0.490, respectively.",
-      "effect_page": 26,
-      "estimate_id": "E7_T7_3",
-      "role": "main",
-      "_quote_parts": [
-       [
-        "Treatment * Cumu_usage 0.296*** -2.582*** -0.490*** (0.00509",
-        26
-       ],
-       [
-        "Moreover, the impact on the length and readability of the generated answers also sees an accentuation of 2.582 and 0.490, respectively.",
-        26
-       ]
-      ],
-      "_runs": {
-       "found": 1,
-       "of": 2,
-       "alt": {}
-      }
-     },
-     {
-      "measure": "Number of answers generated (log transformed)",
-      "measure_unit": "log count",
+      "measure": "Number of answers generated",
+      "measure_unit": "Count (log transformed)",
       "outcome_class": "performance",
       "finding_type": {
        "value": "productivity_time",
@@ -1712,7 +1631,7 @@
        "proposed": null
       },
       "direction": "up",
-      "subgroup": "Matched sample, by usage intensity",
+      "subgroup": "by usage intensity",
       "horizon": null,
       "measured_on": "worker",
       "statistic": null,
@@ -1720,8 +1639,8 @@
       "estimated": false,
       "source": "Table 8, col (1) Log(NumAnswer), row Treatment * Intensity",
       "outcome": "O1",
-      "estimate": "E9_T8_1",
-      "estimand_id": "E9",
+      "estimate": "est_10",
+      "estimand_id": "E8",
       "confidence": {
        "results": {
         "level": "medium",
@@ -1753,17 +1672,17 @@
       "p_reported": null,
       "is_main": true,
       "result_notes": "reference arm; no reference statistics printed",
-      "stats_quote": "who did not employ ChatGPT served as control users",
-      "stats_page": 13,
+      "stats_quote": "we prepared the control group (users who did not use generative AI tools) matching the treatment",
+      "stats_page": 21,
       "effect_quote": null,
       "effect_page": null,
-      "estimate_id": "E9_T8_1",
+      "estimate_id": "est_10",
       "role": "reference",
       "_quote_parts": []
      },
      {
-      "measure": "Number of answers generated (log transformed)",
-      "measure_unit": "log count",
+      "measure": "Number of answers generated",
+      "measure_unit": "Count (log transformed)",
       "outcome_class": "performance",
       "finding_type": {
        "value": "productivity_time",
@@ -1774,7 +1693,7 @@
        "proposed": null
       },
       "direction": "up",
-      "subgroup": "Matched sample, by usage intensity",
+      "subgroup": "by usage intensity",
       "horizon": null,
       "measured_on": "worker",
       "statistic": null,
@@ -1782,8 +1701,8 @@
       "estimated": false,
       "source": "Table 8, col (1) Log(NumAnswer), row Treatment * Intensity",
       "outcome": "O1",
-      "estimate": "E9_T8_1",
-      "estimand_id": "E9",
+      "estimate": "est_10",
+      "estimand_id": "E8",
       "confidence": {
        "results": {
         "level": "medium",
@@ -1796,7 +1715,7 @@
        "value": "interaction",
        "proposed": null
       },
-      "estimand_type": "per_protocol",
+      "estimand_type": "itt",
       "n": null,
       "n_obs": 59194,
       "mean": null,
@@ -1807,25 +1726,25 @@
        "value": "interaction",
        "proposed": null
       },
-      "effect_units": "log points",
+      "effect_units": null,
       "se": 0.00537,
       "ci_low": null,
       "ci_high": null,
       "p_value": null,
       "p_reported": "***",
       "is_main": true,
-      "_cell_as_printed": null,
-      "_se_cell_as_printed": null,
-      "result_notes": "main: Two-way fixed effects DID interaction model with matched sample — It is the main model for examining the moderation effect of usage intensity.",
-      "stats_quote": "Treatment * Intensity -0.0210*** 0.0574 -0.0636 | Specifically, for each unit increase in intensity, we observe a decrease of 0.021 in the impact on the logarithm of the number of generated answers, on average.",
+      "_cell_as_printed": "-0.0210***",
+      "_se_cell_as_printed": "(0.00537)",
+      "result_notes": "main: Interaction model on matched sample with fixed effects and controls — Primary specification for the interaction effect of usage intensity, quoted in the main text.",
+      "stats_quote": "Treatment * Intensity | -0.0210*** | Specifically, for each unit increase in intensity, we observe a decrease of 0.021 in the impact on the logarithm of the number of generated answers, on average.",
       "stats_page": 28,
-      "effect_quote": "Treatment * Intensity -0.0210*** 0.0574 -0.0636 | Specifically, for each unit increase in intensity, we observe a decrease of 0.021 in the impact on the logarithm of the number of generated answers, on average.",
+      "effect_quote": "Treatment * Intensity | -0.0210*** | Specifically, for each unit increase in intensity, we observe a decrease of 0.021 in the impact on the logarithm of the number of generated answers, on average.",
       "effect_page": 28,
-      "estimate_id": "E9_T8_1",
+      "estimate_id": "est_10",
       "role": "main",
       "_quote_parts": [
        [
-        "Treatment * Intensity -0.0210*** 0.0574 -0.0636",
+        "Treatment * Intensity | -0.0210***",
         27
        ],
        [
@@ -1834,14 +1753,14 @@
        ]
       ],
       "_runs": {
-       "found": 1,
+       "found": 2,
        "of": 2,
        "alt": {}
       }
      },
      {
       "measure": "Answer length",
-      "measure_unit": "words",
+      "measure_unit": "Number of words",
       "outcome_class": "performance",
       "finding_type": {
        "value": "productivity_quality",
@@ -1849,10 +1768,10 @@
       },
       "measure_kind": {
        "value": "other",
-       "proposed": null
+       "proposed": "word count"
       },
-      "direction": "neutral",
-      "subgroup": "Matched sample, by usage intensity",
+      "direction": "down",
+      "subgroup": "by usage intensity",
       "horizon": null,
       "measured_on": "output",
       "statistic": null,
@@ -1860,8 +1779,8 @@
       "estimated": false,
       "source": "Table 8, col (2) Length, row Treatment * Intensity",
       "outcome": "O2",
-      "estimate": "E10_T8_2",
-      "estimand_id": "E10",
+      "estimate": "est_11",
+      "estimand_id": "E9",
       "confidence": {
        "results": {
         "level": "medium",
@@ -1893,17 +1812,17 @@
       "p_reported": null,
       "is_main": true,
       "result_notes": "reference arm; no reference statistics printed",
-      "stats_quote": "who did not employ ChatGPT served as control users",
-      "stats_page": 13,
+      "stats_quote": "we prepared the control group (users who did not use generative AI tools) matching the treatment",
+      "stats_page": 21,
       "effect_quote": null,
       "effect_page": null,
-      "estimate_id": "E10_T8_2",
+      "estimate_id": "est_11",
       "role": "reference",
       "_quote_parts": []
      },
      {
       "measure": "Answer length",
-      "measure_unit": "words",
+      "measure_unit": "Number of words",
       "outcome_class": "performance",
       "finding_type": {
        "value": "productivity_quality",
@@ -1911,10 +1830,10 @@
       },
       "measure_kind": {
        "value": "other",
-       "proposed": null
+       "proposed": "word count"
       },
-      "direction": "neutral",
-      "subgroup": "Matched sample, by usage intensity",
+      "direction": "down",
+      "subgroup": "by usage intensity",
       "horizon": null,
       "measured_on": "output",
       "statistic": null,
@@ -1922,8 +1841,8 @@
       "estimated": false,
       "source": "Table 8, col (2) Length, row Treatment * Intensity",
       "outcome": "O2",
-      "estimate": "E10_T8_2",
-      "estimand_id": "E10",
+      "estimate": "est_11",
+      "estimand_id": "E9",
       "confidence": {
        "results": {
         "level": "medium",
@@ -1936,7 +1855,7 @@
        "value": "interaction",
        "proposed": null
       },
-      "estimand_type": "per_protocol",
+      "estimand_type": "itt",
       "n": null,
       "n_obs": 59194,
       "mean": null,
@@ -1947,48 +1866,48 @@
        "value": "interaction",
        "proposed": null
       },
-      "effect_units": "words",
+      "effect_units": null,
       "se": 0.249,
       "ci_low": null,
       "ci_high": null,
       "p_value": null,
       "p_reported": null,
       "is_main": true,
-      "_cell_as_printed": null,
-      "_se_cell_as_printed": null,
-      "result_notes": "main: Two-way fixed effects DID interaction model with matched sample — It is the main model for examining the moderation effect of usage intensity.",
-      "stats_quote": "Treatment * Intensity -0.0210*** 0.0574 -0",
+      "_cell_as_printed": "0.0574",
+      "_se_cell_as_printed": "(0.249)",
+      "result_notes": "main: Interaction model on matched sample with fixed effects and controls — Primary model presented in the text for the usage intensity interaction on length.",
+      "stats_quote": "Treatment * Intensity -0.0210*** 0.0574",
       "stats_page": 27,
-      "effect_quote": "Treatment * Intensity -0.0210*** 0.0574 -0",
+      "effect_quote": "Treatment * Intensity -0.0210*** 0.0574",
       "effect_page": 27,
-      "estimate_id": "E10_T8_2",
+      "estimate_id": "est_11",
       "role": "main",
       "_quote_parts": [
        [
-        "Treatment * Intensity -0.0210*** 0.0574 -0",
+        "Treatment * Intensity -0.0210*** 0.0574",
         27
        ]
       ],
       "_runs": {
-       "found": 1,
+       "found": 2,
        "of": 2,
        "alt": {}
       }
      },
      {
-      "measure": "Readability",
-      "measure_unit": "years of education",
+      "measure": "Answer readability",
+      "measure_unit": "Years of formal education (gunning-fog index)",
       "outcome_class": "performance",
       "finding_type": {
        "value": "productivity_quality",
        "proposed": null
       },
       "measure_kind": {
-       "value": "other",
+       "value": "rating",
        "proposed": null
       },
       "direction": "down",
-      "subgroup": "Matched sample, by usage intensity",
+      "subgroup": "by usage intensity",
       "horizon": null,
       "measured_on": "output",
       "statistic": null,
@@ -1996,8 +1915,8 @@
       "estimated": false,
       "source": "Table 8, col (3) Readability, row Treatment * Intensity",
       "outcome": "O3",
-      "estimate": "E11_T8_3",
-      "estimand_id": "E11",
+      "estimate": "est_12",
+      "estimand_id": "E10",
       "confidence": {
        "results": {
         "level": "medium",
@@ -2029,28 +1948,28 @@
       "p_reported": null,
       "is_main": true,
       "result_notes": "reference arm; no reference statistics printed",
-      "stats_quote": "who did not employ ChatGPT served as control users",
-      "stats_page": 13,
+      "stats_quote": "we prepared the control group (users who did not use generative AI tools) matching the treatment",
+      "stats_page": 21,
       "effect_quote": null,
       "effect_page": null,
-      "estimate_id": "E11_T8_3",
+      "estimate_id": "est_12",
       "role": "reference",
       "_quote_parts": []
      },
      {
-      "measure": "Readability",
-      "measure_unit": "years of education",
+      "measure": "Answer readability",
+      "measure_unit": "Years of formal education (gunning-fog index)",
       "outcome_class": "performance",
       "finding_type": {
        "value": "productivity_quality",
        "proposed": null
       },
       "measure_kind": {
-       "value": "other",
+       "value": "rating",
        "proposed": null
       },
       "direction": "down",
-      "subgroup": "Matched sample, by usage intensity",
+      "subgroup": "by usage intensity",
       "horizon": null,
       "measured_on": "output",
       "statistic": null,
@@ -2058,8 +1977,8 @@
       "estimated": false,
       "source": "Table 8, col (3) Readability, row Treatment * Intensity",
       "outcome": "O3",
-      "estimate": "E11_T8_3",
-      "estimand_id": "E11",
+      "estimate": "est_12",
+      "estimand_id": "E10",
       "confidence": {
        "results": {
         "level": "medium",
@@ -2072,7 +1991,7 @@
        "value": "interaction",
        "proposed": null
       },
-      "estimand_type": "per_protocol",
+      "estimand_type": "itt",
       "n": null,
       "n_obs": 59194,
       "mean": null,
@@ -2083,582 +2002,38 @@
        "value": "interaction",
        "proposed": null
       },
-      "effect_units": "years of education",
+      "effect_units": null,
       "se": 0.0961,
       "ci_low": null,
       "ci_high": null,
       "p_value": null,
       "p_reported": null,
       "is_main": true,
-      "_cell_as_printed": null,
-      "_se_cell_as_printed": null,
-      "result_notes": "main: Two-way fixed effects DID interaction model with matched sample — It is the main model for examining the moderation effect of usage intensity.",
-      "stats_quote": "Treatment * Intensity | -0.0636 | (0.0961)",
+      "_cell_as_printed": "-0.0636",
+      "_se_cell_as_printed": "(0.0961)",
+      "result_notes": "main: Interaction model on matched sample with fixed effects and controls — Primary model presented in the text for the usage intensity interaction on readability.",
+      "stats_quote": "Treatment * Intensity -0.0210",
       "stats_page": 27,
-      "effect_quote": "Treatment * Intensity | -0.0636 | (0.0961)",
+      "effect_quote": "Treatment * Intensity -0.0210",
       "effect_page": 27,
-      "estimate_id": "E11_T8_3",
+      "estimate_id": "est_12",
       "role": "main",
       "_quote_parts": [
        [
-        "Treatment * Intensity | -0.0636 | (0.0961)",
+        "Treatment * Intensity -0.0210",
         27
        ]
       ],
       "_runs": {
-       "found": 1,
-       "of": 2,
-       "alt": {}
-      }
-     },
-     {
-      "measure": "Difference in answer length from ChatGPT style",
-      "measure_unit": "words",
-      "outcome_class": "performance",
-      "finding_type": {
-       "value": "other",
-       "proposed": null
-      },
-      "measure_kind": {
-       "value": null,
-       "proposed": null
-      },
-      "direction": "neutral",
-      "subgroup": "Full sample",
-      "horizon": "Post-ban",
-      "measured_on": "output",
-      "statistic": null,
-      "cluster_level": null,
-      "estimated": false,
-      "source": "text",
-      "outcome": "O9",
-      "estimate": "E18_text",
-      "estimand_id": "E18",
-      "confidence": {
-       "results": {
-        "level": "medium",
-        "notes": "main; mapped from text"
-       }
-      },
-      "arm": "C2",
-      "vs_arm": null,
-      "contrast_type": {
-       "value": null,
-       "proposed": null
-      },
-      "estimand_type": null,
-      "n": null,
-      "n_obs": null,
-      "mean": null,
-      "sd": null,
-      "effect_reported": null,
-      "effect_value": null,
-      "effect_type": {
-       "value": null,
-       "proposed": null
-      },
-      "effect_units": null,
-      "se": null,
-      "ci_low": null,
-      "ci_high": null,
-      "p_value": null,
-      "p_reported": null,
-      "is_main": true,
-      "result_notes": "reference arm; no reference statistics printed",
-      "stats_quote": "Compared to their pre-ChatGPT writing, the differences in these metrics are reduced by 4.807 (length), 0.0579 (polarity), 0.100 (subjectivity), and 1.868 (readability)",
-      "stats_page": 30,
-      "effect_quote": null,
-      "effect_page": null,
-      "estimate_id": "E18_text",
-      "role": "reference",
-      "_quote_parts": []
-     },
-     {
-      "measure": "Difference in answer length from ChatGPT style",
-      "measure_unit": "words",
-      "outcome_class": "performance",
-      "finding_type": {
-       "value": "other",
-       "proposed": null
-      },
-      "measure_kind": {
-       "value": null,
-       "proposed": null
-      },
-      "direction": "neutral",
-      "subgroup": "Full sample",
-      "horizon": "Post-ban",
-      "measured_on": "output",
-      "statistic": null,
-      "cluster_level": null,
-      "estimated": false,
-      "source": "text",
-      "outcome": "O9",
-      "estimate": "E18_text",
-      "estimand_id": "E18",
-      "confidence": {
-       "results": {
-        "level": "medium",
-        "notes": "main; mapped from text"
-       }
-      },
-      "arm": "T1",
-      "vs_arm": "C2",
-      "contrast_type": {
-       "value": "pre_vs_post",
-       "proposed": null
-      },
-      "estimand_type": "per_protocol",
-      "n": null,
-      "n_obs": null,
-      "mean": null,
-      "sd": null,
-      "effect_reported": "4.807",
-      "effect_value": 4.807,
-      "effect_type": {
-       "value": "mean_difference",
-       "proposed": null
-      },
-      "effect_units": "words",
-      "se": null,
-      "ci_low": null,
-      "ci_high": null,
-      "p_value": null,
-      "p_reported": null,
-      "is_main": true,
-      "_cell_as_printed": null,
-      "_se_cell_as_printed": null,
-      "result_notes": "main: Differences from pre-ChatGPT baseline — Only estimate reported.",
-      "stats_quote": "Compared to their pre -ChatGPT writing, the differences in these metrics are reduced by 4.807 (length), 0.0579 (polarity), 0.100 (subjectivity), and 1.868 (readability), indicating a lasting impact of ChatGPT on their writing style even after its usage is restricted.",
-      "stats_page": 30,
-      "effect_quote": "Compared to their pre -ChatGPT writing, the differences in these metrics are reduced by 4.807 (length), 0.0579 (polarity), 0.100 (subjectivity), and 1.868 (readability), indicating a lasting impact of ChatGPT on their writing style even after its usage is restricted.",
-      "effect_page": 30,
-      "estimate_id": "E18_text",
-      "role": "main",
-      "_quote_parts": [
-       [
-        "Compared to their pre -ChatGPT writing, the differences in these metrics are reduced by 4.807 (length), 0.0579 (polarity), 0.100 (subjectivity), and 1.868 (readability), indicating a lasting impact of ChatGPT on their writing style even after its usage is restricted.",
-        30
-       ]
-      ],
-      "_runs": {
-       "found": 1,
-       "of": 2,
-       "alt": {}
-      }
-     },
-     {
-      "measure": "Difference in polarity from ChatGPT style",
-      "measure_unit": "index",
-      "outcome_class": "performance",
-      "finding_type": {
-       "value": "other",
-       "proposed": null
-      },
-      "measure_kind": {
-       "value": null,
-       "proposed": null
-      },
-      "direction": "neutral",
-      "subgroup": "Full sample",
-      "horizon": "Post-ban",
-      "measured_on": "output",
-      "statistic": null,
-      "cluster_level": null,
-      "estimated": false,
-      "source": "text",
-      "outcome": "O10",
-      "estimate": "E19_text",
-      "estimand_id": "E19",
-      "confidence": {
-       "results": {
-        "level": "medium",
-        "notes": "main; mapped from text"
-       }
-      },
-      "arm": "C2",
-      "vs_arm": null,
-      "contrast_type": {
-       "value": null,
-       "proposed": null
-      },
-      "estimand_type": null,
-      "n": null,
-      "n_obs": null,
-      "mean": null,
-      "sd": null,
-      "effect_reported": null,
-      "effect_value": null,
-      "effect_type": {
-       "value": null,
-       "proposed": null
-      },
-      "effect_units": null,
-      "se": null,
-      "ci_low": null,
-      "ci_high": null,
-      "p_value": null,
-      "p_reported": null,
-      "is_main": true,
-      "result_notes": "reference arm; no reference statistics printed",
-      "stats_quote": "Compared to their pre-ChatGPT writing, the differences in these metrics are reduced by 4.807 (length), 0.0579 (polarity), 0.100 (subjectivity), and 1.868 (readability)",
-      "stats_page": 30,
-      "effect_quote": null,
-      "effect_page": null,
-      "estimate_id": "E19_text",
-      "role": "reference",
-      "_quote_parts": []
-     },
-     {
-      "measure": "Difference in polarity from ChatGPT style",
-      "measure_unit": "index",
-      "outcome_class": "performance",
-      "finding_type": {
-       "value": "other",
-       "proposed": null
-      },
-      "measure_kind": {
-       "value": null,
-       "proposed": null
-      },
-      "direction": "neutral",
-      "subgroup": "Full sample",
-      "horizon": "Post-ban",
-      "measured_on": "output",
-      "statistic": null,
-      "cluster_level": null,
-      "estimated": false,
-      "source": "text",
-      "outcome": "O10",
-      "estimate": "E19_text",
-      "estimand_id": "E19",
-      "confidence": {
-       "results": {
-        "level": "medium",
-        "notes": "main; mapped from text"
-       }
-      },
-      "arm": "T1",
-      "vs_arm": "C2",
-      "contrast_type": {
-       "value": "pre_vs_post",
-       "proposed": null
-      },
-      "estimand_type": "per_protocol",
-      "n": null,
-      "n_obs": null,
-      "mean": null,
-      "sd": null,
-      "effect_reported": "0.0579",
-      "effect_value": 0.0579,
-      "effect_type": {
-       "value": "mean_difference",
-       "proposed": null
-      },
-      "effect_units": "index",
-      "se": null,
-      "ci_low": null,
-      "ci_high": null,
-      "p_value": null,
-      "p_reported": null,
-      "is_main": true,
-      "_cell_as_printed": null,
-      "_se_cell_as_printed": null,
-      "result_notes": "main: Differences from pre-ChatGPT baseline — Only estimate reported.",
-      "stats_quote": "Compared to their pre -ChatGPT writing, the differences in these metrics are reduced by 4.807 (length), 0.0579 (polarity), 0.100 (subjectivity), and 1.868 (readability), indicating a lasting impact of ChatGPT on their writing style even after its usage is restricted.",
-      "stats_page": 30,
-      "effect_quote": "Compared to their pre -ChatGPT writing, the differences in these metrics are reduced by 4.807 (length), 0.0579 (polarity), 0.100 (subjectivity), and 1.868 (readability), indicating a lasting impact of ChatGPT on their writing style even after its usage is restricted.",
-      "effect_page": 30,
-      "estimate_id": "E19_text",
-      "role": "main",
-      "_quote_parts": [
-       [
-        "Compared to their pre -ChatGPT writing, the differences in these metrics are reduced by 4.807 (length), 0.0579 (polarity), 0.100 (subjectivity), and 1.868 (readability), indicating a lasting impact of ChatGPT on their writing style even after its usage is restricted.",
-        30
-       ]
-      ],
-      "_runs": {
-       "found": 1,
-       "of": 2,
-       "alt": {}
-      }
-     },
-     {
-      "measure": "Difference in subjectivity from ChatGPT style",
-      "measure_unit": "index",
-      "outcome_class": "performance",
-      "finding_type": {
-       "value": "other",
-       "proposed": null
-      },
-      "measure_kind": {
-       "value": null,
-       "proposed": null
-      },
-      "direction": "neutral",
-      "subgroup": "Full sample",
-      "horizon": "Post-ban",
-      "measured_on": "output",
-      "statistic": null,
-      "cluster_level": null,
-      "estimated": false,
-      "source": "text",
-      "outcome": "O11",
-      "estimate": "E20_text",
-      "estimand_id": "E20",
-      "confidence": {
-       "results": {
-        "level": "medium",
-        "notes": "main; mapped from text"
-       }
-      },
-      "arm": "C2",
-      "vs_arm": null,
-      "contrast_type": {
-       "value": null,
-       "proposed": null
-      },
-      "estimand_type": null,
-      "n": null,
-      "n_obs": null,
-      "mean": null,
-      "sd": null,
-      "effect_reported": null,
-      "effect_value": null,
-      "effect_type": {
-       "value": null,
-       "proposed": null
-      },
-      "effect_units": null,
-      "se": null,
-      "ci_low": null,
-      "ci_high": null,
-      "p_value": null,
-      "p_reported": null,
-      "is_main": true,
-      "result_notes": "reference arm; no reference statistics printed",
-      "stats_quote": "Compared to their pre-ChatGPT writing, the differences in these metrics are reduced by 4.807 (length), 0.0579 (polarity), 0.100 (subjectivity), and 1.868 (readability)",
-      "stats_page": 30,
-      "effect_quote": null,
-      "effect_page": null,
-      "estimate_id": "E20_text",
-      "role": "reference",
-      "_quote_parts": []
-     },
-     {
-      "measure": "Difference in subjectivity from ChatGPT style",
-      "measure_unit": "index",
-      "outcome_class": "performance",
-      "finding_type": {
-       "value": "other",
-       "proposed": null
-      },
-      "measure_kind": {
-       "value": null,
-       "proposed": null
-      },
-      "direction": "neutral",
-      "subgroup": "Full sample",
-      "horizon": "Post-ban",
-      "measured_on": "output",
-      "statistic": null,
-      "cluster_level": null,
-      "estimated": false,
-      "source": "text",
-      "outcome": "O11",
-      "estimate": "E20_text",
-      "estimand_id": "E20",
-      "confidence": {
-       "results": {
-        "level": "medium",
-        "notes": "main; mapped from text"
-       }
-      },
-      "arm": "T1",
-      "vs_arm": "C2",
-      "contrast_type": {
-       "value": "pre_vs_post",
-       "proposed": null
-      },
-      "estimand_type": "per_protocol",
-      "n": null,
-      "n_obs": null,
-      "mean": null,
-      "sd": null,
-      "effect_reported": "0.100",
-      "effect_value": 0.1,
-      "effect_type": {
-       "value": "mean_difference",
-       "proposed": null
-      },
-      "effect_units": "index",
-      "se": null,
-      "ci_low": null,
-      "ci_high": null,
-      "p_value": null,
-      "p_reported": null,
-      "is_main": true,
-      "_cell_as_printed": null,
-      "_se_cell_as_printed": null,
-      "result_notes": "main: Differences from pre-ChatGPT baseline — Only estimate reported.",
-      "stats_quote": "Compared to their pre -ChatGPT writing, the differences in these metrics are reduced by 4.807 (length), 0.0579 (polarity), 0.100 (subjectivity), and 1.868 (readability), indicating a lasting impact of ChatGPT on their writing style even after its usage is restricted.",
-      "stats_page": 30,
-      "effect_quote": "Compared to their pre -ChatGPT writing, the differences in these metrics are reduced by 4.807 (length), 0.0579 (polarity), 0.100 (subjectivity), and 1.868 (readability), indicating a lasting impact of ChatGPT on their writing style even after its usage is restricted.",
-      "effect_page": 30,
-      "estimate_id": "E20_text",
-      "role": "main",
-      "_quote_parts": [
-       [
-        "Compared to their pre -ChatGPT writing, the differences in these metrics are reduced by 4.807 (length), 0.0579 (polarity), 0.100 (subjectivity), and 1.868 (readability), indicating a lasting impact of ChatGPT on their writing style even after its usage is restricted.",
-        30
-       ]
-      ],
-      "_runs": {
-       "found": 1,
-       "of": 2,
-       "alt": {}
-      }
-     },
-     {
-      "measure": "Difference in readability from ChatGPT style",
-      "measure_unit": "years of education",
-      "outcome_class": "performance",
-      "finding_type": {
-       "value": "other",
-       "proposed": null
-      },
-      "measure_kind": {
-       "value": null,
-       "proposed": null
-      },
-      "direction": "neutral",
-      "subgroup": "Full sample",
-      "horizon": "Post-ban",
-      "measured_on": "output",
-      "statistic": null,
-      "cluster_level": null,
-      "estimated": false,
-      "source": "text",
-      "outcome": "O12",
-      "estimate": "E21_text",
-      "estimand_id": "E21",
-      "confidence": {
-       "results": {
-        "level": "medium",
-        "notes": "main; mapped from text"
-       }
-      },
-      "arm": "C2",
-      "vs_arm": null,
-      "contrast_type": {
-       "value": null,
-       "proposed": null
-      },
-      "estimand_type": null,
-      "n": null,
-      "n_obs": null,
-      "mean": null,
-      "sd": null,
-      "effect_reported": null,
-      "effect_value": null,
-      "effect_type": {
-       "value": null,
-       "proposed": null
-      },
-      "effect_units": null,
-      "se": null,
-      "ci_low": null,
-      "ci_high": null,
-      "p_value": null,
-      "p_reported": null,
-      "is_main": true,
-      "result_notes": "reference arm; no reference statistics printed",
-      "stats_quote": "Compared to their pre-ChatGPT writing, the differences in these metrics are reduced by 4.807 (length), 0.0579 (polarity), 0.100 (subjectivity), and 1.868 (readability)",
-      "stats_page": 30,
-      "effect_quote": null,
-      "effect_page": null,
-      "estimate_id": "E21_text",
-      "role": "reference",
-      "_quote_parts": []
-     },
-     {
-      "measure": "Difference in readability from ChatGPT style",
-      "measure_unit": "years of education",
-      "outcome_class": "performance",
-      "finding_type": {
-       "value": "other",
-       "proposed": null
-      },
-      "measure_kind": {
-       "value": null,
-       "proposed": null
-      },
-      "direction": "neutral",
-      "subgroup": "Full sample",
-      "horizon": "Post-ban",
-      "measured_on": "output",
-      "statistic": null,
-      "cluster_level": null,
-      "estimated": false,
-      "source": "text",
-      "outcome": "O12",
-      "estimate": "E21_text",
-      "estimand_id": "E21",
-      "confidence": {
-       "results": {
-        "level": "medium",
-        "notes": "main; mapped from text"
-       }
-      },
-      "arm": "T1",
-      "vs_arm": "C2",
-      "contrast_type": {
-       "value": "pre_vs_post",
-       "proposed": null
-      },
-      "estimand_type": "per_protocol",
-      "n": null,
-      "n_obs": null,
-      "mean": null,
-      "sd": null,
-      "effect_reported": "1.868",
-      "effect_value": 1.868,
-      "effect_type": {
-       "value": "mean_difference",
-       "proposed": null
-      },
-      "effect_units": "years of education",
-      "se": null,
-      "ci_low": null,
-      "ci_high": null,
-      "p_value": null,
-      "p_reported": null,
-      "is_main": true,
-      "_cell_as_printed": null,
-      "_se_cell_as_printed": null,
-      "result_notes": "main: Differences from pre-ChatGPT baseline — Only estimate reported.",
-      "stats_quote": "Compared to their pre -ChatGPT writing, the differences in these metrics are reduced by 4.807 (length), 0.0579 (polarity), 0.100 (subjectivity), and 1.868 (readability), indicating a lasting impact of ChatGPT on their writing style even after its usage is restricted.",
-      "stats_page": 30,
-      "effect_quote": "Compared to their pre -ChatGPT writing, the differences in these metrics are reduced by 4.807 (length), 0.0579 (polarity), 0.100 (subjectivity), and 1.868 (readability), indicating a lasting impact of ChatGPT on their writing style even after its usage is restricted.",
-      "effect_page": 30,
-      "estimate_id": "E21_text",
-      "role": "main",
-      "_quote_parts": [
-       [
-        "Compared to their pre -ChatGPT writing, the differences in these metrics are reduced by 4.807 (length), 0.0579 (polarity), 0.100 (subjectivity), and 1.868 (readability), indicating a lasting impact of ChatGPT on their writing style even after its usage is restricted.",
-        30
-       ]
-      ],
-      "_runs": {
-       "found": 1,
+       "found": 2,
        "of": 2,
        "alt": {}
       }
      }
     ],
     "_runs": {
-     "found": 2,
-     "of": 2,
+     "found": 3,
+     "of": 3,
      "alt": {}
     }
    }
@@ -2672,7 +2047,7 @@
  "quotes": [
   {
    "path": "study.scale",
-   "quote": "our study sheds light on how generative AI influences individual learning processes and behavioral shifts",
+   "quote": "we focus on understanding the subsequent individual-level impact of prior experience with generative AI usage",
    "page": 7,
    "check": "page"
   },
@@ -2684,37 +2059,37 @@
   },
   {
    "path": "study.identification_strategy",
-   "quote": "we employ a difference-in-differences (DID) estimation strategy",
+   "quote": "we employ a difference-in-differences (DID) estimation strategy, taking advantage of the launch of ChatGPT as a natural experiment.",
    "page": 16,
    "check": "page"
   },
   {
    "path": "study.experimental_design",
-   "quote": "accommodates the switching of treatment for individual users",
+   "quote": "our DID analysis is a special case that accommodates the switching of treatment for individual users",
    "page": 16,
    "check": "page"
   },
   {
    "path": "study.unit_of_analysis",
-   "quote": "considering individual users as the unit of analysis",
+   "quote": "considering individual users as the unit of analysis and days as the time unit.",
    "page": 16,
    "check": "page"
   },
   {
    "path": "study.data_source",
-   "quote": "Our data were drawn directly from the Stack Overflow platform",
+   "quote": "Our data were drawn directly from the Stack Overflow platform between September 1, 2022, and December 4, 2022.",
    "page": 14,
    "check": "page"
   },
   {
    "path": "study.period_start_year",
-   "quote": "between September 1, 2022, and December 4, 2022.",
+   "quote": "Our data were drawn directly from the Stack Overflow platform between September 1, 2022, and December 4, 2022.",
    "page": 14,
    "check": "page"
   },
   {
    "path": "study.period_end_year",
-   "quote": "between September 1, 2022, and December 4, 2022.",
+   "quote": "Our data were drawn directly from the Stack Overflow platform between September 1, 2022, and December 4, 2022.",
    "page": 14,
    "check": "page"
   },
@@ -2726,13 +2101,13 @@
   },
   {
    "path": "study.preregistered",
-   "quote": "The dataset collected contains 3,238,381 questions and 1,254,841 answers from 223,696 users.",
+   "quote": "Our data were drawn directly from the Stack Overflow platform",
    "page": 14,
    "check": "page"
   },
   {
    "path": "study.incentivized",
-   "quote": "Examining the Impact of Generative AI on Users' Voluntary Knowledge Contribution",
+   "quote": "Voluntary knowledge contribution on online platforms has become increasingly important",
    "page": 1,
    "check": "page"
   },
@@ -2750,14 +2125,14 @@
   },
   {
    "path": "study.focus_dimension",
-   "quote": "Does generative AI use affect users' voluntary knowledge contribution regarding the number of answers, answer length, and readability on Q&A platforms?",
-   "page": 3,
+   "quote": "how using generative AI affects users' voluntary knowledge contribution on Q&A platforms",
+   "page": 4,
    "check": "page"
   },
   {
    "path": "tasks[0].task_label",
-   "quote": "This learning process is particularly critical for coding questions, as Stack Overflow users typically seek direct, efficient answers that solve specific programming issues.",
-   "page": 10,
+   "quote": "Stack Overflow is a well-established Q&A platform for developers",
+   "page": 12,
    "check": "page"
   },
   {
@@ -2768,20 +2143,20 @@
   },
   {
    "path": "tasks[0].task_structure",
-   "quote": "To measure the quality of contribution, we use answer length and readability... We also use answer scores, measured by the number of upvotes",
+   "quote": "To measure the quality of contribution, we use answer length and readability",
    "page": 14,
-   "check": "fragments"
+   "check": "page"
   },
   {
    "path": "tasks[0].task_embodiment",
-   "quote": "voluntary knowledge contribution on online platforms",
-   "page": 1,
+   "quote": "Our data were drawn directly from the Stack Overflow platform",
+   "page": 14,
    "check": "page"
   },
   {
    "path": "tasks[0].knowledge_education",
-   "quote": "This learning process is particularly critical for coding questions, as Stack Overflow users typically seek direct, efficient answers that solve specific programming issues.",
-   "page": 10,
+   "quote": "Stack Overflow is a well-established Q&A platform for developers",
+   "page": 12,
    "check": "page"
   },
   {
@@ -2792,26 +2167,26 @@
   },
   {
    "path": "tasks[0].interdependence",
-   "quote": "users generate more answers on a Q&A knowledge platform after using generative AI.",
-   "page": 9,
-   "check": "page"
-  },
-  {
-   "path": "tasks[0].resources_context",
-   "quote": "Our data were drawn directly from the Stack Overflow platform",
+   "quote": "indicate the quality of answers evaluated by other users",
    "page": 14,
    "check": "page"
   },
   {
+   "path": "tasks[0].resources_context",
+   "quote": "Stack Overflow is a well-established Q&A platform for developers",
+   "page": 12,
+   "check": "page"
+  },
+  {
    "path": "tasks[0].arms[0].control_type",
-   "quote": "who did not employ ChatGPT served as control users",
-   "page": 13,
+   "quote": "we prepared the control group (users who did not use generative AI tools) matching the treatment",
+   "page": 21,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[0].sample_population",
-   "quote": "who did not employ ChatGPT served as control users",
-   "page": 13,
+   "quote": "Stack Overflow is a well-established Q&A platform for developers",
+   "page": 12,
    "check": "page"
   },
   {
@@ -2828,7 +2203,7 @@
   },
   {
    "path": "tasks[0].arms[0].sample_representativeness",
-   "quote": "The dataset collected contains 3,238,381 questions and 1,254,841 answers from 223,696 users.",
+   "quote": "Our data were drawn directly from the Stack Overflow platform",
    "page": 14,
    "check": "page"
   },
@@ -2840,14 +2215,14 @@
   },
   {
    "path": "tasks[0].arms[0].n_arm",
-   "quote": "who did not employ ChatGPT served as control users",
-   "page": 13,
+   "quote": "we prepared the control group (users who did not use generative AI tools) matching the treatment",
+   "page": 21,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[0].arm_description",
-   "quote": "who did not employ ChatGPT served as control users",
-   "page": 13,
+   "quote": "we prepared the control group (users who did not use generative AI tools) matching the treatment",
+   "page": 21,
    "check": "page"
   },
   {
@@ -2876,14 +2251,14 @@
   },
   {
    "path": "tasks[0].arms[1].control_type",
-   "quote": "Compared to their pre-ChatGPT writing, the differences in these metrics are reduced by 4.807 (length), 0.0579 (polarity), 0.100 (subjectivity), and 1.868 (readability)",
-   "page": 30,
+   "quote": "Treatmentit It shows whether user i generates similar answers to those produced by generative AI tools on day t.",
+   "page": 14,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[1].sample_population",
-   "quote": "the outcome variable of the treated units in the pretreatment period.",
-   "page": 21,
+   "quote": "users who generated answers similar to those produced by ChatGPT as treated users",
+   "page": 12,
    "check": "page"
   },
   {
@@ -2900,7 +2275,7 @@
   },
   {
    "path": "tasks[0].arms[1].sample_representativeness",
-   "quote": "The dataset collected contains 3,238,381 questions and 1,254,841 answers from 223,696 users.",
+   "quote": "Our data were drawn directly from the Stack Overflow platform",
    "page": 14,
    "check": "page"
   },
@@ -2912,380 +2287,236 @@
   },
   {
    "path": "tasks[0].arms[1].n_arm",
-   "quote": "Compared to their pre-ChatGPT writing, the differences in these metrics are reduced by 4.807 (length), 0.0579 (polarity), 0.100 (subjectivity), and 1.868 (readability)",
-   "page": 30,
-   "check": "page"
-  },
-  {
-   "path": "tasks[0].arms[1].arm_description",
-   "quote": "Compared to their pre-ChatGPT writing, the differences in these metrics are reduced by 4.807 (length), 0.0579 (polarity), 0.100 (subjectivity), and 1.868 (readability)",
-   "page": 30,
-   "check": "page"
-  },
-  {
-   "path": "tasks[0].arms[1].ai_model",
-   "quote": "data from Stack Overflow three months prior to the launch of ChatGPT",
-   "page": 14,
-   "check": "page"
-  },
-  {
-   "path": "tasks[0].arms[1].ai_role",
-   "quote": "data from Stack Overflow three months prior to the launch of ChatGPT",
-   "page": 14,
-   "check": "page"
-  },
-  {
-   "path": "tasks[0].arms[1].is_agentic",
-   "quote": "data from Stack Overflow three months prior to the launch of ChatGPT",
-   "page": 14,
-   "check": "page"
-  },
-  {
-   "path": "tasks[0].arms[1].ai_measure",
-   "quote": "data from Stack Overflow three months prior to the launch of ChatGPT",
-   "page": 14,
-   "check": "page"
-  },
-  {
-   "path": "tasks[0].arms[2].control_type",
-   "quote": "identified users who generated answers similar to those produced by ChatGPT as treated users",
-   "page": 12,
-   "check": "page"
-  },
-  {
-   "path": "tasks[0].arms[2].sample_population",
-   "quote": "we identified users who generated answers similar to those produced by ChatGPT as treated users",
-   "page": 12,
-   "check": "page"
-  },
-  {
-   "path": "tasks[0].arms[2].sample_population_type",
-   "quote": "Stack Overflow is a well-established Q&A platform for developers",
-   "page": 12,
-   "check": "page"
-  },
-  {
-   "path": "tasks[0].arms[2].sample_expertise",
-   "quote": "Stack Overflow is a well-established Q&A platform for developers",
-   "page": 12,
-   "check": "page"
-  },
-  {
-   "path": "tasks[0].arms[2].sample_representativeness",
-   "quote": "The dataset collected contains 3,238,381 questions and 1,254,841 answers from 223,696 users.",
-   "page": 14,
-   "check": "page"
-  },
-  {
-   "path": "tasks[0].arms[2].countries",
-   "quote": "Our data were drawn directly from the Stack Overflow platform",
-   "page": 14,
-   "check": "page"
-  },
-  {
-   "path": "tasks[0].arms[2].n_arm",
-   "quote": "5.1% of observations (=29,478) involve using generative AI to answer questions.",
+   "quote": "From Table 2, the mean value of treatment is 0.051, indicating that 5.1% of observations (=29,478) involve using generative AI to answer questions.",
    "page": 15,
    "check": "page"
   },
   {
-   "path": "tasks[0].arms[2].arm_description",
-   "quote": "identified users who generated answers similar to those produced by ChatGPT as treated users",
+   "path": "tasks[0].arms[1].arm_description",
+   "quote": "Treatmentit It shows whether user i generates similar answers to those produced by generative AI tools on day t.",
+   "page": 14,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[1].ai_model",
+   "quote": "users who generated answers similar to those produced by ChatGPT as treated users",
    "page": 12,
    "check": "page"
   },
   {
-   "path": "tasks[0].arms[2].ai_model",
-   "quote": "using ChatGPT to generate answers",
-   "page": 16,
-   "check": "page"
-  },
-  {
-   "path": "tasks[0].arms[2].ai_role",
-   "quote": "utilizing ChatGPT to provide answers",
+   "path": "tasks[0].arms[1].ai_role",
+   "quote": "users who generated answers similar to those produced by ChatGPT as treated users",
    "page": 12,
    "check": "page"
   },
   {
-   "path": "tasks[0].arms[2].is_agentic",
-   "quote": "utilizing ChatGPT to provide answers",
+   "path": "tasks[0].arms[1].is_agentic",
+   "quote": "users who generated answers similar to those produced by ChatGPT as treated users",
    "page": 12,
    "check": "page"
   },
   {
-   "path": "tasks[0].arms[2].ai_measure",
-   "quote": "using ChatGPT to generate answers",
-   "page": 16,
+   "path": "tasks[0].arms[1].ai_measure",
+   "quote": "We identified users who generated answers similar to those produced by ChatGPT as treated users",
+   "page": 12,
    "check": "page"
   },
   {
    "path": "tasks[0].results[0].stats",
-   "quote": "who did not employ ChatGPT served as control users",
-   "page": 13,
+   "quote": "we prepared the control group (users who did not use generative AI tools) matching the treatment",
+   "page": 21,
    "check": "page"
   },
   {
    "path": "tasks[0].results[1].stats",
-   "quote": "Treatment | 0.155*** | (0.01) | Specifically, we observe that using generative AI tools correlates with users' generation of 16.77% (=exp(0.155)-1) more answers every day, on average.",
+   "quote": "Treatment | 0.155*** | Specifically, we observe that using generative AI tools correlates with users' generation of 16.77% (=exp(0.155)-1) more answers every day, on average.",
    "page": 18,
    "check": "fragments"
   },
   {
    "path": "tasks[0].results[1].effect",
-   "quote": "Treatment | 0.155*** | (0.01) | Specifically, we observe that using generative AI tools correlates with users' generation of 16.77% (=exp(0.155)-1) more answers every day, on average.",
+   "quote": "Treatment | 0.155*** | Specifically, we observe that using generative AI tools correlates with users' generation of 16.77% (=exp(0.155)-1) more answers every day, on average.",
    "page": 18,
    "check": "fragments"
   },
   {
    "path": "tasks[0].results[2].stats",
-   "quote": "Treatment | 0.182*** | (0.01)",
+   "quote": "Treatment | 0.182***",
    "page": 19,
-   "check": "table_cells"
+   "check": "page"
   },
   {
    "path": "tasks[0].results[2].effect",
-   "quote": "Treatment | 0.182*** | (0.01)",
+   "quote": "Treatment | 0.182***",
    "page": 19,
-   "check": "table_cells"
+   "check": "page"
   },
   {
    "path": "tasks[0].results[3].stats",
-   "quote": "who did not employ ChatGPT served as control users",
-   "page": 13,
+   "quote": "we prepared the control group (users who did not use generative AI tools) matching the treatment",
+   "page": 21,
    "check": "page"
   },
   {
    "path": "tasks[0].results[4].stats",
-   "quote": "Treatment | -22.64*** | (0.75) | However, the answer length decreases by 22.64 while answers will be easier to read by reducing the 2.165 years of education needed to understand the answers, on average.",
+   "quote": "Treatment | -22.64*** | However, the answer length decreases by 22.64 while answers will be easier to read by reducing the 2.165 years of education needed to understand the answers, on average.",
    "page": 18,
    "check": "fragments"
   },
   {
    "path": "tasks[0].results[4].effect",
-   "quote": "Treatment | -22.64*** | (0.75) | However, the answer length decreases by 22.64 while answers will be easier to read by reducing the 2.165 years of education needed to understand the answers, on average.",
-   "page": 17,
+   "quote": "Treatment | -22.64*** | However, the answer length decreases by 22.64 while answers will be easier to read by reducing the 2.165 years of education needed to understand the answers, on average.",
+   "page": 18,
    "check": "fragments"
   },
   {
    "path": "tasks[0].results[5].stats",
-   "quote": "Treatment | -22.228*** | (0.96)",
+   "quote": "Treatment | -22.228***",
    "page": 19,
    "check": "table_cells"
   },
   {
    "path": "tasks[0].results[5].effect",
-   "quote": "Treatment | -22.228*** | (0.96)",
+   "quote": "Treatment | -22.228***",
    "page": 19,
    "check": "table_cells"
   },
   {
    "path": "tasks[0].results[6].stats",
-   "quote": "who did not employ ChatGPT served as control users",
-   "page": 13,
+   "quote": "we prepared the control group (users who did not use generative AI tools) matching the treatment",
+   "page": 21,
    "check": "page"
   },
   {
    "path": "tasks[0].results[7].stats",
-   "quote": "Treatment | -2.165*** | (0.21) | However, the answer length decreases by 22.64 while answers will be easier to read by reducing the 2.165 years of education needed to understand the answers, on average.",
+   "quote": "Treatment | -2.165*** | However, the answer length decreases by 22.64 while answers will be easier to read by reducing the 2.165 years of education needed to understand the answers, on average.",
    "page": 18,
    "check": "fragments"
   },
   {
    "path": "tasks[0].results[7].effect",
-   "quote": "Treatment | -2.165*** | (0.21) | However, the answer length decreases by 22.64 while answers will be easier to read by reducing the 2.165 years of education needed to understand the answers, on average.",
+   "quote": "Treatment | -2.165*** | However, the answer length decreases by 22.64 while answers will be easier to read by reducing the 2.165 years of education needed to understand the answers, on average.",
    "page": 18,
    "check": "fragments"
   },
   {
    "path": "tasks[0].results[8].stats",
-   "quote": "Treatment | -2.122*** | (0.32)",
+   "quote": "Treatment | -2.122***",
    "page": 19,
    "check": "table_cells"
   },
   {
    "path": "tasks[0].results[8].effect",
-   "quote": "Treatment | -2.122*** | (0.32)",
+   "quote": "Treatment | -2.122***",
    "page": 19,
    "check": "table_cells"
   },
   {
    "path": "tasks[0].results[9].stats",
-   "quote": "who did not employ ChatGPT served as control users",
-   "page": 13,
+   "quote": "we prepared the control group (users who did not use generative AI tools) matching the treatment",
+   "page": 21,
    "check": "page"
   },
   {
    "path": "tasks[0].results[10].stats",
-   "quote": "Treatment * Cumu_usage 0.296*** -2.582*** -0.490*** (0.00509 | Specifically, when users have a higher cumulative usage , we observe a notable increase in the impact on the logarithm of the number of generated answers, with an average increase of 0.296.",
+   "quote": "Treatment * Cumu_usage | 0.296*** | Specifically, when users have a higher cumulative usage, we observe a notable increase in the impact on the logarithm of the number of generated answers, with an average increase of 0.296.",
    "page": 26,
    "check": "fragments"
   },
   {
    "path": "tasks[0].results[10].effect",
-   "quote": "Treatment * Cumu_usage 0.296*** -2.582*** -0.490*** (0.00509 | Specifically, when users have a higher cumulative usage , we observe a notable increase in the impact on the logarithm of the number of generated answers, with an average increase of 0.296.",
+   "quote": "Treatment * Cumu_usage | 0.296*** | Specifically, when users have a higher cumulative usage, we observe a notable increase in the impact on the logarithm of the number of generated answers, with an average increase of 0.296.",
    "page": 26,
    "check": "fragments"
   },
   {
    "path": "tasks[0].results[11].stats",
-   "quote": "who did not employ ChatGPT served as control users",
-   "page": 13,
+   "quote": "we prepared the control group (users who did not use generative AI tools) matching the treatment",
+   "page": 21,
    "check": "page"
   },
   {
    "path": "tasks[0].results[12].stats",
-   "quote": "Treatment * Cumu_usage 0.296*** -2.582*** -0 | Moreover, the impact on the length and readability of the generated answers also sees an accentuation of 2.582 and 0.490, respectively.",
+   "quote": "Treatment * Cumu_usage 0.296*** -2.582 | Moreover, the impact on the length and readability of the generated answers also sees an accentuation of 2.582 and 0.490, respectively.",
    "page": 26,
    "check": "fragments"
   },
   {
    "path": "tasks[0].results[12].effect",
-   "quote": "Treatment * Cumu_usage 0.296*** -2.582*** -0 | Moreover, the impact on the length and readability of the generated answers also sees an accentuation of 2.582 and 0.490, respectively.",
+   "quote": "Treatment * Cumu_usage 0.296*** -2.582 | Moreover, the impact on the length and readability of the generated answers also sees an accentuation of 2.582 and 0.490, respectively.",
    "page": 26,
    "check": "fragments"
   },
   {
    "path": "tasks[0].results[13].stats",
-   "quote": "who did not employ ChatGPT served as control users",
-   "page": 13,
+   "quote": "we prepared the control group (users who did not use generative AI tools) matching the treatment",
+   "page": 21,
    "check": "page"
   },
   {
    "path": "tasks[0].results[14].stats",
-   "quote": "Treatment * Cumu_usage 0.296*** -2.582*** -0.490*** (0.00509 | Moreover, the impact on the length and readability of the generated answers also sees an accentuation of 2.582 and 0.490, respectively.",
+   "quote": "Treatment * Cumu_usage 0.296*** -2.582*** -0 | Moreover, the impact on the length and readability of the generated answers also sees an accentuation of 2.582 and 0.490, respectively.",
    "page": 26,
    "check": "fragments"
   },
   {
    "path": "tasks[0].results[14].effect",
-   "quote": "Treatment * Cumu_usage 0.296*** -2.582*** -0.490*** (0.00509 | Moreover, the impact on the length and readability of the generated answers also sees an accentuation of 2.582 and 0.490, respectively.",
+   "quote": "Treatment * Cumu_usage 0.296*** -2.582*** -0 | Moreover, the impact on the length and readability of the generated answers also sees an accentuation of 2.582 and 0.490, respectively.",
    "page": 26,
    "check": "fragments"
   },
   {
    "path": "tasks[0].results[15].stats",
-   "quote": "who did not employ ChatGPT served as control users",
-   "page": 13,
+   "quote": "we prepared the control group (users who did not use generative AI tools) matching the treatment",
+   "page": 21,
    "check": "page"
   },
   {
    "path": "tasks[0].results[16].stats",
-   "quote": "Treatment * Intensity -0.0210*** 0.0574 -0.0636 | Specifically, for each unit increase in intensity, we observe a decrease of 0.021 in the impact on the logarithm of the number of generated answers, on average.",
+   "quote": "Treatment * Intensity | -0.0210*** | Specifically, for each unit increase in intensity, we observe a decrease of 0.021 in the impact on the logarithm of the number of generated answers, on average.",
    "page": 28,
    "check": "fragments"
   },
   {
    "path": "tasks[0].results[16].effect",
-   "quote": "Treatment * Intensity -0.0210*** 0.0574 -0.0636 | Specifically, for each unit increase in intensity, we observe a decrease of 0.021 in the impact on the logarithm of the number of generated answers, on average.",
+   "quote": "Treatment * Intensity | -0.0210*** | Specifically, for each unit increase in intensity, we observe a decrease of 0.021 in the impact on the logarithm of the number of generated answers, on average.",
    "page": 28,
    "check": "fragments"
   },
   {
    "path": "tasks[0].results[17].stats",
-   "quote": "who did not employ ChatGPT served as control users",
-   "page": 13,
+   "quote": "we prepared the control group (users who did not use generative AI tools) matching the treatment",
+   "page": 21,
    "check": "page"
   },
   {
    "path": "tasks[0].results[18].stats",
-   "quote": "Treatment * Intensity -0.0210*** 0.0574 -0",
+   "quote": "Treatment * Intensity -0.0210*** 0.0574",
    "page": 27,
    "check": "page"
   },
   {
    "path": "tasks[0].results[18].effect",
-   "quote": "Treatment * Intensity -0.0210*** 0.0574 -0",
+   "quote": "Treatment * Intensity -0.0210*** 0.0574",
    "page": 27,
    "check": "page"
   },
   {
    "path": "tasks[0].results[19].stats",
-   "quote": "who did not employ ChatGPT served as control users",
-   "page": 13,
+   "quote": "we prepared the control group (users who did not use generative AI tools) matching the treatment",
+   "page": 21,
    "check": "page"
   },
   {
    "path": "tasks[0].results[20].stats",
-   "quote": "Treatment * Intensity | -0.0636 | (0.0961)",
+   "quote": "Treatment * Intensity -0.0210",
    "page": 27,
-   "check": "table_cells"
+   "check": "page"
   },
   {
    "path": "tasks[0].results[20].effect",
-   "quote": "Treatment * Intensity | -0.0636 | (0.0961)",
+   "quote": "Treatment * Intensity -0.0210",
    "page": 27,
-   "check": "table_cells"
-  },
-  {
-   "path": "tasks[0].results[21].stats",
-   "quote": "Compared to their pre-ChatGPT writing, the differences in these metrics are reduced by 4.807 (length), 0.0579 (polarity), 0.100 (subjectivity), and 1.868 (readability)",
-   "page": 30,
-   "check": "page"
-  },
-  {
-   "path": "tasks[0].results[22].stats",
-   "quote": "Compared to their pre -ChatGPT writing, the differences in these metrics are reduced by 4.807 (length), 0.0579 (polarity), 0.100 (subjectivity), and 1.868 (readability), indicating a lasting impact of ChatGPT on their writing style even after its usage is restricted.",
-   "page": 30,
-   "check": "page"
-  },
-  {
-   "path": "tasks[0].results[22].effect",
-   "quote": "Compared to their pre -ChatGPT writing, the differences in these metrics are reduced by 4.807 (length), 0.0579 (polarity), 0.100 (subjectivity), and 1.868 (readability), indicating a lasting impact of ChatGPT on their writing style even after its usage is restricted.",
-   "page": 30,
-   "check": "page"
-  },
-  {
-   "path": "tasks[0].results[23].stats",
-   "quote": "Compared to their pre-ChatGPT writing, the differences in these metrics are reduced by 4.807 (length), 0.0579 (polarity), 0.100 (subjectivity), and 1.868 (readability)",
-   "page": 30,
-   "check": "page"
-  },
-  {
-   "path": "tasks[0].results[24].stats",
-   "quote": "Compared to their pre -ChatGPT writing, the differences in these metrics are reduced by 4.807 (length), 0.0579 (polarity), 0.100 (subjectivity), and 1.868 (readability), indicating a lasting impact of ChatGPT on their writing style even after its usage is restricted.",
-   "page": 30,
-   "check": "page"
-  },
-  {
-   "path": "tasks[0].results[24].effect",
-   "quote": "Compared to their pre -ChatGPT writing, the differences in these metrics are reduced by 4.807 (length), 0.0579 (polarity), 0.100 (subjectivity), and 1.868 (readability), indicating a lasting impact of ChatGPT on their writing style even after its usage is restricted.",
-   "page": 30,
-   "check": "page"
-  },
-  {
-   "path": "tasks[0].results[25].stats",
-   "quote": "Compared to their pre-ChatGPT writing, the differences in these metrics are reduced by 4.807 (length), 0.0579 (polarity), 0.100 (subjectivity), and 1.868 (readability)",
-   "page": 30,
-   "check": "page"
-  },
-  {
-   "path": "tasks[0].results[26].stats",
-   "quote": "Compared to their pre -ChatGPT writing, the differences in these metrics are reduced by 4.807 (length), 0.0579 (polarity), 0.100 (subjectivity), and 1.868 (readability), indicating a lasting impact of ChatGPT on their writing style even after its usage is restricted.",
-   "page": 30,
-   "check": "page"
-  },
-  {
-   "path": "tasks[0].results[26].effect",
-   "quote": "Compared to their pre -ChatGPT writing, the differences in these metrics are reduced by 4.807 (length), 0.0579 (polarity), 0.100 (subjectivity), and 1.868 (readability), indicating a lasting impact of ChatGPT on their writing style even after its usage is restricted.",
-   "page": 30,
-   "check": "page"
-  },
-  {
-   "path": "tasks[0].results[27].stats",
-   "quote": "Compared to their pre-ChatGPT writing, the differences in these metrics are reduced by 4.807 (length), 0.0579 (polarity), 0.100 (subjectivity), and 1.868 (readability)",
-   "page": 30,
-   "check": "page"
-  },
-  {
-   "path": "tasks[0].results[28].stats",
-   "quote": "Compared to their pre -ChatGPT writing, the differences in these metrics are reduced by 4.807 (length), 0.0579 (polarity), 0.100 (subjectivity), and 1.868 (readability), indicating a lasting impact of ChatGPT on their writing style even after its usage is restricted.",
-   "page": 30,
-   "check": "page"
-  },
-  {
-   "path": "tasks[0].results[28].effect",
-   "quote": "Compared to their pre -ChatGPT writing, the differences in these metrics are reduced by 4.807 (length), 0.0579 (polarity), 0.100 (subjectivity), and 1.868 (readability), indicating a lasting impact of ChatGPT on their writing style even after its usage is restricted.",
-   "page": 30,
    "check": "page"
   }
  ],
@@ -3297,10 +2528,28 @@
    "message": "n_obs = 578480 is on the cited page but not in the quote"
   },
   {
+   "path": "tasks[0].results[2].effect:se",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "se = 0.01 is on the cited page but not in the quote"
+  },
+  {
    "path": "tasks[0].results[4].effect:n_obs",
    "code": "number_on_page_not_in_quote",
    "severity": "warn",
    "message": "n_obs = 578480 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[4].effect:se",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "se = 0.75 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[5].effect:se",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "se = 0.96 is on the cited page but not in the quote"
   },
   {
    "path": "tasks[0].results[7].effect:n_obs",
@@ -3309,10 +2558,28 @@
    "message": "n_obs = 578480 is on the cited page but not in the quote"
   },
   {
+   "path": "tasks[0].results[7].effect:se",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "se = 0.21 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[8].effect:se",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "se = 0.32 is on the cited page but not in the quote"
+  },
+  {
    "path": "tasks[0].results[10].effect:n_obs",
    "code": "number_on_page_not_in_quote",
    "severity": "warn",
    "message": "n_obs = 59194 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[10].effect:se",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "se = 0.00509 is on the cited page but not in the quote"
   },
   {
    "path": "tasks[0].results[12].effect:n_obs",
@@ -3369,136 +2636,16 @@
    "message": "n_obs = 59194 is on the cited page but not in the quote"
   },
   {
-   "path": "tasks[0].results[3].measure_kind",
-   "code": "other_without_term",
-   "severity": "warn",
-   "message": "measure_kind is other without a proposed term"
+   "path": "tasks[0].results[20].effect:effect_value",
+   "code": "number_not_in_quote",
+   "severity": "fail",
+   "message": "effect_value = -0.0636 does not appear in its quote"
   },
   {
-   "path": "tasks[0].results[4].measure_kind",
-   "code": "other_without_term",
+   "path": "tasks[0].results[20].effect:se",
+   "code": "number_on_page_not_in_quote",
    "severity": "warn",
-   "message": "measure_kind is other without a proposed term"
-  },
-  {
-   "path": "tasks[0].results[5].measure_kind",
-   "code": "other_without_term",
-   "severity": "warn",
-   "message": "measure_kind is other without a proposed term"
-  },
-  {
-   "path": "tasks[0].results[6].measure_kind",
-   "code": "other_without_term",
-   "severity": "warn",
-   "message": "measure_kind is other without a proposed term"
-  },
-  {
-   "path": "tasks[0].results[7].measure_kind",
-   "code": "other_without_term",
-   "severity": "warn",
-   "message": "measure_kind is other without a proposed term"
-  },
-  {
-   "path": "tasks[0].results[8].measure_kind",
-   "code": "other_without_term",
-   "severity": "warn",
-   "message": "measure_kind is other without a proposed term"
-  },
-  {
-   "path": "tasks[0].results[11].measure_kind",
-   "code": "other_without_term",
-   "severity": "warn",
-   "message": "measure_kind is other without a proposed term"
-  },
-  {
-   "path": "tasks[0].results[12].measure_kind",
-   "code": "other_without_term",
-   "severity": "warn",
-   "message": "measure_kind is other without a proposed term"
-  },
-  {
-   "path": "tasks[0].results[13].measure_kind",
-   "code": "other_without_term",
-   "severity": "warn",
-   "message": "measure_kind is other without a proposed term"
-  },
-  {
-   "path": "tasks[0].results[14].measure_kind",
-   "code": "other_without_term",
-   "severity": "warn",
-   "message": "measure_kind is other without a proposed term"
-  },
-  {
-   "path": "tasks[0].results[17].measure_kind",
-   "code": "other_without_term",
-   "severity": "warn",
-   "message": "measure_kind is other without a proposed term"
-  },
-  {
-   "path": "tasks[0].results[18].measure_kind",
-   "code": "other_without_term",
-   "severity": "warn",
-   "message": "measure_kind is other without a proposed term"
-  },
-  {
-   "path": "tasks[0].results[19].measure_kind",
-   "code": "other_without_term",
-   "severity": "warn",
-   "message": "measure_kind is other without a proposed term"
-  },
-  {
-   "path": "tasks[0].results[20].measure_kind",
-   "code": "other_without_term",
-   "severity": "warn",
-   "message": "measure_kind is other without a proposed term"
-  },
-  {
-   "path": "tasks[0].results[21].finding_type",
-   "code": "other_without_term",
-   "severity": "warn",
-   "message": "finding_type is other without a proposed term"
-  },
-  {
-   "path": "tasks[0].results[22].finding_type",
-   "code": "other_without_term",
-   "severity": "warn",
-   "message": "finding_type is other without a proposed term"
-  },
-  {
-   "path": "tasks[0].results[23].finding_type",
-   "code": "other_without_term",
-   "severity": "warn",
-   "message": "finding_type is other without a proposed term"
-  },
-  {
-   "path": "tasks[0].results[24].finding_type",
-   "code": "other_without_term",
-   "severity": "warn",
-   "message": "finding_type is other without a proposed term"
-  },
-  {
-   "path": "tasks[0].results[25].finding_type",
-   "code": "other_without_term",
-   "severity": "warn",
-   "message": "finding_type is other without a proposed term"
-  },
-  {
-   "path": "tasks[0].results[26].finding_type",
-   "code": "other_without_term",
-   "severity": "warn",
-   "message": "finding_type is other without a proposed term"
-  },
-  {
-   "path": "tasks[0].results[27].finding_type",
-   "code": "other_without_term",
-   "severity": "warn",
-   "message": "finding_type is other without a proposed term"
-  },
-  {
-   "path": "tasks[0].results[28].finding_type",
-   "code": "other_without_term",
-   "severity": "warn",
-   "message": "finding_type is other without a proposed term"
+   "message": "se = 0.0961 is on the cited page but not in the quote"
   },
   {
    "severity": "warn",
@@ -3657,7 +2804,7 @@
    "message": "row “Bounty” of Table 8 carries coefficients but no estimate cites it"
   },
   {
-   "severity": "warn",
+   "severity": "info",
    "path": "exhibits[Table 8].panels[0].rows[14]",
    "code": "exhibit_row_unreferenced",
    "message": "row “Repetitive_usage” of Table 8 carries coefficients but no estimate cites it"
@@ -3667,144 +2814,6 @@
    "path": "exhibits[Table 8].panels[0].rows[16]",
    "code": "exhibit_row_unreferenced",
    "message": "row “Constant” of Table 8 carries coefficients but no estimate cites it"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T1]",
-   "code": "grid_gap",
-   "message": "task T1: no estimand for T1 vs C on O9"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T1]",
-   "code": "grid_gap",
-   "message": "task T1: no estimand for T1 vs C on O10"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T1]",
-   "code": "grid_gap",
-   "message": "task T1: no estimand for T1 vs C on O11"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T1]",
-   "code": "grid_gap",
-   "message": "task T1: no estimand for T1 vs C on O12"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T1]",
-   "code": "grid_gap",
-   "message": "task T1: no estimand for T1 vs C2 on O3"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T1]",
-   "code": "grid_gap",
-   "message": "task T1: no estimand for T1 vs C2 on O4"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T1]",
-   "code": "grid_gap",
-   "message": "task T1: no estimand for T1 vs C2 on O2"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T1]",
-   "code": "grid_gap",
-   "message": "task T1: no estimand for T1 vs C2 on O6"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T1]",
-   "code": "grid_gap",
-   "message": "task T1: no estimand for T1 vs C2 on O13"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T1]",
-   "code": "grid_gap",
-   "message": "task T1: no estimand for T1 vs C2 on O1"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T1]",
-   "code": "grid_gap",
-   "message": "task T1: no estimand for T1 vs C2 on O7"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T1]",
-   "code": "grid_gap",
-   "message": "task T1: no estimand for T1 vs C2 on O5"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T1]",
-   "code": "grid_gap",
-   "message": "task T1: no estimand for T1 vs C2 on O8"
-  },
-  {
-   "severity": "warn",
-   "path": "tasks[0].results[10]",
-   "code": "not_in_all_runs",
-   "message": "estimate E5_T7_1 has no counterpart in run r2"
-  },
-  {
-   "severity": "warn",
-   "path": "tasks[0].results[12]",
-   "code": "not_in_all_runs",
-   "message": "estimate E6_T7_2 has no counterpart in run r2"
-  },
-  {
-   "severity": "warn",
-   "path": "tasks[0].results[14]",
-   "code": "not_in_all_runs",
-   "message": "estimate E7_T7_3 has no counterpart in run r2"
-  },
-  {
-   "severity": "warn",
-   "path": "tasks[0].results[16]",
-   "code": "not_in_all_runs",
-   "message": "estimate E9_T8_1 has no counterpart in run r2"
-  },
-  {
-   "severity": "warn",
-   "path": "tasks[0].results[18]",
-   "code": "not_in_all_runs",
-   "message": "estimate E10_T8_2 has no counterpart in run r2"
-  },
-  {
-   "severity": "warn",
-   "path": "tasks[0].results[20]",
-   "code": "not_in_all_runs",
-   "message": "estimate E11_T8_3 has no counterpart in run r2"
-  },
-  {
-   "severity": "warn",
-   "path": "tasks[0].results[22]",
-   "code": "not_in_all_runs",
-   "message": "estimate E18_text has no counterpart in run r2"
-  },
-  {
-   "severity": "warn",
-   "path": "tasks[0].results[24]",
-   "code": "not_in_all_runs",
-   "message": "estimate E19_text has no counterpart in run r2"
-  },
-  {
-   "severity": "warn",
-   "path": "tasks[0].results[26]",
-   "code": "not_in_all_runs",
-   "message": "estimate E20_text has no counterpart in run r2"
-  },
-  {
-   "severity": "warn",
-   "path": "tasks[0].results[28]",
-   "code": "not_in_all_runs",
-   "message": "estimate E21_text has no counterpart in run r2"
   }
  ],
  "stability": {
@@ -3812,20 +2821,20 @@
   "tasks_primary": 1,
   "tasks_run": 1,
   "tasks_matched": 1,
-  "arms_primary": 3,
+  "arms_primary": 2,
   "arms_matched": 2,
-  "outcomes_primary": 13,
-  "outcomes_matched": 3,
-  "estimands_both": 9,
-  "estimands_only_primary": 18,
-  "estimands_only_run": 0,
-  "estimates_primary": 16,
-  "estimates_stable": 6,
+  "outcomes_primary": 14,
+  "outcomes_matched": 14,
+  "estimands_both": 20,
+  "estimands_only_primary": 13,
+  "estimands_only_run": 2,
+  "estimates_primary": 12,
+  "estimates_stable": 12,
   "estimates_differ": 0,
-  "estimates_missing": 10,
-  "estimates_extra_in_run": 7,
+  "estimates_missing": 0,
+  "estimates_extra_in_run": 0,
   "estimates_other_estimand": 0,
-  "share_unstable_estimates": 0.625,
+  "share_unstable_estimates": 0.0,
   "design_agreement": {
    "study": [
     14,
@@ -3839,6 +2848,13 @@
     16,
     16
    ]
+  },
+  "design_majority": {
+   "runs": [
+    "r2",
+    "r3"
+   ],
+   "agree": 34
   }
  }
 }
