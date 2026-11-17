@@ -1,6 +1,6 @@
 # Split extraction, a trial — Who performs better? Exploring the role of generative AI in creativity and brainstorming (f4bc4448815e)
 
-Four passes run 2026-11-04 05:37 with gemini-3.1-pro-preview, prompt version 6c23d30a34+f236623eff; 105,538 input and 69,551 output tokens, about $1.05. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-17 02:04 with gemini-3.1-pro-preview, prompt version 6c23d30a34+afbb8492d2; 105,538 input and 69,551 output tokens, about $1.05. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 

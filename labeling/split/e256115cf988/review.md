@@ -1,6 +1,6 @@
 # Split extraction, a trial — Promotion or substitution? The effect of AI assistants on physician performance in online healthcare platforms (e256115cf988)
 
-Four passes run 2026-11-04 05:37 with gemini-3.1-pro-preview, prompt version 6c23d30a34+f236623eff; 147,077 input and 77,748 output tokens, about $1.23. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-17 02:04 with gemini-3.1-pro-preview, prompt version 6c23d30a34+afbb8492d2; 147,077 input and 77,748 output tokens, about $1.23. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -17,8 +17,8 @@ Four passes run 2026-11-04 05:37 with gemini-3.1-pro-preview, prompt version 6c2
 |---|---|---|---|---|---|---|---|---|---|
 | C | T1 | yes | no_ai_concurrent | Control group (No AI assistant) | Providing online consultations without an AI assistant. | Physicians in the main sample without AI assistants. | 2926 | p. 8 ✓ “while 2,926 physicians were not.” | p. 8 ✓ “Among these physicians, 742 were equipped with AI assistants following the introduction of the feature, while 2,926 physicians were not.” |
 | T1 | T1 |  |  | Treatment group (AI assistant) | Providing online consultations with a physician-specific AI assistant. | Physicians in the main sample with AI assistants. | 742 | p. 8 ✓ “Among these physicians, 742 were equipped with AI assistants following the introduction of the feature” | p. 8 ✓ “Among these physicians, 742 were equipped with AI assistants following the introduction of the feature” |
-| T2 | T2 | yes | no_ai_concurrent | Control group (Expanded sample) | Providing online consultations without an AI assistant in the expanded sample. | Physicians in the expanded sample without AI assistants. | 3034 |  | p. 11 ✓ “In the first week of November 2025, the platform implemented a large-scale rollout of AI assistants, providing a suitable setting for a DID design.” |
-| T3 | T2 |  |  | Treatment group (Expanded sample) | Providing online consultations with a physician-specific AI assistant in the expanded sample. | Physicians in the expanded sample with AI assistants. | 1776 | p. 11 ✓ “Within our sample, 685 high-risk physicians and 1,091 low-risk physicians received the AI assistant feature” | p. 11 ✓ “Within our sample, 685 high-risk physicians and 1,091 low-risk physicians received the AI assistant feature and constituted the treatment group.” |
+| C2 | T2 | yes | no_ai_concurrent | Control group (Expanded sample) | Providing online consultations without an AI assistant in the expanded sample. | Physicians in the expanded sample without AI assistants. | 3034 |  | p. 11 ✓ “In the first week of November 2025, the platform implemented a large-scale rollout of AI assistants, providing a suitable setting for a DID design.” |
+| T2 | T2 |  |  | Treatment group (Expanded sample) | Providing online consultations with a physician-specific AI assistant in the expanded sample. | Physicians in the expanded sample with AI assistants. | 1776 | p. 11 ✓ “Within our sample, 685 high-risk physicians and 1,091 low-risk physicians received the AI assistant feature” | p. 11 ✓ “Within our sample, 685 high-risk physicians and 1,091 low-risk physicians received the AI assistant feature and constituted the treatment group.” |
 
 ### Outcomes
 
@@ -33,12 +33,12 @@ Four passes run 2026-11-04 05:37 with gemini-3.1-pro-preview, prompt version 6c2
 |---|---|---|---|---|---|---|---|---|---|---|
 | E1 | T1 | T1 vs C | O1 | full sample | post-treatment | ai_vs_no_ai | itt | Table 2, Figure 4 | In Providing online consultations (main sample), Treatment group (AI assistant) versus Control group (No AI assistant) on Monthly consultation volume, for full sample, at post-treatment. | p. 10 ✓ “Table 2 presents estimation results examining the effect of the introduction of AI assistants on physician consultation volume.” |
 | E2 | T1 | T1 vs C | O1 | matched sample | post-treatment | ai_vs_no_ai | itt | Table 2, Figure 4 | In Providing online consultations (main sample), Treatment group (AI assistant) versus Control group (No AI assistant) on Monthly consultation volume, for matched sample, at post-treatment. | p. 10 ✓ “Model 2 presents the results of the PSM-DID model, which is consistent with the previous results.” |
-| E3 | T2 | T3 vs T2 | O1 | full expanded sample | post-treatment | ai_vs_no_ai | itt | Table 3, Figure A1 | In Providing online consultations (expanded sample), Treatment group (Expanded sample) versus Control group (Expanded sample) on Monthly consultation volume, for full expanded sample, at post-treatment. | p. 11 ✓ “We re-estimated the DID and PSM-DID models using the full expanded sample as well as subsamples grouped by disease risk.” |
-| E4 | T2 | T3 vs T2 | O1 | matched expanded sample | post-treatment | ai_vs_no_ai | itt | Table 3, Figure A1 | In Providing online consultations (expanded sample), Treatment group (Expanded sample) versus Control group (Expanded sample) on Monthly consultation volume, for matched expanded sample, at post-treatment. | p. 11 ✓ “We re-estimated the DID and PSM-DID models using the full expanded sample as well as subsamples grouped by disease risk.” |
-| E5 | T2 | T3 vs T2 | O1 | high-risk full sample | post-treatment | ai_vs_no_ai | itt | Table 3, Figure A2 | In Providing online consultations (expanded sample), Treatment group (Expanded sample) versus Control group (Expanded sample) on Monthly consultation volume, for high-risk full sample, at post-treatment. | p. 11 ✓ “We re-estimated the DID and PSM-DID models using the full expanded sample as well as subsamples grouped by disease risk.” |
-| E6 | T2 | T3 vs T2 | O1 | high-risk matched sample | post-treatment | ai_vs_no_ai | itt | Table 3, Figure A2 | In Providing online consultations (expanded sample), Treatment group (Expanded sample) versus Control group (Expanded sample) on Monthly consultation volume, for high-risk matched sample, at post-treatment. | p. 11 ✓ “We re-estimated the DID and PSM-DID models using the full expanded sample as well as subsamples grouped by disease risk.” |
-| E7 | T2 | T3 vs T2 | O1 | low-risk full sample | post-treatment | ai_vs_no_ai | itt | Table 3, Figure A2 | In Providing online consultations (expanded sample), Treatment group (Expanded sample) versus Control group (Expanded sample) on Monthly consultation volume, for low-risk full sample, at post-treatment. | p. 11 ✓ “We re-estimated the DID and PSM-DID models using the full expanded sample as well as subsamples grouped by disease risk.” |
-| E8 | T2 | T3 vs T2 | O1 | low-risk matched sample | post-treatment | ai_vs_no_ai | itt | Table 3, Figure A2 | In Providing online consultations (expanded sample), Treatment group (Expanded sample) versus Control group (Expanded sample) on Monthly consultation volume, for low-risk matched sample, at post-treatment. | p. 11 ✓ “We re-estimated the DID and PSM-DID models using the full expanded sample as well as subsamples grouped by disease risk.” |
+| E3 | T2 | T2 vs C2 | O1 | full expanded sample | post-treatment | ai_vs_no_ai | itt | Table 3, Figure A1 | In Providing online consultations (expanded sample), Treatment group (Expanded sample) versus Control group (Expanded sample) on Monthly consultation volume, for full expanded sample, at post-treatment. | p. 11 ✓ “We re-estimated the DID and PSM-DID models using the full expanded sample as well as subsamples grouped by disease risk.” |
+| E4 | T2 | T2 vs C2 | O1 | matched expanded sample | post-treatment | ai_vs_no_ai | itt | Table 3, Figure A1 | In Providing online consultations (expanded sample), Treatment group (Expanded sample) versus Control group (Expanded sample) on Monthly consultation volume, for matched expanded sample, at post-treatment. | p. 11 ✓ “We re-estimated the DID and PSM-DID models using the full expanded sample as well as subsamples grouped by disease risk.” |
+| E5 | T2 | T2 vs C2 | O1 | high-risk full sample | post-treatment | ai_vs_no_ai | itt | Table 3, Figure A2 | In Providing online consultations (expanded sample), Treatment group (Expanded sample) versus Control group (Expanded sample) on Monthly consultation volume, for high-risk full sample, at post-treatment. | p. 11 ✓ “We re-estimated the DID and PSM-DID models using the full expanded sample as well as subsamples grouped by disease risk.” |
+| E6 | T2 | T2 vs C2 | O1 | high-risk matched sample | post-treatment | ai_vs_no_ai | itt | Table 3, Figure A2 | In Providing online consultations (expanded sample), Treatment group (Expanded sample) versus Control group (Expanded sample) on Monthly consultation volume, for high-risk matched sample, at post-treatment. | p. 11 ✓ “We re-estimated the DID and PSM-DID models using the full expanded sample as well as subsamples grouped by disease risk.” |
+| E7 | T2 | T2 vs C2 | O1 | low-risk full sample | post-treatment | ai_vs_no_ai | itt | Table 3, Figure A2 | In Providing online consultations (expanded sample), Treatment group (Expanded sample) versus Control group (Expanded sample) on Monthly consultation volume, for low-risk full sample, at post-treatment. | p. 11 ✓ “We re-estimated the DID and PSM-DID models using the full expanded sample as well as subsamples grouped by disease risk.” |
+| E8 | T2 | T2 vs C2 | O1 | low-risk matched sample | post-treatment | ai_vs_no_ai | itt | Table 3, Figure A2 | In Providing online consultations (expanded sample), Treatment group (Expanded sample) versus Control group (Expanded sample) on Monthly consultation volume, for low-risk matched sample, at post-treatment. | p. 11 ✓ “We re-estimated the DID and PSM-DID models using the full expanded sample as well as subsamples grouped by disease risk.” |
 | E9 | T1 | T1 vs C | O1 | look-ahead PSM matched sample | post-treatment | ai_vs_no_ai | itt | Table 4 | In Providing online consultations (main sample), Treatment group (AI assistant) versus Control group (No AI assistant) on Monthly consultation volume, for look-ahead PSM matched sample, at post-treatment. | p. 12 ✓ “First, to address potential self-selection arising from both the platform’s assignment criteria and physicians’ consent, we conducted a look-ahead PSM (LA-PSM) analysis.” |
 | E10 | T1 | T1 vs C | O1 | one-to-one matched sample | post-treatment | ai_vs_no_ai | itt | Table 4 | In Providing online consultations (main sample), Treatment group (AI assistant) versus Control group (No AI assistant) on Monthly consultation volume, for one-to-one matched sample, at post-treatment. | p. 13 ✓ “Second, to verify that the results are not driven by a specific matching strategy, we re-estimated the model using one-to-one nearest neighbor PSM matching.” |
 | E11 | T1 | T1 vs C | O1 | CEM matched sample | post-treatment | ai_vs_no_ai | itt | Table 4 | In Providing online consultations (main sample), Treatment group (AI assistant) versus Control group (No AI assistant) on Monthly consultation volume, for CEM matched sample, at post-treatment. | p. 13 ✓ “Third, we used the coarsened exact matching (CEM) method to match physician samples and re-estimated the treatment effect.” |
@@ -692,11 +692,11 @@ Event study graphs for subgroups based on disease risk.
 | task_embodiment | "remote" (p. 8 ✗) |
 | task_notes | "Replication of the primary analysis on an expanded sample of both high-risk and low-risk specialties to verify generalizability." |
 
-**Arm T2**
+**Arm C2**
 
 | field | value |
 |---|---|
-| arm_id | "T2" |
+| arm_id | "C2" |
 | arm_label | "Control group (Expanded sample)" |
 | is_baseline | true |
 | control_type | "no_ai_concurrent" (p. 11 ✓) |
@@ -713,11 +713,11 @@ Event study graphs for subgroups based on disease risk.
 | is_agentic | null (p. 11 ✓) |
 | ai_measure | null (p. 11 ✓) |
 
-**Arm T3**
+**Arm T2**
 
 | field | value |
 |---|---|
-| arm_id | "T3" |
+| arm_id | "T2" |
 | arm_label | "Treatment group (Expanded sample)" |
 | is_baseline | false |
 | control_type | null (p. 11 ✓) |
@@ -768,12 +768,12 @@ Event study graphs for subgroups based on disease risk.
 | T1 | T1 | C | Monthly consultation volume | non-first-tier city physicians | post-treatment | main | ✓ |  |  |  | 0.073** | 0.033 | ** | Table 6, col Model 5, row Treat 3 Post |
 | T1 | C |  | Monthly consultation volume | city interaction | post-treatment | reference | ✓ |  |  |  |  |  |  | Table 6, col Model 6, row Treat 3 Post 3 City |
 | T1 | T1 | C | Monthly consultation volume | city interaction | post-treatment | main | ✓ |  |  |  | 0.076* | 0.039 | * | Table 6, col Model 6, row Treat 3 Post 3 City |
-| T2 | T3 | T2 | Monthly consultation volume | full expanded sample | post-treatment | robustness |  |  |  |  | 0.054*** | 0.013 | *** | Table 3, col Model 1, row Treat 3 Post |
-| T2 | T3 | T2 | Monthly consultation volume | matched expanded sample | post-treatment | robustness |  |  |  |  | 0.071** | 0.035 | ** | Table 3, col Model 2, row Treat 3 Post |
-| T2 | T3 | T2 | Monthly consultation volume | high-risk full sample | post-treatment | robustness |  |  |  |  | 0.046** | 0.019 | ** | Table 3, col Model 3, row Treat 3 Post |
-| T2 | T3 | T2 | Monthly consultation volume | high-risk matched sample | post-treatment | robustness |  |  |  |  | 0.100* | 0.051 | * | Table 3, col Model 4, row Treat 3 Post |
-| T2 | T3 | T2 | Monthly consultation volume | low-risk full sample | post-treatment | robustness |  |  |  |  | 0.061*** | 0.017 | *** | Table 3, col Model 5, row Treat 3 Post |
-| T2 | T3 | T2 | Monthly consultation volume | low-risk matched sample | post-treatment | robustness |  |  |  |  | 0.083* | 0.044 | * | Table 3, col Model 6, row Treat 3 Post |
+| T2 | T2 | C2 | Monthly consultation volume | full expanded sample | post-treatment | robustness |  |  |  |  | 0.054*** | 0.013 | *** | Table 3, col Model 1, row Treat 3 Post |
+| T2 | T2 | C2 | Monthly consultation volume | matched expanded sample | post-treatment | robustness |  |  |  |  | 0.071** | 0.035 | ** | Table 3, col Model 2, row Treat 3 Post |
+| T2 | T2 | C2 | Monthly consultation volume | high-risk full sample | post-treatment | robustness |  |  |  |  | 0.046** | 0.019 | ** | Table 3, col Model 3, row Treat 3 Post |
+| T2 | T2 | C2 | Monthly consultation volume | high-risk matched sample | post-treatment | robustness |  |  |  |  | 0.100* | 0.051 | * | Table 3, col Model 4, row Treat 3 Post |
+| T2 | T2 | C2 | Monthly consultation volume | low-risk full sample | post-treatment | robustness |  |  |  |  | 0.061*** | 0.017 | *** | Table 3, col Model 5, row Treat 3 Post |
+| T2 | T2 | C2 | Monthly consultation volume | low-risk matched sample | post-treatment | robustness |  |  |  |  | 0.083* | 0.044 | * | Table 3, col Model 6, row Treat 3 Post |
 
 ### Checks: 8 failing, 75 warnings
 

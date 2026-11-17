@@ -6,21 +6,23 @@
  "model": "gemini-3.1-pro-preview",
  "prompt_hash": "6c23d30a34",
  "run": null,
- "schema_hash": "b5d92dfcbc",
- "extracted_at": "2026-11-04 05:37",
+ "schema_hash": "b5ed1ca67c",
+ "extracted_at": "2026-11-17 02:06",
+ "rescored": true,
  "abstract_withheld": true,
  "n_tasks": 2,
  "n_arms": 5,
  "n_results": 12,
  "quotes_total": 108,
  "quotes_failed": 0,
- "issues_fail": 3,
+ "issues_fail": 2,
  "issues_warn": 12,
  "exhibit_coverage": {
   "coefficient_rows_in_use": 0,
   "referenced": 0,
   "ratio": null
  },
+ "unmatched_reasons": {},
  "usage": {
   "input_tokens": 61289,
   "output_tokens": 19148,
@@ -153,8 +155,7 @@
      "quote": "The experimental group relied on the self-developed VocWriteBench platform... while the control group adopted the traditional manual correction mode",
      "page": 4,
      "proposed": null,
-     "_check": "fragments",
-     "source": "task card"
+     "_check": "fragments"
     },
     "soc_major_group": {
      "value": "not_applicable",
@@ -179,7 +180,7 @@
      "quote": "Completed “Professional English Writing” course; g2 IELTS score <7.0",
      "page": 4,
      "model_quote": "Completed “Professional English Writing” course; IELTS score <7.0",
-     "_check": "snapped"
+     "_check": "page"
     },
     "goal_path_specification": {
      "value": "Write essays and improve them based on feedback.",
@@ -457,7 +458,7 @@
       }
      },
      {
-      "arm_id": "T2",
+      "arm_id": "C2",
       "arm_label": "Pre-intervention baseline",
       "is_baseline": true,
       "control_type": {
@@ -672,6 +673,8 @@
       "p_value": null,
       "p_reported": "<0.001",
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: Independent samples t-test at post-test — It is the primary result reported for writing accuracy comparing experimental to control group at post-test.",
       "stats_quote": "Experimental Group: Post-test scores increased by 37.2% compared to pre-test (pre-test mean=52.6±7.8 vs post-test mean =72.2±6.1), significantly outperforming the control group’s improvement of +12.5% (pre-test mean=51.9±8.2 vs post-test mean =58.4±7.5). Independent sam- ples t-tests demonstrated highly significant inter-group differences (p<0.001, Cohen’s d=1.23, large effect size)",
       "stats_page": 4,
@@ -818,6 +821,8 @@
       "p_value": 0.003,
       "p_reported": null,
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: Independent samples t-test at post-test — It is the main comparison between groups for professional term usage at post-test.",
       "stats_quote": "The experimental group demonstrated a 2.8-fold increase in professional term usage compared to the pre-test (M =3.2 terms per text vs. post- test M=12.1 terms per text), significantly surpassing the control group’s 0.7-fold increase (pre-test M =3.1 vs. post-test M =5.3). This highly significant inter-group difference (p =0.003, Cohen’s d =0.97, large effect size)",
       "stats_page": 4,
@@ -964,6 +969,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: Comparison of correction time — It is the main outcome reported for teacher correction efficiency.",
       "stats_quote": "the experimental group reduced individual correction time from 12.5 minutes in the control group to 4.0 minutes, achieving a 68% time-saving",
       "stats_page": 5,
@@ -1019,7 +1026,7 @@
         "notes": "main; mapped from text"
        }
       },
-      "arm": "T2",
+      "arm": "C2",
       "vs_arm": null,
       "contrast_type": {
        "value": null,
@@ -1087,7 +1094,7 @@
        }
       },
       "arm": "T1",
-      "vs_arm": "T2",
+      "vs_arm": "C2",
       "contrast_type": {
        "value": "pre_vs_post",
        "proposed": null
@@ -1110,6 +1117,8 @@
       "p_value": null,
       "p_reported": "p<0.05",
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: Pre-post comparison for experimental group — It represents the primary finding regarding self-efficacy improvement.",
       "stats_quote": "self-efficacy scale scores rise from 3.2 to 3.8 (+19.4%, p<0.05)",
       "stats_page": 6,
@@ -1249,6 +1258,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: A/B test using two-dimensional adaptation model — It quantifies the main treatment effect on the strategy adoption rate.",
       "stats_quote": "The A/B test based on the two-dimensional adaptation model (Equation 4.2) (Experimental Group n =126, Control Group n =118, Strategy Recommendation as the sole variable) demonstrated a 53% increase in overall adoption rate of algorithmic recommendation strategies",
       "stats_page": 5,
@@ -1293,16 +1304,6 @@
        ]
       ]
      }
-    },
-    "task_label_d": "writing",
-    "task_label_runs": {
-     "found": 2,
-     "of": 2,
-     "alt": {
-      "task_label": []
-     },
-     "settled_by": "two runs",
-     "confidence": 1.0
     }
    },
    {
@@ -1313,8 +1314,7 @@
      "quote": "Comparative experiments (using a test set of 2,000 professional writing errors...)",
      "page": 5,
      "proposed": null,
-     "_check": "page",
-     "source": "task card"
+     "_check": "page"
     },
     "soc_major_group": {
      "value": "not_applicable",
@@ -1384,7 +1384,7 @@
     ],
     "arms": [
      {
-      "arm_id": "T3",
+      "arm_id": "C3",
       "arm_label": "Grammarly",
       "is_baseline": true,
       "control_type": {
@@ -1486,7 +1486,7 @@
       }
      },
      {
-      "arm_id": "T4",
+      "arm_id": "T2",
       "arm_label": "ProWritingBERT",
       "is_baseline": false,
       "control_type": {
@@ -1618,7 +1618,7 @@
         "notes": "main; mapped from text"
        }
       },
-      "arm": "T3",
+      "arm": "C3",
       "vs_arm": null,
       "contrast_type": {
        "value": null,
@@ -1685,8 +1685,8 @@
         "notes": "main; mapped from text"
        }
       },
-      "arm": "T4",
-      "vs_arm": "T3",
+      "arm": "T2",
+      "vs_arm": "C3",
       "contrast_type": {
        "value": "ai_vs_ai",
        "proposed": null
@@ -1709,6 +1709,8 @@
       "p_value": null,
       "p_reported": "p<0.001",
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: Comparative experiments on test set — It evaluates the benchmark accuracy of the proposed model against a baseline.",
       "stats_quote": "Comparative exper- iments (using a test set of 2,000 professional writing errors with the same distribution as Grammarly’s test set) demonstrated that our model achieved an F1 score of 0.926 in scenarios like profes- sional term correction (e.g., [ 10] misuse of stakeholder alignment) and format compliance verification, significantly outperforming Grammarly’s 0.812 (t=7.34, p<0.001).",
       "stats_page": 5,
@@ -1733,16 +1735,6 @@
      "found": 3,
      "of": 3,
      "alt": {}
-    },
-    "task_label_d": "editing_feedback",
-    "task_label_runs": {
-     "found": 2,
-     "of": 2,
-     "alt": {
-      "task_label": []
-     },
-     "settled_by": "two runs",
-     "confidence": 1.0
     }
    }
   ],
@@ -1872,8 +1864,7 @@
    "path": "tasks[0].knowledge_education",
    "quote": "Completed “Professional English Writing” course; g2 IELTS score <7.0",
    "page": 4,
-   "check": "snapped",
-   "model_quote": "Completed “Professional English Writing” course; IELTS score <7.0"
+   "check": "page"
   },
   {
    "path": "tasks[0].goal_path_specification",
@@ -2437,12 +2428,6 @@
   },
   {
    "path": "tasks[0].arms",
-   "code": "several_baselines",
-   "severity": "fail",
-   "message": "more than one baseline arm"
-  },
-  {
-   "path": "tasks[0].arms",
    "code": "n_arm_exceeds_sample",
    "severity": "fail",
    "message": "sum of n_arm 370 exceeds sample_size 244"
@@ -2487,25 +2472,25 @@
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T1 vs T2 on O1"
+   "message": "task T1: no estimand for T1 vs C2 on O3"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T1 vs T2 on O2"
+   "message": "task T1: no estimand for T1 vs C2 on O2"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T1 vs T2 on O3"
+   "message": "task T1: no estimand for T1 vs C2 on O1"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T1 vs T2 on O5"
+   "message": "task T1: no estimand for T1 vs C2 on O5"
   },
   {
    "severity": "warn",

@@ -1,6 +1,6 @@
 # Split extraction, a trial — GenAI Adoption Increases the Density of Knowledge and Collaboration Networks: Evidence from a Field Experiment (7045909b98fa)
 
-Four passes run 2026-11-04 05:35 with gemini-3.1-pro-preview, prompt version 6c23d30a34+f236623eff; 107,595 input and 69,061 output tokens, about $1.04. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-17 02:06 with gemini-3.1-pro-preview, prompt version 6c23d30a34+afbb8492d2; 107,595 input and 69,061 output tokens, about $1.04. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -16,7 +16,7 @@ Four passes run 2026-11-04 05:35 with gemini-3.1-pro-preview, prompt version 6c2
 |---|---|---|---|---|---|---|---|---|---|
 | C | T1 | yes | no_ai_concurrent | Control | Business as usual, relying on traditional methods like manual search in databases, personal expertise, and emailing colleagues. | 17 teams containing generalists, specialists, and managers. | 121 | p. 10 ✓ “In total, 25 teams (197 employees) were randomly selected for the treatment group, and 17 teams (121 employees) for the control group.” | p. 11 ✓ “The teams in the control group continued with business as usual, meaning they did not have access to the AI tool and relied on existing resources and traditional methods for the same tasks” |
 | T1 | T1 |  |  | GenAI Treatment | Access to a grounded GenAI assistant connected to organizational knowledge bases, CRM, and communication data, providing real-time support and knowledge retrieval. | 25 teams containing generalists, specialists, and managers. | 197 | p. 10 ✓ “In total, 25 teams (197 employees) were randomly selected for the treatment group, and 17 teams (121 employees) for the control group.” | p. 9 ✓ “The GenAI tool was customized using RAG to generate grounded models building on GPT-4 and eventually GPT-4o as the foundational model. This produced an AI assistant connected to the organizational knowledge bases and communication data” |
-| T2 | T1 | yes | no_ai_prior | Pre-treatment baseline (AI group) | Baseline work output before the implementation of the grounded GenAI assistant. | Employees in the treatment group prior to the intervention. | 197 | p. 10 ✓ “In total, 25 teams (197 employees) were randomly selected for the treatment group” | p. 11 ✓ “Participants completed a baseline survey prior to the intervention and a nearly identical survey three months later capturing the same key variables. By using identical measures at two points, we were able to track changes over time” |
+| C2 | T1 | yes | no_ai_prior | Pre-treatment baseline (AI group) | Baseline work output before the implementation of the grounded GenAI assistant. | Employees in the treatment group prior to the intervention. | 197 | p. 10 ✓ “In total, 25 teams (197 employees) were randomly selected for the treatment group” | p. 11 ✓ “Participants completed a baseline survey prior to the intervention and a nearly identical survey three months later capturing the same key variables. By using identical measures at two points, we were able to track changes over time” |
 
 ### Outcomes
 
@@ -59,8 +59,8 @@ Four passes run 2026-11-04 05:35 with gemini-3.1-pro-preview, prompt version 6c2
 | E22 | T1 | T1 vs C | O6 | team-level aggregated | 3-month difference | ai_vs_no_ai | itt | Figure 2 | In Daily work tasks, GenAI Treatment versus Control on Collaboration network out-degree centrality, for team-level aggregated, at 3-month difference | p. 14 ✓ “Analyses were conducted at the individual level (N = 316), and we qualitatively replicated the findings using team-level aggregated data (n = 42).” |
 | E23 | T1 | T1 vs C | O7 | team-level aggregated | 3-month difference | ai_vs_no_ai | itt | Figure 2 | In Daily work tasks, GenAI Treatment versus Control on Satisfaction with knowledge access, for team-level aggregated, at 3-month difference | p. 14 ✓ “Analyses were conducted at the individual level (N = 316), and we qualitatively replicated the findings using team-level aggregated data (n = 42).” |
 | E24 | T1 | T1 vs C | O8 | team-level aggregated | 3-month difference | ai_vs_no_ai | itt | Figure 2 | In Daily work tasks, GenAI Treatment versus Control on Number of projects managed, for team-level aggregated, at 3-month difference | p. 14 ✓ “Analyses were conducted at the individual level (N = 316), and we qualitatively replicated the findings using team-level aggregated data (n = 42).” |
-| E25 | T1 | T1 vs T2 | O8 | generalists | 3 months | pre_vs_post | not_applicable |  | In Daily work tasks, GenAI Treatment versus Pre-treatment baseline (AI group) on Number of projects managed, for generalists, at 3 months | p. 18 ✓ “generalists’ output, measured by projects managed, was significantly higher after the implementation of grounded GenAI (MAI.post = 16.30; SDAI.post = 4.63) compared to the baseline output before the implementation” |
-| E26 | T1 | T1 vs T2 | O8 | specialists | 3 months | pre_vs_post | not_applicable |  | In Daily work tasks, GenAI Treatment versus Pre-treatment baseline (AI group) on Number of projects managed, for specialists, at 3 months | p. 18 ✓ “The results for specialists show similar significant patterns after the implementation of grounded GenAI (MAI.post = 5.42; SDAI.post = 3.58) compared to the baseline output before the implementation” |
+| E25 | T1 | T1 vs C2 | O8 | generalists | 3 months | pre_vs_post | not_applicable |  | In Daily work tasks, GenAI Treatment versus Pre-treatment baseline (AI group) on Number of projects managed, for generalists, at 3 months | p. 18 ✓ “generalists’ output, measured by projects managed, was significantly higher after the implementation of grounded GenAI (MAI.post = 16.30; SDAI.post = 4.63) compared to the baseline output before the implementation” |
+| E26 | T1 | T1 vs C2 | O8 | specialists | 3 months | pre_vs_post | not_applicable |  | In Daily work tasks, GenAI Treatment versus Pre-treatment baseline (AI group) on Number of projects managed, for specialists, at 3 months | p. 18 ✓ “The results for specialists show similar significant patterns after the implementation of grounded GenAI (MAI.post = 5.42; SDAI.post = 3.58) compared to the baseline output before the implementation” |
 
 ## b. The exhibits as printed
 
@@ -506,11 +506,11 @@ Numbers found on the page: 20/20.
 | is_agentic | false (p. 9 ✓) |
 | ai_measure | "experimental_access" (p. 10 ✓) |
 
-**Arm T2**
+**Arm C2**
 
 | field | value |
 |---|---|
-| arm_id | "T2" |
+| arm_id | "C2" |
 | arm_label | "Pre-treatment baseline (AI group)" |
 | is_baseline | true |
 | control_type | "no_ai_prior" (p. 11 ✓) |
@@ -547,15 +547,14 @@ Numbers found on the page: 20/20.
 | T1 | T1 | C | Collaboration network out-degree centrality | generalists vs specialists | 3-month difference | main | ✓ |  |  |  | -0.506 |  | > .10 | text |
 | T1 | C |  | Number of projects managed | generalists vs specialists | 3-month difference | reference | ✓ |  |  |  |  |  |  | text |
 | T1 | T1 | C | Number of projects managed | generalists vs specialists | 3-month difference | main | ✓ |  |  |  | 2.48 |  | < .01 | text |
-| T1 | T2 |  | Number of projects managed | generalists | 3 months | reference | ✓ |  | 12.7 | 4.63 |  |  |  | text |
-| T1 | T1 | T2 | Number of projects managed | generalists | 3 months | main | ✓ |  | 16.3 | 4.63 |  |  | < .001 | text |
-| T1 | T2 |  | Number of projects managed | specialists | 3 months | reference | ✓ |  | 4.29 | 3.08 |  |  |  | text |
-| T1 | T1 | T2 | Number of projects managed | specialists | 3 months | main | ✓ |  | 5.42 | 3.58 |  |  | < .001 | text |
+| T1 | C2 |  | Number of projects managed | generalists | 3 months | reference | ✓ |  | 12.7 | 4.63 |  |  |  | text |
+| T1 | T1 | C2 | Number of projects managed | generalists | 3 months | main | ✓ |  | 16.3 | 4.63 |  |  | < .001 | text |
+| T1 | C2 |  | Number of projects managed | specialists | 3 months | reference | ✓ |  | 4.29 | 3.08 |  |  |  | text |
+| T1 | T1 | C2 | Number of projects managed | specialists | 3 months | main | ✓ |  | 5.42 | 3.58 |  |  | < .001 | text |
 
-### Checks: 3 failing, 17 warnings
+### Checks: 2 failing, 17 warnings
 
 - **fail** `study.period_end_year` number_not_in_quote: period_end_year = 2024 does not appear in its quote
-- **fail** `tasks[0].arms` several_baselines: more than one baseline arm
 - **fail** `tasks[0].arms` n_arm_exceeds_sample: sum of n_arm 515 exceeds sample_size 316
 - **warn** `tasks[0].results[0].finding_type` other_without_term: finding_type is other without a proposed term
 - **warn** `tasks[0].results[1].finding_type` other_without_term: finding_type is other without a proposed term
@@ -567,13 +566,13 @@ Numbers found on the page: 20/20.
 - **warn** `tasks[0].results[7].finding_type` other_without_term: finding_type is other without a proposed term
 - **warn** `tasks[0].results[8].finding_type` other_without_term: finding_type is other without a proposed term
 - **warn** `tasks[0].results[9].finding_type` other_without_term: finding_type is other without a proposed term
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs T2 on O4
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs T2 on O6
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs T2 on O7
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs T2 on O1
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs T2 on O2
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs T2 on O3
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs T2 on O5
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O3
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O4
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O2
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O6
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O1
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O7
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O5
 
 ## Stability across runs (primary vs r2)
 

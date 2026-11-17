@@ -1,6 +1,6 @@
 # Split extraction, a trial — Lawyering in the Age of Artificial Intelligence (95494097f36a)
 
-Four passes run 2026-11-04 05:32 with gemini-3.1-pro-preview, prompt version 6c23d30a34+f236623eff; 226,740 input and 52,440 output tokens, about $1.08. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-17 02:05 with gemini-3.1-pro-preview, prompt version 6c23d30a34+afbb8492d2; 226,740 input and 52,440 output tokens, about $1.08. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 

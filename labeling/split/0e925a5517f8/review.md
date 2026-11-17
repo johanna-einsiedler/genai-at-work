@@ -1,6 +1,6 @@
 # Split extraction, a trial — AIDev: Studying AI Coding Agents on GitHub (0e925a5517f8)
 
-Four passes run 2026-11-04 05:26 with gemini-3.1-pro-preview, prompt version 6c23d30a34+f236623eff; 71,406 input and 81,010 output tokens, about $1.11. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-17 02:03 with gemini-3.1-pro-preview, prompt version 6c23d30a34+afbb8492d2; 71,406 input and 81,010 output tokens, about $1.11. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -16,9 +16,9 @@ Four passes run 2026-11-04 05:26 with gemini-3.1-pro-preview, prompt version 6c2
 |---|---|---|---|---|---|---|---|---|---|
 | C | T1 | yes | no_ai_prior | Pre-adoption period | Development prior to the adoption of AI coding agents. | Developers in repositories that later adopted AI agents. | 669 | p. 4 ✓ “Our final dataset comprises 669 developer–repository pairs from 103 treatment repositories” | p. 3 ✓ “For each treatment repository, we define the adoption point as the timestamp of the first observable agent-authored pull request... Behavioral changes are analyzed at the developer level, allowing each developer to serve as their own baseline” |
 | T1 | T1 |  |  | Post-adoption period | Working in a repository after the adoption of AI coding agents. | Developers in repositories that adopted AI agents. | 669 | p. 4 ✓ “Our final dataset comprises 669 developer–repository pairs from 103 treatment repositories” | p. 3 ✓ “For each treatment repository, we define the adoption point as the timestamp of the first observable agent-authored pull request... Behavioral changes are analyzed at the developer level” |
-| T2 | T1 | yes | no_ai_concurrent | Control group (No agents) | Working in a repository without AI coding agent activity. | Developers in repositories with no agent activity. | 228 | p. 4 ✓ “and 228 pairs from 148 control repositories.” | p. 3 ✓ “To distinguish agent-related changes from broader temporal trends, we compare 103 treatment repositories with 148 control repositories that contain no agent activity.” |
-| T3 | T1 | yes | other_ai | Low AI agent exposure | Low exposure to AI agents (≤14 agent PRs). | Developers in repositories with below-median agent activity. |  |  | p. 4 ✓ “We also conduct a dose-response analysis by dividing repositories according to the median level of agent activity (14 PRs)... (low exposure: ≤14 agent PRs” |
-| T4 | T1 |  |  | High AI agent exposure | High exposure to AI agents (>14 agent PRs). | Developers in repositories with above-median agent activity. |  |  | p. 4 ✓ “We also conduct a dose-response analysis by dividing repositories according to the median level of agent activity (14 PRs)... high exposure: >14)” |
+| C2 | T1 | yes | no_ai_concurrent | Control group (No agents) | Working in a repository without AI coding agent activity. | Developers in repositories with no agent activity. | 228 | p. 4 ✓ “and 228 pairs from 148 control repositories.” | p. 3 ✓ “To distinguish agent-related changes from broader temporal trends, we compare 103 treatment repositories with 148 control repositories that contain no agent activity.” |
+| C3 | T1 | yes | other_ai | Low AI agent exposure | Low exposure to AI agents (≤14 agent PRs). | Developers in repositories with below-median agent activity. |  |  | p. 4 ✓ “We also conduct a dose-response analysis by dividing repositories according to the median level of agent activity (14 PRs)... (low exposure: ≤14 agent PRs” |
+| T2 | T1 |  |  | High AI agent exposure | High exposure to AI agents (>14 agent PRs). | Developers in repositories with above-median agent activity. |  |  | p. 4 ✓ “We also conduct a dose-response analysis by dividing repositories according to the median level of agent activity (14 PRs)... high exposure: >14)” |
 
 ### Outcomes
 
@@ -41,28 +41,28 @@ Four passes run 2026-11-04 05:26 with gemini-3.1-pro-preview, prompt version 6c2
 | id | task | arm vs ref | outcome | subgroup | horizon | contrast | estimand type | exhibits | statement | quote |
 |---|---|---|---|---|---|---|---|---|---|---|
 | est_1 | T1 | T1 vs C | out_1 | full sample |  | pre_vs_post | not_applicable | Table 5 | In Software development on GitHub, Post-adoption period versus Pre-adoption period on PR Size, for full sample. | p. 5 ✓ “PR Size. shows no significant change (pad j = 0.805, r = 0.011, negligible).” |
-| est_2 | T1 | T1 vs T2 | out_1 | full sample |  | ai_vs_no_ai | not_applicable | Table 2, Table 5 | In Software development on GitHub, Post-adoption period versus Control group (No agents) on PR Size, for full sample. | p. 5 ✓ “The DiD analysis refines the within-subject findings: only PR description length remains significant when compared against the control group.” |
+| est_2 | T1 | T1 vs C2 | out_1 | full sample |  | ai_vs_no_ai | not_applicable | Table 2, Table 5 | In Software development on GitHub, Post-adoption period versus Control group (No agents) on PR Size, for full sample. | p. 5 ✓ “The DiD analysis refines the within-subject findings: only PR description length remains significant when compared against the control group.” |
 | est_3 | T1 | T1 vs C | out_2 | full sample |  | pre_vs_post | not_applicable | Table 5 | In Software development on GitHub, Post-adoption period versus Pre-adoption period on Files Changed, for full sample. | p. 5 ✓ “Similarly, Files Changed and Commits per PR shows statistically significant within-subject differences (pad j = 0.004 and 0.022, small effects) despite identical medians.” |
-| est_4 | T1 | T1 vs T2 | out_2 | full sample |  | ai_vs_no_ai | not_applicable | Table 2, Table 5 | In Software development on GitHub, Post-adoption period versus Control group (No agents) on Files Changed, for full sample. | p. 5 ✓ “However, this same pattern is observed among control developers in the DiD analysis (Table 2), indicating that it reflects broader ecosystem trends” |
+| est_4 | T1 | T1 vs C2 | out_2 | full sample |  | ai_vs_no_ai | not_applicable | Table 2, Table 5 | In Software development on GitHub, Post-adoption period versus Control group (No agents) on Files Changed, for full sample. | p. 5 ✓ “However, this same pattern is observed among control developers in the DiD analysis (Table 2), indicating that it reflects broader ecosystem trends” |
 | est_5 | T1 | T1 vs C | out_3 | full sample |  | pre_vs_post | not_applicable | Table 5 | In Software development on GitHub, Post-adoption period versus Pre-adoption period on Commits per PR, for full sample. | p. 5 ✓ “Similarly, Files Changed and Commits per PR shows statistically significant within-subject differences (pad j = 0.004 and 0.022, small effects) despite identical medians.” |
-| est_6 | T1 | T1 vs T2 | out_3 | full sample |  | ai_vs_no_ai | not_applicable | Table 2, Table 5 | In Software development on GitHub, Post-adoption period versus Control group (No agents) on Commits per PR, for full sample. | p. 5 ✓ “However, this same pattern is observed among control developers in the DiD analysis (Table 2), indicating that it reflects broader ecosystem trends” |
+| est_6 | T1 | T1 vs C2 | out_3 | full sample |  | ai_vs_no_ai | not_applicable | Table 2, Table 5 | In Software development on GitHub, Post-adoption period versus Control group (No agents) on Commits per PR, for full sample. | p. 5 ✓ “However, this same pattern is observed among control developers in the DiD analysis (Table 2), indicating that it reflects broader ecosystem trends” |
 | est_7 | T1 | T1 vs C | out_4 | full sample |  | pre_vs_post | not_applicable | Table 5 | In Software development on GitHub, Post-adoption period versus Pre-adoption period on PR Description Length, for full sample. | p. 5 ✓ “Additionally, PR Description Length shows the largest effect among all coding effort metrics.” |
-| est_8 | T1 | T1 vs T2 | out_4 | full sample |  | ai_vs_no_ai | not_applicable | Table 2, Table 5 | In Software development on GitHub, Post-adoption period versus Control group (No agents) on PR Description Length, for full sample. | p. 5 ✓ “Treatment developers increase descriptions by +121.5 characters, while control developers show no change” |
-| est_9 | T1 | T4 vs T3 | out_4 | full sample |  | dose | not_applicable |  | In Software development on GitHub, High AI agent exposure versus Low AI agent exposure on PR Description Length, for full sample. | p. 6 ✓ “Low-exposure developers increase description length by +67.5%... while high-exposure developers increase by +107.4%... a difference of +39.8 percentage points.” |
+| est_8 | T1 | T1 vs C2 | out_4 | full sample |  | ai_vs_no_ai | not_applicable | Table 2, Table 5 | In Software development on GitHub, Post-adoption period versus Control group (No agents) on PR Description Length, for full sample. | p. 5 ✓ “Treatment developers increase descriptions by +121.5 characters, while control developers show no change” |
+| est_9 | T1 | T2 vs C3 | out_4 | full sample |  | dose | not_applicable |  | In Software development on GitHub, High AI agent exposure versus Low AI agent exposure on PR Description Length, for full sample. | p. 6 ✓ “Low-exposure developers increase description length by +67.5%... while high-exposure developers increase by +107.4%... a difference of +39.8 percentage points.” |
 | est_10 | T1 | T1 vs C | out_5 | full sample |  | pre_vs_post | not_applicable | Table 5 | In Software development on GitHub, Post-adoption period versus Pre-adoption period on Test File Ratio, for full sample. | p. 6 ✓ “Test File Ratio. The median test file ratio is zero in both periods, indicating that most developers do not include test files in the majority of their PRs. Nevertheless, a statistically significant difference is observed” |
-| est_11 | T1 | T1 vs T2 | out_5 | full sample |  | ai_vs_no_ai | not_applicable | Table 3, Table 5 | In Software development on GitHub, Post-adoption period versus Control group (No agents) on Test File Ratio, for full sample. | p. 7 ✓ “To assess whether these improvements are associated with agent adoption, we perform a DiD analysis (Table 3). All three testing metrics remain significant after DiD validation” |
+| est_11 | T1 | T1 vs C2 | out_5 | full sample |  | ai_vs_no_ai | not_applicable | Table 3, Table 5 | In Software development on GitHub, Post-adoption period versus Control group (No agents) on Test File Ratio, for full sample. | p. 7 ✓ “To assess whether these improvements are associated with agent adoption, we perform a DiD analysis (Table 3). All three testing metrics remain significant after DiD validation” |
 | est_12 | T1 | T1 vs C | out_6 | full sample |  | pre_vs_post | not_applicable | Table 5 | In Software development on GitHub, Post-adoption period versus Pre-adoption period on Co-change Rate, for full sample. | p. 7 ✓ “Similarly, Co-change Rate: The co-change rate increases from a median of 0.150 to 0.200, corresponding to a 33.3% relative increase” |
-| est_13 | T1 | T1 vs T2 | out_6 | full sample |  | ai_vs_no_ai | not_applicable | Table 3, Table 5 | In Software development on GitHub, Post-adoption period versus Control group (No agents) on Co-change Rate, for full sample. | p. 7 ✓ “To assess whether these improvements are associated with agent adoption, we perform a DiD analysis (Table 3). All three testing metrics remain significant after DiD validation” |
+| est_13 | T1 | T1 vs C2 | out_6 | full sample |  | ai_vs_no_ai | not_applicable | Table 3, Table 5 | In Software development on GitHub, Post-adoption period versus Control group (No agents) on Co-change Rate, for full sample. | p. 7 ✓ “To assess whether these improvements are associated with agent adoption, we perform a DiD analysis (Table 3). All three testing metrics remain significant after DiD validation” |
 | est_14 | T1 | T1 vs C | out_7 | full sample |  | pre_vs_post | not_applicable | Table 5 | In Software development on GitHub, Post-adoption period versus Pre-adoption period on Production-Conditioned Co-change Rate, for full sample. | p. 7 ✓ “Additionally, Production-Conditioned Co-change Rate: When restricted to PRs that modify production code, the co-change rate increases from 0.211 to 0.231” |
-| est_15 | T1 | T1 vs T2 | out_7 | full sample |  | ai_vs_no_ai | not_applicable | Table 3, Table 5 | In Software development on GitHub, Post-adoption period versus Control group (No agents) on Production-Conditioned Co-change Rate, for full sample. | p. 7 ✓ “To assess whether these improvements are associated with agent adoption, we perform a DiD analysis (Table 3). All three testing metrics remain significant after DiD validation” |
+| est_15 | T1 | T1 vs C2 | out_7 | full sample |  | ai_vs_no_ai | not_applicable | Table 3, Table 5 | In Software development on GitHub, Post-adoption period versus Control group (No agents) on Production-Conditioned Co-change Rate, for full sample. | p. 7 ✓ “To assess whether these improvements are associated with agent adoption, we perform a DiD analysis (Table 3). All three testing metrics remain significant after DiD validation” |
 | est_16 | T1 | T1 vs C | out_8 | full sample |  | pre_vs_post | not_applicable | Table 5 | In Software development on GitHub, Post-adoption period versus Pre-adoption period on Inline Review Comments, for full sample. | p. 8 ✓ “Inline Review Comments. The median number of inline comments per review decreases from 5.0 to 4.0” |
-| est_17 | T1 | T1 vs T2 | out_8 | full sample |  | ai_vs_no_ai | not_applicable | Table 4, Table 5 | In Software development on GitHub, Post-adoption period versus Control group (No agents) on Inline Review Comments, for full sample. | p. 8 ✓ “To determine whether these changes are attributable to agent adoption, we perform a DiD analysis (Table 4). However, the DiD results change this interpretation.” |
+| est_17 | T1 | T1 vs C2 | out_8 | full sample |  | ai_vs_no_ai | not_applicable | Table 4, Table 5 | In Software development on GitHub, Post-adoption period versus Control group (No agents) on Inline Review Comments, for full sample. | p. 8 ✓ “To determine whether these changes are attributable to agent adoption, we perform a DiD analysis (Table 4). However, the DiD results change this interpretation.” |
 | est_18 | T1 | T1 vs C | out_9 | full sample |  | pre_vs_post | not_applicable | Table 5 | In Software development on GitHub, Post-adoption period versus Pre-adoption period on Review Turnaround Time, for full sample. | p. 8 ✓ “Review Turnaround Time: Median turnaround time decreases from 20.43 to 16.75 hours” |
-| est_19 | T1 | T1 vs T2 | out_9 | full sample |  | ai_vs_no_ai | not_applicable | Table 4, Table 5 | In Software development on GitHub, Post-adoption period versus Control group (No agents) on Review Turnaround Time, for full sample. | p. 8 ✓ “To determine whether these changes are attributable to agent adoption, we perform a DiD analysis (Table 4). However, the DiD results change this interpretation.” |
+| est_19 | T1 | T1 vs C2 | out_9 | full sample |  | ai_vs_no_ai | not_applicable | Table 4, Table 5 | In Software development on GitHub, Post-adoption period versus Control group (No agents) on Review Turnaround Time, for full sample. | p. 8 ✓ “To determine whether these changes are attributable to agent adoption, we perform a DiD analysis (Table 4). However, the DiD results change this interpretation.” |
 | est_20 | T1 | T1 vs C | out_10 | full sample |  | pre_vs_post | not_applicable | Table 5 | In Software development on GitHub, Post-adoption period versus Pre-adoption period on Changes Requested Ratio, for full sample. | p. 8 ✓ “Changes Requested: The proportion of reviews requesting changes declines (3.5% → 2.6%, pad j < 0.001, r = 0.259).” |
-| est_21 | T1 | T1 vs T2 | out_10 | full sample |  | ai_vs_no_ai | not_applicable | Table 4, Table 5 | In Software development on GitHub, Post-adoption period versus Control group (No agents) on Changes Requested Ratio, for full sample. | p. 8 ✓ “To determine whether these changes are attributable to agent adoption, we perform a DiD analysis (Table 4). However, the DiD results change this interpretation.” |
+| est_21 | T1 | T1 vs C2 | out_10 | full sample |  | ai_vs_no_ai | not_applicable | Table 4, Table 5 | In Software development on GitHub, Post-adoption period versus Control group (No agents) on Changes Requested Ratio, for full sample. | p. 8 ✓ “To determine whether these changes are attributable to agent adoption, we perform a DiD analysis (Table 4). However, the DiD results change this interpretation.” |
 | est_22 | T1 | T1 vs C | out_11 | full sample |  | pre_vs_post | not_applicable | Table 5 | In Software development on GitHub, Post-adoption period versus Pre-adoption period on Approval Rate, for full sample. | p. 8 ✓ “Approval Rate: The approval rate increases from 0.333 to 0.441 (+32.2%, pad j < 0.001, r = 0.411), representing the strongest within-subject effect in review behavior.” |
-| est_23 | T1 | T1 vs T2 | out_11 | full sample |  | ai_vs_no_ai | not_applicable | Table 4, Table 5 | In Software development on GitHub, Post-adoption period versus Control group (No agents) on Approval Rate, for full sample. | p. 8 ✓ “To determine whether these changes are attributable to agent adoption, we perform a DiD analysis (Table 4). However, the DiD results change this interpretation.” |
+| est_23 | T1 | T1 vs C2 | out_11 | full sample |  | ai_vs_no_ai | not_applicable | Table 4, Table 5 | In Software development on GitHub, Post-adoption period versus Control group (No agents) on Approval Rate, for full sample. | p. 8 ✓ “To determine whether these changes are attributable to agent adoption, we perform a DiD analysis (Table 4). However, the DiD results change this interpretation.” |
 
 ## b. The exhibits as printed
 
@@ -480,11 +480,11 @@ The figure contains boxplots showcasing distributions without labeled estimated 
 | is_agentic | true (p. 1 ✓) |
 | ai_measure | "adoption" (p. 2 ✓) |
 
-**Arm T2**
+**Arm C2**
 
 | field | value |
 |---|---|
-| arm_id | "T2" |
+| arm_id | "C2" |
 | arm_label | "Control group (No agents)" |
 | is_baseline | true |
 | control_type | "no_ai_concurrent" (p. 3 ✓) |
@@ -501,11 +501,11 @@ The figure contains boxplots showcasing distributions without labeled estimated 
 | is_agentic | null (p. 3 ✓) |
 | ai_measure | null (p. 3 ✓) |
 
-**Arm T3**
+**Arm C3**
 
 | field | value |
 |---|---|
-| arm_id | "T3" |
+| arm_id | "C3" |
 | arm_label | "Low AI agent exposure" |
 | is_baseline | true |
 | control_type | "other_ai" (p. 4 ✓) |
@@ -522,11 +522,11 @@ The figure contains boxplots showcasing distributions without labeled estimated 
 | is_agentic | true (p. 6 ✓) |
 | ai_measure | "observed_usage" (p. 6 ✓) |
 
-**Arm T4**
+**Arm T2**
 
 | field | value |
 |---|---|
-| arm_id | "T4" |
+| arm_id | "T2" |
 | arm_label | "High AI agent exposure" |
 | is_baseline | false |
 | control_type | null (p. 4 ✓) |
@@ -554,109 +554,75 @@ The figure contains boxplots showcasing distributions without labeled estimated 
 | T1 | C |  | PR Size | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 5, col r, row PR Size |
 | T1 | T1 | C | PR Size | full sample |  | main | ✓ |  |  |  | 0.011 |  | 0.805 | Table 5, col r, row PR Size |
 | T1 | T1 | C | PR Size | full sample |  | supporting |  |  |  |  | +0.0 |  |  | Table 2, col T reat. ∆, row PR Size |
-| T1 | T2 |  | PR Size | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 2, col DiD, row PR Size |
-| T1 | T1 | T2 | PR Size | full sample |  | main | ✓ |  |  |  | +10.5 |  | 0.053 | Table 2, col DiD, row PR Size |
-| T1 | T1 | T2 | PR Size | full sample |  | supporting |  |  |  |  |  |  | 0.053 | Table 5, col p DiD, row PR Size |
+| T1 | C2 |  | PR Size | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 2, col DiD, row PR Size |
+| T1 | T1 | C2 | PR Size | full sample |  | main | ✓ |  |  |  | +10.5 |  | 0.053 | Table 2, col DiD, row PR Size |
+| T1 | T1 | C2 | PR Size | full sample |  | supporting |  |  |  |  |  |  | 0.053 | Table 5, col p DiD, row PR Size |
 | T1 | C |  | Files Changed | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 5, col r, row Files Changed |
 | T1 | T1 | C | Files Changed | full sample |  | main | ✓ |  |  |  | 0.154 |  | 0.004 | Table 5, col r, row Files Changed |
 | T1 | T1 | C | Files Changed | full sample |  | supporting |  |  |  |  | +0.0 |  |  | Table 2, col T reat. ∆, row Files Changed |
-| T1 | T2 |  | Files Changed | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 2, col DiD, row Files Changed |
-| T1 | T1 | T2 | Files Changed | full sample |  | main | ✓ |  |  |  | +0.0 |  | 0.877 | Table 2, col DiD, row Files Changed |
-| T1 | T1 | T2 | Files Changed | full sample |  | supporting |  |  |  |  |  |  | 0.877 | Table 5, col p DiD, row Files Changed |
+| T1 | C2 |  | Files Changed | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 2, col DiD, row Files Changed |
+| T1 | T1 | C2 | Files Changed | full sample |  | main | ✓ |  |  |  | +0.0 |  | 0.877 | Table 2, col DiD, row Files Changed |
+| T1 | T1 | C2 | Files Changed | full sample |  | supporting |  |  |  |  |  |  | 0.877 | Table 5, col p DiD, row Files Changed |
 | T1 | C |  | Commits per PR | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 5, col r, row Commits/PR |
 | T1 | T1 | C | Commits per PR | full sample |  | main | ✓ |  |  |  | 0.121 |  | 0.022 | Table 5, col r, row Commits/PR |
 | T1 | T1 | C | Commits per PR | full sample |  | supporting |  |  |  |  | +0.0 |  |  | Table 2, col T reat. ∆, row Commits/PR |
-| T1 | T2 |  | Commits per PR | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 2, col DiD, row Commits/PR |
-| T1 | T1 | T2 | Commits per PR | full sample |  | main | ✓ |  |  |  | +0.0 |  | 0.836 | Table 2, col DiD, row Commits/PR |
-| T1 | T1 | T2 | Commits per PR | full sample |  | supporting |  |  |  |  |  |  | 0.836 | Table 5, col p DiD, row Commits/PR |
+| T1 | C2 |  | Commits per PR | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 2, col DiD, row Commits/PR |
+| T1 | T1 | C2 | Commits per PR | full sample |  | main | ✓ |  |  |  | +0.0 |  | 0.836 | Table 2, col DiD, row Commits/PR |
+| T1 | T1 | C2 | Commits per PR | full sample |  | supporting |  |  |  |  |  |  | 0.836 | Table 5, col p DiD, row Commits/PR |
 | T1 | C |  | PR Description Length | full sample |  | reference | ✓ |  | 304.0 |  |  |  |  | Table 5, col r, row PR Description |
 | T1 | T1 | C | PR Description Length | full sample |  | main | ✓ |  | 537.5 |  | 0.561 |  | <.001 | Table 5, col r, row PR Description |
 | T1 | T1 | C | PR Description Length | full sample |  | supporting |  |  |  |  | +121.5 |  |  | Table 2, col T reat. ∆, row PR Description |
-| T1 | T2 |  | PR Description Length | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 2, col DiD, row PR Description |
-| T1 | T1 | T2 | PR Description Length | full sample |  | main | ✓ |  |  |  | +121.5 |  | <0.001 | Table 2, col DiD, row PR Description |
-| T1 | T1 | T2 | PR Description Length | full sample |  | supporting |  |  |  |  |  |  | <.001 | Table 5, col p DiD, row PR Description |
-| T1 | T3 |  | PR Description Length | full sample |  | reference | ✓ |  | 67.5 |  |  |  |  | text |
-| T1 | T4 | T3 | PR Description Length | full sample |  | main | ✓ |  | 107.4 |  | +39.8 |  |  | text |
+| T1 | C2 |  | PR Description Length | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 2, col DiD, row PR Description |
+| T1 | T1 | C2 | PR Description Length | full sample |  | main | ✓ |  |  |  | +121.5 |  | <0.001 | Table 2, col DiD, row PR Description |
+| T1 | T1 | C2 | PR Description Length | full sample |  | supporting |  |  |  |  |  |  | <.001 | Table 5, col p DiD, row PR Description |
+| T1 | C3 |  | PR Description Length | full sample |  | reference | ✓ |  | 67.5 |  |  |  |  | text |
+| T1 | T2 | C3 | PR Description Length | full sample |  | main | ✓ |  | 107.4 |  | +39.8 |  |  | text |
 | T1 | C |  | Test File Ratio | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 5, col r, row Test File Ratio |
 | T1 | T1 | C | Test File Ratio | full sample |  | main | ✓ |  |  |  | 0.203 |  | 0.021 | Table 5, col r, row Test File Ratio |
 | T1 | T1 | C | Test File Ratio | full sample |  | supporting |  |  |  |  | 0.0 |  |  | Table 3, col T reat. ∆, row Test File Ratio |
-| T1 | T2 |  | Test File Ratio | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 3, col DiD, row Test File Ratio |
-| T1 | T1 | T2 | Test File Ratio | full sample |  | main | ✓ |  |  |  | 0.0 |  | <0.001 | Table 3, col DiD, row Test File Ratio |
-| T1 | T1 | T2 | Test File Ratio | full sample |  | supporting |  |  |  |  |  |  | <.001 | Table 5, col p DiD, row Test File Ratio |
+| T1 | C2 |  | Test File Ratio | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 3, col DiD, row Test File Ratio |
+| T1 | T1 | C2 | Test File Ratio | full sample |  | main | ✓ |  |  |  | 0.0 |  | <0.001 | Table 3, col DiD, row Test File Ratio |
+| T1 | T1 | C2 | Test File Ratio | full sample |  | supporting |  |  |  |  |  |  | <.001 | Table 5, col p DiD, row Test File Ratio |
 | T1 | C |  | Co-change Rate | full sample |  | reference | ✓ |  | 0.15 |  |  |  |  | Table 5, col r, row Co-change Rate |
 | T1 | T1 | C | Co-change Rate | full sample |  | main | ✓ |  | 0.2 |  | 0.144 |  | 0.008 | Table 5, col r, row Co-change Rate |
 | T1 | T1 | C | Co-change Rate | full sample |  | supporting |  |  |  |  | 0.0 |  |  | Table 3, col T reat. ∆, row Co-change Rate |
-| T1 | T2 |  | Co-change Rate | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 3, col DiD, row Co-change Rate |
-| T1 | T1 | T2 | Co-change Rate | full sample |  | main | ✓ |  |  |  | 0.0 |  | <0.001 | Table 3, col DiD, row Co-change Rate |
-| T1 | T1 | T2 | Co-change Rate | full sample |  | supporting |  |  |  |  |  |  | <.001 | Table 5, col p DiD, row Co-change Rate |
+| T1 | C2 |  | Co-change Rate | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 3, col DiD, row Co-change Rate |
+| T1 | T1 | C2 | Co-change Rate | full sample |  | main | ✓ |  |  |  | 0.0 |  | <0.001 | Table 3, col DiD, row Co-change Rate |
+| T1 | T1 | C2 | Co-change Rate | full sample |  | supporting |  |  |  |  |  |  | <.001 | Table 5, col p DiD, row Co-change Rate |
 | T1 | C |  | Production-Conditioned Co-change Rate | full sample |  | reference | ✓ |  | 0.211 |  |  |  |  | Table 5, col r, row Prod. Co-change |
 | T1 | T1 | C | Production-Conditioned Co-change Rate | full sample |  | main | ✓ |  | 0.231 |  | 0.137 |  | 0.01 | Table 5, col r, row Prod. Co-change |
 | T1 | T1 | C | Production-Conditioned Co-change Rate | full sample |  | supporting |  |  |  |  | 0.0 |  |  | Table 3, col T reat. ∆, row Prod. Co-change |
-| T1 | T2 |  | Production-Conditioned Co-change Rate | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 3, col DiD, row Prod. Co-change |
-| T1 | T1 | T2 | Production-Conditioned Co-change Rate | full sample |  | main | ✓ |  |  |  | 0.0 |  | 0.006 | Table 3, col DiD, row Prod. Co-change |
-| T1 | T1 | T2 | Production-Conditioned Co-change Rate | full sample |  | supporting |  |  |  |  |  |  | 0.006 | Table 5, col p DiD, row Prod. Co-change |
+| T1 | C2 |  | Production-Conditioned Co-change Rate | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 3, col DiD, row Prod. Co-change |
+| T1 | T1 | C2 | Production-Conditioned Co-change Rate | full sample |  | main | ✓ |  |  |  | 0.0 |  | 0.006 | Table 3, col DiD, row Prod. Co-change |
+| T1 | T1 | C2 | Production-Conditioned Co-change Rate | full sample |  | supporting |  |  |  |  |  |  | 0.006 | Table 5, col p DiD, row Prod. Co-change |
 | T1 | C |  | Inline Review Comments | full sample |  | reference | ✓ |  | 5.0 |  |  |  |  | Table 5, col r, row Inline Comments |
 | T1 | T1 | C | Inline Review Comments | full sample |  | main | ✓ |  | 4.0 |  | 0.244 |  | <.001 | Table 5, col r, row Inline Comments |
 | T1 | T1 | C | Inline Review Comments | full sample |  | supporting |  |  |  |  | −1.00 |  |  | Table 4, col T reat. ∆, row Inline Comments |
-| T1 | T2 |  | Inline Review Comments | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 4, col DiD, row Inline Comments |
-| T1 | T1 | T2 | Inline Review Comments | full sample |  | main | ✓ |  |  |  | −1.00 |  | 0.649 | Table 4, col DiD, row Inline Comments |
-| T1 | T1 | T2 | Inline Review Comments | full sample |  | supporting |  |  |  |  |  |  | 0.649 | Table 5, col p DiD, row Inline Comments |
+| T1 | C2 |  | Inline Review Comments | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 4, col DiD, row Inline Comments |
+| T1 | T1 | C2 | Inline Review Comments | full sample |  | main | ✓ |  |  |  | −1.00 |  | 0.649 | Table 4, col DiD, row Inline Comments |
+| T1 | T1 | C2 | Inline Review Comments | full sample |  | supporting |  |  |  |  |  |  | 0.649 | Table 5, col p DiD, row Inline Comments |
 | T1 | C |  | Review Turnaround Time | full sample |  | reference | ✓ |  | 20.43 |  |  |  |  | Table 5, col r, row Turnaround |
 | T1 | T1 | C | Review Turnaround Time | full sample |  | main | ✓ |  | 16.75 |  | 0.192 |  | <.001 | Table 5, col r, row Turnaround |
 | T1 | T1 | C | Review Turnaround Time | full sample |  | supporting |  |  |  |  | −1.59 |  |  | Table 4, col T reat. ∆, row Turnaround (h) |
-| T1 | T2 |  | Review Turnaround Time | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 4, col DiD, row Turnaround (h) |
-| T1 | T1 | T2 | Review Turnaround Time | full sample |  | main | ✓ |  |  |  | −1.54 |  | 0.09 | Table 4, col DiD, row Turnaround (h) |
-| T1 | T1 | T2 | Review Turnaround Time | full sample |  | supporting |  |  |  |  |  |  | 0.09 | Table 5, col p DiD, row Turnaround |
+| T1 | C2 |  | Review Turnaround Time | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 4, col DiD, row Turnaround (h) |
+| T1 | T1 | C2 | Review Turnaround Time | full sample |  | main | ✓ |  |  |  | −1.54 |  | 0.09 | Table 4, col DiD, row Turnaround (h) |
+| T1 | T1 | C2 | Review Turnaround Time | full sample |  | supporting |  |  |  |  |  |  | 0.09 | Table 5, col p DiD, row Turnaround |
 | T1 | C |  | Changes Requested Ratio | full sample |  | reference | ✓ |  | 0.035 |  |  |  |  | Table 5, col r, row Changes Req’d |
 | T1 | T1 | C | Changes Requested Ratio | full sample |  | main | ✓ |  | 0.026 |  | 0.259 |  | <.001 | Table 5, col r, row Changes Req’d |
 | T1 | T1 | C | Changes Requested Ratio | full sample |  | supporting |  |  |  |  | +0.00 |  |  | Table 4, col T reat. ∆, row Changes Req’d |
-| T1 | T2 |  | Changes Requested Ratio | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 4, col DiD, row Changes Req’d |
-| T1 | T1 | T2 | Changes Requested Ratio | full sample |  | main | ✓ |  |  |  | +0.00 |  | 0.828 | Table 4, col DiD, row Changes Req’d |
-| T1 | T1 | T2 | Changes Requested Ratio | full sample |  | supporting |  |  |  |  |  |  | 0.828 | Table 5, col p DiD, row Changes Req’d |
+| T1 | C2 |  | Changes Requested Ratio | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 4, col DiD, row Changes Req’d |
+| T1 | T1 | C2 | Changes Requested Ratio | full sample |  | main | ✓ |  |  |  | +0.00 |  | 0.828 | Table 4, col DiD, row Changes Req’d |
+| T1 | T1 | C2 | Changes Requested Ratio | full sample |  | supporting |  |  |  |  |  |  | 0.828 | Table 5, col p DiD, row Changes Req’d |
 | T1 | C |  | Approval Rate | full sample |  | reference | ✓ |  | 0.333 |  |  |  |  | Table 5, col r, row Approval Rate |
 | T1 | T1 | C | Approval Rate | full sample |  | main | ✓ |  | 0.441 |  | 0.411 |  | <.001 | Table 5, col r, row Approval Rate |
 | T1 | T1 | C | Approval Rate | full sample |  | supporting |  |  |  |  | +0.05 |  |  | Table 4, col T reat. ∆, row Approval Rate |
-| T1 | T2 |  | Approval Rate | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 4, col DiD, row Approval Rate |
-| T1 | T1 | T2 | Approval Rate | full sample |  | main | ✓ |  |  |  | +0.05 |  | 0.877 | Table 4, col DiD, row Approval Rate |
-| T1 | T1 | T2 | Approval Rate | full sample |  | supporting |  |  |  |  |  |  | 0.877 | Table 5, col p DiD, row Approval Rate |
+| T1 | C2 |  | Approval Rate | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 4, col DiD, row Approval Rate |
+| T1 | T1 | C2 | Approval Rate | full sample |  | main | ✓ |  |  |  | +0.05 |  | 0.877 | Table 4, col DiD, row Approval Rate |
+| T1 | T1 | C2 | Approval Rate | full sample |  | supporting |  |  |  |  |  |  | 0.877 | Table 5, col p DiD, row Approval Rate |
 
-### Checks: 13 failing, 99 warnings
+### Checks: 1 failing, 77 warnings
 
 - **fail** `study.sample_size` number_not_in_quote: sample_size = 897 does not appear in its quote
-- **fail** `tasks[0].arms` several_baselines: more than one baseline arm
-- **fail** `tasks[0].results[1].effect_type` not_in_options: 'other (rank-biserial correlation)' is not a category of effect_type
-- **fail** `tasks[0].results[7].effect_type` not_in_options: 'other (rank-biserial correlation)' is not a category of effect_type
-- **fail** `tasks[0].results[13].effect_type` not_in_options: 'other (rank-biserial correlation)' is not a category of effect_type
-- **fail** `tasks[0].results[19].effect_type` not_in_options: 'other (rank-biserial correlation)' is not a category of effect_type
-- **fail** `tasks[0].results[27].effect_type` not_in_options: 'other (rank-biserial correlation)' is not a category of effect_type
-- **fail** `tasks[0].results[33].effect_type` not_in_options: 'other (rank-biserial correlation)' is not a category of effect_type
-- **fail** `tasks[0].results[39].effect_type` not_in_options: 'other (rank-biserial correlation)' is not a category of effect_type
-- **fail** `tasks[0].results[45].effect_type` not_in_options: 'other (rank-biserial correlation)' is not a category of effect_type
-- **fail** `tasks[0].results[51].effect_type` not_in_options: 'other (rank-biserial correlation)' is not a category of effect_type
-- **fail** `tasks[0].results[57].effect_type` not_in_options: 'other (rank-biserial correlation)' is not a category of effect_type
-- **fail** `tasks[0].results[63].effect_type` not_in_options: 'other (rank-biserial correlation)' is not a category of effect_type
-- **warn** `tasks[0].results[1]` contrast_mismatch: contrast_type 'pre_vs_post' against a reference arm of type 'other_ai'
-- **warn** `tasks[0].results[2]` contrast_mismatch: contrast_type 'pre_vs_post' against a reference arm of type 'other_ai'
-- **warn** `tasks[0].results[7]` contrast_mismatch: contrast_type 'pre_vs_post' against a reference arm of type 'other_ai'
-- **warn** `tasks[0].results[8]` contrast_mismatch: contrast_type 'pre_vs_post' against a reference arm of type 'other_ai'
-- **warn** `tasks[0].results[13]` contrast_mismatch: contrast_type 'pre_vs_post' against a reference arm of type 'other_ai'
-- **warn** `tasks[0].results[14]` contrast_mismatch: contrast_type 'pre_vs_post' against a reference arm of type 'other_ai'
-- **warn** `tasks[0].results[19]` contrast_mismatch: contrast_type 'pre_vs_post' against a reference arm of type 'other_ai'
-- **warn** `tasks[0].results[20]` contrast_mismatch: contrast_type 'pre_vs_post' against a reference arm of type 'other_ai'
-- **warn** `tasks[0].results[27]` contrast_mismatch: contrast_type 'pre_vs_post' against a reference arm of type 'other_ai'
-- **warn** `tasks[0].results[28]` contrast_mismatch: contrast_type 'pre_vs_post' against a reference arm of type 'other_ai'
-- **warn** `tasks[0].results[33]` contrast_mismatch: contrast_type 'pre_vs_post' against a reference arm of type 'other_ai'
-- **warn** `tasks[0].results[34]` contrast_mismatch: contrast_type 'pre_vs_post' against a reference arm of type 'other_ai'
-- **warn** `tasks[0].results[39]` contrast_mismatch: contrast_type 'pre_vs_post' against a reference arm of type 'other_ai'
-- **warn** `tasks[0].results[40]` contrast_mismatch: contrast_type 'pre_vs_post' against a reference arm of type 'other_ai'
-- **warn** `tasks[0].results[45]` contrast_mismatch: contrast_type 'pre_vs_post' against a reference arm of type 'other_ai'
-- **warn** `tasks[0].results[46]` contrast_mismatch: contrast_type 'pre_vs_post' against a reference arm of type 'other_ai'
-- **warn** `tasks[0].results[51]` contrast_mismatch: contrast_type 'pre_vs_post' against a reference arm of type 'other_ai'
-- **warn** `tasks[0].results[52]` contrast_mismatch: contrast_type 'pre_vs_post' against a reference arm of type 'other_ai'
-- **warn** `tasks[0].results[57]` contrast_mismatch: contrast_type 'pre_vs_post' against a reference arm of type 'other_ai'
-- **warn** `tasks[0].results[58]` contrast_mismatch: contrast_type 'pre_vs_post' against a reference arm of type 'other_ai'
-- **warn** `tasks[0].results[63]` contrast_mismatch: contrast_type 'pre_vs_post' against a reference arm of type 'other_ai'
-- **warn** `tasks[0].results[64]` contrast_mismatch: contrast_type 'pre_vs_post' against a reference arm of type 'other_ai'
 - **warn** `estimates[est_1_main]` source_row_unresolved: source row unresolved: {'exhibit': 'Table 5', 'panel': None, 'column': 'r', 'row': 'PR Size', 'page': 10}
 - **warn** `estimates[est_2_supp]` source_row_unresolved: source row unresolved: {'exhibit': 'Table 5', 'panel': None, 'column': 'p DiD', 'row': 'PR Size', 'page': 10}
 - **warn** `estimates[est_3_main]` source_row_unresolved: source row unresolved: {'exhibit': 'Table 5', 'panel': None, 'column': 'r', 'row': 'Files Changed', 'page': 10}
@@ -691,10 +657,32 @@ The figure contains boxplots showcasing distributions without labeled estimated 
 - **warn** `exhibits[Table 4].panels[0].header[4]` exhibit_column_unreferenced: column “pad j” of Table 4 is never cited although the panel is in use
 - **warn** `exhibits[Table 4].panels[0].header[5]` exhibit_column_unreferenced: column “r” of Table 4 is never cited although the panel is in use
 - **warn** `exhibits[Table 4].panels[0].header[6]` exhibit_column_unreferenced: column “Agent-Sp.” of Table 4 is never cited although the panel is in use
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs T3 on out_9
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs T3 on out_5
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs T3 on out_1
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs T3 on out_4
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C3 on out_5
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C3 on out_3
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C3 on out_1
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C3 on out_4
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C3 on out_6
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C3 on out_8
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C3 on out_2
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C3 on out_7
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C3 on out_9
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C3 on out_11
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C3 on out_10
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on out_5
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on out_3
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on out_1
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on out_4
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on out_6
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on out_8
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on out_2
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on out_7
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on out_9
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on out_11
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on out_10
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C2 on out_5
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C2 on out_3
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C2 on out_1
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C2 on out_4
 - …
 
 ## Stability across runs (primary vs r2)

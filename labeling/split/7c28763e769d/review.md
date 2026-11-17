@@ -1,6 +1,6 @@
 # Split extraction, a trial — Experimental evidence on the productivity effects of generative artificial intelligence (7c28763e769d)
 
-Four passes run 2026-11-04 05:36 with gemini-3.1-pro-preview, prompt version 6c23d30a34+f236623eff; 77,812 input and 67,133 output tokens, about $0.96. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-17 02:04 with gemini-3.1-pro-preview, prompt version 6c23d30a34+afbb8492d2; 77,812 input and 67,133 output tokens, about $0.96. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 

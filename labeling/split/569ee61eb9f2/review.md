@@ -1,6 +1,6 @@
 # Split extraction, a trial — The Effects of Generative AI on High-Skilled Work: Evidence from Three Field Experiments with Software Developers (569ee61eb9f2)
 
-Four passes run 2026-11-04 05:32 with gemini-3.1-pro-preview, prompt version 6c23d30a34+f236623eff; 149,435 input and 146,074 output tokens, about $2.05. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-17 02:03 with gemini-3.1-pro-preview, prompt version 6c23d30a34+afbb8492d2; 149,435 input and 146,074 output tokens, about $2.05. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -20,14 +20,14 @@ Four passes run 2026-11-04 05:32 with gemini-3.1-pro-preview, prompt version 6c2
 |---|---|---|---|---|---|---|---|---|---|
 | C | T1 | yes | no_ai_concurrent | Microsoft Control | No initial access to Copilot | Control group developers |  |  | p. 5 ✓ “Control group participants did not receive any communication as part of the study, even when they were eventually allowed access.” |
 | T1 | T1 |  |  | Microsoft Treatment | Access to GitHub Copilot | Treatment group developers |  |  | p. 5 ✓ “Of these developers, 50.4% were randomly selected to receive access to GitHub Copilot.” |
-| T2 | T2 | yes | no_ai_concurrent | Accenture Control | No initial access to Copilot | Control group developers |  |  | p. 6 ✓ “The experiment ended in December 2023 when the control group was granted access to Copilot.” |
-| T3 | T2 |  |  | Accenture Treatment | Access to Copilot with training | Treatment group developers |  |  | p. 6 ✓ “Randomization occurred at the developer level, with 61.3% of the 320 developers assigned to the treatment group.” |
-| T4 | T3 | yes | no_ai_concurrent | Anonymous Control | Later access to Copilot | Later access cohorts |  |  | p. 6 ✓ “The invitation dates were randomized, with new invites being sent out weekly between September 2023 and October 2023.” |
-| T5 | T3 |  |  | Anonymous Treatment | Earlier access to Copilot | Earlier access cohorts |  |  | p. 5 ✓ “all users gained access to the tool over two months, but access dates were randomized, with some teams gaining access six weeks before others.” |
-| T6 | T4 | yes | no_ai_concurrent | Pooled Control | No initial access to Copilot combined | Combined control groups |  |  | p. 12 ✓ “To obtain a more precise estimate, we combine estimates across experiments in the final column, taking the precision-weighted average across the three separate estimates.” |
-| T7 | T4 |  |  | Pooled Treatment | Access to Copilot combined | Combined treatment groups |  |  | p. 12 ✓ “To obtain a more precise estimate, we combine estimates across experiments in the final column, taking the precision-weighted average across the three separate estimates.” |
-| T8 | T5 | yes | no_ai_concurrent | Accenture 1 Control | No initial access to Copilot | Control group developers |  |  | p. 32 ✓ “we lack adoption data for the control group until October ’23. Without this adoption data, any analysis is potentially biased.” |
-| T9 | T5 |  |  | Accenture 1 Treatment | Access to Copilot | Treatment group developers |  |  | p. 32 ✓ “This experiment was abandoned by the company after Accenture laid off 19,000 employees that same month” |
+| C2 | T2 | yes | no_ai_concurrent | Accenture Control | No initial access to Copilot | Control group developers |  |  | p. 6 ✓ “The experiment ended in December 2023 when the control group was granted access to Copilot.” |
+| T2 | T2 |  |  | Accenture Treatment | Access to Copilot with training | Treatment group developers |  |  | p. 6 ✓ “Randomization occurred at the developer level, with 61.3% of the 320 developers assigned to the treatment group.” |
+| C3 | T3 | yes | no_ai_concurrent | Anonymous Control | Later access to Copilot | Later access cohorts |  |  | p. 6 ✓ “The invitation dates were randomized, with new invites being sent out weekly between September 2023 and October 2023.” |
+| T3 | T3 |  |  | Anonymous Treatment | Earlier access to Copilot | Earlier access cohorts |  |  | p. 5 ✓ “all users gained access to the tool over two months, but access dates were randomized, with some teams gaining access six weeks before others.” |
+| C4 | T4 | yes | no_ai_concurrent | Pooled Control | No initial access to Copilot combined | Combined control groups |  |  | p. 12 ✓ “To obtain a more precise estimate, we combine estimates across experiments in the final column, taking the precision-weighted average across the three separate estimates.” |
+| T4 | T4 |  |  | Pooled Treatment | Access to Copilot combined | Combined treatment groups |  |  | p. 12 ✓ “To obtain a more precise estimate, we combine estimates across experiments in the final column, taking the precision-weighted average across the three separate estimates.” |
+| C5 | T5 | yes | no_ai_concurrent | Accenture 1 Control | No initial access to Copilot | Control group developers |  |  | p. 32 ✓ “we lack adoption data for the control group until October ’23. Without this adoption data, any analysis is potentially biased.” |
+| T5 | T5 |  |  | Accenture 1 Treatment | Access to Copilot | Treatment group developers |  |  | p. 32 ✓ “This experiment was abandoned by the company after Accenture laid off 19,000 employees that same month” |
 
 ### Outcomes
 
@@ -64,42 +64,42 @@ Four passes run 2026-11-04 05:32 with gemini-3.1-pro-preview, prompt version 6c2
 | e_t1_wiv_o4 | T1 | T1 vs C | o4 | Full sample |  | ai_vs_no_ai | tot | Table 3, Table 9 | In Microsoft, Treatment vs Control on Build Success Rate. | p. 11 ✓ “We present our results in Table 3, split by experiment. ... we present both difference-in-differences (DiD) estimates that do not exclusively exploit experimental variation and our main weighted IV results (W-IV)” |
 | e_t1_didp_o4 | T1 | T1 vs C | o4 | Full sample |  | ai_vs_no_ai | per_protocol | Table 9 | In Microsoft, Treatment vs Control on Build Success Rate. | p. 35 ✓ “This table builds on Table 3 by reporting the results of additional specifications.” |
 | e_t1_iv_o4 | T1 | T1 vs C | o4 | Full sample |  | ai_vs_no_ai | tot | Table 9 | In Microsoft, Treatment vs Control on Build Success Rate. | p. 35 ✓ “This table builds on Table 3 by reporting the results of additional specifications.” |
-| e_t2_did_o1 | T2 | T3 vs T2 | o1 | Full sample |  | ai_vs_no_ai | per_protocol | Table 3, Table 9 | In Accenture, Treatment vs Control on Pull Requests. | p. 11 ✓ “We present our results in Table 3, split by experiment. ... we present both difference-in-differences (DiD) estimates that do not exclusively exploit experimental variation and our main weighted IV results (W-IV)” |
-| e_t2_wiv_o1 | T2 | T3 vs T2 | o1 | Full sample |  | ai_vs_no_ai | tot | Table 3, Table 9 | In Accenture, Treatment vs Control on Pull Requests. | p. 11 ✓ “We present our results in Table 3, split by experiment. ... we present both difference-in-differences (DiD) estimates that do not exclusively exploit experimental variation and our main weighted IV results (W-IV)” |
-| e_t2_didp_o1 | T2 | T3 vs T2 | o1 | Full sample |  | ai_vs_no_ai | per_protocol | Table 9 | In Accenture, Treatment vs Control on Pull Requests. | p. 35 ✓ “This table builds on Table 3 by reporting the results of additional specifications.” |
-| e_t2_iv_o1 | T2 | T3 vs T2 | o1 | Full sample |  | ai_vs_no_ai | tot | Table 9 | In Accenture, Treatment vs Control on Pull Requests. | p. 35 ✓ “This table builds on Table 3 by reporting the results of additional specifications.” |
-| e_t2_did_o2 | T2 | T3 vs T2 | o2 | Full sample |  | ai_vs_no_ai | per_protocol | Table 3, Table 9 | In Accenture, Treatment vs Control on Commits. | p. 11 ✓ “We present our results in Table 3, split by experiment. ... we present both difference-in-differences (DiD) estimates that do not exclusively exploit experimental variation and our main weighted IV results (W-IV)” |
-| e_t2_wiv_o2 | T2 | T3 vs T2 | o2 | Full sample |  | ai_vs_no_ai | tot | Table 3, Table 9 | In Accenture, Treatment vs Control on Commits. | p. 11 ✓ “We present our results in Table 3, split by experiment. ... we present both difference-in-differences (DiD) estimates that do not exclusively exploit experimental variation and our main weighted IV results (W-IV)” |
-| e_t2_didp_o2 | T2 | T3 vs T2 | o2 | Full sample |  | ai_vs_no_ai | per_protocol | Table 9 | In Accenture, Treatment vs Control on Commits. | p. 35 ✓ “This table builds on Table 3 by reporting the results of additional specifications.” |
-| e_t2_iv_o2 | T2 | T3 vs T2 | o2 | Full sample |  | ai_vs_no_ai | tot | Table 9 | In Accenture, Treatment vs Control on Commits. | p. 35 ✓ “This table builds on Table 3 by reporting the results of additional specifications.” |
-| e_t2_did_o3 | T2 | T3 vs T2 | o3 | Full sample |  | ai_vs_no_ai | per_protocol | Table 3, Table 9 | In Accenture, Treatment vs Control on Builds. | p. 11 ✓ “We present our results in Table 3, split by experiment. ... we present both difference-in-differences (DiD) estimates that do not exclusively exploit experimental variation and our main weighted IV results (W-IV)” |
-| e_t2_wiv_o3 | T2 | T3 vs T2 | o3 | Full sample |  | ai_vs_no_ai | tot | Table 3, Table 9 | In Accenture, Treatment vs Control on Builds. | p. 11 ✓ “We present our results in Table 3, split by experiment. ... we present both difference-in-differences (DiD) estimates that do not exclusively exploit experimental variation and our main weighted IV results (W-IV)” |
-| e_t2_didp_o3 | T2 | T3 vs T2 | o3 | Full sample |  | ai_vs_no_ai | per_protocol | Table 9 | In Accenture, Treatment vs Control on Builds. | p. 35 ✓ “This table builds on Table 3 by reporting the results of additional specifications.” |
-| e_t2_iv_o3 | T2 | T3 vs T2 | o3 | Full sample |  | ai_vs_no_ai | tot | Table 9 | In Accenture, Treatment vs Control on Builds. | p. 35 ✓ “This table builds on Table 3 by reporting the results of additional specifications.” |
-| e_t2_did_o4 | T2 | T3 vs T2 | o4 | Full sample |  | ai_vs_no_ai | per_protocol | Table 3, Table 9 | In Accenture, Treatment vs Control on Build Success Rate. | p. 11 ✓ “We present our results in Table 3, split by experiment. ... we present both difference-in-differences (DiD) estimates that do not exclusively exploit experimental variation and our main weighted IV results (W-IV)” |
-| e_t2_wiv_o4 | T2 | T3 vs T2 | o4 | Full sample |  | ai_vs_no_ai | tot | Table 3, Table 9 | In Accenture, Treatment vs Control on Build Success Rate. | p. 11 ✓ “We present our results in Table 3, split by experiment. ... we present both difference-in-differences (DiD) estimates that do not exclusively exploit experimental variation and our main weighted IV results (W-IV)” |
-| e_t2_didp_o4 | T2 | T3 vs T2 | o4 | Full sample |  | ai_vs_no_ai | per_protocol | Table 9 | In Accenture, Treatment vs Control on Build Success Rate. | p. 35 ✓ “This table builds on Table 3 by reporting the results of additional specifications.” |
-| e_t2_iv_o4 | T2 | T3 vs T2 | o4 | Full sample |  | ai_vs_no_ai | tot | Table 9 | In Accenture, Treatment vs Control on Build Success Rate. | p. 35 ✓ “This table builds on Table 3 by reporting the results of additional specifications.” |
-| e_t3_did_o1 | T3 | T5 vs T4 | o1 | Full sample |  | ai_vs_no_ai | per_protocol | Table 3, Table 9 | In Anonymous, Treatment vs Control on Pull Requests. | p. 11 ✓ “We present our results in Table 3, split by experiment. ... we present both difference-in-differences (DiD) estimates that do not exclusively exploit experimental variation and our main weighted IV results (W-IV)” |
-| e_t3_wiv_o1 | T3 | T5 vs T4 | o1 | Full sample |  | ai_vs_no_ai | tot | Table 3, Table 9 | In Anonymous, Treatment vs Control on Pull Requests. | p. 11 ✓ “We present our results in Table 3, split by experiment. ... we present both difference-in-differences (DiD) estimates that do not exclusively exploit experimental variation and our main weighted IV results (W-IV)” |
-| e_t3_didp_o1 | T3 | T5 vs T4 | o1 | Full sample |  | ai_vs_no_ai | per_protocol | Table 9 | In Anonymous, Treatment vs Control on Pull Requests. | p. 35 ✓ “This table builds on Table 3 by reporting the results of additional specifications.” |
-| e_t3_iv_o1 | T3 | T5 vs T4 | o1 | Full sample |  | ai_vs_no_ai | tot | Table 9 | In Anonymous, Treatment vs Control on Pull Requests. | p. 35 ✓ “This table builds on Table 3 by reporting the results of additional specifications.” |
-| e_t4_did_o1 | T4 | T7 vs T6 | o1 | Full sample |  | ai_vs_no_ai | per_protocol | Table 3, Table 9 | In Pooled, Treatment vs Control on Pull Requests. | p. 11 ✓ “We present our results in Table 3, split by experiment. ... we present both difference-in-differences (DiD) estimates that do not exclusively exploit experimental variation and our main weighted IV results (W-IV)” |
-| e_t4_wiv_o1 | T4 | T7 vs T6 | o1 | Full sample |  | ai_vs_no_ai | tot | Table 3, Table 9 | In Pooled, Treatment vs Control on Pull Requests. | p. 11 ✓ “We present our results in Table 3, split by experiment. ... we present both difference-in-differences (DiD) estimates that do not exclusively exploit experimental variation and our main weighted IV results (W-IV)” |
-| e_t4_didp_o1 | T4 | T7 vs T6 | o1 | Full sample |  | ai_vs_no_ai | per_protocol | Table 9 | In Pooled, Treatment vs Control on Pull Requests. | p. 35 ✓ “This table builds on Table 3 by reporting the results of additional specifications.” |
-| e_t4_iv_o1 | T4 | T7 vs T6 | o1 | Full sample |  | ai_vs_no_ai | tot | Table 9 | In Pooled, Treatment vs Control on Pull Requests. | p. 35 ✓ “This table builds on Table 3 by reporting the results of additional specifications.” |
-| e_t4_did_o2 | T4 | T7 vs T6 | o2 | Full sample |  | ai_vs_no_ai | per_protocol | Table 3, Table 9 | In Pooled, Treatment vs Control on Commits. | p. 11 ✓ “We present our results in Table 3, split by experiment. ... we present both difference-in-differences (DiD) estimates that do not exclusively exploit experimental variation and our main weighted IV results (W-IV)” |
-| e_t4_wiv_o2 | T4 | T7 vs T6 | o2 | Full sample |  | ai_vs_no_ai | tot | Table 3, Table 9 | In Pooled, Treatment vs Control on Commits. | p. 11 ✓ “We present our results in Table 3, split by experiment. ... we present both difference-in-differences (DiD) estimates that do not exclusively exploit experimental variation and our main weighted IV results (W-IV)” |
-| e_t4_didp_o2 | T4 | T7 vs T6 | o2 | Full sample |  | ai_vs_no_ai | per_protocol | Table 9 | In Pooled, Treatment vs Control on Commits. | p. 35 ✓ “This table builds on Table 3 by reporting the results of additional specifications.” |
-| e_t4_iv_o2 | T4 | T7 vs T6 | o2 | Full sample |  | ai_vs_no_ai | tot | Table 9 | In Pooled, Treatment vs Control on Commits. | p. 35 ✓ “This table builds on Table 3 by reporting the results of additional specifications.” |
-| e_t4_did_o3 | T4 | T7 vs T6 | o3 | Full sample |  | ai_vs_no_ai | per_protocol | Table 3, Table 9 | In Pooled, Treatment vs Control on Builds. | p. 11 ✓ “We present our results in Table 3, split by experiment. ... we present both difference-in-differences (DiD) estimates that do not exclusively exploit experimental variation and our main weighted IV results (W-IV)” |
-| e_t4_wiv_o3 | T4 | T7 vs T6 | o3 | Full sample |  | ai_vs_no_ai | tot | Table 3, Table 9 | In Pooled, Treatment vs Control on Builds. | p. 11 ✓ “We present our results in Table 3, split by experiment. ... we present both difference-in-differences (DiD) estimates that do not exclusively exploit experimental variation and our main weighted IV results (W-IV)” |
-| e_t4_didp_o3 | T4 | T7 vs T6 | o3 | Full sample |  | ai_vs_no_ai | per_protocol | Table 9 | In Pooled, Treatment vs Control on Builds. | p. 35 ✓ “This table builds on Table 3 by reporting the results of additional specifications.” |
-| e_t4_iv_o3 | T4 | T7 vs T6 | o3 | Full sample |  | ai_vs_no_ai | tot | Table 9 | In Pooled, Treatment vs Control on Builds. | p. 35 ✓ “This table builds on Table 3 by reporting the results of additional specifications.” |
-| e_t4_did_o4 | T4 | T7 vs T6 | o4 | Full sample |  | ai_vs_no_ai | per_protocol | Table 3, Table 9 | In Pooled, Treatment vs Control on Build Success Rate. | p. 11 ✓ “We present our results in Table 3, split by experiment. ... we present both difference-in-differences (DiD) estimates that do not exclusively exploit experimental variation and our main weighted IV results (W-IV)” |
-| e_t4_wiv_o4 | T4 | T7 vs T6 | o4 | Full sample |  | ai_vs_no_ai | tot | Table 3, Table 9 | In Pooled, Treatment vs Control on Build Success Rate. | p. 11 ✓ “We present our results in Table 3, split by experiment. ... we present both difference-in-differences (DiD) estimates that do not exclusively exploit experimental variation and our main weighted IV results (W-IV)” |
-| e_t4_didp_o4 | T4 | T7 vs T6 | o4 | Full sample |  | ai_vs_no_ai | per_protocol | Table 9 | In Pooled, Treatment vs Control on Build Success Rate. | p. 35 ✓ “This table builds on Table 3 by reporting the results of additional specifications.” |
-| e_t4_iv_o4 | T4 | T7 vs T6 | o4 | Full sample |  | ai_vs_no_ai | tot | Table 9 | In Pooled, Treatment vs Control on Build Success Rate. | p. 35 ✓ “This table builds on Table 3 by reporting the results of additional specifications.” |
+| e_t2_did_o1 | T2 | T2 vs C2 | o1 | Full sample |  | ai_vs_no_ai | per_protocol | Table 3, Table 9 | In Accenture, Treatment vs Control on Pull Requests. | p. 11 ✓ “We present our results in Table 3, split by experiment. ... we present both difference-in-differences (DiD) estimates that do not exclusively exploit experimental variation and our main weighted IV results (W-IV)” |
+| e_t2_wiv_o1 | T2 | T2 vs C2 | o1 | Full sample |  | ai_vs_no_ai | tot | Table 3, Table 9 | In Accenture, Treatment vs Control on Pull Requests. | p. 11 ✓ “We present our results in Table 3, split by experiment. ... we present both difference-in-differences (DiD) estimates that do not exclusively exploit experimental variation and our main weighted IV results (W-IV)” |
+| e_t2_didp_o1 | T2 | T2 vs C2 | o1 | Full sample |  | ai_vs_no_ai | per_protocol | Table 9 | In Accenture, Treatment vs Control on Pull Requests. | p. 35 ✓ “This table builds on Table 3 by reporting the results of additional specifications.” |
+| e_t2_iv_o1 | T2 | T2 vs C2 | o1 | Full sample |  | ai_vs_no_ai | tot | Table 9 | In Accenture, Treatment vs Control on Pull Requests. | p. 35 ✓ “This table builds on Table 3 by reporting the results of additional specifications.” |
+| e_t2_did_o2 | T2 | T2 vs C2 | o2 | Full sample |  | ai_vs_no_ai | per_protocol | Table 3, Table 9 | In Accenture, Treatment vs Control on Commits. | p. 11 ✓ “We present our results in Table 3, split by experiment. ... we present both difference-in-differences (DiD) estimates that do not exclusively exploit experimental variation and our main weighted IV results (W-IV)” |
+| e_t2_wiv_o2 | T2 | T2 vs C2 | o2 | Full sample |  | ai_vs_no_ai | tot | Table 3, Table 9 | In Accenture, Treatment vs Control on Commits. | p. 11 ✓ “We present our results in Table 3, split by experiment. ... we present both difference-in-differences (DiD) estimates that do not exclusively exploit experimental variation and our main weighted IV results (W-IV)” |
+| e_t2_didp_o2 | T2 | T2 vs C2 | o2 | Full sample |  | ai_vs_no_ai | per_protocol | Table 9 | In Accenture, Treatment vs Control on Commits. | p. 35 ✓ “This table builds on Table 3 by reporting the results of additional specifications.” |
+| e_t2_iv_o2 | T2 | T2 vs C2 | o2 | Full sample |  | ai_vs_no_ai | tot | Table 9 | In Accenture, Treatment vs Control on Commits. | p. 35 ✓ “This table builds on Table 3 by reporting the results of additional specifications.” |
+| e_t2_did_o3 | T2 | T2 vs C2 | o3 | Full sample |  | ai_vs_no_ai | per_protocol | Table 3, Table 9 | In Accenture, Treatment vs Control on Builds. | p. 11 ✓ “We present our results in Table 3, split by experiment. ... we present both difference-in-differences (DiD) estimates that do not exclusively exploit experimental variation and our main weighted IV results (W-IV)” |
+| e_t2_wiv_o3 | T2 | T2 vs C2 | o3 | Full sample |  | ai_vs_no_ai | tot | Table 3, Table 9 | In Accenture, Treatment vs Control on Builds. | p. 11 ✓ “We present our results in Table 3, split by experiment. ... we present both difference-in-differences (DiD) estimates that do not exclusively exploit experimental variation and our main weighted IV results (W-IV)” |
+| e_t2_didp_o3 | T2 | T2 vs C2 | o3 | Full sample |  | ai_vs_no_ai | per_protocol | Table 9 | In Accenture, Treatment vs Control on Builds. | p. 35 ✓ “This table builds on Table 3 by reporting the results of additional specifications.” |
+| e_t2_iv_o3 | T2 | T2 vs C2 | o3 | Full sample |  | ai_vs_no_ai | tot | Table 9 | In Accenture, Treatment vs Control on Builds. | p. 35 ✓ “This table builds on Table 3 by reporting the results of additional specifications.” |
+| e_t2_did_o4 | T2 | T2 vs C2 | o4 | Full sample |  | ai_vs_no_ai | per_protocol | Table 3, Table 9 | In Accenture, Treatment vs Control on Build Success Rate. | p. 11 ✓ “We present our results in Table 3, split by experiment. ... we present both difference-in-differences (DiD) estimates that do not exclusively exploit experimental variation and our main weighted IV results (W-IV)” |
+| e_t2_wiv_o4 | T2 | T2 vs C2 | o4 | Full sample |  | ai_vs_no_ai | tot | Table 3, Table 9 | In Accenture, Treatment vs Control on Build Success Rate. | p. 11 ✓ “We present our results in Table 3, split by experiment. ... we present both difference-in-differences (DiD) estimates that do not exclusively exploit experimental variation and our main weighted IV results (W-IV)” |
+| e_t2_didp_o4 | T2 | T2 vs C2 | o4 | Full sample |  | ai_vs_no_ai | per_protocol | Table 9 | In Accenture, Treatment vs Control on Build Success Rate. | p. 35 ✓ “This table builds on Table 3 by reporting the results of additional specifications.” |
+| e_t2_iv_o4 | T2 | T2 vs C2 | o4 | Full sample |  | ai_vs_no_ai | tot | Table 9 | In Accenture, Treatment vs Control on Build Success Rate. | p. 35 ✓ “This table builds on Table 3 by reporting the results of additional specifications.” |
+| e_t3_did_o1 | T3 | T3 vs C3 | o1 | Full sample |  | ai_vs_no_ai | per_protocol | Table 3, Table 9 | In Anonymous, Treatment vs Control on Pull Requests. | p. 11 ✓ “We present our results in Table 3, split by experiment. ... we present both difference-in-differences (DiD) estimates that do not exclusively exploit experimental variation and our main weighted IV results (W-IV)” |
+| e_t3_wiv_o1 | T3 | T3 vs C3 | o1 | Full sample |  | ai_vs_no_ai | tot | Table 3, Table 9 | In Anonymous, Treatment vs Control on Pull Requests. | p. 11 ✓ “We present our results in Table 3, split by experiment. ... we present both difference-in-differences (DiD) estimates that do not exclusively exploit experimental variation and our main weighted IV results (W-IV)” |
+| e_t3_didp_o1 | T3 | T3 vs C3 | o1 | Full sample |  | ai_vs_no_ai | per_protocol | Table 9 | In Anonymous, Treatment vs Control on Pull Requests. | p. 35 ✓ “This table builds on Table 3 by reporting the results of additional specifications.” |
+| e_t3_iv_o1 | T3 | T3 vs C3 | o1 | Full sample |  | ai_vs_no_ai | tot | Table 9 | In Anonymous, Treatment vs Control on Pull Requests. | p. 35 ✓ “This table builds on Table 3 by reporting the results of additional specifications.” |
+| e_t4_did_o1 | T4 | T4 vs C4 | o1 | Full sample |  | ai_vs_no_ai | per_protocol | Table 3, Table 9 | In Pooled, Treatment vs Control on Pull Requests. | p. 11 ✓ “We present our results in Table 3, split by experiment. ... we present both difference-in-differences (DiD) estimates that do not exclusively exploit experimental variation and our main weighted IV results (W-IV)” |
+| e_t4_wiv_o1 | T4 | T4 vs C4 | o1 | Full sample |  | ai_vs_no_ai | tot | Table 3, Table 9 | In Pooled, Treatment vs Control on Pull Requests. | p. 11 ✓ “We present our results in Table 3, split by experiment. ... we present both difference-in-differences (DiD) estimates that do not exclusively exploit experimental variation and our main weighted IV results (W-IV)” |
+| e_t4_didp_o1 | T4 | T4 vs C4 | o1 | Full sample |  | ai_vs_no_ai | per_protocol | Table 9 | In Pooled, Treatment vs Control on Pull Requests. | p. 35 ✓ “This table builds on Table 3 by reporting the results of additional specifications.” |
+| e_t4_iv_o1 | T4 | T4 vs C4 | o1 | Full sample |  | ai_vs_no_ai | tot | Table 9 | In Pooled, Treatment vs Control on Pull Requests. | p. 35 ✓ “This table builds on Table 3 by reporting the results of additional specifications.” |
+| e_t4_did_o2 | T4 | T4 vs C4 | o2 | Full sample |  | ai_vs_no_ai | per_protocol | Table 3, Table 9 | In Pooled, Treatment vs Control on Commits. | p. 11 ✓ “We present our results in Table 3, split by experiment. ... we present both difference-in-differences (DiD) estimates that do not exclusively exploit experimental variation and our main weighted IV results (W-IV)” |
+| e_t4_wiv_o2 | T4 | T4 vs C4 | o2 | Full sample |  | ai_vs_no_ai | tot | Table 3, Table 9 | In Pooled, Treatment vs Control on Commits. | p. 11 ✓ “We present our results in Table 3, split by experiment. ... we present both difference-in-differences (DiD) estimates that do not exclusively exploit experimental variation and our main weighted IV results (W-IV)” |
+| e_t4_didp_o2 | T4 | T4 vs C4 | o2 | Full sample |  | ai_vs_no_ai | per_protocol | Table 9 | In Pooled, Treatment vs Control on Commits. | p. 35 ✓ “This table builds on Table 3 by reporting the results of additional specifications.” |
+| e_t4_iv_o2 | T4 | T4 vs C4 | o2 | Full sample |  | ai_vs_no_ai | tot | Table 9 | In Pooled, Treatment vs Control on Commits. | p. 35 ✓ “This table builds on Table 3 by reporting the results of additional specifications.” |
+| e_t4_did_o3 | T4 | T4 vs C4 | o3 | Full sample |  | ai_vs_no_ai | per_protocol | Table 3, Table 9 | In Pooled, Treatment vs Control on Builds. | p. 11 ✓ “We present our results in Table 3, split by experiment. ... we present both difference-in-differences (DiD) estimates that do not exclusively exploit experimental variation and our main weighted IV results (W-IV)” |
+| e_t4_wiv_o3 | T4 | T4 vs C4 | o3 | Full sample |  | ai_vs_no_ai | tot | Table 3, Table 9 | In Pooled, Treatment vs Control on Builds. | p. 11 ✓ “We present our results in Table 3, split by experiment. ... we present both difference-in-differences (DiD) estimates that do not exclusively exploit experimental variation and our main weighted IV results (W-IV)” |
+| e_t4_didp_o3 | T4 | T4 vs C4 | o3 | Full sample |  | ai_vs_no_ai | per_protocol | Table 9 | In Pooled, Treatment vs Control on Builds. | p. 35 ✓ “This table builds on Table 3 by reporting the results of additional specifications.” |
+| e_t4_iv_o3 | T4 | T4 vs C4 | o3 | Full sample |  | ai_vs_no_ai | tot | Table 9 | In Pooled, Treatment vs Control on Builds. | p. 35 ✓ “This table builds on Table 3 by reporting the results of additional specifications.” |
+| e_t4_did_o4 | T4 | T4 vs C4 | o4 | Full sample |  | ai_vs_no_ai | per_protocol | Table 3, Table 9 | In Pooled, Treatment vs Control on Build Success Rate. | p. 11 ✓ “We present our results in Table 3, split by experiment. ... we present both difference-in-differences (DiD) estimates that do not exclusively exploit experimental variation and our main weighted IV results (W-IV)” |
+| e_t4_wiv_o4 | T4 | T4 vs C4 | o4 | Full sample |  | ai_vs_no_ai | tot | Table 3, Table 9 | In Pooled, Treatment vs Control on Build Success Rate. | p. 11 ✓ “We present our results in Table 3, split by experiment. ... we present both difference-in-differences (DiD) estimates that do not exclusively exploit experimental variation and our main weighted IV results (W-IV)” |
+| e_t4_didp_o4 | T4 | T4 vs C4 | o4 | Full sample |  | ai_vs_no_ai | per_protocol | Table 9 | In Pooled, Treatment vs Control on Build Success Rate. | p. 35 ✓ “This table builds on Table 3 by reporting the results of additional specifications.” |
+| e_t4_iv_o4 | T4 | T4 vs C4 | o4 | Full sample |  | ai_vs_no_ai | tot | Table 9 | In Pooled, Treatment vs Control on Build Success Rate. | p. 35 ✓ “This table builds on Table 3 by reporting the results of additional specifications.” |
 | e_t1_itt_o5 | T1 | T1 vs C | o5 | Full sample |  | ai_vs_no_ai | itt | Table 4 | In Microsoft, Treatment vs Control on Approval Rate. | p. 13 ✓ “We present our results in Table 4. We find that the approval rate of pull requests goes up by about 10%” |
 | e_t1_iv_o5 | T1 | T1 vs C | o5 | Full sample |  | ai_vs_no_ai | tot | Table 4 | In Microsoft, Treatment vs Control on Approval Rate. | p. 13 ✓ “We present our results in Table 4. We find that the approval rate of pull requests goes up by about 10%” |
 | e_t1_wiv_o5 | T1 | T1 vs C | o5 | Full sample |  | ai_vs_no_ai | tot | Table 4 | In Microsoft, Treatment vs Control on Approval Rate. | p. 13 ✓ “We present our results in Table 4. We find that the approval rate of pull requests goes up by about 10%” |
@@ -126,42 +126,42 @@ Four passes run 2026-11-04 05:32 with gemini-3.1-pro-preview, prompt version 6c2
 | e_t1_iv5_o3 | T1 | T1 vs C | o3 | Full sample | Initial phase | ai_vs_no_ai | tot | Table 5 | In Microsoft, Treatment vs Control on Builds at Initial phase. | p. 25 ✓ “We report the effects of simply being assigned to the treated group (without necessarily adopting Copilot) during those weeks in Table 5.” |
 | e_t1_itt5_o4 | T1 | T1 vs C | o4 | Full sample | Initial phase | ai_vs_no_ai | itt | Table 5 | In Microsoft, Treatment vs Control on Build Success Rate at Initial phase. | p. 25 ✓ “We report the effects of simply being assigned to the treated group (without necessarily adopting Copilot) during those weeks in Table 5.” |
 | e_t1_iv5_o4 | T1 | T1 vs C | o4 | Full sample | Initial phase | ai_vs_no_ai | tot | Table 5 | In Microsoft, Treatment vs Control on Build Success Rate at Initial phase. | p. 25 ✓ “We report the effects of simply being assigned to the treated group (without necessarily adopting Copilot) during those weeks in Table 5.” |
-| e_t2_itt5_o1 | T2 | T3 vs T2 | o1 | Full sample | Initial phase | ai_vs_no_ai | itt | Table 5 | In Accenture, Treatment vs Control on Pull Requests at Initial phase. | p. 25 ✓ “We report the effects of simply being assigned to the treated group (without necessarily adopting Copilot) during those weeks in Table 5.” |
-| e_t2_iv5_o1 | T2 | T3 vs T2 | o1 | Full sample | Initial phase | ai_vs_no_ai | tot | Table 5 | In Accenture, Treatment vs Control on Pull Requests at Initial phase. | p. 25 ✓ “We report the effects of simply being assigned to the treated group (without necessarily adopting Copilot) during those weeks in Table 5.” |
-| e_t2_itt5_o2 | T2 | T3 vs T2 | o2 | Full sample | Initial phase | ai_vs_no_ai | itt | Table 5 | In Accenture, Treatment vs Control on Commits at Initial phase. | p. 25 ✓ “We report the effects of simply being assigned to the treated group (without necessarily adopting Copilot) during those weeks in Table 5.” |
-| e_t2_iv5_o2 | T2 | T3 vs T2 | o2 | Full sample | Initial phase | ai_vs_no_ai | tot | Table 5 | In Accenture, Treatment vs Control on Commits at Initial phase. | p. 25 ✓ “We report the effects of simply being assigned to the treated group (without necessarily adopting Copilot) during those weeks in Table 5.” |
-| e_t2_itt5_o3 | T2 | T3 vs T2 | o3 | Full sample | Initial phase | ai_vs_no_ai | itt | Table 5 | In Accenture, Treatment vs Control on Builds at Initial phase. | p. 25 ✓ “We report the effects of simply being assigned to the treated group (without necessarily adopting Copilot) during those weeks in Table 5.” |
-| e_t2_iv5_o3 | T2 | T3 vs T2 | o3 | Full sample | Initial phase | ai_vs_no_ai | tot | Table 5 | In Accenture, Treatment vs Control on Builds at Initial phase. | p. 25 ✓ “We report the effects of simply being assigned to the treated group (without necessarily adopting Copilot) during those weeks in Table 5.” |
-| e_t2_itt5_o4 | T2 | T3 vs T2 | o4 | Full sample | Initial phase | ai_vs_no_ai | itt | Table 5 | In Accenture, Treatment vs Control on Build Success Rate at Initial phase. | p. 25 ✓ “We report the effects of simply being assigned to the treated group (without necessarily adopting Copilot) during those weeks in Table 5.” |
-| e_t2_iv5_o4 | T2 | T3 vs T2 | o4 | Full sample | Initial phase | ai_vs_no_ai | tot | Table 5 | In Accenture, Treatment vs Control on Build Success Rate at Initial phase. | p. 25 ✓ “We report the effects of simply being assigned to the treated group (without necessarily adopting Copilot) during those weeks in Table 5.” |
-| e_t4_itt5_o1 | T4 | T7 vs T6 | o1 | Full sample | Initial phase | ai_vs_no_ai | itt | Table 5 | In Pooled, Treatment vs Control on Pull Requests at Initial phase. | p. 25 ✓ “We report the effects of simply being assigned to the treated group (without necessarily adopting Copilot) during those weeks in Table 5.” |
-| e_t4_iv5_o1 | T4 | T7 vs T6 | o1 | Full sample | Initial phase | ai_vs_no_ai | tot | Table 5 | In Pooled, Treatment vs Control on Pull Requests at Initial phase. | p. 25 ✓ “We report the effects of simply being assigned to the treated group (without necessarily adopting Copilot) during those weeks in Table 5.” |
-| e_t4_itt5_o2 | T4 | T7 vs T6 | o2 | Full sample | Initial phase | ai_vs_no_ai | itt | Table 5 | In Pooled, Treatment vs Control on Commits at Initial phase. | p. 25 ✓ “We report the effects of simply being assigned to the treated group (without necessarily adopting Copilot) during those weeks in Table 5.” |
-| e_t4_iv5_o2 | T4 | T7 vs T6 | o2 | Full sample | Initial phase | ai_vs_no_ai | tot | Table 5 | In Pooled, Treatment vs Control on Commits at Initial phase. | p. 25 ✓ “We report the effects of simply being assigned to the treated group (without necessarily adopting Copilot) during those weeks in Table 5.” |
-| e_t4_itt5_o3 | T4 | T7 vs T6 | o3 | Full sample | Initial phase | ai_vs_no_ai | itt | Table 5 | In Pooled, Treatment vs Control on Builds at Initial phase. | p. 25 ✓ “We report the effects of simply being assigned to the treated group (without necessarily adopting Copilot) during those weeks in Table 5.” |
-| e_t4_iv5_o3 | T4 | T7 vs T6 | o3 | Full sample | Initial phase | ai_vs_no_ai | tot | Table 5 | In Pooled, Treatment vs Control on Builds at Initial phase. | p. 25 ✓ “We report the effects of simply being assigned to the treated group (without necessarily adopting Copilot) during those weeks in Table 5.” |
-| e_t4_itt5_o4 | T4 | T7 vs T6 | o4 | Full sample | Initial phase | ai_vs_no_ai | itt | Table 5 | In Pooled, Treatment vs Control on Build Success Rate at Initial phase. | p. 25 ✓ “We report the effects of simply being assigned to the treated group (without necessarily adopting Copilot) during those weeks in Table 5.” |
-| e_t4_iv5_o4 | T4 | T7 vs T6 | o4 | Full sample | Initial phase | ai_vs_no_ai | tot | Table 5 | In Pooled, Treatment vs Control on Build Success Rate at Initial phase. | p. 25 ✓ “We report the effects of simply being assigned to the treated group (without necessarily adopting Copilot) during those weeks in Table 5.” |
-| e_t4_did_st_o1 | T4 | T7 vs T6 | o1 | Full sample | Short Term | ai_vs_no_ai | per_protocol | Table 6 | In Pooled, Treatment vs Control on Pull Requests at Short Term. | p. 27 ✓ “We then estimate the DiD model and the weighted IV models, allowing for different effect sizes across these periods” |
-| e_t4_did_lt_o1 | T4 | T7 vs T6 | o1 | Full sample | Long Term | ai_vs_no_ai | per_protocol | Table 6 | In Pooled, Treatment vs Control on Pull Requests at Long Term. | p. 27 ✓ “We then estimate the DiD model and the weighted IV models, allowing for different effect sizes across these periods” |
-| e_t4_wiv_st_o1 | T4 | T7 vs T6 | o1 | Full sample | Short Term | ai_vs_no_ai | tot | Table 6 | In Pooled, Treatment vs Control on Pull Requests at Short Term. | p. 27 ✓ “We then estimate the DiD model and the weighted IV models, allowing for different effect sizes across these periods” |
-| e_t4_wiv_lt_o1 | T4 | T7 vs T6 | o1 | Full sample | Long Term | ai_vs_no_ai | tot | Table 6 | In Pooled, Treatment vs Control on Pull Requests at Long Term. | p. 27 ✓ “We then estimate the DiD model and the weighted IV models, allowing for different effect sizes across these periods” |
-| e_t4_did_st_o2 | T4 | T7 vs T6 | o2 | Full sample | Short Term | ai_vs_no_ai | per_protocol | Table 6 | In Pooled, Treatment vs Control on Commits at Short Term. | p. 27 ✓ “We then estimate the DiD model and the weighted IV models, allowing for different effect sizes across these periods” |
-| e_t4_did_lt_o2 | T4 | T7 vs T6 | o2 | Full sample | Long Term | ai_vs_no_ai | per_protocol | Table 6 | In Pooled, Treatment vs Control on Commits at Long Term. | p. 27 ✓ “We then estimate the DiD model and the weighted IV models, allowing for different effect sizes across these periods” |
-| e_t4_wiv_st_o2 | T4 | T7 vs T6 | o2 | Full sample | Short Term | ai_vs_no_ai | tot | Table 6 | In Pooled, Treatment vs Control on Commits at Short Term. | p. 27 ✓ “We then estimate the DiD model and the weighted IV models, allowing for different effect sizes across these periods” |
-| e_t4_wiv_lt_o2 | T4 | T7 vs T6 | o2 | Full sample | Long Term | ai_vs_no_ai | tot | Table 6 | In Pooled, Treatment vs Control on Commits at Long Term. | p. 27 ✓ “We then estimate the DiD model and the weighted IV models, allowing for different effect sizes across these periods” |
-| e_t4_did_st_o3 | T4 | T7 vs T6 | o3 | Full sample | Short Term | ai_vs_no_ai | per_protocol | Table 6 | In Pooled, Treatment vs Control on Builds at Short Term. | p. 27 ✓ “We then estimate the DiD model and the weighted IV models, allowing for different effect sizes across these periods” |
-| e_t4_did_lt_o3 | T4 | T7 vs T6 | o3 | Full sample | Long Term | ai_vs_no_ai | per_protocol | Table 6 | In Pooled, Treatment vs Control on Builds at Long Term. | p. 27 ✓ “We then estimate the DiD model and the weighted IV models, allowing for different effect sizes across these periods” |
-| e_t4_wiv_st_o3 | T4 | T7 vs T6 | o3 | Full sample | Short Term | ai_vs_no_ai | tot | Table 6 | In Pooled, Treatment vs Control on Builds at Short Term. | p. 27 ✓ “We then estimate the DiD model and the weighted IV models, allowing for different effect sizes across these periods” |
-| e_t4_wiv_lt_o3 | T4 | T7 vs T6 | o3 | Full sample | Long Term | ai_vs_no_ai | tot | Table 6 | In Pooled, Treatment vs Control on Builds at Long Term. | p. 27 ✓ “We then estimate the DiD model and the weighted IV models, allowing for different effect sizes across these periods” |
-| e_t4_did_st_o4 | T4 | T7 vs T6 | o4 | Full sample | Short Term | ai_vs_no_ai | per_protocol | Table 6 | In Pooled, Treatment vs Control on Build Success Rate at Short Term. | p. 27 ✓ “We then estimate the DiD model and the weighted IV models, allowing for different effect sizes across these periods” |
-| e_t4_did_lt_o4 | T4 | T7 vs T6 | o4 | Full sample | Long Term | ai_vs_no_ai | per_protocol | Table 6 | In Pooled, Treatment vs Control on Build Success Rate at Long Term. | p. 27 ✓ “We then estimate the DiD model and the weighted IV models, allowing for different effect sizes across these periods” |
-| e_t4_wiv_st_o4 | T4 | T7 vs T6 | o4 | Full sample | Short Term | ai_vs_no_ai | tot | Table 6 | In Pooled, Treatment vs Control on Build Success Rate at Short Term. | p. 27 ✓ “We then estimate the DiD model and the weighted IV models, allowing for different effect sizes across these periods” |
-| e_t4_wiv_lt_o4 | T4 | T7 vs T6 | o4 | Full sample | Long Term | ai_vs_no_ai | tot | Table 6 | In Pooled, Treatment vs Control on Build Success Rate at Long Term. | p. 27 ✓ “We then estimate the DiD model and the weighted IV models, allowing for different effect sizes across these periods” |
-| e_t5_wiv_o1 | T5 | T9 vs T8 | o1 | Full sample |  | ai_vs_no_ai | tot | Table 8 | In Accenture 1, Treatment vs Control on Pull Requests. | p. 32 ✓ “we report the results from this first Accenture experiment in Table 8. We find a negative point estimate” |
-| e_t5_wiv_o2 | T5 | T9 vs T8 | o2 | Full sample |  | ai_vs_no_ai | tot | Table 8 | In Accenture 1, Treatment vs Control on Commits. | p. 32 ✓ “we report the results from this first Accenture experiment in Table 8. We find a negative point estimate” |
-| e_t5_wiv_o3 | T5 | T9 vs T8 | o3 | Full sample |  | ai_vs_no_ai | tot | Table 8 | In Accenture 1, Treatment vs Control on Builds. | p. 32 ✓ “we report the results from this first Accenture experiment in Table 8. We find a negative point estimate” |
-| e_t5_wiv_o4 | T5 | T9 vs T8 | o4 | Full sample |  | ai_vs_no_ai | tot | Table 8 | In Accenture 1, Treatment vs Control on Build Success Rate. | p. 32 ✓ “we report the results from this first Accenture experiment in Table 8. We find a negative point estimate” |
+| e_t2_itt5_o1 | T2 | T2 vs C2 | o1 | Full sample | Initial phase | ai_vs_no_ai | itt | Table 5 | In Accenture, Treatment vs Control on Pull Requests at Initial phase. | p. 25 ✓ “We report the effects of simply being assigned to the treated group (without necessarily adopting Copilot) during those weeks in Table 5.” |
+| e_t2_iv5_o1 | T2 | T2 vs C2 | o1 | Full sample | Initial phase | ai_vs_no_ai | tot | Table 5 | In Accenture, Treatment vs Control on Pull Requests at Initial phase. | p. 25 ✓ “We report the effects of simply being assigned to the treated group (without necessarily adopting Copilot) during those weeks in Table 5.” |
+| e_t2_itt5_o2 | T2 | T2 vs C2 | o2 | Full sample | Initial phase | ai_vs_no_ai | itt | Table 5 | In Accenture, Treatment vs Control on Commits at Initial phase. | p. 25 ✓ “We report the effects of simply being assigned to the treated group (without necessarily adopting Copilot) during those weeks in Table 5.” |
+| e_t2_iv5_o2 | T2 | T2 vs C2 | o2 | Full sample | Initial phase | ai_vs_no_ai | tot | Table 5 | In Accenture, Treatment vs Control on Commits at Initial phase. | p. 25 ✓ “We report the effects of simply being assigned to the treated group (without necessarily adopting Copilot) during those weeks in Table 5.” |
+| e_t2_itt5_o3 | T2 | T2 vs C2 | o3 | Full sample | Initial phase | ai_vs_no_ai | itt | Table 5 | In Accenture, Treatment vs Control on Builds at Initial phase. | p. 25 ✓ “We report the effects of simply being assigned to the treated group (without necessarily adopting Copilot) during those weeks in Table 5.” |
+| e_t2_iv5_o3 | T2 | T2 vs C2 | o3 | Full sample | Initial phase | ai_vs_no_ai | tot | Table 5 | In Accenture, Treatment vs Control on Builds at Initial phase. | p. 25 ✓ “We report the effects of simply being assigned to the treated group (without necessarily adopting Copilot) during those weeks in Table 5.” |
+| e_t2_itt5_o4 | T2 | T2 vs C2 | o4 | Full sample | Initial phase | ai_vs_no_ai | itt | Table 5 | In Accenture, Treatment vs Control on Build Success Rate at Initial phase. | p. 25 ✓ “We report the effects of simply being assigned to the treated group (without necessarily adopting Copilot) during those weeks in Table 5.” |
+| e_t2_iv5_o4 | T2 | T2 vs C2 | o4 | Full sample | Initial phase | ai_vs_no_ai | tot | Table 5 | In Accenture, Treatment vs Control on Build Success Rate at Initial phase. | p. 25 ✓ “We report the effects of simply being assigned to the treated group (without necessarily adopting Copilot) during those weeks in Table 5.” |
+| e_t4_itt5_o1 | T4 | T4 vs C4 | o1 | Full sample | Initial phase | ai_vs_no_ai | itt | Table 5 | In Pooled, Treatment vs Control on Pull Requests at Initial phase. | p. 25 ✓ “We report the effects of simply being assigned to the treated group (without necessarily adopting Copilot) during those weeks in Table 5.” |
+| e_t4_iv5_o1 | T4 | T4 vs C4 | o1 | Full sample | Initial phase | ai_vs_no_ai | tot | Table 5 | In Pooled, Treatment vs Control on Pull Requests at Initial phase. | p. 25 ✓ “We report the effects of simply being assigned to the treated group (without necessarily adopting Copilot) during those weeks in Table 5.” |
+| e_t4_itt5_o2 | T4 | T4 vs C4 | o2 | Full sample | Initial phase | ai_vs_no_ai | itt | Table 5 | In Pooled, Treatment vs Control on Commits at Initial phase. | p. 25 ✓ “We report the effects of simply being assigned to the treated group (without necessarily adopting Copilot) during those weeks in Table 5.” |
+| e_t4_iv5_o2 | T4 | T4 vs C4 | o2 | Full sample | Initial phase | ai_vs_no_ai | tot | Table 5 | In Pooled, Treatment vs Control on Commits at Initial phase. | p. 25 ✓ “We report the effects of simply being assigned to the treated group (without necessarily adopting Copilot) during those weeks in Table 5.” |
+| e_t4_itt5_o3 | T4 | T4 vs C4 | o3 | Full sample | Initial phase | ai_vs_no_ai | itt | Table 5 | In Pooled, Treatment vs Control on Builds at Initial phase. | p. 25 ✓ “We report the effects of simply being assigned to the treated group (without necessarily adopting Copilot) during those weeks in Table 5.” |
+| e_t4_iv5_o3 | T4 | T4 vs C4 | o3 | Full sample | Initial phase | ai_vs_no_ai | tot | Table 5 | In Pooled, Treatment vs Control on Builds at Initial phase. | p. 25 ✓ “We report the effects of simply being assigned to the treated group (without necessarily adopting Copilot) during those weeks in Table 5.” |
+| e_t4_itt5_o4 | T4 | T4 vs C4 | o4 | Full sample | Initial phase | ai_vs_no_ai | itt | Table 5 | In Pooled, Treatment vs Control on Build Success Rate at Initial phase. | p. 25 ✓ “We report the effects of simply being assigned to the treated group (without necessarily adopting Copilot) during those weeks in Table 5.” |
+| e_t4_iv5_o4 | T4 | T4 vs C4 | o4 | Full sample | Initial phase | ai_vs_no_ai | tot | Table 5 | In Pooled, Treatment vs Control on Build Success Rate at Initial phase. | p. 25 ✓ “We report the effects of simply being assigned to the treated group (without necessarily adopting Copilot) during those weeks in Table 5.” |
+| e_t4_did_st_o1 | T4 | T4 vs C4 | o1 | Full sample | Short Term | ai_vs_no_ai | per_protocol | Table 6 | In Pooled, Treatment vs Control on Pull Requests at Short Term. | p. 27 ✓ “We then estimate the DiD model and the weighted IV models, allowing for different effect sizes across these periods” |
+| e_t4_did_lt_o1 | T4 | T4 vs C4 | o1 | Full sample | Long Term | ai_vs_no_ai | per_protocol | Table 6 | In Pooled, Treatment vs Control on Pull Requests at Long Term. | p. 27 ✓ “We then estimate the DiD model and the weighted IV models, allowing for different effect sizes across these periods” |
+| e_t4_wiv_st_o1 | T4 | T4 vs C4 | o1 | Full sample | Short Term | ai_vs_no_ai | tot | Table 6 | In Pooled, Treatment vs Control on Pull Requests at Short Term. | p. 27 ✓ “We then estimate the DiD model and the weighted IV models, allowing for different effect sizes across these periods” |
+| e_t4_wiv_lt_o1 | T4 | T4 vs C4 | o1 | Full sample | Long Term | ai_vs_no_ai | tot | Table 6 | In Pooled, Treatment vs Control on Pull Requests at Long Term. | p. 27 ✓ “We then estimate the DiD model and the weighted IV models, allowing for different effect sizes across these periods” |
+| e_t4_did_st_o2 | T4 | T4 vs C4 | o2 | Full sample | Short Term | ai_vs_no_ai | per_protocol | Table 6 | In Pooled, Treatment vs Control on Commits at Short Term. | p. 27 ✓ “We then estimate the DiD model and the weighted IV models, allowing for different effect sizes across these periods” |
+| e_t4_did_lt_o2 | T4 | T4 vs C4 | o2 | Full sample | Long Term | ai_vs_no_ai | per_protocol | Table 6 | In Pooled, Treatment vs Control on Commits at Long Term. | p. 27 ✓ “We then estimate the DiD model and the weighted IV models, allowing for different effect sizes across these periods” |
+| e_t4_wiv_st_o2 | T4 | T4 vs C4 | o2 | Full sample | Short Term | ai_vs_no_ai | tot | Table 6 | In Pooled, Treatment vs Control on Commits at Short Term. | p. 27 ✓ “We then estimate the DiD model and the weighted IV models, allowing for different effect sizes across these periods” |
+| e_t4_wiv_lt_o2 | T4 | T4 vs C4 | o2 | Full sample | Long Term | ai_vs_no_ai | tot | Table 6 | In Pooled, Treatment vs Control on Commits at Long Term. | p. 27 ✓ “We then estimate the DiD model and the weighted IV models, allowing for different effect sizes across these periods” |
+| e_t4_did_st_o3 | T4 | T4 vs C4 | o3 | Full sample | Short Term | ai_vs_no_ai | per_protocol | Table 6 | In Pooled, Treatment vs Control on Builds at Short Term. | p. 27 ✓ “We then estimate the DiD model and the weighted IV models, allowing for different effect sizes across these periods” |
+| e_t4_did_lt_o3 | T4 | T4 vs C4 | o3 | Full sample | Long Term | ai_vs_no_ai | per_protocol | Table 6 | In Pooled, Treatment vs Control on Builds at Long Term. | p. 27 ✓ “We then estimate the DiD model and the weighted IV models, allowing for different effect sizes across these periods” |
+| e_t4_wiv_st_o3 | T4 | T4 vs C4 | o3 | Full sample | Short Term | ai_vs_no_ai | tot | Table 6 | In Pooled, Treatment vs Control on Builds at Short Term. | p. 27 ✓ “We then estimate the DiD model and the weighted IV models, allowing for different effect sizes across these periods” |
+| e_t4_wiv_lt_o3 | T4 | T4 vs C4 | o3 | Full sample | Long Term | ai_vs_no_ai | tot | Table 6 | In Pooled, Treatment vs Control on Builds at Long Term. | p. 27 ✓ “We then estimate the DiD model and the weighted IV models, allowing for different effect sizes across these periods” |
+| e_t4_did_st_o4 | T4 | T4 vs C4 | o4 | Full sample | Short Term | ai_vs_no_ai | per_protocol | Table 6 | In Pooled, Treatment vs Control on Build Success Rate at Short Term. | p. 27 ✓ “We then estimate the DiD model and the weighted IV models, allowing for different effect sizes across these periods” |
+| e_t4_did_lt_o4 | T4 | T4 vs C4 | o4 | Full sample | Long Term | ai_vs_no_ai | per_protocol | Table 6 | In Pooled, Treatment vs Control on Build Success Rate at Long Term. | p. 27 ✓ “We then estimate the DiD model and the weighted IV models, allowing for different effect sizes across these periods” |
+| e_t4_wiv_st_o4 | T4 | T4 vs C4 | o4 | Full sample | Short Term | ai_vs_no_ai | tot | Table 6 | In Pooled, Treatment vs Control on Build Success Rate at Short Term. | p. 27 ✓ “We then estimate the DiD model and the weighted IV models, allowing for different effect sizes across these periods” |
+| e_t4_wiv_lt_o4 | T4 | T4 vs C4 | o4 | Full sample | Long Term | ai_vs_no_ai | tot | Table 6 | In Pooled, Treatment vs Control on Build Success Rate at Long Term. | p. 27 ✓ “We then estimate the DiD model and the weighted IV models, allowing for different effect sizes across these periods” |
+| e_t5_wiv_o1 | T5 | T5 vs C5 | o1 | Full sample |  | ai_vs_no_ai | tot | Table 8 | In Accenture 1, Treatment vs Control on Pull Requests. | p. 32 ✓ “we report the results from this first Accenture experiment in Table 8. We find a negative point estimate” |
+| e_t5_wiv_o2 | T5 | T5 vs C5 | o2 | Full sample |  | ai_vs_no_ai | tot | Table 8 | In Accenture 1, Treatment vs Control on Commits. | p. 32 ✓ “we report the results from this first Accenture experiment in Table 8. We find a negative point estimate” |
+| e_t5_wiv_o3 | T5 | T5 vs C5 | o3 | Full sample |  | ai_vs_no_ai | tot | Table 8 | In Accenture 1, Treatment vs Control on Builds. | p. 32 ✓ “we report the results from this first Accenture experiment in Table 8. We find a negative point estimate” |
+| e_t5_wiv_o4 | T5 | T5 vs C5 | o4 | Full sample |  | ai_vs_no_ai | tot | Table 8 | In Accenture 1, Treatment vs Control on Build Success Rate. | p. 32 ✓ “we report the results from this first Accenture experiment in Table 8. We find a negative point estimate” |
 | e_f6_o1_st | T1 | T1 vs C | o1 | Short Tenure |  | ai_vs_no_ai | tot | Figure 6 | In Microsoft, Treatment vs Control on Pull Requests for Short Tenure. | p. 19 ✓ “Moving on to output measures, Figure 6 reports the results from weighted IV regressions.” |
 | e_f6_o1_lt | T1 | T1 vs C | o1 | Long Tenure |  | ai_vs_no_ai | tot | Figure 6 | In Microsoft, Treatment vs Control on Pull Requests for Long Tenure. | p. 19 ✓ “Moving on to output measures, Figure 6 reports the results from weighted IV regressions.” |
 | e_f6_o1_jl | T1 | T1 vs C | o1 | Junior Level |  | ai_vs_no_ai | tot | Figure 6 | In Microsoft, Treatment vs Control on Pull Requests for Junior Level. | p. 19 ✓ “Moving on to output measures, Figure 6 reports the results from weighted IV regressions.” |
@@ -2057,11 +2057,11 @@ Notes: This figure provides weighted IV estimates of the effect of adopting Copi
 | task_embodiment | "remote" (p. 29 ✓) |
 | task_notes | null |
 
-**Arm T2**
+**Arm C2**
 
 | field | value |
 |---|---|
-| arm_id | "T2" |
+| arm_id | "C2" |
 | arm_label | "Accenture Control" |
 | is_baseline | true |
 | control_type | "no_ai_concurrent" (p. 6 ✓) |
@@ -2078,11 +2078,11 @@ Notes: This figure provides weighted IV estimates of the effect of adopting Copi
 | is_agentic | null (p. 6 ✓) |
 | ai_measure | null (p. 6 ✓) |
 
-**Arm T3**
+**Arm T2**
 
 | field | value |
 |---|---|
-| arm_id | "T3" |
+| arm_id | "T2" |
 | arm_label | "Accenture Treatment" |
 | is_baseline | false |
 | control_type | null (p. 6 ✓) |
@@ -2111,11 +2111,11 @@ Notes: This figure provides weighted IV estimates of the effect of adopting Copi
 | task_embodiment | "remote" (p. 29 ✓) |
 | task_notes | null |
 
-**Arm T4**
+**Arm C3**
 
 | field | value |
 |---|---|
-| arm_id | "T4" |
+| arm_id | "C3" |
 | arm_label | "Anonymous Control" |
 | is_baseline | true |
 | control_type | "no_ai_concurrent" (p. 6 ✓) |
@@ -2132,11 +2132,11 @@ Notes: This figure provides weighted IV estimates of the effect of adopting Copi
 | is_agentic | null (p. 6 ✓) |
 | ai_measure | null (p. 6 ✓) |
 
-**Arm T5**
+**Arm T3**
 
 | field | value |
 |---|---|
-| arm_id | "T5" |
+| arm_id | "T3" |
 | arm_label | "Anonymous Treatment" |
 | is_baseline | false |
 | control_type | null (p. 5 ✓) |
@@ -2165,11 +2165,11 @@ Notes: This figure provides weighted IV estimates of the effect of adopting Copi
 | task_embodiment | "remote" (p. 6 ✓) |
 | task_notes | "A meta-analytic pooling task." |
 
-**Arm T6**
+**Arm C4**
 
 | field | value |
 |---|---|
-| arm_id | "T6" |
+| arm_id | "C4" |
 | arm_label | "Pooled Control" |
 | is_baseline | true |
 | control_type | "no_ai_concurrent" (p. 12 ✓) |
@@ -2186,11 +2186,11 @@ Notes: This figure provides weighted IV estimates of the effect of adopting Copi
 | is_agentic | null (p. 5 ✓) |
 | ai_measure | null (p. 5 ✓) |
 
-**Arm T7**
+**Arm T4**
 
 | field | value |
 |---|---|
-| arm_id | "T7" |
+| arm_id | "T4" |
 | arm_label | "Pooled Treatment" |
 | is_baseline | false |
 | control_type | null (p. 12 ✓) |
@@ -2219,11 +2219,11 @@ Notes: This figure provides weighted IV estimates of the effect of adopting Copi
 | task_embodiment | "remote" (p. 32 ✓) |
 | task_notes | "Abandoned experiment due to layoffs." |
 
-**Arm T8**
+**Arm C5**
 
 | field | value |
 |---|---|
-| arm_id | "T8" |
+| arm_id | "C5" |
 | arm_label | "Accenture 1 Control" |
 | is_baseline | true |
 | control_type | "no_ai_concurrent" (p. 32 ✓) |
@@ -2240,11 +2240,11 @@ Notes: This figure provides weighted IV estimates of the effect of adopting Copi
 | is_agentic | null (p. 32 ✓) |
 | ai_measure | null (p. 32 ✓) |
 
-**Arm T9**
+**Arm T5**
 
 | field | value |
 |---|---|
-| arm_id | "T9" |
+| arm_id | "T5" |
 | arm_label | "Accenture 1 Treatment" |
 | is_baseline | false |
 | control_type | null (p. 32 ✓) |
@@ -2325,107 +2325,107 @@ Notes: This figure provides weighted IV estimates of the effect of adopting Copi
 | T1 | C |  | Build Success Rate | Full sample | Initial phase | reference | ✓ |  |  |  |  |  |  | Table 5, col Microsoft ITT, row Build Success Rate |
 | T1 | T1 | C | Build Success Rate | Full sample | Initial phase | main | ✓ |  |  |  | 0.33 | 1.38 |  | Table 5, col Microsoft ITT, row Build Success Rate |
 | T1 | T1 | C | Build Success Rate | Full sample | Initial phase | main | ✓ |  |  |  | 1.81 | 7.65 |  | Table 5, col Microsoft IV, row Build Success Rate |
-| T2 | T2 |  | Pull Requests | Full sample |  | reference | ✓ |  |  |  |  |  |  | Table 3, col Accenture DiD, row Pull Requests |
-| T2 | T3 | T2 | Pull Requests | Full sample |  | main | ✓ |  |  |  | 52.65*** | 9.46 | *** | Table 3, col Accenture DiD, row Pull Requests |
-| T2 | T3 | T2 | Pull Requests | Full sample |  | main | ✓ |  |  |  | 17.94 | 18.72 |  | Table 3, col Accenture W-IV, row Pull Requests |
-| T2 | T2 |  | Commits | Full sample |  | reference | ✓ |  |  |  |  |  |  | Table 3, col Accenture DiD, row Commits |
-| T2 | T3 | T2 | Commits | Full sample |  | main | ✓ |  |  |  | 12.85 | 11.62 |  | Table 3, col Accenture DiD, row Commits |
-| T2 | T3 | T2 | Commits | Full sample |  | main | ✓ |  |  |  | -4.48 | 21.88 |  | Table 3, col Accenture W-IV, row Commits |
-| T2 | T2 |  | Builds | Full sample |  | reference | ✓ |  |  |  |  |  |  | Table 3, col Accenture DiD, row Builds |
-| T2 | T3 | T2 | Builds | Full sample |  | main | ✓ |  |  |  | 39.66*** | 14.03 | *** | Table 3, col Accenture DiD, row Builds |
-| T2 | T3 | T2 | Builds | Full sample |  | main | ✓ |  |  |  | 92.40*** | 26.78 | *** | Table 3, col Accenture W-IV, row Builds |
-| T2 | T2 |  | Build Success Rate | Full sample |  | reference | ✓ |  |  |  |  |  |  | Table 3, col Accenture DiD, row Build Success Rate |
-| T2 | T3 | T2 | Build Success Rate | Full sample |  | main | ✓ |  |  |  | -20.72*** | 5.06 | *** | Table 3, col Accenture DiD, row Build Success Rate |
-| T2 | T3 | T2 | Build Success Rate | Full sample |  | main | ✓ |  |  |  | -17.40** | 7.12 | ** | Table 3, col Accenture W-IV, row Build Success Rate |
-| T2 | T3 | T2 | Pull Requests | Full sample |  | main | ✓ |  |  |  | 22.54** | 9.35 | ** | Table 9, col Accenture DiD-P, row Pull Requests |
-| T2 | T3 | T2 | Pull Requests | Full sample |  | main | ✓ |  |  |  | 15.97 | 21.26 |  | Table 9, col Accenture IV, row Pull Requests |
-| T2 | T3 | T2 | Commits | Full sample |  | main | ✓ |  |  |  | -8.67 | 12.08 |  | Table 9, col Accenture DiD-P, row Commits |
-| T2 | T3 | T2 | Commits | Full sample |  | main | ✓ |  |  |  | -3.60 | 22.19 |  | Table 9, col Accenture IV, row Commits |
-| T2 | T3 | T2 | Builds | Full sample |  | main | ✓ |  |  |  | 13.70 | 12.1 |  | Table 9, col Accenture DiD-P, row Builds |
-| T2 | T3 | T2 | Builds | Full sample |  | main | ✓ |  |  |  | 96.05*** | 28.05 | *** | Table 9, col Accenture IV, row Builds |
-| T2 | T3 | T2 | Build Success Rate | Full sample |  | main | ✓ |  |  |  | -19.59*** | 5.36 | *** | Table 9, col Accenture DiD-P, row Build Success Rate |
-| T2 | T3 | T2 | Build Success Rate | Full sample |  | main | ✓ |  |  |  | -18.10* | 9.55 | * | Table 9, col Accenture IV, row Build Success Rate |
-| T2 | T2 |  | Pull Requests | Full sample | Initial phase | reference | ✓ |  |  |  |  |  |  | Table 5, col Accenture ITT, row Pull Requests |
-| T2 | T3 | T2 | Pull Requests | Full sample | Initial phase | main | ✓ |  |  |  | 9.41 | 9.65 |  | Table 5, col Accenture ITT, row Pull Requests |
-| T2 | T3 | T2 | Pull Requests | Full sample | Initial phase | main | ✓ |  |  |  | 18.65 | 18.96 |  | Table 5, col Accenture IV, row Pull Requests |
-| T2 | T2 |  | Commits | Full sample | Initial phase | reference | ✓ |  |  |  |  |  |  | Table 5, col Accenture ITT, row Commits |
-| T2 | T3 | T2 | Commits | Full sample | Initial phase | main | ✓ |  |  |  | 1.65 | 11.54 |  | Table 5, col Accenture ITT, row Commits |
-| T2 | T3 | T2 | Commits | Full sample | Initial phase | main | ✓ |  |  |  | 3.28 | 22.86 |  | Table 5, col Accenture IV, row Commits |
-| T2 | T2 |  | Builds | Full sample | Initial phase | reference | ✓ |  |  |  |  |  |  | Table 5, col Accenture ITT, row Builds |
-| T2 | T3 | T2 | Builds | Full sample | Initial phase | main | ✓ |  |  |  | 56.45*** | 13.79 | *** | Table 5, col Accenture ITT, row Builds |
-| T2 | T3 | T2 | Builds | Full sample | Initial phase | main | ✓ |  |  |  | 111.90*** | 27.77 | *** | Table 5, col Accenture IV, row Builds |
-| T2 | T2 |  | Build Success Rate | Full sample | Initial phase | reference | ✓ |  |  |  |  |  |  | Table 5, col Accenture ITT, row Build Success Rate |
-| T2 | T3 | T2 | Build Success Rate | Full sample | Initial phase | main | ✓ |  |  |  | -9.73* | 5.73 | * | Table 5, col Accenture ITT, row Build Success Rate |
-| T2 | T3 | T2 | Build Success Rate | Full sample | Initial phase | main | ✓ |  |  |  | -17.24* | 10.09 | * | Table 5, col Accenture IV, row Build Success Rate |
-| T3 | T4 |  | Pull Requests | Full sample |  | reference | ✓ |  |  |  |  |  |  | Table 3, col Anon. Comp. DiD, row Pull Requests |
-| T3 | T5 | T4 | Pull Requests | Full sample |  | main | ✓ |  |  |  | 1.70 | 2.47 |  | Table 3, col Anon. Comp. DiD, row Pull Requests |
-| T3 | T5 | T4 | Pull Requests | Full sample |  | main | ✓ |  |  |  | 54.03 | 42.63 |  | Table 3, col Anon. Comp. W-IV, row Pull Requests |
-| T3 | T5 | T4 | Pull Requests | Full sample |  | main | ✓ |  |  |  | 2.77 | 2.35 |  | Table 9, col Anon. Comp. DiD-P, row Pull Requests |
-| T3 | T5 | T4 | Pull Requests | Full sample |  | main | ✓ |  |  |  | 54.03 | 42.63 |  | Table 9, col Anon. Comp. IV, row Pull Requests |
-| T4 | T6 |  | Pull Requests | Full sample |  | reference | ✓ |  |  |  |  |  |  | Table 3, col Pooled DiD, row Pull Requests |
-| T4 | T7 | T6 | Pull Requests | Full sample |  | main | ✓ |  |  |  | 6.24*** | 1.72 | *** | Table 3, col Pooled DiD, row Pull Requests |
-| T4 | T7 | T6 | Pull Requests | Full sample |  | main | ✓ |  |  |  | 26.08** | 10.3 | ** | Table 3, col Pooled W-IV, row Pull Requests |
-| T4 | T6 |  | Commits | Full sample |  | reference | ✓ |  |  |  |  |  |  | Table 3, col Pooled DiD, row Commits |
-| T4 | T7 | T6 | Commits | Full sample |  | main | ✓ |  |  |  | 7.25*** | 2.28 | *** | Table 3, col Pooled DiD, row Commits |
-| T4 | T7 | T6 | Commits | Full sample |  | main | ✓ |  |  |  | 13.55 | 10.0 |  | Table 3, col Pooled W-IV, row Commits |
-| T4 | T6 |  | Builds | Full sample |  | reference | ✓ |  |  |  |  |  |  | Table 3, col Pooled DiD, row Builds |
-| T4 | T7 | T6 | Builds | Full sample |  | main | ✓ |  |  |  | 8.23*** | 2.6 | *** | Table 3, col Pooled DiD, row Builds |
-| T4 | T7 | T6 | Builds | Full sample |  | main | ✓ |  |  |  | 38.38*** | 12.55 | *** | Table 3, col Pooled W-IV, row Builds |
-| T4 | T6 |  | Build Success Rate | Full sample |  | reference | ✓ |  |  |  |  |  |  | Table 3, col Pooled DiD, row Build Success Rate |
-| T4 | T7 | T6 | Build Success Rate | Full sample |  | main | ✓ |  |  |  | -1.13 | 0.78 |  | Table 3, col Pooled DiD, row Build Success Rate |
-| T4 | T7 | T6 | Build Success Rate | Full sample |  | main | ✓ |  |  |  | -5.53 | 3.64 |  | Table 3, col Pooled W-IV, row Build Success Rate |
-| T4 | T7 | T6 | Pull Requests | Full sample |  | main | ✓ |  |  |  | 5.23*** | 1.69 | *** | Table 9, col Pooled DiD-P, row Pull Requests |
-| T4 | T7 | T6 | Pull Requests | Full sample |  | main | ✓ |  |  |  | 18.73 | 15.1 |  | Table 9, col Pooled IV, row Pull Requests |
-| T4 | T7 | T6 | Commits | Full sample |  | main | ✓ |  |  |  | 5.82** | 2.41 | ** | Table 9, col Pooled DiD-P, row Commits |
-| T4 | T7 | T6 | Commits | Full sample |  | main | ✓ |  |  |  | 0.97 | 15.69 |  | Table 9, col Pooled IV, row Commits |
-| T4 | T7 | T6 | Builds | Full sample |  | main | ✓ |  |  |  | 7.56*** | 2.67 | *** | Table 9, col Pooled DiD-P, row Builds |
-| T4 | T7 | T6 | Builds | Full sample |  | main | ✓ |  |  |  | 49.66** | 19.55 | ** | Table 9, col Pooled IV, row Builds |
-| T4 | T7 | T6 | Build Success Rate | Full sample |  | main | ✓ |  |  |  | -1.05 | 0.77 |  | Table 9, col Pooled DiD-P, row Build Success Rate |
-| T4 | T7 | T6 | Build Success Rate | Full sample |  | main | ✓ |  |  |  | -5.39 | 6.21 |  | Table 9, col Pooled IV, row Build Success Rate |
-| T4 | T6 |  | Pull Requests | Full sample | Initial phase | reference | ✓ |  |  |  |  |  |  | Table 5, col Pooled ITT, row Pull Requests |
-| T4 | T7 | T6 | Pull Requests | Full sample | Initial phase | main | ✓ |  |  |  | 4.66 | 3.56 |  | Table 5, col Pooled ITT, row Pull Requests |
-| T4 | T7 | T6 | Pull Requests | Full sample | Initial phase | main | ✓ |  |  |  | 20.16 | 14.37 |  | Table 5, col Pooled IV, row Pull Requests |
-| T4 | T6 |  | Commits | Full sample | Initial phase | reference | ✓ |  |  |  |  |  |  | Table 5, col Pooled ITT, row Commits |
-| T4 | T7 | T6 | Commits | Full sample | Initial phase | main | ✓ |  |  |  | 3.08 | 3.26 |  | Table 5, col Pooled ITT, row Commits |
-| T4 | T7 | T6 | Commits | Full sample | Initial phase | main | ✓ |  |  |  | 11.93 | 14.81 |  | Table 5, col Pooled IV, row Commits |
-| T4 | T6 |  | Builds | Full sample | Initial phase | reference | ✓ |  |  |  |  |  |  | Table 5, col Pooled ITT, row Builds |
-| T4 | T7 | T6 | Builds | Full sample | Initial phase | main | ✓ |  |  |  | 9.49** | 4.04 | ** | Table 5, col Pooled ITT, row Builds |
-| T4 | T7 | T6 | Builds | Full sample | Initial phase | main | ✓ |  |  |  | 64.84*** | 18.27 | *** | Table 5, col Pooled IV, row Builds |
-| T4 | T6 |  | Build Success Rate | Full sample | Initial phase | reference | ✓ |  |  |  |  |  |  | Table 5, col Pooled ITT, row Build Success Rate |
-| T4 | T7 | T6 | Build Success Rate | Full sample | Initial phase | main | ✓ |  |  |  | -0.22 | 1.34 |  | Table 5, col Pooled ITT, row Build Success Rate |
-| T4 | T7 | T6 | Build Success Rate | Full sample | Initial phase | main | ✓ |  |  |  | -5.14 | 6.1 |  | Table 5, col Pooled IV, row Build Success Rate |
-| T4 | T6 |  | Pull Requests | Full sample | Short Term | reference | ✓ |  |  |  |  |  |  | Table 6, col DiD Short Term, row Pull Requests |
-| T4 | T7 | T6 | Pull Requests | Full sample | Short Term | main | ✓ |  |  |  | 2.16 | 2.45 |  | Table 6, col DiD Short Term, row Pull Requests |
-| T4 | T6 |  | Pull Requests | Full sample | Long Term | reference | ✓ |  |  |  |  |  |  | Table 6, col DiD Long Term, row Pull Requests |
-| T4 | T7 | T6 | Pull Requests | Full sample | Long Term | main | ✓ |  |  |  | 10.55*** | 3.35 | *** | Table 6, col DiD Long Term, row Pull Requests |
-| T4 | T7 | T6 | Pull Requests | Full sample | Short Term | main | ✓ |  |  |  | 32.39* | 18.39 | * | Table 6, col WIV Short Term, row Pull Requests |
-| T4 | T7 | T6 | Pull Requests | Full sample | Long Term | main | ✓ |  |  |  | 31.51 | 22.17 |  | Table 6, col WIV Long Term, row Pull Requests |
-| T4 | T6 |  | Commits | Full sample | Short Term | reference | ✓ |  |  |  |  |  |  | Table 6, col DiD Short Term, row Commits |
-| T4 | T7 | T6 | Commits | Full sample | Short Term | main | ✓ |  |  |  | 4.24* | 2.37 | * | Table 6, col DiD Short Term, row Commits |
-| T4 | T6 |  | Commits | Full sample | Long Term | reference | ✓ |  |  |  |  |  |  | Table 6, col DiD Long Term, row Commits |
-| T4 | T7 | T6 | Commits | Full sample | Long Term | main | ✓ |  |  |  | 7.13** | 3.24 | ** | Table 6, col DiD Long Term, row Commits |
-| T4 | T7 | T6 | Commits | Full sample | Short Term | main | ✓ |  |  |  | 29.33 | 18.41 |  | Table 6, col WIV Short Term, row Commits |
-| T4 | T7 | T6 | Commits | Full sample | Long Term | main | ✓ |  |  |  | 14.83 | 19.41 |  | Table 6, col WIV Long Term, row Commits |
-| T4 | T6 |  | Builds | Full sample | Short Term | reference | ✓ |  |  |  |  |  |  | Table 6, col DiD Short Term, row Builds |
-| T4 | T7 | T6 | Builds | Full sample | Short Term | main | ✓ |  |  |  | 4.43* | 2.57 | * | Table 6, col DiD Short Term, row Builds |
-| T4 | T6 |  | Builds | Full sample | Long Term | reference | ✓ |  |  |  |  |  |  | Table 6, col DiD Long Term, row Builds |
-| T4 | T7 | T6 | Builds | Full sample | Long Term | main | ✓ |  |  |  | 7.46** | 3.62 | ** | Table 6, col DiD Long Term, row Builds |
-| T4 | T7 | T6 | Builds | Full sample | Short Term | main | ✓ |  |  |  | 36.21 | 22.21 |  | Table 6, col WIV Short Term, row Builds |
-| T4 | T7 | T6 | Builds | Full sample | Long Term | main | ✓ |  |  |  | 19.55 | 23.58 |  | Table 6, col WIV Long Term, row Builds |
-| T4 | T6 |  | Build Success Rate | Full sample | Short Term | reference | ✓ |  |  |  |  |  |  | Table 6, col DiD Short Term, row Build Success Rate |
-| T4 | T7 | T6 | Build Success Rate | Full sample | Short Term | main | ✓ |  |  |  | -1.17 | 0.81 |  | Table 6, col DiD Short Term, row Build Success Rate |
-| T4 | T6 |  | Build Success Rate | Full sample | Long Term | reference | ✓ |  |  |  |  |  |  | Table 6, col DiD Long Term, row Build Success Rate |
-| T4 | T7 | T6 | Build Success Rate | Full sample | Long Term | main | ✓ |  |  |  | -1.52 | 0.97 |  | Table 6, col DiD Long Term, row Build Success Rate |
-| T4 | T7 | T6 | Build Success Rate | Full sample | Short Term | main | ✓ |  |  |  | -5.47 | 7.73 |  | Table 6, col WIV Short Term, row Build Success Rate |
-| T4 | T7 | T6 | Build Success Rate | Full sample | Long Term | main | ✓ |  |  |  | 1.39 | 6.57 |  | Table 6, col WIV Long Term, row Build Success Rate |
-| T5 | T8 |  | Pull Requests | Full sample |  | reference | ✓ |  |  |  |  |  |  | Table 8, col Accenture #1, row Pull Requests |
-| T5 | T9 | T8 | Pull Requests | Full sample |  | main | ✓ |  |  |  | -39.18 | 36.78 |  | Table 8, col Accenture #1, row Pull Requests |
-| T5 | T8 |  | Commits | Full sample |  | reference | ✓ |  |  |  |  |  |  | Table 8, col Accenture #1, row Commits |
-| T5 | T9 | T8 | Commits | Full sample |  | main | ✓ |  |  |  | 43.04 | 38.8 |  | Table 8, col Accenture #1, row Commits |
-| T5 | T8 |  | Builds | Full sample |  | reference | ✓ |  |  |  |  |  |  | Table 8, col Accenture #1, row Builds |
-| T5 | T9 | T8 | Builds | Full sample |  | main | ✓ |  |  |  | 12.33 | 53.6 |  | Table 8, col Accenture #1, row Builds |
-| T5 | T8 |  | Build Success Rate | Full sample |  | reference | ✓ |  |  |  |  |  |  | Table 8, col Accenture #1, row Build Success Rate |
-| T5 | T9 | T8 | Build Success Rate | Full sample |  | main | ✓ |  |  |  | -0.99 | 16.51 |  | Table 8, col Accenture #1, row Build Success Rate |
+| T2 | C2 |  | Pull Requests | Full sample |  | reference | ✓ |  |  |  |  |  |  | Table 3, col Accenture DiD, row Pull Requests |
+| T2 | T2 | C2 | Pull Requests | Full sample |  | main | ✓ |  |  |  | 52.65*** | 9.46 | *** | Table 3, col Accenture DiD, row Pull Requests |
+| T2 | T2 | C2 | Pull Requests | Full sample |  | main | ✓ |  |  |  | 17.94 | 18.72 |  | Table 3, col Accenture W-IV, row Pull Requests |
+| T2 | C2 |  | Commits | Full sample |  | reference | ✓ |  |  |  |  |  |  | Table 3, col Accenture DiD, row Commits |
+| T2 | T2 | C2 | Commits | Full sample |  | main | ✓ |  |  |  | 12.85 | 11.62 |  | Table 3, col Accenture DiD, row Commits |
+| T2 | T2 | C2 | Commits | Full sample |  | main | ✓ |  |  |  | -4.48 | 21.88 |  | Table 3, col Accenture W-IV, row Commits |
+| T2 | C2 |  | Builds | Full sample |  | reference | ✓ |  |  |  |  |  |  | Table 3, col Accenture DiD, row Builds |
+| T2 | T2 | C2 | Builds | Full sample |  | main | ✓ |  |  |  | 39.66*** | 14.03 | *** | Table 3, col Accenture DiD, row Builds |
+| T2 | T2 | C2 | Builds | Full sample |  | main | ✓ |  |  |  | 92.40*** | 26.78 | *** | Table 3, col Accenture W-IV, row Builds |
+| T2 | C2 |  | Build Success Rate | Full sample |  | reference | ✓ |  |  |  |  |  |  | Table 3, col Accenture DiD, row Build Success Rate |
+| T2 | T2 | C2 | Build Success Rate | Full sample |  | main | ✓ |  |  |  | -20.72*** | 5.06 | *** | Table 3, col Accenture DiD, row Build Success Rate |
+| T2 | T2 | C2 | Build Success Rate | Full sample |  | main | ✓ |  |  |  | -17.40** | 7.12 | ** | Table 3, col Accenture W-IV, row Build Success Rate |
+| T2 | T2 | C2 | Pull Requests | Full sample |  | main | ✓ |  |  |  | 22.54** | 9.35 | ** | Table 9, col Accenture DiD-P, row Pull Requests |
+| T2 | T2 | C2 | Pull Requests | Full sample |  | main | ✓ |  |  |  | 15.97 | 21.26 |  | Table 9, col Accenture IV, row Pull Requests |
+| T2 | T2 | C2 | Commits | Full sample |  | main | ✓ |  |  |  | -8.67 | 12.08 |  | Table 9, col Accenture DiD-P, row Commits |
+| T2 | T2 | C2 | Commits | Full sample |  | main | ✓ |  |  |  | -3.60 | 22.19 |  | Table 9, col Accenture IV, row Commits |
+| T2 | T2 | C2 | Builds | Full sample |  | main | ✓ |  |  |  | 13.70 | 12.1 |  | Table 9, col Accenture DiD-P, row Builds |
+| T2 | T2 | C2 | Builds | Full sample |  | main | ✓ |  |  |  | 96.05*** | 28.05 | *** | Table 9, col Accenture IV, row Builds |
+| T2 | T2 | C2 | Build Success Rate | Full sample |  | main | ✓ |  |  |  | -19.59*** | 5.36 | *** | Table 9, col Accenture DiD-P, row Build Success Rate |
+| T2 | T2 | C2 | Build Success Rate | Full sample |  | main | ✓ |  |  |  | -18.10* | 9.55 | * | Table 9, col Accenture IV, row Build Success Rate |
+| T2 | C2 |  | Pull Requests | Full sample | Initial phase | reference | ✓ |  |  |  |  |  |  | Table 5, col Accenture ITT, row Pull Requests |
+| T2 | T2 | C2 | Pull Requests | Full sample | Initial phase | main | ✓ |  |  |  | 9.41 | 9.65 |  | Table 5, col Accenture ITT, row Pull Requests |
+| T2 | T2 | C2 | Pull Requests | Full sample | Initial phase | main | ✓ |  |  |  | 18.65 | 18.96 |  | Table 5, col Accenture IV, row Pull Requests |
+| T2 | C2 |  | Commits | Full sample | Initial phase | reference | ✓ |  |  |  |  |  |  | Table 5, col Accenture ITT, row Commits |
+| T2 | T2 | C2 | Commits | Full sample | Initial phase | main | ✓ |  |  |  | 1.65 | 11.54 |  | Table 5, col Accenture ITT, row Commits |
+| T2 | T2 | C2 | Commits | Full sample | Initial phase | main | ✓ |  |  |  | 3.28 | 22.86 |  | Table 5, col Accenture IV, row Commits |
+| T2 | C2 |  | Builds | Full sample | Initial phase | reference | ✓ |  |  |  |  |  |  | Table 5, col Accenture ITT, row Builds |
+| T2 | T2 | C2 | Builds | Full sample | Initial phase | main | ✓ |  |  |  | 56.45*** | 13.79 | *** | Table 5, col Accenture ITT, row Builds |
+| T2 | T2 | C2 | Builds | Full sample | Initial phase | main | ✓ |  |  |  | 111.90*** | 27.77 | *** | Table 5, col Accenture IV, row Builds |
+| T2 | C2 |  | Build Success Rate | Full sample | Initial phase | reference | ✓ |  |  |  |  |  |  | Table 5, col Accenture ITT, row Build Success Rate |
+| T2 | T2 | C2 | Build Success Rate | Full sample | Initial phase | main | ✓ |  |  |  | -9.73* | 5.73 | * | Table 5, col Accenture ITT, row Build Success Rate |
+| T2 | T2 | C2 | Build Success Rate | Full sample | Initial phase | main | ✓ |  |  |  | -17.24* | 10.09 | * | Table 5, col Accenture IV, row Build Success Rate |
+| T3 | C3 |  | Pull Requests | Full sample |  | reference | ✓ |  |  |  |  |  |  | Table 3, col Anon. Comp. DiD, row Pull Requests |
+| T3 | T3 | C3 | Pull Requests | Full sample |  | main | ✓ |  |  |  | 1.70 | 2.47 |  | Table 3, col Anon. Comp. DiD, row Pull Requests |
+| T3 | T3 | C3 | Pull Requests | Full sample |  | main | ✓ |  |  |  | 54.03 | 42.63 |  | Table 3, col Anon. Comp. W-IV, row Pull Requests |
+| T3 | T3 | C3 | Pull Requests | Full sample |  | main | ✓ |  |  |  | 2.77 | 2.35 |  | Table 9, col Anon. Comp. DiD-P, row Pull Requests |
+| T3 | T3 | C3 | Pull Requests | Full sample |  | main | ✓ |  |  |  | 54.03 | 42.63 |  | Table 9, col Anon. Comp. IV, row Pull Requests |
+| T4 | C4 |  | Pull Requests | Full sample |  | reference | ✓ |  |  |  |  |  |  | Table 3, col Pooled DiD, row Pull Requests |
+| T4 | T4 | C4 | Pull Requests | Full sample |  | main | ✓ |  |  |  | 6.24*** | 1.72 | *** | Table 3, col Pooled DiD, row Pull Requests |
+| T4 | T4 | C4 | Pull Requests | Full sample |  | main | ✓ |  |  |  | 26.08** | 10.3 | ** | Table 3, col Pooled W-IV, row Pull Requests |
+| T4 | C4 |  | Commits | Full sample |  | reference | ✓ |  |  |  |  |  |  | Table 3, col Pooled DiD, row Commits |
+| T4 | T4 | C4 | Commits | Full sample |  | main | ✓ |  |  |  | 7.25*** | 2.28 | *** | Table 3, col Pooled DiD, row Commits |
+| T4 | T4 | C4 | Commits | Full sample |  | main | ✓ |  |  |  | 13.55 | 10.0 |  | Table 3, col Pooled W-IV, row Commits |
+| T4 | C4 |  | Builds | Full sample |  | reference | ✓ |  |  |  |  |  |  | Table 3, col Pooled DiD, row Builds |
+| T4 | T4 | C4 | Builds | Full sample |  | main | ✓ |  |  |  | 8.23*** | 2.6 | *** | Table 3, col Pooled DiD, row Builds |
+| T4 | T4 | C4 | Builds | Full sample |  | main | ✓ |  |  |  | 38.38*** | 12.55 | *** | Table 3, col Pooled W-IV, row Builds |
+| T4 | C4 |  | Build Success Rate | Full sample |  | reference | ✓ |  |  |  |  |  |  | Table 3, col Pooled DiD, row Build Success Rate |
+| T4 | T4 | C4 | Build Success Rate | Full sample |  | main | ✓ |  |  |  | -1.13 | 0.78 |  | Table 3, col Pooled DiD, row Build Success Rate |
+| T4 | T4 | C4 | Build Success Rate | Full sample |  | main | ✓ |  |  |  | -5.53 | 3.64 |  | Table 3, col Pooled W-IV, row Build Success Rate |
+| T4 | T4 | C4 | Pull Requests | Full sample |  | main | ✓ |  |  |  | 5.23*** | 1.69 | *** | Table 9, col Pooled DiD-P, row Pull Requests |
+| T4 | T4 | C4 | Pull Requests | Full sample |  | main | ✓ |  |  |  | 18.73 | 15.1 |  | Table 9, col Pooled IV, row Pull Requests |
+| T4 | T4 | C4 | Commits | Full sample |  | main | ✓ |  |  |  | 5.82** | 2.41 | ** | Table 9, col Pooled DiD-P, row Commits |
+| T4 | T4 | C4 | Commits | Full sample |  | main | ✓ |  |  |  | 0.97 | 15.69 |  | Table 9, col Pooled IV, row Commits |
+| T4 | T4 | C4 | Builds | Full sample |  | main | ✓ |  |  |  | 7.56*** | 2.67 | *** | Table 9, col Pooled DiD-P, row Builds |
+| T4 | T4 | C4 | Builds | Full sample |  | main | ✓ |  |  |  | 49.66** | 19.55 | ** | Table 9, col Pooled IV, row Builds |
+| T4 | T4 | C4 | Build Success Rate | Full sample |  | main | ✓ |  |  |  | -1.05 | 0.77 |  | Table 9, col Pooled DiD-P, row Build Success Rate |
+| T4 | T4 | C4 | Build Success Rate | Full sample |  | main | ✓ |  |  |  | -5.39 | 6.21 |  | Table 9, col Pooled IV, row Build Success Rate |
+| T4 | C4 |  | Pull Requests | Full sample | Initial phase | reference | ✓ |  |  |  |  |  |  | Table 5, col Pooled ITT, row Pull Requests |
+| T4 | T4 | C4 | Pull Requests | Full sample | Initial phase | main | ✓ |  |  |  | 4.66 | 3.56 |  | Table 5, col Pooled ITT, row Pull Requests |
+| T4 | T4 | C4 | Pull Requests | Full sample | Initial phase | main | ✓ |  |  |  | 20.16 | 14.37 |  | Table 5, col Pooled IV, row Pull Requests |
+| T4 | C4 |  | Commits | Full sample | Initial phase | reference | ✓ |  |  |  |  |  |  | Table 5, col Pooled ITT, row Commits |
+| T4 | T4 | C4 | Commits | Full sample | Initial phase | main | ✓ |  |  |  | 3.08 | 3.26 |  | Table 5, col Pooled ITT, row Commits |
+| T4 | T4 | C4 | Commits | Full sample | Initial phase | main | ✓ |  |  |  | 11.93 | 14.81 |  | Table 5, col Pooled IV, row Commits |
+| T4 | C4 |  | Builds | Full sample | Initial phase | reference | ✓ |  |  |  |  |  |  | Table 5, col Pooled ITT, row Builds |
+| T4 | T4 | C4 | Builds | Full sample | Initial phase | main | ✓ |  |  |  | 9.49** | 4.04 | ** | Table 5, col Pooled ITT, row Builds |
+| T4 | T4 | C4 | Builds | Full sample | Initial phase | main | ✓ |  |  |  | 64.84*** | 18.27 | *** | Table 5, col Pooled IV, row Builds |
+| T4 | C4 |  | Build Success Rate | Full sample | Initial phase | reference | ✓ |  |  |  |  |  |  | Table 5, col Pooled ITT, row Build Success Rate |
+| T4 | T4 | C4 | Build Success Rate | Full sample | Initial phase | main | ✓ |  |  |  | -0.22 | 1.34 |  | Table 5, col Pooled ITT, row Build Success Rate |
+| T4 | T4 | C4 | Build Success Rate | Full sample | Initial phase | main | ✓ |  |  |  | -5.14 | 6.1 |  | Table 5, col Pooled IV, row Build Success Rate |
+| T4 | C4 |  | Pull Requests | Full sample | Short Term | reference | ✓ |  |  |  |  |  |  | Table 6, col DiD Short Term, row Pull Requests |
+| T4 | T4 | C4 | Pull Requests | Full sample | Short Term | main | ✓ |  |  |  | 2.16 | 2.45 |  | Table 6, col DiD Short Term, row Pull Requests |
+| T4 | C4 |  | Pull Requests | Full sample | Long Term | reference | ✓ |  |  |  |  |  |  | Table 6, col DiD Long Term, row Pull Requests |
+| T4 | T4 | C4 | Pull Requests | Full sample | Long Term | main | ✓ |  |  |  | 10.55*** | 3.35 | *** | Table 6, col DiD Long Term, row Pull Requests |
+| T4 | T4 | C4 | Pull Requests | Full sample | Short Term | main | ✓ |  |  |  | 32.39* | 18.39 | * | Table 6, col WIV Short Term, row Pull Requests |
+| T4 | T4 | C4 | Pull Requests | Full sample | Long Term | main | ✓ |  |  |  | 31.51 | 22.17 |  | Table 6, col WIV Long Term, row Pull Requests |
+| T4 | C4 |  | Commits | Full sample | Short Term | reference | ✓ |  |  |  |  |  |  | Table 6, col DiD Short Term, row Commits |
+| T4 | T4 | C4 | Commits | Full sample | Short Term | main | ✓ |  |  |  | 4.24* | 2.37 | * | Table 6, col DiD Short Term, row Commits |
+| T4 | C4 |  | Commits | Full sample | Long Term | reference | ✓ |  |  |  |  |  |  | Table 6, col DiD Long Term, row Commits |
+| T4 | T4 | C4 | Commits | Full sample | Long Term | main | ✓ |  |  |  | 7.13** | 3.24 | ** | Table 6, col DiD Long Term, row Commits |
+| T4 | T4 | C4 | Commits | Full sample | Short Term | main | ✓ |  |  |  | 29.33 | 18.41 |  | Table 6, col WIV Short Term, row Commits |
+| T4 | T4 | C4 | Commits | Full sample | Long Term | main | ✓ |  |  |  | 14.83 | 19.41 |  | Table 6, col WIV Long Term, row Commits |
+| T4 | C4 |  | Builds | Full sample | Short Term | reference | ✓ |  |  |  |  |  |  | Table 6, col DiD Short Term, row Builds |
+| T4 | T4 | C4 | Builds | Full sample | Short Term | main | ✓ |  |  |  | 4.43* | 2.57 | * | Table 6, col DiD Short Term, row Builds |
+| T4 | C4 |  | Builds | Full sample | Long Term | reference | ✓ |  |  |  |  |  |  | Table 6, col DiD Long Term, row Builds |
+| T4 | T4 | C4 | Builds | Full sample | Long Term | main | ✓ |  |  |  | 7.46** | 3.62 | ** | Table 6, col DiD Long Term, row Builds |
+| T4 | T4 | C4 | Builds | Full sample | Short Term | main | ✓ |  |  |  | 36.21 | 22.21 |  | Table 6, col WIV Short Term, row Builds |
+| T4 | T4 | C4 | Builds | Full sample | Long Term | main | ✓ |  |  |  | 19.55 | 23.58 |  | Table 6, col WIV Long Term, row Builds |
+| T4 | C4 |  | Build Success Rate | Full sample | Short Term | reference | ✓ |  |  |  |  |  |  | Table 6, col DiD Short Term, row Build Success Rate |
+| T4 | T4 | C4 | Build Success Rate | Full sample | Short Term | main | ✓ |  |  |  | -1.17 | 0.81 |  | Table 6, col DiD Short Term, row Build Success Rate |
+| T4 | C4 |  | Build Success Rate | Full sample | Long Term | reference | ✓ |  |  |  |  |  |  | Table 6, col DiD Long Term, row Build Success Rate |
+| T4 | T4 | C4 | Build Success Rate | Full sample | Long Term | main | ✓ |  |  |  | -1.52 | 0.97 |  | Table 6, col DiD Long Term, row Build Success Rate |
+| T4 | T4 | C4 | Build Success Rate | Full sample | Short Term | main | ✓ |  |  |  | -5.47 | 7.73 |  | Table 6, col WIV Short Term, row Build Success Rate |
+| T4 | T4 | C4 | Build Success Rate | Full sample | Long Term | main | ✓ |  |  |  | 1.39 | 6.57 |  | Table 6, col WIV Long Term, row Build Success Rate |
+| T5 | C5 |  | Pull Requests | Full sample |  | reference | ✓ |  |  |  |  |  |  | Table 8, col Accenture #1, row Pull Requests |
+| T5 | T5 | C5 | Pull Requests | Full sample |  | main | ✓ |  |  |  | -39.18 | 36.78 |  | Table 8, col Accenture #1, row Pull Requests |
+| T5 | C5 |  | Commits | Full sample |  | reference | ✓ |  |  |  |  |  |  | Table 8, col Accenture #1, row Commits |
+| T5 | T5 | C5 | Commits | Full sample |  | main | ✓ |  |  |  | 43.04 | 38.8 |  | Table 8, col Accenture #1, row Commits |
+| T5 | C5 |  | Builds | Full sample |  | reference | ✓ |  |  |  |  |  |  | Table 8, col Accenture #1, row Builds |
+| T5 | T5 | C5 | Builds | Full sample |  | main | ✓ |  |  |  | 12.33 | 53.6 |  | Table 8, col Accenture #1, row Builds |
+| T5 | C5 |  | Build Success Rate | Full sample |  | reference | ✓ |  |  |  |  |  |  | Table 8, col Accenture #1, row Build Success Rate |
+| T5 | T5 | C5 | Build Success Rate | Full sample |  | main | ✓ |  |  |  | -0.99 | 16.51 |  | Table 8, col Accenture #1, row Build Success Rate |
 
 ### Checks: 72 failing, 117 warnings
 

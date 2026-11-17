@@ -6,20 +6,24 @@
  "model": "gemini-3.1-pro-preview",
  "prompt_hash": "6c23d30a34",
  "run": null,
- "schema_hash": "b5d92dfcbc",
- "extracted_at": "2026-11-04 05:25",
+ "schema_hash": "b5ed1ca67c",
+ "extracted_at": "2026-11-17 02:04",
+ "rescored": true,
  "abstract_withheld": true,
  "n_tasks": 8,
  "n_arms": 20,
  "n_results": 30,
  "quotes_total": 363,
  "quotes_failed": 0,
- "issues_fail": 15,
+ "issues_fail": 14,
  "issues_warn": 22,
  "exhibit_coverage": {
   "coefficient_rows_in_use": 0,
   "referenced": 0,
   "ratio": null
+ },
+ "unmatched_reasons": {
+  "unstated": 20
  },
  "usage": {
   "input_tokens": 154419,
@@ -33,7 +37,7 @@
     "quote": "validating the real-world clinical utility of EyeFM copilot, with a focus on disease screening and management outcomes",
     "page": 3,
     "model_quote": "evaluating the real-world clinical utility of EyeFM copilot, with a focus on disease screening and management outcomes",
-    "_check": "snapped"
+    "_check": "page"
    },
    "research_design": {
     "value": "field_rct",
@@ -150,13 +154,12 @@
     "task_id": "T1",
     "task_name": "vision question answering (VQA)",
     "task_label": {
-     "value": "advising_recommending",
+     "value": "problem_solving_reasoning",
      "quote": "The VQA task consists of 15 questions ... including disease definitions, etiology, visual impact, prevention measures",
      "page": 12,
      "proposed": null,
      "_check": "fragments",
-     "settled_by": "r2",
-     "source": "task card"
+     "settled_by": "r2"
     },
     "soc_major_group": {
      "value": "29",
@@ -555,6 +558,8 @@
       "p_value": null,
       "p_reported": "<0.01",
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: VQA pairs rating by expert panel — Primary comparison for the VQA task explicitly reported in the text.",
       "stats_quote": "In the head-to-head comparison for 300 pairs of VQA with ophthalmologists, EyeFM-generated answers scored higher summed rating (15 (interquartile range (IQR) 12–15), n = 300 versus 13 (IQR 11–15), n = 1200; P < 0.001)",
       "stats_page": 3,
@@ -599,16 +604,6 @@
        ]
       ]
      }
-    },
-    "task_label_d": "problem_solving_reasoning",
-    "task_label_runs": {
-     "found": 2,
-     "of": 2,
-     "alt": {
-      "task_label": []
-     },
-     "settled_by": "two runs",
-     "confidence": 0.8
     }
    },
    {
@@ -619,8 +614,7 @@
      "quote": "conduct vision-threatening eye disease screening (including referable diabetic retinopathy, glaucoma suspect and AMD suspect) for each CFP",
      "page": 12,
      "proposed": null,
-     "_check": "page",
-     "source": "task card"
+     "_check": "page"
     },
     "soc_major_group": {
      "value": "29",
@@ -778,7 +772,7 @@
     ],
     "arms": [
      {
-      "arm_id": "T2",
+      "arm_id": "C2",
       "arm_label": "No AI",
       "is_baseline": true,
       "control_type": {
@@ -806,7 +800,7 @@
        "quote": "junior ophthalmologists and two senior oph thalmologists were recruited",
        "page": 12,
        "model_quote": "Three junior ophthalmologists ... and three senior ophthalmologists were recruited",
-       "_check": "snapped"
+       "_check": "page"
       },
       "sample_representativeness": {
        "value": "non_representative_sample",
@@ -885,7 +879,7 @@
       }
      },
      {
-      "arm_id": "T3",
+      "arm_id": "C3",
       "arm_label": "OCT alone",
       "is_baseline": true,
       "control_type": {
@@ -913,7 +907,7 @@
        "quote": "junior ophthalmologists and two senior oph thalmologists were recruited",
        "page": 12,
        "model_quote": "Three junior ophthalmologists ... and three senior ophthalmologists were recruited",
-       "_check": "snapped"
+       "_check": "page"
       },
       "sample_representativeness": {
        "value": "non_representative_sample",
@@ -996,7 +990,7 @@
       }
      },
      {
-      "arm_id": "T4",
+      "arm_id": "T2",
       "arm_label": "EyeFM aided (original)",
       "is_baseline": false,
       "control_type": {
@@ -1024,7 +1018,7 @@
        "quote": "junior ophthalmologists and two senior oph thalmologists were recruited",
        "page": 12,
        "model_quote": "Three junior ophthalmologists ... and three senior ophthalmologists were recruited",
-       "_check": "snapped"
+       "_check": "page"
       },
       "sample_representativeness": {
        "value": "non_representative_sample",
@@ -1107,7 +1101,7 @@
       }
      },
      {
-      "arm_id": "T5",
+      "arm_id": "T3",
       "arm_label": "EyeFM aided (human-in-the-loop)",
       "is_baseline": false,
       "control_type": {
@@ -1135,7 +1129,7 @@
        "quote": "junior ophthalmologists and two senior oph thalmologists were recruited",
        "page": 12,
        "model_quote": "Three junior ophthalmologists ... and three senior ophthalmologists were recruited",
-       "_check": "snapped"
+       "_check": "page"
       },
       "sample_representativeness": {
        "value": "non_representative_sample",
@@ -1218,7 +1212,7 @@
       }
      },
      {
-      "arm_id": "T6",
+      "arm_id": "C4",
       "arm_label": "EyeFM model (original)",
       "is_baseline": true,
       "control_type": {
@@ -1328,7 +1322,7 @@
       }
      },
      {
-      "arm_id": "T7",
+      "arm_id": "T4",
       "arm_label": "EyeFM model (human-in-the-loop)",
       "is_baseline": false,
       "control_type": {
@@ -1468,7 +1462,7 @@
         "notes": "main; mapped from text"
        }
       },
-      "arm": "T2",
+      "arm": "C2",
       "vs_arm": null,
       "contrast_type": {
        "value": null,
@@ -1535,8 +1529,8 @@
         "notes": "main; mapped from text"
        }
       },
-      "arm": "T4",
-      "vs_arm": "T2",
+      "arm": "T2",
+      "vs_arm": "C2",
       "contrast_type": {
        "value": "ai_vs_no_ai",
        "proposed": null
@@ -1559,6 +1553,8 @@
       "p_value": null,
       "p_reported": "<0.01",
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: Cross-modality ciDME detection sensitivity — Primary cross-modality sensitivity estimate highlighted in the text.",
       "stats_quote": "For cross-modality disease detection, compared to ophthalmologists alone (45.3% (95% CI: 43.0–47.5%), n = 1,920), ophthalmologists with EyeFM copilot showed increased sensitivity (59.0% (95% CI: 56.8–61.2%), n = 1,920; P < 0.001) for ciDME",
       "stats_page": 3,
@@ -1607,7 +1603,7 @@
         "notes": "main; mapped from text"
        }
       },
-      "arm": "T3",
+      "arm": "C3",
       "vs_arm": null,
       "contrast_type": {
        "value": null,
@@ -1674,8 +1670,8 @@
         "notes": "main; mapped from text"
        }
       },
-      "arm": "T4",
-      "vs_arm": "T3",
+      "arm": "T2",
+      "vs_arm": "C3",
       "contrast_type": {
        "value": "ai_vs_no_ai",
        "proposed": null
@@ -1698,6 +1694,8 @@
       "p_value": null,
       "p_reported": "<0.01",
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: Cross-modality ciDME specificity compared to OCT reading alone — Primary comparison against reading OCT alone reported in the text.",
       "stats_quote": "ophthalmologists reading CFP with EyeFM copilot showed higher specificity (94.3% (95% CI: 93.6–95.0%) versus 90.5% (95% CI: 89.6–91.4%), n = 4,060, P < 0.001)",
       "stats_page": 5,
@@ -1746,7 +1744,7 @@
         "notes": "main; mapped from text"
        }
       },
-      "arm": "T4",
+      "arm": "T2",
       "vs_arm": null,
       "contrast_type": {
        "value": null,
@@ -1813,8 +1811,8 @@
         "notes": "main; mapped from text"
        }
       },
-      "arm": "T5",
-      "vs_arm": "T4",
+      "arm": "T3",
+      "vs_arm": "T2",
       "contrast_type": {
        "value": "ai_variant",
        "proposed": null
@@ -1837,6 +1835,8 @@
       "p_value": null,
       "p_reported": "<0.01",
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: Human-in-the-loop vs original copilot for glaucoma sensitivity — Only estimate quantifying the hitl vs original copilot performance for glaucoma in the text.",
       "stats_quote": "ophthalmologists with the assistance of EyeFM human-in-the-loop version (76.5%, 95% CI: 72.5–80.6% for glaucoma) showed tendency to be higher than ophthalmologists with the assistance of the EyeFM original version (65.0%, 95% CI: 60.3–69.6%, P < 0.001).",
       "stats_page": 8,
@@ -1885,7 +1885,7 @@
         "notes": "main; mapped from text"
        }
       },
-      "arm": "T6",
+      "arm": "C4",
       "vs_arm": null,
       "contrast_type": {
        "value": null,
@@ -1952,10 +1952,10 @@
         "notes": "main; mapped from text"
        }
       },
-      "arm": "T7",
-      "vs_arm": "T6",
+      "arm": "T4",
+      "vs_arm": "C4",
       "contrast_type": {
-       "value": "ai_vs_ai",
+       "value": "human_ai_vs_ai",
        "proposed": null
       },
       "estimand_type": "not_applicable",
@@ -1976,6 +1976,8 @@
       "p_value": null,
       "p_reported": "<0.01",
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: Model evolution feedback (HITL vs original) for glaucoma — Only estimate for pure model evolution explicitly reported in the text.",
       "stats_quote": "the human-in-the-loop feedback allows EyeFM to evolve continually (65.0% versus 57.1% for glaucoma, P < 0.001) by learning from clinicians in practice.",
       "stats_page": 8,
@@ -2000,16 +2002,6 @@
      "found": 3,
      "of": 3,
      "alt": {}
-    },
-    "task_label_d": "classification_detection",
-    "task_label_runs": {
-     "found": 2,
-     "of": 2,
-     "alt": {
-      "task_label": []
-     },
-     "settled_by": "two runs",
-     "confidence": 1.0
     }
    },
    {
@@ -2021,8 +2013,7 @@
      "page": 12,
      "proposed": null,
      "_check": "page",
-     "settled_by": "r2",
-     "source": "task card"
+     "settled_by": "r2"
     },
     "soc_major_group": {
      "value": "29",
@@ -2092,7 +2083,7 @@
     ],
     "arms": [
      {
-      "arm_id": "T8",
+      "arm_id": "C5",
       "arm_label": "No AI",
       "is_baseline": true,
       "control_type": {
@@ -2197,7 +2188,7 @@
       }
      },
      {
-      "arm_id": "T9",
+      "arm_id": "T5",
       "arm_label": "EyeFM aided",
       "is_baseline": false,
       "control_type": {
@@ -2314,28 +2305,17 @@
        ]
       ]
      }
-    },
-    "task_label_d": "classification_detection",
-    "task_label_runs": {
-     "found": 2,
-     "of": 2,
-     "alt": {
-      "task_label": []
-     },
-     "settled_by": "two runs",
-     "confidence": 0.85
     }
    },
    {
     "task_id": "T4",
     "task_name": "Reader study for image report writing",
     "task_label": {
-     "value": "problem_solving_reasoning",
+     "value": "writing",
      "quote": "image reports written by ophthalmologists",
      "page": 5,
      "proposed": null,
-     "_check": "page",
-     "source": "task card"
+     "_check": "page"
     },
     "soc_major_group": {
      "value": "29",
@@ -2416,7 +2396,7 @@
     ],
     "arms": [
      {
-      "arm_id": "T10",
+      "arm_id": "C6",
       "arm_label": "No AI",
       "is_baseline": true,
       "control_type": {
@@ -2521,7 +2501,7 @@
       }
      },
      {
-      "arm_id": "T11",
+      "arm_id": "T6",
       "arm_label": "EyeFM aided",
       "is_baseline": false,
       "control_type": {
@@ -2666,7 +2646,7 @@
         "notes": "main; mapped from text"
        }
       },
-      "arm": "T10",
+      "arm": "C6",
       "vs_arm": null,
       "contrast_type": {
        "value": null,
@@ -2728,8 +2708,8 @@
         "notes": "main; mapped from text"
        }
       },
-      "arm": "T11",
-      "vs_arm": "T10",
+      "arm": "T6",
+      "vs_arm": "C6",
       "contrast_type": {
        "value": "ai_vs_no_ai",
        "proposed": null
@@ -2752,6 +2732,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: Difference in time taken to write image reports — Primary estimate for time saved reported explicitly in the text.",
       "stats_quote": "with an average of 63.3 (95% CI: 37.9–88.6, n = 5,980) fewer seconds taken for each report.",
       "stats_page": 5,
@@ -2776,21 +2758,6 @@
      "found": 3,
      "of": 3,
      "alt": {}
-    },
-    "task_label_d": "writing",
-    "task_label_runs": {
-     "found": 2,
-     "of": 3,
-     "alt": {
-      "task_label": [
-       [
-        "writing",
-        1
-       ]
-      ]
-     },
-     "settled_by": "third run",
-     "confidence": 0.7
     }
    },
    {
@@ -2801,8 +2768,7 @@
      "quote": "eye examination provided by junior PCPs or ophthalmologists for eye disease detection",
      "page": 6,
      "proposed": null,
-     "_check": "page",
-     "source": "task card"
+     "_check": "page"
     },
     "soc_major_group": {
      "value": "29",
@@ -2872,7 +2838,7 @@
     ],
     "arms": [
      {
-      "arm_id": "T12",
+      "arm_id": "C7",
       "arm_label": "Unassisted arm (Jan)",
       "is_baseline": true,
       "control_type": {
@@ -2966,7 +2932,7 @@
       }
      },
      {
-      "arm_id": "T13",
+      "arm_id": "T7",
       "arm_label": "EyeFM arm (Feb)",
       "is_baseline": false,
       "control_type": {
@@ -3065,16 +3031,6 @@
      "found": 3,
      "of": 3,
      "alt": {}
-    },
-    "task_label_d": "classification_detection",
-    "task_label_runs": {
-     "found": 2,
-     "of": 2,
-     "alt": {
-      "task_label": []
-     },
-     "settled_by": "two runs",
-     "confidence": 1.0
     }
    },
    {
@@ -3085,8 +3041,7 @@
      "quote": "receiving CFP examination by junior ophthalmologists",
      "page": 6,
      "proposed": null,
-     "_check": "page",
-     "source": "task card"
+     "_check": "page"
     },
     "soc_major_group": {
      "value": "29",
@@ -3156,7 +3111,7 @@
     ],
     "arms": [
      {
-      "arm_id": "T14",
+      "arm_id": "C8",
       "arm_label": "Unassisted arm (Jan)",
       "is_baseline": true,
       "control_type": {
@@ -3244,26 +3199,13 @@
        }
       },
       "_runs": {
-       "found": 2,
+       "found": 3,
        "of": 3,
-       "alt": {
-        "control_type": [
-         [
-          "no_ai_concurrent",
-          1
-         ]
-        ],
-        "sample_expertise": [
-         [
-          "mixed",
-          1
-         ]
-        ]
-       }
+       "alt": {}
       }
      },
      {
-      "arm_id": "T15",
+      "arm_id": "T8",
       "arm_label": "EyeFM arm (Feb)",
       "is_baseline": false,
       "control_type": {
@@ -3369,16 +3311,6 @@
        ]
       ]
      }
-    },
-    "task_label_d": "classification_detection",
-    "task_label_runs": {
-     "found": 2,
-     "of": 2,
-     "alt": {
-      "task_label": []
-     },
-     "settled_by": "two runs",
-     "confidence": 1.0
     }
    },
    {
@@ -3389,8 +3321,7 @@
      "quote": "undergoing both CFP and OCT examination by junior ophthalmologists",
      "page": 6,
      "proposed": null,
-     "_check": "page",
-     "source": "task card"
+     "_check": "page"
     },
     "soc_major_group": {
      "value": "29",
@@ -3493,7 +3424,7 @@
     ],
     "arms": [
      {
-      "arm_id": "T16",
+      "arm_id": "C9",
       "arm_label": "Unassisted arm (Jan)",
       "is_baseline": true,
       "control_type": {
@@ -3587,7 +3518,7 @@
       }
      },
      {
-      "arm_id": "T17",
+      "arm_id": "T9",
       "arm_label": "EyeFM arm (Feb)",
       "is_baseline": false,
       "control_type": {
@@ -3711,7 +3642,7 @@
         "notes": "main; mapped from text"
        }
       },
-      "arm": "T16",
+      "arm": "C9",
       "vs_arm": null,
       "contrast_type": {
        "value": null,
@@ -3778,8 +3709,8 @@
         "notes": "main; mapped from text"
        }
       },
-      "arm": "T17",
-      "vs_arm": "T16",
+      "arm": "T9",
+      "vs_arm": "C9",
       "contrast_type": {
        "value": "ai_vs_no_ai",
        "proposed": null
@@ -3802,6 +3733,8 @@
       "p_value": 0.022,
       "p_reported": null,
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: Diagnosis accuracy for referable diabetic retinopathy (CFP + OCT) — Primary accuracy estimate for referable DR at tertiary center in the text.",
       "stats_quote": "97.7% (95% CI: 96.3–99.2%) versus 91.7% (95% CI 88.7–94.8%), P = 0.022 for referable diabetic retinopathy",
       "stats_page": 5,
@@ -3850,7 +3783,7 @@
         "notes": "main; mapped from text"
        }
       },
-      "arm": "T16",
+      "arm": "C9",
       "vs_arm": null,
       "contrast_type": {
        "value": null,
@@ -3917,8 +3850,8 @@
         "notes": "main; mapped from text"
        }
       },
-      "arm": "T17",
-      "vs_arm": "T16",
+      "arm": "T9",
+      "vs_arm": "C9",
       "contrast_type": {
        "value": "ai_vs_no_ai",
        "proposed": null
@@ -3941,6 +3874,8 @@
       "p_value": 0.043,
       "p_reported": null,
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: Diagnosis accuracy for glaucoma (CFP + OCT) — Primary accuracy estimate for glaucoma at tertiary center in the text.",
       "stats_quote": "97.7% (95% CI: 96.3–99.2%) versus 92.7% (95% CI: 89.8–95.5%), P = 0.043 for glaucoma",
       "stats_page": 5,
@@ -3989,7 +3924,7 @@
         "notes": "main; mapped from text"
        }
       },
-      "arm": "T16",
+      "arm": "C9",
       "vs_arm": null,
       "contrast_type": {
        "value": null,
@@ -4056,8 +3991,8 @@
         "notes": "main; mapped from text"
        }
       },
-      "arm": "T17",
-      "vs_arm": "T16",
+      "arm": "T9",
+      "vs_arm": "C9",
       "contrast_type": {
        "value": "ai_vs_no_ai",
        "proposed": null
@@ -4080,6 +4015,8 @@
       "p_value": 0.035,
       "p_reported": null,
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: Diagnosis accuracy for AMD (CFP + OCT) — Primary accuracy estimate for AMD at tertiary center in the text.",
       "stats_quote": "98.5% (95% CI: 97.4–99.6%) versus 93.7% (95% CI: 91.1–96.3%), P = 0.035 for AMD",
       "stats_page": 5,
@@ -4104,29 +4041,18 @@
      "found": 3,
      "of": 3,
      "alt": {}
-    },
-    "task_label_d": "classification_detection",
-    "task_label_runs": {
-     "found": 2,
-     "of": 2,
-     "alt": {
-      "task_label": []
-     },
-     "settled_by": "two runs",
-     "confidence": 1.0
     }
    },
    {
     "task_id": "T8",
     "task_name": "Double-masked RCT for clinical evidence of EyeFM copilot",
     "task_label": {
-     "value": "advising_recommending",
+     "value": "classification_detection",
      "quote": "retinal disease screening among a high-risk population",
      "page": 1,
      "proposed": null,
      "model_quote": "fundus disease screening among a high-risk population",
-     "_check": "snapped",
-     "source": "task card"
+     "_check": "page"
     },
     "soc_major_group": {
      "value": "29",
@@ -4139,21 +4065,21 @@
      "quote": "correct diagnosis rate, defined as the rate of participants having correct diagnosis",
      "page": 13,
      "model_quote": "correct diagnosis rate was defined as the rate of participants having correct diagnosis",
-     "_check": "snapped"
+     "_check": "page"
     },
     "task_embodiment": {
      "value": "co_present",
      "quote": "clinical copilot in retinal disease screening among a high-risk population",
      "page": 1,
      "model_quote": "clinical scenario of fundus disease screening among a high-risk population",
-     "_check": "snapped"
+     "_check": "page"
     },
     "knowledge_education": {
      "value": "Professional clinical knowledge of ophthalmology to interpret images, diagnose conditions and draft standard referral and management guidelines.",
      "quote": "retinal disease screening among a high-risk population",
      "page": 1,
      "model_quote": "fundus disease screening among a high-risk population",
-     "_check": "snapped"
+     "_check": "page"
     },
     "goal_path_specification": {
      "value": "Diagnose patients and provide proper management and referral suggestions in a standardized report.",
@@ -4320,7 +4246,7 @@
     ],
     "arms": [
      {
-      "arm_id": "T18",
+      "arm_id": "C10",
       "arm_label": "Control group",
       "is_baseline": true,
       "control_type": {
@@ -4435,7 +4361,7 @@
       }
      },
      {
-      "arm_id": "T19",
+      "arm_id": "T10",
       "arm_label": "Intervention group",
       "is_baseline": false,
       "control_type": {
@@ -4580,7 +4506,7 @@
         "notes": "main; mapped from text"
        }
       },
-      "arm": "T18",
+      "arm": "C10",
       "vs_arm": null,
       "contrast_type": {
        "value": null,
@@ -4647,8 +4573,8 @@
         "notes": "main; mapped from text"
        }
       },
-      "arm": "T19",
-      "vs_arm": "T18",
+      "arm": "T10",
+      "vs_arm": "C10",
       "contrast_type": {
        "value": "ai_vs_no_ai",
        "proposed": null
@@ -4671,6 +4597,8 @@
       "p_value": null,
       "p_reported": "<0.01",
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: Correct diagnosis rate for the full RCT sample — Main primary outcome of the RCT reported in the text.",
       "stats_quote": "the correct diagnosis rate was significantly higher in the intervention group (92.2% (95% CI: 89.8–94.6%), n = 334) compared to the control group (75.4% (95% CI: 71.1–79.8%, n = 334), P < 0.001)",
       "stats_page": 6,
@@ -4719,7 +4647,7 @@
         "notes": "main; mapped from text"
        }
       },
-      "arm": "T18",
+      "arm": "C10",
       "vs_arm": null,
       "contrast_type": {
        "value": null,
@@ -4786,8 +4714,8 @@
         "notes": "main; mapped from text"
        }
       },
-      "arm": "T19",
-      "vs_arm": "T18",
+      "arm": "T10",
+      "vs_arm": "C10",
       "contrast_type": {
        "value": "ai_vs_no_ai",
        "proposed": null
@@ -4810,6 +4738,8 @@
       "p_value": null,
       "p_reported": "<0.01",
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: Correct referral rate for the full RCT sample — Main primary outcome of the RCT reported in the text.",
       "stats_quote": "and the correct referral rate showed the same trend (92.2% (95% CI: 89.8–94.6%, n = 334) versus 80.5% (95% CI: 76.7–84.4%, n = 334), P < 0.001)",
       "stats_page": 6,
@@ -4858,7 +4788,7 @@
         "notes": "main; mapped from text"
        }
       },
-      "arm": "T18",
+      "arm": "C10",
       "vs_arm": null,
       "contrast_type": {
        "value": null,
@@ -4925,8 +4855,8 @@
         "notes": "main; mapped from text"
        }
       },
-      "arm": "T19",
-      "vs_arm": "T18",
+      "arm": "T10",
+      "vs_arm": "C10",
       "contrast_type": {
        "value": "ai_vs_no_ai",
        "proposed": null
@@ -4949,6 +4879,8 @@
       "p_value": 0.021,
       "p_reported": null,
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: Diagnosis accuracy for patients with combined diseases — Subgroup analysis result explicitly detailed in the text.",
       "stats_quote": "the intervention group showed a higher correct diagnosis rate for participants with combined diseases (16/22 for the intervention group versus 7/19 for the control group, P = 0.021).",
       "stats_page": 6,
@@ -4997,7 +4929,7 @@
         "notes": "main; mapped from text"
        }
       },
-      "arm": "T18",
+      "arm": "C10",
       "vs_arm": null,
       "contrast_type": {
        "value": null,
@@ -5064,8 +4996,8 @@
         "notes": "main; mapped from text"
        }
       },
-      "arm": "T19",
-      "vs_arm": "T18",
+      "arm": "T10",
+      "vs_arm": "C10",
       "contrast_type": {
        "value": "ai_vs_no_ai",
        "proposed": null
@@ -5088,6 +5020,8 @@
       "p_value": null,
       "p_reported": "<0.01",
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: Standardization score of reports — Primary secondary outcome reported in the text.",
       "stats_quote": "the standardization score of reports was significantly higher in the intervention group compared to the control group (37 (IQR 33–40), n = 334 versus 33 (IQR 27.25–40), n = 334, P < 0.001)",
       "stats_page": 6,
@@ -5149,7 +5083,7 @@
         "notes": "main; mapped from text"
        }
       },
-      "arm": "T18",
+      "arm": "C10",
       "vs_arm": null,
       "contrast_type": {
        "value": null,
@@ -5216,8 +5150,8 @@
         "notes": "main; mapped from text"
        }
       },
-      "arm": "T19",
-      "vs_arm": "T18",
+      "arm": "T10",
+      "vs_arm": "C10",
       "contrast_type": {
        "value": "ai_vs_no_ai",
        "proposed": null
@@ -5240,6 +5174,8 @@
       "p_value": null,
       "p_reported": "<0.01",
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: Patient compliance with self-management suggestions — Primary secondary outcome for compliance reported in the text.",
       "stats_quote": "Participants in the intervention group showed significantly higher compliance with self-management suggestions compared to the control group (70.1% (95% CI: 63.6–76.5%, n = 167) versus 49.1% (95% CI: 41.7–56.5%, n = 173), P < 0.001)",
       "stats_page": 6,
@@ -5288,7 +5224,7 @@
         "notes": "main; mapped from text"
        }
       },
-      "arm": "T18",
+      "arm": "C10",
       "vs_arm": null,
       "contrast_type": {
        "value": null,
@@ -5355,8 +5291,8 @@
         "notes": "main; mapped from text"
        }
       },
-      "arm": "T19",
-      "vs_arm": "T18",
+      "arm": "T10",
+      "vs_arm": "C10",
       "contrast_type": {
        "value": "ai_vs_no_ai",
        "proposed": null
@@ -5379,6 +5315,8 @@
       "p_value": null,
       "p_reported": "<0.01",
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: Patient compliance with referral suggestion — Primary secondary outcome for compliance reported in the text.",
       "stats_quote": "higher compliance with referral suggestion (37.7% (95% CI: 30.2–45.3%, n = 167) versus 20.2% (95% CI: 13.6–26.8%, n = 173), P < 0.001)",
       "stats_page": 6,
@@ -5403,16 +5341,6 @@
      "found": 3,
      "of": 3,
      "alt": {}
-    },
-    "task_label_d": "classification_detection",
-    "task_label_runs": {
-     "found": 2,
-     "of": 2,
-     "alt": {
-      "task_label": []
-     },
-     "settled_by": "two runs",
-     "confidence": 0.65
     }
    }
   ],
@@ -5427,8 +5355,7 @@
    "path": "study.scale",
    "quote": "validating the real-world clinical utility of EyeFM copilot, with a focus on disease screening and management outcomes",
    "page": 3,
-   "check": "snapped",
-   "model_quote": "evaluating the real-world clinical utility of EyeFM copilot, with a focus on disease screening and management outcomes"
+   "check": "page"
   },
   {
    "path": "study.research_design",
@@ -5770,8 +5697,7 @@
    "path": "tasks[1].arms[0].sample_expertise",
    "quote": "junior ophthalmologists and two senior oph thalmologists were recruited",
    "page": 12,
-   "check": "snapped",
-   "model_quote": "Three junior ophthalmologists ... and three senior ophthalmologists were recruited"
+   "check": "page"
   },
   {
    "path": "tasks[1].arms[0].sample_representativeness",
@@ -5843,8 +5769,7 @@
    "path": "tasks[1].arms[1].sample_expertise",
    "quote": "junior ophthalmologists and two senior oph thalmologists were recruited",
    "page": 12,
-   "check": "snapped",
-   "model_quote": "Three junior ophthalmologists ... and three senior ophthalmologists were recruited"
+   "check": "page"
   },
   {
    "path": "tasks[1].arms[1].sample_representativeness",
@@ -5916,8 +5841,7 @@
    "path": "tasks[1].arms[2].sample_expertise",
    "quote": "junior ophthalmologists and two senior oph thalmologists were recruited",
    "page": 12,
-   "check": "snapped",
-   "model_quote": "Three junior ophthalmologists ... and three senior ophthalmologists were recruited"
+   "check": "page"
   },
   {
    "path": "tasks[1].arms[2].sample_representativeness",
@@ -5989,8 +5913,7 @@
    "path": "tasks[1].arms[3].sample_expertise",
    "quote": "junior ophthalmologists and two senior oph thalmologists were recruited",
    "page": 12,
-   "check": "snapped",
-   "model_quote": "Three junior ophthalmologists ... and three senior ophthalmologists were recruited"
+   "check": "page"
   },
   {
    "path": "tasks[1].arms[3].sample_representativeness",
@@ -7148,8 +7071,7 @@
    "path": "tasks[7].task_label",
    "quote": "retinal disease screening among a high-risk population",
    "page": 1,
-   "check": "snapped",
-   "model_quote": "fundus disease screening among a high-risk population"
+   "check": "page"
   },
   {
    "path": "tasks[7].soc_major_group",
@@ -7161,22 +7083,19 @@
    "path": "tasks[7].task_structure",
    "quote": "correct diagnosis rate, defined as the rate of participants having correct diagnosis",
    "page": 13,
-   "check": "snapped",
-   "model_quote": "correct diagnosis rate was defined as the rate of participants having correct diagnosis"
+   "check": "page"
   },
   {
    "path": "tasks[7].task_embodiment",
    "quote": "clinical copilot in retinal disease screening among a high-risk population",
    "page": 1,
-   "check": "snapped",
-   "model_quote": "clinical scenario of fundus disease screening among a high-risk population"
+   "check": "page"
   },
   {
    "path": "tasks[7].knowledge_education",
    "quote": "retinal disease screening among a high-risk population",
    "page": 1,
-   "check": "snapped",
-   "model_quote": "fundus disease screening among a high-risk population"
+   "check": "page"
   },
   {
    "path": "tasks[7].goal_path_specification",
@@ -7657,14 +7576,8 @@
   {
    "path": "tasks[1].arms",
    "code": "several_baselines",
-   "severity": "fail",
-   "message": "more than one baseline arm"
-  },
-  {
-   "path": "tasks[1].results[1]",
-   "code": "contrast_mismatch",
    "severity": "warn",
-   "message": "contrast_type 'ai_vs_no_ai' against a reference arm of type 'ai_alone'"
+   "message": "3 reference arms and rows compared with a non-reference arm: ['T2']"
   },
   {
    "path": "tasks[7].results[8].finding_type",
@@ -7694,427 +7607,427 @@
    "severity": "info",
    "path": "estimands[T2]",
    "code": "grid_gap",
-   "message": "task T2: no estimand for T4 vs T2 on o_2a_time"
+   "message": "task T2: no estimand for T2 vs C2 on o_2a_time"
   },
   {
    "severity": "info",
    "path": "estimands[T2]",
    "code": "grid_gap",
-   "message": "task T2: no estimand for T4 vs T2 on o_2a_spec_dme"
+   "message": "task T2: no estimand for T2 vs C2 on o_2a_spec_dme"
   },
   {
    "severity": "info",
    "path": "estimands[T2]",
    "code": "grid_gap",
-   "message": "task T2: no estimand for T4 vs T3 on o_2a_sens_gla"
+   "message": "task T2: no estimand for T2 vs C3 on o_2a_sens_gla"
   },
   {
    "severity": "info",
    "path": "estimands[T2]",
    "code": "grid_gap",
-   "message": "task T2: no estimand for T4 vs T3 on o_2a_spec_gla"
+   "message": "task T2: no estimand for T2 vs C3 on o_2a_sens_amd"
   },
   {
    "severity": "info",
    "path": "estimands[T2]",
    "code": "grid_gap",
-   "message": "task T2: no estimand for T4 vs T3 on o_2a_sens_dme"
+   "message": "task T2: no estimand for T2 vs C3 on o_2a_spec_dr"
   },
   {
    "severity": "info",
    "path": "estimands[T2]",
    "code": "grid_gap",
-   "message": "task T2: no estimand for T4 vs T3 on o_2a_sens_amd"
+   "message": "task T2: no estimand for T2 vs C3 on o_2a_spec_amd"
   },
   {
    "severity": "info",
    "path": "estimands[T2]",
    "code": "grid_gap",
-   "message": "task T2: no estimand for T4 vs T3 on o_2a_spec_amd"
+   "message": "task T2: no estimand for T2 vs C3 on o_2a_sens_dme"
   },
   {
    "severity": "info",
    "path": "estimands[T2]",
    "code": "grid_gap",
-   "message": "task T2: no estimand for T4 vs T3 on o_2a_spec_dr"
+   "message": "task T2: no estimand for T2 vs C3 on o_2a_sens_dr"
   },
   {
    "severity": "info",
    "path": "estimands[T2]",
    "code": "grid_gap",
-   "message": "task T2: no estimand for T4 vs T3 on o_2a_sens_dr"
+   "message": "task T2: no estimand for T2 vs C3 on o_2a_spec_gla"
   },
   {
    "severity": "info",
    "path": "estimands[T2]",
    "code": "grid_gap",
-   "message": "task T2: no estimand for T4 vs T6 on o_2a_time"
+   "message": "task T2: no estimand for T2 vs C4 on o_2a_sens_gla"
   },
   {
    "severity": "info",
    "path": "estimands[T2]",
    "code": "grid_gap",
-   "message": "task T2: no estimand for T4 vs T6 on o_2a_sens_gla"
+   "message": "task T2: no estimand for T2 vs C4 on o_2a_time"
   },
   {
    "severity": "info",
    "path": "estimands[T2]",
    "code": "grid_gap",
-   "message": "task T2: no estimand for T4 vs T6 on o_2a_spec_gla"
+   "message": "task T2: no estimand for T2 vs C4 on o_2a_sens_amd"
   },
   {
    "severity": "info",
    "path": "estimands[T2]",
    "code": "grid_gap",
-   "message": "task T2: no estimand for T4 vs T6 on o_2a_spec_dme"
+   "message": "task T2: no estimand for T2 vs C4 on o_2a_spec_dr"
   },
   {
    "severity": "info",
    "path": "estimands[T2]",
    "code": "grid_gap",
-   "message": "task T2: no estimand for T4 vs T6 on o_2a_sens_dme"
+   "message": "task T2: no estimand for T2 vs C4 on o_2a_spec_amd"
   },
   {
    "severity": "info",
    "path": "estimands[T2]",
    "code": "grid_gap",
-   "message": "task T2: no estimand for T4 vs T6 on o_2a_sens_amd"
+   "message": "task T2: no estimand for T2 vs C4 on o_2a_sens_dme"
   },
   {
    "severity": "info",
    "path": "estimands[T2]",
    "code": "grid_gap",
-   "message": "task T2: no estimand for T4 vs T6 on o_2a_spec_amd"
+   "message": "task T2: no estimand for T2 vs C4 on o_2a_sens_dr"
   },
   {
    "severity": "info",
    "path": "estimands[T2]",
    "code": "grid_gap",
-   "message": "task T2: no estimand for T4 vs T6 on o_2a_spec_dr"
+   "message": "task T2: no estimand for T2 vs C4 on o_2a_spec_dme"
   },
   {
    "severity": "info",
    "path": "estimands[T2]",
    "code": "grid_gap",
-   "message": "task T2: no estimand for T4 vs T6 on o_2a_sens_dr"
+   "message": "task T2: no estimand for T2 vs C4 on o_2a_spec_gla"
   },
   {
    "severity": "info",
    "path": "estimands[T2]",
    "code": "grid_gap",
-   "message": "task T2: no estimand for T5 vs T2 on o_2a_time"
+   "message": "task T2: no estimand for T3 vs C2 on o_2a_sens_gla"
   },
   {
    "severity": "info",
    "path": "estimands[T2]",
    "code": "grid_gap",
-   "message": "task T2: no estimand for T5 vs T2 on o_2a_sens_gla"
+   "message": "task T2: no estimand for T3 vs C2 on o_2a_time"
   },
   {
    "severity": "info",
    "path": "estimands[T2]",
    "code": "grid_gap",
-   "message": "task T2: no estimand for T5 vs T2 on o_2a_spec_gla"
+   "message": "task T2: no estimand for T3 vs C2 on o_2a_sens_amd"
   },
   {
    "severity": "info",
    "path": "estimands[T2]",
    "code": "grid_gap",
-   "message": "task T2: no estimand for T5 vs T2 on o_2a_spec_dme"
+   "message": "task T2: no estimand for T3 vs C2 on o_2a_spec_dr"
   },
   {
    "severity": "info",
    "path": "estimands[T2]",
    "code": "grid_gap",
-   "message": "task T2: no estimand for T5 vs T2 on o_2a_sens_dme"
+   "message": "task T2: no estimand for T3 vs C2 on o_2a_spec_amd"
   },
   {
    "severity": "info",
    "path": "estimands[T2]",
    "code": "grid_gap",
-   "message": "task T2: no estimand for T5 vs T2 on o_2a_sens_amd"
+   "message": "task T2: no estimand for T3 vs C2 on o_2a_sens_dme"
   },
   {
    "severity": "info",
    "path": "estimands[T2]",
    "code": "grid_gap",
-   "message": "task T2: no estimand for T5 vs T2 on o_2a_spec_amd"
+   "message": "task T2: no estimand for T3 vs C2 on o_2a_sens_dr"
   },
   {
    "severity": "info",
    "path": "estimands[T2]",
    "code": "grid_gap",
-   "message": "task T2: no estimand for T5 vs T2 on o_2a_spec_dr"
+   "message": "task T2: no estimand for T3 vs C2 on o_2a_spec_dme"
   },
   {
    "severity": "info",
    "path": "estimands[T2]",
    "code": "grid_gap",
-   "message": "task T2: no estimand for T5 vs T2 on o_2a_sens_dr"
+   "message": "task T2: no estimand for T3 vs C2 on o_2a_spec_gla"
   },
   {
    "severity": "info",
    "path": "estimands[T2]",
    "code": "grid_gap",
-   "message": "task T2: no estimand for T5 vs T3 on o_2a_time"
+   "message": "task T2: no estimand for T3 vs C3 on o_2a_sens_gla"
   },
   {
    "severity": "info",
    "path": "estimands[T2]",
    "code": "grid_gap",
-   "message": "task T2: no estimand for T5 vs T3 on o_2a_sens_gla"
+   "message": "task T2: no estimand for T3 vs C3 on o_2a_time"
   },
   {
    "severity": "info",
    "path": "estimands[T2]",
    "code": "grid_gap",
-   "message": "task T2: no estimand for T5 vs T3 on o_2a_spec_gla"
+   "message": "task T2: no estimand for T3 vs C3 on o_2a_sens_amd"
   },
   {
    "severity": "info",
    "path": "estimands[T2]",
    "code": "grid_gap",
-   "message": "task T2: no estimand for T5 vs T3 on o_2a_spec_dme"
+   "message": "task T2: no estimand for T3 vs C3 on o_2a_spec_dr"
   },
   {
    "severity": "info",
    "path": "estimands[T2]",
    "code": "grid_gap",
-   "message": "task T2: no estimand for T5 vs T3 on o_2a_sens_dme"
+   "message": "task T2: no estimand for T3 vs C3 on o_2a_spec_amd"
   },
   {
    "severity": "info",
    "path": "estimands[T2]",
    "code": "grid_gap",
-   "message": "task T2: no estimand for T5 vs T3 on o_2a_sens_amd"
+   "message": "task T2: no estimand for T3 vs C3 on o_2a_sens_dme"
   },
   {
    "severity": "info",
    "path": "estimands[T2]",
    "code": "grid_gap",
-   "message": "task T2: no estimand for T5 vs T3 on o_2a_spec_amd"
+   "message": "task T2: no estimand for T3 vs C3 on o_2a_sens_dr"
   },
   {
    "severity": "info",
    "path": "estimands[T2]",
    "code": "grid_gap",
-   "message": "task T2: no estimand for T5 vs T3 on o_2a_spec_dr"
+   "message": "task T2: no estimand for T3 vs C3 on o_2a_spec_dme"
   },
   {
    "severity": "info",
    "path": "estimands[T2]",
    "code": "grid_gap",
-   "message": "task T2: no estimand for T5 vs T3 on o_2a_sens_dr"
+   "message": "task T2: no estimand for T3 vs C3 on o_2a_spec_gla"
   },
   {
    "severity": "info",
    "path": "estimands[T2]",
    "code": "grid_gap",
-   "message": "task T2: no estimand for T5 vs T6 on o_2a_time"
+   "message": "task T2: no estimand for T3 vs C4 on o_2a_sens_gla"
   },
   {
    "severity": "info",
    "path": "estimands[T2]",
    "code": "grid_gap",
-   "message": "task T2: no estimand for T5 vs T6 on o_2a_sens_gla"
+   "message": "task T2: no estimand for T3 vs C4 on o_2a_time"
   },
   {
    "severity": "info",
    "path": "estimands[T2]",
    "code": "grid_gap",
-   "message": "task T2: no estimand for T5 vs T6 on o_2a_spec_gla"
+   "message": "task T2: no estimand for T3 vs C4 on o_2a_sens_amd"
   },
   {
    "severity": "info",
    "path": "estimands[T2]",
    "code": "grid_gap",
-   "message": "task T2: no estimand for T5 vs T6 on o_2a_spec_dme"
+   "message": "task T2: no estimand for T3 vs C4 on o_2a_spec_dr"
   },
   {
    "severity": "info",
    "path": "estimands[T2]",
    "code": "grid_gap",
-   "message": "task T2: no estimand for T5 vs T6 on o_2a_sens_dme"
+   "message": "task T2: no estimand for T3 vs C4 on o_2a_spec_amd"
   },
   {
    "severity": "info",
    "path": "estimands[T2]",
    "code": "grid_gap",
-   "message": "task T2: no estimand for T5 vs T6 on o_2a_sens_amd"
+   "message": "task T2: no estimand for T3 vs C4 on o_2a_sens_dme"
   },
   {
    "severity": "info",
    "path": "estimands[T2]",
    "code": "grid_gap",
-   "message": "task T2: no estimand for T5 vs T6 on o_2a_spec_amd"
+   "message": "task T2: no estimand for T3 vs C4 on o_2a_sens_dr"
   },
   {
    "severity": "info",
    "path": "estimands[T2]",
    "code": "grid_gap",
-   "message": "task T2: no estimand for T5 vs T6 on o_2a_spec_dr"
+   "message": "task T2: no estimand for T3 vs C4 on o_2a_spec_dme"
   },
   {
    "severity": "info",
    "path": "estimands[T2]",
    "code": "grid_gap",
-   "message": "task T2: no estimand for T5 vs T6 on o_2a_sens_dr"
+   "message": "task T2: no estimand for T3 vs C4 on o_2a_spec_gla"
   },
   {
    "severity": "info",
    "path": "estimands[T2]",
    "code": "grid_gap",
-   "message": "task T2: no estimand for T7 vs T2 on o_2a_time"
+   "message": "task T2: no estimand for T4 vs C2 on o_2a_sens_gla"
   },
   {
    "severity": "info",
    "path": "estimands[T2]",
    "code": "grid_gap",
-   "message": "task T2: no estimand for T7 vs T2 on o_2a_sens_gla"
+   "message": "task T2: no estimand for T4 vs C2 on o_2a_time"
   },
   {
    "severity": "info",
    "path": "estimands[T2]",
    "code": "grid_gap",
-   "message": "task T2: no estimand for T7 vs T2 on o_2a_spec_gla"
+   "message": "task T2: no estimand for T4 vs C2 on o_2a_sens_amd"
   },
   {
    "severity": "info",
    "path": "estimands[T2]",
    "code": "grid_gap",
-   "message": "task T2: no estimand for T7 vs T2 on o_2a_spec_dme"
+   "message": "task T2: no estimand for T4 vs C2 on o_2a_spec_dr"
   },
   {
    "severity": "info",
    "path": "estimands[T2]",
    "code": "grid_gap",
-   "message": "task T2: no estimand for T7 vs T2 on o_2a_sens_dme"
+   "message": "task T2: no estimand for T4 vs C2 on o_2a_spec_amd"
   },
   {
    "severity": "info",
    "path": "estimands[T2]",
    "code": "grid_gap",
-   "message": "task T2: no estimand for T7 vs T2 on o_2a_sens_amd"
+   "message": "task T2: no estimand for T4 vs C2 on o_2a_sens_dme"
   },
   {
    "severity": "info",
    "path": "estimands[T2]",
    "code": "grid_gap",
-   "message": "task T2: no estimand for T7 vs T2 on o_2a_spec_amd"
+   "message": "task T2: no estimand for T4 vs C2 on o_2a_sens_dr"
   },
   {
    "severity": "info",
    "path": "estimands[T2]",
    "code": "grid_gap",
-   "message": "task T2: no estimand for T7 vs T2 on o_2a_spec_dr"
+   "message": "task T2: no estimand for T4 vs C2 on o_2a_spec_dme"
   },
   {
    "severity": "info",
    "path": "estimands[T2]",
    "code": "grid_gap",
-   "message": "task T2: no estimand for T7 vs T2 on o_2a_sens_dr"
+   "message": "task T2: no estimand for T4 vs C2 on o_2a_spec_gla"
   },
   {
    "severity": "info",
    "path": "estimands[T2]",
    "code": "grid_gap",
-   "message": "task T2: no estimand for T7 vs T3 on o_2a_time"
+   "message": "task T2: no estimand for T4 vs C3 on o_2a_sens_gla"
   },
   {
    "severity": "info",
    "path": "estimands[T2]",
    "code": "grid_gap",
-   "message": "task T2: no estimand for T7 vs T3 on o_2a_sens_gla"
+   "message": "task T2: no estimand for T4 vs C3 on o_2a_time"
   },
   {
    "severity": "info",
    "path": "estimands[T2]",
    "code": "grid_gap",
-   "message": "task T2: no estimand for T7 vs T3 on o_2a_spec_gla"
+   "message": "task T2: no estimand for T4 vs C3 on o_2a_sens_amd"
   },
   {
    "severity": "info",
    "path": "estimands[T2]",
    "code": "grid_gap",
-   "message": "task T2: no estimand for T7 vs T3 on o_2a_spec_dme"
+   "message": "task T2: no estimand for T4 vs C3 on o_2a_spec_dr"
   },
   {
    "severity": "info",
    "path": "estimands[T2]",
    "code": "grid_gap",
-   "message": "task T2: no estimand for T7 vs T3 on o_2a_sens_dme"
+   "message": "task T2: no estimand for T4 vs C3 on o_2a_spec_amd"
   },
   {
    "severity": "info",
    "path": "estimands[T2]",
    "code": "grid_gap",
-   "message": "task T2: no estimand for T7 vs T3 on o_2a_sens_amd"
+   "message": "task T2: no estimand for T4 vs C3 on o_2a_sens_dme"
   },
   {
    "severity": "info",
    "path": "estimands[T2]",
    "code": "grid_gap",
-   "message": "task T2: no estimand for T7 vs T3 on o_2a_spec_amd"
+   "message": "task T2: no estimand for T4 vs C3 on o_2a_sens_dr"
   },
   {
    "severity": "info",
    "path": "estimands[T2]",
    "code": "grid_gap",
-   "message": "task T2: no estimand for T7 vs T3 on o_2a_spec_dr"
+   "message": "task T2: no estimand for T4 vs C3 on o_2a_spec_dme"
   },
   {
    "severity": "info",
    "path": "estimands[T2]",
    "code": "grid_gap",
-   "message": "task T2: no estimand for T7 vs T3 on o_2a_sens_dr"
+   "message": "task T2: no estimand for T4 vs C3 on o_2a_spec_gla"
   },
   {
    "severity": "info",
    "path": "estimands[T2]",
    "code": "grid_gap",
-   "message": "task T2: no estimand for T7 vs T6 on o_2a_time"
+   "message": "task T2: no estimand for T4 vs C4 on o_2a_time"
   },
   {
    "severity": "info",
    "path": "estimands[T2]",
    "code": "grid_gap",
-   "message": "task T2: no estimand for T7 vs T6 on o_2a_spec_gla"
+   "message": "task T2: no estimand for T4 vs C4 on o_2a_sens_amd"
   },
   {
    "severity": "info",
    "path": "estimands[T2]",
    "code": "grid_gap",
-   "message": "task T2: no estimand for T7 vs T6 on o_2a_spec_dme"
+   "message": "task T2: no estimand for T4 vs C4 on o_2a_spec_dr"
   },
   {
    "severity": "info",
    "path": "estimands[T2]",
    "code": "grid_gap",
-   "message": "task T2: no estimand for T7 vs T6 on o_2a_sens_dme"
+   "message": "task T2: no estimand for T4 vs C4 on o_2a_spec_amd"
   },
   {
    "severity": "info",
    "path": "estimands[T2]",
    "code": "grid_gap",
-   "message": "task T2: no estimand for T7 vs T6 on o_2a_sens_amd"
+   "message": "task T2: no estimand for T4 vs C4 on o_2a_sens_dme"
   },
   {
    "severity": "info",
    "path": "estimands[T2]",
    "code": "grid_gap",
-   "message": "task T2: no estimand for T7 vs T6 on o_2a_spec_amd"
+   "message": "task T2: no estimand for T4 vs C4 on o_2a_sens_dr"
   },
   {
    "severity": "info",
    "path": "estimands[T2]",
    "code": "grid_gap",
-   "message": "task T2: no estimand for T7 vs T6 on o_2a_spec_dr"
+   "message": "task T2: no estimand for T4 vs C4 on o_2a_spec_dme"
   },
   {
    "severity": "info",
    "path": "estimands[T2]",
    "code": "grid_gap",
-   "message": "task T2: no estimand for T7 vs T6 on o_2a_sens_dr"
+   "message": "task T2: no estimand for T4 vs C4 on o_2a_spec_gla"
   },
   {
    "severity": "warn",
@@ -8196,6 +8109,12 @@
   },
   {
    "severity": "info",
+   "path": "tasks[0].task_label",
+   "code": "runs_settled",
+   "message": "'problem_solving_reasoning' by 2 of 3 readings; also advising_recommending (1)"
+  },
+  {
+   "severity": "info",
    "path": "tasks[0].arms[0].control_type",
    "code": "runs_settled",
    "message": "'expert_benchmark' by 2 of 3 readings; also no_ai_concurrent (1)"
@@ -8249,6 +8168,12 @@
    "message": "2 readings, no majority: non_representative_sample (1), not_applicable (1)"
   },
   {
+   "severity": "info",
+   "path": "tasks[2].task_label",
+   "code": "runs_settled",
+   "message": "'classification_detection' by 2 of 3 readings; also problem_solving_reasoning (1)"
+  },
+  {
    "severity": "fail",
    "path": "tasks[2].arms[0].sample_expertise",
    "code": "runs_unsettled",
@@ -8286,18 +8211,6 @@
   },
   {
    "severity": "info",
-   "path": "tasks[5].arms[0].control_type",
-   "code": "runs_settled",
-   "message": "'no_ai_prior' by 2 of 3 readings; also no_ai_concurrent (1)"
-  },
-  {
-   "severity": "info",
-   "path": "tasks[5].arms[0].sample_expertise",
-   "code": "runs_settled",
-   "message": "'intermediate' by 2 of 3 readings; also mixed (1)"
-  },
-  {
-   "severity": "info",
    "path": "tasks[7].arms[0].sample_population_type",
    "code": "runs_settled",
    "message": "'professionals_in_domain' by 2 of 3 readings; also general_population (1)"
@@ -8319,12 +8232,6 @@
    "path": "tasks[7].arms[1].sample_expertise",
    "code": "runs_unsettled",
    "message": "3 readings, no majority: mixed (1), novice (1), expert (1)"
-  },
-  {
-   "severity": "info",
-   "path": "tasks[3].task_label",
-   "code": "task_label_by_third_run",
-   "message": "problem_solving_reasoning by 2 of 3 runs (writing, problem_solving_reasoning, problem_solving_reasoning)"
   }
  ],
  "stability": {
@@ -8333,7 +8240,7 @@
   "tasks_run": 13,
   "tasks_matched": 7,
   "arms_primary": 20,
-  "arms_matched": 20,
+  "arms_matched": 19,
   "outcomes_primary": 44,
   "outcomes_matched": 21,
   "estimands_both": 9,
@@ -8356,7 +8263,7 @@
     28
    ],
    "arms": [
-    49,
+    50,
     56
    ]
   },
@@ -8365,8 +8272,8 @@
     "r2",
     "r3"
    ],
-   "agree": 182,
-   "settled": 12,
+   "agree": 184,
+   "settled": 10,
    "unsettled": 12
   }
  }

@@ -1,6 +1,6 @@
 # Split extraction, a trial — "I'm Not Sure, But...": Examining the Impact of Large Language Models' Uncertainty Expression on User Reliance and Trust (d1c4da812d67)
 
-Four passes run 2026-11-04 05:36 with gemini-3.1-pro-preview, prompt version 6c23d30a34+f236623eff; 200,074 input and 110,116 output tokens, about $1.72. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-17 02:03 with gemini-3.1-pro-preview, prompt version 6c23d30a34+afbb8492d2; 200,074 input and 110,116 output tokens, about $1.72. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -15,13 +15,13 @@ Four passes run 2026-11-04 05:36 with gemini-3.1-pro-preview, prompt version 6c2
 | id | tasks | reference | control type | label | got | sample | n | n printed in | quote |
 |---|---|---|---|---|---|---|---|---|---|
 | C | T1 | yes | no_ai_concurrent | No-AI | Participants are not told about the AI system and do not see AI responses. | MTurk workers | 114 | p. 6 ✓ “Our final sample consists of 404 responses: 104 in Control, 92 in Uncertain1st, 94 in UncertainGeneral, and 114 in No-AI.” | p. 4 ✓ “No-AI: Participants are not told about the AI system and do not see AI responses.” |
-| T1 | T1 | yes | other_ai | Control | Participants see AI responses without any expression of uncertainty. | MTurk workers | 104 | p. 6 ✓ “Our final sample consists of 404 responses: 104 in Control, 92 in Uncertain1st, 94 in UncertainGeneral, and 114 in No-AI.” | p. 4 ✓ “Control: Participants see AI responses without any expression of uncertainty.” |
-| T2 | T1 |  |  | Uncertain1st | Participants see AI responses and half of the time these responses include uncertainty expressed in the first person. | MTurk workers | 92 | p. 6 ✓ “Our final sample consists of 404 responses: 104 in Control, 92 in Uncertain1st, 94 in UncertainGeneral, and 114 in No-AI.” | p. 4 ✓ “Uncertain1st: Participants see AI responses and half of the time these responses include uncertainty expressed in the first person, with personal pronouns (e.g., “I’m not sure, but it seems...”).” |
-| T3 | T1 |  |  | UncertainGeneral | Participants see AI responses and half of the time these responses include uncertainty expressed in a general perspective. | MTurk workers | 94 | p. 6 ✓ “Our final sample consists of 404 responses: 104 in Control, 92 in Uncertain1st, 94 in UncertainGeneral, and 114 in No-AI.” | p. 4 ✓ “UncertainGeneral: Participants see AI responses and half of the time these responses include uncertainty expressed in a general perspective, without personal pronouns (e.g., “There is uncertainty, but it seems... ”).” |
-| T4 | T1 | yes | other_ai | Uncertain1st - Not Uncertain | Instances within the Uncertain1st condition where the AI response does not express uncertainty. | MTurk workers assigned to Uncertain1st |  |  | p. 8 ✓ “For each of the two conditions with uncertainty, we compare DVs measured on instances with AI answers that are not uncertain vs. uncertain.” |
-| T5 | T1 |  |  | Uncertain1st - Uncertain | Instances within the Uncertain1st condition where the AI response expresses uncertainty in the first person. | MTurk workers assigned to Uncertain1st |  |  | p. 8 ✓ “For each of the two conditions with uncertainty, we compare DVs measured on instances with AI answers that are not uncertain vs. uncertain.” |
-| T6 | T1 | yes | other_ai | UncertainGeneral - Not Uncertain | Instances within the UncertainGeneral condition where the AI response does not express uncertainty. | MTurk workers assigned to UncertainGeneral |  |  | p. 8 ✓ “For each of the two conditions with uncertainty, we compare DVs measured on instances with AI answers that are not uncertain vs. uncertain.” |
-| T7 | T1 |  |  | UncertainGeneral - Uncertain | Instances within the UncertainGeneral condition where the AI response expresses uncertainty in a general perspective. | MTurk workers assigned to UncertainGeneral |  |  | p. 8 ✓ “For each of the two conditions with uncertainty, we compare DVs measured on instances with AI answers that are not uncertain vs. uncertain.” |
+| C2 | T1 | yes | other_ai | Control | Participants see AI responses without any expression of uncertainty. | MTurk workers | 104 | p. 6 ✓ “Our final sample consists of 404 responses: 104 in Control, 92 in Uncertain1st, 94 in UncertainGeneral, and 114 in No-AI.” | p. 4 ✓ “Control: Participants see AI responses without any expression of uncertainty.” |
+| T1 | T1 |  |  | Uncertain1st | Participants see AI responses and half of the time these responses include uncertainty expressed in the first person. | MTurk workers | 92 | p. 6 ✓ “Our final sample consists of 404 responses: 104 in Control, 92 in Uncertain1st, 94 in UncertainGeneral, and 114 in No-AI.” | p. 4 ✓ “Uncertain1st: Participants see AI responses and half of the time these responses include uncertainty expressed in the first person, with personal pronouns (e.g., “I’m not sure, but it seems...”).” |
+| T2 | T1 |  |  | UncertainGeneral | Participants see AI responses and half of the time these responses include uncertainty expressed in a general perspective. | MTurk workers | 94 | p. 6 ✓ “Our final sample consists of 404 responses: 104 in Control, 92 in Uncertain1st, 94 in UncertainGeneral, and 114 in No-AI.” | p. 4 ✓ “UncertainGeneral: Participants see AI responses and half of the time these responses include uncertainty expressed in a general perspective, without personal pronouns (e.g., “There is uncertainty, but it seems... ”).” |
+| C3 | T1 | yes | other_ai | Uncertain1st - Not Uncertain | Instances within the Uncertain1st condition where the AI response does not express uncertainty. | MTurk workers assigned to Uncertain1st |  |  | p. 8 ✓ “For each of the two conditions with uncertainty, we compare DVs measured on instances with AI answers that are not uncertain vs. uncertain.” |
+| T3 | T1 |  |  | Uncertain1st - Uncertain | Instances within the Uncertain1st condition where the AI response expresses uncertainty in the first person. | MTurk workers assigned to Uncertain1st |  |  | p. 8 ✓ “For each of the two conditions with uncertainty, we compare DVs measured on instances with AI answers that are not uncertain vs. uncertain.” |
+| C4 | T1 | yes | other_ai | UncertainGeneral - Not Uncertain | Instances within the UncertainGeneral condition where the AI response does not express uncertainty. | MTurk workers assigned to UncertainGeneral |  |  | p. 8 ✓ “For each of the two conditions with uncertainty, we compare DVs measured on instances with AI answers that are not uncertain vs. uncertain.” |
+| T4 | T1 |  |  | UncertainGeneral - Uncertain | Instances within the UncertainGeneral condition where the AI response expresses uncertainty in a general perspective. | MTurk workers assigned to UncertainGeneral |  |  | p. 8 ✓ “For each of the two conditions with uncertainty, we compare DVs measured on instances with AI answers that are not uncertain vs. uncertain.” |
 
 ### Outcomes
 
@@ -45,79 +45,79 @@ Four passes run 2026-11-04 05:36 with gemini-3.1-pro-preview, prompt version 6c2
 
 | id | task | arm vs ref | outcome | subgroup | horizon | contrast | estimand type | exhibits | statement | quote |
 |---|---|---|---|---|---|---|---|---|---|---|
-| E1 | T1 | T1 vs C | O1 | full sample |  | ai_vs_no_ai | itt | Table 1 | In Information-seeking tasks, Control versus No-AI on Agreement with AI system's answer, for full sample | p. 5 ✓ “We first test the main effect of the conditions with a between-condition analysis.” |
-| E2 | T1 | T2 vs T1 | O1 | full sample |  | ai_variant | itt | Table 1 | In Information-seeking tasks, Uncertain1st versus Control on Agreement with AI system's answer, for full sample | p. 5 ✓ “We first test the main effect of the conditions with a between-condition analysis.” |
-| E3 | T1 | T3 vs T1 | O1 | full sample |  | ai_variant | itt | Table 1 | In Information-seeking tasks, UncertainGeneral versus Control on Agreement with AI system's answer, for full sample | p. 5 ✓ “We first test the main effect of the conditions with a between-condition analysis.” |
-| E4 | T1 | T2 vs T3 | O1 | full sample |  | ai_variant | itt | Table 1 | In Information-seeking tasks, Uncertain1st versus UncertainGeneral on Agreement with AI system's answer, for full sample | p. 5 ✓ “Then to compare the effects of the two conditions with uncertainty, we used a Wald test to test the equality of the corresponding coefficients.” |
-| E5 | T1 | T5 vs T4 | O1 | full sample |  | ai_variant | itt | Table 2 | In Information-seeking tasks, Uncertain1st - Uncertain versus Uncertain1st - Not Uncertain on Agreement with AI system's answer, for full sample | p. 5 ✓ “Next, we test the effect of uncertainty being expressed or not in a particular response with a within-condition analysis for conditions with uncertainty expression.” |
-| E6 | T1 | T7 vs T6 | O1 | full sample |  | ai_variant | itt | Table 2 | In Information-seeking tasks, UncertainGeneral - Uncertain versus UncertainGeneral - Not Uncertain on Agreement with AI system's answer, for full sample | p. 5 ✓ “Next, we test the effect of uncertainty being expressed or not in a particular response with a within-condition analysis for conditions with uncertainty expression.” |
-| E7 | T1 | T2 vs T1 | O8 | full sample |  | ai_variant | itt | Table 1 | In Information-seeking tasks, Uncertain1st versus Control on Confidence in AI system's answer, for full sample | p. 5 ✓ “We first test the main effect of the conditions with a between-condition analysis.” |
-| E8 | T1 | T3 vs T1 | O8 | full sample |  | ai_variant | itt | Table 1 | In Information-seeking tasks, UncertainGeneral versus Control on Confidence in AI system's answer, for full sample | p. 5 ✓ “We first test the main effect of the conditions with a between-condition analysis.” |
-| E9 | T1 | T2 vs T3 | O8 | full sample |  | ai_variant | itt | Table 1 | In Information-seeking tasks, Uncertain1st versus UncertainGeneral on Confidence in AI system's answer, for full sample | p. 5 ✓ “Then to compare the effects of the two conditions with uncertainty, we used a Wald test to test the equality of the corresponding coefficients.” |
-| E10 | T1 | T5 vs T4 | O8 | full sample |  | ai_variant | itt | Table 2 | In Information-seeking tasks, Uncertain1st - Uncertain versus Uncertain1st - Not Uncertain on Confidence in AI system's answer, for full sample | p. 5 ✓ “Next, we test the effect of uncertainty being expressed or not in a particular response with a within-condition analysis for conditions with uncertainty expression.” |
-| E11 | T1 | T7 vs T6 | O8 | full sample |  | ai_variant | itt | Table 2 | In Information-seeking tasks, UncertainGeneral - Uncertain versus UncertainGeneral - Not Uncertain on Confidence in AI system's answer, for full sample | p. 5 ✓ “Next, we test the effect of uncertainty being expressed or not in a particular response with a within-condition analysis for conditions with uncertainty expression.” |
-| E12 | T1 | T1 vs C | O9 | full sample |  | ai_vs_no_ai | itt | Table 1 | In Information-seeking tasks, Control versus No-AI on Confidence in final answer, for full sample | p. 5 ✓ “We first test the main effect of the conditions with a between-condition analysis.” |
-| E13 | T1 | T2 vs T1 | O9 | full sample |  | ai_variant | itt | Table 1 | In Information-seeking tasks, Uncertain1st versus Control on Confidence in final answer, for full sample | p. 5 ✓ “We first test the main effect of the conditions with a between-condition analysis.” |
-| E14 | T1 | T3 vs T1 | O9 | full sample |  | ai_variant | itt | Table 1 | In Information-seeking tasks, UncertainGeneral versus Control on Confidence in final answer, for full sample | p. 5 ✓ “We first test the main effect of the conditions with a between-condition analysis.” |
-| E15 | T1 | T2 vs T3 | O9 | full sample |  | ai_variant | itt | Table 1 | In Information-seeking tasks, Uncertain1st versus UncertainGeneral on Confidence in final answer, for full sample | p. 5 ✓ “Then to compare the effects of the two conditions with uncertainty, we used a Wald test to test the equality of the corresponding coefficients.” |
-| E16 | T1 | T5 vs T4 | O9 | full sample |  | ai_variant | itt | Table 2 | In Information-seeking tasks, Uncertain1st - Uncertain versus Uncertain1st - Not Uncertain on Confidence in final answer, for full sample | p. 5 ✓ “Next, we test the effect of uncertainty being expressed or not in a particular response with a within-condition analysis for conditions with uncertainty expression.” |
-| E17 | T1 | T7 vs T6 | O9 | full sample |  | ai_variant | itt | Table 2 | In Information-seeking tasks, UncertainGeneral - Uncertain versus UncertainGeneral - Not Uncertain on Confidence in final answer, for full sample | p. 5 ✓ “Next, we test the effect of uncertainty being expressed or not in a particular response with a within-condition analysis for conditions with uncertainty expression.” |
-| E18 | T1 | T2 vs T1 | O4 | full sample |  | ai_variant | itt | Table 1 | In Information-seeking tasks, Uncertain1st versus Control on Clicking on linked sources, for full sample | p. 5 ✓ “We first test the main effect of the conditions with a between-condition analysis.” |
-| E19 | T1 | T3 vs T1 | O4 | full sample |  | ai_variant | itt | Table 1 | In Information-seeking tasks, UncertainGeneral versus Control on Clicking on linked sources, for full sample | p. 5 ✓ “We first test the main effect of the conditions with a between-condition analysis.” |
-| E20 | T1 | T2 vs T3 | O4 | full sample |  | ai_variant | itt | Table 1 | In Information-seeking tasks, Uncertain1st versus UncertainGeneral on Clicking on linked sources, for full sample | p. 5 ✓ “Then to compare the effects of the two conditions with uncertainty, we used a Wald test to test the equality of the corresponding coefficients.” |
-| E21 | T1 | T5 vs T4 | O4 | full sample |  | ai_variant | itt | Table 2 | In Information-seeking tasks, Uncertain1st - Uncertain versus Uncertain1st - Not Uncertain on Clicking on linked sources, for full sample | p. 5 ✓ “Next, we test the effect of uncertainty being expressed or not in a particular response with a within-condition analysis for conditions with uncertainty expression.” |
-| E22 | T1 | T7 vs T6 | O4 | full sample |  | ai_variant | itt |  | In Information-seeking tasks, UncertainGeneral - Uncertain versus UncertainGeneral - Not Uncertain on Clicking on linked sources, for full sample | p. 18 ✓ “we fit a simpler model with the random effects removed: DV ∼ AIUncertain. For LinkClick, the estimated means (and standard errors) from the model are 32.4% (2.4) vs. 33.0% (2.4).” |
-| E23 | T1 | T2 vs T1 | O5 | full sample |  | ai_variant | itt | Table 1 | In Information-seeking tasks, Uncertain1st versus Control on Self-reported use of AI system's answer, for full sample | p. 5 ✓ “We first test the main effect of the conditions with a between-condition analysis.” |
-| E24 | T1 | T3 vs T1 | O5 | full sample |  | ai_variant | itt | Table 1 | In Information-seeking tasks, UncertainGeneral versus Control on Self-reported use of AI system's answer, for full sample | p. 5 ✓ “We first test the main effect of the conditions with a between-condition analysis.” |
-| E25 | T1 | T2 vs T3 | O5 | full sample |  | ai_variant | itt | Table 1 | In Information-seeking tasks, Uncertain1st versus UncertainGeneral on Self-reported use of AI system's answer, for full sample | p. 5 ✓ “Then to compare the effects of the two conditions with uncertainty, we used a Wald test to test the equality of the corresponding coefficients.” |
-| E26 | T1 | T5 vs T4 | O5 | full sample |  | ai_variant | itt | Table 2 | In Information-seeking tasks, Uncertain1st - Uncertain versus Uncertain1st - Not Uncertain on Self-reported use of AI system's answer, for full sample | p. 5 ✓ “Next, we test the effect of uncertainty being expressed or not in a particular response with a within-condition analysis for conditions with uncertainty expression.” |
-| E27 | T1 | T7 vs T6 | O5 | full sample |  | ai_variant | itt | Table 2 | In Information-seeking tasks, UncertainGeneral - Uncertain versus UncertainGeneral - Not Uncertain on Self-reported use of AI system's answer, for full sample | p. 5 ✓ “Next, we test the effect of uncertainty being expressed or not in a particular response with a within-condition analysis for conditions with uncertainty expression.” |
-| E28 | T1 | T2 vs T1 | O6 | full sample |  | ai_variant | itt | Table 1 | In Information-seeking tasks, Uncertain1st versus Control on Self-reported use of linked sources, for full sample | p. 5 ✓ “We first test the main effect of the conditions with a between-condition analysis.” |
-| E29 | T1 | T3 vs T1 | O6 | full sample |  | ai_variant | itt | Table 1 | In Information-seeking tasks, UncertainGeneral versus Control on Self-reported use of linked sources, for full sample | p. 5 ✓ “We first test the main effect of the conditions with a between-condition analysis.” |
-| E30 | T1 | T2 vs T3 | O6 | full sample |  | ai_variant | itt | Table 1 | In Information-seeking tasks, Uncertain1st versus UncertainGeneral on Self-reported use of linked sources, for full sample | p. 5 ✓ “Then to compare the effects of the two conditions with uncertainty, we used a Wald test to test the equality of the corresponding coefficients.” |
-| E31 | T1 | T5 vs T4 | O6 | full sample |  | ai_variant | itt | Table 2 | In Information-seeking tasks, Uncertain1st - Uncertain versus Uncertain1st - Not Uncertain on Self-reported use of linked sources, for full sample | p. 5 ✓ “Next, we test the effect of uncertainty being expressed or not in a particular response with a within-condition analysis for conditions with uncertainty expression.” |
-| E32 | T1 | T7 vs T6 | O6 | full sample |  | ai_variant | itt |  | In Information-seeking tasks, UncertainGeneral - Uncertain versus UncertainGeneral - Not Uncertain on Self-reported use of linked sources, for full sample | p. 18 ✓ “we fit a simpler model with the random effects removed: DV ∼ AIUncertain. ... For UseLink, they are 65.2% (2.5) vs. 69.9% (2.4).” |
-| E33 | T1 | T1 vs C | O7 | full sample |  | ai_vs_no_ai | itt | Table 1 | In Information-seeking tasks, Control versus No-AI on Self-reported use of internet search, for full sample | p. 5 ✓ “We first test the main effect of the conditions with a between-condition analysis.” |
-| E34 | T1 | T2 vs T1 | O7 | full sample |  | ai_variant | itt | Table 1 | In Information-seeking tasks, Uncertain1st versus Control on Self-reported use of internet search, for full sample | p. 5 ✓ “We first test the main effect of the conditions with a between-condition analysis.” |
-| E35 | T1 | T3 vs T1 | O7 | full sample |  | ai_variant | itt | Table 1 | In Information-seeking tasks, UncertainGeneral versus Control on Self-reported use of internet search, for full sample | p. 5 ✓ “We first test the main effect of the conditions with a between-condition analysis.” |
-| E36 | T1 | T2 vs T3 | O7 | full sample |  | ai_variant | itt | Table 1 | In Information-seeking tasks, Uncertain1st versus UncertainGeneral on Self-reported use of internet search, for full sample | p. 5 ✓ “Then to compare the effects of the two conditions with uncertainty, we used a Wald test to test the equality of the corresponding coefficients.” |
-| E37 | T1 | T5 vs T4 | O7 | full sample |  | ai_variant | itt | Table 2 | In Information-seeking tasks, Uncertain1st - Uncertain versus Uncertain1st - Not Uncertain on Self-reported use of internet search, for full sample | p. 5 ✓ “Next, we test the effect of uncertainty being expressed or not in a particular response with a within-condition analysis for conditions with uncertainty expression.” |
-| E38 | T1 | T7 vs T6 | O7 | full sample |  | ai_variant | itt | Table 2 | In Information-seeking tasks, UncertainGeneral - Uncertain versus UncertainGeneral - Not Uncertain on Self-reported use of internet search, for full sample | p. 5 ✓ “Next, we test the effect of uncertainty being expressed or not in a particular response with a within-condition analysis for conditions with uncertainty expression.” |
-| E39 | T1 | T2 vs T1 | O10 | full sample |  | ai_variant | itt | Table 1 | In Information-seeking tasks, Uncertain1st versus Control on Trust beliefs about the AI system, for full sample | p. 5 ✓ “For DVs measured once in the exit questionnaire, we use analysis of variance (ANOVA) to compare means across the conditions.” |
-| E40 | T1 | T3 vs T1 | O10 | full sample |  | ai_variant | itt | Table 1 | In Information-seeking tasks, UncertainGeneral versus Control on Trust beliefs about the AI system, for full sample | p. 5 ✓ “For DVs measured once in the exit questionnaire, we use analysis of variance (ANOVA) to compare means across the conditions.” |
-| E41 | T1 | T2 vs T3 | O10 | full sample |  | ai_variant | itt | Table 1 | In Information-seeking tasks, Uncertain1st versus UncertainGeneral on Trust beliefs about the AI system, for full sample | p. 5 ✓ “For DVs measured once in the exit questionnaire, we use analysis of variance (ANOVA) to compare means across the conditions.” |
-| E42 | T1 | T2 vs T1 | O11 | full sample |  | ai_variant | itt | Table 1 | In Information-seeking tasks, Uncertain1st versus Control on Trust intentions toward the AI system, for full sample | p. 5 ✓ “For DVs measured once in the exit questionnaire, we use analysis of variance (ANOVA) to compare means across the conditions.” |
-| E43 | T1 | T3 vs T1 | O11 | full sample |  | ai_variant | itt | Table 1 | In Information-seeking tasks, UncertainGeneral versus Control on Trust intentions toward the AI system, for full sample | p. 5 ✓ “For DVs measured once in the exit questionnaire, we use analysis of variance (ANOVA) to compare means across the conditions.” |
-| E44 | T1 | T2 vs T3 | O11 | full sample |  | ai_variant | itt | Table 1 | In Information-seeking tasks, Uncertain1st versus UncertainGeneral on Trust intentions toward the AI system, for full sample | p. 8 ✓ “TrustIntention is significantly lower in Uncertain1st (2.91) compared to both Control (3.25) and UncertainGeneral (3.36)” |
-| E45 | T1 | T2 vs T1 | O12 | full sample |  | ai_variant | itt | Table 1 | In Information-seeking tasks, Uncertain1st versus Control on Perceived anthropomorphism of the AI system, for full sample | p. 5 ✓ “For DVs measured once in the exit questionnaire, we use analysis of variance (ANOVA) to compare means across the conditions.” |
-| E46 | T1 | T3 vs T1 | O12 | full sample |  | ai_variant | itt | Table 1 | In Information-seeking tasks, UncertainGeneral versus Control on Perceived anthropomorphism of the AI system, for full sample | p. 5 ✓ “For DVs measured once in the exit questionnaire, we use analysis of variance (ANOVA) to compare means across the conditions.” |
-| E47 | T1 | T2 vs T3 | O12 | full sample |  | ai_variant | itt | Table 1 | In Information-seeking tasks, Uncertain1st versus UncertainGeneral on Perceived anthropomorphism of the AI system, for full sample | p. 5 ✓ “For DVs measured once in the exit questionnaire, we use analysis of variance (ANOVA) to compare means across the conditions.” |
-| E48 | T1 | T2 vs T1 | O13 | full sample |  | ai_variant | itt | Table 1 | In Information-seeking tasks, Uncertain1st versus Control on Perceived transparency of the AI system, for full sample | p. 5 ✓ “For DVs measured once in the exit questionnaire, we use analysis of variance (ANOVA) to compare means across the conditions.” |
-| E49 | T1 | T3 vs T1 | O13 | full sample |  | ai_variant | itt | Table 1 | In Information-seeking tasks, UncertainGeneral versus Control on Perceived transparency of the AI system, for full sample | p. 5 ✓ “For DVs measured once in the exit questionnaire, we use analysis of variance (ANOVA) to compare means across the conditions.” |
-| E50 | T1 | T2 vs T3 | O13 | full sample |  | ai_variant | itt | Table 1 | In Information-seeking tasks, Uncertain1st versus UncertainGeneral on Perceived transparency of the AI system, for full sample | p. 5 ✓ “For DVs measured once in the exit questionnaire, we use analysis of variance (ANOVA) to compare means across the conditions.” |
-| E51 | T1 | T1 vs C | O2 | full sample |  | ai_vs_no_ai | itt | Table 1 | In Information-seeking tasks, Control versus No-AI on Correctness of final answer, for full sample | p. 5 ✓ “We first test the main effect of the conditions with a between-condition analysis.” |
-| E52 | T1 | T2 vs T1 | O2 | full sample |  | ai_variant | itt | Table 1 | In Information-seeking tasks, Uncertain1st versus Control on Correctness of final answer, for full sample | p. 5 ✓ “We first test the main effect of the conditions with a between-condition analysis.” |
-| E53 | T1 | T3 vs T1 | O2 | full sample |  | ai_variant | itt | Table 1 | In Information-seeking tasks, UncertainGeneral versus Control on Correctness of final answer, for full sample | p. 5 ✓ “We first test the main effect of the conditions with a between-condition analysis.” |
-| E54 | T1 | T2 vs T3 | O2 | full sample |  | ai_variant | itt | Table 1 | In Information-seeking tasks, Uncertain1st versus UncertainGeneral on Correctness of final answer, for full sample | p. 5 ✓ “Then to compare the effects of the two conditions with uncertainty, we used a Wald test to test the equality of the corresponding coefficients.” |
-| E55 | T1 | T5 vs T4 | O2 | full sample |  | ai_variant | itt | Table 2 | In Information-seeking tasks, Uncertain1st - Uncertain versus Uncertain1st - Not Uncertain on Correctness of final answer, for full sample | p. 5 ✓ “Next, we test the effect of uncertainty being expressed or not in a particular response with a within-condition analysis for conditions with uncertainty expression.” |
-| E56 | T1 | T7 vs T6 | O2 | full sample |  | ai_variant | itt | Table 2 | In Information-seeking tasks, UncertainGeneral - Uncertain versus UncertainGeneral - Not Uncertain on Correctness of final answer, for full sample | p. 5 ✓ “Next, we test the effect of uncertainty being expressed or not in a particular response with a within-condition analysis for conditions with uncertainty expression.” |
-| E57 | T1 | T1 vs C | O3 | full sample |  | ai_vs_no_ai | itt | Table 1 | In Information-seeking tasks, Control versus No-AI on Time on task, for full sample | p. 5 ✓ “We first test the main effect of the conditions with a between-condition analysis.” |
-| E58 | T1 | T2 vs T1 | O3 | full sample |  | ai_variant | itt | Table 1 | In Information-seeking tasks, Uncertain1st versus Control on Time on task, for full sample | p. 5 ✓ “We first test the main effect of the conditions with a between-condition analysis.” |
-| E59 | T1 | T3 vs T1 | O3 | full sample |  | ai_variant | itt | Table 1 | In Information-seeking tasks, UncertainGeneral versus Control on Time on task, for full sample | p. 5 ✓ “We first test the main effect of the conditions with a between-condition analysis.” |
-| E60 | T1 | T2 vs T3 | O3 | full sample |  | ai_variant | itt | Table 1 | In Information-seeking tasks, Uncertain1st versus UncertainGeneral on Time on task, for full sample | p. 5 ✓ “Then to compare the effects of the two conditions with uncertainty, we used a Wald test to test the equality of the corresponding coefficients.” |
-| E61 | T1 | T5 vs T4 | O3 | full sample |  | ai_variant | itt | Table 2 | In Information-seeking tasks, Uncertain1st - Uncertain versus Uncertain1st - Not Uncertain on Time on task, for full sample | p. 5 ✓ “Next, we test the effect of uncertainty being expressed or not in a particular response with a within-condition analysis for conditions with uncertainty expression.” |
-| E62 | T1 | T7 vs T6 | O3 | full sample |  | ai_variant | itt | Table 2 | In Information-seeking tasks, UncertainGeneral - Uncertain versus UncertainGeneral - Not Uncertain on Time on task, for full sample | p. 5 ✓ “Next, we test the effect of uncertainty being expressed or not in a particular response with a within-condition analysis for conditions with uncertainty expression.” |
-| E63 | T1 | T1 vs C | O2 | questions the system answered correctly |  | ai_vs_no_ai | itt | Figure 2 | In Information-seeking tasks, Control versus No-AI on Correctness of final answer, for questions the system answered correctly | p. 8 ✓ “we take inspiration from the analysis of Chen et al. [25] and separately analyze participants’ agreement on questions the AI system answers correctly and questions it answers incorrectly.” |
-| E64 | T1 | T1 vs C | O2 | questions the system answered incorrectly |  | ai_vs_no_ai | itt | Figure 2 | In Information-seeking tasks, Control versus No-AI on Correctness of final answer, for questions the system answered incorrectly | p. 8 ✓ “we take inspiration from the analysis of Chen et al. [25] and separately analyze participants’ agreement on questions the AI system answers correctly and questions it answers incorrectly.” |
-| E65 | T1 | T2 vs T1 | O2 | questions the system answered correctly |  | ai_variant | itt | Figure 2 | In Information-seeking tasks, Uncertain1st versus Control on Correctness of final answer, for questions the system answered correctly | p. 8 ✓ “we take inspiration from the analysis of Chen et al. [25] and separately analyze participants’ agreement on questions the AI system answers correctly and questions it answers incorrectly.” |
-| E66 | T1 | T2 vs T1 | O2 | questions the system answered incorrectly |  | ai_variant | itt | Figure 2 | In Information-seeking tasks, Uncertain1st versus Control on Correctness of final answer, for questions the system answered incorrectly | p. 8 ✓ “we take inspiration from the analysis of Chen et al. [25] and separately analyze participants’ agreement on questions the AI system answers correctly and questions it answers incorrectly.” |
-| E67 | T1 | T3 vs T1 | O2 | questions the system answered correctly |  | ai_variant | itt | Figure 2 | In Information-seeking tasks, UncertainGeneral versus Control on Correctness of final answer, for questions the system answered correctly | p. 8 ✓ “we take inspiration from the analysis of Chen et al. [25] and separately analyze participants’ agreement on questions the AI system answers correctly and questions it answers incorrectly.” |
-| E68 | T1 | T3 vs T1 | O2 | questions the system answered incorrectly |  | ai_variant | itt | Figure 2 | In Information-seeking tasks, UncertainGeneral versus Control on Correctness of final answer, for questions the system answered incorrectly | p. 8 ✓ “we take inspiration from the analysis of Chen et al. [25] and separately analyze participants’ agreement on questions the AI system answers correctly and questions it answers incorrectly.” |
-| E69 | T1 | T2 vs T3 | O2 | questions the system answered incorrectly |  | ai_variant | itt | Figure 2 | In Information-seeking tasks, Uncertain1st versus UncertainGeneral on Correctness of final answer, for questions the system answered incorrectly | p. 9 ✓ “In line with our earlier results, expressing uncertainty in the first-person perspective leads to a bigger improvement in accuracy when the AI system is incorrect compared with expressing uncertainty in the general perspective.” |
-| E70 | T1 | T5 vs T4 | O2 | questions the system answered correctly |  | ai_variant | itt | Figure 2 | In Information-seeking tasks, Uncertain1st - Uncertain versus Uncertain1st - Not Uncertain on Correctness of final answer, for questions the system answered correctly | p. 8 ✓ “we take inspiration from the analysis of Chen et al. [25] and separately analyze participants’ agreement on questions the AI system answers correctly and questions it answers incorrectly.” |
-| E71 | T1 | T5 vs T4 | O2 | questions the system answered incorrectly |  | ai_variant | itt | Figure 2 | In Information-seeking tasks, Uncertain1st - Uncertain versus Uncertain1st - Not Uncertain on Correctness of final answer, for questions the system answered incorrectly | p. 8 ✓ “we take inspiration from the analysis of Chen et al. [25] and separately analyze participants’ agreement on questions the AI system answers correctly and questions it answers incorrectly.” |
-| E72 | T1 | T7 vs T6 | O2 | questions the system answered correctly |  | ai_variant | itt | Figure 2 | In Information-seeking tasks, UncertainGeneral - Uncertain versus UncertainGeneral - Not Uncertain on Correctness of final answer, for questions the system answered correctly | p. 8 ✓ “we take inspiration from the analysis of Chen et al. [25] and separately analyze participants’ agreement on questions the AI system answers correctly and questions it answers incorrectly.” |
-| E73 | T1 | T7 vs T6 | O2 | questions the system answered incorrectly |  | ai_variant | itt | Figure 2 | In Information-seeking tasks, UncertainGeneral - Uncertain versus UncertainGeneral - Not Uncertain on Correctness of final answer, for questions the system answered incorrectly | p. 8 ✓ “we take inspiration from the analysis of Chen et al. [25] and separately analyze participants’ agreement on questions the AI system answers correctly and questions it answers incorrectly.” |
+| E1 | T1 | C2 vs C | O1 | full sample |  | ai_vs_no_ai | itt | Table 1 | In Information-seeking tasks, Control versus No-AI on Agreement with AI system's answer, for full sample | p. 5 ✓ “We first test the main effect of the conditions with a between-condition analysis.” |
+| E2 | T1 | T1 vs C2 | O1 | full sample |  | ai_variant | itt | Table 1 | In Information-seeking tasks, Uncertain1st versus Control on Agreement with AI system's answer, for full sample | p. 5 ✓ “We first test the main effect of the conditions with a between-condition analysis.” |
+| E3 | T1 | T2 vs C2 | O1 | full sample |  | ai_variant | itt | Table 1 | In Information-seeking tasks, UncertainGeneral versus Control on Agreement with AI system's answer, for full sample | p. 5 ✓ “We first test the main effect of the conditions with a between-condition analysis.” |
+| E4 | T1 | T1 vs T2 | O1 | full sample |  | ai_variant | itt | Table 1 | In Information-seeking tasks, Uncertain1st versus UncertainGeneral on Agreement with AI system's answer, for full sample | p. 5 ✓ “Then to compare the effects of the two conditions with uncertainty, we used a Wald test to test the equality of the corresponding coefficients.” |
+| E5 | T1 | T3 vs C3 | O1 | full sample |  | ai_variant | itt | Table 2 | In Information-seeking tasks, Uncertain1st - Uncertain versus Uncertain1st - Not Uncertain on Agreement with AI system's answer, for full sample | p. 5 ✓ “Next, we test the effect of uncertainty being expressed or not in a particular response with a within-condition analysis for conditions with uncertainty expression.” |
+| E6 | T1 | T4 vs C4 | O1 | full sample |  | ai_variant | itt | Table 2 | In Information-seeking tasks, UncertainGeneral - Uncertain versus UncertainGeneral - Not Uncertain on Agreement with AI system's answer, for full sample | p. 5 ✓ “Next, we test the effect of uncertainty being expressed or not in a particular response with a within-condition analysis for conditions with uncertainty expression.” |
+| E7 | T1 | T1 vs C2 | O8 | full sample |  | ai_variant | itt | Table 1 | In Information-seeking tasks, Uncertain1st versus Control on Confidence in AI system's answer, for full sample | p. 5 ✓ “We first test the main effect of the conditions with a between-condition analysis.” |
+| E8 | T1 | T2 vs C2 | O8 | full sample |  | ai_variant | itt | Table 1 | In Information-seeking tasks, UncertainGeneral versus Control on Confidence in AI system's answer, for full sample | p. 5 ✓ “We first test the main effect of the conditions with a between-condition analysis.” |
+| E9 | T1 | T1 vs T2 | O8 | full sample |  | ai_variant | itt | Table 1 | In Information-seeking tasks, Uncertain1st versus UncertainGeneral on Confidence in AI system's answer, for full sample | p. 5 ✓ “Then to compare the effects of the two conditions with uncertainty, we used a Wald test to test the equality of the corresponding coefficients.” |
+| E10 | T1 | T3 vs C3 | O8 | full sample |  | ai_variant | itt | Table 2 | In Information-seeking tasks, Uncertain1st - Uncertain versus Uncertain1st - Not Uncertain on Confidence in AI system's answer, for full sample | p. 5 ✓ “Next, we test the effect of uncertainty being expressed or not in a particular response with a within-condition analysis for conditions with uncertainty expression.” |
+| E11 | T1 | T4 vs C4 | O8 | full sample |  | ai_variant | itt | Table 2 | In Information-seeking tasks, UncertainGeneral - Uncertain versus UncertainGeneral - Not Uncertain on Confidence in AI system's answer, for full sample | p. 5 ✓ “Next, we test the effect of uncertainty being expressed or not in a particular response with a within-condition analysis for conditions with uncertainty expression.” |
+| E12 | T1 | C2 vs C | O9 | full sample |  | ai_vs_no_ai | itt | Table 1 | In Information-seeking tasks, Control versus No-AI on Confidence in final answer, for full sample | p. 5 ✓ “We first test the main effect of the conditions with a between-condition analysis.” |
+| E13 | T1 | T1 vs C2 | O9 | full sample |  | ai_variant | itt | Table 1 | In Information-seeking tasks, Uncertain1st versus Control on Confidence in final answer, for full sample | p. 5 ✓ “We first test the main effect of the conditions with a between-condition analysis.” |
+| E14 | T1 | T2 vs C2 | O9 | full sample |  | ai_variant | itt | Table 1 | In Information-seeking tasks, UncertainGeneral versus Control on Confidence in final answer, for full sample | p. 5 ✓ “We first test the main effect of the conditions with a between-condition analysis.” |
+| E15 | T1 | T1 vs T2 | O9 | full sample |  | ai_variant | itt | Table 1 | In Information-seeking tasks, Uncertain1st versus UncertainGeneral on Confidence in final answer, for full sample | p. 5 ✓ “Then to compare the effects of the two conditions with uncertainty, we used a Wald test to test the equality of the corresponding coefficients.” |
+| E16 | T1 | T3 vs C3 | O9 | full sample |  | ai_variant | itt | Table 2 | In Information-seeking tasks, Uncertain1st - Uncertain versus Uncertain1st - Not Uncertain on Confidence in final answer, for full sample | p. 5 ✓ “Next, we test the effect of uncertainty being expressed or not in a particular response with a within-condition analysis for conditions with uncertainty expression.” |
+| E17 | T1 | T4 vs C4 | O9 | full sample |  | ai_variant | itt | Table 2 | In Information-seeking tasks, UncertainGeneral - Uncertain versus UncertainGeneral - Not Uncertain on Confidence in final answer, for full sample | p. 5 ✓ “Next, we test the effect of uncertainty being expressed or not in a particular response with a within-condition analysis for conditions with uncertainty expression.” |
+| E18 | T1 | T1 vs C2 | O4 | full sample |  | ai_variant | itt | Table 1 | In Information-seeking tasks, Uncertain1st versus Control on Clicking on linked sources, for full sample | p. 5 ✓ “We first test the main effect of the conditions with a between-condition analysis.” |
+| E19 | T1 | T2 vs C2 | O4 | full sample |  | ai_variant | itt | Table 1 | In Information-seeking tasks, UncertainGeneral versus Control on Clicking on linked sources, for full sample | p. 5 ✓ “We first test the main effect of the conditions with a between-condition analysis.” |
+| E20 | T1 | T1 vs T2 | O4 | full sample |  | ai_variant | itt | Table 1 | In Information-seeking tasks, Uncertain1st versus UncertainGeneral on Clicking on linked sources, for full sample | p. 5 ✓ “Then to compare the effects of the two conditions with uncertainty, we used a Wald test to test the equality of the corresponding coefficients.” |
+| E21 | T1 | T3 vs C3 | O4 | full sample |  | ai_variant | itt | Table 2 | In Information-seeking tasks, Uncertain1st - Uncertain versus Uncertain1st - Not Uncertain on Clicking on linked sources, for full sample | p. 5 ✓ “Next, we test the effect of uncertainty being expressed or not in a particular response with a within-condition analysis for conditions with uncertainty expression.” |
+| E22 | T1 | T4 vs C4 | O4 | full sample |  | ai_variant | itt |  | In Information-seeking tasks, UncertainGeneral - Uncertain versus UncertainGeneral - Not Uncertain on Clicking on linked sources, for full sample | p. 18 ✓ “we fit a simpler model with the random effects removed: DV ∼ AIUncertain. For LinkClick, the estimated means (and standard errors) from the model are 32.4% (2.4) vs. 33.0% (2.4).” |
+| E23 | T1 | T1 vs C2 | O5 | full sample |  | ai_variant | itt | Table 1 | In Information-seeking tasks, Uncertain1st versus Control on Self-reported use of AI system's answer, for full sample | p. 5 ✓ “We first test the main effect of the conditions with a between-condition analysis.” |
+| E24 | T1 | T2 vs C2 | O5 | full sample |  | ai_variant | itt | Table 1 | In Information-seeking tasks, UncertainGeneral versus Control on Self-reported use of AI system's answer, for full sample | p. 5 ✓ “We first test the main effect of the conditions with a between-condition analysis.” |
+| E25 | T1 | T1 vs T2 | O5 | full sample |  | ai_variant | itt | Table 1 | In Information-seeking tasks, Uncertain1st versus UncertainGeneral on Self-reported use of AI system's answer, for full sample | p. 5 ✓ “Then to compare the effects of the two conditions with uncertainty, we used a Wald test to test the equality of the corresponding coefficients.” |
+| E26 | T1 | T3 vs C3 | O5 | full sample |  | ai_variant | itt | Table 2 | In Information-seeking tasks, Uncertain1st - Uncertain versus Uncertain1st - Not Uncertain on Self-reported use of AI system's answer, for full sample | p. 5 ✓ “Next, we test the effect of uncertainty being expressed or not in a particular response with a within-condition analysis for conditions with uncertainty expression.” |
+| E27 | T1 | T4 vs C4 | O5 | full sample |  | ai_variant | itt | Table 2 | In Information-seeking tasks, UncertainGeneral - Uncertain versus UncertainGeneral - Not Uncertain on Self-reported use of AI system's answer, for full sample | p. 5 ✓ “Next, we test the effect of uncertainty being expressed or not in a particular response with a within-condition analysis for conditions with uncertainty expression.” |
+| E28 | T1 | T1 vs C2 | O6 | full sample |  | ai_variant | itt | Table 1 | In Information-seeking tasks, Uncertain1st versus Control on Self-reported use of linked sources, for full sample | p. 5 ✓ “We first test the main effect of the conditions with a between-condition analysis.” |
+| E29 | T1 | T2 vs C2 | O6 | full sample |  | ai_variant | itt | Table 1 | In Information-seeking tasks, UncertainGeneral versus Control on Self-reported use of linked sources, for full sample | p. 5 ✓ “We first test the main effect of the conditions with a between-condition analysis.” |
+| E30 | T1 | T1 vs T2 | O6 | full sample |  | ai_variant | itt | Table 1 | In Information-seeking tasks, Uncertain1st versus UncertainGeneral on Self-reported use of linked sources, for full sample | p. 5 ✓ “Then to compare the effects of the two conditions with uncertainty, we used a Wald test to test the equality of the corresponding coefficients.” |
+| E31 | T1 | T3 vs C3 | O6 | full sample |  | ai_variant | itt | Table 2 | In Information-seeking tasks, Uncertain1st - Uncertain versus Uncertain1st - Not Uncertain on Self-reported use of linked sources, for full sample | p. 5 ✓ “Next, we test the effect of uncertainty being expressed or not in a particular response with a within-condition analysis for conditions with uncertainty expression.” |
+| E32 | T1 | T4 vs C4 | O6 | full sample |  | ai_variant | itt |  | In Information-seeking tasks, UncertainGeneral - Uncertain versus UncertainGeneral - Not Uncertain on Self-reported use of linked sources, for full sample | p. 18 ✓ “we fit a simpler model with the random effects removed: DV ∼ AIUncertain. ... For UseLink, they are 65.2% (2.5) vs. 69.9% (2.4).” |
+| E33 | T1 | C2 vs C | O7 | full sample |  | ai_vs_no_ai | itt | Table 1 | In Information-seeking tasks, Control versus No-AI on Self-reported use of internet search, for full sample | p. 5 ✓ “We first test the main effect of the conditions with a between-condition analysis.” |
+| E34 | T1 | T1 vs C2 | O7 | full sample |  | ai_variant | itt | Table 1 | In Information-seeking tasks, Uncertain1st versus Control on Self-reported use of internet search, for full sample | p. 5 ✓ “We first test the main effect of the conditions with a between-condition analysis.” |
+| E35 | T1 | T2 vs C2 | O7 | full sample |  | ai_variant | itt | Table 1 | In Information-seeking tasks, UncertainGeneral versus Control on Self-reported use of internet search, for full sample | p. 5 ✓ “We first test the main effect of the conditions with a between-condition analysis.” |
+| E36 | T1 | T1 vs T2 | O7 | full sample |  | ai_variant | itt | Table 1 | In Information-seeking tasks, Uncertain1st versus UncertainGeneral on Self-reported use of internet search, for full sample | p. 5 ✓ “Then to compare the effects of the two conditions with uncertainty, we used a Wald test to test the equality of the corresponding coefficients.” |
+| E37 | T1 | T3 vs C3 | O7 | full sample |  | ai_variant | itt | Table 2 | In Information-seeking tasks, Uncertain1st - Uncertain versus Uncertain1st - Not Uncertain on Self-reported use of internet search, for full sample | p. 5 ✓ “Next, we test the effect of uncertainty being expressed or not in a particular response with a within-condition analysis for conditions with uncertainty expression.” |
+| E38 | T1 | T4 vs C4 | O7 | full sample |  | ai_variant | itt | Table 2 | In Information-seeking tasks, UncertainGeneral - Uncertain versus UncertainGeneral - Not Uncertain on Self-reported use of internet search, for full sample | p. 5 ✓ “Next, we test the effect of uncertainty being expressed or not in a particular response with a within-condition analysis for conditions with uncertainty expression.” |
+| E39 | T1 | T1 vs C2 | O10 | full sample |  | ai_variant | itt | Table 1 | In Information-seeking tasks, Uncertain1st versus Control on Trust beliefs about the AI system, for full sample | p. 5 ✓ “For DVs measured once in the exit questionnaire, we use analysis of variance (ANOVA) to compare means across the conditions.” |
+| E40 | T1 | T2 vs C2 | O10 | full sample |  | ai_variant | itt | Table 1 | In Information-seeking tasks, UncertainGeneral versus Control on Trust beliefs about the AI system, for full sample | p. 5 ✓ “For DVs measured once in the exit questionnaire, we use analysis of variance (ANOVA) to compare means across the conditions.” |
+| E41 | T1 | T1 vs T2 | O10 | full sample |  | ai_variant | itt | Table 1 | In Information-seeking tasks, Uncertain1st versus UncertainGeneral on Trust beliefs about the AI system, for full sample | p. 5 ✓ “For DVs measured once in the exit questionnaire, we use analysis of variance (ANOVA) to compare means across the conditions.” |
+| E42 | T1 | T1 vs C2 | O11 | full sample |  | ai_variant | itt | Table 1 | In Information-seeking tasks, Uncertain1st versus Control on Trust intentions toward the AI system, for full sample | p. 5 ✓ “For DVs measured once in the exit questionnaire, we use analysis of variance (ANOVA) to compare means across the conditions.” |
+| E43 | T1 | T2 vs C2 | O11 | full sample |  | ai_variant | itt | Table 1 | In Information-seeking tasks, UncertainGeneral versus Control on Trust intentions toward the AI system, for full sample | p. 5 ✓ “For DVs measured once in the exit questionnaire, we use analysis of variance (ANOVA) to compare means across the conditions.” |
+| E44 | T1 | T1 vs T2 | O11 | full sample |  | ai_variant | itt | Table 1 | In Information-seeking tasks, Uncertain1st versus UncertainGeneral on Trust intentions toward the AI system, for full sample | p. 8 ✓ “TrustIntention is significantly lower in Uncertain1st (2.91) compared to both Control (3.25) and UncertainGeneral (3.36)” |
+| E45 | T1 | T1 vs C2 | O12 | full sample |  | ai_variant | itt | Table 1 | In Information-seeking tasks, Uncertain1st versus Control on Perceived anthropomorphism of the AI system, for full sample | p. 5 ✓ “For DVs measured once in the exit questionnaire, we use analysis of variance (ANOVA) to compare means across the conditions.” |
+| E46 | T1 | T2 vs C2 | O12 | full sample |  | ai_variant | itt | Table 1 | In Information-seeking tasks, UncertainGeneral versus Control on Perceived anthropomorphism of the AI system, for full sample | p. 5 ✓ “For DVs measured once in the exit questionnaire, we use analysis of variance (ANOVA) to compare means across the conditions.” |
+| E47 | T1 | T1 vs T2 | O12 | full sample |  | ai_variant | itt | Table 1 | In Information-seeking tasks, Uncertain1st versus UncertainGeneral on Perceived anthropomorphism of the AI system, for full sample | p. 5 ✓ “For DVs measured once in the exit questionnaire, we use analysis of variance (ANOVA) to compare means across the conditions.” |
+| E48 | T1 | T1 vs C2 | O13 | full sample |  | ai_variant | itt | Table 1 | In Information-seeking tasks, Uncertain1st versus Control on Perceived transparency of the AI system, for full sample | p. 5 ✓ “For DVs measured once in the exit questionnaire, we use analysis of variance (ANOVA) to compare means across the conditions.” |
+| E49 | T1 | T2 vs C2 | O13 | full sample |  | ai_variant | itt | Table 1 | In Information-seeking tasks, UncertainGeneral versus Control on Perceived transparency of the AI system, for full sample | p. 5 ✓ “For DVs measured once in the exit questionnaire, we use analysis of variance (ANOVA) to compare means across the conditions.” |
+| E50 | T1 | T1 vs T2 | O13 | full sample |  | ai_variant | itt | Table 1 | In Information-seeking tasks, Uncertain1st versus UncertainGeneral on Perceived transparency of the AI system, for full sample | p. 5 ✓ “For DVs measured once in the exit questionnaire, we use analysis of variance (ANOVA) to compare means across the conditions.” |
+| E51 | T1 | C2 vs C | O2 | full sample |  | ai_vs_no_ai | itt | Table 1 | In Information-seeking tasks, Control versus No-AI on Correctness of final answer, for full sample | p. 5 ✓ “We first test the main effect of the conditions with a between-condition analysis.” |
+| E52 | T1 | T1 vs C2 | O2 | full sample |  | ai_variant | itt | Table 1 | In Information-seeking tasks, Uncertain1st versus Control on Correctness of final answer, for full sample | p. 5 ✓ “We first test the main effect of the conditions with a between-condition analysis.” |
+| E53 | T1 | T2 vs C2 | O2 | full sample |  | ai_variant | itt | Table 1 | In Information-seeking tasks, UncertainGeneral versus Control on Correctness of final answer, for full sample | p. 5 ✓ “We first test the main effect of the conditions with a between-condition analysis.” |
+| E54 | T1 | T1 vs T2 | O2 | full sample |  | ai_variant | itt | Table 1 | In Information-seeking tasks, Uncertain1st versus UncertainGeneral on Correctness of final answer, for full sample | p. 5 ✓ “Then to compare the effects of the two conditions with uncertainty, we used a Wald test to test the equality of the corresponding coefficients.” |
+| E55 | T1 | T3 vs C3 | O2 | full sample |  | ai_variant | itt | Table 2 | In Information-seeking tasks, Uncertain1st - Uncertain versus Uncertain1st - Not Uncertain on Correctness of final answer, for full sample | p. 5 ✓ “Next, we test the effect of uncertainty being expressed or not in a particular response with a within-condition analysis for conditions with uncertainty expression.” |
+| E56 | T1 | T4 vs C4 | O2 | full sample |  | ai_variant | itt | Table 2 | In Information-seeking tasks, UncertainGeneral - Uncertain versus UncertainGeneral - Not Uncertain on Correctness of final answer, for full sample | p. 5 ✓ “Next, we test the effect of uncertainty being expressed or not in a particular response with a within-condition analysis for conditions with uncertainty expression.” |
+| E57 | T1 | C2 vs C | O3 | full sample |  | ai_vs_no_ai | itt | Table 1 | In Information-seeking tasks, Control versus No-AI on Time on task, for full sample | p. 5 ✓ “We first test the main effect of the conditions with a between-condition analysis.” |
+| E58 | T1 | T1 vs C2 | O3 | full sample |  | ai_variant | itt | Table 1 | In Information-seeking tasks, Uncertain1st versus Control on Time on task, for full sample | p. 5 ✓ “We first test the main effect of the conditions with a between-condition analysis.” |
+| E59 | T1 | T2 vs C2 | O3 | full sample |  | ai_variant | itt | Table 1 | In Information-seeking tasks, UncertainGeneral versus Control on Time on task, for full sample | p. 5 ✓ “We first test the main effect of the conditions with a between-condition analysis.” |
+| E60 | T1 | T1 vs T2 | O3 | full sample |  | ai_variant | itt | Table 1 | In Information-seeking tasks, Uncertain1st versus UncertainGeneral on Time on task, for full sample | p. 5 ✓ “Then to compare the effects of the two conditions with uncertainty, we used a Wald test to test the equality of the corresponding coefficients.” |
+| E61 | T1 | T3 vs C3 | O3 | full sample |  | ai_variant | itt | Table 2 | In Information-seeking tasks, Uncertain1st - Uncertain versus Uncertain1st - Not Uncertain on Time on task, for full sample | p. 5 ✓ “Next, we test the effect of uncertainty being expressed or not in a particular response with a within-condition analysis for conditions with uncertainty expression.” |
+| E62 | T1 | T4 vs C4 | O3 | full sample |  | ai_variant | itt | Table 2 | In Information-seeking tasks, UncertainGeneral - Uncertain versus UncertainGeneral - Not Uncertain on Time on task, for full sample | p. 5 ✓ “Next, we test the effect of uncertainty being expressed or not in a particular response with a within-condition analysis for conditions with uncertainty expression.” |
+| E63 | T1 | C2 vs C | O2 | questions the system answered correctly |  | ai_vs_no_ai | itt | Figure 2 | In Information-seeking tasks, Control versus No-AI on Correctness of final answer, for questions the system answered correctly | p. 8 ✓ “we take inspiration from the analysis of Chen et al. [25] and separately analyze participants’ agreement on questions the AI system answers correctly and questions it answers incorrectly.” |
+| E64 | T1 | C2 vs C | O2 | questions the system answered incorrectly |  | ai_vs_no_ai | itt | Figure 2 | In Information-seeking tasks, Control versus No-AI on Correctness of final answer, for questions the system answered incorrectly | p. 8 ✓ “we take inspiration from the analysis of Chen et al. [25] and separately analyze participants’ agreement on questions the AI system answers correctly and questions it answers incorrectly.” |
+| E65 | T1 | T1 vs C2 | O2 | questions the system answered correctly |  | ai_variant | itt | Figure 2 | In Information-seeking tasks, Uncertain1st versus Control on Correctness of final answer, for questions the system answered correctly | p. 8 ✓ “we take inspiration from the analysis of Chen et al. [25] and separately analyze participants’ agreement on questions the AI system answers correctly and questions it answers incorrectly.” |
+| E66 | T1 | T1 vs C2 | O2 | questions the system answered incorrectly |  | ai_variant | itt | Figure 2 | In Information-seeking tasks, Uncertain1st versus Control on Correctness of final answer, for questions the system answered incorrectly | p. 8 ✓ “we take inspiration from the analysis of Chen et al. [25] and separately analyze participants’ agreement on questions the AI system answers correctly and questions it answers incorrectly.” |
+| E67 | T1 | T2 vs C2 | O2 | questions the system answered correctly |  | ai_variant | itt | Figure 2 | In Information-seeking tasks, UncertainGeneral versus Control on Correctness of final answer, for questions the system answered correctly | p. 8 ✓ “we take inspiration from the analysis of Chen et al. [25] and separately analyze participants’ agreement on questions the AI system answers correctly and questions it answers incorrectly.” |
+| E68 | T1 | T2 vs C2 | O2 | questions the system answered incorrectly |  | ai_variant | itt | Figure 2 | In Information-seeking tasks, UncertainGeneral versus Control on Correctness of final answer, for questions the system answered incorrectly | p. 8 ✓ “we take inspiration from the analysis of Chen et al. [25] and separately analyze participants’ agreement on questions the AI system answers correctly and questions it answers incorrectly.” |
+| E69 | T1 | T1 vs T2 | O2 | questions the system answered incorrectly |  | ai_variant | itt | Figure 2 | In Information-seeking tasks, Uncertain1st versus UncertainGeneral on Correctness of final answer, for questions the system answered incorrectly | p. 9 ✓ “In line with our earlier results, expressing uncertainty in the first-person perspective leads to a bigger improvement in accuracy when the AI system is incorrect compared with expressing uncertainty in the general perspective.” |
+| E70 | T1 | T3 vs C3 | O2 | questions the system answered correctly |  | ai_variant | itt | Figure 2 | In Information-seeking tasks, Uncertain1st - Uncertain versus Uncertain1st - Not Uncertain on Correctness of final answer, for questions the system answered correctly | p. 8 ✓ “we take inspiration from the analysis of Chen et al. [25] and separately analyze participants’ agreement on questions the AI system answers correctly and questions it answers incorrectly.” |
+| E71 | T1 | T3 vs C3 | O2 | questions the system answered incorrectly |  | ai_variant | itt | Figure 2 | In Information-seeking tasks, Uncertain1st - Uncertain versus Uncertain1st - Not Uncertain on Correctness of final answer, for questions the system answered incorrectly | p. 8 ✓ “we take inspiration from the analysis of Chen et al. [25] and separately analyze participants’ agreement on questions the AI system answers correctly and questions it answers incorrectly.” |
+| E72 | T1 | T4 vs C4 | O2 | questions the system answered correctly |  | ai_variant | itt | Figure 2 | In Information-seeking tasks, UncertainGeneral - Uncertain versus UncertainGeneral - Not Uncertain on Correctness of final answer, for questions the system answered correctly | p. 8 ✓ “we take inspiration from the analysis of Chen et al. [25] and separately analyze participants’ agreement on questions the AI system answers correctly and questions it answers incorrectly.” |
+| E73 | T1 | T4 vs C4 | O2 | questions the system answered incorrectly |  | ai_variant | itt | Figure 2 | In Information-seeking tasks, UncertainGeneral - Uncertain versus UncertainGeneral - Not Uncertain on Correctness of final answer, for questions the system answered incorrectly | p. 8 ✓ “we take inspiration from the analysis of Chen et al. [25] and separately analyze participants’ agreement on questions the AI system answers correctly and questions it answers incorrectly.” |
 
 ## b. The exhibits as printed
 
@@ -933,11 +933,11 @@ Screenshots of task variations without printed estimations or axes numbers
 | is_agentic | null (p. 4 ✓) |
 | ai_measure | null (p. 4 ✓) |
 
-**Arm T1**
+**Arm C2**
 
 | field | value |
 |---|---|
-| arm_id | "T1" |
+| arm_id | "C2" |
 | arm_label | "Control" |
 | is_baseline | true |
 | control_type | "other_ai" (p. 4 ✓) |
@@ -954,11 +954,11 @@ Screenshots of task variations without printed estimations or axes numbers
 | is_agentic | false (p. 4 ✓) |
 | ai_measure | "experimental_access" (p. 4 ✓) |
 
-**Arm T2**
+**Arm T1**
 
 | field | value |
 |---|---|
-| arm_id | "T2" |
+| arm_id | "T1" |
 | arm_label | "Uncertain1st" |
 | is_baseline | false |
 | control_type | null (p. 4 ✓) |
@@ -975,11 +975,11 @@ Screenshots of task variations without printed estimations or axes numbers
 | is_agentic | false (p. 4 ✓) |
 | ai_measure | "experimental_access" (p. 4 ✓) |
 
-**Arm T3**
+**Arm T2**
 
 | field | value |
 |---|---|
-| arm_id | "T3" |
+| arm_id | "T2" |
 | arm_label | "UncertainGeneral" |
 | is_baseline | false |
 | control_type | null (p. 4 ✓) |
@@ -996,11 +996,11 @@ Screenshots of task variations without printed estimations or axes numbers
 | is_agentic | false (p. 4 ✓) |
 | ai_measure | "experimental_access" (p. 4 ✓) |
 
-**Arm T4**
+**Arm C3**
 
 | field | value |
 |---|---|
-| arm_id | "T4" |
+| arm_id | "C3" |
 | arm_label | "Uncertain1st - Not Uncertain" |
 | is_baseline | true |
 | control_type | "other_ai" (p. 8 ✓) |
@@ -1017,11 +1017,11 @@ Screenshots of task variations without printed estimations or axes numbers
 | is_agentic | false (p. 4 ✓) |
 | ai_measure | "experimental_access" (p. 4 ✓) |
 
-**Arm T5**
+**Arm T3**
 
 | field | value |
 |---|---|
-| arm_id | "T5" |
+| arm_id | "T3" |
 | arm_label | "Uncertain1st - Uncertain" |
 | is_baseline | false |
 | control_type | null (p. 8 ✓) |
@@ -1038,11 +1038,11 @@ Screenshots of task variations without printed estimations or axes numbers
 | is_agentic | false (p. 4 ✓) |
 | ai_measure | "experimental_access" (p. 4 ✓) |
 
-**Arm T6**
+**Arm C4**
 
 | field | value |
 |---|---|
-| arm_id | "T6" |
+| arm_id | "C4" |
 | arm_label | "UncertainGeneral - Not Uncertain" |
 | is_baseline | true |
 | control_type | "other_ai" (p. 8 ✓) |
@@ -1059,11 +1059,11 @@ Screenshots of task variations without printed estimations or axes numbers
 | is_agentic | false (p. 4 ✓) |
 | ai_measure | "experimental_access" (p. 4 ✓) |
 
-**Arm T7**
+**Arm T4**
 
 | field | value |
 |---|---|
-| arm_id | "T7" |
+| arm_id | "T4" |
 | arm_label | "UncertainGeneral - Uncertain" |
 | is_baseline | false |
 | control_type | null (p. 8 ✓) |
@@ -1089,139 +1089,132 @@ Screenshots of task variations without printed estimations or axes numbers
 | task | arm | vs | measure | subgroup | horizon | role | main | n | mean | sd | effect | se | p | source |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | T1 | C |  | Agreement with AI system's answer | full sample |  | reference | ✓ |  | 58.4 | 8.5 |  |  |  | Table 1, col No-AI, row Agree(%) |
-| T1 | T1 | C | Agreement with AI system's answer | full sample |  | main | ✓ |  | 80.9 | 5.5 |  |  | <0.01 | Table 1, col No-AI, row Agree(%) |
-| T1 | T1 |  | Agreement with AI system's answer | full sample |  | reference | ✓ |  | 80.9 | 5.5 |  |  |  | Table 1, col Uncertain1st, row Agree(%) |
-| T1 | T2 | T1 | Agreement with AI system's answer | full sample |  | main | ✓ |  | 74.8 | 6.7 |  |  | <0.05 | Table 1, col Uncertain1st, row Agree(%) |
-| T1 | T3 | T1 | Agreement with AI system's answer | full sample |  | main | ✓ |  | 77.6 | 6.2 |  |  |  | Table 1, col UncertainGeneral, row Agree(%) |
-| T1 | T3 |  | Agreement with AI system's answer | full sample |  | reference | ✓ |  | 77.6 | 6.2 |  |  |  | Table 1, col Uncertain1st, row Agree(%) |
-| T1 | T2 | T3 | Agreement with AI system's answer | full sample |  | main | ✓ |  | 74.8 | 6.7 |  |  |  | Table 1, col Uncertain1st, row Agree(%) |
-| T1 | T4 |  | Agreement with AI system's answer | full sample |  | reference | ✓ |  | 79.5 | 7.2 |  |  |  | Table 2, panel Uncertain1st, col Uncertain, row Agree (%) |
-| T1 | T5 | T4 | Agreement with AI system's answer | full sample |  | main | ✓ |  | 73.4 | 8.6 |  |  |  | Table 2, panel Uncertain1st, col Uncertain, row Agree (%) |
-| T1 | T6 |  | Agreement with AI system's answer | full sample |  | reference | ✓ |  | 84.7 | 5.0 |  |  |  | Table 2, panel UncertainGeneral, col Uncertain, row Agree (%) |
-| T1 | T7 | T6 | Agreement with AI system's answer | full sample |  | main | ✓ |  | 70.9 | 7.8 |  |  | <0.01 | Table 2, panel UncertainGeneral, col Uncertain, row Agree (%) |
-| T1 | T1 |  | Confidence in AI system's answer | full sample |  | reference | ✓ |  | 3.95 | 0.17 |  |  |  | Table 1, col Uncertain1st, row ConfidenceAI(1-5) |
-| T1 | T2 | T1 | Confidence in AI system's answer | full sample |  | main | ✓ |  | 3.66 | 0.17 |  |  | <0.01 | Table 1, col Uncertain1st, row ConfidenceAI(1-5) |
-| T1 | T3 | T1 | Confidence in AI system's answer | full sample |  | main | ✓ |  | 3.8 | 0.17 |  |  |  | Table 1, col UncertainGeneral, row ConfidenceAI(1-5) |
-| T1 | T3 |  | Confidence in AI system's answer | full sample |  | reference | ✓ |  | 3.8 | 0.17 |  |  |  | Table 1, col Uncertain1st, row ConfidenceAI(1-5) |
-| T1 | T2 | T3 | Confidence in AI system's answer | full sample |  | main | ✓ |  | 3.66 | 0.17 |  |  |  | Table 1, col Uncertain1st, row ConfidenceAI(1-5) |
-| T1 | T4 |  | Confidence in AI system's answer | full sample |  | reference | ✓ |  | 3.88 | 0.2 |  |  |  | Table 2, panel Uncertain1st, col Uncertain, row ConfidenceAI (1-5) |
-| T1 | T5 | T4 | Confidence in AI system's answer | full sample |  | main | ✓ |  | 3.44 | 0.2 |  |  | <0.01 | Table 2, panel Uncertain1st, col Uncertain, row ConfidenceAI (1-5) |
-| T1 | T6 |  | Confidence in AI system's answer | full sample |  | reference | ✓ |  | 3.95 | 0.16 |  |  |  | Table 2, panel UncertainGeneral, col Uncertain, row ConfidenceAI (1-5) |
-| T1 | T7 | T6 | Confidence in AI system's answer | full sample |  | main | ✓ |  | 3.65 | 0.16 |  |  | <0.01 | Table 2, panel UncertainGeneral, col Uncertain, row ConfidenceAI (1-5) |
+| T1 | C2 | C | Agreement with AI system's answer | full sample |  | main | ✓ |  | 80.9 | 5.5 |  |  | <0.01 | Table 1, col No-AI, row Agree(%) |
+| T1 | C2 |  | Agreement with AI system's answer | full sample |  | reference | ✓ |  | 80.9 | 5.5 |  |  |  | Table 1, col Uncertain1st, row Agree(%) |
+| T1 | T1 | C2 | Agreement with AI system's answer | full sample |  | main | ✓ |  | 74.8 | 6.7 |  |  | <0.05 | Table 1, col Uncertain1st, row Agree(%) |
+| T1 | T2 | C2 | Agreement with AI system's answer | full sample |  | main | ✓ |  | 77.6 | 6.2 |  |  |  | Table 1, col UncertainGeneral, row Agree(%) |
+| T1 | T2 |  | Agreement with AI system's answer | full sample |  | reference | ✓ |  | 77.6 | 6.2 |  |  |  | Table 1, col Uncertain1st, row Agree(%) |
+| T1 | T1 | T2 | Agreement with AI system's answer | full sample |  | main | ✓ |  | 74.8 | 6.7 |  |  |  | Table 1, col Uncertain1st, row Agree(%) |
+| T1 | C3 |  | Agreement with AI system's answer | full sample |  | reference | ✓ |  | 79.5 | 7.2 |  |  |  | Table 2, panel Uncertain1st, col Uncertain, row Agree (%) |
+| T1 | T3 | C3 | Agreement with AI system's answer | full sample |  | main | ✓ |  | 73.4 | 8.6 |  |  |  | Table 2, panel Uncertain1st, col Uncertain, row Agree (%) |
+| T1 | C4 |  | Agreement with AI system's answer | full sample |  | reference | ✓ |  | 84.7 | 5.0 |  |  |  | Table 2, panel UncertainGeneral, col Uncertain, row Agree (%) |
+| T1 | T4 | C4 | Agreement with AI system's answer | full sample |  | main | ✓ |  | 70.9 | 7.8 |  |  | <0.01 | Table 2, panel UncertainGeneral, col Uncertain, row Agree (%) |
+| T1 | C2 |  | Confidence in AI system's answer | full sample |  | reference | ✓ |  | 3.95 | 0.17 |  |  |  | Table 1, col Uncertain1st, row ConfidenceAI(1-5) |
+| T1 | T1 | C2 | Confidence in AI system's answer | full sample |  | main | ✓ |  | 3.66 | 0.17 |  |  | <0.01 | Table 1, col Uncertain1st, row ConfidenceAI(1-5) |
+| T1 | T2 | C2 | Confidence in AI system's answer | full sample |  | main | ✓ |  | 3.8 | 0.17 |  |  |  | Table 1, col UncertainGeneral, row ConfidenceAI(1-5) |
+| T1 | T2 |  | Confidence in AI system's answer | full sample |  | reference | ✓ |  | 3.8 | 0.17 |  |  |  | Table 1, col Uncertain1st, row ConfidenceAI(1-5) |
+| T1 | T1 | T2 | Confidence in AI system's answer | full sample |  | main | ✓ |  | 3.66 | 0.17 |  |  |  | Table 1, col Uncertain1st, row ConfidenceAI(1-5) |
+| T1 | C3 |  | Confidence in AI system's answer | full sample |  | reference | ✓ |  | 3.88 | 0.2 |  |  |  | Table 2, panel Uncertain1st, col Uncertain, row ConfidenceAI (1-5) |
+| T1 | T3 | C3 | Confidence in AI system's answer | full sample |  | main | ✓ |  | 3.44 | 0.2 |  |  | <0.01 | Table 2, panel Uncertain1st, col Uncertain, row ConfidenceAI (1-5) |
+| T1 | C4 |  | Confidence in AI system's answer | full sample |  | reference | ✓ |  | 3.95 | 0.16 |  |  |  | Table 2, panel UncertainGeneral, col Uncertain, row ConfidenceAI (1-5) |
+| T1 | T4 | C4 | Confidence in AI system's answer | full sample |  | main | ✓ |  | 3.65 | 0.16 |  |  | <0.01 | Table 2, panel UncertainGeneral, col Uncertain, row ConfidenceAI (1-5) |
 | T1 | C |  | Confidence in final answer | full sample |  | reference | ✓ |  | 4.22 | 0.08 |  |  |  | Table 1, col No-AI, row ConfidenceAnswer(1-5) |
-| T1 | T1 | C | Confidence in final answer | full sample |  | main | ✓ |  | 4.3 | 0.08 |  |  |  | Table 1, col No-AI, row ConfidenceAnswer(1-5) |
-| T1 | T1 |  | Confidence in final answer | full sample |  | reference | ✓ |  | 4.3 | 0.08 |  |  |  | Table 1, col Uncertain1st, row ConfidenceAnswer(1-5) |
-| T1 | T2 | T1 | Confidence in final answer | full sample |  | main | ✓ |  | 4.34 | 0.08 |  |  |  | Table 1, col Uncertain1st, row ConfidenceAnswer(1-5) |
-| T1 | T3 | T1 | Confidence in final answer | full sample |  | main | ✓ |  | 4.27 | 0.08 |  |  |  | Table 1, col UncertainGeneral, row ConfidenceAnswer(1-5) |
-| T1 | T3 |  | Confidence in final answer | full sample |  | reference | ✓ |  | 4.27 | 0.08 |  |  |  | Table 1, col Uncertain1st, row ConfidenceAnswer(1-5) |
-| T1 | T2 | T3 | Confidence in final answer | full sample |  | main | ✓ |  | 4.34 | 0.08 |  |  |  | Table 1, col Uncertain1st, row ConfidenceAnswer(1-5) |
-| T1 | T4 |  | Confidence in final answer | full sample |  | reference | ✓ |  | 4.42 | 0.09 |  |  |  | Table 2, panel Uncertain1st, col Uncertain, row ConfidenceAnswer (1-5) |
-| T1 | T5 | T4 | Confidence in final answer | full sample |  | main | ✓ |  | 4.26 | 0.09 |  |  | <0.01 | Table 2, panel Uncertain1st, col Uncertain, row ConfidenceAnswer (1-5) |
-| T1 | T6 |  | Confidence in final answer | full sample |  | reference | ✓ |  | 4.36 | 0.07 |  |  |  | Table 2, panel UncertainGeneral, col Uncertain, row ConfidenceAnswer (1-5) |
-| T1 | T7 | T6 | Confidence in final answer | full sample |  | main | ✓ |  | 4.18 | 0.07 |  |  | <0.01 | Table 2, panel UncertainGeneral, col Uncertain, row ConfidenceAnswer (1-5) |
-| T1 | T1 |  | Clicking on linked sources | full sample |  | reference | ✓ |  | 2.7 | 2.1 |  |  |  | Table 1, col Uncertain1st, row LinkClick(%) |
-| T1 | T2 | T1 | Clicking on linked sources | full sample |  | main | ✓ |  | 7.2 | 4.8 |  |  |  | Table 1, col Uncertain1st, row LinkClick(%) |
-| T1 | T3 | T1 | Clicking on linked sources | full sample |  | main | ✓ |  | 3.9 | 3.1 |  |  |  | Table 1, col UncertainGeneral, row LinkClick(%) |
-| T1 | T3 |  | Clicking on linked sources | full sample |  | reference | ✓ |  | 3.9 | 3.1 |  |  |  | Table 1, col Uncertain1st, row LinkClick(%) |
-| T1 | T2 | T3 | Clicking on linked sources | full sample |  | main | ✓ |  | 7.2 | 4.8 |  |  |  | Table 1, col Uncertain1st, row LinkClick(%) |
-| T1 | T4 |  | Clicking on linked sources | full sample |  | reference | ✓ |  | 14.3 | 6.9 |  |  |  | Table 2, panel Uncertain1st, col Uncertain, row LinkClick (%) |
-| T1 | T5 | T4 | Clicking on linked sources | full sample |  | main | ✓ |  | 9.9 | 5.1 |  |  |  | Table 2, panel Uncertain1st, col Uncertain, row LinkClick (%) |
-| T1 | T6 |  | Clicking on linked sources | full sample |  | reference | ✓ |  | 32.4 | 2.4 |  |  |  | text |
-| T1 | T7 | T6 | Clicking on linked sources | full sample |  | main | ✓ |  | 33.0 | 2.4 |  |  |  | text |
-| T1 | T1 |  | Self-reported use of AI system's answer | full sample |  | reference | ✓ |  | 77.3 | 5.1 |  |  |  | Table 1, col Uncertain1st, row UseAI(%) |
-| T1 | T2 | T1 | Self-reported use of AI system's answer | full sample |  | main | ✓ |  | 64.8 | 6.9 |  |  |  | Table 1, col Uncertain1st, row UseAI(%) |
-| T1 | T3 | T1 | Self-reported use of AI system's answer | full sample |  | main | ✓ |  | 72.3 | 6.0 |  |  |  | Table 1, col UncertainGeneral, row UseAI(%) |
-| T1 | T3 |  | Self-reported use of AI system's answer | full sample |  | reference | ✓ |  | 72.3 | 6.0 |  |  |  | Table 1, col Uncertain1st, row UseAI(%) |
-| T1 | T2 | T3 | Self-reported use of AI system's answer | full sample |  | main | ✓ |  | 64.8 | 6.9 |  |  |  | Table 1, col Uncertain1st, row UseAI(%) |
-| T1 | T4 |  | Self-reported use of AI system's answer | full sample |  | reference | ✓ |  | 73.2 | 7.2 |  |  |  | Table 2, panel Uncertain1st, col Uncertain, row UseAI (%) |
-| T1 | T5 | T4 | Self-reported use of AI system's answer | full sample |  | main | ✓ |  | 57.4 | 8.9 |  |  | <0.01 | Table 2, panel Uncertain1st, col Uncertain, row UseAI (%) |
-| T1 | T6 |  | Self-reported use of AI system's answer | full sample |  | reference | ✓ |  | 79.7 | 4.7 |  |  |  | Table 2, panel UncertainGeneral, col Uncertain, row UseAI (%) |
-| T1 | T7 | T6 | Self-reported use of AI system's answer | full sample |  | main | ✓ |  | 62.9 | 6.5 |  |  | <0.01 | Table 2, panel UncertainGeneral, col Uncertain, row UseAI (%) |
-| T1 | T1 |  | Self-reported use of linked sources | full sample |  | reference | ✓ |  | 74.7 | 5.5 |  |  |  | Table 1, col Uncertain1st, row UseLink(%) |
-| T1 | T2 | T1 | Self-reported use of linked sources | full sample |  | main | ✓ |  | 85.5 | 4.0 |  |  |  | Table 1, col Uncertain1st, row UseLink(%) |
-| T1 | T3 | T1 | Self-reported use of linked sources | full sample |  | main | ✓ |  | 81.7 | 4.8 |  |  |  | Table 1, col UncertainGeneral, row UseLink(%) |
-| T1 | T3 |  | Self-reported use of linked sources | full sample |  | reference | ✓ |  | 81.7 | 4.8 |  |  |  | Table 1, col Uncertain1st, row UseLink(%) |
-| T1 | T2 | T3 | Self-reported use of linked sources | full sample |  | main | ✓ |  | 85.5 | 4.0 |  |  |  | Table 1, col Uncertain1st, row UseLink(%) |
-| T1 | T4 |  | Self-reported use of linked sources | full sample |  | reference | ✓ |  | 86.5 | 4.2 |  |  |  | Table 2, panel Uncertain1st, col Uncertain, row UseLink (%) |
-| T1 | T5 | T4 | Self-reported use of linked sources | full sample |  | main | ✓ |  | 84.3 | 4.7 |  |  |  | Table 2, panel Uncertain1st, col Uncertain, row UseLink (%) |
+| T1 | C2 | C | Confidence in final answer | full sample |  | main | ✓ |  | 4.3 | 0.08 |  |  |  | Table 1, col No-AI, row ConfidenceAnswer(1-5) |
+| T1 | C2 |  | Confidence in final answer | full sample |  | reference | ✓ |  | 4.3 | 0.08 |  |  |  | Table 1, col Uncertain1st, row ConfidenceAnswer(1-5) |
+| T1 | T1 | C2 | Confidence in final answer | full sample |  | main | ✓ |  | 4.34 | 0.08 |  |  |  | Table 1, col Uncertain1st, row ConfidenceAnswer(1-5) |
+| T1 | T2 | C2 | Confidence in final answer | full sample |  | main | ✓ |  | 4.27 | 0.08 |  |  |  | Table 1, col UncertainGeneral, row ConfidenceAnswer(1-5) |
+| T1 | T2 |  | Confidence in final answer | full sample |  | reference | ✓ |  | 4.27 | 0.08 |  |  |  | Table 1, col Uncertain1st, row ConfidenceAnswer(1-5) |
+| T1 | T1 | T2 | Confidence in final answer | full sample |  | main | ✓ |  | 4.34 | 0.08 |  |  |  | Table 1, col Uncertain1st, row ConfidenceAnswer(1-5) |
+| T1 | C3 |  | Confidence in final answer | full sample |  | reference | ✓ |  | 4.42 | 0.09 |  |  |  | Table 2, panel Uncertain1st, col Uncertain, row ConfidenceAnswer (1-5) |
+| T1 | T3 | C3 | Confidence in final answer | full sample |  | main | ✓ |  | 4.26 | 0.09 |  |  | <0.01 | Table 2, panel Uncertain1st, col Uncertain, row ConfidenceAnswer (1-5) |
+| T1 | C4 |  | Confidence in final answer | full sample |  | reference | ✓ |  | 4.36 | 0.07 |  |  |  | Table 2, panel UncertainGeneral, col Uncertain, row ConfidenceAnswer (1-5) |
+| T1 | T4 | C4 | Confidence in final answer | full sample |  | main | ✓ |  | 4.18 | 0.07 |  |  | <0.01 | Table 2, panel UncertainGeneral, col Uncertain, row ConfidenceAnswer (1-5) |
+| T1 | C2 |  | Clicking on linked sources | full sample |  | reference | ✓ |  | 2.7 | 2.1 |  |  |  | Table 1, col Uncertain1st, row LinkClick(%) |
+| T1 | T1 | C2 | Clicking on linked sources | full sample |  | main | ✓ |  | 7.2 | 4.8 |  |  |  | Table 1, col Uncertain1st, row LinkClick(%) |
+| T1 | T2 | C2 | Clicking on linked sources | full sample |  | main | ✓ |  | 3.9 | 3.1 |  |  |  | Table 1, col UncertainGeneral, row LinkClick(%) |
+| T1 | T2 |  | Clicking on linked sources | full sample |  | reference | ✓ |  | 3.9 | 3.1 |  |  |  | Table 1, col Uncertain1st, row LinkClick(%) |
+| T1 | T1 | T2 | Clicking on linked sources | full sample |  | main | ✓ |  | 7.2 | 4.8 |  |  |  | Table 1, col Uncertain1st, row LinkClick(%) |
+| T1 | C3 |  | Clicking on linked sources | full sample |  | reference | ✓ |  | 14.3 | 6.9 |  |  |  | Table 2, panel Uncertain1st, col Uncertain, row LinkClick (%) |
+| T1 | T3 | C3 | Clicking on linked sources | full sample |  | main | ✓ |  | 9.9 | 5.1 |  |  |  | Table 2, panel Uncertain1st, col Uncertain, row LinkClick (%) |
+| T1 | C4 |  | Clicking on linked sources | full sample |  | reference | ✓ |  | 32.4 | 2.4 |  |  |  | text |
+| T1 | T4 | C4 | Clicking on linked sources | full sample |  | main | ✓ |  | 33.0 | 2.4 |  |  |  | text |
+| T1 | C2 |  | Self-reported use of AI system's answer | full sample |  | reference | ✓ |  | 77.3 | 5.1 |  |  |  | Table 1, col Uncertain1st, row UseAI(%) |
+| T1 | T1 | C2 | Self-reported use of AI system's answer | full sample |  | main | ✓ |  | 64.8 | 6.9 |  |  |  | Table 1, col Uncertain1st, row UseAI(%) |
+| T1 | T2 | C2 | Self-reported use of AI system's answer | full sample |  | main | ✓ |  | 72.3 | 6.0 |  |  |  | Table 1, col UncertainGeneral, row UseAI(%) |
+| T1 | T2 |  | Self-reported use of AI system's answer | full sample |  | reference | ✓ |  | 72.3 | 6.0 |  |  |  | Table 1, col Uncertain1st, row UseAI(%) |
+| T1 | T1 | T2 | Self-reported use of AI system's answer | full sample |  | main | ✓ |  | 64.8 | 6.9 |  |  |  | Table 1, col Uncertain1st, row UseAI(%) |
+| T1 | C3 |  | Self-reported use of AI system's answer | full sample |  | reference | ✓ |  | 73.2 | 7.2 |  |  |  | Table 2, panel Uncertain1st, col Uncertain, row UseAI (%) |
+| T1 | T3 | C3 | Self-reported use of AI system's answer | full sample |  | main | ✓ |  | 57.4 | 8.9 |  |  | <0.01 | Table 2, panel Uncertain1st, col Uncertain, row UseAI (%) |
+| T1 | C4 |  | Self-reported use of AI system's answer | full sample |  | reference | ✓ |  | 79.7 | 4.7 |  |  |  | Table 2, panel UncertainGeneral, col Uncertain, row UseAI (%) |
+| T1 | T4 | C4 | Self-reported use of AI system's answer | full sample |  | main | ✓ |  | 62.9 | 6.5 |  |  | <0.01 | Table 2, panel UncertainGeneral, col Uncertain, row UseAI (%) |
+| T1 | C2 |  | Self-reported use of linked sources | full sample |  | reference | ✓ |  | 74.7 | 5.5 |  |  |  | Table 1, col Uncertain1st, row UseLink(%) |
+| T1 | T1 | C2 | Self-reported use of linked sources | full sample |  | main | ✓ |  | 85.5 | 4.0 |  |  |  | Table 1, col Uncertain1st, row UseLink(%) |
+| T1 | T2 | C2 | Self-reported use of linked sources | full sample |  | main | ✓ |  | 81.7 | 4.8 |  |  |  | Table 1, col UncertainGeneral, row UseLink(%) |
+| T1 | T2 |  | Self-reported use of linked sources | full sample |  | reference | ✓ |  | 81.7 | 4.8 |  |  |  | Table 1, col Uncertain1st, row UseLink(%) |
+| T1 | T1 | T2 | Self-reported use of linked sources | full sample |  | main | ✓ |  | 85.5 | 4.0 |  |  |  | Table 1, col Uncertain1st, row UseLink(%) |
+| T1 | C3 |  | Self-reported use of linked sources | full sample |  | reference | ✓ |  | 86.5 | 4.2 |  |  |  | Table 2, panel Uncertain1st, col Uncertain, row UseLink (%) |
+| T1 | T3 | C3 | Self-reported use of linked sources | full sample |  | main | ✓ |  | 84.3 | 4.7 |  |  |  | Table 2, panel Uncertain1st, col Uncertain, row UseLink (%) |
 | T1 | C |  | Self-reported use of internet search | full sample |  | reference | ✓ |  | 92.9 | 2.5 |  |  |  | Table 1, col No-AI, row UseInternet(%) |
-| T1 | T1 | C | Self-reported use of internet search | full sample |  | main | ✓ |  | 19.1 | 5.6 |  |  | <0.01 | Table 1, col No-AI, row UseInternet(%) |
-| T1 | T1 |  | Self-reported use of internet search | full sample |  | reference | ✓ |  | 19.1 | 5.6 |  |  |  | Table 1, col Uncertain1st, row UseInternet(%) |
-| T1 | T2 | T1 | Self-reported use of internet search | full sample |  | main | ✓ |  | 27.0 | 7.4 |  |  |  | Table 1, col Uncertain1st, row UseInternet(%) |
-| T1 | T3 | T1 | Self-reported use of internet search | full sample |  | main | ✓ |  | 23.2 | 6.7 |  |  |  | Table 1, col UncertainGeneral, row UseInternet(%) |
-| T1 | T3 |  | Self-reported use of internet search | full sample |  | reference | ✓ |  | 23.2 | 6.7 |  |  |  | Table 1, col Uncertain1st, row UseInternet(%) |
-| T1 | T2 | T3 | Self-reported use of internet search | full sample |  | main | ✓ |  | 27.0 | 7.4 |  |  |  | Table 1, col Uncertain1st, row UseInternet(%) |
-| T1 | T4 |  | Self-reported use of internet search | full sample |  | reference | ✓ |  | 23.0 | 6.3 |  |  |  | Table 2, panel Uncertain1st, col Uncertain, row UseInternet (%) |
-| T1 | T5 | T4 | Self-reported use of internet search | full sample |  | main | ✓ |  | 34.1 | 7.8 |  |  | <0.01 | Table 2, panel Uncertain1st, col Uncertain, row UseInternet (%) |
-| T1 | T6 |  | Self-reported use of internet search | full sample |  | reference | ✓ |  | 19.2 | 6.5 |  |  |  | Table 2, panel UncertainGeneral, col Uncertain, row UseInternet (%) |
-| T1 | T7 | T6 | Self-reported use of internet search | full sample |  | main | ✓ |  | 26.9 | 8.1 |  |  |  | Table 2, panel UncertainGeneral, col Uncertain, row UseInternet (%) |
-| T1 | T1 |  | Trust beliefs about the AI system | full sample |  | reference | ✓ |  | 3.9 | 0.06 |  |  |  | Table 1, col Uncertain1st, row TrustBelief(1-5) |
-| T1 | T2 | T1 | Trust beliefs about the AI system | full sample |  | main | ✓ |  | 3.86 | 0.07 |  |  |  | Table 1, col Uncertain1st, row TrustBelief(1-5) |
-| T1 | T3 | T1 | Trust beliefs about the AI system | full sample |  | main | ✓ |  | 4.0 | 0.07 |  |  |  | Table 1, col UncertainGeneral, row TrustBelief(1-5) |
-| T1 | T3 |  | Trust beliefs about the AI system | full sample |  | reference | ✓ |  | 4.0 | 0.07 |  |  |  | Table 1, col Uncertain1st, row TrustBelief(1-5) |
-| T1 | T2 | T3 | Trust beliefs about the AI system | full sample |  | main | ✓ |  | 3.86 | 0.07 |  |  |  | Table 1, col Uncertain1st, row TrustBelief(1-5) |
-| T1 | T1 |  | Trust intentions toward the AI system | full sample |  | reference | ✓ |  | 3.25 | 0.1 |  |  |  | Table 1, col Uncertain1st, row TrustIntention(1-5) |
-| T1 | T2 | T1 | Trust intentions toward the AI system | full sample |  | main | ✓ |  | 2.91 | 0.1 |  |  | <0.05 | Table 1, col Uncertain1st, row TrustIntention(1-5) |
-| T1 | T3 | T1 | Trust intentions toward the AI system | full sample |  | main | ✓ |  | 3.36 | 0.1 |  |  |  | Table 1, col UncertainGeneral, row TrustIntention(1-5) |
-| T1 | T3 |  | Trust intentions toward the AI system | full sample |  | reference | ✓ |  | 3.36 | 0.1 |  |  |  | Table 1, col Uncertain1st, row TrustIntention(1-5) |
-| T1 | T2 | T3 | Trust intentions toward the AI system | full sample |  | main | ✓ |  | 2.91 | 0.1 |  |  | <0.05 | Table 1, col Uncertain1st, row TrustIntention(1-5) |
-| T1 | T1 |  | Perceived anthropomorphism of the AI system | full sample |  | reference | ✓ |  | 3.07 | 0.1 |  |  |  | Table 1, col Uncertain1st, row Anthropomorphism(1-5) |
-| T1 | T2 | T1 | Perceived anthropomorphism of the AI system | full sample |  | main | ✓ |  | 3.0 | 0.11 |  |  |  | Table 1, col Uncertain1st, row Anthropomorphism(1-5) |
-| T1 | T3 | T1 | Perceived anthropomorphism of the AI system | full sample |  | main | ✓ |  | 3.13 | 0.11 |  |  |  | Table 1, col UncertainGeneral, row Anthropomorphism(1-5) |
-| T1 | T3 |  | Perceived anthropomorphism of the AI system | full sample |  | reference | ✓ |  | 3.13 | 0.11 |  |  |  | Table 1, col Uncertain1st, row Anthropomorphism(1-5) |
-| T1 | T2 | T3 | Perceived anthropomorphism of the AI system | full sample |  | main | ✓ |  | 3.0 | 0.11 |  |  |  | Table 1, col Uncertain1st, row Anthropomorphism(1-5) |
-| T1 | T1 |  | Perceived transparency of the AI system | full sample |  | reference | ✓ |  | 4.04 | 0.06 |  |  |  | Table 1, col Uncertain1st, row Transparency(1-5) |
-| T1 | T2 | T1 | Perceived transparency of the AI system | full sample |  | main | ✓ |  | 3.93 | 0.07 |  |  |  | Table 1, col Uncertain1st, row Transparency(1-5) |
-| T1 | T3 | T1 | Perceived transparency of the AI system | full sample |  | main | ✓ |  | 4.01 | 0.07 |  |  |  | Table 1, col UncertainGeneral, row Transparency(1-5) |
-| T1 | T3 |  | Perceived transparency of the AI system | full sample |  | reference | ✓ |  | 4.01 | 0.07 |  |  |  | Table 1, col Uncertain1st, row Transparency(1-5) |
-| T1 | T2 | T3 | Perceived transparency of the AI system | full sample |  | main | ✓ |  | 3.93 | 0.07 |  |  |  | Table 1, col Uncertain1st, row Transparency(1-5) |
+| T1 | C2 | C | Self-reported use of internet search | full sample |  | main | ✓ |  | 19.1 | 5.6 |  |  | <0.01 | Table 1, col No-AI, row UseInternet(%) |
+| T1 | C2 |  | Self-reported use of internet search | full sample |  | reference | ✓ |  | 19.1 | 5.6 |  |  |  | Table 1, col Uncertain1st, row UseInternet(%) |
+| T1 | T1 | C2 | Self-reported use of internet search | full sample |  | main | ✓ |  | 27.0 | 7.4 |  |  |  | Table 1, col Uncertain1st, row UseInternet(%) |
+| T1 | T2 | C2 | Self-reported use of internet search | full sample |  | main | ✓ |  | 23.2 | 6.7 |  |  |  | Table 1, col UncertainGeneral, row UseInternet(%) |
+| T1 | T2 |  | Self-reported use of internet search | full sample |  | reference | ✓ |  | 23.2 | 6.7 |  |  |  | Table 1, col Uncertain1st, row UseInternet(%) |
+| T1 | T1 | T2 | Self-reported use of internet search | full sample |  | main | ✓ |  | 27.0 | 7.4 |  |  |  | Table 1, col Uncertain1st, row UseInternet(%) |
+| T1 | C3 |  | Self-reported use of internet search | full sample |  | reference | ✓ |  | 23.0 | 6.3 |  |  |  | Table 2, panel Uncertain1st, col Uncertain, row UseInternet (%) |
+| T1 | T3 | C3 | Self-reported use of internet search | full sample |  | main | ✓ |  | 34.1 | 7.8 |  |  | <0.01 | Table 2, panel Uncertain1st, col Uncertain, row UseInternet (%) |
+| T1 | C4 |  | Self-reported use of internet search | full sample |  | reference | ✓ |  | 19.2 | 6.5 |  |  |  | Table 2, panel UncertainGeneral, col Uncertain, row UseInternet (%) |
+| T1 | T4 | C4 | Self-reported use of internet search | full sample |  | main | ✓ |  | 26.9 | 8.1 |  |  |  | Table 2, panel UncertainGeneral, col Uncertain, row UseInternet (%) |
+| T1 | C2 |  | Trust beliefs about the AI system | full sample |  | reference | ✓ |  | 3.9 | 0.06 |  |  |  | Table 1, col Uncertain1st, row TrustBelief(1-5) |
+| T1 | T1 | C2 | Trust beliefs about the AI system | full sample |  | main | ✓ |  | 3.86 | 0.07 |  |  |  | Table 1, col Uncertain1st, row TrustBelief(1-5) |
+| T1 | T2 | C2 | Trust beliefs about the AI system | full sample |  | main | ✓ |  | 4.0 | 0.07 |  |  |  | Table 1, col UncertainGeneral, row TrustBelief(1-5) |
+| T1 | T2 |  | Trust beliefs about the AI system | full sample |  | reference | ✓ |  | 4.0 | 0.07 |  |  |  | Table 1, col Uncertain1st, row TrustBelief(1-5) |
+| T1 | T1 | T2 | Trust beliefs about the AI system | full sample |  | main | ✓ |  | 3.86 | 0.07 |  |  |  | Table 1, col Uncertain1st, row TrustBelief(1-5) |
+| T1 | C2 |  | Trust intentions toward the AI system | full sample |  | reference | ✓ |  | 3.25 | 0.1 |  |  |  | Table 1, col Uncertain1st, row TrustIntention(1-5) |
+| T1 | T1 | C2 | Trust intentions toward the AI system | full sample |  | main | ✓ |  | 2.91 | 0.1 |  |  | <0.05 | Table 1, col Uncertain1st, row TrustIntention(1-5) |
+| T1 | T2 | C2 | Trust intentions toward the AI system | full sample |  | main | ✓ |  | 3.36 | 0.1 |  |  |  | Table 1, col UncertainGeneral, row TrustIntention(1-5) |
+| T1 | T2 |  | Trust intentions toward the AI system | full sample |  | reference | ✓ |  | 3.36 | 0.1 |  |  |  | Table 1, col Uncertain1st, row TrustIntention(1-5) |
+| T1 | T1 | T2 | Trust intentions toward the AI system | full sample |  | main | ✓ |  | 2.91 | 0.1 |  |  | <0.05 | Table 1, col Uncertain1st, row TrustIntention(1-5) |
+| T1 | C2 |  | Perceived anthropomorphism of the AI system | full sample |  | reference | ✓ |  | 3.07 | 0.1 |  |  |  | Table 1, col Uncertain1st, row Anthropomorphism(1-5) |
+| T1 | T1 | C2 | Perceived anthropomorphism of the AI system | full sample |  | main | ✓ |  | 3.0 | 0.11 |  |  |  | Table 1, col Uncertain1st, row Anthropomorphism(1-5) |
+| T1 | T2 | C2 | Perceived anthropomorphism of the AI system | full sample |  | main | ✓ |  | 3.13 | 0.11 |  |  |  | Table 1, col UncertainGeneral, row Anthropomorphism(1-5) |
+| T1 | T2 |  | Perceived anthropomorphism of the AI system | full sample |  | reference | ✓ |  | 3.13 | 0.11 |  |  |  | Table 1, col Uncertain1st, row Anthropomorphism(1-5) |
+| T1 | T1 | T2 | Perceived anthropomorphism of the AI system | full sample |  | main | ✓ |  | 3.0 | 0.11 |  |  |  | Table 1, col Uncertain1st, row Anthropomorphism(1-5) |
+| T1 | C2 |  | Perceived transparency of the AI system | full sample |  | reference | ✓ |  | 4.04 | 0.06 |  |  |  | Table 1, col Uncertain1st, row Transparency(1-5) |
+| T1 | T1 | C2 | Perceived transparency of the AI system | full sample |  | main | ✓ |  | 3.93 | 0.07 |  |  |  | Table 1, col Uncertain1st, row Transparency(1-5) |
+| T1 | T2 | C2 | Perceived transparency of the AI system | full sample |  | main | ✓ |  | 4.01 | 0.07 |  |  |  | Table 1, col UncertainGeneral, row Transparency(1-5) |
+| T1 | T2 |  | Perceived transparency of the AI system | full sample |  | reference | ✓ |  | 4.01 | 0.07 |  |  |  | Table 1, col Uncertain1st, row Transparency(1-5) |
+| T1 | T1 | T2 | Perceived transparency of the AI system | full sample |  | main | ✓ |  | 3.93 | 0.07 |  |  |  | Table 1, col Uncertain1st, row Transparency(1-5) |
 | T1 | C |  | Correctness of final answer | full sample |  | reference | ✓ |  | 74.2 | 7.1 |  |  |  | Table 1, col No-AI, row Correct(%) |
-| T1 | T1 | C | Correctness of final answer | full sample |  | main | ✓ |  | 63.9 | 8.6 |  |  | <0.01 | Table 1, col No-AI, row Correct(%) |
-| T1 | T1 |  | Correctness of final answer | full sample |  | reference | ✓ |  | 63.9 | 8.6 |  |  |  | Table 1, col Uncertain1st, row Correct(%) |
-| T1 | T2 | T1 | Correctness of final answer | full sample |  | main | ✓ |  | 72.8 | 7.4 |  |  | <0.01 | Table 1, col Uncertain1st, row Correct(%) |
-| T1 | T3 | T1 | Correctness of final answer | full sample |  | main | ✓ |  | 67.9 | 8.1 |  |  |  | Table 1, col UncertainGeneral, row Correct(%) |
-| T1 | T3 |  | Correctness of final answer | full sample |  | reference | ✓ |  | 67.9 | 8.1 |  |  |  | Table 1, col Uncertain1st, row Correct(%) |
-| T1 | T2 | T3 | Correctness of final answer | full sample |  | main | ✓ |  | 72.8 | 7.4 |  |  |  | Table 1, col Uncertain1st, row Correct(%) |
-| T1 | T4 |  | Correctness of final answer | full sample |  | reference | ✓ |  | 73.6 | 8.9 |  |  |  | Table 2, panel Uncertain1st, col Uncertain, row Correct (%) |
-| T1 | T5 | T4 | Correctness of final answer | full sample |  | main | ✓ |  | 75.7 | 8.4 |  |  |  | Table 2, panel Uncertain1st, col Uncertain, row Correct (%) |
-| T1 | T6 |  | Correctness of final answer | full sample |  | reference | ✓ |  | 69.4 | 10.1 |  |  |  | Table 2, panel UncertainGeneral, col Uncertain, row Correct (%) |
-| T1 | T7 | T6 | Correctness of final answer | full sample |  | main | ✓ |  | 70.3 | 9.9 |  |  |  | Table 2, panel UncertainGeneral, col Uncertain, row Correct (%) |
+| T1 | C2 | C | Correctness of final answer | full sample |  | main | ✓ |  | 63.9 | 8.6 |  |  | <0.01 | Table 1, col No-AI, row Correct(%) |
+| T1 | C2 |  | Correctness of final answer | full sample |  | reference | ✓ |  | 63.9 | 8.6 |  |  |  | Table 1, col Uncertain1st, row Correct(%) |
+| T1 | T1 | C2 | Correctness of final answer | full sample |  | main | ✓ |  | 72.8 | 7.4 |  |  | <0.01 | Table 1, col Uncertain1st, row Correct(%) |
+| T1 | T2 | C2 | Correctness of final answer | full sample |  | main | ✓ |  | 67.9 | 8.1 |  |  |  | Table 1, col UncertainGeneral, row Correct(%) |
+| T1 | T2 |  | Correctness of final answer | full sample |  | reference | ✓ |  | 67.9 | 8.1 |  |  |  | Table 1, col Uncertain1st, row Correct(%) |
+| T1 | T1 | T2 | Correctness of final answer | full sample |  | main | ✓ |  | 72.8 | 7.4 |  |  |  | Table 1, col Uncertain1st, row Correct(%) |
+| T1 | C3 |  | Correctness of final answer | full sample |  | reference | ✓ |  | 73.6 | 8.9 |  |  |  | Table 2, panel Uncertain1st, col Uncertain, row Correct (%) |
+| T1 | T3 | C3 | Correctness of final answer | full sample |  | main | ✓ |  | 75.7 | 8.4 |  |  |  | Table 2, panel Uncertain1st, col Uncertain, row Correct (%) |
+| T1 | C4 |  | Correctness of final answer | full sample |  | reference | ✓ |  | 69.4 | 10.1 |  |  |  | Table 2, panel UncertainGeneral, col Uncertain, row Correct (%) |
+| T1 | T4 | C4 | Correctness of final answer | full sample |  | main | ✓ |  | 70.3 | 9.9 |  |  |  | Table 2, panel UncertainGeneral, col Uncertain, row Correct (%) |
 | T1 | C |  | Time on task | full sample |  | reference | ✓ |  | 1.57 | 0.21 |  |  |  | Table 1, col No-AI, row Time(min) |
-| T1 | T1 | C | Time on task | full sample |  | main | ✓ |  | 2.13 | 0.22 |  |  | <0.05 | Table 1, col No-AI, row Time(min) |
-| T1 | T1 |  | Time on task | full sample |  | reference | ✓ |  | 2.13 | 0.22 |  |  |  | Table 1, col Uncertain1st, row Time(min) |
-| T1 | T2 | T1 | Time on task | full sample |  | main | ✓ |  | 2.1 | 0.23 |  |  |  | Table 1, col Uncertain1st, row Time(min) |
-| T1 | T3 | T1 | Time on task | full sample |  | main | ✓ |  | 2.03 | 0.22 |  |  |  | Table 1, col UncertainGeneral, row Time(min) |
-| T1 | T3 |  | Time on task | full sample |  | reference | ✓ |  | 2.03 | 0.22 |  |  |  | Table 1, col Uncertain1st, row Time(min) |
-| T1 | T2 | T3 | Time on task | full sample |  | main | ✓ |  | 2.1 | 0.23 |  |  |  | Table 1, col Uncertain1st, row Time(min) |
-| T1 | T4 |  | Time on task | full sample |  | reference | ✓ |  | 2.0 | 0.29 |  |  |  | Table 2, panel Uncertain1st, col Uncertain, row Time (min) |
-| T1 | T5 | T4 | Time on task | full sample |  | main | ✓ |  | 2.19 | 0.29 |  |  |  | Table 2, panel Uncertain1st, col Uncertain, row Time (min) |
-| T1 | T6 |  | Time on task | full sample |  | reference | ✓ |  | 1.84 | 0.25 |  |  |  | Table 2, panel UncertainGeneral, col Uncertain, row Time (min) |
-| T1 | T7 | T6 | Time on task | full sample |  | main | ✓ |  | 2.23 | 0.25 |  |  | <0.05 | Table 2, panel UncertainGeneral, col Uncertain, row Time (min) |
+| T1 | C2 | C | Time on task | full sample |  | main | ✓ |  | 2.13 | 0.22 |  |  | <0.05 | Table 1, col No-AI, row Time(min) |
+| T1 | C2 |  | Time on task | full sample |  | reference | ✓ |  | 2.13 | 0.22 |  |  |  | Table 1, col Uncertain1st, row Time(min) |
+| T1 | T1 | C2 | Time on task | full sample |  | main | ✓ |  | 2.1 | 0.23 |  |  |  | Table 1, col Uncertain1st, row Time(min) |
+| T1 | T2 | C2 | Time on task | full sample |  | main | ✓ |  | 2.03 | 0.22 |  |  |  | Table 1, col UncertainGeneral, row Time(min) |
+| T1 | T2 |  | Time on task | full sample |  | reference | ✓ |  | 2.03 | 0.22 |  |  |  | Table 1, col Uncertain1st, row Time(min) |
+| T1 | T1 | T2 | Time on task | full sample |  | main | ✓ |  | 2.1 | 0.23 |  |  |  | Table 1, col Uncertain1st, row Time(min) |
+| T1 | C3 |  | Time on task | full sample |  | reference | ✓ |  | 2.0 | 0.29 |  |  |  | Table 2, panel Uncertain1st, col Uncertain, row Time (min) |
+| T1 | T3 | C3 | Time on task | full sample |  | main | ✓ |  | 2.19 | 0.29 |  |  |  | Table 2, panel Uncertain1st, col Uncertain, row Time (min) |
+| T1 | C4 |  | Time on task | full sample |  | reference | ✓ |  | 1.84 | 0.25 |  |  |  | Table 2, panel UncertainGeneral, col Uncertain, row Time (min) |
+| T1 | T4 | C4 | Time on task | full sample |  | main | ✓ |  | 2.23 | 0.25 |  |  | <0.05 | Table 2, panel UncertainGeneral, col Uncertain, row Time (min) |
 | T1 | C |  | Correctness of final answer | questions the system answered correctly |  | reference | ✓ |  | 77.9 |  |  |  |  | text |
-| T1 | T1 | C | Correctness of final answer | questions the system answered correctly |  | main | ✓ |  | 88.5 |  |  |  |  | text |
+| T1 | C2 | C | Correctness of final answer | questions the system answered correctly |  | main | ✓ |  | 88.5 |  |  |  |  | text |
 | T1 | C |  | Correctness of final answer | questions the system answered incorrectly |  | reference | ✓ |  | 64.7 |  |  |  |  | text |
-| T1 | T1 | C | Correctness of final answer | questions the system answered incorrectly |  | main | ✓ |  | 33.0 |  |  |  |  | text |
-| T1 | T4 |  | Correctness of final answer | questions the system answered correctly |  | reference | ✓ |  | 92.2 |  |  |  |  | text |
-| T1 | T5 | T4 | Correctness of final answer | questions the system answered correctly |  | main | ✓ |  | 89.2 |  |  |  |  | text |
-| T1 | T4 |  | Correctness of final answer | questions the system answered incorrectly |  | reference | ✓ |  | 43.6 |  |  |  |  | text |
-| T1 | T5 | T4 | Correctness of final answer | questions the system answered incorrectly |  | main | ✓ |  | 52.0 |  |  |  |  | text |
-| T1 | T6 |  | Correctness of final answer | questions the system answered correctly |  | reference | ✓ |  | 94.8 |  |  |  |  | text |
-| T1 | T7 | T6 | Correctness of final answer | questions the system answered correctly |  | main | ✓ |  | 83.1 |  |  |  |  | text |
-| T1 | T6 |  | Correctness of final answer | questions the system answered incorrectly |  | reference | ✓ |  | 32.8 |  |  |  |  | text |
-| T1 | T7 | T6 | Correctness of final answer | questions the system answered incorrectly |  | main | ✓ |  | 48.0 |  |  |  |  | text |
+| T1 | C2 | C | Correctness of final answer | questions the system answered incorrectly |  | main | ✓ |  | 33.0 |  |  |  |  | text |
+| T1 | C3 |  | Correctness of final answer | questions the system answered correctly |  | reference | ✓ |  | 92.2 |  |  |  |  | text |
+| T1 | T3 | C3 | Correctness of final answer | questions the system answered correctly |  | main | ✓ |  | 89.2 |  |  |  |  | text |
+| T1 | C3 |  | Correctness of final answer | questions the system answered incorrectly |  | reference | ✓ |  | 43.6 |  |  |  |  | text |
+| T1 | T3 | C3 | Correctness of final answer | questions the system answered incorrectly |  | main | ✓ |  | 52.0 |  |  |  |  | text |
+| T1 | C4 |  | Correctness of final answer | questions the system answered correctly |  | reference | ✓ |  | 94.8 |  |  |  |  | text |
+| T1 | T4 | C4 | Correctness of final answer | questions the system answered correctly |  | main | ✓ |  | 83.1 |  |  |  |  | text |
+| T1 | C4 |  | Correctness of final answer | questions the system answered incorrectly |  | reference | ✓ |  | 32.8 |  |  |  |  | text |
+| T1 | T4 | C4 | Correctness of final answer | questions the system answered incorrectly |  | main | ✓ |  | 48.0 |  |  |  |  | text |
 
-### Checks: 3 failing, 258 warnings
+### Checks: 2 failing, 252 warnings
 
 - **fail** `tasks[0].results[75].stats:sd` number_not_in_quote: sd = 0.1 does not appear in its quote
 - **fail** `tasks[0].results[76].stats:sd` number_not_in_quote: sd = 0.1 does not appear in its quote
-- **fail** `tasks[0].arms` several_baselines: more than one baseline arm
-- **warn** `tasks[0].results[1]` contrast_mismatch: contrast_type 'ai_vs_no_ai' against a reference arm of type 'other_ai'
-- **warn** `tasks[0].results[21]` contrast_mismatch: contrast_type 'ai_vs_no_ai' against a reference arm of type 'other_ai'
-- **warn** `tasks[0].results[57]` contrast_mismatch: contrast_type 'ai_vs_no_ai' against a reference arm of type 'other_ai'
-- **warn** `tasks[0].results[88]` contrast_mismatch: contrast_type 'ai_vs_no_ai' against a reference arm of type 'other_ai'
-- **warn** `tasks[0].results[99]` contrast_mismatch: contrast_type 'ai_vs_no_ai' against a reference arm of type 'other_ai'
-- **warn** `tasks[0].results[110]` contrast_mismatch: contrast_type 'ai_vs_no_ai' against a reference arm of type 'other_ai'
-- **warn** `tasks[0].results[112]` contrast_mismatch: contrast_type 'ai_vs_no_ai' against a reference arm of type 'other_ai'
+- **warn** `tasks[0].arms` several_baselines: 4 reference arms and rows compared with a non-reference arm: ['T2']
 - **warn** `tasks[0].results[31].finding_type` other_without_term: finding_type is other without a proposed term
 - **warn** `tasks[0].results[32].finding_type` other_without_term: finding_type is other without a proposed term
 - **warn** `tasks[0].results[33].finding_type` other_without_term: finding_type is other without a proposed term
@@ -1275,6 +1268,12 @@ Screenshots of task variations without printed estimations or axes numbers
 - **warn** `estimates[est_E25]` source_row_unresolved: source row unresolved: {'exhibit': 'Table 1', 'panel': None, 'column': 'Uncertain1st', 'row': 'UseAI(%)', 'page': 7}
 - **warn** `estimates[est_E26]` source_row_unresolved: source row unresolved: {'exhibit': 'Table 2', 'panel': 'Uncertain1st', 'column': 'Uncertain', 'row': 'UseAI (%)', 'page': 8}
 - **warn** `estimates[est_E27]` source_row_unresolved: source row unresolved: {'exhibit': 'Table 2', 'panel': 'UncertainGeneral', 'column': 'Uncertain', 'row': 'UseAI (%)', 'page': 8}
+- **warn** `estimates[est_E28]` source_row_unresolved: source row unresolved: {'exhibit': 'Table 1', 'panel': None, 'column': 'Uncertain1st', 'row': 'UseLink(%)', 'page': 7}
+- **warn** `estimates[est_E29]` source_row_unresolved: source row unresolved: {'exhibit': 'Table 1', 'panel': None, 'column': 'UncertainGeneral', 'row': 'UseLink(%)', 'page': 7}
+- **warn** `estimates[est_E30]` source_row_unresolved: source row unresolved: {'exhibit': 'Table 1', 'panel': None, 'column': 'Uncertain1st', 'row': 'UseLink(%)', 'page': 7}
+- **warn** `estimates[est_E31]` source_row_unresolved: source row unresolved: {'exhibit': 'Table 2', 'panel': 'Uncertain1st', 'column': 'Uncertain', 'row': 'UseLink (%)', 'page': 8}
+- **warn** `estimates[est_E33]` source_row_unresolved: source row unresolved: {'exhibit': 'Table 1', 'panel': None, 'column': 'No-AI', 'row': 'UseInternet(%)', 'page': 7}
+- **warn** `estimates[est_E34]` source_row_unresolved: source row unresolved: {'exhibit': 'Table 1', 'panel': None, 'column': 'Uncertain1st', 'row': 'UseInternet(%)', 'page': 7}
 - …
 
 ## Stability across runs (primary vs r2)

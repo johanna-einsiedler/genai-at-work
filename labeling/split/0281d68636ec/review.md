@@ -1,6 +1,6 @@
 # Split extraction, a trial — Bringing Everyone to the Table: An Experimental Study of LLM-Facilitated Group Decision Making (0281d68636ec)
 
-Four passes run 2026-11-04 05:22 with gemini-3.1-pro-preview, prompt version 6c23d30a34+f236623eff; 142,234 input and 78,886 output tokens, about $1.23. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-17 02:06 with gemini-3.1-pro-preview, prompt version 6c23d30a34+afbb8492d2; 142,234 input and 78,886 output tokens, about $1.23. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -53,8 +53,8 @@ Four passes run 2026-11-04 05:22 with gemini-3.1-pro-preview, prompt version 6c2
 | id | task | arm vs ref | outcome | subgroup | horizon | contrast | estimand type | exhibits | statement | quote |
 |---|---|---|---|---|---|---|---|---|---|---|
 | E1 | T1 | T3 vs C | O1 | full sample |  | ai_vs_no_ai | itt | Figure 3 | In the hidden profile task, LLM facilitation versus no facilitation on total facts shared. | p. 11 ✓ “However, we find that LLM facilitation increased information sharing relative to all other conditions: Δ = 2.9, t(138) = 3.58, p < 0.001 , B-H adjusted p = 0.001 for “None”” |
-| E2 | T1 | T1 vs C | O1 | full sample |  | other | itt | Figure 3 | In the hidden profile task, Message versus no facilitation on total facts shared. | p. 11 ✓ “As illustrated in Figure 3A, we find that neither the one-time message treatment (Δ = 1.32, t(139) = 1.52, p = 0.066, Benjamini-Hochberg adjusted p = 0.082) nor human facilitation (Δ = 0.43, t(138) = 0.51, unadjusted and B-H adjusted p = 0.31) significantly increased the average number of facts shared relative to no facilitation.” |
-| E3 | T1 | T2 vs C | O1 | full sample |  | other | itt | Figure 3 | In the hidden profile task, Human versus no facilitation on total facts shared. | p. 11 ✓ “As illustrated in Figure 3A, we find that neither the one-time message treatment (Δ = 1.32, t(139) = 1.52, p = 0.066, Benjamini-Hochberg adjusted p = 0.082) nor human facilitation (Δ = 0.43, t(138) = 0.51, unadjusted and B-H adjusted p = 0.31) significantly increased the average number of facts shared relative to no facilitation.” |
+| E2 | T1 | T1 vs C | O1 | full sample |  | ai_vs_no_ai | itt | Figure 3 | In the hidden profile task, Message versus no facilitation on total facts shared. | p. 11 ✓ “As illustrated in Figure 3A, we find that neither the one-time message treatment (Δ = 1.32, t(139) = 1.52, p = 0.066, Benjamini-Hochberg adjusted p = 0.082) nor human facilitation (Δ = 0.43, t(138) = 0.51, unadjusted and B-H adjusted p = 0.31) significantly increased the average number of facts shared relative to no facilitation.” |
+| E3 | T1 | T2 vs C | O1 | full sample |  | ai_vs_no_ai | itt | Figure 3 | In the hidden profile task, Human versus no facilitation on total facts shared. | p. 11 ✓ “As illustrated in Figure 3A, we find that neither the one-time message treatment (Δ = 1.32, t(139) = 1.52, p = 0.066, Benjamini-Hochberg adjusted p = 0.082) nor human facilitation (Δ = 0.43, t(138) = 0.51, unadjusted and B-H adjusted p = 0.31) significantly increased the average number of facts shared relative to no facilitation.” |
 | E4 | T1 | T3 vs T1 | O1 | full sample |  | ai_vs_no_ai | itt | Figure 3 | In the hidden profile task, LLM facilitation versus Message on total facts shared. | p. 11 ✓ “However, we find that LLM facilitation increased information sharing relative to all other conditions: Δ = 2.9, t(138) = 3.58, p < 0.001 , B-H adjusted p = 0.001 for “None”; Δ= 1.58, t(139) = 2.1, p = 0.021, B-H adjusted p = 0.035 for “Message”; and Δ= 2.47, t(138) = 3.38, p < 0.001 , B-H adjusted p = 0.001 for “Human”.” |
 | E5 | T1 | T3 vs T2 | O1 | full sample |  | ai_vs_no_ai | itt | Figure 3 | In the hidden profile task, LLM facilitation versus Human on total facts shared. | p. 11 ✓ “However, we find that LLM facilitation increased information sharing relative to all other conditions: Δ = 2.9, t(138) = 3.58, p < 0.001 , B-H adjusted p = 0.001 for “None”; Δ= 1.58, t(139) = 2.1, p = 0.021, B-H adjusted p = 0.035 for “Message”; and Δ= 2.47, t(138) = 3.38, p < 0.001 , B-H adjusted p = 0.001 for “Human”.” |
 | E6 | T1 | T3 vs C | O24 | full sample |  | ai_vs_no_ai | itt |  | In the hidden profile task, LLM facilitation versus no facilitation on overall messages sent. | p. 11 ✓ “Despite LLM facilitators eliciting more facts from groups, we detect no significant difference in the average number of overall messages sent by the group members (excluding the facilitators) between treatments (F(3,277) = 0.46, p = 0.71)” |
@@ -567,10 +567,8 @@ Scatter plot showing the average polarity ratings for individual facts across th
 | T1 | T2 |  | Facilitator was distracting | full sample |  | reference | ✓ |  |  |  |  |  |  | text |
 | T1 | T3 | T2 | Facilitator was distracting | full sample |  | main | ✓ |  |  |  | Δ = 0.38 |  | < 0.001 | text |
 
-### Checks: 0 failing, 60 warnings
+### Checks: 0 failing, 58 warnings
 
-- **warn** `tasks[0].results[3].contrast_type` other_without_term: contrast_type is other without a proposed term
-- **warn** `tasks[0].results[4].contrast_type` other_without_term: contrast_type is other without a proposed term
 - **warn** `tasks[0].results[9].finding_type` other_without_term: finding_type is other without a proposed term
 - **warn** `tasks[0].results[9].measure_kind` other_without_term: measure_kind is other without a proposed term
 - **warn** `tasks[0].results[10].finding_type` other_without_term: finding_type is other without a proposed term
@@ -579,56 +577,56 @@ Scatter plot showing the average polarity ratings for individual facts across th
 - **warn** `tasks[0].results[14].finding_type` other_without_term: finding_type is other without a proposed term
 - **warn** `tasks[0].results[15].finding_type` other_without_term: finding_type is other without a proposed term
 - **warn** `tasks[0].results[16].finding_type` other_without_term: finding_type is other without a proposed term
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O23
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O5
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O18
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O3
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O6
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O20
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O11
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O16
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O2
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O9
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O19
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O7
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O15
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O6
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O14
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O10
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O16
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O24
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O21
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O3
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O4
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O20
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O23
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O17
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O22
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O8
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O14
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O12
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O7
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O10
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O2
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O9
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O13
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O4
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O21
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O17
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O24
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O15
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on O23
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on O5
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O11
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O5
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O12
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on O18
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on O3
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on O6
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on O20
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on O11
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on O16
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on O2
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on O9
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on O19
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on O7
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on O15
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on O6
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on O14
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on O10
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on O16
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on O24
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on O21
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on O3
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on O4
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on O20
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on O23
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on O17
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on O22
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on O8
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on O14
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on O12
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on O7
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on O10
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on O2
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on O9
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on O13
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on O4
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on O21
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on O17
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on O24
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on O15
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T3 vs C on O23
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T3 vs C on O20
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T3 vs C on O22
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on O11
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on O5
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on O12
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T3 vs C on O21
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T3 vs C on O20
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T3 vs C on O23
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T3 vs C on O22
 
 ## Stability across runs (primary vs r2)
 

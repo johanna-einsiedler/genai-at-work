@@ -279,10 +279,16 @@ def iwa_block():
             "the activity in brackets is the general work activity the id belongs to.\n\n" + "\n".join(lines) + "\n")
 
 
-def codebook_text():
-    if not CODEBOOK.exists():
-        raise SystemExit("no codebook: run python3 -m scripts.extraction.codebook first")
-    txt = CODEBOOK.read_text(encoding="utf-8")
+def codebook_text(kind="full"):
+    """The codebook as the model sees it: the full one (labeling/codebook.md) or the design pass's
+    (codebook.design_codebook_md: study, task and arm variables and the rules that bear on them)."""
+    if kind == "design":
+        from .codebook import design_codebook_md
+        txt = design_codebook_md()
+    else:
+        if not CODEBOOK.exists():
+            raise SystemExit("no codebook: run python3 -m scripts.extraction.codebook first")
+        txt = CODEBOOK.read_text(encoding="utf-8")
     # the model does not see the generator comment
     lines = [l for l in txt.splitlines() if not l.startswith("<!--")]
     return "\n".join(lines).strip() + "\n"

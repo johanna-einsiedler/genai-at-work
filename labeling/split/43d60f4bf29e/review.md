@@ -1,6 +1,6 @@
 # Split extraction, a trial — Navigating the Jagged Technological Frontier: Field Experimental Evidence of the Effects of Artificial Intelligence on Knowledge Worker Productivity and Quality (43d60f4bf29e)
 
-Four passes run 2026-11-04 05:28 with gemini-3.1-pro-preview, prompt version 6c23d30a34+f236623eff; 171,366 input and 110,254 output tokens, about $1.67. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-17 02:04 with gemini-3.1-pro-preview, prompt version 6c23d30a34+afbb8492d2; 171,366 input and 110,254 output tokens, about $1.67. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -18,9 +18,9 @@ Four passes run 2026-11-04 05:28 with gemini-3.1-pro-preview, prompt version 6c2
 | C | T1 | yes | no_ai_concurrent | Control group | Proceeded without AI support. | BCG management consultants | 130 | p. 6 ✓ “Control N \| 130” | p. 7 ✓ “The first group (a control condition) proceeded without AI support.” |
 | T1 | T1 |  |  | GPT only | Assistance of an AI tool based on GPT-4. | BCG management consultants | 129 | p. 6 ✓ “GPT only N \| 129” | p. 7 ✓ “The second group (‘‘GPT only’’) had the assistance of an AI tool based on GPT-4.” |
 | T2 | T1 |  |  | GPT + overview | Assistance of an AI tool based on GPT-4 and received a supplementary prompt engineering overview. | BCG management consultants | 126 | p. 6 ✓ “GPT + overview N \| 126” | p. 7 ✓ “The third group (‘‘GPT + overview’’) utilized the same AI tool but also received a supplementary prompt engineering overview, which increased their familiarity with the AI tool.” |
-| T3 | T2 | yes | no_ai_concurrent | Control group | Proceeded without AI support. | BCG management consultants | 129 | p. 6 ✓ “Control N \| 129” | p. 7 ✓ “The first group (a control condition) proceeded without AI support.” |
-| T4 | T2 |  |  | GPT only | Assistance of an AI tool based on GPT-4. | BCG management consultants | 119 | p. 6 ✓ “GPT only N \| 119” | p. 7 ✓ “The second group (‘‘GPT only’’) had the assistance of an AI tool based on GPT-4.” |
-| T5 | T2 |  |  | GPT + overview | Assistance of an AI tool based on GPT-4 and received a supplementary prompt engineering overview. | BCG management consultants | 125 | p. 6 ✓ “GPT + overview N \| 125” | p. 7 ✓ “The third group (‘‘GPT + overview’’) utilized the same AI tool but also received a supplementary prompt engineering overview, which increased their familiarity with the AI tool.” |
+| C2 | T2 | yes | no_ai_concurrent | Control group | Proceeded without AI support. | BCG management consultants | 129 | p. 6 ✓ “Control N \| 129” | p. 7 ✓ “The first group (a control condition) proceeded without AI support.” |
+| T3 | T2 |  |  | GPT only | Assistance of an AI tool based on GPT-4. | BCG management consultants | 119 | p. 6 ✓ “GPT only N \| 119” | p. 7 ✓ “The second group (‘‘GPT only’’) had the assistance of an AI tool based on GPT-4.” |
+| T4 | T2 |  |  | GPT + overview | Assistance of an AI tool based on GPT-4 and received a supplementary prompt engineering overview. | BCG management consultants | 125 | p. 6 ✓ “GPT + overview N \| 125” | p. 7 ✓ “The third group (‘‘GPT + overview’’) utilized the same AI tool but also received a supplementary prompt engineering overview, which increased their familiarity with the AI tool.” |
 
 ### Outcomes
 
@@ -52,21 +52,21 @@ Four passes run 2026-11-04 05:28 with gemini-3.1-pro-preview, prompt version 6c2
 | E10 | T1 | T1 vs C | Out_Timing_In | full sample |  | ai_vs_no_ai | itt | Table 6, Table 10, Figure 7 | In Inside the frontier experimental task, GPT only versus Control group on Timing, for full sample. | p. 12 ✓ “Table 6 uses this Timing variable as the dependent variable. The GPT + overview treatment reduces time spent on the first 17 questions... and the GPT-only treatment reduces time spent” |
 | E11 | T1 | T2 vs C | Out_Timing_In | full sample |  | ai_vs_no_ai | itt | Table 6, Table 10, Figure 7 | In Inside the frontier experimental task, GPT + overview versus Control group on Timing, for full sample. | p. 12 ✓ “Table 6 uses this Timing variable as the dependent variable. The GPT + overview treatment reduces time spent on the first 17 questions... and the GPT-only treatment reduces time spent” |
 | E12 | T1 | T2 vs T1 | Out_Timing_In | full sample |  | ai_variant | itt | Table 6 | In Inside the frontier experimental task, GPT + overview versus GPT only on Timing, for full sample. | p. 12 ✓ “The bottom of the table displays p-values from an F-test comparing the effects of receiving the GPT + overview treatment vs. the GPT-only treatment.” |
-| E13 | T2 | T4 vs T3 | Out_Correctness | full sample |  | ai_vs_no_ai | itt | Table 7, Table 10, Figure 5, Figure 7 | In Outside the frontier experimental task, GPT only versus Control group on Correctness, for full sample. | p. 13 ✓ “Table 7 captures the impact of the AI treatments on the correctness of tasks in the outside-the-frontier experiment using linear regressions with correctness as a binary dependent variable.” |
-| E14 | T2 | T5 vs T3 | Out_Correctness | full sample |  | ai_vs_no_ai | itt | Table 7, Table 10, Figure 5, Figure 7 | In Outside the frontier experimental task, GPT + overview versus Control group on Correctness, for full sample. | p. 13 ✓ “Table 7 captures the impact of the AI treatments on the correctness of tasks in the outside-the-frontier experiment using linear regressions with correctness as a binary dependent variable.” |
-| E15 | T2 | T5 vs T4 | Out_Correctness | full sample |  | ai_variant | itt | Table 7 | In Outside the frontier experimental task, GPT + overview versus GPT only on Correctness, for full sample. | p. 13 ✓ “When directly comparing the two treatments, the difference in their impacts is statistically significant at the 10% level across specifications.” |
-| E16 | T2 | T4 vs T3 | Out_Timing_Out | full sample |  | ai_vs_no_ai | itt | Table 8, Table 10, Figure 7 | In Outside the frontier experimental task, GPT only versus Control group on Timing, for full sample. | p. 13 ✓ “Table 8 examines the influence of the AI treatments on the time taken by participants to complete tasks in the outside-the-frontier experiment.” |
-| E17 | T2 | T5 vs T3 | Out_Timing_Out | full sample |  | ai_vs_no_ai | itt | Table 8, Table 10, Figure 7 | In Outside the frontier experimental task, GPT + overview versus Control group on Timing, for full sample. | p. 13 ✓ “Table 8 examines the influence of the AI treatments on the time taken by participants to complete tasks in the outside-the-frontier experiment.” |
-| E18 | T2 | T5 vs T4 | Out_Timing_Out | full sample |  | ai_variant | itt | Table 8 | In Outside the frontier experimental task, GPT + overview versus GPT only on Timing, for full sample. | p. 13 ✓ “coefficients reveals that GPT + overview recorded a more substantial—and statistically significant—decrease in time spent compared with the GPT-only group” |
-| E19 | T2 | T4 vs T3 | Out_Coherence | full sample |  | ai_vs_no_ai | itt | Table 9, Table 10, Figure 7 | In Outside the frontier experimental task, GPT only versus Control group on Subjective Coherence Quality, for full sample. | p. 14 ✓ “Table 9 further examines the persuasiveness and internal coherence of recommendations in the outside-the-frontier experiment, independent of whether the underlying solution was correct.” |
-| E20 | T2 | T5 vs T3 | Out_Coherence | full sample |  | ai_vs_no_ai | itt | Table 9, Table 10, Figure 7 | In Outside the frontier experimental task, GPT + overview versus Control group on Subjective Coherence Quality, for full sample. | p. 14 ✓ “Table 9 further examines the persuasiveness and internal coherence of recommendations in the outside-the-frontier experiment, independent of whether the underlying solution was correct.” |
-| E21 | T2 | T5 vs T4 | Out_Coherence | full sample |  | ai_variant | itt | Table 9 | In Outside the frontier experimental task, GPT + overview versus GPT only on Subjective Coherence Quality, for full sample. | p. 15 ✓ “The bottom of the table displays p-values from an F-test comparing the effects of receiving the GPT + overview treatment vs. the GPT-only treatment.” |
-| E22 | T2 | T4 vs T3 | Out_Coherence | incorrect response |  | ai_vs_no_ai | itt | Table 9, Figure 6 | In Outside the frontier experimental task, GPT only versus Control group on Subjective Coherence Quality, for incorrect response. | p. 14 ✓ “Column (3) in Table 9 repeats the specification in column (2) in Table 9 for the subset of participants with incorrect answers” |
-| E23 | T2 | T5 vs T3 | Out_Coherence | incorrect response |  | ai_vs_no_ai | itt | Table 9, Figure 6 | In Outside the frontier experimental task, GPT + overview versus Control group on Subjective Coherence Quality, for incorrect response. | p. 14 ✓ “Column (3) in Table 9 repeats the specification in column (2) in Table 9 for the subset of participants with incorrect answers” |
-| E24 | T2 | T5 vs T4 | Out_Coherence | incorrect response |  | ai_variant | itt | Table 9 | In Outside the frontier experimental task, GPT + overview versus GPT only on Subjective Coherence Quality, for incorrect response. | p. 15 ✓ “The bottom of the table displays p-values from an F-test comparing the effects of receiving the GPT + overview treatment vs. the GPT-only treatment.” |
-| E25 | T2 | T4 vs T3 | Out_Coherence | correct response |  | ai_vs_no_ai | itt | Table 9, Figure 6 | In Outside the frontier experimental task, GPT only versus Control group on Subjective Coherence Quality, for correct response. | p. 14 ✓ “and column (4) in Table 9 does the same for those with correct answers. In both instances, the effects of using AI are positive.” |
-| E26 | T2 | T5 vs T3 | Out_Coherence | correct response |  | ai_vs_no_ai | itt | Table 9, Figure 6 | In Outside the frontier experimental task, GPT + overview versus Control group on Subjective Coherence Quality, for correct response. | p. 14 ✓ “and column (4) in Table 9 does the same for those with correct answers. In both instances, the effects of using AI are positive.” |
-| E27 | T2 | T5 vs T4 | Out_Coherence | correct response |  | ai_variant | itt | Table 9 | In Outside the frontier experimental task, GPT + overview versus GPT only on Subjective Coherence Quality, for correct response. | p. 15 ✓ “The bottom of the table displays p-values from an F-test comparing the effects of receiving the GPT + overview treatment vs. the GPT-only treatment.” |
+| E13 | T2 | T3 vs C2 | Out_Correctness | full sample |  | ai_vs_no_ai | itt | Table 7, Table 10, Figure 5, Figure 7 | In Outside the frontier experimental task, GPT only versus Control group on Correctness, for full sample. | p. 13 ✓ “Table 7 captures the impact of the AI treatments on the correctness of tasks in the outside-the-frontier experiment using linear regressions with correctness as a binary dependent variable.” |
+| E14 | T2 | T4 vs C2 | Out_Correctness | full sample |  | ai_vs_no_ai | itt | Table 7, Table 10, Figure 5, Figure 7 | In Outside the frontier experimental task, GPT + overview versus Control group on Correctness, for full sample. | p. 13 ✓ “Table 7 captures the impact of the AI treatments on the correctness of tasks in the outside-the-frontier experiment using linear regressions with correctness as a binary dependent variable.” |
+| E15 | T2 | T4 vs T3 | Out_Correctness | full sample |  | ai_variant | itt | Table 7 | In Outside the frontier experimental task, GPT + overview versus GPT only on Correctness, for full sample. | p. 13 ✓ “When directly comparing the two treatments, the difference in their impacts is statistically significant at the 10% level across specifications.” |
+| E16 | T2 | T3 vs C2 | Out_Timing_Out | full sample |  | ai_vs_no_ai | itt | Table 8, Table 10, Figure 7 | In Outside the frontier experimental task, GPT only versus Control group on Timing, for full sample. | p. 13 ✓ “Table 8 examines the influence of the AI treatments on the time taken by participants to complete tasks in the outside-the-frontier experiment.” |
+| E17 | T2 | T4 vs C2 | Out_Timing_Out | full sample |  | ai_vs_no_ai | itt | Table 8, Table 10, Figure 7 | In Outside the frontier experimental task, GPT + overview versus Control group on Timing, for full sample. | p. 13 ✓ “Table 8 examines the influence of the AI treatments on the time taken by participants to complete tasks in the outside-the-frontier experiment.” |
+| E18 | T2 | T4 vs T3 | Out_Timing_Out | full sample |  | ai_variant | itt | Table 8 | In Outside the frontier experimental task, GPT + overview versus GPT only on Timing, for full sample. | p. 13 ✓ “coefficients reveals that GPT + overview recorded a more substantial—and statistically significant—decrease in time spent compared with the GPT-only group” |
+| E19 | T2 | T3 vs C2 | Out_Coherence | full sample |  | ai_vs_no_ai | itt | Table 9, Table 10, Figure 7 | In Outside the frontier experimental task, GPT only versus Control group on Subjective Coherence Quality, for full sample. | p. 14 ✓ “Table 9 further examines the persuasiveness and internal coherence of recommendations in the outside-the-frontier experiment, independent of whether the underlying solution was correct.” |
+| E20 | T2 | T4 vs C2 | Out_Coherence | full sample |  | ai_vs_no_ai | itt | Table 9, Table 10, Figure 7 | In Outside the frontier experimental task, GPT + overview versus Control group on Subjective Coherence Quality, for full sample. | p. 14 ✓ “Table 9 further examines the persuasiveness and internal coherence of recommendations in the outside-the-frontier experiment, independent of whether the underlying solution was correct.” |
+| E21 | T2 | T4 vs T3 | Out_Coherence | full sample |  | ai_variant | itt | Table 9 | In Outside the frontier experimental task, GPT + overview versus GPT only on Subjective Coherence Quality, for full sample. | p. 15 ✓ “The bottom of the table displays p-values from an F-test comparing the effects of receiving the GPT + overview treatment vs. the GPT-only treatment.” |
+| E22 | T2 | T3 vs C2 | Out_Coherence | incorrect response |  | ai_vs_no_ai | itt | Table 9, Figure 6 | In Outside the frontier experimental task, GPT only versus Control group on Subjective Coherence Quality, for incorrect response. | p. 14 ✓ “Column (3) in Table 9 repeats the specification in column (2) in Table 9 for the subset of participants with incorrect answers” |
+| E23 | T2 | T4 vs C2 | Out_Coherence | incorrect response |  | ai_vs_no_ai | itt | Table 9, Figure 6 | In Outside the frontier experimental task, GPT + overview versus Control group on Subjective Coherence Quality, for incorrect response. | p. 14 ✓ “Column (3) in Table 9 repeats the specification in column (2) in Table 9 for the subset of participants with incorrect answers” |
+| E24 | T2 | T4 vs T3 | Out_Coherence | incorrect response |  | ai_variant | itt | Table 9 | In Outside the frontier experimental task, GPT + overview versus GPT only on Subjective Coherence Quality, for incorrect response. | p. 15 ✓ “The bottom of the table displays p-values from an F-test comparing the effects of receiving the GPT + overview treatment vs. the GPT-only treatment.” |
+| E25 | T2 | T3 vs C2 | Out_Coherence | correct response |  | ai_vs_no_ai | itt | Table 9, Figure 6 | In Outside the frontier experimental task, GPT only versus Control group on Subjective Coherence Quality, for correct response. | p. 14 ✓ “and column (4) in Table 9 does the same for those with correct answers. In both instances, the effects of using AI are positive.” |
+| E26 | T2 | T4 vs C2 | Out_Coherence | correct response |  | ai_vs_no_ai | itt | Table 9, Figure 6 | In Outside the frontier experimental task, GPT + overview versus Control group on Subjective Coherence Quality, for correct response. | p. 14 ✓ “and column (4) in Table 9 does the same for those with correct answers. In both instances, the effects of using AI are positive.” |
+| E27 | T2 | T4 vs T3 | Out_Coherence | correct response |  | ai_variant | itt | Table 9 | In Outside the frontier experimental task, GPT + overview versus GPT only on Subjective Coherence Quality, for correct response. | p. 15 ✓ “The bottom of the table displays p-values from an F-test comparing the effects of receiving the GPT + overview treatment vs. the GPT-only treatment.” |
 | E28 | T1 | T1 vs C | Out_Quality_Ideas | full sample |  | ai_vs_no_ai | itt | Table 11 | In Inside the frontier experimental task, GPT only versus Control group on Quality - Individual Ideas, for full sample. | p. 15 ✓ “The replication results are shown in Table 11 . 24 As expected, both treatments—GPT + over view and GPT only—demonstrate positive effects across all specifications” |
 | E29 | T1 | T2 vs C | Out_Quality_Ideas | full sample |  | ai_vs_no_ai | itt | Table 11 | In Inside the frontier experimental task, GPT + overview versus Control group on Quality - Individual Ideas, for full sample. | p. 15 ✓ “The replication results are shown in Table 11 . 24 As expected, both treatments—GPT + over view and GPT only—demonstrate positive effects across all specifications” |
 | E30 | T1 | T2 vs T1 | Out_Quality_Ideas | full sample |  | ai_variant | itt | Table 11 | In Inside the frontier experimental task, GPT + overview versus GPT only on Quality - Individual Ideas, for full sample. | p. 16 ✓ “As with the original analysis, the GPT + overview treatment exhibits a more pronounced positive effect than GPT only, although this difference is not statistically significant” |
@@ -923,11 +923,11 @@ Displays the treatment effect size in percentage change for several metrics in t
 | task_embodiment | "remote" (p. 6 ✓) |
 | task_notes | null |
 
-**Arm T3**
+**Arm C2**
 
 | field | value |
 |---|---|
-| arm_id | "T3" |
+| arm_id | "C2" |
 | arm_label | "Control group" |
 | is_baseline | true |
 | control_type | "no_ai_concurrent" (p. 7 ✓) |
@@ -944,11 +944,11 @@ Displays the treatment effect size in percentage change for several metrics in t
 | is_agentic | null (p. 6 ✓) |
 | ai_measure | null (p. 6 ✓) |
 
-**Arm T4**
+**Arm T3**
 
 | field | value |
 |---|---|
-| arm_id | "T4" |
+| arm_id | "T3" |
 | arm_label | "GPT only" |
 | is_baseline | false |
 | control_type | null (p. 7 ✓) |
@@ -965,11 +965,11 @@ Displays the treatment effect size in percentage change for several metrics in t
 | is_agentic | false (p. 6 ✓) |
 | ai_measure | "experimental_access" (p. 6 ✓) |
 
-**Arm T5**
+**Arm T4**
 
 | field | value |
 |---|---|
-| arm_id | "T5" |
+| arm_id | "T4" |
 | arm_label | "GPT + overview" |
 | is_baseline | false |
 | control_type | null (p. 7 ✓) |
@@ -1060,52 +1060,52 @@ Displays the treatment effect size in percentage change for several metrics in t
 | T1 | T2 | T1 | Quality of responses across all 18 questions (Design Experts) | full sample |  | main | ✓ |  |  |  |  |  | 0.07 | Table 12, col (1) Quality, row GPT  GPT + overview |
 | T1 | T2 | T1 | Quality of responses across all 18 questions (Design Experts) | full sample |  | robustness |  |  |  |  |  |  | 0.06 | Table 12, col (2) Quality, row GPT  GPT + overview |
 | T1 | T2 | T1 | Quality of responses across all 18 questions (Design Experts) | full sample |  | robustness |  |  |  |  |  |  | 0.049 | Table 12, col (3) Quality, row GPT  GPT + overview |
-| T2 | T3 |  | Correctness of strategic recommendation | full sample |  | reference | ✓ |  | 0.844 |  |  |  |  | Table 7, col (1) Correctness, row GPT only |
-| T2 | T4 | T3 | Correctness of strategic recommendation | full sample |  | main | ✓ |  |  |  | 0.139*** | 0.053 | *** | Table 7, col (1) Correctness, row GPT only |
-| T2 | T4 | T3 | Correctness of strategic recommendation | full sample |  | robustness |  |  |  |  | 0.145*** | 0.052 | *** | Table 7, col (2) Correctness, row GPT only |
-| T2 | T4 | T3 | Correctness of strategic recommendation | full sample |  | robustness |  |  |  |  | 0.145*** | 0.053 | *** | Table 7, col (3) Correctness, row GPT only |
-| T2 | T4 | T3 | Correctness of strategic recommendation | full sample |  | supporting |  |  |  |  | 0.139 |  | 0.002 | Table 10, panel Panel A: GPT only vs. control group, col Treatment effect, row Correctness |
-| T2 | T5 | T3 | Correctness of strategic recommendation | full sample |  | main | ✓ |  |  |  | 0.245*** | 0.054 | *** | Table 7, col (1) Correctness, row GPT + overview |
-| T2 | T5 | T3 | Correctness of strategic recommendation | full sample |  | robustness |  |  |  |  | 0.245*** | 0.054 | *** | Table 7, col (2) Correctness, row GPT + overview |
-| T2 | T5 | T3 | Correctness of strategic recommendation | full sample |  | robustness |  |  |  |  | 0.248*** | 0.054 | *** | Table 7, col (3) Correctness, row GPT + overview |
-| T2 | T5 | T3 | Correctness of strategic recommendation | full sample |  | supporting |  |  |  |  | 0.245 |  | <0.000 | Table 10, panel Panel B: GPT + overview vs. control group, col Treatment effect, row Correctness |
-| T2 | T4 |  | Correctness of strategic recommendation | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 7, col (1) Correctness, row GPT  GPT + overview |
-| T2 | T5 | T4 | Correctness of strategic recommendation | full sample |  | main | ✓ |  |  |  |  |  | 0.082 | Table 7, col (1) Correctness, row GPT  GPT + overview |
-| T2 | T5 | T4 | Correctness of strategic recommendation | full sample |  | robustness |  |  |  |  |  |  | 0.095 | Table 7, col (2) Correctness, row GPT  GPT + overview |
-| T2 | T5 | T4 | Correctness of strategic recommendation | full sample |  | robustness |  |  |  |  |  |  | 0.088 | Table 7, col (3) Correctness, row GPT  GPT + overview |
-| T2 | T3 |  | Time taken to complete task | full sample |  | reference | ✓ |  | 2260 |  |  |  |  | Table 8, col (1) Timing, row GPT only |
-| T2 | T4 | T3 | Time taken to complete task | full sample |  | main | ✓ |  |  |  | 407.329*** | 121.833 | *** | Table 8, col (1) Timing, row GPT only |
-| T2 | T4 | T3 | Time taken to complete task | full sample |  | robustness |  |  |  |  | 279.837*** | 95.751 | *** | Table 8, col (2) Timing, row GPT only |
-| T2 | T4 | T3 | Time taken to complete task | full sample |  | robustness |  |  |  |  | 287.775*** | 97.945 | *** | Table 8, col (3) Timing, row GPT only |
-| T2 | T4 | T3 | Time taken to complete task | full sample |  | supporting |  |  |  |  | 407.329 |  | 0.001 | Table 10, panel Panel A: GPT only vs. control group, col Treatment effect, row Timing |
-| T2 | T5 | T3 | Time taken to complete task | full sample |  | main | ✓ |  |  |  | 689.191*** | 115.266 | *** | Table 8, col (1) Timing, row GPT + overview |
-| T2 | T5 | T3 | Time taken to complete task | full sample |  | robustness |  |  |  |  | 671.526*** | 94.987 | *** | Table 8, col (2) Timing, row GPT + overview |
-| T2 | T5 | T3 | Time taken to complete task | full sample |  | robustness |  |  |  |  | 677.139*** | 96.131 | *** | Table 8, col (3) Timing, row GPT + overview |
-| T2 | T5 | T3 | Time taken to complete task | full sample |  | supporting |  |  |  |  | 689.191 |  | <0.000 | Table 10, panel Panel B: GPT + overview vs. control group, col Treatment effect, row Timing |
-| T2 | T4 |  | Time taken to complete task | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 8, col (1) Timing, row GPT  GPT + overview |
-| T2 | T5 | T4 | Time taken to complete task | full sample |  | main | ✓ |  |  |  |  |  | 0.022 | Table 8, col (1) Timing, row GPT  GPT + overview |
-| T2 | T5 | T4 | Time taken to complete task | full sample |  | robustness |  |  |  |  |  |  | 0.0 | Table 8, col (2) Timing, row GPT  GPT + overview |
-| T2 | T5 | T4 | Time taken to complete task | full sample |  | robustness |  |  |  |  |  |  | 0.0 | Table 8, col (3) Timing, row GPT  GPT + overview |
-| T2 | T3 |  | Subjective coherence quality | full sample |  | reference | ✓ |  | 5.856 |  |  |  |  | Table 9, col (1) Subjective Coherence Quality, row GPT only |
-| T2 | T4 | T3 | Subjective coherence quality | full sample |  | main | ✓ |  |  |  | 1.046*** | 0.289 | *** | Table 9, col (1) Subjective Coherence Quality, row GPT only |
-| T2 | T4 | T3 | Subjective coherence quality | full sample |  | robustness |  |  |  |  | 0.926*** | 0.263 | *** | Table 9, col (2) Subjective Coherence Quality, row GPT only |
-| T2 | T4 | T3 | Subjective coherence quality | full sample |  | supporting |  |  |  |  | 1.046 |  | <0.000 | Table 10, panel Panel A: GPT only vs. control group, col Treatment effect, row Subjective Coherence Quality |
-| T2 | T5 | T3 | Subjective coherence quality | full sample |  | main | ✓ |  |  |  | 1.475*** | 0.242 | *** | Table 9, col (1) Subjective Coherence Quality, row GPT + overview |
-| T2 | T5 | T3 | Subjective coherence quality | full sample |  | robustness |  |  |  |  | 1.330*** | 0.229 | *** | Table 9, col (2) Subjective Coherence Quality, row GPT + overview |
-| T2 | T5 | T3 | Subjective coherence quality | full sample |  | supporting |  |  |  |  | 1.475 |  | <0.000 | Table 10, panel Panel B: GPT + overview vs. control group, col Treatment effect, row Subjective Coherence Quality |
-| T2 | T4 |  | Subjective coherence quality | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 9, col (1) Subjective Coherence Quality, row GPT  GPT + overview |
-| T2 | T5 | T4 | Subjective coherence quality | full sample |  | main | ✓ |  |  |  |  |  | 0.098 | Table 9, col (1) Subjective Coherence Quality, row GPT  GPT + overview |
-| T2 | T5 | T4 | Subjective coherence quality | full sample |  | robustness |  |  |  |  |  |  | 0.103 | Table 9, col (2) Subjective Coherence Quality, row GPT  GPT + overview |
-| T2 | T3 |  | Subjective coherence quality | incorrect response |  | reference | ✓ |  | 5.325 |  |  |  |  | Table 9, col (3) Subjective Coherence Quality, row GPT only |
-| T2 | T4 | T3 | Subjective coherence quality | incorrect response |  | main | ✓ |  |  |  | 1.777** | 0.805 | ** | Table 9, col (3) Subjective Coherence Quality, row GPT only |
-| T2 | T5 | T3 | Subjective coherence quality | incorrect response |  | main | ✓ |  |  |  | 1.448** | 0.718 | ** | Table 9, col (3) Subjective Coherence Quality, row GPT + overview |
-| T2 | T4 |  | Subjective coherence quality | incorrect response |  | reference | ✓ |  |  |  |  |  |  | Table 9, col (3) Subjective Coherence Quality, row GPT  GPT + overview |
-| T2 | T5 | T4 | Subjective coherence quality | incorrect response |  | main | ✓ |  |  |  |  |  | 0.531 | Table 9, col (3) Subjective Coherence Quality, row GPT  GPT + overview |
-| T2 | T3 |  | Subjective coherence quality | correct response |  | reference | ✓ |  | 5.954 |  |  |  |  | Table 9, col (4) Subjective Coherence Quality, row GPT only |
-| T2 | T4 | T3 | Subjective coherence quality | correct response |  | main | ✓ |  |  |  | 0.724** | 0.285 | ** | Table 9, col (4) Subjective Coherence Quality, row GPT only |
-| T2 | T5 | T3 | Subjective coherence quality | correct response |  | main | ✓ |  |  |  | 1.493*** | 0.248 | *** | Table 9, col (4) Subjective Coherence Quality, row GPT + overview |
-| T2 | T4 |  | Subjective coherence quality | correct response |  | reference | ✓ |  |  |  |  |  |  | Table 9, col (4) Subjective Coherence Quality, row GPT  GPT + overview |
-| T2 | T5 | T4 | Subjective coherence quality | correct response |  | main | ✓ |  |  |  |  |  | 0.007 | Table 9, col (4) Subjective Coherence Quality, row GPT  GPT + overview |
+| T2 | C2 |  | Correctness of strategic recommendation | full sample |  | reference | ✓ |  | 0.844 |  |  |  |  | Table 7, col (1) Correctness, row GPT only |
+| T2 | T3 | C2 | Correctness of strategic recommendation | full sample |  | main | ✓ |  |  |  | 0.139*** | 0.053 | *** | Table 7, col (1) Correctness, row GPT only |
+| T2 | T3 | C2 | Correctness of strategic recommendation | full sample |  | robustness |  |  |  |  | 0.145*** | 0.052 | *** | Table 7, col (2) Correctness, row GPT only |
+| T2 | T3 | C2 | Correctness of strategic recommendation | full sample |  | robustness |  |  |  |  | 0.145*** | 0.053 | *** | Table 7, col (3) Correctness, row GPT only |
+| T2 | T3 | C2 | Correctness of strategic recommendation | full sample |  | supporting |  |  |  |  | 0.139 |  | 0.002 | Table 10, panel Panel A: GPT only vs. control group, col Treatment effect, row Correctness |
+| T2 | T4 | C2 | Correctness of strategic recommendation | full sample |  | main | ✓ |  |  |  | 0.245*** | 0.054 | *** | Table 7, col (1) Correctness, row GPT + overview |
+| T2 | T4 | C2 | Correctness of strategic recommendation | full sample |  | robustness |  |  |  |  | 0.245*** | 0.054 | *** | Table 7, col (2) Correctness, row GPT + overview |
+| T2 | T4 | C2 | Correctness of strategic recommendation | full sample |  | robustness |  |  |  |  | 0.248*** | 0.054 | *** | Table 7, col (3) Correctness, row GPT + overview |
+| T2 | T4 | C2 | Correctness of strategic recommendation | full sample |  | supporting |  |  |  |  | 0.245 |  | <0.000 | Table 10, panel Panel B: GPT + overview vs. control group, col Treatment effect, row Correctness |
+| T2 | T3 |  | Correctness of strategic recommendation | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 7, col (1) Correctness, row GPT  GPT + overview |
+| T2 | T4 | T3 | Correctness of strategic recommendation | full sample |  | main | ✓ |  |  |  |  |  | 0.082 | Table 7, col (1) Correctness, row GPT  GPT + overview |
+| T2 | T4 | T3 | Correctness of strategic recommendation | full sample |  | robustness |  |  |  |  |  |  | 0.095 | Table 7, col (2) Correctness, row GPT  GPT + overview |
+| T2 | T4 | T3 | Correctness of strategic recommendation | full sample |  | robustness |  |  |  |  |  |  | 0.088 | Table 7, col (3) Correctness, row GPT  GPT + overview |
+| T2 | C2 |  | Time taken to complete task | full sample |  | reference | ✓ |  | 2260 |  |  |  |  | Table 8, col (1) Timing, row GPT only |
+| T2 | T3 | C2 | Time taken to complete task | full sample |  | main | ✓ |  |  |  | 407.329*** | 121.833 | *** | Table 8, col (1) Timing, row GPT only |
+| T2 | T3 | C2 | Time taken to complete task | full sample |  | robustness |  |  |  |  | 279.837*** | 95.751 | *** | Table 8, col (2) Timing, row GPT only |
+| T2 | T3 | C2 | Time taken to complete task | full sample |  | robustness |  |  |  |  | 287.775*** | 97.945 | *** | Table 8, col (3) Timing, row GPT only |
+| T2 | T3 | C2 | Time taken to complete task | full sample |  | supporting |  |  |  |  | 407.329 |  | 0.001 | Table 10, panel Panel A: GPT only vs. control group, col Treatment effect, row Timing |
+| T2 | T4 | C2 | Time taken to complete task | full sample |  | main | ✓ |  |  |  | 689.191*** | 115.266 | *** | Table 8, col (1) Timing, row GPT + overview |
+| T2 | T4 | C2 | Time taken to complete task | full sample |  | robustness |  |  |  |  | 671.526*** | 94.987 | *** | Table 8, col (2) Timing, row GPT + overview |
+| T2 | T4 | C2 | Time taken to complete task | full sample |  | robustness |  |  |  |  | 677.139*** | 96.131 | *** | Table 8, col (3) Timing, row GPT + overview |
+| T2 | T4 | C2 | Time taken to complete task | full sample |  | supporting |  |  |  |  | 689.191 |  | <0.000 | Table 10, panel Panel B: GPT + overview vs. control group, col Treatment effect, row Timing |
+| T2 | T3 |  | Time taken to complete task | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 8, col (1) Timing, row GPT  GPT + overview |
+| T2 | T4 | T3 | Time taken to complete task | full sample |  | main | ✓ |  |  |  |  |  | 0.022 | Table 8, col (1) Timing, row GPT  GPT + overview |
+| T2 | T4 | T3 | Time taken to complete task | full sample |  | robustness |  |  |  |  |  |  | 0.0 | Table 8, col (2) Timing, row GPT  GPT + overview |
+| T2 | T4 | T3 | Time taken to complete task | full sample |  | robustness |  |  |  |  |  |  | 0.0 | Table 8, col (3) Timing, row GPT  GPT + overview |
+| T2 | C2 |  | Subjective coherence quality | full sample |  | reference | ✓ |  | 5.856 |  |  |  |  | Table 9, col (1) Subjective Coherence Quality, row GPT only |
+| T2 | T3 | C2 | Subjective coherence quality | full sample |  | main | ✓ |  |  |  | 1.046*** | 0.289 | *** | Table 9, col (1) Subjective Coherence Quality, row GPT only |
+| T2 | T3 | C2 | Subjective coherence quality | full sample |  | robustness |  |  |  |  | 0.926*** | 0.263 | *** | Table 9, col (2) Subjective Coherence Quality, row GPT only |
+| T2 | T3 | C2 | Subjective coherence quality | full sample |  | supporting |  |  |  |  | 1.046 |  | <0.000 | Table 10, panel Panel A: GPT only vs. control group, col Treatment effect, row Subjective Coherence Quality |
+| T2 | T4 | C2 | Subjective coherence quality | full sample |  | main | ✓ |  |  |  | 1.475*** | 0.242 | *** | Table 9, col (1) Subjective Coherence Quality, row GPT + overview |
+| T2 | T4 | C2 | Subjective coherence quality | full sample |  | robustness |  |  |  |  | 1.330*** | 0.229 | *** | Table 9, col (2) Subjective Coherence Quality, row GPT + overview |
+| T2 | T4 | C2 | Subjective coherence quality | full sample |  | supporting |  |  |  |  | 1.475 |  | <0.000 | Table 10, panel Panel B: GPT + overview vs. control group, col Treatment effect, row Subjective Coherence Quality |
+| T2 | T3 |  | Subjective coherence quality | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 9, col (1) Subjective Coherence Quality, row GPT  GPT + overview |
+| T2 | T4 | T3 | Subjective coherence quality | full sample |  | main | ✓ |  |  |  |  |  | 0.098 | Table 9, col (1) Subjective Coherence Quality, row GPT  GPT + overview |
+| T2 | T4 | T3 | Subjective coherence quality | full sample |  | robustness |  |  |  |  |  |  | 0.103 | Table 9, col (2) Subjective Coherence Quality, row GPT  GPT + overview |
+| T2 | C2 |  | Subjective coherence quality | incorrect response |  | reference | ✓ |  | 5.325 |  |  |  |  | Table 9, col (3) Subjective Coherence Quality, row GPT only |
+| T2 | T3 | C2 | Subjective coherence quality | incorrect response |  | main | ✓ |  |  |  | 1.777** | 0.805 | ** | Table 9, col (3) Subjective Coherence Quality, row GPT only |
+| T2 | T4 | C2 | Subjective coherence quality | incorrect response |  | main | ✓ |  |  |  | 1.448** | 0.718 | ** | Table 9, col (3) Subjective Coherence Quality, row GPT + overview |
+| T2 | T3 |  | Subjective coherence quality | incorrect response |  | reference | ✓ |  |  |  |  |  |  | Table 9, col (3) Subjective Coherence Quality, row GPT  GPT + overview |
+| T2 | T4 | T3 | Subjective coherence quality | incorrect response |  | main | ✓ |  |  |  |  |  | 0.531 | Table 9, col (3) Subjective Coherence Quality, row GPT  GPT + overview |
+| T2 | C2 |  | Subjective coherence quality | correct response |  | reference | ✓ |  | 5.954 |  |  |  |  | Table 9, col (4) Subjective Coherence Quality, row GPT only |
+| T2 | T3 | C2 | Subjective coherence quality | correct response |  | main | ✓ |  |  |  | 0.724** | 0.285 | ** | Table 9, col (4) Subjective Coherence Quality, row GPT only |
+| T2 | T4 | C2 | Subjective coherence quality | correct response |  | main | ✓ |  |  |  | 1.493*** | 0.248 | *** | Table 9, col (4) Subjective Coherence Quality, row GPT + overview |
+| T2 | T3 |  | Subjective coherence quality | correct response |  | reference | ✓ |  |  |  |  |  |  | Table 9, col (4) Subjective Coherence Quality, row GPT  GPT + overview |
+| T2 | T4 | T3 | Subjective coherence quality | correct response |  | main | ✓ |  |  |  |  |  | 0.007 | Table 9, col (4) Subjective Coherence Quality, row GPT  GPT + overview |
 
 ### Checks: 17 failing, 242 warnings
 

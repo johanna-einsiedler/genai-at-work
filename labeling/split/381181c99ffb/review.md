@@ -1,6 +1,6 @@
 # Split extraction, a trial — AI-Powered Lawyering: AI Reasoning Models, Retrieval Augmented Generation, and the Future of Legal Practice (381181c99ffb)
 
-Four passes run 2026-11-04 05:33 with gemini-3.1-pro-preview, prompt version 6c23d30a34+f236623eff; 180,518 input and 153,116 output tokens, about $2.20. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-17 02:04 with gemini-3.1-pro-preview, prompt version 6c23d30a34+afbb8492d2; 180,518 input and 153,116 output tokens, about $2.20. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 

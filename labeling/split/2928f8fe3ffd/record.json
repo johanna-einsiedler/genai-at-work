@@ -6,20 +6,24 @@
  "model": "gemini-3.1-pro-preview",
  "prompt_hash": "6c23d30a34",
  "run": null,
- "schema_hash": "b5d92dfcbc",
- "extracted_at": "2026-11-04 05:30",
+ "schema_hash": "b5ed1ca67c",
+ "extracted_at": "2026-11-17 02:06",
+ "rescored": true,
  "abstract_withheld": true,
  "n_tasks": 1,
  "n_arms": 3,
  "n_results": 6,
  "quotes_total": 67,
  "quotes_failed": 0,
- "issues_fail": 2,
+ "issues_fail": 1,
  "issues_warn": 5,
  "exhibit_coverage": {
   "coefficient_rows_in_use": 0,
   "referenced": 0,
   "ratio": null
+ },
+ "unmatched_reasons": {
+  "unstated": 7
  },
  "usage": {
   "input_tokens": 88246,
@@ -33,7 +37,7 @@
     "quote": "conducting an experiment involving professional illustrators",
     "page": 5,
     "model_quote": "We conducted an experiment involving professional illustrators",
-    "_check": "snapped"
+    "_check": "page"
    },
    "research_design": {
     "value": "online_rct",
@@ -156,8 +160,7 @@
      "quote": "The main task was to create illustrations based on textual excerpts from novels.",
      "page": 8,
      "proposed": null,
-     "_check": "page",
-     "source": "task card"
+     "_check": "page"
     },
     "soc_major_group": {
      "value": "27",
@@ -387,7 +390,7 @@
       }
      },
      {
-      "arm_id": "T1",
+      "arm_id": "C2",
       "arm_label": "Treatment group baseline",
       "is_baseline": true,
       "control_type": {
@@ -481,7 +484,7 @@
       }
      },
      {
-      "arm_id": "T2",
+      "arm_id": "T1",
       "arm_label": "Treatment",
       "is_baseline": false,
       "control_type": {
@@ -672,7 +675,7 @@
         "notes": "main; mapped from text"
        }
       },
-      "arm": "T2",
+      "arm": "T1",
       "vs_arm": "C",
       "contrast_type": {
        "value": "ai_vs_no_ai",
@@ -696,6 +699,8 @@
       "p_value": null,
       "p_reported": "< 0.001",
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: Difference-in-differences estimation with creator fixed effects — Primary estimate of the treatment effect on time spent, discussed in the main text.",
       "stats_quote": "Using difference-in-differences estimation with creator fixed effects, we find that AI access reduces the time spent by 24 minutes (0.63 SD, p < 0.001).",
       "stats_page": 15,
@@ -813,7 +818,7 @@
         "notes": "main; mapped from text"
        }
       },
-      "arm": "T2",
+      "arm": "T1",
       "vs_arm": "C",
       "contrast_type": {
        "value": "ai_vs_no_ai",
@@ -837,6 +842,8 @@
       "p_value": 0.363,
       "p_reported": "0.363",
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: Task level difference-in-differences with participant fixed effects — Primary estimate of the final quality effect, reported in the main text.",
       "stats_quote": "On average, the final quality increases by 0.11 SD, a modest and statistically insignificant change ( p = 0.363).",
       "stats_page": 16,
@@ -947,7 +954,7 @@
         "notes": "main; mapped from text"
        }
       },
-      "arm": "T2",
+      "arm": "T1",
       "vs_arm": "C",
       "contrast_type": {
        "value": "ai_vs_no_ai",
@@ -971,6 +978,8 @@
       "p_value": 0.007,
       "p_reported": "0.007",
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: Chi-square test comparing treatment and control group joint patterns of changes in time and quality — Reports the formal statistical test comparing joint changes between treatment and control groups.",
       "stats_quote": "A formal comparison confirmed that this joint pattern of changes in time and quality within the treatment group was significantly different from the pattern observed in the control group (chi-square test, p = 0.007).",
       "stats_page": 17,
@@ -995,16 +1004,6 @@
      "found": 3,
      "of": 3,
      "alt": {}
-    },
-    "task_label_d": "visual_design",
-    "task_label_runs": {
-     "found": 2,
-     "of": 2,
-     "alt": {
-      "task_label": []
-     },
-     "settled_by": "two runs",
-     "confidence": 1.0
     }
    }
   ],
@@ -1026,8 +1025,7 @@
    "path": "study.scale",
    "quote": "conducting an experiment involving professional illustrators",
    "page": 5,
-   "check": "snapped",
-   "model_quote": "We conducted an experiment involving professional illustrators"
+   "check": "page"
   },
   {
    "path": "study.research_design",
@@ -1434,12 +1432,6 @@
    "message": "mean = 122 does not appear in its quote"
   },
   {
-   "path": "tasks[0].arms",
-   "code": "several_baselines",
-   "severity": "fail",
-   "message": "more than one baseline arm"
-  },
-  {
    "path": "tasks[0].results[4].finding_type",
    "code": "other_without_term",
    "severity": "warn",
@@ -1461,37 +1453,37 @@
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T2 vs C on out_incremental_quality"
+   "message": "task T1: no estimand for T1 vs C on out_incremental_quality"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T2 vs C on out_similarity"
+   "message": "task T1: no estimand for T1 vs C on out_similarity"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T2 vs T1 on out_joint_change"
+   "message": "task T1: no estimand for T1 vs C2 on out_time_spent"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T2 vs T1 on out_persistence"
+   "message": "task T1: no estimand for T1 vs C2 on out_joint_change"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T2 vs T1 on out_final_quality"
+   "message": "task T1: no estimand for T1 vs C2 on out_final_quality"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T2 vs T1 on out_time_spent"
+   "message": "task T1: no estimand for T1 vs C2 on out_persistence"
   },
   {
    "severity": "warn",

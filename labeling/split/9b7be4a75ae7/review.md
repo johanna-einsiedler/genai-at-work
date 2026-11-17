@@ -1,6 +1,6 @@
 # Split extraction, a trial — How Large Language Models Can Affect Clinical Reasoning: A Randomized Clinical Trial (9b7be4a75ae7)
 
-Four passes run 2026-11-04 05:57 with gemini-3.1-pro-preview, prompt version 6c23d30a34+f236623eff; 91,476 input and 68,760 output tokens, about $1.01. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-17 02:06 with gemini-3.1-pro-preview, prompt version 6c23d30a34+afbb8492d2; 91,476 input and 68,760 output tokens, about $1.01. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -18,10 +18,10 @@ Four passes run 2026-11-04 05:57 with gemini-3.1-pro-preview, prompt version 6c2
 |---|---|---|---|---|---|---|---|---|---|
 | C | T1 | yes | no_ai_concurrent | Control Indonesia | conduct the clinical reasoning process without support | Physicians in Indonesia | 40 | p. 19 ✓ “Indonesia Control ... Physicians 40” | p. 6 ✓ “In three field labs, physicians were fully randomized to either use ChatGPT-4o to assist their clinical reasoning (intervention group) or conduct the clinical reasoning process without support (control group).” |
 | T1 | T1 |  |  | Intervention Indonesia | use ChatGPT-4o to assist their clinical reasoning | Physicians in Indonesia | 41 | p. 19 ✓ “Indonesia Intervention ... Physicians 41” | p. 6 ✓ “In three field labs, physicians were fully randomized to either use ChatGPT-4o to assist their clinical reasoning (intervention group) or conduct the clinical reasoning process without support (control group).” |
-| T2 | T2 | yes | no_ai_concurrent | Control Kenya | conduct the clinical reasoning process without support | Physicians in Kenya | 30 | p. 19 ✓ “Kenya Control ... Physicians 30” | p. 6 ✓ “In three field labs, physicians were fully randomized to either use ChatGPT-4o to assist their clinical reasoning (intervention group) or conduct the clinical reasoning process without support (control group).” |
-| T3 | T2 |  |  | Intervention Kenya | use ChatGPT-4o to assist their clinical reasoning | Physicians in Kenya | 30 | p. 19 ✓ “Intervention Physicians 81 40” | p. 6 ✓ “In three field labs, physicians were fully randomized to either use ChatGPT-4o to assist their clinical reasoning (intervention group) or conduct the clinical reasoning process without support (control group).” |
-| T4 | T3 | yes | no_ai_concurrent | Control Netherlands | conduct the clinical reasoning process without support | Physicians in the Netherlands | 58 | p. 19 ✓ “Netherlands Control ... Physicians 58” | p. 6 ✓ “In three field labs, physicians were fully randomized to either use ChatGPT-4o to assist their clinical reasoning (intervention group) or conduct the clinical reasoning process without support (control group).” |
-| T5 | T3 |  |  | Intervention Netherlands | use ChatGPT-4o to assist their clinical reasoning | Physicians in the Netherlands | 50 | p. 19 ✓ “Netherlands Intervention ... Physicians 50” | p. 6 ✓ “In three field labs, physicians were fully randomized to either use ChatGPT-4o to assist their clinical reasoning (intervention group) or conduct the clinical reasoning process without support (control group).” |
+| C2 | T2 | yes | no_ai_concurrent | Control Kenya | conduct the clinical reasoning process without support | Physicians in Kenya | 30 | p. 19 ✓ “Kenya Control ... Physicians 30” | p. 6 ✓ “In three field labs, physicians were fully randomized to either use ChatGPT-4o to assist their clinical reasoning (intervention group) or conduct the clinical reasoning process without support (control group).” |
+| T2 | T2 |  |  | Intervention Kenya | use ChatGPT-4o to assist their clinical reasoning | Physicians in Kenya | 30 | p. 19 ✓ “Intervention Physicians 81 40” | p. 6 ✓ “In three field labs, physicians were fully randomized to either use ChatGPT-4o to assist their clinical reasoning (intervention group) or conduct the clinical reasoning process without support (control group).” |
+| C3 | T3 | yes | no_ai_concurrent | Control Netherlands | conduct the clinical reasoning process without support | Physicians in the Netherlands | 58 | p. 19 ✓ “Netherlands Control ... Physicians 58” | p. 6 ✓ “In three field labs, physicians were fully randomized to either use ChatGPT-4o to assist their clinical reasoning (intervention group) or conduct the clinical reasoning process without support (control group).” |
+| T3 | T3 |  |  | Intervention Netherlands | use ChatGPT-4o to assist their clinical reasoning | Physicians in the Netherlands | 50 | p. 19 ✓ “Netherlands Intervention ... Physicians 50” | p. 6 ✓ “In three field labs, physicians were fully randomized to either use ChatGPT-4o to assist their clinical reasoning (intervention group) or conduct the clinical reasoning process without support (control group).” |
 
 ### Outcomes
 
@@ -41,33 +41,33 @@ Four passes run 2026-11-04 05:57 with gemini-3.1-pro-preview, prompt version 6c2
 | e_idn_diag | T1 | T1 vs C | out_diag | full sample |  | ai_vs_no_ai | itt | Table 2 | In Clinical Patient Vignettes - Indonesia, Intervention Indonesia versus Control Indonesia on Quality of diagnostic reasoning, for full sample. | p. 9 ✓ “In all three countries, the participants randomly assigned to use the LLM achieved higher scores in almost all steps of the clinical reasoning process (Table 2).” |
 | e_idn_invest | T1 | T1 vs C | out_invest | full sample |  | ai_vs_no_ai | itt | Table 2 | In Clinical Patient Vignettes - Indonesia, Intervention Indonesia versus Control Indonesia on Quality of information gathering, for full sample. | p. 9 ✓ “In all three countries, the participants randomly assigned to use the LLM achieved higher scores in almost all steps of the clinical reasoning process (Table 2).” |
 | e_idn_mgmt | T1 | T1 vs C | out_mgmt | full sample |  | ai_vs_no_ai | itt | Table 2 | In Clinical Patient Vignettes - Indonesia, Intervention Indonesia versus Control Indonesia on Quality of management reasoning, for full sample. | p. 9 ✓ “In all three countries, the participants randomly assigned to use the LLM achieved higher scores in almost all steps of the clinical reasoning process (Table 2).” |
-| e_ken_diag | T2 | T3 vs T2 | out_diag | full sample |  | ai_vs_no_ai | itt | Table 2 | In Clinical Patient Vignettes - Kenya, Intervention Kenya versus Control Kenya on Quality of diagnostic reasoning, for full sample. | p. 9 ✓ “In all three countries, the participants randomly assigned to use the LLM achieved higher scores in almost all steps of the clinical reasoning process (Table 2).” |
-| e_ken_invest | T2 | T3 vs T2 | out_invest | full sample |  | ai_vs_no_ai | itt | Table 2 | In Clinical Patient Vignettes - Kenya, Intervention Kenya versus Control Kenya on Quality of information gathering, for full sample. | p. 9 ✓ “In all three countries, the participants randomly assigned to use the LLM achieved higher scores in almost all steps of the clinical reasoning process (Table 2).” |
-| e_ken_mgmt | T2 | T3 vs T2 | out_mgmt | full sample |  | ai_vs_no_ai | itt | Table 2 | In Clinical Patient Vignettes - Kenya, Intervention Kenya versus Control Kenya on Quality of management reasoning, for full sample. | p. 9 ✓ “In all three countries, the participants randomly assigned to use the LLM achieved higher scores in almost all steps of the clinical reasoning process (Table 2).” |
-| e_nld_diag | T3 | T5 vs T4 | out_diag | full sample |  | ai_vs_no_ai | itt | Table 2 | In Clinical Patient Vignettes - Netherlands, Intervention Netherlands versus Control Netherlands on Quality of diagnostic reasoning, for full sample. | p. 9 ✓ “In all three countries, the participants randomly assigned to use the LLM achieved higher scores in almost all steps of the clinical reasoning process (Table 2).” |
-| e_nld_invest | T3 | T5 vs T4 | out_invest | full sample |  | ai_vs_no_ai | itt | Table 2 | In Clinical Patient Vignettes - Netherlands, Intervention Netherlands versus Control Netherlands on Quality of information gathering, for full sample. | p. 9 ✓ “In all three countries, the participants randomly assigned to use the LLM achieved higher scores in almost all steps of the clinical reasoning process (Table 2).” |
-| e_nld_mgmt | T3 | T5 vs T4 | out_mgmt | full sample |  | ai_vs_no_ai | itt | Table 2 | In Clinical Patient Vignettes - Netherlands, Intervention Netherlands versus Control Netherlands on Quality of management reasoning, for full sample. | p. 9 ✓ “In all three countries, the participants randomly assigned to use the LLM achieved higher scores in almost all steps of the clinical reasoning process (Table 2).” |
+| e_ken_diag | T2 | T2 vs C2 | out_diag | full sample |  | ai_vs_no_ai | itt | Table 2 | In Clinical Patient Vignettes - Kenya, Intervention Kenya versus Control Kenya on Quality of diagnostic reasoning, for full sample. | p. 9 ✓ “In all three countries, the participants randomly assigned to use the LLM achieved higher scores in almost all steps of the clinical reasoning process (Table 2).” |
+| e_ken_invest | T2 | T2 vs C2 | out_invest | full sample |  | ai_vs_no_ai | itt | Table 2 | In Clinical Patient Vignettes - Kenya, Intervention Kenya versus Control Kenya on Quality of information gathering, for full sample. | p. 9 ✓ “In all three countries, the participants randomly assigned to use the LLM achieved higher scores in almost all steps of the clinical reasoning process (Table 2).” |
+| e_ken_mgmt | T2 | T2 vs C2 | out_mgmt | full sample |  | ai_vs_no_ai | itt | Table 2 | In Clinical Patient Vignettes - Kenya, Intervention Kenya versus Control Kenya on Quality of management reasoning, for full sample. | p. 9 ✓ “In all three countries, the participants randomly assigned to use the LLM achieved higher scores in almost all steps of the clinical reasoning process (Table 2).” |
+| e_nld_diag | T3 | T3 vs C3 | out_diag | full sample |  | ai_vs_no_ai | itt | Table 2 | In Clinical Patient Vignettes - Netherlands, Intervention Netherlands versus Control Netherlands on Quality of diagnostic reasoning, for full sample. | p. 9 ✓ “In all three countries, the participants randomly assigned to use the LLM achieved higher scores in almost all steps of the clinical reasoning process (Table 2).” |
+| e_nld_invest | T3 | T3 vs C3 | out_invest | full sample |  | ai_vs_no_ai | itt | Table 2 | In Clinical Patient Vignettes - Netherlands, Intervention Netherlands versus Control Netherlands on Quality of information gathering, for full sample. | p. 9 ✓ “In all three countries, the participants randomly assigned to use the LLM achieved higher scores in almost all steps of the clinical reasoning process (Table 2).” |
+| e_nld_mgmt | T3 | T3 vs C3 | out_mgmt | full sample |  | ai_vs_no_ai | itt | Table 2 | In Clinical Patient Vignettes - Netherlands, Intervention Netherlands versus Control Netherlands on Quality of management reasoning, for full sample. | p. 9 ✓ “In all three countries, the participants randomly assigned to use the LLM achieved higher scores in almost all steps of the clinical reasoning process (Table 2).” |
 | e_idn_diag_std | T1 | T1 vs C | out_diag | Standard cases |  | ai_vs_no_ai | itt | Table 3 | In Clinical Patient Vignettes - Indonesia, Intervention Indonesia versus Control Indonesia on Quality of diagnostic reasoning, for Standard cases. | p. 10 ✓ “In Indonesia, physicians with access to the LLM did not perform significantly better or worse in diagnostic steps and investigative steps and performed worse in management steps... when compared to their performance on the standard vignettes.” |
 | e_idn_invest_std | T1 | T1 vs C | out_invest | Standard cases |  | ai_vs_no_ai | itt | Table 3 | In Clinical Patient Vignettes - Indonesia, Intervention Indonesia versus Control Indonesia on Quality of information gathering, for Standard cases. | p. 10 ✓ “In Indonesia, physicians with access to the LLM did not perform significantly better or worse in diagnostic steps and investigative steps and performed worse in management steps... when compared to their performance on the standard vignettes.” |
 | e_idn_mgmt_std | T1 | T1 vs C | out_mgmt | Standard cases |  | ai_vs_no_ai | itt | Table 3 | In Clinical Patient Vignettes - Indonesia, Intervention Indonesia versus Control Indonesia on Quality of management reasoning, for Standard cases. | p. 10 ✓ “In Indonesia, physicians with access to the LLM did not perform significantly better or worse in diagnostic steps and investigative steps and performed worse in management steps... when compared to their performance on the standard vignettes.” |
 | e_idn_diag_int | T1 | T1 vs C | out_diag | Cognitively Demanding Case vs Standard cases |  | interaction | itt | Table 3 | In Clinical Patient Vignettes - Indonesia, Intervention Indonesia versus Control Indonesia on Quality of diagnostic reasoning, for Cognitively Demanding Case vs Standard cases. | p. 10 ✓ “In Indonesia, physicians with access to the LLM did not perform significantly better or worse in diagnostic steps and investigative steps and performed worse in management steps... when compared to their performance on the standard vignettes.” |
 | e_idn_invest_int | T1 | T1 vs C | out_invest | Cognitively Demanding Case vs Standard cases |  | interaction | itt | Table 3 | In Clinical Patient Vignettes - Indonesia, Intervention Indonesia versus Control Indonesia on Quality of information gathering, for Cognitively Demanding Case vs Standard cases. | p. 10 ✓ “In Indonesia, physicians with access to the LLM did not perform significantly better or worse in diagnostic steps and investigative steps and performed worse in management steps... when compared to their performance on the standard vignettes.” |
 | e_idn_mgmt_int | T1 | T1 vs C | out_mgmt | Cognitively Demanding Case vs Standard cases |  | interaction | itt | Table 3 | In Clinical Patient Vignettes - Indonesia, Intervention Indonesia versus Control Indonesia on Quality of management reasoning, for Cognitively Demanding Case vs Standard cases. | p. 10 ✓ “In Indonesia, physicians with access to the LLM did not perform significantly better or worse in diagnostic steps and investigative steps and performed worse in management steps... when compared to their performance on the standard vignettes.” |
-| e_ken_diag_std | T2 | T3 vs T2 | out_diag | Standard cases |  | ai_vs_no_ai | itt | Table 3 | In Clinical Patient Vignettes - Kenya, Intervention Kenya versus Control Kenya on Quality of diagnostic reasoning, for Standard cases. | p. 10 ✓ “In Kenya we found a positive effect of LLM access for the diagnostic steps when compared to the effect of LLM access on the standard vignettes... no effect for the investigative steps and, as in Indonesia, a negative effect for the management steps” |
-| e_ken_invest_std | T2 | T3 vs T2 | out_invest | Standard cases |  | ai_vs_no_ai | itt | Table 3 | In Clinical Patient Vignettes - Kenya, Intervention Kenya versus Control Kenya on Quality of information gathering, for Standard cases. | p. 10 ✓ “In Kenya we found a positive effect of LLM access for the diagnostic steps when compared to the effect of LLM access on the standard vignettes... no effect for the investigative steps and, as in Indonesia, a negative effect for the management steps” |
-| e_ken_mgmt_std | T2 | T3 vs T2 | out_mgmt | Standard cases |  | ai_vs_no_ai | itt | Table 3 | In Clinical Patient Vignettes - Kenya, Intervention Kenya versus Control Kenya on Quality of management reasoning, for Standard cases. | p. 10 ✓ “In Kenya we found a positive effect of LLM access for the diagnostic steps when compared to the effect of LLM access on the standard vignettes... no effect for the investigative steps and, as in Indonesia, a negative effect for the management steps” |
-| e_ken_diag_int | T2 | T3 vs T2 | out_diag | Cognitively Demanding Case vs Standard cases |  | interaction | itt | Table 3 | In Clinical Patient Vignettes - Kenya, Intervention Kenya versus Control Kenya on Quality of diagnostic reasoning, for Cognitively Demanding Case vs Standard cases. | p. 10 ✓ “In Kenya we found a positive effect of LLM access for the diagnostic steps when compared to the effect of LLM access on the standard vignettes... no effect for the investigative steps and, as in Indonesia, a negative effect for the management steps” |
-| e_ken_invest_int | T2 | T3 vs T2 | out_invest | Cognitively Demanding Case vs Standard cases |  | interaction | itt | Table 3 | In Clinical Patient Vignettes - Kenya, Intervention Kenya versus Control Kenya on Quality of information gathering, for Cognitively Demanding Case vs Standard cases. | p. 10 ✓ “In Kenya we found a positive effect of LLM access for the diagnostic steps when compared to the effect of LLM access on the standard vignettes... no effect for the investigative steps and, as in Indonesia, a negative effect for the management steps” |
-| e_ken_mgmt_int | T2 | T3 vs T2 | out_mgmt | Cognitively Demanding Case vs Standard cases |  | interaction | itt | Table 3 | In Clinical Patient Vignettes - Kenya, Intervention Kenya versus Control Kenya on Quality of management reasoning, for Cognitively Demanding Case vs Standard cases. | p. 10 ✓ “In Kenya we found a positive effect of LLM access for the diagnostic steps when compared to the effect of LLM access on the standard vignettes... no effect for the investigative steps and, as in Indonesia, a negative effect for the management steps” |
+| e_ken_diag_std | T2 | T2 vs C2 | out_diag | Standard cases |  | ai_vs_no_ai | itt | Table 3 | In Clinical Patient Vignettes - Kenya, Intervention Kenya versus Control Kenya on Quality of diagnostic reasoning, for Standard cases. | p. 10 ✓ “In Kenya we found a positive effect of LLM access for the diagnostic steps when compared to the effect of LLM access on the standard vignettes... no effect for the investigative steps and, as in Indonesia, a negative effect for the management steps” |
+| e_ken_invest_std | T2 | T2 vs C2 | out_invest | Standard cases |  | ai_vs_no_ai | itt | Table 3 | In Clinical Patient Vignettes - Kenya, Intervention Kenya versus Control Kenya on Quality of information gathering, for Standard cases. | p. 10 ✓ “In Kenya we found a positive effect of LLM access for the diagnostic steps when compared to the effect of LLM access on the standard vignettes... no effect for the investigative steps and, as in Indonesia, a negative effect for the management steps” |
+| e_ken_mgmt_std | T2 | T2 vs C2 | out_mgmt | Standard cases |  | ai_vs_no_ai | itt | Table 3 | In Clinical Patient Vignettes - Kenya, Intervention Kenya versus Control Kenya on Quality of management reasoning, for Standard cases. | p. 10 ✓ “In Kenya we found a positive effect of LLM access for the diagnostic steps when compared to the effect of LLM access on the standard vignettes... no effect for the investigative steps and, as in Indonesia, a negative effect for the management steps” |
+| e_ken_diag_int | T2 | T2 vs C2 | out_diag | Cognitively Demanding Case vs Standard cases |  | interaction | itt | Table 3 | In Clinical Patient Vignettes - Kenya, Intervention Kenya versus Control Kenya on Quality of diagnostic reasoning, for Cognitively Demanding Case vs Standard cases. | p. 10 ✓ “In Kenya we found a positive effect of LLM access for the diagnostic steps when compared to the effect of LLM access on the standard vignettes... no effect for the investigative steps and, as in Indonesia, a negative effect for the management steps” |
+| e_ken_invest_int | T2 | T2 vs C2 | out_invest | Cognitively Demanding Case vs Standard cases |  | interaction | itt | Table 3 | In Clinical Patient Vignettes - Kenya, Intervention Kenya versus Control Kenya on Quality of information gathering, for Cognitively Demanding Case vs Standard cases. | p. 10 ✓ “In Kenya we found a positive effect of LLM access for the diagnostic steps when compared to the effect of LLM access on the standard vignettes... no effect for the investigative steps and, as in Indonesia, a negative effect for the management steps” |
+| e_ken_mgmt_int | T2 | T2 vs C2 | out_mgmt | Cognitively Demanding Case vs Standard cases |  | interaction | itt | Table 3 | In Clinical Patient Vignettes - Kenya, Intervention Kenya versus Control Kenya on Quality of management reasoning, for Cognitively Demanding Case vs Standard cases. | p. 10 ✓ “In Kenya we found a positive effect of LLM access for the diagnostic steps when compared to the effect of LLM access on the standard vignettes... no effect for the investigative steps and, as in Indonesia, a negative effect for the management steps” |
 | e_idn_qans | T1 | T1 vs C | out_q_ans | full sample |  | ai_vs_no_ai | itt | Table 4 | In Clinical Patient Vignettes - Indonesia, Intervention Indonesia versus Control Indonesia on Quality Per Answer, for full sample. | p. 11 ✓ “Table 4 demonstrates intervention effects on three alternative outcomes.” |
 | e_idn_nans | T1 | T1 vs C | out_n_ans | full sample |  | ai_vs_no_ai | itt | Table 4 | In Clinical Patient Vignettes - Indonesia, Intervention Indonesia versus Control Indonesia on Number of Answers, for full sample. | p. 11 ✓ “Table 4 demonstrates intervention effects on three alternative outcomes.” |
 | e_idn_lessobv | T1 | T1 vs C | out_less_obv | full sample |  | ai_vs_no_ai | itt | Table 4 | In Clinical Patient Vignettes - Indonesia, Intervention Indonesia versus Control Indonesia on Less Obvious Answers, for full sample. | p. 11 ✓ “Table 4 demonstrates intervention effects on three alternative outcomes.” |
-| e_ken_qans | T2 | T3 vs T2 | out_q_ans | full sample |  | ai_vs_no_ai | itt | Table 4 | In Clinical Patient Vignettes - Kenya, Intervention Kenya versus Control Kenya on Quality Per Answer, for full sample. | p. 11 ✓ “Table 4 demonstrates intervention effects on three alternative outcomes.” |
-| e_ken_nans | T2 | T3 vs T2 | out_n_ans | full sample |  | ai_vs_no_ai | itt | Table 4 | In Clinical Patient Vignettes - Kenya, Intervention Kenya versus Control Kenya on Number of Answers, for full sample. | p. 11 ✓ “Table 4 demonstrates intervention effects on three alternative outcomes.” |
-| e_ken_lessobv | T2 | T3 vs T2 | out_less_obv | full sample |  | ai_vs_no_ai | itt | Table 4 | In Clinical Patient Vignettes - Kenya, Intervention Kenya versus Control Kenya on Less Obvious Answers, for full sample. | p. 11 ✓ “Table 4 demonstrates intervention effects on three alternative outcomes.” |
-| e_nld_qans | T3 | T5 vs T4 | out_q_ans | full sample |  | ai_vs_no_ai | itt | Table 4 | In Clinical Patient Vignettes - Netherlands, Intervention Netherlands versus Control Netherlands on Quality Per Answer, for full sample. | p. 11 ✓ “Table 4 demonstrates intervention effects on three alternative outcomes.” |
-| e_nld_nans | T3 | T5 vs T4 | out_n_ans | full sample |  | ai_vs_no_ai | itt | Table 4 | In Clinical Patient Vignettes - Netherlands, Intervention Netherlands versus Control Netherlands on Number of Answers, for full sample. | p. 11 ✓ “Table 4 demonstrates intervention effects on three alternative outcomes.” |
-| e_nld_lessobv | T3 | T5 vs T4 | out_less_obv | full sample |  | ai_vs_no_ai | itt | Table 4 | In Clinical Patient Vignettes - Netherlands, Intervention Netherlands versus Control Netherlands on Less Obvious Answers, for full sample. | p. 11 ✓ “Table 4 demonstrates intervention effects on three alternative outcomes.” |
+| e_ken_qans | T2 | T2 vs C2 | out_q_ans | full sample |  | ai_vs_no_ai | itt | Table 4 | In Clinical Patient Vignettes - Kenya, Intervention Kenya versus Control Kenya on Quality Per Answer, for full sample. | p. 11 ✓ “Table 4 demonstrates intervention effects on three alternative outcomes.” |
+| e_ken_nans | T2 | T2 vs C2 | out_n_ans | full sample |  | ai_vs_no_ai | itt | Table 4 | In Clinical Patient Vignettes - Kenya, Intervention Kenya versus Control Kenya on Number of Answers, for full sample. | p. 11 ✓ “Table 4 demonstrates intervention effects on three alternative outcomes.” |
+| e_ken_lessobv | T2 | T2 vs C2 | out_less_obv | full sample |  | ai_vs_no_ai | itt | Table 4 | In Clinical Patient Vignettes - Kenya, Intervention Kenya versus Control Kenya on Less Obvious Answers, for full sample. | p. 11 ✓ “Table 4 demonstrates intervention effects on three alternative outcomes.” |
+| e_nld_qans | T3 | T3 vs C3 | out_q_ans | full sample |  | ai_vs_no_ai | itt | Table 4 | In Clinical Patient Vignettes - Netherlands, Intervention Netherlands versus Control Netherlands on Quality Per Answer, for full sample. | p. 11 ✓ “Table 4 demonstrates intervention effects on three alternative outcomes.” |
+| e_nld_nans | T3 | T3 vs C3 | out_n_ans | full sample |  | ai_vs_no_ai | itt | Table 4 | In Clinical Patient Vignettes - Netherlands, Intervention Netherlands versus Control Netherlands on Number of Answers, for full sample. | p. 11 ✓ “Table 4 demonstrates intervention effects on three alternative outcomes.” |
+| e_nld_lessobv | T3 | T3 vs C3 | out_less_obv | full sample |  | ai_vs_no_ai | itt | Table 4 | In Clinical Patient Vignettes - Netherlands, Intervention Netherlands versus Control Netherlands on Less Obvious Answers, for full sample. | p. 11 ✓ “Table 4 demonstrates intervention effects on three alternative outcomes.” |
 
 ## b. The exhibits as printed
 
@@ -521,11 +521,11 @@ Cells found on the page: 36/36 (table_cells).
 | task_embodiment | "remote" (p. 6 ✓) |
 | task_notes | null |
 
-**Arm T2**
+**Arm C2**
 
 | field | value |
 |---|---|
-| arm_id | "T2" |
+| arm_id | "C2" |
 | arm_label | "Control Kenya" |
 | is_baseline | true |
 | control_type | "no_ai_concurrent" (p. 6 ✓) |
@@ -542,11 +542,11 @@ Cells found on the page: 36/36 (table_cells).
 | is_agentic | null (p. 6 ✓) |
 | ai_measure | null (p. 6 ✓) |
 
-**Arm T3**
+**Arm T2**
 
 | field | value |
 |---|---|
-| arm_id | "T3" |
+| arm_id | "T2" |
 | arm_label | "Intervention Kenya" |
 | is_baseline | false |
 | control_type | null (p. 6 ✓) |
@@ -575,11 +575,11 @@ Cells found on the page: 36/36 (table_cells).
 | task_embodiment | "remote" (p. 6 ✓) |
 | task_notes | null |
 
-**Arm T4**
+**Arm C3**
 
 | field | value |
 |---|---|
-| arm_id | "T4" |
+| arm_id | "C3" |
 | arm_label | "Control Netherlands" |
 | is_baseline | true |
 | control_type | "no_ai_concurrent" (p. 6 ✓) |
@@ -596,11 +596,11 @@ Cells found on the page: 36/36 (table_cells).
 | is_agentic | null (p. 6 ✓) |
 | ai_measure | null (p. 6 ✓) |
 
-**Arm T5**
+**Arm T3**
 
 | field | value |
 |---|---|
-| arm_id | "T5" |
+| arm_id | "T3" |
 | arm_label | "Intervention Netherlands" |
 | is_baseline | false |
 | control_type | null (p. 6 ✓) |
@@ -649,42 +649,42 @@ Cells found on the page: 36/36 (table_cells).
 | T1 | T1 | C | Number of Answers | full sample |  | main | ✓ | 41 |  |  | 0.491 |  | <0.001 | Table 4, panel Indonesia, col Intervention: Using LLM, row Number of Answers |
 | T1 | C |  | Less Obvious Answers | full sample |  | reference | ✓ | 40 |  |  |  |  |  | Table 4, panel Indonesia, col Intervention: Using LLM, row Less Obvious Answers |
 | T1 | T1 | C | Less Obvious Answers | full sample |  | main | ✓ | 41 |  |  | 0.294 |  | <0.001 | Table 4, panel Indonesia, col Intervention: Using LLM, row Less Obvious Answers |
-| T2 | T2 |  | Quality of diagnostic reasoning | full sample |  | reference | ✓ | 30 |  |  |  |  |  | Table 2, panel Kenya, col Intervention: Using LLM, row Diagnostic Steps |
-| T2 | T3 | T2 | Quality of diagnostic reasoning | full sample |  | main | ✓ | 30 |  |  | 15.1 |  | <0.001 | Table 2, panel Kenya, col Intervention: Using LLM, row Diagnostic Steps |
-| T2 | T2 |  | Quality of information gathering | full sample |  | reference | ✓ | 30 |  |  |  |  |  | Table 2, panel Kenya, col Intervention: Using LLM, row Investigative Steps |
-| T2 | T3 | T2 | Quality of information gathering | full sample |  | main | ✓ | 30 |  |  | 17.1 |  | <0.001 | Table 2, panel Kenya, col Intervention: Using LLM, row Investigative Steps |
-| T2 | T2 |  | Quality of management reasoning | full sample |  | reference | ✓ | 30 |  |  |  |  |  | Table 2, panel Kenya, col Intervention: Using LLM, row Management Steps |
-| T2 | T3 | T2 | Quality of management reasoning | full sample |  | main | ✓ | 30 |  |  | 27.3 |  | <0.001 | Table 2, panel Kenya, col Intervention: Using LLM, row Management Steps |
-| T2 | T2 |  | Quality of diagnostic reasoning | Standard cases |  | reference | ✓ | 30 |  |  |  |  |  | Table 3, panel Kenya - Diagnostic Steps, col Intervention: Using LLM, row Intervention: Using LLM |
-| T2 | T3 | T2 | Quality of diagnostic reasoning | Standard cases |  | main | ✓ | 30 |  |  | 14.8 |  | <0.001 | Table 3, panel Kenya - Diagnostic Steps, col Intervention: Using LLM, row Intervention: Using LLM |
-| T2 | T2 |  | Quality of information gathering | Standard cases |  | reference | ✓ | 30 |  |  |  |  |  | Table 3, panel Kenya - Investigative Steps, col Intervention: Using LLM, row Intervention: Using LLM |
-| T2 | T3 | T2 | Quality of information gathering | Standard cases |  | main | ✓ | 30 |  |  | 16.8 |  | <0.001 | Table 3, panel Kenya - Investigative Steps, col Intervention: Using LLM, row Intervention: Using LLM |
-| T2 | T2 |  | Quality of management reasoning | Standard cases |  | reference | ✓ | 30 |  |  |  |  |  | Table 3, panel Kenya - Management Steps, col Intervention: Using LLM, row Intervention: Using LLM |
-| T2 | T3 | T2 | Quality of management reasoning | Standard cases |  | main | ✓ | 30 |  |  | 27.1 |  | <0.001 | Table 3, panel Kenya - Management Steps, col Intervention: Using LLM, row Intervention: Using LLM |
-| T2 | T2 |  | Quality of diagnostic reasoning | Cognitively Demanding Case vs Standard cases |  | reference | ✓ | 30 |  |  |  |  |  | Table 3, panel Kenya - Diagnostic Steps, col Intervention: Using LLM, row Intervention*Cognitively Demanding Case |
-| T2 | T3 | T2 | Quality of diagnostic reasoning | Cognitively Demanding Case vs Standard cases |  | main | ✓ | 30 |  |  | 13.2 |  | <0.001 | Table 3, panel Kenya - Diagnostic Steps, col Intervention: Using LLM, row Intervention*Cognitively Demanding Case |
-| T2 | T2 |  | Quality of information gathering | Cognitively Demanding Case vs Standard cases |  | reference | ✓ | 30 |  |  |  |  |  | Table 3, panel Kenya - Investigative Steps, col Intervention: Using LLM, row Intervention*Cognitively Demanding Case |
-| T2 | T3 | T2 | Quality of information gathering | Cognitively Demanding Case vs Standard cases |  | main | ✓ | 30 |  |  | 0.5 |  | 1.0 | Table 3, panel Kenya - Investigative Steps, col Intervention: Using LLM, row Intervention*Cognitively Demanding Case |
-| T2 | T2 |  | Quality of management reasoning | Cognitively Demanding Case vs Standard cases |  | reference | ✓ | 30 |  |  |  |  |  | Table 3, panel Kenya - Management Steps, col Intervention: Using LLM, row Intervention*Cognitively Demanding Case |
-| T2 | T3 | T2 | Quality of management reasoning | Cognitively Demanding Case vs Standard cases |  | main | ✓ | 30 |  |  | -12.1 |  | 0.006 | Table 3, panel Kenya - Management Steps, col Intervention: Using LLM, row Intervention*Cognitively Demanding Case |
-| T2 | T2 |  | Quality Per Answer | full sample |  | reference | ✓ | 30 |  |  |  |  |  | Table 4, panel Kenya, col Intervention: Using LLM, row Quality Per Answer |
-| T2 | T3 | T2 | Quality Per Answer | full sample |  | main | ✓ | 30 |  |  | -0.002 |  | 0.77 | Table 4, panel Kenya, col Intervention: Using LLM, row Quality Per Answer |
-| T2 | T2 |  | Number of Answers | full sample |  | reference | ✓ | 30 |  |  |  |  |  | Table 4, panel Kenya, col Intervention: Using LLM, row Number of Answers |
-| T2 | T3 | T2 | Number of Answers | full sample |  | main | ✓ | 30 |  |  | 0.800 |  | <0.001 | Table 4, panel Kenya, col Intervention: Using LLM, row Number of Answers |
-| T2 | T2 |  | Less Obvious Answers | full sample |  | reference | ✓ | 30 |  |  |  |  |  | Table 4, panel Kenya, col Intervention: Using LLM, row Less Obvious Answers |
-| T2 | T3 | T2 | Less Obvious Answers | full sample |  | main | ✓ | 30 |  |  | 0.259 |  | <0.001 | Table 4, panel Kenya, col Intervention: Using LLM, row Less Obvious Answers |
-| T3 | T4 |  | Quality of diagnostic reasoning | full sample |  | reference | ✓ | 58 |  |  |  |  |  | Table 2, panel Netherlands, col Intervention: Using LLM, row Diagnostic Steps |
-| T3 | T5 | T4 | Quality of diagnostic reasoning | full sample |  | main | ✓ | 50 |  |  | 1.4 |  | 1.0 | Table 2, panel Netherlands, col Intervention: Using LLM, row Diagnostic Steps |
-| T3 | T4 |  | Quality of information gathering | full sample |  | reference | ✓ | 58 |  |  |  |  |  | Table 2, panel Netherlands, col Intervention: Using LLM, row Investigative Steps |
-| T3 | T5 | T4 | Quality of information gathering | full sample |  | main | ✓ | 50 |  |  | 11.9 |  | <0.001 | Table 2, panel Netherlands, col Intervention: Using LLM, row Investigative Steps |
-| T3 | T4 |  | Quality of management reasoning | full sample |  | reference | ✓ | 58 |  |  |  |  |  | Table 2, panel Netherlands, col Intervention: Using LLM, row Management Steps |
-| T3 | T5 | T4 | Quality of management reasoning | full sample |  | main | ✓ | 50 |  |  | 12.3 |  | <0.001 | Table 2, panel Netherlands, col Intervention: Using LLM, row Management Steps |
-| T3 | T4 |  | Quality Per Answer | full sample |  | reference | ✓ | 58 |  |  |  |  |  | Table 4, panel Netherlands, col Intervention: Using LLM, row Quality Per Answer |
-| T3 | T5 | T4 | Quality Per Answer | full sample |  | main | ✓ | 50 |  |  | -0.006 |  | 0.11 | Table 4, panel Netherlands, col Intervention: Using LLM, row Quality Per Answer |
-| T3 | T4 |  | Number of Answers | full sample |  | reference | ✓ | 58 |  |  |  |  |  | Table 4, panel Netherlands, col Intervention: Using LLM, row Number of Answers |
-| T3 | T5 | T4 | Number of Answers | full sample |  | main | ✓ | 50 |  |  | 0.359 |  | <0.001 | Table 4, panel Netherlands, col Intervention: Using LLM, row Number of Answers |
-| T3 | T4 |  | Less Obvious Answers | full sample |  | reference | ✓ | 58 |  |  |  |  |  | Table 4, panel Netherlands, col Intervention: Using LLM, row Less Obvious Answers |
-| T3 | T5 | T4 | Less Obvious Answers | full sample |  | main | ✓ | 50 |  |  | 0.146 |  | <0.001 | Table 4, panel Netherlands, col Intervention: Using LLM, row Less Obvious Answers |
+| T2 | C2 |  | Quality of diagnostic reasoning | full sample |  | reference | ✓ | 30 |  |  |  |  |  | Table 2, panel Kenya, col Intervention: Using LLM, row Diagnostic Steps |
+| T2 | T2 | C2 | Quality of diagnostic reasoning | full sample |  | main | ✓ | 30 |  |  | 15.1 |  | <0.001 | Table 2, panel Kenya, col Intervention: Using LLM, row Diagnostic Steps |
+| T2 | C2 |  | Quality of information gathering | full sample |  | reference | ✓ | 30 |  |  |  |  |  | Table 2, panel Kenya, col Intervention: Using LLM, row Investigative Steps |
+| T2 | T2 | C2 | Quality of information gathering | full sample |  | main | ✓ | 30 |  |  | 17.1 |  | <0.001 | Table 2, panel Kenya, col Intervention: Using LLM, row Investigative Steps |
+| T2 | C2 |  | Quality of management reasoning | full sample |  | reference | ✓ | 30 |  |  |  |  |  | Table 2, panel Kenya, col Intervention: Using LLM, row Management Steps |
+| T2 | T2 | C2 | Quality of management reasoning | full sample |  | main | ✓ | 30 |  |  | 27.3 |  | <0.001 | Table 2, panel Kenya, col Intervention: Using LLM, row Management Steps |
+| T2 | C2 |  | Quality of diagnostic reasoning | Standard cases |  | reference | ✓ | 30 |  |  |  |  |  | Table 3, panel Kenya - Diagnostic Steps, col Intervention: Using LLM, row Intervention: Using LLM |
+| T2 | T2 | C2 | Quality of diagnostic reasoning | Standard cases |  | main | ✓ | 30 |  |  | 14.8 |  | <0.001 | Table 3, panel Kenya - Diagnostic Steps, col Intervention: Using LLM, row Intervention: Using LLM |
+| T2 | C2 |  | Quality of information gathering | Standard cases |  | reference | ✓ | 30 |  |  |  |  |  | Table 3, panel Kenya - Investigative Steps, col Intervention: Using LLM, row Intervention: Using LLM |
+| T2 | T2 | C2 | Quality of information gathering | Standard cases |  | main | ✓ | 30 |  |  | 16.8 |  | <0.001 | Table 3, panel Kenya - Investigative Steps, col Intervention: Using LLM, row Intervention: Using LLM |
+| T2 | C2 |  | Quality of management reasoning | Standard cases |  | reference | ✓ | 30 |  |  |  |  |  | Table 3, panel Kenya - Management Steps, col Intervention: Using LLM, row Intervention: Using LLM |
+| T2 | T2 | C2 | Quality of management reasoning | Standard cases |  | main | ✓ | 30 |  |  | 27.1 |  | <0.001 | Table 3, panel Kenya - Management Steps, col Intervention: Using LLM, row Intervention: Using LLM |
+| T2 | C2 |  | Quality of diagnostic reasoning | Cognitively Demanding Case vs Standard cases |  | reference | ✓ | 30 |  |  |  |  |  | Table 3, panel Kenya - Diagnostic Steps, col Intervention: Using LLM, row Intervention*Cognitively Demanding Case |
+| T2 | T2 | C2 | Quality of diagnostic reasoning | Cognitively Demanding Case vs Standard cases |  | main | ✓ | 30 |  |  | 13.2 |  | <0.001 | Table 3, panel Kenya - Diagnostic Steps, col Intervention: Using LLM, row Intervention*Cognitively Demanding Case |
+| T2 | C2 |  | Quality of information gathering | Cognitively Demanding Case vs Standard cases |  | reference | ✓ | 30 |  |  |  |  |  | Table 3, panel Kenya - Investigative Steps, col Intervention: Using LLM, row Intervention*Cognitively Demanding Case |
+| T2 | T2 | C2 | Quality of information gathering | Cognitively Demanding Case vs Standard cases |  | main | ✓ | 30 |  |  | 0.5 |  | 1.0 | Table 3, panel Kenya - Investigative Steps, col Intervention: Using LLM, row Intervention*Cognitively Demanding Case |
+| T2 | C2 |  | Quality of management reasoning | Cognitively Demanding Case vs Standard cases |  | reference | ✓ | 30 |  |  |  |  |  | Table 3, panel Kenya - Management Steps, col Intervention: Using LLM, row Intervention*Cognitively Demanding Case |
+| T2 | T2 | C2 | Quality of management reasoning | Cognitively Demanding Case vs Standard cases |  | main | ✓ | 30 |  |  | -12.1 |  | 0.006 | Table 3, panel Kenya - Management Steps, col Intervention: Using LLM, row Intervention*Cognitively Demanding Case |
+| T2 | C2 |  | Quality Per Answer | full sample |  | reference | ✓ | 30 |  |  |  |  |  | Table 4, panel Kenya, col Intervention: Using LLM, row Quality Per Answer |
+| T2 | T2 | C2 | Quality Per Answer | full sample |  | main | ✓ | 30 |  |  | -0.002 |  | 0.77 | Table 4, panel Kenya, col Intervention: Using LLM, row Quality Per Answer |
+| T2 | C2 |  | Number of Answers | full sample |  | reference | ✓ | 30 |  |  |  |  |  | Table 4, panel Kenya, col Intervention: Using LLM, row Number of Answers |
+| T2 | T2 | C2 | Number of Answers | full sample |  | main | ✓ | 30 |  |  | 0.800 |  | <0.001 | Table 4, panel Kenya, col Intervention: Using LLM, row Number of Answers |
+| T2 | C2 |  | Less Obvious Answers | full sample |  | reference | ✓ | 30 |  |  |  |  |  | Table 4, panel Kenya, col Intervention: Using LLM, row Less Obvious Answers |
+| T2 | T2 | C2 | Less Obvious Answers | full sample |  | main | ✓ | 30 |  |  | 0.259 |  | <0.001 | Table 4, panel Kenya, col Intervention: Using LLM, row Less Obvious Answers |
+| T3 | C3 |  | Quality of diagnostic reasoning | full sample |  | reference | ✓ | 58 |  |  |  |  |  | Table 2, panel Netherlands, col Intervention: Using LLM, row Diagnostic Steps |
+| T3 | T3 | C3 | Quality of diagnostic reasoning | full sample |  | main | ✓ | 50 |  |  | 1.4 |  | 1.0 | Table 2, panel Netherlands, col Intervention: Using LLM, row Diagnostic Steps |
+| T3 | C3 |  | Quality of information gathering | full sample |  | reference | ✓ | 58 |  |  |  |  |  | Table 2, panel Netherlands, col Intervention: Using LLM, row Investigative Steps |
+| T3 | T3 | C3 | Quality of information gathering | full sample |  | main | ✓ | 50 |  |  | 11.9 |  | <0.001 | Table 2, panel Netherlands, col Intervention: Using LLM, row Investigative Steps |
+| T3 | C3 |  | Quality of management reasoning | full sample |  | reference | ✓ | 58 |  |  |  |  |  | Table 2, panel Netherlands, col Intervention: Using LLM, row Management Steps |
+| T3 | T3 | C3 | Quality of management reasoning | full sample |  | main | ✓ | 50 |  |  | 12.3 |  | <0.001 | Table 2, panel Netherlands, col Intervention: Using LLM, row Management Steps |
+| T3 | C3 |  | Quality Per Answer | full sample |  | reference | ✓ | 58 |  |  |  |  |  | Table 4, panel Netherlands, col Intervention: Using LLM, row Quality Per Answer |
+| T3 | T3 | C3 | Quality Per Answer | full sample |  | main | ✓ | 50 |  |  | -0.006 |  | 0.11 | Table 4, panel Netherlands, col Intervention: Using LLM, row Quality Per Answer |
+| T3 | C3 |  | Number of Answers | full sample |  | reference | ✓ | 58 |  |  |  |  |  | Table 4, panel Netherlands, col Intervention: Using LLM, row Number of Answers |
+| T3 | T3 | C3 | Number of Answers | full sample |  | main | ✓ | 50 |  |  | 0.359 |  | <0.001 | Table 4, panel Netherlands, col Intervention: Using LLM, row Number of Answers |
+| T3 | C3 |  | Less Obvious Answers | full sample |  | reference | ✓ | 58 |  |  |  |  |  | Table 4, panel Netherlands, col Intervention: Using LLM, row Less Obvious Answers |
+| T3 | T3 | C3 | Less Obvious Answers | full sample |  | main | ✓ | 50 |  |  | 0.146 |  | <0.001 | Table 4, panel Netherlands, col Intervention: Using LLM, row Less Obvious Answers |
 
 ### Checks: 31 failing, 133 warnings
 
@@ -784,9 +784,9 @@ Cells found on the page: 36/36 (table_cells).
 ## Stability across runs (primary vs r2)
 
 - tasks: 3 of 3 aligned (3 in r2); arms 6 of 6; outcomes 6 of 6
-- estimands: 30 in both runs, 0 only here, 0 only in r2
-- estimates: 0 stable, 30 with a differing field, 0 without a counterpart in r2, 0 extra in r2
-- design cells equal: study 14/14, tasks 6/12, arms 48/48
+- estimands: 12 in both runs, 18 only here, 18 only in r2
+- estimates: 0 stable, 30 with a differing field, 0 without a counterpart in r2, 0 extra in r2 (18 matched by their cell under another estimand)
+- design cells equal: study 14/14, tasks 6/12, arms 32/32
 - design cells over 0 runs and the primary: 68 agree, 6 settled by a majority (uncertainty marker), 0 unsettled (for a coder)
 
 Disagreements:

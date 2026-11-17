@@ -236,22 +236,24 @@ ESTIMANDS_SCHEMA = {"type": "object", "properties": {
     "outcomes": {"type": "array", "items": {"type": "object", "properties": _q({
         "outcome_id": {"type": "string"}, "measure": {"type": "string"}, "unit": {"type": ["string", "null"]},
         "direction": {"type": "string"}, "how_measured": {"type": "string"}, "finding_type": {"type": "string"},
-        "measure_kind": {"type": ["string", "null"]}, "outcome_class": {"type": "string"}, "measured_on": {"type": "string"}}),
-        "required": ["outcome_id", "measure", "unit", "direction", "how_measured", "finding_type", "measure_kind", "outcome_class", "measured_on", "quote", "page"]}},
+        "measure_kind": {"type": ["string", "null"]}, "outcome_class": {"type": "string"}, "measured_on": {"type": "string"},
+        "finding_type_proposed": {"type": ["string", "null"]}, "measure_kind_proposed": {"type": ["string", "null"]}}),
+        "required": ["outcome_id", "measure", "unit", "direction", "how_measured", "finding_type", "measure_kind", "outcome_class", "measured_on",
+                     "finding_type_proposed", "measure_kind_proposed", "quote", "page"]}},
     "estimands": {"type": "array", "items": {"type": "object", "properties": _q({
         "estimand_id": {"type": "string"}, "task_id": {"type": "string"}, "arm_id": {"type": "string"},
         "vs_arm_id": {"type": "string"}, "outcome_id": {"type": "string"}, "subgroup": {"type": "string"},
-        "horizon": {"type": ["string", "null"]}, "contrast_type": {"type": "string"}, "estimand_type": {"type": "string"},
+        "horizon": {"type": ["string", "null"]}, "contrast_type": {"type": "string"}, "contrast_type_proposed": {"type": ["string", "null"]},
         "exhibits": {"type": "array", "items": {"type": "string"}}, "statement": {"type": "string"}}),
         "required": ["estimand_id", "task_id", "arm_id", "vs_arm_id", "outcome_id", "subgroup", "horizon", "contrast_type",
-                     "estimand_type", "exhibits", "statement", "quote", "page"]}}},
+                     "contrast_type_proposed", "exhibits", "statement", "quote", "page"]}}},
     "required": ["tasks", "arms", "outcomes", "estimands"]}
 
 
 def estimands_prompt():
     codes = "\n".join(f"- `{name}`{where}: {T.help_text(name, level)}" for name, level, where in [
         ("control_type", "arm", " (the reference arm; null on the others)"), ("contrast_type", "result", ""),
-        ("estimand_type", "result", ""), ("direction", "result", ""), ("finding_type", "result", ""),
+        ("direction", "result", ""), ("finding_type", "result", ""),
         ("measure_kind", "result", " (a performance outcome only; null for the other classes)"),
         ("outcome_class", "result", ""), ("measured_on", "result", "")])
     return """# What the paper estimates — pass a
@@ -268,13 +270,23 @@ Units:
   pre-treatment round and a post-treatment round of the same kind of work by the same sample,
   a later task of the same kind, a follow-up survey two weeks or two months on, are horizons of
   the one task whose sample they measure; a paper with one kind of work and one sample has one
-  task. Ids T1, T2 … in the paper's order; `sample` says who did it.
+  task. A replication of the same work with new participants is a second task; parts of one
+  assignment scored separately are one task. Ids T1, T2 … in the paper's order; `sample` says
+  who did it.
 - An **arm** is a condition of a task: the reference arm first (the arm the others are
   compared with; `is_reference` true, `control_type` says what it is), then one treatment arm
   per AI condition, in the paper's order. Ids C for the reference arm, then T1, T2 …; an arm
   that serves several tasks lists them all in `task_ids`. Say what the arm got (`treatment`),
   who was in it (`sample`) and how many (`n`, as printed, with `n_quote` the sentence or
-  table row that prints that number and `n_page`; all three null when not stated).
+  table row that prints that number and `n_page`; all three null when not stated). A task may
+  have two reference arms (a no-AI control beside a placebo tool, say): ids C and C2, each
+  `is_reference` true with its own `control_type`, and every estimand names the one it is
+  compared with. In a one-group before-and-after design the before period is the reference
+  arm (`control_type` no_ai_prior). When the AI is taken away (a ban, an outage, the end of a
+  trial or of access), the period or group with the AI is the treatment arm whatever the
+  paper calls it, and the reference arm's `control_type` is no_ai_after. Subgroups are not
+  arms: juniors and seniors in one condition are one arm, and their split is a subgroup of
+  the estimand.
 - An **outcome** is a measure the paper reports with a contrast between arms and takes while
   the treatment arm has the AI in use: work performance, time, quality, behaviour, use of the
   tool, self-reports, labour-market outcomes — every one, with its unit, which side is better
@@ -289,17 +301,30 @@ Units:
   and one horizon (null when there is one point of measurement, else the occasion as the
   paper names it: "task 1 (pre-treatment)", "task 2 (post-treatment)", "2-week follow-up"). List every combination the paper reports an estimate for —
   every subgroup split and every horizon included — and nothing the paper does not estimate.
+  One comparison is one estimand however many exhibits report it: the same arm, reference
+  arm, outcome, subgroup and horizon reported in a table and again in a figure or in the text
+  is listed once, with every exhibit in `exhibits`. `vs_arm_id` is never the arm itself. An
+  interaction (the AI effect by gender, say) is its own estimand whose `subgroup` names the
+  two groups compared.
   `statement`: one sentence of the form "In <task>, <arm> versus <reference arm> on
   <outcome>[, for <subgroup>][, at <horizon>]". `exhibits`: the ids of the tables and figures
   that hold its estimates (from the headers given; empty when the estimate is only in the
   text).
 
-Every unit carries `quote`: the verbatim sentence (10 to 80 words, from one page, no
+Every unit carries `quote`: the verbatim sentence (10 to 40 words, from one page, no
 paraphrase, no ellipsis) that establishes it — for an estimand, the sentence that says this
 comparison is made or reported — and its `page`.
 
-Codes, exactly as written (choose `other` only where the code list says so):
+Codes, exactly as written. Where a code list allows `other`, use it only when no code fits,
+and put the paper's own term in the `_proposed` field beside it (`contrast_type_proposed` on
+an estimand, `finding_type_proposed` and `measure_kind_proposed` on an outcome); `_proposed`
+is null otherwise, and a code is never invented:
 """ + codes + """
+
+Before answering, go once more over every table and figure caption and every heading of the
+results section: each outcome they name that is measured while the AI is in use — use of the
+tool, satisfaction, trust, compliance, attrition when the paper reports it as an outcome —
+needs its outcome and its estimands in the list.
 
 The abstract is withheld; the list rests on what was done and found.
 """
@@ -316,6 +341,24 @@ def derive_findings(es):
         f = T.KIND_FINDING.get(o.get("measure_kind"))
         if f and o.get("finding_type") != f:
             o["finding_type_model"], o["finding_type"] = o.get("finding_type"), f
+    return es
+
+
+PREFERRED_CONTRAST = ("ai_vs_no_ai", "pre_vs_post", "ai_vs_ai", "ai_variant", "dose", "vs_benchmark", "human_ai_vs_ai")
+
+
+def derive_contrast(es):
+    """An estimand's contrast type follows from what its reference arm is (checks.CONTRAST_FOR); the
+    model's answer is kept in contrast_type_model when it differed. A row-own contrast (interaction,
+    association) stands as the model said, and so does an estimand whose reference arm has no
+    control type (17 Nov 2026: code, not prompt)."""
+    ref = {a["arm_id"]: a.get("control_type") for a in es.get("arms") or [] if a.get("is_reference")}
+    for e in es.get("estimands") or []:
+        allowed = C.CONTRAST_FOR.get(ref.get(e.get("vs_arm_id")))
+        ct = e.get("contrast_type")
+        if not allowed or ct in ("interaction", "association") or ct in allowed:
+            continue
+        e["contrast_type_model"], e["contrast_type"] = ct, next(c for c in PREFERRED_CONTRAST if c in allowed)
     return es
 
 
@@ -338,11 +381,11 @@ def estimands_text(es):
                    f"{'REFERENCE (' + str(a.get('control_type')) + '); ' if a.get('is_reference') else ''}got: {a['treatment']}; sample: {a['sample']}; n = {a.get('n')}")
     out.append("## Outcomes")
     for o in es.get("outcomes") or []:
-        out.append(f"- {o['outcome_id']}: {o['measure']} [{o.get('unit')}], better = {o.get('direction')}; {o['how_measured']}")
+        out.append(f"- {o['outcome_id']}: {o['measure']} [{o.get('unit')}], class = {o.get('outcome_class')}, better = {o.get('direction')}; {o['how_measured']}")
     out.append("## Estimands")
     for e in es.get("estimands") or []:
         out.append(f"- {e['estimand_id']}: task {e['task_id']}, {e['arm_id']} vs {e['vs_arm_id']}, outcome {e['outcome_id']}, "
-                   f"subgroup: {e['subgroup']}, horizon: {e.get('horizon')}, exhibits: {', '.join(e.get('exhibits') or []) or '—'}. {e['statement']}")
+                   f"subgroup: {e['subgroup']}, horizon: {e.get('horizon')}, contrast: {e.get('contrast_type')}, exhibits: {', '.join(e.get('exhibits') or []) or '—'}. {e['statement']}")
     return "\n".join(out)
 
 
@@ -352,7 +395,7 @@ def tasks_arms_text(es):
         out.append(f"- task {t['task_id']}: {t['name']} — {t['description']} (sample: {t['sample']})")
         for a in es.get("arms") or []:
             if t["task_id"] in (a.get("task_ids") or []):
-                out.append(f"    - arm {a['arm_id']}: {a['label']}{' (the reference arm)' if a.get('is_reference') else ''}; got: {a['treatment']}; sample: {a['sample']}; n = {a.get('n')}")
+                out.append(f"    - arm {a['arm_id']}: {a['label']}{' (the reference arm; control_type ' + str(a.get('control_type')) + ', given: copy it)' if a.get('is_reference') else ''}; got: {a['treatment']}; sample: {a['sample']}; n = {a.get('n')}")
     return "\n".join(out)
 
 
@@ -371,12 +414,15 @@ ESTIMATES_SCHEMA = {"type": "object", "properties": {
         "n_ref": _INT, "mean_ref": _NUM, "sd_ref": _NUM, "n_treat": _INT, "mean_treat": _NUM, "sd_treat": _NUM, "n_obs": _INT,
         "effect_reported": _STR, "effect_value": _NUM, "effect_type": _STR, "effect_units": _STR,
         "se": _NUM, "ci_low": _NUM, "ci_high": _NUM, "p_value": _NUM, "p_reported": _STR, "statistic": _STR, "cluster_level": _STR,
+        "estimand_type": {"type": "string"}, "effect_type_proposed": _STR, "cell_as_printed": _STR, "se_cell_as_printed": _STR,
+        "sign_as_printed": _STR,
         "quote": {"type": "string"}, "page": {"type": "integer"}, "text_quote": _STR, "text_page": _INT},
         "required": ["estimate_id", "estimand_id", "role", "why_role", "source", "specification", "n_ref", "mean_ref", "sd_ref",
                      "n_treat", "mean_treat", "sd_treat", "n_obs", "effect_reported", "effect_value", "effect_type", "effect_units",
-                     "se", "ci_low", "ci_high", "p_value", "p_reported", "statistic", "cluster_level", "quote", "page", "text_quote", "text_page"]}},
+                     "se", "ci_low", "ci_high", "p_value", "p_reported", "statistic", "cluster_level", "estimand_type", "effect_type_proposed",
+                     "cell_as_printed", "se_cell_as_printed", "sign_as_printed", "quote", "page", "text_quote", "text_page"]}},
     "unmatched_estimands": {"type": "array", "items": {"type": "object", "properties": {
-        "estimand_id": {"type": "string"}, "why": {"type": "string"}}, "required": ["estimand_id", "why"]}},
+        "estimand_id": {"type": "string"}, "reason": {"type": "string"}, "why": {"type": "string"}}, "required": ["estimand_id", "reason", "why"]}},
     "orphan_numbers": {"type": "array", "items": {"type": "object", "properties": {
         "exhibit": {"type": "string"}, "where": {"type": "string"}, "seems_to_estimate": {"type": "string"}},
         "required": ["exhibit", "where", "seems_to_estimate"]}}},
@@ -399,6 +445,13 @@ or a different exhibit reporting the same quantity are each an estimate. Estimat
 same task, arm, reference arm, outcome, subgroup and horizon belong to the same estimand,
 whatever exhibit they come from.
 
+Not an estimate, so nothing is listed for them: balance checks and baseline comparisons of
+covariates, manipulation checks, covariate and constant coefficients, first stages, sample
+descriptives that compare no arms on an outcome, and the AI's own performance unless the AI
+alone is an arm. Per-arm levels printed without a test — a reference-arm mean and a
+treatment-arm mean — are an estimate of their estimand with the effect fields null, never an
+unmatched estimand.
+
 One estimate, wherever it is reported: an estimate printed in an exhibit and stated again in
 the text is ONE estimate — `source` names the exhibit, the numbers come from the exhibit, and
 `text_quote` holds the sentence that states it (with `text_page`); a value the sentence adds
@@ -411,17 +464,25 @@ sentence and `text_quote` null.
   the results section, the introduction or the discussion states (usually the column of the
   main table the text quotes); `supporting` for another specification presented alongside it
   in the main text; `robustness` for a check (an appendix table, an alternative estimator, a
-  sample restriction, a placebo). Exactly one `main` per estimand that has an estimate.
-  `why_role`: the sentence of the text that makes it the main one, or the reason in a few
-  words.
+  sample restriction, a placebo). Exactly one `main` per estimand that has an estimate. When
+  the text singles none out, the full-sample estimate in the first column of the main-text
+  table that carries the paper's preferred controls is `main`, the other columns of that
+  table are `supporting`, and appendix tables, other estimators and other samples are
+  `robustness`. `why_role`: the sentence of the text that makes it the main one, or the
+  reason in a few words.
 - `source`: where the numbers sit — `exhibit` the table or figure id as printed, or "text";
   `panel`, `column` and `row` as printed (the column header, the row label), null where there
   is none; `page`.
 - The numbers, each as printed: `n_ref`, `mean_ref`, `sd_ref` for the reference arm and
-  `n_treat`, `mean_treat`, `sd_treat` for the treatment arm when the exhibit gives them;
-  `n_obs` the observations behind the estimate when they differ from people (tasks ×
-  participants); `effect_reported` the effect exactly as printed (stars included) and
-  `effect_value` as a number; `effect_type` (codes below) and `effect_units` (minutes, SDs,
+  `n_treat`, `mean_treat`, `sd_treat` for the treatment arm when the exhibit gives them — the
+  reference arm's mean is the control mean, the dependent-variable mean or the pre-period
+  mean printed for the same column or panel, never one taken from another specification, and
+  `n_ref` and `n_treat` are filled only when the exhibit prints a count per arm;
+  `n_obs` the observations behind the estimate, from the Observations row of the same column,
+  when they differ from people (tasks × participants); `effect_reported` the effect exactly as
+  printed (stars included) and `effect_value` as a number; `effect_type` (codes below; a raw
+  difference of means is mean_difference; `other` only with the paper's own term in
+  `effect_type_proposed`, null otherwise) and `effect_units` (minutes, SDs,
   percent, log points, percentage points); `se`, `ci_low`, `ci_high`, `p_value`, and
   `p_reported` for what is printed when it is an inequality or stars ("<0.01", "***");
   `statistic` the test statistic as printed ("t = 3.2"); `cluster_level` what the standard
@@ -431,13 +492,29 @@ sentence and `text_quote` null.
   weighting), in a few words.
 - `quote`: the table row or the sentence the numbers are copied from, as printed, with its
   `page`.
+- `cell_as_printed`: the cell the effect was copied from, character for character ("−0.75***",
+  "0.12 (0.05)"), and `se_cell_as_printed` the cell or bracket the standard error came from;
+  both null for an estimate the text alone reports.
+- `estimand_type`: itt when the estimate compares the arms as assigned (the default for a
+  randomised comparison), tot when it is scaled to compliers or to actual use (an IV, a LATE),
+  per_protocol when non-compliers are dropped, not_applicable when the contrast is not a
+  treatment effect (an association, a benchmark).
+- `sign_as_printed`: effect_of_ai when the printed coefficient is the effect of having the
+  AI, effect_of_removal when the paper's coefficient is the effect of losing it (a ban, an
+  outage, an indicator for the period without the tool); null when the comparison is not with
+  a no-AI arm. The sign is never changed here.
 
-Then `unmatched_estimands`: estimands for which the exhibits hold no number, with why; and
+Then `unmatched_estimands`: estimands for which the exhibits hold no number, each with `why`
+and a `reason` code — figure_no_numbers (a figure that prints no number for it; a bar without
+a printed label is not a number), online_appendix (the paper points to material that is not
+in the text), text_without_number (the comparison is described but no number is printed),
+not_estimated (the comparison is named but never estimated), transcription_gap (the exhibit
+should hold it and the transcription lacks it), other; and
 `orphan_numbers`: effect estimates in the exhibits that belong to no listed estimand
 (exhibit, row and column, what they seem to estimate) — they show where the list of
 estimands is incomplete. Treatment-effect rows of a table are never left orphaned silently.
 
-Codes for `effect_type`: """ + T.help_text("effect_type", "result") + "\n"
+Codes for `effect_type`: """ + T.help_text("effect_type", "result") + "\n\nCodes for `estimand_type`: " + T.help_text("estimand_type", "result") + "\n"
 
 
 def verify_estimates(em, pages, rpages):
@@ -498,35 +575,68 @@ asks for.
   on an arm) as high, medium or low with a short note, as the codebook's Confidence section
   says.
 - A category field takes one of the codes listed in the codebook, exactly as written, or
-  `other` where the field is open. A value the paper does not give is null, never a guess;
-  every quote is verbatim, from one page.
+  `other` where the field is open. A value the paper does not give is null with an empty
+  quote, never a guess and never a placeholder word ("not stated", "unclear", "n/a") written
+  into a field; every quote is verbatim, from one page.
+- The reference arm's `control_type` is given in the user message: copy it.
 """
 
 
 def design_prompt():
     head = S.HEAD.replace("and you fill its record: the study variables, the tasks the\nparticipants performed, the arms of each task (the reference arm included) and one result\nrow per arm, outcome measure, subgroup and horizon.",
                           "and you fill the study, task and arm variables of its record — pass d of a split extraction;\nthe result rows are mapped from the paper's exhibits in another pass.")
-    return head + S.codebook_text() + DESIGN_ANSWER
+    return head + S.codebook_text("design") + DESIGN_ANSWER
 
 
 # ------------------------------------------------------------------ the prompt version
 
+INPUTS_VERSION = "2"        # the user-message formatters (estimands_text, exhibits_text, tasks_arms_text): bumped when their content changes
+
+
 def split_hash():
     """The version of passes b, a and c (the design pass has its own: a codebook change re-runs it alone)."""
-    blob = json.dumps([EXHIBITS_PROMPT, EXHIBITS_SCHEMA, estimands_prompt(), ESTIMANDS_SCHEMA, estimates_prompt(), ESTIMATES_SCHEMA, MODEL], sort_keys=True)
+    blob = json.dumps([EXHIBITS_PROMPT, EXHIBITS_SCHEMA, estimands_prompt(), ESTIMANDS_SCHEMA, estimates_prompt(), ESTIMATES_SCHEMA, MODEL, INPUTS_VERSION], sort_keys=True)
     return hashlib.sha256(blob.encode()).hexdigest()[:10]
 
 
 def design_hash():
-    return hashlib.sha256(json.dumps([design_prompt(), DESIGN_SCHEMA, MODEL, T.schema_hash()], sort_keys=True).encode()).hexdigest()[:10]
+    return hashlib.sha256(json.dumps([design_prompt(), DESIGN_SCHEMA, MODEL, T.schema_hash(), INPUTS_VERSION], sort_keys=True).encode()).hexdigest()[:10]
 
 
 # ------------------------------------------------------------------ assembly
 
+ALIASES = {"effect_type": {"difference": "mean_difference", "mean difference": "mean_difference", "difference in means": "mean_difference",
+                           "raw difference": "mean_difference", "coefficient": "regression_coefficient", "ols coefficient": "regression_coefficient",
+                           "did": "difference_in_differences", "diff-in-diff": "difference_in_differences", "percent": "percent_change",
+                           "percentage change": "percent_change", "odds ratio": "ratio", "risk ratio": "ratio", "cohen's d": "standardized_difference",
+                           "hedges' g": "standardized_difference", "standardized mean difference": "standardized_difference"}}
+OTHER_RE = re.compile(r"^\s*other\s*[\(:\-—]\s*(.+?)\s*\)?\s*$", re.I)
+
+
+def normalise_code(level, name, value, proposed=None):
+    """A category value the way the taxonomy spells it: "other (rank-biserial correlation)" -> other with the term
+    in proposed; a plain synonym ("difference") -> its code; anything else as given (checks.categories flags it)."""
+    v = T.field(name, level)
+    if not isinstance(value, str) or not v.get("options"):
+        return value, proposed
+    codes = {o["code"] for o in v["options"]}
+    if value in codes:
+        return value, proposed
+    m = OTHER_RE.match(value)
+    if m and "other" in codes:
+        return "other", proposed or m.group(1)
+    alias = ALIASES.get(name, {}).get(value.strip().lower().replace("_", " "))
+    if alias in codes:
+        return alias, proposed
+    low = value.strip().lower().replace(" ", "_")
+    return (low if low in codes else value), proposed
+
+
 def cell(level, name, value, quote=None, page=None, proposed=None):
     """A cell in the record's shape: wrapped with its quote (and proposed term) where the
-    taxonomy says so, plain otherwise."""
+    taxonomy says so, plain otherwise; category values normalised (normalise_code)."""
     v = T.field(name, level)
+    value, proposed = normalise_code(level, name, value, proposed)
     if not S.wrapped(v):
         return value
     d = {"value": value}
@@ -551,15 +661,15 @@ def _source(src):
 
 def canon_ids(es, em, de):
     """The ids the codebook uses, whatever the model wrote: tasks T1, T2 … in order; arms C for
-    the reference arm, then T1, T2 … in order; applied to the estimands, the estimates and the
-    design pass alike."""
+    the reference arm (C2, C3 … for a second and third reference arm), then T1, T2 … in order;
+    applied to the estimands, the estimates and the design pass alike."""
     tmap = {t["task_id"]: f"T{i}" for i, t in enumerate(es.get("tasks") or [], 1)}
     arms = es.get("arms") or []
-    refs = [a for a in arms if a.get("is_reference")]
-    amap, n = {}, 0
+    amap, n, k = {}, 0, 0
     for a in arms:
-        if a in refs[:1]:
-            amap[a["arm_id"]] = "C"
+        if a.get("is_reference"):
+            k += 1
+            amap[a["arm_id"]] = "C" if k == 1 else f"C{k}"
         else:
             n += 1
             amap[a["arm_id"]] = f"T{n}"
@@ -617,6 +727,8 @@ def assemble(es, em, de, ex=None):
     reference row with the reference arm's printed statistics."""
     outs = {o["outcome_id"]: o for o in es.get("outcomes") or []}
     by_est = {e["estimand_id"]: e for e in es.get("estimands") or []}
+    ref_type = {a["arm_id"]: a.get("control_type") for a in es.get("arms") or [] if a.get("is_reference")}
+    fig_ids = {(fg.get("id") or "").strip().lower() for fg in (ex or {}).get("figures") or []}
     d_tasks = {t.get("task_id"): t for t in de.get("tasks") or []}
     rec = {"study": de.get("study") or _blank("study"), "tasks": []}
     for ta in es.get("tasks") or []:
@@ -656,7 +768,8 @@ def assemble(es, em, de, ex=None):
             o = outs.get(e.get("outcome_id")) or {}
             role = est.get("role") if est.get("role") in ROLES else "supporting"
             base = {"measure": o.get("measure"), "measure_unit": o.get("unit"), "outcome_class": o.get("outcome_class"),
-                    "finding_type": cell("result", "finding_type", o.get("finding_type")), "measure_kind": cell("result", "measure_kind", o.get("measure_kind")),
+                    "finding_type": cell("result", "finding_type", o.get("finding_type"), proposed=o.get("finding_type_proposed")),
+                    "measure_kind": cell("result", "measure_kind", o.get("measure_kind"), proposed=o.get("measure_kind_proposed")),
                     "direction": o.get("direction"),
                     "subgroup": e.get("subgroup") or "full sample", "horizon": e.get("horizon"), "measured_on": o.get("measured_on"),
                     "statistic": None, "cluster_level": est.get("cluster_level"), "estimated": False, "source": _source(est.get("source")),
@@ -682,14 +795,26 @@ def assemble(es, em, de, ex=None):
             p_value, p_reported = est.get("p_value"), est.get("p_reported")
             if p_reported and re.search(r"[<>≤≥*]", str(p_reported)):            # printed as an inequality or stars: no number
                 p_value = None
+            ct = e.get("contrast_type")
+            etype = est.get("estimand_type") or e.get("estimand_type") or ("itt" if ct in ("ai_vs_no_ai", "pre_vs_post", "ai_vs_ai", "ai_variant", "dose")
+                                                                           else "not_applicable" if ct in ("association", "vs_benchmark") else None)
+            ev, lo, hi = est.get("effect_value"), est.get("ci_low"), est.get("ci_high")
+            notes = f"{role}: {est.get('specification') or ''}".strip() + (f" — {est['why_role']}" if role == "main" and est.get("why_role") else "")
+            reversed_sign = ref_type.get(e.get("vs_arm_id")) == "no_ai_after" and est.get("sign_as_printed") == "effect_of_removal"
+            if reversed_sign:                                   # the paper reports the effect of losing the AI: the row carries the effect of having it
+                ev = -ev if ev is not None else None
+                lo, hi = (-hi if hi is not None else None), (-lo if lo is not None else None)
+                notes += " — sign reversed: the paper reports the effect of removal"
+            estimated = reversed_sign or ((est.get("source") or {}).get("exhibit") or "").strip().lower() in fig_ids
             row = dict(base)
-            row.update({"arm": e.get("arm_id"), "vs_arm": e.get("vs_arm_id"), "contrast_type": cell("result", "contrast_type", e.get("contrast_type")),
-                        "estimand_type": e.get("estimand_type"), "n": est.get("n_treat"), "n_obs": est.get("n_obs"), "mean": est.get("mean_treat"),
-                        "sd": est.get("sd_treat"), "effect_reported": est.get("effect_reported"), "effect_value": est.get("effect_value"),
-                        "effect_type": cell("result", "effect_type", est.get("effect_type")), "effect_units": est.get("effect_units"),
-                        "se": est.get("se"), "ci_low": est.get("ci_low"), "ci_high": est.get("ci_high"), "p_value": p_value,
-                        "p_reported": p_reported, "is_main": role == "main",
-                        "result_notes": f"{role}: {est.get('specification') or ''}".strip() + (f" — {est['why_role']}" if role == "main" and est.get("why_role") else ""),
+            row.update({"arm": e.get("arm_id"), "vs_arm": e.get("vs_arm_id"), "contrast_type": cell("result", "contrast_type", ct, proposed=e.get("contrast_type_proposed")),
+                        "estimand_type": etype, "n": est.get("n_treat"), "n_obs": est.get("n_obs"), "mean": est.get("mean_treat"),
+                        "sd": est.get("sd_treat"), "effect_reported": est.get("effect_reported"), "effect_value": ev,
+                        "effect_type": cell("result", "effect_type", est.get("effect_type"), proposed=est.get("effect_type_proposed")), "effect_units": est.get("effect_units"),
+                        "se": est.get("se"), "ci_low": lo, "ci_high": hi, "p_value": p_value,
+                        "p_reported": p_reported, "is_main": role == "main", "estimated": estimated,
+                        "_cell_as_printed": est.get("cell_as_printed"), "_se_cell_as_printed": est.get("se_cell_as_printed"),
+                        "result_notes": notes,
                         "stats_quote": est.get("quote"), "stats_page": est.get("page"), "effect_quote": est.get("quote"), "effect_page": est.get("page"),
                         "estimate_id": est.get("estimate_id"), "role": role, "_quote_parts": est.get("_parts")})
             t["results"].append(row)
@@ -822,6 +947,85 @@ def review_md(rid, title, ex, es, em, de, rec, quotes, issues, meta):
 
 # ------------------------------------------------------------------ the run
 
+def cell_checks(ex, em):
+    """The cell the model says it copied (cell_as_printed) against the transcribed cell its source resolves to."""
+    out = []
+    for i, est in enumerate(em.get("estimates") or []):
+        cp = est.get("cell_as_printed")
+        if not cp:
+            continue
+        r = PC.resolve_source(ex, est.get("source"))
+        if r.get("cell") is not None and PC.norm(str(r["cell"])) != PC.norm(str(cp)):
+            out.append({"path": f"estimates[{i}]", "code": "cell_text_mismatch", "severity": "warn",
+                        "message": f"cell_as_printed {str(cp)[:30]!r} differs from the transcribed cell {str(r['cell'])[:30]!r}"})
+    return out
+
+
+def finish(rid, title, ex, es, em, de, out, *, h, model=MODEL, run_tag=None, rerun=("b", "a", "c", "d"), abs_dropped=None, usage=None, rescored=False):
+    """From the four pass outputs to the record: the derived cells, canonical ids, the assembly, the quote and
+    structural checks, the pass checks, record.json and review.md in `out`. `--rescore` runs it on the stored
+    pass files without a model call."""
+    _, pages = load_text(rid)
+    _, rpages = raw_pages(rid)
+    derive_findings(es); derive_contrast(es)                 # idempotent on a file that was derived already
+    canon_ids(es, em, de)
+    rec = assemble(es, em, de, ex)
+    quotes = C.verify_quotes(rec, pages, rpages)
+    verify_parts(rec, quotes, pages, rpages)
+    qcheck = {q["path"]: q["check"] for q in quotes}
+    for path, v, c, _ in C.cells(rec):                       # mark the wrapped cells for the review
+        if isinstance(c, dict) and c.get("quote") is not None and path in qcheck:
+            c["_check"] = qcheck[path]
+    issues = C.run_all(rec, quotes, pages)
+    pass_issues, pass_summary = PC.run_all(ex, es, em)          # the deterministic checks over the pass files (pass_checks.py)
+    issues += pass_issues + cell_checks(ex, em)
+    usage = usage or {}
+    meta = {"at": time.strftime("%Y-%m-%d %H:%M"), "model": model, "hash": f"{h}+{design_hash()}", "usage": usage, "run": run_tag,
+            "rerun": "".join(rerun) if run_tag else None, "rescored": rescored,
+            "cost": cost(usage.get("input_tokens", 0), usage.get("output_tokens", 0) + usage.get("thinking_tokens", 0), model)}
+    out.mkdir(parents=True, exist_ok=True)
+    for name, obj in (("exhibits", ex), ("estimands", es), ("estimates", em), ("design", de)):
+        (out / f"{name}.json").write_text(json.dumps(obj, indent=1, ensure_ascii=False), encoding="utf-8")
+    tasks = rec["tasks"]
+    reasons = {}
+    for x in em.get("unmatched_estimands") or []:
+        reasons[x.get("reason") or "unstated"] = reasons.get(x.get("reason") or "unstated", 0) + 1
+    model_file = {"record_id": rid, "title": title, "status": "done", "mode": "split", "model": model, "prompt_hash": h, "run": run_tag,
+                  "schema_hash": T.schema_hash(), "extracted_at": meta["at"], "rescored": rescored, "abstract_withheld": abs_dropped,
+                  "n_tasks": len(tasks), "n_arms": sum(len(t["arms"]) for t in tasks), "n_results": sum(len(t["results"]) for t in tasks),
+                  "quotes_total": len(quotes), "quotes_failed": sum(q["check"] not in FOUND for q in quotes),
+                  "issues_fail": sum(i["severity"] == "fail" for i in issues), "issues_warn": sum(i["severity"] == "warn" for i in issues),
+                  "exhibit_coverage": pass_summary["exhibit_coverage"], "unmatched_reasons": reasons,
+                  "usage": usage, "record": rec, "quotes": quotes, "issues": issues}
+    (out / "record.json").write_text(json.dumps(model_file, indent=1, ensure_ascii=False), encoding="utf-8")
+    (out / "review.md").write_text(review_md(rid, title, ex, es, em, de, rec, quotes, issues, meta), encoding="utf-8")
+    print(f"  record: {model_file['n_tasks']} tasks, {model_file['n_arms']} arms, {model_file['n_results']} rows; quotes {len(quotes) - model_file['quotes_failed']}/{len(quotes)} found; "
+          f"issues {model_file['issues_fail']} fail / {model_file['issues_warn']} warn; ${meta['cost']:.2f} -> {out}/review.md", flush=True)
+    return model_file
+
+
+def rescore(rid, title, run_tag=None):
+    """record.json and review.md rebuilt from the stored pass files (no model call): the assembly, the derived
+    cells and every check as the code stands today, the stored prompt hash and usage kept."""
+    primary = OUT / rid
+    out = primary / "runs" / run_tag if run_tag else primary
+    files = {}
+    for name in ("exhibits", "estimands", "estimates", "design"):
+        f = out / f"{name}.json"
+        if not f.exists() and run_tag:
+            f = primary / f"{name}.json"
+        if not f.exists():
+            print(f"  {rid}: no {name}.json; skipped")
+            return None
+        files[name] = json.loads(f.read_text(encoding="utf-8"))
+    old = json.loads((out / "record.json").read_text(encoding="utf-8")) if (out / "record.json").exists() else {}
+    raw, _ = raw_pages(rid)
+    abs_dropped = without_abstract(raw, (load_pool().get(rid) or {}).get("abstract") or "")[1] if raw else None
+    return finish(rid, title, files["exhibits"], files["estimands"], files["estimates"], files["design"], out,
+                  h=old.get("prompt_hash") or split_hash(), model=old.get("model") or MODEL, run_tag=run_tag, abs_dropped=abs_dropped,
+                  usage=old.get("usage"), rescored=True)
+
+
 def run(rid, title, client, model=MODEL, run_tag=None, rerun=("b", "a", "c", "d")):
     """One paper through the four passes. With run_tag, the passes in `rerun` are called again under a cache key
     suffixed ":run=<tag>" (an independent sample of the model's answer, same prompt), the other passes are
@@ -869,6 +1073,7 @@ def run(rid, title, client, model=MODEL, run_tag=None, rerun=("b", "a", "c", "d"
                          ESTIMANDS_SCHEMA, model=model, max_tokens=MAX_OUT, on_truncated=lambda u: u + SHORT_A)
         verify_estimands(es, pages, rpages)
         derive_findings(es)
+        derive_contrast(es)
     print(f"  a estimands: {len(es.get('tasks') or [])} tasks, {len(es.get('arms') or [])} arms, {len(es.get('outcomes') or [])} outcomes, "
           f"{len(es.get('estimands') or [])} estimands {time.time() - t0:.0f}s", flush=True)
     # c: the estimates
@@ -890,40 +1095,12 @@ def run(rid, title, client, model=MODEL, run_tag=None, rerun=("b", "a", "c", "d"
                          f"Title: {title}\n\n# The tasks and arms (from pass a; ids fixed)\n\n{tasks_arms_text(es)}\n\n# The paper\n\n{text}",
                          DESIGN_SCHEMA, model=model, max_tokens=MAX_OUT)
     print(f"  d design: {len(de.get('tasks') or [])} tasks filled {time.time() - t0:.0f}s", flush=True)
-    canon_ids(es, em, de)
-    rec = assemble(es, em, de, ex)
-    quotes = C.verify_quotes(rec, pages, rpages)
-    verify_parts(rec, quotes, pages, rpages)
-    qcheck = {q["path"]: q["check"] for q in quotes}
-    for path, v, c, _ in C.cells(rec):                       # mark the wrapped cells for the review
-        if isinstance(c, dict) and c.get("quote") is not None and path in qcheck:
-            c["_check"] = qcheck[path]
-    issues = C.run_all(rec, quotes, pages)
-    pass_issues, pass_summary = PC.run_all(ex, es, em)          # the deterministic checks over the pass files (pass_checks.py)
-    issues += pass_issues
     usage = {}
     for k in keys.values():
         u = (cache.get(k) or {}).get("usage") or {}
         for kk in ("input_tokens", "output_tokens", "thinking_tokens"):
             usage[kk] = usage.get(kk, 0) + (u.get(kk) or 0)
-    meta = {"at": time.strftime("%Y-%m-%d %H:%M"), "model": model, "hash": f"{h}+{design_hash()}", "usage": usage, "run": run_tag, "rerun": "".join(rerun) if run_tag else None,
-            "cost": cost(usage.get("input_tokens", 0), usage.get("output_tokens", 0) + usage.get("thinking_tokens", 0), model)}
-    out.mkdir(parents=True, exist_ok=True)
-    for name, obj in (("exhibits", ex), ("estimands", es), ("estimates", em), ("design", de)):
-        (out / f"{name}.json").write_text(json.dumps(obj, indent=1, ensure_ascii=False), encoding="utf-8")
-    tasks = rec["tasks"]
-    model_file = {"record_id": rid, "title": title, "status": "done", "mode": "split", "model": model, "prompt_hash": h, "run": run_tag,
-                  "schema_hash": T.schema_hash(), "extracted_at": meta["at"], "abstract_withheld": abs_dropped,
-                  "n_tasks": len(tasks), "n_arms": sum(len(t["arms"]) for t in tasks), "n_results": sum(len(t["results"]) for t in tasks),
-                  "quotes_total": len(quotes), "quotes_failed": sum(q["check"] not in FOUND for q in quotes),
-                  "issues_fail": sum(i["severity"] == "fail" for i in issues), "issues_warn": sum(i["severity"] == "warn" for i in issues),
-                  "exhibit_coverage": pass_summary["exhibit_coverage"],
-                  "usage": usage, "record": rec, "quotes": quotes, "issues": issues}
-    (out / "record.json").write_text(json.dumps(model_file, indent=1, ensure_ascii=False), encoding="utf-8")
-    (out / "review.md").write_text(review_md(rid, title, ex, es, em, de, rec, quotes, issues, meta), encoding="utf-8")
-    print(f"  record: {model_file['n_tasks']} tasks, {model_file['n_arms']} arms, {model_file['n_results']} rows; quotes {len(quotes) - model_file['quotes_failed']}/{len(quotes)} found; "
-          f"issues {model_file['issues_fail']} fail / {model_file['issues_warn']} warn; ${meta['cost']:.2f} -> {out}/review.md", flush=True)
-    return model_file
+    return finish(rid, title, ex, es, em, de, out, h=h, model=model, run_tag=run_tag, rerun=rerun, abs_dropped=abs_dropped, usage=usage)
 
 
 def main() -> int:
@@ -933,9 +1110,15 @@ def main() -> int:
     ap.add_argument("--run", help="a tag for an independent second run (same prompt, a fresh answer), written to labeling/split/<rid>/runs/<tag>/")
     ap.add_argument("--rerun", default="b,a,c,d", help="with --run: the passes to call again (comma list of b,a,c,d); the others load from the run's own earlier output, else from the primary run")
     ap.add_argument("--yes", action="store_true")
+    ap.add_argument("--rescore", action="store_true", help="no model call: rebuild record.json and review.md from the stored pass files under today's code (with --run, that run's)")
     a = ap.parse_args()
     rerun = tuple(x.strip() for x in a.rerun.split(",") if x.strip() in ("b", "a", "c", "d"))
     tt = titles()
+    if a.rescore:
+        for rid in a.rid:
+            print(f"{rid} {tt.get(rid, '')[:80]} (rescore)", flush=True)
+            rescore(rid, tt.get(rid, ""), run_tag=a.run)
+        return 0
     nodes = S.schema_nodes(DESIGN_SCHEMA)
     print(f"split prompt {split_hash()} ({len(estimands_prompt()) // 4:,} + {len(estimates_prompt()) // 4:,} + {len(design_prompt()) // 4:,} tokens of instructions; "
           f"design schema {nodes} nodes of {S.SCHEMA_NODE_LIMIT})")

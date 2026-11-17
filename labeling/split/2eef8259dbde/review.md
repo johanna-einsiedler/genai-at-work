@@ -1,6 +1,6 @@
 # Split extraction, a trial — Shifting Work Patterns with Generative AI (2eef8259dbde)
 
-Four passes run 2026-11-04 05:29 with gemini-3.1-pro-preview, prompt version 6c23d30a34+f236623eff; 160,562 input and 120,837 output tokens, about $1.77. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-17 02:03 with gemini-3.1-pro-preview, prompt version 6c23d30a34+afbb8492d2; 160,562 input and 120,837 output tokens, about $1.77. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -90,13 +90,13 @@ Four passes run 2026-11-04 05:29 with gemini-3.1-pro-preview, prompt version 6c2
 | e_o18_t2_ols | T1 | T1 vs C | o18 | Full sample | Months 4-6 | ai_vs_no_ai | itt | Table 2 | In t1, t versus c on o18, for Full sample, at Months 4-6 | p. 7 ✓ “Our baseline estimates omit months 0-3 (weeks 0-12) after each firm’s experimental licenses were assigned to focus on the longer-term effects of Copilot use.” |
 | e_o18_t2_iv | T1 | T1 vs C | o18 | Full sample | Months 4-6 | ai_vs_no_ai | tot | Table 2 | In t1, t versus c on o18, for Full sample, at Months 4-6 | p. 7 ✓ “Our baseline estimates omit months 0-3 (weeks 0-12) after each firm’s experimental licenses were assigned to focus on the longer-term effects of Copilot use.” |
 | e_o1_t3_dir | T1 | T1 vs C | o1 | Full sample | Months 4-6 | ai_vs_no_ai | itt | Table 3 | In t1, t versus c on o1, for Full sample, at Months 4-6 | p. 14 ✓ “The third column of Table 3 shows the triply interacted effects ofZ i,Z Close, and1{τ f t ≥0” |
-| e_o1_t3_team | T1 | T1 vs C | o1 | Full sample | Months 4-6 | other | itt | Table 3 | In t1, t versus c on o1, for Full sample, at Months 4-6 | p. 14 ✓ “The third column of Table 3 shows the triply interacted effects ofZ i,Z Close, and1{τ f t ≥0” |
+| e_o1_t3_team | T1 | T1 vs C | o1 | Full sample | Months 4-6 | ai_vs_no_ai | itt | Table 3 | In t1, t versus c on o1, for Full sample, at Months 4-6 | p. 14 ✓ “The third column of Table 3 shows the triply interacted effects ofZ i,Z Close, and1{τ f t ≥0” |
 | e_o1_t3_int | T1 | T1 vs C | o1 | Full sample | Months 4-6 | interaction | itt | Table 3 | In t1, t versus c on o1, for Full sample, at Months 4-6 | p. 14 ✓ “The third column of Table 3 shows the triply interacted effects ofZ i,Z Close, and1{τ f t ≥0” |
 | e_o2_t3_dir | T1 | T1 vs C | o2 | Full sample | Months 4-6 | ai_vs_no_ai | itt | Table 3 | In t1, t versus c on o2, for Full sample, at Months 4-6 | p. 14 ✓ “The third column of Table 3 shows the triply interacted effects ofZ i,Z Close, and1{τ f t ≥0” |
-| e_o2_t3_team | T1 | T1 vs C | o2 | Full sample | Months 4-6 | other | itt | Table 3 | In t1, t versus c on o2, for Full sample, at Months 4-6 | p. 14 ✓ “The third column of Table 3 shows the triply interacted effects ofZ i,Z Close, and1{τ f t ≥0” |
+| e_o2_t3_team | T1 | T1 vs C | o2 | Full sample | Months 4-6 | ai_vs_no_ai | itt | Table 3 | In t1, t versus c on o2, for Full sample, at Months 4-6 | p. 14 ✓ “The third column of Table 3 shows the triply interacted effects ofZ i,Z Close, and1{τ f t ≥0” |
 | e_o2_t3_int | T1 | T1 vs C | o2 | Full sample | Months 4-6 | interaction | itt | Table 3 | In t1, t versus c on o2, for Full sample, at Months 4-6 | p. 14 ✓ “The third column of Table 3 shows the triply interacted effects ofZ i,Z Close, and1{τ f t ≥0” |
 | e_o3_t3_dir | T1 | T1 vs C | o3 | Full sample | Months 4-6 | ai_vs_no_ai | itt | Table 3 | In t1, t versus c on o3, for Full sample, at Months 4-6 | p. 14 ✓ “The third column of Table 3 shows the triply interacted effects ofZ i,Z Close, and1{τ f t ≥0” |
-| e_o3_t3_team | T1 | T1 vs C | o3 | Full sample | Months 4-6 | other | itt | Table 3 | In t1, t versus c on o3, for Full sample, at Months 4-6 | p. 14 ✓ “The third column of Table 3 shows the triply interacted effects ofZ i,Z Close, and1{τ f t ≥0” |
+| e_o3_t3_team | T1 | T1 vs C | o3 | Full sample | Months 4-6 | ai_vs_no_ai | itt | Table 3 | In t1, t versus c on o3, for Full sample, at Months 4-6 | p. 14 ✓ “The third column of Table 3 shows the triply interacted effects ofZ i,Z Close, and1{τ f t ≥0” |
 | e_o3_t3_int | T1 | T1 vs C | o3 | Full sample | Months 4-6 | interaction | itt | Table 3 | In t1, t versus c on o3, for Full sample, at Months 4-6 | p. 14 ✓ “The third column of Table 3 shows the triply interacted effects ofZ i,Z Close, and1{τ f t ≥0” |
 | e_o19_td2_ols | T1 | T1 vs C | o19 | Full sample | Months 4-6 | ai_vs_no_ai | itt | Table D.2 | In t1, t versus c on o19, for Full sample, at Months 4-6 | p. 8 ✓ “along with the additional outcomes considered in Appendix Table D.2.” |
 | e_o19_td2_iv | T1 | T1 vs C | o19 | Full sample | Months 4-6 | ai_vs_no_ai | tot | Table D.2 | In t1, t versus c on o19, for Full sample, at Months 4-6 | p. 8 ✓ “along with the additional outcomes considered in Appendix Table D.2.” |
@@ -1293,7 +1293,7 @@ Note: These plots show the coefficients from regressions similar to Equation (1)
 | T1 | T1 | C | Word out-of-hours session time | Full sample | Months 4-6 | main | ✓ |  |  |  | 0.037 | 0.025 |  | Table D.2, col OLS (SE), row Word out-of-hours session time |
 | T1 | T1 | C | Word out-of-hours session time | Full sample | Months 4-6 | supporting |  |  |  |  | 0.051 | 0.034 |  | Table D.2, col IV (SE), row Word out-of-hours session time |
 
-### Checks: 36 failing, 132 warnings
+### Checks: 36 failing, 129 warnings
 
 - **fail** `tasks[0].results[0].stats:sd` number_not_in_quote: sd = 6.81 does not appear in its quote
 - **fail** `tasks[0].results[3].stats:sd` number_not_in_quote: sd = 11.08 does not appear in its quote

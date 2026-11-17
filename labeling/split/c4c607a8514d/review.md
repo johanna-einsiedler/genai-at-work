@@ -1,6 +1,6 @@
 # Split extraction, a trial — Voice AI in Firms: A Natural Field Experiment on Automated Job Interviews (c4c607a8514d)
 
-Four passes run 2026-11-04 05:36 with gemini-3.1-pro-preview, prompt version 6c23d30a34+f236623eff; 330,369 input and 153,589 output tokens, about $2.50. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-17 02:04 with gemini-3.1-pro-preview, prompt version 6c23d30a34+afbb8492d2; 330,369 input and 153,589 output tokens, about $2.50. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -20,9 +20,9 @@ Four passes run 2026-11-04 05:36 with gemini-3.1-pro-preview, prompt version 6c2
 |---|---|---|---|---|---|---|---|---|---|
 | C | T1, T2, T3, T4, T5 | yes | no_ai_concurrent | Human Interviewer | Interviewed by a human recruiter | applicants | 13557 | p. 14 ✓ “13,557 applications (20.22%) were randomized into the Human Interviewer condition” | p. 13 ✓ “In the Human Interviewer condition, applicants are interviewed by a human recruiter.” |
 | T1 | T1, T2, T3, T4, T5 |  |  | AI Interviewer | Interviewed by an AI voice agent | applicants | 40103 | p. 14 ✓ “In total, 40,103 applications (59.81%) were randomized into the AI Interviewer condition” | p. 13 ✓ “In the AI Interviewer condition, applicants are instead interviewed by an AI voice agent.” |
-| T2 | T5, T1 | yes | no_ai_concurrent | Choice of Human | Applicant chose the human interviewer in the Choice condition | applicants in Choice condition |  |  | p. 37 ✓ “Applicants who chose the human interviewer obtained higher test scores of 3.37 and 49.77 on the language and analytical tests, respectively.” |
-| T3 | T5, T1 |  |  | Choice of AI | Applicant chose the AI voice agent in the Choice condition | applicants in Choice condition |  |  | p. 37 ✓ “Applicants who selected the AI voice agent scored an average of 3.14 (out of 6) on the language test and 47.54 (out of 100) on the analytical test.” |
-| T4 | T5 | yes | other_ai | Assigned AI | Assigned to the AI voice agent condition | applicants |  |  | p. 38 ✓ “That is, we compare applicants who got assigned the AI voice agent in AI Interviewer with those who chose it in Choice of Interviewer” |
+| C2 | T5, T1 | yes | no_ai_concurrent | Choice of Human | Applicant chose the human interviewer in the Choice condition | applicants in Choice condition |  |  | p. 37 ✓ “Applicants who chose the human interviewer obtained higher test scores of 3.37 and 49.77 on the language and analytical tests, respectively.” |
+| T2 | T5, T1 |  |  | Choice of AI | Applicant chose the AI voice agent in the Choice condition | applicants in Choice condition |  |  | p. 37 ✓ “Applicants who selected the AI voice agent scored an average of 3.14 (out of 6) on the language test and 47.54 (out of 100) on the analytical test.” |
+| C3 | T5 | yes | other_ai | Assigned AI | Assigned to the AI voice agent condition | applicants |  |  | p. 38 ✓ “That is, we compare applicants who got assigned the AI voice agent in AI Interviewer with those who chose it in Choice of Interviewer” |
 
 ### Outcomes
 
@@ -80,7 +80,7 @@ Four passes run 2026-11-04 05:36 with gemini-3.1-pro-preview, prompt version 6c2
 | est_ret3_cond | T1 | T1 vs C | out_retention | applicants who accepted an offer | 3 months | ai_vs_no_ai | itt | Figure A.3, Table B.6 | In Job application and hiring process, AI Interviewer versus Human Interviewer on Employed after X months, for applicants who accepted an offer, at 3 months. | p. 18 ✓ “after two months, 56.34% in Human Interviewer and 59.93% in AI Interviewer are still employed (p = 0.034); after three months, these numbers are 53.71% and 56.96% (p = 0.057); and after four months, they are 53.26% and 56.60% (p = 0.050).” |
 | est_ret4_cond | T1 | T1 vs C | out_retention | applicants who accepted an offer | 4 months | ai_vs_no_ai | itt | Figure A.3, Table B.6 | In Job application and hiring process, AI Interviewer versus Human Interviewer on Employed after X months, for applicants who accepted an offer, at 4 months. | p. 18 ✓ “after two months, 56.34% in Human Interviewer and 59.93% in AI Interviewer are still employed (p = 0.034); after three months, these numbers are 53.71% and 56.96% (p = 0.057); and after four months, they are 53.26% and 56.60% (p = 0.050).” |
 | est_accept | T1 | T1 vs C | out_accept | applicants who receive job offers |  | ai_vs_no_ai | itt |  | In Job application and hiring process, AI Interviewer versus Human Interviewer on Accepted job offer, for applicants who receive job offers. | p. 34 ✓ “In total, of the 6,319 job offers made, applicants accepted 5,854, implying a 92.64% acceptance rate. In Human Interviewer, the acceptance rate is 93.64%. The rate is slightly lower in AI Interviewer, at 92.14%.” |
-| est_accept_choice | T1 | T3 vs T2 | out_accept | applicants who receive job offers in Choice condition |  | association | not_applicable |  | In Job application and hiring process, Choice of AI versus Choice of Human on Accepted job offer, for applicants who receive job offers in Choice condition. | p. 34 ✓ “In the Choice of interviewer condition, 92.73% of applicants who chose the human interviewer accepted an offer, compared to 92.57% of those who chose the AI interviewer.” |
+| est_accept_choice | T1 | T2 vs C2 | out_accept | applicants who receive job offers in Choice condition |  | association | not_applicable |  | In Job application and hiring process, Choice of AI versus Choice of Human on Accepted job offer, for applicants who receive job offers in Choice condition. | p. 34 ✓ “In the Choice of interviewer condition, 92.73% of applicants who chose the human interviewer accepted an offer, compared to 92.57% of those who chose the AI interviewer.” |
 | est_perf_aht | T2 | T1 vs C | out_aht | applicants hired |  | ai_vs_no_ai | itt | Table 1 | In Working as customer service representative, AI Interviewer versus Human Interviewer on Average handle time, for applicants hired. | p. 19 ✓ “We compare these productivity measures between workers hired in the AI Interviewer condition and those hired in the Human Interviewer condition. We estimate OLS regressions controlling for client, month and worker tenure fixed effects.” |
 | est_perf_qa | T2 | T1 vs C | out_qa | applicants hired |  | ai_vs_no_ai | itt | Table 1 | In Working as customer service representative, AI Interviewer versus Human Interviewer on Quality assurance, for applicants hired. | p. 19 ✓ “We compare these productivity measures between workers hired in the AI Interviewer condition and those hired in the Human Interviewer condition. We estimate OLS regressions controlling for client, month and worker tenure fixed effects.” |
 | est_perf_csat | T2 | T1 vs C | out_csat | applicants hired |  | ai_vs_no_ai | itt | Table 1 | In Working as customer service representative, AI Interviewer versus Human Interviewer on Customer satisfaction, for applicants hired. | p. 19 ✓ “We compare these productivity measures between workers hired in the AI Interviewer condition and those hired in the Human Interviewer condition. We estimate OLS regressions controlling for client, month and worker tenure fixed effects.” |
@@ -123,12 +123,12 @@ Four passes run 2026-11-04 05:36 with gemini-3.1-pro-preview, prompt version 6c2
 | est_surv_rec | T4 | T1 vs C | out_surv_rec_qual | survey respondents |  | ai_vs_no_ai | itt |  | In Completing applicant experience survey, AI Interviewer versus Human Interviewer on Perceived recruiter quality measures, for survey respondents. | p. 35 ✓ “Applicants rated recruiter quality similarly in the AI Interviewer and Human Interviewer conditions. In particular, there were no significant differences in how knowledgeable applicants thought the recruiter was” |
 | est_surv_int | T4 | T1 vs C | out_surv_int_qual | survey respondents |  | ai_vs_no_ai | itt |  | In Completing applicant experience survey, AI Interviewer versus Human Interviewer on Perceived interview quality measures, for survey respondents. | p. 35 ✓ “We find that applicants rate interviews conducted with the AI voice agent as slightly less stressful and more comfortable” |
 | est_surv_pos | T4 | T1 vs C | out_surv_pos | survey respondents |  | ai_vs_no_ai | itt |  | In Completing applicant experience survey, AI Interviewer versus Human Interviewer on Positive sentiment in open-ended feedback, for survey respondents. | p. 35 ✓ “In total, 9.60% of applicants in the Human Interviewer and AI Interviewer conditions provided a response. We use sentiment analysis to classify whether applicants express negative, positive, or neutral sentiment in their text.” |
-| est_lang_choice | T5 | T3 vs T2 | out_lang | applicants in Choice condition |  | association | not_applicable | Table B.15, Figure A.11 | In Completing standardized tests, Choice of AI versus Choice of Human on Language test score, for applicants in Choice condition. | p. 37 ✓ “We start by analyzing the association between applicants’ choices in Choice of Interviewer and their test scores. Applicants who selected the AI voice agent scored an average of 3.14 (out of 6) on the language test” |
-| est_anal_choice | T5 | T3 vs T2 | out_anal | applicants in Choice condition |  | association | not_applicable | Table B.15, Figure A.11 | In Completing standardized tests, Choice of AI versus Choice of Human on Analytical test score, for applicants in Choice condition. | p. 37 ✓ “We start by analyzing the association between applicants’ choices in Choice of Interviewer and their test scores. Applicants who selected the AI voice agent scored an average of 3.14 (out of 6) on the language test and 47.54 (out of 100) on the analytical test.” |
-| est_lang_ai_ass | T5 | T3 vs T4 | out_lang | applicants assigned to or choosing AI |  | other | not_applicable | Table B.16 | In Completing standardized tests, Choice of AI versus Assigned AI on Language test score, for applicants assigned to or choosing AI. | p. 38 ✓ “We regress on test scores a dummy that is equal to one if the applicant has chosen the respective interviewer and zero if the applicant got assigned the interviewer. We find that applicants who choose AI have lower test scores than those assigned to it” |
-| est_anal_ai_ass | T5 | T3 vs T4 | out_anal | applicants assigned to or choosing AI |  | other | not_applicable | Table B.16 | In Completing standardized tests, Choice of AI versus Assigned AI on Analytical test score, for applicants assigned to or choosing AI. | p. 38 ✓ “We regress on test scores a dummy that is equal to one if the applicant has chosen the respective interviewer and zero if the applicant got assigned the interviewer. We find that applicants who choose AI have lower test scores than those assigned to it” |
-| est_lang_hum_ass | T5 | T2 vs C | out_lang | applicants assigned to or choosing human |  | other | not_applicable | Table B.16 | In Completing standardized tests, Choice of Human versus Human Interviewer on Language test score, for applicants assigned to or choosing human. | p. 38 ✓ “whereas applicants who choose the human interviewer have higher test scores.” |
-| est_anal_hum_ass | T5 | T2 vs C | out_anal | applicants assigned to or choosing human |  | other | not_applicable | Table B.16 | In Completing standardized tests, Choice of Human versus Human Interviewer on Analytical test score, for applicants assigned to or choosing human. | p. 38 ✓ “whereas applicants who choose the human interviewer have higher test scores.” |
+| est_lang_choice | T5 | T2 vs C2 | out_lang | applicants in Choice condition |  | association | not_applicable | Table B.15, Figure A.11 | In Completing standardized tests, Choice of AI versus Choice of Human on Language test score, for applicants in Choice condition. | p. 37 ✓ “We start by analyzing the association between applicants’ choices in Choice of Interviewer and their test scores. Applicants who selected the AI voice agent scored an average of 3.14 (out of 6) on the language test” |
+| est_anal_choice | T5 | T2 vs C2 | out_anal | applicants in Choice condition |  | association | not_applicable | Table B.15, Figure A.11 | In Completing standardized tests, Choice of AI versus Choice of Human on Analytical test score, for applicants in Choice condition. | p. 37 ✓ “We start by analyzing the association between applicants’ choices in Choice of Interviewer and their test scores. Applicants who selected the AI voice agent scored an average of 3.14 (out of 6) on the language test and 47.54 (out of 100) on the analytical test.” |
+| est_lang_ai_ass | T5 | T2 vs C3 | out_lang | applicants assigned to or choosing AI |  | ai_vs_ai | not_applicable | Table B.16 | In Completing standardized tests, Choice of AI versus Assigned AI on Language test score, for applicants assigned to or choosing AI. | p. 38 ✓ “We regress on test scores a dummy that is equal to one if the applicant has chosen the respective interviewer and zero if the applicant got assigned the interviewer. We find that applicants who choose AI have lower test scores than those assigned to it” |
+| est_anal_ai_ass | T5 | T2 vs C3 | out_anal | applicants assigned to or choosing AI |  | ai_vs_ai | not_applicable | Table B.16 | In Completing standardized tests, Choice of AI versus Assigned AI on Analytical test score, for applicants assigned to or choosing AI. | p. 38 ✓ “We regress on test scores a dummy that is equal to one if the applicant has chosen the respective interviewer and zero if the applicant got assigned the interviewer. We find that applicants who choose AI have lower test scores than those assigned to it” |
+| est_lang_hum_ass | T5 | C2 vs C | out_lang | applicants assigned to or choosing human |  | ai_vs_no_ai | not_applicable | Table B.16 | In Completing standardized tests, Choice of Human versus Human Interviewer on Language test score, for applicants assigned to or choosing human. | p. 38 ✓ “whereas applicants who choose the human interviewer have higher test scores.” |
+| est_anal_hum_ass | T5 | C2 vs C | out_anal | applicants assigned to or choosing human |  | ai_vs_no_ai | not_applicable | Table B.16 | In Completing standardized tests, Choice of Human versus Human Interviewer on Analytical test score, for applicants assigned to or choosing human. | p. 38 ✓ “whereas applicants who choose the human interviewer have higher test scores.” |
 | est_exp_interaction | T3 | T1 vs C | out_exp | Full sample |  | interaction | itt | Table E.1 | In Evaluating applicant interviews, AI Interviewer versus Human Interviewer on Weight of review experience on job offer rate, for Full sample. | p. 88 ✓ “we interact the number of interviews reviewed with a treatment dummy. We find a significant and positive interaction effect” |
 
 ## b. The exhibits as printed
@@ -1437,11 +1437,11 @@ Notes: The figure displays the distribution of test score results of applicants,
 | is_agentic | true (p. 13 ✓) |
 | ai_measure | "experimental_access" (p. 12 ✓) |
 
-**Arm T2**
+**Arm C2**
 
 | field | value |
 |---|---|
-| arm_id | "T2" |
+| arm_id | "C2" |
 | arm_label | "Choice of Human" |
 | is_baseline | true |
 | control_type | "no_ai_concurrent" (p. 37 ✓) |
@@ -1458,11 +1458,11 @@ Notes: The figure displays the distribution of test score results of applicants,
 | is_agentic | null (p. 13 ✓) |
 | ai_measure | null (p. 13 ✓) |
 
-**Arm T3**
+**Arm T2**
 
 | field | value |
 |---|---|
-| arm_id | "T3" |
+| arm_id | "T2" |
 | arm_label | "Choice of AI" |
 | is_baseline | false |
 | control_type | null (p. 37 ✓) |
@@ -1695,11 +1695,11 @@ Notes: The figure displays the distribution of test score results of applicants,
 | is_agentic | false (p. 13 ✓) |
 | ai_measure | "experimental_access" (p. 13 ✓) |
 
-**Arm T2**
+**Arm C2**
 
 | field | value |
 |---|---|
-| arm_id | "T2" |
+| arm_id | "C2" |
 | arm_label | "Choice of Human" |
 | is_baseline | true |
 | control_type | "no_ai_concurrent" (p. 37 ✓) |
@@ -1716,11 +1716,11 @@ Notes: The figure displays the distribution of test score results of applicants,
 | is_agentic | null (p. 37 ✓) |
 | ai_measure | null (p. 37 ✓) |
 
-**Arm T3**
+**Arm T2**
 
 | field | value |
 |---|---|
-| arm_id | "T3" |
+| arm_id | "T2" |
 | arm_label | "Choice of AI" |
 | is_baseline | false |
 | control_type | null (p. 37 ✓) |
@@ -1737,11 +1737,11 @@ Notes: The figure displays the distribution of test score results of applicants,
 | is_agentic | false (p. 37 ✓) |
 | ai_measure | "experimental_access" (p. 37 ✓) |
 
-**Arm T4**
+**Arm C3**
 
 | field | value |
 |---|---|
-| arm_id | "T4" |
+| arm_id | "C3" |
 | arm_label | "Assigned AI" |
 | is_baseline | true |
 | control_type | "other_ai" (p. 38 ✓) |
@@ -1823,8 +1823,8 @@ Notes: The figure displays the distribution of test score results of applicants,
 | T1 | T1 | C | Employed after X months | applicants who accepted an offer | 4 months | robustness |  |  |  |  | 0.0297* | 0.0172 |  | Table B.6, panel Panel B, col (9), row AI Interviewer |
 | T1 | C |  | Accepted job offer | applicants who receive job offers |  | reference | ✓ |  | 93.64 |  |  |  |  | text |
 | T1 | T1 | C | Accepted job offer | applicants who receive job offers |  | main | ✓ |  | 92.14 |  |  |  | 0.086 | text |
-| T1 | T2 |  | Accepted job offer | applicants who receive job offers in Choice condition |  | reference | ✓ |  | 92.73 |  |  |  |  | text |
-| T1 | T3 | T2 | Accepted job offer | applicants who receive job offers in Choice condition |  | main | ✓ |  | 92.57 |  |  |  | 0.92 | text |
+| T1 | C2 |  | Accepted job offer | applicants who receive job offers in Choice condition |  | reference | ✓ |  | 92.73 |  |  |  |  | text |
+| T1 | T2 | C2 | Accepted job offer | applicants who receive job offers in Choice condition |  | main | ✓ |  | 92.57 |  |  |  | 0.92 | text |
 | T1 | C |  | Percentage of topics covered | unconditional sample |  | reference | ✓ |  | 38 |  |  |  |  | text |
 | T1 | T1 | C | Percentage of topics covered | unconditional sample |  | main | ✓ |  | 45 |  |  |  | p < 0.001 | text |
 | T1 | C |  | Correlation actual with guideline topic order | unconditional sample |  | reference | ✓ |  | 0.33 |  |  |  |  | text |
@@ -1925,28 +1925,28 @@ Notes: The figure displays the distribution of test score results of applicants,
 | T4 | T1 | C | Perceived interview quality measures | survey respondents |  | main | ✓ |  |  |  |  |  | 0.076 | text |
 | T4 | C |  | Positive sentiment in open-ended feedback | survey respondents |  | reference | ✓ |  | 52 |  |  |  |  | text |
 | T4 | T1 | C | Positive sentiment in open-ended feedback | survey respondents |  | main | ✓ |  | 71 |  |  |  | 0.005 | text |
-| T5 | T2 |  | Language test score | applicants in Choice condition |  | reference | ✓ |  | 3.37 |  |  |  |  | Table B.15, col (2), row Has chosen AI |
-| T5 | T3 | T2 | Language test score | applicants in Choice condition |  | main | ✓ |  |  |  | -0.170*** | 0.044 |  | Table B.15, col (2), row Has chosen AI |
-| T5 | T3 | T2 | Language test score | applicants in Choice condition |  | robustness |  |  |  |  | -0.227*** | 0.04 |  | Table B.15, col (1), row Has chosen AI |
-| T5 | T3 | T2 | Language test score | applicants in Choice condition |  | supporting |  |  | 3.14 |  |  |  | p < 0.001 | text |
-| T5 | T2 |  | Analytical test score | applicants in Choice condition |  | reference | ✓ |  | 49.82 |  |  |  |  | Table B.15, col (4), row Has chosen AI |
-| T5 | T3 | T2 | Analytical test score | applicants in Choice condition |  | main | ✓ |  |  |  | -1.665** | 0.775 |  | Table B.15, col (4), row Has chosen AI |
-| T5 | T3 | T2 | Analytical test score | applicants in Choice condition |  | robustness |  |  |  |  | -2.228*** | 0.689 |  | Table B.15, col (3), row Has chosen AI |
-| T5 | T3 | T2 | Analytical test score | applicants in Choice condition |  | supporting |  |  | 47.54 |  |  |  | 0.001 | text |
-| T5 | T4 |  | Language test score | applicants assigned to or choosing AI |  | reference | ✓ |  | 3.18 |  |  |  |  | Table B.16, panel Panel A, col (2), row Has chosen AI |
-| T5 | T3 | T4 | Language test score | applicants assigned to or choosing AI |  | main | ✓ |  |  |  | -0.005 | 0.022 |  | Table B.16, panel Panel A, col (2), row Has chosen AI |
-| T5 | T3 | T4 | Language test score | applicants assigned to or choosing AI |  | robustness |  |  |  |  | -0.040* | 0.022 |  | Table B.16, panel Panel A, col (1), row Has chosen AI |
-| T5 | T4 |  | Analytical test score | applicants assigned to or choosing AI |  | reference | ✓ |  | 48.62 |  |  |  |  | Table B.16, panel Panel A, col (4), row Has chosen AI |
-| T5 | T3 | T4 | Analytical test score | applicants assigned to or choosing AI |  | main | ✓ |  |  |  | -0.686* | 0.376 |  | Table B.16, panel Panel A, col (4), row Has chosen AI |
-| T5 | T3 | T4 | Analytical test score | applicants assigned to or choosing AI |  | robustness |  |  |  |  | -1.179*** | 0.374 |  | Table B.16, panel Panel A, col (3), row Has chosen AI |
+| T5 | C2 |  | Language test score | applicants in Choice condition |  | reference | ✓ |  | 3.37 |  |  |  |  | Table B.15, col (2), row Has chosen AI |
+| T5 | T2 | C2 | Language test score | applicants in Choice condition |  | main | ✓ |  |  |  | -0.170*** | 0.044 |  | Table B.15, col (2), row Has chosen AI |
+| T5 | T2 | C2 | Language test score | applicants in Choice condition |  | robustness |  |  |  |  | -0.227*** | 0.04 |  | Table B.15, col (1), row Has chosen AI |
+| T5 | T2 | C2 | Language test score | applicants in Choice condition |  | supporting |  |  | 3.14 |  |  |  | p < 0.001 | text |
+| T5 | C2 |  | Analytical test score | applicants in Choice condition |  | reference | ✓ |  | 49.82 |  |  |  |  | Table B.15, col (4), row Has chosen AI |
+| T5 | T2 | C2 | Analytical test score | applicants in Choice condition |  | main | ✓ |  |  |  | -1.665** | 0.775 |  | Table B.15, col (4), row Has chosen AI |
+| T5 | T2 | C2 | Analytical test score | applicants in Choice condition |  | robustness |  |  |  |  | -2.228*** | 0.689 |  | Table B.15, col (3), row Has chosen AI |
+| T5 | T2 | C2 | Analytical test score | applicants in Choice condition |  | supporting |  |  | 47.54 |  |  |  | 0.001 | text |
+| T5 | C3 |  | Language test score | applicants assigned to or choosing AI |  | reference | ✓ |  | 3.18 |  |  |  |  | Table B.16, panel Panel A, col (2), row Has chosen AI |
+| T5 | T2 | C3 | Language test score | applicants assigned to or choosing AI |  | main | ✓ |  |  |  | -0.005 | 0.022 |  | Table B.16, panel Panel A, col (2), row Has chosen AI |
+| T5 | T2 | C3 | Language test score | applicants assigned to or choosing AI |  | robustness |  |  |  |  | -0.040* | 0.022 |  | Table B.16, panel Panel A, col (1), row Has chosen AI |
+| T5 | C3 |  | Analytical test score | applicants assigned to or choosing AI |  | reference | ✓ |  | 48.62 |  |  |  |  | Table B.16, panel Panel A, col (4), row Has chosen AI |
+| T5 | T2 | C3 | Analytical test score | applicants assigned to or choosing AI |  | main | ✓ |  |  |  | -0.686* | 0.376 |  | Table B.16, panel Panel A, col (4), row Has chosen AI |
+| T5 | T2 | C3 | Analytical test score | applicants assigned to or choosing AI |  | robustness |  |  |  |  | -1.179*** | 0.374 |  | Table B.16, panel Panel A, col (3), row Has chosen AI |
 | T5 | C |  | Language test score | applicants assigned to or choosing human |  | reference | ✓ |  | 3.26 |  |  |  |  | Table B.16, panel Panel B, col (2), row Has chosen human |
-| T5 | T2 | C | Language test score | applicants assigned to or choosing human |  | main | ✓ |  |  |  | 0.036 | 0.04 |  | Table B.16, panel Panel B, col (2), row Has chosen human |
-| T5 | T2 | C | Language test score | applicants assigned to or choosing human |  | robustness |  |  |  |  | 0.099** | 0.039 |  | Table B.16, panel Panel B, col (1), row Has chosen human |
+| T5 | C2 | C | Language test score | applicants assigned to or choosing human |  | main | ✓ |  |  |  | 0.036 | 0.04 |  | Table B.16, panel Panel B, col (2), row Has chosen human |
+| T5 | C2 | C | Language test score | applicants assigned to or choosing human |  | robustness |  |  |  |  | 0.099** | 0.039 |  | Table B.16, panel Panel B, col (1), row Has chosen human |
 | T5 | C |  | Analytical test score | applicants assigned to or choosing human |  | reference | ✓ |  | 49.11 |  |  |  |  | Table B.16, panel Panel B, col (4), row Has chosen human |
-| T5 | T2 | C | Analytical test score | applicants assigned to or choosing human |  | main | ✓ |  |  |  | -0.091 | 0.713 |  | Table B.16, panel Panel B, col (4), row Has chosen human |
-| T5 | T2 | C | Analytical test score | applicants assigned to or choosing human |  | robustness |  |  |  |  | 0.598 | 0.683 |  | Table B.16, panel Panel B, col (3), row Has chosen human |
+| T5 | C2 | C | Analytical test score | applicants assigned to or choosing human |  | main | ✓ |  |  |  | -0.091 | 0.713 |  | Table B.16, panel Panel B, col (4), row Has chosen human |
+| T5 | C2 | C | Analytical test score | applicants assigned to or choosing human |  | robustness |  |  |  |  | 0.598 | 0.683 |  | Table B.16, panel Panel B, col (3), row Has chosen human |
 
-### Checks: 20 failing, 359 warnings
+### Checks: 18 failing, 351 warnings
 
 - **fail** `tasks[0].results[0].stats:mean` number_not_in_quote: mean = 8.7 does not appear in its quote
 - **fail** `tasks[0].results[1].stats:mean` number_not_in_quote: mean = 9.73 does not appear in its quote
@@ -1964,8 +1964,6 @@ Notes: The figure displays the distribution of test score results of applicants,
 - **fail** `tasks[4].results[11].stats:mean` number_not_in_quote: mean = 48.62 does not appear in its quote
 - **fail** `tasks[4].results[14].stats:mean` number_not_in_quote: mean = 3.26 does not appear in its quote
 - **fail** `tasks[4].results[17].stats:mean` number_not_in_quote: mean = 49.11 does not appear in its quote
-- **fail** `tasks[0].arms` several_baselines: more than one baseline arm
-- **fail** `tasks[4].arms` several_baselines: more than one baseline arm
 - **fail** `estimates[est_exp_interaction_tab2]` source_cell_mismatch: effect 7e-05 is not printed in the cited cell “0.00007**” (Table E.1, row “Number of applications assigned to recruiter × AI Interviewer”, column “(2)”)
 - **fail** `estimates[est_exp_interaction_tab2]` effect_reported_mismatch: effect_value 7e-05 is not in effect_reported “0.00007**”
 - **warn** `tasks[0].results[0].stats:n` number_on_page_not_in_quote: n = 13557 is on the cited page but not in the quote

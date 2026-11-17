@@ -1,6 +1,6 @@
 # Split extraction, a trial — Partnering with Generative AI: Experimental Evaluation of Model-Led and Human-Led Interaction in Human-AI Co-Creation (21a66e7a8bf8)
 
-Four passes run 2026-11-04 05:29 with gemini-3.1-pro-preview, prompt version 6c23d30a34+f236623eff; 204,795 input and 141,758 output tokens, about $2.11. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-17 02:03 with gemini-3.1-pro-preview, prompt version 6c23d30a34+afbb8492d2; 204,795 input and 141,758 output tokens, about $2.11. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -16,17 +16,17 @@ Four passes run 2026-11-04 05:29 with gemini-3.1-pro-preview, prompt version 6c2
 | id | tasks | reference | control type | label | got | sample | n | n printed in | quote |
 |---|---|---|---|---|---|---|---|---|---|
 | C | T1 | yes | no_ai_concurrent | Control | Participants generated and refined their idea without any LLM support | Participants assigned to Control | 99 | p. 12 ✓ “C Control \| 99” | p. 7 ✓ “Control ( C ): Participants generated and refined their idea without any LLM support.” |
-| T1 | T1 | yes | no_ai_prior | Initial Ideas (Pre-LLM) | Initial idea generated without any LLM assistance before engaging with the assigned condition | Participants in both the model-led and human-led conditions |  |  | p. 6 ✓ “Participants in both the model-led and human-led conditions first generated an initial idea without any LLM assistance.” |
-| T2 | T1 |  |  | Question-Mode | Human-led question-mode LLM asking targeted, thought-provoking questions and providing analogies/knowledge to stimulate idea generation | Participants assigned to Question-Mode | 96 | p. 12 ✓ “Q Question Mode \| 96” | p. 7 ✓ “Question-mode ( Q ): The LLM generated three alternative ideas in the first phase using cross-domain analogical reasoning [14, 17] and knowledge of car sensor functions. After participants selected one idea, the model asked targeted questions” |
-| T3 | T1 |  |  | Suggestion-Mode | Human-led suggestion-mode LLM generating alternative ideas and specific suggestions for refinement | Participants assigned to Suggestion-Mode | 95 | p. 12 ✓ “S Suggestion Mode \| 95” | p. 6 ✓ “Suggestion-mode ( S ): The LLM generated three alternative ideas in the first phase and three elaboration suggestions in the second phase. Participants refined the idea independently.” |
-| T4 | T1 |  |  | Model-Led | Model-led LLM that proactively refined participants' ideas via a one-shot prompt | Participants assigned to Model-Led | 101 | p. 12 ✓ “M Model-Led \| 101” | p. 6 ✓ “Model-led LLM ( M ): Participants provided an initial idea (max. 10 words). ... A one-shot prompt was used to enhance originality and usefulness” |
-| T5 | T1 |  |  | Vanilla | Vanilla LLM with default behavior and no specific system prompts | Participants assigned to Vanilla | 95 | p. 12 ✓ “V Vanilla \| 95” | p. 7 ✓ “Vanilla LLM ( V ): Same chat interface as in the question-mode, but without additional system prompts or intervention logic.” |
-| T6 | T2 | yes | no_ai_concurrent | Control (Study 2) | Control group without LLM support in product ideation task | Participants generating ideas independently |  |  | p. 11 ✓ “Our final sample in the validation study consisted of N = 640 participants across six conditions.” |
-| T7 | T2 |  |  | Question-Mode (Study 2) | Human-led question-mode LLM asking reflective questions for product ideation | Participants assigned to Question-Mode |  |  | p. 20 ✓ “Feedback (Question-mode) ... You act as a creative thought partner. The user has shared an idea and your goal is to help the user explore unexpected and novel ideas” |
-| T8 | T2 |  |  | Suggestion-Mode (Study 2) | Human-led suggestion-mode LLM providing tips to refine product ideas | Participants assigned to Suggestion-Mode |  |  | p. 20 ✓ “Suggestion-mode ... You are an expert in facilitating creative idea development through suggestions.” |
-| T9 | T2 |  |  | Model-Led One-Shot (Study 2) | Model-led LLM refining product ideas via a one-shot prompt | Participants assigned to Model-Led One-Shot |  |  | p. 20 ✓ “Model-led (one-shot) ... Your task is to take the user’s input and write an idea by the following criteria” |
-| T10 | T2 |  |  | Model-Led Iterative (Study 2) | Model-led iterative LLM using a multi-step structure to provide suggestions for exploration and elaboration | Participants assigned to Model-Led Iterative |  |  | p. 11 ✓ “We also implemented an additional model-led iterative condition. This condition mirrored the multi-step structure used in the suggestion-mode and question-mode” |
-| T11 | T2 |  |  | Vanilla (Study 2) | Vanilla LLM with default behavior for product ideation | Participants assigned to Vanilla |  |  | p. 13 ✓ “participants interacting with both human-led modes showed significantly higher perceived ownership compared to those interacting with model-led and vanilla modes.” |
+| C2 | T1 | yes | no_ai_prior | Initial Ideas (Pre-LLM) | Initial idea generated without any LLM assistance before engaging with the assigned condition | Participants in both the model-led and human-led conditions |  |  | p. 6 ✓ “Participants in both the model-led and human-led conditions first generated an initial idea without any LLM assistance.” |
+| T1 | T1 |  |  | Question-Mode | Human-led question-mode LLM asking targeted, thought-provoking questions and providing analogies/knowledge to stimulate idea generation | Participants assigned to Question-Mode | 96 | p. 12 ✓ “Q Question Mode \| 96” | p. 7 ✓ “Question-mode ( Q ): The LLM generated three alternative ideas in the first phase using cross-domain analogical reasoning [14, 17] and knowledge of car sensor functions. After participants selected one idea, the model asked targeted questions” |
+| T2 | T1 |  |  | Suggestion-Mode | Human-led suggestion-mode LLM generating alternative ideas and specific suggestions for refinement | Participants assigned to Suggestion-Mode | 95 | p. 12 ✓ “S Suggestion Mode \| 95” | p. 6 ✓ “Suggestion-mode ( S ): The LLM generated three alternative ideas in the first phase and three elaboration suggestions in the second phase. Participants refined the idea independently.” |
+| T3 | T1 |  |  | Model-Led | Model-led LLM that proactively refined participants' ideas via a one-shot prompt | Participants assigned to Model-Led | 101 | p. 12 ✓ “M Model-Led \| 101” | p. 6 ✓ “Model-led LLM ( M ): Participants provided an initial idea (max. 10 words). ... A one-shot prompt was used to enhance originality and usefulness” |
+| T4 | T1 |  |  | Vanilla | Vanilla LLM with default behavior and no specific system prompts | Participants assigned to Vanilla | 95 | p. 12 ✓ “V Vanilla \| 95” | p. 7 ✓ “Vanilla LLM ( V ): Same chat interface as in the question-mode, but without additional system prompts or intervention logic.” |
+| C3 | T2 | yes | no_ai_concurrent | Control (Study 2) | Control group without LLM support in product ideation task | Participants generating ideas independently |  |  | p. 11 ✓ “Our final sample in the validation study consisted of N = 640 participants across six conditions.” |
+| T5 | T2 |  |  | Question-Mode (Study 2) | Human-led question-mode LLM asking reflective questions for product ideation | Participants assigned to Question-Mode |  |  | p. 20 ✓ “Feedback (Question-mode) ... You act as a creative thought partner. The user has shared an idea and your goal is to help the user explore unexpected and novel ideas” |
+| T6 | T2 |  |  | Suggestion-Mode (Study 2) | Human-led suggestion-mode LLM providing tips to refine product ideas | Participants assigned to Suggestion-Mode |  |  | p. 20 ✓ “Suggestion-mode ... You are an expert in facilitating creative idea development through suggestions.” |
+| T7 | T2 |  |  | Model-Led One-Shot (Study 2) | Model-led LLM refining product ideas via a one-shot prompt | Participants assigned to Model-Led One-Shot |  |  | p. 20 ✓ “Model-led (one-shot) ... Your task is to take the user’s input and write an idea by the following criteria” |
+| T8 | T2 |  |  | Model-Led Iterative (Study 2) | Model-led iterative LLM using a multi-step structure to provide suggestions for exploration and elaboration | Participants assigned to Model-Led Iterative |  |  | p. 11 ✓ “We also implemented an additional model-led iterative condition. This condition mirrored the multi-step structure used in the suggestion-mode and question-mode” |
+| T9 | T2 |  |  | Vanilla (Study 2) | Vanilla LLM with default behavior for product ideation | Participants assigned to Vanilla |  |  | p. 13 ✓ “participants interacting with both human-led modes showed significantly higher perceived ownership compared to those interacting with model-led and vanilla modes.” |
 
 ### Outcomes
 
@@ -42,47 +42,47 @@ Four passes run 2026-11-04 05:29 with gemini-3.1-pro-preview, prompt version 6c2
 
 | id | task | arm vs ref | outcome | subgroup | horizon | contrast | estimand type | exhibits | statement | quote |
 |---|---|---|---|---|---|---|---|---|---|---|
-| s1_h1a | T1 | T2 vs C | idea_quality | full sample |  | ai_vs_no_ai | itt | Table 3, Table 14, Figure 3 | In study1_aut, s1_question versus s1_control on idea_quality, for full sample | p. 8 ✓ “Participants interacting with the question-mode (H1a: 𝑡 (481) = 2.49, 𝑝 = .020, 𝑑 = 0.36) and the model-led mode (H1c: 𝑡 (481) = 3.86, 𝑝 < .001, 𝑑 = 0.55) produced significantly higher quality ideas compared to the control condition without support.” |
-| s1_h1b | T1 | T3 vs C | idea_quality | full sample |  | ai_vs_no_ai | itt | Table 3, Table 14, Figure 3 | In study1_aut, s1_suggestion versus s1_control on idea_quality, for full sample | p. 8 ✓ “In contrast, participants interacting with the suggestion-mode LLM (H1b: 𝑡 (481) = 0.91, 𝑝 = .366, 𝑑 = 0.13) and the vanilla LLM (H1d: 𝑡 (481) = 0.13, 𝑝 = .449, 𝑑 = 0.02) did not produce significantly higher quality ideas compared to the control condition” |
-| s1_h1c | T1 | T4 vs C | idea_quality | full sample |  | ai_vs_no_ai | itt | Table 3, Table 14, Figure 3 | In study1_aut, s1_model_led versus s1_control on idea_quality, for full sample | p. 8 ✓ “Participants interacting with the question-mode (H1a: 𝑡 (481) = 2.49, 𝑝 = .020, 𝑑 = 0.36) and the model-led mode (H1c: 𝑡 (481) = 3.86, 𝑝 < .001, 𝑑 = 0.55) produced significantly higher quality ideas compared to the control condition without support.” |
-| s1_h1d | T1 | T5 vs C | idea_quality | full sample |  | ai_vs_no_ai | itt | Table 3, Table 14, Figure 3 | In study1_aut, s1_vanilla versus s1_control on idea_quality, for full sample | p. 8 ✓ “In contrast, participants interacting with the suggestion-mode LLM (H1b: 𝑡 (481) = 0.91, 𝑝 = .366, 𝑑 = 0.13) and the vanilla LLM (H1d: 𝑡 (481) = 0.13, 𝑝 = .449, 𝑑 = 0.02) did not produce significantly higher quality ideas compared to the control condition” |
-| s1_h2a | T1 | T2 vs T4 | idea_diversity | full sample |  | ai_vs_ai | itt | Table 3, Table 15, Figure 3 | In study1_aut, s1_question versus s1_model_led on idea_diversity, for full sample | p. 8 ✓ “As expected, participants using the question-mode LLM showed significantly higher diversity compared to the model-led LLM (H2a: 𝑡 (481) = 5.33, 𝑝 < .001, 𝑑 = 0.76).” |
-| s1_h2b | T1 | T2 vs T5 | idea_diversity | full sample |  | ai_vs_ai | itt | Table 3, Table 15, Figure 3 | In study1_aut, s1_question versus s1_vanilla on idea_diversity, for full sample | p. 8 ✓ “However, no significant differences in diversity were found between participants using the question-mode LLM and the vanilla LLM (H2b: 𝑡 (481) = 0.02, 𝑝 = .983, 𝑑 = 0.003).” |
-| s1_h3a | T1 | T3 vs T4 | idea_diversity | full sample |  | ai_vs_ai | itt | Table 3, Table 15, Figure 3 | In study1_aut, s1_suggestion versus s1_model_led on idea_diversity, for full sample | p. 8 ✓ “Contrary to expectations, the suggestion-mode did not enhance idea diversity, as it showed no significant advantage over either the model-led (H3a: 𝑡 (481) = 1.87, 𝑝 = .093, 𝑑 = 0.29)” |
-| s1_h3b | T1 | T3 vs T5 | idea_diversity | full sample |  | ai_vs_ai | itt | Table 3, Table 15, Figure 3 | In study1_aut, s1_suggestion versus s1_vanilla on idea_diversity, for full sample | p. 8 ✓ “or the vanilla LLM (H3b: 𝑡 (481) = −3.37, 𝑝 = .999, 𝑑 = −0.49).” |
-| s1_h4a | T1 | T2 vs T4 | perceived_ownership | full sample |  | ai_vs_ai | itt | Table 3, Table 16, Figure 3 | In study1_aut, s1_question versus s1_model_led on perceived_ownership, for full sample | p. 8 ✓ “Participants using the question-mode LLM showed significantly higher perceived idea ownership than those interacting with a model-led LLM (H4a: 𝑡 (481) = 3.97, 𝑝 < .001, 𝑑 = 0.57)” |
-| s1_h4b | T1 | T2 vs T5 | perceived_ownership | full sample |  | ai_vs_ai | itt | Table 3, Table 16, Figure 3 | In study1_aut, s1_question versus s1_vanilla on perceived_ownership, for full sample | p. 8 ✓ “and than those using a vanilla LLM (H4b: 𝑡 (481) = 4.15, 𝑝 < .001, 𝑑 = 0.60).” |
-| s1_h5a | T1 | T3 vs T4 | perceived_ownership | full sample |  | ai_vs_ai | itt | Table 3, Table 16, Figure 3 | In study1_aut, s1_suggestion versus s1_model_led on perceived_ownership, for full sample | p. 8 ✓ “Participants using the suggestion-mode LLM did not differ significantly from the model-led LLM (H5a: 𝑡 (481) = 1.22, 𝑝 = .151, 𝑑 = 0.18)” |
-| s1_h5b | T1 | T3 vs T5 | perceived_ownership | full sample |  | ai_vs_ai | itt | Table 3, Table 16, Figure 3 | In study1_aut, s1_suggestion versus s1_vanilla on perceived_ownership, for full sample | p. 8 ✓ “or from the vanilla LLM (H5b: 𝑡 (481) = 1.44, 𝑝 = .151, 𝑑 = 0.21).” |
-| s1_cw_q_vs_m | T1 | T2 vs T4 | cognitive_workload | full sample |  | ai_vs_ai | itt | Table 10, Figure 4 | In study1_aut, s1_question versus s1_model_led on cognitive_workload, for full sample | p. 8 ✓ “Results showed that participants using the question-mode perceived significantly higher cognitive workload than participants using the model-led LLM (𝑡 (481) = 6.04, 𝑝 < .001, 𝑑 = 0.86)” |
-| s1_cw_q_vs_v | T1 | T2 vs T5 | cognitive_workload | full sample |  | ai_vs_ai | itt | Table 10, Figure 4 | In study1_aut, s1_question versus s1_vanilla on cognitive_workload, for full sample | p. 8 ✓ “Results showed that participants using the question-mode perceived significantly higher cognitive workload than participants using the model-led LLM ... or the vanilla LLM” |
-| s1_cw_s_vs_m | T1 | T3 vs T4 | cognitive_workload | full sample |  | ai_vs_ai | itt | Table 10, Figure 4 | In study1_aut, s1_suggestion versus s1_model_led on cognitive_workload, for full sample | p. 8 ✓ “A similar pattern emerged for the suggestion-mode condition, which also yielded significantly higher workload compared to both model-led (𝑡 (481) = 5.47, 𝑝 < .001, 𝑑 = 0.78)” |
-| s1_cw_s_vs_v | T1 | T3 vs T5 | cognitive_workload | full sample |  | ai_vs_ai | itt | Table 10, Figure 4 | In study1_aut, s1_suggestion versus s1_vanilla on cognitive_workload, for full sample | p. 8 ✓ “A similar pattern emerged for the suggestion-mode condition, which also yielded significantly higher workload compared to both model-led ... and vanilla LLM” |
-| s1_pre_post_q | T1 | T2 vs T1 | idea_diversity | full sample |  | pre_vs_post | itt | Table 12, Table 13, Figure 5, Figure 6 | In study1_aut, s1_question versus s1_prior on idea_diversity, for full sample | p. 9 ✓ “diversity significantly increased for the question-mode (Δ = 0.07, 95% CI [0.05, 0.09], 𝑡 (295) = 7.20, 𝑝 < .001).” |
-| s1_pre_post_m | T1 | T4 vs T1 | idea_diversity | full sample |  | pre_vs_post | itt | Table 12, Table 13, Figure 5, Figure 6 | In study1_aut, s1_model_led versus s1_prior on idea_diversity, for full sample | p. 9 ✓ “Whereas for the model-led (Δ = −0.09, 95% CI [−0.11, −0.07], 𝑡 (295) = −9.80, 𝑝 < .001) ... diversity decreased significantly” |
-| s1_pre_post_s | T1 | T3 vs T1 | idea_diversity | full sample |  | pre_vs_post | itt | Table 12, Table 13, Figure 5, Figure 6 | In study1_aut, s1_suggestion versus s1_prior on idea_diversity, for full sample | p. 9 ✓ “and suggestion-mode condition (Δ = −0.03, 95% CI [−0.04, −0.01], 𝑡 (295) = −2.67, 𝑝 = .006), diversity decreased significantly” |
-| s2_h1a | T2 | T7 vs T6 | idea_quality | full sample |  | ai_vs_no_ai | itt | Table 4, Table 17 | In study2_product, s2_question versus s2_control on idea_quality, for full sample | p. 13 ✓ “participants interacting with a question-mode (H1a: 𝑧 = 5.59, 𝑝 < .001, 𝑑 = 0.49) and model-led (one-shot) interaction mode (H1c: 𝑧 = 6.38, 𝑝 < .001, 𝑑 = 0.50) produced an idea with higher rated idea quality compared to participants without LLM support.” |
-| s2_h1b | T2 | T8 vs T6 | idea_quality | full sample |  | ai_vs_no_ai | itt | Table 4, Table 17 | In study2_product, s2_suggestion versus s2_control on idea_quality, for full sample | p. 12 ✓ “Table 4: Summary of hypothesis tests (Study 2). ... H1b \| S Suggestion-mode > C Control” |
-| s2_h1c | T2 | T9 vs T6 | idea_quality | full sample |  | ai_vs_no_ai | itt | Table 4, Table 17 | In study2_product, s2_model_led_one_shot versus s2_control on idea_quality, for full sample | p. 13 ✓ “participants interacting with a question-mode (H1a: 𝑧 = 5.59, 𝑝 < .001, 𝑑 = 0.49) and model-led (one-shot) interaction mode (H1c: 𝑧 = 6.38, 𝑝 < .001, 𝑑 = 0.50) produced an idea with higher rated idea quality compared to participants without LLM support.” |
-| s2_h1d | T2 | T10 vs T6 | idea_quality | full sample |  | ai_vs_no_ai | itt | Table 4, Table 17 | In study2_product, s2_model_led_iterative versus s2_control on idea_quality, for full sample | p. 13 ✓ “Participants in the added model-led condition with an iterative approach also produced ideas with higher quality compared to participants in the control condition (H1d: 𝑧 = 4.48, 𝑝 < .001, 𝑑 = 0.39)” |
-| s2_h1e | T2 | T11 vs T6 | idea_quality | full sample |  | ai_vs_no_ai | itt | Table 4, Table 17 | In study2_product, s2_vanilla versus s2_control on idea_quality, for full sample | p. 12 ✓ “Table 4: Summary of hypothesis tests (Study 2). ... H1e \| V Vanilla > C Control” |
-| s2_h2a | T2 | T7 vs T9 | idea_diversity | full sample |  | ai_vs_ai | itt | Table 4, Table 18 | In study2_product, s2_question versus s2_model_led_one_shot on idea_diversity, for full sample | p. 13 ✓ “For idea diversity, participants in the question-mode condition again produced ideas with higher diversity compared to participants in the model-led (one-shot) condition (H2a: 𝑡 (634) = 3.01, 𝑝 = .006, 𝑑 = 0.39).” |
-| s2_h2b | T2 | T7 vs T10 | idea_diversity | full sample |  | ai_vs_ai | itt | Table 4, Table 18 | In study2_product, s2_question versus s2_model_led_iterative on idea_diversity, for full sample | p. 13 ✓ “Contrary to our expectations, participants interacting with the question-mode did not produce ideas with higher diversity compared to participants in the iterative model-led condition (H2b: 𝑡 (634) = 1.01, 𝑝 = .400, 𝑑 = 0.14).” |
-| s2_h2c | T2 | T7 vs T11 | idea_diversity | full sample |  | ai_vs_ai | itt | Table 4, Table 18 | In study2_product, s2_question versus s2_vanilla on idea_diversity, for full sample | p. 12 ✓ “Table 4: Summary of hypothesis tests (Study 2). ... H2c \| Q Question-mode > V Vanilla” |
-| s2_h3a | T2 | T8 vs T9 | idea_diversity | full sample |  | ai_vs_ai | itt | Table 4, Table 18 | In study2_product, s2_suggestion versus s2_model_led_one_shot on idea_diversity, for full sample | p. 13 ✓ “In contrast to the initial experiment, participants in the suggestion-mode also produced ideas with higher diversity compared to participants in both model-led conditions (H3a: 𝑡 (634) = 8.00, 𝑝 < .001, 𝑑 = 1.04 for one-shot;” |
-| s2_h3b | T2 | T8 vs T10 | idea_diversity | full sample |  | ai_vs_ai | itt | Table 4, Table 18 | In study2_product, s2_suggestion versus s2_model_led_iterative on idea_diversity, for full sample | p. 13 ✓ “H3b: 𝑡 (634) = 5.54, 𝑝 < .001, 𝑑 = 0.79 for iterative).” |
-| s2_h3c | T2 | T8 vs T11 | idea_diversity | full sample |  | ai_vs_ai | itt | Table 4, Table 18 | In study2_product, s2_suggestion versus s2_vanilla on idea_diversity, for full sample | p. 12 ✓ “Table 4: Summary of hypothesis tests (Study 2). ... H3c \| S Suggestion-mode > V Vanilla” |
-| s2_h4a | T2 | T7 vs T9 | perceived_ownership | full sample |  | ai_vs_ai | itt | Table 4, Table 19 | In study2_product, s2_question versus s2_model_led_one_shot on perceived_ownership, for full sample | p. 13 ✓ “Participants interacting with the question-mode LLM perceived higher ownership than those using both model-led one-shot (H4a: 𝑡 (634) = 3.76, 𝑝 < .001, 𝑑 = 0.49) and iterative (H4b: 𝑡 (634) = 9.32, 𝑝 < .001, 𝑑 = 1.33) approaches.” |
-| s2_h4b | T2 | T7 vs T10 | perceived_ownership | full sample |  | ai_vs_ai | itt | Table 4, Table 19 | In study2_product, s2_question versus s2_model_led_iterative on perceived_ownership, for full sample | p. 13 ✓ “Participants interacting with the question-mode LLM perceived higher ownership than those using both model-led one-shot (H4a: 𝑡 (634) = 3.76, 𝑝 < .001, 𝑑 = 0.49) and iterative (H4b: 𝑡 (634) = 9.32, 𝑝 < .001, 𝑑 = 1.33) approaches.” |
-| s2_h4c | T2 | T7 vs T11 | perceived_ownership | full sample |  | ai_vs_ai | itt | Table 4, Table 19 | In study2_product, s2_question versus s2_vanilla on perceived_ownership, for full sample | p. 12 ✓ “Table 4: Summary of hypothesis tests (Study 2). ... H4c \| Q Question-mode > V Vanilla” |
-| s2_h5a | T2 | T8 vs T9 | perceived_ownership | full sample |  | ai_vs_ai | itt | Table 4, Table 19 | In study2_product, s2_suggestion versus s2_model_led_one_shot on perceived_ownership, for full sample | p. 13 ✓ “though the difference with the model-led one-shot approach was marginally non-significant (H5a: 𝑡 (634) = 1.58, 𝑝 = .058, 𝑑 = 0.20).” |
-| s2_h5b | T2 | T8 vs T10 | perceived_ownership | full sample |  | ai_vs_ai | itt | Table 4, Table 19 | In study2_product, s2_suggestion versus s2_model_led_iterative on perceived_ownership, for full sample | p. 13 ✓ “Similarly, participants interacting with the suggestion-mode LLM showed higher ownership than those using the model-led iterative approach (H5b: 𝑡 (634) = 7.36, 𝑝 < .001, 𝑑 = 1.05)” |
-| s2_h5c | T2 | T8 vs T11 | perceived_ownership | full sample |  | ai_vs_ai | itt | Table 4, Table 19 | In study2_product, s2_suggestion versus s2_vanilla on perceived_ownership, for full sample | p. 12 ✓ “Table 4: Summary of hypothesis tests (Study 2). ... H5c \| S Suggestion-mode > V Vanilla” |
-| s2_pi_q | T2 | T7 vs T6 | purchase_intent | full sample |  | ai_vs_no_ai | itt | Figure 8 | In study2_product, s2_question versus s2_control on purchase_intent, for full sample | p. 13 ✓ “Ideas created in interaction with the question-mode (𝑀 = 2.51, 𝑆𝐷 = 0.58) and model-led iterative condition (𝑀 = 2.50, 𝑆𝐷 = 0.56) showed the highest purchase intent ratings, while the suggestion-mode showed the lowest (𝑀 = 2.20, 𝑆𝐷 = 0.53)” |
-| s2_pi_s | T2 | T8 vs T6 | purchase_intent | full sample |  | ai_vs_no_ai | itt | Figure 8 | In study2_product, s2_suggestion versus s2_control on purchase_intent, for full sample | p. 13 ✓ “with model-led one-shot (𝑀 = 2.24, 𝑆𝐷 = 0.49), vanilla (𝑀 = 2.30, 𝑆𝐷 = 0.55), and control (𝑀 = 2.34, 𝑆𝐷 = 0.62) conditions falling in between.” |
-| s2_pi_m1 | T2 | T9 vs T6 | purchase_intent | full sample |  | ai_vs_no_ai | itt | Figure 8 | In study2_product, s2_model_led_one_shot versus s2_control on purchase_intent, for full sample | p. 13 ✓ “with model-led one-shot (𝑀 = 2.24, 𝑆𝐷 = 0.49), vanilla (𝑀 = 2.30, 𝑆𝐷 = 0.55), and control (𝑀 = 2.34, 𝑆𝐷 = 0.62) conditions falling in between.” |
-| s2_pi_m2 | T2 | T10 vs T6 | purchase_intent | full sample |  | ai_vs_no_ai | itt | Figure 8 | In study2_product, s2_model_led_iterative versus s2_control on purchase_intent, for full sample | p. 13 ✓ “Ideas created in interaction with the question-mode (𝑀 = 2.51, 𝑆𝐷 = 0.58) and model-led iterative condition (𝑀 = 2.50, 𝑆𝐷 = 0.56) showed the highest purchase intent ratings” |
-| s2_pi_v | T2 | T11 vs T6 | purchase_intent | full sample |  | ai_vs_no_ai | itt | Figure 8 | In study2_product, s2_vanilla versus s2_control on purchase_intent, for full sample | p. 13 ✓ “with model-led one-shot (𝑀 = 2.24, 𝑆𝐷 = 0.49), vanilla (𝑀 = 2.30, 𝑆𝐷 = 0.55), and control (𝑀 = 2.34, 𝑆𝐷 = 0.62) conditions falling in between.” |
+| s1_h1a | T1 | T1 vs C | idea_quality | full sample |  | ai_vs_no_ai | itt | Table 3, Table 14, Figure 3 | In study1_aut, s1_question versus s1_control on idea_quality, for full sample | p. 8 ✓ “Participants interacting with the question-mode (H1a: 𝑡 (481) = 2.49, 𝑝 = .020, 𝑑 = 0.36) and the model-led mode (H1c: 𝑡 (481) = 3.86, 𝑝 < .001, 𝑑 = 0.55) produced significantly higher quality ideas compared to the control condition without support.” |
+| s1_h1b | T1 | T2 vs C | idea_quality | full sample |  | ai_vs_no_ai | itt | Table 3, Table 14, Figure 3 | In study1_aut, s1_suggestion versus s1_control on idea_quality, for full sample | p. 8 ✓ “In contrast, participants interacting with the suggestion-mode LLM (H1b: 𝑡 (481) = 0.91, 𝑝 = .366, 𝑑 = 0.13) and the vanilla LLM (H1d: 𝑡 (481) = 0.13, 𝑝 = .449, 𝑑 = 0.02) did not produce significantly higher quality ideas compared to the control condition” |
+| s1_h1c | T1 | T3 vs C | idea_quality | full sample |  | ai_vs_no_ai | itt | Table 3, Table 14, Figure 3 | In study1_aut, s1_model_led versus s1_control on idea_quality, for full sample | p. 8 ✓ “Participants interacting with the question-mode (H1a: 𝑡 (481) = 2.49, 𝑝 = .020, 𝑑 = 0.36) and the model-led mode (H1c: 𝑡 (481) = 3.86, 𝑝 < .001, 𝑑 = 0.55) produced significantly higher quality ideas compared to the control condition without support.” |
+| s1_h1d | T1 | T4 vs C | idea_quality | full sample |  | ai_vs_no_ai | itt | Table 3, Table 14, Figure 3 | In study1_aut, s1_vanilla versus s1_control on idea_quality, for full sample | p. 8 ✓ “In contrast, participants interacting with the suggestion-mode LLM (H1b: 𝑡 (481) = 0.91, 𝑝 = .366, 𝑑 = 0.13) and the vanilla LLM (H1d: 𝑡 (481) = 0.13, 𝑝 = .449, 𝑑 = 0.02) did not produce significantly higher quality ideas compared to the control condition” |
+| s1_h2a | T1 | T1 vs T3 | idea_diversity | full sample |  | ai_vs_ai | itt | Table 3, Table 15, Figure 3 | In study1_aut, s1_question versus s1_model_led on idea_diversity, for full sample | p. 8 ✓ “As expected, participants using the question-mode LLM showed significantly higher diversity compared to the model-led LLM (H2a: 𝑡 (481) = 5.33, 𝑝 < .001, 𝑑 = 0.76).” |
+| s1_h2b | T1 | T1 vs T4 | idea_diversity | full sample |  | ai_vs_ai | itt | Table 3, Table 15, Figure 3 | In study1_aut, s1_question versus s1_vanilla on idea_diversity, for full sample | p. 8 ✓ “However, no significant differences in diversity were found between participants using the question-mode LLM and the vanilla LLM (H2b: 𝑡 (481) = 0.02, 𝑝 = .983, 𝑑 = 0.003).” |
+| s1_h3a | T1 | T2 vs T3 | idea_diversity | full sample |  | ai_vs_ai | itt | Table 3, Table 15, Figure 3 | In study1_aut, s1_suggestion versus s1_model_led on idea_diversity, for full sample | p. 8 ✓ “Contrary to expectations, the suggestion-mode did not enhance idea diversity, as it showed no significant advantage over either the model-led (H3a: 𝑡 (481) = 1.87, 𝑝 = .093, 𝑑 = 0.29)” |
+| s1_h3b | T1 | T2 vs T4 | idea_diversity | full sample |  | ai_vs_ai | itt | Table 3, Table 15, Figure 3 | In study1_aut, s1_suggestion versus s1_vanilla on idea_diversity, for full sample | p. 8 ✓ “or the vanilla LLM (H3b: 𝑡 (481) = −3.37, 𝑝 = .999, 𝑑 = −0.49).” |
+| s1_h4a | T1 | T1 vs T3 | perceived_ownership | full sample |  | ai_vs_ai | itt | Table 3, Table 16, Figure 3 | In study1_aut, s1_question versus s1_model_led on perceived_ownership, for full sample | p. 8 ✓ “Participants using the question-mode LLM showed significantly higher perceived idea ownership than those interacting with a model-led LLM (H4a: 𝑡 (481) = 3.97, 𝑝 < .001, 𝑑 = 0.57)” |
+| s1_h4b | T1 | T1 vs T4 | perceived_ownership | full sample |  | ai_vs_ai | itt | Table 3, Table 16, Figure 3 | In study1_aut, s1_question versus s1_vanilla on perceived_ownership, for full sample | p. 8 ✓ “and than those using a vanilla LLM (H4b: 𝑡 (481) = 4.15, 𝑝 < .001, 𝑑 = 0.60).” |
+| s1_h5a | T1 | T2 vs T3 | perceived_ownership | full sample |  | ai_vs_ai | itt | Table 3, Table 16, Figure 3 | In study1_aut, s1_suggestion versus s1_model_led on perceived_ownership, for full sample | p. 8 ✓ “Participants using the suggestion-mode LLM did not differ significantly from the model-led LLM (H5a: 𝑡 (481) = 1.22, 𝑝 = .151, 𝑑 = 0.18)” |
+| s1_h5b | T1 | T2 vs T4 | perceived_ownership | full sample |  | ai_vs_ai | itt | Table 3, Table 16, Figure 3 | In study1_aut, s1_suggestion versus s1_vanilla on perceived_ownership, for full sample | p. 8 ✓ “or from the vanilla LLM (H5b: 𝑡 (481) = 1.44, 𝑝 = .151, 𝑑 = 0.21).” |
+| s1_cw_q_vs_m | T1 | T1 vs T3 | cognitive_workload | full sample |  | ai_vs_ai | itt | Table 10, Figure 4 | In study1_aut, s1_question versus s1_model_led on cognitive_workload, for full sample | p. 8 ✓ “Results showed that participants using the question-mode perceived significantly higher cognitive workload than participants using the model-led LLM (𝑡 (481) = 6.04, 𝑝 < .001, 𝑑 = 0.86)” |
+| s1_cw_q_vs_v | T1 | T1 vs T4 | cognitive_workload | full sample |  | ai_vs_ai | itt | Table 10, Figure 4 | In study1_aut, s1_question versus s1_vanilla on cognitive_workload, for full sample | p. 8 ✓ “Results showed that participants using the question-mode perceived significantly higher cognitive workload than participants using the model-led LLM ... or the vanilla LLM” |
+| s1_cw_s_vs_m | T1 | T2 vs T3 | cognitive_workload | full sample |  | ai_vs_ai | itt | Table 10, Figure 4 | In study1_aut, s1_suggestion versus s1_model_led on cognitive_workload, for full sample | p. 8 ✓ “A similar pattern emerged for the suggestion-mode condition, which also yielded significantly higher workload compared to both model-led (𝑡 (481) = 5.47, 𝑝 < .001, 𝑑 = 0.78)” |
+| s1_cw_s_vs_v | T1 | T2 vs T4 | cognitive_workload | full sample |  | ai_vs_ai | itt | Table 10, Figure 4 | In study1_aut, s1_suggestion versus s1_vanilla on cognitive_workload, for full sample | p. 8 ✓ “A similar pattern emerged for the suggestion-mode condition, which also yielded significantly higher workload compared to both model-led ... and vanilla LLM” |
+| s1_pre_post_q | T1 | T1 vs C2 | idea_diversity | full sample |  | pre_vs_post | itt | Table 12, Table 13, Figure 5, Figure 6 | In study1_aut, s1_question versus s1_prior on idea_diversity, for full sample | p. 9 ✓ “diversity significantly increased for the question-mode (Δ = 0.07, 95% CI [0.05, 0.09], 𝑡 (295) = 7.20, 𝑝 < .001).” |
+| s1_pre_post_m | T1 | T3 vs C2 | idea_diversity | full sample |  | pre_vs_post | itt | Table 12, Table 13, Figure 5, Figure 6 | In study1_aut, s1_model_led versus s1_prior on idea_diversity, for full sample | p. 9 ✓ “Whereas for the model-led (Δ = −0.09, 95% CI [−0.11, −0.07], 𝑡 (295) = −9.80, 𝑝 < .001) ... diversity decreased significantly” |
+| s1_pre_post_s | T1 | T2 vs C2 | idea_diversity | full sample |  | pre_vs_post | itt | Table 12, Table 13, Figure 5, Figure 6 | In study1_aut, s1_suggestion versus s1_prior on idea_diversity, for full sample | p. 9 ✓ “and suggestion-mode condition (Δ = −0.03, 95% CI [−0.04, −0.01], 𝑡 (295) = −2.67, 𝑝 = .006), diversity decreased significantly” |
+| s2_h1a | T2 | T5 vs C3 | idea_quality | full sample |  | ai_vs_no_ai | itt | Table 4, Table 17 | In study2_product, s2_question versus s2_control on idea_quality, for full sample | p. 13 ✓ “participants interacting with a question-mode (H1a: 𝑧 = 5.59, 𝑝 < .001, 𝑑 = 0.49) and model-led (one-shot) interaction mode (H1c: 𝑧 = 6.38, 𝑝 < .001, 𝑑 = 0.50) produced an idea with higher rated idea quality compared to participants without LLM support.” |
+| s2_h1b | T2 | T6 vs C3 | idea_quality | full sample |  | ai_vs_no_ai | itt | Table 4, Table 17 | In study2_product, s2_suggestion versus s2_control on idea_quality, for full sample | p. 12 ✓ “Table 4: Summary of hypothesis tests (Study 2). ... H1b \| S Suggestion-mode > C Control” |
+| s2_h1c | T2 | T7 vs C3 | idea_quality | full sample |  | ai_vs_no_ai | itt | Table 4, Table 17 | In study2_product, s2_model_led_one_shot versus s2_control on idea_quality, for full sample | p. 13 ✓ “participants interacting with a question-mode (H1a: 𝑧 = 5.59, 𝑝 < .001, 𝑑 = 0.49) and model-led (one-shot) interaction mode (H1c: 𝑧 = 6.38, 𝑝 < .001, 𝑑 = 0.50) produced an idea with higher rated idea quality compared to participants without LLM support.” |
+| s2_h1d | T2 | T8 vs C3 | idea_quality | full sample |  | ai_vs_no_ai | itt | Table 4, Table 17 | In study2_product, s2_model_led_iterative versus s2_control on idea_quality, for full sample | p. 13 ✓ “Participants in the added model-led condition with an iterative approach also produced ideas with higher quality compared to participants in the control condition (H1d: 𝑧 = 4.48, 𝑝 < .001, 𝑑 = 0.39)” |
+| s2_h1e | T2 | T9 vs C3 | idea_quality | full sample |  | ai_vs_no_ai | itt | Table 4, Table 17 | In study2_product, s2_vanilla versus s2_control on idea_quality, for full sample | p. 12 ✓ “Table 4: Summary of hypothesis tests (Study 2). ... H1e \| V Vanilla > C Control” |
+| s2_h2a | T2 | T5 vs T7 | idea_diversity | full sample |  | ai_vs_ai | itt | Table 4, Table 18 | In study2_product, s2_question versus s2_model_led_one_shot on idea_diversity, for full sample | p. 13 ✓ “For idea diversity, participants in the question-mode condition again produced ideas with higher diversity compared to participants in the model-led (one-shot) condition (H2a: 𝑡 (634) = 3.01, 𝑝 = .006, 𝑑 = 0.39).” |
+| s2_h2b | T2 | T5 vs T8 | idea_diversity | full sample |  | ai_vs_ai | itt | Table 4, Table 18 | In study2_product, s2_question versus s2_model_led_iterative on idea_diversity, for full sample | p. 13 ✓ “Contrary to our expectations, participants interacting with the question-mode did not produce ideas with higher diversity compared to participants in the iterative model-led condition (H2b: 𝑡 (634) = 1.01, 𝑝 = .400, 𝑑 = 0.14).” |
+| s2_h2c | T2 | T5 vs T9 | idea_diversity | full sample |  | ai_vs_ai | itt | Table 4, Table 18 | In study2_product, s2_question versus s2_vanilla on idea_diversity, for full sample | p. 12 ✓ “Table 4: Summary of hypothesis tests (Study 2). ... H2c \| Q Question-mode > V Vanilla” |
+| s2_h3a | T2 | T6 vs T7 | idea_diversity | full sample |  | ai_vs_ai | itt | Table 4, Table 18 | In study2_product, s2_suggestion versus s2_model_led_one_shot on idea_diversity, for full sample | p. 13 ✓ “In contrast to the initial experiment, participants in the suggestion-mode also produced ideas with higher diversity compared to participants in both model-led conditions (H3a: 𝑡 (634) = 8.00, 𝑝 < .001, 𝑑 = 1.04 for one-shot;” |
+| s2_h3b | T2 | T6 vs T8 | idea_diversity | full sample |  | ai_vs_ai | itt | Table 4, Table 18 | In study2_product, s2_suggestion versus s2_model_led_iterative on idea_diversity, for full sample | p. 13 ✓ “H3b: 𝑡 (634) = 5.54, 𝑝 < .001, 𝑑 = 0.79 for iterative).” |
+| s2_h3c | T2 | T6 vs T9 | idea_diversity | full sample |  | ai_vs_ai | itt | Table 4, Table 18 | In study2_product, s2_suggestion versus s2_vanilla on idea_diversity, for full sample | p. 12 ✓ “Table 4: Summary of hypothesis tests (Study 2). ... H3c \| S Suggestion-mode > V Vanilla” |
+| s2_h4a | T2 | T5 vs T7 | perceived_ownership | full sample |  | ai_vs_ai | itt | Table 4, Table 19 | In study2_product, s2_question versus s2_model_led_one_shot on perceived_ownership, for full sample | p. 13 ✓ “Participants interacting with the question-mode LLM perceived higher ownership than those using both model-led one-shot (H4a: 𝑡 (634) = 3.76, 𝑝 < .001, 𝑑 = 0.49) and iterative (H4b: 𝑡 (634) = 9.32, 𝑝 < .001, 𝑑 = 1.33) approaches.” |
+| s2_h4b | T2 | T5 vs T8 | perceived_ownership | full sample |  | ai_vs_ai | itt | Table 4, Table 19 | In study2_product, s2_question versus s2_model_led_iterative on perceived_ownership, for full sample | p. 13 ✓ “Participants interacting with the question-mode LLM perceived higher ownership than those using both model-led one-shot (H4a: 𝑡 (634) = 3.76, 𝑝 < .001, 𝑑 = 0.49) and iterative (H4b: 𝑡 (634) = 9.32, 𝑝 < .001, 𝑑 = 1.33) approaches.” |
+| s2_h4c | T2 | T5 vs T9 | perceived_ownership | full sample |  | ai_vs_ai | itt | Table 4, Table 19 | In study2_product, s2_question versus s2_vanilla on perceived_ownership, for full sample | p. 12 ✓ “Table 4: Summary of hypothesis tests (Study 2). ... H4c \| Q Question-mode > V Vanilla” |
+| s2_h5a | T2 | T6 vs T7 | perceived_ownership | full sample |  | ai_vs_ai | itt | Table 4, Table 19 | In study2_product, s2_suggestion versus s2_model_led_one_shot on perceived_ownership, for full sample | p. 13 ✓ “though the difference with the model-led one-shot approach was marginally non-significant (H5a: 𝑡 (634) = 1.58, 𝑝 = .058, 𝑑 = 0.20).” |
+| s2_h5b | T2 | T6 vs T8 | perceived_ownership | full sample |  | ai_vs_ai | itt | Table 4, Table 19 | In study2_product, s2_suggestion versus s2_model_led_iterative on perceived_ownership, for full sample | p. 13 ✓ “Similarly, participants interacting with the suggestion-mode LLM showed higher ownership than those using the model-led iterative approach (H5b: 𝑡 (634) = 7.36, 𝑝 < .001, 𝑑 = 1.05)” |
+| s2_h5c | T2 | T6 vs T9 | perceived_ownership | full sample |  | ai_vs_ai | itt | Table 4, Table 19 | In study2_product, s2_suggestion versus s2_vanilla on perceived_ownership, for full sample | p. 12 ✓ “Table 4: Summary of hypothesis tests (Study 2). ... H5c \| S Suggestion-mode > V Vanilla” |
+| s2_pi_q | T2 | T5 vs C3 | purchase_intent | full sample |  | ai_vs_no_ai | itt | Figure 8 | In study2_product, s2_question versus s2_control on purchase_intent, for full sample | p. 13 ✓ “Ideas created in interaction with the question-mode (𝑀 = 2.51, 𝑆𝐷 = 0.58) and model-led iterative condition (𝑀 = 2.50, 𝑆𝐷 = 0.56) showed the highest purchase intent ratings, while the suggestion-mode showed the lowest (𝑀 = 2.20, 𝑆𝐷 = 0.53)” |
+| s2_pi_s | T2 | T6 vs C3 | purchase_intent | full sample |  | ai_vs_no_ai | itt | Figure 8 | In study2_product, s2_suggestion versus s2_control on purchase_intent, for full sample | p. 13 ✓ “with model-led one-shot (𝑀 = 2.24, 𝑆𝐷 = 0.49), vanilla (𝑀 = 2.30, 𝑆𝐷 = 0.55), and control (𝑀 = 2.34, 𝑆𝐷 = 0.62) conditions falling in between.” |
+| s2_pi_m1 | T2 | T7 vs C3 | purchase_intent | full sample |  | ai_vs_no_ai | itt | Figure 8 | In study2_product, s2_model_led_one_shot versus s2_control on purchase_intent, for full sample | p. 13 ✓ “with model-led one-shot (𝑀 = 2.24, 𝑆𝐷 = 0.49), vanilla (𝑀 = 2.30, 𝑆𝐷 = 0.55), and control (𝑀 = 2.34, 𝑆𝐷 = 0.62) conditions falling in between.” |
+| s2_pi_m2 | T2 | T8 vs C3 | purchase_intent | full sample |  | ai_vs_no_ai | itt | Figure 8 | In study2_product, s2_model_led_iterative versus s2_control on purchase_intent, for full sample | p. 13 ✓ “Ideas created in interaction with the question-mode (𝑀 = 2.51, 𝑆𝐷 = 0.58) and model-led iterative condition (𝑀 = 2.50, 𝑆𝐷 = 0.56) showed the highest purchase intent ratings” |
+| s2_pi_v | T2 | T9 vs C3 | purchase_intent | full sample |  | ai_vs_no_ai | itt | Figure 8 | In study2_product, s2_vanilla versus s2_control on purchase_intent, for full sample | p. 13 ✓ “with model-led one-shot (𝑀 = 2.24, 𝑆𝐷 = 0.49), vanilla (𝑀 = 2.30, 𝑆𝐷 = 0.55), and control (𝑀 = 2.34, 𝑆𝐷 = 0.62) conditions falling in between.” |
 
 ## b. The exhibits as printed
 
@@ -993,11 +993,11 @@ Numbers found on the page: 13/13.
 | is_agentic | null |
 | ai_measure | null |
 
-**Arm T1**
+**Arm C2**
 
 | field | value |
 |---|---|
-| arm_id | "T1" |
+| arm_id | "C2" |
 | arm_label | "Initial Ideas (Pre-LLM)" |
 | is_baseline | true |
 | control_type | "no_ai_prior" (p. 6 ✓) |
@@ -1014,11 +1014,11 @@ Numbers found on the page: 13/13.
 | is_agentic | null |
 | ai_measure | null |
 
-**Arm T2**
+**Arm T1**
 
 | field | value |
 |---|---|
-| arm_id | "T2" |
+| arm_id | "T1" |
 | arm_label | "Question-Mode" |
 | is_baseline | false |
 | control_type | null (p. 7 ✓) |
@@ -1035,11 +1035,11 @@ Numbers found on the page: 13/13.
 | is_agentic | false (p. 7 ✓) |
 | ai_measure | "experimental_access" (p. 5 ✓) |
 
-**Arm T3**
+**Arm T2**
 
 | field | value |
 |---|---|
-| arm_id | "T3" |
+| arm_id | "T2" |
 | arm_label | "Suggestion-Mode" |
 | is_baseline | false |
 | control_type | null (p. 6 ✓) |
@@ -1056,11 +1056,11 @@ Numbers found on the page: 13/13.
 | is_agentic | false (p. 6 ✓) |
 | ai_measure | "experimental_access" (p. 5 ✓) |
 
-**Arm T4**
+**Arm T3**
 
 | field | value |
 |---|---|
-| arm_id | "T4" |
+| arm_id | "T3" |
 | arm_label | "Model-Led" |
 | is_baseline | false |
 | control_type | null (p. 6 ✓) |
@@ -1077,11 +1077,11 @@ Numbers found on the page: 13/13.
 | is_agentic | false (p. 6 ✓) |
 | ai_measure | "experimental_access" (p. 5 ✓) |
 
-**Arm T5**
+**Arm T4**
 
 | field | value |
 |---|---|
-| arm_id | "T5" |
+| arm_id | "T4" |
 | arm_label | "Vanilla" |
 | is_baseline | false |
 | control_type | null (p. 7 ✓) |
@@ -1110,11 +1110,11 @@ Numbers found on the page: 13/13.
 | task_embodiment | "remote" (p. 5 ✓) |
 | task_notes | "Participants completed a product ideation task for Study 2, aimed at university students in the UK." |
 
-**Arm T6**
+**Arm C3**
 
 | field | value |
 |---|---|
-| arm_id | "T6" |
+| arm_id | "C3" |
 | arm_label | "Control (Study 2)" |
 | is_baseline | true |
 | control_type | "no_ai_concurrent" (p. 11 ✓) |
@@ -1131,11 +1131,11 @@ Numbers found on the page: 13/13.
 | is_agentic | null |
 | ai_measure | null |
 
-**Arm T7**
+**Arm T5**
 
 | field | value |
 |---|---|
-| arm_id | "T7" |
+| arm_id | "T5" |
 | arm_label | "Question-Mode (Study 2)" |
 | is_baseline | false |
 | control_type | null (p. 20 ✓) |
@@ -1152,11 +1152,11 @@ Numbers found on the page: 13/13.
 | is_agentic | false (p. 20 ✓) |
 | ai_measure | "experimental_access" (p. 5 ✓) |
 
-**Arm T8**
+**Arm T6**
 
 | field | value |
 |---|---|
-| arm_id | "T8" |
+| arm_id | "T6" |
 | arm_label | "Suggestion-Mode (Study 2)" |
 | is_baseline | false |
 | control_type | null (p. 20 ✓) |
@@ -1173,11 +1173,11 @@ Numbers found on the page: 13/13.
 | is_agentic | false (p. 20 ✓) |
 | ai_measure | "experimental_access" (p. 5 ✓) |
 
-**Arm T9**
+**Arm T7**
 
 | field | value |
 |---|---|
-| arm_id | "T9" |
+| arm_id | "T7" |
 | arm_label | "Model-Led One-Shot (Study 2)" |
 | is_baseline | false |
 | control_type | null (p. 20 ✓) |
@@ -1194,11 +1194,11 @@ Numbers found on the page: 13/13.
 | is_agentic | false (p. 3 ✓) |
 | ai_measure | "experimental_access" (p. 5 ✓) |
 
-**Arm T10**
+**Arm T8**
 
 | field | value |
 |---|---|
-| arm_id | "T10" |
+| arm_id | "T8" |
 | arm_label | "Model-Led Iterative (Study 2)" |
 | is_baseline | false |
 | control_type | null (p. 11 ✓) |
@@ -1215,11 +1215,11 @@ Numbers found on the page: 13/13.
 | is_agentic | false (p. 11 ✓) |
 | ai_measure | "experimental_access" (p. 5 ✓) |
 
-**Arm T11**
+**Arm T9**
 
 | field | value |
 |---|---|
-| arm_id | "T11" |
+| arm_id | "T9" |
 | arm_label | "Vanilla (Study 2)" |
 | is_baseline | false |
 | control_type | null (p. 13 ✓) |
@@ -1245,106 +1245,105 @@ Numbers found on the page: 13/13.
 | task | arm | vs | measure | subgroup | horizon | role | main | n | mean | sd | effect | se | p | source |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | T1 | C |  | Idea quality | full sample |  | reference | ✓ | 99 |  |  |  |  |  | Table 3, panel Idea quality, col 𝑑, row H1a \| Q Question-mode > C control |
-| T1 | T2 | C | Idea quality | full sample |  | main | ✓ | 96 |  |  | 0.36 |  | 0.02 | Table 3, panel Idea quality, col 𝑑, row H1a \| Q Question-mode > C control |
-| T1 | T2 | C | Idea quality | full sample |  | robustness |  |  |  |  | 0.16 |  | 0.013 | Table 14, panel Idea quality, col 𝑟, row H1a \| Q Question-mode > C Control |
-| T1 | T3 | C | Idea quality | full sample |  | main | ✓ | 95 |  |  | 0.13 |  | 0.366 | Table 3, panel Idea quality, col 𝑑, row H1b \| S Suggestion-mode > C control |
-| T1 | T3 | C | Idea quality | full sample |  | robustness |  |  |  |  | 0.08 |  | 0.143 | Table 14, panel Idea quality, col 𝑟, row H1b \| S Suggestion-mode > C Control |
-| T1 | T4 | C | Idea quality | full sample |  | main | ✓ | 101 |  |  | 0.55 |  | < .001∗∗∗ | Table 3, panel Idea quality, col 𝑑, row H1c \| M Model-led > C control |
-| T1 | T4 | C | Idea quality | full sample |  | robustness |  |  |  |  | 0.28 |  | < .001∗∗∗ | Table 14, panel Idea quality, col 𝑟, row H1c \| M Model-led > C Control |
-| T1 | T5 | C | Idea quality | full sample |  | main | ✓ | 95 |  |  | 0.02 |  | 0.449 | Table 3, panel Idea quality, col 𝑑, row H1d \| V Vanilla > C control |
-| T1 | T5 | C | Idea quality | full sample |  | robustness |  |  |  |  | 0.02 |  | 0.415 | Table 14, panel Idea quality, col 𝑟, row H1d \| V Vanilla > C Control |
-| T1 | T4 |  | Idea diversity | full sample |  | reference | ✓ | 101 |  |  |  |  |  | Table 3, panel Idea diversity, col 𝑑, row H2a \| Q Question-mode > M Model-led |
-| T1 | T2 | T4 | Idea diversity | full sample |  | main | ✓ | 96 |  |  | 0.76 |  | < .001∗∗∗ | Table 3, panel Idea diversity, col 𝑑, row H2a \| Q Question-mode > M Model-led |
-| T1 | T2 | T4 | Idea diversity | full sample |  | robustness |  |  |  |  | 0.74 |  | < .001∗∗∗ | Table 15, panel Idea diversity, col 𝑑, row H2a \| Q Question-mode > M Model-led |
-| T1 | T2 | T4 | Idea diversity | full sample |  | robustness |  |  |  |  | 0.41 |  | < .001∗∗∗ | Table 15, panel Idea diversity, col 𝑟, row H2a \| Q Question-mode > M Model-led |
-| T1 | T5 |  | Idea diversity | full sample |  | reference | ✓ | 95 |  |  |  |  |  | Table 3, panel Idea diversity, col 𝑑, row H2b \| Q Question-mode > V Vanilla |
-| T1 | T2 | T5 | Idea diversity | full sample |  | main | ✓ | 96 |  |  | 0.003 |  | 0.984 | Table 3, panel Idea diversity, col 𝑑, row H2b \| Q Question-mode > V Vanilla |
-| T1 | T2 | T5 | Idea diversity | full sample |  | robustness |  |  |  |  | 0.04 |  | 0.791 | Table 15, panel Idea diversity, col 𝑑, row H2b \| Q Question-mode > V Vanilla |
-| T1 | T2 | T5 | Idea diversity | full sample |  | robustness |  |  |  |  | 0.01 |  | 0.444 | Table 15, panel Idea diversity, col 𝑟, row H2b \| Q Question-mode > V Vanilla |
-| T1 | T3 | T4 | Idea diversity | full sample |  | main | ✓ | 95 |  |  | 0.27 |  | 0.093 | Table 3, panel Idea diversity, col 𝑑, row H3a \| S Suggestion-mode > M Model-led |
-| T1 | T3 | T4 | Idea diversity | full sample |  | robustness |  |  |  |  | 0.21 |  | 0.223 | Table 15, panel Idea diversity, col 𝑑, row H3a \| S Suggestion-mode > M Model-led |
-| T1 | T3 | T4 | Idea diversity | full sample |  | robustness |  |  |  |  | 0.17 |  | 0.008 | Table 15, panel Idea diversity, col 𝑟, row H3a \| S Suggestion-mode > M Model-led |
-| T1 | T3 | T5 | Idea diversity | full sample |  | main | ✓ | 95 |  |  | -0.49 |  | 0.999 | Table 3, panel Idea diversity, col 𝑑, row H3b \| S Suggestion-mode > V Vanilla |
-| T1 | T3 | T5 | Idea diversity | full sample |  | robustness |  |  |  |  | -0.49 |  | 0.999 | Table 15, panel Idea diversity, col 𝑑, row H3b \| S Suggestion-mode > V Vanilla |
-| T1 | T3 | T5 | Idea diversity | full sample |  | robustness |  |  |  |  | -0.23 |  | 0.999 | Table 15, panel Idea diversity, col 𝑟, row H3b \| S Suggestion-mode > V Vanilla |
-| T1 | T4 |  | Perceived idea ownership | full sample |  | reference | ✓ | 101 |  |  |  |  |  | Table 3, panel Perceived idea ownership, col 𝑑, row H4a \| Q Question-mode > M Model-led |
-| T1 | T2 | T4 | Perceived idea ownership | full sample |  | main | ✓ | 96 |  |  | 0.57 |  | < .001∗∗∗ | Table 3, panel Perceived idea ownership, col 𝑑, row H4a \| Q Question-mode > M Model-led |
-| T1 | T2 | T4 | Perceived idea ownership | full sample |  | robustness |  |  |  |  | 0.28 |  | < .001∗∗∗ | Table 16, panel Perceived idea ownership, col 𝑟, row H4a \| Q Question-mode > M Model-led |
-| T1 | T5 |  | Perceived idea ownership | full sample |  | reference | ✓ | 95 |  |  |  |  |  | Table 3, panel Perceived idea ownership, col 𝑑, row H4b \| Q Question-mode > V Vanilla |
-| T1 | T2 | T5 | Perceived idea ownership | full sample |  | main | ✓ | 96 |  |  | 0.60 |  | < .001∗∗∗ | Table 3, panel Perceived idea ownership, col 𝑑, row H4b \| Q Question-mode > V Vanilla |
-| T1 | T2 | T5 | Perceived idea ownership | full sample |  | robustness |  |  |  |  | 0.25 |  | < .001∗∗∗ | Table 16, panel Perceived idea ownership, col 𝑟, row H4b \| Q Question-mode > V Vanilla |
-| T1 | T3 | T4 | Perceived idea ownership | full sample |  | main | ✓ | 95 |  |  | 0.18 |  | 0.151 | Table 3, panel Perceived idea ownership, col 𝑑, row H5a \| S Suggestion-mode > M Model-led |
-| T1 | T3 | T4 | Perceived idea ownership | full sample |  | robustness |  |  |  |  | 0.07 |  | 0.177 | Table 16, panel Perceived idea ownership, col 𝑟, row H5a \| S Suggestion-mode > M Model-led |
-| T1 | T3 | T5 | Perceived idea ownership | full sample |  | main | ✓ | 95 |  |  | 0.21 |  | 0.151 | Table 3, panel Perceived idea ownership, col 𝑑, row H5b \| S Suggestion-mode > V Vanilla |
-| T1 | T3 | T5 | Perceived idea ownership | full sample |  | robustness |  |  |  |  | 0.04 |  | 0.301 | Table 16, panel Perceived idea ownership, col 𝑟, row H5b \| S Suggestion-mode > V Vanilla |
-| T1 | T4 |  | Perceived cognitive workload | full sample |  | reference | ✓ | 101 |  |  |  |  |  | Table 10, col Estimate, row M Model-led vs. Q Question-mode |
-| T1 | T2 | T4 | Perceived cognitive workload | full sample |  | main | ✓ | 96 |  |  | 19.06 |  | <.0001*** | Table 10, col Estimate, row M Model-led vs. Q Question-mode |
-| T1 | T5 |  | Perceived cognitive workload | full sample |  | reference | ✓ | 95 |  |  |  |  |  | Table 10, col Estimate, row M Model-led vs. V Vanilla |
-| T1 | T2 | T5 | Perceived cognitive workload | full sample |  | main | ✓ | 96 |  |  | 10.03 |  | 0.0037** | Table 10, col Estimate, row M Model-led vs. V Vanilla |
-| T1 | T3 | T4 | Perceived cognitive workload | full sample |  | main | ✓ | 95 |  |  | 17.32 |  | <.0001*** | Table 10, col Estimate, row S Suggestion-mode vs. Q Question-mode |
-| T1 | T3 | T5 | Perceived cognitive workload | full sample |  | main | ✓ | 95 |  |  | 8.29 |  | 0.0102* | Table 10, col Estimate, row S Suggestion-mode vs. V Vanilla |
-| T1 | T1 |  | Idea diversity | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 13, col Change, row Question-mode |
-| T1 | T2 | T1 | Idea diversity | full sample |  | main | ✓ |  |  |  | 0.067 | 0.009 | <.001*** | Table 13, col Change, row Question-mode |
-| T1 | T4 | T1 | Idea diversity | full sample |  | main | ✓ |  |  |  | -0.089 | 0.009 | <.001*** | Table 13, col Change, row Model-Led |
-| T1 | T3 | T1 | Idea diversity | full sample |  | main | ✓ |  |  |  | -0.026 | 0.009 | .006** | Table 13, col Change, row Suggestion-mode |
-| T2 | T6 |  | Idea quality | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 4, panel Idea quality, col 𝑑, row H1a \| Q Question-mode > C Control |
-| T2 | T7 | T6 | Idea quality | full sample |  | main | ✓ |  |  |  | 0.49 |  | < .001∗∗∗ | Table 4, panel Idea quality, col 𝑑, row H1a \| Q Question-mode > C Control |
-| T2 | T7 | T6 | Idea quality | full sample |  | robustness |  |  |  |  | 0.86 | 0.16 | < .001∗∗∗ | Table 17, panel Idea quality, col Estimate, row H1a \| Q Question-mode > C Control |
-| T2 | T8 | T6 | Idea quality | full sample |  | main | ✓ |  |  |  | 0.04 |  | 0.684 | Table 4, panel Idea quality, col 𝑑, row H1b \| S Suggestion-mode > C Control |
-| T2 | T8 | T6 | Idea quality | full sample |  | robustness |  |  |  |  | 0.02 | 0.15 | 0.899 | Table 17, panel Idea quality, col Estimate, row H1b \| S Suggestion-mode > C Control |
-| T2 | T9 | T6 | Idea quality | full sample |  | main | ✓ |  |  |  | 0.50 |  | < .001∗∗∗ | Table 4, panel Idea quality, col 𝑑, row H1c \| M M-led (1-shot) > C Control |
-| T2 | T9 | T6 | Idea quality | full sample |  | robustness |  |  |  |  | 0.87 | 0.14 | < .001∗∗∗ | Table 17, panel Idea quality, col Estimate, row H1c \| M M-led (1-shot) > C Control |
-| T2 | T10 | T6 | Idea quality | full sample |  | main | ✓ |  |  |  | 0.39 |  | < .001∗∗∗ | Table 4, panel Idea quality, col 𝑑, row H1d \| M-I M-led (iter.) > C Control |
-| T2 | T10 | T6 | Idea quality | full sample |  | robustness |  |  |  |  | 0.68 | 0.15 | < .001∗∗∗ | Table 17, panel Idea quality, col Estimate, row H1d \| M-I M-led (iter.) > C Control |
-| T2 | T11 | T6 | Idea quality | full sample |  | main | ✓ |  |  |  | -0.08 |  | 0.826 | Table 4, panel Idea quality, col 𝑑, row H1e \| V Vanilla > C Control |
-| T2 | T11 | T6 | Idea quality | full sample |  | robustness |  |  |  |  | -0.17 | 0.16 | 0.899 | Table 17, panel Idea quality, col Estimate, row H1e \| V Vanilla > C Control |
-| T2 | T9 |  | Idea diversity | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 4, panel Idea diversity, col 𝑑, row H2a \| Q Question-mode > M M-led (1-shot) |
-| T2 | T7 | T9 | Idea diversity | full sample |  | main | ✓ |  |  |  | 0.39 |  | 0.006 | Table 4, panel Idea diversity, col 𝑑, row H2a \| Q Question-mode > M M-led (1-shot) |
-| T2 | T7 | T9 | Idea diversity | full sample |  | robustness |  |  |  |  | 0.44 |  | 0.002 | Table 18, panel Idea diversity, col 𝑑, row H2a \| Q Question-mode > M M-led (1-shot) |
-| T2 | T7 | T9 | Idea diversity | full sample |  | robustness |  |  |  |  | 0.21 |  | 0.001 | Table 18, panel Idea diversity, col 𝑟, row H2a \| Q Question-mode > M M-led (1-shot) |
-| T2 | T10 |  | Idea diversity | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 4, panel Idea diversity, col 𝑑, row H2b \| Q Question-mode > M-I M-led (iter.) |
-| T2 | T7 | T10 | Idea diversity | full sample |  | main | ✓ |  |  |  | 0.14 |  | 0.4 | Table 4, panel Idea diversity, col 𝑑, row H2b \| Q Question-mode > M-I M-led (iter.) |
-| T2 | T7 | T10 | Idea diversity | full sample |  | robustness |  |  |  |  | 0.16 |  | 0.396 | Table 18, panel Idea diversity, col 𝑑, row H2b \| Q Question-mode > M-I M-led (iter.) |
-| T2 | T7 | T10 | Idea diversity | full sample |  | robustness |  |  |  |  | 0.07 |  | 0.171 | Table 18, panel Idea diversity, col 𝑟, row H2b \| Q Question-mode > M-I M-led (iter.) |
-| T2 | T11 |  | Idea diversity | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 4, panel Idea diversity, col 𝑑, row H2c \| Q Question-mode > V Vanilla |
-| T2 | T7 | T11 | Idea diversity | full sample |  | main | ✓ |  |  |  | -0.48 |  | 0.999 | Table 4, panel Idea diversity, col 𝑑, row H2c \| Q Question-mode > V Vanilla |
-| T2 | T7 | T11 | Idea diversity | full sample |  | robustness |  |  |  |  | -0.47 |  | 0.999 | Table 18, panel Idea diversity, col 𝑑, row H2c \| Q Question-mode > V Vanilla |
-| T2 | T7 | T11 | Idea diversity | full sample |  | robustness |  |  |  |  | -0.18 |  | 0.994 | Table 18, panel Idea diversity, col 𝑟, row H2c \| Q Question-mode > V Vanilla |
-| T2 | T8 | T9 | Idea diversity | full sample |  | main | ✓ |  |  |  | 1.04 |  | < .001∗∗∗ | Table 4, panel Idea diversity, col 𝑑, row H3a \| S Suggestion-mode > M M-led (1-shot) |
-| T2 | T8 | T9 | Idea diversity | full sample |  | robustness |  |  |  |  | 1.06 |  | < .001∗∗∗ | Table 18, panel Idea diversity, col 𝑑, row H3a \| S Suggestion-mode > M M-led (1-shot) |
-| T2 | T8 | T9 | Idea diversity | full sample |  | robustness |  |  |  |  | 0.49 |  | < .001∗∗∗ | Table 18, panel Idea diversity, col 𝑟, row H3a \| S Suggestion-mode > M M-led (1-shot) |
-| T2 | T8 | T10 | Idea diversity | full sample |  | main | ✓ |  |  |  | 0.79 |  | < .001∗∗∗ | Table 4, panel Idea diversity, col 𝑑, row H3b \| S Suggestion-mode > M-I M-led (iter.) |
-| T2 | T8 | T10 | Idea diversity | full sample |  | robustness |  |  |  |  | 0.78 |  | < .001∗∗∗ | Table 18, panel Idea diversity, col 𝑑, row H3b \| S Suggestion-mode > M-I M-led (iter.) |
-| T2 | T8 | T10 | Idea diversity | full sample |  | robustness |  |  |  |  | 0.35 |  | < .001∗∗∗ | Table 18, panel Idea diversity, col 𝑟, row H3b \| S Suggestion-mode > M-I M-led (iter.) |
-| T2 | T8 | T11 | Idea diversity | full sample |  | main | ✓ |  |  |  | 0.16 |  | 0.4 | Table 4, panel Idea diversity, col 𝑑, row H3c \| S Suggestion-mode > V Vanilla |
-| T2 | T8 | T11 | Idea diversity | full sample |  | robustness |  |  |  |  | 0.16 |  | 0.396 | Table 18, panel Idea diversity, col 𝑑, row H3c \| S Suggestion-mode > V Vanilla |
-| T2 | T8 | T11 | Idea diversity | full sample |  | robustness |  |  |  |  | 0.10 |  | 0.073 | Table 18, panel Idea diversity, col 𝑟, row H3c \| S Suggestion-mode > V Vanilla |
-| T2 | T9 |  | Perceived idea ownership | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 4, panel Perceived idea ownership, col 𝑑, row H4a \| Q Question-mode > M M-led (1-shot) |
-| T2 | T7 | T9 | Perceived idea ownership | full sample |  | main | ✓ |  |  |  | 0.49 |  | < .001∗∗∗ | Table 4, panel Perceived idea ownership, col 𝑑, row H4a \| Q Question-mode > M M-led (1-shot) |
-| T2 | T7 | T9 | Perceived idea ownership | full sample |  | robustness |  |  |  |  | 0.56 |  | < .001∗∗∗ | Table 19, panel Perceived idea ownership, col 𝑟, row H3a \| Q Question-mode > M M-led (1-shot) |
-| T2 | T10 |  | Perceived idea ownership | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 4, panel Perceived idea ownership, col 𝑑, row H4b \| Q Question-mode > M-I M-led (iter.) |
-| T2 | T7 | T10 | Perceived idea ownership | full sample |  | main | ✓ |  |  |  | 1.33 |  | < .001∗∗∗ | Table 4, panel Perceived idea ownership, col 𝑑, row H4b \| Q Question-mode > M-I M-led (iter.) |
-| T2 | T7 | T10 | Perceived idea ownership | full sample |  | robustness |  |  |  |  | 0.22 |  | < .001∗∗∗ | Table 19, panel Perceived idea ownership, col 𝑟, row H3b \| Q Question-mode > M-I M-led (iter.) |
-| T2 | T11 |  | Perceived idea ownership | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 4, panel Perceived idea ownership, col 𝑑, row H4c \| Q Question-mode > V Vanilla |
-| T2 | T7 | T11 | Perceived idea ownership | full sample |  | main | ✓ |  |  |  | 1.00 |  | < .001∗∗∗ | Table 4, panel Perceived idea ownership, col 𝑑, row H4c \| Q Question-mode > V Vanilla |
-| T2 | T7 | T11 | Perceived idea ownership | full sample |  | robustness |  |  |  |  | 0.40 |  | < .001∗∗∗ | Table 19, panel Perceived idea ownership, col 𝑟, row H3c \| Q Question-mode > V Vanilla |
-| T2 | T8 | T9 | Perceived idea ownership | full sample |  | main | ✓ |  |  |  | 0.20 |  | 0.058 | Table 4, panel Perceived idea ownership, col 𝑑, row H5a \| S Suggestion-mode > M M-led (1-shot) |
-| T2 | T8 | T9 | Perceived idea ownership | full sample |  | robustness |  |  |  |  | 0.42 |  | < .001∗∗∗ | Table 19, panel Perceived idea ownership, col 𝑟, row H4a \| S Suggestion-mode > M M-led (1-shot) |
-| T2 | T8 | T10 | Perceived idea ownership | full sample |  | main | ✓ |  |  |  | 1.05 |  | < .001∗∗∗ | Table 4, panel Perceived idea ownership, col 𝑑, row H5b \| S Suggestion-mode > M-I M-led (iter.) |
-| T2 | T8 | T10 | Perceived idea ownership | full sample |  | robustness |  |  |  |  | 0.09 |  | 0.076 | Table 19, panel Perceived idea ownership, col 𝑟, row H4b \| S Suggestion-mode > M-I M-led (iter.) |
-| T2 | T8 | T11 | Perceived idea ownership | full sample |  | main | ✓ |  |  |  | 0.71 |  | < .001∗∗∗ | Table 4, panel Perceived idea ownership, col 𝑑, row H5c \| S Suggestion-mode > V Vanilla |
-| T2 | T8 | T11 | Perceived idea ownership | full sample |  | robustness |  |  |  |  | 0.27 |  | < .001∗∗∗ | Table 19, panel Perceived idea ownership, col 𝑟, row H4c \| S Suggestion-mode > V Vanilla |
-| T2 | T6 |  | Purchase intent | full sample |  | reference | ✓ |  | 2.34 | 0.62 |  |  |  | text |
-| T2 | T7 | T6 | Purchase intent | full sample |  | main | ✓ |  | 2.51 | 0.58 |  |  |  | text |
-| T2 | T8 | T6 | Purchase intent | full sample |  | main | ✓ |  | 2.2 | 0.53 |  |  |  | text |
-| T2 | T9 | T6 | Purchase intent | full sample |  | main | ✓ |  | 2.24 | 0.49 |  |  |  | text |
-| T2 | T10 | T6 | Purchase intent | full sample |  | main | ✓ |  | 2.5 | 0.56 |  |  |  | text |
-| T2 | T11 | T6 | Purchase intent | full sample |  | main | ✓ |  | 2.3 | 0.55 |  |  |  | text |
+| T1 | T1 | C | Idea quality | full sample |  | main | ✓ | 96 |  |  | 0.36 |  | 0.02 | Table 3, panel Idea quality, col 𝑑, row H1a \| Q Question-mode > C control |
+| T1 | T1 | C | Idea quality | full sample |  | robustness |  |  |  |  | 0.16 |  | 0.013 | Table 14, panel Idea quality, col 𝑟, row H1a \| Q Question-mode > C Control |
+| T1 | T2 | C | Idea quality | full sample |  | main | ✓ | 95 |  |  | 0.13 |  | 0.366 | Table 3, panel Idea quality, col 𝑑, row H1b \| S Suggestion-mode > C control |
+| T1 | T2 | C | Idea quality | full sample |  | robustness |  |  |  |  | 0.08 |  | 0.143 | Table 14, panel Idea quality, col 𝑟, row H1b \| S Suggestion-mode > C Control |
+| T1 | T3 | C | Idea quality | full sample |  | main | ✓ | 101 |  |  | 0.55 |  | < .001∗∗∗ | Table 3, panel Idea quality, col 𝑑, row H1c \| M Model-led > C control |
+| T1 | T3 | C | Idea quality | full sample |  | robustness |  |  |  |  | 0.28 |  | < .001∗∗∗ | Table 14, panel Idea quality, col 𝑟, row H1c \| M Model-led > C Control |
+| T1 | T4 | C | Idea quality | full sample |  | main | ✓ | 95 |  |  | 0.02 |  | 0.449 | Table 3, panel Idea quality, col 𝑑, row H1d \| V Vanilla > C control |
+| T1 | T4 | C | Idea quality | full sample |  | robustness |  |  |  |  | 0.02 |  | 0.415 | Table 14, panel Idea quality, col 𝑟, row H1d \| V Vanilla > C Control |
+| T1 | T3 |  | Idea diversity | full sample |  | reference | ✓ | 101 |  |  |  |  |  | Table 3, panel Idea diversity, col 𝑑, row H2a \| Q Question-mode > M Model-led |
+| T1 | T1 | T3 | Idea diversity | full sample |  | main | ✓ | 96 |  |  | 0.76 |  | < .001∗∗∗ | Table 3, panel Idea diversity, col 𝑑, row H2a \| Q Question-mode > M Model-led |
+| T1 | T1 | T3 | Idea diversity | full sample |  | robustness |  |  |  |  | 0.74 |  | < .001∗∗∗ | Table 15, panel Idea diversity, col 𝑑, row H2a \| Q Question-mode > M Model-led |
+| T1 | T1 | T3 | Idea diversity | full sample |  | robustness |  |  |  |  | 0.41 |  | < .001∗∗∗ | Table 15, panel Idea diversity, col 𝑟, row H2a \| Q Question-mode > M Model-led |
+| T1 | T4 |  | Idea diversity | full sample |  | reference | ✓ | 95 |  |  |  |  |  | Table 3, panel Idea diversity, col 𝑑, row H2b \| Q Question-mode > V Vanilla |
+| T1 | T1 | T4 | Idea diversity | full sample |  | main | ✓ | 96 |  |  | 0.003 |  | 0.984 | Table 3, panel Idea diversity, col 𝑑, row H2b \| Q Question-mode > V Vanilla |
+| T1 | T1 | T4 | Idea diversity | full sample |  | robustness |  |  |  |  | 0.04 |  | 0.791 | Table 15, panel Idea diversity, col 𝑑, row H2b \| Q Question-mode > V Vanilla |
+| T1 | T1 | T4 | Idea diversity | full sample |  | robustness |  |  |  |  | 0.01 |  | 0.444 | Table 15, panel Idea diversity, col 𝑟, row H2b \| Q Question-mode > V Vanilla |
+| T1 | T2 | T3 | Idea diversity | full sample |  | main | ✓ | 95 |  |  | 0.27 |  | 0.093 | Table 3, panel Idea diversity, col 𝑑, row H3a \| S Suggestion-mode > M Model-led |
+| T1 | T2 | T3 | Idea diversity | full sample |  | robustness |  |  |  |  | 0.21 |  | 0.223 | Table 15, panel Idea diversity, col 𝑑, row H3a \| S Suggestion-mode > M Model-led |
+| T1 | T2 | T3 | Idea diversity | full sample |  | robustness |  |  |  |  | 0.17 |  | 0.008 | Table 15, panel Idea diversity, col 𝑟, row H3a \| S Suggestion-mode > M Model-led |
+| T1 | T2 | T4 | Idea diversity | full sample |  | main | ✓ | 95 |  |  | -0.49 |  | 0.999 | Table 3, panel Idea diversity, col 𝑑, row H3b \| S Suggestion-mode > V Vanilla |
+| T1 | T2 | T4 | Idea diversity | full sample |  | robustness |  |  |  |  | -0.49 |  | 0.999 | Table 15, panel Idea diversity, col 𝑑, row H3b \| S Suggestion-mode > V Vanilla |
+| T1 | T2 | T4 | Idea diversity | full sample |  | robustness |  |  |  |  | -0.23 |  | 0.999 | Table 15, panel Idea diversity, col 𝑟, row H3b \| S Suggestion-mode > V Vanilla |
+| T1 | T3 |  | Perceived idea ownership | full sample |  | reference | ✓ | 101 |  |  |  |  |  | Table 3, panel Perceived idea ownership, col 𝑑, row H4a \| Q Question-mode > M Model-led |
+| T1 | T1 | T3 | Perceived idea ownership | full sample |  | main | ✓ | 96 |  |  | 0.57 |  | < .001∗∗∗ | Table 3, panel Perceived idea ownership, col 𝑑, row H4a \| Q Question-mode > M Model-led |
+| T1 | T1 | T3 | Perceived idea ownership | full sample |  | robustness |  |  |  |  | 0.28 |  | < .001∗∗∗ | Table 16, panel Perceived idea ownership, col 𝑟, row H4a \| Q Question-mode > M Model-led |
+| T1 | T4 |  | Perceived idea ownership | full sample |  | reference | ✓ | 95 |  |  |  |  |  | Table 3, panel Perceived idea ownership, col 𝑑, row H4b \| Q Question-mode > V Vanilla |
+| T1 | T1 | T4 | Perceived idea ownership | full sample |  | main | ✓ | 96 |  |  | 0.60 |  | < .001∗∗∗ | Table 3, panel Perceived idea ownership, col 𝑑, row H4b \| Q Question-mode > V Vanilla |
+| T1 | T1 | T4 | Perceived idea ownership | full sample |  | robustness |  |  |  |  | 0.25 |  | < .001∗∗∗ | Table 16, panel Perceived idea ownership, col 𝑟, row H4b \| Q Question-mode > V Vanilla |
+| T1 | T2 | T3 | Perceived idea ownership | full sample |  | main | ✓ | 95 |  |  | 0.18 |  | 0.151 | Table 3, panel Perceived idea ownership, col 𝑑, row H5a \| S Suggestion-mode > M Model-led |
+| T1 | T2 | T3 | Perceived idea ownership | full sample |  | robustness |  |  |  |  | 0.07 |  | 0.177 | Table 16, panel Perceived idea ownership, col 𝑟, row H5a \| S Suggestion-mode > M Model-led |
+| T1 | T2 | T4 | Perceived idea ownership | full sample |  | main | ✓ | 95 |  |  | 0.21 |  | 0.151 | Table 3, panel Perceived idea ownership, col 𝑑, row H5b \| S Suggestion-mode > V Vanilla |
+| T1 | T2 | T4 | Perceived idea ownership | full sample |  | robustness |  |  |  |  | 0.04 |  | 0.301 | Table 16, panel Perceived idea ownership, col 𝑟, row H5b \| S Suggestion-mode > V Vanilla |
+| T1 | T3 |  | Perceived cognitive workload | full sample |  | reference | ✓ | 101 |  |  |  |  |  | Table 10, col Estimate, row M Model-led vs. Q Question-mode |
+| T1 | T1 | T3 | Perceived cognitive workload | full sample |  | main | ✓ | 96 |  |  | 19.06 |  | <.0001*** | Table 10, col Estimate, row M Model-led vs. Q Question-mode |
+| T1 | T4 |  | Perceived cognitive workload | full sample |  | reference | ✓ | 95 |  |  |  |  |  | Table 10, col Estimate, row M Model-led vs. V Vanilla |
+| T1 | T1 | T4 | Perceived cognitive workload | full sample |  | main | ✓ | 96 |  |  | 10.03 |  | 0.0037** | Table 10, col Estimate, row M Model-led vs. V Vanilla |
+| T1 | T2 | T3 | Perceived cognitive workload | full sample |  | main | ✓ | 95 |  |  | 17.32 |  | <.0001*** | Table 10, col Estimate, row S Suggestion-mode vs. Q Question-mode |
+| T1 | T2 | T4 | Perceived cognitive workload | full sample |  | main | ✓ | 95 |  |  | 8.29 |  | 0.0102* | Table 10, col Estimate, row S Suggestion-mode vs. V Vanilla |
+| T1 | C2 |  | Idea diversity | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 13, col Change, row Question-mode |
+| T1 | T1 | C2 | Idea diversity | full sample |  | main | ✓ |  |  |  | 0.067 | 0.009 | <.001*** | Table 13, col Change, row Question-mode |
+| T1 | T3 | C2 | Idea diversity | full sample |  | main | ✓ |  |  |  | -0.089 | 0.009 | <.001*** | Table 13, col Change, row Model-Led |
+| T1 | T2 | C2 | Idea diversity | full sample |  | main | ✓ |  |  |  | -0.026 | 0.009 | .006** | Table 13, col Change, row Suggestion-mode |
+| T2 | C3 |  | Idea quality | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 4, panel Idea quality, col 𝑑, row H1a \| Q Question-mode > C Control |
+| T2 | T5 | C3 | Idea quality | full sample |  | main | ✓ |  |  |  | 0.49 |  | < .001∗∗∗ | Table 4, panel Idea quality, col 𝑑, row H1a \| Q Question-mode > C Control |
+| T2 | T5 | C3 | Idea quality | full sample |  | robustness |  |  |  |  | 0.86 | 0.16 | < .001∗∗∗ | Table 17, panel Idea quality, col Estimate, row H1a \| Q Question-mode > C Control |
+| T2 | T6 | C3 | Idea quality | full sample |  | main | ✓ |  |  |  | 0.04 |  | 0.684 | Table 4, panel Idea quality, col 𝑑, row H1b \| S Suggestion-mode > C Control |
+| T2 | T6 | C3 | Idea quality | full sample |  | robustness |  |  |  |  | 0.02 | 0.15 | 0.899 | Table 17, panel Idea quality, col Estimate, row H1b \| S Suggestion-mode > C Control |
+| T2 | T7 | C3 | Idea quality | full sample |  | main | ✓ |  |  |  | 0.50 |  | < .001∗∗∗ | Table 4, panel Idea quality, col 𝑑, row H1c \| M M-led (1-shot) > C Control |
+| T2 | T7 | C3 | Idea quality | full sample |  | robustness |  |  |  |  | 0.87 | 0.14 | < .001∗∗∗ | Table 17, panel Idea quality, col Estimate, row H1c \| M M-led (1-shot) > C Control |
+| T2 | T8 | C3 | Idea quality | full sample |  | main | ✓ |  |  |  | 0.39 |  | < .001∗∗∗ | Table 4, panel Idea quality, col 𝑑, row H1d \| M-I M-led (iter.) > C Control |
+| T2 | T8 | C3 | Idea quality | full sample |  | robustness |  |  |  |  | 0.68 | 0.15 | < .001∗∗∗ | Table 17, panel Idea quality, col Estimate, row H1d \| M-I M-led (iter.) > C Control |
+| T2 | T9 | C3 | Idea quality | full sample |  | main | ✓ |  |  |  | -0.08 |  | 0.826 | Table 4, panel Idea quality, col 𝑑, row H1e \| V Vanilla > C Control |
+| T2 | T9 | C3 | Idea quality | full sample |  | robustness |  |  |  |  | -0.17 | 0.16 | 0.899 | Table 17, panel Idea quality, col Estimate, row H1e \| V Vanilla > C Control |
+| T2 | T7 |  | Idea diversity | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 4, panel Idea diversity, col 𝑑, row H2a \| Q Question-mode > M M-led (1-shot) |
+| T2 | T5 | T7 | Idea diversity | full sample |  | main | ✓ |  |  |  | 0.39 |  | 0.006 | Table 4, panel Idea diversity, col 𝑑, row H2a \| Q Question-mode > M M-led (1-shot) |
+| T2 | T5 | T7 | Idea diversity | full sample |  | robustness |  |  |  |  | 0.44 |  | 0.002 | Table 18, panel Idea diversity, col 𝑑, row H2a \| Q Question-mode > M M-led (1-shot) |
+| T2 | T5 | T7 | Idea diversity | full sample |  | robustness |  |  |  |  | 0.21 |  | 0.001 | Table 18, panel Idea diversity, col 𝑟, row H2a \| Q Question-mode > M M-led (1-shot) |
+| T2 | T8 |  | Idea diversity | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 4, panel Idea diversity, col 𝑑, row H2b \| Q Question-mode > M-I M-led (iter.) |
+| T2 | T5 | T8 | Idea diversity | full sample |  | main | ✓ |  |  |  | 0.14 |  | 0.4 | Table 4, panel Idea diversity, col 𝑑, row H2b \| Q Question-mode > M-I M-led (iter.) |
+| T2 | T5 | T8 | Idea diversity | full sample |  | robustness |  |  |  |  | 0.16 |  | 0.396 | Table 18, panel Idea diversity, col 𝑑, row H2b \| Q Question-mode > M-I M-led (iter.) |
+| T2 | T5 | T8 | Idea diversity | full sample |  | robustness |  |  |  |  | 0.07 |  | 0.171 | Table 18, panel Idea diversity, col 𝑟, row H2b \| Q Question-mode > M-I M-led (iter.) |
+| T2 | T9 |  | Idea diversity | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 4, panel Idea diversity, col 𝑑, row H2c \| Q Question-mode > V Vanilla |
+| T2 | T5 | T9 | Idea diversity | full sample |  | main | ✓ |  |  |  | -0.48 |  | 0.999 | Table 4, panel Idea diversity, col 𝑑, row H2c \| Q Question-mode > V Vanilla |
+| T2 | T5 | T9 | Idea diversity | full sample |  | robustness |  |  |  |  | -0.47 |  | 0.999 | Table 18, panel Idea diversity, col 𝑑, row H2c \| Q Question-mode > V Vanilla |
+| T2 | T5 | T9 | Idea diversity | full sample |  | robustness |  |  |  |  | -0.18 |  | 0.994 | Table 18, panel Idea diversity, col 𝑟, row H2c \| Q Question-mode > V Vanilla |
+| T2 | T6 | T7 | Idea diversity | full sample |  | main | ✓ |  |  |  | 1.04 |  | < .001∗∗∗ | Table 4, panel Idea diversity, col 𝑑, row H3a \| S Suggestion-mode > M M-led (1-shot) |
+| T2 | T6 | T7 | Idea diversity | full sample |  | robustness |  |  |  |  | 1.06 |  | < .001∗∗∗ | Table 18, panel Idea diversity, col 𝑑, row H3a \| S Suggestion-mode > M M-led (1-shot) |
+| T2 | T6 | T7 | Idea diversity | full sample |  | robustness |  |  |  |  | 0.49 |  | < .001∗∗∗ | Table 18, panel Idea diversity, col 𝑟, row H3a \| S Suggestion-mode > M M-led (1-shot) |
+| T2 | T6 | T8 | Idea diversity | full sample |  | main | ✓ |  |  |  | 0.79 |  | < .001∗∗∗ | Table 4, panel Idea diversity, col 𝑑, row H3b \| S Suggestion-mode > M-I M-led (iter.) |
+| T2 | T6 | T8 | Idea diversity | full sample |  | robustness |  |  |  |  | 0.78 |  | < .001∗∗∗ | Table 18, panel Idea diversity, col 𝑑, row H3b \| S Suggestion-mode > M-I M-led (iter.) |
+| T2 | T6 | T8 | Idea diversity | full sample |  | robustness |  |  |  |  | 0.35 |  | < .001∗∗∗ | Table 18, panel Idea diversity, col 𝑟, row H3b \| S Suggestion-mode > M-I M-led (iter.) |
+| T2 | T6 | T9 | Idea diversity | full sample |  | main | ✓ |  |  |  | 0.16 |  | 0.4 | Table 4, panel Idea diversity, col 𝑑, row H3c \| S Suggestion-mode > V Vanilla |
+| T2 | T6 | T9 | Idea diversity | full sample |  | robustness |  |  |  |  | 0.16 |  | 0.396 | Table 18, panel Idea diversity, col 𝑑, row H3c \| S Suggestion-mode > V Vanilla |
+| T2 | T6 | T9 | Idea diversity | full sample |  | robustness |  |  |  |  | 0.10 |  | 0.073 | Table 18, panel Idea diversity, col 𝑟, row H3c \| S Suggestion-mode > V Vanilla |
+| T2 | T7 |  | Perceived idea ownership | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 4, panel Perceived idea ownership, col 𝑑, row H4a \| Q Question-mode > M M-led (1-shot) |
+| T2 | T5 | T7 | Perceived idea ownership | full sample |  | main | ✓ |  |  |  | 0.49 |  | < .001∗∗∗ | Table 4, panel Perceived idea ownership, col 𝑑, row H4a \| Q Question-mode > M M-led (1-shot) |
+| T2 | T5 | T7 | Perceived idea ownership | full sample |  | robustness |  |  |  |  | 0.56 |  | < .001∗∗∗ | Table 19, panel Perceived idea ownership, col 𝑟, row H3a \| Q Question-mode > M M-led (1-shot) |
+| T2 | T8 |  | Perceived idea ownership | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 4, panel Perceived idea ownership, col 𝑑, row H4b \| Q Question-mode > M-I M-led (iter.) |
+| T2 | T5 | T8 | Perceived idea ownership | full sample |  | main | ✓ |  |  |  | 1.33 |  | < .001∗∗∗ | Table 4, panel Perceived idea ownership, col 𝑑, row H4b \| Q Question-mode > M-I M-led (iter.) |
+| T2 | T5 | T8 | Perceived idea ownership | full sample |  | robustness |  |  |  |  | 0.22 |  | < .001∗∗∗ | Table 19, panel Perceived idea ownership, col 𝑟, row H3b \| Q Question-mode > M-I M-led (iter.) |
+| T2 | T9 |  | Perceived idea ownership | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 4, panel Perceived idea ownership, col 𝑑, row H4c \| Q Question-mode > V Vanilla |
+| T2 | T5 | T9 | Perceived idea ownership | full sample |  | main | ✓ |  |  |  | 1.00 |  | < .001∗∗∗ | Table 4, panel Perceived idea ownership, col 𝑑, row H4c \| Q Question-mode > V Vanilla |
+| T2 | T5 | T9 | Perceived idea ownership | full sample |  | robustness |  |  |  |  | 0.40 |  | < .001∗∗∗ | Table 19, panel Perceived idea ownership, col 𝑟, row H3c \| Q Question-mode > V Vanilla |
+| T2 | T6 | T7 | Perceived idea ownership | full sample |  | main | ✓ |  |  |  | 0.20 |  | 0.058 | Table 4, panel Perceived idea ownership, col 𝑑, row H5a \| S Suggestion-mode > M M-led (1-shot) |
+| T2 | T6 | T7 | Perceived idea ownership | full sample |  | robustness |  |  |  |  | 0.42 |  | < .001∗∗∗ | Table 19, panel Perceived idea ownership, col 𝑟, row H4a \| S Suggestion-mode > M M-led (1-shot) |
+| T2 | T6 | T8 | Perceived idea ownership | full sample |  | main | ✓ |  |  |  | 1.05 |  | < .001∗∗∗ | Table 4, panel Perceived idea ownership, col 𝑑, row H5b \| S Suggestion-mode > M-I M-led (iter.) |
+| T2 | T6 | T8 | Perceived idea ownership | full sample |  | robustness |  |  |  |  | 0.09 |  | 0.076 | Table 19, panel Perceived idea ownership, col 𝑟, row H4b \| S Suggestion-mode > M-I M-led (iter.) |
+| T2 | T6 | T9 | Perceived idea ownership | full sample |  | main | ✓ |  |  |  | 0.71 |  | < .001∗∗∗ | Table 4, panel Perceived idea ownership, col 𝑑, row H5c \| S Suggestion-mode > V Vanilla |
+| T2 | T6 | T9 | Perceived idea ownership | full sample |  | robustness |  |  |  |  | 0.27 |  | < .001∗∗∗ | Table 19, panel Perceived idea ownership, col 𝑟, row H4c \| S Suggestion-mode > V Vanilla |
+| T2 | C3 |  | Purchase intent | full sample |  | reference | ✓ |  | 2.34 | 0.62 |  |  |  | text |
+| T2 | T5 | C3 | Purchase intent | full sample |  | main | ✓ |  | 2.51 | 0.58 |  |  |  | text |
+| T2 | T6 | C3 | Purchase intent | full sample |  | main | ✓ |  | 2.2 | 0.53 |  |  |  | text |
+| T2 | T7 | C3 | Purchase intent | full sample |  | main | ✓ |  | 2.24 | 0.49 |  |  |  | text |
+| T2 | T8 | C3 | Purchase intent | full sample |  | main | ✓ |  | 2.5 | 0.56 |  |  |  | text |
+| T2 | T9 | C3 | Purchase intent | full sample |  | main | ✓ |  | 2.3 | 0.55 |  |  |  | text |
 
-### Checks: 2 failing, 136 warnings
+### Checks: 1 failing, 137 warnings
 
 - **fail** `study.sample_size` number_not_in_quote: sample_size = 1126 does not appear in its quote
-- **fail** `tasks[0].arms` several_baselines: more than one baseline arm
 - **warn** `tasks[0].results[0].stats:n` number_on_page_not_in_quote: n = 99 is on the cited page but not in the quote
 - **warn** `tasks[0].results[1].stats:n` n_not_in_quote: n = 96 is not in the quote (counts are often stated elsewhere)
 - **warn** `tasks[0].results[3].stats:n` number_on_page_not_in_quote: n = 95 is on the cited page but not in the quote
@@ -1368,6 +1367,7 @@ Numbers found on the page: 13/13.
 - **warn** `tasks[0].results[36].stats:n` number_on_page_not_in_quote: n = 96 is on the cited page but not in the quote
 - **warn** `tasks[0].results[37].stats:n` number_on_page_not_in_quote: n = 95 is on the cited page but not in the quote
 - **warn** `tasks[0].results[38].stats:n` number_on_page_not_in_quote: n = 95 is on the cited page but not in the quote
+- **warn** `tasks[0].arms` several_baselines: 2 reference arms and rows compared with a non-reference arm: ['T3', 'T4']
 - **warn** `tasks[0].results[2].effect_type` other_without_term: effect_type is other without a proposed term
 - **warn** `tasks[0].results[4].effect_type` other_without_term: effect_type is other without a proposed term
 - **warn** `tasks[0].results[6].effect_type` other_without_term: effect_type is other without a proposed term
@@ -1404,7 +1404,6 @@ Numbers found on the page: 13/13.
 - **warn** `exhibits[Table 3].panels[2].header[2]` exhibit_column_unreferenced: column “𝑡 (df)” of Table 3 Perceived idea ownership is never cited although the panel is in use
 - **warn** `exhibits[Table 3].panels[2].header[3]` exhibit_column_unreferenced: column “𝑝” of Table 3 Perceived idea ownership is never cited although the panel is in use
 - **warn** `exhibits[Table 3].panels[2].header[5]` exhibit_column_unreferenced: column “Supported?” of Table 3 Perceived idea ownership is never cited although the panel is in use
-- **warn** `exhibits[Table 4].panels[0].header[1]` exhibit_column_unreferenced: column “Comparison” of Table 4 Idea quality is never cited although the panel is in use
 - …
 
 ## Stability across runs (primary vs r2)

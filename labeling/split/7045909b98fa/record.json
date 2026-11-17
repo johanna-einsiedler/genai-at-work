@@ -6,20 +6,24 @@
  "model": "gemini-3.1-pro-preview",
  "prompt_hash": "6c23d30a34",
  "run": null,
- "schema_hash": "b5d92dfcbc",
- "extracted_at": "2026-11-04 05:35",
+ "schema_hash": "b5ed1ca67c",
+ "extracted_at": "2026-11-17 02:06",
+ "rescored": true,
  "abstract_withheld": false,
  "n_tasks": 1,
  "n_arms": 3,
  "n_results": 16,
  "quotes_total": 82,
  "quotes_failed": 0,
- "issues_fail": 3,
+ "issues_fail": 2,
  "issues_warn": 18,
  "exhibit_coverage": {
   "coefficient_rows_in_use": 0,
   "referenced": 0,
   "ratio": null
+ },
+ "unmatched_reasons": {
+  "unstated": 18
  },
  "usage": {
   "input_tokens": 107595,
@@ -155,8 +159,7 @@
      "quote": "The participants in the field experiment consisted of employees in three key roles: generalists - customer-facing sales personnel with direct client contact; specialists - technical product and service experts who supported the generalists; and managers",
      "page": 10,
      "proposed": "daily work tasks",
-     "_check": "page",
-     "source": "task card"
+     "_check": "page"
     },
     "soc_major_group": {
      "value": "41",
@@ -504,7 +507,7 @@
       }
      },
      {
-      "arm_id": "T2",
+      "arm_id": "C2",
       "arm_label": "Pre-treatment baseline (AI group)",
       "is_baseline": true,
       "control_type": {
@@ -714,6 +717,8 @@
       "p_value": null,
       "p_reported": "< .001",
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: Difference-in-differences treatment effect, clustered at team level — The text highlights this result as the main causal effect of the GenAI adoption on collaboration network degree centrality.",
       "stats_quote": "For collaboration networks, degree centrality increased by 7.77 in the treatment group compared to 1.12 in the control group (MAI-Mcontrol = 6.65; p < .001).",
       "stats_page": 14,
@@ -855,6 +860,8 @@
       "p_value": null,
       "p_reported": "< .05",
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: Interaction between GenAI adoption and generalist status — Reported as the primary test for the differential effect between generalists and specialists for knowledge in-degree centrality.",
       "stats_quote": "As shown in Table 4b, the interaction between GenAI adoption and generalist status for in-degree centrality was negative and significant (b = -3.954; p < .05), indicating that generalists experienced a smaller gain.",
       "stats_page": 16,
@@ -996,6 +1003,8 @@
       "p_value": null,
       "p_reported": "> .10",
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: Interaction between GenAI adoption and generalist status — Reported as the primary test for the differential effect between generalists and specialists for collaboration degree centrality.",
       "stats_quote": "As shown in Table 4b, the interaction terms capturing the differential effects of GenAI adoption for generalists relative to specialists are not statistically significant for degree centrality (b = -0.151; p > .10), in-degree centrality (b = 0.204; p > .10), or out-degree centrality (b = -0.506; p > .10).",
       "stats_page": 15,
@@ -1137,6 +1146,8 @@
       "p_value": null,
       "p_reported": "> .10",
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: Interaction between GenAI adoption and generalist status — Reported as the primary test for the differential effect between generalists and specialists for collaboration in-degree centrality.",
       "stats_quote": "As shown in Table 4b, the interaction terms capturing the differential effects of GenAI adoption for generalists relative to specialists are not statistically significant for degree centrality (b = -0.151; p > .10), in-degree centrality (b = 0.204; p > .10), or out-degree centrality (b = -0.506; p > .10).",
       "stats_page": 15,
@@ -1278,6 +1289,8 @@
       "p_value": null,
       "p_reported": "> .10",
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: Interaction between GenAI adoption and generalist status — Reported as the primary test for the differential effect between generalists and specialists for collaboration out-degree centrality.",
       "stats_quote": "As shown in Table 4b, the interaction terms capturing the differential effects of GenAI adoption for generalists relative to specialists are not statistically significant for degree centrality (b = -0.151; p > .10), in-degree centrality (b = 0.204; p > .10), or out-degree centrality (b = -0.506; p > .10).",
       "stats_page": 15,
@@ -1419,6 +1432,8 @@
       "p_value": null,
       "p_reported": "< .01",
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: Interaction between GenAI adoption and generalist status for output — Main result testing the differential effect on output between generalists and specialists.",
       "stats_quote": "As shown in Table 4b, the interaction term between GenAI adoption and generalist status for output was positive and significant (b = 2.48; p < .01), indicating that generalists experience a substantially higher absolute increase in output than specialists.",
       "stats_page": 18,
@@ -1474,7 +1489,7 @@
         "notes": "main; mapped from text"
        }
       },
-      "arm": "T2",
+      "arm": "C2",
       "vs_arm": null,
       "contrast_type": {
        "value": null,
@@ -1542,7 +1557,7 @@
        }
       },
       "arm": "T1",
-      "vs_arm": "T2",
+      "vs_arm": "C2",
       "contrast_type": {
        "value": "pre_vs_post",
        "proposed": null
@@ -1565,6 +1580,8 @@
       "p_value": null,
       "p_reported": "< .001",
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: Pre-post comparison for generalists — Provides the main within-group effect of GenAI adoption on output for generalists over time.",
       "stats_quote": "The results of our analysis show that generalists’ output, measured by projects managed, was significantly higher after the implementation of grounded GenAI (MAI.post = 16.30; SDAI.post = 4.63) compared to the baseline output before the implementation (MAI.pre = 12.7; SDAI.pre = 4.63; t = 13.17; p < .001).",
       "stats_page": 18,
@@ -1613,7 +1630,7 @@
         "notes": "main; mapped from text"
        }
       },
-      "arm": "T2",
+      "arm": "C2",
       "vs_arm": null,
       "contrast_type": {
        "value": null,
@@ -1681,7 +1698,7 @@
        }
       },
       "arm": "T1",
-      "vs_arm": "T2",
+      "vs_arm": "C2",
       "contrast_type": {
        "value": "pre_vs_post",
        "proposed": null
@@ -1704,6 +1721,8 @@
       "p_value": null,
       "p_reported": "< .001",
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: Pre-post comparison for specialists — Provides the main within-group effect of GenAI adoption on output for specialists over time.",
       "stats_quote": "The results for specialists show similar significant patterns after the implementation of grounded GenAI (MAI.post = 5.42; SDAI.post = 3.58) compared to the baseline output before the implementation (MAI.pre = 4.29; SDAI.pre = 3.08; t = 6.39; p < .001).",
       "stats_page": 18,
@@ -1735,16 +1754,6 @@
        ]
       ]
      }
-    },
-    "task_label_d": "other",
-    "task_label_runs": {
-     "found": 2,
-     "of": 2,
-     "alt": {
-      "task_label": []
-     },
-     "settled_by": "two runs",
-     "confidence": 0.85
     }
    }
   ],
@@ -2258,12 +2267,6 @@
   },
   {
    "path": "tasks[0].arms",
-   "code": "several_baselines",
-   "severity": "fail",
-   "message": "more than one baseline arm"
-  },
-  {
-   "path": "tasks[0].arms",
    "code": "n_arm_exceeds_sample",
    "severity": "fail",
    "message": "sum of n_arm 515 exceeds sample_size 316"
@@ -2332,43 +2335,43 @@
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T1 vs T2 on O4"
+   "message": "task T1: no estimand for T1 vs C2 on O3"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T1 vs T2 on O6"
+   "message": "task T1: no estimand for T1 vs C2 on O4"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T1 vs T2 on O7"
+   "message": "task T1: no estimand for T1 vs C2 on O2"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T1 vs T2 on O1"
+   "message": "task T1: no estimand for T1 vs C2 on O6"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T1 vs T2 on O2"
+   "message": "task T1: no estimand for T1 vs C2 on O1"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T1 vs T2 on O3"
+   "message": "task T1: no estimand for T1 vs C2 on O7"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T1 vs T2 on O5"
+   "message": "task T1: no estimand for T1 vs C2 on O5"
   },
   {
    "severity": "warn",

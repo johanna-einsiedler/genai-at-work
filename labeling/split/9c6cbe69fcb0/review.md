@@ -1,6 +1,6 @@
 # Split extraction, a trial — Ambient AI Scribes in Clinical Practice: A Randomized Trial (9c6cbe69fcb0)
 
-Four passes run 2026-11-04 05:34 with gemini-3.1-pro-preview, prompt version 6c23d30a34+f236623eff; 95,904 input and 56,067 output tokens, about $0.86. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-17 02:07 with gemini-3.1-pro-preview, prompt version 6c23d30a34+afbb8492d2; 95,904 input and 56,067 output tokens, about $0.86. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 

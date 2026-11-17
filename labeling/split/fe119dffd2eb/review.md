@@ -1,6 +1,6 @@
 # Split extraction, a trial — Whose voice counts? The role of large language models in public commenting (fe119dffd2eb)
 
-Four passes run 2026-11-04 05:38 with gemini-3.1-pro-preview, prompt version 6c23d30a34+f236623eff; 102,656 input and 64,704 output tokens, about $0.98. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-17 02:06 with gemini-3.1-pro-preview, prompt version 6c23d30a34+afbb8492d2; 102,656 input and 64,704 output tokens, about $0.98. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 

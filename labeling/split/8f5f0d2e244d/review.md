@@ -1,6 +1,6 @@
 # Split extraction, a trial — AI in Performance Management: AI as a Tool for Instant Assessments and Feedback in the Flow of Employee Transactions (8f5f0d2e244d)
 
-Four passes run 2026-11-04 05:33 with gemini-3.1-pro-preview, prompt version 6c23d30a34+f236623eff; 100,203 input and 65,479 output tokens, about $0.99. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-17 02:06 with gemini-3.1-pro-preview, prompt version 6c23d30a34+afbb8492d2; 100,203 input and 65,479 output tokens, about $0.99. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -33,13 +33,13 @@ Four passes run 2026-11-04 05:33 with gemini-3.1-pro-preview, prompt version 6c2
 
 | id | task | arm vs ref | outcome | subgroup | horizon | contrast | estimand type | exhibits | statement | quote |
 |---|---|---|---|---|---|---|---|---|---|---|
-| est_t4_k1 | T1 | T1 vs C | k1 | full sample | before program implementation | not_applicable | itt | Table 4 | In T1, Experimental group versus Control group on Total number of processed requests (k1), for full sample, at before program implementation | p. 11 ✓ “Table 4 presents the average values for both groups, reflecting the paradigm of the previous three months of performance evaluation.” |
-| est_t4_k2 | T1 | T1 vs C | k2 | full sample | before program implementation | not_applicable | itt | Table 4 | In T1, Experimental group versus Control group on Total number of successfully concluded insurance contracts (k2), for full sample, at before program implementation | p. 11 ✓ “Table 4 presents the average values for both groups, reflecting the paradigm of the previous three months of performance evaluation.” |
-| est_t4_k3 | T1 | T1 vs C | k3 | full sample | before program implementation | not_applicable | itt | Table 4 | In T1, Experimental group versus Control group on Total number of successfully attracted clients (k3), for full sample, at before program implementation | p. 11 ✓ “Table 4 presents the average values for both groups, reflecting the paradigm of the previous three months of performance evaluation.” |
-| est_t4_k4 | T1 | T1 vs C | k4 | full sample | before program implementation | not_applicable | itt | Table 4 | In T1, Experimental group versus Control group on Average duration of processing one insurance request (k4), for full sample, at before program implementation | p. 11 ✓ “Table 4 presents the average values for both groups, reflecting the paradigm of the previous three months of performance evaluation.” |
-| est_t4_task | T1 | T1 vs C | iwpq_task | full sample | before program implementation | not_applicable | itt | Table 4 | In T1, Experimental group versus Control group on Task Performance (IWPQ), for full sample, at before program implementation | p. 11 ✓ “Table 4 presents the average values for both groups, reflecting the paradigm of the previous three months of performance evaluation.” |
-| est_t4_contextual | T1 | T1 vs C | iwpq_contextual | full sample | before program implementation | not_applicable | itt | Table 4 | In T1, Experimental group versus Control group on Contextual Performance (IWPQ), for full sample, at before program implementation | p. 11 ✓ “Table 4 presents the average values for both groups, reflecting the paradigm of the previous three months of performance evaluation.” |
-| est_t4_cwb | T1 | T1 vs C | iwpq_cwb | full sample | before program implementation | not_applicable | itt | Table 4 | In T1, Experimental group versus Control group on Counterproductive Work Behavior (IWPQ), for full sample, at before program implementation | p. 11 ✓ “Table 4 presents the average values for both groups, reflecting the paradigm of the previous three months of performance evaluation.” |
+| est_t4_k1 | T1 | T1 vs C | k1 | full sample | before program implementation | ai_vs_no_ai | itt | Table 4 | In T1, Experimental group versus Control group on Total number of processed requests (k1), for full sample, at before program implementation | p. 11 ✓ “Table 4 presents the average values for both groups, reflecting the paradigm of the previous three months of performance evaluation.” |
+| est_t4_k2 | T1 | T1 vs C | k2 | full sample | before program implementation | ai_vs_no_ai | itt | Table 4 | In T1, Experimental group versus Control group on Total number of successfully concluded insurance contracts (k2), for full sample, at before program implementation | p. 11 ✓ “Table 4 presents the average values for both groups, reflecting the paradigm of the previous three months of performance evaluation.” |
+| est_t4_k3 | T1 | T1 vs C | k3 | full sample | before program implementation | ai_vs_no_ai | itt | Table 4 | In T1, Experimental group versus Control group on Total number of successfully attracted clients (k3), for full sample, at before program implementation | p. 11 ✓ “Table 4 presents the average values for both groups, reflecting the paradigm of the previous three months of performance evaluation.” |
+| est_t4_k4 | T1 | T1 vs C | k4 | full sample | before program implementation | ai_vs_no_ai | itt | Table 4 | In T1, Experimental group versus Control group on Average duration of processing one insurance request (k4), for full sample, at before program implementation | p. 11 ✓ “Table 4 presents the average values for both groups, reflecting the paradigm of the previous three months of performance evaluation.” |
+| est_t4_task | T1 | T1 vs C | iwpq_task | full sample | before program implementation | ai_vs_no_ai | itt | Table 4 | In T1, Experimental group versus Control group on Task Performance (IWPQ), for full sample, at before program implementation | p. 11 ✓ “Table 4 presents the average values for both groups, reflecting the paradigm of the previous three months of performance evaluation.” |
+| est_t4_contextual | T1 | T1 vs C | iwpq_contextual | full sample | before program implementation | ai_vs_no_ai | itt | Table 4 | In T1, Experimental group versus Control group on Contextual Performance (IWPQ), for full sample, at before program implementation | p. 11 ✓ “Table 4 presents the average values for both groups, reflecting the paradigm of the previous three months of performance evaluation.” |
+| est_t4_cwb | T1 | T1 vs C | iwpq_cwb | full sample | before program implementation | ai_vs_no_ai | itt | Table 4 | In T1, Experimental group versus Control group on Counterproductive Work Behavior (IWPQ), for full sample, at before program implementation | p. 11 ✓ “Table 4 presents the average values for both groups, reflecting the paradigm of the previous three months of performance evaluation.” |
 | est_t5_between_k1 | T1 | T1 vs C | k1 | full sample | post-program implementation | ai_vs_no_ai | itt | Table 5 | In T1, Experimental group versus Control group on Total number of processed requests (k1), for full sample, at post-program implementation | p. 12 ✓ “Table 5 summarizes the post-experimental results, specifically the analysis of the same criteria, but after the implementation of the chatbot.” |
 | est_t5_between_k2 | T1 | T1 vs C | k2 | full sample | post-program implementation | ai_vs_no_ai | itt | Table 5 | In T1, Experimental group versus Control group on Total number of successfully concluded insurance contracts (k2), for full sample, at post-program implementation | p. 12 ✓ “Table 5 summarizes the post-experimental results, specifically the analysis of the same criteria, but after the implementation of the chatbot.” |
 | est_t5_between_k3 | T1 | T1 vs C | k3 | full sample | post-program implementation | ai_vs_no_ai | itt | Table 5 | In T1, Experimental group versus Control group on Total number of successfully attracted clients (k3), for full sample, at post-program implementation | p. 12 ✓ “Table 5 summarizes the post-experimental results, specifically the analysis of the same criteria, but after the implementation of the chatbot.” |
@@ -524,7 +524,7 @@ Operational diagram of the 'Insured Bot' program
 | T1 | T1 | C | Contextual Performance (IWPQ) | full sample | post-program implementation | main | ✓ |  |  |  | 0.551 | 0.167 | 0.0 | Table 6, row Program |
 | T1 | T1 | C | Counterproductive Work Behavior (IWPQ) | full sample | post-program implementation | main | ✓ |  |  |  | −0.597 | 0.092 | 0.0 | Table 6, row Program |
 
-### Checks: 17 failing, 37 warnings
+### Checks: 10 failing, 30 warnings
 
 - **fail** `tasks[0].results[29]` vs_self: vs_arm equals arm
 - **fail** `tasks[0].results[31]` vs_self: vs_arm equals arm
@@ -536,20 +536,6 @@ Operational diagram of the 'Insured Bot' program
 - **fail** `tasks[0].results[42]` duplicate_main: a second main row for the same estimand
 - **fail** `tasks[0].results[43]` duplicate_main: a second main row for the same estimand
 - **fail** `tasks[0].results[44]` duplicate_main: a second main row for the same estimand
-- **fail** `tasks[0].results[1].contrast_type` not_in_options: 'not_applicable' is not a category of contrast_type
-- **fail** `tasks[0].results[3].contrast_type` not_in_options: 'not_applicable' is not a category of contrast_type
-- **fail** `tasks[0].results[5].contrast_type` not_in_options: 'not_applicable' is not a category of contrast_type
-- **fail** `tasks[0].results[7].contrast_type` not_in_options: 'not_applicable' is not a category of contrast_type
-- **fail** `tasks[0].results[9].contrast_type` not_in_options: 'not_applicable' is not a category of contrast_type
-- **fail** `tasks[0].results[11].contrast_type` not_in_options: 'not_applicable' is not a category of contrast_type
-- **fail** `tasks[0].results[13].contrast_type` not_in_options: 'not_applicable' is not a category of contrast_type
-- **warn** `tasks[0].results[1]` contrast_mismatch: contrast_type 'not_applicable' against a reference arm of type 'no_ai_concurrent'
-- **warn** `tasks[0].results[3]` contrast_mismatch: contrast_type 'not_applicable' against a reference arm of type 'no_ai_concurrent'
-- **warn** `tasks[0].results[5]` contrast_mismatch: contrast_type 'not_applicable' against a reference arm of type 'no_ai_concurrent'
-- **warn** `tasks[0].results[7]` contrast_mismatch: contrast_type 'not_applicable' against a reference arm of type 'no_ai_concurrent'
-- **warn** `tasks[0].results[9]` contrast_mismatch: contrast_type 'not_applicable' against a reference arm of type 'no_ai_concurrent'
-- **warn** `tasks[0].results[11]` contrast_mismatch: contrast_type 'not_applicable' against a reference arm of type 'no_ai_concurrent'
-- **warn** `tasks[0].results[13]` contrast_mismatch: contrast_type 'not_applicable' against a reference arm of type 'no_ai_concurrent'
 - **warn** `estimates[est_t5_within_task_main]` number_not_in_source_row: p_value = 0.002 is not in the cited row “Within the group” nor its SE row
 - **warn** `estimates[est_t5_within_contextual_main]` number_not_in_source_row: p_value = 0.003 is not in the cited row “Within the group” nor its SE row
 - **warn** `estimates[est_t5_within_cwb_main]` number_not_in_source_row: p_value = 0.002 is not in the cited row “Within the group” nor its SE row

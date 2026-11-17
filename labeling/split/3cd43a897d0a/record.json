@@ -6,8 +6,9 @@
  "model": "gemini-3.1-pro-preview",
  "prompt_hash": "6c23d30a34",
  "run": null,
- "schema_hash": "b5d92dfcbc",
- "extracted_at": "2026-11-04 05:30",
+ "schema_hash": "b5ed1ca67c",
+ "extracted_at": "2026-11-17 02:06",
+ "rescored": true,
  "abstract_withheld": true,
  "n_tasks": 2,
  "n_arms": 4,
@@ -21,6 +22,9 @@
   "referenced": 0,
   "ratio": null
  },
+ "unmatched_reasons": {
+  "unstated": 2
+ },
  "usage": {
   "input_tokens": 70054,
   "output_tokens": 21831,
@@ -33,7 +37,7 @@
     "quote": "measuring the individual productivity of modern service workers",
     "page": 3,
     "model_quote": "measure the individual productivity of modern service workers",
-    "_check": "snapped"
+    "_check": "page"
    },
    "research_design": {
     "value": "field_rct",
@@ -61,7 +65,7 @@
     "page": 3,
     "proposed": null,
     "model_quote": "measure the individual productivity of modern service workers",
-    "_check": "snapped"
+    "_check": "page"
    },
    "data_source": {
     "value": [
@@ -156,8 +160,7 @@
      "quote": "developers work on building a wide range of software within Microsoft",
      "page": 6,
      "proposed": null,
-     "_check": "page",
-     "source": "task card"
+     "_check": "page"
     },
     "soc_major_group": {
      "value": "15",
@@ -502,6 +505,8 @@
       "p_value": null,
       "p_reported": "*",
       "is_main": false,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "robustness: IV regression of outcome on Copilot usage, instrumented by treatment assignment, with time fixed effects",
       "stats_quote": "Total number of pull requests 18.00* (9.99) 12.92** (5.37) 21.83** (10.98)",
       "stats_page": 11,
@@ -587,6 +592,8 @@
       "p_value": null,
       "p_reported": "**",
       "is_main": false,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "supporting: IV regression using pre-experimental data, developer fixed effects, instrumenting usage with post-start treatment assignment",
       "stats_quote": "Total number of pull requests 18.00* (9.99) 12.92** (5.37) 21.83** (10.98) | Our preliminary results provide suggestive evidence that developers at both companies became more productive after adopting Copilot, completing 12.92% to 21.83% more pull requests per week at Microsoft and 7.51% to 8.69% at Accenture (depending on specification).",
       "stats_page": 3,
@@ -738,6 +745,8 @@
       "p_value": null,
       "p_reported": "**",
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: Weighted IV regression (SLATE) using pre-experimental data, developer fixed effects, interacting instrument with predicted compliance — Highlighted by the authors as their preferred, better-identified specification utilizing compliance weighting.",
       "stats_quote": "Total number of pull requests 18.00* (9.99) 12.92** (5.37) 21.83** (10.98) | In the SLATE column, we find evidence that the total number of pull requests may increase by as much as 22%, with similar-sized changes in the total number of builds.",
       "stats_page": 12,
@@ -821,6 +830,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": false,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "robustness: IV regression of outcome on Copilot usage, instrumented by treatment assignment, with time fixed effects",
       "stats_quote": "Number of successful builds 12.95 (10.32) 9.38 (8.00) 20.30 (13.79)",
       "stats_page": 11,
@@ -906,6 +917,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": false,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "supporting: IV regression using pre-experimental data, developer fixed effects, instrumenting usage with post-start treatment assignment",
       "stats_quote": "Number of successful builds 12.95 (10.32) 9.38 (8.00) 20.30 (13.79)",
       "stats_page": 11,
@@ -1059,6 +1072,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: Weighted IV regression (SLATE) using pre-experimental data, developer fixed effects, interacting instrument with predicted compliance — Highlighted by the authors as their preferred specification utilizing compliance weighting.",
       "stats_quote": "Number of successful builds 12.95 (10.32) 9.38 (8.00) 20.30 (13.79) | In the SLATE column, we find evidence that the total number of pull requests may increase by as much as 22%, with similar-sized changes in the total number of builds.",
       "stats_page": 11,
@@ -1148,6 +1163,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": false,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "robustness: IV regression of outcome on Copilot usage, instrumented by treatment assignment, with time fixed effects",
       "stats_quote": "Number of lines of code changed 11.83 (11.08) 11.23 (9.95) 11.21 (13.43)",
       "stats_page": 11,
@@ -1233,6 +1250,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": false,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "supporting: IV regression using pre-experimental data, developer fixed effects, instrumenting usage with post-start treatment assignment",
       "stats_quote": "Number of lines of code changed 11.83 (11.08) 11.23 (9.95) 11.21 (13.43)",
       "stats_page": 11,
@@ -1386,6 +1405,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: Weighted IV regression (SLATE) using pre-experimental data, developer fixed effects, interacting instrument with predicted compliance — Highlighted by the authors as their preferred specification utilizing compliance weighting.",
       "stats_quote": "Number of lines of code changed 11.83 (11.08) 11.23 (9.95) 11.21 (13.43) | We also find an 11% increase in the number of lines of code changed, suggesting that developers are not simply dividing up the same amount of work into more pull requests.",
       "stats_page": 12,
@@ -1542,6 +1563,8 @@
       "p_value": 0.485,
       "p_reported": null,
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: T-test of mean differences between treatment and control in pre-experiment phase — Only estimate reported for the pre-experiment outcome balance test.",
       "stats_quote": "total number of pull requests",
       "stats_page": 6,
@@ -1681,6 +1704,8 @@
       "p_value": 0.923,
       "p_reported": null,
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: T-test of mean differences between treatment and control in pre-experiment phase — Only estimate reported for the pre-experiment outcome balance test.",
       "stats_quote": "number of successful builds",
       "stats_page": 6,
@@ -1820,6 +1845,8 @@
       "p_value": 0.301,
       "p_reported": null,
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: T-test of mean differences between treatment and control in pre-experiment phase — Only estimate reported for the pre-experiment outcome balance test.",
       "stats_quote": "number of lines of code changed",
       "stats_page": 6,
@@ -1844,16 +1871,6 @@
      "found": 3,
      "of": 3,
      "alt": {}
-    },
-    "task_label_d": "programming",
-    "task_label_runs": {
-     "found": 2,
-     "of": 2,
-     "alt": {
-      "task_label": []
-     },
-     "settled_by": "two runs",
-     "confidence": 1.0
     }
    },
    {
@@ -1864,8 +1881,7 @@
      "quote": "metrics that capture the workflow of software development",
      "page": 9,
      "proposed": null,
-     "_check": "other_page",
-     "source": "task card"
+     "_check": "other_page"
     },
     "soc_major_group": {
      "value": "15",
@@ -1968,7 +1984,7 @@
     ],
     "arms": [
      {
-      "arm_id": "T2",
+      "arm_id": "C2",
       "arm_label": "Control group (Accenture)",
       "is_baseline": true,
       "control_type": {
@@ -2062,7 +2078,7 @@
       }
      },
      {
-      "arm_id": "T3",
+      "arm_id": "T2",
       "arm_label": "Treated group (Accenture)",
       "is_baseline": false,
       "control_type": {
@@ -2186,8 +2202,8 @@
         "notes": "supporting; mapped from Table 4"
        }
       },
-      "arm": "T3",
-      "vs_arm": "T2",
+      "arm": "T2",
+      "vs_arm": "C2",
       "contrast_type": {
        "value": "ai_vs_no_ai",
        "proposed": null
@@ -2210,6 +2226,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": false,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "supporting: IV regression of outcome on Copilot usage, instrumented by treatment assignment, with time fixed effects",
       "stats_quote": "Total number of pull requests 7.75 (6.29) 7.51 (6.26) 8.69** (4.06) | IV1 and IV2 estimates suggest an increase in the number of pull requests by 7.75% and 7.51%, but these effects are not statistically significant.",
       "stats_page": 12,
@@ -2262,8 +2280,8 @@
         "notes": "supporting; mapped from Table 4"
        }
       },
-      "arm": "T3",
-      "vs_arm": "T2",
+      "arm": "T2",
+      "vs_arm": "C2",
       "contrast_type": {
        "value": "ai_vs_no_ai",
        "proposed": null
@@ -2286,6 +2304,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": false,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "supporting: IV regression using pre-experimental data, developer fixed effects, instrumenting usage with post-start treatment assignment",
       "stats_quote": "Total number of pull requests 7.75 (6.29) 7.51 (6.26) 8.69** (4.06) | IV1 and IV2 estimates suggest an increase in the number of pull requests by 7.75% and 7.51%, but these effects are not statistically significant.",
       "stats_page": 12,
@@ -2338,7 +2358,7 @@
         "notes": "main; mapped from Table 4"
        }
       },
-      "arm": "T2",
+      "arm": "C2",
       "vs_arm": null,
       "contrast_type": {
        "value": null,
@@ -2400,8 +2420,8 @@
         "notes": "main; mapped from Table 4"
        }
       },
-      "arm": "T3",
-      "vs_arm": "T2",
+      "arm": "T2",
+      "vs_arm": "C2",
       "contrast_type": {
        "value": "ai_vs_no_ai",
        "proposed": null
@@ -2424,6 +2444,8 @@
       "p_value": null,
       "p_reported": "**",
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: Weighted IV regression (SLATE) using pre-experimental data, developer fixed effects, interacting instrument with predicted compliance — Highlighted by the authors as their preferred specification utilizing compliance weighting to boost precision.",
       "stats_quote": "Total number of pull requests 7.75 (6.29) 7.51 (6.26) 8.69** (4.06) | As for the Microsoft experiment, the SLATE specification2 increases precision by focusing on periods in which the instrument is maximally predictive of Copilot adoption; hence, the SLATE estimate of 8.69% is statistically significant at the 5% level.",
       "stats_page": 13,
@@ -2476,8 +2498,8 @@
         "notes": "robustness; mapped from Table 4"
        }
       },
-      "arm": "T3",
-      "vs_arm": "T2",
+      "arm": "T2",
+      "vs_arm": "C2",
       "contrast_type": {
        "value": "ai_vs_no_ai",
        "proposed": null
@@ -2500,6 +2522,8 @@
       "p_value": null,
       "p_reported": "***",
       "is_main": false,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "robustness: IV regression of outcome on Copilot usage, instrumented by treatment assignment, with time fixed effects",
       "stats_quote": "Number of commits 51.52*** (19.89) 5.28 (15.82) 10.36 (15.53) | We find a large positive effect of 51% on commits in IV1, but this result may be driven by a slight imbalance of randomization across the pre-experiment number of commits (see Table 2)",
       "stats_page": 13,
@@ -2559,8 +2583,8 @@
         "notes": "supporting; mapped from Table 4"
        }
       },
-      "arm": "T3",
-      "vs_arm": "T2",
+      "arm": "T2",
+      "vs_arm": "C2",
       "contrast_type": {
        "value": "ai_vs_no_ai",
        "proposed": null
@@ -2583,6 +2607,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": false,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "supporting: IV regression using pre-experimental data, developer fixed effects, instrumenting usage with post-start treatment assignment",
       "stats_quote": "Number of commits 51.52*** (19.89) 5.28 (15.82) 10.36 (15.53)",
       "stats_page": 12,
@@ -2650,7 +2676,7 @@
         "notes": "main; mapped from Table 4"
        }
       },
-      "arm": "T2",
+      "arm": "C2",
       "vs_arm": null,
       "contrast_type": {
        "value": null,
@@ -2712,8 +2738,8 @@
         "notes": "main; mapped from Table 4"
        }
       },
-      "arm": "T3",
-      "vs_arm": "T2",
+      "arm": "T2",
+      "vs_arm": "C2",
       "contrast_type": {
        "value": "ai_vs_no_ai",
        "proposed": null
@@ -2736,6 +2762,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: Weighted IV regression (SLATE) using pre-experimental data, developer fixed effects, interacting instrument with predicted compliance — Preferred SLATE specification utilizing compliance weighting to produce the final estimate.",
       "stats_quote": "Number of commits 51.52*** (19.89) 5.28 (15.82) 10.36 (15.53)",
       "stats_page": 12,
@@ -2797,8 +2825,8 @@
         "notes": "robustness; mapped from Table 4"
        }
       },
-      "arm": "T3",
-      "vs_arm": "T2",
+      "arm": "T2",
+      "vs_arm": "C2",
       "contrast_type": {
        "value": "ai_vs_no_ai",
        "proposed": null
@@ -2821,6 +2849,8 @@
       "p_value": null,
       "p_reported": "***",
       "is_main": false,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "robustness: IV regression of outcome on Copilot usage, instrumented by treatment assignment, with time fixed effects",
       "stats_quote": "Number of successful builds 107.03*** (39.51) 84.81*** (31.79) 88.08*** (28.47) | The estimates vary from an 84% increase in builds to a 107% increase in builds.",
       "stats_page": 12,
@@ -2873,8 +2903,8 @@
         "notes": "supporting; mapped from Table 4"
        }
       },
-      "arm": "T3",
-      "vs_arm": "T2",
+      "arm": "T2",
+      "vs_arm": "C2",
       "contrast_type": {
        "value": "ai_vs_no_ai",
        "proposed": null
@@ -2897,6 +2927,8 @@
       "p_value": null,
       "p_reported": "***",
       "is_main": false,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "supporting: IV regression using pre-experimental data, developer fixed effects, instrumenting usage with post-start treatment assignment",
       "stats_quote": "Number of successful builds 107.03*** (39.51) 84.81*** (31.79) 88.08*** (28.47) | The estimates vary from an 84% increase in builds to a 107% increase in builds.",
       "stats_page": 12,
@@ -2949,7 +2981,7 @@
         "notes": "main; mapped from Table 4"
        }
       },
-      "arm": "T2",
+      "arm": "C2",
       "vs_arm": null,
       "contrast_type": {
        "value": null,
@@ -3011,8 +3043,8 @@
         "notes": "main; mapped from Table 4"
        }
       },
-      "arm": "T3",
-      "vs_arm": "T2",
+      "arm": "T2",
+      "vs_arm": "C2",
       "contrast_type": {
        "value": "ai_vs_no_ai",
        "proposed": null
@@ -3035,6 +3067,8 @@
       "p_value": null,
       "p_reported": "***",
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: Weighted IV regression (SLATE) using pre-experimental data, developer fixed effects, interacting instrument with predicted compliance — Highlighted by the authors as their preferred specification utilizing compliance weighting to analyze builds.",
       "stats_quote": "Number of successful builds 107.03*** (39.51) 84.81*** (31.79) 88.08*** (28.47) | While these effects seem large, they are still quite imprecisely estimated, with standard errors as large as 28% of the pretreatment mean.",
       "stats_page": 12,
@@ -3087,7 +3121,7 @@
         "notes": "main; mapped from Table 2"
        }
       },
-      "arm": "T2",
+      "arm": "C2",
       "vs_arm": null,
       "contrast_type": {
        "value": null,
@@ -3154,8 +3188,8 @@
         "notes": "main; mapped from Table 2"
        }
       },
-      "arm": "T3",
-      "vs_arm": "T2",
+      "arm": "T2",
+      "vs_arm": "C2",
       "contrast_type": {
        "value": "ai_vs_no_ai",
        "proposed": null
@@ -3178,6 +3212,8 @@
       "p_value": 0.43,
       "p_reported": null,
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: T-test of mean differences between treatment and control in pre-experiment phase — Only estimate reported for the pre-experiment outcome balance test.",
       "stats_quote": "total number of pull requests",
       "stats_page": 6,
@@ -3226,7 +3262,7 @@
         "notes": "main; mapped from Table 2"
        }
       },
-      "arm": "T2",
+      "arm": "C2",
       "vs_arm": null,
       "contrast_type": {
        "value": null,
@@ -3293,8 +3329,8 @@
         "notes": "main; mapped from Table 2"
        }
       },
-      "arm": "T3",
-      "vs_arm": "T2",
+      "arm": "T2",
+      "vs_arm": "C2",
       "contrast_type": {
        "value": "ai_vs_no_ai",
        "proposed": null
@@ -3317,6 +3353,8 @@
       "p_value": 0.081,
       "p_reported": null,
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: T-test of mean differences between treatment and control in pre-experiment phase — Only estimate reported for the pre-experiment outcome balance test.",
       "stats_quote": "Number of commits 3.21 4.09 0.081",
       "stats_page": 8,
@@ -3365,7 +3403,7 @@
         "notes": "main; mapped from Table 2"
        }
       },
-      "arm": "T2",
+      "arm": "C2",
       "vs_arm": null,
       "contrast_type": {
        "value": null,
@@ -3432,8 +3470,8 @@
         "notes": "main; mapped from Table 2"
        }
       },
-      "arm": "T3",
-      "vs_arm": "T2",
+      "arm": "T2",
+      "vs_arm": "C2",
       "contrast_type": {
        "value": "ai_vs_no_ai",
        "proposed": null
@@ -3456,6 +3494,8 @@
       "p_value": 0.395,
       "p_reported": null,
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: T-test of mean differences between treatment and control in pre-experiment phase — Only estimate reported for the pre-experiment outcome balance test.",
       "stats_quote": "number of successful builds",
       "stats_page": 6,
@@ -3480,16 +3520,6 @@
      "found": 3,
      "of": 3,
      "alt": {}
-    },
-    "task_label_d": "programming",
-    "task_label_runs": {
-     "found": 2,
-     "of": 2,
-     "alt": {
-      "task_label": []
-     },
-     "settled_by": "two runs",
-     "confidence": 1.0
     }
    }
   ],
@@ -3511,8 +3541,7 @@
    "path": "study.scale",
    "quote": "measuring the individual productivity of modern service workers",
    "page": 3,
-   "check": "snapped",
-   "model_quote": "measure the individual productivity of modern service workers"
+   "check": "page"
   },
   {
    "path": "study.research_design",
@@ -3536,8 +3565,7 @@
    "path": "study.unit_of_analysis",
    "quote": "measuring the individual productivity of modern service workers",
    "page": 3,
-   "check": "snapped",
-   "model_quote": "measure the individual productivity of modern service workers"
+   "check": "page"
   },
   {
    "path": "study.data_source",

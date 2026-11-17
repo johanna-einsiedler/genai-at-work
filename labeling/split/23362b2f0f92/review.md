@@ -1,6 +1,6 @@
 # Split extraction, a trial — Collaborating with AI Agents: Field Experiments on Teamwork, Productivity, and Performance (23362b2f0f92)
 
-Four passes run 2026-11-04 05:26 with gemini-3.1-pro-preview, prompt version 6c23d30a34+f236623eff; 160,474 input and 113,818 output tokens, about $1.69. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-17 02:04 with gemini-3.1-pro-preview, prompt version 6c23d30a34+afbb8492d2; 160,474 input and 113,818 output tokens, about $1.69. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 

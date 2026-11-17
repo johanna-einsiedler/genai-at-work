@@ -8,15 +8,15 @@
   "arms_matched": 6,
   "outcomes_primary": 6,
   "outcomes_matched": 6,
-  "estimands_both": 30,
-  "estimands_only_primary": 0,
-  "estimands_only_run": 0,
+  "estimands_both": 12,
+  "estimands_only_primary": 18,
+  "estimands_only_run": 18,
   "estimates_primary": 30,
   "estimates_stable": 0,
   "estimates_differ": 30,
   "estimates_missing": 0,
   "estimates_extra_in_run": 0,
-  "estimates_other_estimand": 0,
+  "estimates_other_estimand": 18,
   "design_agreement": {
    "study": [
     14,
@@ -27,8 +27,8 @@
     12
    ],
    "arms": [
-    48,
-    48
+    32,
+    32
    ]
   },
   "share_unstable_estimates": 1.0,
@@ -45,11 +45,11 @@
   },
   "aid_map": {
    "C": "C",
-   "T2": "T2",
-   "T4": "T4",
+   "T2": "C2",
+   "T4": "C3",
    "T1": "T1",
-   "T3": "T3",
-   "T5": "T5"
+   "T5": "T2",
+   "T3": "T3"
   },
   "oid_map": {
    "out_qpa": "out_q_ans",
@@ -60,39 +60,59 @@
    "out_inv": "out_invest"
   },
   "estimands": {
-   "e_idn_diag": "est_ind_diag_full",
-   "e_idn_diag_std": "est_ind_diag_std",
-   "e_idn_diag_int": "est_ind_diag_int",
-   "e_nld_qans": "est_nl_qpa",
-   "e_ken_lessobv": "est_ken_loa",
-   "e_ken_invest": "est_ken_inv_full",
-   "e_ken_invest_std": "est_ken_inv_std",
-   "e_ken_invest_int": "est_ken_inv_int",
-   "e_idn_invest": "est_ind_inv_full",
-   "e_idn_invest_std": "est_ind_inv_std",
-   "e_idn_invest_int": "est_ind_inv_int",
-   "e_nld_nans": "est_nl_noa",
-   "e_nld_mgmt": "est_nl_man_full",
-   "e_idn_lessobv": "est_ind_loa",
-   "e_ken_qans": "est_ken_qpa",
-   "e_ken_mgmt": "est_ken_man_full",
-   "e_ken_mgmt_std": "est_ken_man_std",
-   "e_ken_mgmt_int": "est_ken_man_int",
-   "e_ken_nans": "est_ken_noa",
-   "e_idn_nans": "est_ind_noa",
-   "e_nld_diag": "est_nl_diag_full",
    "e_idn_qans": "est_ind_qpa",
-   "e_ken_diag": "est_ken_diag_full",
-   "e_ken_diag_std": "est_ken_diag_std",
-   "e_ken_diag_int": "est_ken_diag_int",
+   "e_idn_lessobv": "est_ind_loa",
    "e_idn_mgmt": "est_ind_man_full",
    "e_idn_mgmt_std": "est_ind_man_std",
    "e_idn_mgmt_int": "est_ind_man_int",
-   "e_nld_lessobv": "est_nl_loa",
-   "e_nld_invest": "est_nl_inv_full"
+   "e_idn_invest": "est_ind_inv_full",
+   "e_idn_invest_std": "est_ind_inv_std",
+   "e_idn_invest_int": "est_ind_inv_int",
+   "e_idn_nans": "est_ind_noa",
+   "e_idn_diag": "est_ind_diag_full",
+   "e_idn_diag_std": "est_ind_diag_std",
+   "e_idn_diag_int": "est_ind_diag_int"
   },
-  "estimands_only_primary": [],
-  "estimands_only_run": []
+  "estimands_only_primary": [
+   "e_ken_diag",
+   "e_ken_invest",
+   "e_ken_mgmt",
+   "e_nld_diag",
+   "e_nld_invest",
+   "e_nld_mgmt",
+   "e_ken_diag_std",
+   "e_ken_invest_std",
+   "e_ken_mgmt_std",
+   "e_ken_diag_int",
+   "e_ken_invest_int",
+   "e_ken_mgmt_int",
+   "e_ken_qans",
+   "e_ken_nans",
+   "e_ken_lessobv",
+   "e_nld_qans",
+   "e_nld_nans",
+   "e_nld_lessobv"
+  ],
+  "estimands_only_run": [
+   "est_ken_diag_full",
+   "est_ken_inv_full",
+   "est_ken_man_full",
+   "est_nl_diag_full",
+   "est_nl_inv_full",
+   "est_nl_man_full",
+   "est_ken_diag_std",
+   "est_ken_diag_int",
+   "est_ken_inv_std",
+   "est_ken_inv_int",
+   "est_ken_man_std",
+   "est_ken_man_int",
+   "est_ken_qpa",
+   "est_ken_noa",
+   "est_ken_loa",
+   "est_nl_qpa",
+   "est_nl_noa",
+   "est_nl_loa"
+  ]
  },
  "estimates": {
   "est_idn_diag_t2": {
@@ -129,7 +149,7 @@
     "n_treat": null
    },
    "run_estimate": "est_ken_diag_full_main",
-   "other_estimand": false
+   "other_estimand": true
   },
   "est_ken_invest_t2": {
    "status": "numbers_differ",
@@ -138,7 +158,7 @@
     "n_treat": null
    },
    "run_estimate": "est_ken_inv_full_main",
-   "other_estimand": false
+   "other_estimand": true
   },
   "est_ken_mgmt_t2": {
    "status": "numbers_differ",
@@ -147,7 +167,7 @@
     "n_treat": null
    },
    "run_estimate": "est_ken_man_full_main",
-   "other_estimand": false
+   "other_estimand": true
   },
   "est_nld_diag_t2": {
    "status": "numbers_differ",
@@ -156,7 +176,7 @@
     "n_treat": null
    },
    "run_estimate": "est_nl_diag_full_main",
-   "other_estimand": false
+   "other_estimand": true
   },
   "est_nld_invest_t2": {
    "status": "numbers_differ",
@@ -165,7 +185,7 @@
     "n_treat": null
    },
    "run_estimate": "est_nl_inv_full_main",
-   "other_estimand": false
+   "other_estimand": true
   },
   "est_nld_mgmt_t2": {
    "status": "numbers_differ",
@@ -174,7 +194,7 @@
     "n_treat": null
    },
    "run_estimate": "est_nl_man_full_main",
-   "other_estimand": false
+   "other_estimand": true
   },
   "est_idn_diag_std_t3": {
    "status": "numbers_differ",
@@ -237,7 +257,7 @@
     "n_treat": null
    },
    "run_estimate": "est_ken_diag_std_main",
-   "other_estimand": false
+   "other_estimand": true
   },
   "est_ken_invest_std_t3": {
    "status": "numbers_differ",
@@ -246,7 +266,7 @@
     "n_treat": null
    },
    "run_estimate": "est_ken_inv_std_main",
-   "other_estimand": false
+   "other_estimand": true
   },
   "est_ken_mgmt_std_t3": {
    "status": "numbers_differ",
@@ -255,7 +275,7 @@
     "n_treat": null
    },
    "run_estimate": "est_ken_man_std_main",
-   "other_estimand": false
+   "other_estimand": true
   },
   "est_ken_diag_int_t3": {
    "status": "numbers_differ",
@@ -264,7 +284,7 @@
     "n_treat": null
    },
    "run_estimate": "est_ken_diag_int_main",
-   "other_estimand": false
+   "other_estimand": true
   },
   "est_ken_invest_int_t3": {
    "status": "numbers_differ",
@@ -273,7 +293,7 @@
     "n_treat": null
    },
    "run_estimate": "est_ken_inv_int_main",
-   "other_estimand": false
+   "other_estimand": true
   },
   "est_ken_mgmt_int_t3": {
    "status": "numbers_differ",
@@ -282,7 +302,7 @@
     "n_treat": null
    },
    "run_estimate": "est_ken_man_int_main",
-   "other_estimand": false
+   "other_estimand": true
   },
   "est_idn_qans_t4": {
    "status": "numbers_differ",
@@ -318,7 +338,7 @@
     "n_treat": null
    },
    "run_estimate": "est_ken_qpa_main",
-   "other_estimand": false
+   "other_estimand": true
   },
   "est_ken_nans_t4": {
    "status": "numbers_differ",
@@ -327,7 +347,7 @@
     "n_treat": null
    },
    "run_estimate": "est_ken_noa_main",
-   "other_estimand": false
+   "other_estimand": true
   },
   "est_ken_lessobv_t4": {
    "status": "numbers_differ",
@@ -336,7 +356,7 @@
     "n_treat": null
    },
    "run_estimate": "est_ken_loa_main",
-   "other_estimand": false
+   "other_estimand": true
   },
   "est_nld_qans_t4": {
    "status": "numbers_differ",
@@ -345,7 +365,7 @@
     "n_treat": null
    },
    "run_estimate": "est_nl_qpa_main",
-   "other_estimand": false
+   "other_estimand": true
   },
   "est_nld_nans_t4": {
    "status": "numbers_differ",
@@ -354,7 +374,7 @@
     "n_treat": null
    },
    "run_estimate": "est_nl_noa_main",
-   "other_estimand": false
+   "other_estimand": true
   },
   "est_nld_lessobv_t4": {
    "status": "numbers_differ",
@@ -363,7 +383,7 @@
     "n_treat": null
    },
    "run_estimate": "est_nl_loa_main",
-   "other_estimand": false
+   "other_estimand": true
   }
  },
  "design": {
@@ -558,7 +578,7 @@
      "experimental_access"
     ]
    },
-   "T2/T2": {
+   "T2/C2": {
     "control_type": [
      "no_ai_concurrent",
      "no_ai_concurrent"
@@ -592,41 +612,7 @@
      null
     ]
    },
-   "T2/T3": {
-    "control_type": [
-     null,
-     null
-    ],
-    "sample_population_type": [
-     "professionals_in_domain",
-     "professionals_in_domain"
-    ],
-    "sample_expertise": [
-     "expert",
-     "expert"
-    ],
-    "sample_representativeness": [
-     "non_representative_sample",
-     "non_representative_sample"
-    ],
-    "ai_model": [
-     "ChatGPT-4o",
-     "ChatGPT-4o"
-    ],
-    "ai_role": [
-     "open_ended_assistance",
-     "open_ended_assistance"
-    ],
-    "is_agentic": [
-     false,
-     false
-    ],
-    "ai_measure": [
-     "experimental_access",
-     "experimental_access"
-    ]
-   },
-   "T3/T4": {
+   "T3/C3": {
     "control_type": [
      "no_ai_concurrent",
      "no_ai_concurrent"
@@ -658,40 +644,6 @@
     "ai_measure": [
      null,
      null
-    ]
-   },
-   "T3/T5": {
-    "control_type": [
-     null,
-     null
-    ],
-    "sample_population_type": [
-     "professionals_in_domain",
-     "professionals_in_domain"
-    ],
-    "sample_expertise": [
-     "expert",
-     "expert"
-    ],
-    "sample_representativeness": [
-     "non_representative_sample",
-     "non_representative_sample"
-    ],
-    "ai_model": [
-     "ChatGPT-4o",
-     "ChatGPT-4o"
-    ],
-    "ai_role": [
-     "open_ended_assistance",
-     "open_ended_assistance"
-    ],
-    "is_agentic": [
-     false,
-     false
-    ],
-    "ai_measure": [
-     "experimental_access",
-     "experimental_access"
     ]
    }
   }

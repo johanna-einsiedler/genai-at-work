@@ -6,8 +6,9 @@
  "model": "gemini-3.1-pro-preview",
  "prompt_hash": "6c23d30a34",
  "run": null,
- "schema_hash": "b5d92dfcbc",
- "extracted_at": "2026-11-04 05:22",
+ "schema_hash": "b5ed1ca67c",
+ "extracted_at": "2026-11-17 02:06",
+ "rescored": true,
  "abstract_withheld": true,
  "n_tasks": 1,
  "n_arms": 4,
@@ -15,11 +16,14 @@
  "quotes_total": 95,
  "quotes_failed": 0,
  "issues_fail": 0,
- "issues_warn": 19,
+ "issues_warn": 17,
  "exhibit_coverage": {
   "coefficient_rows_in_use": 0,
   "referenced": 0,
   "ratio": null
+ },
+ "unmatched_reasons": {
+  "unstated": 16
  },
  "usage": {
   "input_tokens": 142234,
@@ -147,12 +151,11 @@
     "task_id": "T1",
     "task_name": "Hidden profile task (city selection)",
     "task_label": {
-     "value": "problem_solving_reasoning",
+     "value": "evaluation_selection",
      "quote": "groups were tasked with selecting one of three fictional cities",
      "page": 6,
      "proposed": null,
-     "_check": "page",
-     "source": "task card"
+     "_check": "page"
     },
     "soc_major_group": {
      "value": "11",
@@ -172,7 +175,7 @@
      "quote": "communicate through a chat window",
      "page": 7,
      "model_quote": "communicate through a shared chat window",
-     "_check": "snapped"
+     "_check": "page"
     },
     "knowledge_education": {
      "value": "Reading comprehension and reasoning.",
@@ -999,6 +1002,8 @@
       "p_value": null,
       "p_reported": "< 0.001",
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: Independent-samples t-test — Primary estimate of the main effect reported in the text",
       "stats_quote": "However, we find that LLM facilitation increased information sharing relative to all other conditions: Δ = 2.9, t(138) = 3.58, p < 0.001 , B-H adjusted p = 0.001 for “None”",
       "stats_page": 11,
@@ -1078,6 +1083,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": false,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "supporting: Cohen's d",
       "stats_quote": "To contextualize the observed increase in information coverage with LLM facilitation relative to no facilitation (“LLM” vs. “None”), the effect size (Cohen’s𝑑) is 0.61",
       "stats_page": 11,
@@ -1129,7 +1136,7 @@
       "arm": "T1",
       "vs_arm": "C",
       "contrast_type": {
-       "value": "other",
+       "value": "ai_vs_no_ai",
        "proposed": null
       },
       "estimand_type": "itt",
@@ -1150,6 +1157,8 @@
       "p_value": 0.066,
       "p_reported": null,
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: Independent-samples t-test — Primary estimate of the effect in the text",
       "stats_quote": "As illustrated in Figure 3A, we find that neither the one-time message treatment (Δ = 1.32, t(139) = 1.52, p = 0.066, Benjamini-Hochberg adjusted p = 0.082)",
       "stats_page": 11,
@@ -1201,7 +1210,7 @@
       "arm": "T2",
       "vs_arm": "C",
       "contrast_type": {
-       "value": "other",
+       "value": "ai_vs_no_ai",
        "proposed": null
       },
       "estimand_type": "itt",
@@ -1222,6 +1231,8 @@
       "p_value": 0.31,
       "p_reported": null,
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: Independent-samples t-test — Primary estimate of the effect in the text",
       "stats_quote": "nor human facilitation (Δ = 0.43, t(138) = 0.51, unadjusted and B-H adjusted p = 0.31) significantly increased the average number of facts shared relative to no facilitation.",
       "stats_page": 11,
@@ -1356,6 +1367,8 @@
       "p_value": 0.021,
       "p_reported": null,
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: Independent-samples t-test — Primary estimate of the effect in the text",
       "stats_quote": "Δ= 1.58, t(139) = 2.1, p = 0.021, B-H adjusted p = 0.035 for “Message”",
       "stats_page": 11,
@@ -1490,6 +1503,8 @@
       "p_value": null,
       "p_reported": "< 0.001",
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: Independent-samples t-test — Primary estimate of the effect in the text",
       "stats_quote": "andΔ= 2.47, t(138) = 3.38, p < 0.001 , B-H adjusted p = 0.001 for “Human”",
       "stats_page": 11,
@@ -1631,6 +1646,8 @@
       "p_value": 0.002,
       "p_reported": null,
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: Independent-samples t-test — Primary estimate of the effect in the text",
       "stats_quote": "ratio of covered facts to the number of non-facilitator messages in the discussion ( Δ = 0.067, 95% CI [0.025, 0.109], t(138) = 3.17, p = 0.002; see Figure 3B)",
       "stats_page": 11,
@@ -1765,6 +1782,8 @@
       "p_value": 0.017,
       "p_reported": null,
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: Independent-samples t-test — Primary estimate of the effect in the text",
       "stats_quote": "decrease in the average Gini coefficient of covered facts for each city (Δ = -0.05, 95% CI [-0.091, -0.009], t(138) = -2.42, p = 0.017; Figure 3C)",
       "stats_page": 11,
@@ -1899,6 +1918,8 @@
       "p_value": 0.003,
       "p_reported": null,
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: Independent-samples t-test — Primary estimate of the effect in the text",
       "stats_quote": "LLM facilitation increased the minimum number of new facts (i.e., not previously covered in the group’s discussion) shared by any member of the group in comparison to no facilitation (Δ = 0.41, 95% CI [0.145, 0.684], t(138) = 3.04, p = 0.003)",
       "stats_page": 12,
@@ -2038,6 +2059,8 @@
       "p_value": 0.044,
       "p_reported": null,
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: Difference in proportions — Only estimate of full participation rate effect provided in the text",
       "stats_quote": "However, while only 39%, 44%, and 47% of groups achieved contribution from all members in the “None”, “Message”, and “Human” conditions respectively, 61% of LLM-facilitated groups had all members contribute at least one new fact (𝜒 2(3, 𝑁= 281) = 8.10, p = 0.044)",
       "stats_page": 13,
@@ -2190,6 +2213,8 @@
       "p_value": 0.42,
       "p_reported": null,
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: Difference in proportions — Only estimate of optimal decision rate effect provided in the text",
       "stats_quote": "Defining a group’s collective choice as the option chosen by a majority, Eldoron (the optimal choice) was chosen by 31% of unfacilitated groups, 21% of groups presented with the one-time message, 30% of groups facilitated by a human, and 23% of groups facilitated by an LLM; however, these proportions are not statistically distinguishable from one another (𝜒 2(3, 𝑁= 281) = 2.85, p = 0.42).",
       "stats_page": 13,
@@ -2337,6 +2362,8 @@
       "p_value": null,
       "p_reported": "< 0.001",
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: Independent-samples t-test — Only estimate of elicitation rating difference provided in the text",
       "stats_quote": "The mean group rating of LLM facilitators was higher for both elicitation (Δ = 0.41, 95% CI [0.22, 0.60], t(138) = 4.18, p < 0.001)",
       "stats_page": 16,
@@ -2478,6 +2505,8 @@
       "p_value": null,
       "p_reported": "< 0.001",
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: Independent-samples t-test — Only estimate of summarization rating difference provided in the text",
       "stats_quote": "and summarization (Δ = 0.59, 95% CI [0.39, 0.79], t(138) = 5.87, p < 0.001)",
       "stats_page": 16,
@@ -2619,6 +2648,8 @@
       "p_value": null,
       "p_reported": "< 0.001",
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: Independent-samples t-test — Only estimate of distracting rating difference provided in the text",
       "stats_quote": "but the LLM was rated as more distracting (Δ = 0.38, 95% CI [0.21, 0.56], t(138) = 4.29, p < 0.001)",
       "stats_page": 16,
@@ -2657,21 +2688,6 @@
        ]
       ]
      }
-    },
-    "task_label_d": "evaluation_selection",
-    "task_label_runs": {
-     "found": 2,
-     "of": 3,
-     "alt": {
-      "task_label": [
-       [
-        "evaluation_selection",
-        1
-       ]
-      ]
-     },
-     "settled_by": "third run",
-     "confidence": 0.7
     }
    }
   ],
@@ -2777,8 +2793,7 @@
    "path": "tasks[0].task_embodiment",
    "quote": "communicate through a chat window",
    "page": 7,
-   "check": "snapped",
-   "model_quote": "communicate through a shared chat window"
+   "check": "page"
   },
   {
    "path": "tasks[0].knowledge_education",
@@ -3263,18 +3278,6 @@
  ],
  "issues": [
   {
-   "path": "tasks[0].results[3].contrast_type",
-   "code": "other_without_term",
-   "severity": "warn",
-   "message": "contrast_type is other without a proposed term"
-  },
-  {
-   "path": "tasks[0].results[4].contrast_type",
-   "code": "other_without_term",
-   "severity": "warn",
-   "message": "contrast_type is other without a proposed term"
-  },
-  {
    "path": "tasks[0].results[9].finding_type",
    "code": "other_without_term",
    "severity": "warn",
@@ -3326,25 +3329,25 @@
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T1 vs C on O23"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T1]",
-   "code": "grid_gap",
-   "message": "task T1: no estimand for T1 vs C on O5"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T1]",
-   "code": "grid_gap",
    "message": "task T1: no estimand for T1 vs C on O18"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T1 vs C on O3"
+   "message": "task T1: no estimand for T1 vs C on O19"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T1 vs C on O7"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T1 vs C on O15"
   },
   {
    "severity": "info",
@@ -3356,13 +3359,13 @@
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T1 vs C on O20"
+   "message": "task T1: no estimand for T1 vs C on O14"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T1 vs C on O11"
+   "message": "task T1: no estimand for T1 vs C on O10"
   },
   {
    "severity": "info",
@@ -3374,19 +3377,43 @@
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T1 vs C on O2"
+   "message": "task T1: no estimand for T1 vs C on O24"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T1 vs C on O9"
+   "message": "task T1: no estimand for T1 vs C on O21"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T1 vs C on O19"
+   "message": "task T1: no estimand for T1 vs C on O3"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T1 vs C on O4"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T1 vs C on O20"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T1 vs C on O23"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T1 vs C on O17"
   },
   {
    "severity": "info",
@@ -3404,25 +3431,13 @@
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T1 vs C on O14"
+   "message": "task T1: no estimand for T1 vs C on O2"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T1 vs C on O12"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T1]",
-   "code": "grid_gap",
-   "message": "task T1: no estimand for T1 vs C on O7"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T1]",
-   "code": "grid_gap",
-   "message": "task T1: no estimand for T1 vs C on O10"
+   "message": "task T1: no estimand for T1 vs C on O9"
   },
   {
    "severity": "info",
@@ -3434,43 +3449,19 @@
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T1 vs C on O4"
+   "message": "task T1: no estimand for T1 vs C on O11"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T1 vs C on O21"
+   "message": "task T1: no estimand for T1 vs C on O5"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T1 vs C on O17"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T1]",
-   "code": "grid_gap",
-   "message": "task T1: no estimand for T1 vs C on O24"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T1]",
-   "code": "grid_gap",
-   "message": "task T1: no estimand for T1 vs C on O15"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T1]",
-   "code": "grid_gap",
-   "message": "task T1: no estimand for T2 vs C on O23"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T1]",
-   "code": "grid_gap",
-   "message": "task T1: no estimand for T2 vs C on O5"
+   "message": "task T1: no estimand for T1 vs C on O12"
   },
   {
    "severity": "info",
@@ -3482,7 +3473,19 @@
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T2 vs C on O3"
+   "message": "task T1: no estimand for T2 vs C on O19"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T2 vs C on O7"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T2 vs C on O15"
   },
   {
    "severity": "info",
@@ -3494,13 +3497,13 @@
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T2 vs C on O20"
+   "message": "task T1: no estimand for T2 vs C on O14"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T2 vs C on O11"
+   "message": "task T1: no estimand for T2 vs C on O10"
   },
   {
    "severity": "info",
@@ -3512,19 +3515,43 @@
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T2 vs C on O2"
+   "message": "task T1: no estimand for T2 vs C on O24"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T2 vs C on O9"
+   "message": "task T1: no estimand for T2 vs C on O21"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T2 vs C on O19"
+   "message": "task T1: no estimand for T2 vs C on O3"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T2 vs C on O4"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T2 vs C on O20"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T2 vs C on O23"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T2 vs C on O17"
   },
   {
    "severity": "info",
@@ -3542,25 +3569,13 @@
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T2 vs C on O14"
+   "message": "task T1: no estimand for T2 vs C on O2"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T2 vs C on O12"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T1]",
-   "code": "grid_gap",
-   "message": "task T1: no estimand for T2 vs C on O7"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T1]",
-   "code": "grid_gap",
-   "message": "task T1: no estimand for T2 vs C on O10"
+   "message": "task T1: no estimand for T2 vs C on O9"
   },
   {
    "severity": "info",
@@ -3572,37 +3587,25 @@
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T2 vs C on O4"
+   "message": "task T1: no estimand for T2 vs C on O11"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T2 vs C on O21"
+   "message": "task T1: no estimand for T2 vs C on O5"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T2 vs C on O17"
+   "message": "task T1: no estimand for T2 vs C on O12"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T2 vs C on O24"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T1]",
-   "code": "grid_gap",
-   "message": "task T1: no estimand for T2 vs C on O15"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T1]",
-   "code": "grid_gap",
-   "message": "task T1: no estimand for T3 vs C on O23"
+   "message": "task T1: no estimand for T3 vs C on O21"
   },
   {
    "severity": "info",
@@ -3614,13 +3617,13 @@
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T3 vs C on O22"
+   "message": "task T1: no estimand for T3 vs C on O23"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T3 vs C on O21"
+   "message": "task T1: no estimand for T3 vs C on O22"
   },
   {
    "severity": "warn",
@@ -3723,12 +3726,6 @@
    "path": "tasks[0].arms[3].is_agentic",
    "code": "runs_settled",
    "message": "False by 2 of 3 readings; also True (1)"
-  },
-  {
-   "severity": "info",
-   "path": "tasks[0].task_label",
-   "code": "task_label_by_third_run",
-   "message": "problem_solving_reasoning by 2 of 3 runs (problem_solving_reasoning, evaluation_selection, problem_solving_reasoning)"
   }
  ],
  "stability": {

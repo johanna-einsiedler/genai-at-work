@@ -6,8 +6,9 @@
  "model": "gemini-3.1-pro-preview",
  "prompt_hash": "6c23d30a34",
  "run": null,
- "schema_hash": "b5d92dfcbc",
- "extracted_at": "2026-11-04 05:28",
+ "schema_hash": "b5ed1ca67c",
+ "extracted_at": "2026-11-17 02:06",
+ "rescored": true,
  "abstract_withheld": true,
  "n_tasks": 1,
  "n_arms": 4,
@@ -15,11 +16,14 @@
  "quotes_total": 119,
  "quotes_failed": 0,
  "issues_fail": 0,
- "issues_warn": 77,
+ "issues_warn": 69,
  "exhibit_coverage": {
   "coefficient_rows_in_use": 4,
   "referenced": 3,
   "ratio": 0.75
+ },
+ "unmatched_reasons": {
+  "unstated": 4
  },
  "usage": {
   "input_tokens": 100816,
@@ -161,8 +165,7 @@
      "quote": "developing a novel digital product, reimagining customer service processes, or integrating sustainability principles",
      "page": 5,
      "proposed": null,
-     "_check": "page",
-     "source": "task card"
+     "_check": "page"
     },
     "soc_major_group": {
      "value": "13",
@@ -799,6 +802,8 @@
       "p_value": null,
       "p_reported": "< 0.01",
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: OLS regression — Reported as the primary regression coefficient for the main effect of GenAI in the results table and text.",
       "stats_quote": "GenAI (vs. no AI) | .41 | .12 | < 0.01 | Individuals using GenAI outperformed those without it ( β = 0.41, p < .01)",
       "stats_page": 6,
@@ -875,6 +880,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": false,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "robustness: Raw means",
       "stats_quote": "Individual No AI | 92 | 6.2 / 0.8 \nIndividual AI | 90 | 7.3 / 0.7",
       "stats_page": 6,
@@ -939,7 +946,7 @@
       "arm": "T1",
       "vs_arm": "C",
       "contrast_type": {
-       "value": "other",
+       "value": "ai_vs_no_ai",
        "proposed": null
       },
       "estimand_type": "itt",
@@ -960,6 +967,8 @@
       "p_value": null,
       "p_reported": "n.s.",
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: OLS regression — Reported as the primary regression coefficient for the main effect of collaboration.",
       "stats_quote": "Collaboration (team) | .11 | .10 | n.s. | Teams without GenAI did not significantly outperform individuals without it ( β = 0.11, n.s.)",
       "stats_page": 6,
@@ -1015,7 +1024,7 @@
       "arm": "T1",
       "vs_arm": "C",
       "contrast_type": {
-       "value": "other",
+       "value": "ai_vs_no_ai",
        "proposed": null
       },
       "estimand_type": "itt",
@@ -1036,6 +1045,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": false,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "robustness: Raw means",
       "stats_quote": "Individual No AI | 92 | 6.2 / 0.8 \nTeam No AI | 95 | 6.5 / 0.9",
       "stats_page": 6,
@@ -1179,6 +1190,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: Raw means — Only descriptive raw means are reported for this particular contrast in the exhibits.",
       "stats_quote": "Team No AI | 95 | 6.5 / 0.9 \nTeam AI | 94 | 7.5 / 0.6 | As shown in Table 2 , team-based GenAI users exhibited the strongest outcomes overall, combining the highest quality solution ( M = 7.5, SD = 0.6) and integration ( M = 6.1, SD = 0.5) with the largest positive emotional shift ( + 1.2).",
       "stats_page": 6,
@@ -1317,6 +1330,8 @@
       "p_value": null,
       "p_reported": "< 0.01",
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: OLS regression — Reported as the primary regression coefficient in the main results table.",
       "stats_quote": "GenAI (vs. no AI) | .44 | .13 | < 0.01",
       "stats_page": 6,
@@ -1389,6 +1404,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": false,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "robustness: Raw means",
       "stats_quote": "Individual No AI | 92 | ... 5.8 / 0.9 \nIndividual AI | 90 | ... 7.1 / 0.8",
       "stats_page": 6,
@@ -1453,7 +1470,7 @@
       "arm": "T1",
       "vs_arm": "C",
       "contrast_type": {
-       "value": "other",
+       "value": "ai_vs_no_ai",
        "proposed": null
       },
       "estimand_type": "itt",
@@ -1474,6 +1491,8 @@
       "p_value": null,
       "p_reported": "n.s.",
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: OLS regression — Reported as the primary regression coefficient in the main results table.",
       "stats_quote": "Collaboration (team) | .14 | .11 | n.s.",
       "stats_page": 6,
@@ -1525,7 +1544,7 @@
       "arm": "T1",
       "vs_arm": "C",
       "contrast_type": {
-       "value": "other",
+       "value": "ai_vs_no_ai",
        "proposed": null
       },
       "estimand_type": "itt",
@@ -1546,6 +1565,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": false,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "robustness: Raw means",
       "stats_quote": "Individual No AI | 92 | ... 5.8 / 0.9 \nTeam No AI | 95 | ... 6.1 / 1.0",
       "stats_page": 6,
@@ -1685,6 +1706,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: Raw means — Only descriptive raw means are reported for this particular contrast in the exhibits.",
       "stats_quote": "Team No AI | 95 | ... 6.1 / 1.0 \nTeam AI | 94 | ... 7.4 / 0.7",
       "stats_page": 6,
@@ -1819,6 +1842,8 @@
       "p_value": null,
       "p_reported": "< 0.01",
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: OLS regression — Reported as the primary regression coefficient in the main results table.",
       "stats_quote": "GenAI (vs. no AI) | .38 | .11 | < 0.01",
       "stats_page": 6,
@@ -1891,6 +1916,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": false,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "robustness: Raw means",
       "stats_quote": "Individual No AI | 92 | ... 6.4 / 0.7 \nIndividual AI | 90 | ... 7.1 / 0.6",
       "stats_page": 6,
@@ -1955,7 +1982,7 @@
       "arm": "T1",
       "vs_arm": "C",
       "contrast_type": {
-       "value": "other",
+       "value": "ai_vs_no_ai",
        "proposed": null
       },
       "estimand_type": "itt",
@@ -1976,6 +2003,8 @@
       "p_value": null,
       "p_reported": "n.s.",
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: OLS regression — Reported as the primary regression coefficient in the main results table.",
       "stats_quote": "Collaboration (team) | .09 | .12 | n.s.",
       "stats_page": 6,
@@ -2027,7 +2056,7 @@
       "arm": "T1",
       "vs_arm": "C",
       "contrast_type": {
-       "value": "other",
+       "value": "ai_vs_no_ai",
        "proposed": null
       },
       "estimand_type": "itt",
@@ -2048,6 +2077,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": false,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "robustness: Raw means",
       "stats_quote": "Individual No AI | 92 | ... 6.4 / 0.7 \nTeam No AI | 95 | ... 6.7 / 0.8",
       "stats_page": 6,
@@ -2187,6 +2218,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: Raw means — Only descriptive raw means are reported for this particular contrast in the exhibits.",
       "stats_quote": "Team No AI | 95 | ... 6.7 / 0.8 \nTeam AI | 94 | ... 7.3 / 0.5",
       "stats_page": 6,
@@ -2321,6 +2354,8 @@
       "p_value": null,
       "p_reported": "< 0.01",
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: OLS regression — Reported as the primary regression coefficient in the main results table.",
       "stats_quote": "GenAI (vs. no AI) | .46 | .12 | < 0.01",
       "stats_page": 6,
@@ -2393,6 +2428,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": false,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "robustness: Raw means",
       "stats_quote": "Individual No AI | 92 | ... 4.2 / 0.6 \nIndividual AI | 90 | ... 5.8 / 0.5",
       "stats_page": 6,
@@ -2457,7 +2494,7 @@
       "arm": "T1",
       "vs_arm": "C",
       "contrast_type": {
-       "value": "other",
+       "value": "ai_vs_no_ai",
        "proposed": null
       },
       "estimand_type": "itt",
@@ -2478,6 +2515,8 @@
       "p_value": null,
       "p_reported": "n.s.",
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: OLS regression — Reported as the primary regression coefficient in the main results table.",
       "stats_quote": "Collaboration (team) | .10 | .10 | n.s.",
       "stats_page": 6,
@@ -2529,7 +2568,7 @@
       "arm": "T1",
       "vs_arm": "C",
       "contrast_type": {
-       "value": "other",
+       "value": "ai_vs_no_ai",
        "proposed": null
       },
       "estimand_type": "itt",
@@ -2550,6 +2589,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": false,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "robustness: Raw means",
       "stats_quote": "Individual No AI | 92 | ... 4.2 / 0.6 \nTeam No AI | 95 | ... 4.5 / 0.7",
       "stats_page": 6,
@@ -2693,6 +2734,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: Raw means — Only descriptive raw means are reported for this particular contrast in the exhibits.",
       "stats_quote": "Team No AI | 95 | ... 4.5 / 0.7 \nTeam AI | 94 | ... 6.1 / 0.5 | As shown in Table 2 , team-based GenAI users exhibited the strongest outcomes overall, combining the highest quality solution ( M = 7.5, SD = 0.6) and integration ( M = 6.1, SD = 0.5) with the largest positive emotional shift ( + 1.2).",
       "stats_page": 6,
@@ -2836,6 +2879,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: Raw means — Only descriptive raw means are reported for this contrast.",
       "stats_quote": "Individual No AI | 92 | ... + 0.1 \nIndividual AI | 90 | ... + 0.9",
       "stats_page": 6,
@@ -2979,6 +3024,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: Raw means — Only descriptive raw means are reported for this contrast.",
       "stats_quote": "Team No AI | 95 | ... + 0.3 \nTeam AI | 94 | ... + 1.2 | As shown in Table 2 , team-based GenAI users exhibited the strongest outcomes overall, combining the highest quality solution ( M = 7.5, SD = 0.6) and integration ( M = 6.1, SD = 0.5) with the largest positive emotional shift ( + 1.2).",
       "stats_page": 6,
@@ -3122,6 +3169,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: Raw means — Only descriptive raw means are reported for this contrast.",
       "stats_quote": "Individual No AI | 92 | ... 0.2 \nIndividual AI | 90 | ... 0.6",
       "stats_page": 6,
@@ -3261,6 +3310,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: Raw means — Only descriptive raw means are reported for this contrast.",
       "stats_quote": "Team No AI | 95 | ... 0.3 \nTeam AI | 94 | ... 0.8",
       "stats_page": 6,
@@ -3292,16 +3343,6 @@
        ]
       ]
      }
-    },
-    "task_label_d": "ideation",
-    "task_label_runs": {
-     "found": 2,
-     "of": 2,
-     "alt": {
-      "task_label": []
-     },
-     "settled_by": "two runs",
-     "confidence": 1.0
     }
    }
   ],
@@ -4180,54 +4221,6 @@
    "message": "n_obs = 189 is not in the quote (counts are often stated elsewhere)"
   },
   {
-   "path": "tasks[0].results[3].contrast_type",
-   "code": "other_without_term",
-   "severity": "warn",
-   "message": "contrast_type is other without a proposed term"
-  },
-  {
-   "path": "tasks[0].results[4].contrast_type",
-   "code": "other_without_term",
-   "severity": "warn",
-   "message": "contrast_type is other without a proposed term"
-  },
-  {
-   "path": "tasks[0].results[10].contrast_type",
-   "code": "other_without_term",
-   "severity": "warn",
-   "message": "contrast_type is other without a proposed term"
-  },
-  {
-   "path": "tasks[0].results[11].contrast_type",
-   "code": "other_without_term",
-   "severity": "warn",
-   "message": "contrast_type is other without a proposed term"
-  },
-  {
-   "path": "tasks[0].results[17].contrast_type",
-   "code": "other_without_term",
-   "severity": "warn",
-   "message": "contrast_type is other without a proposed term"
-  },
-  {
-   "path": "tasks[0].results[18].contrast_type",
-   "code": "other_without_term",
-   "severity": "warn",
-   "message": "contrast_type is other without a proposed term"
-  },
-  {
-   "path": "tasks[0].results[24].contrast_type",
-   "code": "other_without_term",
-   "severity": "warn",
-   "message": "contrast_type is other without a proposed term"
-  },
-  {
-   "path": "tasks[0].results[25].contrast_type",
-   "code": "other_without_term",
-   "severity": "warn",
-   "message": "contrast_type is other without a proposed term"
-  },
-  {
    "severity": "warn",
    "path": "estimates[est_E1_main]",
    "code": "source_row_unresolved",
@@ -4381,25 +4374,13 @@
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T1 vs C on O5"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T1]",
-   "code": "grid_gap",
    "message": "task T1: no estimand for T1 vs C on O6"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T3 vs C on O1"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T1]",
-   "code": "grid_gap",
-   "message": "task T1: no estimand for T3 vs C on O4"
+   "message": "task T1: no estimand for T1 vs C on O5"
   },
   {
    "severity": "info",
@@ -4411,7 +4392,7 @@
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T3 vs C on O5"
+   "message": "task T1: no estimand for T3 vs C on O4"
   },
   {
    "severity": "info",
@@ -4424,6 +4405,18 @@
    "path": "estimands[T1]",
    "code": "grid_gap",
    "message": "task T1: no estimand for T3 vs C on O6"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T3 vs C on O1"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T3 vs C on O5"
   },
   {
    "severity": "warn",

@@ -1,6 +1,6 @@
 # Split extraction, a trial — AI as a cognitive collaborator: Assimilation and accommodation in human–machine teaming for innovation (2302b8237300)
 
-Four passes run 2026-11-04 05:28 with gemini-3.1-pro-preview, prompt version 6c23d30a34+f236623eff; 100,816 input and 68,013 output tokens, about $1.02. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-17 02:06 with gemini-3.1-pro-preview, prompt version 6c23d30a34+afbb8492d2; 100,816 input and 68,013 output tokens, about $1.02. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -35,16 +35,16 @@ Four passes run 2026-11-04 05:28 with gemini-3.1-pro-preview, prompt version 6c2
 | id | task | arm vs ref | outcome | subgroup | horizon | contrast | estimand type | exhibits | statement | quote |
 |---|---|---|---|---|---|---|---|---|---|---|
 | E1 | T1 | T2 vs C | O1 | full sample |  | ai_vs_no_ai | itt | Table 3 | In T1, T2 versus C1 on Quality, for full sample | p. 6 ✓ “Individuals using GenAI outperformed those without it (β = 0.41, p < .01), and teams using GenAI achieved the strongest results overall (β = 0.58, p < .001).” |
-| E2 | T1 | T1 vs C | O1 | full sample |  | other | itt | Table 3 | In T1, T1 versus C1 on Quality, for full sample | p. 6 ✓ “Teams without GenAI did not significantly outperform individuals without it (β = 0.11, n.s.), suggesting that collaboration alone does not drive performance gains.” |
+| E2 | T1 | T1 vs C | O1 | full sample |  | ai_vs_no_ai | itt | Table 3 | In T1, T1 versus C1 on Quality, for full sample | p. 6 ✓ “Teams without GenAI did not significantly outperform individuals without it (β = 0.11, n.s.), suggesting that collaboration alone does not drive performance gains.” |
 | E3 | T1 | T3 vs T1 | O1 | full sample |  | ai_vs_no_ai | itt | Table 2 | In T1, T3 versus T1 on Quality, for full sample | p. 6 ✓ “Notably, participants using GenAI consistently outperformed those in non-AI conditions in terms of solution quality, novelty, feasibility, and cross-functional knowledge integration.” |
 | E4 | T1 | T2 vs C | O2 | full sample |  | ai_vs_no_ai | itt | Table 3 | In T1, T2 versus C1 on Novelty, for full sample | p. 6 ✓ “Two-way ANOVA and regression analyses confirmed that GenAI significantly improved performance outcomes (see Table 3).” |
-| E5 | T1 | T1 vs C | O2 | full sample |  | other | itt | Table 3 | In T1, T1 versus C1 on Novelty, for full sample | p. 6 ✓ “Two-way ANOVA and regression analyses confirmed that GenAI significantly improved performance outcomes (see Table 3).” |
+| E5 | T1 | T1 vs C | O2 | full sample |  | ai_vs_no_ai | itt | Table 3 | In T1, T1 versus C1 on Novelty, for full sample | p. 6 ✓ “Two-way ANOVA and regression analyses confirmed that GenAI significantly improved performance outcomes (see Table 3).” |
 | E6 | T1 | T3 vs T1 | O2 | full sample |  | ai_vs_no_ai | itt | Table 2 | In T1, T3 versus T1 on Novelty, for full sample | p. 6 ✓ “Notably, participants using GenAI consistently outperformed those in non-AI conditions in terms of solution quality, novelty, feasibility, and cross-functional knowledge integration.” |
 | E7 | T1 | T2 vs C | O3 | full sample |  | ai_vs_no_ai | itt | Table 3 | In T1, T2 versus C1 on Feasibility, for full sample | p. 6 ✓ “Two-way ANOVA and regression analyses confirmed that GenAI significantly improved performance outcomes (see Table 3).” |
-| E8 | T1 | T1 vs C | O3 | full sample |  | other | itt | Table 3 | In T1, T1 versus C1 on Feasibility, for full sample | p. 6 ✓ “Two-way ANOVA and regression analyses confirmed that GenAI significantly improved performance outcomes (see Table 3).” |
+| E8 | T1 | T1 vs C | O3 | full sample |  | ai_vs_no_ai | itt | Table 3 | In T1, T1 versus C1 on Feasibility, for full sample | p. 6 ✓ “Two-way ANOVA and regression analyses confirmed that GenAI significantly improved performance outcomes (see Table 3).” |
 | E9 | T1 | T3 vs T1 | O3 | full sample |  | ai_vs_no_ai | itt | Table 2 | In T1, T3 versus T1 on Feasibility, for full sample | p. 6 ✓ “Notably, participants using GenAI consistently outperformed those in non-AI conditions in terms of solution quality, novelty, feasibility, and cross-functional knowledge integration.” |
 | E10 | T1 | T2 vs C | O4 | full sample |  | ai_vs_no_ai | itt | Table 3 | In T1, T2 versus C1 on Integration, for full sample | p. 6 ✓ “Two-way ANOVA and regression analyses confirmed that GenAI significantly improved performance outcomes (see Table 3).” |
-| E11 | T1 | T1 vs C | O4 | full sample |  | other | itt | Table 3 | In T1, T1 versus C1 on Integration, for full sample | p. 6 ✓ “Two-way ANOVA and regression analyses confirmed that GenAI significantly improved performance outcomes (see Table 3).” |
+| E11 | T1 | T1 vs C | O4 | full sample |  | ai_vs_no_ai | itt | Table 3 | In T1, T1 versus C1 on Integration, for full sample | p. 6 ✓ “Two-way ANOVA and regression analyses confirmed that GenAI significantly improved performance outcomes (see Table 3).” |
 | E12 | T1 | T3 vs T1 | O4 | full sample |  | ai_vs_no_ai | itt | Table 2 | In T1, T3 versus T1 on Integration, for full sample | p. 6 ✓ “Notably, participants using GenAI consistently outperformed those in non-AI conditions in terms of solution quality, novelty, feasibility, and cross-functional knowledge integration.” |
 | E13 | T1 | T2 vs C | O5 | full sample |  | ai_vs_no_ai | itt | Table 2 | In T1, T2 versus C1 on Positive Emotion Change, for full sample | p. 6 ✓ “Emotional engagement also systematically differed, as individuals and teams using GenAI reported substantial increases in positive emotions.” |
 | E14 | T1 | T3 vs T1 | O5 | full sample |  | ai_vs_no_ai | itt | Table 2 | In T1, T3 versus T1 on Positive Emotion Change, for full sample | p. 6 ✓ “Emotional engagement also systematically differed, as individuals and teams using GenAI reported substantial increases in positive emotions.” |
@@ -537,7 +537,7 @@ Theoretical diagram depicting the relationships between variables, showing no nu
 | T1 | T1 |  | Negative Emotion Change | full sample |  | reference | ✓ | 95 | 0.3 |  |  |  |  | Table 2, col Negative Emotion Δ, row Team AI |
 | T1 | T3 | T1 | Negative Emotion Change | full sample |  | main | ✓ | 94 | 0.8 |  |  |  |  | Table 2, col Negative Emotion Δ, row Team AI |
 
-### Checks: 0 failing, 65 warnings
+### Checks: 0 failing, 57 warnings
 
 - **warn** `tasks[0].results[1].effect:n_obs` number_on_page_not_in_quote: n_obs = 371 is on the cited page but not in the quote
 - **warn** `tasks[0].results[2].effect:n_obs` n_not_in_quote: n_obs = 182 is not in the quote (counts are often stated elsewhere)
@@ -563,14 +563,6 @@ Theoretical diagram depicting the relationships between variables, showing no nu
 - **warn** `tasks[0].results[31].effect:n_obs` n_not_in_quote: n_obs = 189 is not in the quote (counts are often stated elsewhere)
 - **warn** `tasks[0].results[33].effect:n_obs` n_not_in_quote: n_obs = 182 is not in the quote (counts are often stated elsewhere)
 - **warn** `tasks[0].results[35].effect:n_obs` n_not_in_quote: n_obs = 189 is not in the quote (counts are often stated elsewhere)
-- **warn** `tasks[0].results[3].contrast_type` other_without_term: contrast_type is other without a proposed term
-- **warn** `tasks[0].results[4].contrast_type` other_without_term: contrast_type is other without a proposed term
-- **warn** `tasks[0].results[10].contrast_type` other_without_term: contrast_type is other without a proposed term
-- **warn** `tasks[0].results[11].contrast_type` other_without_term: contrast_type is other without a proposed term
-- **warn** `tasks[0].results[17].contrast_type` other_without_term: contrast_type is other without a proposed term
-- **warn** `tasks[0].results[18].contrast_type` other_without_term: contrast_type is other without a proposed term
-- **warn** `tasks[0].results[24].contrast_type` other_without_term: contrast_type is other without a proposed term
-- **warn** `tasks[0].results[25].contrast_type` other_without_term: contrast_type is other without a proposed term
 - **warn** `estimates[est_E1_main]` source_row_unresolved: source row unresolved: {'exhibit': 'Table 3', 'panel': None, 'column': 'β', 'row': 'GenAI (vs. no AI)', 'page': 6}
 - **warn** `estimates[est_E1_means]` number_not_in_source_row: mean_ref = 6.2 is not in the cited row “Individual AI” nor its SE row
 - **warn** `estimates[est_E2_main]` source_row_unresolved: source row unresolved: {'exhibit': 'Table 3', 'panel': None, 'column': 'β', 'row': 'Collaboration (team)', 'page': 6}
@@ -596,10 +588,14 @@ Theoretical diagram depicting the relationships between variables, showing no nu
 - **warn** `estimates[est_E15_main]` number_not_in_source_row: mean_ref = 0.2 is not in the cited row “Individual AI” nor its SE row
 - **warn** `estimates[est_E16_main]` number_not_in_source_row: mean_ref = 0.3 is not in the cited row “Team AI” nor its SE row
 - **warn** `exhibits[Table 2].panels[0].rows[0]` exhibit_row_unreferenced: row “Individual No AI” of Table 2 carries coefficients but no estimate cites it
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O5
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O6
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O5
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T3 vs C on O3
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T3 vs C on O4
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T3 vs C on O2
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T3 vs C on O6
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T3 vs C on O1
-- …
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T3 vs C on O5
 
 ## Stability across runs (primary vs r2)
 

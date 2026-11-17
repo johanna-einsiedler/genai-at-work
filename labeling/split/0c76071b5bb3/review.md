@@ -1,6 +1,6 @@
 # Split extraction, a trial — Generative AI at Work (0c76071b5bb3)
 
-Four passes run 2026-11-04 05:25 with gemini-3.1-pro-preview, prompt version 6c23d30a34+f236623eff; 171,146 input and 80,355 output tokens, about $1.31. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-17 02:07 with gemini-3.1-pro-preview, prompt version 6c23d30a34+afbb8492d2; 171,146 input and 80,355 output tokens, about $1.31. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 

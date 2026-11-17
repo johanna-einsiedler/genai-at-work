@@ -6,21 +6,23 @@
  "model": "gemini-3.1-pro-preview",
  "prompt_hash": "6c23d30a34",
  "run": null,
- "schema_hash": "b5d92dfcbc",
- "extracted_at": "2026-11-04 05:26",
+ "schema_hash": "b5ed1ca67c",
+ "extracted_at": "2026-11-17 02:03",
+ "rescored": true,
  "abstract_withheld": true,
  "n_tasks": 1,
  "n_arms": 5,
  "n_results": 68,
  "quotes_total": 195,
  "quotes_failed": 0,
- "issues_fail": 14,
- "issues_warn": 93,
+ "issues_fail": 2,
+ "issues_warn": 71,
  "exhibit_coverage": {
   "coefficient_rows_in_use": 11,
   "referenced": 11,
   "ratio": 1.0
  },
+ "unmatched_reasons": {},
  "usage": {
   "input_tokens": 71406,
   "output_tokens": 36276,
@@ -153,8 +155,7 @@
      "quote": "developers code, test, and review",
      "page": 11,
      "proposed": null,
-     "_check": "page",
-     "source": "task card"
+     "_check": "page"
     },
     "soc_major_group": {
      "value": "15",
@@ -529,7 +530,7 @@
       }
      },
      {
-      "arm_id": "T2",
+      "arm_id": "C2",
       "arm_label": "Control group (No agents)",
       "is_baseline": true,
       "control_type": {
@@ -623,7 +624,7 @@
       }
      },
      {
-      "arm_id": "T3",
+      "arm_id": "C3",
       "arm_label": "Low AI agent exposure",
       "is_baseline": true,
       "control_type": {
@@ -728,7 +729,7 @@
       }
      },
      {
-      "arm_id": "T4",
+      "arm_id": "T2",
       "arm_label": "High AI agent exposure",
       "is_baseline": false,
       "control_type": {
@@ -928,8 +929,8 @@
       "effect_reported": "0.011",
       "effect_value": 0.011,
       "effect_type": {
-       "value": "other (rank-biserial correlation)",
-       "proposed": null
+       "value": "other",
+       "proposed": "rank-biserial correlation"
       },
       "effect_units": "correlation",
       "se": null,
@@ -938,6 +939,8 @@
       "p_value": 0.805,
       "p_reported": "0.805",
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: Within-subject Wilcoxon signed-rank test — Table 5 summarizes the within-subject findings which are discussed as the main results for the pre/post comparison.",
       "stats_quote": "RQ1 | PR Size | 0.805 | 0.011 | 0.053 | 0/4 | No effect | PR Size. shows no significant change (pad j = 0.805, r = 0.011, negligible).",
       "stats_page": 10,
@@ -1014,6 +1017,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": false,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "supporting: Within-subject raw difference",
       "stats_quote": "PR Size | +0.0 | −10.5 | +10.5 | 0.053 | −0.101 | No",
       "stats_page": 6,
@@ -1062,7 +1067,7 @@
         "notes": "main; mapped from Table 2"
        }
       },
-      "arm": "T2",
+      "arm": "C2",
       "vs_arm": null,
       "contrast_type": {
        "value": null,
@@ -1125,7 +1130,7 @@
        }
       },
       "arm": "T1",
-      "vs_arm": "T2",
+      "vs_arm": "C2",
       "contrast_type": {
        "value": "ai_vs_no_ai",
        "proposed": null
@@ -1148,6 +1153,8 @@
       "p_value": 0.053,
       "p_reported": "0.053",
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: Difference-in-Differences, per-developer Mann-Whitney U test — Table 2 presents the detailed DiD results which are the main focus of comparative validation.",
       "stats_quote": "PR Size | +0.0 | −10.5 | +10.5 | 0.053 | −0.101 | No",
       "stats_page": 6,
@@ -1197,7 +1204,7 @@
        }
       },
       "arm": "T1",
-      "vs_arm": "T2",
+      "vs_arm": "C2",
       "contrast_type": {
        "value": "ai_vs_no_ai",
        "proposed": null
@@ -1220,6 +1227,8 @@
       "p_value": 0.053,
       "p_reported": "0.053",
       "is_main": false,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "supporting: Difference-in-Differences",
       "stats_quote": "RQ1 | PR Size | 0.805 | 0.011 | 0.053 | 0/4 | No effect",
       "stats_page": 10,
@@ -1344,8 +1353,8 @@
       "effect_reported": "0.154",
       "effect_value": 0.154,
       "effect_type": {
-       "value": "other (rank-biserial correlation)",
-       "proposed": null
+       "value": "other",
+       "proposed": "rank-biserial correlation"
       },
       "effect_units": "correlation",
       "se": null,
@@ -1354,6 +1363,8 @@
       "p_value": 0.004,
       "p_reported": "0.004",
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: Within-subject Wilcoxon signed-rank test — Table 5 summarizes the within-subject findings which are discussed as the main results for the pre/post comparison.",
       "stats_quote": "RQ1 | Files Changed | 0.004 | 0.154 | 0.877 | 1/4 | Ecosystem trend | Similarly, Files Changed and Commits per PR shows statistically significant within-subject differences (pad j = 0.004 and 0.022, small effects) despite identical medians.",
       "stats_page": 5,
@@ -1430,6 +1441,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": false,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "supporting: Within-subject raw difference",
       "stats_quote": "Files Changed | +0.0 | +0.0 | +0.0 | 0.877 | 0.007 | No",
       "stats_page": 6,
@@ -1491,7 +1504,7 @@
         "notes": "main; mapped from Table 2"
        }
       },
-      "arm": "T2",
+      "arm": "C2",
       "vs_arm": null,
       "contrast_type": {
        "value": null,
@@ -1554,7 +1567,7 @@
        }
       },
       "arm": "T1",
-      "vs_arm": "T2",
+      "vs_arm": "C2",
       "contrast_type": {
        "value": "ai_vs_no_ai",
        "proposed": null
@@ -1577,6 +1590,8 @@
       "p_value": 0.877,
       "p_reported": "0.877",
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: Difference-in-Differences, per-developer Mann-Whitney U test — Table 2 presents the detailed DiD results.",
       "stats_quote": "Files Changed | +0.0 | +0.0 | +0.0 | 0.877 | 0.007 | No",
       "stats_page": 6,
@@ -1626,7 +1641,7 @@
        }
       },
       "arm": "T1",
-      "vs_arm": "T2",
+      "vs_arm": "C2",
       "contrast_type": {
        "value": "ai_vs_no_ai",
        "proposed": null
@@ -1649,6 +1664,8 @@
       "p_value": 0.877,
       "p_reported": "0.877",
       "is_main": false,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "supporting: Difference-in-Differences",
       "stats_quote": "RQ1 | Files Changed | 0.004 | 0.154 | 0.877 | 1/4 | Ecosystem trend",
       "stats_page": 10,
@@ -1773,8 +1790,8 @@
       "effect_reported": "0.121",
       "effect_value": 0.121,
       "effect_type": {
-       "value": "other (rank-biserial correlation)",
-       "proposed": null
+       "value": "other",
+       "proposed": "rank-biserial correlation"
       },
       "effect_units": "correlation",
       "se": null,
@@ -1783,6 +1800,8 @@
       "p_value": 0.022,
       "p_reported": "0.022",
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: Within-subject Wilcoxon signed-rank test — Table 5 summarizes the within-subject findings.",
       "stats_quote": "RQ1 | Commits/PR | 0.022 | 0.121 | 0.836 | 1/4 | Ecosystem trend | Similarly, Files Changed and Commits per PR shows statistically significant within-subject differences (pad j = 0.004 and 0.022, small effects) despite identical medians.",
       "stats_page": 5,
@@ -1859,6 +1878,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": false,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "supporting: Within-subject raw difference",
       "stats_quote": "Commits/PR | +0.0 | +0.0 | +0.0 | 0.836 | −0.018 | No",
       "stats_page": 6,
@@ -1920,7 +1941,7 @@
         "notes": "main; mapped from Table 2"
        }
       },
-      "arm": "T2",
+      "arm": "C2",
       "vs_arm": null,
       "contrast_type": {
        "value": null,
@@ -1983,7 +2004,7 @@
        }
       },
       "arm": "T1",
-      "vs_arm": "T2",
+      "vs_arm": "C2",
       "contrast_type": {
        "value": "ai_vs_no_ai",
        "proposed": null
@@ -2006,6 +2027,8 @@
       "p_value": 0.836,
       "p_reported": "0.836",
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: Difference-in-Differences, per-developer Mann-Whitney U test — Table 2 presents the detailed DiD results.",
       "stats_quote": "Commits/PR | +0.0 | +0.0 | +0.0 | 0.836 | −0.018 | No",
       "stats_page": 6,
@@ -2055,7 +2078,7 @@
        }
       },
       "arm": "T1",
-      "vs_arm": "T2",
+      "vs_arm": "C2",
       "contrast_type": {
        "value": "ai_vs_no_ai",
        "proposed": null
@@ -2078,6 +2101,8 @@
       "p_value": 0.836,
       "p_reported": "0.836",
       "is_main": false,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "supporting: Difference-in-Differences",
       "stats_quote": "RQ1 | Commits/PR | 0.022 | 0.121 | 0.836 | 1/4 | Ecosystem trend",
       "stats_page": 10,
@@ -2211,8 +2236,8 @@
       "effect_reported": "0.561",
       "effect_value": 0.561,
       "effect_type": {
-       "value": "other (rank-biserial correlation)",
-       "proposed": null
+       "value": "other",
+       "proposed": "rank-biserial correlation"
       },
       "effect_units": "correlation",
       "se": null,
@@ -2221,6 +2246,8 @@
       "p_value": null,
       "p_reported": "<.001",
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: Within-subject Wilcoxon signed-rank test — Table 5 summarizes the within-subject findings which are the primary results for pre/post differences.",
       "stats_quote": "RQ1 | PR Description | <.001 | 0.561 | <.001 | 4/4 | agent-associated (large) | The median increases from 304.0 to 537.5 characters (+76.8%, pad j < 0.001, r = 0.561, large), with 65.3% of developers increasing their descriptions and a median paired difference of +117 characters.",
       "stats_page": 5,
@@ -2304,6 +2331,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": false,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "supporting: Within-subject raw difference",
       "stats_quote": "PR Description | +121.5 | +0.0 | +121.5 | <0.001 | −0.323 | Y es",
       "stats_page": 6,
@@ -2359,7 +2388,7 @@
         "notes": "main; mapped from Table 2"
        }
       },
-      "arm": "T2",
+      "arm": "C2",
       "vs_arm": null,
       "contrast_type": {
        "value": null,
@@ -2422,7 +2451,7 @@
        }
       },
       "arm": "T1",
-      "vs_arm": "T2",
+      "vs_arm": "C2",
       "contrast_type": {
        "value": "ai_vs_no_ai",
        "proposed": null
@@ -2445,6 +2474,8 @@
       "p_value": null,
       "p_reported": "<0.001",
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: Difference-in-Differences, per-developer Mann-Whitney U test — Table 2 presents the detailed DiD results.",
       "stats_quote": "PR Description | +121.5 | +0.0 | +121.5 | <0.001 | −0.323 | Y es | Treatment developers increase descriptions by +121.5 characters, while control developers show no change (pad j< 0.001, r =−0.323, medium effect).",
       "stats_page": 5,
@@ -2498,7 +2529,7 @@
        }
       },
       "arm": "T1",
-      "vs_arm": "T2",
+      "vs_arm": "C2",
       "contrast_type": {
        "value": "ai_vs_no_ai",
        "proposed": null
@@ -2521,6 +2552,8 @@
       "p_value": null,
       "p_reported": "<.001",
       "is_main": false,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "supporting: Difference-in-Differences",
       "stats_quote": "RQ1 | PR Description | <.001 | 0.561 | <.001 | 4/4 | agent-associated (large)",
       "stats_page": 10,
@@ -2569,7 +2602,7 @@
         "notes": "main; mapped from text"
        }
       },
-      "arm": "T3",
+      "arm": "C3",
       "vs_arm": null,
       "contrast_type": {
        "value": null,
@@ -2636,8 +2669,8 @@
         "notes": "main; mapped from text"
        }
       },
-      "arm": "T4",
-      "vs_arm": "T3",
+      "arm": "T2",
+      "vs_arm": "C3",
       "contrast_type": {
        "value": "dose",
        "proposed": null
@@ -2660,6 +2693,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: Difference in percentage increases between exposure groups — This is the only estimate provided for the high vs low AI exposure comparison.",
       "stats_quote": "Low-exposure developers increase description length by +67.5% (p< 0.001, r = 0.601), while high-exposure developers increase by +107.4% (p < 0.001, r = 0.545), a difference of +39.8 percentage points.",
       "stats_page": 6,
@@ -2797,8 +2832,8 @@
       "effect_reported": "0.203",
       "effect_value": 0.203,
       "effect_type": {
-       "value": "other (rank-biserial correlation)",
-       "proposed": null
+       "value": "other",
+       "proposed": "rank-biserial correlation"
       },
       "effect_units": "correlation",
       "se": null,
@@ -2807,6 +2842,8 @@
       "p_value": 0.021,
       "p_reported": "0.021",
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: Within-subject Wilcoxon signed-rank test — Table 5 summarizes the within-subject findings.",
       "stats_quote": "RQ2 | Test File Ratio | 0.021 | 0.203 | <.001 | 3/4 | agent-associated (small) | Nevertheless, a statistically significant difference is observed (pad j = 0.021,r = 0.203, small).",
       "stats_page": 10,
@@ -2883,6 +2920,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": false,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "supporting: Within-subject raw difference",
       "stats_quote": "Test File Ratio | 0.0 | 0.0 | 0.0 | <0.001 | −0.158 | Y es",
       "stats_page": 7,
@@ -2938,7 +2977,7 @@
         "notes": "main; mapped from Table 3"
        }
       },
-      "arm": "T2",
+      "arm": "C2",
       "vs_arm": null,
       "contrast_type": {
        "value": null,
@@ -3001,7 +3040,7 @@
        }
       },
       "arm": "T1",
-      "vs_arm": "T2",
+      "vs_arm": "C2",
       "contrast_type": {
        "value": "ai_vs_no_ai",
        "proposed": null
@@ -3024,6 +3063,8 @@
       "p_value": null,
       "p_reported": "<0.001",
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: Difference-in-Differences, per-developer Mann-Whitney U test — Table 3 presents the detailed DiD results.",
       "stats_quote": "Test File Ratio | 0.0 | 0.0 | 0.0 | <0.001 | −0.158 | Y es",
       "stats_page": 7,
@@ -3073,7 +3114,7 @@
        }
       },
       "arm": "T1",
-      "vs_arm": "T2",
+      "vs_arm": "C2",
       "contrast_type": {
        "value": "ai_vs_no_ai",
        "proposed": null
@@ -3096,6 +3137,8 @@
       "p_value": null,
       "p_reported": "<.001",
       "is_main": false,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "supporting: Difference-in-Differences",
       "stats_quote": "RQ2 | Test File Ratio | 0.021 | 0.203 | <.001 | 3/4 | agent-associated (small)",
       "stats_page": 10,
@@ -3229,8 +3272,8 @@
       "effect_reported": "0.144",
       "effect_value": 0.144,
       "effect_type": {
-       "value": "other (rank-biserial correlation)",
-       "proposed": null
+       "value": "other",
+       "proposed": "rank-biserial correlation"
       },
       "effect_units": "correlation",
       "se": null,
@@ -3239,6 +3282,8 @@
       "p_value": 0.008,
       "p_reported": "0.008",
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: Within-subject Wilcoxon signed-rank test — Table 5 summarizes the within-subject findings.",
       "stats_quote": "RQ2 | Co-change Rate | 0.008 | 0.144 | <.001 | 4/4 | agent-associated (small) | Similarly, Co-change Rate: The co-change rate increases from a median of 0.150 to 0.200, corresponding to a 33.3% relative increase (pad j = 0.008, r = 0.144, small).",
       "stats_page": 7,
@@ -3315,6 +3360,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": false,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "supporting: Within-subject raw difference",
       "stats_quote": "Co-change Rate | 0.0 | 0.0 | 0.0 | <0.001 | −0.157 | Y es",
       "stats_page": 7,
@@ -3370,7 +3417,7 @@
         "notes": "main; mapped from Table 3"
        }
       },
-      "arm": "T2",
+      "arm": "C2",
       "vs_arm": null,
       "contrast_type": {
        "value": null,
@@ -3433,7 +3480,7 @@
        }
       },
       "arm": "T1",
-      "vs_arm": "T2",
+      "vs_arm": "C2",
       "contrast_type": {
        "value": "ai_vs_no_ai",
        "proposed": null
@@ -3456,6 +3503,8 @@
       "p_value": null,
       "p_reported": "<0.001",
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: Difference-in-Differences, per-developer Mann-Whitney U test — Table 3 presents the detailed DiD results.",
       "stats_quote": "Co-change Rate | 0.0 | 0.0 | 0.0 | <0.001 | −0.157 | Y es",
       "stats_page": 7,
@@ -3505,7 +3554,7 @@
        }
       },
       "arm": "T1",
-      "vs_arm": "T2",
+      "vs_arm": "C2",
       "contrast_type": {
        "value": "ai_vs_no_ai",
        "proposed": null
@@ -3528,6 +3577,8 @@
       "p_value": null,
       "p_reported": "<.001",
       "is_main": false,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "supporting: Difference-in-Differences",
       "stats_quote": "RQ2 | Co-change Rate | 0.008 | 0.144 | <.001 | 4/4 | agent-associated (small)",
       "stats_page": 10,
@@ -3661,8 +3712,8 @@
       "effect_reported": "0.137",
       "effect_value": 0.137,
       "effect_type": {
-       "value": "other (rank-biserial correlation)",
-       "proposed": null
+       "value": "other",
+       "proposed": "rank-biserial correlation"
       },
       "effect_units": "correlation",
       "se": null,
@@ -3671,6 +3722,8 @@
       "p_value": 0.01,
       "p_reported": "0.010",
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: Within-subject Wilcoxon signed-rank test — Table 5 summarizes the within-subject findings.",
       "stats_quote": "RQ2 | Prod. Co-change | 0.010 | 0.137 | 0.006 | 3/4 | agent-associated (small) | Additionally, Production-Conditioned Co-change Rate: When restricted to PRs that modify production code, the co-change rate increases from 0.211 to 0.231 (+9.6%, pad j = 0.010, r = 0.137, small).",
       "stats_page": 7,
@@ -3747,6 +3800,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": false,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "supporting: Within-subject raw difference",
       "stats_quote": "Prod. Co-change | 0.0 | 0.0 | 0.0 | 0.006 | −0.139 | Y es",
       "stats_page": 7,
@@ -3808,7 +3863,7 @@
         "notes": "main; mapped from Table 3"
        }
       },
-      "arm": "T2",
+      "arm": "C2",
       "vs_arm": null,
       "contrast_type": {
        "value": null,
@@ -3871,7 +3926,7 @@
        }
       },
       "arm": "T1",
-      "vs_arm": "T2",
+      "vs_arm": "C2",
       "contrast_type": {
        "value": "ai_vs_no_ai",
        "proposed": null
@@ -3894,6 +3949,8 @@
       "p_value": 0.006,
       "p_reported": "0.006",
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: Difference-in-Differences, per-developer Mann-Whitney U test — Table 3 presents the detailed DiD results.",
       "stats_quote": "Prod. Co-change | 0.0 | 0.0 | 0.0 | 0.006 | −0.139 | Y es",
       "stats_page": 7,
@@ -3943,7 +4000,7 @@
        }
       },
       "arm": "T1",
-      "vs_arm": "T2",
+      "vs_arm": "C2",
       "contrast_type": {
        "value": "ai_vs_no_ai",
        "proposed": null
@@ -3966,6 +4023,8 @@
       "p_value": 0.006,
       "p_reported": "0.006",
       "is_main": false,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "supporting: Difference-in-Differences",
       "stats_quote": "RQ2 | Prod. Co-change | 0.010 | 0.137 | 0.006 | 3/4 | agent-associated (small)",
       "stats_page": 10,
@@ -4099,8 +4158,8 @@
       "effect_reported": "0.244",
       "effect_value": 0.244,
       "effect_type": {
-       "value": "other (rank-biserial correlation)",
-       "proposed": null
+       "value": "other",
+       "proposed": "rank-biserial correlation"
       },
       "effect_units": "correlation",
       "se": null,
@@ -4109,6 +4168,8 @@
       "p_value": null,
       "p_reported": "<.001",
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: Within-subject Wilcoxon signed-rank test — Table 5 summarizes the within-subject findings.",
       "stats_quote": "RQ3 | Inline Comments | <.001 | 0.244 | 0.649 | 1/4 | Ecosystem trend | The median number of inline comments per review decreases from 5.0 to 4.0 (−20.0%, pad j< 0.001, r = 0.244).",
       "stats_page": 10,
@@ -4192,6 +4253,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": false,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "supporting: Within-subject raw difference",
       "stats_quote": "Inline Comments | −1.00 | +0.00 | −1.00 | 0.649 | −0.039 | No",
       "stats_page": 8,
@@ -4253,7 +4316,7 @@
         "notes": "main; mapped from Table 4"
        }
       },
-      "arm": "T2",
+      "arm": "C2",
       "vs_arm": null,
       "contrast_type": {
        "value": null,
@@ -4316,7 +4379,7 @@
        }
       },
       "arm": "T1",
-      "vs_arm": "T2",
+      "vs_arm": "C2",
       "contrast_type": {
        "value": "ai_vs_no_ai",
        "proposed": null
@@ -4339,6 +4402,8 @@
       "p_value": 0.649,
       "p_reported": "0.649",
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: Difference-in-Differences, per-developer Mann-Whitney U test — Table 4 presents the detailed DiD results.",
       "stats_quote": "Inline Comments | −1.00 | +0.00 | −1.00 | 0.649 | −0.039 | No",
       "stats_page": 8,
@@ -4388,7 +4453,7 @@
        }
       },
       "arm": "T1",
-      "vs_arm": "T2",
+      "vs_arm": "C2",
       "contrast_type": {
        "value": "ai_vs_no_ai",
        "proposed": null
@@ -4411,6 +4476,8 @@
       "p_value": 0.649,
       "p_reported": "0.649",
       "is_main": false,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "supporting: Difference-in-Differences",
       "stats_quote": "RQ3 | Inline Comments | <.001 | 0.244 | 0.649 | 1/4 | Ecosystem trend",
       "stats_page": 10,
@@ -4544,8 +4611,8 @@
       "effect_reported": "0.192",
       "effect_value": 0.192,
       "effect_type": {
-       "value": "other (rank-biserial correlation)",
-       "proposed": null
+       "value": "other",
+       "proposed": "rank-biserial correlation"
       },
       "effect_units": "correlation",
       "se": null,
@@ -4554,6 +4621,8 @@
       "p_value": null,
       "p_reported": "<.001",
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: Within-subject Wilcoxon signed-rank test — Table 5 summarizes the within-subject findings.",
       "stats_quote": "RQ3 | Turnaround | <.001 | 0.192 | 0.090 | 2/4 | Ecosystem trend | Review Turnaround Time: Median turnaround time decreases from 20.43 to 16.75 hours (−18.0%, pad j< 0.001, r = 0.192), with 57.0% of reviewers completing reviews more quickly.",
       "stats_page": 8,
@@ -4637,6 +4706,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": false,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "supporting: Within-subject raw difference",
       "stats_quote": "Turnaround (h) | −1.59 | −0.05 | −1.54 | 0.090 | 0.094 | No",
       "stats_page": 8,
@@ -4685,7 +4756,7 @@
         "notes": "main; mapped from Table 4"
        }
       },
-      "arm": "T2",
+      "arm": "C2",
       "vs_arm": null,
       "contrast_type": {
        "value": null,
@@ -4748,7 +4819,7 @@
        }
       },
       "arm": "T1",
-      "vs_arm": "T2",
+      "vs_arm": "C2",
       "contrast_type": {
        "value": "ai_vs_no_ai",
        "proposed": null
@@ -4771,6 +4842,8 @@
       "p_value": 0.09,
       "p_reported": "0.090",
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: Difference-in-Differences, per-developer Mann-Whitney U test — Table 4 presents the detailed DiD results.",
       "stats_quote": "Turnaround (h) | −1.59 | −0.05 | −1.54 | 0.090 | 0.094 | No | Turnaround time shows the largest treatment–control difference (−1.54 hours) but does not survive multiple testing correction (pad j = 0.090).",
       "stats_page": 8,
@@ -4824,7 +4897,7 @@
        }
       },
       "arm": "T1",
-      "vs_arm": "T2",
+      "vs_arm": "C2",
       "contrast_type": {
        "value": "ai_vs_no_ai",
        "proposed": null
@@ -4847,6 +4920,8 @@
       "p_value": 0.09,
       "p_reported": "0.090",
       "is_main": false,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "supporting: Difference-in-Differences",
       "stats_quote": "RQ3 | Turnaround | <.001 | 0.192 | 0.090 | 2/4 | Ecosystem trend",
       "stats_page": 10,
@@ -4980,8 +5055,8 @@
       "effect_reported": "0.259",
       "effect_value": 0.259,
       "effect_type": {
-       "value": "other (rank-biserial correlation)",
-       "proposed": null
+       "value": "other",
+       "proposed": "rank-biserial correlation"
       },
       "effect_units": "correlation",
       "se": null,
@@ -4990,6 +5065,8 @@
       "p_value": null,
       "p_reported": "<.001",
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: Within-subject Wilcoxon signed-rank test — Table 5 summarizes the within-subject findings.",
       "stats_quote": "RQ3 | Changes Req’d | <.001 | 0.259 | 0.828 | 1/4 | Ecosystem trend | Changes Requested: The proportion of reviews requesting changes declines (3.5%→2.6%, pad j< 0.001, r = 0.259).",
       "stats_page": 10,
@@ -5085,6 +5162,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": false,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "supporting: Within-subject raw difference",
       "stats_quote": "Changes Req’d | +0.00 | +0.00 | +0.00 | 0.828 | 0.022 | No",
       "stats_page": 8,
@@ -5146,7 +5225,7 @@
         "notes": "main; mapped from Table 4"
        }
       },
-      "arm": "T2",
+      "arm": "C2",
       "vs_arm": null,
       "contrast_type": {
        "value": null,
@@ -5209,7 +5288,7 @@
        }
       },
       "arm": "T1",
-      "vs_arm": "T2",
+      "vs_arm": "C2",
       "contrast_type": {
        "value": "ai_vs_no_ai",
        "proposed": null
@@ -5232,6 +5311,8 @@
       "p_value": 0.828,
       "p_reported": "0.828",
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: Difference-in-Differences, per-developer Mann-Whitney U test — Table 4 presents the detailed DiD results.",
       "stats_quote": "Changes Req’d | +0.00 | +0.00 | +0.00 | 0.828 | 0.022 | No",
       "stats_page": 8,
@@ -5281,7 +5362,7 @@
        }
       },
       "arm": "T1",
-      "vs_arm": "T2",
+      "vs_arm": "C2",
       "contrast_type": {
        "value": "ai_vs_no_ai",
        "proposed": null
@@ -5304,6 +5385,8 @@
       "p_value": 0.828,
       "p_reported": "0.828",
       "is_main": false,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "supporting: Difference-in-Differences",
       "stats_quote": "RQ3 | Changes Req’d | <.001 | 0.259 | 0.828 | 1/4 | Ecosystem trend",
       "stats_page": 10,
@@ -5437,8 +5520,8 @@
       "effect_reported": "0.411",
       "effect_value": 0.411,
       "effect_type": {
-       "value": "other (rank-biserial correlation)",
-       "proposed": null
+       "value": "other",
+       "proposed": "rank-biserial correlation"
       },
       "effect_units": "correlation",
       "se": null,
@@ -5447,6 +5530,8 @@
       "p_value": null,
       "p_reported": "<.001",
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: Within-subject Wilcoxon signed-rank test — Table 5 summarizes the within-subject findings.",
       "stats_quote": "RQ3 | Approval Rate | <.001 | 0.411 | 0.877 | 1/4 | Ecosystem trend | Approval Rate: The approval rate increases from 0.333 to 0.441 (+32.2%, pad j< 0.001, r = 0.411), representing the strongest within-subject effect in review behavior.",
       "stats_page": 8,
@@ -5530,6 +5615,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": false,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "supporting: Within-subject raw difference",
       "stats_quote": "Approval Rate | +0.05 | +0.00 | +0.05 | 0.877 | −0.009 | No",
       "stats_page": 8,
@@ -5591,7 +5678,7 @@
         "notes": "main; mapped from Table 4"
        }
       },
-      "arm": "T2",
+      "arm": "C2",
       "vs_arm": null,
       "contrast_type": {
        "value": null,
@@ -5654,7 +5741,7 @@
        }
       },
       "arm": "T1",
-      "vs_arm": "T2",
+      "vs_arm": "C2",
       "contrast_type": {
        "value": "ai_vs_no_ai",
        "proposed": null
@@ -5677,6 +5764,8 @@
       "p_value": 0.877,
       "p_reported": "0.877",
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: Difference-in-Differences, per-developer Mann-Whitney U test — Table 4 presents the detailed DiD results.",
       "stats_quote": "Approval Rate | +0.05 | +0.00 | +0.05 | 0.877 | −0.009 | No",
       "stats_page": 8,
@@ -5726,7 +5815,7 @@
        }
       },
       "arm": "T1",
-      "vs_arm": "T2",
+      "vs_arm": "C2",
       "contrast_type": {
        "value": "ai_vs_no_ai",
        "proposed": null
@@ -5749,6 +5838,8 @@
       "p_value": 0.877,
       "p_reported": "0.877",
       "is_main": false,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "supporting: Difference-in-Differences",
       "stats_quote": "RQ3 | Approval Rate | <.001 | 0.411 | 0.877 | 1/4 | Ecosystem trend",
       "stats_page": 10,
@@ -5773,16 +5864,6 @@
      "found": 3,
      "of": 3,
      "alt": {}
-    },
-    "task_label_d": "programming",
-    "task_label_runs": {
-     "found": 2,
-     "of": 2,
-     "alt": {
-      "task_label": []
-     },
-     "settled_by": "two runs",
-     "confidence": 1.0
     }
    }
   ],
@@ -6979,210 +7060,6 @@
    "message": "sample_size = 897 does not appear in its quote"
   },
   {
-   "path": "tasks[0].arms",
-   "code": "several_baselines",
-   "severity": "fail",
-   "message": "more than one baseline arm"
-  },
-  {
-   "path": "tasks[0].results[1]",
-   "code": "contrast_mismatch",
-   "severity": "warn",
-   "message": "contrast_type 'pre_vs_post' against a reference arm of type 'other_ai'"
-  },
-  {
-   "path": "tasks[0].results[2]",
-   "code": "contrast_mismatch",
-   "severity": "warn",
-   "message": "contrast_type 'pre_vs_post' against a reference arm of type 'other_ai'"
-  },
-  {
-   "path": "tasks[0].results[7]",
-   "code": "contrast_mismatch",
-   "severity": "warn",
-   "message": "contrast_type 'pre_vs_post' against a reference arm of type 'other_ai'"
-  },
-  {
-   "path": "tasks[0].results[8]",
-   "code": "contrast_mismatch",
-   "severity": "warn",
-   "message": "contrast_type 'pre_vs_post' against a reference arm of type 'other_ai'"
-  },
-  {
-   "path": "tasks[0].results[13]",
-   "code": "contrast_mismatch",
-   "severity": "warn",
-   "message": "contrast_type 'pre_vs_post' against a reference arm of type 'other_ai'"
-  },
-  {
-   "path": "tasks[0].results[14]",
-   "code": "contrast_mismatch",
-   "severity": "warn",
-   "message": "contrast_type 'pre_vs_post' against a reference arm of type 'other_ai'"
-  },
-  {
-   "path": "tasks[0].results[19]",
-   "code": "contrast_mismatch",
-   "severity": "warn",
-   "message": "contrast_type 'pre_vs_post' against a reference arm of type 'other_ai'"
-  },
-  {
-   "path": "tasks[0].results[20]",
-   "code": "contrast_mismatch",
-   "severity": "warn",
-   "message": "contrast_type 'pre_vs_post' against a reference arm of type 'other_ai'"
-  },
-  {
-   "path": "tasks[0].results[27]",
-   "code": "contrast_mismatch",
-   "severity": "warn",
-   "message": "contrast_type 'pre_vs_post' against a reference arm of type 'other_ai'"
-  },
-  {
-   "path": "tasks[0].results[28]",
-   "code": "contrast_mismatch",
-   "severity": "warn",
-   "message": "contrast_type 'pre_vs_post' against a reference arm of type 'other_ai'"
-  },
-  {
-   "path": "tasks[0].results[33]",
-   "code": "contrast_mismatch",
-   "severity": "warn",
-   "message": "contrast_type 'pre_vs_post' against a reference arm of type 'other_ai'"
-  },
-  {
-   "path": "tasks[0].results[34]",
-   "code": "contrast_mismatch",
-   "severity": "warn",
-   "message": "contrast_type 'pre_vs_post' against a reference arm of type 'other_ai'"
-  },
-  {
-   "path": "tasks[0].results[39]",
-   "code": "contrast_mismatch",
-   "severity": "warn",
-   "message": "contrast_type 'pre_vs_post' against a reference arm of type 'other_ai'"
-  },
-  {
-   "path": "tasks[0].results[40]",
-   "code": "contrast_mismatch",
-   "severity": "warn",
-   "message": "contrast_type 'pre_vs_post' against a reference arm of type 'other_ai'"
-  },
-  {
-   "path": "tasks[0].results[45]",
-   "code": "contrast_mismatch",
-   "severity": "warn",
-   "message": "contrast_type 'pre_vs_post' against a reference arm of type 'other_ai'"
-  },
-  {
-   "path": "tasks[0].results[46]",
-   "code": "contrast_mismatch",
-   "severity": "warn",
-   "message": "contrast_type 'pre_vs_post' against a reference arm of type 'other_ai'"
-  },
-  {
-   "path": "tasks[0].results[51]",
-   "code": "contrast_mismatch",
-   "severity": "warn",
-   "message": "contrast_type 'pre_vs_post' against a reference arm of type 'other_ai'"
-  },
-  {
-   "path": "tasks[0].results[52]",
-   "code": "contrast_mismatch",
-   "severity": "warn",
-   "message": "contrast_type 'pre_vs_post' against a reference arm of type 'other_ai'"
-  },
-  {
-   "path": "tasks[0].results[57]",
-   "code": "contrast_mismatch",
-   "severity": "warn",
-   "message": "contrast_type 'pre_vs_post' against a reference arm of type 'other_ai'"
-  },
-  {
-   "path": "tasks[0].results[58]",
-   "code": "contrast_mismatch",
-   "severity": "warn",
-   "message": "contrast_type 'pre_vs_post' against a reference arm of type 'other_ai'"
-  },
-  {
-   "path": "tasks[0].results[63]",
-   "code": "contrast_mismatch",
-   "severity": "warn",
-   "message": "contrast_type 'pre_vs_post' against a reference arm of type 'other_ai'"
-  },
-  {
-   "path": "tasks[0].results[64]",
-   "code": "contrast_mismatch",
-   "severity": "warn",
-   "message": "contrast_type 'pre_vs_post' against a reference arm of type 'other_ai'"
-  },
-  {
-   "path": "tasks[0].results[1].effect_type",
-   "code": "not_in_options",
-   "severity": "fail",
-   "message": "'other (rank-biserial correlation)' is not a category of effect_type"
-  },
-  {
-   "path": "tasks[0].results[7].effect_type",
-   "code": "not_in_options",
-   "severity": "fail",
-   "message": "'other (rank-biserial correlation)' is not a category of effect_type"
-  },
-  {
-   "path": "tasks[0].results[13].effect_type",
-   "code": "not_in_options",
-   "severity": "fail",
-   "message": "'other (rank-biserial correlation)' is not a category of effect_type"
-  },
-  {
-   "path": "tasks[0].results[19].effect_type",
-   "code": "not_in_options",
-   "severity": "fail",
-   "message": "'other (rank-biserial correlation)' is not a category of effect_type"
-  },
-  {
-   "path": "tasks[0].results[27].effect_type",
-   "code": "not_in_options",
-   "severity": "fail",
-   "message": "'other (rank-biserial correlation)' is not a category of effect_type"
-  },
-  {
-   "path": "tasks[0].results[33].effect_type",
-   "code": "not_in_options",
-   "severity": "fail",
-   "message": "'other (rank-biserial correlation)' is not a category of effect_type"
-  },
-  {
-   "path": "tasks[0].results[39].effect_type",
-   "code": "not_in_options",
-   "severity": "fail",
-   "message": "'other (rank-biserial correlation)' is not a category of effect_type"
-  },
-  {
-   "path": "tasks[0].results[45].effect_type",
-   "code": "not_in_options",
-   "severity": "fail",
-   "message": "'other (rank-biserial correlation)' is not a category of effect_type"
-  },
-  {
-   "path": "tasks[0].results[51].effect_type",
-   "code": "not_in_options",
-   "severity": "fail",
-   "message": "'other (rank-biserial correlation)' is not a category of effect_type"
-  },
-  {
-   "path": "tasks[0].results[57].effect_type",
-   "code": "not_in_options",
-   "severity": "fail",
-   "message": "'other (rank-biserial correlation)' is not a category of effect_type"
-  },
-  {
-   "path": "tasks[0].results[63].effect_type",
-   "code": "not_in_options",
-   "severity": "fail",
-   "message": "'other (rank-biserial correlation)' is not a category of effect_type"
-  },
-  {
    "severity": "warn",
    "path": "estimates[est_1_main]",
    "code": "source_row_unresolved",
@@ -7390,259 +7267,259 @@
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T1 vs T3 on out_9"
+   "message": "task T1: no estimand for T1 vs C3 on out_5"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T1 vs T3 on out_5"
+   "message": "task T1: no estimand for T1 vs C3 on out_3"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T1 vs T3 on out_1"
+   "message": "task T1: no estimand for T1 vs C3 on out_1"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T1 vs T3 on out_4"
+   "message": "task T1: no estimand for T1 vs C3 on out_4"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T1 vs T3 on out_6"
+   "message": "task T1: no estimand for T1 vs C3 on out_6"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T1 vs T3 on out_3"
+   "message": "task T1: no estimand for T1 vs C3 on out_8"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T1 vs T3 on out_2"
+   "message": "task T1: no estimand for T1 vs C3 on out_2"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T1 vs T3 on out_11"
+   "message": "task T1: no estimand for T1 vs C3 on out_7"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T1 vs T3 on out_8"
+   "message": "task T1: no estimand for T1 vs C3 on out_9"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T1 vs T3 on out_7"
+   "message": "task T1: no estimand for T1 vs C3 on out_11"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T1 vs T3 on out_10"
+   "message": "task T1: no estimand for T1 vs C3 on out_10"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T4 vs C on out_9"
+   "message": "task T1: no estimand for T2 vs C on out_5"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T4 vs C on out_5"
+   "message": "task T1: no estimand for T2 vs C on out_3"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T4 vs C on out_1"
+   "message": "task T1: no estimand for T2 vs C on out_1"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T4 vs C on out_4"
+   "message": "task T1: no estimand for T2 vs C on out_4"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T4 vs C on out_6"
+   "message": "task T1: no estimand for T2 vs C on out_6"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T4 vs C on out_3"
+   "message": "task T1: no estimand for T2 vs C on out_8"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T4 vs C on out_2"
+   "message": "task T1: no estimand for T2 vs C on out_2"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T4 vs C on out_11"
+   "message": "task T1: no estimand for T2 vs C on out_7"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T4 vs C on out_8"
+   "message": "task T1: no estimand for T2 vs C on out_9"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T4 vs C on out_7"
+   "message": "task T1: no estimand for T2 vs C on out_11"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T4 vs C on out_10"
+   "message": "task T1: no estimand for T2 vs C on out_10"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T4 vs T2 on out_9"
+   "message": "task T1: no estimand for T2 vs C2 on out_5"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T4 vs T2 on out_5"
+   "message": "task T1: no estimand for T2 vs C2 on out_3"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T4 vs T2 on out_1"
+   "message": "task T1: no estimand for T2 vs C2 on out_1"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T4 vs T2 on out_4"
+   "message": "task T1: no estimand for T2 vs C2 on out_4"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T4 vs T2 on out_6"
+   "message": "task T1: no estimand for T2 vs C2 on out_6"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T4 vs T2 on out_3"
+   "message": "task T1: no estimand for T2 vs C2 on out_8"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T4 vs T2 on out_2"
+   "message": "task T1: no estimand for T2 vs C2 on out_2"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T4 vs T2 on out_11"
+   "message": "task T1: no estimand for T2 vs C2 on out_7"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T4 vs T2 on out_8"
+   "message": "task T1: no estimand for T2 vs C2 on out_9"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T4 vs T2 on out_7"
+   "message": "task T1: no estimand for T2 vs C2 on out_11"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T4 vs T2 on out_10"
+   "message": "task T1: no estimand for T2 vs C2 on out_10"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T4 vs T3 on out_9"
+   "message": "task T1: no estimand for T2 vs C3 on out_5"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T4 vs T3 on out_5"
+   "message": "task T1: no estimand for T2 vs C3 on out_3"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T4 vs T3 on out_1"
+   "message": "task T1: no estimand for T2 vs C3 on out_1"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T4 vs T3 on out_6"
+   "message": "task T1: no estimand for T2 vs C3 on out_6"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T4 vs T3 on out_3"
+   "message": "task T1: no estimand for T2 vs C3 on out_8"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T4 vs T3 on out_2"
+   "message": "task T1: no estimand for T2 vs C3 on out_2"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T4 vs T3 on out_11"
+   "message": "task T1: no estimand for T2 vs C3 on out_7"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T4 vs T3 on out_8"
+   "message": "task T1: no estimand for T2 vs C3 on out_9"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T4 vs T3 on out_7"
+   "message": "task T1: no estimand for T2 vs C3 on out_11"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T4 vs T3 on out_10"
+   "message": "task T1: no estimand for T2 vs C3 on out_10"
   },
   {
    "severity": "warn",

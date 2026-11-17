@@ -1,6 +1,6 @@
 # Split extraction, a trial — No Great Equalizer: Experimental Evidence on Productivity Effects of Generative AI Use in the UK Labor Market (ee6810ace4d8)
 
-Four passes run 2026-11-04 05:41 with gemini-3.1-pro-preview, prompt version 6c23d30a34+f236623eff; 256,185 input and 161,263 output tokens, about $2.45. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-17 02:05 with gemini-3.1-pro-preview, prompt version 6c23d30a34+afbb8492d2; 256,185 input and 161,263 output tokens, about $2.45. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -2848,7 +2848,7 @@ Schematic depiction of the usefulness of AI in relation to task complexity and a
 
 ## The assembled record and its checks
 
-3 task(s), 6 arm(s), 270 result row(s) (135 reference-arm rows, 270 marked main). Quotes found: 513/515.
+3 task(s), 6 arm(s), 270 result row(s) (135 reference-arm rows, 270 marked main). Quotes found: 512/514.
 
 ### Result rows
 

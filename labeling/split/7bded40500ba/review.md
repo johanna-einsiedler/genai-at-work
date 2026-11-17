@@ -1,6 +1,6 @@
 # Split extraction, a trial — Longitudinal effects of ambient AI scribe use on documentation burden and financial productivity in primary care: A quasi-experimental study (7bded40500ba)
 
-Four passes run 2026-11-04 05:30 with gemini-3.1-pro-preview, prompt version 6c23d30a34+f236623eff; 72,150 input and 67,292 output tokens, about $0.95. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-17 02:03 with gemini-3.1-pro-preview, prompt version 6c23d30a34+afbb8492d2; 72,150 input and 67,292 output tokens, about $0.95. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 

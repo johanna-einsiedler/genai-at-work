@@ -6,20 +6,24 @@
  "model": "gemini-3.1-pro-preview",
  "prompt_hash": "6c23d30a34",
  "run": null,
- "schema_hash": "b5d92dfcbc",
- "extracted_at": "2026-11-04 05:34",
+ "schema_hash": "b5ed1ca67c",
+ "extracted_at": "2026-11-17 02:07",
+ "rescored": true,
  "abstract_withheld": true,
  "n_tasks": 6,
  "n_arms": 15,
  "n_results": 154,
  "quotes_total": 493,
  "quotes_failed": 33,
- "issues_fail": 86,
- "issues_warn": 382,
+ "issues_fail": 103,
+ "issues_warn": 338,
  "exhibit_coverage": {
   "coefficient_rows_in_use": 90,
   "referenced": 35,
   "ratio": 0.3888888888888889
+ },
+ "unmatched_reasons": {
+  "unstated": 26
  },
  "usage": {
   "input_tokens": 139427,
@@ -101,7 +105,7 @@
     "quote": "inviting them to participate in a study on upskilling and GenAI",
     "page": 4,
     "model_quote": "invited to participate in a study on upskilling and GenAI.",
-    "_check": "snapped"
+    "_check": "page"
    },
    "focus_topic": {
     "value": "productivity",
@@ -156,8 +160,7 @@
      "quote": "The coding task is designed to test the ability of a worker to write functioning Python code.",
      "page": 16,
      "proposed": null,
-     "_check": "page",
-     "source": "task card"
+     "_check": "page"
     },
     "soc_major_group": {
      "value": "15",
@@ -463,7 +466,7 @@
        "quote": "receives access to and training in ChatGPT",
        "page": 2,
        "model_quote": "received access to and training in ChatGPT",
-       "_check": "snapped"
+       "_check": "page"
       },
       "confidence": {
        "arm": {
@@ -478,7 +481,7 @@
       }
      },
      {
-      "arm_id": "T2",
+      "arm_id": "C2",
       "arm_label": "Data scientists benchmark",
       "is_baseline": true,
       "control_type": {
@@ -539,7 +542,7 @@
        "quote": "complete the tasks used in the experiment without using AI",
        "page": 4,
        "model_quote": "completed the tasks used in the experiment without using AI.",
-       "_check": "snapped"
+       "_check": "page"
       },
       "ai_role": {
        "value": "none",
@@ -547,21 +550,21 @@
        "page": 4,
        "proposed": null,
        "model_quote": "completed the tasks used in the experiment without using AI.",
-       "_check": "snapped"
+       "_check": "page"
       },
       "is_agentic": {
        "value": null,
        "quote": "complete the tasks used in the experiment without using AI",
        "page": 4,
        "model_quote": "completed the tasks used in the experiment without using AI.",
-       "_check": "snapped"
+       "_check": "page"
       },
       "ai_measure": {
        "value": null,
        "quote": "complete the tasks used in the experiment without using AI",
        "page": 4,
        "model_quote": "completed the tasks used in the experiment without using AI.",
-       "_check": "snapped"
+       "_check": "page"
       },
       "confidence": {
        "arm": {
@@ -697,6 +700,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: OLS regression of submitting coding task on treatment — Main table reporting treatment effects on task submissions.",
       "stats_quote": "GenAI Treatment Assigned (Trt) | 0.062 ∗ | 0.018 | 0.069 ∗",
       "stats_page": 23,
@@ -769,6 +774,8 @@
       "p_value": 0.01,
       "p_reported": "0.01",
       "is_main": false,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "robustness: Difference in raw count of submitted tasks between treatment and control",
       "stats_quote": ",→ completed coding task | 300 | 167 | 133 | 0.01",
       "stats_page": 6,
@@ -908,6 +915,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: OLS regression of minutes spent on coding task on treatment — Only estimate reported for the time spent on the coding task.",
       "stats_quote": "GenAI Treatment Assigned (Trt) | 2.312 | -14.450∗∗∗ | -8.884∗∗∗",
       "stats_page": 24,
@@ -1051,6 +1060,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: OLS regression of coding score on treatment, normalized to data scientists' average — Main table reporting the primary treatment effect on task score.",
       "stats_quote": "GenAI Treatment Assigned (Trt) | 0.490 ∗∗∗ | 0.201∗∗∗ | 0.172∗∗∗ | On scores normalized to 0, which is the average performance of data scientists, treated workers perform 49, 20, and 18 percentage points better than those in the control group on coding, statistics, and prediction problems, respectively.",
       "stats_page": 3,
@@ -1127,6 +1138,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": false,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "robustness: Lee lower bound on treatment effect to account for non-random attrition",
       "stats_quote": "Coding Task Score | 0.491*** | 0.471*** | 0.556***",
       "stats_page": 33,
@@ -1224,6 +1237,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": false,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "robustness: Lee upper bound on treatment effect to account for non-random attrition",
       "stats_quote": "Coding Task Score | 0.491*** | 0.471*** | 0.556***",
       "stats_page": 33,
@@ -1296,6 +1311,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": false,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "robustness: OLS without controls (baseline comparison column)",
       "stats_quote": "GenAI Treatment Assigned (Trt) | 0.490 ∗∗∗ | 0.491∗∗∗ | 0.487∗∗∗ | 0.559∗∗∗ | 0.564∗∗∗",
       "stats_page": 34,
@@ -1368,6 +1385,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": false,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "robustness: OLS with controls for gender, office location, native english status, and prior coding ability",
       "stats_quote": "GenAI Treatment Assigned (Trt) | 0.490 ∗∗∗ | 0.491∗∗∗ | 0.487∗∗∗ | 0.559∗∗∗ | 0.564∗∗∗",
       "stats_page": 34,
@@ -1440,6 +1459,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": false,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "robustness: OLS with additional controls for different measures of the workers prior technical experience",
       "stats_quote": "GenAI Treatment Assigned (Trt) | 0.490 ∗∗∗ | 0.491∗∗∗ | 0.487∗∗∗ | 0.559∗∗∗ | 0.564∗∗∗",
       "stats_page": 34,
@@ -1488,7 +1509,7 @@
         "notes": "main; mapped from Table B9"
        }
       },
-      "arm": "T2",
+      "arm": "C2",
       "vs_arm": null,
       "contrast_type": {
        "value": null,
@@ -1560,7 +1581,7 @@
        }
       },
       "arm": "T1",
-      "vs_arm": "T2",
+      "vs_arm": "C2",
       "contrast_type": {
        "value": "vs_benchmark",
        "proposed": null
@@ -1583,6 +1604,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: OLS estimating average distance to benchmark for the treatment arm — Only table estimating performance distance to data scientists directly.",
       "stats_quote": "GenAI Treatment Assigned (Trt) | -0.140* | -0.123*** | 0.260*** | On average, control group workers were 63 percentage points away from the performance of data scientists, while treatment group workers were only 14 percentage points away.",
       "stats_page": 7,
@@ -1636,7 +1659,7 @@
        }
       },
       "arm": "C",
-      "vs_arm": "T2",
+      "vs_arm": "C2",
       "contrast_type": {
        "value": "vs_benchmark",
        "proposed": null
@@ -1659,6 +1682,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: OLS estimating average distance to benchmark for the control arm — Only table estimating performance distance to data scientists directly.",
       "stats_quote": "Control Assigned | -0.629*** | -0.323*** | 0.432*** | On average, control group workers were 63 percentage points away from the performance of data scientists, while treatment group workers were only 14 percentage points away.",
       "stats_page": 7,
@@ -1802,6 +1827,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: Main treatment effect in model interacted with coding experience, corresponds to omitted category (Never coded) — Primary interaction specification for coding backgrounds.",
       "stats_quote": "GenAI Treatment Assigned (Trt) | 0.547 ∗∗∗ | 0.311∗∗∗ | 0.091",
       "stats_page": 29,
@@ -1874,6 +1901,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": false,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "robustness: Treatment effect interacted with prior coding experience and standard covariates (omitted is Never Coded)",
       "stats_quote": "GenAI Treatment Assigned (Trt) | 0.490 ∗∗∗ | 0.491∗∗∗ | 0.487∗∗∗ | 0.559∗∗∗ | 0.564∗∗∗",
       "stats_page": 34,
@@ -1946,6 +1975,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": false,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "robustness: Treatment effect interacted with prior coding experience and extended covariates (omitted is Never Coded)",
       "stats_quote": "GenAI Treatment Assigned (Trt) | 0.490 ∗∗∗ | 0.491∗∗∗ | 0.487∗∗∗ | 0.559∗∗∗ | 0.564∗∗∗",
       "stats_page": 34,
@@ -2080,6 +2111,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: Interaction between Coding basics and GenAI Treatment — Primary interaction specification for coding backgrounds.",
       "stats_quote": "Coding basics x Trt | -0.131 | -0.143∗∗ | 0.052",
       "stats_page": 29,
@@ -2165,6 +2198,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": false,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "robustness: Interaction between Coding basics and GenAI Treatment with standard controls",
       "stats_quote": "Coding basics x Trt | | | | -0.162∗ | -0.160∗",
       "stats_page": 34,
@@ -2237,6 +2272,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": false,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "robustness: Interaction between Coding basics and GenAI Treatment with extended controls",
       "stats_quote": "Coding basics x Trt | | | | -0.162∗ | -0.160∗",
       "stats_page": 34,
@@ -2371,6 +2408,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: Interaction between Competent coder and GenAI Treatment — Primary interaction specification for coding backgrounds.",
       "stats_quote": "Competent coder x Trt | -0.038 | -0.154∗∗ | 0.175",
       "stats_page": 29,
@@ -2450,6 +2489,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": false,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "robustness: Interaction between Competent coder and GenAI Treatment with standard controls",
       "stats_quote": "Competent coder x Trt | | | | -0.042 | -0.056",
       "stats_page": 34,
@@ -2522,6 +2563,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": false,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "robustness: Interaction between Competent coder and GenAI Treatment with extended controls",
       "stats_quote": "Competent coder x Trt | | | | -0.042 | -0.056",
       "stats_page": 34,
@@ -2661,6 +2704,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: Interaction between Knowledge of GPT's strengths and GenAI Treatment — Primary estimate of heterogeneous effects by pre-experiment GPT knowledge.",
       "stats_quote": "Knowledge of GPT’s strengths x Trt | -0.062 | 0.080 | 0.195 ∗∗",
       "stats_page": 30,
@@ -2800,6 +2845,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: Interaction between Overconfident and GenAI Treatment — Primary estimate of heterogeneous effects by pre-experiment overconfidence.",
       "stats_quote": "Overconfident x Trt | -0.046 | -0.094∗ | -0.087",
       "stats_page": 31,
@@ -2939,6 +2986,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: Interaction between Quant Degree and GenAI Treatment — Primary estimate of heterogeneous effects by having a quantitative degree.",
       "stats_quote": "Quant Degree x Trt | 0.090 | 0.089 | -0.070",
       "stats_page": 32,
@@ -3078,6 +3127,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: OLS regression of data cleaning sub-score on treatment with controls — Only table estimating the effect on the data cleaning phase.",
       "stats_quote": "GenAI Treatment Assigned (Trt) | 0.204 ∗∗∗ | 0.440∗∗∗ | 0.738∗∗∗",
       "stats_page": 37,
@@ -3217,6 +3268,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: OLS regression of data correct sub-score on treatment with controls — Only table estimating the effect on the data correct phase.",
       "stats_quote": "GenAI Treatment Assigned (Trt) | 0.204 ∗∗∗ | 0.440∗∗∗ | 0.738∗∗∗",
       "stats_page": 37,
@@ -3356,6 +3409,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: OLS regression of merging & filtering sub-score on treatment with controls — Only table estimating the effect on the merging & filtering phase.",
       "stats_quote": "GenAI Treatment Assigned (Trt) | 0.204 ∗∗∗ | 0.440∗∗∗ | 0.738∗∗∗",
       "stats_page": 37,
@@ -3380,29 +3435,18 @@
      "found": 3,
      "of": 3,
      "alt": {}
-    },
-    "task_label_d": "programming",
-    "task_label_runs": {
-     "found": 2,
-     "of": 2,
-     "alt": {
-      "task_label": []
-     },
-     "settled_by": "two runs",
-     "confidence": 1.0
     }
    },
    {
     "task_id": "T2",
     "task_name": "statistical understanding, fact-checking GenAI's statistical analysis, and interpreting machine learning models",
     "task_label": {
-     "value": "problem_solving_reasoning",
+     "value": "data_analysis",
      "quote": "assess participants' ability to understand and apply statistical knowledge.",
      "page": 16,
      "proposed": null,
      "_check": "page",
-     "settled_by": "r2",
-     "source": "task card"
+     "settled_by": "r2"
     },
     "soc_major_group": {
      "value": "15",
@@ -3708,7 +3752,7 @@
        "quote": "receives access to and training in ChatGPT",
        "page": 2,
        "model_quote": "received access to and training in ChatGPT",
-       "_check": "snapped"
+       "_check": "page"
       },
       "confidence": {
        "arm": {
@@ -3723,7 +3767,7 @@
       }
      },
      {
-      "arm_id": "T2",
+      "arm_id": "C2",
       "arm_label": "Data scientists benchmark",
       "is_baseline": true,
       "control_type": {
@@ -3784,7 +3828,7 @@
        "quote": "complete the tasks used in the experiment without using AI",
        "page": 4,
        "model_quote": "completed the tasks used in the experiment without using AI.",
-       "_check": "snapped"
+       "_check": "page"
       },
       "ai_role": {
        "value": "none",
@@ -3792,21 +3836,21 @@
        "page": 4,
        "proposed": null,
        "model_quote": "completed the tasks used in the experiment without using AI.",
-       "_check": "snapped"
+       "_check": "page"
       },
       "is_agentic": {
        "value": null,
        "quote": "complete the tasks used in the experiment without using AI",
        "page": 4,
        "model_quote": "completed the tasks used in the experiment without using AI.",
-       "_check": "snapped"
+       "_check": "page"
       },
       "ai_measure": {
        "value": null,
        "quote": "complete the tasks used in the experiment without using AI",
        "page": 4,
        "model_quote": "completed the tasks used in the experiment without using AI.",
-       "_check": "snapped"
+       "_check": "page"
       },
       "confidence": {
        "arm": {
@@ -3942,6 +3986,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: OLS regression of submitting statistics task on treatment — Main table reporting treatment effects on task submissions.",
       "stats_quote": "GenAI Treatment Assigned (Trt) | 0.062 ∗ | 0.018 | 0.069 ∗",
       "stats_page": 23,
@@ -4014,6 +4060,8 @@
       "p_value": 0.1,
       "p_reported": "0.10",
       "is_main": false,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "robustness: Difference in raw count of submitted tasks between treatment and control",
       "stats_quote": ",→ completed statistics task | 329 | 175 | 154 | 0.10",
       "stats_page": 6,
@@ -4153,6 +4201,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: OLS regression of minutes spent on stats task on treatment — Only estimate reported for the time spent on the statistics task.",
       "stats_quote": "GenAI Treatment Assigned (Trt) | 2.312 | -14.450∗∗∗ | -8.884∗∗∗",
       "stats_page": 24,
@@ -4296,6 +4346,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: OLS regression of stats score on treatment, normalized to data scientists' average — Main table reporting the primary treatment effect on task score.",
       "stats_quote": "GenAI Treatment Assigned (Trt) | 0.490 ∗∗∗ | 0.201∗∗∗ | 0.172∗∗∗ | On scores normalized to 0, which is the average performance of data scientists, treated workers perform 49, 20, and 18 percentage points better than those in the control group on coding, statistics, and prediction problems, respectively.",
       "stats_page": 3,
@@ -4372,6 +4424,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": false,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "robustness: Lee lower bound on treatment effect to account for non-random attrition",
       "stats_quote": "Statistics Task Score | 0.200*** | 0.194** | 0.201***",
       "stats_page": 33,
@@ -4444,6 +4498,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": false,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "robustness: Lee upper bound on treatment effect to account for non-random attrition",
       "stats_quote": "Statistics Task Score | 0.200*** | 0.194** | 0.201***",
       "stats_page": 33,
@@ -4516,6 +4572,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": false,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "robustness: OLS without controls (baseline comparison column)",
       "stats_quote": "GenAI Treatment Assigned (Trt) | 0.201 ∗∗∗ | 0.201∗∗∗ | 0.206∗∗∗ | 0.308∗∗∗ | 0.309∗∗∗",
       "stats_page": 35,
@@ -4588,6 +4646,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": false,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "robustness: OLS with controls for gender, office location, native english status, and prior coding ability",
       "stats_quote": "GenAI Treatment Assigned (Trt) | 0.201 ∗∗∗ | 0.201∗∗∗ | 0.206∗∗∗ | 0.308∗∗∗ | 0.309∗∗∗",
       "stats_page": 35,
@@ -4660,6 +4720,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": false,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "robustness: OLS with additional controls for different measures of the workers prior technical experience",
       "stats_quote": "GenAI Treatment Assigned (Trt) | 0.201 ∗∗∗ | 0.201∗∗∗ | 0.206∗∗∗ | 0.308∗∗∗ | 0.309∗∗∗",
       "stats_page": 35,
@@ -4708,7 +4770,7 @@
         "notes": "main; mapped from Table B9"
        }
       },
-      "arm": "T2",
+      "arm": "C2",
       "vs_arm": null,
       "contrast_type": {
        "value": null,
@@ -4780,7 +4842,7 @@
        }
       },
       "arm": "T1",
-      "vs_arm": "T2",
+      "vs_arm": "C2",
       "contrast_type": {
        "value": "vs_benchmark",
        "proposed": null
@@ -4803,6 +4865,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: OLS estimating average distance to benchmark for the treatment arm — Only table estimating performance distance to data scientists directly.",
       "stats_quote": "GenAI Treatment Assigned (Trt) | -0.140* | -0.123*** | 0.260*** | On the statistical understanding problem, the treatment group performed only 12 percentage points lower than the benchmark",
       "stats_page": 7,
@@ -4856,7 +4920,7 @@
        }
       },
       "arm": "C",
-      "vs_arm": "T2",
+      "vs_arm": "C2",
       "contrast_type": {
        "value": "vs_benchmark",
        "proposed": null
@@ -4879,6 +4943,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: OLS estimating average distance to benchmark for the control arm — Only table estimating performance distance to data scientists directly.",
       "stats_quote": "Control Assigned | -0.629*** | -0.323*** | 0.432*** | In the control group, workers’ performance was on average 32 percentage points lower than that of the data scientists.",
       "stats_page": 7,
@@ -5022,6 +5088,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: Main treatment effect in model interacted with coding experience, corresponds to omitted category (Never coded) — Primary interaction specification for coding backgrounds.",
       "stats_quote": "GenAI Treatment Assigned (Trt) | 0.547 ∗∗∗ | 0.311∗∗∗ | 0.091",
       "stats_page": 29,
@@ -5094,6 +5162,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": false,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "robustness: Treatment effect interacted with prior coding experience and standard covariates (omitted is Never Coded)",
       "stats_quote": "GenAI Treatment Assigned (Trt) | 0.201 ∗∗∗ | 0.201∗∗∗ | 0.206∗∗∗ | 0.308∗∗∗ | 0.309∗∗∗",
       "stats_page": 35,
@@ -5166,6 +5236,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": false,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "robustness: Treatment effect interacted with prior coding experience and extended covariates (omitted is Never Coded)",
       "stats_quote": "GenAI Treatment Assigned (Trt) | 0.201 ∗∗∗ | 0.201∗∗∗ | 0.206∗∗∗ | 0.308∗∗∗ | 0.309∗∗∗",
       "stats_page": 35,
@@ -5300,6 +5372,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: Interaction between Coding basics and GenAI Treatment — Primary interaction specification for coding backgrounds.",
       "stats_quote": "Coding basics x Trt | -0.131 | -0.143∗∗ | 0.052",
       "stats_page": 29,
@@ -5372,6 +5446,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": false,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "robustness: Interaction between Coding basics and GenAI Treatment with standard controls",
       "stats_quote": "Coding basics x Trt | | | | -0.137∗∗ | -0.130∗∗",
       "stats_page": 35,
@@ -5444,6 +5520,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": false,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "robustness: Interaction between Coding basics and GenAI Treatment with extended controls",
       "stats_quote": "Coding basics x Trt | | | | -0.137∗∗ | -0.130∗∗",
       "stats_page": 35,
@@ -5578,6 +5656,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: Interaction between Competent coder and GenAI Treatment — Primary interaction specification for coding backgrounds.",
       "stats_quote": "Competent coder x Trt | -0.038 | -0.154∗∗ | 0.175",
       "stats_page": 29,
@@ -5657,6 +5737,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": false,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "robustness: Interaction between Competent coder and GenAI Treatment with standard controls",
       "stats_quote": "Competent coder x Trt | | | | -0.147∗∗ | -0.153∗∗",
       "stats_page": 35,
@@ -5729,6 +5811,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": false,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "robustness: Interaction between Competent coder and GenAI Treatment with extended controls",
       "stats_quote": "Competent coder x Trt | | | | -0.147∗∗ | -0.153∗∗",
       "stats_page": 35,
@@ -5868,6 +5952,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: Interaction between Knowledge of GPT's strengths and GenAI Treatment — Primary estimate of heterogeneous effects by pre-experiment GPT knowledge.",
       "stats_quote": "Knowledge of GPT’s strengths x Trt | -0.062 | 0.080 | 0.195 ∗∗",
       "stats_page": 30,
@@ -6007,6 +6093,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: Interaction between Overconfident and GenAI Treatment — Primary estimate of heterogeneous effects by pre-experiment overconfidence.",
       "stats_quote": "Overconfident x Trt | -0.046 | -0.094∗ | -0.087",
       "stats_page": 31,
@@ -6146,6 +6234,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: Interaction between Quant Degree and GenAI Treatment — Primary estimate of heterogeneous effects by having a quantitative degree.",
       "stats_quote": "Quant Degree x Trt | 0.090 | 0.089 | -0.070",
       "stats_page": 32,
@@ -6285,6 +6375,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: OLS regression of identifying errors sub-score on treatment with controls — Only table estimating the effect on identifying errors phase.",
       "stats_quote": "GenAI Treatment Assigned (Trt) | 0.389 ∗∗∗ | 0.187∗∗∗ | 0.068∗∗",
       "stats_page": 39,
@@ -6424,6 +6516,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: OLS regression of visual ML questions sub-score on treatment with controls — Only table estimating the effect on visual ML questions.",
       "stats_quote": "GenAI Treatment Assigned (Trt) | 0.389 ∗∗∗ | 0.187∗∗∗ | 0.068∗∗",
       "stats_page": 39,
@@ -6563,6 +6657,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: OLS regression of probability questions sub-score on treatment with controls — Only table estimating the effect on probability questions.",
       "stats_quote": "GenAI Treatment Assigned (Trt) | 0.389 ∗∗∗ | 0.187∗∗∗ | 0.068∗∗",
       "stats_page": 39,
@@ -6600,16 +6696,6 @@
        ]
       ]
      }
-    },
-    "task_label_d": "data_analysis",
-    "task_label_runs": {
-     "found": 2,
-     "of": 2,
-     "alt": {
-      "task_label": []
-     },
-     "settled_by": "two runs",
-     "confidence": 0.8
     }
    },
    {
@@ -6620,8 +6706,7 @@
      "quote": "The third task was a prediction task, which required workers to create a predictive model",
      "page": 5,
      "proposed": null,
-     "_check": "page",
-     "source": "task card"
+     "_check": "page"
     },
     "soc_major_group": {
      "value": "15",
@@ -6916,7 +7001,7 @@
        "quote": "receives access to and training in ChatGPT",
        "page": 2,
        "model_quote": "received access to and training in ChatGPT",
-       "_check": "snapped"
+       "_check": "page"
       },
       "confidence": {
        "arm": {
@@ -6931,7 +7016,7 @@
       }
      },
      {
-      "arm_id": "T2",
+      "arm_id": "C2",
       "arm_label": "Data scientists benchmark",
       "is_baseline": true,
       "control_type": {
@@ -6992,7 +7077,7 @@
        "quote": "complete the tasks used in the experiment without using AI",
        "page": 4,
        "model_quote": "completed the tasks used in the experiment without using AI.",
-       "_check": "snapped"
+       "_check": "page"
       },
       "ai_role": {
        "value": "none",
@@ -7000,21 +7085,21 @@
        "page": 4,
        "proposed": null,
        "model_quote": "completed the tasks used in the experiment without using AI.",
-       "_check": "snapped"
+       "_check": "page"
       },
       "is_agentic": {
        "value": null,
        "quote": "complete the tasks used in the experiment without using AI",
        "page": 4,
        "model_quote": "completed the tasks used in the experiment without using AI.",
-       "_check": "snapped"
+       "_check": "page"
       },
       "ai_measure": {
        "value": null,
        "quote": "complete the tasks used in the experiment without using AI",
        "page": 4,
        "model_quote": "completed the tasks used in the experiment without using AI.",
-       "_check": "snapped"
+       "_check": "page"
       },
       "confidence": {
        "arm": {
@@ -7150,6 +7235,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: OLS regression of submitting prediction task on treatment — Main table reporting treatment effects on task submissions.",
       "stats_quote": "GenAI Treatment Assigned (Trt) | 0.062 ∗ | 0.018 | 0.069 ∗",
       "stats_page": 23,
@@ -7222,6 +7309,8 @@
       "p_value": 0.04,
       "p_reported": "0.04",
       "is_main": false,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "robustness: Difference in raw count of submitted tasks between treatment and control",
       "stats_quote": ",→ completed predictions task | 298 | 162 | 136 | 0.04",
       "stats_page": 6,
@@ -7361,6 +7450,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: OLS regression of minutes spent on prediction task on treatment — Only estimate reported for the time spent on the prediction task.",
       "stats_quote": "GenAI Treatment Assigned (Trt) | 2.312 | -14.450∗∗∗ | -8.884∗∗∗",
       "stats_page": 24,
@@ -7504,6 +7595,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: OLS regression of prediction score on treatment, normalized to data scientists' average — Main table reporting the primary treatment effect on task score.",
       "stats_quote": "GenAI Treatment Assigned (Trt) | 0.490 ∗∗∗ | 0.201∗∗∗ | 0.172∗∗∗ | On the prediction problem, compared with control group workers, treated workers obtain results 17 percentage points closer to those of data scientists.",
       "stats_page": 7,
@@ -7580,6 +7673,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": false,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "robustness: Lee lower bound on treatment effect to account for non-random attrition",
       "stats_quote": "Prediction Task Score | 0.182*** | 0.157*** | 0.201***",
       "stats_page": 33,
@@ -7652,6 +7747,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": false,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "robustness: Lee upper bound on treatment effect to account for non-random attrition",
       "stats_quote": "Prediction Task Score | 0.182*** | 0.157*** | 0.201***",
       "stats_page": 33,
@@ -7724,6 +7821,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": false,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "robustness: OLS without controls (baseline comparison column)",
       "stats_quote": "GenAI Treatment Assigned (Trt) | 0.172 ∗∗∗ | 0.182∗∗∗ | 0.168∗∗∗ | 0.103 | 0.086",
       "stats_page": 36,
@@ -7796,6 +7895,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": false,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "robustness: OLS with controls for gender, office location, native english status, and prior coding ability",
       "stats_quote": "GenAI Treatment Assigned (Trt) | 0.172 ∗∗∗ | 0.182∗∗∗ | 0.168∗∗∗ | 0.103 | 0.086",
       "stats_page": 36,
@@ -7868,6 +7969,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": false,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "robustness: OLS with additional controls for different measures of the workers prior technical experience",
       "stats_quote": "GenAI Treatment Assigned (Trt) | 0.172 ∗∗∗ | 0.182∗∗∗ | 0.168∗∗∗ | 0.103 | 0.086",
       "stats_page": 36,
@@ -7916,7 +8019,7 @@
         "notes": "main; mapped from Table B9"
        }
       },
-      "arm": "T2",
+      "arm": "C2",
       "vs_arm": null,
       "contrast_type": {
        "value": null,
@@ -7988,7 +8091,7 @@
        }
       },
       "arm": "T1",
-      "vs_arm": "T2",
+      "vs_arm": "C2",
       "contrast_type": {
        "value": "vs_benchmark",
        "proposed": null
@@ -8011,6 +8114,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: OLS estimating average distance to benchmark for the treatment arm — Only table estimating performance distance to data scientists directly.",
       "stats_quote": "GenAI Treatment Assigned (Trt) | -0.140* | -0.123*** | 0.260*** | The treatment group performed better, with an average score of -0.26",
       "stats_page": 27,
@@ -8064,7 +8169,7 @@
        }
       },
       "arm": "C",
-      "vs_arm": "T2",
+      "vs_arm": "C2",
       "contrast_type": {
        "value": "vs_benchmark",
        "proposed": null
@@ -8087,6 +8192,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: OLS estimating average distance to benchmark for the control arm — Only table estimating performance distance to data scientists directly.",
       "stats_quote": "Control Assigned | -0.629*** | -0.323*** | 0.432*** | The control group had an average score of -0.43.",
       "stats_page": 27,
@@ -8230,6 +8337,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: Main treatment effect in model interacted with coding experience, corresponds to omitted category (Never coded) — Primary interaction specification for coding backgrounds.",
       "stats_quote": "GenAI Treatment Assigned (Trt) | 0.547 ∗∗∗ | 0.311∗∗∗ | 0.091",
       "stats_page": 29,
@@ -8302,6 +8411,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": false,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "robustness: Treatment effect interacted with prior coding experience and standard covariates (omitted is Never Coded)",
       "stats_quote": "GenAI Treatment Assigned (Trt) | 0.172 ∗∗∗ | 0.182∗∗∗ | 0.168∗∗∗ | 0.103 | 0.086",
       "stats_page": 36,
@@ -8374,6 +8485,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": false,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "robustness: Treatment effect interacted with prior coding experience and extended covariates (omitted is Never Coded)",
       "stats_quote": "GenAI Treatment Assigned (Trt) | 0.172 ∗∗∗ | 0.182∗∗∗ | 0.168∗∗∗ | 0.103 | 0.086",
       "stats_page": 36,
@@ -8508,6 +8621,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: Interaction between Coding basics and GenAI Treatment — Primary interaction specification for coding backgrounds.",
       "stats_quote": "Coding basics x Trt | -0.131 | -0.143∗∗ | 0.052",
       "stats_page": 29,
@@ -8580,6 +8695,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": false,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "robustness: Interaction between Coding basics and GenAI Treatment with standard controls",
       "stats_quote": "Coding basics x Trt | | | | 0.051 | 0.058",
       "stats_page": 36,
@@ -8652,6 +8769,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": false,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "robustness: Interaction between Coding basics and GenAI Treatment with extended controls",
       "stats_quote": "Coding basics x Trt | | | | 0.051 | 0.058",
       "stats_page": 36,
@@ -8786,6 +8905,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: Interaction between Competent coder and GenAI Treatment — Primary interaction specification for coding backgrounds.",
       "stats_quote": "Competent coder x Trt | -0.038 | -0.154∗∗ | 0.175",
       "stats_page": 29,
@@ -8865,6 +8986,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": false,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "supporting: Sum of the main treatment effect and the interaction for competent coders",
       "stats_quote": "On the prediction task, competent coders in the treatment group performed 27 percentage points better than did those in the control group",
       "stats_page": 7,
@@ -8937,6 +9060,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": false,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "robustness: Interaction between Competent coder and GenAI Treatment with standard controls",
       "stats_quote": "Competent coder x Trt | | | | 0.173 | 0.176 ∗",
       "stats_page": 36,
@@ -9016,6 +9141,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": false,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "robustness: Interaction between Competent coder and GenAI Treatment with extended controls",
       "stats_quote": "Competent coder x Trt | | | | 0.173 | 0.176 ∗",
       "stats_page": 36,
@@ -9155,6 +9282,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: Interaction between Knowledge of GPT's strengths and GenAI Treatment — Primary estimate of heterogeneous effects by pre-experiment GPT knowledge.",
       "stats_quote": "Knowledge of GPT’s strengths x Trt | -0.062 | 0.080 | 0.195 ∗∗",
       "stats_page": 30,
@@ -9294,6 +9423,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: Interaction between Overconfident and GenAI Treatment — Primary estimate of heterogeneous effects by pre-experiment overconfidence.",
       "stats_quote": "Overconfident x Trt | -0.046 | -0.094∗ | -0.087",
       "stats_page": 31,
@@ -9433,6 +9564,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: Interaction between Quant Degree and GenAI Treatment — Primary estimate of heterogeneous effects by having a quantitative degree.",
       "stats_quote": "Quant Degree x Trt | 0.090 | 0.089 | -0.070",
       "stats_page": 32,
@@ -9572,6 +9705,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: OLS regression of mean absolute error on treatment with controls — Only table estimating the effect on mean absolute error.",
       "stats_quote": "GenAI Treatment Assigned (Trt) | 0.182 ∗∗∗ | 0.127∗∗∗",
       "stats_page": 39,
@@ -9711,6 +9846,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: OLS regression of process score on treatment with controls — Only table estimating the effect on process score.",
       "stats_quote": "GenAI Treatment Assigned (Trt) | 0.182 ∗∗∗ | 0.127∗∗∗",
       "stats_page": 39,
@@ -9735,16 +9872,6 @@
      "found": 3,
      "of": 3,
      "alt": {}
-    },
-    "task_label_d": "forecasting",
-    "task_label_runs": {
-     "found": 2,
-     "of": 2,
-     "alt": {
-      "task_label": []
-     },
-     "settled_by": "two runs",
-     "confidence": 1.0
     }
    },
    {
@@ -9755,8 +9882,7 @@
      "quote": "A series of technical questions related to data science and coding",
      "page": 4,
      "proposed": null,
-     "_check": "not_found",
-     "source": "task card"
+     "_check": "not_found"
     },
     "soc_major_group": {
      "value": "15",
@@ -10051,7 +10177,7 @@
        "quote": "receives access to and training in ChatGPT",
        "page": 2,
        "model_quote": "received access to and training in ChatGPT",
-       "_check": "snapped"
+       "_check": "page"
       },
       "confidence": {
        "arm": {
@@ -10194,6 +10320,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: OLS regression of correctness on prediction categorization question on treatment — Main table testing data science knowledge retention without AI across the full sample.",
       "stats_quote": "GenAI Treatment Assigned (Trt) | 0.001 | 0.025 | 0.049 ∗ | -0.004 | -0.075∗",
       "stats_page": 25,
@@ -10353,6 +10481,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: Interaction between Assigned Prediction Task and Treatment on prediction categorization knowledge — Only table estimating knowledge retention interacted with completing the relevant task.",
       "stats_quote": "Assigned Prediction Task x Trt | | | 0.090 ∗ | -0.152 | -0.207∗∗",
       "stats_page": 28,
@@ -10511,6 +10641,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: OLS regression of correctness on missing data categorical features question on treatment — Main table testing data science knowledge retention without AI across the full sample.",
       "stats_quote": "GenAI Treatment Assigned (Trt) | 0.001 | 0.025 | 0.049 ∗ | -0.004 | -0.075∗",
       "stats_page": 25,
@@ -10670,6 +10802,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: Interaction between Assigned Prediction Task and Treatment on missing data knowledge — Only table estimating knowledge retention interacted with completing the relevant task.",
       "stats_quote": "Assigned Prediction Task x Trt | | | 0.090 ∗ | -0.152 | -0.207∗∗",
       "stats_page": 28,
@@ -10809,6 +10943,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: OLS regression of correctness on distance-based algorithms question on treatment — Main table testing data science knowledge retention without AI across the full sample.",
       "stats_quote": "GenAI Treatment Assigned (Trt) | 0.001 | 0.025 | 0.049 ∗ | -0.004 | -0.075∗",
       "stats_page": 25,
@@ -10968,6 +11104,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: Interaction between Assigned Prediction Task and Treatment on distance-based algorithms knowledge — Only table estimating knowledge retention interacted with completing the relevant task.",
       "stats_quote": "Assigned Prediction Task x Trt | | | 0.090 ∗ | -0.152 | -0.207∗∗",
       "stats_page": 28,
@@ -11107,6 +11245,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: OLS regression of correctness on probability question on treatment — Main table testing data science knowledge retention without AI across the full sample.",
       "stats_quote": "GenAI Treatment Assigned (Trt) | 0.001 | 0.025 | 0.049 ∗ | -0.004 | -0.075∗",
       "stats_page": 25,
@@ -11266,6 +11406,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: Interaction between Assigned Stats Task and Treatment on probability knowledge — Only table estimating knowledge retention interacted with completing the relevant task.",
       "stats_quote": "Assigned Stats Task x Trt | | -0.012 | | |",
       "stats_page": 28,
@@ -11405,6 +11547,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: OLS regression of correctness on filtering rows question on treatment — Main table testing data science knowledge retention without AI across the full sample.",
       "stats_quote": "GenAI Treatment Assigned (Trt) | 0.001 | 0.025 | 0.049 ∗ | -0.004 | -0.075∗",
       "stats_page": 25,
@@ -11539,6 +11683,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: Interaction between Assigned Coding Task and Treatment on filtering rows knowledge — Only table estimating knowledge retention interacted with completing the relevant task.",
       "stats_quote": "Assigned Coding Task x Trt | 0.040 | | | |",
       "stats_page": 28,
@@ -11563,16 +11709,6 @@
      "found": 3,
      "of": 3,
      "alt": {}
-    },
-    "task_label_d": "problem_solving_reasoning",
-    "task_label_runs": {
-     "found": 2,
-     "of": 2,
-     "alt": {
-      "task_label": []
-     },
-     "settled_by": "two runs",
-     "confidence": 1.0
     }
    },
    {
@@ -11583,15 +11719,14 @@
      "quote": "asked to predict the likelihood of GPT-4 correctly answering a series of prompts",
      "page": 5,
      "proposed": null,
-     "_check": "table_cells",
-     "source": "task card"
+     "_check": "table_cells"
     },
     "soc_major_group": {
      "value": "not_applicable",
      "quote": "B11. the likelihood of ChatGPT correctly answering",
      "page": 9,
      "model_quote": "predict the likelihood of GPT-4 correctly answering",
-     "_check": "snapped"
+     "_check": "page"
     },
     "task_structure": {
      "value": "closed",
@@ -11903,7 +12038,7 @@
        "quote": "receives access to and training in ChatGPT",
        "page": 2,
        "model_quote": "received access to and training in ChatGPT",
-       "_check": "snapped"
+       "_check": "page"
       },
       "confidence": {
        "arm": {
@@ -12046,6 +12181,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: OLS regression of forecasting confidence on treatment — Only table estimating AI capabilities forecasting on Q1.",
       "stats_quote": "GenAI Treatment Assigned (Trt) | 1.424 | 6.070 ∗∗ | 5.574∗∗ | 6.293∗∗∗ | 0.287 | 9.653 ∗∗∗ | 5.370∗∗",
       "stats_page": 26,
@@ -12210,6 +12347,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: OLS regression of forecasting confidence on treatment — Only table estimating AI capabilities forecasting on Q2.",
       "stats_quote": "GenAI Treatment Assigned (Trt) | 1.424 | 6.070 ∗∗ | 5.574∗∗ | 6.293∗∗∗ | 0.287 | 9.653 ∗∗∗ | 5.370∗∗",
       "stats_page": 26,
@@ -12374,6 +12513,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: OLS regression of forecasting confidence on treatment — Only table estimating AI capabilities forecasting on Q3.",
       "stats_quote": "GenAI Treatment Assigned (Trt) | 1.424 | 6.070 ∗∗ | 5.574∗∗ | 6.293∗∗∗ | 0.287 | 9.653 ∗∗∗ | 5.370∗∗",
       "stats_page": 26,
@@ -12538,6 +12679,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: OLS regression of forecasting confidence on treatment — Only table estimating AI capabilities forecasting on Q4.",
       "stats_quote": "GenAI Treatment Assigned (Trt) | 1.424 | 6.070 ∗∗ | 5.574∗∗ | 6.293∗∗∗ | 0.287 | 9.653 ∗∗∗ | 5.370∗∗",
       "stats_page": 26,
@@ -12702,6 +12845,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: OLS regression of forecasting confidence on treatment — Only table estimating AI capabilities forecasting on Q5.",
       "stats_quote": "GenAI Treatment Assigned (Trt) | 1.424 | 6.070 ∗∗ | 5.574∗∗ | 6.293∗∗∗ | 0.287 | 9.653 ∗∗∗ | 5.370∗∗",
       "stats_page": 26,
@@ -12866,6 +13011,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: OLS regression of forecasting confidence on treatment — Only table estimating AI capabilities forecasting on Q6.",
       "stats_quote": "GenAI Treatment Assigned (Trt) | 1.424 | 6.070 ∗∗ | 5.574∗∗ | 6.293∗∗∗ | 0.287 | 9.653 ∗∗∗ | 5.370∗∗",
       "stats_page": 26,
@@ -13030,6 +13177,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: OLS regression of forecasting confidence on treatment — Only table estimating AI capabilities forecasting on Q7.",
       "stats_quote": "GenAI Treatment Assigned (Trt) | 1.424 | 6.070 ∗∗ | 5.574∗∗ | 6.293∗∗∗ | 0.287 | 9.653 ∗∗∗ | 5.370∗∗",
       "stats_page": 26,
@@ -13092,28 +13241,17 @@
        ]
       ]
      }
-    },
-    "task_label_d": "forecasting",
-    "task_label_runs": {
-     "found": 2,
-     "of": 2,
-     "alt": {
-      "task_label": []
-     },
-     "settled_by": "two runs",
-     "confidence": 0.8
     }
    },
    {
     "task_id": "T6",
     "task_name": "submit answers for the assigned data science tasks",
     "task_label": {
-     "value": "data_analysis",
+     "value": "other",
      "quote": "whether or not workers completed each task",
      "page": 6,
      "proposed": "completion",
-     "_check": "page",
-     "source": "task card"
+     "_check": "page"
     },
     "soc_major_group": {
      "value": "15",
@@ -13150,7 +13288,7 @@
      "quote": "on the three data science tasks",
      "page": 5,
      "model_quote": "two of the three main data science tasks.",
-     "_check": "snapped"
+     "_check": "page"
     },
     "resources_context": {
      "value": "assigned two of the three main data science tasks.",
@@ -13376,7 +13514,7 @@
        "quote": "receives access to and training in ChatGPT",
        "page": 2,
        "model_quote": "received access to and training in ChatGPT",
-       "_check": "snapped"
+       "_check": "page"
       },
       "confidence": {
        "arm": {
@@ -13512,6 +13650,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: OLS regression of submitting task 1 on treatment — Only table estimating treatment effect on submitting the first task assigned.",
       "stats_quote": "GenAI Treatment Assigned (Trt) | 0.026 | 0.043",
       "stats_page": 24,
@@ -13651,6 +13791,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: OLS regression of submitting task 2 on treatment — Only table estimating treatment effect on submitting the second task assigned.",
       "stats_quote": "GenAI Treatment Assigned (Trt) | 0.026 | 0.043",
       "stats_page": 24,
@@ -13688,16 +13830,6 @@
        ]
       ]
      }
-    },
-    "task_label_d": "other",
-    "task_label_runs": {
-     "found": 2,
-     "of": 2,
-     "alt": {
-      "task_label": []
-     },
-     "settled_by": "two runs",
-     "confidence": 0.9
     }
    }
   ],
@@ -13779,8 +13911,7 @@
    "path": "study.incentivized",
    "quote": "inviting them to participate in a study on upskilling and GenAI",
    "page": 4,
-   "check": "snapped",
-   "model_quote": "invited to participate in a study on upskilling and GenAI."
+   "check": "page"
   },
   {
    "path": "study.focus_topic",
@@ -13990,8 +14121,7 @@
    "path": "tasks[0].arms[1].ai_measure",
    "quote": "receives access to and training in ChatGPT",
    "page": 2,
-   "check": "snapped",
-   "model_quote": "received access to and training in ChatGPT"
+   "check": "page"
   },
   {
    "path": "tasks[0].arms[2].control_type",
@@ -14045,29 +14175,25 @@
    "path": "tasks[0].arms[2].ai_model",
    "quote": "complete the tasks used in the experiment without using AI",
    "page": 4,
-   "check": "snapped",
-   "model_quote": "completed the tasks used in the experiment without using AI."
+   "check": "page"
   },
   {
    "path": "tasks[0].arms[2].ai_role",
    "quote": "complete the tasks used in the experiment without using AI",
    "page": 4,
-   "check": "snapped",
-   "model_quote": "completed the tasks used in the experiment without using AI."
+   "check": "page"
   },
   {
    "path": "tasks[0].arms[2].is_agentic",
    "quote": "complete the tasks used in the experiment without using AI",
    "page": 4,
-   "check": "snapped",
-   "model_quote": "completed the tasks used in the experiment without using AI."
+   "check": "page"
   },
   {
    "path": "tasks[0].arms[2].ai_measure",
    "quote": "complete the tasks used in the experiment without using AI",
    "page": 4,
-   "check": "snapped",
-   "model_quote": "completed the tasks used in the experiment without using AI."
+   "check": "page"
   },
   {
    "path": "tasks[1].task_label",
@@ -14259,8 +14385,7 @@
    "path": "tasks[1].arms[1].ai_measure",
    "quote": "receives access to and training in ChatGPT",
    "page": 2,
-   "check": "snapped",
-   "model_quote": "received access to and training in ChatGPT"
+   "check": "page"
   },
   {
    "path": "tasks[1].arms[2].control_type",
@@ -14314,29 +14439,25 @@
    "path": "tasks[1].arms[2].ai_model",
    "quote": "complete the tasks used in the experiment without using AI",
    "page": 4,
-   "check": "snapped",
-   "model_quote": "completed the tasks used in the experiment without using AI."
+   "check": "page"
   },
   {
    "path": "tasks[1].arms[2].ai_role",
    "quote": "complete the tasks used in the experiment without using AI",
    "page": 4,
-   "check": "snapped",
-   "model_quote": "completed the tasks used in the experiment without using AI."
+   "check": "page"
   },
   {
    "path": "tasks[1].arms[2].is_agentic",
    "quote": "complete the tasks used in the experiment without using AI",
    "page": 4,
-   "check": "snapped",
-   "model_quote": "completed the tasks used in the experiment without using AI."
+   "check": "page"
   },
   {
    "path": "tasks[1].arms[2].ai_measure",
    "quote": "complete the tasks used in the experiment without using AI",
    "page": 4,
-   "check": "snapped",
-   "model_quote": "completed the tasks used in the experiment without using AI."
+   "check": "page"
   },
   {
    "path": "tasks[2].task_label",
@@ -14528,8 +14649,7 @@
    "path": "tasks[2].arms[1].ai_measure",
    "quote": "receives access to and training in ChatGPT",
    "page": 2,
-   "check": "snapped",
-   "model_quote": "received access to and training in ChatGPT"
+   "check": "page"
   },
   {
    "path": "tasks[2].arms[2].control_type",
@@ -14583,29 +14703,25 @@
    "path": "tasks[2].arms[2].ai_model",
    "quote": "complete the tasks used in the experiment without using AI",
    "page": 4,
-   "check": "snapped",
-   "model_quote": "completed the tasks used in the experiment without using AI."
+   "check": "page"
   },
   {
    "path": "tasks[2].arms[2].ai_role",
    "quote": "complete the tasks used in the experiment without using AI",
    "page": 4,
-   "check": "snapped",
-   "model_quote": "completed the tasks used in the experiment without using AI."
+   "check": "page"
   },
   {
    "path": "tasks[2].arms[2].is_agentic",
    "quote": "complete the tasks used in the experiment without using AI",
    "page": 4,
-   "check": "snapped",
-   "model_quote": "completed the tasks used in the experiment without using AI."
+   "check": "page"
   },
   {
    "path": "tasks[2].arms[2].ai_measure",
    "quote": "complete the tasks used in the experiment without using AI",
    "page": 4,
-   "check": "snapped",
-   "model_quote": "completed the tasks used in the experiment without using AI."
+   "check": "page"
   },
   {
    "path": "tasks[3].task_label",
@@ -14797,8 +14913,7 @@
    "path": "tasks[3].arms[1].ai_measure",
    "quote": "receives access to and training in ChatGPT",
    "page": 2,
-   "check": "snapped",
-   "model_quote": "received access to and training in ChatGPT"
+   "check": "page"
   },
   {
    "path": "tasks[4].task_label",
@@ -14810,8 +14925,7 @@
    "path": "tasks[4].soc_major_group",
    "quote": "B11. the likelihood of ChatGPT correctly answering",
    "page": 9,
-   "check": "snapped",
-   "model_quote": "predict the likelihood of GPT-4 correctly answering"
+   "check": "page"
   },
   {
    "path": "tasks[4].task_structure",
@@ -14991,8 +15105,7 @@
    "path": "tasks[4].arms[1].ai_measure",
    "quote": "receives access to and training in ChatGPT",
    "page": 2,
-   "check": "snapped",
-   "model_quote": "received access to and training in ChatGPT"
+   "check": "page"
   },
   {
    "path": "tasks[5].task_label",
@@ -15034,8 +15147,7 @@
    "path": "tasks[5].interdependence",
    "quote": "on the three data science tasks",
    "page": 5,
-   "check": "snapped",
-   "model_quote": "two of the three main data science tasks."
+   "check": "page"
   },
   {
    "path": "tasks[5].resources_context",
@@ -15185,8 +15297,7 @@
    "path": "tasks[5].arms[1].ai_measure",
    "quote": "receives access to and training in ChatGPT",
    "page": 2,
-   "check": "snapped",
-   "model_quote": "received access to and training in ChatGPT"
+   "check": "page"
   },
   {
    "path": "tasks[0].results[0].stats",
@@ -18228,111 +18339,9 @@
   },
   {
    "path": "tasks[0].arms",
-   "code": "several_baselines",
-   "severity": "fail",
-   "message": "more than one baseline arm"
-  },
-  {
-   "path": "tasks[0].arms",
    "code": "n_arm_exceeds_sample",
    "severity": "fail",
    "message": "sum of n_arm 1030 exceeds sample_size 487"
-  },
-  {
-   "path": "tasks[0].results[1]",
-   "code": "contrast_mismatch",
-   "severity": "warn",
-   "message": "contrast_type 'ai_vs_no_ai' against a reference arm of type 'expert_benchmark'"
-  },
-  {
-   "path": "tasks[0].results[2]",
-   "code": "contrast_mismatch",
-   "severity": "warn",
-   "message": "contrast_type 'ai_vs_no_ai' against a reference arm of type 'expert_benchmark'"
-  },
-  {
-   "path": "tasks[0].results[4]",
-   "code": "contrast_mismatch",
-   "severity": "warn",
-   "message": "contrast_type 'ai_vs_no_ai' against a reference arm of type 'expert_benchmark'"
-  },
-  {
-   "path": "tasks[0].results[6]",
-   "code": "contrast_mismatch",
-   "severity": "warn",
-   "message": "contrast_type 'ai_vs_no_ai' against a reference arm of type 'expert_benchmark'"
-  },
-  {
-   "path": "tasks[0].results[7]",
-   "code": "contrast_mismatch",
-   "severity": "warn",
-   "message": "contrast_type 'ai_vs_no_ai' against a reference arm of type 'expert_benchmark'"
-  },
-  {
-   "path": "tasks[0].results[8]",
-   "code": "contrast_mismatch",
-   "severity": "warn",
-   "message": "contrast_type 'ai_vs_no_ai' against a reference arm of type 'expert_benchmark'"
-  },
-  {
-   "path": "tasks[0].results[9]",
-   "code": "contrast_mismatch",
-   "severity": "warn",
-   "message": "contrast_type 'ai_vs_no_ai' against a reference arm of type 'expert_benchmark'"
-  },
-  {
-   "path": "tasks[0].results[10]",
-   "code": "contrast_mismatch",
-   "severity": "warn",
-   "message": "contrast_type 'ai_vs_no_ai' against a reference arm of type 'expert_benchmark'"
-  },
-  {
-   "path": "tasks[0].results[11]",
-   "code": "contrast_mismatch",
-   "severity": "warn",
-   "message": "contrast_type 'ai_vs_no_ai' against a reference arm of type 'expert_benchmark'"
-  },
-  {
-   "path": "tasks[0].results[16]",
-   "code": "contrast_mismatch",
-   "severity": "warn",
-   "message": "contrast_type 'ai_vs_no_ai' against a reference arm of type 'expert_benchmark'"
-  },
-  {
-   "path": "tasks[0].results[17]",
-   "code": "contrast_mismatch",
-   "severity": "warn",
-   "message": "contrast_type 'ai_vs_no_ai' against a reference arm of type 'expert_benchmark'"
-  },
-  {
-   "path": "tasks[0].results[18]",
-   "code": "contrast_mismatch",
-   "severity": "warn",
-   "message": "contrast_type 'ai_vs_no_ai' against a reference arm of type 'expert_benchmark'"
-  },
-  {
-   "path": "tasks[0].results[34]",
-   "code": "contrast_mismatch",
-   "severity": "warn",
-   "message": "contrast_type 'ai_vs_no_ai' against a reference arm of type 'expert_benchmark'"
-  },
-  {
-   "path": "tasks[0].results[36]",
-   "code": "contrast_mismatch",
-   "severity": "warn",
-   "message": "contrast_type 'ai_vs_no_ai' against a reference arm of type 'expert_benchmark'"
-  },
-  {
-   "path": "tasks[0].results[38]",
-   "code": "contrast_mismatch",
-   "severity": "warn",
-   "message": "contrast_type 'ai_vs_no_ai' against a reference arm of type 'expert_benchmark'"
-  },
-  {
-   "path": "tasks[1].arms",
-   "code": "several_baselines",
-   "severity": "fail",
-   "message": "more than one baseline arm"
   },
   {
    "path": "tasks[1].arms",
@@ -18341,190 +18350,10 @@
    "message": "sum of n_arm 1030 exceeds sample_size 487"
   },
   {
-   "path": "tasks[1].results[1]",
-   "code": "contrast_mismatch",
-   "severity": "warn",
-   "message": "contrast_type 'ai_vs_no_ai' against a reference arm of type 'expert_benchmark'"
-  },
-  {
-   "path": "tasks[1].results[2]",
-   "code": "contrast_mismatch",
-   "severity": "warn",
-   "message": "contrast_type 'ai_vs_no_ai' against a reference arm of type 'expert_benchmark'"
-  },
-  {
-   "path": "tasks[1].results[4]",
-   "code": "contrast_mismatch",
-   "severity": "warn",
-   "message": "contrast_type 'ai_vs_no_ai' against a reference arm of type 'expert_benchmark'"
-  },
-  {
-   "path": "tasks[1].results[6]",
-   "code": "contrast_mismatch",
-   "severity": "warn",
-   "message": "contrast_type 'ai_vs_no_ai' against a reference arm of type 'expert_benchmark'"
-  },
-  {
-   "path": "tasks[1].results[7]",
-   "code": "contrast_mismatch",
-   "severity": "warn",
-   "message": "contrast_type 'ai_vs_no_ai' against a reference arm of type 'expert_benchmark'"
-  },
-  {
-   "path": "tasks[1].results[8]",
-   "code": "contrast_mismatch",
-   "severity": "warn",
-   "message": "contrast_type 'ai_vs_no_ai' against a reference arm of type 'expert_benchmark'"
-  },
-  {
-   "path": "tasks[1].results[9]",
-   "code": "contrast_mismatch",
-   "severity": "warn",
-   "message": "contrast_type 'ai_vs_no_ai' against a reference arm of type 'expert_benchmark'"
-  },
-  {
-   "path": "tasks[1].results[10]",
-   "code": "contrast_mismatch",
-   "severity": "warn",
-   "message": "contrast_type 'ai_vs_no_ai' against a reference arm of type 'expert_benchmark'"
-  },
-  {
-   "path": "tasks[1].results[11]",
-   "code": "contrast_mismatch",
-   "severity": "warn",
-   "message": "contrast_type 'ai_vs_no_ai' against a reference arm of type 'expert_benchmark'"
-  },
-  {
-   "path": "tasks[1].results[16]",
-   "code": "contrast_mismatch",
-   "severity": "warn",
-   "message": "contrast_type 'ai_vs_no_ai' against a reference arm of type 'expert_benchmark'"
-  },
-  {
-   "path": "tasks[1].results[17]",
-   "code": "contrast_mismatch",
-   "severity": "warn",
-   "message": "contrast_type 'ai_vs_no_ai' against a reference arm of type 'expert_benchmark'"
-  },
-  {
-   "path": "tasks[1].results[18]",
-   "code": "contrast_mismatch",
-   "severity": "warn",
-   "message": "contrast_type 'ai_vs_no_ai' against a reference arm of type 'expert_benchmark'"
-  },
-  {
-   "path": "tasks[1].results[34]",
-   "code": "contrast_mismatch",
-   "severity": "warn",
-   "message": "contrast_type 'ai_vs_no_ai' against a reference arm of type 'expert_benchmark'"
-  },
-  {
-   "path": "tasks[1].results[36]",
-   "code": "contrast_mismatch",
-   "severity": "warn",
-   "message": "contrast_type 'ai_vs_no_ai' against a reference arm of type 'expert_benchmark'"
-  },
-  {
-   "path": "tasks[1].results[38]",
-   "code": "contrast_mismatch",
-   "severity": "warn",
-   "message": "contrast_type 'ai_vs_no_ai' against a reference arm of type 'expert_benchmark'"
-  },
-  {
-   "path": "tasks[2].arms",
-   "code": "several_baselines",
-   "severity": "fail",
-   "message": "more than one baseline arm"
-  },
-  {
    "path": "tasks[2].arms",
    "code": "n_arm_exceeds_sample",
    "severity": "fail",
    "message": "sum of n_arm 1030 exceeds sample_size 487"
-  },
-  {
-   "path": "tasks[2].results[1]",
-   "code": "contrast_mismatch",
-   "severity": "warn",
-   "message": "contrast_type 'ai_vs_no_ai' against a reference arm of type 'expert_benchmark'"
-  },
-  {
-   "path": "tasks[2].results[2]",
-   "code": "contrast_mismatch",
-   "severity": "warn",
-   "message": "contrast_type 'ai_vs_no_ai' against a reference arm of type 'expert_benchmark'"
-  },
-  {
-   "path": "tasks[2].results[4]",
-   "code": "contrast_mismatch",
-   "severity": "warn",
-   "message": "contrast_type 'ai_vs_no_ai' against a reference arm of type 'expert_benchmark'"
-  },
-  {
-   "path": "tasks[2].results[6]",
-   "code": "contrast_mismatch",
-   "severity": "warn",
-   "message": "contrast_type 'ai_vs_no_ai' against a reference arm of type 'expert_benchmark'"
-  },
-  {
-   "path": "tasks[2].results[7]",
-   "code": "contrast_mismatch",
-   "severity": "warn",
-   "message": "contrast_type 'ai_vs_no_ai' against a reference arm of type 'expert_benchmark'"
-  },
-  {
-   "path": "tasks[2].results[8]",
-   "code": "contrast_mismatch",
-   "severity": "warn",
-   "message": "contrast_type 'ai_vs_no_ai' against a reference arm of type 'expert_benchmark'"
-  },
-  {
-   "path": "tasks[2].results[9]",
-   "code": "contrast_mismatch",
-   "severity": "warn",
-   "message": "contrast_type 'ai_vs_no_ai' against a reference arm of type 'expert_benchmark'"
-  },
-  {
-   "path": "tasks[2].results[10]",
-   "code": "contrast_mismatch",
-   "severity": "warn",
-   "message": "contrast_type 'ai_vs_no_ai' against a reference arm of type 'expert_benchmark'"
-  },
-  {
-   "path": "tasks[2].results[11]",
-   "code": "contrast_mismatch",
-   "severity": "warn",
-   "message": "contrast_type 'ai_vs_no_ai' against a reference arm of type 'expert_benchmark'"
-  },
-  {
-   "path": "tasks[2].results[16]",
-   "code": "contrast_mismatch",
-   "severity": "warn",
-   "message": "contrast_type 'ai_vs_no_ai' against a reference arm of type 'expert_benchmark'"
-  },
-  {
-   "path": "tasks[2].results[17]",
-   "code": "contrast_mismatch",
-   "severity": "warn",
-   "message": "contrast_type 'ai_vs_no_ai' against a reference arm of type 'expert_benchmark'"
-  },
-  {
-   "path": "tasks[2].results[18]",
-   "code": "contrast_mismatch",
-   "severity": "warn",
-   "message": "contrast_type 'ai_vs_no_ai' against a reference arm of type 'expert_benchmark'"
-  },
-  {
-   "path": "tasks[2].results[35]",
-   "code": "contrast_mismatch",
-   "severity": "warn",
-   "message": "contrast_type 'ai_vs_no_ai' against a reference arm of type 'expert_benchmark'"
-  },
-  {
-   "path": "tasks[2].results[37]",
-   "code": "contrast_mismatch",
-   "severity": "warn",
-   "message": "contrast_type 'ai_vs_no_ai' against a reference arm of type 'expert_benchmark'"
   },
   {
    "path": "tasks[3].arms",
@@ -18561,6 +18390,126 @@
    "code": "other_without_term",
    "severity": "warn",
    "message": "effect_type is other without a proposed term"
+  },
+  {
+   "path": "tasks[3].results[0].outcome_class",
+   "code": "not_in_options",
+   "severity": "fail",
+   "message": "'learning' is not a category of outcome_class"
+  },
+  {
+   "path": "tasks[3].results[1].outcome_class",
+   "code": "not_in_options",
+   "severity": "fail",
+   "message": "'learning' is not a category of outcome_class"
+  },
+  {
+   "path": "tasks[3].results[2].outcome_class",
+   "code": "not_in_options",
+   "severity": "fail",
+   "message": "'learning' is not a category of outcome_class"
+  },
+  {
+   "path": "tasks[3].results[3].outcome_class",
+   "code": "not_in_options",
+   "severity": "fail",
+   "message": "'learning' is not a category of outcome_class"
+  },
+  {
+   "path": "tasks[3].results[4].outcome_class",
+   "code": "not_in_options",
+   "severity": "fail",
+   "message": "'learning' is not a category of outcome_class"
+  },
+  {
+   "path": "tasks[3].results[5].outcome_class",
+   "code": "not_in_options",
+   "severity": "fail",
+   "message": "'learning' is not a category of outcome_class"
+  },
+  {
+   "path": "tasks[3].results[6].outcome_class",
+   "code": "not_in_options",
+   "severity": "fail",
+   "message": "'learning' is not a category of outcome_class"
+  },
+  {
+   "path": "tasks[3].results[7].outcome_class",
+   "code": "not_in_options",
+   "severity": "fail",
+   "message": "'learning' is not a category of outcome_class"
+  },
+  {
+   "path": "tasks[3].results[8].outcome_class",
+   "code": "not_in_options",
+   "severity": "fail",
+   "message": "'learning' is not a category of outcome_class"
+  },
+  {
+   "path": "tasks[3].results[9].outcome_class",
+   "code": "not_in_options",
+   "severity": "fail",
+   "message": "'learning' is not a category of outcome_class"
+  },
+  {
+   "path": "tasks[3].results[10].outcome_class",
+   "code": "not_in_options",
+   "severity": "fail",
+   "message": "'learning' is not a category of outcome_class"
+  },
+  {
+   "path": "tasks[3].results[11].outcome_class",
+   "code": "not_in_options",
+   "severity": "fail",
+   "message": "'learning' is not a category of outcome_class"
+  },
+  {
+   "path": "tasks[3].results[12].outcome_class",
+   "code": "not_in_options",
+   "severity": "fail",
+   "message": "'learning' is not a category of outcome_class"
+  },
+  {
+   "path": "tasks[3].results[13].outcome_class",
+   "code": "not_in_options",
+   "severity": "fail",
+   "message": "'learning' is not a category of outcome_class"
+  },
+  {
+   "path": "tasks[3].results[14].outcome_class",
+   "code": "not_in_options",
+   "severity": "fail",
+   "message": "'learning' is not a category of outcome_class"
+  },
+  {
+   "path": "tasks[3].results[15].outcome_class",
+   "code": "not_in_options",
+   "severity": "fail",
+   "message": "'learning' is not a category of outcome_class"
+  },
+  {
+   "path": "tasks[3].results[16].outcome_class",
+   "code": "not_in_options",
+   "severity": "fail",
+   "message": "'learning' is not a category of outcome_class"
+  },
+  {
+   "path": "tasks[3].results[17].outcome_class",
+   "code": "not_in_options",
+   "severity": "fail",
+   "message": "'learning' is not a category of outcome_class"
+  },
+  {
+   "path": "tasks[3].results[18].outcome_class",
+   "code": "not_in_options",
+   "severity": "fail",
+   "message": "'learning' is not a category of outcome_class"
+  },
+  {
+   "path": "tasks[3].results[19].outcome_class",
+   "code": "not_in_options",
+   "severity": "fail",
+   "message": "'learning' is not a category of outcome_class"
   },
   {
    "severity": "warn",
@@ -19172,37 +19121,37 @@
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T1 vs T2 on O_Sub_Coding"
+   "message": "task T1: no estimand for T1 vs C2 on O_Sub_Coding"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T1 vs T2 on O_Min_Coding"
+   "message": "task T1: no estimand for T1 vs C2 on O_Min_Coding"
   },
   {
    "severity": "info",
    "path": "estimands[T2]",
    "code": "grid_gap",
-   "message": "task T2: no estimand for T1 vs T2 on O_Min_Stats"
+   "message": "task T2: no estimand for T1 vs C2 on O_Min_Stats"
   },
   {
    "severity": "info",
    "path": "estimands[T2]",
    "code": "grid_gap",
-   "message": "task T2: no estimand for T1 vs T2 on O_Sub_Stats"
+   "message": "task T2: no estimand for T1 vs C2 on O_Sub_Stats"
   },
   {
    "severity": "info",
    "path": "estimands[T3]",
    "code": "grid_gap",
-   "message": "task T3: no estimand for T1 vs T2 on O_Min_Pred"
+   "message": "task T3: no estimand for T1 vs C2 on O_Sub_Pred"
   },
   {
    "severity": "info",
    "path": "estimands[T3]",
    "code": "grid_gap",
-   "message": "task T3: no estimand for T1 vs T2 on O_Sub_Pred"
+   "message": "task T3: no estimand for T1 vs C2 on O_Min_Pred"
   },
   {
    "severity": "warn",
@@ -19578,6 +19527,12 @@
   },
   {
    "severity": "info",
+   "path": "tasks[1].task_label",
+   "code": "runs_settled",
+   "message": "'data_analysis' by 2 of 3 readings; also problem_solving_reasoning (1)"
+  },
+  {
+   "severity": "info",
    "path": "tasks[1].task_structure",
    "code": "runs_settled",
    "message": "'closed' by 2 of 3 readings; also open_ended (1)"
@@ -19629,6 +19584,12 @@
    "path": "tasks[4].arms[1].ai_role",
    "code": "runs_settled",
    "message": "'open_ended_assistance' by 2 of 3 readings; also none (1)"
+  },
+  {
+   "severity": "info",
+   "path": "tasks[5].task_label",
+   "code": "runs_settled",
+   "message": "'other' by 2 of 3 readings; also data_analysis (1)"
   },
   {
    "severity": "info",

@@ -6,21 +6,23 @@
  "model": "gemini-3.1-pro-preview",
  "prompt_hash": "6c23d30a34",
  "run": null,
- "schema_hash": "b5d92dfcbc",
- "extracted_at": "2026-11-04 05:34",
+ "schema_hash": "b5ed1ca67c",
+ "extracted_at": "2026-11-17 02:06",
+ "rescored": true,
  "abstract_withheld": true,
  "n_tasks": 1,
  "n_arms": 2,
  "n_results": 82,
  "quotes_total": 178,
  "quotes_failed": 7,
- "issues_fail": 68,
- "issues_warn": 218,
+ "issues_fail": 100,
+ "issues_warn": 208,
  "exhibit_coverage": {
   "coefficient_rows_in_use": 18,
   "referenced": 10,
   "ratio": 0.5555555555555556
  },
+ "unmatched_reasons": {},
  "usage": {
   "input_tokens": 235628,
   "output_tokens": 52543,
@@ -101,7 +103,7 @@
     "quote": "solving task",
     "page": 2,
     "model_quote": "complete an incentivized business problem-solving task",
-    "_check": "snapped"
+    "_check": "page"
    },
    "focus_topic": {
     "value": "inequality",
@@ -164,12 +166,11 @@
     "task_id": "T1",
     "task_name": "Business problem-solving task and follow-up",
     "task_label": {
-     "value": "advising_recommending",
+     "value": "problem_solving_reasoning",
      "quote": "The task involves solving a realistic hypothetical business scenario... diagnose the problem and proposes a solution",
      "page": 3,
      "proposed": null,
-     "_check": "not_found",
-     "source": "task card"
+     "_check": "not_found"
     },
     "soc_major_group": {
      "value": "11",
@@ -655,6 +656,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: Difference in means — Main table presenting primary results.",
       "stats_quote": "𝑌 𝑇 𝐿 − 𝑌 𝐶 𝐿 | 1.242*** | 1.201*** | 1.166*** | 0.346*** | -0.961* | 0.171** | | Measured in standard deviations (SD) relative to the low-education control group, AI access increases the overall task score (our main outcome of interest) by 1.242 SD for low-education individuals and by 0.834 SD for high-education individuals.",
       "stats_page": 3,
@@ -696,7 +699,7 @@
       "measured_on": "output",
       "statistic": null,
       "cluster_level": null,
-      "estimated": false,
+      "estimated": true,
       "source": "Figure 1",
       "outcome": "out_1",
       "estimate": "est_1_1_supp",
@@ -731,6 +734,8 @@
       "p_value": null,
       "p_reported": "pv<0.01",
       "is_main": false,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "supporting: Difference in means",
       "stats_quote": "Figure 1: Low education treatment vs. control: Δ=1.242 pv<0.01",
       "stats_page": 34,
@@ -874,6 +879,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: Difference in means — Main table presenting primary results.",
       "stats_quote": "𝑌 𝑇 𝐻 − 𝑌 𝐶 𝐻 | 0.834*** | 0.820*** | 0.777*** | 0.234*** | -1.514*** | 0.071 | | Measured in standard deviations (SD) relative to the low-education control group, AI access increases the overall task score (our main outcome of interest) by 1.242 SD for low-education individuals and by 0.834 SD for high-education individuals.",
       "stats_page": 3,
@@ -915,7 +922,7 @@
       "measured_on": "output",
       "statistic": null,
       "cluster_level": null,
-      "estimated": false,
+      "estimated": true,
       "source": "Figure 1",
       "outcome": "out_1",
       "estimate": "est_1_2_supp",
@@ -950,6 +957,8 @@
       "p_value": null,
       "p_reported": "pv<0.01",
       "is_main": false,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "supporting: Difference in means",
       "stats_quote": "Figure 1: High education treatment vs. control: Δ=0.834 pv<0.01",
       "stats_page": 34,
@@ -1072,7 +1081,7 @@
       "arm": "C",
       "vs_arm": "C",
       "contrast_type": {
-       "value": "other",
+       "value": "ai_vs_no_ai",
        "proposed": null
       },
       "estimand_type": "not_applicable",
@@ -1093,6 +1102,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: Difference in means — Main table presenting primary results.",
       "stats_quote": "𝑌 𝐶 𝐻 − 𝑌 𝐶 𝐿 | 0.548*** | 0.503*** | 0.525*** | 0.152*** | -0.274 | 0.300*** | | In the absence of AI access, high-education individuals outperform low-education individuals by 0.548 SD.",
       "stats_page": 31,
@@ -1134,7 +1145,7 @@
       "measured_on": "output",
       "statistic": null,
       "cluster_level": null,
-      "estimated": false,
+      "estimated": true,
       "source": "Figure 1",
       "outcome": "out_1",
       "estimate": "est_1_3_supp",
@@ -1148,7 +1159,7 @@
       "arm": "C",
       "vs_arm": "C",
       "contrast_type": {
-       "value": "other",
+       "value": "ai_vs_no_ai",
        "proposed": null
       },
       "estimand_type": "not_applicable",
@@ -1169,6 +1180,8 @@
       "p_value": null,
       "p_reported": "pv<0.01",
       "is_main": false,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "supporting: Difference in means",
       "stats_quote": "High vs low education (control): Δ=0.548 (pv<0.01",
       "stats_page": 34,
@@ -1314,6 +1327,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: Difference in means — Main table presenting primary results.",
       "stats_quote": "𝑌 𝑇 𝐻 − 𝑌 𝑇 𝐿 | 0.139 | 0.122 | 0.136 | 0.040 | -0.827 | 0.200** | | Importantly, this gap between low- and high-education participants falls to 0.139 SD with AI access, closing 75% of the baseline difference.",
       "stats_page": 3,
@@ -1355,7 +1370,7 @@
       "measured_on": "output",
       "statistic": null,
       "cluster_level": null,
-      "estimated": false,
+      "estimated": true,
       "source": "Figure 1",
       "outcome": "out_1",
       "estimate": "est_1_4_supp",
@@ -1390,6 +1405,8 @@
       "p_value": null,
       "p_reported": "pv=0.110",
       "is_main": false,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "supporting: Difference in means",
       "stats_quote": "Δ=0.548 (pv<0.01)High vs. low education (treatment): Δ=0.139 (pv=0.110",
       "stats_page": 34,
@@ -1464,6 +1481,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: Difference in differences — Main table presenting primary results.",
       "stats_quote": "(𝑌 𝑇 𝐻 − 𝑌 𝐶 𝐻 ) − (𝑌 𝑇 𝐿 − 𝑌 𝐶 𝐿 ) | -0.408*** | -0.382*** | -0.389*** | -0.112** | -0.553 | -0.100 | | The treatment effect of access to the AI assistant is 0.408 SD higher for the low-education group with respect to that of the high-education group.",
       "stats_page": 15,
@@ -1505,7 +1524,7 @@
       "measured_on": "output",
       "statistic": null,
       "cluster_level": null,
-      "estimated": false,
+      "estimated": true,
       "source": "Figure 1",
       "outcome": "out_1",
       "estimate": "est_1_5_supp",
@@ -1540,6 +1559,8 @@
       "p_value": null,
       "p_reported": "pv<0.01",
       "is_main": false,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "supporting: Difference in differences",
       "stats_quote": "Figure 1: Treatment effects difference: Δ=-0.408 pv<0.01",
       "stats_page": 34,
@@ -1679,6 +1700,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: Difference in means — Main table presenting primary results.",
       "stats_quote": "𝑌 𝑇 𝐿 − 𝑌 𝐶 𝐿 | 1.242*** | 1.201*** | 1.166*** | 0.346*** | -0.961* | 0.171** |",
       "stats_page": 31,
@@ -1818,6 +1841,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: Difference in means — Main table presenting primary results.",
       "stats_quote": "𝑌 𝑇 𝐻 − 𝑌 𝐶 𝐻 | 0.834*** | 0.820*** | 0.777*** | 0.234*** | -1.514*** | 0.071 |",
       "stats_page": 31,
@@ -1936,7 +1961,7 @@
       "arm": "C",
       "vs_arm": "C",
       "contrast_type": {
-       "value": "other",
+       "value": "ai_vs_no_ai",
        "proposed": null
       },
       "estimand_type": "not_applicable",
@@ -1957,6 +1982,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: Difference in means — Main table presenting primary results.",
       "stats_quote": "𝑌 𝐶 𝐻 − 𝑌 𝐶 𝐿 | 0.548*** | 0.503*** | 0.525*** | 0.152*** | -0.274 | 0.300*** |",
       "stats_page": 31,
@@ -2100,6 +2127,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: Difference in means — Main table presenting primary results.",
       "stats_quote": "𝑌 𝑇 𝐻 − 𝑌 𝑇 𝐿 | 0.139 | 0.122 | 0.136 | 0.040 | -0.827 | 0.200** | | Among treated participants, high-education individuals still outperform low-education individuals by 0.122 SD in writing and 0.136 SD in content, although we are underpowered to detect these differences (p-values are 0.127 and 0.122, respectively).",
       "stats_page": 17,
@@ -2176,6 +2205,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: Difference in differences — Main table presenting primary results.",
       "stats_quote": "(𝑌 𝑇 𝐻 − 𝑌 𝐶 𝐻 ) − (𝑌 𝑇 𝐿 − 𝑌 𝐶 𝐿 ) | -0.408*** | -0.382*** | -0.389*** | -0.112** | -0.553 | -0.100 |",
       "stats_page": 31,
@@ -2315,6 +2346,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: Difference in means — Main table presenting primary results.",
       "stats_quote": "𝑌 𝑇 𝐿 − 𝑌 𝐶 𝐿 | 1.242*** | 1.201*** | 1.166*** | 0.346*** | -0.961* | 0.171** |",
       "stats_page": 31,
@@ -2454,6 +2487,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: Difference in means — Main table presenting primary results.",
       "stats_quote": "𝑌 𝑇 𝐻 − 𝑌 𝐶 𝐻 | 0.834*** | 0.820*** | 0.777*** | 0.234*** | -1.514*** | 0.071 |",
       "stats_page": 31,
@@ -2572,7 +2607,7 @@
       "arm": "C",
       "vs_arm": "C",
       "contrast_type": {
-       "value": "other",
+       "value": "ai_vs_no_ai",
        "proposed": null
       },
       "estimand_type": "not_applicable",
@@ -2593,6 +2628,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: Difference in means — Main table presenting primary results.",
       "stats_quote": "𝑌 𝐶 𝐻 − 𝑌 𝐶 𝐿 | 0.548*** | 0.503*** | 0.525*** | 0.152*** | -0.274 | 0.300*** |",
       "stats_page": 31,
@@ -2736,6 +2773,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: Difference in means — Main table presenting primary results.",
       "stats_quote": "𝑌 𝑇 𝐻 − 𝑌 𝑇 𝐿 | 0.139 | 0.122 | 0.136 | 0.040 | -0.827 | 0.200** | | Among treated participants, high-education individuals still outperform low-education individuals by 0.122 SD in writing and 0.136 SD in content, although we are underpowered to detect these differences (p-values are 0.127 and 0.122, respectively).",
       "stats_page": 17,
@@ -2812,6 +2851,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: Difference in differences — Main table presenting primary results.",
       "stats_quote": "(𝑌 𝑇 𝐻 − 𝑌 𝐶 𝐻 ) − (𝑌 𝑇 𝐿 − 𝑌 𝐶 𝐿 ) | -0.408*** | -0.382*** | -0.389*** | -0.112** | -0.553 | -0.100 |",
       "stats_page": 31,
@@ -2951,6 +2992,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: Difference in means — Main table presenting primary results.",
       "stats_quote": "𝑌 𝑇 𝐿 − 𝑌 𝐶 𝐿 | 1.242*** | 1.201*** | 1.166*** | 0.346*** | -0.961* | 0.171** |",
       "stats_page": 31,
@@ -3090,6 +3133,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: Difference in means — Main table presenting primary results.",
       "stats_quote": "𝑌 𝑇 𝐻 − 𝑌 𝐶 𝐻 | 0.834*** | 0.820*** | 0.777*** | 0.234*** | -1.514*** | 0.071 |",
       "stats_page": 31,
@@ -3208,7 +3253,7 @@
       "arm": "C",
       "vs_arm": "C",
       "contrast_type": {
-       "value": "other",
+       "value": "ai_vs_no_ai",
        "proposed": null
       },
       "estimand_type": "not_applicable",
@@ -3229,6 +3274,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: Difference in means — Main table presenting primary results.",
       "stats_quote": "𝑌 𝐶 𝐻 − 𝑌 𝐶 𝐿 | 0.548*** | 0.503*** | 0.525*** | 0.152*** | -0.274 | 0.300*** |",
       "stats_page": 31,
@@ -3368,6 +3415,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: Difference in means — Main table presenting primary results.",
       "stats_quote": "𝑌 𝑇 𝐻 − 𝑌 𝑇 𝐿 | 0.139 | 0.122 | 0.136 | 0.040 | -0.827 | 0.200** |",
       "stats_page": 31,
@@ -3440,6 +3489,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: Difference in differences — Main table presenting primary results.",
       "stats_quote": "(𝑌 𝑇 𝐻 − 𝑌 𝐶 𝐻 ) − (𝑌 𝑇 𝐿 − 𝑌 𝐶 𝐿 ) | -0.408*** | -0.382*** | -0.389*** | -0.112** | -0.553 | -0.100 |",
       "stats_page": 31,
@@ -3583,6 +3634,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: Difference in means — Main table presenting primary results.",
       "stats_quote": "𝑌 𝑇 𝐿 − 𝑌 𝐶 𝐿 | 1.242*** | 1.201*** | 1.166*** | 0.346*** | -0.961* | 0.171** | | Among low-education subjects, time falls by 0.961 minutes relative to a control-group average of 10.697 minutes (significant at the 10% level).",
       "stats_page": 17,
@@ -3730,6 +3783,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: Difference in means — Main table presenting primary results.",
       "stats_quote": "𝑌 𝑇 𝐻 − 𝑌 𝐶 𝐻 | 0.834*** | 0.820*** | 0.777*** | 0.234*** | -1.514*** | 0.071 | | Among high-education participants, the reduction is larger at 1.514 minutes relative to a control-group average of 10.423 minutes (significant at the 1% level).",
       "stats_page": 17,
@@ -3852,7 +3907,7 @@
       "arm": "C",
       "vs_arm": "C",
       "contrast_type": {
-       "value": "other",
+       "value": "ai_vs_no_ai",
        "proposed": null
       },
       "estimand_type": "not_applicable",
@@ -3873,6 +3928,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: Difference in means — Main table presenting primary results.",
       "stats_quote": "𝑌 𝐶 𝐻 − 𝑌 𝐶 𝐿 | 0.548*** | 0.503*** | 0.525*** | 0.152*** | -0.274 | 0.300*** |",
       "stats_page": 31,
@@ -4016,6 +4073,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: Difference in means — Main table presenting primary results.",
       "stats_quote": "𝑌 𝑇 𝐻 − 𝑌 𝑇 𝐿 | 0.139 | 0.122 | 0.136 | 0.040 | -0.827 | 0.200** | | The combination of both factors implies that high-education treated participants finish the task 0.827 minutes faster on average than low-education treated participants (marginally insignificant, with p-value=0.113).",
       "stats_page": 18,
@@ -4092,6 +4151,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: Difference in differences — Main table presenting primary results.",
       "stats_quote": "(𝑌 𝑇 𝐻 − 𝑌 𝐶 𝐻 ) − (𝑌 𝑇 𝐿 − 𝑌 𝐶 𝐿 ) | -0.408*** | -0.382*** | -0.389*** | -0.112** | -0.553 | -0.100 |",
       "stats_page": 31,
@@ -4235,6 +4296,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: Difference in means — Main table presenting primary results.",
       "stats_quote": "𝑌 𝑇 𝐿 − 𝑌 𝐶 𝐿 | 1.242*** | 1.201*** | 1.166*** | 0.346*** | -0.961* | 0.171** | | As shown in Table 1, their follow-up score rises by 0.171 SD (significant at the 5% level). For high-education individuals, the estimated treatment effect is smaller (0.071 SD) and not statistically significant.",
       "stats_page": 19,
@@ -4311,6 +4374,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": false,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "supporting: Difference in means",
       "stats_quote": "𝑌 𝑇 𝐿 − 𝑌 𝐶 𝐿 | 0.171** | 0.237*** | -0.078 |",
       "stats_page": 42,
@@ -4454,6 +4519,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: Difference in means — Main table presenting primary results.",
       "stats_quote": "𝑌 𝑇 𝐻 − 𝑌 𝐶 𝐻 | 0.834*** | 0.820*** | 0.777*** | 0.234*** | -1.514*** | 0.071 | | As shown in Table 1, their follow-up score rises by 0.171 SD (significant at the 5% level). For high-education individuals, the estimated treatment effect is smaller (0.071 SD) and not statistically significant.",
       "stats_page": 19,
@@ -4530,6 +4597,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": false,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "supporting: Difference in means",
       "stats_quote": "𝑌 𝑇 𝐻 − 𝑌 𝐶 𝐻 | 0.071 | 0.118 | -0.075 |",
       "stats_page": 42,
@@ -4648,7 +4717,7 @@
       "arm": "C",
       "vs_arm": "C",
       "contrast_type": {
-       "value": "other",
+       "value": "ai_vs_no_ai",
        "proposed": null
       },
       "estimand_type": "not_applicable",
@@ -4669,6 +4738,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: Difference in means — Main table presenting primary results.",
       "stats_quote": "𝑌 𝐶 𝐻 − 𝑌 𝐶 𝐿 | 0.548*** | 0.503*** | 0.525*** | 0.152*** | -0.274 | 0.300*** |",
       "stats_page": 31,
@@ -4720,7 +4791,7 @@
       "arm": "C",
       "vs_arm": "C",
       "contrast_type": {
-       "value": "other",
+       "value": "ai_vs_no_ai",
        "proposed": null
       },
       "estimand_type": "not_applicable",
@@ -4741,6 +4812,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": false,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "supporting: Difference in means",
       "stats_quote": "𝑌 𝐶 𝐻 − 𝑌 𝐶 𝐿 | 0.300*** | 0.260*** | 0.208** |",
       "stats_page": 42,
@@ -4884,6 +4957,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: Difference in means — Main table presenting primary results.",
       "stats_quote": "𝑌 𝑇 𝐻 − 𝑌 𝑇 𝐿 | 0.139 | 0.122 | 0.136 | 0.040 | -0.827 | 0.200** | | Third, despite the positive effect of access to AI on the follow-up scores of low-education participants, they still lag behind their high-education counterparts by 0.200 SD (significant at the 5% level).",
       "stats_page": 19,
@@ -4960,6 +5035,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": false,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "supporting: Difference in means",
       "stats_quote": "𝑌 𝑇 𝐻 − 𝑌 𝑇 𝐿 | 0.200** | 0.141* | 0.211** |",
       "stats_page": 42,
@@ -5032,6 +5109,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: Difference in differences — Main table presenting primary results.",
       "stats_quote": "(𝑌 𝑇 𝐻 − 𝑌 𝐶 𝐻 ) − (𝑌 𝑇 𝐿 − 𝑌 𝐶 𝐿 ) | -0.408*** | -0.382*** | -0.389*** | -0.112** | -0.553 | -0.100 |",
       "stats_page": 31,
@@ -5104,6 +5183,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": false,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "supporting: Difference in differences",
       "stats_quote": "(𝑌 𝑇 𝐻 − 𝑌 𝐶 𝐻 ) − (𝑌 𝑇 𝐿 − 𝑌 𝐶 𝐿 ) | -0.100 | -0.119 | 0.003 |",
       "stats_page": 42,
@@ -5243,6 +5324,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: Difference in means — Appendix table providing sole decomposition of follow-up outcome.",
       "stats_quote": "𝑌 𝑇 𝐿 − 𝑌 𝐶 𝐿 | 0.171** | 0.237*** | -0.078 |",
       "stats_page": 42,
@@ -5382,6 +5465,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: Difference in means — Appendix table providing sole decomposition of follow-up outcome.",
       "stats_quote": "𝑌 𝑇 𝐻 − 𝑌 𝐶 𝐻 | 0.071 | 0.118 | -0.075 |",
       "stats_page": 42,
@@ -5500,7 +5585,7 @@
       "arm": "C",
       "vs_arm": "C",
       "contrast_type": {
-       "value": "other",
+       "value": "ai_vs_no_ai",
        "proposed": null
       },
       "estimand_type": "not_applicable",
@@ -5521,6 +5606,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: Difference in means — Appendix table providing sole decomposition of follow-up outcome.",
       "stats_quote": "𝑌 𝐶 𝐻 − 𝑌 𝐶 𝐿 | 0.300*** | 0.260*** | 0.208** |",
       "stats_page": 42,
@@ -5660,6 +5747,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: Difference in means — Appendix table providing sole decomposition of follow-up outcome.",
       "stats_quote": "𝑌 𝑇 𝐻 − 𝑌 𝑇 𝐿 | 0.200** | 0.141* | 0.211** |",
       "stats_page": 42,
@@ -5732,6 +5821,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: Difference in differences — Appendix table providing sole decomposition of follow-up outcome.",
       "stats_quote": "(𝑌 𝑇 𝐻 − 𝑌 𝐶 𝐻 ) − (𝑌 𝑇 𝐿 − 𝑌 𝐶 𝐿 ) | -0.100 | -0.119 | 0.003 |",
       "stats_page": 42,
@@ -5871,6 +5962,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: Difference in means — Appendix table providing sole decomposition of follow-up outcome.",
       "stats_quote": "𝑌 𝑇 𝐿 − 𝑌 𝐶 𝐿 | 0.171** | 0.237*** | -0.078 |",
       "stats_page": 42,
@@ -6010,6 +6103,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: Difference in means — Appendix table providing sole decomposition of follow-up outcome.",
       "stats_quote": "𝑌 𝑇 𝐻 − 𝑌 𝐶 𝐻 | 0.071 | 0.118 | -0.075 |",
       "stats_page": 42,
@@ -6128,7 +6223,7 @@
       "arm": "C",
       "vs_arm": "C",
       "contrast_type": {
-       "value": "other",
+       "value": "ai_vs_no_ai",
        "proposed": null
       },
       "estimand_type": "not_applicable",
@@ -6149,6 +6244,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: Difference in means — Appendix table providing sole decomposition of follow-up outcome.",
       "stats_quote": "𝑌 𝐶 𝐻 − 𝑌 𝐶 𝐿 | 0.300*** | 0.260*** | 0.208** |",
       "stats_page": 42,
@@ -6288,6 +6385,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: Difference in means — Appendix table providing sole decomposition of follow-up outcome.",
       "stats_quote": "𝑌 𝑇 𝐻 − 𝑌 𝑇 𝐿 | 0.200** | 0.141* | 0.211** |",
       "stats_page": 42,
@@ -6360,6 +6459,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: Difference in differences — Appendix table providing sole decomposition of follow-up outcome.",
       "stats_quote": "(𝑌 𝑇 𝐻 − 𝑌 𝐶 𝐻 ) − (𝑌 𝑇 𝐿 − 𝑌 𝐶 𝐿 ) | -0.100 | -0.119 | 0.003 |",
       "stats_page": 42,
@@ -6384,21 +6485,6 @@
      "found": 3,
      "of": 3,
      "alt": {}
-    },
-    "task_label_d": "problem_solving_reasoning",
-    "task_label_runs": {
-     "found": 2,
-     "of": 3,
-     "alt": {
-      "task_label": [
-       [
-        "problem_solving_reasoning",
-        1
-       ]
-      ]
-     },
-     "settled_by": "third run",
-     "confidence": 0.7
     }
    }
   ],
@@ -6483,8 +6569,7 @@
    "path": "study.incentivized",
    "quote": "solving task",
    "page": 2,
-   "check": "snapped",
-   "model_quote": "complete an incentivized business problem-solving task"
+   "check": "page"
   },
   {
    "path": "study.focus_topic",
@@ -8437,18 +8522,6 @@
    "message": "vs_arm equals arm"
   },
   {
-   "path": "tasks[0].results[7].contrast_type",
-   "code": "other_without_term",
-   "severity": "warn",
-   "message": "contrast_type is other without a proposed term"
-  },
-  {
-   "path": "tasks[0].results[8].contrast_type",
-   "code": "other_without_term",
-   "severity": "warn",
-   "message": "contrast_type is other without a proposed term"
-  },
-  {
    "path": "tasks[0].results[10].contrast_type",
    "code": "other_without_term",
    "severity": "warn",
@@ -8461,19 +8534,7 @@
    "message": "contrast_type is other without a proposed term"
   },
   {
-   "path": "tasks[0].results[19].contrast_type",
-   "code": "other_without_term",
-   "severity": "warn",
-   "message": "contrast_type is other without a proposed term"
-  },
-  {
    "path": "tasks[0].results[21].contrast_type",
-   "code": "other_without_term",
-   "severity": "warn",
-   "message": "contrast_type is other without a proposed term"
-  },
-  {
-   "path": "tasks[0].results[28].contrast_type",
    "code": "other_without_term",
    "severity": "warn",
    "message": "contrast_type is other without a proposed term"
@@ -8485,19 +8546,7 @@
    "message": "contrast_type is other without a proposed term"
   },
   {
-   "path": "tasks[0].results[37].contrast_type",
-   "code": "other_without_term",
-   "severity": "warn",
-   "message": "contrast_type is other without a proposed term"
-  },
-  {
    "path": "tasks[0].results[39].contrast_type",
-   "code": "other_without_term",
-   "severity": "warn",
-   "message": "contrast_type is other without a proposed term"
-  },
-  {
-   "path": "tasks[0].results[46].contrast_type",
    "code": "other_without_term",
    "severity": "warn",
    "message": "contrast_type is other without a proposed term"
@@ -8509,10 +8558,22 @@
    "message": "contrast_type is other without a proposed term"
   },
   {
+   "path": "tasks[0].results[50].outcome_class",
+   "code": "not_in_options",
+   "severity": "fail",
+   "message": "'learning' is not a category of outcome_class"
+  },
+  {
    "path": "tasks[0].results[50].finding_type",
    "code": "other_without_term",
    "severity": "warn",
    "message": "finding_type is other without a proposed term"
+  },
+  {
+   "path": "tasks[0].results[51].outcome_class",
+   "code": "not_in_options",
+   "severity": "fail",
+   "message": "'learning' is not a category of outcome_class"
   },
   {
    "path": "tasks[0].results[51].finding_type",
@@ -8521,10 +8582,22 @@
    "message": "finding_type is other without a proposed term"
   },
   {
+   "path": "tasks[0].results[52].outcome_class",
+   "code": "not_in_options",
+   "severity": "fail",
+   "message": "'learning' is not a category of outcome_class"
+  },
+  {
    "path": "tasks[0].results[52].finding_type",
    "code": "other_without_term",
    "severity": "warn",
    "message": "finding_type is other without a proposed term"
+  },
+  {
+   "path": "tasks[0].results[53].outcome_class",
+   "code": "not_in_options",
+   "severity": "fail",
+   "message": "'learning' is not a category of outcome_class"
   },
   {
    "path": "tasks[0].results[53].finding_type",
@@ -8533,10 +8606,22 @@
    "message": "finding_type is other without a proposed term"
   },
   {
+   "path": "tasks[0].results[54].outcome_class",
+   "code": "not_in_options",
+   "severity": "fail",
+   "message": "'learning' is not a category of outcome_class"
+  },
+  {
    "path": "tasks[0].results[54].finding_type",
    "code": "other_without_term",
    "severity": "warn",
    "message": "finding_type is other without a proposed term"
+  },
+  {
+   "path": "tasks[0].results[55].outcome_class",
+   "code": "not_in_options",
+   "severity": "fail",
+   "message": "'learning' is not a category of outcome_class"
   },
   {
    "path": "tasks[0].results[55].finding_type",
@@ -8545,10 +8630,22 @@
    "message": "finding_type is other without a proposed term"
   },
   {
+   "path": "tasks[0].results[56].outcome_class",
+   "code": "not_in_options",
+   "severity": "fail",
+   "message": "'learning' is not a category of outcome_class"
+  },
+  {
    "path": "tasks[0].results[56].finding_type",
    "code": "other_without_term",
    "severity": "warn",
    "message": "finding_type is other without a proposed term"
+  },
+  {
+   "path": "tasks[0].results[57].outcome_class",
+   "code": "not_in_options",
+   "severity": "fail",
+   "message": "'learning' is not a category of outcome_class"
   },
   {
    "path": "tasks[0].results[57].finding_type",
@@ -8557,10 +8654,10 @@
    "message": "finding_type is other without a proposed term"
   },
   {
-   "path": "tasks[0].results[57].contrast_type",
-   "code": "other_without_term",
-   "severity": "warn",
-   "message": "contrast_type is other without a proposed term"
+   "path": "tasks[0].results[58].outcome_class",
+   "code": "not_in_options",
+   "severity": "fail",
+   "message": "'learning' is not a category of outcome_class"
   },
   {
    "path": "tasks[0].results[58].finding_type",
@@ -8569,16 +8666,22 @@
    "message": "finding_type is other without a proposed term"
   },
   {
-   "path": "tasks[0].results[58].contrast_type",
-   "code": "other_without_term",
-   "severity": "warn",
-   "message": "contrast_type is other without a proposed term"
+   "path": "tasks[0].results[59].outcome_class",
+   "code": "not_in_options",
+   "severity": "fail",
+   "message": "'learning' is not a category of outcome_class"
   },
   {
    "path": "tasks[0].results[59].finding_type",
    "code": "other_without_term",
    "severity": "warn",
    "message": "finding_type is other without a proposed term"
+  },
+  {
+   "path": "tasks[0].results[60].outcome_class",
+   "code": "not_in_options",
+   "severity": "fail",
+   "message": "'learning' is not a category of outcome_class"
   },
   {
    "path": "tasks[0].results[60].finding_type",
@@ -8593,6 +8696,12 @@
    "message": "contrast_type is other without a proposed term"
   },
   {
+   "path": "tasks[0].results[61].outcome_class",
+   "code": "not_in_options",
+   "severity": "fail",
+   "message": "'learning' is not a category of outcome_class"
+  },
+  {
    "path": "tasks[0].results[61].finding_type",
    "code": "other_without_term",
    "severity": "warn",
@@ -8605,10 +8714,22 @@
    "message": "contrast_type is other without a proposed term"
   },
   {
+   "path": "tasks[0].results[62].outcome_class",
+   "code": "not_in_options",
+   "severity": "fail",
+   "message": "'learning' is not a category of outcome_class"
+  },
+  {
    "path": "tasks[0].results[62].finding_type",
    "code": "other_without_term",
    "severity": "warn",
    "message": "finding_type is other without a proposed term"
+  },
+  {
+   "path": "tasks[0].results[63].outcome_class",
+   "code": "not_in_options",
+   "severity": "fail",
+   "message": "'learning' is not a category of outcome_class"
   },
   {
    "path": "tasks[0].results[63].finding_type",
@@ -8617,10 +8738,22 @@
    "message": "finding_type is other without a proposed term"
   },
   {
+   "path": "tasks[0].results[64].outcome_class",
+   "code": "not_in_options",
+   "severity": "fail",
+   "message": "'learning' is not a category of outcome_class"
+  },
+  {
    "path": "tasks[0].results[64].finding_type",
    "code": "other_without_term",
    "severity": "warn",
    "message": "finding_type is other without a proposed term"
+  },
+  {
+   "path": "tasks[0].results[65].outcome_class",
+   "code": "not_in_options",
+   "severity": "fail",
+   "message": "'learning' is not a category of outcome_class"
   },
   {
    "path": "tasks[0].results[65].finding_type",
@@ -8629,10 +8762,22 @@
    "message": "finding_type is other without a proposed term"
   },
   {
+   "path": "tasks[0].results[66].outcome_class",
+   "code": "not_in_options",
+   "severity": "fail",
+   "message": "'learning' is not a category of outcome_class"
+  },
+  {
    "path": "tasks[0].results[66].finding_type",
    "code": "other_without_term",
    "severity": "warn",
    "message": "finding_type is other without a proposed term"
+  },
+  {
+   "path": "tasks[0].results[67].outcome_class",
+   "code": "not_in_options",
+   "severity": "fail",
+   "message": "'learning' is not a category of outcome_class"
   },
   {
    "path": "tasks[0].results[67].finding_type",
@@ -8641,10 +8786,22 @@
    "message": "finding_type is other without a proposed term"
   },
   {
+   "path": "tasks[0].results[68].outcome_class",
+   "code": "not_in_options",
+   "severity": "fail",
+   "message": "'learning' is not a category of outcome_class"
+  },
+  {
    "path": "tasks[0].results[68].finding_type",
    "code": "other_without_term",
    "severity": "warn",
    "message": "finding_type is other without a proposed term"
+  },
+  {
+   "path": "tasks[0].results[69].outcome_class",
+   "code": "not_in_options",
+   "severity": "fail",
+   "message": "'learning' is not a category of outcome_class"
   },
   {
    "path": "tasks[0].results[69].finding_type",
@@ -8653,16 +8810,22 @@
    "message": "finding_type is other without a proposed term"
   },
   {
-   "path": "tasks[0].results[69].contrast_type",
-   "code": "other_without_term",
-   "severity": "warn",
-   "message": "contrast_type is other without a proposed term"
+   "path": "tasks[0].results[70].outcome_class",
+   "code": "not_in_options",
+   "severity": "fail",
+   "message": "'learning' is not a category of outcome_class"
   },
   {
    "path": "tasks[0].results[70].finding_type",
    "code": "other_without_term",
    "severity": "warn",
    "message": "finding_type is other without a proposed term"
+  },
+  {
+   "path": "tasks[0].results[71].outcome_class",
+   "code": "not_in_options",
+   "severity": "fail",
+   "message": "'learning' is not a category of outcome_class"
   },
   {
    "path": "tasks[0].results[71].finding_type",
@@ -8677,10 +8840,22 @@
    "message": "contrast_type is other without a proposed term"
   },
   {
+   "path": "tasks[0].results[72].outcome_class",
+   "code": "not_in_options",
+   "severity": "fail",
+   "message": "'learning' is not a category of outcome_class"
+  },
+  {
    "path": "tasks[0].results[72].finding_type",
    "code": "other_without_term",
    "severity": "warn",
    "message": "finding_type is other without a proposed term"
+  },
+  {
+   "path": "tasks[0].results[73].outcome_class",
+   "code": "not_in_options",
+   "severity": "fail",
+   "message": "'learning' is not a category of outcome_class"
   },
   {
    "path": "tasks[0].results[73].finding_type",
@@ -8689,10 +8864,22 @@
    "message": "finding_type is other without a proposed term"
   },
   {
+   "path": "tasks[0].results[74].outcome_class",
+   "code": "not_in_options",
+   "severity": "fail",
+   "message": "'learning' is not a category of outcome_class"
+  },
+  {
    "path": "tasks[0].results[74].finding_type",
    "code": "other_without_term",
    "severity": "warn",
    "message": "finding_type is other without a proposed term"
+  },
+  {
+   "path": "tasks[0].results[75].outcome_class",
+   "code": "not_in_options",
+   "severity": "fail",
+   "message": "'learning' is not a category of outcome_class"
   },
   {
    "path": "tasks[0].results[75].finding_type",
@@ -8701,10 +8888,22 @@
    "message": "finding_type is other without a proposed term"
   },
   {
+   "path": "tasks[0].results[76].outcome_class",
+   "code": "not_in_options",
+   "severity": "fail",
+   "message": "'learning' is not a category of outcome_class"
+  },
+  {
    "path": "tasks[0].results[76].finding_type",
    "code": "other_without_term",
    "severity": "warn",
    "message": "finding_type is other without a proposed term"
+  },
+  {
+   "path": "tasks[0].results[77].outcome_class",
+   "code": "not_in_options",
+   "severity": "fail",
+   "message": "'learning' is not a category of outcome_class"
   },
   {
    "path": "tasks[0].results[77].finding_type",
@@ -8713,22 +8912,34 @@
    "message": "finding_type is other without a proposed term"
   },
   {
+   "path": "tasks[0].results[78].outcome_class",
+   "code": "not_in_options",
+   "severity": "fail",
+   "message": "'learning' is not a category of outcome_class"
+  },
+  {
    "path": "tasks[0].results[78].finding_type",
    "code": "other_without_term",
    "severity": "warn",
    "message": "finding_type is other without a proposed term"
   },
   {
-   "path": "tasks[0].results[78].contrast_type",
-   "code": "other_without_term",
-   "severity": "warn",
-   "message": "contrast_type is other without a proposed term"
+   "path": "tasks[0].results[79].outcome_class",
+   "code": "not_in_options",
+   "severity": "fail",
+   "message": "'learning' is not a category of outcome_class"
   },
   {
    "path": "tasks[0].results[79].finding_type",
    "code": "other_without_term",
    "severity": "warn",
    "message": "finding_type is other without a proposed term"
+  },
+  {
+   "path": "tasks[0].results[80].outcome_class",
+   "code": "not_in_options",
+   "severity": "fail",
+   "message": "'learning' is not a category of outcome_class"
   },
   {
    "path": "tasks[0].results[80].finding_type",
@@ -8741,6 +8952,12 @@
    "code": "other_without_term",
    "severity": "warn",
    "message": "contrast_type is other without a proposed term"
+  },
+  {
+   "path": "tasks[0].results[81].outcome_class",
+   "code": "not_in_options",
+   "severity": "fail",
+   "message": "'learning' is not a category of outcome_class"
   },
   {
    "path": "tasks[0].results[81].finding_type",
@@ -9245,12 +9462,6 @@
    "path": "tasks[0].arms[1].ai_model",
    "code": "runs_wording",
    "message": "free text worded differently: OpenAI's GPT-4.1 | OpenAI’s GPT-4.1 | OpenAI’s GPT-4.1 model"
-  },
-  {
-   "severity": "info",
-   "path": "tasks[0].task_label",
-   "code": "task_label_by_third_run",
-   "message": "advising_recommending by 2 of 3 runs (problem_solving_reasoning, advising_recommending, advising_recommending)"
   }
  ],
  "stability": {

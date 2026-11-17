@@ -34,6 +34,7 @@ from ..paths import LABELING_ARCHIVE  # noqa: E402
 OLD_RUBRIC = LABELING_ARCHIVE / "Classification_Rubric.md"
 PRESET = EXTRACTION / "metalens_preset" / "genai-work-extraction.json"
 PROMPT = EXTRACTION / "prompts" / "extract.md"
+DESIGN_CODEBOOK = EXTRACTION / "prompts" / "design_codebook.md"      # the design pass's codebook, for the record (split.py builds it in memory)
 
 TYPE_WORD = {"string": "text, one line", "text": "text", "integer": "integer", "number": "number",
              "boolean": "true / false", "enum": "one category", "multi": "several categories",
@@ -56,9 +57,9 @@ def _option_lines(v):
     return out
 
 
-def variables_md():
+def variables_md(levels=None):
     out = []
-    for lvl in T.LEVELS:
+    for lvl in (levels or T.LEVELS):
         out.append(f"### {T.LEVEL_TITLE[lvl]}\n")
         for v in T.by_level(lvl):
             kind = TYPE_WORD[v["type"]]
@@ -90,15 +91,17 @@ def variables_md():
     return "\n".join(out)
 
 
-def stages_md():
+def stages_md(ids=None):
     """The stages the record is built in, each with its instruction and its fields: the coder's
-    panels, the model's order and this text are one list (taxonomy.STAGES)."""
+    panels, the model's order and this text are one list (taxonomy.STAGES). `ids`: a subset."""
     out = ["## Stages\n",
            "The record is built in six stages, in the order a paper is read. Each stage names the fields of one "
            "level (the task stages also the arms and outcomes under each task) and opens with its instruction; the reader's "
            "items that bear on the stage's fields are its evidence. The model fills the record in this order; a "
            "coder works through the stages in Metalens.\n"]
     for letter, st in zip(T.STAGE_LETTERS, T.STAGES):
+        if ids is not None and st["id"] not in ids:
+            continue
         kids = st.get("children") or []
         under = ", then " + " and ".join(c["level"] + "s" for c in kids) + " under each" if kids else ""
         out.append(f"### {letter}. {st['label']} ({st['level']}{under})\n")
@@ -107,6 +110,24 @@ def stages_md():
         for c in kids:
             out.append(f"Per {c['level']}: " + ", ".join(f"`{f}`" for f in c["fields"]) + "\n")
     return "\n".join(out)
+
+
+def design_codebook_md():
+    """The codebook of the design pass (pass d of scripts/extraction/split.py): the stages that fill study, task and
+    arm variables, those three levels' variables, and the rules without the sections on which papers and on the
+    result rows, which that pass never fills (17 Nov 2026: the full codebook was 85k characters, a third of them
+    about fields the pass does not fill)."""
+    rules = RULES.read_text(encoding="utf-8")
+    keep = []
+    for chunk in re.split(r"(?m)^(?=## )", rules):
+        title = chunk.splitlines()[0][3:].strip() if chunk.startswith("## ") else None
+        if title not in ("Which papers", "Result rows"):
+            keep.append(chunk)
+    head = ("# Codebook — data extraction (Work experiments), the design pass\n\n"
+            "The design pass fills the study variables, then each task's variables and each arm's, for the tasks and arms "
+            "listed in the user message (ids fixed, the reference arm's control type given). The outcomes and the result "
+            "rows are filled by other passes and are not described here.\n\n")
+    return head + stages_md(("design", "define", "label")) + "\n## Variables\n\n" + variables_md(("study", "task", "arm")) + "\n" + "".join(keep)
 
 
 def codebook_md():
@@ -236,7 +257,9 @@ def main() -> int:
     CODEBOOK.write_text(codebook_md(), encoding="utf-8")
     RUBRIC.write_text(rubric_md(), encoding="utf-8")
     VERSIONS.write_text(versions_md(), encoding="utf-8")
-    print(f"wrote {CODEBOOK.relative_to(ROOT)}, {RUBRIC.relative_to(ROOT)}, {VERSIONS.relative_to(ROOT)} "
+    DESIGN_CODEBOOK.parent.mkdir(parents=True, exist_ok=True)
+    DESIGN_CODEBOOK.write_text(design_codebook_md(), encoding="utf-8")
+    print(f"wrote {CODEBOOK.relative_to(ROOT)}, {RUBRIC.relative_to(ROOT)}, {VERSIONS.relative_to(ROOT)}, {DESIGN_CODEBOOK.relative_to(ROOT)} "
           f"(schema {T.schema_hash()})")
     if a.check:
         return 1 if check() else 0

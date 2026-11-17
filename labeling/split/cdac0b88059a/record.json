@@ -6,8 +6,9 @@
  "model": "gemini-3.1-pro-preview",
  "prompt_hash": "6c23d30a34",
  "run": null,
- "schema_hash": "b5d92dfcbc",
- "extracted_at": "2026-11-04 05:38",
+ "schema_hash": "b5ed1ca67c",
+ "extracted_at": "2026-11-17 02:06",
+ "rescored": true,
  "abstract_withheld": true,
  "n_tasks": 1,
  "n_arms": 2,
@@ -21,6 +22,9 @@
   "referenced": 8,
   "ratio": 0.8888888888888888
  },
+ "unmatched_reasons": {
+  "unstated": 27
+ },
  "usage": {
   "input_tokens": 162996,
   "output_tokens": 35854,
@@ -33,7 +37,7 @@
     "quote": "increases the productivity of agents by 14%, as measured by the number of customer issues they are able to resolve per hour",
     "page": 3,
     "model_quote": "increases the productivity of agents, as measured by the number of customer issues they are able to resolve per hour.",
-    "_check": "snapped"
+    "_check": "page"
    },
    "research_design": {
     "value": "natural_experiment",
@@ -125,7 +129,7 @@
     "quote": "increases the productivity of agents by 14%, as measured by the number of customer issues they are able to resolve",
     "page": 3,
     "model_quote": "increases the productivity of agents, as measured by the number of customer issues they are able to resolve",
-    "_check": "snapped"
+    "_check": "page"
    },
    "study_notes": "The staggered deployment essentially constitutes a natural experiment evaluated primarily through an event-study difference-in-differences approach.",
    "confidence": {
@@ -164,8 +168,7 @@
      "quote": "answering technical support questions from US-based small business owners.",
      "page": 9,
      "proposed": null,
-     "_check": "elsewhere",
-     "source": "task card"
+     "_check": "elsewhere"
     },
     "soc_major_group": {
      "value": "43",
@@ -178,7 +181,7 @@
      "quote": "requires a combination of detailed product knowledge, problem solving skills, and the ability to deal with frustrated customers",
      "page": 12,
      "model_quote": "The job requires a combination of detailed product knowledge, problem solving skills, and the ability to deal with frustrated customers.",
-     "_check": "snapped"
+     "_check": "page"
     },
     "task_embodiment": {
      "value": "remote",
@@ -191,7 +194,7 @@
      "quote": "requires a combination of detailed product knowledge, problem solving skills, and the ability to deal with frustrated customers",
      "page": 12,
      "model_quote": "The job requires a combination of detailed product knowledge, problem solving skills, and the ability to deal with frustrated customers.",
-     "_check": "snapped"
+     "_check": "page"
     },
     "goal_path_specification": {
      "value": "Agents must identify the underlying technical issue, determine the proper sequence of actions, and manage customer sentiment simultaneously.",
@@ -518,11 +521,10 @@
       },
       "arm_notes": null,
       "ai_model": {
-       "value": "Generative Pre-trained Transformer (GPT)",
+       "value": "GPT family of large language models developed by OpenAI",
        "quote": "recent version of the Generative Pre-trained Transformer (GPT) family of large language models developed by OpenAI",
        "page": 2,
-       "_check": "elsewhere",
-       "settled_by": "r2"
+       "_check": "elsewhere"
       },
       "ai_role": {
        "value": "other",
@@ -694,6 +696,8 @@
       "p_value": null,
       "p_reported": "***",
       "is_main": false,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "robustness: Year Month FE, Location FE",
       "stats_quote": "0.468*** | In Column 1, we show that, controlling for time and location fixed effects, access to AI recommendations increases resolutions per hour by 0.47 chats, up 22.2% from an average of 2.12.",
       "stats_page": 16,
@@ -783,6 +787,8 @@
       "p_value": null,
       "p_reported": "***",
       "is_main": false,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "robustness: Year Month FE, Location FE, Agent FE",
       "stats_quote": "0.371***",
       "stats_page": 54,
@@ -868,6 +874,8 @@
       "p_value": null,
       "p_reported": "***",
       "is_main": false,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "supporting: Year Month FE, Location FE, Agent FE, Agent Tenure FE",
       "stats_quote": "0.301*** | As we add controls, our effects fall slightly, so that, with agent and tenure fixed effects, we find that the deployment of AI increases RPH by 0.30 chats or 13.8%.",
       "stats_page": 16,
@@ -951,6 +959,8 @@
       "p_value": null,
       "p_reported": "***",
       "is_main": false,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "robustness: Log, Year Month FE, Location FE",
       "stats_quote": "0.221***",
       "stats_page": 54,
@@ -1030,6 +1040,8 @@
       "p_value": null,
       "p_reported": "***",
       "is_main": false,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "robustness: Log, Year Month FE, Location FE, Agent FE",
       "stats_quote": "0.180***",
       "stats_page": 54,
@@ -1109,6 +1121,8 @@
       "p_value": null,
       "p_reported": "***",
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: Log, Year Month FE, Location FE, Agent FE, Agent Tenure FE — The preferred specification cited in the abstract as the main productivity effect (14%).",
       "stats_quote": "0.138*** | We find that access to AI assistance increases the productivity of agents by 14%, as measured by the number of customer issues they are able to resolve per hour.",
       "stats_page": 3,
@@ -1185,6 +1199,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": false,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "robustness: TWFE-OLS",
       "stats_quote": "0.137",
       "stats_page": 67,
@@ -1257,6 +1273,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": false,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "robustness: Borusyak-Jaravel-Spiess",
       "stats_quote": "0.257",
       "stats_page": 67,
@@ -1329,6 +1347,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": false,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "robustness: Callaway-Sant’Anna",
       "stats_quote": "0.239",
       "stats_page": 67,
@@ -1401,6 +1421,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": false,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "robustness: DeChaisemartin-D’Haultfoeuille",
       "stats_quote": "0.116",
       "stats_page": 67,
@@ -1473,6 +1495,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": false,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "robustness: Sun-Abraham",
       "stats_quote": "0.237",
       "stats_page": 67,
@@ -1616,6 +1640,8 @@
       "p_value": null,
       "p_reported": "***",
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: Year Month FE, Location FE, Agent FE, Agent Tenure FE — This is the primary specification for average handle time cited directly in the text.",
       "stats_quote": "-3.750*** | Column 1 documents a 3.8 minute decrease in the average duration of customer chats, a 9% decline from the baseline mean (shorter handle times are generally considered better).",
       "stats_page": 16,
@@ -1705,6 +1731,8 @@
       "p_value": null,
       "p_reported": "***",
       "is_main": false,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "supporting: Log, Year Month FE, Location FE, Agent FE, Agent Tenure FE",
       "stats_quote": "-0.0851***",
       "stats_page": 55,
@@ -1855,6 +1883,8 @@
       "p_value": null,
       "p_reported": "***",
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: Year Month FE, Location FE, Agent FE, Agent Tenure FE — Cited in text for chats per hour.",
       "stats_quote": "0.366*** | Next, Column 2 indicates a 0.37 unit increase in the number of chats that an agent can handle per hour.",
       "stats_page": 16,
@@ -1944,6 +1974,8 @@
       "p_value": null,
       "p_reported": "***",
       "is_main": false,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "supporting: Log, Year Month FE, Location FE, Agent FE, Agent Tenure FE",
       "stats_quote": "0.149***",
       "stats_page": 55,
@@ -2094,6 +2126,8 @@
       "p_value": null,
       "p_reported": "*",
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: Year Month FE, Location FE, Agent FE, Agent Tenure FE — Cited in text for resolution rates.",
       "stats_quote": "0.0128* | Column 3 of Table3 indicates a small 1.3 percentage point increase in chat resolution rates, significant at the 10% level.",
       "stats_page": 16,
@@ -2183,6 +2217,8 @@
       "p_value": null,
       "p_reported": "*",
       "is_main": false,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "supporting: Log, Year Month FE, Location FE, Agent FE, Agent Tenure FE",
       "stats_quote": "0.00973*",
       "stats_page": 55,
@@ -2329,6 +2365,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: Year Month FE, Location FE, Agent FE, Agent Tenure FE — Primary estimate provided for the net promoter score.",
       "stats_quote": "-0.128",
       "stats_page": 55,
@@ -2414,6 +2452,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": false,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "supporting: Log, Year Month FE, Location FE, Agent FE, Agent Tenure FE",
       "stats_quote": "-0.000406",
       "stats_page": 55,
@@ -2564,6 +2604,8 @@
       "p_value": null,
       "p_reported": "***",
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: Year Month FE, Location FE, Agent FE, Agent Tenure FE — Primary estimate provided for customer sentiment in main text table.",
       "stats_quote": "0.177*** | This effect is economically large: according to Column 1 of Table4, access to AI improves the mean customer sentiments (averaged over an agent-month) by 0.18 points, equivalent to half of a standard deviation.",
       "stats_page": 27,
@@ -2718,6 +2760,8 @@
       "p_value": null,
       "p_reported": "***",
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: Year Month FE, Location FE, Agent FE, Agent Tenure FE — Primary estimate provided for agent sentiment in main text table.",
       "stats_quote": "0.0198*** | Column 2 of Table4 indicates that agent sentiments increase by only 0.02 points or about 1% of a standard deviation.",
       "stats_page": 27,
@@ -2863,6 +2907,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: Event study — Only quantitative estimate provided for this estimand.",
       "stats_quote": "Relative to a baseline rate of approximately 6 percentage points, these coefficients suggest that AI assistance generates an almost 25% decline in customer requests to speak to a manager.",
       "stats_page": 26,
@@ -2997,6 +3043,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: Difference-in-differences for lowest skill quintile — Only numerical estimate provided for the lowest skill quintile subgroup.",
       "stats_quote": "In Panel A, we show that the productivity impact of AI assistance is most pronounced for workers in the lowest skill quintile (leftmost side), who see a .29 log point or 34% increase in resolutions per hour.",
       "stats_page": 15,
@@ -3131,6 +3179,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: Difference-in-differences for least experienced agents — Only numerical estimate provided for the 0 months tenure subgroup.",
       "stats_quote": "Agents with less than 1 month of tenure improve their resolutions per hour by .38 log points or 46% improvement (relative to agents of the same tenure who do not have access to AI assistance).",
       "stats_page": 16,
@@ -3265,6 +3315,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: Difference-in-differences for lowest initial adherence quintile — Only numerical estimate provided for the lowest initial adherence quintile.",
       "stats_quote": "We find a steady and monotonic increase in returns by agent adherence: among agents in the lowest quintile, we still see a 10% gain in productivity",
       "stats_page": 18,
@@ -3399,6 +3451,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: Difference-in-differences for highest initial adherence quintile — Only numerical estimate provided for the highest initial adherence quintile.",
       "stats_quote": "but for agents in the highest quintile, the estimated impact is over twice as high, close to 25%.",
       "stats_page": 18,
@@ -3533,6 +3587,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: Chat level analysis for non-outage periods — Only numerical estimate provided for post-deployment non-outage periods.",
       "stats_quote": "Consistent with our main results, we see an immediate decline in the duration of individual chats by approximately 10% to 15%.",
       "stats_page": 21,
@@ -3667,6 +3723,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: Chat level analysis for outage periods — Only numerical estimate provided for post-deployment outage periods.",
       "stats_quote": "We first note that our estimates are noisy and their magnitude appears larger than for non-outage periods (15% to 25% declines in chat duration).",
       "stats_page": 21,
@@ -3806,6 +3864,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: Mean text similarity comparison — Only quantitative estimate provided for the text similarity gap.",
       "stats_quote": "The magnitude of this change—moving from 0.55 similarity to 0.61 similarity—may appear small, but given that the average within-person similarity for high-skill workers is around 0.67, this result suggests that AI assistance is associated with a substantial narrowing of language gaps.",
       "stats_page": 23,
@@ -3945,6 +4005,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: Difference-in-differences for new agents attrition — Only numerical estimate provided for the attrition rate of new agents.",
       "stats_quote": "The magnitude of this coefficient, around 10 percentage points, translates into a 40% decrease relative to a baseline attrition rate in this group of 25%.",
       "stats_page": 26,
@@ -3983,16 +4045,6 @@
        ]
       ]
      }
-    },
-    "task_label_d": "customer_interaction",
-    "task_label_runs": {
-     "found": 2,
-     "of": 2,
-     "alt": {
-      "task_label": []
-     },
-     "settled_by": "two runs",
-     "confidence": 1.0
     }
    }
   ],
@@ -4017,8 +4069,7 @@
    "path": "study.scale",
    "quote": "increases the productivity of agents by 14%, as measured by the number of customer issues they are able to resolve per hour",
    "page": 3,
-   "check": "snapped",
-   "model_quote": "increases the productivity of agents, as measured by the number of customer issues they are able to resolve per hour."
+   "check": "page"
   },
   {
    "path": "study.research_design",
@@ -4090,8 +4141,7 @@
    "path": "study.focus_dimension",
    "quote": "increases the productivity of agents by 14%, as measured by the number of customer issues they are able to resolve",
    "page": 3,
-   "check": "snapped",
-   "model_quote": "increases the productivity of agents, as measured by the number of customer issues they are able to resolve"
+   "check": "page"
   },
   {
    "path": "tasks[0].task_label",
@@ -4109,8 +4159,7 @@
    "path": "tasks[0].task_structure",
    "quote": "requires a combination of detailed product knowledge, problem solving skills, and the ability to deal with frustrated customers",
    "page": 12,
-   "check": "snapped",
-   "model_quote": "The job requires a combination of detailed product knowledge, problem solving skills, and the ability to deal with frustrated customers."
+   "check": "page"
   },
   {
    "path": "tasks[0].task_embodiment",
@@ -4122,8 +4171,7 @@
    "path": "tasks[0].knowledge_education",
    "quote": "requires a combination of detailed product knowledge, problem solving skills, and the ability to deal with frustrated customers",
    "page": 12,
-   "check": "snapped",
-   "model_quote": "The job requires a combination of detailed product knowledge, problem solving skills, and the ability to deal with frustrated customers."
+   "check": "page"
   },
   {
    "path": "tasks[0].goal_path_specification",

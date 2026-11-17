@@ -1,6 +1,6 @@
 # Split extraction, a trial — Optimizing Vocational English Writing Teaching with Computer-Assisted Feedback: A Big Data Platform Approach (b735897a5d58)
 
-Four passes run 2026-11-04 05:37 with gemini-3.1-pro-preview, prompt version 6c23d30a34+f236623eff; 61,289 input and 60,303 output tokens, about $0.85. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-17 02:06 with gemini-3.1-pro-preview, prompt version 6c23d30a34+afbb8492d2; 61,289 input and 60,303 output tokens, about $0.85. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -17,9 +17,9 @@ Four passes run 2026-11-04 05:37 with gemini-3.1-pro-preview, prompt version 6c2
 |---|---|---|---|---|---|---|---|---|---|
 | C | T1 | yes | no_ai_concurrent | Control Group | traditional manual correction mode without technical support | third-year Business English majors | 118 | p. 4 ✓ “Control Group (n =118; pre-test writing score: M =61.9±9.1; Self-Efficacy Scale score: M =3.1±0.5).” | p. 4 ✓ “the control group adopted the traditional manual correction mode without technical support.” |
 | T1 | T1 |  |  | Experimental Group | VocWriteBench platform with intelligent feedback and strategy recommendation | third-year Business English majors | 126 | p. 4 ✓ “Experimental Group (n=126; pre-test writing score: M =62.3±8.7; Self-Efficacy Scale score: M =3.2±0.6)” | p. 4 ✓ “The experimental group relied on the self-developed VocWriteBench platform, which integrated core modules such as learners’ digital portrait, intelligent feedback generation, and strategy recommen-dation algorithm” |
-| T2 | T1 | yes | no_ai_prior | Pre-intervention baseline | Students' baseline state before the 16-week intervention | Experimental Group students before intervention | 126 | p. 4 ✓ “Experimental Group (n=126; pre-test writing score: M =62.3±8.7; Self-Efficacy Scale score: M =3.2±0.6)” | p. 4 ✓ “Experimental Group (n=126; pre-test writing score: M =62.3±8.7; Self-Efficacy Scale score: M =3.2±0.6)” |
-| T3 | T2 | yes | other_ai | Grammarly | Grammarly's general error correction model | test set of professional writing errors | 2000 | p. 5 ✓ “using a test set of 2,000 professional writing errors with the same distribution as Grammarly’s test set” | p. 5 ✓ “demonstrated that our model achieved an F1 score of 0.926 in scenarios like professional term correction (e.g., [ 10] misuse of stakeholder alignment) and format compliance verification, significantly” |
-| T4 | T2 |  |  | ProWritingBERT | domain-tuned BERT model (ProWritingBERT) | test set of professional writing errors | 2000 | p. 5 ✓ “using a test set of 2,000 professional writing errors with the same distribution as Grammarly’s test set” | p. 5 ✓ “To address the characteristics of professional writing scenarios, we developed a domain-tuned BERT model (ProWritingBERT).” |
+| C2 | T1 | yes | no_ai_prior | Pre-intervention baseline | Students' baseline state before the 16-week intervention | Experimental Group students before intervention | 126 | p. 4 ✓ “Experimental Group (n=126; pre-test writing score: M =62.3±8.7; Self-Efficacy Scale score: M =3.2±0.6)” | p. 4 ✓ “Experimental Group (n=126; pre-test writing score: M =62.3±8.7; Self-Efficacy Scale score: M =3.2±0.6)” |
+| C3 | T2 | yes | other_ai | Grammarly | Grammarly's general error correction model | test set of professional writing errors | 2000 | p. 5 ✓ “using a test set of 2,000 professional writing errors with the same distribution as Grammarly’s test set” | p. 5 ✓ “demonstrated that our model achieved an F1 score of 0.926 in scenarios like professional term correction (e.g., [ 10] misuse of stakeholder alignment) and format compliance verification, significantly” |
+| T2 | T2 |  |  | ProWritingBERT | domain-tuned BERT model (ProWritingBERT) | test set of professional writing errors | 2000 | p. 5 ✓ “using a test set of 2,000 professional writing errors with the same distribution as Grammarly’s test set” | p. 5 ✓ “To address the characteristics of professional writing scenarios, we developed a domain-tuned BERT model (ProWritingBERT).” |
 
 ### Outcomes
 
@@ -39,9 +39,9 @@ Four passes run 2026-11-04 05:37 with gemini-3.1-pro-preview, prompt version 6c2
 | E1 | T1 | T1 vs C | O1 | full sample | post-test | ai_vs_no_ai | itt |  | In the vocational English writing course, Experimental Group versus Control Group on Writing accuracy, for the full sample, at post-test. | p. 4 ✓ “Experimental Group: Post-test scores increased by 37.2% compared to pre-test (pre-test mean=52.6±7.8 vs post-test mean =72.2±6.1), significantly outperforming the control group’s improvement of +12.5%” |
 | E2 | T1 | T1 vs C | O2 | full sample | post-test | ai_vs_no_ai | itt |  | In the vocational English writing course, Experimental Group versus Control Group on Professional term usage, for the full sample, at post-test. | p. 4 ✓ “The experimental group demonstrated a 2.8-fold increase in professional term usage compared to the pre-test (M =3.2 terms per text vs. post-test M=12.1 terms per text), significantly surpassing the control group’s 0.7-fold increase” |
 | E3 | T1 | T1 vs C | O3 | full sample |  | ai_vs_no_ai | itt |  | In the vocational English writing course, Experimental Group versus Control Group on Teacher correction efficiency, for the full sample. | p. 5 ✓ “the experimental group reduced individual correction time from 12.5 minutes in the control group to 4.0 minutes, achieving a 68% time-saving.” |
-| E4 | T1 | T1 vs T2 | O4 | full sample | post-test | pre_vs_post | itt |  | In the vocational English writing course, Experimental Group versus Pre-intervention baseline on Self-efficacy, for the full sample, at post-test. | p. 6 ✓ “self-efficacy scale scores rise from 3.2 to 3.8 (+19.4%, p<0.05), validating the practical value of the “process-capability dual-track optimization” model” |
+| E4 | T1 | T1 vs C2 | O4 | full sample | post-test | pre_vs_post | itt |  | In the vocational English writing course, Experimental Group versus Pre-intervention baseline on Self-efficacy, for the full sample, at post-test. | p. 6 ✓ “self-efficacy scale scores rise from 3.2 to 3.8 (+19.4%, p<0.05), validating the practical value of the “process-capability dual-track optimization” model” |
 | E5 | T1 | T1 vs C | O5 | full sample |  | ai_vs_no_ai | itt |  | In the vocational English writing course, Experimental Group versus Control Group on Strategy adoption rate, for the full sample. | p. 5 ✓ “test based on the two-dimensional adaptation model (Equation 4.2) (Experimental Group n =126, Control Group n =118, Strategy Recommendation as the sole variable) demonstrated a 53% increase in overall adoption rate of algorithmic recommendation strategies” |
-| E6 | T2 | T4 vs T3 | O6 | full sample |  | ai_vs_ai | not_applicable |  | In the Professional writing error correction benchmark, ProWritingBERT versus Grammarly on Model correction accuracy, for the full sample. | p. 5 ✓ “demonstrated that our model achieved an F1 score of 0.926 in scenarios like professional term correction (e.g., [ 10] misuse of stakeholder alignment) and format compliance verification, significantly” |
+| E6 | T2 | T2 vs C3 | O6 | full sample |  | ai_vs_ai | not_applicable |  | In the Professional writing error correction benchmark, ProWritingBERT versus Grammarly on Model correction accuracy, for the full sample. | p. 5 ✓ “demonstrated that our model achieved an F1 score of 0.926 in scenarios like professional term correction (e.g., [ 10] misuse of stakeholder alignment) and format compliance verification, significantly” |
 
 ## b. The exhibits as printed
 
@@ -268,11 +268,11 @@ Chart showing adoption rate differences among teaching strategies.
 | is_agentic | false (p. 4 ✓) |
 | ai_measure | "experimental_access" (p. 4 ✓) |
 
-**Arm T2**
+**Arm C2**
 
 | field | value |
 |---|---|
-| arm_id | "T2" |
+| arm_id | "C2" |
 | arm_label | "Pre-intervention baseline" |
 | is_baseline | true |
 | control_type | "no_ai_prior" (p. 4 ✓) |
@@ -301,11 +301,11 @@ Chart showing adoption rate differences among teaching strategies.
 | task_embodiment | "remote" (p. 5 ✓) |
 | task_notes | "AI benchmark task on a test corpus; no human subjects." |
 
-**Arm T3**
+**Arm C3**
 
 | field | value |
 |---|---|
-| arm_id | "T3" |
+| arm_id | "C3" |
 | arm_label | "Grammarly" |
 | is_baseline | true |
 | control_type | "other_ai" (p. 5 ✓) |
@@ -322,11 +322,11 @@ Chart showing adoption rate differences among teaching strategies.
 | is_agentic | false (p. 5 ✓) |
 | ai_measure | "experimental_access" (p. 5 ✓) |
 
-**Arm T4**
+**Arm T2**
 
 | field | value |
 |---|---|
-| arm_id | "T4" |
+| arm_id | "T2" |
 | arm_label | "ProWritingBERT" |
 | is_baseline | false |
 | control_type | null (p. 5 ✓) |
@@ -357,16 +357,15 @@ Chart showing adoption rate differences among teaching strategies.
 | T1 | T1 | C | Professional term usage | full sample | post-test | main | ✓ | 126 | 12.1 |  | d =0.97 |  | 0.003 | text |
 | T1 | C |  | Teacher correction efficiency | full sample |  | reference | ✓ |  | 12.5 |  |  |  |  | text |
 | T1 | T1 | C | Teacher correction efficiency | full sample |  | main | ✓ |  | 4.0 |  | 68% |  |  | text |
-| T1 | T2 |  | Self-efficacy | full sample | post-test | reference | ✓ |  | 3.2 |  |  |  |  | text |
-| T1 | T1 | T2 | Self-efficacy | full sample | post-test | main | ✓ |  | 3.8 |  | +19.4% |  | p<0.05 | text |
+| T1 | C2 |  | Self-efficacy | full sample | post-test | reference | ✓ |  | 3.2 |  |  |  |  | text |
+| T1 | T1 | C2 | Self-efficacy | full sample | post-test | main | ✓ |  | 3.8 |  | +19.4% |  | p<0.05 | text |
 | T1 | C |  | Strategy adoption rate | full sample |  | reference | ✓ | 118 |  |  |  |  |  | text |
 | T1 | T1 | C | Strategy adoption rate | full sample |  | main | ✓ | 126 |  |  | 53% |  |  | text |
-| T2 | T3 |  | Model correction accuracy | full sample |  | reference | ✓ |  | 0.812 |  |  |  |  | text |
-| T2 | T4 | T3 | Model correction accuracy | full sample |  | main | ✓ |  | 0.926 |  |  |  | p<0.001 | text |
+| T2 | C3 |  | Model correction accuracy | full sample |  | reference | ✓ |  | 0.812 |  |  |  |  | text |
+| T2 | T2 | C3 | Model correction accuracy | full sample |  | main | ✓ |  | 0.926 |  |  |  | p<0.001 | text |
 
-### Checks: 3 failing, 13 warnings
+### Checks: 2 failing, 13 warnings
 
-- **fail** `tasks[0].arms` several_baselines: more than one baseline arm
 - **fail** `tasks[0].arms` n_arm_exceeds_sample: sum of n_arm 370 exceeds sample_size 244
 - **fail** `tasks[1].arms` n_arm_exceeds_sample: sum of n_arm 4000 exceeds sample_size 244
 - **warn** `tasks[0].results[0].stats:n` number_on_page_not_in_quote: n = 118 is on the cited page but not in the quote
@@ -378,10 +377,10 @@ Chart showing adoption rate differences among teaching strategies.
 - **warn** `tasks[1].results[0].measure_kind` other_without_term: measure_kind is other without a proposed term
 - **warn** `tasks[1].results[1].measure_kind` other_without_term: measure_kind is other without a proposed term
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O4
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs T2 on O1
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs T2 on O2
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs T2 on O3
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs T2 on O5
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O3
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O2
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O1
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O5
 
 ## Stability across runs (primary vs r2)
 

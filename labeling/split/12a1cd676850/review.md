@@ -1,6 +1,6 @@
 # Split extraction, a trial — Tracing AI Assistance and AI Agents in Survey Research (12a1cd676850)
 
-Four passes run 2026-11-04 05:27 with gemini-3.1-pro-preview, prompt version 6c23d30a34+f236623eff; 397,423 input and 160,128 output tokens, about $2.72. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-17 02:06 with gemini-3.1-pro-preview, prompt version 6c23d30a34+afbb8492d2; 397,423 input and 160,128 output tokens, about $2.72. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -2059,7 +2059,7 @@ Numbers found on the page: 2/2.
 | T1 | T1 | C | Similarity to AI baseline | Low prior AI familiarity |  | main | ✓ |  |  |  | 0.125 |  |  | text |
 | T1 | T1 | C | Similarity to AI baseline | Low prior AI familiarity |  | main | ✓ |  |  |  | 0.236 |  |  | text |
 
-### Checks: 51 failing, 322 warnings
+### Checks: 27 failing, 322 warnings
 
 - **fail** `study.focus_topic` quote_not_found: quote not found in the PDF text (p. 4): "response authorship as an ongoing measurement problem for survey research"
 - **fail** `study.focus_topic_secondary` quote_not_found: quote not found in the PDF text (p. 4): "response authorship as an ongoing measurement problem for survey research"
@@ -2079,30 +2079,6 @@ Numbers found on the page: 2/2.
 - **fail** `tasks[0].results[91]` duplicate_main: a second main row for the same estimand
 - **fail** `tasks[0].results[107]` duplicate_main: a second main row for the same estimand
 - **fail** `tasks[0].results[110]` duplicate_main: a second main row for the same estimand
-- **fail** `tasks[0].results[1].effect_type` not_in_options: 'difference' is not a category of effect_type
-- **fail** `tasks[0].results[2].effect_type` not_in_options: 'difference' is not a category of effect_type
-- **fail** `tasks[0].results[4].effect_type` not_in_options: 'difference' is not a category of effect_type
-- **fail** `tasks[0].results[5].effect_type` not_in_options: 'difference' is not a category of effect_type
-- **fail** `tasks[0].results[7].effect_type` not_in_options: 'difference' is not a category of effect_type
-- **fail** `tasks[0].results[8].effect_type` not_in_options: 'difference' is not a category of effect_type
-- **fail** `tasks[0].results[9].effect_type` not_in_options: 'difference' is not a category of effect_type
-- **fail** `tasks[0].results[10].effect_type` not_in_options: 'difference' is not a category of effect_type
-- **fail** `tasks[0].results[11].effect_type` not_in_options: 'difference' is not a category of effect_type
-- **fail** `tasks[0].results[12].effect_type` not_in_options: 'difference' is not a category of effect_type
-- **fail** `tasks[0].results[13].effect_type` not_in_options: 'difference' is not a category of effect_type
-- **fail** `tasks[0].results[14].effect_type` not_in_options: 'difference' is not a category of effect_type
-- **fail** `tasks[0].results[16].effect_type` not_in_options: 'difference' is not a category of effect_type
-- **fail** `tasks[0].results[18].effect_type` not_in_options: 'difference' is not a category of effect_type
-- **fail** `tasks[0].results[20].effect_type` not_in_options: 'difference' is not a category of effect_type
-- **fail** `tasks[0].results[22].effect_type` not_in_options: 'difference' is not a category of effect_type
-- **fail** `tasks[0].results[24].effect_type` not_in_options: 'difference' is not a category of effect_type
-- **fail** `tasks[0].results[26].effect_type` not_in_options: 'difference' is not a category of effect_type
-- **fail** `tasks[0].results[28].effect_type` not_in_options: 'difference' is not a category of effect_type
-- **fail** `tasks[0].results[30].effect_type` not_in_options: 'difference' is not a category of effect_type
-- **fail** `tasks[0].results[32].effect_type` not_in_options: 'difference' is not a category of effect_type
-- **fail** `tasks[0].results[34].effect_type` not_in_options: 'difference' is not a category of effect_type
-- **fail** `tasks[0].results[36].effect_type` not_in_options: 'difference' is not a category of effect_type
-- **fail** `tasks[0].results[38].effect_type` not_in_options: 'difference' is not a category of effect_type
 - **fail** `estimates[est_E4_1]` source_cell_mismatch: effect -1.2 is not printed in the cited cell “+3.2 pp” (Table A.3, row “Submitted written response”, column “Retention difference”)
 - **fail** `estimates[est_E5_1]` source_cell_mismatch: effect -2.6 is not printed in the cited cell “+1.4 pp” (Table A.3, row “Final survey completion”, column “Retention difference”)
 - **fail** `estimates[est_E6_1]` source_cell_mismatch: effect -1.6 is not printed in the cited cell “-1.9 pp” (Table A.3, row “Final completion among text submitters”, column “Retention difference”)

@@ -95,7 +95,7 @@
   {
    "quote": "Applicants who chose the human interviewer obtained higher test scores of 3.37 and 49.77 on the language and analytical tests, respectively.",
    "page": 37,
-   "arm_id": "T2",
+   "arm_id": "C2",
    "task_ids": [
     "T5",
     "T1"
@@ -113,7 +113,7 @@
   {
    "quote": "Applicants who selected the AI voice agent scored an average of 3.14 (out of 6) on the language test and 47.54 (out of 100) on the analytical test.",
    "page": 37,
-   "arm_id": "T3",
+   "arm_id": "T2",
    "task_ids": [
     "T5",
     "T1"
@@ -131,7 +131,7 @@
   {
    "quote": "That is, we compare applicants who got assigned the AI voice agent in AI Interviewer with those who chose it in Choice of Interviewer",
    "page": 38,
-   "arm_id": "T4",
+   "arm_id": "C3",
    "task_ids": [
     "T5"
    ],
@@ -873,8 +873,8 @@
    "page": 34,
    "estimand_id": "est_accept_choice",
    "task_id": "T1",
-   "arm_id": "T3",
-   "vs_arm_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
    "outcome_id": "out_accept",
    "subgroup": "applicants who receive job offers in Choice condition",
    "horizon": null,
@@ -1635,8 +1635,8 @@
    "page": 37,
    "estimand_id": "est_lang_choice",
    "task_id": "T5",
-   "arm_id": "T3",
-   "vs_arm_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
    "outcome_id": "out_lang",
    "subgroup": "applicants in Choice condition",
    "horizon": null,
@@ -1654,8 +1654,8 @@
    "page": 37,
    "estimand_id": "est_anal_choice",
    "task_id": "T5",
-   "arm_id": "T3",
-   "vs_arm_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
    "outcome_id": "out_anal",
    "subgroup": "applicants in Choice condition",
    "horizon": null,
@@ -1673,72 +1673,76 @@
    "page": 38,
    "estimand_id": "est_lang_ai_ass",
    "task_id": "T5",
-   "arm_id": "T3",
-   "vs_arm_id": "T4",
+   "arm_id": "T2",
+   "vs_arm_id": "C3",
    "outcome_id": "out_lang",
    "subgroup": "applicants assigned to or choosing AI",
    "horizon": null,
-   "contrast_type": "other",
+   "contrast_type": "ai_vs_ai",
    "estimand_type": "not_applicable",
    "exhibits": [
     "Table B.16"
    ],
    "statement": "In Completing standardized tests, Choice of AI versus Assigned AI on Language test score, for applicants assigned to or choosing AI.",
-   "check": "elsewhere"
+   "check": "elsewhere",
+   "contrast_type_model": "other"
   },
   {
    "quote": "We regress on test scores a dummy that is equal to one if the applicant has chosen the respective interviewer and zero if the applicant got assigned the interviewer. We find that applicants who choose AI have lower test scores than those assigned to it",
    "page": 38,
    "estimand_id": "est_anal_ai_ass",
    "task_id": "T5",
-   "arm_id": "T3",
-   "vs_arm_id": "T4",
+   "arm_id": "T2",
+   "vs_arm_id": "C3",
    "outcome_id": "out_anal",
    "subgroup": "applicants assigned to or choosing AI",
    "horizon": null,
-   "contrast_type": "other",
+   "contrast_type": "ai_vs_ai",
    "estimand_type": "not_applicable",
    "exhibits": [
     "Table B.16"
    ],
    "statement": "In Completing standardized tests, Choice of AI versus Assigned AI on Analytical test score, for applicants assigned to or choosing AI.",
-   "check": "elsewhere"
+   "check": "elsewhere",
+   "contrast_type_model": "other"
   },
   {
    "quote": "whereas applicants who choose the human interviewer have higher test scores.",
    "page": 38,
    "estimand_id": "est_lang_hum_ass",
    "task_id": "T5",
-   "arm_id": "T2",
+   "arm_id": "C2",
    "vs_arm_id": "C",
    "outcome_id": "out_lang",
    "subgroup": "applicants assigned to or choosing human",
    "horizon": null,
-   "contrast_type": "other",
+   "contrast_type": "ai_vs_no_ai",
    "estimand_type": "not_applicable",
    "exhibits": [
     "Table B.16"
    ],
    "statement": "In Completing standardized tests, Choice of Human versus Human Interviewer on Language test score, for applicants assigned to or choosing human.",
-   "check": "elsewhere"
+   "check": "elsewhere",
+   "contrast_type_model": "other"
   },
   {
    "quote": "whereas applicants who choose the human interviewer have higher test scores.",
    "page": 38,
    "estimand_id": "est_anal_hum_ass",
    "task_id": "T5",
-   "arm_id": "T2",
+   "arm_id": "C2",
    "vs_arm_id": "C",
    "outcome_id": "out_anal",
    "subgroup": "applicants assigned to or choosing human",
    "horizon": null,
-   "contrast_type": "other",
+   "contrast_type": "ai_vs_no_ai",
    "estimand_type": "not_applicable",
    "exhibits": [
     "Table B.16"
    ],
    "statement": "In Completing standardized tests, Choice of Human versus Human Interviewer on Analytical test score, for applicants assigned to or choosing human.",
-   "check": "elsewhere"
+   "check": "elsewhere",
+   "contrast_type_model": "other"
   },
   {
    "quote": "we interact the number of interviews reviewed with a treatment dummy. We find a significant and positive interaction effect",

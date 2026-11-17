@@ -6,8 +6,9 @@
  "model": "gemini-3.1-pro-preview",
  "prompt_hash": "6c23d30a34",
  "run": null,
- "schema_hash": "b5d92dfcbc",
- "extracted_at": "2026-11-04 05:37",
+ "schema_hash": "b5ed1ca67c",
+ "extracted_at": "2026-11-17 02:04",
+ "rescored": true,
  "abstract_withheld": true,
  "n_tasks": 2,
  "n_arms": 4,
@@ -21,6 +22,7 @@
   "referenced": 8,
   "ratio": 0.2857142857142857
  },
+ "unmatched_reasons": {},
  "usage": {
   "input_tokens": 147077,
   "output_tokens": 36220,
@@ -183,8 +185,7 @@
      "quote": "Second, they provide medical advice based on physicians’ similar historical cases, partially transforming medical consultations from opaque credence goods into more assessable experiences.",
      "page": 2,
      "proposed": null,
-     "_check": "page",
-     "source": "task card"
+     "_check": "page"
     },
     "soc_major_group": {
      "value": "29",
@@ -416,11 +417,10 @@
       },
       "arm_notes": "The AI is embedded in the physician's profile and interacts directly with prospective patients.",
       "ai_model": {
-       "value": "LLM-based architecture",
+       "value": "physician-specific AI assistants",
        "quote": "Since January 2025, this platform has introduced AI assistants as a new feature. Built on an LLM-based architecture, these AI assistants are physician-specific agents",
        "page": 6,
-       "_check": "page",
-       "settled_by": "r2"
+       "_check": "page"
       },
       "ai_role": {
        "value": "other",
@@ -577,6 +577,8 @@
       "p_value": null,
       "p_reported": "**",
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: Full samples, baseline DID with Physician FE and Time FE — It is the primary specification assessing the baseline effect of AI assistants on consultation volume in the full sample, as highlighted in the text.",
       "stats_quote": "Treat 3 Post | 0.036** | 0.138** | Specifically, physicians with AI assistants experience a 3.6% increase in consultation volume compared to those without one after the feature was introduced.",
       "stats_page": 10,
@@ -653,6 +655,8 @@
       "p_value": null,
       "p_reported": "**",
       "is_main": false,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "robustness: Matched samples (PSM-DID) with Physician FE and Time FE",
       "stats_quote": "Treat 3 Post | 0.036** | 0.138**",
       "stats_page": 11,
@@ -732,6 +736,8 @@
       "p_value": null,
       "p_reported": "**",
       "is_main": false,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "robustness: LA-PSM matched sample with Physician FE and Time FE",
       "stats_quote": "Treat 3 Post | 0.098** | 0.121* | 0.054* | 0.183*** | 0.035* | 0.026*",
       "stats_page": 14,
@@ -811,6 +817,8 @@
       "p_value": null,
       "p_reported": "*",
       "is_main": false,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "robustness: One-to-one matched sample with Physician FE and Time FE",
       "stats_quote": "Treat 3 Post | 0.098** | 0.121* | 0.054* | 0.183*** | 0.035* | 0.026*",
       "stats_page": 14,
@@ -908,6 +916,8 @@
       "p_value": null,
       "p_reported": "*",
       "is_main": false,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "robustness: CEM matched sample with Physician FE and Time FE",
       "stats_quote": "Treat 3 Post | 0.098** | 0.121* | 0.054* | 0.183*** | 0.035* | 0.026*",
       "stats_page": 14,
@@ -1067,6 +1077,8 @@
       "p_value": null,
       "p_reported": "***",
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: Alternative dependent variable (RevVol) with full sample, Physician FE and Time FE — Primary specification testing the impact on the alternative performance metric (Monthly review volume).",
       "stats_quote": "Treat 3 Post | 0.098** | 0.121* | 0.054* | 0.183*** | 0.035* | 0.026*",
       "stats_page": 14,
@@ -1158,6 +1170,8 @@
       "p_value": null,
       "p_reported": "*",
       "is_main": false,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "robustness: Full sample with Hospital-Time FE",
       "stats_quote": "Treat 3 Post | 0.098** | 0.121* | 0.054* | 0.183*** | 0.035* | 0.026*",
       "stats_page": 14,
@@ -1230,6 +1244,8 @@
       "p_value": null,
       "p_reported": "*",
       "is_main": false,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "robustness: Full sample using Negative binomial regression",
       "stats_quote": "Treat 3 Post | 0.098** | 0.121* | 0.054* | 0.183*** | 0.035* | 0.026*",
       "stats_page": 14,
@@ -1364,6 +1380,8 @@
       "p_value": null,
       "p_reported": "*",
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: Reputation interaction model with full sample — Primary test examining the moderating role of reputation (Hypothesis 2).",
       "stats_quote": "Treat 3 Post 3 Reputation | 0.072* | | The coefficient for Treat 3 Post 3 Reputation is significantly negative (β 5  0.072, p < 0.1), indicating that the positive effect of AI assistants on consultation volume is attenuated for physicians with higher reputation.",
       "stats_page": 13,
@@ -1502,6 +1520,8 @@
       "p_value": null,
       "p_reported": "**",
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: Knowledge breadth interaction model with full sample — Primary test examining the moderating role of knowledge breadth (Hypothesis 3).",
       "stats_quote": "Treat 3 Post 3 KnowBreadth | | 0.053** | The coefficient for the interaction term Treat 3 Post 3 KnowBreadth is significantly negative (β 5  0.053, p < 0.05), indicating that the positive impact weakens as physician knowledge breadth increases.",
       "stats_page": 13,
@@ -1640,6 +1660,8 @@
       "p_value": null,
       "p_reported": "*",
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: Subsample of male physicians (Gender = 1) — Primary heterogeneity analysis testing the impact of AI on the male physician subsample.",
       "stats_quote": "Treat 3 Post | 0.036* | 0.033 | 0.031 | 0.006 | 0.073** | 0.076**",
       "stats_page": 16,
@@ -1774,6 +1796,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: Subsample of female physicians (Gender = 0) — Primary heterogeneity analysis testing the impact of AI on the female physician subsample.",
       "stats_quote": "Treat 3 Post | 0.036* | 0.033 | 0.031 | 0.006 | 0.073** | 0.076**",
       "stats_page": 16,
@@ -1908,6 +1932,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: Gender interaction with full sample — Primary heterogeneity analysis estimating the interaction between the treatment effect and physician gender.",
       "stats_quote": "Treat 3 Post 3 Gender | 0.005 | | | | |",
       "stats_page": 16,
@@ -2042,6 +2068,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: Subsample of first-tier city physicians (City = 1) — Primary heterogeneity analysis testing the impact of AI on the first-tier city physician subsample.",
       "stats_quote": "Treat 3 Post | 0.036* | 0.033 | 0.031 | 0.006 | 0.073** | 0.076**",
       "stats_page": 16,
@@ -2176,6 +2204,8 @@
       "p_value": null,
       "p_reported": "**",
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: Subsample of non-first-tier city physicians (City = 0) — Primary heterogeneity analysis testing the impact of AI on the non-first-tier city physician subsample.",
       "stats_quote": "Treat 3 Post | 0.036* | 0.033 | 0.031 | 0.006 | 0.073** | 0.076** | The results of Models 4 to 6 in Table 6 show that the effect of AI assistants is significant for physicians in non-first-tier cities (β 5 0.073, p < 0.05) but not for those in first-tier cities.",
       "stats_page": 13,
@@ -2314,6 +2344,8 @@
       "p_value": null,
       "p_reported": "*",
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: City tier interaction with full sample — Primary heterogeneity analysis estimating the interaction between the treatment effect and city tier.",
       "stats_quote": "Treat 3 Post 3 City | | | | 0.076* | |",
       "stats_page": 16,
@@ -2338,16 +2370,6 @@
      "found": 3,
      "of": 3,
      "alt": {}
-    },
-    "task_label_d": "advising_recommending",
-    "task_label_runs": {
-     "found": 2,
-     "of": 2,
-     "alt": {
-      "task_label": []
-     },
-     "settled_by": "two runs",
-     "confidence": 1.0
     }
    },
    {
@@ -2358,8 +2380,7 @@
      "quote": "Second, they provide medical advice based on physicians’ similar historical cases, partially transforming medical consultations from opaque credence goods into more assessable experiences.",
      "page": 2,
      "proposed": null,
-     "_check": "page",
-     "source": "task card"
+     "_check": "page"
     },
     "soc_major_group": {
      "value": "29",
@@ -2429,7 +2450,7 @@
     ],
     "arms": [
      {
-      "arm_id": "T2",
+      "arm_id": "C2",
       "arm_label": "Control group (Expanded sample)",
       "is_baseline": true,
       "control_type": {
@@ -2523,7 +2544,7 @@
       }
      },
      {
-      "arm_id": "T3",
+      "arm_id": "T2",
       "arm_label": "Treatment group (Expanded sample)",
       "is_baseline": false,
       "control_type": {
@@ -2580,11 +2601,10 @@
       },
       "arm_notes": "Treatment arm size is 1776 (computed from 685+1091) but not explicitly printed as a single sum.",
       "ai_model": {
-       "value": "LLM-based architecture",
+       "value": "physician-specific AI assistants",
        "quote": "Since January 2025, this platform has introduced AI assistants as a new feature. Built on an LLM-based architecture, these AI assistants are physician-specific agents",
        "page": 6,
-       "_check": "page",
-       "settled_by": "r2"
+       "_check": "page"
       },
       "ai_role": {
        "value": "other",
@@ -2655,8 +2675,8 @@
         "notes": "robustness; mapped from Table 3"
        }
       },
-      "arm": "T3",
-      "vs_arm": "T2",
+      "arm": "T2",
+      "vs_arm": "C2",
       "contrast_type": {
        "value": "ai_vs_no_ai",
        "proposed": null
@@ -2679,6 +2699,8 @@
       "p_value": null,
       "p_reported": "***",
       "is_main": false,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "robustness: Full expanded sample with Physician FE and Time FE",
       "stats_quote": "Treat 3 Post | 0.054*** | 0.071** | 0.046** | 0.100* | 0.061*** | 0.083*",
       "stats_page": 12,
@@ -2734,8 +2756,8 @@
         "notes": "robustness; mapped from Table 3"
        }
       },
-      "arm": "T3",
-      "vs_arm": "T2",
+      "arm": "T2",
+      "vs_arm": "C2",
       "contrast_type": {
        "value": "ai_vs_no_ai",
        "proposed": null
@@ -2758,6 +2780,8 @@
       "p_value": null,
       "p_reported": "**",
       "is_main": false,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "robustness: Matched expanded sample with Physician FE and Time FE",
       "stats_quote": "Treat 3 Post | 0.054*** | 0.071** | 0.046** | 0.100* | 0.061*** | 0.083*",
       "stats_page": 12,
@@ -2813,8 +2837,8 @@
         "notes": "robustness; mapped from Table 3"
        }
       },
-      "arm": "T3",
-      "vs_arm": "T2",
+      "arm": "T2",
+      "vs_arm": "C2",
       "contrast_type": {
        "value": "ai_vs_no_ai",
        "proposed": null
@@ -2837,6 +2861,8 @@
       "p_value": null,
       "p_reported": "**",
       "is_main": false,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "robustness: High-risk full sample with Physician FE and Time FE",
       "stats_quote": "Treat 3 Post | 0.054*** | 0.071** | 0.046** | 0.100* | 0.061*** | 0.083*",
       "stats_page": 12,
@@ -2892,8 +2918,8 @@
         "notes": "robustness; mapped from Table 3"
        }
       },
-      "arm": "T3",
-      "vs_arm": "T2",
+      "arm": "T2",
+      "vs_arm": "C2",
       "contrast_type": {
        "value": "ai_vs_no_ai",
        "proposed": null
@@ -2916,6 +2942,8 @@
       "p_value": null,
       "p_reported": "*",
       "is_main": false,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "robustness: High-risk matched sample with Physician FE and Time FE",
       "stats_quote": "Treat 3 Post | 0.054*** | 0.071** | 0.046** | 0.100* | 0.061*** | 0.083*",
       "stats_page": 12,
@@ -2971,8 +2999,8 @@
         "notes": "robustness; mapped from Table 3"
        }
       },
-      "arm": "T3",
-      "vs_arm": "T2",
+      "arm": "T2",
+      "vs_arm": "C2",
       "contrast_type": {
        "value": "ai_vs_no_ai",
        "proposed": null
@@ -2995,6 +3023,8 @@
       "p_value": null,
       "p_reported": "***",
       "is_main": false,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "robustness: Low-risk full sample with Physician FE and Time FE",
       "stats_quote": "Treat 3 Post | 0.054*** | 0.071** | 0.046** | 0.100* | 0.061*** | 0.083*",
       "stats_page": 12,
@@ -3050,8 +3080,8 @@
         "notes": "robustness; mapped from Table 3"
        }
       },
-      "arm": "T3",
-      "vs_arm": "T2",
+      "arm": "T2",
+      "vs_arm": "C2",
       "contrast_type": {
        "value": "ai_vs_no_ai",
        "proposed": null
@@ -3074,6 +3104,8 @@
       "p_value": null,
       "p_reported": "*",
       "is_main": false,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "robustness: Low-risk matched sample with Physician FE and Time FE",
       "stats_quote": "Treat 3 Post | 0.054*** | 0.071** | 0.046** | 0.100* | 0.061*** | 0.083*",
       "stats_page": 12,
@@ -3105,16 +3137,6 @@
      "found": 3,
      "of": 3,
      "alt": {}
-    },
-    "task_label_d": "advising_recommending",
-    "task_label_runs": {
-     "found": 2,
-     "of": 2,
-     "alt": {
-      "task_label": []
-     },
-     "settled_by": "two runs",
-     "confidence": 0.8
     }
    }
   ],

@@ -1,6 +1,6 @@
 # Split extraction, a trial — The Productivity Effects of Generative AI: Evidence from a Field Experiment with GitHub Copilot (3cd43a897d0a)
 
-Four passes run 2026-11-04 05:30 with gemini-3.1-pro-preview, prompt version 6c23d30a34+f236623eff; 70,054 input and 59,247 output tokens, about $0.85. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-17 02:06 with gemini-3.1-pro-preview, prompt version 6c23d30a34+afbb8492d2; 70,054 input and 59,247 output tokens, about $0.85. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -17,8 +17,8 @@ Four passes run 2026-11-04 05:30 with gemini-3.1-pro-preview, prompt version 6c2
 |---|---|---|---|---|---|---|---|---|---|
 | C | T1 | yes | no_ai_concurrent | Control group (Microsoft) | No access to GitHub Copilot (initially) | Software developers at Microsoft |  |  | p. 6 ✓ “Control group participants did not receive any communication as part of the study.” |
 | T1 | T1 |  |  | Treated group (Microsoft) | Opportunity to sign up for GitHub Copilot | Software developers at Microsoft |  |  | p. 6 ✓ “Participants in the treated group were informed via email about the opportunity to sign up for GitHub Copilot.” |
-| T2 | T2 | yes | no_ai_concurrent | Control group (Accenture) | No access to GitHub Copilot | Software developers at Accenture |  |  | p. 8 ✗ “Moreover, in this experiment, there was perfect compliance for the control group, i.e., no developers in the control group were granted access to GitHub Copilot.” |
-| T3 | T2 |  |  | Treated group (Accenture) | Eligible to sign up for GitHub Copilot and attended a training session | Software developers at Accenture |  |  | p. 8 ✓ “Treatment group participants were informed over email that they were eligible to sign up for GitHub Copilot. They also participated in a training session” |
+| C2 | T2 | yes | no_ai_concurrent | Control group (Accenture) | No access to GitHub Copilot | Software developers at Accenture |  |  | p. 8 ✗ “Moreover, in this experiment, there was perfect compliance for the control group, i.e., no developers in the control group were granted access to GitHub Copilot.” |
+| T2 | T2 |  |  | Treated group (Accenture) | Eligible to sign up for GitHub Copilot and attended a training session | Software developers at Accenture |  |  | p. 8 ✓ “Treatment group participants were informed over email that they were eligible to sign up for GitHub Copilot. They also participated in a training session” |
 
 ### Outcomes
 
@@ -41,13 +41,13 @@ Four passes run 2026-11-04 05:30 with gemini-3.1-pro-preview, prompt version 6c2
 | est_ms_builds_pre | T1 | T1 vs C | out_builds | full sample | pre-experiment phase | ai_vs_no_ai | itt | Table 2 | In Microsoft experiment, Treated group (Microsoft) versus Control group (Microsoft) on Number of successful builds, for full sample, at pre-experiment phase | p. 7 ✓ “Table 2 presents a balance table for the three outcome variables we analyze in the study for the pretreatment period.” |
 | est_ms_loc_pre | T1 | T1 vs C | out_loc | full sample | pre-experiment phase | ai_vs_no_ai | itt | Table 2 | In Microsoft experiment, Treated group (Microsoft) versus Control group (Microsoft) on Number of lines of code changed, for full sample, at pre-experiment phase | p. 7 ✓ “Table 2 presents a balance table for the three outcome variables we analyze in the study for the pretreatment period.” |
 | est_ms_adoption | T1 | T1 vs C | out_adoption | full sample | over the course of the experiment | ai_vs_no_ai | itt | Figure 1 | In Microsoft experiment, Treated group (Microsoft) versus Control group (Microsoft) on Cumulative adoption of Copilot, for full sample, at over the course of the experiment | p. 6 ✓ “As shown in Figure 1, during the first two weeks of the experiment, only 8.6% of the treated group signed up for GitHub Copilot. [...] The initial compliance in the control group was not perfect, with 1.2% of individuals in the control group adopting Copilot.” |
-| est_acc_pr | T2 | T3 vs T2 | out_pr | full sample |  | ai_vs_no_ai | tot | Table 4 | In Accenture experiment, Treated group (Accenture) versus Control group (Accenture) on Total number of pull requests, for full sample | p. 12 ✓ “Table 4 summarizes our estimates of the effect of GitHub Copilot on the productivity of software developers at Accenture.” |
-| est_acc_builds | T2 | T3 vs T2 | out_builds | full sample |  | ai_vs_no_ai | tot | Table 4 | In Accenture experiment, Treated group (Accenture) versus Control group (Accenture) on Number of successful builds, for full sample | p. 12 ✓ “Table 4 summarizes our estimates of the effect of GitHub Copilot on the productivity of software developers at Accenture.” |
-| est_acc_commits | T2 | T3 vs T2 | out_commits | full sample |  | ai_vs_no_ai | tot | Table 4 | In Accenture experiment, Treated group (Accenture) versus Control group (Accenture) on Number of tracked code changes (commits), for full sample | p. 12 ✓ “Table 4 summarizes our estimates of the effect of GitHub Copilot on the productivity of software developers at Accenture.” |
-| est_acc_pr_pre | T2 | T3 vs T2 | out_pr | full sample | pre-experiment phase | ai_vs_no_ai | itt | Table 2 | In Accenture experiment, Treated group (Accenture) versus Control group (Accenture) on Total number of pull requests, for full sample, at pre-experiment phase | p. 9 ✓ “As for the Microsoft experiment, Table 2 presents a balance table for pretreatment outcomes for the three variables we analyze in the Accenture experiment.” |
-| est_acc_builds_pre | T2 | T3 vs T2 | out_builds | full sample | pre-experiment phase | ai_vs_no_ai | itt | Table 2 | In Accenture experiment, Treated group (Accenture) versus Control group (Accenture) on Number of successful builds, for full sample, at pre-experiment phase | p. 9 ✓ “As for the Microsoft experiment, Table 2 presents a balance table for pretreatment outcomes for the three variables we analyze in the Accenture experiment.” |
-| est_acc_commits_pre | T2 | T3 vs T2 | out_commits | full sample | pre-experiment phase | ai_vs_no_ai | itt | Table 2 | In Accenture experiment, Treated group (Accenture) versus Control group (Accenture) on Number of tracked code changes (commits), for full sample, at pre-experiment phase | p. 9 ✓ “By contrast to the Microsoft experiment, we reject the null of no pretreatment difference in the number of commits” |
-| est_acc_adoption | T2 | T3 vs T2 | out_adoption | full sample | over the course of the experiment | ai_vs_no_ai | itt | Figure 2 | In Accenture experiment, Treated group (Accenture) versus Control group (Accenture) on Cumulative adoption of Copilot, for full sample, at over the course of the experiment | p. 8 ✓ “As reported in Figure 2, treated developers adopted Copilot rapidly, with an adoption rate of 57% two months after the experiment. Moreover, in this experiment, there was perfect compliance for the control group” |
+| est_acc_pr | T2 | T2 vs C2 | out_pr | full sample |  | ai_vs_no_ai | tot | Table 4 | In Accenture experiment, Treated group (Accenture) versus Control group (Accenture) on Total number of pull requests, for full sample | p. 12 ✓ “Table 4 summarizes our estimates of the effect of GitHub Copilot on the productivity of software developers at Accenture.” |
+| est_acc_builds | T2 | T2 vs C2 | out_builds | full sample |  | ai_vs_no_ai | tot | Table 4 | In Accenture experiment, Treated group (Accenture) versus Control group (Accenture) on Number of successful builds, for full sample | p. 12 ✓ “Table 4 summarizes our estimates of the effect of GitHub Copilot on the productivity of software developers at Accenture.” |
+| est_acc_commits | T2 | T2 vs C2 | out_commits | full sample |  | ai_vs_no_ai | tot | Table 4 | In Accenture experiment, Treated group (Accenture) versus Control group (Accenture) on Number of tracked code changes (commits), for full sample | p. 12 ✓ “Table 4 summarizes our estimates of the effect of GitHub Copilot on the productivity of software developers at Accenture.” |
+| est_acc_pr_pre | T2 | T2 vs C2 | out_pr | full sample | pre-experiment phase | ai_vs_no_ai | itt | Table 2 | In Accenture experiment, Treated group (Accenture) versus Control group (Accenture) on Total number of pull requests, for full sample, at pre-experiment phase | p. 9 ✓ “As for the Microsoft experiment, Table 2 presents a balance table for pretreatment outcomes for the three variables we analyze in the Accenture experiment.” |
+| est_acc_builds_pre | T2 | T2 vs C2 | out_builds | full sample | pre-experiment phase | ai_vs_no_ai | itt | Table 2 | In Accenture experiment, Treated group (Accenture) versus Control group (Accenture) on Number of successful builds, for full sample, at pre-experiment phase | p. 9 ✓ “As for the Microsoft experiment, Table 2 presents a balance table for pretreatment outcomes for the three variables we analyze in the Accenture experiment.” |
+| est_acc_commits_pre | T2 | T2 vs C2 | out_commits | full sample | pre-experiment phase | ai_vs_no_ai | itt | Table 2 | In Accenture experiment, Treated group (Accenture) versus Control group (Accenture) on Number of tracked code changes (commits), for full sample, at pre-experiment phase | p. 9 ✓ “By contrast to the Microsoft experiment, we reject the null of no pretreatment difference in the number of commits” |
+| est_acc_adoption | T2 | T2 vs C2 | out_adoption | full sample | over the course of the experiment | ai_vs_no_ai | itt | Figure 2 | In Accenture experiment, Treated group (Accenture) versus Control group (Accenture) on Cumulative adoption of Copilot, for full sample, at over the course of the experiment | p. 8 ✓ “As reported in Figure 2, treated developers adopted Copilot rapidly, with an adoption rate of 57% two months after the experiment. Moreover, in this experiment, there was perfect compliance for the control group” |
 
 ## b. The exhibits as printed
 
@@ -328,11 +328,11 @@ Screenshot of an email.
 | task_embodiment | "remote" (p. 8 ✓) |
 | task_notes | null |
 
-**Arm T2**
+**Arm C2**
 
 | field | value |
 |---|---|
-| arm_id | "T2" |
+| arm_id | "C2" |
 | arm_label | "Control group (Accenture)" |
 | is_baseline | true |
 | control_type | "no_ai_concurrent" (p. 8 ✗) |
@@ -349,11 +349,11 @@ Screenshot of an email.
 | is_agentic | null (p. 9 ✗) |
 | ai_measure | null (p. 9 ✗) |
 
-**Arm T3**
+**Arm T2**
 
 | field | value |
 |---|---|
-| arm_id | "T3" |
+| arm_id | "T2" |
 | arm_label | "Treated group (Accenture)" |
 | is_baseline | false |
 | control_type | null (p. 8 ✓) |
@@ -396,24 +396,24 @@ Screenshot of an email.
 | T1 | T1 | C | Number of successful builds | full sample | pre-experiment phase | main | ✓ |  | 3.99 |  |  |  | 0.923 | Table 2, col Control Mean, Treated Mean, P-Value, row Number of successful builds |
 | T1 | C |  | Number of lines of code changed | full sample | pre-experiment phase | reference | ✓ |  | 45.92 |  |  |  |  | Table 2, col Control Mean, Treated Mean, P-Value, row Number of lines of code changed |
 | T1 | T1 | C | Number of lines of code changed | full sample | pre-experiment phase | main | ✓ |  | 47.16 |  |  |  | 0.301 | Table 2, col Control Mean, Treated Mean, P-Value, row Number of lines of code changed |
-| T2 | T3 | T2 | Total number of pull requests | full sample |  | supporting |  |  |  |  | 7.75 | 6.29 |  | Table 4, col IV1, row Total number of pull requests |
-| T2 | T3 | T2 | Total number of pull requests | full sample |  | supporting |  |  |  |  | 7.51 | 6.26 |  | Table 4, col IV2, row Total number of pull requests |
-| T2 | T2 |  | Total number of pull requests | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 4, col SLATE, row Total number of pull requests |
-| T2 | T3 | T2 | Total number of pull requests | full sample |  | main | ✓ |  |  |  | 8.69** | 4.06 | ** | Table 4, col SLATE, row Total number of pull requests |
-| T2 | T3 | T2 | Number of tracked code changes (commits) | full sample |  | robustness |  |  |  |  | 51.52*** | 19.89 | *** | Table 4, col IV1, row Number of commits |
-| T2 | T3 | T2 | Number of tracked code changes (commits) | full sample |  | supporting |  |  |  |  | 5.28 | 15.82 |  | Table 4, col IV2, row Number of commits |
-| T2 | T2 |  | Number of tracked code changes (commits) | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 4, col SLATE, row Number of commits |
-| T2 | T3 | T2 | Number of tracked code changes (commits) | full sample |  | main | ✓ |  |  |  | 10.36 | 15.53 |  | Table 4, col SLATE, row Number of commits |
-| T2 | T3 | T2 | Number of successful builds | full sample |  | robustness |  |  |  |  | 107.03*** | 39.51 | *** | Table 4, col IV1, row Number of successful builds |
-| T2 | T3 | T2 | Number of successful builds | full sample |  | supporting |  |  |  |  | 84.81*** | 31.79 | *** | Table 4, col IV2, row Number of successful builds |
-| T2 | T2 |  | Number of successful builds | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 4, col SLATE, row Number of successful builds |
-| T2 | T3 | T2 | Number of successful builds | full sample |  | main | ✓ |  |  |  | 88.08*** | 28.47 | *** | Table 4, col SLATE, row Number of successful builds |
-| T2 | T2 |  | Total number of pull requests | full sample | pre-experiment phase | reference | ✓ |  | 1.45 |  |  |  |  | Table 2, col Control Mean, Treated Mean, P-Value, row Total number of pull requests |
-| T2 | T3 | T2 | Total number of pull requests | full sample | pre-experiment phase | main | ✓ |  | 1.35 |  |  |  | 0.43 | Table 2, col Control Mean, Treated Mean, P-Value, row Total number of pull requests |
-| T2 | T2 |  | Number of tracked code changes (commits) | full sample | pre-experiment phase | reference | ✓ |  | 3.21 |  |  |  |  | Table 2, col Control Mean, Treated Mean, P-Value, row Number of commits |
-| T2 | T3 | T2 | Number of tracked code changes (commits) | full sample | pre-experiment phase | main | ✓ |  | 4.09 |  |  |  | 0.081 | Table 2, col Control Mean, Treated Mean, P-Value, row Number of commits |
-| T2 | T2 |  | Number of successful builds | full sample | pre-experiment phase | reference | ✓ |  | 1.17 |  |  |  |  | Table 2, col Control Mean, Treated Mean, P-Value, row Number of successful builds |
-| T2 | T3 | T2 | Number of successful builds | full sample | pre-experiment phase | main | ✓ |  | 0.74 |  |  |  | 0.395 | Table 2, col Control Mean, Treated Mean, P-Value, row Number of successful builds |
+| T2 | T2 | C2 | Total number of pull requests | full sample |  | supporting |  |  |  |  | 7.75 | 6.29 |  | Table 4, col IV1, row Total number of pull requests |
+| T2 | T2 | C2 | Total number of pull requests | full sample |  | supporting |  |  |  |  | 7.51 | 6.26 |  | Table 4, col IV2, row Total number of pull requests |
+| T2 | C2 |  | Total number of pull requests | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 4, col SLATE, row Total number of pull requests |
+| T2 | T2 | C2 | Total number of pull requests | full sample |  | main | ✓ |  |  |  | 8.69** | 4.06 | ** | Table 4, col SLATE, row Total number of pull requests |
+| T2 | T2 | C2 | Number of tracked code changes (commits) | full sample |  | robustness |  |  |  |  | 51.52*** | 19.89 | *** | Table 4, col IV1, row Number of commits |
+| T2 | T2 | C2 | Number of tracked code changes (commits) | full sample |  | supporting |  |  |  |  | 5.28 | 15.82 |  | Table 4, col IV2, row Number of commits |
+| T2 | C2 |  | Number of tracked code changes (commits) | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 4, col SLATE, row Number of commits |
+| T2 | T2 | C2 | Number of tracked code changes (commits) | full sample |  | main | ✓ |  |  |  | 10.36 | 15.53 |  | Table 4, col SLATE, row Number of commits |
+| T2 | T2 | C2 | Number of successful builds | full sample |  | robustness |  |  |  |  | 107.03*** | 39.51 | *** | Table 4, col IV1, row Number of successful builds |
+| T2 | T2 | C2 | Number of successful builds | full sample |  | supporting |  |  |  |  | 84.81*** | 31.79 | *** | Table 4, col IV2, row Number of successful builds |
+| T2 | C2 |  | Number of successful builds | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 4, col SLATE, row Number of successful builds |
+| T2 | T2 | C2 | Number of successful builds | full sample |  | main | ✓ |  |  |  | 88.08*** | 28.47 | *** | Table 4, col SLATE, row Number of successful builds |
+| T2 | C2 |  | Total number of pull requests | full sample | pre-experiment phase | reference | ✓ |  | 1.45 |  |  |  |  | Table 2, col Control Mean, Treated Mean, P-Value, row Total number of pull requests |
+| T2 | T2 | C2 | Total number of pull requests | full sample | pre-experiment phase | main | ✓ |  | 1.35 |  |  |  | 0.43 | Table 2, col Control Mean, Treated Mean, P-Value, row Total number of pull requests |
+| T2 | C2 |  | Number of tracked code changes (commits) | full sample | pre-experiment phase | reference | ✓ |  | 3.21 |  |  |  |  | Table 2, col Control Mean, Treated Mean, P-Value, row Number of commits |
+| T2 | T2 | C2 | Number of tracked code changes (commits) | full sample | pre-experiment phase | main | ✓ |  | 4.09 |  |  |  | 0.081 | Table 2, col Control Mean, Treated Mean, P-Value, row Number of commits |
+| T2 | C2 |  | Number of successful builds | full sample | pre-experiment phase | reference | ✓ |  | 1.17 |  |  |  |  | Table 2, col Control Mean, Treated Mean, P-Value, row Number of successful builds |
+| T2 | T2 | C2 | Number of successful builds | full sample | pre-experiment phase | main | ✓ |  | 0.74 |  |  |  | 0.395 | Table 2, col Control Mean, Treated Mean, P-Value, row Number of successful builds |
 
 ### Checks: 62 failing, 25 warnings
 

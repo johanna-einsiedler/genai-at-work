@@ -260,12 +260,16 @@ def structure(rec, iwa_ids=None):
         if len(set(arm_ids)) != len(arm_ids):
             fail(f"{at}.arms", "duplicate_arm_id", f"arm ids repeat: {arm_ids}")
         baselines = [a for a in arms if value_of(a.get("is_baseline")) is True]
-        if len(baselines) > 1:
-            fail(f"{at}.arms", "several_baselines", "more than one baseline arm")
+        base_ids = {value_of(a.get("arm_id")) for a in baselines}
+        if len(baselines) > 1:                   # allowed since 17 Nov 2026 (a no-AI control beside a placebo tool): every contrast names one of them
+            off = sorted({str(value_of(r.get("vs_arm"))) for r in results if value_of(r.get("vs_arm")) not in base_ids | {None}})
+            if off:
+                warn(f"{at}.arms", "several_baselines", f"{len(baselines)} reference arms and rows compared with a non-reference arm: {off[:4]}")
         contrasts = {value_of(r.get("contrast_type")) for r in results}
         if not baselines and contrasts & {"ai_vs_no_ai", "pre_vs_post"}:
             fail(f"{at}.arms", "no_baseline", "a no-AI contrast is reported but no arm is the baseline")
         ref_type = None
+        ref_types = {value_of(a.get("arm_id")): value_of(a.get("control_type")) for a in baselines}
         for a in baselines:
             ref_type = value_of(a.get("control_type"))
             if ref_type is None:
@@ -305,9 +309,8 @@ def structure(rec, iwa_ids=None):
                 ct = value_of(r.get("contrast_type"))
                 if ct is None:
                     warn(rat, "no_contrast_type", "a treatment row without contrast_type")
-                elif baselines and vs == value_of(baselines[0].get("arm_id")) and ref_type in CONTRAST_FOR \
-                        and ct not in CONTRAST_FOR[ref_type] | ROW_OWN_CONTRASTS:
-                    warn(rat, "contrast_mismatch", f"contrast_type {ct!r} against a reference arm of type {ref_type!r}")
+                elif ref_types.get(vs) in CONTRAST_FOR and ct not in CONTRAST_FOR[ref_types[vs]] | ROW_OWN_CONTRASTS:
+                    warn(rat, "contrast_mismatch", f"contrast_type {ct!r} against a reference arm of type {ref_types[vs]!r}")
                 if eff["effect_value"] is not None and value_of(r.get("estimand_type")) is None:
                     warn(rat, "no_estimand_type", "a treatment row with an effect but no estimand_type")
             n, n_arm = _num(value_of(r.get("n"))), _num(value_of((by_arm.get(aid) or {}).get("n_arm")))

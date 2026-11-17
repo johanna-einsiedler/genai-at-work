@@ -6,20 +6,24 @@
  "model": "gemini-3.1-pro-preview",
  "prompt_hash": "6c23d30a34",
  "run": null,
- "schema_hash": "b5d92dfcbc",
- "extracted_at": "2026-11-04 05:23",
+ "schema_hash": "b5ed1ca67c",
+ "extracted_at": "2026-11-17 02:03",
+ "rescored": true,
  "abstract_withheld": true,
  "n_tasks": 1,
  "n_arms": 3,
  "n_results": 29,
  "quotes_total": 103,
  "quotes_failed": 0,
- "issues_fail": 1,
+ "issues_fail": 0,
  "issues_warn": 71,
  "exhibit_coverage": {
   "coefficient_rows_in_use": 32,
   "referenced": 4,
   "ratio": 0.125
+ },
+ "unmatched_reasons": {
+  "unstated": 14
  },
  "usage": {
   "input_tokens": 147527,
@@ -141,8 +145,7 @@
      "quote": "This learning process is particularly critical for coding questions, as Stack Overflow users typically seek direct, efficient answers that solve specific programming issues.",
      "page": 10,
      "proposed": null,
-     "_check": "page",
-     "source": "task card"
+     "_check": "page"
     },
     "soc_major_group": {
      "value": "15",
@@ -359,7 +362,7 @@
        "quote": "who did not employ ChatGPT served as control users",
        "page": 13,
        "model_quote": "users who did not employ ChatGPT served as control users.",
-       "_check": "snapped"
+       "_check": "page"
       },
       "sample_population_type": {
        "value": "professionals_in_domain",
@@ -406,7 +409,7 @@
        "quote": "who did not employ ChatGPT served as control users",
        "page": 13,
        "model_quote": "users who did not employ ChatGPT served as control users.",
-       "_check": "snapped"
+       "_check": "page"
       },
       "ai_role": {
        "value": "none",
@@ -414,21 +417,21 @@
        "page": 13,
        "proposed": null,
        "model_quote": "users who did not employ ChatGPT served as control users.",
-       "_check": "snapped"
+       "_check": "page"
       },
       "is_agentic": {
        "value": null,
        "quote": "who did not employ ChatGPT served as control users",
        "page": 13,
        "model_quote": "users who did not employ ChatGPT served as control users.",
-       "_check": "snapped"
+       "_check": "page"
       },
       "ai_measure": {
        "value": null,
        "quote": "who did not employ ChatGPT served as control users",
        "page": 13,
        "model_quote": "users who did not employ ChatGPT served as control users.",
-       "_check": "snapped"
+       "_check": "page"
       },
       "confidence": {
        "arm": {
@@ -443,7 +446,7 @@
       }
      },
      {
-      "arm_id": "T1",
+      "arm_id": "C2",
       "arm_label": "Pre-ChatGPT baseline",
       "is_baseline": true,
       "control_type": {
@@ -537,7 +540,7 @@
       }
      },
      {
-      "arm_id": "T2",
+      "arm_id": "T1",
       "arm_label": "Used generative AI",
       "is_baseline": false,
       "control_type": {
@@ -605,14 +608,14 @@
        "page": 12,
        "proposed": null,
        "model_quote": "users who utilized ChatGPT to provide answers",
-       "_check": "snapped"
+       "_check": "page"
       },
       "is_agentic": {
        "value": false,
        "quote": "utilizing ChatGPT to provide answers",
        "page": 12,
        "model_quote": "users who utilized ChatGPT to provide answers",
-       "_check": "snapped"
+       "_check": "page"
       },
       "ai_measure": {
        "value": "observed_usage",
@@ -725,7 +728,7 @@
         "notes": "main; mapped from Table 5"
        }
       },
-      "arm": "T2",
+      "arm": "T1",
       "vs_arm": "C",
       "contrast_type": {
        "value": "ai_vs_no_ai",
@@ -749,6 +752,8 @@
       "p_value": null,
       "p_reported": "***",
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: Two-way fixed effects DID model with controls — It is the main baseline DID model estimation.",
       "stats_quote": "Treatment | 0.155*** | (0.01) | Specifically, we observe that using generative AI tools correlates with users' generation of 16.77% (=exp(0.155)-1) more answers every day, on average.",
       "stats_page": 18,
@@ -801,7 +806,7 @@
         "notes": "robustness; mapped from Table 6"
        }
       },
-      "arm": "T2",
+      "arm": "T1",
       "vs_arm": "C",
       "contrast_type": {
        "value": "ai_vs_no_ai",
@@ -825,6 +830,8 @@
       "p_value": null,
       "p_reported": "***",
       "is_main": false,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "robustness: Imputation estimator",
       "stats_quote": "Treatment | 0.182*** | (0.01)",
       "stats_page": 19,
@@ -935,7 +942,7 @@
         "notes": "main; mapped from Table 5"
        }
       },
-      "arm": "T2",
+      "arm": "T1",
       "vs_arm": "C",
       "contrast_type": {
        "value": "ai_vs_no_ai",
@@ -959,6 +966,8 @@
       "p_value": null,
       "p_reported": "***",
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: Two-way fixed effects DID model with controls — It is the main baseline DID model estimation.",
       "stats_quote": "Treatment | -22.64*** | (0.75) | However, the answer length decreases by 22.64 while answers will be easier to read by reducing the 2.165 years of education needed to understand the answers, on average.",
       "stats_page": 18,
@@ -1011,7 +1020,7 @@
         "notes": "robustness; mapped from Table 6"
        }
       },
-      "arm": "T2",
+      "arm": "T1",
       "vs_arm": "C",
       "contrast_type": {
        "value": "ai_vs_no_ai",
@@ -1035,6 +1044,8 @@
       "p_value": null,
       "p_reported": "***",
       "is_main": false,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "robustness: Imputation estimator",
       "stats_quote": "Treatment | -22.228*** | (0.96)",
       "stats_page": 19,
@@ -1145,7 +1156,7 @@
         "notes": "main; mapped from Table 5"
        }
       },
-      "arm": "T2",
+      "arm": "T1",
       "vs_arm": "C",
       "contrast_type": {
        "value": "ai_vs_no_ai",
@@ -1169,6 +1180,8 @@
       "p_value": null,
       "p_reported": "***",
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: Two-way fixed effects DID model with controls — It is the main baseline DID model estimation.",
       "stats_quote": "Treatment | -2.165*** | (0.21) | However, the answer length decreases by 22.64 while answers will be easier to read by reducing the 2.165 years of education needed to understand the answers, on average.",
       "stats_page": 18,
@@ -1221,7 +1234,7 @@
         "notes": "robustness; mapped from Table 6"
        }
       },
-      "arm": "T2",
+      "arm": "T1",
       "vs_arm": "C",
       "contrast_type": {
        "value": "ai_vs_no_ai",
@@ -1245,6 +1258,8 @@
       "p_value": null,
       "p_reported": "***",
       "is_main": false,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "robustness: Imputation estimator",
       "stats_quote": "Treatment | -2.122*** | (0.32)",
       "stats_page": 19,
@@ -1355,7 +1370,7 @@
         "notes": "main; mapped from Table 7"
        }
       },
-      "arm": "T2",
+      "arm": "T1",
       "vs_arm": "C",
       "contrast_type": {
        "value": "interaction",
@@ -1379,6 +1394,8 @@
       "p_value": null,
       "p_reported": "***",
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: Two-way fixed effects DID interaction model with matched sample — It is the main model for examining the moderation effect of cumulative usage.",
       "stats_quote": "Treatment * Cumu_usage 0.296*** -2.582*** -0.490*** (0.00509 | Specifically, when users have a higher cumulative usage , we observe a notable increase in the impact on the logarithm of the number of generated answers, with an average increase of 0.296.",
       "stats_page": 26,
@@ -1493,7 +1510,7 @@
         "notes": "main; mapped from Table 7"
        }
       },
-      "arm": "T2",
+      "arm": "T1",
       "vs_arm": "C",
       "contrast_type": {
        "value": "interaction",
@@ -1517,6 +1534,8 @@
       "p_value": null,
       "p_reported": "***",
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: Two-way fixed effects DID interaction model with matched sample — It is the main model for examining the moderation effect of cumulative usage.",
       "stats_quote": "Treatment * Cumu_usage 0.296*** -2.582*** -0 | Moreover, the impact on the length and readability of the generated answers also sees an accentuation of 2.582 and 0.490, respectively.",
       "stats_page": 26,
@@ -1631,7 +1650,7 @@
         "notes": "main; mapped from Table 7"
        }
       },
-      "arm": "T2",
+      "arm": "T1",
       "vs_arm": "C",
       "contrast_type": {
        "value": "interaction",
@@ -1655,6 +1674,8 @@
       "p_value": null,
       "p_reported": "***",
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: Two-way fixed effects DID interaction model with matched sample — It is the main model for examining the moderation effect of cumulative usage.",
       "stats_quote": "Treatment * Cumu_usage 0.296*** -2.582*** -0.490*** (0.00509 | Moreover, the impact on the length and readability of the generated answers also sees an accentuation of 2.582 and 0.490, respectively.",
       "stats_page": 26,
@@ -1769,7 +1790,7 @@
         "notes": "main; mapped from Table 8"
        }
       },
-      "arm": "T2",
+      "arm": "T1",
       "vs_arm": "C",
       "contrast_type": {
        "value": "interaction",
@@ -1793,6 +1814,8 @@
       "p_value": null,
       "p_reported": "***",
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: Two-way fixed effects DID interaction model with matched sample — It is the main model for examining the moderation effect of usage intensity.",
       "stats_quote": "Treatment * Intensity -0.0210*** 0.0574 -0.0636 | Specifically, for each unit increase in intensity, we observe a decrease of 0.021 in the impact on the logarithm of the number of generated answers, on average.",
       "stats_page": 28,
@@ -1907,7 +1930,7 @@
         "notes": "main; mapped from Table 8"
        }
       },
-      "arm": "T2",
+      "arm": "T1",
       "vs_arm": "C",
       "contrast_type": {
        "value": "interaction",
@@ -1931,6 +1954,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: Two-way fixed effects DID interaction model with matched sample — It is the main model for examining the moderation effect of usage intensity.",
       "stats_quote": "Treatment * Intensity -0.0210*** 0.0574 -0",
       "stats_page": 27,
@@ -2041,7 +2066,7 @@
         "notes": "main; mapped from Table 8"
        }
       },
-      "arm": "T2",
+      "arm": "T1",
       "vs_arm": "C",
       "contrast_type": {
        "value": "interaction",
@@ -2065,6 +2090,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: Two-way fixed effects DID interaction model with matched sample — It is the main model for examining the moderation effect of usage intensity.",
       "stats_quote": "Treatment * Intensity | -0.0636 | (0.0961)",
       "stats_page": 27,
@@ -2113,7 +2140,7 @@
         "notes": "main; mapped from text"
        }
       },
-      "arm": "T1",
+      "arm": "C2",
       "vs_arm": null,
       "contrast_type": {
        "value": null,
@@ -2175,8 +2202,8 @@
         "notes": "main; mapped from text"
        }
       },
-      "arm": "T2",
-      "vs_arm": "T1",
+      "arm": "T1",
+      "vs_arm": "C2",
       "contrast_type": {
        "value": "pre_vs_post",
        "proposed": null
@@ -2199,6 +2226,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: Differences from pre-ChatGPT baseline — Only estimate reported.",
       "stats_quote": "Compared to their pre -ChatGPT writing, the differences in these metrics are reduced by 4.807 (length), 0.0579 (polarity), 0.100 (subjectivity), and 1.868 (readability), indicating a lasting impact of ChatGPT on their writing style even after its usage is restricted.",
       "stats_page": 30,
@@ -2247,7 +2276,7 @@
         "notes": "main; mapped from text"
        }
       },
-      "arm": "T1",
+      "arm": "C2",
       "vs_arm": null,
       "contrast_type": {
        "value": null,
@@ -2309,8 +2338,8 @@
         "notes": "main; mapped from text"
        }
       },
-      "arm": "T2",
-      "vs_arm": "T1",
+      "arm": "T1",
+      "vs_arm": "C2",
       "contrast_type": {
        "value": "pre_vs_post",
        "proposed": null
@@ -2333,6 +2362,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: Differences from pre-ChatGPT baseline — Only estimate reported.",
       "stats_quote": "Compared to their pre -ChatGPT writing, the differences in these metrics are reduced by 4.807 (length), 0.0579 (polarity), 0.100 (subjectivity), and 1.868 (readability), indicating a lasting impact of ChatGPT on their writing style even after its usage is restricted.",
       "stats_page": 30,
@@ -2381,7 +2412,7 @@
         "notes": "main; mapped from text"
        }
       },
-      "arm": "T1",
+      "arm": "C2",
       "vs_arm": null,
       "contrast_type": {
        "value": null,
@@ -2443,8 +2474,8 @@
         "notes": "main; mapped from text"
        }
       },
-      "arm": "T2",
-      "vs_arm": "T1",
+      "arm": "T1",
+      "vs_arm": "C2",
       "contrast_type": {
        "value": "pre_vs_post",
        "proposed": null
@@ -2467,6 +2498,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: Differences from pre-ChatGPT baseline — Only estimate reported.",
       "stats_quote": "Compared to their pre -ChatGPT writing, the differences in these metrics are reduced by 4.807 (length), 0.0579 (polarity), 0.100 (subjectivity), and 1.868 (readability), indicating a lasting impact of ChatGPT on their writing style even after its usage is restricted.",
       "stats_page": 30,
@@ -2515,7 +2548,7 @@
         "notes": "main; mapped from text"
        }
       },
-      "arm": "T1",
+      "arm": "C2",
       "vs_arm": null,
       "contrast_type": {
        "value": null,
@@ -2577,8 +2610,8 @@
         "notes": "main; mapped from text"
        }
       },
-      "arm": "T2",
-      "vs_arm": "T1",
+      "arm": "T1",
+      "vs_arm": "C2",
       "contrast_type": {
        "value": "pre_vs_post",
        "proposed": null
@@ -2601,6 +2634,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: Differences from pre-ChatGPT baseline — Only estimate reported.",
       "stats_quote": "Compared to their pre -ChatGPT writing, the differences in these metrics are reduced by 4.807 (length), 0.0579 (polarity), 0.100 (subjectivity), and 1.868 (readability), indicating a lasting impact of ChatGPT on their writing style even after its usage is restricted.",
       "stats_page": 30,
@@ -2625,16 +2660,6 @@
      "found": 2,
      "of": 2,
      "alt": {}
-    },
-    "task_label_d": "programming",
-    "task_label_runs": {
-     "found": 2,
-     "of": 2,
-     "alt": {
-      "task_label": []
-     },
-     "settled_by": "two runs",
-     "confidence": 0.8
     }
    }
   ],
@@ -2787,8 +2812,7 @@
    "path": "tasks[0].arms[0].sample_population",
    "quote": "who did not employ ChatGPT served as control users",
    "page": 13,
-   "check": "snapped",
-   "model_quote": "users who did not employ ChatGPT served as control users."
+   "check": "page"
   },
   {
    "path": "tasks[0].arms[0].sample_population_type",
@@ -2830,29 +2854,25 @@
    "path": "tasks[0].arms[0].ai_model",
    "quote": "who did not employ ChatGPT served as control users",
    "page": 13,
-   "check": "snapped",
-   "model_quote": "users who did not employ ChatGPT served as control users."
+   "check": "page"
   },
   {
    "path": "tasks[0].arms[0].ai_role",
    "quote": "who did not employ ChatGPT served as control users",
    "page": 13,
-   "check": "snapped",
-   "model_quote": "users who did not employ ChatGPT served as control users."
+   "check": "page"
   },
   {
    "path": "tasks[0].arms[0].is_agentic",
    "quote": "who did not employ ChatGPT served as control users",
    "page": 13,
-   "check": "snapped",
-   "model_quote": "users who did not employ ChatGPT served as control users."
+   "check": "page"
   },
   {
    "path": "tasks[0].arms[0].ai_measure",
    "quote": "who did not employ ChatGPT served as control users",
    "page": 13,
-   "check": "snapped",
-   "model_quote": "users who did not employ ChatGPT served as control users."
+   "check": "page"
   },
   {
    "path": "tasks[0].arms[1].control_type",
@@ -2984,15 +3004,13 @@
    "path": "tasks[0].arms[2].ai_role",
    "quote": "utilizing ChatGPT to provide answers",
    "page": 12,
-   "check": "snapped",
-   "model_quote": "users who utilized ChatGPT to provide answers"
+   "check": "page"
   },
   {
    "path": "tasks[0].arms[2].is_agentic",
    "quote": "utilizing ChatGPT to provide answers",
    "page": 12,
-   "check": "snapped",
-   "model_quote": "users who utilized ChatGPT to provide answers"
+   "check": "page"
   },
   {
    "path": "tasks[0].arms[2].ai_measure",
@@ -3351,12 +3369,6 @@
    "message": "n_obs = 59194 is on the cited page but not in the quote"
   },
   {
-   "path": "tasks[0].arms",
-   "code": "several_baselines",
-   "severity": "fail",
-   "message": "more than one baseline arm"
-  },
-  {
    "path": "tasks[0].results[3].measure_kind",
    "code": "other_without_term",
    "severity": "warn",
@@ -3660,79 +3672,79 @@
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T2 vs C on O12"
+   "message": "task T1: no estimand for T1 vs C on O9"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T2 vs C on O11"
+   "message": "task T1: no estimand for T1 vs C on O10"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T2 vs C on O10"
+   "message": "task T1: no estimand for T1 vs C on O11"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T2 vs C on O9"
+   "message": "task T1: no estimand for T1 vs C on O12"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T2 vs T1 on O13"
+   "message": "task T1: no estimand for T1 vs C2 on O3"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T2 vs T1 on O4"
+   "message": "task T1: no estimand for T1 vs C2 on O4"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T2 vs T1 on O5"
+   "message": "task T1: no estimand for T1 vs C2 on O2"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T2 vs T1 on O8"
+   "message": "task T1: no estimand for T1 vs C2 on O6"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T2 vs T1 on O3"
+   "message": "task T1: no estimand for T1 vs C2 on O13"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T2 vs T1 on O6"
+   "message": "task T1: no estimand for T1 vs C2 on O1"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T2 vs T1 on O7"
+   "message": "task T1: no estimand for T1 vs C2 on O7"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T2 vs T1 on O2"
+   "message": "task T1: no estimand for T1 vs C2 on O5"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T2 vs T1 on O1"
+   "message": "task T1: no estimand for T1 vs C2 on O8"
   },
   {
    "severity": "warn",

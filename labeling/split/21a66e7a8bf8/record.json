@@ -6,21 +6,23 @@
  "model": "gemini-3.1-pro-preview",
  "prompt_hash": "6c23d30a34",
  "run": null,
- "schema_hash": "b5d92dfcbc",
- "extracted_at": "2026-11-04 05:29",
+ "schema_hash": "b5ed1ca67c",
+ "extracted_at": "2026-11-17 02:03",
+ "rescored": true,
  "abstract_withheld": true,
  "n_tasks": 2,
  "n_arms": 12,
  "n_results": 96,
  "quotes_total": 338,
  "quotes_failed": 0,
- "issues_fail": 4,
- "issues_warn": 178,
+ "issues_fail": 3,
+ "issues_warn": 179,
  "exhibit_coverage": {
   "coefficient_rows_in_use": 65,
   "referenced": 65,
   "ratio": 1.0
  },
+ "unmatched_reasons": {},
  "usage": {
   "input_tokens": 204795,
   "output_tokens": 83100,
@@ -164,8 +166,7 @@
      "quote": "participants were provided with an adapted version of the AUT task",
      "page": 5,
      "proposed": null,
-     "_check": "page",
-     "source": "task card"
+     "_check": "page"
     },
     "soc_major_group": {
      "value": "not_applicable",
@@ -366,7 +367,7 @@
       }
      },
      {
-      "arm_id": "T1",
+      "arm_id": "C2",
       "arm_label": "Initial Ideas (Pre-LLM)",
       "is_baseline": true,
       "control_type": {
@@ -468,7 +469,7 @@
       }
      },
      {
-      "arm_id": "T2",
+      "arm_id": "T1",
       "arm_label": "Question-Mode",
       "is_baseline": false,
       "control_type": {
@@ -569,7 +570,7 @@
       }
      },
      {
-      "arm_id": "T3",
+      "arm_id": "T2",
       "arm_label": "Suggestion-Mode",
       "is_baseline": false,
       "control_type": {
@@ -670,7 +671,7 @@
       }
      },
      {
-      "arm_id": "T4",
+      "arm_id": "T3",
       "arm_label": "Model-Led",
       "is_baseline": false,
       "control_type": {
@@ -771,7 +772,7 @@
       }
      },
      {
-      "arm_id": "T5",
+      "arm_id": "T4",
       "arm_label": "Vanilla",
       "is_baseline": false,
       "control_type": {
@@ -973,7 +974,7 @@
         "notes": "main; mapped from Table 3"
        }
       },
-      "arm": "T2",
+      "arm": "T1",
       "vs_arm": "C",
       "contrast_type": {
        "value": "ai_vs_no_ai",
@@ -997,6 +998,8 @@
       "p_value": 0.02,
       "p_reported": ".020∗",
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: Main linear model comparing question-mode to control — This is the primary parametric hypothesis test reported in the results section and main summary table.",
       "stats_quote": "H1a | Q Question-mode > C control | 2.49 (481) | .020∗ | 0.36 | ✓ | Participants interacting with the question-mode (H1a: 𝑡 (481) = 2.49, 𝑝 = .020, 𝑑 = 0.36) and the model-led mode (H1c: 𝑡 (481) = 3.86, 𝑝 < .001, 𝑑 = 0.55) produced significantly higher quality ideas compared to the control condition without support.",
       "stats_page": 8,
@@ -1068,7 +1071,7 @@
         "notes": "robustness; mapped from Table 14"
        }
       },
-      "arm": "T2",
+      "arm": "T1",
       "vs_arm": "C",
       "contrast_type": {
        "value": "ai_vs_no_ai",
@@ -1092,6 +1095,8 @@
       "p_value": 0.013,
       "p_reported": ".013∗",
       "is_main": false,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "robustness: Non-parametric Kruskal-Wallis test with Dunn's post hoc",
       "stats_quote": "H1a | Q Question-mode > C Control | 2.23 | 0.16 | .013∗ | .090",
       "stats_page": 25,
@@ -1140,7 +1145,7 @@
         "notes": "main; mapped from Table 3"
        }
       },
-      "arm": "T3",
+      "arm": "T2",
       "vs_arm": "C",
       "contrast_type": {
        "value": "ai_vs_no_ai",
@@ -1164,6 +1169,8 @@
       "p_value": 0.366,
       "p_reported": ".366",
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: Main linear model comparing suggestion-mode to control — This is the primary parametric hypothesis test reported in the results section and main summary table.",
       "stats_quote": "H1b | S Suggestion-mode > C control | 0.91 (481) | .366 | 0.13 | ✗ | In contrast, participants interacting with the suggestion-mode LLM (H1b: 𝑡 (481) = 0.91, 𝑝 = .366, 𝑑 = 0.13) and the vanilla LLM (H1d: 𝑡 (481) = 0.13, 𝑝 = .449, 𝑑 = 0.02) did not produce significantly higher quality ideas compared to the control condition without support.",
       "stats_page": 8,
@@ -1235,7 +1242,7 @@
         "notes": "robustness; mapped from Table 14"
        }
       },
-      "arm": "T3",
+      "arm": "T2",
       "vs_arm": "C",
       "contrast_type": {
        "value": "ai_vs_no_ai",
@@ -1259,6 +1266,8 @@
       "p_value": 0.143,
       "p_reported": ".143",
       "is_main": false,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "robustness: Non-parametric Kruskal-Wallis test with Dunn's post hoc",
       "stats_quote": "H1b | S Suggestion-mode > C Control | 1.07 | 0.08 | .143 | .500",
       "stats_page": 25,
@@ -1307,7 +1316,7 @@
         "notes": "main; mapped from Table 3"
        }
       },
-      "arm": "T4",
+      "arm": "T3",
       "vs_arm": "C",
       "contrast_type": {
        "value": "ai_vs_no_ai",
@@ -1331,6 +1340,8 @@
       "p_value": null,
       "p_reported": "< .001∗∗∗",
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: Main linear model comparing model-led to control — This is the primary parametric hypothesis test reported in the results section and main summary table.",
       "stats_quote": "H1c | M Model-led > C control | 3.86 (481) | < .001∗∗∗ | 0.55 | ✓ | Participants interacting with the question-mode (H1a: 𝑡 (481) = 2.49, 𝑝 = .020, 𝑑 = 0.36) and the model-led mode (H1c: 𝑡 (481) = 3.86, 𝑝 < .001, 𝑑 = 0.55) produced significantly higher quality ideas compared to the control condition without support.",
       "stats_page": 8,
@@ -1402,7 +1413,7 @@
         "notes": "robustness; mapped from Table 14"
        }
       },
-      "arm": "T4",
+      "arm": "T3",
       "vs_arm": "C",
       "contrast_type": {
        "value": "ai_vs_no_ai",
@@ -1426,6 +1437,8 @@
       "p_value": null,
       "p_reported": "< .001∗∗∗",
       "is_main": false,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "robustness: Non-parametric Kruskal-Wallis test with Dunn's post hoc",
       "stats_quote": "H1c | M Model-led > C Control | 3.88 | 0.28 | < .001∗∗∗ | .001∗∗",
       "stats_page": 25,
@@ -1474,7 +1487,7 @@
         "notes": "main; mapped from Table 3"
        }
       },
-      "arm": "T5",
+      "arm": "T4",
       "vs_arm": "C",
       "contrast_type": {
        "value": "ai_vs_no_ai",
@@ -1498,6 +1511,8 @@
       "p_value": 0.449,
       "p_reported": ".449",
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: Main linear model comparing vanilla to control — This is the primary parametric hypothesis test reported in the results section and main summary table.",
       "stats_quote": "H1d | V Vanilla > C control | 0.13 (481) | .449 | 0.02 | ✗ | In contrast, participants interacting with the suggestion-mode LLM (H1b: 𝑡 (481) = 0.91, 𝑝 = .366, 𝑑 = 0.13) and the vanilla LLM (H1d: 𝑡 (481) = 0.13, 𝑝 = .449, 𝑑 = 0.02) did not produce significantly higher quality ideas compared to the control condition without support.",
       "stats_page": 8,
@@ -1569,7 +1584,7 @@
         "notes": "robustness; mapped from Table 14"
        }
       },
-      "arm": "T5",
+      "arm": "T4",
       "vs_arm": "C",
       "contrast_type": {
        "value": "ai_vs_no_ai",
@@ -1593,6 +1608,8 @@
       "p_value": 0.415,
       "p_reported": ".415",
       "is_main": false,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "robustness: Non-parametric Kruskal-Wallis test with Dunn's post hoc",
       "stats_quote": "H1d | V Vanilla > C Control | 0.21 | 0.02 | .415 | .500",
       "stats_page": 25,
@@ -1641,7 +1658,7 @@
         "notes": "main; mapped from Table 3"
        }
       },
-      "arm": "T4",
+      "arm": "T3",
       "vs_arm": null,
       "contrast_type": {
        "value": null,
@@ -1712,8 +1729,8 @@
         "notes": "main; mapped from Table 3"
        }
       },
-      "arm": "T2",
-      "vs_arm": "T4",
+      "arm": "T1",
+      "vs_arm": "T3",
       "contrast_type": {
        "value": "ai_vs_ai",
        "proposed": null
@@ -1736,6 +1753,8 @@
       "p_value": null,
       "p_reported": "< .001∗∗∗",
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: Main linear model comparing question-mode to model-led — This is the primary parametric hypothesis test reported in the results section and main summary table.",
       "stats_quote": "H2a | Q Question-mode > M Model-led | 5.33 (481) | < .001∗∗∗ | 0.76 | ✓ | As expected, participants using the question-mode LLM showed significantly higher diversity compared to the model-led LLM (H2a: 𝑡 (481) = 5.33, 𝑝 < .001, 𝑑 = 0.76).",
       "stats_page": 8,
@@ -1807,8 +1826,8 @@
         "notes": "robustness; mapped from Table 15"
        }
       },
-      "arm": "T2",
-      "vs_arm": "T4",
+      "arm": "T1",
+      "vs_arm": "T3",
       "contrast_type": {
        "value": "ai_vs_ai",
        "proposed": null
@@ -1831,6 +1850,8 @@
       "p_value": null,
       "p_reported": "< .001∗∗∗",
       "is_main": false,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "robustness: Parametric test on logit-transformed values",
       "stats_quote": "H2a | Q Question-mode > M Model-led | 5.20 (481) | < .001∗∗∗ | 0.74",
       "stats_page": 25,
@@ -1879,8 +1900,8 @@
         "notes": "robustness; mapped from Table 15"
        }
       },
-      "arm": "T2",
-      "vs_arm": "T4",
+      "arm": "T1",
+      "vs_arm": "T3",
       "contrast_type": {
        "value": "ai_vs_ai",
        "proposed": null
@@ -1903,6 +1924,8 @@
       "p_value": null,
       "p_reported": "< .001∗∗∗",
       "is_main": false,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "robustness: Non-parametric Kruskal-Wallis test with Dunn's post hoc",
       "stats_quote": "5.72 | < .001∗∗∗ | < .001∗∗∗ | 0.41",
       "stats_page": 25,
@@ -1951,7 +1974,7 @@
         "notes": "main; mapped from Table 3"
        }
       },
-      "arm": "T5",
+      "arm": "T4",
       "vs_arm": null,
       "contrast_type": {
        "value": null,
@@ -2022,8 +2045,8 @@
         "notes": "main; mapped from Table 3"
        }
       },
-      "arm": "T2",
-      "vs_arm": "T5",
+      "arm": "T1",
+      "vs_arm": "T4",
       "contrast_type": {
        "value": "ai_vs_ai",
        "proposed": null
@@ -2046,6 +2069,8 @@
       "p_value": 0.984,
       "p_reported": ".984",
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: Main linear model comparing question-mode to vanilla — This is the primary parametric hypothesis test reported in the results section and main summary table.",
       "stats_quote": "H2b | Q Question-mode > V Vanilla | 0.02 (481) | .984 | 0.003 | ✗ | However, no significant differences in diversity were found between participants using the question-mode LLM and the vanilla LLM (H2b: 𝑡 (481) = 0.02, 𝑝 = .983, 𝑑 = 0.003).",
       "stats_page": 8,
@@ -2117,8 +2142,8 @@
         "notes": "robustness; mapped from Table 15"
        }
       },
-      "arm": "T2",
-      "vs_arm": "T5",
+      "arm": "T1",
+      "vs_arm": "T4",
       "contrast_type": {
        "value": "ai_vs_ai",
        "proposed": null
@@ -2141,6 +2166,8 @@
       "p_value": 0.791,
       "p_reported": ".791",
       "is_main": false,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "robustness: Parametric test on logit-transformed values",
       "stats_quote": "H2b | Q Question-mode > V Vanilla | 0.27 (481) | .791 | 0.04",
       "stats_page": 25,
@@ -2189,8 +2216,8 @@
         "notes": "robustness; mapped from Table 15"
        }
       },
-      "arm": "T2",
-      "vs_arm": "T5",
+      "arm": "T1",
+      "vs_arm": "T4",
       "contrast_type": {
        "value": "ai_vs_ai",
        "proposed": null
@@ -2213,6 +2240,8 @@
       "p_value": 0.444,
       "p_reported": ".444",
       "is_main": false,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "robustness: Non-parametric Kruskal-Wallis test with Dunn's post hoc",
       "stats_quote": "0.14 | .444 | .500 | 0.01",
       "stats_page": 25,
@@ -2261,8 +2290,8 @@
         "notes": "main; mapped from Table 3"
        }
       },
-      "arm": "T3",
-      "vs_arm": "T4",
+      "arm": "T2",
+      "vs_arm": "T3",
       "contrast_type": {
        "value": "ai_vs_ai",
        "proposed": null
@@ -2285,6 +2314,8 @@
       "p_value": 0.093,
       "p_reported": ".093",
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: Main linear model comparing suggestion-mode to model-led — This is the primary parametric hypothesis test reported in the results section and main summary table.",
       "stats_quote": "H3a | S Suggestion-mode > M Model-led | 1.87 (481) | .093 | 0.27 | ✗ | Contrary to expectations, the suggestion-mode did not enhance idea diversity, as it showed no significant advantage over either the model-led (H3a: 𝑡 (481) = 1.87, 𝑝 = .093, 𝑑 = 0.29)",
       "stats_page": 8,
@@ -2356,8 +2387,8 @@
         "notes": "robustness; mapped from Table 15"
        }
       },
-      "arm": "T3",
-      "vs_arm": "T4",
+      "arm": "T2",
+      "vs_arm": "T3",
       "contrast_type": {
        "value": "ai_vs_ai",
        "proposed": null
@@ -2380,6 +2411,8 @@
       "p_value": 0.223,
       "p_reported": ".223",
       "is_main": false,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "robustness: Parametric test on logit-transformed values",
       "stats_quote": "H3a | S Suggestion-mode > M Model-led | 1.45 (481) | .223 | 0.21",
       "stats_page": 25,
@@ -2428,8 +2461,8 @@
         "notes": "robustness; mapped from Table 15"
        }
       },
-      "arm": "T3",
-      "vs_arm": "T4",
+      "arm": "T2",
+      "vs_arm": "T3",
       "contrast_type": {
        "value": "ai_vs_ai",
        "proposed": null
@@ -2452,6 +2485,8 @@
       "p_value": 0.008,
       "p_reported": ".008∗∗",
       "is_main": false,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "robustness: Non-parametric Kruskal-Wallis test with Dunn's post hoc",
       "stats_quote": "2.40 | .008∗∗ | .024∗ | 0.17",
       "stats_page": 25,
@@ -2500,8 +2535,8 @@
         "notes": "main; mapped from Table 3"
        }
       },
-      "arm": "T3",
-      "vs_arm": "T5",
+      "arm": "T2",
+      "vs_arm": "T4",
       "contrast_type": {
        "value": "ai_vs_ai",
        "proposed": null
@@ -2524,6 +2559,8 @@
       "p_value": 0.999,
       "p_reported": ".999",
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: Main linear model comparing suggestion-mode to vanilla — This is the primary parametric hypothesis test reported in the results section and main summary table.",
       "stats_quote": "H3b | S Suggestion-mode > V Vanilla | −3.37 (481) | .999 | −0.49 | ✗ | Contrary to expectations, the suggestion-mode did not enhance idea diversity, as it showed no significant advantage over either the model-led ... or the vanilla LLM (H3b: 𝑡 (481) = −3.37, 𝑝 = .999, 𝑑 = −0.49).",
       "stats_page": 12,
@@ -2595,8 +2632,8 @@
         "notes": "robustness; mapped from Table 15"
        }
       },
-      "arm": "T3",
-      "vs_arm": "T5",
+      "arm": "T2",
+      "vs_arm": "T4",
       "contrast_type": {
        "value": "ai_vs_ai",
        "proposed": null
@@ -2619,6 +2656,8 @@
       "p_value": 0.999,
       "p_reported": ".999",
       "is_main": false,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "robustness: Parametric test on logit-transformed values",
       "stats_quote": "H3b | S Suggestion-mode > V Vanilla | −3.42 (481) | .999 | −0.49",
       "stats_page": 25,
@@ -2667,8 +2706,8 @@
         "notes": "robustness; mapped from Table 15"
        }
       },
-      "arm": "T3",
-      "vs_arm": "T5",
+      "arm": "T2",
+      "vs_arm": "T4",
       "contrast_type": {
        "value": "ai_vs_ai",
        "proposed": null
@@ -2691,6 +2730,8 @@
       "p_value": 0.999,
       "p_reported": ".999",
       "is_main": false,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "robustness: Non-parametric Kruskal-Wallis test with Dunn's post hoc",
       "stats_quote": "−3.11 | .999 | .993 | −0.23",
       "stats_page": 25,
@@ -2739,7 +2780,7 @@
         "notes": "main; mapped from Table 3"
        }
       },
-      "arm": "T4",
+      "arm": "T3",
       "vs_arm": null,
       "contrast_type": {
        "value": null,
@@ -2810,8 +2851,8 @@
         "notes": "main; mapped from Table 3"
        }
       },
-      "arm": "T2",
-      "vs_arm": "T4",
+      "arm": "T1",
+      "vs_arm": "T3",
       "contrast_type": {
        "value": "ai_vs_ai",
        "proposed": null
@@ -2834,6 +2875,8 @@
       "p_value": null,
       "p_reported": "< .001∗∗∗",
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: Main linear model comparing question-mode to model-led — This is the primary parametric hypothesis test reported in the results section and main summary table.",
       "stats_quote": "H4a | Q Question-mode > M Model-led | 3.97 (481) | < .001∗∗∗ | 0.57 | ✓ | Participants using the question-mode LLM showed significantly higher perceived idea ownership than those interacting with a model-led LLM (H4a: 𝑡 (481) = 3.97, 𝑝 < .001, 𝑑 = 0.57)",
       "stats_page": 8,
@@ -2905,8 +2948,8 @@
         "notes": "robustness; mapped from Table 16"
        }
       },
-      "arm": "T2",
-      "vs_arm": "T4",
+      "arm": "T1",
+      "vs_arm": "T3",
       "contrast_type": {
        "value": "ai_vs_ai",
        "proposed": null
@@ -2929,6 +2972,8 @@
       "p_value": null,
       "p_reported": "< .001∗∗∗",
       "is_main": false,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "robustness: Non-parametric Kruskal-Wallis test with Dunn's post hoc",
       "stats_quote": "H4a | Q Question-mode > M Model-led | 3.88 | < .001∗∗∗ | < .001∗∗∗ | 0.28",
       "stats_page": 25,
@@ -2977,7 +3022,7 @@
         "notes": "main; mapped from Table 3"
        }
       },
-      "arm": "T5",
+      "arm": "T4",
       "vs_arm": null,
       "contrast_type": {
        "value": null,
@@ -3048,8 +3093,8 @@
         "notes": "main; mapped from Table 3"
        }
       },
-      "arm": "T2",
-      "vs_arm": "T5",
+      "arm": "T1",
+      "vs_arm": "T4",
       "contrast_type": {
        "value": "ai_vs_ai",
        "proposed": null
@@ -3072,6 +3117,8 @@
       "p_value": null,
       "p_reported": "< .001∗∗∗",
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: Main linear model comparing question-mode to vanilla — This is the primary parametric hypothesis test reported in the results section and main summary table.",
       "stats_quote": "H4b | Q Question-mode > V Vanilla | 4.15 (481) | < .001∗∗∗ | 0.60 | ✓ | Participants using the question-mode LLM showed significantly higher perceived idea ownership than those interacting with a model-led LLM ... and than those using a vanilla LLM (H4b: 𝑡 (481) = 4.15, 𝑝 < .001, 𝑑 = 0.60).",
       "stats_page": 8,
@@ -3143,8 +3190,8 @@
         "notes": "robustness; mapped from Table 16"
        }
       },
-      "arm": "T2",
-      "vs_arm": "T5",
+      "arm": "T1",
+      "vs_arm": "T4",
       "contrast_type": {
        "value": "ai_vs_ai",
        "proposed": null
@@ -3167,6 +3214,8 @@
       "p_value": null,
       "p_reported": "< .001∗∗∗",
       "is_main": false,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "robustness: Non-parametric Kruskal-Wallis test with Dunn's post hoc",
       "stats_quote": "H4b | Q Question-mode > V Vanilla | 3.42 | < .001∗∗∗ | .002∗∗ | 0.25",
       "stats_page": 25,
@@ -3215,8 +3264,8 @@
         "notes": "main; mapped from Table 3"
        }
       },
-      "arm": "T3",
-      "vs_arm": "T4",
+      "arm": "T2",
+      "vs_arm": "T3",
       "contrast_type": {
        "value": "ai_vs_ai",
        "proposed": null
@@ -3239,6 +3288,8 @@
       "p_value": 0.151,
       "p_reported": ".151",
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: Main linear model comparing suggestion-mode to model-led — This is the primary parametric hypothesis test reported in the results section and main summary table.",
       "stats_quote": "H5a | S Suggestion-mode > M Model-led | 1.22 (481) | .151 | 0.18 | ✗ | Participants using the suggestion-mode LLM did not differ significantly from the model-led LLM (H5a: 𝑡 (481) = 1.22, 𝑝 = .151, 𝑑 = 0.18)",
       "stats_page": 8,
@@ -3310,8 +3361,8 @@
         "notes": "robustness; mapped from Table 16"
        }
       },
-      "arm": "T3",
-      "vs_arm": "T4",
+      "arm": "T2",
+      "vs_arm": "T3",
       "contrast_type": {
        "value": "ai_vs_ai",
        "proposed": null
@@ -3334,6 +3385,8 @@
       "p_value": 0.177,
       "p_reported": ".177",
       "is_main": false,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "robustness: Non-parametric Kruskal-Wallis test with Dunn's post hoc",
       "stats_quote": "H5a | S Suggestion-mode > M Model-led | 0.93 | .177 | .500 | 0.07",
       "stats_page": 25,
@@ -3382,8 +3435,8 @@
         "notes": "main; mapped from Table 3"
        }
       },
-      "arm": "T3",
-      "vs_arm": "T5",
+      "arm": "T2",
+      "vs_arm": "T4",
       "contrast_type": {
        "value": "ai_vs_ai",
        "proposed": null
@@ -3406,6 +3459,8 @@
       "p_value": 0.151,
       "p_reported": ".151",
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: Main linear model comparing suggestion-mode to vanilla — This is the primary parametric hypothesis test reported in the results section and main summary table.",
       "stats_quote": "H5b | S Suggestion-mode > V Vanilla | 1.44 (481) | .151 | 0.21 | ✗ | Participants using the suggestion-mode LLM did not differ significantly from the model-led LLM ... or from the vanilla LLM (H5b: 𝑡 (481) = 1.44, 𝑝 = .151, 𝑑 = 0.21).",
       "stats_page": 12,
@@ -3477,8 +3532,8 @@
         "notes": "robustness; mapped from Table 16"
        }
       },
-      "arm": "T3",
-      "vs_arm": "T5",
+      "arm": "T2",
+      "vs_arm": "T4",
       "contrast_type": {
        "value": "ai_vs_ai",
        "proposed": null
@@ -3501,6 +3556,8 @@
       "p_value": 0.301,
       "p_reported": ".301",
       "is_main": false,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "robustness: Non-parametric Kruskal-Wallis test with Dunn's post hoc",
       "stats_quote": "H5b | S Suggestion-mode > V Vanilla | 0.52 | .301 | .500 | 0.04",
       "stats_page": 25,
@@ -3549,7 +3606,7 @@
         "notes": "main; mapped from Table 10"
        }
       },
-      "arm": "T4",
+      "arm": "T3",
       "vs_arm": null,
       "contrast_type": {
        "value": null,
@@ -3620,8 +3677,8 @@
         "notes": "main; mapped from Table 10"
        }
       },
-      "arm": "T2",
-      "vs_arm": "T4",
+      "arm": "T1",
+      "vs_arm": "T3",
       "contrast_type": {
        "value": "ai_vs_ai",
        "proposed": null
@@ -3644,6 +3701,8 @@
       "p_value": null,
       "p_reported": "<.0001***",
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: Contrast of estimated marginal means — This is the primary exploratory test reported in the text and table for this contrast.",
       "stats_quote": "M Model-led vs. Q Question-mode | 19.06 | 3.16 | [12.86, 25.30] | 6.04 | <.0001*** | 0.86 | Results showed that participants using the question-mode perceived significantly higher cognitive workload than participants using the model-led LLM (𝑡 (481) = 6.04, 𝑝 < .001, 𝑑 = 0.86)",
       "stats_page": 8,
@@ -3721,7 +3780,7 @@
         "notes": "main; mapped from Table 10"
        }
       },
-      "arm": "T5",
+      "arm": "T4",
       "vs_arm": null,
       "contrast_type": {
        "value": null,
@@ -3792,8 +3851,8 @@
         "notes": "main; mapped from Table 10"
        }
       },
-      "arm": "T2",
-      "vs_arm": "T5",
+      "arm": "T1",
+      "vs_arm": "T4",
       "contrast_type": {
        "value": "ai_vs_ai",
        "proposed": null
@@ -3816,6 +3875,8 @@
       "p_value": null,
       "p_reported": "0.0037**",
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: Contrast of estimated marginal means — This is the primary exploratory test reported in the text and table for this contrast.",
       "stats_quote": "M Model-led vs. V Vanilla | 10.03 | 3.21 | [3.73, 16.30] | 3.13 | 0.0037** | 0.45 | Results showed that participants using the question-mode perceived significantly higher cognitive workload than participants using the model-led LLM ... or the vanilla LLM (𝑡 (481) = 3.13, 𝑝 = .004, 𝑑 = 0.45).",
       "stats_page": 23,
@@ -3868,8 +3929,8 @@
         "notes": "main; mapped from Table 10"
        }
       },
-      "arm": "T3",
-      "vs_arm": "T4",
+      "arm": "T2",
+      "vs_arm": "T3",
       "contrast_type": {
        "value": "ai_vs_ai",
        "proposed": null
@@ -3892,6 +3953,8 @@
       "p_value": null,
       "p_reported": "<.0001***",
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: Contrast of estimated marginal means — This is the primary exploratory test reported in the text and table for this contrast.",
       "stats_quote": "S Suggestion-mode vs. Q Question-mode | 17.32 | 3.17 | [11.10, 23.50] | 5.47 | <.0001*** | 0.78 | A similar pattern emerged for the suggestion-mode condition, which also yielded significantly higher workload compared to both model-led (𝑡 (481) = 5.47, 𝑝 < .001, 𝑑 = 0.78)",
       "stats_page": 23,
@@ -3944,8 +4007,8 @@
         "notes": "main; mapped from Table 10"
        }
       },
-      "arm": "T3",
-      "vs_arm": "T5",
+      "arm": "T2",
+      "vs_arm": "T4",
       "contrast_type": {
        "value": "ai_vs_ai",
        "proposed": null
@@ -3968,6 +4031,8 @@
       "p_value": null,
       "p_reported": "0.0102*",
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: Contrast of estimated marginal means — This is the primary exploratory test reported in the text and table for this contrast.",
       "stats_quote": "S Suggestion-mode vs. V Vanilla | 8.29 | 3.21 | [1.97, 14.60] | 2.58 | 0.0102* | 0.37 | A similar pattern emerged for the suggestion-mode condition, which also yielded significantly higher workload compared to both model-led ... and vanilla LLM (𝑡 (481) = 2.58, 𝑝 = .010, 𝑑 = 0.37).",
       "stats_page": 23,
@@ -4045,7 +4110,7 @@
         "notes": "main; mapped from Table 13"
        }
       },
-      "arm": "T1",
+      "arm": "C2",
       "vs_arm": null,
       "contrast_type": {
        "value": null,
@@ -4107,8 +4172,8 @@
         "notes": "main; mapped from Table 13"
        }
       },
-      "arm": "T2",
-      "vs_arm": "T1",
+      "arm": "T1",
+      "vs_arm": "C2",
       "contrast_type": {
        "value": "pre_vs_post",
        "proposed": null
@@ -4131,6 +4196,8 @@
       "p_value": null,
       "p_reported": "<.001***",
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: Within-subject change from initial to refined idea — This is the primary within-subject test reported for this condition.",
       "stats_quote": "Question-mode | 0.067 | 0.009 | 7.20 | <.001*** | [0.049, 0.086] | diversity significantly increased for the question-mode (Δ = 0.07, 95% CI [0.05, 0.09], 𝑡 (295) = 7.20, 𝑝 < .001).",
       "stats_page": 24,
@@ -4183,8 +4250,8 @@
         "notes": "main; mapped from Table 13"
        }
       },
-      "arm": "T4",
-      "vs_arm": "T1",
+      "arm": "T3",
+      "vs_arm": "C2",
       "contrast_type": {
        "value": "pre_vs_post",
        "proposed": null
@@ -4207,6 +4274,8 @@
       "p_value": null,
       "p_reported": "<.001***",
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: Within-subject change from initial to refined idea — This is the primary within-subject test reported for this condition.",
       "stats_quote": "Model-Led | -0.089 | 0.009 | –9.80 | <.001*** | [–0.107, –0.071] | Whereas for the model-led (Δ = −0.09, 95% CI [−0.11, −0.07], 𝑡 (295) = −9.80, 𝑝 < .001) ... diversity decreased significantly",
       "stats_page": 24,
@@ -4259,8 +4328,8 @@
         "notes": "main; mapped from Table 13"
        }
       },
-      "arm": "T3",
-      "vs_arm": "T1",
+      "arm": "T2",
+      "vs_arm": "C2",
       "contrast_type": {
        "value": "pre_vs_post",
        "proposed": null
@@ -4283,6 +4352,8 @@
       "p_value": null,
       "p_reported": ".006**",
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: Within-subject change from initial to refined idea — This is the primary within-subject test reported for this condition.",
       "stats_quote": "Suggestion-mode | -0.026 | 0.009 | –2.78 | .006** | [–0.045, –0.008] | and suggestion-mode condition (Δ = −0.03, 95% CI [−0.04, −0.01], 𝑡 (295) = −2.67, 𝑝 = .006), diversity decreased significantly",
       "stats_page": 9,
@@ -4311,16 +4382,6 @@
      "found": 3,
      "of": 3,
      "alt": {}
-    },
-    "task_label_d": "ideation",
-    "task_label_runs": {
-     "found": 2,
-     "of": 2,
-     "alt": {
-      "task_label": []
-     },
-     "settled_by": "two runs",
-     "confidence": 1.0
     }
    },
    {
@@ -4332,22 +4393,21 @@
      "page": 10,
      "proposed": null,
      "model_quote": "generate a product idea for a physical good targeted for university students in the United Kingdom",
-     "_check": "snapped",
-     "source": "task card"
+     "_check": "page"
     },
     "soc_major_group": {
      "value": "not_applicable",
      "quote": "a product idea for a physical good that is targeted for university students in the United Kingdom",
      "page": 10,
      "model_quote": "generate a product idea for a physical good targeted for university students in the United Kingdom",
-     "_check": "snapped"
+     "_check": "page"
     },
     "task_structure": {
      "value": "open_ended",
      "quote": "a product idea for a physical good that is targeted for university students in the United Kingdom",
      "page": 10,
      "model_quote": "generate a product idea for a physical good targeted for university students in the United Kingdom",
-     "_check": "snapped"
+     "_check": "page"
     },
     "task_embodiment": {
      "value": "remote",
@@ -4360,14 +4420,14 @@
      "quote": "a product idea for a physical good that is targeted for university students in the United Kingdom",
      "page": 10,
      "model_quote": "generate a product idea for a physical good targeted for university students in the United Kingdom",
-     "_check": "snapped"
+     "_check": "page"
     },
     "goal_path_specification": {
      "value": "Participants were asked to generate a product idea for a physical good targeted for university students. The route is highly open and quality-rated.",
      "quote": "a product idea for a physical good that is targeted for university students in the United Kingdom",
      "page": 10,
      "model_quote": "generate a product idea for a physical good targeted for university students in the United Kingdom",
-     "_check": "snapped"
+     "_check": "page"
     },
     "interdependence": {
      "value": "The task is a single independent ideation prompt with immediate feedback from the AI.",
@@ -4380,7 +4440,7 @@
      "quote": "a product idea for a physical good that is targeted for university students in the United Kingdom",
      "page": 10,
      "model_quote": "generate a product idea for a physical good targeted for university students in the United Kingdom",
-     "_check": "snapped"
+     "_check": "page"
     },
     "task_notes": "Participants completed a product ideation task for Study 2, aimed at university students in the UK.",
     "confidence": {
@@ -4441,7 +4501,7 @@
     ],
     "arms": [
      {
-      "arm_id": "T6",
+      "arm_id": "C3",
       "arm_label": "Control (Study 2)",
       "is_baseline": true,
       "control_type": {
@@ -4539,7 +4599,7 @@
       }
      },
      {
-      "arm_id": "T7",
+      "arm_id": "T5",
       "arm_label": "Question-Mode (Study 2)",
       "is_baseline": false,
       "control_type": {
@@ -4640,7 +4700,7 @@
       }
      },
      {
-      "arm_id": "T8",
+      "arm_id": "T6",
       "arm_label": "Suggestion-Mode (Study 2)",
       "is_baseline": false,
       "control_type": {
@@ -4741,7 +4801,7 @@
       }
      },
      {
-      "arm_id": "T9",
+      "arm_id": "T7",
       "arm_label": "Model-Led One-Shot (Study 2)",
       "is_baseline": false,
       "control_type": {
@@ -4842,7 +4902,7 @@
       }
      },
      {
-      "arm_id": "T10",
+      "arm_id": "T8",
       "arm_label": "Model-Led Iterative (Study 2)",
       "is_baseline": false,
       "control_type": {
@@ -4943,7 +5003,7 @@
       }
      },
      {
-      "arm_id": "T11",
+      "arm_id": "T9",
       "arm_label": "Vanilla (Study 2)",
       "is_baseline": false,
       "control_type": {
@@ -5074,7 +5134,7 @@
         "notes": "main; mapped from Table 4"
        }
       },
-      "arm": "T6",
+      "arm": "C3",
       "vs_arm": null,
       "contrast_type": {
        "value": null,
@@ -5136,8 +5196,8 @@
         "notes": "main; mapped from Table 4"
        }
       },
-      "arm": "T7",
-      "vs_arm": "T6",
+      "arm": "T5",
+      "vs_arm": "C3",
       "contrast_type": {
        "value": "ai_vs_no_ai",
        "proposed": null
@@ -5160,6 +5220,8 @@
       "p_value": null,
       "p_reported": "< .001∗∗∗",
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: Ordinal mixed model for idea quality in validation study — This is the primary ordinal mixed model test reported in the results section for Study 2.",
       "stats_quote": "H1a | Q Question-mode > C Control | 5.59 | < .001∗∗∗ | 0.49 | ✓ | As in the initial study, participants interacting with a question-mode (H1a: 𝑧 = 5.59, 𝑝 < .001, 𝑑 = 0.49) and model-led (one-shot) interaction mode (H1c: 𝑧 = 6.38, 𝑝 < .001, 𝑑 = 0.50) produced an idea with higher rated idea quality compared to participants without LLM support.",
       "stats_page": 13,
@@ -5219,8 +5281,8 @@
         "notes": "robustness; mapped from Table 17"
        }
       },
-      "arm": "T7",
-      "vs_arm": "T6",
+      "arm": "T5",
+      "vs_arm": "C3",
       "contrast_type": {
        "value": "ai_vs_no_ai",
        "proposed": null
@@ -5243,6 +5305,8 @@
       "p_value": null,
       "p_reported": "< .001∗∗∗",
       "is_main": false,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "robustness: Ordinal mixed model providing estimates on the log-odds scale",
       "stats_quote": "H1a | Q Question-mode > C Control | 0.86 | 0.16 | 5.55 | < .001∗∗∗",
       "stats_page": 26,
@@ -5291,8 +5355,8 @@
         "notes": "main; mapped from Table 4"
        }
       },
-      "arm": "T8",
-      "vs_arm": "T6",
+      "arm": "T6",
+      "vs_arm": "C3",
       "contrast_type": {
        "value": "ai_vs_no_ai",
        "proposed": null
@@ -5315,6 +5379,8 @@
       "p_value": 0.684,
       "p_reported": ".684",
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: Ordinal mixed model for idea quality in validation study — This is the primary ordinal mixed model test reported in the results section for Study 2.",
       "stats_quote": "H1b | S Suggestion-mode > C Control | 0.41 | .684 | 0.04 | ✗",
       "stats_page": 12,
@@ -5370,8 +5436,8 @@
         "notes": "robustness; mapped from Table 17"
        }
       },
-      "arm": "T8",
-      "vs_arm": "T6",
+      "arm": "T6",
+      "vs_arm": "C3",
       "contrast_type": {
        "value": "ai_vs_no_ai",
        "proposed": null
@@ -5394,6 +5460,8 @@
       "p_value": 0.899,
       "p_reported": ".899",
       "is_main": false,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "robustness: Ordinal mixed model providing estimates on the log-odds scale",
       "stats_quote": "H1b | S Suggestion-mode > C Control | 0.02 | 0.15 | 0.13 | .899",
       "stats_page": 26,
@@ -5442,8 +5510,8 @@
         "notes": "main; mapped from Table 4"
        }
       },
-      "arm": "T9",
-      "vs_arm": "T6",
+      "arm": "T7",
+      "vs_arm": "C3",
       "contrast_type": {
        "value": "ai_vs_no_ai",
        "proposed": null
@@ -5466,6 +5534,8 @@
       "p_value": null,
       "p_reported": "< .001∗∗∗",
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: Ordinal mixed model for idea quality in validation study — This is the primary ordinal mixed model test reported in the results section for Study 2.",
       "stats_quote": "H1c | M M-led (1-shot) > C Control | 6.38 | < .001∗∗∗ | 0.50 | ✓ | As in the initial study, participants interacting with a question-mode (H1a: 𝑧 = 5.59, 𝑝 < .001, 𝑑 = 0.49) and model-led (one-shot) interaction mode (H1c: 𝑧 = 6.38, 𝑝 < .001, 𝑑 = 0.50) produced an idea with higher rated idea quality compared to participants without LLM support.",
       "stats_page": 13,
@@ -5525,8 +5595,8 @@
         "notes": "robustness; mapped from Table 17"
        }
       },
-      "arm": "T9",
-      "vs_arm": "T6",
+      "arm": "T7",
+      "vs_arm": "C3",
       "contrast_type": {
        "value": "ai_vs_no_ai",
        "proposed": null
@@ -5549,6 +5619,8 @@
       "p_value": null,
       "p_reported": "< .001∗∗∗",
       "is_main": false,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "robustness: Ordinal mixed model providing estimates on the log-odds scale",
       "stats_quote": "H1c | M M-led (1-shot) > C Control | 0.87 | 0.14 | 6.21 | < .001∗∗∗",
       "stats_page": 26,
@@ -5597,8 +5669,8 @@
         "notes": "main; mapped from Table 4"
        }
       },
-      "arm": "T10",
-      "vs_arm": "T6",
+      "arm": "T8",
+      "vs_arm": "C3",
       "contrast_type": {
        "value": "ai_vs_no_ai",
        "proposed": null
@@ -5621,6 +5693,8 @@
       "p_value": null,
       "p_reported": "< .001∗∗∗",
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: Ordinal mixed model for idea quality in validation study — This is the primary ordinal mixed model test reported in the results section for Study 2.",
       "stats_quote": "H1d | M-I M-led (iter.) > C Control | 4.48 | < .001∗∗∗ | 0.39 | ✓ | Participants in the added model-led condition with an iterative approach also produced ideas with higher quality compared to participants in the control condition (H1d: 𝑧 = 4.48, 𝑝 < .001, 𝑑 = 0.39)",
       "stats_page": 13,
@@ -5680,8 +5754,8 @@
         "notes": "robustness; mapped from Table 17"
        }
       },
-      "arm": "T10",
-      "vs_arm": "T6",
+      "arm": "T8",
+      "vs_arm": "C3",
       "contrast_type": {
        "value": "ai_vs_no_ai",
        "proposed": null
@@ -5704,6 +5778,8 @@
       "p_value": null,
       "p_reported": "< .001∗∗∗",
       "is_main": false,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "robustness: Ordinal mixed model providing estimates on the log-odds scale",
       "stats_quote": "H1d | M-I M-led (iter.) > C Control | 0.68 | 0.15 | 4.38 | < .001∗∗∗",
       "stats_page": 26,
@@ -5752,8 +5828,8 @@
         "notes": "main; mapped from Table 4"
        }
       },
-      "arm": "T11",
-      "vs_arm": "T6",
+      "arm": "T9",
+      "vs_arm": "C3",
       "contrast_type": {
        "value": "ai_vs_no_ai",
        "proposed": null
@@ -5776,6 +5852,8 @@
       "p_value": 0.826,
       "p_reported": ".826",
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: Ordinal mixed model for idea quality in validation study — This is the primary ordinal mixed model test reported in the results section for Study 2.",
       "stats_quote": "H1e | V Vanilla > C Control | −0.94 | .826 | −0.08 | ✗",
       "stats_page": 12,
@@ -5831,8 +5909,8 @@
         "notes": "robustness; mapped from Table 17"
        }
       },
-      "arm": "T11",
-      "vs_arm": "T6",
+      "arm": "T9",
+      "vs_arm": "C3",
       "contrast_type": {
        "value": "ai_vs_no_ai",
        "proposed": null
@@ -5855,6 +5933,8 @@
       "p_value": 0.899,
       "p_reported": ".899",
       "is_main": false,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "robustness: Ordinal mixed model providing estimates on the log-odds scale",
       "stats_quote": "H1e | V Vanilla > C Control | −0.17 | 0.16 | −1.09 | .899",
       "stats_page": 26,
@@ -5903,7 +5983,7 @@
         "notes": "main; mapped from Table 4"
        }
       },
-      "arm": "T9",
+      "arm": "T7",
       "vs_arm": null,
       "contrast_type": {
        "value": null,
@@ -5965,8 +6045,8 @@
         "notes": "main; mapped from Table 4"
        }
       },
-      "arm": "T7",
-      "vs_arm": "T9",
+      "arm": "T5",
+      "vs_arm": "T7",
       "contrast_type": {
        "value": "ai_vs_ai",
        "proposed": null
@@ -5989,6 +6069,8 @@
       "p_value": 0.006,
       "p_reported": ".006∗∗",
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: Main linear model for idea diversity in validation study — This is the primary linear model test reported in the results section for Study 2.",
       "stats_quote": "H2a | Q Question-mode > M M-led (1-shot) | 3.01 (634) | .006∗∗ | 0.39 | ✓ | For idea diversity, participants in the question-mode condition again produced ideas with higher diversity compared to participants in the model-led (one-shot) condition (H2a: 𝑡 (634) = 3.01, 𝑝 = .006, 𝑑 = 0.39).",
       "stats_page": 13,
@@ -6048,8 +6130,8 @@
         "notes": "robustness; mapped from Table 18"
        }
       },
-      "arm": "T7",
-      "vs_arm": "T9",
+      "arm": "T5",
+      "vs_arm": "T7",
       "contrast_type": {
        "value": "ai_vs_ai",
        "proposed": null
@@ -6072,6 +6154,8 @@
       "p_value": 0.002,
       "p_reported": ".002∗∗",
       "is_main": false,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "robustness: Parametric linear mixed model on logit-transformed values",
       "stats_quote": "H2a | Q Question-mode > M M-led (1-shot) | 3.34 (634) | .002∗∗ | 0.44",
       "stats_page": 26,
@@ -6120,8 +6204,8 @@
         "notes": "robustness; mapped from Table 18"
        }
       },
-      "arm": "T7",
-      "vs_arm": "T9",
+      "arm": "T5",
+      "vs_arm": "T7",
       "contrast_type": {
        "value": "ai_vs_ai",
        "proposed": null
@@ -6144,6 +6228,8 @@
       "p_value": 0.001,
       "p_reported": ".001∗∗",
       "is_main": false,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "robustness: Non-parametric Kruskal-Wallis test with Dunn's post hoc",
       "stats_quote": "3.28 | .001∗∗ | .004∗∗ | 0.21",
       "stats_page": 26,
@@ -6192,7 +6278,7 @@
         "notes": "main; mapped from Table 4"
        }
       },
-      "arm": "T10",
+      "arm": "T8",
       "vs_arm": null,
       "contrast_type": {
        "value": null,
@@ -6254,8 +6340,8 @@
         "notes": "main; mapped from Table 4"
        }
       },
-      "arm": "T7",
-      "vs_arm": "T10",
+      "arm": "T5",
+      "vs_arm": "T8",
       "contrast_type": {
        "value": "ai_vs_ai",
        "proposed": null
@@ -6278,6 +6364,8 @@
       "p_value": 0.4,
       "p_reported": ".400",
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: Main linear model for idea diversity in validation study — This is the primary linear model test reported in the results section for Study 2.",
       "stats_quote": "H2b | Q Question-mode > M-I M-led (iter.) | 1.01 (634) | .400 | 0.14 | ✗ | Contrary to our expectations, participants interacting with the question-mode did not produce ideas with higher diversity compared to participants in the iterative model-led condition (H2b: 𝑡 (634) = 1.01, 𝑝 = .400 , 𝑑 = 0.14).",
       "stats_page": 13,
@@ -6337,8 +6425,8 @@
         "notes": "robustness; mapped from Table 18"
        }
       },
-      "arm": "T7",
-      "vs_arm": "T10",
+      "arm": "T5",
+      "vs_arm": "T8",
       "contrast_type": {
        "value": "ai_vs_ai",
        "proposed": null
@@ -6361,6 +6449,8 @@
       "p_value": 0.396,
       "p_reported": ".396",
       "is_main": false,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "robustness: Parametric linear mixed model on logit-transformed values",
       "stats_quote": "H2b | Q Question-mode > M-I M-led (iter.) | 1.11 (634) | .396 | 0.16",
       "stats_page": 26,
@@ -6409,8 +6499,8 @@
         "notes": "robustness; mapped from Table 18"
        }
       },
-      "arm": "T7",
-      "vs_arm": "T10",
+      "arm": "T5",
+      "vs_arm": "T8",
       "contrast_type": {
        "value": "ai_vs_ai",
        "proposed": null
@@ -6433,6 +6523,8 @@
       "p_value": 0.171,
       "p_reported": ".171",
       "is_main": false,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "robustness: Non-parametric Kruskal-Wallis test with Dunn's post hoc",
       "stats_quote": "0.95 | .171 | .218 | 0.07",
       "stats_page": 26,
@@ -6481,7 +6573,7 @@
         "notes": "main; mapped from Table 4"
        }
       },
-      "arm": "T11",
+      "arm": "T9",
       "vs_arm": null,
       "contrast_type": {
        "value": null,
@@ -6543,8 +6635,8 @@
         "notes": "main; mapped from Table 4"
        }
       },
-      "arm": "T7",
-      "vs_arm": "T11",
+      "arm": "T5",
+      "vs_arm": "T9",
       "contrast_type": {
        "value": "ai_vs_ai",
        "proposed": null
@@ -6567,6 +6659,8 @@
       "p_value": 0.999,
       "p_reported": ".999",
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: Main linear model for idea diversity in validation study — This is the primary linear model test reported in the results section for Study 2.",
       "stats_quote": "H2c | Q Question-mode > V Vanilla | −3.35 (634) | .999 | −0.48 | ✗",
       "stats_page": 12,
@@ -6622,8 +6716,8 @@
         "notes": "robustness; mapped from Table 18"
        }
       },
-      "arm": "T7",
-      "vs_arm": "T11",
+      "arm": "T5",
+      "vs_arm": "T9",
       "contrast_type": {
        "value": "ai_vs_ai",
        "proposed": null
@@ -6646,6 +6740,8 @@
       "p_value": 0.999,
       "p_reported": ".999",
       "is_main": false,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "robustness: Parametric linear mixed model on logit-transformed values",
       "stats_quote": "H2c | Q Question-mode > V Vanilla | −3.22 (634) | .999 | −0.47",
       "stats_page": 26,
@@ -6694,8 +6790,8 @@
         "notes": "robustness; mapped from Table 18"
        }
       },
-      "arm": "T7",
-      "vs_arm": "T11",
+      "arm": "T5",
+      "vs_arm": "T9",
       "contrast_type": {
        "value": "ai_vs_ai",
        "proposed": null
@@ -6718,6 +6814,8 @@
       "p_value": 0.994,
       "p_reported": ".994",
       "is_main": false,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "robustness: Non-parametric Kruskal-Wallis test with Dunn's post hoc",
       "stats_quote": "−2.51 | .994 | .969 | −0.18",
       "stats_page": 26,
@@ -6766,8 +6864,8 @@
         "notes": "main; mapped from Table 4"
        }
       },
-      "arm": "T8",
-      "vs_arm": "T9",
+      "arm": "T6",
+      "vs_arm": "T7",
       "contrast_type": {
        "value": "ai_vs_ai",
        "proposed": null
@@ -6790,6 +6888,8 @@
       "p_value": null,
       "p_reported": "< .001∗∗∗",
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: Main linear model for idea diversity in validation study — This is the primary linear model test reported in the results section for Study 2.",
       "stats_quote": "H3a | S Suggestion-mode > M M-led (1-shot) | 8.00 (634) | < .001∗∗∗ | 1.04 | ✓ | In contrast to the initial experiment, participants in the suggestion-mode also produced ideas with higher diversity compared to participants in both model-led conditions (H3a: 𝑡 (634) = 8.00, 𝑝 < .001, 𝑑 = 1.04 for one-shot...",
       "stats_page": 13,
@@ -6849,8 +6949,8 @@
         "notes": "robustness; mapped from Table 18"
        }
       },
-      "arm": "T8",
-      "vs_arm": "T9",
+      "arm": "T6",
+      "vs_arm": "T7",
       "contrast_type": {
        "value": "ai_vs_ai",
        "proposed": null
@@ -6873,6 +6973,8 @@
       "p_value": null,
       "p_reported": "< .001∗∗∗",
       "is_main": false,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "robustness: Parametric linear mixed model on logit-transformed values",
       "stats_quote": "H3a | S Suggestion-mode > M M-led (1-shot) | 8.20 (634) | < .001∗∗∗ | 1.06",
       "stats_page": 26,
@@ -6921,8 +7023,8 @@
         "notes": "robustness; mapped from Table 18"
        }
       },
-      "arm": "T8",
-      "vs_arm": "T9",
+      "arm": "T6",
+      "vs_arm": "T7",
       "contrast_type": {
        "value": "ai_vs_ai",
        "proposed": null
@@ -6945,6 +7047,8 @@
       "p_value": null,
       "p_reported": "< .001∗∗∗",
       "is_main": false,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "robustness: Non-parametric Kruskal-Wallis test with Dunn's post hoc",
       "stats_quote": "7.72 | < .001∗∗∗ | < .001∗∗∗ | 0.49",
       "stats_page": 26,
@@ -6993,8 +7097,8 @@
         "notes": "main; mapped from Table 4"
        }
       },
-      "arm": "T8",
-      "vs_arm": "T10",
+      "arm": "T6",
+      "vs_arm": "T8",
       "contrast_type": {
        "value": "ai_vs_ai",
        "proposed": null
@@ -7017,6 +7121,8 @@
       "p_value": null,
       "p_reported": "< .001∗∗∗",
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: Main linear model for idea diversity in validation study — This is the primary linear model test reported in the results section for Study 2.",
       "stats_quote": "H3b | S Suggestion-mode > M-I M-led (iter.) | 5.54 (634) | < .001∗∗∗ | 0.79 | ✓ | ... H3b: 𝑡 (634) = 5.54, 𝑝 < .001, 𝑑 = 0.79 for iterative).",
       "stats_page": 12,
@@ -7076,8 +7182,8 @@
         "notes": "robustness; mapped from Table 18"
        }
       },
-      "arm": "T8",
-      "vs_arm": "T10",
+      "arm": "T6",
+      "vs_arm": "T8",
       "contrast_type": {
        "value": "ai_vs_ai",
        "proposed": null
@@ -7100,6 +7206,8 @@
       "p_value": null,
       "p_reported": "< .001∗∗∗",
       "is_main": false,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "robustness: Parametric linear mixed model on logit-transformed values",
       "stats_quote": "H3b | S Suggestion-mode > M-I M-led (iter.) | 5.51 (634) | < .001∗∗∗ | 0.78",
       "stats_page": 26,
@@ -7148,8 +7256,8 @@
         "notes": "robustness; mapped from Table 18"
        }
       },
-      "arm": "T8",
-      "vs_arm": "T10",
+      "arm": "T6",
+      "vs_arm": "T8",
       "contrast_type": {
        "value": "ai_vs_ai",
        "proposed": null
@@ -7172,6 +7280,8 @@
       "p_value": null,
       "p_reported": "< .001∗∗∗",
       "is_main": false,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "robustness: Non-parametric Kruskal-Wallis test with Dunn's post hoc",
       "stats_quote": "4.97 | < .001∗∗∗ | < .001∗∗∗ | 0.35",
       "stats_page": 26,
@@ -7220,8 +7330,8 @@
         "notes": "main; mapped from Table 4"
        }
       },
-      "arm": "T8",
-      "vs_arm": "T11",
+      "arm": "T6",
+      "vs_arm": "T9",
       "contrast_type": {
        "value": "ai_vs_ai",
        "proposed": null
@@ -7244,6 +7354,8 @@
       "p_value": 0.4,
       "p_reported": ".400",
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: Main linear model for idea diversity in validation study — This is the primary linear model test reported in the results section for Study 2.",
       "stats_quote": "H3c | S Suggestion-mode > V Vanilla | 1.11 (634) | .400 | 0.16 | ✗",
       "stats_page": 12,
@@ -7299,8 +7411,8 @@
         "notes": "robustness; mapped from Table 18"
        }
       },
-      "arm": "T8",
-      "vs_arm": "T11",
+      "arm": "T6",
+      "vs_arm": "T9",
       "contrast_type": {
        "value": "ai_vs_ai",
        "proposed": null
@@ -7323,6 +7435,8 @@
       "p_value": 0.396,
       "p_reported": ".396",
       "is_main": false,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "robustness: Parametric linear mixed model on logit-transformed values",
       "stats_quote": "H3c | S Suggestion-mode > V Vanilla | 1.12 (634) | .396 | 0.16",
       "stats_page": 26,
@@ -7371,8 +7485,8 @@
         "notes": "robustness; mapped from Table 18"
        }
       },
-      "arm": "T8",
-      "vs_arm": "T11",
+      "arm": "T6",
+      "vs_arm": "T9",
       "contrast_type": {
        "value": "ai_vs_ai",
        "proposed": null
@@ -7395,6 +7509,8 @@
       "p_value": 0.073,
       "p_reported": ".073",
       "is_main": false,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "robustness: Non-parametric Kruskal-Wallis test with Dunn's post hoc",
       "stats_quote": "1.46 | .073 | .218 | 0.10",
       "stats_page": 26,
@@ -7443,7 +7559,7 @@
         "notes": "main; mapped from Table 4"
        }
       },
-      "arm": "T9",
+      "arm": "T7",
       "vs_arm": null,
       "contrast_type": {
        "value": null,
@@ -7505,8 +7621,8 @@
         "notes": "main; mapped from Table 4"
        }
       },
-      "arm": "T7",
-      "vs_arm": "T9",
+      "arm": "T5",
+      "vs_arm": "T7",
       "contrast_type": {
        "value": "ai_vs_ai",
        "proposed": null
@@ -7529,6 +7645,8 @@
       "p_value": null,
       "p_reported": "< .001∗∗∗",
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: Main linear model for perceived ownership in validation study — This is the primary linear model test reported in the results section for Study 2.",
       "stats_quote": "H4a | Q Question-mode > M M-led (1-shot) | 3.76 (634) | < .001∗∗∗ | 0.49 | ✓ | Participants interacting with the question-mode LLM perceived higher ownership than those using both model-led one-shot (H4a: 𝑡 (634) = 3.76, 𝑝 < .001, 𝑑 = 0.49)",
       "stats_page": 13,
@@ -7588,8 +7706,8 @@
         "notes": "robustness; mapped from Table 19"
        }
       },
-      "arm": "T7",
-      "vs_arm": "T9",
+      "arm": "T5",
+      "vs_arm": "T7",
       "contrast_type": {
        "value": "ai_vs_ai",
        "proposed": null
@@ -7612,6 +7730,8 @@
       "p_value": null,
       "p_reported": "< .001∗∗∗",
       "is_main": false,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "robustness: Non-parametric Kruskal-Wallis test with Dunn's post hoc",
       "stats_quote": "H3a | Q Question-mode > M M-led (1-shot) | 7.82 | < .001∗∗∗ | < .001∗∗∗ | 0.56",
       "stats_page": 26,
@@ -7660,7 +7780,7 @@
         "notes": "main; mapped from Table 4"
        }
       },
-      "arm": "T10",
+      "arm": "T8",
       "vs_arm": null,
       "contrast_type": {
        "value": null,
@@ -7722,8 +7842,8 @@
         "notes": "main; mapped from Table 4"
        }
       },
-      "arm": "T7",
-      "vs_arm": "T10",
+      "arm": "T5",
+      "vs_arm": "T8",
       "contrast_type": {
        "value": "ai_vs_ai",
        "proposed": null
@@ -7746,6 +7866,8 @@
       "p_value": null,
       "p_reported": "< .001∗∗∗",
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: Main linear model for perceived ownership in validation study — This is the primary linear model test reported in the results section for Study 2.",
       "stats_quote": "H4b | Q Question-mode > M-I M-led (iter.) | 9.32 (634) | < .001∗∗∗ | 1.33 | ✓ | ...and iterative (H4b: 𝑡 (634) = 9.32, 𝑝 < .001, 𝑑 = 1.33) approaches.",
       "stats_page": 12,
@@ -7805,8 +7927,8 @@
         "notes": "robustness; mapped from Table 19"
        }
       },
-      "arm": "T7",
-      "vs_arm": "T10",
+      "arm": "T5",
+      "vs_arm": "T8",
       "contrast_type": {
        "value": "ai_vs_ai",
        "proposed": null
@@ -7829,6 +7951,8 @@
       "p_value": null,
       "p_reported": "< .001∗∗∗",
       "is_main": false,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "robustness: Non-parametric Kruskal-Wallis test with Dunn's post hoc",
       "stats_quote": "H3b | Q Question-mode > M-I M-led (iter.) | 3.52 | < .001∗∗∗ | .001∗∗ | 0.22",
       "stats_page": 26,
@@ -7877,7 +8001,7 @@
         "notes": "main; mapped from Table 4"
        }
       },
-      "arm": "T11",
+      "arm": "T9",
       "vs_arm": null,
       "contrast_type": {
        "value": null,
@@ -7939,8 +8063,8 @@
         "notes": "main; mapped from Table 4"
        }
       },
-      "arm": "T7",
-      "vs_arm": "T11",
+      "arm": "T5",
+      "vs_arm": "T9",
       "contrast_type": {
        "value": "ai_vs_ai",
        "proposed": null
@@ -7963,6 +8087,8 @@
       "p_value": null,
       "p_reported": "< .001∗∗∗",
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: Main linear model for perceived ownership in validation study — This is the primary linear model test reported in the results section for Study 2.",
       "stats_quote": "H4c | Q Question-mode > V Vanilla | 6.91 (634) | < .001∗∗∗ | 1.00 | ✓",
       "stats_page": 12,
@@ -8018,8 +8144,8 @@
         "notes": "robustness; mapped from Table 19"
        }
       },
-      "arm": "T7",
-      "vs_arm": "T11",
+      "arm": "T5",
+      "vs_arm": "T9",
       "contrast_type": {
        "value": "ai_vs_ai",
        "proposed": null
@@ -8042,6 +8168,8 @@
       "p_value": null,
       "p_reported": "< .001∗∗∗",
       "is_main": false,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "robustness: Non-parametric Kruskal-Wallis test with Dunn's post hoc",
       "stats_quote": "H3c | Q Question-mode > V Vanilla | 5.57 | < .001∗∗∗ | < .001∗∗∗ | 0.40",
       "stats_page": 26,
@@ -8090,8 +8218,8 @@
         "notes": "main; mapped from Table 4"
        }
       },
-      "arm": "T8",
-      "vs_arm": "T9",
+      "arm": "T6",
+      "vs_arm": "T7",
       "contrast_type": {
        "value": "ai_vs_ai",
        "proposed": null
@@ -8114,6 +8242,8 @@
       "p_value": 0.058,
       "p_reported": ".058",
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: Main linear model for perceived ownership in validation study — This is the primary linear model test reported in the results section for Study 2.",
       "stats_quote": "H5a | S Suggestion-mode > M M-led (1-shot) | 1.58 (634) | .058 | 0.20 | ✗ | ...though the difference with the model-led one-shot approach was marginally non-significant (H5a: 𝑡 (634) = 1.58, 𝑝 = .058, 𝑑 = 0.20).",
       "stats_page": 12,
@@ -8173,8 +8303,8 @@
         "notes": "robustness; mapped from Table 19"
        }
       },
-      "arm": "T8",
-      "vs_arm": "T9",
+      "arm": "T6",
+      "vs_arm": "T7",
       "contrast_type": {
        "value": "ai_vs_ai",
        "proposed": null
@@ -8197,6 +8327,8 @@
       "p_value": null,
       "p_reported": "< .001∗∗∗",
       "is_main": false,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "robustness: Non-parametric Kruskal-Wallis test with Dunn's post hoc",
       "stats_quote": "H4a | S Suggestion-mode > M M-led (1-shot) | 5.93 | < .001∗∗∗ | < .001∗∗∗ | 0.42",
       "stats_page": 26,
@@ -8245,8 +8377,8 @@
         "notes": "main; mapped from Table 4"
        }
       },
-      "arm": "T8",
-      "vs_arm": "T10",
+      "arm": "T6",
+      "vs_arm": "T8",
       "contrast_type": {
        "value": "ai_vs_ai",
        "proposed": null
@@ -8269,6 +8401,8 @@
       "p_value": null,
       "p_reported": "< .001∗∗∗",
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: Main linear model for perceived ownership in validation study — This is the primary linear model test reported in the results section for Study 2.",
       "stats_quote": "H5b | S Suggestion-mode > M-I M-led (iter.) | 7.36 (634) | < .001∗∗∗ | 1.05 | ✓ | Similarly, participants interacting with the suggestion-mode LLM showed higher ownership than those using the model-led iterative approach (H5b: 𝑡 (634) = 7.36, 𝑝 < .001, 𝑑 = 1.05)",
       "stats_page": 13,
@@ -8328,8 +8462,8 @@
         "notes": "robustness; mapped from Table 19"
        }
       },
-      "arm": "T8",
-      "vs_arm": "T10",
+      "arm": "T6",
+      "vs_arm": "T8",
       "contrast_type": {
        "value": "ai_vs_ai",
        "proposed": null
@@ -8352,6 +8486,8 @@
       "p_value": 0.076,
       "p_reported": ".076",
       "is_main": false,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "robustness: Non-parametric Kruskal-Wallis test with Dunn's post hoc",
       "stats_quote": "H4b | S Suggestion-mode > M-I M-led (iter.) | 1.43 | .076 | .076 | 0.09",
       "stats_page": 26,
@@ -8400,8 +8536,8 @@
         "notes": "main; mapped from Table 4"
        }
       },
-      "arm": "T8",
-      "vs_arm": "T11",
+      "arm": "T6",
+      "vs_arm": "T9",
       "contrast_type": {
        "value": "ai_vs_ai",
        "proposed": null
@@ -8424,6 +8560,8 @@
       "p_value": null,
       "p_reported": "< .001∗∗∗",
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: Main linear model for perceived ownership in validation study — This is the primary linear model test reported in the results section for Study 2.",
       "stats_quote": "H5c | S Suggestion-mode > V Vanilla | 4.96 (634) | < .001∗∗∗ | 0.71 | ✓",
       "stats_page": 12,
@@ -8479,8 +8617,8 @@
         "notes": "robustness; mapped from Table 19"
        }
       },
-      "arm": "T8",
-      "vs_arm": "T11",
+      "arm": "T6",
+      "vs_arm": "T9",
       "contrast_type": {
        "value": "ai_vs_ai",
        "proposed": null
@@ -8503,6 +8641,8 @@
       "p_value": null,
       "p_reported": "< .001∗∗∗",
       "is_main": false,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "robustness: Non-parametric Kruskal-Wallis test with Dunn's post hoc",
       "stats_quote": "H4c | S Suggestion-mode > V Vanilla | 3.70 | < .001∗∗∗ | .001∗∗ | 0.27",
       "stats_page": 26,
@@ -8551,7 +8691,7 @@
         "notes": "main; mapped from text"
        }
       },
-      "arm": "T6",
+      "arm": "C3",
       "vs_arm": null,
       "contrast_type": {
        "value": null,
@@ -8618,8 +8758,8 @@
         "notes": "main; mapped from text"
        }
       },
-      "arm": "T7",
-      "vs_arm": "T6",
+      "arm": "T5",
+      "vs_arm": "C3",
       "contrast_type": {
        "value": "ai_vs_no_ai",
        "proposed": null
@@ -8642,6 +8782,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: Descriptive statistics for purchase intent means by condition — This is the only estimate reported in text for purchase intent.",
       "stats_quote": "Ideas created in interaction with the question-mode (𝑀 = 2.51, 𝑆𝐷 = 0.58) and model-led iterative condition (𝑀 = 2.50, 𝑆𝐷 = 0.56) showed the highest purchase intent ratings, while the suggestion-mode showed the lowest (𝑀 = 2.20, 𝑆𝐷 = 0.53), with model-led one-shot (𝑀 = 2.24, 𝑆𝐷 = 0.49), vanilla (𝑀 = 2.30, 𝑆𝐷 = 0.55), and control (𝑀 = 2.34, 𝑆𝐷 = 0.62) conditions falling in between.",
       "stats_page": 13,
@@ -8690,8 +8832,8 @@
         "notes": "main; mapped from text"
        }
       },
-      "arm": "T8",
-      "vs_arm": "T6",
+      "arm": "T6",
+      "vs_arm": "C3",
       "contrast_type": {
        "value": "ai_vs_no_ai",
        "proposed": null
@@ -8714,6 +8856,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: Descriptive statistics for purchase intent means by condition — This is the only estimate reported in text for purchase intent.",
       "stats_quote": "Ideas created in interaction with the question-mode (𝑀 = 2.51, 𝑆𝐷 = 0.58) and model-led iterative condition (𝑀 = 2.50, 𝑆𝐷 = 0.56) showed the highest purchase intent ratings, while the suggestion-mode showed the lowest (𝑀 = 2.20, 𝑆𝐷 = 0.53), with model-led one-shot (𝑀 = 2.24, 𝑆𝐷 = 0.49), vanilla (𝑀 = 2.30, 𝑆𝐷 = 0.55), and control (𝑀 = 2.34, 𝑆𝐷 = 0.62) conditions falling in between.",
       "stats_page": 13,
@@ -8762,8 +8906,8 @@
         "notes": "main; mapped from text"
        }
       },
-      "arm": "T9",
-      "vs_arm": "T6",
+      "arm": "T7",
+      "vs_arm": "C3",
       "contrast_type": {
        "value": "ai_vs_no_ai",
        "proposed": null
@@ -8786,6 +8930,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: Descriptive statistics for purchase intent means by condition — This is the only estimate reported in text for purchase intent.",
       "stats_quote": "Ideas created in interaction with the question-mode (𝑀 = 2.51, 𝑆𝐷 = 0.58) and model-led iterative condition (𝑀 = 2.50, 𝑆𝐷 = 0.56) showed the highest purchase intent ratings, while the suggestion-mode showed the lowest (𝑀 = 2.20, 𝑆𝐷 = 0.53), with model-led one-shot (𝑀 = 2.24, 𝑆𝐷 = 0.49), vanilla (𝑀 = 2.30, 𝑆𝐷 = 0.55), and control (𝑀 = 2.34, 𝑆𝐷 = 0.62) conditions falling in between.",
       "stats_page": 13,
@@ -8834,8 +8980,8 @@
         "notes": "main; mapped from text"
        }
       },
-      "arm": "T10",
-      "vs_arm": "T6",
+      "arm": "T8",
+      "vs_arm": "C3",
       "contrast_type": {
        "value": "ai_vs_no_ai",
        "proposed": null
@@ -8858,6 +9004,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: Descriptive statistics for purchase intent means by condition — This is the only estimate reported in text for purchase intent.",
       "stats_quote": "Ideas created in interaction with the question-mode (𝑀 = 2.51, 𝑆𝐷 = 0.58) and model-led iterative condition (𝑀 = 2.50, 𝑆𝐷 = 0.56) showed the highest purchase intent ratings, while the suggestion-mode showed the lowest (𝑀 = 2.20, 𝑆𝐷 = 0.53), with model-led one-shot (𝑀 = 2.24, 𝑆𝐷 = 0.49), vanilla (𝑀 = 2.30, 𝑆𝐷 = 0.55), and control (𝑀 = 2.34, 𝑆𝐷 = 0.62) conditions falling in between.",
       "stats_page": 13,
@@ -8906,8 +9054,8 @@
         "notes": "main; mapped from text"
        }
       },
-      "arm": "T11",
-      "vs_arm": "T6",
+      "arm": "T9",
+      "vs_arm": "C3",
       "contrast_type": {
        "value": "ai_vs_no_ai",
        "proposed": null
@@ -8930,6 +9078,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: Descriptive statistics for purchase intent means by condition — This is the only estimate reported in text for purchase intent.",
       "stats_quote": "Ideas created in interaction with the question-mode (𝑀 = 2.51, 𝑆𝐷 = 0.58) and model-led iterative condition (𝑀 = 2.50, 𝑆𝐷 = 0.56) showed the highest purchase intent ratings, while the suggestion-mode showed the lowest (𝑀 = 2.20, 𝑆𝐷 = 0.53), with model-led one-shot (𝑀 = 2.24, 𝑆𝐷 = 0.49), vanilla (𝑀 = 2.30, 𝑆𝐷 = 0.55), and control (𝑀 = 2.34, 𝑆𝐷 = 0.62) conditions falling in between.",
       "stats_page": 13,
@@ -8954,16 +9104,6 @@
      "found": 3,
      "of": 3,
      "alt": {}
-    },
-    "task_label_d": "ideation",
-    "task_label_runs": {
-     "found": 2,
-     "of": 2,
-     "alt": {
-      "task_label": []
-     },
-     "settled_by": "two runs",
-     "confidence": 1.0
     }
    }
   ],
@@ -9503,22 +9643,19 @@
    "path": "tasks[1].task_label",
    "quote": "a product idea for a physical good that is targeted for university students in the United Kingdom",
    "page": 10,
-   "check": "snapped",
-   "model_quote": "generate a product idea for a physical good targeted for university students in the United Kingdom"
+   "check": "page"
   },
   {
    "path": "tasks[1].soc_major_group",
    "quote": "a product idea for a physical good that is targeted for university students in the United Kingdom",
    "page": 10,
-   "check": "snapped",
-   "model_quote": "generate a product idea for a physical good targeted for university students in the United Kingdom"
+   "check": "page"
   },
   {
    "path": "tasks[1].task_structure",
    "quote": "a product idea for a physical good that is targeted for university students in the United Kingdom",
    "page": 10,
-   "check": "snapped",
-   "model_quote": "generate a product idea for a physical good targeted for university students in the United Kingdom"
+   "check": "page"
   },
   {
    "path": "tasks[1].task_embodiment",
@@ -9530,15 +9667,13 @@
    "path": "tasks[1].knowledge_education",
    "quote": "a product idea for a physical good that is targeted for university students in the United Kingdom",
    "page": 10,
-   "check": "snapped",
-   "model_quote": "generate a product idea for a physical good targeted for university students in the United Kingdom"
+   "check": "page"
   },
   {
    "path": "tasks[1].goal_path_specification",
    "quote": "a product idea for a physical good that is targeted for university students in the United Kingdom",
    "page": 10,
-   "check": "snapped",
-   "model_quote": "generate a product idea for a physical good targeted for university students in the United Kingdom"
+   "check": "page"
   },
   {
    "path": "tasks[1].interdependence",
@@ -9550,8 +9685,7 @@
    "path": "tasks[1].resources_context",
    "quote": "a product idea for a physical good that is targeted for university students in the United Kingdom",
    "page": 10,
-   "check": "snapped",
-   "model_quote": "generate a product idea for a physical good targeted for university students in the United Kingdom"
+   "check": "page"
   },
   {
    "path": "tasks[1].arms[0].control_type",
@@ -11172,8 +11306,8 @@
   {
    "path": "tasks[0].arms",
    "code": "several_baselines",
-   "severity": "fail",
-   "message": "more than one baseline arm"
+   "severity": "warn",
+   "message": "2 reference arms and rows compared with a non-reference arm: ['T3', 'T4']"
   },
   {
    "path": "tasks[0].results[2].effect_type",
@@ -11647,13 +11781,37 @@
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T2 vs C on perceived_ownership"
+   "message": "task T1: no estimand for T1 vs C on cognitive_workload"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T2 vs C on idea_diversity"
+   "message": "task T1: no estimand for T1 vs C on idea_diversity"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T1 vs C on perceived_ownership"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T1 vs C2 on cognitive_workload"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T1 vs C2 on idea_quality"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T1 vs C2 on perceived_ownership"
   },
   {
    "severity": "info",
@@ -11665,31 +11823,31 @@
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T2 vs T1 on idea_quality"
+   "message": "task T1: no estimand for T2 vs C on idea_diversity"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T2 vs T1 on perceived_ownership"
+   "message": "task T1: no estimand for T2 vs C on perceived_ownership"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T2 vs T1 on cognitive_workload"
+   "message": "task T1: no estimand for T2 vs C2 on cognitive_workload"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T3 vs C on perceived_ownership"
+   "message": "task T1: no estimand for T2 vs C2 on idea_quality"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T3 vs C on idea_diversity"
+   "message": "task T1: no estimand for T2 vs C2 on perceived_ownership"
   },
   {
    "severity": "info",
@@ -11701,31 +11859,31 @@
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T3 vs T1 on idea_quality"
+   "message": "task T1: no estimand for T3 vs C on idea_diversity"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T3 vs T1 on perceived_ownership"
+   "message": "task T1: no estimand for T3 vs C on perceived_ownership"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T3 vs T1 on cognitive_workload"
+   "message": "task T1: no estimand for T3 vs C2 on cognitive_workload"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T4 vs C on perceived_ownership"
+   "message": "task T1: no estimand for T3 vs C2 on idea_quality"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T4 vs C on idea_diversity"
+   "message": "task T1: no estimand for T3 vs C2 on perceived_ownership"
   },
   {
    "severity": "info",
@@ -11737,121 +11895,97 @@
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T4 vs T1 on idea_quality"
+   "message": "task T1: no estimand for T4 vs C on idea_diversity"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T4 vs T1 on perceived_ownership"
+   "message": "task T1: no estimand for T4 vs C on perceived_ownership"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T4 vs T1 on cognitive_workload"
+   "message": "task T1: no estimand for T4 vs C2 on cognitive_workload"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T5 vs C on perceived_ownership"
+   "message": "task T1: no estimand for T4 vs C2 on idea_diversity"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T5 vs C on idea_diversity"
+   "message": "task T1: no estimand for T4 vs C2 on idea_quality"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T5 vs C on cognitive_workload"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T1]",
-   "code": "grid_gap",
-   "message": "task T1: no estimand for T5 vs T1 on idea_quality"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T1]",
-   "code": "grid_gap",
-   "message": "task T1: no estimand for T5 vs T1 on perceived_ownership"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T1]",
-   "code": "grid_gap",
-   "message": "task T1: no estimand for T5 vs T1 on idea_diversity"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T1]",
-   "code": "grid_gap",
-   "message": "task T1: no estimand for T5 vs T1 on cognitive_workload"
+   "message": "task T1: no estimand for T4 vs C2 on perceived_ownership"
   },
   {
    "severity": "info",
    "path": "estimands[T2]",
    "code": "grid_gap",
-   "message": "task T2: no estimand for T7 vs T6 on perceived_ownership"
+   "message": "task T2: no estimand for T5 vs C3 on idea_diversity"
   },
   {
    "severity": "info",
    "path": "estimands[T2]",
    "code": "grid_gap",
-   "message": "task T2: no estimand for T7 vs T6 on idea_diversity"
+   "message": "task T2: no estimand for T5 vs C3 on perceived_ownership"
   },
   {
    "severity": "info",
    "path": "estimands[T2]",
    "code": "grid_gap",
-   "message": "task T2: no estimand for T8 vs T6 on perceived_ownership"
+   "message": "task T2: no estimand for T6 vs C3 on idea_diversity"
   },
   {
    "severity": "info",
    "path": "estimands[T2]",
    "code": "grid_gap",
-   "message": "task T2: no estimand for T8 vs T6 on idea_diversity"
+   "message": "task T2: no estimand for T6 vs C3 on perceived_ownership"
   },
   {
    "severity": "info",
    "path": "estimands[T2]",
    "code": "grid_gap",
-   "message": "task T2: no estimand for T9 vs T6 on perceived_ownership"
+   "message": "task T2: no estimand for T7 vs C3 on idea_diversity"
   },
   {
    "severity": "info",
    "path": "estimands[T2]",
    "code": "grid_gap",
-   "message": "task T2: no estimand for T9 vs T6 on idea_diversity"
+   "message": "task T2: no estimand for T7 vs C3 on perceived_ownership"
   },
   {
    "severity": "info",
    "path": "estimands[T2]",
    "code": "grid_gap",
-   "message": "task T2: no estimand for T10 vs T6 on perceived_ownership"
+   "message": "task T2: no estimand for T8 vs C3 on idea_diversity"
   },
   {
    "severity": "info",
    "path": "estimands[T2]",
    "code": "grid_gap",
-   "message": "task T2: no estimand for T10 vs T6 on idea_diversity"
+   "message": "task T2: no estimand for T8 vs C3 on perceived_ownership"
   },
   {
    "severity": "info",
    "path": "estimands[T2]",
    "code": "grid_gap",
-   "message": "task T2: no estimand for T11 vs T6 on perceived_ownership"
+   "message": "task T2: no estimand for T9 vs C3 on idea_diversity"
   },
   {
    "severity": "info",
    "path": "estimands[T2]",
    "code": "grid_gap",
-   "message": "task T2: no estimand for T11 vs T6 on idea_diversity"
+   "message": "task T2: no estimand for T9 vs C3 on perceived_ownership"
   },
   {
    "severity": "warn",

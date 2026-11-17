@@ -1,6 +1,6 @@
 # Split extraction, a trial — AI Can Help Workers Gain New Technical Capabilities Without Gaining Knowledge (af044e33a478)
 
-Four passes run 2026-11-04 05:34 with gemini-3.1-pro-preview, prompt version 6c23d30a34+f236623eff; 139,427 input and 157,679 output tokens, about $2.17. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-17 02:07 with gemini-3.1-pro-preview, prompt version 6c23d30a34+afbb8492d2; 139,427 input and 157,679 output tokens, about $2.17. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -21,7 +21,7 @@ Four passes run 2026-11-04 05:34 with gemini-3.1-pro-preview, prompt version 6c2
 |---|---|---|---|---|---|---|---|---|---|
 | C | T1, T2, T3, T4, T5, T6 | yes | no_ai_concurrent | Control group | Received training on using Stack Overflow, Google, and other common non-AI resources. | BCG consultants | 493 | p. 6 ✓ “Total workers allocated \| 983 \| 493 \| 493” | p. 2 ✓ “Participants are randomly assigned to either a treatment group, which receives access to and training in ChatGPT, or a control group, which receives training on using Stack Overflow and other resources commonly used by data scientists.” |
 | T1 | T1, T2, T3, T4, T5, T6 |  |  | Treatment group | Received access to and training in ChatGPT (GPT-4) and encouraged to use it during the tasks. | BCG consultants | 493 | p. 6 ✓ “Total workers allocated \| 983 \| 493 \| 493” | p. 2 ✓ “Treated workers have access to ChatGPT’s latest model, GPT-4, and are encouraged to use it while attempting to complete the tasks.” |
-| T2 | T1, T2, T3 | yes | expert_benchmark | Data scientists benchmark | Regular data scientists who completed the tasks without using AI. | BCG data scientists | 44 | p. 4 ✓ “The output from the 44 data scientists who participated served as the benchmark for the “typical performance of a data scientist.”” | p. 4 ✓ “Simultaneously, BCG data scientists were invited to participate in a similar exercise, where they would simply complete the tasks used in the experiment without using AI.” |
+| C2 | T1, T2, T3 | yes | expert_benchmark | Data scientists benchmark | Regular data scientists who completed the tasks without using AI. | BCG data scientists | 44 | p. 4 ✓ “The output from the 44 data scientists who participated served as the benchmark for the “typical performance of a data scientist.”” | p. 4 ✓ “Simultaneously, BCG data scientists were invited to participate in a similar exercise, where they would simply complete the tasks used in the experiment without using AI.” |
 
 ### Outcomes
 
@@ -66,8 +66,8 @@ Four passes run 2026-11-04 05:34 with gemini-3.1-pro-preview, prompt version 6c2
 | E_Sub_Coding_FS | T1 | T1 vs C | O_Sub_Coding | full sample |  | ai_vs_no_ai | itt | Table 1, Table B4 | In Coding task, Treatment group versus Control group on Completed coding task, for full sample | p. 23 ✓ “This table analyzes the effect of the treatment on the consultants submitting any answer to each question.” |
 | E_Min_Coding_FS | T1 | T1 vs C | O_Min_Coding | full sample |  | ai_vs_no_ai | itt | Table B6 | In Coding task, Treatment group versus Control group on Minutes on Coding task, for full sample | p. 24 ✓ “This table analyzes the effect of the treatment on the length of time it took for consultants to finish each task, conditional on completion.” |
 | E_Score_Coding_FS | T1 | T1 vs C | O_Score_Coding | full sample |  | ai_vs_no_ai | itt | Table B3, Table B15, Table B16 | In Coding task, Treatment group versus Control group on Coding Task Score, for full sample | p. 23 ✓ “This table analyzes the effect of the treatment on the consultants ability to correctly answer questions.” |
-| E_Score_Coding_DS_Trt | T1 | T1 vs T2 | O_Score_Coding | full sample |  | vs_benchmark | not_applicable | Table B9, Figure 1 | In Coding task, Treatment group versus Data scientists benchmark on Coding Task Score, for full sample | p. 27 ✓ “This table illustrates the performance of workers in the control and treatment arms compared to data scientists’.” |
-| E_Score_Coding_DS_Ctrl | T1 | C vs T2 | O_Score_Coding | full sample |  | vs_benchmark | not_applicable | Table B9, Figure 1 | In Coding task, Control group versus Data scientists benchmark on Coding Task Score, for full sample | p. 27 ✓ “This table illustrates the performance of workers in the control and treatment arms compared to data scientists’.” |
+| E_Score_Coding_DS_Trt | T1 | T1 vs C2 | O_Score_Coding | full sample |  | vs_benchmark | not_applicable | Table B9, Figure 1 | In Coding task, Treatment group versus Data scientists benchmark on Coding Task Score, for full sample | p. 27 ✓ “This table illustrates the performance of workers in the control and treatment arms compared to data scientists’.” |
+| E_Score_Coding_DS_Ctrl | T1 | C vs C2 | O_Score_Coding | full sample |  | vs_benchmark | not_applicable | Table B9, Figure 1 | In Coding task, Control group versus Data scientists benchmark on Coding Task Score, for full sample | p. 27 ✓ “This table illustrates the performance of workers in the control and treatment arms compared to data scientists’.” |
 | E_Score_Coding_NeverCoded | T1 | T1 vs C | O_Score_Coding | Never coded |  | ai_vs_no_ai | itt | Table B11, Table B16, Figure 2 | In Coding task, Treatment group versus Control group on Coding Task Score, for Never coded | p. 29 ✓ “This table analyzes the effect of the treatment on the consultants ability to correctly answer questions, by their pre-experiment coding knowledge.” |
 | E_Score_Coding_Basic | T1 | T1 vs C | O_Score_Coding | Coding basics |  | interaction | itt | Table B11, Table B16, Figure 2 | In Coding task, Treatment group versus Control group on Coding Task Score, for Coding basics | p. 29 ✓ “This table analyzes the effect of the treatment on the consultants ability to correctly answer questions, by their pre-experiment coding knowledge.” |
 | E_Score_Coding_Competent | T1 | T1 vs C | O_Score_Coding | Competent coder |  | interaction | itt | Table B11, Table B16, Figure 2 | In Coding task, Treatment group versus Control group on Coding Task Score, for Competent coder | p. 29 ✓ “This table analyzes the effect of the treatment on the consultants ability to correctly answer questions, by their pre-experiment coding knowledge.” |
@@ -75,19 +75,19 @@ Four passes run 2026-11-04 05:34 with gemini-3.1-pro-preview, prompt version 6c2
 | E_Score_Coding_Overconf | T1 | T1 vs C | O_Score_Coding | Overconfident |  | interaction | itt | Table B13 | In Coding task, Treatment group versus Control group on Coding Task Score, for Overconfident | p. 31 ✓ “This table analyzes the effect of the treatment on the consultants ability to correctly answer questions, by their pre-experiment estimates of GPT-4’s current capabilities.” |
 | E_Score_Coding_Quant | T1 | T1 vs C | O_Score_Coding | Quant Degree |  | interaction | itt | Table B14 | In Coding task, Treatment group versus Control group on Coding Task Score, for Quant Degree | p. 32 ✓ “This table analyzes the effect of the treatment on the consultants ability to correctly answer questions, by their pre-experiment estimates of GPT-4’s current capabilities.” |
 | E_DC_FS | T1 | T1 vs C | O_Coding_Clean | full sample |  | ai_vs_no_ai | itt | Table B19 | In Coding task, Treatment group versus Control group on Data Cleaning, for full sample | p. 37 ✓ “This table reports the effect of the treatment on the consultants performance on the coding task.” |
-| E_DC_DS_Trt | T1 | T1 vs T2 | O_Coding_Clean | full sample |  | vs_benchmark | not_applicable | Figure B3 | In Coding task, Treatment group versus Data scientists benchmark on Data Cleaning, for full sample | p. 37 ✓ “This table reports the effect of the treatment on the consultants performance on the coding task.” |
-| E_DC_DS_Ctrl | T1 | C vs T2 | O_Coding_Clean | full sample |  | vs_benchmark | not_applicable | Figure B3 | In Coding task, Control group versus Data scientists benchmark on Data Cleaning, for full sample | p. 37 ✓ “This table reports the effect of the treatment on the consultants performance on the coding task.” |
+| E_DC_DS_Trt | T1 | T1 vs C2 | O_Coding_Clean | full sample |  | vs_benchmark | not_applicable | Figure B3 | In Coding task, Treatment group versus Data scientists benchmark on Data Cleaning, for full sample | p. 37 ✓ “This table reports the effect of the treatment on the consultants performance on the coding task.” |
+| E_DC_DS_Ctrl | T1 | C vs C2 | O_Coding_Clean | full sample |  | vs_benchmark | not_applicable | Figure B3 | In Coding task, Control group versus Data scientists benchmark on Data Cleaning, for full sample | p. 37 ✓ “This table reports the effect of the treatment on the consultants performance on the coding task.” |
 | E_Correct_FS | T1 | T1 vs C | O_Coding_Correct | full sample |  | ai_vs_no_ai | itt | Table B19 | In Coding task, Treatment group versus Control group on Data Correct, for full sample | p. 37 ✓ “This table reports the effect of the treatment on the consultants performance on the coding task.” |
-| E_Correct_DS_Trt | T1 | T1 vs T2 | O_Coding_Correct | full sample |  | vs_benchmark | not_applicable | Figure B3 | In Coding task, Treatment group versus Data scientists benchmark on Data Correct, for full sample | p. 37 ✓ “This table reports the effect of the treatment on the consultants performance on the coding task.” |
-| E_Correct_DS_Ctrl | T1 | C vs T2 | O_Coding_Correct | full sample |  | vs_benchmark | not_applicable | Figure B3 | In Coding task, Control group versus Data scientists benchmark on Data Correct, for full sample | p. 37 ✓ “This table reports the effect of the treatment on the consultants performance on the coding task.” |
+| E_Correct_DS_Trt | T1 | T1 vs C2 | O_Coding_Correct | full sample |  | vs_benchmark | not_applicable | Figure B3 | In Coding task, Treatment group versus Data scientists benchmark on Data Correct, for full sample | p. 37 ✓ “This table reports the effect of the treatment on the consultants performance on the coding task.” |
+| E_Correct_DS_Ctrl | T1 | C vs C2 | O_Coding_Correct | full sample |  | vs_benchmark | not_applicable | Figure B3 | In Coding task, Control group versus Data scientists benchmark on Data Correct, for full sample | p. 37 ✓ “This table reports the effect of the treatment on the consultants performance on the coding task.” |
 | E_MF_FS | T1 | T1 vs C | O_Coding_Merge | full sample |  | ai_vs_no_ai | itt | Table B19 | In Coding task, Treatment group versus Control group on Merging & Filtering Data, for full sample | p. 37 ✓ “This table reports the effect of the treatment on the consultants performance on the coding task.” |
-| E_MF_DS_Trt | T1 | T1 vs T2 | O_Coding_Merge | full sample |  | vs_benchmark | not_applicable | Figure B3 | In Coding task, Treatment group versus Data scientists benchmark on Merging & Filtering Data, for full sample | p. 37 ✓ “This table reports the effect of the treatment on the consultants performance on the coding task.” |
-| E_MF_DS_Ctrl | T1 | C vs T2 | O_Coding_Merge | full sample |  | vs_benchmark | not_applicable | Figure B3 | In Coding task, Control group versus Data scientists benchmark on Merging & Filtering Data, for full sample | p. 37 ✓ “This table reports the effect of the treatment on the consultants performance on the coding task.” |
+| E_MF_DS_Trt | T1 | T1 vs C2 | O_Coding_Merge | full sample |  | vs_benchmark | not_applicable | Figure B3 | In Coding task, Treatment group versus Data scientists benchmark on Merging & Filtering Data, for full sample | p. 37 ✓ “This table reports the effect of the treatment on the consultants performance on the coding task.” |
+| E_MF_DS_Ctrl | T1 | C vs C2 | O_Coding_Merge | full sample |  | vs_benchmark | not_applicable | Figure B3 | In Coding task, Control group versus Data scientists benchmark on Merging & Filtering Data, for full sample | p. 37 ✓ “This table reports the effect of the treatment on the consultants performance on the coding task.” |
 | E_Sub_Stats_FS | T2 | T1 vs C | O_Sub_Stats | full sample |  | ai_vs_no_ai | itt | Table 1, Table B4 | In Statistical understanding task, Treatment group versus Control group on Completed statistics task, for full sample | p. 23 ✓ “This table analyzes the effect of the treatment on the consultants submitting any answer to each question.” |
 | E_Min_Stats_FS | T2 | T1 vs C | O_Min_Stats | full sample |  | ai_vs_no_ai | itt | Table B6 | In Statistical understanding task, Treatment group versus Control group on Minutes on Statistics task, for full sample | p. 24 ✓ “This table analyzes the effect of the treatment on the length of time it took for consultants to finish each task, conditional on completion.” |
 | E_Score_Stats_FS | T2 | T1 vs C | O_Score_Stats | full sample |  | ai_vs_no_ai | itt | Table B3, Table B15, Table B17 | In Statistical understanding task, Treatment group versus Control group on Statistics Task Score, for full sample | p. 23 ✓ “This table analyzes the effect of the treatment on the consultants ability to correctly answer questions.” |
-| E_Score_Stats_DS_Trt | T2 | T1 vs T2 | O_Score_Stats | full sample |  | vs_benchmark | not_applicable | Table B9, Figure 1 | In Statistical understanding task, Treatment group versus Data scientists benchmark on Statistics Task Score, for full sample | p. 27 ✓ “This table illustrates the performance of workers in the control and treatment arms compared to data scientists’.” |
-| E_Score_Stats_DS_Ctrl | T2 | C vs T2 | O_Score_Stats | full sample |  | vs_benchmark | not_applicable | Table B9, Figure 1 | In Statistical understanding task, Control group versus Data scientists benchmark on Statistics Task Score, for full sample | p. 27 ✓ “This table illustrates the performance of workers in the control and treatment arms compared to data scientists’.” |
+| E_Score_Stats_DS_Trt | T2 | T1 vs C2 | O_Score_Stats | full sample |  | vs_benchmark | not_applicable | Table B9, Figure 1 | In Statistical understanding task, Treatment group versus Data scientists benchmark on Statistics Task Score, for full sample | p. 27 ✓ “This table illustrates the performance of workers in the control and treatment arms compared to data scientists’.” |
+| E_Score_Stats_DS_Ctrl | T2 | C vs C2 | O_Score_Stats | full sample |  | vs_benchmark | not_applicable | Table B9, Figure 1 | In Statistical understanding task, Control group versus Data scientists benchmark on Statistics Task Score, for full sample | p. 27 ✓ “This table illustrates the performance of workers in the control and treatment arms compared to data scientists’.” |
 | E_Score_Stats_NeverCoded | T2 | T1 vs C | O_Score_Stats | Never coded |  | ai_vs_no_ai | itt | Table B11, Table B17, Figure 2 | In Statistical understanding task, Treatment group versus Control group on Statistics Task Score, for Never coded | p. 29 ✓ “This table analyzes the effect of the treatment on the consultants ability to correctly answer questions, by their pre-experiment coding knowledge.” |
 | E_Score_Stats_Basic | T2 | T1 vs C | O_Score_Stats | Coding basics |  | interaction | itt | Table B11, Table B17, Figure 2 | In Statistical understanding task, Treatment group versus Control group on Statistics Task Score, for Coding basics | p. 29 ✓ “This table analyzes the effect of the treatment on the consultants ability to correctly answer questions, by their pre-experiment coding knowledge.” |
 | E_Score_Stats_Competent | T2 | T1 vs C | O_Score_Stats | Competent coder |  | interaction | itt | Table B11, Table B17, Figure 2 | In Statistical understanding task, Treatment group versus Control group on Statistics Task Score, for Competent coder | p. 29 ✓ “This table analyzes the effect of the treatment on the consultants ability to correctly answer questions, by their pre-experiment coding knowledge.” |
@@ -95,19 +95,19 @@ Four passes run 2026-11-04 05:34 with gemini-3.1-pro-preview, prompt version 6c2
 | E_Score_Stats_Overconf | T2 | T1 vs C | O_Score_Stats | Overconfident |  | interaction | itt | Table B13 | In Statistical understanding task, Treatment group versus Control group on Statistics Task Score, for Overconfident | p. 31 ✓ “This table analyzes the effect of the treatment on the consultants ability to correctly answer questions, by their pre-experiment estimates of GPT-4’s current capabilities.” |
 | E_Score_Stats_Quant | T2 | T1 vs C | O_Score_Stats | Quant Degree |  | interaction | itt | Table B14 | In Statistical understanding task, Treatment group versus Control group on Statistics Task Score, for Quant Degree | p. 32 ✓ “This table analyzes the effect of the treatment on the consultants ability to correctly answer questions, by their pre-experiment estimates of GPT-4’s current capabilities.” |
 | E_IE_FS | T2 | T1 vs C | O_Stats_Errors | full sample |  | ai_vs_no_ai | itt | Table B20 | In Statistical understanding task, Treatment group versus Control group on Identifying Errors, for full sample | p. 39 ✓ “This table reports the effect of the treatment on the consultants grades on each step of the statistics task.” |
-| E_IE_DS_Trt | T2 | T1 vs T2 | O_Stats_Errors | full sample |  | vs_benchmark | not_applicable | Figure B4 | In Statistical understanding task, Treatment group versus Data scientists benchmark on Identifying Errors, for full sample | p. 39 ✓ “This table reports the effect of the treatment on the consultants grades on each step of the statistics task.” |
-| E_IE_DS_Ctrl | T2 | C vs T2 | O_Stats_Errors | full sample |  | vs_benchmark | not_applicable | Figure B4 | In Statistical understanding task, Control group versus Data scientists benchmark on Identifying Errors, for full sample | p. 39 ✓ “This table reports the effect of the treatment on the consultants grades on each step of the statistics task.” |
+| E_IE_DS_Trt | T2 | T1 vs C2 | O_Stats_Errors | full sample |  | vs_benchmark | not_applicable | Figure B4 | In Statistical understanding task, Treatment group versus Data scientists benchmark on Identifying Errors, for full sample | p. 39 ✓ “This table reports the effect of the treatment on the consultants grades on each step of the statistics task.” |
+| E_IE_DS_Ctrl | T2 | C vs C2 | O_Stats_Errors | full sample |  | vs_benchmark | not_applicable | Figure B4 | In Statistical understanding task, Control group versus Data scientists benchmark on Identifying Errors, for full sample | p. 39 ✓ “This table reports the effect of the treatment on the consultants grades on each step of the statistics task.” |
 | E_VM_FS | T2 | T1 vs C | O_Stats_Visual | full sample |  | ai_vs_no_ai | itt | Table B20 | In Statistical understanding task, Treatment group versus Control group on Visual ML Questions, for full sample | p. 39 ✓ “This table reports the effect of the treatment on the consultants grades on each step of the statistics task.” |
-| E_VM_DS_Trt | T2 | T1 vs T2 | O_Stats_Visual | full sample |  | vs_benchmark | not_applicable | Figure B4 | In Statistical understanding task, Treatment group versus Data scientists benchmark on Visual ML Questions, for full sample | p. 39 ✓ “This table reports the effect of the treatment on the consultants grades on each step of the statistics task.” |
-| E_VM_DS_Ctrl | T2 | C vs T2 | O_Stats_Visual | full sample |  | vs_benchmark | not_applicable | Figure B4 | In Statistical understanding task, Control group versus Data scientists benchmark on Visual ML Questions, for full sample | p. 39 ✓ “This table reports the effect of the treatment on the consultants grades on each step of the statistics task.” |
+| E_VM_DS_Trt | T2 | T1 vs C2 | O_Stats_Visual | full sample |  | vs_benchmark | not_applicable | Figure B4 | In Statistical understanding task, Treatment group versus Data scientists benchmark on Visual ML Questions, for full sample | p. 39 ✓ “This table reports the effect of the treatment on the consultants grades on each step of the statistics task.” |
+| E_VM_DS_Ctrl | T2 | C vs C2 | O_Stats_Visual | full sample |  | vs_benchmark | not_applicable | Figure B4 | In Statistical understanding task, Control group versus Data scientists benchmark on Visual ML Questions, for full sample | p. 39 ✓ “This table reports the effect of the treatment on the consultants grades on each step of the statistics task.” |
 | E_PQ_FS | T2 | T1 vs C | O_Stats_Prob | full sample |  | ai_vs_no_ai | itt | Table B20 | In Statistical understanding task, Treatment group versus Control group on Probability Questions, for full sample | p. 39 ✓ “This table reports the effect of the treatment on the consultants grades on each step of the statistics task.” |
-| E_PQ_DS_Trt | T2 | T1 vs T2 | O_Stats_Prob | full sample |  | vs_benchmark | not_applicable | Figure B4 | In Statistical understanding task, Treatment group versus Data scientists benchmark on Probability Questions, for full sample | p. 39 ✓ “This table reports the effect of the treatment on the consultants grades on each step of the statistics task.” |
-| E_PQ_DS_Ctrl | T2 | C vs T2 | O_Stats_Prob | full sample |  | vs_benchmark | not_applicable | Figure B4 | In Statistical understanding task, Control group versus Data scientists benchmark on Probability Questions, for full sample | p. 39 ✓ “This table reports the effect of the treatment on the consultants grades on each step of the statistics task.” |
+| E_PQ_DS_Trt | T2 | T1 vs C2 | O_Stats_Prob | full sample |  | vs_benchmark | not_applicable | Figure B4 | In Statistical understanding task, Treatment group versus Data scientists benchmark on Probability Questions, for full sample | p. 39 ✓ “This table reports the effect of the treatment on the consultants grades on each step of the statistics task.” |
+| E_PQ_DS_Ctrl | T2 | C vs C2 | O_Stats_Prob | full sample |  | vs_benchmark | not_applicable | Figure B4 | In Statistical understanding task, Control group versus Data scientists benchmark on Probability Questions, for full sample | p. 39 ✓ “This table reports the effect of the treatment on the consultants grades on each step of the statistics task.” |
 | E_Sub_Pred_FS | T3 | T1 vs C | O_Sub_Pred | full sample |  | ai_vs_no_ai | itt | Table 1, Table B4 | In Prediction task, Treatment group versus Control group on Completed predictions task, for full sample | p. 23 ✓ “This table analyzes the effect of the treatment on the consultants submitting any answer to each question.” |
 | E_Min_Pred_FS | T3 | T1 vs C | O_Min_Pred | full sample |  | ai_vs_no_ai | itt | Table B6 | In Prediction task, Treatment group versus Control group on Minutes on Prediction task, for full sample | p. 24 ✓ “This table analyzes the effect of the treatment on the length of time it took for consultants to finish each task, conditional on completion.” |
 | E_Score_Pred_FS | T3 | T1 vs C | O_Score_Pred | full sample |  | ai_vs_no_ai | itt | Table B3, Table B15, Table B18 | In Prediction task, Treatment group versus Control group on Prediction Task Score, for full sample | p. 23 ✓ “This table analyzes the effect of the treatment on the consultants ability to correctly answer questions.” |
-| E_Score_Pred_DS_Trt | T3 | T1 vs T2 | O_Score_Pred | full sample |  | vs_benchmark | not_applicable | Table B9, Figure 1 | In Prediction task, Treatment group versus Data scientists benchmark on Prediction Task Score, for full sample | p. 27 ✓ “This table illustrates the performance of workers in the control and treatment arms compared to data scientists’.” |
-| E_Score_Pred_DS_Ctrl | T3 | C vs T2 | O_Score_Pred | full sample |  | vs_benchmark | not_applicable | Table B9, Figure 1 | In Prediction task, Control group versus Data scientists benchmark on Prediction Task Score, for full sample | p. 27 ✓ “This table illustrates the performance of workers in the control and treatment arms compared to data scientists’.” |
+| E_Score_Pred_DS_Trt | T3 | T1 vs C2 | O_Score_Pred | full sample |  | vs_benchmark | not_applicable | Table B9, Figure 1 | In Prediction task, Treatment group versus Data scientists benchmark on Prediction Task Score, for full sample | p. 27 ✓ “This table illustrates the performance of workers in the control and treatment arms compared to data scientists’.” |
+| E_Score_Pred_DS_Ctrl | T3 | C vs C2 | O_Score_Pred | full sample |  | vs_benchmark | not_applicable | Table B9, Figure 1 | In Prediction task, Control group versus Data scientists benchmark on Prediction Task Score, for full sample | p. 27 ✓ “This table illustrates the performance of workers in the control and treatment arms compared to data scientists’.” |
 | E_Score_Pred_NeverCoded | T3 | T1 vs C | O_Score_Pred | Never coded |  | ai_vs_no_ai | itt | Table B11, Table B18, Figure 2 | In Prediction task, Treatment group versus Control group on Prediction Task Score, for Never coded | p. 29 ✓ “This table analyzes the effect of the treatment on the consultants ability to correctly answer questions, by their pre-experiment coding knowledge.” |
 | E_Score_Pred_Basic | T3 | T1 vs C | O_Score_Pred | Coding basics |  | interaction | itt | Table B11, Table B18, Figure 2 | In Prediction task, Treatment group versus Control group on Prediction Task Score, for Coding basics | p. 29 ✓ “This table analyzes the effect of the treatment on the consultants ability to correctly answer questions, by their pre-experiment coding knowledge.” |
 | E_Score_Pred_Competent | T3 | T1 vs C | O_Score_Pred | Competent coder |  | interaction | itt | Table B11, Table B18, Figure 2 | In Prediction task, Treatment group versus Control group on Prediction Task Score, for Competent coder | p. 29 ✓ “This table analyzes the effect of the treatment on the consultants ability to correctly answer questions, by their pre-experiment coding knowledge.” |
@@ -115,11 +115,11 @@ Four passes run 2026-11-04 05:34 with gemini-3.1-pro-preview, prompt version 6c2
 | E_Score_Pred_Overconf | T3 | T1 vs C | O_Score_Pred | Overconfident |  | interaction | itt | Table B13 | In Prediction task, Treatment group versus Control group on Prediction Task Score, for Overconfident | p. 31 ✓ “This table analyzes the effect of the treatment on the consultants ability to correctly answer questions, by their pre-experiment estimates of GPT-4’s current capabilities.” |
 | E_Score_Pred_Quant | T3 | T1 vs C | O_Score_Pred | Quant Degree |  | interaction | itt | Table B14 | In Prediction task, Treatment group versus Control group on Prediction Task Score, for Quant Degree | p. 32 ✓ “This table analyzes the effect of the treatment on the consultants ability to correctly answer questions, by their pre-experiment estimates of GPT-4’s current capabilities.” |
 | E_MAE_FS | T3 | T1 vs C | O_Pred_MAE | full sample |  | ai_vs_no_ai | itt | Table B21 | In Prediction task, Treatment group versus Control group on Mean Absolute Error, for full sample | p. 39 ✓ “This table reports the effect of the treatment on the consultants performance on the prediction task.” |
-| E_MAE_DS_Trt | T3 | T1 vs T2 | O_Pred_MAE | full sample |  | vs_benchmark | not_applicable | Figure B5 | In Prediction task, Treatment group versus Data scientists benchmark on Mean Absolute Error, for full sample | p. 39 ✓ “This table reports the effect of the treatment on the consultants performance on the prediction task.” |
-| E_MAE_DS_Ctrl | T3 | C vs T2 | O_Pred_MAE | full sample |  | vs_benchmark | not_applicable | Figure B5 | In Prediction task, Control group versus Data scientists benchmark on Mean Absolute Error, for full sample | p. 39 ✓ “This table reports the effect of the treatment on the consultants performance on the prediction task.” |
+| E_MAE_DS_Trt | T3 | T1 vs C2 | O_Pred_MAE | full sample |  | vs_benchmark | not_applicable | Figure B5 | In Prediction task, Treatment group versus Data scientists benchmark on Mean Absolute Error, for full sample | p. 39 ✓ “This table reports the effect of the treatment on the consultants performance on the prediction task.” |
+| E_MAE_DS_Ctrl | T3 | C vs C2 | O_Pred_MAE | full sample |  | vs_benchmark | not_applicable | Figure B5 | In Prediction task, Control group versus Data scientists benchmark on Mean Absolute Error, for full sample | p. 39 ✓ “This table reports the effect of the treatment on the consultants performance on the prediction task.” |
 | E_PS_FS | T3 | T1 vs C | O_Pred_Process | full sample |  | ai_vs_no_ai | itt | Table B21 | In Prediction task, Treatment group versus Control group on Process Score, for full sample | p. 39 ✓ “This table reports the effect of the treatment on the consultants performance on the prediction task.” |
-| E_PS_DS_Trt | T3 | T1 vs T2 | O_Pred_Process | full sample |  | vs_benchmark | not_applicable | Figure B5 | In Prediction task, Treatment group versus Data scientists benchmark on Process Score, for full sample | p. 39 ✓ “This table reports the effect of the treatment on the consultants performance on the prediction task.” |
-| E_PS_DS_Ctrl | T3 | C vs T2 | O_Pred_Process | full sample |  | vs_benchmark | not_applicable | Figure B5 | In Prediction task, Control group versus Data scientists benchmark on Process Score, for full sample | p. 39 ✓ “This table reports the effect of the treatment on the consultants performance on the prediction task.” |
+| E_PS_DS_Trt | T3 | T1 vs C2 | O_Pred_Process | full sample |  | vs_benchmark | not_applicable | Figure B5 | In Prediction task, Treatment group versus Data scientists benchmark on Process Score, for full sample | p. 39 ✓ “This table reports the effect of the treatment on the consultants performance on the prediction task.” |
+| E_PS_DS_Ctrl | T3 | C vs C2 | O_Pred_Process | full sample |  | vs_benchmark | not_applicable | Figure B5 | In Prediction task, Control group versus Data scientists benchmark on Process Score, for full sample | p. 39 ✓ “This table reports the effect of the treatment on the consultants performance on the prediction task.” |
 | E_Know1_FS | T4 | T1 vs C | O_Know_1 | full sample | post-experiment | ai_vs_no_ai | itt | Table B7, Figure 3, Table B10 | In Post-experiment knowledge test, Treatment group versus Control group on Under what category of prediction problem does [this] fall? (select all that apply), for full sample, at post-experiment | p. 25 ✓ “This table analyzes the effect of the treatment on the consultants’ ability to answer data science and coding questions, after the conclusion of the experiment.” |
 | E_Know1_Coding | T4 | T1 vs C | O_Know_1 | Assigned Coding Task | post-experiment | interaction | itt | Table B10 | In Post-experiment knowledge test, Treatment group versus Control group on Under what category of prediction problem does [this] fall? (select all that apply), for Assigned Coding Task, at post-experiment | p. 28 ✓ “For each problem the treatment is interacted with an indicator for whichever task gave the worker experience in that topic.” |
 | E_Know1_Stats | T4 | T1 vs C | O_Know_1 | Assigned Stats Task | post-experiment | interaction | itt | Table B10 | In Post-experiment knowledge test, Treatment group versus Control group on Under what category of prediction problem does [this] fall? (select all that apply), for Assigned Stats Task, at post-experiment | p. 28 ✓ “For each problem the treatment is interacted with an indicator for whichever task gave the worker experience in that topic.” |
@@ -1512,11 +1512,11 @@ Numbers found on the page: 6/6.
 | is_agentic | false (p. 2 ✓) |
 | ai_measure | "experimental_access" (p. 2 ✓) |
 
-**Arm T2**
+**Arm C2**
 
 | field | value |
 |---|---|
-| arm_id | "T2" |
+| arm_id | "C2" |
 | arm_label | "Data scientists benchmark" |
 | is_baseline | true |
 | control_type | "expert_benchmark" (p. 4 ✓) |
@@ -1587,11 +1587,11 @@ Numbers found on the page: 6/6.
 | is_agentic | false (p. 2 ✓) |
 | ai_measure | "experimental_access" (p. 2 ✓) |
 
-**Arm T2**
+**Arm C2**
 
 | field | value |
 |---|---|
-| arm_id | "T2" |
+| arm_id | "C2" |
 | arm_label | "Data scientists benchmark" |
 | is_baseline | true |
 | control_type | "expert_benchmark" (p. 4 ✓) |
@@ -1662,11 +1662,11 @@ Numbers found on the page: 6/6.
 | is_agentic | false (p. 2 ✓) |
 | ai_measure | "experimental_access" (p. 2 ✓) |
 
-**Arm T2**
+**Arm C2**
 
 | field | value |
 |---|---|
-| arm_id | "T2" |
+| arm_id | "C2" |
 | arm_label | "Data scientists benchmark" |
 | is_baseline | true |
 | control_type | "expert_benchmark" (p. 4 ✓) |
@@ -1865,9 +1865,9 @@ Numbers found on the page: 6/6.
 | T1 | T1 | C | Coding Task Score | full sample |  | robustness |  |  |  |  | 0.490 ∗∗∗ | 0.038 |  | Table B16, col (1), row GenAI Treatment Assigned (Trt) |
 | T1 | T1 | C | Coding Task Score | full sample |  | robustness |  |  |  |  | 0.491∗∗∗ | 0.038 |  | Table B16, col (2), row GenAI Treatment Assigned (Trt) |
 | T1 | T1 | C | Coding Task Score | full sample |  | robustness |  |  |  |  | 0.487∗∗∗ | 0.038 |  | Table B16, col (3), row GenAI Treatment Assigned (Trt) |
-| T1 | T2 |  | Coding Task Score | full sample |  | reference | ✓ |  | 0 |  |  |  |  | Table B9, col (1), row GenAI Treatment Assigned (Trt) |
-| T1 | T1 | T2 | Coding Task Score | full sample |  | main | ✓ |  |  |  | -0.140* | 0.0833 |  | Table B9, col (1), row GenAI Treatment Assigned (Trt) |
-| T1 | C | T2 | Coding Task Score | full sample |  | main | ✓ |  |  |  | -0.629*** | 0.0809 |  | Table B9, col (1), row Control Assigned |
+| T1 | C2 |  | Coding Task Score | full sample |  | reference | ✓ |  | 0 |  |  |  |  | Table B9, col (1), row GenAI Treatment Assigned (Trt) |
+| T1 | T1 | C2 | Coding Task Score | full sample |  | main | ✓ |  |  |  | -0.140* | 0.0833 |  | Table B9, col (1), row GenAI Treatment Assigned (Trt) |
+| T1 | C | C2 | Coding Task Score | full sample |  | main | ✓ |  |  |  | -0.629*** | 0.0809 |  | Table B9, col (1), row Control Assigned |
 | T1 | C |  | Coding Task Score | Never coded |  | reference | ✓ |  | -0.63 |  |  |  |  | Table B11, col (1), row GenAI Treatment Assigned (Trt) |
 | T1 | T1 | C | Coding Task Score | Never coded |  | main | ✓ |  |  |  | 0.547 ∗∗∗ | 0.052 |  | Table B11, col (1), row GenAI Treatment Assigned (Trt) |
 | T1 | T1 | C | Coding Task Score | Never coded |  | robustness |  |  |  |  | 0.559∗∗∗ | 0.069 |  | Table B16, col (4), row GenAI Treatment Assigned (Trt) |
@@ -1904,9 +1904,9 @@ Numbers found on the page: 6/6.
 | T2 | T1 | C | Statistics Task Score | full sample |  | robustness |  |  |  |  | 0.201 ∗∗∗ | 0.026 |  | Table B17, col (1), row GenAI Treatment Assigned (Trt) |
 | T2 | T1 | C | Statistics Task Score | full sample |  | robustness |  |  |  |  | 0.201∗∗∗ | 0.026 |  | Table B17, col (2), row GenAI Treatment Assigned (Trt) |
 | T2 | T1 | C | Statistics Task Score | full sample |  | robustness |  |  |  |  | 0.206∗∗∗ | 0.026 |  | Table B17, col (3), row GenAI Treatment Assigned (Trt) |
-| T2 | T2 |  | Statistics Task Score | full sample |  | reference | ✓ |  | 0 |  |  |  |  | Table B9, col (2), row GenAI Treatment Assigned (Trt) |
-| T2 | T1 | T2 | Statistics Task Score | full sample |  | main | ✓ |  |  |  | -0.123*** | 0.0439 |  | Table B9, col (2), row GenAI Treatment Assigned (Trt) |
-| T2 | C | T2 | Statistics Task Score | full sample |  | main | ✓ |  |  |  | -0.323*** | 0.0437 |  | Table B9, col (2), row Control Assigned |
+| T2 | C2 |  | Statistics Task Score | full sample |  | reference | ✓ |  | 0 |  |  |  |  | Table B9, col (2), row GenAI Treatment Assigned (Trt) |
+| T2 | T1 | C2 | Statistics Task Score | full sample |  | main | ✓ |  |  |  | -0.123*** | 0.0439 |  | Table B9, col (2), row GenAI Treatment Assigned (Trt) |
+| T2 | C | C2 | Statistics Task Score | full sample |  | main | ✓ |  |  |  | -0.323*** | 0.0437 |  | Table B9, col (2), row Control Assigned |
 | T2 | C |  | Statistics Task Score | Never coded |  | reference | ✓ |  | -0.32 |  |  |  |  | Table B11, col (2), row GenAI Treatment Assigned (Trt) |
 | T2 | T1 | C | Statistics Task Score | Never coded |  | main | ✓ |  |  |  | 0.311∗∗∗ | 0.048 |  | Table B11, col (2), row GenAI Treatment Assigned (Trt) |
 | T2 | T1 | C | Statistics Task Score | Never coded |  | robustness |  |  |  |  | 0.308∗∗∗ | 0.045 |  | Table B17, col (4), row GenAI Treatment Assigned (Trt) |
@@ -1943,9 +1943,9 @@ Numbers found on the page: 6/6.
 | T3 | T1 | C | Prediction Task Score | full sample |  | robustness |  |  |  |  | 0.172 ∗∗∗ | 0.041 |  | Table B18, col (1), row GenAI Treatment Assigned (Trt) |
 | T3 | T1 | C | Prediction Task Score | full sample |  | robustness |  |  |  |  | 0.182∗∗∗ | 0.041 |  | Table B18, col (2), row GenAI Treatment Assigned (Trt) |
 | T3 | T1 | C | Prediction Task Score | full sample |  | robustness |  |  |  |  | 0.168∗∗∗ | 0.042 |  | Table B18, col (3), row GenAI Treatment Assigned (Trt) |
-| T3 | T2 |  | Prediction Task Score | full sample |  | reference | ✓ |  | 0 |  |  |  |  | Table B9, col (3), row GenAI Treatment Assigned (Trt) |
-| T3 | T1 | T2 | Prediction Task Score | full sample |  | main | ✓ |  |  |  | 0.260*** | 0.0238 |  | Table B9, col (3), row GenAI Treatment Assigned (Trt) |
-| T3 | C | T2 | Prediction Task Score | full sample |  | main | ✓ |  |  |  | 0.432*** | 0.0345 |  | Table B9, col (3), row Control Assigned |
+| T3 | C2 |  | Prediction Task Score | full sample |  | reference | ✓ |  | 0 |  |  |  |  | Table B9, col (3), row GenAI Treatment Assigned (Trt) |
+| T3 | T1 | C2 | Prediction Task Score | full sample |  | main | ✓ |  |  |  | 0.260*** | 0.0238 |  | Table B9, col (3), row GenAI Treatment Assigned (Trt) |
+| T3 | C | C2 | Prediction Task Score | full sample |  | main | ✓ |  |  |  | 0.432*** | 0.0345 |  | Table B9, col (3), row Control Assigned |
 | T3 | C |  | Prediction Task Score | Never coded |  | reference | ✓ |  | -0.43 |  |  |  |  | Table B11, col (3), row GenAI Treatment Assigned (Trt) |
 | T3 | T1 | C | Prediction Task Score | Never coded |  | main | ✓ |  |  |  | 0.091 | 0.087 |  | Table B11, col (3), row GenAI Treatment Assigned (Trt) |
 | T3 | T1 | C | Prediction Task Score | Never coded |  | robustness |  |  |  |  | 0.103 | 0.078 |  | Table B18, col (4), row GenAI Treatment Assigned (Trt) |
@@ -2008,7 +2008,7 @@ Numbers found on the page: 6/6.
 | T6 | C |  | Task 2 Submitted | full sample |  | reference | ✓ |  | 0.83 |  |  |  |  | Table B5, col (2), row GenAI Treatment Assigned (Trt) |
 | T6 | T1 | C | Task 2 Submitted | full sample |  | main | ✓ |  |  |  | 0.043 | 0.03 |  | Table B5, col (2), row GenAI Treatment Assigned (Trt) |
 
-### Checks: 86 failing, 333 warnings
+### Checks: 103 failing, 289 warnings
 
 - **fail** `tasks[0].arms[0].ai_model` quote_not_found: quote not found in the PDF text (p. 4): "completed the tasks without using AI."
 - **fail** `tasks[0].arms[0].ai_role` quote_not_found: quote not found in the PDF text (p. 4): "completed the tasks without using AI."
@@ -2087,15 +2087,32 @@ Numbers found on the page: 6/6.
 - **fail** `tasks[4].results[12].stats:mean` number_not_in_quote: mean = 64.93 does not appear in its quote
 - **fail** `tasks[5].results[0].stats:mean` number_not_in_quote: mean = 0.88 does not appear in its quote
 - **fail** `tasks[5].results[2].stats:mean` number_not_in_quote: mean = 0.83 does not appear in its quote
-- **fail** `tasks[0].arms` several_baselines: more than one baseline arm
 - **fail** `tasks[0].arms` n_arm_exceeds_sample: sum of n_arm 1030 exceeds sample_size 487
-- **fail** `tasks[1].arms` several_baselines: more than one baseline arm
 - **fail** `tasks[1].arms` n_arm_exceeds_sample: sum of n_arm 1030 exceeds sample_size 487
-- **fail** `tasks[2].arms` several_baselines: more than one baseline arm
 - **fail** `tasks[2].arms` n_arm_exceeds_sample: sum of n_arm 1030 exceeds sample_size 487
 - **fail** `tasks[3].arms` n_arm_exceeds_sample: sum of n_arm 986 exceeds sample_size 487
 - **fail** `tasks[4].arms` n_arm_exceeds_sample: sum of n_arm 986 exceeds sample_size 487
 - **fail** `tasks[5].arms` n_arm_exceeds_sample: sum of n_arm 986 exceeds sample_size 487
+- **fail** `tasks[3].results[0].outcome_class` not_in_options: 'learning' is not a category of outcome_class
+- **fail** `tasks[3].results[1].outcome_class` not_in_options: 'learning' is not a category of outcome_class
+- **fail** `tasks[3].results[2].outcome_class` not_in_options: 'learning' is not a category of outcome_class
+- **fail** `tasks[3].results[3].outcome_class` not_in_options: 'learning' is not a category of outcome_class
+- **fail** `tasks[3].results[4].outcome_class` not_in_options: 'learning' is not a category of outcome_class
+- **fail** `tasks[3].results[5].outcome_class` not_in_options: 'learning' is not a category of outcome_class
+- **fail** `tasks[3].results[6].outcome_class` not_in_options: 'learning' is not a category of outcome_class
+- **fail** `tasks[3].results[7].outcome_class` not_in_options: 'learning' is not a category of outcome_class
+- **fail** `tasks[3].results[8].outcome_class` not_in_options: 'learning' is not a category of outcome_class
+- **fail** `tasks[3].results[9].outcome_class` not_in_options: 'learning' is not a category of outcome_class
+- **fail** `tasks[3].results[10].outcome_class` not_in_options: 'learning' is not a category of outcome_class
+- **fail** `tasks[3].results[11].outcome_class` not_in_options: 'learning' is not a category of outcome_class
+- **fail** `tasks[3].results[12].outcome_class` not_in_options: 'learning' is not a category of outcome_class
+- **fail** `tasks[3].results[13].outcome_class` not_in_options: 'learning' is not a category of outcome_class
+- **fail** `tasks[3].results[14].outcome_class` not_in_options: 'learning' is not a category of outcome_class
+- **fail** `tasks[3].results[15].outcome_class` not_in_options: 'learning' is not a category of outcome_class
+- **fail** `tasks[3].results[16].outcome_class` not_in_options: 'learning' is not a category of outcome_class
+- **fail** `tasks[3].results[17].outcome_class` not_in_options: 'learning' is not a category of outcome_class
+- **fail** `tasks[3].results[18].outcome_class` not_in_options: 'learning' is not a category of outcome_class
+- **fail** `tasks[3].results[19].outcome_class` not_in_options: 'learning' is not a category of outcome_class
 - **warn** `tasks[0].results[1].effect:n_obs` number_on_page_not_in_quote: n_obs = 369 is on the cited page but not in the quote
 - **warn** `tasks[0].results[1].effect:se` number_on_page_not_in_quote: se = 0.04 is on the cited page but not in the quote
 - **warn** `tasks[0].results[4].effect:n_obs` number_on_page_not_in_quote: n_obs = 303 is on the cited page but not in the quote

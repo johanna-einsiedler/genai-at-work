@@ -6,20 +6,24 @@
  "model": "gemini-3.1-pro-preview",
  "prompt_hash": "6c23d30a34",
  "run": null,
- "schema_hash": "b5d92dfcbc",
- "extracted_at": "2026-11-04 05:36",
+ "schema_hash": "b5ed1ca67c",
+ "extracted_at": "2026-11-17 02:04",
+ "rescored": true,
  "abstract_withheld": true,
  "n_tasks": 5,
  "n_arms": 15,
  "n_results": 179,
  "quotes_total": 532,
  "quotes_failed": 0,
- "issues_fail": 36,
- "issues_warn": 389,
+ "issues_fail": 34,
+ "issues_warn": 381,
  "exhibit_coverage": {
   "coefficient_rows_in_use": 50,
   "referenced": 21,
   "ratio": 0.42
+ },
+ "unmatched_reasons": {
+  "unstated": 2
  },
  "usage": {
   "input_tokens": 330369,
@@ -53,7 +57,7 @@
     "quote": "jobs are randomly assigned to have their job interview either with an AI voice agent or with a human recruiter",
     "page": 4,
     "model_quote": "applicants are randomly assigned to have their job interview either with an AI voice agent or with a human recruiter.",
-    "_check": "snapped"
+    "_check": "page"
    },
    "unit_of_analysis": {
     "value": "individual",
@@ -61,7 +65,7 @@
     "page": 27,
     "proposed": null,
     "model_quote": "The unit of observation is an application.",
-    "_check": "snapped"
+    "_check": "page"
    },
    "data_source": {
     "value": [
@@ -186,13 +190,12 @@
     "task_id": "T1",
     "task_name": "Job application and hiring process",
     "task_label": {
-     "value": "persuasion_negotiation",
+     "value": "other",
      "quote": "The firm’s approach is to conduct the primary screening during the interview itself.",
      "page": 10,
      "proposed": null,
      "_check": "elsewhere",
-     "settled_by": "r2",
-     "source": "task card"
+     "settled_by": "r2"
     },
     "soc_major_group": {
      "value": "not_applicable",
@@ -655,7 +658,7 @@
       }
      },
      {
-      "arm_id": "T2",
+      "arm_id": "C2",
       "arm_label": "Choice of Human",
       "is_baseline": true,
       "control_type": {
@@ -756,7 +759,7 @@
       }
      },
      {
-      "arm_id": "T3",
+      "arm_id": "T2",
       "arm_label": "Choice of AI",
       "is_baseline": false,
       "control_type": {
@@ -978,6 +981,8 @@
       "p_value": null,
       "p_reported": "< 0.001",
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: Raw difference in job offer rates — The text leads with the raw difference in probability of receiving an offer, which is the primary finding of the paper.",
       "stats_quote": "Thus, applicants interviewed by the AI voice agent have a 1.03 percentage point, or 12%, higher likelihood of receiving a job offer ( p < 0.001, two-sample proportion test).",
       "stats_page": 18,
@@ -1057,6 +1062,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": false,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "robustness: OLS without controls, applicant-level clustering",
       "stats_quote": "0.0104***",
       "stats_page": 59,
@@ -1148,6 +1155,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": false,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "robustness: OLS with controls and FE, applicant-level clustering",
       "stats_quote": "0.0101***",
       "stats_page": 59,
@@ -1220,6 +1229,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": false,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "robustness: OLS with controls and FE, recruiter-level clustering",
       "stats_quote": "0.0101***",
       "stats_page": 59,
@@ -1354,6 +1365,8 @@
       "p_value": null,
       "p_reported": "< 0.001",
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: Raw difference in job starts expressed as percent increase — The text leads with the percent increase in job start likelihood.",
       "stats_quote": "Among all applicants randomized into either treatment, applicants in the AI Interviewer condition also have an 18% higher likelihood of starting their job (p < 0.001)",
       "stats_page": 5,
@@ -1426,6 +1439,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": false,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "robustness: OLS without controls, applicant-level clustering",
       "stats_quote": "0.0106***",
       "stats_page": 59,
@@ -1517,6 +1532,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": false,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "robustness: OLS with controls and FE, applicant-level clustering",
       "stats_quote": "0.0102***",
       "stats_page": 59,
@@ -1589,6 +1606,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": false,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "robustness: OLS with controls and FE, recruiter-level clustering",
       "stats_quote": "0.0102***",
       "stats_page": 59,
@@ -1728,6 +1747,8 @@
       "p_value": null,
       "p_reported": "< 0.001",
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: Raw difference in one-month retention rate — The text states the raw percentage point difference in retention.",
       "stats_quote": "Applicants interviewed by the AI voice agent therefore have an 18% higher unconditional retention rate, corresponding to 0.91 percentage points ( p < 0.001, two-sample proportion test).",
       "stats_page": 19,
@@ -1813,6 +1834,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": false,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "robustness: OLS without controls, applicant-level clustering",
       "stats_quote": "0.0091***",
       "stats_page": 59,
@@ -1885,6 +1908,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": false,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "robustness: OLS with controls and FE, applicant-level clustering",
       "stats_quote": "0.0088***",
       "stats_page": 59,
@@ -1957,6 +1982,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": false,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "robustness: OLS with controls and FE, recruiter-level clustering",
       "stats_quote": "0.0088***",
       "stats_page": 59,
@@ -2091,6 +2118,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: Raw difference expressed as percent increase — Text states the percent increase in retention.",
       "stats_quote": "These positive effects persist at longer horizons: applicants are 19% more likely to be employed after two months",
       "stats_page": 6,
@@ -2163,6 +2192,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": false,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "robustness: OLS without controls, applicant-level clustering",
       "stats_quote": "0.0087***",
       "stats_page": 59,
@@ -2235,6 +2266,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": false,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "robustness: OLS with controls and FE, applicant-level clustering",
       "stats_quote": "0.0081***",
       "stats_page": 59,
@@ -2307,6 +2340,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": false,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "robustness: OLS with controls and FE, recruiter-level clustering",
       "stats_quote": "0.0081***",
       "stats_page": 59,
@@ -2441,6 +2476,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: Raw difference expressed as percent increase — Text states the percent increase in retention.",
       "stats_quote": "18% after three months",
       "stats_page": 6,
@@ -2513,6 +2550,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": false,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "robustness: OLS without controls, applicant-level clustering",
       "stats_quote": "0.0081***",
       "stats_page": 59,
@@ -2585,6 +2624,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": false,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "robustness: OLS with controls and FE, applicant-level clustering",
       "stats_quote": "0.0076***",
       "stats_page": 59,
@@ -2657,6 +2698,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": false,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "robustness: OLS with controls and FE, recruiter-level clustering",
       "stats_quote": "0.0076***",
       "stats_page": 59,
@@ -2791,6 +2834,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: Raw difference expressed as percent increase — Text states the percent increase in retention.",
       "stats_quote": "and 19% after four months.",
       "stats_page": 6,
@@ -2863,6 +2908,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": false,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "robustness: OLS without controls, applicant-level clustering",
       "stats_quote": "0.0082***",
       "stats_page": 59,
@@ -2935,6 +2982,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": false,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "robustness: OLS with controls and FE, applicant-level clustering",
       "stats_quote": "0.0077***",
       "stats_page": 59,
@@ -3007,6 +3056,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": false,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "robustness: OLS with controls and FE, recruiter-level clustering",
       "stats_quote": "0.0077***",
       "stats_page": 59,
@@ -3141,6 +3192,8 @@
       "p_value": 0.003,
       "p_reported": "p = 0.003",
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: Raw difference expressed as percent increase — The text highlights the percent increase for this condition.",
       "stats_quote": "Conditional on accepting an offer, applicants in the AI Interviewer condition have a 7% higher likelihood of starting their job (p = 0.003)",
       "stats_page": 6,
@@ -3226,6 +3279,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": false,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "robustness: OLS without controls, applicant-level clustering",
       "stats_quote": "0.0452***",
       "stats_page": 60,
@@ -3298,6 +3353,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": false,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "robustness: OLS with controls and FE, applicant-level clustering",
       "stats_quote": "0.0364**",
       "stats_page": 60,
@@ -3370,6 +3427,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": false,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "robustness: OLS with controls and FE, recruiter-level clustering",
       "stats_quote": "0.0364*",
       "stats_page": 60,
@@ -3504,6 +3563,8 @@
       "p_value": 0.025,
       "p_reported": "p = 0.025",
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: Raw difference expressed as percent increase — The text states the percent increase in retention conditionally.",
       "stats_quote": "and a 6% higher likelihood of still being employed after one month (p = 0.025)",
       "stats_page": 6,
@@ -3589,6 +3650,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": false,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "robustness: OLS without controls, applicant-level clustering",
       "stats_quote": "0.0372**",
       "stats_page": 60,
@@ -3661,6 +3724,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": false,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "robustness: OLS with controls and FE, applicant-level clustering",
       "stats_quote": "0.0351**",
       "stats_page": 60,
@@ -3733,6 +3798,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": false,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "robustness: OLS with controls and FE, recruiter-level clustering",
       "stats_quote": "0.0351*",
       "stats_page": 60,
@@ -3872,6 +3939,8 @@
       "p_value": 0.034,
       "p_reported": "p = 0.034",
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: Raw means and p-value for 2-month retention — Text states the means and p-value for the raw difference.",
       "stats_quote": "...after two months, 56.34% in Human Interviewer and 59.93% in AI Interviewer are still employed (p = 0.034)",
       "stats_page": 20,
@@ -3944,6 +4013,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": false,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "robustness: OLS without controls, applicant-level clustering",
       "stats_quote": "0.0359**",
       "stats_page": 60,
@@ -4016,6 +4087,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": false,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "robustness: OLS with controls and FE, applicant-level clustering",
       "stats_quote": "0.0326*",
       "stats_page": 60,
@@ -4088,6 +4161,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": false,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "robustness: OLS with controls and FE, recruiter-level clustering",
       "stats_quote": "0.0326",
       "stats_page": 60,
@@ -4227,6 +4302,8 @@
       "p_value": 0.057,
       "p_reported": "p = 0.057",
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: Raw means and p-value for 3-month retention — Text states the means and p-value for the raw difference.",
       "stats_quote": "after three months, these numbers are 53.71% and 56.96% ( p = 0.057)",
       "stats_page": 20,
@@ -4299,6 +4376,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": false,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "robustness: OLS without controls, applicant-level clustering",
       "stats_quote": "0.0325*",
       "stats_page": 60,
@@ -4371,6 +4450,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": false,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "robustness: OLS with controls and FE, applicant-level clustering",
       "stats_quote": "0.0287*",
       "stats_page": 60,
@@ -4443,6 +4524,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": false,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "robustness: OLS with controls and FE, recruiter-level clustering",
       "stats_quote": "0.0287",
       "stats_page": 60,
@@ -4582,6 +4665,8 @@
       "p_value": 0.05,
       "p_reported": "p = 0.050",
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: Raw means and p-value for 4-month retention — Text states the means and p-value for the raw difference.",
       "stats_quote": "and after four months, they are 53.26% and 56.60% ( p = 0.050).",
       "stats_page": 20,
@@ -4654,6 +4739,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": false,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "robustness: OLS without controls, applicant-level clustering",
       "stats_quote": "0.0334*",
       "stats_page": 60,
@@ -4726,6 +4813,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": false,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "robustness: OLS with controls and FE, applicant-level clustering",
       "stats_quote": "0.0297*",
       "stats_page": 60,
@@ -4798,6 +4887,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": false,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "robustness: OLS with controls and FE, recruiter-level clustering",
       "stats_quote": "0.0297*",
       "stats_page": 60,
@@ -4937,6 +5028,8 @@
       "p_value": 0.086,
       "p_reported": "p = 0.086",
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: Raw difference in acceptance rates — This is the only estimate provided for this estimand, reported in the text.",
       "stats_quote": "In Human Interviewer, the acceptance rate is 93.64%. The rate is slightly lower in AI Interviewer, at 92.14%.",
       "stats_page": 34,
@@ -4985,7 +5078,7 @@
         "notes": "main; mapped from text"
        }
       },
-      "arm": "T2",
+      "arm": "C2",
       "vs_arm": null,
       "contrast_type": {
        "value": null,
@@ -5052,8 +5145,8 @@
         "notes": "main; mapped from text"
        }
       },
-      "arm": "T3",
-      "vs_arm": "T2",
+      "arm": "T2",
+      "vs_arm": "C2",
       "contrast_type": {
        "value": "association",
        "proposed": null
@@ -5076,6 +5169,8 @@
       "p_value": 0.92,
       "p_reported": "p = 0.92",
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: Raw difference in acceptance rates within Choice condition — This is the only estimate provided for this estimand, reported in the text.",
       "stats_quote": "In the Choice of interviewer condition, 92.73% of applicants who chose the human interviewer accepted an offer, compared to 92.57% of those who chose the AI interviewer.",
       "stats_page": 34,
@@ -5215,6 +5310,8 @@
       "p_value": null,
       "p_reported": "p < 0.001",
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: Two-sample t-test — Text states the means and p-value from Figure 2.",
       "stats_quote": "we find that an average AI-led interview covers 45% of all possible topics, while the average human-led interview covers 38%, a significant difference ( p < 0.001, two-sample t-test).",
       "stats_page": 23,
@@ -5354,6 +5451,8 @@
       "p_value": null,
       "p_reported": "p < 0.001",
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: Two-sample t-test — Text states the means and p-value from Figure 2.",
       "stats_quote": "While the correlation between actual and guideline order is τ = 0.53 in AI Interviewer, it is τ = 0.33 in Human Interviewer (p < 0.001, two-sample t-test).",
       "stats_page": 23,
@@ -5493,6 +5592,8 @@
       "p_value": null,
       "p_reported": "p < 0.001",
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: Two-sample t-test — Text states the means and p-value from Figure 2.",
       "stats_quote": "The average similarity per interview is 0.59 in AI Interviewer and 0.43 in Human Interviewer, again a significant difference (p < 0.001, two-sample t-test).",
       "stats_page": 23,
@@ -5632,6 +5733,8 @@
       "p_value": null,
       "p_reported": "p <0.001",
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: Pairwise t-tests with Bonferroni correction for Introduction topic — Estimate for the 'Introduction' topic in Table B.8 as a representative specification.",
       "stats_quote": "0.103",
       "stats_page": 61,
@@ -5704,6 +5807,8 @@
       "p_value": null,
       "p_reported": "p <0.001",
       "is_main": false,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "robustness: Pairwise t-tests with Bonferroni correction for Source verification topic",
       "stats_quote": "0.486",
       "stats_page": 61,
@@ -5803,7 +5908,7 @@
       "measured_on": "worker",
       "statistic": null,
       "cluster_level": "interview",
-      "estimated": false,
+      "estimated": true,
       "source": "Figure 3, panel Panel A, row No specificity deficit",
       "outcome": "out_follow_up",
       "estimate": "est_follow_no_spec_fig3",
@@ -5838,6 +5943,8 @@
       "p_value": null,
       "p_reported": "p < 0.001",
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: Significance of difference extracted from figure notes — Significance level reported in Figure notes.",
       "stats_quote": "recruiter Panel A: No specificity deficit 0.0 0",
       "stats_page": 51,
@@ -5939,7 +6046,7 @@
       "measured_on": "worker",
       "statistic": null,
       "cluster_level": "interview",
-      "estimated": false,
+      "estimated": true,
       "source": "Figure 3, panel Panel A, row Specificity deficit",
       "outcome": "out_follow_up",
       "estimate": "est_follow_spec_fig3",
@@ -5974,6 +6081,8 @@
       "p_value": null,
       "p_reported": "p < 0.001",
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: Significance of difference extracted from figure notes — Significance level reported in Figure notes.",
       "stats_quote": "Figure 3: Panel A: No specificity deficit: p < 0.001; Panel A: Specificity deficit: p < 0.001",
       "stats_page": 27,
@@ -6073,7 +6182,7 @@
       "measured_on": "worker",
       "statistic": null,
       "cluster_level": "interview",
-      "estimated": false,
+      "estimated": true,
       "source": "Figure 3, panel Panel B, row No substantive deficit",
       "outcome": "out_follow_up",
       "estimate": "est_follow_no_subs_fig3",
@@ -6108,6 +6217,8 @@
       "p_value": null,
       "p_reported": "p < 0.001",
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: Significance of difference extracted from figure notes — Significance level reported in Figure notes.",
       "stats_quote": "Figure 3: Panel B: No substantive deficit: p < 0.001",
       "stats_page": 27,
@@ -6207,7 +6318,7 @@
       "measured_on": "worker",
       "statistic": null,
       "cluster_level": "interview",
-      "estimated": false,
+      "estimated": true,
       "source": "Figure 3, panel Panel B, row Substantive deficit",
       "outcome": "out_follow_up",
       "estimate": "est_follow_subs_fig3",
@@ -6242,6 +6353,8 @@
       "p_value": 0.692,
       "p_reported": "p = 0.692",
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: Significance of difference extracted from figure notes — Significance level reported in Figure notes.",
       "stats_quote": "Figure 3: Panel B: No substantive deficit: p < 0.001; Panel B: Substantive deficit: p = 0.692",
       "stats_page": 27,
@@ -6381,6 +6494,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: Topic-opening questions only — Text states the means for topic-opening questions only, leading the discussion on this outcome.",
       "stats_quote": "In Human Interviewer, Topic-opening questions elicit an average of 8.26 unique information elements per interview; including Adaptive follow-up questions increases this number to 10.06. In AI Interviewer, the corresponding numbers are 13.02 and 14.67.",
       "stats_page": 27,
@@ -6453,6 +6568,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": false,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "supporting: Topic-opening and adaptive follow-up questions",
       "stats_quote": "In Human Interviewer, Topic-opening questions elicit an average of 8.26 unique information elements per interview; including Adaptive follow-up questions increases this number to 10.06. In AI Interviewer, the corresponding numbers are 13.02 and 14.67.",
       "stats_page": 27,
@@ -6552,7 +6669,7 @@
       "measured_on": "worker",
       "statistic": null,
       "cluster_level": null,
-      "estimated": false,
+      "estimated": true,
       "source": "Figure 4, panel Panel B, row Number of exchanges interviewer-applicant",
       "outcome": "out_exchanges",
       "estimate": "est_exchanges_fig4",
@@ -6587,6 +6704,8 @@
       "p_value": null,
       "p_reported": "***",
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: Significance of difference extracted from figure notes — Significance level reported in Figure 4.",
       "stats_quote": "Number of exchanges interviewer−applicant",
       "stats_page": 32,
@@ -6686,7 +6805,7 @@
       "measured_on": "worker",
       "statistic": null,
       "cluster_level": null,
-      "estimated": false,
+      "estimated": true,
       "source": "Figure 4, panel Panel B, row Vocabulary richness score",
       "outcome": "out_vocab",
       "estimate": "est_vocab_fig4",
@@ -6721,6 +6840,8 @@
       "p_value": null,
       "p_reported": "ns.",
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: Significance of difference extracted from figure notes — Significance level reported in Figure 4.",
       "stats_quote": "Vocabulary richness score",
       "stats_page": 32,
@@ -6820,7 +6941,7 @@
       "measured_on": "worker",
       "statistic": null,
       "cluster_level": null,
-      "estimated": false,
+      "estimated": true,
       "source": "Figure 4, panel Panel B, row Syntactic complexity score",
       "outcome": "out_syntax",
       "estimate": "est_syntax_fig4",
@@ -6855,6 +6976,8 @@
       "p_value": null,
       "p_reported": "***",
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: Significance of difference extracted from figure notes — Significance level reported in Figure 4.",
       "stats_quote": "syntactic complexity, (3) frequency",
       "stats_page": 30,
@@ -6954,7 +7077,7 @@
       "measured_on": "worker",
       "statistic": null,
       "cluster_level": null,
-      "estimated": false,
+      "estimated": true,
       "source": "Figure 4, panel Panel B, row Discourse marker frequency",
       "outcome": "out_disc_mark",
       "estimate": "est_disc_fig4",
@@ -6989,6 +7112,8 @@
       "p_value": null,
       "p_reported": "***",
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: Significance of difference extracted from figure notes — Significance level reported in Figure 4.",
       "stats_quote": "discourse markers (sequential, causal",
       "stats_page": 30,
@@ -7088,7 +7213,7 @@
       "measured_on": "worker",
       "statistic": null,
       "cluster_level": null,
-      "estimated": false,
+      "estimated": true,
       "source": "Figure 4, panel Panel B, row Linguistic style match Index",
       "outcome": "out_style",
       "estimate": "est_style_fig4",
@@ -7123,6 +7248,8 @@
       "p_value": null,
       "p_reported": "***",
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: Significance of difference extracted from figure notes — Significance level reported in Figure 4.",
       "stats_quote": "linguistic style matching between",
       "stats_page": 30,
@@ -7224,7 +7351,7 @@
       "measured_on": "worker",
       "statistic": null,
       "cluster_level": null,
-      "estimated": false,
+      "estimated": true,
       "source": "Figure 4, panel Panel B, row Filler word frequency",
       "outcome": "out_filler",
       "estimate": "est_filler_fig4",
@@ -7259,6 +7386,8 @@
       "p_value": null,
       "p_reported": "***",
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: Significance of difference extracted from figure notes — Significance level reported in Figure 4.",
       "stats_quote": "Filler word frequency",
       "stats_page": 32,
@@ -7358,7 +7487,7 @@
       "measured_on": "worker",
       "statistic": null,
       "cluster_level": null,
-      "estimated": false,
+      "estimated": true,
       "source": "Figure 4, panel Panel B, row Number of questions by applicant",
       "outcome": "out_q_applicant",
       "estimate": "est_q_app_fig4",
@@ -7393,6 +7522,8 @@
       "p_value": null,
       "p_reported": "ns.",
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: Significance of difference extracted from figure notes — Significance level reported in Figure 4.",
       "stats_quote": "Number of questions by applicant",
       "stats_page": 32,
@@ -7492,7 +7623,7 @@
       "measured_on": "worker",
       "statistic": null,
       "cluster_level": null,
-      "estimated": false,
+      "estimated": true,
       "source": "Figure 4, panel Panel B, row Backchannel cue frequency",
       "outcome": "out_backchannel",
       "estimate": "est_backchannel_fig4",
@@ -7527,6 +7658,8 @@
       "p_value": null,
       "p_reported": "***",
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: Significance of difference extracted from figure notes — Significance level reported in Figure 4.",
       "stats_quote": "Backchannel cue frequency",
       "stats_page": 32,
@@ -7666,6 +7799,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: OLS with controls and FE, applicant-level clustering — Column with controls is preferred.",
       "stats_quote": "0.0482***",
       "stats_page": 69,
@@ -7738,6 +7873,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": false,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "robustness: OLS without controls, applicant-level clustering",
       "stats_quote": "0.0299***",
       "stats_page": 69,
@@ -7775,16 +7912,6 @@
        ]
       ]
      }
-    },
-    "task_label_d": "other",
-    "task_label_runs": {
-     "found": 2,
-     "of": 2,
-     "alt": {
-      "task_label": []
-     },
-     "settled_by": "two runs",
-     "confidence": 0.55
     }
    },
    {
@@ -7795,8 +7922,7 @@
      "quote": "Handling and carefully responding to all customer inquiries via inbound calls and email",
      "page": 68,
      "proposed": null,
-     "_check": "elsewhere",
-     "source": "task card"
+     "_check": "elsewhere"
     },
     "soc_major_group": {
      "value": "43",
@@ -7962,7 +8088,7 @@
        "quote": "the Human Interviewer condition",
        "page": 19,
        "model_quote": "workers hired in the Human Interviewer condition.",
-       "_check": "snapped"
+       "_check": "page"
       },
       "ai_role": {
        "value": "none",
@@ -7970,21 +8096,21 @@
        "page": 19,
        "proposed": null,
        "model_quote": "workers hired in the Human Interviewer condition.",
-       "_check": "snapped"
+       "_check": "page"
       },
       "is_agentic": {
        "value": null,
        "quote": "the Human Interviewer condition",
        "page": 19,
        "model_quote": "workers hired in the Human Interviewer condition.",
-       "_check": "snapped"
+       "_check": "page"
       },
       "ai_measure": {
        "value": null,
        "quote": "the Human Interviewer condition",
        "page": 19,
        "model_quote": "workers hired in the Human Interviewer condition.",
-       "_check": "snapped"
+       "_check": "page"
       },
       "confidence": {
        "arm": {
@@ -8070,11 +8196,10 @@
       },
       "arm_notes": null,
       "ai_model": {
-       "value": null,
+       "value": "AI voice agent",
        "quote": "workers hired in the AI Interviewer condition",
        "page": 19,
-       "_check": "elsewhere",
-       "settled_by": "r2"
+       "_check": "elsewhere"
       },
       "ai_role": {
        "value": "other",
@@ -8276,6 +8401,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: OLS with Client, Month & tenure FE, worker-level clustering — Column with full set of fixed effects is preferred.",
       "stats_quote": "1.332",
       "stats_page": 22,
@@ -8348,6 +8475,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": false,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "robustness: OLS with Client FE, worker-level clustering",
       "stats_quote": "1.519",
       "stats_page": 22,
@@ -8487,6 +8616,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: OLS with Client, Month & tenure FE, worker-level clustering — Column with full set of fixed effects is preferred.",
       "stats_quote": "-0.318",
       "stats_page": 22,
@@ -8559,6 +8690,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": false,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "robustness: OLS with Client FE, worker-level clustering",
       "stats_quote": "-0.293",
       "stats_page": 22,
@@ -8698,6 +8831,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: OLS with Client, Month & tenure FE, worker-level clustering — Column with full set of fixed effects is preferred.",
       "stats_quote": "1.444",
       "stats_page": 22,
@@ -8770,6 +8905,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": false,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "robustness: OLS with Client FE, worker-level clustering",
       "stats_quote": "1.618",
       "stats_page": 22,
@@ -8909,6 +9046,8 @@
       "p_value": 0.95,
       "p_reported": "p = 0.95",
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: Raw difference in voluntary separation rates — Only estimate reported for this estimand, in the text.",
       "stats_quote": "Among employees who left their jobs, 58.25% of those hired from the Human Interviewer condition separate voluntarily, compared with 58.81% of those hired from the AI Interviewer condition.",
       "stats_page": 20,
@@ -8946,16 +9085,6 @@
        ]
       ]
      }
-    },
-    "task_label_d": "customer_interaction",
-    "task_label_runs": {
-     "found": 2,
-     "of": 2,
-     "alt": {
-      "task_label": []
-     },
-     "settled_by": "two runs",
-     "confidence": 1.0
     }
    },
    {
@@ -8966,8 +9095,7 @@
      "quote": "Recruiters evaluate both AI-led and human-led interviews.",
      "page": 3,
      "proposed": null,
-     "_check": "elsewhere",
-     "source": "task card"
+     "_check": "elsewhere"
     },
     "soc_major_group": {
      "value": "13",
@@ -9408,6 +9536,8 @@
       "p_value": null,
       "p_reported": "p < 0.001",
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: Two-sample t-test — Only estimate for the full sample, reported in the text.",
       "stats_quote": "On average, applicants receive a score of 1.90 in the Human Interviewer condition and a score of 2.01 in AI Interviewer, a significant difference ( p < 0.001, two-sample t-test).",
       "stats_page": 30,
@@ -9547,6 +9677,8 @@
       "p_value": null,
       "p_reported": "p < 0.001",
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: Difference in percentage of positive sentiment justifications — Only estimate for this estimand, reported in the text.",
       "stats_quote": "We find that 31% of the justifications in the AI Interviewer condition are categorized as positive sentiment, while only 24% are so in the Human Interviewer condition.",
       "stats_page": 31,
@@ -9694,6 +9826,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: OLS with controls and FE, applicant-level clustering — Column with full set of fixed effects is preferred.",
       "stats_quote": "-0.029**",
       "stats_page": 34,
@@ -9766,6 +9900,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": false,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "robustness: OLS without controls, applicant-level clustering",
       "stats_quote": "-0.047***",
       "stats_page": 34,
@@ -9900,6 +10036,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: OLS with controls and FE, applicant-level clustering — Column with full set of fixed effects is preferred.",
       "stats_quote": "0.022*",
       "stats_page": 34,
@@ -9972,6 +10110,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": false,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "robustness: OLS without controls, applicant-level clustering",
       "stats_quote": "0.028**",
       "stats_page": 34,
@@ -10106,6 +10246,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: OLS with controls and FE, applicant-level clustering — Column with full set of fixed effects is preferred.",
       "stats_quote": "0.001",
       "stats_page": 34,
@@ -10178,6 +10320,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": false,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "robustness: OLS without controls, applicant-level clustering",
       "stats_quote": "-0.003",
       "stats_page": 34,
@@ -10312,6 +10456,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: OLS with controls and FE, applicant-level clustering — Column with full set of fixed effects is preferred.",
       "stats_quote": "-0.026**",
       "stats_page": 63,
@@ -10384,6 +10530,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": false,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "robustness: OLS without controls, applicant-level clustering",
       "stats_quote": "-0.038***",
       "stats_page": 63,
@@ -10518,6 +10666,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: OLS with controls and FE, applicant-level clustering — Column with full set of fixed effects is preferred.",
       "stats_quote": "0.015",
       "stats_page": 63,
@@ -10590,6 +10740,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": false,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "robustness: OLS without controls, applicant-level clustering",
       "stats_quote": "0.015",
       "stats_page": 63,
@@ -10724,6 +10876,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: OLS with controls and FE, applicant-level clustering — Column with full set of fixed effects is preferred.",
       "stats_quote": "0.001",
       "stats_page": 63,
@@ -10796,6 +10950,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": false,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "robustness: OLS without controls, applicant-level clustering",
       "stats_quote": "-0.003",
       "stats_page": 63,
@@ -10930,6 +11086,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: OLS with controls and FE, applicant-level clustering — Column with full set of fixed effects is preferred.",
       "stats_quote": "-0.024",
       "stats_page": 64,
@@ -11002,6 +11160,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": false,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "robustness: OLS without controls, applicant-level clustering",
       "stats_quote": "-0.021",
       "stats_page": 64,
@@ -11136,6 +11296,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: OLS with controls and FE, applicant-level clustering — Column with full set of fixed effects is preferred.",
       "stats_quote": "-0.059*",
       "stats_page": 64,
@@ -11208,6 +11370,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": false,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "robustness: OLS without controls, applicant-level clustering",
       "stats_quote": "-0.086***",
       "stats_page": 64,
@@ -11342,6 +11506,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: OLS with controls and FE, applicant-level clustering — Column with full set of fixed effects is preferred.",
       "stats_quote": "0.036**",
       "stats_page": 64,
@@ -11414,6 +11580,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": false,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "robustness: OLS without controls, applicant-level clustering",
       "stats_quote": "0.042**",
       "stats_page": 64,
@@ -11548,6 +11716,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: OLS with controls and FE, applicant-level clustering — Column with full set of fixed effects is preferred.",
       "stats_quote": "0.038",
       "stats_page": 64,
@@ -11620,6 +11790,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": false,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "robustness: OLS without controls, applicant-level clustering",
       "stats_quote": "0.045",
       "stats_page": 64,
@@ -11754,6 +11926,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: OLS with controls and FE, applicant-level clustering — Column with full set of fixed effects is preferred.",
       "stats_quote": "0.006",
       "stats_page": 64,
@@ -11826,6 +12000,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": false,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "robustness: OLS without controls, applicant-level clustering",
       "stats_quote": "-0.001",
       "stats_page": 64,
@@ -11960,6 +12136,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: OLS with controls and FE, applicant-level clustering — Column with full set of fixed effects is preferred.",
       "stats_quote": "0.031",
       "stats_page": 64,
@@ -12032,6 +12210,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": false,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "robustness: OLS without controls, applicant-level clustering",
       "stats_quote": "0.026",
       "stats_page": 64,
@@ -12166,6 +12346,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: OLS interaction at recruiter level, recruiter-level clustering — Column estimating the interaction with treatment is the relevant one.",
       "stats_quote": "0.00007**",
       "stats_page": 90,
@@ -12190,16 +12372,6 @@
      "found": 3,
      "of": 3,
      "alt": {}
-    },
-    "task_label_d": "evaluation_selection",
-    "task_label_runs": {
-     "found": 2,
-     "of": 2,
-     "alt": {
-      "task_label": []
-     },
-     "settled_by": "two runs",
-     "confidence": 1.0
     }
    },
    {
@@ -12210,8 +12382,7 @@
      "quote": "To collect more detailed data on applicants’ beliefs and experiences, the firm invited applicants to participate in a customer experience survey.",
      "page": 15,
      "proposed": "Completing a survey",
-     "_check": "elsewhere",
-     "source": "task card"
+     "_check": "elsewhere"
     },
     "soc_major_group": {
      "value": "not_applicable",
@@ -12466,11 +12637,10 @@
       },
       "arm_notes": null,
       "ai_model": {
-       "value": null,
+       "value": "AI voice agent",
        "quote": "Applicants rated recruiter quality similarly in the AI Interviewer and Human Interviewer conditions.",
        "page": 35,
-       "_check": "elsewhere",
-       "settled_by": "r2"
+       "_check": "elsewhere"
       },
       "ai_role": {
        "value": "other",
@@ -12666,6 +12836,8 @@
       "p_value": 0.25,
       "p_reported": "p=0.25",
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: Two-sample t-test — Only estimate for this estimand, reported in the text.",
       "stats_quote": "We find that the average rating for applicants in theAI Interviewer condition is 8.97 on a 1-10 scale, whereas it is 8.84 in the",
       "stats_page": 36,
@@ -12800,6 +12972,8 @@
       "p_value": 0.92,
       "p_reported": "p = 0.92",
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: Two-sample t-test — Only estimate for this estimand, reported in the text.",
       "stats_quote": "The index of perceived recruiter quality, which averages the individual items, also shows no difference between treatments (p = 0.92, t-test).",
       "stats_page": 35,
@@ -12934,6 +13108,8 @@
       "p_value": 0.076,
       "p_reported": "p = 0.076",
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: Two-sample t-test — Only estimate for this estimand, reported in the text.",
       "stats_quote": "This results in a higher index of perceived interview quality for human-led interviews than for AI-led interviews ( p = 0.076, t-test).",
       "stats_page": 35,
@@ -13080,6 +13256,8 @@
       "p_value": 0.005,
       "p_reported": "p=0.005",
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: Two-sample test of proportion — Only estimate for this estimand, reported in the text.",
       "stats_quote": "in AI Interviewer 71% of the responses have a positive... In contrast, in the Human Interviewer condition, 52%, 30%, and 19% of responses exhibit positive, negative, and neutral sentiment, respectively... (p = 0.005, two-sample test of proportion).",
       "stats_page": 35,
@@ -13111,16 +13289,6 @@
        ]
       ]
      }
-    },
-    "task_label_d": "other",
-    "task_label_runs": {
-     "found": 2,
-     "of": 2,
-     "alt": {
-      "task_label": []
-     },
-     "settled_by": "two runs",
-     "confidence": 0.8
     }
    },
    {
@@ -13132,15 +13300,14 @@
      "page": 13,
      "proposed": null,
      "model_quote": "Applicants complete standardized language and analytical tests.",
-     "_check": "snapped",
-     "source": "task card"
+     "_check": "page"
     },
     "soc_major_group": {
      "value": "not_applicable",
      "quote": "Appendix Section C.5. Standardized language and analytical tests",
      "page": 13,
      "model_quote": "Applicants complete standardized language and analytical tests.",
-     "_check": "snapped"
+     "_check": "page"
     },
     "task_structure": {
      "value": "closed",
@@ -13440,7 +13607,7 @@
       }
      },
      {
-      "arm_id": "T2",
+      "arm_id": "C2",
       "arm_label": "Choice of Human",
       "is_baseline": true,
       "control_type": {
@@ -13534,7 +13701,7 @@
       }
      },
      {
-      "arm_id": "T3",
+      "arm_id": "T2",
       "arm_label": "Choice of AI",
       "is_baseline": false,
       "control_type": {
@@ -13665,7 +13832,7 @@
       }
      },
      {
-      "arm_id": "T4",
+      "arm_id": "C3",
       "arm_label": "Assigned AI",
       "is_baseline": true,
       "control_type": {
@@ -13836,7 +14003,7 @@
         "notes": "main; mapped from Table B.15"
        }
       },
-      "arm": "T2",
+      "arm": "C2",
       "vs_arm": null,
       "contrast_type": {
        "value": null,
@@ -13903,8 +14070,8 @@
         "notes": "main; mapped from Table B.15"
        }
       },
-      "arm": "T3",
-      "vs_arm": "T2",
+      "arm": "T2",
+      "vs_arm": "C2",
       "contrast_type": {
        "value": "association",
        "proposed": null
@@ -13927,6 +14094,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: OLS with controls and FE, applicant-level clustering — Column with full set of fixed effects is preferred.",
       "stats_quote": "-0.170***",
       "stats_page": 67,
@@ -13975,8 +14144,8 @@
         "notes": "robustness; mapped from Table B.15"
        }
       },
-      "arm": "T3",
-      "vs_arm": "T2",
+      "arm": "T2",
+      "vs_arm": "C2",
       "contrast_type": {
        "value": "association",
        "proposed": null
@@ -13999,6 +14168,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": false,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "robustness: OLS without controls, applicant-level clustering",
       "stats_quote": "-0.227***",
       "stats_page": 67,
@@ -14047,8 +14218,8 @@
         "notes": "supporting; mapped from text"
        }
       },
-      "arm": "T3",
-      "vs_arm": "T2",
+      "arm": "T2",
+      "vs_arm": "C2",
       "contrast_type": {
        "value": "association",
        "proposed": null
@@ -14071,6 +14242,8 @@
       "p_value": null,
       "p_reported": "p < 0.001",
       "is_main": false,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "supporting: Raw difference between chosen AI and chosen human",
       "stats_quote": "Applicants who selected the AI voice agent scored an average of 3.14 (out of 6) on the language test... In contrast, applicants who chose the human interviewer obtained higher test scores of 3.37... (p < 0.001)",
       "stats_page": 37,
@@ -14119,7 +14292,7 @@
         "notes": "main; mapped from Table B.15"
        }
       },
-      "arm": "T2",
+      "arm": "C2",
       "vs_arm": null,
       "contrast_type": {
        "value": null,
@@ -14186,8 +14359,8 @@
         "notes": "main; mapped from Table B.15"
        }
       },
-      "arm": "T3",
-      "vs_arm": "T2",
+      "arm": "T2",
+      "vs_arm": "C2",
       "contrast_type": {
        "value": "association",
        "proposed": null
@@ -14210,6 +14383,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: OLS with controls and FE, applicant-level clustering — Column with full set of fixed effects is preferred.",
       "stats_quote": "-1.665**",
       "stats_page": 67,
@@ -14258,8 +14433,8 @@
         "notes": "robustness; mapped from Table B.15"
        }
       },
-      "arm": "T3",
-      "vs_arm": "T2",
+      "arm": "T2",
+      "vs_arm": "C2",
       "contrast_type": {
        "value": "association",
        "proposed": null
@@ -14282,6 +14457,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": false,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "robustness: OLS without controls, applicant-level clustering",
       "stats_quote": "-2.228***",
       "stats_page": 67,
@@ -14330,8 +14507,8 @@
         "notes": "supporting; mapped from text"
        }
       },
-      "arm": "T3",
-      "vs_arm": "T2",
+      "arm": "T2",
+      "vs_arm": "C2",
       "contrast_type": {
        "value": "association",
        "proposed": null
@@ -14354,6 +14531,8 @@
       "p_value": 0.001,
       "p_reported": "p = 0.001",
       "is_main": false,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "supporting: Raw difference between chosen AI and chosen human",
       "stats_quote": "47.54 (out of 100) on the analytical test... 49.77 on the analytical tests... (p = 0.001)",
       "stats_page": 39,
@@ -14402,7 +14581,7 @@
         "notes": "main; mapped from Table B.16"
        }
       },
-      "arm": "T4",
+      "arm": "C3",
       "vs_arm": null,
       "contrast_type": {
        "value": null,
@@ -14469,10 +14648,10 @@
         "notes": "main; mapped from Table B.16"
        }
       },
-      "arm": "T3",
-      "vs_arm": "T4",
+      "arm": "T2",
+      "vs_arm": "C3",
       "contrast_type": {
-       "value": "other",
+       "value": "ai_vs_ai",
        "proposed": null
       },
       "estimand_type": "not_applicable",
@@ -14493,6 +14672,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: OLS with controls and FE, applicant-level clustering — Column with full set of fixed effects is preferred.",
       "stats_quote": "-0.005",
       "stats_page": 68,
@@ -14541,10 +14722,10 @@
         "notes": "robustness; mapped from Table B.16"
        }
       },
-      "arm": "T3",
-      "vs_arm": "T4",
+      "arm": "T2",
+      "vs_arm": "C3",
       "contrast_type": {
-       "value": "other",
+       "value": "ai_vs_ai",
        "proposed": null
       },
       "estimand_type": "not_applicable",
@@ -14565,6 +14746,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": false,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "robustness: OLS without controls, applicant-level clustering",
       "stats_quote": "-0.040*",
       "stats_page": 68,
@@ -14613,7 +14796,7 @@
         "notes": "main; mapped from Table B.16"
        }
       },
-      "arm": "T4",
+      "arm": "C3",
       "vs_arm": null,
       "contrast_type": {
        "value": null,
@@ -14680,10 +14863,10 @@
         "notes": "main; mapped from Table B.16"
        }
       },
-      "arm": "T3",
-      "vs_arm": "T4",
+      "arm": "T2",
+      "vs_arm": "C3",
       "contrast_type": {
-       "value": "other",
+       "value": "ai_vs_ai",
        "proposed": null
       },
       "estimand_type": "not_applicable",
@@ -14704,6 +14887,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: OLS with controls and FE, applicant-level clustering — Column with full set of fixed effects is preferred.",
       "stats_quote": "-0.686*",
       "stats_page": 68,
@@ -14752,10 +14937,10 @@
         "notes": "robustness; mapped from Table B.16"
        }
       },
-      "arm": "T3",
-      "vs_arm": "T4",
+      "arm": "T2",
+      "vs_arm": "C3",
       "contrast_type": {
-       "value": "other",
+       "value": "ai_vs_ai",
        "proposed": null
       },
       "estimand_type": "not_applicable",
@@ -14776,6 +14961,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": false,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "robustness: OLS without controls, applicant-level clustering",
       "stats_quote": "-1.179***",
       "stats_page": 68,
@@ -14891,10 +15078,10 @@
         "notes": "main; mapped from Table B.16"
        }
       },
-      "arm": "T2",
+      "arm": "C2",
       "vs_arm": "C",
       "contrast_type": {
-       "value": "other",
+       "value": "ai_vs_no_ai",
        "proposed": null
       },
       "estimand_type": "not_applicable",
@@ -14915,6 +15102,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: OLS with controls and FE, applicant-level clustering — Column with full set of fixed effects is preferred.",
       "stats_quote": "0.036",
       "stats_page": 68,
@@ -14963,10 +15152,10 @@
         "notes": "robustness; mapped from Table B.16"
        }
       },
-      "arm": "T2",
+      "arm": "C2",
       "vs_arm": "C",
       "contrast_type": {
-       "value": "other",
+       "value": "ai_vs_no_ai",
        "proposed": null
       },
       "estimand_type": "not_applicable",
@@ -14987,6 +15176,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": false,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "robustness: OLS without controls, applicant-level clustering",
       "stats_quote": "0.099**",
       "stats_page": 68,
@@ -15102,10 +15293,10 @@
         "notes": "main; mapped from Table B.16"
        }
       },
-      "arm": "T2",
+      "arm": "C2",
       "vs_arm": "C",
       "contrast_type": {
-       "value": "other",
+       "value": "ai_vs_no_ai",
        "proposed": null
       },
       "estimand_type": "not_applicable",
@@ -15126,6 +15317,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "main: OLS with controls and FE, applicant-level clustering — Column with full set of fixed effects is preferred.",
       "stats_quote": "-0.091",
       "stats_page": 68,
@@ -15174,10 +15367,10 @@
         "notes": "robustness; mapped from Table B.16"
        }
       },
-      "arm": "T2",
+      "arm": "C2",
       "vs_arm": "C",
       "contrast_type": {
-       "value": "other",
+       "value": "ai_vs_no_ai",
        "proposed": null
       },
       "estimand_type": "not_applicable",
@@ -15198,6 +15391,8 @@
       "p_value": null,
       "p_reported": null,
       "is_main": false,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
       "result_notes": "robustness: OLS without controls, applicant-level clustering",
       "stats_quote": "0.598",
       "stats_page": 68,
@@ -15222,16 +15417,6 @@
      "found": 3,
      "of": 3,
      "alt": {}
-    },
-    "task_label_d": "problem_solving_reasoning",
-    "task_label_runs": {
-     "found": 2,
-     "of": 2,
-     "alt": {
-      "task_label": []
-     },
-     "settled_by": "two runs",
-     "confidence": 1.0
     }
    }
   ],
@@ -15306,15 +15491,13 @@
    "path": "study.experimental_design",
    "quote": "jobs are randomly assigned to have their job interview either with an AI voice agent or with a human recruiter",
    "page": 4,
-   "check": "snapped",
-   "model_quote": "applicants are randomly assigned to have their job interview either with an AI voice agent or with a human recruiter."
+   "check": "page"
   },
   {
    "path": "study.unit_of_analysis",
    "quote": "the unit of observation is an initial applicant",
    "page": 27,
-   "check": "snapped",
-   "model_quote": "The unit of observation is an application."
+   "check": "page"
   },
   {
    "path": "study.data_source",
@@ -15806,29 +15989,25 @@
    "path": "tasks[1].arms[0].ai_model",
    "quote": "the Human Interviewer condition",
    "page": 19,
-   "check": "snapped",
-   "model_quote": "workers hired in the Human Interviewer condition."
+   "check": "page"
   },
   {
    "path": "tasks[1].arms[0].ai_role",
    "quote": "the Human Interviewer condition",
    "page": 19,
-   "check": "snapped",
-   "model_quote": "workers hired in the Human Interviewer condition."
+   "check": "page"
   },
   {
    "path": "tasks[1].arms[0].is_agentic",
    "quote": "the Human Interviewer condition",
    "page": 19,
-   "check": "snapped",
-   "model_quote": "workers hired in the Human Interviewer condition."
+   "check": "page"
   },
   {
    "path": "tasks[1].arms[0].ai_measure",
    "quote": "the Human Interviewer condition",
    "page": 19,
-   "check": "snapped",
-   "model_quote": "workers hired in the Human Interviewer condition."
+   "check": "page"
   },
   {
    "path": "tasks[1].arms[1].control_type",
@@ -16290,15 +16469,13 @@
    "path": "tasks[4].task_label",
    "quote": "Appendix Section C.5. Standardized language and analytical tests",
    "page": 13,
-   "check": "snapped",
-   "model_quote": "Applicants complete standardized language and analytical tests."
+   "check": "page"
   },
   {
    "path": "tasks[4].soc_major_group",
    "quote": "Appendix Section C.5. Standardized language and analytical tests",
    "page": 13,
-   "check": "snapped",
-   "model_quote": "Applicants complete standardized language and analytical tests."
+   "check": "page"
   },
   {
    "path": "tasks[4].task_structure",
@@ -19553,18 +19730,6 @@
    "message": "se = 0.683 is on the cited page but not in the quote"
   },
   {
-   "path": "tasks[0].arms",
-   "code": "several_baselines",
-   "severity": "fail",
-   "message": "more than one baseline arm"
-  },
-  {
-   "path": "tasks[4].arms",
-   "code": "several_baselines",
-   "severity": "fail",
-   "message": "more than one baseline arm"
-  },
-  {
    "path": "tasks[2].results[4].finding_type",
    "code": "other_without_term",
    "severity": "warn",
@@ -19791,54 +19956,6 @@
    "code": "other_without_term",
    "severity": "warn",
    "message": "finding_type is other without a proposed term"
-  },
-  {
-   "path": "tasks[4].results[9].contrast_type",
-   "code": "other_without_term",
-   "severity": "warn",
-   "message": "contrast_type is other without a proposed term"
-  },
-  {
-   "path": "tasks[4].results[10].contrast_type",
-   "code": "other_without_term",
-   "severity": "warn",
-   "message": "contrast_type is other without a proposed term"
-  },
-  {
-   "path": "tasks[4].results[12].contrast_type",
-   "code": "other_without_term",
-   "severity": "warn",
-   "message": "contrast_type is other without a proposed term"
-  },
-  {
-   "path": "tasks[4].results[13].contrast_type",
-   "code": "other_without_term",
-   "severity": "warn",
-   "message": "contrast_type is other without a proposed term"
-  },
-  {
-   "path": "tasks[4].results[15].contrast_type",
-   "code": "other_without_term",
-   "severity": "warn",
-   "message": "contrast_type is other without a proposed term"
-  },
-  {
-   "path": "tasks[4].results[16].contrast_type",
-   "code": "other_without_term",
-   "severity": "warn",
-   "message": "contrast_type is other without a proposed term"
-  },
-  {
-   "path": "tasks[4].results[18].contrast_type",
-   "code": "other_without_term",
-   "severity": "warn",
-   "message": "contrast_type is other without a proposed term"
-  },
-  {
-   "path": "tasks[4].results[19].contrast_type",
-   "code": "other_without_term",
-   "severity": "warn",
-   "message": "contrast_type is other without a proposed term"
   },
   {
    "severity": "warn",
@@ -20372,343 +20489,337 @@
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T1 vs T2 on out_q_sim"
+   "message": "task T1: no estimand for T1 vs C2 on out_offer"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T1 vs T2 on out_comp"
+   "message": "task T1: no estimand for T1 vs C2 on out_disc_mark"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T1 vs T2 on out_topic_cov"
+   "message": "task T1: no estimand for T1 vs C2 on out_topic_cov"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T1 vs T2 on out_follow_up"
+   "message": "task T1: no estimand for T1 vs C2 on out_info"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T1 vs T2 on out_disc_mark"
+   "message": "task T1: no estimand for T1 vs C2 on out_backchannel"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T1 vs T2 on out_q_applicant"
+   "message": "task T1: no estimand for T1 vs C2 on out_start"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T1 vs T2 on out_exchanges"
+   "message": "task T1: no estimand for T1 vs C2 on out_retention"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T1 vs T2 on out_topic_ord"
+   "message": "task T1: no estimand for T1 vs C2 on out_exchanges"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T1 vs T2 on out_q_dist"
+   "message": "task T1: no estimand for T1 vs C2 on out_q_applicant"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T1 vs T2 on out_syntax"
+   "message": "task T1: no estimand for T1 vs C2 on out_q_sim"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T1 vs T2 on out_accept"
+   "message": "task T1: no estimand for T1 vs C2 on out_accept"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T1 vs T2 on out_info"
+   "message": "task T1: no estimand for T1 vs C2 on out_q_dist"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T1 vs T2 on out_retention"
+   "message": "task T1: no estimand for T1 vs C2 on out_topic_ord"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T1 vs T2 on out_style"
+   "message": "task T1: no estimand for T1 vs C2 on out_style"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T1 vs T2 on out_filler"
+   "message": "task T1: no estimand for T1 vs C2 on out_follow_up"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T1 vs T2 on out_vocab"
+   "message": "task T1: no estimand for T1 vs C2 on out_syntax"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T1 vs T2 on out_offer"
+   "message": "task T1: no estimand for T1 vs C2 on out_filler"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T1 vs T2 on out_backchannel"
+   "message": "task T1: no estimand for T1 vs C2 on out_comp"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T1 vs T2 on out_start"
+   "message": "task T1: no estimand for T1 vs C2 on out_vocab"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T3 vs C on out_q_sim"
+   "message": "task T1: no estimand for T2 vs C on out_offer"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T3 vs C on out_comp"
+   "message": "task T1: no estimand for T2 vs C on out_disc_mark"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T3 vs C on out_topic_cov"
+   "message": "task T1: no estimand for T2 vs C on out_topic_cov"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T3 vs C on out_follow_up"
+   "message": "task T1: no estimand for T2 vs C on out_info"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T3 vs C on out_disc_mark"
+   "message": "task T1: no estimand for T2 vs C on out_backchannel"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T3 vs C on out_q_applicant"
+   "message": "task T1: no estimand for T2 vs C on out_start"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T3 vs C on out_exchanges"
+   "message": "task T1: no estimand for T2 vs C on out_retention"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T3 vs C on out_topic_ord"
+   "message": "task T1: no estimand for T2 vs C on out_exchanges"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T3 vs C on out_q_dist"
+   "message": "task T1: no estimand for T2 vs C on out_q_applicant"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T3 vs C on out_syntax"
+   "message": "task T1: no estimand for T2 vs C on out_q_sim"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T3 vs C on out_accept"
+   "message": "task T1: no estimand for T2 vs C on out_accept"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T3 vs C on out_info"
+   "message": "task T1: no estimand for T2 vs C on out_q_dist"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T3 vs C on out_retention"
+   "message": "task T1: no estimand for T2 vs C on out_topic_ord"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T3 vs C on out_style"
+   "message": "task T1: no estimand for T2 vs C on out_style"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T3 vs C on out_filler"
+   "message": "task T1: no estimand for T2 vs C on out_follow_up"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T3 vs C on out_vocab"
+   "message": "task T1: no estimand for T2 vs C on out_syntax"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T3 vs C on out_offer"
+   "message": "task T1: no estimand for T2 vs C on out_filler"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T3 vs C on out_backchannel"
+   "message": "task T1: no estimand for T2 vs C on out_comp"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T3 vs C on out_start"
+   "message": "task T1: no estimand for T2 vs C on out_vocab"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T3 vs T2 on out_q_sim"
+   "message": "task T1: no estimand for T2 vs C2 on out_offer"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T3 vs T2 on out_comp"
+   "message": "task T1: no estimand for T2 vs C2 on out_disc_mark"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T3 vs T2 on out_topic_cov"
+   "message": "task T1: no estimand for T2 vs C2 on out_topic_cov"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T3 vs T2 on out_follow_up"
+   "message": "task T1: no estimand for T2 vs C2 on out_info"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T3 vs T2 on out_disc_mark"
+   "message": "task T1: no estimand for T2 vs C2 on out_backchannel"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T3 vs T2 on out_q_applicant"
+   "message": "task T1: no estimand for T2 vs C2 on out_start"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T3 vs T2 on out_exchanges"
+   "message": "task T1: no estimand for T2 vs C2 on out_retention"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T3 vs T2 on out_topic_ord"
+   "message": "task T1: no estimand for T2 vs C2 on out_exchanges"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T3 vs T2 on out_q_dist"
+   "message": "task T1: no estimand for T2 vs C2 on out_q_applicant"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T3 vs T2 on out_syntax"
+   "message": "task T1: no estimand for T2 vs C2 on out_q_sim"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T3 vs T2 on out_info"
+   "message": "task T1: no estimand for T2 vs C2 on out_q_dist"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T3 vs T2 on out_retention"
+   "message": "task T1: no estimand for T2 vs C2 on out_topic_ord"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T3 vs T2 on out_style"
+   "message": "task T1: no estimand for T2 vs C2 on out_style"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T3 vs T2 on out_filler"
+   "message": "task T1: no estimand for T2 vs C2 on out_follow_up"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T3 vs T2 on out_vocab"
+   "message": "task T1: no estimand for T2 vs C2 on out_syntax"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T3 vs T2 on out_offer"
+   "message": "task T1: no estimand for T2 vs C2 on out_filler"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T3 vs T2 on out_backchannel"
+   "message": "task T1: no estimand for T2 vs C2 on out_comp"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T3 vs T2 on out_start"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T5]",
-   "code": "grid_gap",
-   "message": "task T5: no estimand for T1 vs C on out_anal"
+   "message": "task T1: no estimand for T2 vs C2 on out_vocab"
   },
   {
    "severity": "info",
@@ -20720,37 +20831,43 @@
    "severity": "info",
    "path": "estimands[T5]",
    "code": "grid_gap",
-   "message": "task T5: no estimand for T1 vs T2 on out_anal"
+   "message": "task T5: no estimand for T1 vs C on out_anal"
   },
   {
    "severity": "info",
    "path": "estimands[T5]",
    "code": "grid_gap",
-   "message": "task T5: no estimand for T1 vs T2 on out_lang"
+   "message": "task T5: no estimand for T1 vs C2 on out_lang"
   },
   {
    "severity": "info",
    "path": "estimands[T5]",
    "code": "grid_gap",
-   "message": "task T5: no estimand for T1 vs T4 on out_anal"
+   "message": "task T5: no estimand for T1 vs C2 on out_anal"
   },
   {
    "severity": "info",
    "path": "estimands[T5]",
    "code": "grid_gap",
-   "message": "task T5: no estimand for T1 vs T4 on out_lang"
+   "message": "task T5: no estimand for T1 vs C3 on out_lang"
   },
   {
    "severity": "info",
    "path": "estimands[T5]",
    "code": "grid_gap",
-   "message": "task T5: no estimand for T3 vs C on out_anal"
+   "message": "task T5: no estimand for T1 vs C3 on out_anal"
   },
   {
    "severity": "info",
    "path": "estimands[T5]",
    "code": "grid_gap",
-   "message": "task T5: no estimand for T3 vs C on out_lang"
+   "message": "task T5: no estimand for T2 vs C on out_lang"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T5]",
+   "code": "grid_gap",
+   "message": "task T5: no estimand for T2 vs C on out_anal"
   },
   {
    "severity": "warn",
@@ -21366,6 +21483,12 @@
   },
   {
    "severity": "info",
+   "path": "tasks[0].task_label",
+   "code": "runs_settled",
+   "message": "'other' by 2 of 3 readings; also evaluation_selection (1)"
+  },
+  {
+   "severity": "info",
    "path": "tasks[0].soc_major_group",
    "code": "runs_settled",
    "message": "'not_applicable' by 2 of 3 readings; also 43 (1)"
@@ -21387,6 +21510,12 @@
    "path": "tasks[0].arms[3].ai_model",
    "code": "runs_wording",
    "message": "free text worded differently: AI voice agent | None"
+  },
+  {
+   "severity": "info",
+   "path": "tasks[1].task_label",
+   "code": "runs_settled",
+   "message": "'customer_interaction' by 2 of 3 readings; also evaluation_selection (1)"
   },
   {
    "severity": "info",
