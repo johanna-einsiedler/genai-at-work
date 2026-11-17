@@ -7,8 +7,8 @@
  "prompt_hash": "810861b1ac",
  "run": null,
  "schema_hash": "b5ed1ca67c",
- "extracted_at": "2026-11-17 09:41",
- "rescored": false,
+ "extracted_at": "2026-11-17 23:46",
+ "rescored": true,
  "abstract_withheld": true,
  "n_tasks": 2,
  "n_arms": 4,
@@ -16,7 +16,7 @@
  "quotes_total": 192,
  "quotes_failed": 0,
  "issues_fail": 0,
- "issues_warn": 73,
+ "issues_warn": 75,
  "exhibit_coverage": {
   "coefficient_rows_in_use": 10,
   "referenced": 5,
@@ -58,7 +58,7 @@
     "quote": "αi is a vector of user speciﬁc ﬁxed effects",
     "page": 7,
     "model_quote": "where αi is a vector of user specific fixed effects",
-    "_check": "snapped"
+    "_check": "page"
    },
    "unit_of_analysis": {
     "value": "individual",
@@ -6273,8 +6273,7 @@
    "path": "study.experimental_design",
    "quote": "αi is a vector of user speciﬁc ﬁxed effects",
    "page": 7,
-   "check": "snapped",
-   "model_quote": "where αi is a vector of user specific fixed effects"
+   "check": "page"
   },
   {
    "path": "study.unit_of_analysis",
@@ -7877,6 +7876,18 @@
    "path": "exhibits[Table A.2].panels[0].rows[2]",
    "code": "exhibit_row_unreferenced",
    "message": "row “Post” of Table A.2 A: Pre 27/28.03 - Post 03/04.04 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[est_E14]",
+   "code": "duplicate_numbers_across_estimands",
+   "message": "the same numbers (effect_value = 0, se = 0.004) under estimands E14, E37: est_E14, est_E37"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[est_E33]",
+   "code": "duplicate_numbers_across_estimands",
+   "message": "the same numbers (effect_value = -0.001, se = 0.002) under estimands E33, E36: est_E33, est_E36"
   },
   {
    "severity": "info",

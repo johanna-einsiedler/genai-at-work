@@ -1,6 +1,6 @@
 # Split extraction, a trial — DeepSeek-assisted physics instructional design: An empirical study of high school physics teaching (fd1024b1b47b)
 
-Four passes run 2026-11-17 10:14 with gemini-3.1-pro-preview, prompt version 810861b1ac+afbb8492d2; 87,745 input and 63,491 output tokens, about $0.94. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-17 23:46 with gemini-3.1-pro-preview, prompt version 810861b1ac+afbb8492d2; 87,745 input and 63,491 output tokens, about $0.94. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 

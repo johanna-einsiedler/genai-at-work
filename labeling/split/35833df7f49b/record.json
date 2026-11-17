@@ -7,8 +7,8 @@
  "prompt_hash": "810861b1ac",
  "run": null,
  "schema_hash": "b5ed1ca67c",
- "extracted_at": "2026-11-17 07:51",
- "rescored": false,
+ "extracted_at": "2026-11-17 23:40",
+ "rescored": true,
  "abstract_withheld": true,
  "n_tasks": 1,
  "n_arms": 2,
@@ -16,7 +16,7 @@
  "quotes_total": 334,
  "quotes_failed": 0,
  "issues_fail": 9,
- "issues_warn": 312,
+ "issues_warn": 319,
  "exhibit_coverage": {
   "coefficient_rows_in_use": 44,
   "referenced": 39,
@@ -490,7 +490,7 @@
        "quote": "we constructed two moderator variables: U tilitarianij, identifying whether a video was utilitarian, and LowSkill i, indicating low-skilled producers",
        "page": 18,
        "model_quote": "we constructed two moderator variables: Utilitarian, identifying whether a video was utilitarian, and LowSkill, indicating low-skilled producers.",
-       "_check": "snapped",
+       "_check": "page",
        "settled_by": "r2"
       },
       "sample_representativeness": {
@@ -589,7 +589,7 @@
        "quote": "we constructed two moderator variables: U tilitarianij, identifying whether a video was utilitarian, and LowSkill i, indicating low-skilled producers",
        "page": 18,
        "model_quote": "we constructed two moderator variables: Utilitarian, identifying whether a video was utilitarian, and LowSkill, indicating low-skilled producers.",
-       "_check": "snapped",
+       "_check": "page",
        "settled_by": "r2"
       },
       "sample_representativeness": {
@@ -631,7 +631,7 @@
        "page": 12,
        "proposed": null,
        "model_quote": "Treatment producers had the flexibility to either delete, amend, or fully adopt the AI-generated title",
-       "_check": "snapped"
+       "_check": "page"
       },
       "is_agentic": {
        "value": false,
@@ -14389,8 +14389,7 @@
    "path": "tasks[0].arms[0].sample_expertise",
    "quote": "we constructed two moderator variables: U tilitarianij, identifying whether a video was utilitarian, and LowSkill i, indicating low-skilled producers",
    "page": 18,
-   "check": "snapped",
-   "model_quote": "we constructed two moderator variables: Utilitarian, identifying whether a video was utilitarian, and LowSkill, indicating low-skilled producers."
+   "check": "page"
   },
   {
    "path": "tasks[0].arms[0].sample_representativeness",
@@ -14438,8 +14437,7 @@
    "path": "tasks[0].arms[1].sample_expertise",
    "quote": "we constructed two moderator variables: U tilitarianij, identifying whether a video was utilitarian, and LowSkill i, indicating low-skilled producers",
    "page": 18,
-   "check": "snapped",
-   "model_quote": "we constructed two moderator variables: Utilitarian, identifying whether a video was utilitarian, and LowSkill, indicating low-skilled producers."
+   "check": "page"
   },
   {
    "path": "tasks[0].arms[1].sample_representativeness",
@@ -14475,8 +14473,7 @@
    "path": "tasks[0].arms[1].ai_role",
    "quote": "Treatment producers had the flexibility to either delete, amend, or fully",
    "page": 12,
-   "check": "snapped",
-   "model_quote": "Treatment producers had the flexibility to either delete, amend, or fully adopt the AI-generated title"
+   "check": "page"
   },
   {
    "path": "tasks[0].arms[1].is_agentic",
@@ -17379,6 +17376,12 @@
    "message": "se = 0.001 is on the cited page but not in the quote"
   },
   {
+   "path": "tasks[0].results[165].se",
+   "code": "se_rounds_to_zero",
+   "severity": "warn",
+   "message": "the SE is printed as zero: unusable as a variance (the CI or p, if printed, is not)"
+  },
+  {
    "severity": "warn",
    "path": "estimates[est_1]",
    "code": "source_column_unresolved",
@@ -18145,6 +18148,42 @@
    "path": "exhibits[Table 30].panels[0].header[3]",
    "code": "exhibit_column_unreferenced",
    "message": "column “Entropy” of Table 30 is never cited although the panel is in use"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[est_2]",
+   "code": "duplicate_numbers_across_estimands",
+   "message": "the same numbers (effect_value = 0.009, se = 0.001) under estimands E2, E44: est_2, est_44"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[est_6]",
+   "code": "duplicate_numbers_across_estimands",
+   "message": "the same numbers (effect_value = 0.011, se = 0.001) under estimands E52, E6: est_6, est_52"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[est_10]",
+   "code": "duplicate_numbers_across_estimands",
+   "message": "the same numbers (effect_value = -0.001, se = 0.001) under estimands E10, E51: est_10, est_51"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[est_43]",
+   "code": "duplicate_numbers_across_estimands",
+   "message": "the same numbers (effect_value = 0.015, se = 0.001) under estimands E43, E47: est_43, est_47"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[est_79]",
+   "code": "duplicate_numbers_across_estimands",
+   "message": "the same numbers (effect_value = 0.009, se = 0.002) under estimands E79, E80: est_79, est_80"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[est_85]",
+   "code": "duplicate_numbers_across_estimands",
+   "message": "the same numbers (effect_value = 0.068, se = 0.004) under estimands E85, E86: est_85, est_86"
   },
   {
    "path": "estimates[56]",

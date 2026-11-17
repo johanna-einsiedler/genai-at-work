@@ -1,6 +1,6 @@
 # Split extraction, a trial — Generative AI and Idea Implementation: An Attention-Based View (fe4646de830c)
 
-Four passes run 2026-11-17 10:04 with gemini-3.1-pro-preview, prompt version 810861b1ac+afbb8492d2; 146,922 input and 73,328 output tokens, about $1.17. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-17 23:46 with gemini-3.1-pro-preview, prompt version 810861b1ac+afbb8492d2; 146,922 input and 73,328 output tokens, about $1.17. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -583,7 +583,7 @@ Numbers found on the page: 14/14.
 | T1 | C |  | Change in Attention from Colleagues (AFC) | other AI tool users versus non-users |  | reference | ✓ |  |  |  |  |  |  | Table 7, col Model 4, row Other AI Tool Use |
 | T1 | T1 | C | Change in Attention from Colleagues (AFC) | other AI tool users versus non-users |  | main | ✓ |  |  |  | 0.006 | 0.008 |  | Table 7, col Model 4, row Other AI Tool Use |
 
-### Checks: 4 failing, 58 warnings
+### Checks: 4 failing, 59 warnings
 
 - **fail** `study.period_end_year` number_not_in_quote: period_end_year = 2024 does not appear in its quote
 - **fail** `tasks[0].arms[2].n_arm` number_not_in_quote: n_arm = 127 does not appear in its quote
@@ -638,15 +638,16 @@ Numbers found on the page: 14/14.
 - **warn** `exhibits[Table 7].panels[0].rows[14]` exhibit_row_unreferenced: row “Functional Diversity” of Table 7 carries coefficients but no estimate cites it
 - **warn** `exhibits[Table 7].panels[0].rows[16]` exhibit_row_unreferenced: row “Network Constraint” of Table 7 carries coefficients but no estimate cites it
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O3
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O1
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O2
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O4
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O5
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O2
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O3
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C3 on O1
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O1
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C3 on O2
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C3 on O4
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C3 on O5
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C3 on O2
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C3 on O1
+- **warn** `estimates[E2_T5_M6]` stars_se_inconsistent: ** (p < 0.01) but effect/se implies p between 0.0227 and 0.0231
 
 ## Stability across runs (primary vs r2)
 

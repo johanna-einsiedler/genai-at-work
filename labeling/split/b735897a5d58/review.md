@@ -1,6 +1,6 @@
 # Split extraction, a trial — Optimizing Vocational English Writing Teaching with Computer-Assisted Feedback: A Big Data Platform Approach (b735897a5d58)
 
-Four passes run 2026-11-17 04:57 with gemini-3.1-pro-preview, prompt version 810861b1ac+afbb8492d2; 57,450 input and 80,865 output tokens, about $1.09. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-17 23:44 with gemini-3.1-pro-preview, prompt version 810861b1ac+afbb8492d2; 57,450 input and 80,865 output tokens, about $1.09. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -572,7 +572,7 @@ A chart showing the adoption rate of teaching strategies by hierarchy.
 | T2 | C5 |  | F1 score in scenarios like professional term correction and format compliance verification | full sample |  | reference | ✓ | 2000 | 0.812 |  |  |  |  | text |
 | T2 | T2 | C5 | F1 score in scenarios like professional term correction and format compliance verification | full sample |  | main | ✓ | 2000 | 0.926 |  |  |  | <0.001 | text |
 
-### Checks: 8 failing, 45 warnings
+### Checks: 10 failing, 48 warnings
 
 - **fail** `tasks[0].arms` n_arm_exceeds_sample: sum of n_arm 2488 exceeds sample_size 244
 - **fail** `tasks[0].results[9]` sign_disagrees: effect_value 32 has the opposite sign of mean difference -32
@@ -582,51 +582,56 @@ A chart showing the adoption rate of teaching strategies by hierarchy.
 - **fail** `tasks[0].results[17]` sign_disagrees: effect_value 36 has the opposite sign of mean difference -36
 - **fail** `tasks[0].results[19]` sign_disagrees: effect_value 20 has the opposite sign of mean difference -20
 - **fail** `tasks[1].arms` n_arm_exceeds_sample: sum of n_arm 4000 exceeds sample_size 244
+- **fail** `tasks[0].results[5].effect_value` sign_disagrees: a percent change of +68 but the means go from 12.5 to 4.0 (-68.0%): a reduction printed as a positive number
+- **fail** `tasks[0].results[23].effect_value` sign_disagrees: a percent change of +72 but the means go from 12 to 3.4 (-71.7%): a reduction printed as a positive number
 - **warn** `tasks[0].results[0].stats:n` number_on_page_not_in_quote: n = 118 is on the cited page but not in the quote
 - **warn** `tasks[0].results[1].stats:n` number_on_page_not_in_quote: n = 126 is on the cited page but not in the quote
 - **warn** `tasks[0].results[2].stats:n` number_on_page_not_in_quote: n = 118 is on the cited page but not in the quote
 - **warn** `tasks[0].results[3].stats:n` number_on_page_not_in_quote: n = 126 is on the cited page but not in the quote
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O_format_error
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O_grammar_error
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O_logic_error
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O_vocab_misuse
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O_format_compliance
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O_confidence_errors
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O_cultural_error
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O_confidence_errors
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O_self_efficacy
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O_term_error
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O_logic_error
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O_format_compliance
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O_grammar_error
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O_overall_teaching_eff
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O_decision_efficiency
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O_strategy_adoption
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O_correction_efficiency
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O_decision_efficiency
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O_overall_teaching_eff
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C3 on O_format_error
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C3 on O_strategy_adoption
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C3 on O_grammar_error
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C3 on O_accuracy
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C3 on O_correction_efficiency
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C3 on O_logic_error
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C3 on O_vocab_misuse
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C3 on O_decision_efficiency
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C3 on O_format_compliance
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C3 on O_overall_teaching_eff
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C3 on O_confidence_errors
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C3 on O_cultural_error
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C3 on O_term_usage
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C3 on O_overall_teaching_eff
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C3 on O_decision_efficiency
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C3 on O_vocab_misuse
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C3 on O_cultural_error
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C3 on O_confidence_errors
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C3 on O_self_efficacy
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C3 on O_accuracy
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C3 on O_term_error
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C3 on O_logic_error
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C3 on O_format_compliance
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C3 on O_strategy_adoption
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C3 on O_correction_efficiency
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C3 on O_grammar_error
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C4 on O_format_error
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C4 on O_strategy_adoption
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C4 on O_grammar_error
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C4 on O_accuracy
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C4 on O_correction_efficiency
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C4 on O_logic_error
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C4 on O_vocab_misuse
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C4 on O_decision_efficiency
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C4 on O_format_compliance
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C4 on O_overall_teaching_eff
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C4 on O_confidence_errors
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C4 on O_term_usage
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C4 on O_overall_teaching_eff
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C4 on O_decision_efficiency
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C4 on O_vocab_misuse
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C4 on O_confidence_errors
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C4 on O_self_efficacy
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C4 on O_accuracy
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C4 on O_logic_error
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C4 on O_format_compliance
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C4 on O_strategy_adoption
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C4 on O_correction_efficiency
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C4 on O_grammar_error
+- **warn** `estimates[est_E1]` pm_unlabelled: a ± value with no SD or SE label in the table: check which it is before it enters a standardised difference
+- **warn** `estimates[est_E20]` pm_unlabelled: a ± value with no SD or SE label in the table: check which it is before it enters a standardised difference
+- **warn** `estimates[est_E21]` pm_unlabelled: a ± value with no SD or SE label in the table: check which it is before it enters a standardised difference
 
 ## Stability across runs (primary vs r2)
 

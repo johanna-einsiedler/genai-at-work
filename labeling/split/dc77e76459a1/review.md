@@ -1,6 +1,6 @@
 # Split extraction, a trial — The Unintended Consequences of Censoring Digital Technology - Evidence from Italy's ChatGPT Ban (dc77e76459a1)
 
-Four passes run 2026-11-17 09:41 with gemini-3.1-pro-preview, prompt version 810861b1ac+afbb8492d2; 73,868 input and 85,275 output tokens, about $1.17. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-17 23:46 with gemini-3.1-pro-preview, prompt version 810861b1ac+afbb8492d2; 73,868 input and 85,275 output tokens, about $1.17. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -794,7 +794,7 @@ Notes: Panel structure of data sets used in analysis in Section 5. Note that the
 | T2 | C2 |  | Tor bridge relay users | full sample | average ATT over the workweek | reference | ✓ |  |  |  |  |  |  | text |
 | T2 | T2 | C2 | Tor bridge relay users | full sample | average ATT over the workweek | main | ✓ |  |  |  | 9.4 |  |  | text |
 
-### Checks: 0 failing, 78 warnings
+### Checks: 0 failing, 80 warnings
 
 - **warn** `tasks[0].results[1].effect:n_obs` number_on_page_not_in_quote: n_obs = 18332 is on the cited page but not in the quote
 - **warn** `tasks[0].results[1].effect:se` number_on_page_not_in_quote: se = 0.109 is on the cited page but not in the quote

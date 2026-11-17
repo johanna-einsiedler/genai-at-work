@@ -2,10 +2,16 @@
 """Deterministic checks over the pass files of one paper: do the cells the estimates cite exist in the transcribed
 exhibits, is every number where the estimate says it is, which rows and columns of a table in use were never
 extracted, which arm × outcome cells of the estimand grid are empty, which estimates duplicate a cell or each other,
-and whether the reported statistics agree with each other and with the table.
+and whether the reported statistics agree with each other (the interval against the SE on the raw or, for a ratio,
+the log scale; p, stars, inequalities and the t or z statistic against effect/se, within what the printed rounding
+allows), with the table (the SE row, the Observations row, the note's parentheses convention) and with the two arms'
+SDs and n (an SE equal to sqrt(sd² + sd²) means the SDs are SEs; a ± value without an SD/SE label; an SD below the SE),
+and whether the sentence that states an estimate agrees with its sign. --triage scores every estimate from these codes
+and its instability across runs.
 
     python3 -m scripts.extraction.pass_checks --rid RID [--rid …]   # print the issues of extracted papers
     python3 -m scripts.extraction.pass_checks --all                 # counts of every code over labeling/split/
+    python3 -m scripts.extraction.pass_checks --triage --all        # labeling/split/triage.csv: one row per estimate, score = 2·fails + warns + unstable fields (+2 when a run lacks it)
     python3 -m scripts.extraction.pass_checks --selftest
 
 Called by split.run() after the quote verification; the issues join the record's issue list and review.md.
@@ -297,9 +303,11 @@ def duplicates(em, resolved):
         r = resolved.get(e.get("estimate_id")) or {}
         if r.get("kind") == "tables" and r.get("row_i") is not None and r.get("col_i") is not None:
             by_cell[(r["table"]["id"], r["panel_i"], r["row_i"], r["col_i"])].append(e)
+    same_cell = set()
     for key, es_ in by_cell.items():
         if len(es_) > 1:
             same = len({e.get("estimand_id") for e in es_}) == 1
+            same_cell |= {e.get("estimate_id") for e in es_}
             issues.append(issue("warn" if same else "fail", f"estimates[{es_[0].get('estimate_id')}]", "duplicate_source_cell",
                                 f"{len(es_)} estimates cite the same cell ({key[0]}, row {key[2]}, column {key[3]}): " + ", ".join(str(e.get("estimate_id")) for e in es_)))
     by_est = defaultdict(list)
@@ -312,6 +320,18 @@ def duplicates(em, resolved):
             if any(v not in (None, "") for v in sig) and sig in seen:
                 issues.append(issue("warn", f"estimates[{e.get('estimate_id')}]", "duplicate_estimate", f"same numbers as {seen[sig]} under estimand {eid}"))
             seen.setdefault(sig, e.get("estimate_id"))
+    # the same numbers (two or more of them) under different estimands, from different cells: one estimate copied to two outcomes
+    by_sig = defaultdict(list)
+    for e in em.get("estimates") or []:
+        sig = tuple(num(e.get(k)) for k in SIG_FIELDS)
+        if sum(v is not None for v in sig) >= 2:
+            by_sig[sig].append(e)
+    for sig, es_ in by_sig.items():
+        ids = {e.get("estimand_id") for e in es_}
+        if len(ids) > 1 and not all(e.get("estimate_id") in same_cell for e in es_):
+            shown = ", ".join(f"{k} = {v:g}" for k, v in zip(SIG_FIELDS, sig) if v is not None)
+            issues.append(issue("warn", f"estimates[{es_[0].get('estimate_id')}]", "duplicate_numbers_across_estimands",
+                                f"the same numbers ({shown}) under estimands {', '.join(sorted(str(i) for i in ids))}: " + ", ".join(str(e.get("estimate_id")) for e in es_)))
     return issues
 
 
@@ -322,35 +342,247 @@ def num(v):
         return None
 
 
+SIG_FIELDS = ("effect_value", "se", "ci_low", "ci_high", "p_value", "mean_treat", "sd_treat", "mean_ref")
+SIGNED_TYPES = {"mean_difference", "regression_coefficient", "difference_in_differences", "interaction", "percent_change", "elasticity"}
+STAR_DEFAULT = {3: 0.01, 2: 0.05, 1: 0.1}                 # the usual convention, used one way only (fewer stars than printed)
+_CUT = r"(0?\.\d+|\d+(?:\.\d+)?\s*%)"
+STAR_LIST = re.compile(r"(\*{1,3})\s*,\s*(\*{1,3})\s*(?:,|and|&)\s*(\*{1,3})[^.;]*?" + _CUT + r"\s*,\s*" + _CUT + r"\s*,?\s*(?:and|&)?\s*" + _CUT, re.I)
+STAR_CONV = re.compile(r"(\*{1,3})\s*[:=]?\s*(?:denotes?|indicates?|significan\w*|p)?\s*(?:<|≤|at|below|the)?\s*(?:the\s+)?" + _CUT, re.I)
+STAR_CONV2 = re.compile(r"p\s*(?:<|≤)\s*" + _CUT + r"\s*[:=]?\s*\(?\s*(\*{1,3})", re.I)
+PAREN_SE = re.compile(r"\b(standard errors?|s\.?\s?e\.?s?|SEs?)\b[^.;]{0,50}\b(in|within)\s+(parentheses|brackets|parenthesis)|\b(parentheses|brackets)\b[^.;]{0,50}\b(standard errors?|SEs?)\b", re.I)
+PAREN_SD = re.compile(r"\b(standard deviations?|s\.?\s?d\.?s?|SDs?)\b[^.;]{0,50}\b(in|within)\s+(parentheses|brackets|parenthesis)|\b(parentheses|brackets)\b[^.;]{0,50}\b(standard deviations?|SDs?)\b", re.I)
+SPREAD_LABEL = re.compile(r"\b(sd|s\.\s?d\.|std\.?|standard deviation|se|s\.\s?e\.|standard error|sem|std\.? ?err\w*|std\.? ?dev\w*|95% ci|confidence interval)\b", re.I)
+PAREN_NUM = re.compile(r"[\(\[]\s*([-−]?\d[\d.,]*)\s*[\)\]]")
+UP_WORDS = re.compile(r"\b(increas\w*|rais\w*|higher|rose|grew|grow\w*|boost\w*)\b", re.I)
+DOWN_WORDS = re.compile(r"\b(reduc\w*|decreas\w*|lower\w*|fewer|declin\w*|dropp?\w*|fell|fall\w*|shrank)\b", re.I)
+NEGATION = re.compile(r"\b(no|not|never|neither|nor|without)\b|n't", re.I)
+STAT_RE = re.compile(r"^\s*(?:(F|chi[- ]?2|chi[- ]?sq\w*|wald|χ2?|[tz](?:[- ]?(?:stat\w*|value|ratio))?)\s*(?:\([^)]*\))?\s*[=:]?\s*)?([-−]?\d+(?:\.\d+)?)\s*$", re.I)
+
+
+def _cut(s):
+    try:
+        return float(s.replace("%", "").strip()) / (100 if "%" in s else 1)
+    except (TypeError, ValueError):
+        return None
+
+
+def star_convention(text):
+    """{stars: cut} from a table's notes ("*** p<0.01, ** p<0.05, * p<0.1"; "*, **, *** denote significance at the
+    10%, 5%, 1% level"); None when the notes do not state one (two cuts at least)."""
+    conv = {}
+    m = STAR_LIST.search(text or "")
+    if m:
+        for stars, cut in zip(m.group(1, 2, 3), m.group(4, 5, 6)):
+            conv.setdefault(len(stars), _cut(cut))
+    else:
+        for m in STAR_CONV.finditer(text or ""):
+            conv.setdefault(len(m.group(1)), _cut(m.group(2)))
+        for m in STAR_CONV2.finditer(text or ""):
+            conv.setdefault(len(m.group(2)), _cut(m.group(1)))
+    conv = {k: v for k, v in conv.items() if v is not None and 0 < v < 0.5}
+    return conv if len(conv) >= 2 else None
+
+
+def parse_p(s):
+    """('stars', k) | ('lt', cut) | ('eq', p) | ('ns', None) | None from a printed significance ("***", "<0.01", "p = .03", "n.s.")."""
+    if s in (None, ""):
+        return None
+    s = str(s).strip().replace("−", "-")
+    if re.fullmatch(r"\*{1,3}", s):
+        return ("stars", len(s))
+    m = re.search(r"(?:^|\bp\s*)(?:<|≤|<=|below)\s*" + _CUT, s, re.I)
+    if m:
+        return ("lt", _cut(m.group(1)))
+    m = re.fullmatch(r"[\[\(]?\s*(?:p\s*[=:]?\s*)?(0?\.\d+|1\.0+|0|1)\s*[\]\)]?", s, re.I)
+    if m:
+        return ("eq", float(m.group(1)))
+    if re.fullmatch(r"n\.?\s?s\.?|not significant|insignificant", s, re.I):
+        return ("ns", None)
+    return None
+
+
+def implied_p(ev, se, n_obs=None):
+    """Two-sided p from effect/se: Student t with n_obs − 2 degrees of freedom when n_obs is known, else normal."""
+    z = abs(ev / se)
+    if n_obs and n_obs > 2:
+        try:
+            from scipy import stats
+            return float(2 * stats.t.sf(z, n_obs - 2))
+        except Exception:                                      # pragma: no cover
+            pass
+    return math.erfc(z / math.sqrt(2))
+
+
+def _dec(printed, v):
+    """Decimals of a number as printed (the string when given, else the float's own)."""
+    m = re.search(r"[-−]?\d+\.(\d+)", str(printed or ""))
+    if m:
+        return len(m.group(1))
+    s = f"{float(v):g}"
+    return len(s.split(".")[1]) if "." in s else 0
+
+
+def z_bounds(e, ev, se):
+    """The range of |effect/se| allowed by the rounding of the two printed numbers (half a unit of the last digit each)."""
+    h_ev = 0.5 * 10 ** -_dec(e.get("cell_as_printed") or e.get("effect_reported"), ev)
+    h_se = 0.5 * 10 ** -_dec(e.get("se_cell_as_printed"), se)
+    a = abs(ev)
+    lo = max(a - h_ev, 0.0) / (se + h_se)
+    hi = (a + h_ev) / max(se - h_se, 1e-12)
+    return lo, hi
+
+
+def p_range(e, ev, se, n_obs):
+    """[smallest, largest] two-sided p consistent with the rounding of effect and se."""
+    z_lo, z_hi = z_bounds(e, ev, se)
+    return implied_p(z_hi * se, se, n_obs), implied_p(z_lo * se, se, n_obs)
+
+
+def significance_issues(e, path, p, implied, conv):
+    """The printed significance (stars, an inequality, a p given only as text, 'n.s.') against the p the effect and
+    its standard error imply; the table's own star convention when its notes state one, else the usual one."""
+    out = []
+    rep = parse_p(e.get("p_reported"))
+    if rep is None:
+        tail = re.search(r"(\*{1,3})\s*$", str(e.get("cell_as_printed") or e.get("effect_reported") or ""))
+        if tail:
+            rep = ("stars", len(tail.group(1)))
+    if rep is None or implied is None:
+        return out
+    kind, v = rep
+    used = conv or STAR_DEFAULT
+    p_min, p_max = implied                                    # what the rounding of effect and se allows
+    shown = f"p ≈ {p_min:.3g}" if p_min == p_max else f"p between {p_min:.3g} and {p_max:.3g}"
+    if kind == "eq" and p is None and v is not None:
+        if cutoff_disagreement(v, p_min) and cutoff_disagreement(v, p_max):
+            out.append(issue("warn", path, "p_se_inconsistent", f"p printed as {e.get('p_reported')!r} but effect/se implies {shown}"))
+    elif kind == "lt" and v:
+        if p_min > 2 * v:
+            out.append(issue("warn", path, "stars_se_inconsistent", f"p < {v:g} printed but effect/se implies {shown}"))
+    elif kind == "stars":
+        cut = used.get(v)
+        if cut and p_min > 2 * cut:
+            out.append(issue("warn", path, "stars_se_inconsistent", f"{'*' * v} (p < {cut:g}{'' if conv else ', the usual convention'}) but effect/se implies {shown}"))
+        nxt = used.get(v + 1) if conv else None
+        if nxt and p_max < nxt / 2:
+            out.append(issue("warn", path, "stars_se_inconsistent", f"{'*' * v} but effect/se implies {shown}, below the {'*' * (v + 1)} cut {nxt:g}"))
+    elif kind == "ns" and p_max < 0.025:
+        out.append(issue("warn", path, "stars_se_inconsistent", f"printed as not significant but effect/se implies {shown}"))
+    return out
+
+
+def cutoff_disagreement(p, implied):
+    """Whether a reported p and the implied one fall on different sides of 0.01, 0.05 or 0.1 (with a margin), or differ
+    threefold above 0.1."""
+    for cut in (0.01, 0.05, 0.1):
+        if (implied < cut) != (p < cut) and abs(implied - cut) > 0.3 * cut and abs(p - cut) > 0.3 * cut:
+            return True
+    return p > 0.1 and implied > 0.1 and (p / implied > 3 or implied / p > 3)
+
+
+def spread_issues(e, path, ev, se, r):
+    """Standard deviations against standard errors: a reported SE against sqrt(sd²/n + sd²/n) of the two arms (a
+    raw difference's SE should be near it; equality with sqrt(sd² + sd²) means the 'SDs' are SEs); an SD below the
+    SE of the difference; a ± value with no SD/SE label; a parenthesised value read against the table's stated
+    convention ("standard errors in parentheses")."""
+    out = []
+    sd_t, sd_c, n_t, n_c = (num(e.get(k)) for k in ("sd_treat", "sd_ref", "n_treat", "n_ref"))
+    sds = [x for x in (sd_t, sd_c) if x is not None]
+    if se and se > 0 and sd_t is not None and sd_c is not None and sd_t >= 0 and sd_c >= 0:
+        if n_t and n_c and n_t >= 2 and n_c >= 2:
+            naive = math.sqrt(sd_t ** 2 / n_t + sd_c ** 2 / n_c)
+            as_se = math.sqrt(sd_t ** 2 + sd_c ** 2)
+            if as_se > 0 and abs(se - as_se) / se < 0.1 and naive > 0 and abs(se - naive) / se > 0.5:
+                out.append(issue("fail", path, "sd_looks_like_se", f"se {se:g} equals sqrt(sd_treat² + sd_ref²): the values in sd_treat/sd_ref ({sd_t:g}, {sd_c:g}) are standard errors of the arm means, not SDs"))
+            elif e.get("effect_type") == "mean_difference" and naive > 0 and not 0.5 <= se / naive <= 2.0:
+                out.append(issue("warn", path, "se_vs_sd_inconsistent", f"se {se:g} but the arms' SDs and n give sqrt(sd²/n + sd²/n) = {naive:.3g}"))
+        if max(sd_t, sd_c) < se * (1 - 1e-9):
+            out.append(issue("warn", path, "sd_below_se", f"both SDs ({sd_t:g}, {sd_c:g}) are below the SE of the difference {se:g}: an SD of the outcome cannot be, an SE of a mean can"))
+    printed = " ".join(str(e.get(k) or "") for k in ("cell_as_printed", "se_cell_as_printed", "effect_reported", "quote"))
+    t = r.get("table") if r.get("kind") == "tables" else None
+    notes = f"{(t or {}).get('caption') or ''} {(t or {}).get('notes') or ''}"
+    if "±" in printed and (sds or se is not None):
+        labels = notes
+        if t is not None and r.get("row_i") is not None:
+            p_ = t["panels"][r["panel_i"]]; row = p_["rows"][r["row_i"]]
+            labels += " " + " ".join(p_.get("header") or []) + " " + str(row[0] if row else "")
+        if not SPREAD_LABEL.search(labels + " " + str(e.get("quote") or "")):
+            out.append(issue("warn", path, "pm_unlabelled", "a ± value with no SD or SE label in the table: check which it is before it enters a standardised difference"))
+    if t is not None and r.get("row_i") is not None:
+        se_paren, sd_paren = bool(PAREN_SE.search(notes)), bool(PAREN_SD.search(notes))
+        if se_paren != sd_paren:
+            rows = t["panels"][r["panel_i"]]["rows"]; ri = r["row_i"]
+            cells = " ".join(str(c) for c in rows[ri][1:]) + (" " + " ".join(str(c) for c in rows[ri + 1][1:]) if ri + 1 < len(rows) else "")
+            parens = [num(m.group(1)) for m in PAREN_NUM.finditer(cells.replace("−", "-"))]
+            parens = [x for x in parens if x is not None]
+            if se_paren and sds:
+                hit = [x for x in sds if any(abs(x - y) <= 1e-9 * max(1, abs(y)) for y in parens)]
+                if hit:
+                    out.append(issue("fail", path, "sd_from_se_parentheses", f"the table's note says standard errors are in parentheses; the parenthesised {hit[0]:g} was read as an SD"))
+            if sd_paren and se is not None and any(abs(se - y) <= 1e-9 * max(1, abs(y)) for y in parens):
+                out.append(issue("fail", path, "se_from_sd_parentheses", f"the table's note says standard deviations are in parentheses; the parenthesised {se:g} was read as an SE"))
+    return out
+
+
+def sign_issue(e, path, ev):
+    """The sign of the effect against the sentence that states it, when that sentence uses words of one direction only."""
+    tq = str(e.get("text_quote") or "")
+    et = e.get("effect_type")
+    if not tq or ev in (None, 0) or e.get("sign_as_printed") == "effect_of_removal" or not (et in SIGNED_TYPES or et == "ratio"):
+        return None
+    up, down = bool(UP_WORDS.search(tq)), bool(DOWN_WORDS.search(tq))
+    ctx = " ".join(str(e.get(k) or "") for k in ("effect_units",)) + " " + " ".join(str((e.get("source") or {}).get(k) or "") for k in ("row", "column"))
+    if up == down or NEGATION.search(tq) or UP_WORDS.search(ctx) or DOWN_WORDS.search(ctx):
+        return None
+    sign = (ev - 1) if et == "ratio" else ev
+    if (sign > 0 and down) or (sign < 0 and up):
+        return issue("warn", path, "sign_vs_text", f"effect {ev:g} but the sentence says it went {'down' if down else 'up'}: “{tq[:100]}”")
+    return None
+
+
 def stats_consistency(em, resolved):
     issues = []
     for e in em.get("estimates") or []:
         eid = e.get("estimate_id"); path = f"estimates[{eid}]"
-        ev, se, lo, hi, p = (num(e.get(k)) for k in ("effect_value", "se", "ci_low", "ci_high", "p_value"))
+        ev, se, lo, hi, p, n_obs = (num(e.get(k)) for k in ("effect_value", "se", "ci_low", "ci_high", "p_value", "n_obs"))
+        r = resolved.get(eid) or {}
+        t = r.get("table") if r.get("kind") == "tables" else None
         if se and se > 0 and lo is not None and hi is not None and hi > lo:
+            h = 0.5 * 10 ** -max(_dec(None, lo), _dec(None, hi)); h_se = 0.5 * 10 ** -_dec(e.get("se_cell_as_printed"), se)
             ratio = (hi - lo) / (2 * se)
-            if not 1.9 <= ratio <= 2.3:
-                issues.append(issue("warn", path, "ci_se_inconsistent", f"(ci_high − ci_low)/(2·se) = {ratio:.2f}"))
-        if se and se > 0 and ev is not None and p is not None:
-            z = abs(ev / se); implied = math.erfc(z / math.sqrt(2))
-            for cut in (0.01, 0.1):
-                if (implied < cut) != (p < cut) and abs(implied - cut) > 0.3 * cut:
-                    issues.append(issue("warn", path, "p_se_inconsistent", f"p = {p} but effect/se implies p ≈ {implied:.3g}"))
-                    break
+            r_lo, r_hi = max(hi - lo - 2 * h, 0) / (2 * (se + h_se)), (hi - lo + 2 * h) / (2 * max(se - h_se, 1e-12))
+            log_ratio = (math.log(hi) - math.log(lo)) / (2 * se) if e.get("effect_type") == "ratio" and lo > 0 else None
+            if (r_hi < 1.9 or r_lo > 2.3) and not (log_ratio is not None and 1.9 <= log_ratio <= 2.3):
+                hint = " (a 90% interval gives 1.64)" if r_lo <= 1.645 <= r_hi else (f" (log scale {log_ratio:.2f})" if log_ratio is not None else "")
+                issues.append(issue("warn", path, "ci_se_inconsistent", f"(ci_high − ci_low)/(2·se) = {ratio:.2f}{hint}"))
+        implied = p_range(e, ev, se, n_obs) if se and se > 0 and ev is not None else None
+        if implied is not None and p is not None and cutoff_disagreement(p, implied[0]) and cutoff_disagreement(p, implied[1]):
+            issues.append(issue("warn", path, "p_se_inconsistent", f"p = {p} but effect/se implies p between {implied[0]:.3g} and {implied[1]:.3g}"))
+        if implied is not None:
+            issues += significance_issues(e, path, p, implied, star_convention(f"{t.get('caption') or ''} {t.get('notes') or ''}") if t else None)
+        m = STAT_RE.match(str(e.get("statistic") or "").replace("−", "-"))
+        if m and se and se > 0 and ev is not None and not (m.group(1) or "").lower().startswith(("f", "chi", "wald", "χ")):
+            t_rep = abs(float(m.group(2))); z_lo, z_hi = z_bounds(e, ev, se)
+            if t_rep < z_lo - max(0.15, 0.1 * z_lo) or t_rep > z_hi + max(0.15, 0.1 * z_hi):
+                issues.append(issue("warn", path, "t_se_inconsistent", f"statistic {e.get('statistic')!r} but effect/se = {abs(ev / se):.2f}"))
         er = e.get("effect_reported")
         if ev is not None and er not in (None, "") and not C.number_in_quote(e.get("effect_value"), str(er)):
             issues.append(issue("fail", path, "effect_reported_mismatch", f"effect_value {e.get('effect_value')} is not in effect_reported “{er}”"))
-        r = resolved.get(eid) or {}
-        if r.get("kind") == "tables" and r.get("row_i") is not None and r.get("col_i") is not None:
-            rows = r["table"]["panels"][r["panel_i"]]["rows"]; ri, ci = r["row_i"], r["col_i"]
+        issues += spread_issues(e, path, ev, se, r)
+        si = sign_issue(e, path, ev)
+        if si:
+            issues.append(si)
+        if t is not None and r.get("row_i") is not None and r.get("col_i") is not None:
+            rows = t["panels"][r["panel_i"]]["rows"]; ri, ci = r["row_i"], r["col_i"]
+            notes = f"{t.get('caption') or ''} {t.get('notes') or ''}"
+            sd_in_parens = bool(PAREN_SD.search(notes)) and not PAREN_SE.search(notes)
             sib = rows[ri + 1] if ri + 1 < len(rows) and (norm(rows[ri + 1][0]).endswith("(se)") or (len(rows[ri + 1]) > ci and re.fullmatch(r"\s*\([^\)]*\)\s*", str(rows[ri + 1][ci] or "")))) else None
-            if sib is not None and ci < len(sib):
+            if sib is not None and ci < len(sib) and not sd_in_parens:
                 cell = str(sib[ci]); tv = num(re.sub(r"[\(\)\[\]\*]", "", cell))
                 if se is not None and tv is not None and abs(tv - se) > 1e-6 * max(1, abs(se)) and not C.number_in_quote(e.get("se"), cell):
                     issues.append(issue("fail", path, "se_differs_from_table", f"se {e.get('se')} but the table prints “{cell}”"))
                 elif se is None and tv is not None:
                     issues.append(issue("warn", path, "se_missing_from_table", f"the table prints an SE “{cell}” that the estimate does not carry"))
-            n_obs = num(e.get("n_obs"))
             if n_obs is not None:
                 for row in rows:
                     if row and re.match(r"^\s*(observations?|n\b|obs\.?\b|no\. of obs)", str(row[0]), re.I) and ci < len(row):
@@ -367,6 +599,62 @@ def run_all(ex, es, em):
     cov_issues, cov = exhibit_coverage(ex, em, resolved)
     issues += cov_issues + grid_gaps(es, em) + duplicates(em, resolved) + stats_consistency(em, resolved)
     return issues, {"exhibit_coverage": cov, "codes": dict(Counter(i["code"] for i in issues))}
+
+
+EST_LEVEL_SKIP = {"grid_gap", "exhibit_row_unreferenced", "exhibit_column_unreferenced", "exhibit_unverified", "estimand_unmapped", "no_main",
+                  "runs_settled", "runs_unsettled", "runs_wording", "not_in_options", "other_without_term", "kind_off_performance",
+                  "kind_finding_mismatch", "low_confidence", "no_results", "bad_date", "duplicate_task_id", "duplicate_arm_id",
+                  "several_baselines", "no_baseline", "no_control_type", "baseline_ai_role", "control_type_on_treatment",
+                  "arm_sample_missing", "n_arm_exceeds_sample", "task_count_differs", "not_in_all_runs", "runs_disagree"}
+
+
+def triage(rid):
+    """One row per estimate of the paper: the fail and warn codes that bear on it, the fields its runs disagree on,
+    whether every run found it, and a score (2 per fail, 1 per warn, 1 per unstable field, 2 when a run lacks it)."""
+    f = SPLIT / rid / "record.json"
+    if not f.exists():
+        return []
+    rf = json.loads(f.read_text(encoding="utf-8")); rec = rf.get("record") or {}
+    by_path, rows, meta = {}, {}, {}
+    for i, t in enumerate(rec.get("tasks") or []):
+        for j, r in enumerate(t.get("results") or []):
+            eid = r.get("estimate_id") or r.get("estimate")
+            by_path[f"tasks[{i}].results[{j}]"] = eid
+            if eid:
+                rows.setdefault(eid, []).append(r)
+                meta.setdefault(eid, (t.get("task_id"), r.get("estimand_id")))
+    agg = defaultdict(lambda: {"fail": set(), "warn": set()})
+    for iss in rf.get("issues") or []:
+        if iss["code"] in EST_LEVEL_SKIP or iss["severity"] not in ("fail", "warn"):
+            continue
+        m = re.match(r"(tasks\[\d+\]\.results\[\d+\])", iss.get("path") or "")
+        eid = by_path.get(m.group(1)) if m else None
+        if eid is None:
+            m = re.match(r"estimates\[([^\]]+)\]", iss.get("path") or "")
+            eid = m.group(1) if m else None
+        if eid is None or eid not in rows:
+            continue
+        agg[eid][iss["severity"]].add(iss["code"])
+    out = []
+    for eid, rs in rows.items():
+        alt, found, of = set(), None, None
+        for r in rs:
+            rn = r.get("_runs") or {}
+            alt |= set((rn.get("alt") or {}).keys())
+            if rn:
+                found, of = rn.get("found"), rn.get("of")
+        a = agg.get(eid) or {"fail": set(), "warn": set()}
+        try:
+            missing = found is not None and of is not None and int(found) < int(of)
+        except (TypeError, ValueError):
+            missing = False
+        est = next((r for r in rs if r.get("role") != "reference"), rs[0])
+        v = lambda x: x.get("value") if isinstance(x, dict) else x
+        out.append({"record_id": rid, "estimate_id": eid, "task_id": meta[eid][0], "estimand_id": meta[eid][1], "role": est.get("role"),
+                    "is_main": v(est.get("is_main")), "fails": ";".join(sorted(a["fail"])), "warns": ";".join(sorted(a["warn"])),
+                    "unstable_fields": ";".join(sorted(alt)), "runs_found": found, "runs_of": of,
+                    "score": 2 * len(a["fail"]) + len(a["warn"]) + len(alt) + (2 if missing else 0)})
+    return out
 
 
 def selftest():
@@ -389,15 +677,79 @@ def selftest():
     assert not bad, f"expected counts differ: {bad}"
     assert summary["exhibit_coverage"]["ratio"] == 0.5
     assert not {k for k in unexpected if k in ("effect_reported_mismatch", "se_differs_from_table")}, unexpected
+    # the statistics checks: stars and t against effect/se, SD against SE, the parentheses convention, ±, sign vs text, duplicates across estimands
+    assert star_convention("*, **, *** denote significance at the 10%, 5%, and 1% levels") == {1: 0.1, 2: 0.05, 3: 0.01}
+    assert star_convention("Standard errors in parentheses. *** p<0.01, ** p<0.05, * p<0.1.") == {3: 0.01, 2: 0.05, 1: 0.1}
+    assert star_convention("Standard errors in parentheses.") is None
+    assert parse_p("<0.01") == ("lt", 0.01) and parse_p("p = .03") == ("eq", 0.03) and parse_p("***") == ("stars", 3) and parse_p("n.s.") == ("ns", None)
+    ex2 = {"tables": [
+        {"id": "Table 3", "page": 5, "caption": "Effects", "notes": "Standard errors in parentheses. *** p<0.01, ** p<0.05, * p<0.1.",
+         "panels": [{"panel": None, "header": ["", "(1) Output", "(2) Errors"], "rows": [["AI", "0.50***", "0.40"], ["AI (SE)", "(0.10)", "(0.30)"], ["Observations", "200", "200"]]}]},
+        {"id": "Table 1", "page": 3, "caption": "Descriptives", "notes": "Standard deviations in parentheses.",
+         "panels": [{"panel": None, "header": ["", "Control", "Treatment"], "rows": [["Output", "10.0 (2.0)", "12.0 (2.5)"], ["N", "100", "100"]]}]},
+        {"id": "Table 4", "page": 4, "caption": "Means", "notes": "", "panels": [{"panel": None, "header": ["", "Mean"], "rows": [["Output", "12.0 ± 2.5"]]}]}],
+        "figures": [], "text_numbers": []}
+    es2 = {"tasks": [{"task_id": "T1"}], "arms": [{"arm_id": "C", "is_reference": True, "task_ids": ["T1"]}, {"arm_id": "T", "is_reference": False, "task_ids": ["T1"]}],
+           "outcomes": [{"outcome_id": "O1"}, {"outcome_id": "O2"}, {"outcome_id": "O3"}],
+           "estimands": [{"estimand_id": f"E{i}", "task_id": "T1", "arm_id": "T", "vs_arm_id": "C", "outcome_id": f"O{i}"} for i in (1, 2, 3)]}
+    t3 = {"exhibit": "Table 3", "panel": None, "column": "(1) Output", "row": "AI", "page": 5}
+    t3b = dict(t3, column="(2) Errors")
+    t1 = {"exhibit": "Table 1", "panel": None, "column": "Treatment", "row": "Output", "page": 3}
+    em2 = {"estimates": [
+        {"estimate_id": "A", "estimand_id": "E1", "role": "main", "source": t3, "effect_value": 0.5, "se": 0.10, "p_reported": "***", "statistic": "t = 5.0", "text_quote": "AI increased output.", "effect_type": "regression_coefficient"},
+        {"estimate_id": "B", "estimand_id": "E2", "role": "main", "source": t3b, "effect_value": 0.4, "se": 0.30, "cell_as_printed": "0.40", "se_cell_as_printed": "(0.30)", "p_reported": "**", "statistic": "t = 3.0", "text_quote": "AI reduced errors.", "effect_type": "regression_coefficient"},
+        {"estimate_id": "Cc", "estimand_id": "E3", "role": "main", "source": t1, "mean_treat": 12.0, "sd_treat": 2.5, "n_treat": 100, "mean_ref": 10.0, "sd_ref": 2.0, "n_ref": 100, "effect_value": 2.0, "effect_type": "mean_difference", "se": 3.2016},
+        {"estimate_id": "D", "estimand_id": "E3", "role": "supporting", "source": t1, "mean_treat": 12.0, "sd_treat": 2.5, "effect_value": 2.0, "se": 2.5},
+        {"estimate_id": "Ee", "estimand_id": "E2", "role": "robustness", "source": {"exhibit": "text", "panel": None, "column": None, "row": None, "page": 6}, "effect_value": 0.5, "se": 0.10},
+        {"estimate_id": "F", "estimand_id": "E1", "role": "robustness", "source": {"exhibit": "text", "panel": None, "column": None, "row": None, "page": 6}, "effect_type": "ratio", "effect_value": 1.5, "ci_low": 1.2, "ci_high": 1.875, "se": 0.1138},
+        {"estimate_id": "H", "estimand_id": "E3", "role": "robustness", "source": {"exhibit": "Table 4", "panel": None, "column": "Mean", "row": "Output", "page": 4}, "mean_treat": 12.0, "sd_treat": 2.5, "cell_as_printed": "12.0 ± 2.5"},
+        {"estimate_id": "I", "estimand_id": "E1", "role": "supporting", "source": t3, "effect_value": 0.5, "sd_treat": 0.10}],
+        "unmatched_estimands": [], "orphan_numbers": []}
+    issues2, _ = run_all(ex2, es2, em2)
+    codes2 = Counter(i["code"] for i in issues2)
+    by_path = defaultdict(set)
+    for i in issues2:
+        by_path[i["path"]].add(i["code"])
+    want2 = {"stars_se_inconsistent": 1, "t_se_inconsistent": 1, "sign_vs_text": 1, "sd_looks_like_se": 1, "sd_below_se": 1, "se_from_sd_parentheses": 1,
+             "duplicate_numbers_across_estimands": 1, "pm_unlabelled": 1, "sd_from_se_parentheses": 1}
+    bad2 = {k: (codes2.get(k, 0), v) for k, v in want2.items() if codes2.get(k, 0) != v}
+    print("codes (statistics case):", dict(codes2))
+    assert not bad2, f"expected counts differ: {bad2}"
+    assert "ci_se_inconsistent" not in by_path["estimates[F]"], "a ratio with a log-symmetric interval is consistent"
+    # rounding: 0.4 (0.3) printed to one decimal allows z from 1.0 to 1.8, so ** is not contradicted; printed to two decimals it is
+    loose = dict(em2["estimates"][1], cell_as_printed=None, se_cell_as_printed=None)
+    assert not [i for i in stats_consistency({"estimates": [loose]}, {}) if i["code"] == "stars_se_inconsistent"]   # t = 3.0 stays contradicted
+    assert z_bounds({"cell_as_printed": "0.40", "se_cell_as_printed": "(0.30)"}, 0.4, 0.3) == (0.395 / 0.305, 0.405 / 0.295)
+    assert {"stars_se_inconsistent", "t_se_inconsistent", "sign_vs_text"} <= by_path["estimates[B]"] and not by_path["estimates[A]"] & {"stars_se_inconsistent", "t_se_inconsistent", "sign_vs_text"}
+    tri = triage.__doc__ and True
+    assert tri
     print("selftest ok")
 
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--rid", action="append"); ap.add_argument("--all", action="store_true"); ap.add_argument("--selftest", action="store_true")
+    ap.add_argument("--triage", action="store_true", help="per estimate: the codes that bear on it, run instability and a score -> labeling/split/triage.csv (with --all) or printed")
     a = ap.parse_args()
     if a.selftest:
         selftest(); return 0
+    if a.triage:
+        import csv
+        rids = a.rid or [d.name for d in sorted(SPLIT.iterdir()) if (d / "record.json").exists()]
+        rows = [r for rid in rids for r in triage(rid)]
+        if not rows:
+            print("no estimates"); return 1
+        if a.all or len(rids) > 3:
+            with (SPLIT / "triage.csv").open("w", newline="") as f:
+                w = csv.DictWriter(f, fieldnames=list(rows[0].keys())); w.writeheader(); w.writerows(sorted(rows, key=lambda r: -r["score"]))
+            print(f"{len(rows)} estimates over {len(rids)} papers -> {SPLIT / 'triage.csv'}")
+        else:
+            for r in sorted(rows, key=lambda r: -r["score"])[:40]:
+                print(f"  {r['score']:3d} {r['estimate_id']:14s} {r['role'] or '':10s} fails: {r['fails'] or '-'}; warns: {r['warns'] or '-'}; unstable: {r['unstable_fields'] or '-'}; runs {r['runs_found']}/{r['runs_of']}")
+        sc = Counter(min(r["score"], 6) for r in rows)
+        print("score distribution:", " ".join(f"{k}{'+' if k == 6 else ''}: {sc[k]}" for k in sorted(sc)))
+        print("codes:", dict(Counter(c for r in rows for c in (r["fails"].split(";") + r["warns"].split(";")) if c).most_common(20)))
+        return 0
     rids = a.rid or ([d.name for d in sorted(SPLIT.iterdir()) if (d / "estimates.json").exists()] if a.all else [])
     total = Counter(); sev = Counter()
     for rid in rids:

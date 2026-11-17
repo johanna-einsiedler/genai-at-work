@@ -1,6 +1,6 @@
 # Split extraction, a trial — Supporting Rising-Risk Medicaid Patients Through Early Intervention (edb4f164dc5c)
 
-Four passes run 2026-11-17 09:48 with gemini-3.1-pro-preview, prompt version 810861b1ac+afbb8492d2; 91,567 input and 67,352 output tokens, about $0.99. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-17 23:46 with gemini-3.1-pro-preview, prompt version 810861b1ac+afbb8492d2; 91,567 input and 67,352 output tokens, about $0.99. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -518,11 +518,16 @@ Numbers found on the page: 14/14.
 | T4 | C5 |  | Intervention rate | full sample |  | reference | ✓ |  | 40.0 |  |  |  |  | text |
 | T4 | T4 | C5 | Intervention rate | full sample |  | main | ✓ | 6494 | 25.4 |  |  |  |  | text |
 
-### Checks: 1 failing, 2 warnings
+### Checks: 5 failing, 3 warnings
 
 - **fail** `study.sample_size` number_not_in_quote: sample_size = 23283 does not appear in its quote
+- **fail** `tasks[0].results[1].effect_value` sign_disagrees: a percent change of +34.2 but the means go from 38 to 25 (-34.2%): a reduction printed as a positive number
+- **fail** `tasks[1].results[1].effect_value` sign_disagrees: a percent change of +22.9 but the means go from 220.4 to 169.9 (-22.9%): a reduction printed as a positive number
+- **fail** `tasks[1].results[3].effect_value` sign_disagrees: a percent change of +48.3 but the means go from 19.4 to 10.0 (-48.5%): a reduction printed as a positive number
+- **fail** `tasks[1].results[5].effect_value` sign_disagrees: a percent change of +20.4 but the means go from 76.6 to 61.0 (-20.4%): a reduction printed as a positive number
 - **warn** `tasks[3].results[5].stats:n` number_on_page_not_in_quote: n = 6494 is on the cited page but not in the quote
 - **warn** `tasks[3].results[7].stats:n` number_on_page_not_in_quote: n = 6494 is on the cited page but not in the quote
+- **warn** `estimates[est_e2]` sign_vs_text: effect 22.9 but the sentence says it went down: “Over the 6-month follow-up period from the time of intervention for each patient, the intervention w”
 
 ## Stability across runs (primary vs r2)
 

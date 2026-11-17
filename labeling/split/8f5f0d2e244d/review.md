@@ -1,6 +1,6 @@
 # Split extraction, a trial — AI in Performance Management: AI as a Tool for Instant Assessments and Feedback in the Flow of Employee Transactions (8f5f0d2e244d)
 
-Four passes run 2026-11-17 04:57 with gemini-3.1-pro-preview, prompt version 810861b1ac+afbb8492d2; 95,009 input and 66,753 output tokens, about $0.99. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-17 23:42 with gemini-3.1-pro-preview, prompt version 810861b1ac+afbb8492d2; 95,009 input and 66,753 output tokens, about $0.99. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -438,7 +438,7 @@ Flow diagram describing the operational scheme and tools of the chatbot program.
 | T1 | C2 |  | Counterproductive Work Behavior (IWPQ) | full sample | post-program implementation | reference | ✓ |  |  |  |  |  |  | Table 5, col d Cohen, row Within the group |
 | T1 | T1 | C2 | Counterproductive Work Behavior (IWPQ) | full sample | post-program implementation | main | ✓ |  |  |  | 0.796 |  | 0.002 | Table 5, col d Cohen, row Within the group |
 
-### Checks: 11 failing, 33 warnings
+### Checks: 11 failing, 36 warnings
 
 - **fail** `tasks[0].arms` n_arm_exceeds_sample: sum of n_arm 371 exceeds sample_size 247
 - **fail** `estimates[Est_k2_within_main]` source_cell_mismatch: effect 0.879 is not printed in the cited cell “0.829” (Table 5, row “Within the group”, column “d Cohen”)
@@ -476,6 +476,9 @@ Flow diagram describing the operational scheme and tools of the chatbot program.
 - **warn** `exhibits[Table 6].panels[0].rows[13]` exhibit_row_unreferenced: row “Chronic Stress” of Table 6 carries coefficients but no estimate cites it
 - **warn** `exhibits[Table 6].panels[0].rows[14]` exhibit_row_unreferenced: row “Labor Demotivation” of Table 6 carries coefficients but no estimate cites it
 - **warn** `exhibits[Table 6].panels[0].header[3]` exhibit_column_unreferenced: column “Beta” of Table 6 is never cited although the panel is in use
+- **warn** `estimates[Est_tp_between_rob]` t_se_inconsistent: statistic '4.638' but effect/se = 3.35
+- **warn** `estimates[Est_cp_between_rob]` t_se_inconsistent: statistic '4.926' but effect/se = 3.30
+- **warn** `estimates[Est_cwb_between_rob]` t_se_inconsistent: statistic '-5.522' but effect/se = 6.49
 - **warn** `estimates[3]` cell_text_mismatch: cell_as_printed '0.879' differs from the transcribed cell '0.829'
 - **warn** `estimates[5]` cell_text_mismatch: cell_as_printed '0.958' differs from the transcribed cell '0.829'
 - **warn** `estimates[7]` cell_text_mismatch: cell_as_printed '0.964' differs from the transcribed cell '0.829'

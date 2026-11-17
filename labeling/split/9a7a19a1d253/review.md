@@ -1,6 +1,6 @@
 # Split extraction, a trial — Biased AI improves human performance but reduces perceived helpfulness (9a7a19a1d253)
 
-Four passes run 2026-11-17 16:15 with gemini-3.1-pro-preview, prompt version 810861b1ac+afbb8492d2; 1,667,174 input and 480,302 output tokens, about $9.10. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-17 23:43 with gemini-3.1-pro-preview, prompt version 810861b1ac+afbb8492d2; 1,667,174 input and 480,302 output tokens, about $9.10. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -4238,7 +4238,7 @@ Numbers found on the page: 10/10.
 | T3 | C10 | C8 | Perceived helpfulness | full sample | All surveyed weeks | supporting |  |  |  |  | 0.416 | 0.853 |  | Table S58, panel All surveyed weeks, col M3, row Neutralized |
 | T3 | C10 | C8 | Perceived helpfulness | full sample | All surveyed weeks | robustness |  |  |  |  | -0.137 | 0.496 |  | Table S58, panel All surveyed weeks, col M4, row Neutralized |
 
-### Checks: 664 failing, 2366 warnings
+### Checks: 664 failing, 2381 warnings
 
 - **fail** `study.scale` quote_not_found: quote not found in the PDF text (p. 5): "effects on individual or small teams"
 - **fail** `study.focus_topic` quote_not_found: quote not found in the PDF text (p. 2): "intentionally biased AI may produce precisely this kind of productive friction... stimulate constructive provocation, di"

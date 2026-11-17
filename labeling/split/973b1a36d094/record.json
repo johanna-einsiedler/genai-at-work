@@ -7,8 +7,8 @@
  "prompt_hash": "810861b1ac",
  "run": null,
  "schema_hash": "b5ed1ca67c",
- "extracted_at": "2026-11-17 08:41",
- "rescored": false,
+ "extracted_at": "2026-11-17 23:42",
+ "rescored": true,
  "abstract_withheld": true,
  "n_tasks": 2,
  "n_arms": 7,
@@ -16,7 +16,7 @@
  "quotes_total": 244,
  "quotes_failed": 1,
  "issues_fail": 2,
- "issues_warn": 166,
+ "issues_warn": 167,
  "exhibit_coverage": {
   "coefficient_rows_in_use": 62,
   "referenced": 16,
@@ -73,7 +73,7 @@
     "page": 4,
     "proposed": null,
     "model_quote": "Across two pre-registered experiments (N = 1,299), we examined how GenAI collaboration strategies",
-    "_check": "snapped"
+    "_check": "page"
    },
    "period_start_year": {
     "value": null,
@@ -120,7 +120,7 @@
     "page": 5,
     "proposed": "psychological experience of work",
     "model_quote": "we examined how GenAI collaboration strategies (using GenAI to draft versus edit) influenced people’s productivity as well as their psychological experience of work.",
-    "_check": "snapped"
+    "_check": "page"
    },
    "focus_dimension": {
     "value": [
@@ -7384,8 +7384,7 @@
    "path": "study.data_source",
    "quote": "Across two pre-registered experiments ( 𝑁 = 1, 299), we examined how GenAI collaboration",
    "page": 4,
-   "check": "snapped",
-   "model_quote": "Across two pre-registered experiments (N = 1,299), we examined how GenAI collaboration strategies"
+   "check": "page"
   },
   {
    "path": "study.sample_size",
@@ -7415,8 +7414,7 @@
    "path": "study.focus_topic_secondary",
    "quote": "of GenAI Collaboration Strategies 5 strategies (using GenAI to draft versus edit) influenced people’s productivity as well as their psychological experience of work",
    "page": 5,
-   "check": "snapped",
-   "model_quote": "we examined how GenAI collaboration strategies (using GenAI to draft versus edit) influenced people’s productivity as well as their psychological experience of work."
+   "check": "page"
   },
   {
    "path": "study.focus_dimension",
@@ -9443,6 +9441,12 @@
    "message": "effect_value lies outside its interval"
   },
   {
+   "path": "tasks[1].results[60].p_value",
+   "code": "p_ci_inconsistent",
+   "severity": "warn",
+   "message": "p = 0.66 but the interval [0.49, 1.14] excludes 0 (it covers 1: a ratio coded as a difference?)"
+  },
+  {
    "severity": "warn",
    "path": "exhibits[Table 2].panels[0].rows[0]",
    "code": "exhibit_row_unreferenced",
@@ -9830,13 +9834,7 @@
    "severity": "info",
    "path": "estimands[T2]",
    "code": "grid_gap",
-   "message": "task T2: no estimand for T2 vs C2 on out_delta_words"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T2]",
-   "code": "grid_gap",
-   "message": "task T2: no estimand for T2 vs C2 on out_cosine"
+   "message": "task T2: no estimand for T2 vs C2 on out_pred_score"
   },
   {
    "severity": "info",
@@ -9848,13 +9846,19 @@
    "severity": "info",
    "path": "estimands[T2]",
    "code": "grid_gap",
-   "message": "task T2: no estimand for T2 vs C2 on out_pred_score"
+   "message": "task T2: no estimand for T2 vs C2 on out_write_time"
   },
   {
    "severity": "info",
    "path": "estimands[T2]",
    "code": "grid_gap",
-   "message": "task T2: no estimand for T2 vs C2 on out_write_time"
+   "message": "task T2: no estimand for T2 vs C2 on out_delta_words"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T2]",
+   "code": "grid_gap",
+   "message": "task T2: no estimand for T2 vs C2 on out_cosine"
   },
   {
    "severity": "info",
@@ -9872,25 +9876,7 @@
    "severity": "info",
    "path": "estimands[T2]",
    "code": "grid_gap",
-   "message": "task T2: no estimand for T2 vs C4 on out_resp"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T2]",
-   "code": "grid_gap",
-   "message": "task T2: no estimand for T2 vs C4 on out_frustration"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T2]",
-   "code": "grid_gap",
-   "message": "task T2: no estimand for T2 vs C4 on out_delta_words"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T2]",
-   "code": "grid_gap",
-   "message": "task T2: no estimand for T2 vs C4 on out_cosine"
+   "message": "task T2: no estimand for T2 vs C4 on out_pred_score"
   },
   {
    "severity": "info",
@@ -9902,25 +9888,7 @@
    "severity": "info",
    "path": "estimands[T2]",
    "code": "grid_gap",
-   "message": "task T2: no estimand for T2 vs C4 on out_likely_use"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T2]",
-   "code": "grid_gap",
    "message": "task T2: no estimand for T2 vs C4 on out_delta_score"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T2]",
-   "code": "grid_gap",
-   "message": "task T2: no estimand for T2 vs C4 on out_control"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T2]",
-   "code": "grid_gap",
-   "message": "task T2: no estimand for T2 vs C4 on out_pred_score"
   },
   {
    "severity": "info",
@@ -9932,7 +9900,19 @@
    "severity": "info",
    "path": "estimands[T2]",
    "code": "grid_gap",
+   "message": "task T2: no estimand for T2 vs C4 on out_time"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T2]",
+   "code": "grid_gap",
    "message": "task T2: no estimand for T2 vs C4 on out_objectives"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T2]",
+   "code": "grid_gap",
+   "message": "task T2: no estimand for T2 vs C4 on out_frustration"
   },
   {
    "severity": "info",
@@ -9944,7 +9924,19 @@
    "severity": "info",
    "path": "estimands[T2]",
    "code": "grid_gap",
-   "message": "task T2: no estimand for T2 vs C4 on out_time"
+   "message": "task T2: no estimand for T2 vs C4 on out_likely_use"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T2]",
+   "code": "grid_gap",
+   "message": "task T2: no estimand for T2 vs C4 on out_delta_words"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T2]",
+   "code": "grid_gap",
+   "message": "task T2: no estimand for T2 vs C4 on out_control"
   },
   {
    "severity": "info",
@@ -9956,55 +9948,19 @@
    "severity": "info",
    "path": "estimands[T2]",
    "code": "grid_gap",
+   "message": "task T2: no estimand for T2 vs C4 on out_resp"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T2]",
+   "code": "grid_gap",
+   "message": "task T2: no estimand for T2 vs C4 on out_cosine"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T2]",
+   "code": "grid_gap",
    "message": "task T2: no estimand for T3 vs C2 on out_prod"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T2]",
-   "code": "grid_gap",
-   "message": "task T2: no estimand for T3 vs C2 on out_resp"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T2]",
-   "code": "grid_gap",
-   "message": "task T2: no estimand for T3 vs C2 on out_frustration"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T2]",
-   "code": "grid_gap",
-   "message": "task T2: no estimand for T3 vs C2 on out_delta_words"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T2]",
-   "code": "grid_gap",
-   "message": "task T2: no estimand for T3 vs C2 on out_cosine"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T2]",
-   "code": "grid_gap",
-   "message": "task T2: no estimand for T3 vs C2 on out_words"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T2]",
-   "code": "grid_gap",
-   "message": "task T2: no estimand for T3 vs C2 on out_likely_use"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T2]",
-   "code": "grid_gap",
-   "message": "task T2: no estimand for T3 vs C2 on out_delta_score"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T2]",
-   "code": "grid_gap",
-   "message": "task T2: no estimand for T3 vs C2 on out_control"
   },
   {
    "severity": "info",
@@ -10016,25 +9972,19 @@
    "severity": "info",
    "path": "estimands[T2]",
    "code": "grid_gap",
+   "message": "task T2: no estimand for T3 vs C2 on out_words"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T2]",
+   "code": "grid_gap",
+   "message": "task T2: no estimand for T3 vs C2 on out_delta_score"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T2]",
+   "code": "grid_gap",
    "message": "task T2: no estimand for T3 vs C2 on out_creat"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T2]",
-   "code": "grid_gap",
-   "message": "task T2: no estimand for T3 vs C2 on out_score"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T2]",
-   "code": "grid_gap",
-   "message": "task T2: no estimand for T3 vs C2 on out_objectives"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T2]",
-   "code": "grid_gap",
-   "message": "task T2: no estimand for T3 vs C2 on out_write_time"
   },
   {
    "severity": "info",
@@ -10046,7 +9996,61 @@
    "severity": "info",
    "path": "estimands[T2]",
    "code": "grid_gap",
+   "message": "task T2: no estimand for T3 vs C2 on out_objectives"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T2]",
+   "code": "grid_gap",
+   "message": "task T2: no estimand for T3 vs C2 on out_score"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T2]",
+   "code": "grid_gap",
+   "message": "task T2: no estimand for T3 vs C2 on out_frustration"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T2]",
+   "code": "grid_gap",
+   "message": "task T2: no estimand for T3 vs C2 on out_write_time"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T2]",
+   "code": "grid_gap",
+   "message": "task T2: no estimand for T3 vs C2 on out_likely_use"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T2]",
+   "code": "grid_gap",
+   "message": "task T2: no estimand for T3 vs C2 on out_delta_words"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T2]",
+   "code": "grid_gap",
+   "message": "task T2: no estimand for T3 vs C2 on out_control"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T2]",
+   "code": "grid_gap",
    "message": "task T2: no estimand for T3 vs C2 on out_motivate"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T2]",
+   "code": "grid_gap",
+   "message": "task T2: no estimand for T3 vs C2 on out_resp"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T2]",
+   "code": "grid_gap",
+   "message": "task T2: no estimand for T3 vs C2 on out_cosine"
   },
   {
    "severity": "info",
@@ -10058,31 +10062,7 @@
    "severity": "info",
    "path": "estimands[T2]",
    "code": "grid_gap",
-   "message": "task T2: no estimand for T3 vs C3 on out_resp"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T2]",
-   "code": "grid_gap",
-   "message": "task T2: no estimand for T3 vs C3 on out_frustration"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T2]",
-   "code": "grid_gap",
-   "message": "task T2: no estimand for T3 vs C3 on out_delta_words"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T2]",
-   "code": "grid_gap",
-   "message": "task T2: no estimand for T3 vs C3 on out_cosine"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T2]",
-   "code": "grid_gap",
-   "message": "task T2: no estimand for T3 vs C3 on out_likely_use"
+   "message": "task T2: no estimand for T3 vs C3 on out_pred_score"
   },
   {
    "severity": "info",
@@ -10094,31 +10074,7 @@
    "severity": "info",
    "path": "estimands[T2]",
    "code": "grid_gap",
-   "message": "task T2: no estimand for T3 vs C3 on out_control"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T2]",
-   "code": "grid_gap",
-   "message": "task T2: no estimand for T3 vs C3 on out_pred_score"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T2]",
-   "code": "grid_gap",
    "message": "task T2: no estimand for T3 vs C3 on out_creat"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T2]",
-   "code": "grid_gap",
-   "message": "task T2: no estimand for T3 vs C3 on out_objectives"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T2]",
-   "code": "grid_gap",
-   "message": "task T2: no estimand for T3 vs C3 on out_write_time"
   },
   {
    "severity": "info",
@@ -10130,7 +10086,55 @@
    "severity": "info",
    "path": "estimands[T2]",
    "code": "grid_gap",
+   "message": "task T2: no estimand for T3 vs C3 on out_objectives"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T2]",
+   "code": "grid_gap",
+   "message": "task T2: no estimand for T3 vs C3 on out_frustration"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T2]",
+   "code": "grid_gap",
+   "message": "task T2: no estimand for T3 vs C3 on out_write_time"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T2]",
+   "code": "grid_gap",
+   "message": "task T2: no estimand for T3 vs C3 on out_likely_use"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T2]",
+   "code": "grid_gap",
+   "message": "task T2: no estimand for T3 vs C3 on out_delta_words"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T2]",
+   "code": "grid_gap",
+   "message": "task T2: no estimand for T3 vs C3 on out_control"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T2]",
+   "code": "grid_gap",
    "message": "task T2: no estimand for T3 vs C3 on out_motivate"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T2]",
+   "code": "grid_gap",
+   "message": "task T2: no estimand for T3 vs C3 on out_resp"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T2]",
+   "code": "grid_gap",
+   "message": "task T2: no estimand for T3 vs C3 on out_cosine"
   },
   {
    "severity": "info",
@@ -10142,25 +10146,7 @@
    "severity": "info",
    "path": "estimands[T2]",
    "code": "grid_gap",
-   "message": "task T2: no estimand for T3 vs C4 on out_resp"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T2]",
-   "code": "grid_gap",
-   "message": "task T2: no estimand for T3 vs C4 on out_frustration"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T2]",
-   "code": "grid_gap",
-   "message": "task T2: no estimand for T3 vs C4 on out_delta_words"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T2]",
-   "code": "grid_gap",
-   "message": "task T2: no estimand for T3 vs C4 on out_cosine"
+   "message": "task T2: no estimand for T3 vs C4 on out_pred_score"
   },
   {
    "severity": "info",
@@ -10172,25 +10158,7 @@
    "severity": "info",
    "path": "estimands[T2]",
    "code": "grid_gap",
-   "message": "task T2: no estimand for T3 vs C4 on out_likely_use"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T2]",
-   "code": "grid_gap",
    "message": "task T2: no estimand for T3 vs C4 on out_delta_score"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T2]",
-   "code": "grid_gap",
-   "message": "task T2: no estimand for T3 vs C4 on out_control"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T2]",
-   "code": "grid_gap",
-   "message": "task T2: no estimand for T3 vs C4 on out_pred_score"
   },
   {
    "severity": "info",
@@ -10202,7 +10170,7 @@
    "severity": "info",
    "path": "estimands[T2]",
    "code": "grid_gap",
-   "message": "task T2: no estimand for T3 vs C4 on out_score"
+   "message": "task T2: no estimand for T3 vs C4 on out_time"
   },
   {
    "severity": "info",
@@ -10214,19 +10182,55 @@
    "severity": "info",
    "path": "estimands[T2]",
    "code": "grid_gap",
+   "message": "task T2: no estimand for T3 vs C4 on out_score"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T2]",
+   "code": "grid_gap",
+   "message": "task T2: no estimand for T3 vs C4 on out_frustration"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T2]",
+   "code": "grid_gap",
    "message": "task T2: no estimand for T3 vs C4 on out_write_time"
   },
   {
    "severity": "info",
    "path": "estimands[T2]",
    "code": "grid_gap",
-   "message": "task T2: no estimand for T3 vs C4 on out_time"
+   "message": "task T2: no estimand for T3 vs C4 on out_likely_use"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T2]",
+   "code": "grid_gap",
+   "message": "task T2: no estimand for T3 vs C4 on out_delta_words"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T2]",
+   "code": "grid_gap",
+   "message": "task T2: no estimand for T3 vs C4 on out_control"
   },
   {
    "severity": "info",
    "path": "estimands[T2]",
    "code": "grid_gap",
    "message": "task T2: no estimand for T3 vs C4 on out_motivate"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T2]",
+   "code": "grid_gap",
+   "message": "task T2: no estimand for T3 vs C4 on out_resp"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T2]",
+   "code": "grid_gap",
+   "message": "task T2: no estimand for T3 vs C4 on out_cosine"
   },
   {
    "severity": "info",

@@ -1,6 +1,6 @@
 # Split extraction, a trial — The Effects of Generative AI on High-Skilled Work: Evidence from Three Field Experiments with Software Developers (569ee61eb9f2)
 
-Four passes run 2026-11-17 04:57 with gemini-3.1-pro-preview, prompt version 810861b1ac+afbb8492d2; 145,248 input and 132,449 output tokens, about $1.88. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-17 23:41 with gemini-3.1-pro-preview, prompt version 810861b1ac+afbb8492d2; 145,248 input and 132,449 output tokens, about $1.88. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -1884,15 +1884,15 @@ This ﬁgure provides weighted IV estimates of the effect of adopting Copilot on
 - **warn** `exhibits[Table 6].panels[0].header[2]` exhibit_column_unreferenced: column “DiD Long Term” of Table 6 is never cited although the panel is in use
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O_USAGE
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O_ACCEPT
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C6 on O_APPR_RATE
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C6 on O_COMMENTS
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C6 on O_BUILDS
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C6 on O_COMMITS
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C6 on O_HOURS_PR
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C6 on O_CONFLICTS
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C6 on O_PR
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C6 on O_CONFLICTS_FILE
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C6 on O_ANY_APPR
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C6 on O_BSR
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C6 on O_BUILDS
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C6 on O_APPR_RATE
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C6 on O_COMMITS
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C6 on O_CONFLICTS
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C6 on O_COMMENTS
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C6 on O_CONFLICTS_FILE
 - …
 
 ## Stability across runs (primary vs r2)

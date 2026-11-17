@@ -1,6 +1,6 @@
 # Split extraction, a trial — Human-AI Interaction in Creative Tasks: an Experimental Investigation (221ab826bf01)
 
-Four passes run 2026-11-17 14:03 with gemini-3.1-pro-preview, prompt version 810861b1ac+afbb8492d2; 206,170 input and 147,434 output tokens, about $2.18. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-17 23:39 with gemini-3.1-pro-preview, prompt version 810861b1ac+afbb8492d2; 206,170 input and 147,434 output tokens, about $2.18. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -1090,7 +1090,7 @@ Path diagram illustrating the mediation model.
 | T1 | T1 | T1 | Average creativity score | DAT score |  | main | ✓ |  |  |  | -0.067 | 0.477 |  | Table 2, col AI=1 (5), row DAT score |
 | T1 | T1 | T1 | Average creativity score | DAT score |  | supporting |  |  |  |  | 0.000 | 0.003 |  | Table 2, col AI=1 (5), row DAT score2 |
 
-### Checks: 83 failing, 402 warnings
+### Checks: 83 failing, 401 warnings
 
 - **fail** `tasks[0].arms[0].n_arm` number_not_in_quote: n_arm = 148 does not appear in its quote
 - **fail** `tasks[0].arms[1].n_arm` number_not_in_quote: n_arm = 212 does not appear in its quote

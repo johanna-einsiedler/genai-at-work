@@ -7,8 +7,8 @@
  "prompt_hash": "810861b1ac",
  "run": null,
  "schema_hash": "b5ed1ca67c",
- "extracted_at": "2026-11-17 08:14",
- "rescored": false,
+ "extracted_at": "2026-11-17 23:41",
+ "rescored": true,
  "abstract_withheld": true,
  "n_tasks": 2,
  "n_arms": 4,
@@ -16,7 +16,7 @@
  "quotes_total": 301,
  "quotes_failed": 2,
  "issues_fail": 71,
- "issues_warn": 347,
+ "issues_warn": 355,
  "exhibit_coverage": {
   "coefficient_rows_in_use": 35,
   "referenced": 18,
@@ -10514,7 +10514,7 @@
      "quote": "writes their code within this repository",
      "page": 13,
      "model_quote": "write their code within this repository",
-     "_check": "snapped"
+     "_check": "page"
     },
     "task_embodiment": {
      "value": "remote",
@@ -10533,7 +10533,7 @@
      "quote": "writes their code within this repository",
      "page": 13,
      "model_quote": "write their code within this repository",
-     "_check": "snapped"
+     "_check": "page"
     },
     "interdependence": {
      "value": "Similar to T1, involves interacting with GitHub repositories and potentially other users.",
@@ -11521,8 +11521,7 @@
    "path": "tasks[1].task_structure",
    "quote": "writes their code within this repository",
    "page": 13,
-   "check": "snapped",
-   "model_quote": "write their code within this repository"
+   "check": "page"
   },
   {
    "path": "tasks[1].task_embodiment",
@@ -11540,8 +11539,7 @@
    "path": "tasks[1].goal_path_specification",
    "quote": "writes their code within this repository",
    "page": 13,
-   "check": "snapped",
-   "model_quote": "write their code within this repository"
+   "check": "page"
   },
   {
    "path": "tasks[1].interdependence",
@@ -14294,6 +14292,42 @@
    "message": "n_obs = 23551792 is on the cited page but not in the quote"
   },
   {
+   "path": "tasks[0].results[54].se",
+   "code": "se_rounds_to_zero",
+   "severity": "warn",
+   "message": "the SE is printed as zero: unusable as a variance (the CI or p, if printed, is not)"
+  },
+  {
+   "path": "tasks[0].results[55].se",
+   "code": "se_rounds_to_zero",
+   "severity": "warn",
+   "message": "the SE is printed as zero: unusable as a variance (the CI or p, if printed, is not)"
+  },
+  {
+   "path": "tasks[0].results[128].se",
+   "code": "se_rounds_to_zero",
+   "severity": "warn",
+   "message": "the SE is printed as zero: unusable as a variance (the CI or p, if printed, is not)"
+  },
+  {
+   "path": "tasks[1].results[2].se",
+   "code": "se_rounds_to_zero",
+   "severity": "warn",
+   "message": "the SE is printed as zero: unusable as a variance (the CI or p, if printed, is not)"
+  },
+  {
+   "path": "tasks[1].results[4].se",
+   "code": "se_rounds_to_zero",
+   "severity": "warn",
+   "message": "the SE is printed as zero: unusable as a variance (the CI or p, if printed, is not)"
+  },
+  {
+   "path": "tasks[1].results[5].se",
+   "code": "se_rounds_to_zero",
+   "severity": "warn",
+   "message": "the SE is printed as zero: unusable as a variance (the CI or p, if printed, is not)"
+  },
+  {
    "path": "tasks[1].arms[0].control_type",
    "code": "other_without_term",
    "severity": "warn",
@@ -15436,6 +15470,12 @@
   {
    "severity": "warn",
    "path": "estimates[E51_TableA7_CI2]",
+   "code": "stars_se_inconsistent",
+   "message": "p < 0.001 printed but effect/se implies p between 0.0406 and 0.0747"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[E51_TableA7_CI2]",
    "code": "n_obs_differs_from_table",
    "message": "n_obs 34404 but the Observations row prints 39,853"
   },
@@ -15456,6 +15496,12 @@
    "path": "estimates[E53_TableA8_Collab2]",
    "code": "n_obs_differs_from_table",
    "message": "n_obs 155113 but the Observations row prints 161,155"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[E91_TableC8_StudentCoding1]",
+   "code": "stars_se_inconsistent",
+   "message": "p < 0.001 printed but effect/se implies p between 0.0357 and 0.527"
   },
   {
    "path": "estimates[7]",

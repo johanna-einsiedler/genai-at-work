@@ -7,8 +7,8 @@
  "prompt_hash": "810861b1ac",
  "run": null,
  "schema_hash": "b5ed1ca67c",
- "extracted_at": "2026-11-17 09:06",
- "rescored": false,
+ "extracted_at": "2026-11-17 23:44",
+ "rescored": true,
  "abstract_withheld": true,
  "n_tasks": 1,
  "n_arms": 2,
@@ -16,7 +16,7 @@
  "quotes_total": 176,
  "quotes_failed": 1,
  "issues_fail": 1,
- "issues_warn": 50,
+ "issues_warn": 51,
  "exhibit_coverage": {
   "coefficient_rows_in_use": 15,
   "referenced": 11,
@@ -51,7 +51,7 @@
     "page": 15,
     "proposed": null,
     "model_quote": "we employ the Callaway and Sant’ Anna (2021) staggered difference-in-differences estimator. This approach compares newly treated providers against a control group of 1,692 providers who never adopted the tool during the study window.",
-    "_check": "snapped"
+    "_check": "page"
    },
    "experimental_design": {
     "value": "within_person",
@@ -179,7 +179,7 @@
      "quote": "generated draft note. note organized in a clinically familiar structure, covering history, assessment, and plan",
      "page": 7,
      "model_quote": "generates a draft note organized in a clinically familiar structure, covering history, assessment, and plan.",
-     "_check": "snapped"
+     "_check": "page"
     },
     "interdependence": {
      "value": "Each patient encounter generates an independent clinical note, though errors could affect subsequent patient care or billing outcomes.",
@@ -6708,8 +6708,7 @@
    "path": "study.identification_strategy",
    "quote": "the Callaway and Sant’ Anna (2021) staggered difference-in-differences estimator estimator. This approach compares newly treated providers against a control group of 1,692 providers who never adopted the tool during the study window",
    "page": 15,
-   "check": "snapped",
-   "model_quote": "we employ the Callaway and Sant’ Anna (2021) staggered difference-in-differences estimator. This approach compares newly treated providers against a control group of 1,692 providers who never adopted the tool during the study window."
+   "check": "page"
   },
   {
    "path": "study.experimental_design",
@@ -6793,8 +6792,7 @@
    "path": "tasks[0].goal_path_specification",
    "quote": "generated draft note. note organized in a clinically familiar structure, covering history, assessment, and plan",
    "page": 7,
-   "check": "snapped",
-   "model_quote": "generates a draft note organized in a clinically familiar structure, covering history, assessment, and plan."
+   "check": "page"
   },
   {
    "path": "tasks[0].interdependence",
@@ -8057,6 +8055,12 @@
    "path": "exhibits[Table 6].panels[0].header[4]",
    "code": "exhibit_column_unreferenced",
    "message": "column “” of Table 6 is never cited although the panel is in use"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[E3]",
+   "code": "sign_vs_text",
+   "message": "effect -0.127 but the sentence says it went up: “When aggregated by exposure length (dynamic aggregate), this effect size increases slightly to 11.9%”"
   },
   {
    "severity": "info",

@@ -1,6 +1,6 @@
 # Split extraction, a trial — Generative AI at Work (19c6bc80b34f)
 
-Four passes run 2026-11-17 07:22 with gemini-3.1-pro-preview, prompt version 810861b1ac+afbb8492d2; 181,117 input and 95,814 output tokens, about $1.51. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-17 23:39 with gemini-3.1-pro-preview, prompt version 810861b1ac+afbb8492d2; 181,117 input and 95,814 output tokens, about $1.51. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -1090,19 +1090,19 @@ Plots the effect of AI model deployment on customer sentiment, agent sentiment, 
 - **warn** `exhibits[Table I].panels[0].header[2]` exhibit_column_unreferenced: column “Never treated” of Table I is never cited although the panel is in use
 - **warn** `exhibits[Table I].panels[0].header[3]` exhibit_column_unreferenced: column “Treated, pre” of Table I is never cited although the panel is in use
 - **warn** `exhibits[Table II].panels[0].rows[2]` exhibit_row_unreferenced: row “Ever treated” of Table II carries coefficients but no estimate cites it
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on O1
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on O4
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on O5
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on O6
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on O12
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on O2
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on O13
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on O3
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on O8
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on O6
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on O7
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on O11
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on O14
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on O4
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on O11
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on O5
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on O13
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on O10
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on O8
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on O3
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on O12
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on O1
 
 ## Stability across runs (primary vs r2)
 

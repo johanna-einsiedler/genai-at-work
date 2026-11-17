@@ -1,6 +1,6 @@
 # Split extraction, a trial — Ambient AI Scribes in Clinical Practice: A Randomized Trial (9c6cbe69fcb0)
 
-Four passes run 2026-11-17 04:57 with gemini-3.1-pro-preview, prompt version 810861b1ac+afbb8492d2; 96,118 input and 114,345 output tokens, about $1.56. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-17 23:43 with gemini-3.1-pro-preview, prompt version 810861b1ac+afbb8492d2; 96,118 input and 114,345 output tokens, about $1.56. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -1104,7 +1104,7 @@ Numbers found on the page: 12/12.
 | T1 | T1 | C2 | Scribe usage rate at patient visits | full sample |  | main | ✓ |  | 33.5 |  |  |  |  | text |
 | T1 | T2 | C2 | Scribe usage rate at patient visits | full sample |  | main | ✓ |  | 29.5 |  |  |  |  | text |
 
-### Checks: 6 failing, 153 warnings
+### Checks: 6 failing, 157 warnings
 
 - **fail** `tasks[0].results[88].stats:mean` number_not_in_quote: mean = 0 does not appear in its quote
 - **fail** `tasks[0].results[89].stats:mean` number_not_in_quote: mean = 4 does not appear in its quote

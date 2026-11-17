@@ -7,8 +7,8 @@
  "prompt_hash": "810861b1ac",
  "run": null,
  "schema_hash": "b5ed1ca67c",
- "extracted_at": "2026-11-17 14:00",
- "rescored": false,
+ "extracted_at": "2026-11-17 23:39",
+ "rescored": true,
  "abstract_withheld": true,
  "n_tasks": 1,
  "n_arms": 2,
@@ -16,7 +16,7 @@
  "quotes_total": 483,
  "quotes_failed": 4,
  "issues_fail": 57,
- "issues_warn": 322,
+ "issues_warn": 323,
  "exhibit_coverage": {
   "coefficient_rows_in_use": 41,
   "referenced": 40,
@@ -189,7 +189,7 @@
      "page": 8,
      "proposed": null,
      "model_quote": "focus on people who had completed projects in job categories that primarily involve writing tasks during the actual work stage.",
-     "_check": "snapped"
+     "_check": "page"
     },
     "soc_major_group": {
      "value": "not_applicable",
@@ -20919,8 +20919,7 @@
    "path": "tasks[0].task_label",
    "quote": "focused on people who had completed projects in job categories that primarily involve writing tasks during the actual work stage",
    "page": 8,
-   "check": "snapped",
-   "model_quote": "focus on people who had completed projects in job categories that primarily involve writing tasks during the actual work stage."
+   "check": "page"
   },
   {
    "path": "tasks[0].soc_major_group",
@@ -25561,6 +25560,12 @@
    "code": "number_on_page_not_in_quote",
    "severity": "warn",
    "message": "se = 1.02 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[221].se",
+   "code": "se_rounds_to_zero",
+   "severity": "warn",
+   "message": "the SE is printed as zero: unusable as a variance (the CI or p, if printed, is not)"
   },
   {
    "severity": "warn",

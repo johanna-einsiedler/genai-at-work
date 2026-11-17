@@ -7,16 +7,16 @@
  "prompt_hash": "810861b1ac",
  "run": null,
  "schema_hash": "b5ed1ca67c",
- "extracted_at": "2026-11-17 08:47",
- "rescored": false,
+ "extracted_at": "2026-11-17 23:42",
+ "rescored": true,
  "abstract_withheld": true,
  "n_tasks": 2,
  "n_arms": 4,
  "n_results": 91,
  "quotes_total": 208,
  "quotes_failed": 0,
- "issues_fail": 0,
- "issues_warn": 49,
+ "issues_fail": 1,
+ "issues_warn": 44,
  "exhibit_coverage": {
   "coefficient_rows_in_use": 24,
   "referenced": 23,
@@ -103,7 +103,7 @@
     "quote": "6/hour for U.S.; $4/hour for South Africa) to reflect local labor market conditions while maintaining incentive compatibility",
     "page": 7,
     "model_quote": "We implemented regionally adjusted compensation rates ($6/hour for U.S.; $4/hour for South Africa) to reflect local labor market conditions while maintaining incentive compatibility.",
-    "_check": "snapped",
+    "_check": "page",
     "settled_by": "r2"
    },
    "focus_topic": {
@@ -7313,8 +7313,7 @@
    "path": "study.incentivized",
    "quote": "6/hour for U.S.; $4/hour for South Africa) to reflect local labor market conditions while maintaining incentive compatibility",
    "page": 7,
-   "check": "snapped",
-   "model_quote": "We implemented regionally adjusted compensation rates ($6/hour for U.S.; $4/hour for South Africa) to reflect local labor market conditions while maintaining incentive compatibility."
+   "check": "page"
   },
   {
    "path": "study.focus_topic",
@@ -8513,6 +8512,12 @@
  ],
  "issues": [
   {
+   "path": "tasks[0].results[10].effect_value",
+   "code": "sign_disagrees",
+   "severity": "fail",
+   "message": "a percent change of +40.5 but the means go from 13.1 to 7.8 (-40.5%): a reduction printed as a positive number"
+  },
+  {
    "severity": "warn",
    "path": "estimates[est_E8_main]",
    "code": "number_not_in_source_row",
@@ -8610,12 +8615,6 @@
   },
   {
    "severity": "warn",
-   "path": "estimates[est_E1_main]",
-   "code": "ci_se_inconsistent",
-   "message": "(ci_high − ci_low)/(2·se) = 1.90"
-  },
-  {
-   "severity": "warn",
    "path": "estimates[est_E3_main]",
    "code": "ci_se_inconsistent",
    "message": "(ci_high − ci_low)/(2·se) = 1.81"
@@ -8631,30 +8630,6 @@
    "path": "estimates[est_E5_main]",
    "code": "ci_se_inconsistent",
    "message": "(ci_high − ci_low)/(2·se) = 1.76"
-  },
-  {
-   "severity": "warn",
-   "path": "estimates[est_E6_main]",
-   "code": "ci_se_inconsistent",
-   "message": "(ci_high − ci_low)/(2·se) = 1.85"
-  },
-  {
-   "severity": "warn",
-   "path": "estimates[est_E8_main]",
-   "code": "ci_se_inconsistent",
-   "message": "(ci_high − ci_low)/(2·se) = 1.84"
-  },
-  {
-   "severity": "warn",
-   "path": "estimates[est_E14_main]",
-   "code": "ci_se_inconsistent",
-   "message": "(ci_high − ci_low)/(2·se) = 1.88"
-  },
-  {
-   "severity": "warn",
-   "path": "estimates[est_E20_main]",
-   "code": "ci_se_inconsistent",
-   "message": "(ci_high − ci_low)/(2·se) = 1.87"
   },
   {
    "path": "estimates[9]",

@@ -1,6 +1,6 @@
 # Split extraction, a trial — Does Generative AI Narrow Education-Based Productivity Gaps? Evidence from a Randomized Experiment (4c7d93af3d88)
 
-Four passes run 2026-11-17 04:57 with gemini-3.1-pro-preview, prompt version 810861b1ac+afbb8492d2; 232,386 input and 91,336 output tokens, about $1.56. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-17 23:41 with gemini-3.1-pro-preview, prompt version 810861b1ac+afbb8492d2; 232,386 input and 91,336 output tokens, about $1.56. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -975,7 +975,7 @@ Notes: This figure plots the scores obtained by the independent researcher using
 | T1 | C |  | Left the experimental page during the task | Full sample |  | reference | ✓ |  | 31.0 |  |  |  |  | text |
 | T1 | T1 | C | Left the experimental page during the task | Full sample |  | main | ✓ |  | 19.0 |  |  |  |  | text |
 
-### Checks: 12 failing, 53 warnings
+### Checks: 12 failing, 56 warnings
 
 - **fail** `tasks[0].results[3].stats:mean` number_not_in_quote: mean = 0.548 does not appear in its quote
 - **fail** `tasks[0].results[4].stats:mean` number_not_in_quote: mean = 1.382 does not appear in its quote
@@ -1019,6 +1019,8 @@ Notes: This figure plots the scores obtained by the independent researcher using
 - **warn** `tasks[0].results[30].effect:se` number_on_page_not_in_quote: se = 0.465 is on the cited page but not in the quote
 - **warn** `tasks[0].results[32].effect:n_obs` number_on_page_not_in_quote: n_obs = 1174 is on the cited page but not in the quote
 - **warn** `tasks[0].results[32].effect:se` number_on_page_not_in_quote: se = 0.713 is on the cited page but not in the quote
+- **warn** `tasks[0].results[46].effect_value` effect_vs_means: a raw difference of 70.0 but the means 0.81 vs 0.11 differ by 0.7
+- **warn** `tasks[0].results[48].effect_value` effect_vs_means: a raw difference of 71.0 but the means 0.86 vs 0.15 differ by 0.71
 - **warn** `estimates[E2_Table1]` number_not_in_source_row: mean_ref = 0.548 is not in the cited row “Y^T_H - Y^C_H” nor its SE row
 - **warn** `estimates[E2_Table1]` number_not_in_source_row: mean_treat = 1.382 is not in the cited row “Y^T_H - Y^C_H” nor its SE row
 - **warn** `estimates[E5_Table1]` number_not_in_source_row: mean_ref = 0.503 is not in the cited row “Y^T_H - Y^C_H” nor its SE row
@@ -1042,6 +1044,7 @@ Notes: This figure plots the scores obtained by the independent researcher using
 - **info** `exhibits[Table 1].panels[2].rows[0]` exhibit_row_unreferenced: row “Y^C_H - Y^C_L” of Table 1 High vs. Low education carries coefficients but no estimate cites it
 - **info** `exhibits[Table 1].panels[2].rows[2]` exhibit_row_unreferenced: row “Y^T_H - Y^T_L” of Table 1 High vs. Low education carries coefficients but no estimate cites it
 - **warn** `exhibits[Table 1].panels[2].header[6]` exhibit_column_unreferenced: column “Follow-up (z-score)” of Table 1 High vs. Low education is never cited although the panel is in use
+- **warn** `estimates[E3_Table1]` sign_vs_text: effect -0.408 but the sentence says it went up: “The treatment effect of access to the AI assistant is 0.408 SD higher for the low-education group wi”
 
 ## Stability across runs (primary vs r2)
 

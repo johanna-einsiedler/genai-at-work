@@ -1,6 +1,6 @@
 # Split extraction, a trial — The Value of AI-Generated Metadata for UGC Platforms: Evidence from a Large-scale Field Experiment (35833df7f49b)
 
-Four passes run 2026-11-17 07:51 with gemini-3.1-pro-preview, prompt version 810861b1ac+afbb8492d2; 170,954 input and 145,450 output tokens, about $2.09. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-17 23:40 with gemini-3.1-pro-preview, prompt version 810861b1ac+afbb8492d2; 170,954 input and 145,450 output tokens, about $2.09. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -1841,7 +1841,7 @@ Cells found on the page: 21/21 (table_cells).
 | T1 | C |  | Entropy of the video title | Interaction: by textual similarity (Levenshtein) |  | reference | ✓ |  |  |  |  |  |  | Table 30, col (3), row Treat * Similarity |
 | T1 | T1 | C | Entropy of the video title | Interaction: by textual similarity (Levenshtein) |  | main | ✓ |  |  |  | -0.464*** | 0.001 |  | Table 30, col (3), row Treat * Similarity |
 
-### Checks: 7 failing, 312 warnings
+### Checks: 7 failing, 319 warnings
 
 - **fail** `tasks[0].results[4].stats:mean` number_not_in_quote: mean = 0.59 does not appear in its quote
 - **fail** `tasks[0].results[6].stats:mean` number_not_in_quote: mean = 0.341 does not appear in its quote

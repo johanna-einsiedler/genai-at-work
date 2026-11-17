@@ -1,6 +1,6 @@
 # Split extraction, a trial — ChatGPT-Assisted Decision-Making: An In-Depth Exploration of the Human–AI Interaction (3f4b619e4eb7)
 
-Four passes run 2026-11-17 08:00 with gemini-3.1-pro-preview, prompt version 810861b1ac+afbb8492d2; 142,062 input and 99,489 output tokens, about $1.48. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-17 23:41 with gemini-3.1-pro-preview, prompt version 810861b1ac+afbb8492d2; 142,062 input and 99,489 output tokens, about $1.48. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 

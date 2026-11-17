@@ -1,6 +1,6 @@
 # Split extraction, a trial — Generative AI Enhances Team Performance and Reduces Need for Traditional Teams (1942be59817d)
 
-Four passes run 2026-11-17 04:56 with gemini-3.1-pro-preview, prompt version 810861b1ac+afbb8492d2; 190,307 input and 150,579 output tokens, about $2.19. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-17 23:39 with gemini-3.1-pro-preview, prompt version 810861b1ac+afbb8492d2; 190,307 input and 150,579 output tokens, about $2.19. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -1500,7 +1500,7 @@ Note: The chart displays the relative distribution of individual-AI pairs and AI
 | T1 | C2 |  | Team Satisfaction | Full sample |  | reference | ✓ |  |  |  |  |  |  | Table 17, col (8) Team Satisfaction, row Multiple-AI team |
 | T1 | T2 | C2 | Team Satisfaction | Full sample |  | main | ✓ |  |  |  | 0.031 | 0.141 |  | Table 17, col (8) Team Satisfaction, row Multiple-AI team |
 
-### Checks: 23 failing, 413 warnings
+### Checks: 23 failing, 415 warnings
 
 - **fail** `tasks[0].knowledge_education` quote_not_found: quote not found in the PDF text (p. 8): "working professionals spanning various industries such as marketing, operations, technology research, and general manage"
 - **fail** `tasks[0].arms[0].sample_population` quote_not_found: quote not found in the PDF text (p. 8): "working professionals spanning various industries such as marketing, operations, technology research, and general manage"

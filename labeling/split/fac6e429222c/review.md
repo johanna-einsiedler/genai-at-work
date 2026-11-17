@@ -1,6 +1,6 @@
 # Split extraction, a trial — Writing with AI boosts trust-building efficiency (fac6e429222c)
 
-Four passes run 2026-11-17 10:21 with gemini-3.1-pro-preview, prompt version 810861b1ac+afbb8492d2; 89,238 input and 88,637 output tokens, about $1.24. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-17 23:46 with gemini-3.1-pro-preview, prompt version 810861b1ac+afbb8492d2; 89,238 input and 88,637 output tokens, about $1.24. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -789,61 +789,61 @@ Bar charts depicting linguistic analysis results.
 - **warn** `tasks[1].arms[2].control_type` other_without_term: control_type is other without a proposed term
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O_ROII_Subj
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O_ROII_Obj
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C3 on O_SubjTrust
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C3 on O_ObjTrust
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C3 on O_Integrity
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C3 on O_ROII_Subj
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C3 on O_Competence
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C3 on O_Benevolence
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C3 on O_ROII_Subj
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C3 on O_SubjTrust
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C3 on O_Integrity
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C3 on O_ObjTrust
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C3 on O_ROII_Obj
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C4 on O_SubjTrust
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C4 on O_ObjTrust
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C4 on O_Integrity
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C4 on O_ROII_Subj
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C3 on O_Benevolence
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C4 on O_Competence
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C4 on O_Benevolence
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C4 on O_ROII_Subj
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C4 on O_SubjTrust
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C4 on O_Integrity
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C4 on O_ObjTrust
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C4 on O_ROII_Obj
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on O_SubjTrust
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on O_ObjTrust
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on O_Integrity
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on O_ROII_Subj
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C4 on O_Benevolence
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on O_Competence
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on O_Benevolence
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on O_ROII_Subj
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on O_SubjTrust
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on O_Integrity
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on O_ObjTrust
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on O_ROII_Obj
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C2 on O_SubjTrust
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C2 on O_ObjTrust
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C2 on O_Integrity
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C2 on O_ROII_Subj
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on O_Benevolence
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C2 on O_Competence
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C2 on O_Benevolence
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C2 on O_ROII_Subj
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C2 on O_SubjTrust
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C2 on O_Integrity
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C2 on O_ObjTrust
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C2 on O_ROII_Obj
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C3 on O_SubjTrust
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C3 on O_ObjTrust
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C3 on O_Integrity
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C2 on O_Benevolence
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C3 on O_Competence
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C3 on O_SubjTrust
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C3 on O_Integrity
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C3 on O_ObjTrust
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C3 on O_Benevolence
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C4 on O_SubjTrust
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C4 on O_ObjTrust
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C4 on O_Integrity
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C4 on O_ROII_Subj
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C4 on O_Competence
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C4 on O_Benevolence
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C4 on O_ROII_Subj
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C4 on O_SubjTrust
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C4 on O_Integrity
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C4 on O_ObjTrust
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C4 on O_ROII_Obj
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T3 vs C on O_SubjTrust
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T3 vs C on O_ObjTrust
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T3 vs C on O_Integrity
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T3 vs C on O_ROII_Subj
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C4 on O_Benevolence
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T3 vs C on O_Competence
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T3 vs C on O_Benevolence
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T3 vs C on O_ROII_Subj
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T3 vs C on O_SubjTrust
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T3 vs C on O_Integrity
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T3 vs C on O_ObjTrust
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T3 vs C on O_ROII_Obj
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T3 vs C2 on O_SubjTrust
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T3 vs C2 on O_ObjTrust
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T3 vs C2 on O_Integrity
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T3 vs C2 on O_ROII_Subj
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T3 vs C on O_Benevolence
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T3 vs C2 on O_Competence
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T3 vs C2 on O_Benevolence
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T3 vs C2 on O_ROII_Subj
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T3 vs C2 on O_SubjTrust
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T3 vs C2 on O_Integrity
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T3 vs C2 on O_ObjTrust
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T3 vs C2 on O_ROII_Obj
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T3 vs C3 on O_SubjTrust
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T3 vs C2 on O_Benevolence
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T3 vs C3 on O_Competence
 - …
 
 ## Stability across runs (primary vs r2)

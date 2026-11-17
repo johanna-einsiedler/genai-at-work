@@ -1,6 +1,6 @@
 # Split extraction, a trial — Adoption of Generative AI in the Workplace: Increasing and Shifting the Balance of Productivity and Communication Activity (86a666357ac1)
 
-Four passes run 2026-11-17 08:26 with gemini-3.1-pro-preview, prompt version 810861b1ac+afbb8492d2; 145,571 input and 105,476 output tokens, about $1.56. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-17 23:42 with gemini-3.1-pro-preview, prompt version 810861b1ac+afbb8492d2; 145,571 input and 105,476 output tokens, about $1.56. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -955,7 +955,7 @@ Cells found on the page: 60/60 (table_cells).
 | T1 | C |  | Rounds of email conversation | full sample |  | reference | ✓ |  |  |  |  |  |  | text |
 | T1 | T1 | C | Rounds of email conversation | full sample |  | main | ✓ |  |  |  | 2.1% |  | <0.05 | text |
 
-### Checks: 0 failing, 328 warnings
+### Checks: 0 failing, 324 warnings
 
 - **warn** `tasks[0].results[1].effect:n_obs` number_on_page_not_in_quote: n_obs = 473733 is on the cited page but not in the quote
 - **warn** `tasks[0].results[2].effect:n_obs` number_on_page_not_in_quote: n_obs = 226277 is on the cited page but not in the quote

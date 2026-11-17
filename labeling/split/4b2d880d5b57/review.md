@@ -1,6 +1,6 @@
 # Split extraction, a trial — Use of an AI Scribe and Electronic Health Record Efficiency (4b2d880d5b57)
 
-Four passes run 2026-11-17 07:54 with gemini-3.1-pro-preview, prompt version 810861b1ac+afbb8492d2; 86,513 input and 112,461 output tokens, about $1.52. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-17 23:41 with gemini-3.1-pro-preview, prompt version 810861b1ac+afbb8492d2; 86,513 input and 112,461 output tokens, about $1.52. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -1049,12 +1049,12 @@ Numbers found on the page: 6/6.
 - **warn** `exhibits[Table 3].panels[0].header[2]` exhibit_column_unreferenced: column “Time per appointment In EHR P value” of Table 3 is never cited although the panel is in use
 - **warn** `exhibits[Table 3].panels[0].header[4]` exhibit_column_unreferenced: column “Time per appointment In notes P value” of Table 3 is never cited although the panel is in use
 - **warn** `exhibits[Table 3].panels[0].header[6]` exhibit_column_unreferenced: column “After-hours time spent documenting P value” of Table 3 is never cited although the panel is in use
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C3 on O1
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C3 on O2
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C3 on O4
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C3 on O3
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C3 on O6
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C3 on O4
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C3 on O5
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C3 on O3
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C3 on O1
 
 ## Stability across runs (primary vs r2)
 

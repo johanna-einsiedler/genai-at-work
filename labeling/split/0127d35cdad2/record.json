@@ -7,8 +7,8 @@
  "prompt_hash": "810861b1ac",
  "run": null,
  "schema_hash": "b5ed1ca67c",
- "extracted_at": "2026-11-17 07:11",
- "rescored": false,
+ "extracted_at": "2026-11-17 23:38",
+ "rescored": true,
  "abstract_withheld": true,
  "n_tasks": 4,
  "n_arms": 8,
@@ -16,7 +16,7 @@
  "quotes_total": 215,
  "quotes_failed": 0,
  "issues_fail": 4,
- "issues_warn": 77,
+ "issues_warn": 78,
  "exhibit_coverage": {
   "coefficient_rows_in_use": 15,
   "referenced": 13,
@@ -37,7 +37,7 @@
     "quote": "We then track each user’s engagement by counting the number of posts from the same influencer that the user comments on each day",
     "page": 3,
     "model_quote": "we track each user’s engagement by counting the number of posts from the same influencer that the user comments on each day",
-    "_check": "snapped"
+    "_check": "page"
    },
    "research_design": {
     "value": "natural_experiment",
@@ -183,7 +183,7 @@
      "quote": "who commented on the same post",
      "page": 9,
      "model_quote": "users who commented on the first-day post",
-     "_check": "snapped"
+     "_check": "page"
     },
     "task_structure": {
      "value": "open_ended",
@@ -202,7 +202,7 @@
      "quote": "who commented on the same post",
      "page": 9,
      "model_quote": "users who commented on the first-day post",
-     "_check": "snapped"
+     "_check": "page"
     },
     "goal_path_specification": {
      "value": "Users independently decide whether and how often to comment on the influencer's posts.",
@@ -5156,8 +5156,7 @@
    "path": "study.scale",
    "quote": "We then track each user’s engagement by counting the number of posts from the same influencer that the user comments on each day",
    "page": 3,
-   "check": "snapped",
-   "model_quote": "we track each user’s engagement by counting the number of posts from the same influencer that the user comments on each day"
+   "check": "page"
   },
   {
    "path": "study.research_design",
@@ -5235,8 +5234,7 @@
    "path": "tasks[0].soc_major_group",
    "quote": "who commented on the same post",
    "page": 9,
-   "check": "snapped",
-   "model_quote": "users who commented on the first-day post"
+   "check": "page"
   },
   {
    "path": "tasks[0].task_structure",
@@ -5254,8 +5252,7 @@
    "path": "tasks[0].knowledge_education",
    "quote": "who commented on the same post",
    "page": 9,
-   "check": "snapped",
-   "model_quote": "users who commented on the first-day post"
+   "check": "page"
   },
   {
    "path": "tasks[0].goal_path_specification",
@@ -6932,6 +6929,12 @@
    "code": "duplicate_main",
    "severity": "fail",
    "message": "a second main row for the same estimand"
+  },
+  {
+   "path": "tasks[0].results[27].se",
+   "code": "se_rounds_to_zero",
+   "severity": "warn",
+   "message": "the SE is printed as zero: unusable as a variance (the CI or p, if printed, is not)"
   },
   {
    "severity": "info",

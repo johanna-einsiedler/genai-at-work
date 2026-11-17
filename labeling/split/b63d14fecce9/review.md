@@ -1,6 +1,6 @@
 # Split extraction, a trial — The value of generative AI in creative teams depends on when it enters collective search (b63d14fecce9)
 
-Four passes run 2026-11-17 10:21 with gemini-3.1-pro-preview, prompt version 810861b1ac+afbb8492d2; 275,016 input and 142,664 output tokens, about $2.26. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-17 23:44 with gemini-3.1-pro-preview, prompt version 810861b1ac+afbb8492d2; 275,016 input and 142,664 output tokens, about $2.26. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -1779,7 +1779,7 @@ Numbers found on the page: 11/11.
 | T1 | T1 | C | LLM calls | full sample |  | main | ✓ |  |  |  | 7.956 |  | <0.001 | Supplementary Table 18, panel null_total_interaction_paths, col A, row Stage-1 AI -> LLM calls |
 | T1 | T2 | C | LLM calls | full sample |  | main | ✓ |  |  |  | 6.731 |  | <0.001 | Supplementary Table 18, panel null_total_interaction_paths, col A, row Stage-2 AI -> LLM calls |
 
-### Checks: 7 failing, 370 warnings
+### Checks: 7 failing, 369 warnings
 
 - **fail** `tasks[0].goal_path_specification` quote_not_found: quote not found in the PDF text (p. 15): "combining two concepts into a product or service"
 - **fail** `tasks[0].results[80].effect:ci_low` number_not_in_quote: ci_low = 576.492 does not appear in its quote

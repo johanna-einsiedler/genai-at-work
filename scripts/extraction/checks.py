@@ -1,8 +1,12 @@
 #!/usr/bin/env python3
 """Checks on one extracted record: quotes found in the PDF text, numbers present in their
 quotes, the structure the rules require, categories in the taxonomy, one main row per
-estimand. Each issue is {"path", "code", "severity", "message"}; a `fail` routes the paper to
-a human, a `warn` is recorded.
+estimand, plausibility ranges (SE, SD and counts positive, a ratio positive, |SMD| ≤ 3, the p
+against the interval), the effect against the two arms' means on its own scale (a percent
+change that is a proportion or a reduction printed positive), Hedges' g from the arms'
+statistics (|g| > 3: a standard error read as a standard deviation) and GRIM on means of
+integer counts. Each issue is {"path", "code", "severity", "message"}; a `fail` routes the
+paper to a human, a `warn` is recorded.
 
     python3 -m scripts.extraction.checks --selftest
 """
@@ -349,6 +353,127 @@ def structure(rec, iwa_ids=None):
     return issues
 
 
+# ------------------------------------------------------------------ plausibility, scale, granularity
+
+DIFF_TYPES = {"mean_difference", "regression_coefficient", "difference_in_differences", "interaction", "percent_change", "elasticity"}
+COUNT_KINDS = {"output_count", "error_count"}          # a mean of integers per person: GRIM applies
+
+
+def _decimals(v, text):
+    """Decimals of the number as printed in `text` (the shortest rendering found), else of the float itself."""
+    for s in sorted(_renderings(float(v)), key=len):
+        if "." in s and re.search(r"(?<![\d.,])" + re.escape(s) + r"(?![\d])", text or ""):
+            return len(s.split(".")[1])
+    s = f"{float(v):g}"
+    return len(s.split(".")[1]) if "." in s else 0
+
+
+def grim_ok(mean, n, d):
+    """Whether a mean of n integers can round to `mean` at d decimals (Brown & Heathers 2017); True when uninformative."""
+    if n is None or n < 2 or d is None or n >= 10 ** d:
+        return True
+    k = round(mean * n)
+    return any(abs(kk / n - mean) <= 0.5 * 10 ** -d + 1e-9 for kk in (k - 1, k, k + 1))
+
+
+def hedges_g(m_t, m_c, s_t, s_c, n_t, n_c):
+    if None in (m_t, m_c, s_t, s_c, n_t, n_c) or n_t < 2 or n_c < 2 or s_t < 0 or s_c < 0:
+        return None
+    pooled = ((n_t - 1) * s_t ** 2 + (n_c - 1) * s_c ** 2) / (n_t + n_c - 2)
+    if pooled <= 0:
+        return None
+    return (m_t - m_c) / pooled ** 0.5 * (1 - 3 / (4 * (n_t + n_c) - 9))
+
+
+def plausibility(rec):
+    """Ranges per field (SE, SD and counts positive; a ratio positive; a percent change above −100; |SMD| ≤ 3), the
+    p-value against the interval, the effect against the two arms' means on its own scale (a percent change that is
+    a proportion; a raw difference that is not the difference of the means), Hedges' g from the arms' statistics
+    (|g| > 3 is the signature of a standard error read as a standard deviation), GRIM on means of integer counts."""
+    issues = []
+
+    def add(sev, path, code, msg):
+        issues.append({"path": path, "code": code, "severity": sev, "message": msg})
+
+    for ti, t in enumerate(rec.get("tasks") or []):
+        at = f"tasks[{ti}]"
+        results = t.get("results") or []
+        base_rows = {}
+        for r in results:
+            if value_of(r.get("vs_arm")) is None:
+                k = (value_of(r.get("measure")) or "").strip().lower(), (value_of(r.get("subgroup")) or "full sample").strip().lower(), (value_of(r.get("horizon")) or "").strip().lower()
+                base_rows.setdefault((value_of(r.get("arm")), k), r)
+        for j, r in enumerate(results):
+            rat = f"{at}.results[{j}]"
+            se, sd, n, n_obs = (_num(value_of(r.get(k))) for k in ("se", "sd", "n", "n_obs"))
+            ev, lo, hi, p = (_num(value_of(r.get(k))) for k in ("effect_value", "ci_low", "ci_high", "p_value"))
+            m_t, et = _num(value_of(r.get("mean"))), value_of(r.get("effect_type"))
+            if se is not None and se <= 0:
+                if se == 0 and re.fullmatch(r"\(?\s*[-−]?0[\s.0]*\)?", str(value_of(r.get("_se_cell_as_printed")) or "")):
+                    add("warn", f"{rat}.se", "se_rounds_to_zero", "the SE is printed as zero: unusable as a variance (the CI or p, if printed, is not)")
+                else:
+                    add("fail", f"{rat}.se", "se_nonpositive", f"se = {se}")
+            if sd is not None and sd < 0:
+                add("fail", f"{rat}.sd", "sd_negative", f"sd = {sd}")
+            for f, v in (("n", n), ("n_obs", n_obs)):
+                if v is not None and v <= 0:
+                    add("fail", f"{rat}.{f}", "n_nonpositive", f"{f} = {v}")
+            if et == "ratio":
+                if ev is not None and ev <= 0:
+                    add("fail", f"{rat}.effect_value", "ratio_nonpositive", f"a ratio of {ev}")
+                if (lo is not None and lo <= 0) or (hi is not None and hi <= 0):
+                    add("fail", f"{rat}.ci_low", "ratio_nonpositive", f"a ratio with an interval bound ≤ 0: [{lo}, {hi}]")
+            if et == "percent_change" and ev is not None and ev < -100:
+                add("fail", f"{rat}.effect_value", "percent_below_minus_100", f"a percent change of {ev}")
+            if et == "standardized_difference" and ev is not None and abs(ev) > 3:
+                add("warn", f"{rat}.effect_value", "implausible_smd", f"a standardised difference of {ev}: check the scale and the denominator")
+            # the p-value against the 95% interval (a null of 0 for differences, 1 for ratios)
+            if p is not None and lo is not None and hi is not None and (et in DIFF_TYPES or et == "ratio") and abs(p - 0.05) > 0.01:
+                null = 1.0 if et == "ratio" else 0.0
+                covers = lo < null < hi
+                if p < 0.05 and covers:
+                    add("warn", f"{rat}.p_value", "p_ci_inconsistent", f"p = {p} but the interval [{lo}, {hi}] covers {null:g}")
+                if p > 0.05 and not covers and lo != null and hi != null:
+                    hint = " (it covers 1: a ratio coded as a difference?)" if et != "ratio" and lo < 1 < hi else ""
+                    add("warn", f"{rat}.p_value", "p_ci_inconsistent", f"p = {p} but the interval [{lo}, {hi}] excludes {null:g}{hint}")
+            vs = value_of(r.get("vs_arm"))
+            if vs is None:
+                # GRIM on the reference arm's own mean
+                if m_t is not None and n is not None and value_of(r.get("measure_kind")) in COUNT_KINDS:
+                    d = _decimals(m_t, value_of(r.get("stats_quote")) or "")
+                    if not grim_ok(m_t, n_obs or n, d):
+                        add("warn", f"{rat}.mean", "grim_inconsistent", f"a mean of {m_t} over {n_obs or n} integer counts cannot round to {d} decimals (GRIM)")
+                continue
+            k = (value_of(r.get("measure")) or "").strip().lower(), (value_of(r.get("subgroup")) or "full sample").strip().lower(), (value_of(r.get("horizon")) or "").strip().lower()
+            b = base_rows.get((vs, k)) or {}
+            m_c, s_c, n_c = (_num(value_of(b.get(x))) for x in ("mean", "sd", "n"))
+            if m_t is not None and n is not None and value_of(r.get("measure_kind")) in COUNT_KINDS:
+                d = _decimals(m_t, value_of(r.get("stats_quote")) or "")
+                if not grim_ok(m_t, n_obs or n, d):
+                    add("warn", f"{rat}.mean", "grim_inconsistent", f"a mean of {m_t} over {n_obs or n} integer counts cannot round to {d} decimals (GRIM)")
+            if m_t is not None and m_c not in (None, 0) and ev is not None:
+                diff = m_t - m_c
+                if et == "percent_change":
+                    implied = diff / abs(m_c) * 100
+                    tol = max(2.0, 0.25 * abs(implied))
+                    if abs(abs(implied) - abs(ev)) > tol:
+                        if abs(abs(implied) - abs(ev) * 100) <= max(2.0, 0.1 * abs(implied)):
+                            add("fail", f"{rat}.effect_value", "percent_as_proportion", f"effect_value {ev} is a proportion: the means imply {implied:.1f} percent")
+                        else:
+                            add("warn", f"{rat}.effect_value", "percent_vs_means", f"a percent change of {ev} but the means {m_t} vs {m_c} imply {implied:.1f}")
+                    elif implied * ev < 0 and abs(ev) > tol / 2:
+                        add("fail", f"{rat}.effect_value", "sign_disagrees", f"a percent change of {ev:+g} but the means go from {m_c} to {m_t} ({implied:+.1f}%): a reduction printed as a positive number")
+                elif et == "mean_difference" and abs(diff) > 1e-9:
+                    d = max(_decimals(m_t, value_of(r.get("stats_quote")) or ""), _decimals(m_c, value_of(b.get("stats_quote")) or ""))
+                    if abs(abs(ev) - abs(diff)) > max(0.05 * abs(diff), 1.5 * 10 ** -d):
+                        hint = " (a proportion where the means are percent?)" if abs(abs(ev) * 100 - abs(diff)) <= max(0.05 * abs(diff), 1.5 * 10 ** -d) else ""
+                        add("warn", f"{rat}.effect_value", "effect_vs_means", f"a raw difference of {ev} but the means {m_t} vs {m_c} differ by {diff:g}{hint}")
+            g = hedges_g(m_t, m_c, sd, s_c, n, n_c)
+            if g is not None and abs(g) > 3:
+                add("warn", f"{rat}.sd", "implausible_g", f"Hedges' g from the arms' means, SDs and n is {g:.2f}: an SD this small beside the means is usually a standard error")
+    return issues
+
+
 def categories(rec):
     """Values of coded fields in the taxonomy, or `other` with a proposed term."""
     issues = []
@@ -413,7 +538,7 @@ def measure_kinds(rec):
 
 
 def run_all(rec, quotes, pages=None):
-    return quote_issues(quotes) + numbers_in_quotes(rec, pages) + structure(rec) + categories(rec) + measure_kinds(rec) + confidence(rec)
+    return quote_issues(quotes) + numbers_in_quotes(rec, pages) + structure(rec) + plausibility(rec) + categories(rec) + measure_kinds(rec) + confidence(rec)
 
 
 def review_reasons(issues):
@@ -456,6 +581,23 @@ def _selftest():
                            "contrast_type": {"value": "ai_vs_no_ai", "proposed": None}, "effect_type": None}]}]}
     issues = numbers_in_quotes(rec) + structure(rec) + categories(rec) + confidence(rec)
     codes = sorted(i["code"] for i in issues)
+    # plausibility, scale and granularity on a second task
+    rec2 = {"study": {}, "tasks": [{"task_id": "T2", "arms": [{"arm_id": "C", "is_baseline": True}, {"arm_id": "T", "is_baseline": False}], "results": [
+        {"arm": "C", "vs_arm": None, "measure": "commits", "subgroup": "full sample", "horizon": None, "measure_kind": "output_count",
+         "n": 50, "mean": 10.0, "sd": 0.2, "stats_quote": "10.0 (0.2)", "effect_type": None},
+        {"arm": "T", "vs_arm": "C", "measure": "commits", "subgroup": "full sample", "horizon": None, "measure_kind": "output_count",
+         "n": 20, "mean": 3.37, "sd": 0.2, "stats_quote": "3.37 (0.2)", "effect_value": 5.0, "effect_type": {"value": "mean_difference", "proposed": None},
+         "se": 0.0, "ci_low": -1.0, "ci_high": 1.0, "p_value": 0.01},
+        {"arm": "T", "vs_arm": "C", "measure": "commits", "subgroup": "full sample", "horizon": None, "n": 50, "mean": 12.0, "sd": 0.2,
+         "stats_quote": "12.0 (0.2)", "effect_value": 0.2, "effect_type": {"value": "percent_change", "proposed": None}},
+        {"arm": "T", "vs_arm": "C", "measure": "commits", "subgroup": "men", "horizon": None, "effect_value": -0.5, "effect_type": {"value": "ratio", "proposed": None}},
+        {"arm": "T", "vs_arm": "C", "measure": "commits", "subgroup": "women", "horizon": None, "effect_value": 4.5, "effect_type": {"value": "standardized_difference", "proposed": None}},
+        {"arm": "T", "vs_arm": "C", "measure": "commits", "subgroup": "old", "horizon": None, "effect_value": -120, "effect_type": {"value": "percent_change", "proposed": None}}]}]}
+    codes2 = sorted(i["code"] for i in plausibility(rec2))
+    for w in ("se_nonpositive", "p_ci_inconsistent", "grim_inconsistent", "effect_vs_means", "implausible_g", "percent_as_proportion", "ratio_nonpositive",
+              "implausible_smd", "percent_below_minus_100"):
+        assert w in codes2, f"missing {w}; got {codes2}"
+    assert grim_ok(3.35, 20, 2) and not grim_ok(3.37, 20, 2) and grim_ok(3.37, 1000, 2)
     want = ["arm_unknown", "arm_sample_missing", "bad_date", "contrast_mismatch", "control_type_on_treatment", "duplicate_main",
             "low_confidence", "n_arm_exceeds_sample", "n_exceeds_arm", "n_obs_below_n", "no_baseline_row",
             "no_estimand_type", "number_not_in_quote", "other_without_term", "p_out_of_range", "sign_disagrees"]

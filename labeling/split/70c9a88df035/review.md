@@ -1,6 +1,6 @@
 # Split extraction, a trial — Generative AI and the Nature of Work (70c9a88df035)
 
-Four passes run 2026-11-17 08:14 with gemini-3.1-pro-preview, prompt version 810861b1ac+afbb8492d2; 184,246 input and 135,448 output tokens, about $1.99. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-17 23:41 with gemini-3.1-pro-preview, prompt version 810861b1ac+afbb8492d2; 184,246 input and 135,448 output tokens, about $1.99. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -1623,7 +1623,7 @@ Note: The figure shows the intent-to-treat effects of the generative AI GitHub C
 | T2 | T2 | C2 | Share of project management activities | full sample |  | main | ✓ |  |  |  | -0.013*** | 0 | <0.001 | Table C8, panel Panel B: Differences-in-differences, student access, col Project Management, row 1 (Eligible ) |
 | T2 | T2 | C2 | Share of project management activities | full sample |  | supporting |  |  |  |  | -0.015*** | 0 | <0.001 | Table C8, panel Panel B: Differences-in-differences, student access, col Project Management, row 1 (Eligible ) |
 
-### Checks: 70 failing, 347 warnings
+### Checks: 70 failing, 355 warnings
 
 - **fail** `tasks[0].goal_path_specification` quote_not_found: quote not found in the PDF text (p. 11): "identify a bug or asking for a new feature... take the project in a different direction"
 - **fail** `tasks[0].resources_context` quote_not_found: quote not found in the PDF text (p. 10): "modifies project code in a local copy of the repository... engage within the repository’s 'issues board'"

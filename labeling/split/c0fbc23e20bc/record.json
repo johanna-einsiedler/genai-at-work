@@ -7,8 +7,8 @@
  "prompt_hash": "810861b1ac",
  "run": null,
  "schema_hash": "b5ed1ca67c",
- "extracted_at": "2026-11-17 09:25",
- "rescored": false,
+ "extracted_at": "2026-11-17 23:44",
+ "rescored": true,
  "abstract_withheld": true,
  "n_tasks": 1,
  "n_arms": 2,
@@ -16,7 +16,7 @@
  "quotes_total": 223,
  "quotes_failed": 0,
  "issues_fail": 4,
- "issues_warn": 116,
+ "issues_warn": 120,
  "exhibit_coverage": {
   "coefficient_rows_in_use": 15,
   "referenced": 15,
@@ -482,7 +482,7 @@
        "quote": "the treatment group comprises 8,143 users who published works between June 1, 2022, and May 30",
        "page": 6,
        "model_quote": "the treatment group comprises 8,143 users who published works between June 1, 2022, and May 30, 2023.",
-       "_check": "snapped"
+       "_check": "page"
       },
       "sample_population_type": {
        "value": "professionals_in_domain",
@@ -9114,8 +9114,7 @@
    "path": "tasks[0].arms[1].sample_population",
    "quote": "the treatment group comprises 8,143 users who published works between June 1, 2022, and May 30",
    "page": 6,
-   "check": "snapped",
-   "model_quote": "the treatment group comprises 8,143 users who published works between June 1, 2022, and May 30, 2023."
+   "check": "page"
   },
   {
    "path": "tasks[0].arms[1].sample_population_type",
@@ -10980,10 +10979,34 @@
    "message": "sum of n_arm 14035 exceeds sample_size 11048"
   },
   {
+   "path": "tasks[0].results[115].se",
+   "code": "se_rounds_to_zero",
+   "severity": "warn",
+   "message": "the SE is printed as zero: unusable as a variance (the CI or p, if printed, is not)"
+  },
+  {
    "path": "tasks[0].arms[1].ai_measure",
    "code": "not_in_options",
    "severity": "fail",
    "message": "'other' is not a category of ai_measure"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[est_E1_T2]",
+   "code": "duplicate_numbers_across_estimands",
+   "message": "the same numbers (effect_value = 0.008, se = 0.001) under estimands E1, E41, E57: est_E1_T2, est_E41_T4, est_E57_T6"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[est_E36_T4]",
+   "code": "duplicate_numbers_across_estimands",
+   "message": "the same numbers (effect_value = 0.004, se = 0.001) under estimands E36, E60: est_E36_T4, est_E60_T7"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[est_E2_T2]",
+   "code": "sign_vs_text",
+   "message": "effect 0.353 but the sentence says it went down: “Additionally, the readability of the works decreases by around 35%.”"
   },
   {
    "severity": "info",

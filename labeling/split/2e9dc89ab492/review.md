@@ -1,6 +1,6 @@
 # Split extraction, a trial — Human-AI Skill Drift: Do AI Copilots Enhance Expertise Or Create Cognitive Dependency? (2e9dc89ab492)
 
-Four passes run 2026-11-17 07:35 with gemini-3.1-pro-preview, prompt version 810861b1ac+afbb8492d2; 78,783 input and 75,570 output tokens, about $1.06. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-17 23:40 with gemini-3.1-pro-preview, prompt version 810861b1ac+afbb8492d2; 78,783 input and 75,570 output tokens, about $1.06. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -666,32 +666,32 @@ Numbers found on the page: 15/15.
 - **warn** `exhibits[Table 3].panels[0].header[6]` exhibit_column_unreferenced: column “F-stat” of Table 3 is never cited although the panel is in use
 - **warn** `exhibits[Table 3].panels[0].header[7]` exhibit_column_unreferenced: column “η²p” of Table 3 is never cited although the panel is in use
 - **warn** `exhibits[Table 3].panels[0].header[8]` exhibit_column_unreferenced: column “Post-hoc Pattern” of Table 3 is never cited although the panel is in use
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O_cog
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O_eff
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O_meta
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O_eff
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O_cog
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O_err
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O_qual
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O_cog
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O_eff
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O_prod
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O_aoi
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O_meta
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on O_cog
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on O_eff
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O_prod
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O_eff
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O_cog
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O_qual
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on O_meta
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on O_eff
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on O_cog
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C2 on O_err
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C2 on O_qual
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C2 on O_cog
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C2 on O_eff
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C2 on O_prod
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C2 on O_aoi
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C2 on O_meta
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T3 vs C on O_cog
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T3 vs C on O_eff
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C2 on O_prod
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C2 on O_eff
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C2 on O_cog
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C2 on O_qual
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T3 vs C on O_meta
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T3 vs C on O_eff
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T3 vs C on O_cog
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T3 vs C2 on O_err
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T3 vs C2 on O_qual
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T3 vs C2 on O_cog
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T3 vs C2 on O_aoi
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T3 vs C2 on O_meta
 - …
 
 ## Stability across runs (primary vs r2)

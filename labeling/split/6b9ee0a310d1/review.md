@@ -1,6 +1,6 @@
 # Split extraction, a trial — Independent judgment before viewing generative AI recommendations reduces susceptibility to misleading advice: a randomized scenario-based experiment with preservice teachers (6b9ee0a310d1)
 
-Four passes run 2026-11-17 08:11 with gemini-3.1-pro-preview, prompt version 810861b1ac+afbb8492d2; 106,235 input and 90,672 output tokens, about $1.30. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-17 23:41 with gemini-3.1-pro-preview, prompt version 810861b1ac+afbb8492d2; 106,235 input and 90,672 output tokens, about $1.30. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -505,13 +505,16 @@ A bar chart depicting joint accuracy means and confidence intervals. No specific
 | T1 | C2 |  | Expert-keyed joint accuracy | master's students |  | reference | ✓ |  |  |  |  |  |  | text |
 | T1 | T1 | C2 | Expert-keyed joint accuracy | master's students |  | main | ✓ |  |  |  | 2.031 |  | 0.007 | text |
 
-### Checks: 5 failing, 46 warnings
+### Checks: 5 failing, 54 warnings
 
 - **fail** `tasks[0].results[0].stats:mean` number_not_in_quote: mean = 0.373 does not appear in its quote
 - **fail** `tasks[0].results[1].stats:mean` number_not_in_quote: mean = 0.535 does not appear in its quote
 - **fail** `tasks[0].results[12].stats:mean` number_not_in_quote: mean = 0.662 does not appear in its quote
 - **fail** `tasks[0].results[13].stats:mean` number_not_in_quote: mean = 0.652 does not appear in its quote
 - **fail** `tasks[0].arms` n_arm_exceeds_sample: sum of n_arm 366 exceeds sample_size 218
+- **warn** `tasks[0].results[19].effect_value` effect_vs_means: a raw difference of -0.038 but the means 0.767 vs 0.781 differ by -0.014
+- **warn** `tasks[0].results[23].effect_value` effect_vs_means: a raw difference of 0.172 but the means 0.702 vs 0.51 differ by 0.192
+- **warn** `tasks[0].results[28].effect_value` effect_vs_means: a raw difference of -0.064 but the means 0.419 vs 0.493 differ by -0.074
 - **warn** `estimates[est_E1_main]` number_not_in_source_row: mean_ref = 0.373 is not in the cited row “Group A vs. Group B under misleading AI recommendation” nor its SE row
 - **warn** `estimates[est_E1_main]` number_not_in_source_row: mean_treat = 0.535 is not in the cited row “Group A vs. Group B under misleading AI recommendation” nor its SE row
 - **warn** `estimates[est_E4_main]` number_not_in_source_row: mean_ref = 0.662 is not in the cited row “Group A vs. Group B under expert-keyed AI recommendation” nor its SE row
@@ -524,40 +527,45 @@ A bar chart depicting joint accuracy means and confidence intervals. No specific
 - **warn** `exhibits[TABLE 3].panels[0].header[1]` exhibit_column_unreferenced: column “Log odds” of TABLE 3 is never cited although the panel is in use
 - **warn** `exhibits[TABLE 3].panels[0].header[2]` exhibit_column_unreferenced: column “Robust SE” of TABLE 3 is never cited although the panel is in use
 - **warn** `exhibits[TABLE 3].panels[0].header[3]` exhibit_column_unreferenced: column “Wald chi-square” of TABLE 3 is never cited although the panel is in use
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O2
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O6
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O7
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O4
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O5
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O6
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O2
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O3
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O7
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O4
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C3 on O1
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C3 on O2
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C3 on O6
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C3 on O7
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C3 on O4
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C3 on O5
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C3 on O6
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C3 on O2
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C3 on O3
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C3 on O7
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C3 on O1
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on O2
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on O6
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on O7
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on O4
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on O5
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on O6
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on O2
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on O3
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on O7
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C2 on O1
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C2 on O2
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C2 on O6
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C2 on O7
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C2 on O4
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C2 on O5
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C2 on O6
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C2 on O2
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C2 on O3
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C2 on O7
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C3 on O5
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C2 on O1
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C3 on O6
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C3 on O7
-- **warn** `estimates[est_E1_main]` ci_se_inconsistent: (ci_high − ci_low)/(2·se) = 3.79
-- **warn** `estimates[est_E2_main]` ci_se_inconsistent: (ci_high − ci_low)/(2·se) = 8.30
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C3 on O5
+- **warn** `estimates[est_E1_main]` t_se_inconsistent: statistic '17.61' but effect/se = 12.34
+- **warn** `estimates[est_E2_main]` t_se_inconsistent: statistic '68.52' but effect/se = 24.15
 - **warn** `estimates[est_E3_main]` ci_se_inconsistent: (ci_high − ci_low)/(2·se) = 0.87
-- **warn** `estimates[est_E4_main]` ci_se_inconsistent: (ci_high − ci_low)/(2·se) = 1.64
+- **warn** `estimates[est_E3_main]` stars_se_inconsistent: p < 0.001 printed but effect/se implies p between 0.0546 and 0.0563
+- **warn** `estimates[est_E3_main]` t_se_inconsistent: statistic '14.25' but effect/se = 1.92
+- **warn** `estimates[est_E4_main]` p_se_inconsistent: p printed as '0.225' but effect/se implies p between 3.64e-07 and 4.44e-07
+- **warn** `estimates[est_E4_main]` t_se_inconsistent: statistic '1.47' but effect/se = 5.07
+- **warn** `estimates[est_E9_main]` t_se_inconsistent: statistic '2.96' but effect/se = 1.73
+- **warn** `estimates[est_E12_main]` t_se_inconsistent: statistic '27.14' but effect/se = 5.21
 
 ## Stability across runs (primary vs r2)
 

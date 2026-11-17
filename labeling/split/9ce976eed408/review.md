@@ -1,6 +1,6 @@
 # Split extraction, a trial — A Pragmatic Randomized Trial of an EHR-Integrated Generative AI Chart Summarization Tool for Ambulatory Clinicians (9ce976eed408)
 
-Four passes run 2026-11-17 09:13 with gemini-3.1-pro-preview, prompt version 810861b1ac+afbb8492d2; 105,603 input and 87,990 output tokens, about $1.27. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-17 23:43 with gemini-3.1-pro-preview, prompt version 810861b1ac+afbb8492d2; 105,603 input and 87,990 output tokens, about $1.27. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -673,23 +673,23 @@ Numbers found on the page: 5/5.
 - **warn** `estimates[est_6]` number_not_in_source_row: ci_high = 7.2 is not in the cited row “Time outside scheduled hours, min/day” nor its SE row
 - **warn** `exhibits[Table 2].panels[0].rows[6]` exhibit_row_unreferenced: row “Time outside scheduled hours, min/day” of Table 2 carries coefficients but no estimate cites it
 - **warn** `exhibits[Table 2].panels[0].header[1]` exhibit_column_unreferenced: column “Time Point” of Table 2 is never cited although the panel is in use
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O15
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O14
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O11
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O17
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O13
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O14
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O18
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O12
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O16
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O15
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O11
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O10
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O9
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O7
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O3
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O4
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O18
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O2
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O6
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O8
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O7
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O4
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O5
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O10
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O8
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O3
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O9
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O1
 - **warn** `estimates[3]` cell_text_mismatch: cell_as_printed '-1.2' differs from the transcribed cell '-6.2'
 - **warn** `estimates[5]` cell_text_mismatch: cell_as_printed '-0.2' differs from the transcribed cell '+1.5'

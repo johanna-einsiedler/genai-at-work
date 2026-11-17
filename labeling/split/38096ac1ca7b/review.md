@@ -1,6 +1,6 @@
 # Split extraction, a trial — Early Impacts of M365 Copilot (38096ac1ca7b)
 
-Four passes run 2026-11-17 07:55 with gemini-3.1-pro-preview, prompt version 810861b1ac+afbb8492d2; 82,096 input and 139,914 output tokens, about $1.84. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-17 23:40 with gemini-3.1-pro-preview, prompt version 810861b1ac+afbb8492d2; 82,096 input and 139,914 output tokens, about $1.84. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -1669,7 +1669,7 @@ No numbers are explicitly printed in the figure.
 | T1 | T2 | C | Joined Scheduled Meeting 5 Min Late | Industry Groups (Retail + Consumer Goods; Construction & Manufacturing + Energy & Mining; Telecommunications + Technology) |  | main | ✓ |  |  |  | 0.10 | 0.07 |  | Table VIII, col Retail + Consumer Goods Copilot User (SE), row Joined Scheduled Meeting 5 Min Late |
 | T1 | T2 | C | Left Scheduled Meeting 10 Min Early | Industry Groups (Retail + Consumer Goods; Construction & Manufacturing + Energy & Mining; Telecommunications + Technology) |  | main | ✓ |  |  |  | 0.06 | 0.07 |  | Table VIII, col Retail + Consumer Goods Copilot User (SE), row Left Scheduled Meeting 10 Min Early |
 
-### Checks: 2 failing, 95 warnings
+### Checks: 2 failing, 99 warnings
 
 - **fail** `tasks[0].results[114].effect:effect_value` number_not_in_quote: effect_value = -0.14 does not appear in its quote
 - **fail** `tasks[0].results[168].effect:effect_value` number_not_in_quote: effect_value = -0.14 does not appear in its quote

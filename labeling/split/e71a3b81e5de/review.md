@@ -1,6 +1,6 @@
 # Split extraction, a trial — Construction and application of an intelligent tutoring system for resident physicians’ medical record writing based on large language models (e71a3b81e5de)
 
-Four passes run 2026-11-17 09:51 with gemini-3.1-pro-preview, prompt version 810861b1ac+afbb8492d2; 55,401 input and 88,582 output tokens, about $1.17. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-17 23:46 with gemini-3.1-pro-preview, prompt version 810861b1ac+afbb8492d2; 55,401 input and 88,582 output tokens, about $1.17. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -724,7 +724,7 @@ Flowchart showing system architecture without explicit data points estimating an
 | T1 | C3 |  | Willing to continue using the system | full sample | After intervention | reference | ✓ |  |  |  |  |  |  | Table 6, col Result, row Willing to continue using the system |
 | T1 | T1 | C3 | Willing to continue using the system | full sample | After intervention | main | ✓ | 120 | 87.5 |  |  |  |  | Table 6, col Result, row Willing to continue using the system |
 
-### Checks: 9 failing, 46 warnings
+### Checks: 9 failing, 52 warnings
 
 - **fail** `tasks[0].arms[1].n_arm` number_not_in_quote: n_arm = 120 does not appear in its quote
 - **fail** `tasks[0].arms[2].n_arm` number_not_in_quote: n_arm = 120 does not appear in its quote
@@ -761,25 +761,31 @@ Flowchart showing system architecture without explicit data points estimating an
 - **warn** `exhibits[Table 7].panels[0].rows[4]` exhibit_row_unreferenced: row “Educational level (Master’s vs. Bachelor’s)” of Table 7 carries coefficients but no estimate cites it
 - **warn** `exhibits[Table 7].panels[0].rows[5]` exhibit_row_unreferenced: row “Educational level (Doctoral vs. Bachelor’s)” of Table 7 carries coefficients but no estimate cites it
 - **warn** `exhibits[Table 7].panels[0].header[2]` exhibit_column_unreferenced: column “Standardized coefficient” of Table 7 is never cited although the panel is in use
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O11
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O13
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O12
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O11
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O11
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O13
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O3
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O12
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O1
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O11
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C3 on O10
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C3 on O9
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C3 on O7
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C3 on O3
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C3 on O4
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C3 on O2
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C3 on O6
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C3 on O8
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C3 on O7
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C3 on O4
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C3 on O5
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C3 on O10
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C3 on O8
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C3 on O3
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C3 on O9
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C3 on O1
-- **warn** `estimates[E3_3]` ci_se_inconsistent: (ci_high − ci_low)/(2·se) = 1.89
+- **warn** `estimates[E4_1]` pm_unlabelled: a ± value with no SD or SE label in the table: check which it is before it enters a standardised difference
+- **warn** `estimates[E5_1]` pm_unlabelled: a ± value with no SD or SE label in the table: check which it is before it enters a standardised difference
+- **warn** `estimates[E6_1]` pm_unlabelled: a ± value with no SD or SE label in the table: check which it is before it enters a standardised difference
+- **warn** `estimates[E7_1]` pm_unlabelled: a ± value with no SD or SE label in the table: check which it is before it enters a standardised difference
+- **warn** `estimates[E8_1]` pm_unlabelled: a ± value with no SD or SE label in the table: check which it is before it enters a standardised difference
+- **warn** `estimates[E34_1]` pm_unlabelled: a ± value with no SD or SE label in the table: check which it is before it enters a standardised difference
+- **warn** `estimates[E35_1]` pm_unlabelled: a ± value with no SD or SE label in the table: check which it is before it enters a standardised difference
 - **warn** `estimates[4]` cell_text_mismatch: cell_as_printed '0.48' differs from the transcribed cell 'Use of intelligent tutoring sy'
 
 ## Stability across runs (primary vs r2)

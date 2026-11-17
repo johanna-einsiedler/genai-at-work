@@ -1,6 +1,6 @@
 # Split extraction, a trial — Generative AI and Physician Productivity (b27d8359b676)
 
-Four passes run 2026-11-17 09:06 with gemini-3.1-pro-preview, prompt version 810861b1ac+afbb8492d2; 110,091 input and 85,596 output tokens, about $1.25. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-17 23:44 with gemini-3.1-pro-preview, prompt version 810861b1ac+afbb8492d2; 110,091 input and 85,596 output tokens, about $1.25. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -1008,7 +1008,7 @@ Numbers found on the page: 23/23.
 | T1 | C |  | NoteTime | Non-Primary Care |  | reference | ✓ |  |  |  |  |  |  | Table 6, col Col 4, row UtilRate |
 | T1 | T1 | C | NoteTime | Non-Primary Care |  | main | ✓ |  |  |  | -0.3619*** | 0.0526 | *** | Table 6, col Col 4, row UtilRate |
 
-### Checks: 1 failing, 50 warnings
+### Checks: 1 failing, 51 warnings
 
 - **fail** `tasks[0].task_label` quote_not_found: quote not found in the PDF text (p. 6): "The system processes the dialogue and, at the end of the encounter, generates a draft note organized in a clinically fam"
 - **warn** `tasks[0].results[58].effect:n_obs` number_on_page_not_in_quote: n_obs = 22939 is on the cited page but not in the quote
@@ -1061,6 +1061,7 @@ Numbers found on the page: 23/23.
 - **warn** `exhibits[Table 6].panels[0].header[2]` exhibit_column_unreferenced: column “” of Table 6 is never cited although the panel is in use
 - **warn** `exhibits[Table 6].panels[0].header[3]` exhibit_column_unreferenced: column “” of Table 6 is never cited although the panel is in use
 - **warn** `exhibits[Table 6].panels[0].header[4]` exhibit_column_unreferenced: column “” of Table 6 is never cited although the panel is in use
+- **warn** `estimates[E3]` sign_vs_text: effect -0.127 but the sentence says it went up: “When aggregated by exposure length (dynamic aggregate), this effect size increases slightly to 11.9%”
 
 ## Stability across runs (primary vs r2)
 

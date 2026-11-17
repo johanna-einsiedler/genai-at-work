@@ -1,6 +1,6 @@
 # Split extraction, a trial — Unraveling the Impact: An Empirical Investigation of ChatGPT’s Exclusion from Stack Overflow (9dcb74e22d4e)
 
-Four passes run 2026-11-17 08:51 with gemini-3.1-pro-preview, prompt version 810861b1ac+afbb8492d2; 127,295 input and 111,513 output tokens, about $1.59. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-17 23:43 with gemini-3.1-pro-preview, prompt version 810861b1ac+afbb8492d2; 127,295 input and 111,513 output tokens, about $1.59. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -1125,7 +1125,7 @@ Cells found on the page: 18/18 (table_cells).
 | T3 | C3 |  | Self-reported depth of knowledge | Platform vs Nationwide Restriction |  | reference | ✓ |  |  |  |  |  |  | Table E2, col t-statistic, row Platform Restriction Scenario |
 | T3 | T3 | C3 | Self-reported depth of knowledge | Platform vs Nationwide Restriction |  | main | ✓ |  |  |  |  |  | 0.392 | Table E2, col t-statistic, row Platform Restriction Scenario |
 
-### Checks: 4 failing, 109 warnings
+### Checks: 4 failing, 110 warnings
 
 - **fail** `study.sample_size` number_not_in_quote: sample_size = -1 does not appear in its quote
 - **fail** `tasks[0].results[23].effect:effect_value` number_not_in_quote: effect_value = -4.54e-05 does not appear in its quote

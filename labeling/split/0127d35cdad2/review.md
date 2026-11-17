@@ -1,6 +1,6 @@
 # Split extraction, a trial — When Influencers Delegate Replies: How Social AI Agents Shape User Engagement (0127d35cdad2)
 
-Four passes run 2026-11-17 07:11 with gemini-3.1-pro-preview, prompt version 810861b1ac+afbb8492d2; 128,286 input and 80,600 output tokens, about $1.22. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-17 23:38 with gemini-3.1-pro-preview, prompt version 810861b1ac+afbb8492d2; 128,286 input and 80,600 output tokens, about $1.22. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -734,7 +734,7 @@ Screenshot example of an AI reply without statistical or effect numbers.
 | T2 | T2 | C2 | Promotional posts | full sample |  | main | ✓ |  |  |  | 0.1645** | 0.0667 | <0.05 | Table 8, col (5), row AIAgentAdoption |
 | T2 | T2 | C2 | Promotional posts | full sample |  | supporting |  |  |  |  | 0.1645** | 0.0708 | <0.05 | Table 8, col (6), row AIAgentAdoption |
 
-### Checks: 4 failing, 79 warnings
+### Checks: 4 failing, 80 warnings
 
 - **fail** `study.sample_size` number_not_in_quote: sample_size = 22645 does not appear in its quote
 - **fail** `tasks[0].results[7]` duplicate_main: a second main row for the same estimand

@@ -1,6 +1,6 @@
 # Split extraction, a trial — "I'm Not Sure, But...": Examining the Impact of Large Language Models' Uncertainty Expression on User Reliance and Trust (d1c4da812d67)
 
-Four passes run 2026-11-17 04:59 with gemini-3.1-pro-preview, prompt version 810861b1ac+afbb8492d2; 201,026 input and 145,303 output tokens, about $2.15. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-17 23:45 with gemini-3.1-pro-preview, prompt version 810861b1ac+afbb8492d2; 201,026 input and 145,303 output tokens, about $2.15. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -1752,7 +1752,7 @@ Screenshot figure containing no numeric estimates.
 | T1 | T2 |  | Transparency item: I feel I had a good understanding of when AI system A’s answers might be wrong | full sample |  | reference | ✓ | 94 | 3.68 |  |  |  |  | Table C4, col Uncertain1st, row I feel I had a good understanding of when AI system A’s answers might be wrong |
 | T1 | T1 | T2 | Transparency item: I feel I had a good understanding of when AI system A’s answers might be wrong | full sample |  | main | ✓ | 92 | 3.68 |  |  |  |  | Table C4, col Uncertain1st, row I feel I had a good understanding of when AI system A’s answers might be wrong |
 
-### Checks: 18 failing, 653 warnings
+### Checks: 18 failing, 654 warnings
 
 - **fail** `tasks[0].results[97].stats:mean` number_not_in_quote: mean = 4.22 does not appear in its quote
 - **fail** `tasks[0].arms` n_arm_exceeds_sample: sum of n_arm 776 exceeds sample_size 404

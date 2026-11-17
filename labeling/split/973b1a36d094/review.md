@@ -1,6 +1,6 @@
 # Split extraction, a trial — The Cost of Generative AI Collaboration Strategies to the Psychological Experience of Work (973b1a36d094)
 
-Four passes run 2026-11-17 08:41 with gemini-3.1-pro-preview, prompt version 810861b1ac+afbb8492d2; 184,813 input and 117,194 output tokens, about $1.78. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-17 23:42 with gemini-3.1-pro-preview, prompt version 810861b1ac+afbb8492d2; 184,813 input and 117,194 output tokens, about $1.78. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -1516,7 +1516,7 @@ Figure without printed numbers
 | T2 | C4 |  | Average Judge Score | full sample |  | reference | ✓ |  |  |  |  |  |  | text |
 | T2 | T2 | C4 | Average Judge Score | full sample |  | main | ✓ |  |  |  | −.32 |  | < .01 | text |
 
-### Checks: 2 failing, 233 warnings
+### Checks: 2 failing, 234 warnings
 
 - **fail** `study.unit_of_analysis` quote_not_found: quote not found in the PDF text (p. 4): "we examined how GenAI collaboration strategies... influenced people’s productivity as well as their psychological experi"
 - **fail** `tasks[1].results[29]` effect_outside_ci: effect_value lies outside its interval

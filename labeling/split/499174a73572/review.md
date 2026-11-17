@@ -1,6 +1,6 @@
 # Split extraction, a trial — How AI assistance enhances work adaptability in the public sector: A mixed-methods study from Southwest China (499174a73572)
 
-Four passes run 2026-11-17 08:07 with gemini-3.1-pro-preview, prompt version 810861b1ac+afbb8492d2; 144,406 input and 82,836 output tokens, about $1.28. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-17 23:41 with gemini-3.1-pro-preview, prompt version 810861b1ac+afbb8492d2; 144,406 input and 82,836 output tokens, about $1.28. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -560,7 +560,7 @@ Theoretical diagram modeling the mechanisms by which AI influences work adaptabi
 | T1 | C |  | Work adaptability | High Skill, Complex vs Simple Task |  | reference | ✓ |  |  |  |  |  |  | Table 6, col Model 16 High Skill, row AI Assistance* Task Complexity |
 | T1 | T1 | C | Work adaptability | High Skill, Complex vs Simple Task |  | main | ✓ |  |  |  | 0.769*** | 0.223 | p < 0.01 | Table 6, col Model 16 High Skill, row AI Assistance* Task Complexity |
 
-### Checks: 8 failing, 127 warnings
+### Checks: 8 failing, 128 warnings
 
 - **fail** `tasks[0].results[9].stats:mean` number_not_in_quote: mean = 3.88 does not appear in its quote
 - **fail** `tasks[0].results[9].stats:sd` number_not_in_quote: sd = 0.79 does not appear in its quote

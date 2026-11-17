@@ -1,6 +1,6 @@
 # Split extraction, a trial — Who Thrives in Collaboration with AI? Dispositional and Cognitive Predictors of Human-AI Augmentation (0bac22a3ad1e)
 
-Four passes run 2026-11-17 07:12 with gemini-3.1-pro-preview, prompt version 810861b1ac+afbb8492d2; 57,757 input and 100,289 output tokens, about $1.32. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-17 23:38 with gemini-3.1-pro-preview, prompt version 810861b1ac+afbb8492d2; 57,757 input and 100,289 output tokens, about $1.32. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -691,7 +691,7 @@ Placeholder figure without data
 | T2 | C |  | Task quality (Hybrid score) | by Trustingness |  | reference | ✓ |  |  |  |  |  |  | text |
 | T2 | T1 | C | Task quality (Hybrid score) | by Trustingness |  | main | ✓ |  |  |  | -.147 |  | 0.029 | text |
 
-### Checks: 3 failing, 30 warnings
+### Checks: 3 failing, 31 warnings
 
 - **fail** `tasks[0].arms[2].n_arm` number_not_in_quote: n_arm = 162 does not appear in its quote
 - **fail** `tasks[0].results[1]` sign_disagrees: effect_value 1.9 has the opposite sign of mean difference -1.9
@@ -724,6 +724,7 @@ Placeholder figure without data
 - **warn** `tasks[1].results[7].effect:n_obs` n_not_in_quote: n_obs = 219 is not in the quote (counts are often stated elsewhere)
 - **warn** `tasks[1].results[9].effect:n_obs` n_not_in_quote: n_obs = 219 is not in the quote (counts are often stated elsewhere)
 - **warn** `tasks[1].results[11].effect:n_obs` n_not_in_quote: n_obs = 219 is not in the quote (counts are often stated elsewhere)
+- **warn** `tasks[0].results[7].effect_value` effect_vs_means: a raw difference of 0.97 but the means 4.82 vs 3.74 differ by 1.08
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on O3
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on O4
 

@@ -1,6 +1,6 @@
 # Split extraction, a trial — Optimizing academic engagement and mental health through AI: an experimental study on LLM integration in higher education (2e959fec8acd)
 
-Four passes run 2026-11-17 07:39 with gemini-3.1-pro-preview, prompt version 810861b1ac+afbb8492d2; 123,630 input and 74,558 output tokens, about $1.14. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-17 23:40 with gemini-3.1-pro-preview, prompt version 810861b1ac+afbb8492d2; 123,630 input and 74,558 output tokens, about $1.14. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -391,7 +391,7 @@ Cells found on the page: 15/15 (table_cells).
 | T1 | T1 | C | Academic engagement | full sample |  | supporting |  |  | 13.74 |  |  |  |  | TABLE /six.tnum, col Mean, row Unguided LLM use |
 | T1 | T1 | C | Academic engagement | full sample |  | supporting |  |  |  |  | 0.21 |  |  | text |
 
-### Checks: 4 failing, 57 warnings
+### Checks: 4 failing, 58 warnings
 
 - **fail** `study.sample_size` number_not_in_quote: sample_size = 246 does not appear in its quote
 - **fail** `estimates[E1_2]` duplicate_source_cell: 2 estimates cite the same cell (TABLE /two.tnum, row 2, column 1): E1_2, E2_2
@@ -424,6 +424,8 @@ Cells found on the page: 15/15 (table_cells).
 - **warn** `tasks[0].results[30].effect:n_obs` n_not_in_quote: n_obs = 246 is not in the quote (counts are often stated elsewhere)
 - **warn** `tasks[0].results[31].effect:n_obs` n_not_in_quote: n_obs = 246 is not in the quote (counts are often stated elsewhere)
 - **warn** `tasks[0].results[32].effect:n_obs` number_on_page_not_in_quote: n_obs = 246 is on the cited page but not in the quote
+- **warn** `tasks[0].results[3].effect_value` implausible_smd: a standardised difference of 5.16: check the scale and the denominator
+- **warn** `tasks[0].results[10].effect_value` implausible_smd: a standardised difference of 3.83: check the scale and the denominator
 - **warn** `estimates[E1_2]` number_not_in_source_row: mean_ref = 109.61 is not in the cited row “Guided LLM use” nor its SE row
 - **warn** `estimates[E2_2]` number_not_in_source_row: mean_ref = 129.61 is not in the cited row “Guided LLM use” nor its SE row
 - **warn** `estimates[E3_2]` number_not_in_source_row: mean_ref = 109.61 is not in the cited row “Unguided LLM use” nor its SE row
@@ -448,11 +450,10 @@ Cells found on the page: 15/15 (table_cells).
 - **warn** `estimates[E1_1]` ci_se_inconsistent: (ci_high − ci_low)/(2·se) = 2.41
 - **warn** `estimates[E2_1]` ci_se_inconsistent: (ci_high − ci_low)/(2·se) = 2.41
 - **warn** `estimates[E3_1]` ci_se_inconsistent: (ci_high − ci_low)/(2·se) = 2.40
-- **warn** `estimates[E4_1]` ci_se_inconsistent: (ci_high − ci_low)/(2·se) = 2.45
-- **warn** `estimates[E5_1]` ci_se_inconsistent: (ci_high − ci_low)/(2·se) = 2.32
 - **warn** `estimates[E6_1]` ci_se_inconsistent: (ci_high − ci_low)/(2·se) = 2.50
 - **warn** `estimates[E7_1]` ci_se_inconsistent: (ci_high − ci_low)/(2·se) = 2.43
 - **warn** `estimates[E8_1]` ci_se_inconsistent: (ci_high − ci_low)/(2·se) = 2.40
+- **warn** `estimates[E8_1]` p_se_inconsistent: p = 0.093 but effect/se implies p between 0.0287 and 0.0345
 - **warn** `estimates[E9_1]` ci_se_inconsistent: (ci_high − ci_low)/(2·se) = 2.41
 
 ## Stability across runs (primary vs r2)

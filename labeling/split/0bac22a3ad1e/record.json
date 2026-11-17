@@ -7,8 +7,8 @@
  "prompt_hash": "810861b1ac",
  "run": null,
  "schema_hash": "b5ed1ca67c",
- "extracted_at": "2026-11-17 07:12",
- "rescored": false,
+ "extracted_at": "2026-11-17 23:38",
+ "rescored": true,
  "abstract_withheld": false,
  "n_tasks": 2,
  "n_arms": 5,
@@ -16,7 +16,7 @@
  "quotes_total": 170,
  "quotes_failed": 0,
  "issues_fail": 3,
- "issues_warn": 28,
+ "issues_warn": 29,
  "exhibit_coverage": {
   "coefficient_rows_in_use": 0,
   "referenced": 0,
@@ -155,7 +155,7 @@
      "quote": "write a short report analyzing the causes of declining local traditional markets and proposing solutions to revitalize them, comparable to the analytical tasks used in prior research (Noy & Zhang, 2023",
      "page": 5,
      "model_quote": "writing a short report analyzing the causes of declining local traditional markets and proposing solutions to revitalize them, comparable to the analytical tasks used in prior research (Noy & Zhang, 2023).",
-     "_check": "snapped"
+     "_check": "page"
     },
     "task_structure": {
      "value": "open_ended",
@@ -4814,8 +4814,7 @@
    "path": "tasks[0].soc_major_group",
    "quote": "write a short report analyzing the causes of declining local traditional markets and proposing solutions to revitalize them, comparable to the analytical tasks used in prior research (Noy & Zhang, 2023",
    "page": 5,
-   "check": "snapped",
-   "model_quote": "writing a short report analyzing the causes of declining local traditional markets and proposing solutions to revitalize them, comparable to the analytical tasks used in prior research (Noy & Zhang, 2023)."
+   "check": "page"
   },
   {
    "path": "tasks[0].task_structure",
@@ -5940,6 +5939,12 @@
    "code": "sign_disagrees",
    "severity": "fail",
    "message": "effect_value 1.87 has the opposite sign of mean difference -2"
+  },
+  {
+   "path": "tasks[0].results[7].effect_value",
+   "code": "effect_vs_means",
+   "severity": "warn",
+   "message": "a raw difference of 0.97 but the means 4.82 vs 3.74 differ by 1.08"
   },
   {
    "severity": "info",

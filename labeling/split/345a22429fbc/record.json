@@ -7,7 +7,7 @@
  "prompt_hash": "810861b1ac",
  "run": null,
  "schema_hash": "b5ed1ca67c",
- "extracted_at": "2026-11-17 04:57",
+ "extracted_at": "2026-11-17 23:40",
  "rescored": true,
  "abstract_withheld": true,
  "n_tasks": 1,
@@ -15,8 +15,8 @@
  "n_results": 28,
  "quotes_total": 86,
  "quotes_failed": 0,
- "issues_fail": 6,
- "issues_warn": 43,
+ "issues_fail": 7,
+ "issues_warn": 44,
  "exhibit_coverage": {
   "coefficient_rows_in_use": 9,
   "referenced": 5,
@@ -3184,6 +3184,12 @@
    "message": "sum of n_arm 729 exceeds sample_size 250"
   },
   {
+   "path": "tasks[0].results[19].effect_value",
+   "code": "sign_disagrees",
+   "severity": "fail",
+   "message": "a percent change of +60 but the means go from 3.9 to 1.5 (-61.5%): a reduction printed as a positive number"
+  },
+  {
    "severity": "warn",
    "path": "estimates[est_E1_main]",
    "code": "number_not_in_source_row",
@@ -3308,6 +3314,12 @@
    "path": "exhibits[Table 5].panels[0].header[3]",
    "code": "exhibit_column_unreferenced",
    "message": "column “Result/Impact” of Table 5 is never cited although the panel is in use"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[est_E5_main]",
+   "code": "sign_vs_text",
+   "message": "effect 60 but the sentence says it went down: “Process efficiency: teams reported an average 58–62% reduction in preparation time for innovation wo”"
   },
   {
    "path": "estimates[14]",

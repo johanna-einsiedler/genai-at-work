@@ -7,7 +7,7 @@
  "prompt_hash": "810861b1ac",
  "run": null,
  "schema_hash": "b5ed1ca67c",
- "extracted_at": "2026-11-17 04:57",
+ "extracted_at": "2026-11-17 23:42",
  "rescored": true,
  "abstract_withheld": true,
  "n_tasks": 5,
@@ -15,8 +15,8 @@
  "n_results": 36,
  "quotes_total": 290,
  "quotes_failed": 48,
- "issues_fail": 69,
- "issues_warn": 8,
+ "issues_fail": 73,
+ "issues_warn": 12,
  "exhibit_coverage": {
   "coefficient_rows_in_use": 16,
   "referenced": 16,
@@ -7088,6 +7088,30 @@
    "message": "sd = 72.96 does not appear in its quote"
   },
   {
+   "path": "tasks[0].results[4].effect_value",
+   "code": "sign_disagrees",
+   "severity": "fail",
+   "message": "a percent change of +24.1 but the means go from 160.69 to 122.0 (-24.1%): a reduction printed as a positive number"
+  },
+  {
+   "path": "tasks[1].results[4].effect_value",
+   "code": "sign_disagrees",
+   "severity": "fail",
+   "message": "a percent change of +32.1 but the means go from 69.72 to 47.59 (-31.7%): a reduction printed as a positive number"
+  },
+  {
+   "path": "tasks[2].results[4].effect_value",
+   "code": "sign_disagrees",
+   "severity": "fail",
+   "message": "a percent change of +21.1 but the means go from 37.24 to 29.41 (-21.0%): a reduction printed as a positive number"
+  },
+  {
+   "path": "tasks[3].results[4].effect_value",
+   "code": "sign_disagrees",
+   "severity": "fail",
+   "message": "a percent change of +11.8 but the means go from 244.41 to 215.69 (-11.8%): a reduction printed as a positive number"
+  },
+  {
    "severity": "warn",
    "path": "exhibits[Table 1].panels[0].header[1]",
    "code": "exhibit_column_unreferenced",
@@ -7145,7 +7169,13 @@
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T1 vs C4 on O1"
+   "message": "task T1: no estimand for T1 vs C4 on O2"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T1 vs C4 on O4"
   },
   {
    "severity": "info",
@@ -7157,31 +7187,13 @@
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T1 vs C4 on O2"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T1]",
-   "code": "grid_gap",
-   "message": "task T1: no estimand for T1 vs C4 on O4"
+   "message": "task T1: no estimand for T1 vs C4 on O1"
   },
   {
    "severity": "info",
    "path": "estimands[T2]",
    "code": "grid_gap",
    "message": "task T2: no estimand for T1 vs C on O11"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T2]",
-   "code": "grid_gap",
-   "message": "task T2: no estimand for T1 vs C4 on O1"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T2]",
-   "code": "grid_gap",
-   "message": "task T2: no estimand for T1 vs C4 on O3"
   },
   {
    "severity": "info",
@@ -7197,21 +7209,21 @@
   },
   {
    "severity": "info",
+   "path": "estimands[T2]",
+   "code": "grid_gap",
+   "message": "task T2: no estimand for T1 vs C4 on O3"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T2]",
+   "code": "grid_gap",
+   "message": "task T2: no estimand for T1 vs C4 on O1"
+  },
+  {
+   "severity": "info",
    "path": "estimands[T3]",
    "code": "grid_gap",
    "message": "task T3: no estimand for T2 vs C2 on O12"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T3]",
-   "code": "grid_gap",
-   "message": "task T3: no estimand for T2 vs C4 on O1"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T3]",
-   "code": "grid_gap",
-   "message": "task T3: no estimand for T2 vs C4 on O3"
   },
   {
    "severity": "info",
@@ -7227,21 +7239,21 @@
   },
   {
    "severity": "info",
+   "path": "estimands[T3]",
+   "code": "grid_gap",
+   "message": "task T3: no estimand for T2 vs C4 on O3"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T3]",
+   "code": "grid_gap",
+   "message": "task T3: no estimand for T2 vs C4 on O1"
+  },
+  {
+   "severity": "info",
    "path": "estimands[T4]",
    "code": "grid_gap",
    "message": "task T4: no estimand for T2 vs C2 on O13"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T4]",
-   "code": "grid_gap",
-   "message": "task T4: no estimand for T2 vs C4 on O1"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T4]",
-   "code": "grid_gap",
-   "message": "task T4: no estimand for T2 vs C4 on O3"
   },
   {
    "severity": "info",
@@ -7254,6 +7266,18 @@
    "path": "estimands[T4]",
    "code": "grid_gap",
    "message": "task T4: no estimand for T2 vs C4 on O4"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T4]",
+   "code": "grid_gap",
+   "message": "task T4: no estimand for T2 vs C4 on O3"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T4]",
+   "code": "grid_gap",
+   "message": "task T4: no estimand for T2 vs C4 on O1"
   },
   {
    "severity": "info",
@@ -7271,6 +7295,12 @@
    "severity": "info",
    "path": "estimands[T5]",
    "code": "grid_gap",
+   "message": "task T5: no estimand for T3 vs C4 on O5"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T5]",
+   "code": "grid_gap",
    "message": "task T5: no estimand for T3 vs C4 on O8"
   },
   {
@@ -7280,10 +7310,28 @@
    "message": "task T5: no estimand for T3 vs C4 on O9"
   },
   {
-   "severity": "info",
-   "path": "estimands[T5]",
-   "code": "grid_gap",
-   "message": "task T5: no estimand for T3 vs C4 on O5"
+   "severity": "warn",
+   "path": "estimates[E5_pct]",
+   "code": "sign_vs_text",
+   "message": "effect 24.1 but the sentence says it went down: “However, we found that AI assistance consistently induced large declines in the amount of time taken”"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[E6_pct]",
+   "code": "sign_vs_text",
+   "message": "effect 32.1 but the sentence says it went down: “However, we found that AI assistance consistently induced large declines in the amount of time taken”"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[E7_pct]",
+   "code": "sign_vs_text",
+   "message": "effect 21.1 but the sentence says it went down: “However, we found that AI assistance consistently induced large declines in the amount of time taken”"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[E8_pct]",
+   "code": "sign_vs_text",
+   "message": "effect 11.8 but the sentence says it went down: “However, we found that AI assistance consistently induced large declines in the amount of time taken”"
   },
   {
    "severity": "info",

@@ -7,16 +7,16 @@
  "prompt_hash": "810861b1ac",
  "run": null,
  "schema_hash": "b5ed1ca67c",
- "extracted_at": "2026-11-17 09:48",
- "rescored": false,
+ "extracted_at": "2026-11-17 23:46",
+ "rescored": true,
  "abstract_withheld": true,
  "n_tasks": 4,
  "n_arms": 9,
  "n_results": 22,
  "quotes_total": 187,
  "quotes_failed": 0,
- "issues_fail": 4,
- "issues_warn": 2,
+ "issues_fail": 8,
+ "issues_warn": 3,
  "exhibit_coverage": {
   "coefficient_rows_in_use": 0,
   "referenced": 0,
@@ -4391,6 +4391,36 @@
    "code": "number_on_page_not_in_quote",
    "severity": "warn",
    "message": "n = 6494 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[1].effect_value",
+   "code": "sign_disagrees",
+   "severity": "fail",
+   "message": "a percent change of +34.2 but the means go from 38 to 25 (-34.2%): a reduction printed as a positive number"
+  },
+  {
+   "path": "tasks[1].results[1].effect_value",
+   "code": "sign_disagrees",
+   "severity": "fail",
+   "message": "a percent change of +22.9 but the means go from 220.4 to 169.9 (-22.9%): a reduction printed as a positive number"
+  },
+  {
+   "path": "tasks[1].results[3].effect_value",
+   "code": "sign_disagrees",
+   "severity": "fail",
+   "message": "a percent change of +48.3 but the means go from 19.4 to 10.0 (-48.5%): a reduction printed as a positive number"
+  },
+  {
+   "path": "tasks[1].results[5].effect_value",
+   "code": "sign_disagrees",
+   "severity": "fail",
+   "message": "a percent change of +20.4 but the means go from 76.6 to 61.0 (-20.4%): a reduction printed as a positive number"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[est_e2]",
+   "code": "sign_vs_text",
+   "message": "effect 22.9 but the sentence says it went down: “Over the 6-month follow-up period from the time of intervention for each patient, the intervention w”"
   },
   {
    "severity": "info",

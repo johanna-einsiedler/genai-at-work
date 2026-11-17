@@ -1,6 +1,6 @@
 # Split extraction, a trial — AI Empowers the Teaching Reconstruction of “Introduction to Information Technology”: Practice Based on DeepSeek (19c9c16cc882)
 
-Four passes run 2026-11-17 07:33 with gemini-3.1-pro-preview, prompt version 810861b1ac+afbb8492d2; 58,686 input and 58,156 output tokens, about $0.82. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-17 23:39 with gemini-3.1-pro-preview, prompt version 810861b1ac+afbb8492d2; 58,686 input and 58,156 output tokens, about $0.82. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -463,7 +463,7 @@ The figure details the multi-dimensional verification framework of teaching effe
 | T3 | C3 |  | 系统设计能力达标率 | full sample |  | reference | ✓ |  | 41 |  |  |  |  | text |
 | T3 | T3 | C3 | 系统设计能力达标率 | full sample |  | main | ✓ |  | 68 |  |  |  |  | text |
 
-### Checks: 51 failing, 5 warnings
+### Checks: 51 failing, 9 warnings
 
 - **fail** `study.research_design` quote_not_found: quote not found in the PDF text (p. 5): "教育准实验研究的设计逻辑源于现实教学场景中难以实现完全随机分组的客观限制。……本研究采用非等效对照组前测– 后测设计。"
 - **fail** `study.identification_strategy` quote_not_found: quote not found in the PDF text (p. 5): "为控制混杂变量，采用协方差分析调整学生前期《信息技术导论》课程成绩差异"
@@ -521,6 +521,10 @@ The figure details the multi-dimensional verification framework of teaching effe
 - **warn** `exhibits[Table 3].panels[0].header[4]` exhibit_column_unreferenced: column “评分标准示例” of Table 3 is never cited although the panel is in use
 - **warn** `exhibits[Table 4].panels[0].rows[1]` exhibit_row_unreferenced: row “对照组” of Table 4 carries coefficients but no estimate cites it
 - **warn** `exhibits[Table 4].panels[0].header[1]` exhibit_column_unreferenced: column “操作总次数” of Table 4 is never cited although the panel is in use
+- **warn** `estimates[est_E3]` pm_unlabelled: a ± value with no SD or SE label in the table: check which it is before it enters a standardised difference
+- **warn** `estimates[est_E4]` pm_unlabelled: a ± value with no SD or SE label in the table: check which it is before it enters a standardised difference
+- **warn** `estimates[est_E5]` pm_unlabelled: a ± value with no SD or SE label in the table: check which it is before it enters a standardised difference
+- **warn** `estimates[est_E6]` pm_unlabelled: a ± value with no SD or SE label in the table: check which it is before it enters a standardised difference
 
 ## Stability across runs (primary vs r2)
 

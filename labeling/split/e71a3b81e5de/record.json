@@ -7,8 +7,8 @@
  "prompt_hash": "810861b1ac",
  "run": null,
  "schema_hash": "b5ed1ca67c",
- "extracted_at": "2026-11-17 09:51",
- "rescored": false,
+ "extracted_at": "2026-11-17 23:46",
+ "rescored": true,
  "abstract_withheld": true,
  "n_tasks": 1,
  "n_arms": 4,
@@ -16,7 +16,7 @@
  "quotes_total": 173,
  "quotes_failed": 0,
  "issues_fail": 9,
- "issues_warn": 28,
+ "issues_warn": 34,
  "exhibit_coverage": {
   "coefficient_rows_in_use": 25,
   "referenced": 13,
@@ -159,7 +159,7 @@
      "quote": "Residents in standardized training in internal medicine and surgery programs",
      "page": 2,
      "model_quote": "Resident physicians in standardized training in internal medicine and surgery programs",
-     "_check": "snapped"
+     "_check": "page"
     },
     "task_structure": {
      "value": "open_ended",
@@ -178,7 +178,7 @@
      "quote": "Completed at least 6 months of clini cal rotations; ③ Ability to write inpatient medical records independently",
      "page": 2,
      "model_quote": "Completed at least 6 months of clinical rotations; Ability to write inpatient medical records independently;",
-     "_check": "snapped"
+     "_check": "page"
     },
     "goal_path_specification": {
      "value": "Residents review historical cases and complete a structured inpatient medical record that includes history, physical exam, diagnosis, and treatment plan.",
@@ -6444,8 +6444,7 @@
    "path": "tasks[0].soc_major_group",
    "quote": "Residents in standardized training in internal medicine and surgery programs",
    "page": 2,
-   "check": "snapped",
-   "model_quote": "Resident physicians in standardized training in internal medicine and surgery programs"
+   "check": "page"
   },
   {
    "path": "tasks[0].task_structure",
@@ -6463,8 +6462,7 @@
    "path": "tasks[0].knowledge_education",
    "quote": "Completed at least 6 months of clini cal rotations; ③ Ability to write inpatient medical records independently",
    "page": 2,
-   "check": "snapped",
-   "model_quote": "Completed at least 6 months of clinical rotations; Ability to write inpatient medical records independently;"
+   "check": "page"
   },
   {
    "path": "tasks[0].goal_path_specification",
@@ -7624,6 +7622,12 @@
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
+   "message": "task T1: no estimand for T1 vs C on O11"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
    "message": "task T1: no estimand for T1 vs C on O13"
   },
   {
@@ -7636,7 +7640,7 @@
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T1 vs C on O11"
+   "message": "task T1: no estimand for T1 vs C2 on O11"
   },
   {
    "severity": "info",
@@ -7666,42 +7670,6 @@
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T1 vs C2 on O11"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T1]",
-   "code": "grid_gap",
-   "message": "task T1: no estimand for T1 vs C3 on O10"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T1]",
-   "code": "grid_gap",
-   "message": "task T1: no estimand for T1 vs C3 on O9"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T1]",
-   "code": "grid_gap",
-   "message": "task T1: no estimand for T1 vs C3 on O7"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T1]",
-   "code": "grid_gap",
-   "message": "task T1: no estimand for T1 vs C3 on O3"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T1]",
-   "code": "grid_gap",
-   "message": "task T1: no estimand for T1 vs C3 on O4"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T1]",
-   "code": "grid_gap",
    "message": "task T1: no estimand for T1 vs C3 on O2"
   },
   {
@@ -7714,7 +7682,13 @@
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T1 vs C3 on O8"
+   "message": "task T1: no estimand for T1 vs C3 on O7"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T1 vs C3 on O4"
   },
   {
    "severity": "info",
@@ -7726,13 +7700,73 @@
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
+   "message": "task T1: no estimand for T1 vs C3 on O10"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T1 vs C3 on O8"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T1 vs C3 on O3"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T1 vs C3 on O9"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
    "message": "task T1: no estimand for T1 vs C3 on O1"
   },
   {
    "severity": "warn",
-   "path": "estimates[E3_3]",
-   "code": "ci_se_inconsistent",
-   "message": "(ci_high − ci_low)/(2·se) = 1.89"
+   "path": "estimates[E4_1]",
+   "code": "pm_unlabelled",
+   "message": "a ± value with no SD or SE label in the table: check which it is before it enters a standardised difference"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[E5_1]",
+   "code": "pm_unlabelled",
+   "message": "a ± value with no SD or SE label in the table: check which it is before it enters a standardised difference"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[E6_1]",
+   "code": "pm_unlabelled",
+   "message": "a ± value with no SD or SE label in the table: check which it is before it enters a standardised difference"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[E7_1]",
+   "code": "pm_unlabelled",
+   "message": "a ± value with no SD or SE label in the table: check which it is before it enters a standardised difference"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[E8_1]",
+   "code": "pm_unlabelled",
+   "message": "a ± value with no SD or SE label in the table: check which it is before it enters a standardised difference"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[E34_1]",
+   "code": "pm_unlabelled",
+   "message": "a ± value with no SD or SE label in the table: check which it is before it enters a standardised difference"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[E35_1]",
+   "code": "pm_unlabelled",
+   "message": "a ± value with no SD or SE label in the table: check which it is before it enters a standardised difference"
   },
   {
    "path": "estimates[4]",

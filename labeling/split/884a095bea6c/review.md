@@ -1,6 +1,6 @@
 # Split extraction, a trial — Empowering Inclusive Work (884a095bea6c)
 
-Four passes run 2026-11-17 08:48 with gemini-3.1-pro-preview, prompt version 810861b1ac+afbb8492d2; 179,735 input and 126,395 output tokens, about $1.88. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-17 23:42 with gemini-3.1-pro-preview, prompt version 810861b1ac+afbb8492d2; 179,735 input and 126,395 output tokens, about $1.88. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -1326,20 +1326,20 @@ This figure examines how impacts of the TTS tool vary according to disability se
 - **fail** `estimates[E20_rob1]` effect_reported_mismatch: effect_value -2.6 is not in effect_reported “2 .6%”
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O_ENT
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O_OAT
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O_INC
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O_ATT
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O_LD
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O_OSH
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O_WD
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O_INCH
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O_DT
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O_HW
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O_PROF
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O_ORD
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O_INCH
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O_HO
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O_HWP
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O_PT
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O_BR
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O_WD
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O_PROF
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O_LD
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O_DT
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O_PT
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O_ATT
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O_INC
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O_HW
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O_OSH
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O_HWP
 - **warn** `estimates[E27_rob3]` duplicate_estimate: same numbers as E27_rob1 under estimand E27
 - **warn** `estimates[E28_rob3]` duplicate_estimate: same numbers as E28_rob1 under estimand E28
 

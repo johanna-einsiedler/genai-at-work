@@ -1,6 +1,6 @@
 # Split extraction, a trial — Partnering with Generative AI: Experimental Evaluation of Model-Led and Human-Led Interaction in Human-AI Co-Creation (21a66e7a8bf8)
 
-Four passes run 2026-11-17 04:56 with gemini-3.1-pro-preview, prompt version 810861b1ac+afbb8492d2; 197,093 input and 153,824 output tokens, about $2.24. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-17 23:39 with gemini-3.1-pro-preview, prompt version 810861b1ac+afbb8492d2; 197,093 input and 153,824 output tokens, about $2.24. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -1496,7 +1496,7 @@ Numbers found on the page: 5/5.
 | T2 | T4 | C10 | Perceived Cognitive Workload | full sample |  | main | ✓ |  | 57.14 | 17.91 |  |  |  | text |
 | T2 | T3 | C10 | Perceived Cognitive Workload | full sample |  | main | ✓ |  | 52.42 | 21.87 |  |  |  | text |
 
-### Checks: 48 failing, 237 warnings
+### Checks: 48 failing, 238 warnings
 
 - **fail** `tasks[0].arms[2].ai_role` quote_not_found: quote not found in the PDF text (p. 6): "LLM generated ideas using a one-shot prompt... after which participants could refine the model’s output"
 - **fail** `tasks[0].arms[5].n_arm` number_not_in_quote: n_arm = 96 does not appear in its quote

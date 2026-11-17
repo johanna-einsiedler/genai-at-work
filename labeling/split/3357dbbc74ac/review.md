@@ -1,6 +1,6 @@
 # Split extraction, a trial — Who Needs What Explanation? How User Traits Affect Explanation Effectiveness in AI-Assisted Decision-Making (3357dbbc74ac)
 
-Four passes run 2026-11-17 07:39 with gemini-3.1-pro-preview, prompt version 810861b1ac+afbb8492d2; 132,867 input and 101,485 output tokens, about $1.48. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-17 23:40 with gemini-3.1-pro-preview, prompt version 810861b1ac+afbb8492d2; 132,867 input and 101,485 output tokens, about $1.48. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -1268,7 +1268,7 @@ Bar chart showing reliance grouped by NFC.
 | T2 | C4 |  | Reliance | Full sample |  | reference | ✓ |  |  |  |  |  |  | text |
 | T2 | C5 | C4 | Reliance | Full sample |  | main | ✓ |  |  |  |  |  | 0.0232 | text |
 
-### Checks: 0 failing, 52 warnings
+### Checks: 0 failing, 51 warnings
 
 - **warn** `tasks[0].results[1].effect:p_value` number_on_page_not_in_quote: p_value = 0.694 is on the cited page but not in the quote
 - **warn** `exhibits[Table 1].panels[0].rows[1]` exhibit_row_unreferenced: row “Open. Score” of Table 1 carries coefficients but no estimate cites it
@@ -1321,7 +1321,6 @@ Bar chart showing reliance grouped by NFC.
 - **info** `estimands[T2]` grid_gap: task T2: no estimand for T3 vs C4 on O_Acc2
 - **info** `estimands[T2]` grid_gap: task T2: no estimand for T3 vs C6 on O_Trust
 - **info** `estimands[T2]` grid_gap: task T2: no estimand for T3 vs C6 on O_Reliance
-- **warn** `estimates[E34_1]` p_se_inconsistent: p = 0.0693 but effect/se implies p ≈ 0.137
 
 ## Stability across runs (primary vs r2)
 

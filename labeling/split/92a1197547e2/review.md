@@ -1,6 +1,6 @@
 # Split extraction, a trial — Generative AI and labour productivity: A quasi experiment on coding (92a1197547e2)
 
-Four passes run 2026-11-17 08:56 with gemini-3.1-pro-preview, prompt version 810861b1ac+afbb8492d2; 90,360 input and 97,447 output tokens, about $1.35. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-17 23:42 with gemini-3.1-pro-preview, prompt version 810861b1ac+afbb8492d2; 90,360 input and 97,447 output tokens, about $1.35. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -930,7 +930,7 @@ Note: 1 The number of requests per user is determined by the average number of t
 | T1 | C |  | Perceived usefulness of CodeFuse by task | Junior programmers |  | reference | ✓ |  |  |  |  |  |  | Table 6, panel Panel C: Perceived usefulness of CodeFuse by task (%) 3, col Junior programmers, row Handle simple programming tasks |
 | T1 | T1 | C | Perceived usefulness of CodeFuse by task | Junior programmers |  | main | ✓ |  | 54.12 |  |  |  |  | Table 6, panel Panel C: Perceived usefulness of CodeFuse by task (%) 3, col Junior programmers, row Handle simple programming tasks |
 
-### Checks: 0 failing, 303 warnings
+### Checks: 0 failing, 307 warnings
 
 - **warn** `tasks[0].results[1].effect:n_obs` number_on_page_not_in_quote: n_obs = 8533 is on the cited page but not in the quote
 - **warn** `tasks[0].results[2].effect:n_obs` number_on_page_not_in_quote: n_obs = 9324 is on the cited page but not in the quote

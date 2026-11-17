@@ -1,6 +1,6 @@
 # Split extraction, a trial — Lawyering in the Age of Artificial Intelligence (95494097f36a)
 
-Four passes run 2026-11-17 04:57 with gemini-3.1-pro-preview, prompt version 810861b1ac+afbb8492d2; 228,223 input and 98,226 output tokens, about $1.64. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-17 23:42 with gemini-3.1-pro-preview, prompt version 810861b1ac+afbb8492d2; 228,223 input and 98,226 output tokens, about $1.64. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -889,7 +889,7 @@ Distribution curve of differences in mean time taken.
 | T4 | C2 |  | Slope of GPT-4 on Performance (Grade) | full sample |  | reference | ✓ |  | 0.32 |  |  |  |  | Table 4, col Difference (95% CI), row Client Memo |
 | T4 | T2 | C2 | Slope of GPT-4 on Performance (Grade) | full sample |  | main | ✓ |  | 0.29 |  | 0.03 |  |  | Table 4, col Difference (95% CI), row Client Memo |
 
-### Checks: 63 failing, 33 warnings
+### Checks: 67 failing, 37 warnings
 
 - **fail** `tasks[0].arms[2].sample_population` quote_not_found: quote not found in the PDF text (p. 1): "None"
 - **fail** `tasks[0].arms[2].sample_population_type` quote_not_found: quote not found in the PDF text (p. 1): "None"
@@ -954,6 +954,10 @@ Distribution curve of differences in mean time taken.
 - **fail** `tasks[1].results[4].stats:sd` number_not_in_quote: sd = 31.09 does not appear in its quote
 - **fail** `tasks[2].results[4].stats:sd` number_not_in_quote: sd = 13.42 does not appear in its quote
 - **fail** `tasks[3].results[4].stats:sd` number_not_in_quote: sd = 72.96 does not appear in its quote
+- **fail** `tasks[0].results[4].effect_value` sign_disagrees: a percent change of +24.1 but the means go from 160.69 to 122.0 (-24.1%): a reduction printed as a positive number
+- **fail** `tasks[1].results[4].effect_value` sign_disagrees: a percent change of +32.1 but the means go from 69.72 to 47.59 (-31.7%): a reduction printed as a positive number
+- **fail** `tasks[2].results[4].effect_value` sign_disagrees: a percent change of +21.1 but the means go from 37.24 to 29.41 (-21.0%): a reduction printed as a positive number
+- **fail** `tasks[3].results[4].effect_value` sign_disagrees: a percent change of +11.8 but the means go from 244.41 to 215.69 (-11.8%): a reduction printed as a positive number
 - **warn** `exhibits[Table 1].panels[0].header[1]` exhibit_column_unreferenced: column “No GPT-4 (Std. Dev.)” of Table 1 is never cited although the panel is in use
 - **warn** `exhibits[Table 1].panels[0].header[2]` exhibit_column_unreferenced: column “With GPT-4 (Std. Dev.)” of Table 1 is never cited although the panel is in use
 - **warn** `exhibits[Table 2].panels[0].header[1]` exhibit_column_unreferenced: column “No GPT-4 (Std. Dev.)” of Table 2 is never cited although the panel is in use
@@ -963,30 +967,34 @@ Distribution curve of differences in mean time taken.
 - **warn** `exhibits[Table 4].panels[0].header[1]` exhibit_column_unreferenced: column “No GPT (95% CI)” of Table 4 is never cited although the panel is in use
 - **warn** `exhibits[Table 4].panels[0].header[2]` exhibit_column_unreferenced: column “With GPT (95% CI)” of Table 4 is never cited although the panel is in use
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O10
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C4 on O1
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C4 on O3
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C4 on O2
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C4 on O4
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C4 on O3
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C4 on O1
 - **info** `estimands[T2]` grid_gap: task T2: no estimand for T1 vs C on O11
-- **info** `estimands[T2]` grid_gap: task T2: no estimand for T1 vs C4 on O1
-- **info** `estimands[T2]` grid_gap: task T2: no estimand for T1 vs C4 on O3
 - **info** `estimands[T2]` grid_gap: task T2: no estimand for T1 vs C4 on O2
 - **info** `estimands[T2]` grid_gap: task T2: no estimand for T1 vs C4 on O4
+- **info** `estimands[T2]` grid_gap: task T2: no estimand for T1 vs C4 on O3
+- **info** `estimands[T2]` grid_gap: task T2: no estimand for T1 vs C4 on O1
 - **info** `estimands[T3]` grid_gap: task T3: no estimand for T2 vs C2 on O12
-- **info** `estimands[T3]` grid_gap: task T3: no estimand for T2 vs C4 on O1
-- **info** `estimands[T3]` grid_gap: task T3: no estimand for T2 vs C4 on O3
 - **info** `estimands[T3]` grid_gap: task T3: no estimand for T2 vs C4 on O2
 - **info** `estimands[T3]` grid_gap: task T3: no estimand for T2 vs C4 on O4
+- **info** `estimands[T3]` grid_gap: task T3: no estimand for T2 vs C4 on O3
+- **info** `estimands[T3]` grid_gap: task T3: no estimand for T2 vs C4 on O1
 - **info** `estimands[T4]` grid_gap: task T4: no estimand for T2 vs C2 on O13
-- **info** `estimands[T4]` grid_gap: task T4: no estimand for T2 vs C4 on O1
-- **info** `estimands[T4]` grid_gap: task T4: no estimand for T2 vs C4 on O3
 - **info** `estimands[T4]` grid_gap: task T4: no estimand for T2 vs C4 on O2
 - **info** `estimands[T4]` grid_gap: task T4: no estimand for T2 vs C4 on O4
+- **info** `estimands[T4]` grid_gap: task T4: no estimand for T2 vs C4 on O3
+- **info** `estimands[T4]` grid_gap: task T4: no estimand for T2 vs C4 on O1
 - **info** `estimands[T5]` grid_gap: task T5: no estimand for T3 vs C4 on O6
 - **info** `estimands[T5]` grid_gap: task T5: no estimand for T3 vs C4 on O7
+- **info** `estimands[T5]` grid_gap: task T5: no estimand for T3 vs C4 on O5
 - **info** `estimands[T5]` grid_gap: task T5: no estimand for T3 vs C4 on O8
 - **info** `estimands[T5]` grid_gap: task T5: no estimand for T3 vs C4 on O9
-- **info** `estimands[T5]` grid_gap: task T5: no estimand for T3 vs C4 on O5
+- **warn** `estimates[E5_pct]` sign_vs_text: effect 24.1 but the sentence says it went down: “However, we found that AI assistance consistently induced large declines in the amount of time taken”
+- **warn** `estimates[E6_pct]` sign_vs_text: effect 32.1 but the sentence says it went down: “However, we found that AI assistance consistently induced large declines in the amount of time taken”
+- **warn** `estimates[E7_pct]` sign_vs_text: effect 21.1 but the sentence says it went down: “However, we found that AI assistance consistently induced large declines in the amount of time taken”
+- **warn** `estimates[E8_pct]` sign_vs_text: effect 11.8 but the sentence says it went down: “However, we found that AI assistance consistently induced large declines in the amount of time taken”
 
 ## Stability across runs (primary vs r2)
 

@@ -1,6 +1,6 @@
 # Split extraction, a trial — Too Late to Prune: Generative AI, the Screen, and Team Creative Decisions (a2b5575a20df)
 
-Four passes run 2026-11-17 15:42 with gemini-3.1-pro-preview, prompt version 810861b1ac+afbb8492d2; 625,747 input and 245,098 output tokens, about $4.19. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-17 23:43 with gemini-3.1-pro-preview, prompt version 810861b1ac+afbb8492d2; 625,747 input and 245,098 output tokens, about $4.19. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -2643,7 +2643,7 @@ Numbers found on the page: 24/24.
 | T1 | T1 | C | AI-derived share of submission sentences shared in chat | full sample |  | main | ✓ |  |  |  | +0.517 |  | < 0.001 | Table G.4, panel Panel A, col C1 − C4, row of which shared in chat |
 | T1 | T4 | T1 | AI-derived share of submission sentences shared in chat | full sample |  | main | ✓ |  |  |  | −0.133 |  | 0.058 | Table G.4, panel Panel A, col C5 − C1, row of which shared in chat |
 
-### Checks: 144 failing, 401 warnings
+### Checks: 144 failing, 418 warnings
 
 - **fail** `tasks[0].results[182].effect` quote_not_found: quote not found in the PDF text (p. 41): "0.002 | The semantic dispersion of submissions rose by the same amount under both single-window conditions (0.033 and 0."
 - **fail** `tasks[0].results[220].effect` quote_not_found: quote not found in the PDF text (p. 44): "−0.075 | and −0.08 under the model panel (p = 0.77)."

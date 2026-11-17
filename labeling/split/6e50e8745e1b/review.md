@@ -1,6 +1,6 @@
 # Split extraction, a trial — The Heterogeneous Productivity Effects of Generative AI (6e50e8745e1b)
 
-Four passes run 2026-11-17 13:59 with gemini-3.1-pro-preview, prompt version 810861b1ac+afbb8492d2; 533,156 input and 317,879 output tokens, about $4.88. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-17 23:41 with gemini-3.1-pro-preview, prompt version 810861b1ac+afbb8492d2; 533,156 input and 317,879 output tokens, about $4.88. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -3094,7 +3094,7 @@ Effect on VPN queries and TOR usage
 | T3 | C2 |  | TOR bridge relay users | Overall |  | reference | ✓ |  |  |  |  |  |  | text |
 | T3 | T2 | C2 | TOR bridge relay users | Overall |  | main | ✓ |  |  |  | 9.4 |  |  | text |
 
-### Checks: 264 failing, 818 warnings
+### Checks: 264 failing, 819 warnings
 
 - **fail** `tasks[0].results[0].stats:mean` number_not_in_quote: mean = 0.2314 does not appear in its quote
 - **fail** `tasks[0].results[5].stats:mean` number_not_in_quote: mean = 0.2339 does not appear in its quote

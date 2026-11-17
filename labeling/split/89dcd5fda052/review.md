@@ -1,6 +1,6 @@
 # Split extraction, a trial — The efficiency-gain illusion: People underestimate the rate of AI use and overestimate its benefits on simple tasks (89dcd5fda052)
 
-Four passes run 2026-11-17 15:45 with gemini-3.1-pro-preview, prompt version 810861b1ac+afbb8492d2; 228,441 input and 163,796 output tokens, about $2.42. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-17 23:42 with gemini-3.1-pro-preview, prompt version 810861b1ac+afbb8492d2; 228,441 input and 163,796 output tokens, about $2.42. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -1886,10 +1886,12 @@ Numbers found on the page: 9/9.
 | T2 | C11 |  | Confidence | full sample |  | reference | ✓ |  |  |  |  |  |  | text |
 | T2 | T7 | C11 | Confidence | full sample |  | main | ✓ |  |  |  | -0.09 |  | <0.001 | text |
 
-### Checks: 39 failing, 297 warnings
+### Checks: 41 failing, 298 warnings
 
 - **fail** `tasks[0].results[4].effect:effect_value` number_not_in_quote: effect_value = 1.42 does not appear in its quote
 - **fail** `tasks[0].results[48]` sign_disagrees: effect_value 0.59 has the opposite sign of mean difference -0.59
+- **fail** `tasks[0].results[18].effect_value` sign_disagrees: a percent change of +58 but the means go from 97.1 to 41.4 (-57.4%): a reduction printed as a positive number
+- **fail** `tasks[0].results[22].effect_value` sign_disagrees: a percent change of +35 but the means go from 2.61 to 1.71 (-34.5%): a reduction printed as a positive number
 - **fail** `estimates[est_20]` source_cell_mismatch: effect -0.009 is not printed in the cited cell “-0.29” (Table C6, row “Easy”, column “AI | Est”)
 - **fail** `estimates[E25]` source_cell_mismatch: effect -0.04 is not printed in the cited cell “-0.32” (Table C6, row “Difficult”, column “Est”)
 - **fail** `estimates[E26]` source_cell_mismatch: effect 0.1 is not printed in the cited cell “-0.18” (Table C6, row “C1”, column “Est”)
@@ -1949,44 +1951,44 @@ Numbers found on the page: 9/9.
 - **warn** `exhibits[Table C7].panels[0].rows[11]` exhibit_row_unreferenced: row “insecure” of Table C7 carries coefficients but no estimate cites it
 - **warn** `exhibits[Table C7].panels[0].rows[17]` exhibit_row_unreferenced: row “insecure” of Table C7 carries coefficients but no estimate cites it
 - **warn** `exhibits[Table C7].panels[0].rows[23]` exhibit_row_unreferenced: row “insecure” of Table C7 carries coefficients but no estimate cites it
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O_Eff_Hur
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O_Eff_HW
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O_Effort
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O_Eff_MD
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O_Eff_Suc
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O_Eff_Hur
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O_Eff_Ins
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O_Effort
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O_Time
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O_Eff_Hur
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O_Eff_HW
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O_Effort
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O_Eff_MD
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O_Eff_HW
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O_Eff_MD
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O_Eff_Suc
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O_Eff_Hur
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O_Eff_Ins
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O_Effort
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O_Rate
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O_Time
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C3 on O_Eff_Hur
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C3 on O_Eff_HW
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C3 on O_Effort
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C3 on O_Eff_MD
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O_Eff_HW
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O_Eff_MD
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C3 on O_Eff_Suc
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C3 on O_Eff_Hur
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C3 on O_Eff_Ins
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C3 on O_Effort
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C3 on O_Rate
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C3 on O_Time
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C4 on O_Eff_Hur
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C4 on O_Eff_HW
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C4 on O_Effort
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C4 on O_Eff_MD
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C3 on O_Eff_HW
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C3 on O_Eff_MD
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C4 on O_Eff_Suc
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C4 on O_Eff_Hur
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C4 on O_Eff_Ins
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C4 on O_Effort
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C4 on O_Rate
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C4 on O_Time
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C5 on O_Eff_Hur
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C5 on O_Eff_HW
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C5 on O_Effort
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C5 on O_Eff_MD
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C4 on O_Eff_HW
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C4 on O_Eff_MD
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C5 on O_Eff_Suc
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C5 on O_Eff_Hur
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C5 on O_Eff_Ins
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C5 on O_Effort
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C5 on O_Rate
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C5 on O_Time
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C5 on O_Eff_HW
 - …
 
 ## Stability across runs (primary vs r2)

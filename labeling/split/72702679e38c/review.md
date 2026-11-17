@@ -1,6 +1,6 @@
 # Split extraction, a trial — Creative scar without generative AI: Individual creativity fails to sustain while homogeneity keeps climbing (72702679e38c)
 
-Four passes run 2026-11-17 08:37 with gemini-3.1-pro-preview, prompt version 810861b1ac+afbb8492d2; 134,870 input and 101,475 output tokens, about $1.49. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-17 23:41 with gemini-3.1-pro-preview, prompt version 810861b1ac+afbb8492d2; 134,870 input and 101,475 output tokens, about $1.49. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -967,7 +967,7 @@ Linguistic style similarity of divergent thinking and problem-solving tasks.
 | T3 | C2 |  | Linguistic style similarity (Task 3) | full sample | Day 6 | reference | ✓ |  | 63.57 |  |  |  |  | text |
 | T3 | T2 | C2 | Linguistic style similarity (Task 3) | full sample | Day 6 | main | ✓ |  | 209.0 |  |  |  | < .001 | text |
 
-### Checks: 10 failing, 3 warnings
+### Checks: 10 failing, 1 warnings
 
 - **fail** `tasks[0].results[24]` effect_outside_ci: effect_value lies outside its interval
 - **fail** `tasks[0].results[31]` effect_outside_ci: effect_value lies outside its interval
@@ -980,8 +980,6 @@ Linguistic style similarity of divergent thinking and problem-solving tasks.
 - **fail** `tasks[2].results[7]` effect_outside_ci: effect_value lies outside its interval
 - **fail** `tasks[2].results[9]` effect_outside_ci: effect_value lies outside its interval
 - **warn** `estimates[est_E3_main]` ci_se_inconsistent: (ci_high − ci_low)/(2·se) = 7.71
-- **warn** `estimates[est_E5_main]` ci_se_inconsistent: (ci_high − ci_low)/(2·se) = 1.83
-- **warn** `estimates[est_E23_main]` ci_se_inconsistent: (ci_high − ci_low)/(2·se) = 1.88
 
 ## Stability across runs (primary vs r2)
 

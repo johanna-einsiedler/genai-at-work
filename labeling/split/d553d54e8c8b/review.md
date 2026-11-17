@@ -1,6 +1,6 @@
 # Split extraction, a trial — The role of (voluntary) large language model use and individual needs in shaping work design (d553d54e8c8b)
 
-Four passes run 2026-11-17 09:44 with gemini-3.1-pro-preview, prompt version 810861b1ac+afbb8492d2; 95,520 input and 70,673 output tokens, about $1.04. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-17 23:45 with gemini-3.1-pro-preview, prompt version 810861b1ac+afbb8492d2; 95,520 input and 70,673 output tokens, about $1.04. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 

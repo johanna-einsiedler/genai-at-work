@@ -248,8 +248,13 @@ VALUES_DESC = ("The values workflow of the validation: for a random sample of re
 GATE_CODES = {"source_exhibit_unknown", "estimate_unknown_estimand", "task_count_differs", "duplicate_task_id", "duplicate_arm_id",
               "arm_unknown", "vs_arm_unknown"}            # an import no coder can work with: an estimate without an estimand, an unknown arm
 FLAG_CODES = {"number_not_in_quote", "source_cell_mismatch", "se_differs_from_table", "effect_reported_mismatch", "duplicate_source_cell",
-              "duplicate_estimate", "ci_se_inconsistent", "p_se_inconsistent", "n_obs_differs_from_table", "number_not_in_source_row",
-              "quote_not_found"}                          # what the coder of the values workflow should check first
+              "duplicate_estimate", "duplicate_numbers_across_estimands", "ci_se_inconsistent", "p_se_inconsistent", "stars_se_inconsistent",
+              "t_se_inconsistent", "p_ci_inconsistent", "n_obs_differs_from_table", "number_not_in_source_row", "quote_not_found",
+              "cell_text_mismatch", "sign_disagrees", "sign_vs_text", "ci_reversed", "effect_outside_ci", "p_out_of_range", "n_obs_below_n",
+              "se_nonpositive", "sd_negative", "n_nonpositive", "ratio_nonpositive", "percent_below_minus_100", "percent_as_proportion",
+              "percent_vs_means", "effect_vs_means", "implausible_smd", "implausible_g", "grim_inconsistent",
+              "sd_looks_like_se", "sd_below_se", "se_vs_sd_inconsistent", "pm_unlabelled", "sd_from_se_parentheses", "se_from_sd_parentheses"
+              }                                           # what the coder of the values workflow should check first (checks.py, pass_checks.py)
 IMPORT_BLOCKED = T.EXTRACTION / "metalens" / "import_blocked.csv"
 UNSTABLE_CELLS = T.EXTRACTION / "metalens" / "unstable_cells.csv"
 
@@ -267,12 +272,17 @@ def estimate_flags(sp):
         for j, r in enumerate(t.get("results") or []):
             by_path[f"tasks[{i}].results[{j}]"] = r
     out = {}
+    known = {r.get("estimate") or r.get("estimate_id") for r in by_path.values()}
     for iss in sp["record"].get("issues") or []:
+        if iss.get("code") not in FLAG_CODES:
+            continue
         m = re.match(r"(tasks\[\d+\]\.results\[\d+\])", iss.get("path") or "")
-        if m and iss.get("code") in FLAG_CODES:
+        if m:
             r = by_path.get(m.group(1)); eid = r and (r.get("estimate") or r.get("estimate_id"))
-            if eid:
-                out.setdefault(eid, set()).add(iss["code"].replace("_", " "))
+        else:                                              # the pass checks address the estimate by its id: estimates[<id>]
+            m = re.match(r"estimates\[([^\]]+)\]", iss.get("path") or ""); eid = m.group(1) if m else None
+        if eid and eid in known:
+            out.setdefault(eid, set()).add(iss["code"].replace("_", " "))
     for r in by_path.values():
         alt = ((r.get("_runs") or {}).get("alt") or {}); eid = r.get("estimate") or r.get("estimate_id")
         if eid and alt:

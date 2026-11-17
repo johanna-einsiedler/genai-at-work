@@ -1,6 +1,6 @@
 # Split extraction, a trial — how has the rise of Chatgpt impacted Github users? - analysing organisational user activity (7642112c2ede)
 
-Four passes run 2026-11-17 04:57 with gemini-3.1-pro-preview, prompt version 810861b1ac+afbb8492d2; 149,564 input and 61,877 output tokens, about $1.04. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-17 23:42 with gemini-3.1-pro-preview, prompt version 810861b1ac+afbb8492d2; 149,564 input and 61,877 output tokens, about $1.04. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -483,8 +483,11 @@ Graph showing regression coefficients over time. No transcribed labels to extrac
 | T1 | C |  | Coding efficiency (l_totalEvents) | Organization users on business days |  | reference | ✓ |  |  |  |  |  |  | Table 5, col Organization Users on Business days (3) l_totalEvents, row Italy_x_After_ban |
 | T1 | T1 | C | Coding efficiency (l_totalEvents) | Organization users on business days |  | main | ✓ |  |  |  | 0.1252*** | -0.0404 | ***p<0.01 | Table 5, col Organization Users on Business days (3) l_totalEvents, row Italy_x_After_ban |
 
-### Checks: 0 failing, 39 warnings
+### Checks: 3 failing, 39 warnings
 
+- **fail** `tasks[0].results[25].se` se_nonpositive: se = -0.0507
+- **fail** `tasks[0].results[27].se` se_nonpositive: se = -0.0685
+- **fail** `tasks[0].results[29].se` se_nonpositive: se = -0.0404
 - **warn** `tasks[0].results[1].effect:n_obs` number_on_page_not_in_quote: n_obs = 29008 is on the cited page but not in the quote
 - **warn** `tasks[0].results[1].effect:se` number_on_page_not_in_quote: se = 0.0363 is on the cited page but not in the quote
 - **warn** `tasks[0].results[3].effect:n_obs` number_on_page_not_in_quote: n_obs = 18858 is on the cited page but not in the quote

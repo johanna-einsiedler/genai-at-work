@@ -1,6 +1,6 @@
 # Split extraction, a trial — Generative AI as a Global Productivity Equalizer: Evidence from Cross-Country Experiments (97ec52b42321)
 
-Four passes run 2026-11-17 08:47 with gemini-3.1-pro-preview, prompt version 810861b1ac+afbb8492d2; 62,391 input and 86,003 output tokens, about $1.16. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-17 23:42 with gemini-3.1-pro-preview, prompt version 810861b1ac+afbb8492d2; 62,391 input and 86,003 output tokens, about $1.16. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -826,8 +826,9 @@ Self-reported confidence and perceived difficulty
 | T2 | C2 |  | Administrative task – Correct | Interaction (Country) |  | reference | ✓ |  |  |  |  |  |  | Table 5, col p-value, row Interaction (Country × Treatment) |
 | T2 | T2 | C2 | Administrative task – Correct | Interaction (Country) |  | main | ✓ |  |  |  |  |  | 0.31 | Table 5, col p-value, row Interaction (Country × Treatment) |
 
-### Checks: 0 failing, 50 warnings
+### Checks: 1 failing, 45 warnings
 
+- **fail** `tasks[0].results[10].effect_value` sign_disagrees: a percent change of +40.5 but the means go from 13.1 to 7.8 (-40.5%): a reduction printed as a positive number
 - **warn** `estimates[est_E8_main]` number_not_in_source_row: ci_low = 8.4 is not in the cited row “Composite score” nor its SE row
 - **warn** `estimates[est_E8_main]` number_not_in_source_row: ci_high = 15.4 is not in the cited row “Composite score” nor its SE row
 - **warn** `estimates[est_E8_main]` number_not_in_source_row: mean_treat = 84.4 is not in the cited row “Composite score” nor its SE row
@@ -844,14 +845,9 @@ Self-reported confidence and perceived difficulty
 - **info** `exhibits[Table 4].panels[0].rows[4]` exhibit_row_unreferenced: row “F-test for trend” of Table 4 carries coefficients but no estimate cites it
 - **warn** `exhibits[Table 5].panels[0].header[1]` exhibit_column_unreferenced: column “Control” of Table 5 is never cited although the panel is in use
 - **warn** `exhibits[Table 5].panels[0].header[2]` exhibit_column_unreferenced: column “GenAI” of Table 5 is never cited although the panel is in use
-- **warn** `estimates[est_E1_main]` ci_se_inconsistent: (ci_high − ci_low)/(2·se) = 1.90
 - **warn** `estimates[est_E3_main]` ci_se_inconsistent: (ci_high − ci_low)/(2·se) = 1.81
 - **warn** `estimates[est_E4_main]` ci_se_inconsistent: (ci_high − ci_low)/(2·se) = 1.82
 - **warn** `estimates[est_E5_main]` ci_se_inconsistent: (ci_high − ci_low)/(2·se) = 1.76
-- **warn** `estimates[est_E6_main]` ci_se_inconsistent: (ci_high − ci_low)/(2·se) = 1.85
-- **warn** `estimates[est_E8_main]` ci_se_inconsistent: (ci_high − ci_low)/(2·se) = 1.84
-- **warn** `estimates[est_E14_main]` ci_se_inconsistent: (ci_high − ci_low)/(2·se) = 1.88
-- **warn** `estimates[est_E20_main]` ci_se_inconsistent: (ci_high − ci_low)/(2·se) = 1.87
 - **warn** `estimates[9]` cell_text_mismatch: cell_as_printed '+11.9***' differs from the transcribed cell '+11.9*** (1.9)'
 - **warn** `estimates[10]` cell_text_mismatch: cell_as_printed '+11.6***' differs from the transcribed cell '+11.6*** (2.2)'
 - **warn** `estimates[11]` cell_text_mismatch: cell_as_printed '+17.9***' differs from the transcribed cell '+17.9*** (2.5)'

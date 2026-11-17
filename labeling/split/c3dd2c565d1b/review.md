@@ -1,6 +1,6 @@
 # Split extraction, a trial — Generative artificial intelligence produces differential academic outcomes across socioeconomic, linguistic, and disability contexts (c3dd2c565d1b)
 
-Four passes run 2026-11-17 04:57 with gemini-3.1-pro-preview, prompt version 810861b1ac+afbb8492d2; 107,529 input and 76,218 output tokens, about $1.13. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-17 23:44 with gemini-3.1-pro-preview, prompt version 810861b1ac+afbb8492d2; 107,529 input and 76,218 output tokens, about $1.13. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -631,15 +631,16 @@ Figure visualizing intersectional effects, no printed numbers available in text 
 | T1 | C2 |  | Uncorrected errors in final submissions | students with no disadvantaged statuses |  | reference | ✓ |  |  |  |  |  |  | text |
 | T1 | T1 | C2 | Uncorrected errors in final submissions | students with no disadvantaged statuses |  | main | ✓ |  | 0.6 |  |  |  |  | text |
 
-### Checks: 1 failing, 6 warnings
+### Checks: 1 failing, 7 warnings
 
 - **fail** `tasks[0].arms[1].confidence.arm` low_confidence: Descriptive arm required by prompt format but absent as independent group in experimental design.
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O_UncorrectedErrors
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O_ErrorDetection
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O_Accessibility
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O_SelfEfficacy
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O_WritingQuality
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O_Time
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O_SelfEfficacy
+- **warn** `estimates[est_E7_1]` duplicate_numbers_across_estimands: the same numbers (effect_value = 2, mean_treat = 8.4, mean_ref = 6.4) under estimands E11, E7: est_E7_1, est_E11_1
 
 ## Stability across runs (primary vs r2)
 

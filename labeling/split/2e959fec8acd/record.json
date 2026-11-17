@@ -7,8 +7,8 @@
  "prompt_hash": "810861b1ac",
  "run": null,
  "schema_hash": "b5ed1ca67c",
- "extracted_at": "2026-11-17 07:39",
- "rescored": false,
+ "extracted_at": "2026-11-17 23:40",
+ "rescored": true,
  "abstract_withheld": true,
  "n_tasks": 1,
  "n_arms": 3,
@@ -16,7 +16,7 @@
  "quotes_total": 112,
  "quotes_failed": 0,
  "issues_fail": 4,
- "issues_warn": 57,
+ "issues_warn": 58,
  "exhibit_coverage": {
   "coefficient_rows_in_use": 15,
   "referenced": 15,
@@ -3778,6 +3778,18 @@
    "message": "n_obs = 246 is on the cited page but not in the quote"
   },
   {
+   "path": "tasks[0].results[3].effect_value",
+   "code": "implausible_smd",
+   "severity": "warn",
+   "message": "a standardised difference of 5.16: check the scale and the denominator"
+  },
+  {
+   "path": "tasks[0].results[10].effect_value",
+   "code": "implausible_smd",
+   "severity": "warn",
+   "message": "a standardised difference of 3.83: check the scale and the denominator"
+  },
+  {
    "severity": "warn",
    "path": "estimates[E1_2]",
    "code": "number_not_in_source_row",
@@ -3941,18 +3953,6 @@
   },
   {
    "severity": "warn",
-   "path": "estimates[E4_1]",
-   "code": "ci_se_inconsistent",
-   "message": "(ci_high − ci_low)/(2·se) = 2.45"
-  },
-  {
-   "severity": "warn",
-   "path": "estimates[E5_1]",
-   "code": "ci_se_inconsistent",
-   "message": "(ci_high − ci_low)/(2·se) = 2.32"
-  },
-  {
-   "severity": "warn",
    "path": "estimates[E6_1]",
    "code": "ci_se_inconsistent",
    "message": "(ci_high − ci_low)/(2·se) = 2.50"
@@ -3968,6 +3968,12 @@
    "path": "estimates[E8_1]",
    "code": "ci_se_inconsistent",
    "message": "(ci_high − ci_low)/(2·se) = 2.40"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[E8_1]",
+   "code": "p_se_inconsistent",
+   "message": "p = 0.093 but effect/se implies p between 0.0287 and 0.0345"
   },
   {
    "severity": "warn",

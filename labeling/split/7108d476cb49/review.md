@@ -1,6 +1,6 @@
 # Split extraction, a trial — Effectiveness of DeepSeek-Integrated Case-Based Collaborative Learning in Oncology Clerkship: A Mixed-Methods, Nonrandomized Quasi-Experimental Study (Preprint) (7108d476cb49)
 
-Four passes run 2026-11-17 08:17 with gemini-3.1-pro-preview, prompt version 810861b1ac+afbb8492d2; 92,598 input and 69,443 output tokens, about $1.02. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-17 23:41 with gemini-3.1-pro-preview, prompt version 810861b1ac+afbb8492d2; 92,598 input and 69,443 output tokens, about $1.02. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -411,7 +411,7 @@ Cells found on the page: 8/8 (table_cells).
 | T1 | T1 | C | Total aggregated score (Teaching satisfaction) | full sample |  | main | ✓ | 205 | 17.96 | 0.98 | 3.37 |  | <.001 | Table 4, row Total aggregated score |
 | T1 | T1 | C | Total aggregated score (Teaching satisfaction) | full sample |  | robustness |  |  |  |  | 3.36 |  | <.001 | text |
 
-### Checks: 1 failing, 37 warnings
+### Checks: 1 failing, 39 warnings
 
 - **fail** `tasks[0].arms[1].n_arm` quote_not_found: quote not found in the PDF text (p. 9): "batches 11 through 20 (n=205, 49.8%) formed the experimental group"
 - **warn** `tasks[0].results[0].stats:n` number_on_page_not_in_quote: n = 207 is on the cited page but not in the quote
@@ -430,6 +430,8 @@ Cells found on the page: 8/8 (table_cells).
 - **warn** `tasks[0].results[29].stats:n` number_on_page_not_in_quote: n = 205 is on the cited page but not in the quote
 - **warn** `tasks[0].results[30].stats:n` number_on_page_not_in_quote: n = 207 is on the cited page but not in the quote
 - **warn** `tasks[0].results[31].stats:n` number_on_page_not_in_quote: n = 205 is on the cited page but not in the quote
+- **warn** `tasks[0].results[4].sd` implausible_g: Hedges' g from the arms' means, SDs and n is 3.06: an SD this small beside the means is usually a standard error
+- **warn** `tasks[0].results[31].sd` implausible_g: Hedges' g from the arms' means, SDs and n is 3.25: an SD this small beside the means is usually a standard error
 - **warn** `estimates[E1_main]` number_not_in_source_row: ci_low = 10.52 is not in the cited row “Case discussion report” nor its SE row
 - **warn** `estimates[E1_main]` number_not_in_source_row: ci_high = 13.37 is not in the cited row “Case discussion report” nor its SE row
 - **warn** `estimates[E2_main]` number_not_in_source_row: ci_low = 12.4 is not in the cited row “MDT treatment plan” nor its SE row

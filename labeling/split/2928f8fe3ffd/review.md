@@ -1,6 +1,6 @@
 # Split extraction, a trial — Better Technology, Worse Motivation: Generative Artificial Intelligence’s Mediocrity Trap (2928f8fe3ffd)
 
-Four passes run 2026-11-17 04:56 with gemini-3.1-pro-preview, prompt version 810861b1ac+afbb8492d2; 82,962 input and 62,091 output tokens, about $0.91. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-17 23:40 with gemini-3.1-pro-preview, prompt version 810861b1ac+afbb8492d2; 82,962 input and 62,091 output tokens, about $0.91. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -349,8 +349,8 @@ Scatterplot showing within-creator change in time and quality
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O6
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O3
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O7
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O8
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O4
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O8
 
 ## Stability across runs (primary vs r2)
 

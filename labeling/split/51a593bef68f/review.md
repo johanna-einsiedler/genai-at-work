@@ -1,6 +1,6 @@
 # Split extraction, a trial — Beyond Code: The Multidimensional Impacts of Large Language Models in Software Development (51a593bef68f)
 
-Four passes run 2026-11-17 08:23 with gemini-3.1-pro-preview, prompt version 810861b1ac+afbb8492d2; 185,096 input and 135,788 output tokens, about $2.00. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-17 23:41 with gemini-3.1-pro-preview, prompt version 810861b1ac+afbb8492d2; 185,096 input and 135,788 output tokens, about $2.00. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -1742,7 +1742,7 @@ Graph of Google search trends.
 | T1 | C |  | Skill Acquisition (Number of new programming languages used) | full sample | Relative Week (+8) | reference | ✓ |  |  |  |  |  |  | Table 5, col (3) Skill Acquisition, row Relative Week (+8) |
 | T1 | T1 | C | Skill Acquisition (Number of new programming languages used) | full sample | Relative Week (+8) | main | ✓ |  |  |  | 1.077 | 0.111 |  | Table 5, col (3) Skill Acquisition, row Relative Week (+8) |
 
-### Checks: 55 failing, 243 warnings
+### Checks: 55 failing, 259 warnings
 
 - **fail** `tasks[0].results[5].effect:effect_value` number_not_in_quote: effect_value = -0.972 does not appear in its quote
 - **fail** `tasks[0].results[7].effect:effect_value` number_not_in_quote: effect_value = -1.096 does not appear in its quote

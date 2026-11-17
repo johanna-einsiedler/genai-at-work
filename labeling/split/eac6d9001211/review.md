@@ -1,6 +1,6 @@
 # Split extraction, a trial — Not Faster, but Better: Generative AI and Teacher Skill in Peru (eac6d9001211)
 
-Four passes run 2026-11-17 13:51 with gemini-3.1-pro-preview, prompt version 810861b1ac+afbb8492d2; 354,422 input and 286,143 output tokens, about $4.14. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-17 23:46 with gemini-3.1-pro-preview, prompt version 810861b1ac+afbb8492d2; 354,422 input and 286,143 output tokens, about $4.14. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -3138,7 +3138,7 @@ Cells found on the page: 60/60 (table_cells).
 | T3 | C3 |  | Price Bracket | full sample |  | reference | ✓ |  |  |  |  |  |  | TABLE A6, panel C. TaRL cross-randomization, col Price Bracket (6), row TaRL−Non-TaRL (p-value) |
 | T3 | T5 | C3 | Price Bracket | full sample |  | main | ✓ |  |  |  |  |  | 0.478 | TABLE A6, panel C. TaRL cross-randomization, col Price Bracket (6), row TaRL−Non-TaRL (p-value) |
 
-### Checks: 66 failing, 680 warnings
+### Checks: 66 failing, 681 warnings
 
 - **fail** `study.period_end_year` number_not_in_quote: period_end_year = 2025 does not appear in its quote
 - **fail** `tasks[0].results[4].stats:mean` number_not_in_quote: mean = 0.128 does not appear in its quote

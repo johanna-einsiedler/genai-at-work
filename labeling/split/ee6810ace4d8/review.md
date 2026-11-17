@@ -1,6 +1,6 @@
 # Split extraction, a trial — No Great Equalizer: Experimental Evidence on Productivity Effects of Generative AI Use in the UK Labor Market (ee6810ace4d8)
 
-Four passes run 2026-11-17 16:27 with gemini-3.1-pro-preview, prompt version 810861b1ac+afbb8492d2; 420,405 input and 252,225 output tokens, about $3.87. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-17 23:46 with gemini-3.1-pro-preview, prompt version 810861b1ac+afbb8492d2; 420,405 input and 252,225 output tokens, about $3.87. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -2754,7 +2754,7 @@ Schematic depiction of the usefulness of AI in relation to task complexity and a
 | T3 | C |  | Comprehension task Turnitin AI detection score | Full sample |  | reference | ✓ |  | 0.0 |  |  |  |  | Table S17, col Comprehension, row Mean |
 | T3 | T1 | C | Comprehension task Turnitin AI detection score | Full sample |  | main | ✓ |  | 13.5 |  |  |  |  | Table S17, col Comprehension, row Mean |
 
-### Checks: 6 failing, 639 warnings
+### Checks: 6 failing, 644 warnings
 
 - **fail** `tasks[2].results[59].effect:effect_value` number_not_in_quote: effect_value = 0.552 does not appear in its quote
 - **fail** `estimates[E1_S11]` duplicate_source_cell: 2 estimates cite the same cell (Table S11, row 0, column 2): E1_S11, E2_S11

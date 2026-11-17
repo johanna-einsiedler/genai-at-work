@@ -7,8 +7,8 @@
  "prompt_hash": "810861b1ac",
  "run": null,
  "schema_hash": "b5ed1ca67c",
- "extracted_at": "2026-11-17 07:50",
- "rescored": false,
+ "extracted_at": "2026-11-17 23:41",
+ "rescored": true,
  "abstract_withheld": true,
  "n_tasks": 2,
  "n_arms": 4,
@@ -16,7 +16,7 @@
  "quotes_total": 149,
  "quotes_failed": 0,
  "issues_fail": 0,
- "issues_warn": 25,
+ "issues_warn": 27,
  "exhibit_coverage": {
   "coefficient_rows_in_use": 4,
   "referenced": 2,
@@ -65,7 +65,7 @@
     "page": 2,
     "proposed": null,
     "model_quote": "Unlike prior studies that aggregate dyadic scores, we also isolate the human partner's responses to determine if generative AI responses affect the human's.",
-    "_check": "snapped"
+    "_check": "page"
    },
    "data_source": {
     "value": [
@@ -98,7 +98,7 @@
     "value": "yes",
     "quote": "This study was pre-registered on the Open Science Framework (OSF",
     "page": 3,
-    "model_quote": "This study was pre-registered on the Open Science Framework (OSF)",
+    "model_quote": "This study was pre-registered on the Open Science Framework (OSF",
     "_check": "snapped"
    },
    "incentivized": {
@@ -165,21 +165,21 @@
      "page": 4,
      "proposed": null,
      "model_quote": "The AUT measured divergent thinking by asking participants to generate as many creative uses as possible for an everyday object",
-     "_check": "snapped"
+     "_check": "page"
     },
     "soc_major_group": {
      "value": "not_applicable",
      "quote": "by asking participants to generate as many creative uses as possible for an everyday object",
      "page": 4,
      "model_quote": "The AUT measured divergent thinking by asking participants to generate as many creative uses as possible for an everyday object",
-     "_check": "snapped"
+     "_check": "page"
     },
     "task_structure": {
      "value": "open_ended",
      "quote": "by asking participants to generate as many creative uses as possible for an everyday object",
      "page": 4,
      "model_quote": "The AUT measured divergent thinking by asking participants to generate as many creative uses as possible for an everyday object",
-     "_check": "snapped"
+     "_check": "page"
     },
     "task_embodiment": {
      "value": "remote",
@@ -192,14 +192,14 @@
      "quote": "by asking participants to generate as many creative uses as possible for an everyday object",
      "page": 4,
      "model_quote": "The AUT measured divergent thinking by asking participants to generate as many creative uses as possible for an everyday object",
-     "_check": "snapped"
+     "_check": "page"
     },
     "goal_path_specification": {
      "value": "Participants must generate creative uses. There is no single correct answer, and they must rely on divergent thinking.",
      "quote": "by asking participants to generate as many creative uses as possible for an everyday object",
      "page": 4,
      "model_quote": "The AUT measured divergent thinking by asking participants to generate as many creative uses as possible for an everyday object",
-     "_check": "snapped"
+     "_check": "page"
     },
     "interdependence": {
      "value": "Participants took turns to generate ideas. The ideas themselves do not necessarily depend on the prior ideas, though they occur sequentially.",
@@ -4403,8 +4403,7 @@
    "path": "study.unit_of_analysis",
    "quote": "Unlike prior studies that aggregate dyadic scores, we also isolate the human partner's responses to determine if generative AI responses affect the C.K.Y. Lai",
    "page": 2,
-   "check": "snapped",
-   "model_quote": "Unlike prior studies that aggregate dyadic scores, we also isolate the human partner's responses to determine if generative AI responses affect the human's."
+   "check": "page"
   },
   {
    "path": "study.data_source",
@@ -4423,7 +4422,7 @@
    "quote": "This study was pre-registered on the Open Science Framework (OSF",
    "page": 3,
    "check": "snapped",
-   "model_quote": "This study was pre-registered on the Open Science Framework (OSF)"
+   "model_quote": "This study was pre-registered on the Open Science Framework (OSF"
   },
   {
    "path": "study.incentivized",
@@ -4447,22 +4446,19 @@
    "path": "tasks[0].task_label",
    "quote": "by asking participants to generate as many creative uses as possible for an everyday object",
    "page": 4,
-   "check": "snapped",
-   "model_quote": "The AUT measured divergent thinking by asking participants to generate as many creative uses as possible for an everyday object"
+   "check": "page"
   },
   {
    "path": "tasks[0].soc_major_group",
    "quote": "by asking participants to generate as many creative uses as possible for an everyday object",
    "page": 4,
-   "check": "snapped",
-   "model_quote": "The AUT measured divergent thinking by asking participants to generate as many creative uses as possible for an everyday object"
+   "check": "page"
   },
   {
    "path": "tasks[0].task_structure",
    "quote": "by asking participants to generate as many creative uses as possible for an everyday object",
    "page": 4,
-   "check": "snapped",
-   "model_quote": "The AUT measured divergent thinking by asking participants to generate as many creative uses as possible for an everyday object"
+   "check": "page"
   },
   {
    "path": "tasks[0].task_embodiment",
@@ -4474,15 +4470,13 @@
    "path": "tasks[0].knowledge_education",
    "quote": "by asking participants to generate as many creative uses as possible for an everyday object",
    "page": 4,
-   "check": "snapped",
-   "model_quote": "The AUT measured divergent thinking by asking participants to generate as many creative uses as possible for an everyday object"
+   "check": "page"
   },
   {
    "path": "tasks[0].goal_path_specification",
    "quote": "by asking participants to generate as many creative uses as possible for an everyday object",
    "page": 4,
-   "check": "snapped",
-   "model_quote": "The AUT measured divergent thinking by asking participants to generate as many creative uses as possible for an everyday object"
+   "check": "page"
   },
   {
    "path": "tasks[0].interdependence",
@@ -5355,6 +5349,18 @@
    "path": "exhibits[Table 3].panels[0].rows[11]",
    "code": "exhibit_row_unreferenced",
    "message": "row “Residual” of Table 3 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[est_E21_cov]",
+   "code": "p_se_inconsistent",
+   "message": "p = 0.045 but effect/se implies p between 4.13e-05 and 0.194"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[est_E27]",
+   "code": "p_se_inconsistent",
+   "message": "p = 0.018 but effect/se implies p between 0.0027 and 0.162"
   },
   {
    "path": "estimates[0]",

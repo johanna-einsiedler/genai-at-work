@@ -1,6 +1,6 @@
 # Split extraction, a trial — Generating creativity through ChatGPT: an empirical investigation in open innovation platforms (c0fbc23e20bc)
 
-Four passes run 2026-11-17 09:25 with gemini-3.1-pro-preview, prompt version 810861b1ac+afbb8492d2; 121,337 input and 83,336 output tokens, about $1.24. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-17 23:44 with gemini-3.1-pro-preview, prompt version 810861b1ac+afbb8492d2; 121,337 input and 83,336 output tokens, about $1.24. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -947,7 +947,7 @@ Multiple distribution line charts depicting before and after ChatGPT release.
 | T1 | C |  | Average length of comments users make on their own works | full sample |  | reference | ✓ |  |  |  |  |  |  | Table 7, col Ln(1 + Auth-CommLen), row Treat×post |
 | T1 | T1 | C | Average length of comments users make on their own works | full sample |  | main | ✓ |  |  |  | 0.468** | 0.153 | ** | Table 7, col Ln(1 + Auth-CommLen), row Treat×post |
 
-### Checks: 2 failing, 116 warnings
+### Checks: 2 failing, 120 warnings
 
 - **fail** `tasks[0].arms` n_arm_exceeds_sample: sum of n_arm 14035 exceeds sample_size 11048
 - **fail** `tasks[0].arms[1].ai_measure` not_in_options: 'other' is not a category of ai_measure

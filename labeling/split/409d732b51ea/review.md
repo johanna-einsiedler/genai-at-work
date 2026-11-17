@@ -1,6 +1,6 @@
 # Split extraction, a trial — Creative or uncreative partner: Comparing humans and AI in collaborative creative tasks (409d732b51ea)
 
-Four passes run 2026-11-17 07:50 with gemini-3.1-pro-preview, prompt version 810861b1ac+afbb8492d2; 128,276 input and 89,672 output tokens, about $1.33. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-17 23:41 with gemini-3.1-pro-preview, prompt version 810861b1ac+afbb8492d2; 128,276 input and 89,672 output tokens, about $1.33. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -659,7 +659,7 @@ Chart representing story length (elaboration) by condition and role.
 | T2 | C |  | Elaboration of short stories | Role B vs Role A |  | reference | ✓ |  |  |  |  |  |  | text |
 | T2 | T1 | C | Elaboration of short stories | Role B vs Role A |  | main | ✓ |  |  |  | 7.14 | 8.05 | 0.377 | text |
 
-### Checks: 0 failing, 25 warnings
+### Checks: 0 failing, 27 warnings
 
 - **warn** `tasks[0].results[0].effect:n_obs` number_on_page_not_in_quote: n_obs = 2970 is on the cited page but not in the quote
 - **warn** `tasks[0].results[2].effect:n_obs` number_on_page_not_in_quote: n_obs = 2970 is on the cited page but not in the quote
@@ -674,6 +674,8 @@ Chart representing story length (elaboration) by condition and role.
 - **warn** `tasks[0].results[31].effect:n_obs` number_on_page_not_in_quote: n_obs = 2066 is on the cited page but not in the quote
 - **warn** `exhibits[Table 2].panels[0].rows[12]` exhibit_row_unreferenced: row “Residual” of Table 2 carries coefficients but no estimate cites it
 - **warn** `exhibits[Table 3].panels[0].rows[11]` exhibit_row_unreferenced: row “Residual” of Table 3 carries coefficients but no estimate cites it
+- **warn** `estimates[est_E21_cov]` p_se_inconsistent: p = 0.045 but effect/se implies p between 4.13e-05 and 0.194
+- **warn** `estimates[est_E27]` p_se_inconsistent: p = 0.018 but effect/se implies p between 0.0027 and 0.162
 - **warn** `estimates[0]` cell_text_mismatch: cell_as_printed '0.065***' differs from the transcribed cell '  0.065*** (0.007)'
 - **warn** `estimates[1]` cell_text_mismatch: cell_as_printed '0.010' differs from the transcribed cell '0.010 (0.008)'
 - **warn** `estimates[2]` cell_text_mismatch: cell_as_printed '0.021**' differs from the transcribed cell '  0.021** (0.007)'

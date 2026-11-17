@@ -1,6 +1,6 @@
 # Split extraction, a trial — When Advanced AI Isn't Enough: Human Factors as Drivers of Success in Generative AI-Human Collaborations (edf2b6415e44)
 
-Four passes run 2026-11-17 10:13 with gemini-3.1-pro-preview, prompt version 810861b1ac+afbb8492d2; 249,310 input and 137,025 output tokens, about $2.14. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-17 23:46 with gemini-3.1-pro-preview, prompt version 810861b1ac+afbb8492d2; 249,310 input and 137,025 output tokens, about $2.14. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 

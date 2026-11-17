@@ -1,6 +1,6 @@
 # Split extraction, a trial — How Generative AI Impacts Content Engagement: Evidence from an Online Learning Platform (dcc8d850190c)
 
-Four passes run 2026-11-17 10:51 with gemini-3.1-pro-preview, prompt version 810861b1ac+afbb8492d2; 194,981 input and 159,195 output tokens, about $2.30. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-17 23:46 with gemini-3.1-pro-preview, prompt version 810861b1ac+afbb8492d2; 194,981 input and 159,195 output tokens, about $2.30. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -1911,7 +1911,7 @@ Screenshots for Choice, AI, and Human interfaces.
 | T5 | T13 |  | Perceived AI Detection Score | full sample |  | reference | ✓ |  | 7.38 |  |  |  |  | text |
 | T5 | T10 | T13 | Perceived AI Detection Score | full sample |  | main | ✓ |  | 6.71 |  |  |  | 0.001 | text |
 
-### Checks: 55 failing, 334 warnings
+### Checks: 55 failing, 335 warnings
 
 - **fail** `tasks[3].arms[5].ai_role` quote_not_found: quote not found in the PDF text (p. 28): "chose AI"
 - **fail** `tasks[3].arms[5].is_agentic` quote_not_found: quote not found in the PDF text (p. 28): "chose AI"
