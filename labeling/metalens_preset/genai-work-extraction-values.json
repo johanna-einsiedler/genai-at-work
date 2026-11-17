@@ -1,11 +1,11 @@
 {
   "format": 2,
   "id": "genai-work-extraction-values",
-  "version": 18,
+  "version": 19,
   "meta": {
-    "title": "GenAI at work — data extraction (Work experiments) — values v18",
+    "title": "GenAI at work — data extraction (Work experiments) — values",
     "tagline": "Study variables, tasks, arms and one result row per arm, measure, subgroup and horizon, every number with its quote and page.",
-    "description": "The values workflow of the validation: for a random sample of result units the model's structure is given; the coder confirms each estimand of the sampled units and verifies every estimate the model read against the cell it cites, accepting it as a row or marking it wrong, duplicate or not an estimate, and adds any estimate the paper reports for the unit that the model missed. Two coders per unit. Taxonomy schema b5ed1ca67c; codebook in labeling/codebook.md.",
+    "description": "The values workflow of the validation: for a random sample of result units the model's structure is given; the coder verifies every estimate the model read against the cell it cites, accepting it as a row or marking it wrong, duplicate or not an estimate, and adds any estimate the paper reports for the unit that the model missed. Two coders per unit. Taxonomy schema b5ed1ca67c; codebook in labeling/codebook.md.",
     "mode": "import",
     "hidden": false,
     "brands": [
@@ -2490,34 +2490,6 @@
       "layout": "stages",
       "items": "evidence_items",
       "stages": [
-        {
-          "id": "match",
-          "label": "Match",
-          "paper_fields": [
-            "model_estimands"
-          ],
-          "match": {
-            "table": "model_estimands",
-            "columns": {
-              "coder_task": {
-                "from": "entry",
-                "value": "task_id",
-                "label": "task_name"
-              },
-              "coder_arm": {
-                "from": "arms",
-                "value": "arm_id",
-                "label": "arm_label",
-                "skip_when": "is_baseline"
-              },
-              "coder_outcome": {
-                "from": "outcomes",
-                "value": "outcome_id",
-                "label": "outcome_name"
-              }
-            }
-          }
-        },
         {
           "id": "verify",
           "label": "Verify the estimates",

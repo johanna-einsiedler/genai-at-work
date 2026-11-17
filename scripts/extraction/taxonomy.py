@@ -761,7 +761,7 @@ STAGE_LETTERS = "abcdef"
 # (split_items: only items bearing on a shown field) follow this list.
 REVIEW_STAGES = ("design", "define", "label")
 LABELS_STAGES = ("design", "define", "label", "match")      # the labels workflow: the coder's structure and labels, then the alignment with the model's estimands
-VALUES_STAGES = ("match", "verify")                         # the values workflow: the model's structure, the coder confirms estimands and verifies estimates
+VALUES_STAGES = ("verify",)                               # the values workflow: the model's structure, the coder confirms estimands and verifies estimates
 PARKED = {"outcome_name", "how_measured", "outcome_unit", "outcome_direction", "outcome_type", "outcome_measured_on",
           "outcome_measure_kind", "countries", "n_arm"}                      # the arm's countries and people: out of the label stage (30 Oct)
 

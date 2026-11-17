@@ -57,7 +57,7 @@ PRESET_FILE = PRESET_DIR / f"{PRESET_ID}.json"
 IMPORT = T.EXTRACTION / "metalens" / "import"
 IMPORTED = T.EXTRACTION / "metalens" / "imported.csv"
 from ..paths import PDF_DIR as PDF  # noqa: E402
-PRESET_VERSION = 18         # bumped with every change of the taxonomy schema or the preset (18: the screening cells, the flags column, the labels and values presets)
+PRESET_VERSION = 19         # bumped with every change of the taxonomy schema or the preset (18: the screening cells, the flags column, the labels and values presets)
 
 
 def _field(v):
@@ -222,12 +222,13 @@ def write_preset():
     (PRESET_DIR / f"{PRESET_ID}-evidence.json").write_text(json.dumps(ev, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     (PRESET_DIR / f"{PRESET_ID}-evidence.prompt.md").write_text(note + prompt_md, encoding="utf-8")
     # the two validation workflows (17 Nov 2026): labels = the coder's structure and labels, blind, then the
-    # alignment with the model's estimands; values = the model's structure, the coder confirms the sampled
-    # units' estimands and verifies every estimate against its cell
+    # alignment with the model's estimands; values = the model's structure of the sampled units, one stage: the
+    # coder verifies every estimate against its cell (the estimands table stays out of sight, it only names the
+    # outcome an accepted row gets)
     for variant, stages_, desc in (("labels", T.LABELS_STAGES, LABELS_DESC), ("values", T.VALUES_STAGES, VALUES_DESC)):
         v = json.loads(json.dumps(spec))
         v["id"] = f"{PRESET_ID}-{variant}"
-        v["meta"]["title"] = f"{spec['meta']['title']} — {variant} v{PRESET_VERSION}"
+        v["meta"]["title"] = f"{spec['meta']['title']} — {variant}"          # the engine's label appends the version itself
         v["meta"]["description"] = desc + f" Taxonomy schema {T.schema_hash()}; codebook in labeling/codebook.md."
         v["display"]["review"] = {"layout": "stages", "items": "evidence_items", "stages": review_stages(stages_), "verify": "paper"}
         (PRESET_DIR / f"{PRESET_ID}-{variant}.json").write_text(json.dumps(v, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
@@ -238,9 +239,8 @@ LABELS_DESC = ("The labels workflow of the validation: the coder decides the thr
                "from the evidence alone (study design, the tasks with their arms and outcomes, the labels of each), without the model's "
                "values, then matches the model's list of estimands to their own units. Two coders per paper, independently.")
 VALUES_DESC = ("The values workflow of the validation: for a random sample of result units the model's structure is given; the coder "
-               "confirms each estimand of the sampled units and verifies every estimate the model read against the cell it cites, "
-               "accepting it as a row or marking it wrong, duplicate or not an estimate, and adds any estimate the paper reports for "
-               "the unit that the model missed. Two coders per unit.")
+               "verifies every estimate the model read against the cell it cites, accepting it as a row or marking it wrong, duplicate "
+               "or not an estimate, and adds any estimate the paper reports for the unit that the model missed. Two coders per unit.")
 
 
 # ------------------------------------------------------------------ the checks before import (layer A)
@@ -481,9 +481,10 @@ def units_from_file(path, rid):
                 for r in csv.DictReader(fh) if r.get("record_id") == rid and r.get("task_id") and str(r.get("sampled", "1")) in ("1", "True", "true")}
 
 
-def values_tasks(es, task_ids=None):
-    """The entries of a values import: the model's tasks (those of the sampled units), each with its arms and outcomes,
-    ids and labels filled, every other field empty; the coder confirms the estimands and verifies the estimates.
+def values_tasks(es, task_ids=None, outcome_ids=None):
+    """The entries of a values import: the model's tasks (those of the sampled units), each with its arms and the sampled
+    outcomes (every outcome of the task when `outcome_ids` is None), ids and labels filled, every other field empty; the
+    coder verifies the estimates.
     Returns (tasks, quotes): the quotes of the prefilled units as (quote, page, path, source) for the evidence rows."""
     empty = lambda level: {v["field"]: ([] if v["type"] == "table" else None) for v in T.by_level(level) if not v.get("hidden")}
     outs = {o["outcome_id"]: o for o in es.get("outcomes") or []}
@@ -508,7 +509,7 @@ def values_tasks(es, task_ids=None):
             if a.get("check") in FOUND and a.get("quote"):
                 quotes += [(a["quote"], a.get("page"), aat, "arm")] + [(a["quote"], a.get("page"), f"{aat}.{f}", "arm") for f in ("arm_label", "is_baseline", "control_type") if row.get(f) is not None]
             arms.append(row)
-        oids = {x["outcome_id"] for x in es.get("estimands") or [] if x["task_id"] == t["task_id"]}
+        oids = {x["outcome_id"] for x in es.get("estimands") or [] if x["task_id"] == t["task_id"] and (outcome_ids is None or x["outcome_id"] in outcome_ids)}
         outcomes = []
         for oid in sorted(oids):
             o = outs.get(oid) or {}; k = len(outcomes); oat = f"{at}.outcomes[{k}]"
@@ -607,7 +608,8 @@ def import_file(m, e, pages, summary=None, blind=False, evidence_only=False, spl
             rows.append({"estimand_id": e2["estimand_id"], "task": e2["task_id"], "arm": e2["arm_id"], "vs_arm": e2["vs_arm_id"],
                          "outcome": (outs.get(e2["outcome_id"]) or {}).get("measure") or e2["outcome_id"], "subgroup": e2.get("subgroup"),
                          "horizon": e2.get("horizon"), "exhibits": ", ".join(e2.get("exhibits") or []) or None,
-                         "match": None, "coder_task": e2["task_id"] if workflow == "values" else None,
+                         "match": "matched" if workflow == "values" else None,   # values: the structure is the model's; the table is not shown, it only names the outcome an accepted row gets
+                         "coder_task": e2["task_id"] if workflow == "values" else None,
                          "coder_arm": e2["arm_id"] if workflow == "values" else None,
                          "coder_outcome": e2["outcome_id"] if workflow == "values" else None, "note": None})
             if e2.get("check") in FOUND:
@@ -640,9 +642,11 @@ def import_file(m, e, pages, summary=None, blind=False, evidence_only=False, spl
         elif workflow == "values":                                        # the structure is the model's: the sampled tasks prefilled
             n_flag = sum(1 for r in rows if r.get("flags"))
             for g in meta["confidence"]:
-                meta["confidence"][g]["notes"] = (f"values: {len(rows)} estimates for the sampled units, {n_flag} flagged by the checks; "
-                                                  "confirm each estimand, then check the flagged cells against the PDF first")
-            tasks, quotes = values_tasks(es, sorted({u[0] for u in only_units}) if only_units else None)
+                meta["confidence"][g]["notes"] = (f"values: {len(rows)} estimates of the model for the sampled units, {n_flag} flagged by the checks. For each one, "
+                                                  "open the cell it cites in the PDF (the page tag): press + row when it is right, mark it wrong, duplicate or "
+                                                  "not_an_estimate with a note otherwise; check the flagged ones first. Then add a row for any estimate of these "
+                                                  "units the paper reports and the model missed, numbers as printed, with its source.")
+            tasks, quotes = values_tasks(es, sorted({u[0] for u in only_units}) if only_units else None, {u[1] for u in only_units} if only_units else None)
             for q, pg, path, src in quotes:
                 ev(q, pg, path, src)
         return {"paper_metadata": meta, "tasks": tasks, "evidence": evidence, "source_pdf": f"{m['record_id']}.pdf"}
