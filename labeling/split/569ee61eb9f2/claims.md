@@ -1,6 +1,6 @@
 # The abstract's claims — The Effects of Generative AI on High-Skilled Work: Evidence from Three Field Experiments with Software Developers (569ee61eb9f2)
 
-Two calls run 2026-11-17 06:57 with gemini-3.1-pro-preview, prompt version de773e57b5; 17,521 input and 7,635 output tokens, about $0.13. The abstract as printed in the PDF (p. 1, head); the introduction pp. 1–4 (9,127 characters, ending at heading: 2 Setting and Experiments), 49 sentences.
+Two calls run 2026-11-17 12:44 with gemini-3.1-pro-preview, prompt version de773e57b5; 17,521 input and 7,635 output tokens, about $0.13. The abstract as printed in the PDF (p. 1, head); the introduction pp. 1–4 (9,127 characters, ending at heading: 2 Setting and Experiments), 49 sentences.
 
 4 sentences, 2 results: 1 with a number, 1 without (0 given one by the introduction); 2 restated in the introduction. Against the record: 1 exact, 0 consistent, 1 partial, 0 none; 4/4 stated numbers printed in the mapped estimates.
 

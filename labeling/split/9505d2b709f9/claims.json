@@ -1,0 +1,497 @@
+{
+ "record_id": "9505d2b709f9",
+ "title": "Scaling Laws for Economic Productivity: Experimental Evidence in LLM-Assisted Consulting, Data Analyst, and Management Tasks",
+ "status": "done",
+ "at": "2026-11-17 12:55",
+ "model": "gemini-3.1-pro-preview",
+ "hash": "de773e57b5",
+ "usage": {
+  "input_tokens": 13099,
+  "output_tokens": 562,
+  "thinking_tokens": 4317
+ },
+ "cost": 0.084746,
+ "abstract": {
+  "source": "pdf",
+  "how": "anchored",
+  "page": 1,
+  "lines": [
+   8,
+   19
+  ],
+  "text": " This paper derives “Scaling Laws for Economic Impacts”- empirical relationships between the training compute of Large Language Models (LLMs) and professional productivity. In a preregistered experiment, over 500 consultants, data analysts, and managers completed professional tasks using one of 13 LLMs. We find that each year of model progress reduced task time by 8%, with 56% of gains driven by increased compute and 44% by algorithmic progress. However, productivity gains were significantly larger for non-agentic analytical tasks compared to agentic workflows requiring tool use. These findings suggest continued model scaling could boost U.S. productivity by approximately 20% over the next decade."
+ },
+ "intro": {
+  "lines": [
+   20,
+   110
+  ],
+  "pages": [
+   1,
+   4
+  ],
+  "how": "heading: 2 Related Literature",
+  "chars": 6015
+ },
+ "sentences": [
+  {
+   "id": "A1",
+   "page": 1,
+   "text": "This paper derives “Scaling Laws for Economic Impacts”- empirical relationships between the training compute of Large Language Models (LLMs) and professional productivity.",
+   "kind": "other",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A2",
+   "page": 1,
+   "text": "In a preregistered experiment, over 500 consultants, data analysts, and managers completed professional tasks using one of 13 LLMs.",
+   "kind": "method",
+   "numbers": [
+    "500",
+    "one",
+    "13"
+   ],
+   "has_number": true,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A3",
+   "page": 1,
+   "text": "We find that each year of model progress reduced task time by 8%, with 56% of gains driven by increased compute and 44% by algorithmic progress.",
+   "kind": "result",
+   "numbers": [
+    "8%",
+    "56%",
+    "44%"
+   ],
+   "has_number": true,
+   "intro": [
+    {
+     "id": "I14",
+     "page": 2,
+     "text": "First, we identify a robust ”calendar-time” scaling effect—which captures the aggregate of both factors—where each year of frontier model progress is associated with an 8% reduction in task completion time (p <0.05)."
+    },
+    {
+     "id": "I16",
+     "page": 2,
+     "text": "When decomposing these gains, we find that approximately 44% of the observed improvement is attributable to algorithmic progress over time, while the remainder is driven 2"
+    }
+   ],
+   "intro_has_number": true,
+   "note": "I16 implies the 56% as 'the remainder'.",
+   "estimate_ids": [
+    "est_15_3"
+   ],
+   "coverage": "partial",
+   "why": "est_15_3 exactly matches the 8% reduction in task time, but the record lacks estimates for the 56% and 44% breakdown of gains into compute and algorithmic progress.",
+   "number_checks": [
+    {
+     "number": "8%",
+     "value": 8.0,
+     "from": "abstract",
+     "found": "exact",
+     "in": "est_15_3",
+     "field": "effect_reported"
+    },
+    {
+     "number": "56%",
+     "value": 56.0,
+     "from": "abstract",
+     "found": null,
+     "in": null,
+     "field": null
+    },
+    {
+     "number": "44%",
+     "value": 44.0,
+     "from": "abstract",
+     "found": null,
+     "in": null,
+     "field": null
+    },
+    {
+     "number": "8%",
+     "value": 8.0,
+     "from": "I14",
+     "found": "exact",
+     "in": "est_15_3",
+     "field": "effect_reported"
+    },
+    {
+     "number": "0.05",
+     "value": 0.05,
+     "from": "I14",
+     "found": null,
+     "in": null,
+     "field": null
+    },
+    {
+     "number": "44%",
+     "value": 44.0,
+     "from": "I16",
+     "found": null,
+     "in": null,
+     "field": null
+    },
+    {
+     "number": "2",
+     "value": 2.0,
+     "from": "I16",
+     "found": null,
+     "in": null,
+     "field": null
+    }
+   ],
+   "unknown_estimate_ids": [],
+   "from_estimands": [],
+   "numbers_found": "2/7",
+   "flag": null
+  },
+  {
+   "id": "A4",
+   "page": 1,
+   "text": "However, productivity gains were significantly larger for non-agentic analytical tasks compared to agentic workflows requiring tool use.",
+   "kind": "result",
+   "numbers": [],
+   "has_number": false,
+   "intro": [
+    {
+     "id": "I20",
+     "page": 3,
+     "text": "However, we uncover significant heterogeneities in these gains across task types."
+    },
+    {
+     "id": "I21",
+     "page": 3,
+     "text": "While AI assistance delivered total earnings gains of$1.58 per minute on non-agentic, analytical tasks, the gain fell to just$0.34 per minute for ”agentic” tasks requiring multi-step interactions with external tools—a disparity significant at the 5% level (p= 0.043)."
+    }
+   ],
+   "intro_has_number": true,
+   "note": null,
+   "estimate_ids": [
+    "est_10_1",
+    "est_11_2",
+    "est_12_1"
+   ],
+   "coverage": "exact",
+   "why": "The introduction sentences state Total Earnings Per Minute gains of $1.58 for non-agentic tasks and $0.34 for agentic tasks, which exactly match est_11_2 and est_12_1 respectively, with est_10_1 confirming the significant disparity.",
+   "number_checks": [
+    {
+     "number": "1.58",
+     "value": 1.58,
+     "from": "I21",
+     "found": "exact",
+     "in": "est_11_2",
+     "field": "effect_reported"
+    },
+    {
+     "number": "0.34",
+     "value": 0.34,
+     "from": "I21",
+     "found": "exact",
+     "in": "est_12_1",
+     "field": "effect_reported"
+    },
+    {
+     "number": "5%",
+     "value": 5.0,
+     "from": "I21",
+     "found": "exact",
+     "in": "est_10_1",
+     "field": "text_quote"
+    },
+    {
+     "number": "0.043",
+     "value": 0.043,
+     "from": "I21",
+     "found": "exact",
+     "in": "est_10_1",
+     "field": "text_quote"
+    }
+   ],
+   "unknown_estimate_ids": [],
+   "from_estimands": [],
+   "numbers_found": "4/4",
+   "flag": null
+  },
+  {
+   "id": "A5",
+   "page": 1,
+   "text": "These findings suggest continued model scaling could boost U.S. productivity by approximately 20% over the next decade.",
+   "kind": "implication",
+   "numbers": [
+    "20%"
+   ],
+   "has_number": true,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  }
+ ],
+ "intro_sentences": [
+  {
+   "id": "I1",
+   "page": 1,
+   "text": "∗I gratefully acknowledge financial support from Coefficient Giving to conduct this research."
+  },
+  {
+   "id": "I2",
+   "page": 1,
+   "text": "The research described in this article was approved by the Yale Human Research Protection Program and was preregistered at the AEA RCT Registry (AEARCTR- 0013743)."
+  },
+  {
+   "id": "I3",
+   "page": 1,
+   "text": "We thank Yejun Yun for his invaluable research assistance on this experiment and Pascual Restrepo, Jasan Abaluck, and Tom Cunningham for comments and suggestions. †Yale University, Department of Economics: ali.merali@yale.edu 1 arXiv:2512.21316v1 [econ.GN] 24 Dec 2025"
+  },
+  {
+   "id": "I4",
+   "page": 2,
+   "text": "1 Introduction Between the release of GPT-2 in 2019 and the frontier models of 2025, the amount of compute used to train large language models (LLMs) increased by approximately four orders of magnitude."
+  },
+  {
+   "id": "I5",
+   "page": 2,
+   "text": "The machine learning literature has derived remarkably consistent ”scaling laws” from this explosion in resources, demonstrating that model performance—measured by cross-entropy loss—improves as a predictable power law of compute, data, and parameter size (Kaplan et al., 2020)."
+  },
+  {
+   "id": "I6",
+   "page": 2,
+   "text": "Yet, for economists and policymakers, the critical question remains unanswered: how does a reduction in a model’s mathematical loss translate into tangible economic productivity?"
+  },
+  {
+   "id": "I7",
+   "page": 2,
+   "text": "While the technological frontier is advancing rapidly, we possess little rigorous evidence on the elasticity of human professional output with respect to these model capabilities."
+  },
+  {
+   "id": "I8",
+   "page": 2,
+   "text": "To address this, we conducted a large-scale randomized controlled trial (RCT) involving over 500 professionals across three high-skill domains: management, data analysis, and consulting."
+  },
+  {
+   "id": "I9",
+   "page": 2,
+   "text": "Participants were tasked with completing complex workflows designed to be representative of their professions—ranging from strategic report writing and statistical hypothesis testing to tasks requiring multi-step tool use such as creating presentation slides or Gantt charts."
+  },
+  {
+   "id": "I10",
+   "page": 2,
+   "text": "Workers were randomly assigned to a control group or to a treatment group equipped with one of thirteen different LLMs, spanning various compute scales and release dates."
+  },
+  {
+   "id": "I11",
+   "page": 2,
+   "text": "We utilized high-powered incentives, including bonus payments that doubled base earnings for high-quality submissions as evaluated by expert peer graders."
+  },
+  {
+   "id": "I12",
+   "page": 2,
+   "text": "Our primary contribution is the derivation of ”Scaling Laws for Economic Impacts”—quantifying the relationship between model inputs and professional productivity."
+  },
+  {
+   "id": "I13",
+   "page": 2,
+   "text": "We decompose the progress of frontier AI into two distinct factors: the scaling of training compute and algorithmic innovation (e.g., architectural improvements and better training data)."
+  },
+  {
+   "id": "I14",
+   "page": 2,
+   "text": "First, we identify a robust ”calendar-time” scaling effect—which captures the aggregate of both factors—where each year of frontier model progress is associated with an 8% reduction in task completion time (p <0.05)."
+  },
+  {
+   "id": "I15",
+   "page": 2,
+   "text": "Second, isolating the effect of scale, we find that a tenfold (10x) increase in model training compute is associated with a 6.3% reduction in time taken."
+  },
+  {
+   "id": "I16",
+   "page": 2,
+   "text": "When decomposing these gains, we find that approximately 44% of the observed improvement is attributable to algorithmic progress over time, while the remainder is driven 2"
+  },
+  {
+   "id": "I17",
+   "page": 3,
+   "text": "We further establish the baseline ”AI premium” by pooling all treatment groups."
+  },
+  {
+   "id": "I18",
+   "page": 3,
+   "text": "Access to any AI model increased base Earnings Per Minute (EPM) by 81.3% (p= 0.001) and raised expert-assessed quality by 0.34 standard deviations."
+  },
+  {
+   "id": "I19",
+   "page": 3,
+   "text": "The compounding effects of speed and quality resulted in an 146% increase in Total Earnings Per Minute (TEPM), inclusive of performance bonuses with almost equal contributions for this increase coming from greater speed (52.6%) and higher quality (47.4%)."
+  },
+  {
+   "id": "I20",
+   "page": 3,
+   "text": "However, we uncover significant heterogeneities in these gains across task types."
+  },
+  {
+   "id": "I21",
+   "page": 3,
+   "text": "While AI assistance delivered total earnings gains of$1.58 per minute on non-agentic, analytical tasks, the gain fell to just$0.34 per minute for ”agentic” tasks requiring multi-step interactions with external tools—a disparity significant at the 5% level (p= 0.043)."
+  },
+  {
+   "id": "I22",
+   "page": 3,
+   "text": "This suggests that while current scaling paradigms are rapidly commoditizing analytical cognition, the productivity frontier for tasks requiring procedural agency currently remains significantly more resistant to automation 1."
+  },
+  {
+   "id": "I23",
+   "page": 3,
+   "text": "Next, we investigate scaling laws for quality."
+  },
+  {
+   "id": "I24",
+   "page": 3,
+   "text": "We find a striking divergence: while the quality of autonomous model output scales linearly with compute, the quality of human-assisted output remains stagnant across model generations."
+  },
+  {
+   "id": "I25",
+   "page": 3,
+   "text": "This implies that human users effectively cap the realized capabilities of frontier models, satisfying to a fixed quality threshold rather than maximizing the tool’s potential."
+  },
+  {
+   "id": "I26",
+   "page": 3,
+   "text": "Finally, we utilize these experimental elasticities within an aggregate growth framework (Acemoglu, 2024)."
+  },
+  {
+   "id": "I27",
+   "page": 3,
+   "text": "We estimate that continued model scaling could boost U.S. productivity by approximately 20% over the next decade, assuming marginal costs of inference remain low."
+  },
+  {
+   "id": "I28",
+   "page": 3,
+   "text": "This figure significantly exceeds prior conservative estimates by explicitly incorporating the dynamic gains from predictable advancements in model compute, rather than treating AI capabilities as fixed."
+  },
+  {
+   "id": "I29",
+   "page": 3,
+   "text": "The remainder of the paper is organized as follows."
+  },
+  {
+   "id": "I30",
+   "page": 3,
+   "text": "Section 2 reviews the related literature and Section 3 then outlines the experimental methodology."
+  },
+  {
+   "id": "I31",
+   "page": 3,
+   "text": "Section 4 presents the experimental results, establishing the baseline AI pre- 1An important caveat is that participants were restricted to standard chatbot interfaces with text-based input and output and limited tool access."
+  },
+  {
+   "id": "I32",
+   "page": 3,
+   "text": "Consequently, this design may underestimate the capabilities of current AI models, particularly regarding agentic tasks."
+  },
+  {
+   "id": "I33",
+   "page": 4,
+   "text": "mium, deriving the economic scaling laws, and decomposing the drivers of productivity growth."
+  },
+  {
+   "id": "I34",
+   "page": 4,
+   "text": "Section 5 utilizes these elasticities to estimate aggregate productivity gains for the U.S. economy and Section 6 then concludes."
+  },
+  {
+   "id": "I35",
+   "page": 4,
+   "text": "Regression outputs for all figures shown as well as supplementary regressions are available in Appendix A and all the tasks completed by experiment participants can be found in Appendix B."
+  }
+ ],
+ "estimates_claimed": {
+  "est_15_3": [
+   "A3"
+  ],
+  "est_10_1": [
+   "A4"
+  ],
+  "est_11_2": [
+   "A4"
+  ],
+  "est_12_1": [
+   "A4"
+  ]
+ },
+ "main_unclaimed": [
+  "est_1_1",
+  "est_2_1",
+  "est_3_1",
+  "est_4_1",
+  "est_5_1",
+  "est_6_1",
+  "est_7_1",
+  "est_8_1",
+  "est_9_1",
+  "est_11_1",
+  "est_13_1",
+  "est_14_1",
+  "est_15_1",
+  "est_16_1",
+  "est_17_1",
+  "est_18_1",
+  "est_19_1",
+  "est_20_1",
+  "est_21_1",
+  "est_22_1",
+  "est_23_1",
+  "est_24_1",
+  "est_25_1",
+  "est_26_1",
+  "est_27_1",
+  "est_28_1",
+  "est_29_1",
+  "est_30_1",
+  "est_31_1",
+  "est_32_1",
+  "est_33_1",
+  "est_34_1",
+  "est_35_1",
+  "est_36_1",
+  "est_37_1",
+  "est_38_1",
+  "est_39_1",
+  "est_40_1",
+  "est_41_1",
+  "est_42_1",
+  "est_43_1"
+ ],
+ "counts": {
+  "sentences": 5,
+  "results": 2,
+  "with_number": 1,
+  "without_number": 1,
+  "intro_gives_number": 1,
+  "restated": 2,
+  "exact": 1,
+  "consistent": 0,
+  "partial": 1,
+  "none": 0,
+  "numbers_stated": 11,
+  "numbers_found": 6
+ }
+}

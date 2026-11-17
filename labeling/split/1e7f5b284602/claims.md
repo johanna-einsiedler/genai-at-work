@@ -1,6 +1,6 @@
 # The abstract's claims — An eyecare foundation model for clinical assistance: a randomized controlled trial (1e7f5b284602)
 
-Two calls run 2026-11-17 06:54 with gemini-3.1-pro-preview, prompt version de773e57b5; 10,093 input and 6,215 output tokens, about $0.09. The abstract as printed in the PDF (p. 1, head); the introduction pp. 1–2 (2,290 characters, ending at heading: Analysis), 9 sentences.
+Two calls run 2026-11-17 12:30 with gemini-3.1-pro-preview, prompt version de773e57b5; 10,093 input and 6,215 output tokens, about $0.09. The abstract as printed in the PDF (p. 1, head); the introduction pp. 1–2 (2,290 characters, ending at heading: Analysis), 9 sentences.
 
 18 sentences, 4 results: 3 with a number, 1 without (0 given one by the introduction); 0 restated in the introduction. Against the record: 2 exact, 0 consistent, 1 partial, 1 none; 11/12 stated numbers printed in the mapped estimates.
 

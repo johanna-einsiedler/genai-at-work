@@ -1,0 +1,1230 @@
+{
+ "tasks": [
+  {
+   "quote": "Our empirical setting is a large East Coast healthcare system that implemented an ambient AI documentation tool across a broad set of outpatient clinics.",
+   "page": 7,
+   "task_id": "T1",
+   "name": "Outpatient clinical documentation",
+   "description": "Providers conducting outpatient clinical encounters and completing EHR documentation.",
+   "sample": "2,094 providers (physicians, advanced practice providers, residents/fellows) in a large East Coast healthcare system",
+   "check": "page"
+  }
+ ],
+ "arms": [
+  {
+   "quote": "This approach compares newly treated providers against a control group of 1,692 providers who never adopted the tool during the study window.",
+   "page": 15,
+   "arm_id": "C",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Control (Never-treated / Not-yet-treated)",
+   "is_reference": true,
+   "control_type": "no_ai_concurrent",
+   "treatment": "Standard manual clinical documentation without ambient AI.",
+   "sample": "Providers who never adopted the tool, plus pre-adoption periods of adopters.",
+   "n": 1692,
+   "n_quote": "a control group of 1,692 providers who never adopted the tool during the study window.",
+   "n_page": 15,
+   "check": "page",
+   "n_check": "page"
+  },
+  {
+   "quote": "The total study population consists of N=2,094 providers, of whom 402 adopted the AI tool during the observation window.",
+   "page": 12,
+   "arm_id": "T1",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Ambient AI tool",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "An ambient AI documentation tool that passively listens to patient-provider encounters and automatically generates a structured draft clinical note.",
+   "sample": "Providers who adopted the AI tool during the observation window.",
+   "n": 402,
+   "n_quote": "The total study population consists of N=2,094 providers, of whom 402 adopted the AI tool during the observation window.",
+   "n_page": 12,
+   "check": "page",
+   "n_check": "page"
+  }
+ ],
+ "outcomes": [
+  {
+   "quote": "Our primary dependent variable is the log-transformed monthly documentation time (log(NoteTime)).",
+   "page": 15,
+   "outcome_id": "O1",
+   "measure": "NoteTime",
+   "unit": "log minutes",
+   "direction": "down",
+   "how_measured": "Monthly minutes spent on clinical note documentation, extracted from the EHR system logs.",
+   "finding_type": "productivity_time",
+   "measure_kind": "duration",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "we evaluate outcomes that map directly to core operational constructs: time spent on note activities, total time in the EHR, after-hours documentation, and productivity measures tied to reimbursement, specifically relative value units (RVUs) and patient charges.",
+   "page": 3,
+   "outcome_id": "O2",
+   "measure": "SystemTime",
+   "unit": "log minutes",
+   "direction": "down",
+   "how_measured": "Monthly minutes spent active within the EHR system.",
+   "finding_type": "productivity_time",
+   "measure_kind": "duration",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "we evaluate outcomes that map directly to core operational constructs: time spent on note activities, total time in the EHR, after-hours documentation, and productivity measures tied to reimbursement, specifically relative value units (RVUs) and patient charges.",
+   "page": 3,
+   "outcome_id": "O3",
+   "measure": "PajamaTime",
+   "unit": "log minutes",
+   "direction": "down",
+   "how_measured": "Monthly minutes spent in the EHR outside of standard clinical hours.",
+   "finding_type": "productivity_time",
+   "measure_kind": "duration",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "we evaluate outcomes that map directly to core operational constructs: time spent on note activities, total time in the EHR, after-hours documentation, and productivity measures tied to reimbursement, specifically relative value units (RVUs) and patient charges.",
+   "page": 3,
+   "outcome_id": "O4",
+   "measure": "RVU",
+   "unit": "log RVUs",
+   "direction": "up",
+   "how_measured": "Monthly total Relative Value Units (RVUs) generated.",
+   "finding_type": "productivity_time",
+   "measure_kind": "output_count",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "we evaluate outcomes that map directly to core operational constructs: time spent on note activities, total time in the EHR, after-hours documentation, and productivity measures tied to reimbursement, specifically relative value units (RVUs) and patient charges.",
+   "page": 3,
+   "outcome_id": "O5",
+   "measure": "Charges",
+   "unit": "log dollars",
+   "direction": "up",
+   "how_measured": "Monthly clinical charges billed by the provider.",
+   "finding_type": "other",
+   "measure_kind": "other",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": "revenue",
+   "measure_kind_proposed": "revenue",
+   "check": "page"
+  }
+ ],
+ "estimands": [
+  {
+   "quote": "Detailed coefficients for the dynamic and aggregated effects are provided in Table 4.",
+   "page": 17,
+   "estimand_id": "E1",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Full sample",
+   "horizon": "Simple Aggregate",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In Outpatient clinical documentation, Ambient AI tool versus Control on NoteTime, for Full sample, at Simple Aggregate",
+   "check": "page"
+  },
+  {
+   "quote": "Detailed coefficients for the dynamic and aggregated effects are provided in Table 4.",
+   "page": 17,
+   "estimand_id": "E2",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Full sample",
+   "horizon": "Group Aggregate",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In Outpatient clinical documentation, Ambient AI tool versus Control on NoteTime, for Full sample, at Group Aggregate",
+   "check": "page"
+  },
+  {
+   "quote": "Detailed coefficients for the dynamic and aggregated effects are provided in Table 4.",
+   "page": 17,
+   "estimand_id": "E3",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Full sample",
+   "horizon": "Dynamic Aggregate",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In Outpatient clinical documentation, Ambient AI tool versus Control on NoteTime, for Full sample, at Dynamic Aggregate",
+   "check": "page"
+  },
+  {
+   "quote": "Detailed coefficients for the dynamic and aggregated effects are provided in Table 4.",
+   "page": 17,
+   "estimand_id": "E4",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Full sample",
+   "horizon": "Month -14",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4",
+    "Figure 3"
+   ],
+   "statement": "In Outpatient clinical documentation, Ambient AI tool versus Control on NoteTime, for Full sample, at Month -14",
+   "check": "page"
+  },
+  {
+   "quote": "Detailed coefficients for the dynamic and aggregated effects are provided in Table 4.",
+   "page": 17,
+   "estimand_id": "E5",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Full sample",
+   "horizon": "Month -13",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4",
+    "Figure 3"
+   ],
+   "statement": "In Outpatient clinical documentation, Ambient AI tool versus Control on NoteTime, for Full sample, at Month -13",
+   "check": "page"
+  },
+  {
+   "quote": "Detailed coefficients for the dynamic and aggregated effects are provided in Table 4.",
+   "page": 17,
+   "estimand_id": "E6",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Full sample",
+   "horizon": "Month -12",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4",
+    "Figure 3"
+   ],
+   "statement": "In Outpatient clinical documentation, Ambient AI tool versus Control on NoteTime, for Full sample, at Month -12",
+   "check": "page"
+  },
+  {
+   "quote": "Detailed coefficients for the dynamic and aggregated effects are provided in Table 4.",
+   "page": 17,
+   "estimand_id": "E7",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Full sample",
+   "horizon": "Month -11",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4",
+    "Figure 3"
+   ],
+   "statement": "In Outpatient clinical documentation, Ambient AI tool versus Control on NoteTime, for Full sample, at Month -11",
+   "check": "page"
+  },
+  {
+   "quote": "Detailed coefficients for the dynamic and aggregated effects are provided in Table 4.",
+   "page": 17,
+   "estimand_id": "E8",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Full sample",
+   "horizon": "Month -10",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4",
+    "Figure 3"
+   ],
+   "statement": "In Outpatient clinical documentation, Ambient AI tool versus Control on NoteTime, for Full sample, at Month -10",
+   "check": "page"
+  },
+  {
+   "quote": "Detailed coefficients for the dynamic and aggregated effects are provided in Table 4.",
+   "page": 17,
+   "estimand_id": "E9",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Full sample",
+   "horizon": "Month -9",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4",
+    "Figure 3"
+   ],
+   "statement": "In Outpatient clinical documentation, Ambient AI tool versus Control on NoteTime, for Full sample, at Month -9",
+   "check": "page"
+  },
+  {
+   "quote": "Detailed coefficients for the dynamic and aggregated effects are provided in Table 4.",
+   "page": 17,
+   "estimand_id": "E10",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Full sample",
+   "horizon": "Month -8",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4",
+    "Figure 3"
+   ],
+   "statement": "In Outpatient clinical documentation, Ambient AI tool versus Control on NoteTime, for Full sample, at Month -8",
+   "check": "page"
+  },
+  {
+   "quote": "Detailed coefficients for the dynamic and aggregated effects are provided in Table 4.",
+   "page": 17,
+   "estimand_id": "E11",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Full sample",
+   "horizon": "Month -7",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4",
+    "Figure 3"
+   ],
+   "statement": "In Outpatient clinical documentation, Ambient AI tool versus Control on NoteTime, for Full sample, at Month -7",
+   "check": "page"
+  },
+  {
+   "quote": "Detailed coefficients for the dynamic and aggregated effects are provided in Table 4.",
+   "page": 17,
+   "estimand_id": "E12",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Full sample",
+   "horizon": "Month -6",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4",
+    "Figure 3"
+   ],
+   "statement": "In Outpatient clinical documentation, Ambient AI tool versus Control on NoteTime, for Full sample, at Month -6",
+   "check": "page"
+  },
+  {
+   "quote": "Detailed coefficients for the dynamic and aggregated effects are provided in Table 4.",
+   "page": 17,
+   "estimand_id": "E13",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Full sample",
+   "horizon": "Month -5",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4",
+    "Figure 3"
+   ],
+   "statement": "In Outpatient clinical documentation, Ambient AI tool versus Control on NoteTime, for Full sample, at Month -5",
+   "check": "page"
+  },
+  {
+   "quote": "Detailed coefficients for the dynamic and aggregated effects are provided in Table 4.",
+   "page": 17,
+   "estimand_id": "E14",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Full sample",
+   "horizon": "Month -4",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4",
+    "Figure 3"
+   ],
+   "statement": "In Outpatient clinical documentation, Ambient AI tool versus Control on NoteTime, for Full sample, at Month -4",
+   "check": "page"
+  },
+  {
+   "quote": "Detailed coefficients for the dynamic and aggregated effects are provided in Table 4.",
+   "page": 17,
+   "estimand_id": "E15",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Full sample",
+   "horizon": "Month -3",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4",
+    "Figure 3"
+   ],
+   "statement": "In Outpatient clinical documentation, Ambient AI tool versus Control on NoteTime, for Full sample, at Month -3",
+   "check": "page"
+  },
+  {
+   "quote": "Detailed coefficients for the dynamic and aggregated effects are provided in Table 4.",
+   "page": 17,
+   "estimand_id": "E16",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Full sample",
+   "horizon": "Month -2",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4",
+    "Figure 3"
+   ],
+   "statement": "In Outpatient clinical documentation, Ambient AI tool versus Control on NoteTime, for Full sample, at Month -2",
+   "check": "page"
+  },
+  {
+   "quote": "Detailed coefficients for the dynamic and aggregated effects are provided in Table 4.",
+   "page": 17,
+   "estimand_id": "E17",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Full sample",
+   "horizon": "Month -1",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4",
+    "Figure 3"
+   ],
+   "statement": "In Outpatient clinical documentation, Ambient AI tool versus Control on NoteTime, for Full sample, at Month -1",
+   "check": "page"
+  },
+  {
+   "quote": "Detailed coefficients for the dynamic and aggregated effects are provided in Table 4.",
+   "page": 17,
+   "estimand_id": "E18",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Full sample",
+   "horizon": "Month 0",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4",
+    "Figure 3"
+   ],
+   "statement": "In Outpatient clinical documentation, Ambient AI tool versus Control on NoteTime, for Full sample, at Month 0",
+   "check": "page"
+  },
+  {
+   "quote": "Detailed coefficients for the dynamic and aggregated effects are provided in Table 4.",
+   "page": 17,
+   "estimand_id": "E19",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Full sample",
+   "horizon": "Month 1",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4",
+    "Figure 3"
+   ],
+   "statement": "In Outpatient clinical documentation, Ambient AI tool versus Control on NoteTime, for Full sample, at Month 1",
+   "check": "page"
+  },
+  {
+   "quote": "Detailed coefficients for the dynamic and aggregated effects are provided in Table 4.",
+   "page": 17,
+   "estimand_id": "E20",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Full sample",
+   "horizon": "Month 2",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4",
+    "Figure 3"
+   ],
+   "statement": "In Outpatient clinical documentation, Ambient AI tool versus Control on NoteTime, for Full sample, at Month 2",
+   "check": "page"
+  },
+  {
+   "quote": "Detailed coefficients for the dynamic and aggregated effects are provided in Table 4.",
+   "page": 17,
+   "estimand_id": "E21",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Full sample",
+   "horizon": "Month 3",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4",
+    "Figure 3"
+   ],
+   "statement": "In Outpatient clinical documentation, Ambient AI tool versus Control on NoteTime, for Full sample, at Month 3",
+   "check": "page"
+  },
+  {
+   "quote": "Detailed coefficients for the dynamic and aggregated effects are provided in Table 4.",
+   "page": 17,
+   "estimand_id": "E22",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Full sample",
+   "horizon": "Month 4",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4",
+    "Figure 3"
+   ],
+   "statement": "In Outpatient clinical documentation, Ambient AI tool versus Control on NoteTime, for Full sample, at Month 4",
+   "check": "page"
+  },
+  {
+   "quote": "Detailed coefficients for the dynamic and aggregated effects are provided in Table 4.",
+   "page": 17,
+   "estimand_id": "E23",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Full sample",
+   "horizon": "Month 5",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4",
+    "Figure 3"
+   ],
+   "statement": "In Outpatient clinical documentation, Ambient AI tool versus Control on NoteTime, for Full sample, at Month 5",
+   "check": "page"
+  },
+  {
+   "quote": "Detailed coefficients for the dynamic and aggregated effects are provided in Table 4.",
+   "page": 17,
+   "estimand_id": "E24",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Full sample",
+   "horizon": "Month 6",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4",
+    "Figure 3"
+   ],
+   "statement": "In Outpatient clinical documentation, Ambient AI tool versus Control on NoteTime, for Full sample, at Month 6",
+   "check": "page"
+  },
+  {
+   "quote": "Detailed coefficients for the dynamic and aggregated effects are provided in Table 4.",
+   "page": 17,
+   "estimand_id": "E25",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Full sample",
+   "horizon": "Month 7",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4",
+    "Figure 3"
+   ],
+   "statement": "In Outpatient clinical documentation, Ambient AI tool versus Control on NoteTime, for Full sample, at Month 7",
+   "check": "page"
+  },
+  {
+   "quote": "Detailed coefficients for the dynamic and aggregated effects are provided in Table 4.",
+   "page": 17,
+   "estimand_id": "E26",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Full sample",
+   "horizon": "Month 8",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4",
+    "Figure 3"
+   ],
+   "statement": "In Outpatient clinical documentation, Ambient AI tool versus Control on NoteTime, for Full sample, at Month 8",
+   "check": "page"
+  },
+  {
+   "quote": "Detailed coefficients for the dynamic and aggregated effects are provided in Table 4.",
+   "page": 17,
+   "estimand_id": "E27",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Full sample",
+   "horizon": "Month 9",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4",
+    "Figure 3"
+   ],
+   "statement": "In Outpatient clinical documentation, Ambient AI tool versus Control on NoteTime, for Full sample, at Month 9",
+   "check": "page"
+  },
+  {
+   "quote": "Detailed coefficients for the dynamic and aggregated effects are provided in Table 4.",
+   "page": 17,
+   "estimand_id": "E28",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Full sample",
+   "horizon": "Month 10",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4",
+    "Figure 3"
+   ],
+   "statement": "In Outpatient clinical documentation, Ambient AI tool versus Control on NoteTime, for Full sample, at Month 10",
+   "check": "page"
+  },
+  {
+   "quote": "The results, summarized in Table 5, show that as providers increase tool usage across a larger share of their encounters, the benefits scale significantly.",
+   "page": 19,
+   "estimand_id": "E29",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "In Outpatient clinical documentation, Ambient AI tool versus Control on NoteTime, for Full sample",
+   "check": "page",
+   "contrast_type_model": "dose"
+  },
+  {
+   "quote": "The results, summarized in Table 5, show that as providers increase tool usage across a larger share of their encounters, the benefits scale significantly.",
+   "page": 19,
+   "estimand_id": "E30",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "Full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "In Outpatient clinical documentation, Ambient AI tool versus Control on SystemTime, for Full sample",
+   "check": "page",
+   "contrast_type_model": "dose"
+  },
+  {
+   "quote": "The results, summarized in Table 5, show that as providers increase tool usage across a larger share of their encounters, the benefits scale significantly.",
+   "page": 19,
+   "estimand_id": "E31",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "Full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "In Outpatient clinical documentation, Ambient AI tool versus Control on PajamaTime, for Full sample",
+   "check": "page",
+   "contrast_type_model": "dose"
+  },
+  {
+   "quote": "The results, summarized in Table 5, show that as providers increase tool usage across a larger share of their encounters, the benefits scale significantly.",
+   "page": 19,
+   "estimand_id": "E32",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "Full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "In Outpatient clinical documentation, Ambient AI tool versus Control on RVU, for Full sample",
+   "check": "page",
+   "contrast_type_model": "dose"
+  },
+  {
+   "quote": "The results, summarized in Table 5, show that as providers increase tool usage across a larger share of their encounters, the benefits scale significantly.",
+   "page": 19,
+   "estimand_id": "E33",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O5",
+   "subgroup": "Full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "In Outpatient clinical documentation, Ambient AI tool versus Control on Charges, for Full sample",
+   "check": "page",
+   "contrast_type_model": "dose"
+  },
+  {
+   "quote": "We evaluate the functional relationship between utilization intensity and documentation time using two complementary approaches... As shown in Figure 4(a)",
+   "page": 20,
+   "estimand_id": "E34",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 4"
+   ],
+   "statement": "In Outpatient clinical documentation, Ambient AI tool versus Control on NoteTime, for Full sample",
+   "check": "fragments",
+   "contrast_type_model": "dose"
+  },
+  {
+   "quote": "we also estimate a discretized specification where utilization is binned into quartiles. As illustrated in Figure 4(b)",
+   "page": 20,
+   "estimand_id": "E35",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Utilization quartile 0-13%",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 4"
+   ],
+   "statement": "In Outpatient clinical documentation, Ambient AI tool versus Control on NoteTime, for Utilization quartile 0-13%",
+   "check": "page",
+   "contrast_type_model": "dose"
+  },
+  {
+   "quote": "we also estimate a discretized specification where utilization is binned into quartiles. As illustrated in Figure 4(b)",
+   "page": 20,
+   "estimand_id": "E36",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Utilization quartile 13-42%",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 4"
+   ],
+   "statement": "In Outpatient clinical documentation, Ambient AI tool versus Control on NoteTime, for Utilization quartile 13-42%",
+   "check": "page",
+   "contrast_type_model": "dose"
+  },
+  {
+   "quote": "we also estimate a discretized specification where utilization is binned into quartiles. As illustrated in Figure 4(b)",
+   "page": 20,
+   "estimand_id": "E37",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Utilization quartile 42-68%",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 4"
+   ],
+   "statement": "In Outpatient clinical documentation, Ambient AI tool versus Control on NoteTime, for Utilization quartile 42-68%",
+   "check": "page",
+   "contrast_type_model": "dose"
+  },
+  {
+   "quote": "we also estimate a discretized specification where utilization is binned into quartiles. As illustrated in Figure 4(b)",
+   "page": 20,
+   "estimand_id": "E38",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Utilization quartile 68-100%",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 4"
+   ],
+   "statement": "In Outpatient clinical documentation, Ambient AI tool versus Control on NoteTime, for Utilization quartile 68-100%",
+   "check": "page",
+   "contrast_type_model": "dose"
+  },
+  {
+   "quote": "These results, detailed in Table 6 and visualized in Figure 5, show that while the tool is broadly effective, its operational impact is significantly shaped by the provider’s professional background",
+   "page": 22,
+   "estimand_id": "E39",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Experience 10-19 years vs 0-9 years",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 6"
+   ],
+   "statement": "In Outpatient clinical documentation, Ambient AI tool versus Control on NoteTime, for Experience 10-19 years vs 0-9 years",
+   "check": "page"
+  },
+  {
+   "quote": "These results, detailed in Table 6 and visualized in Figure 5, show that while the tool is broadly effective, its operational impact is significantly shaped by the provider’s professional background",
+   "page": 22,
+   "estimand_id": "E40",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Experience 20-29 years vs 0-9 years",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 6"
+   ],
+   "statement": "In Outpatient clinical documentation, Ambient AI tool versus Control on NoteTime, for Experience 20-29 years vs 0-9 years",
+   "check": "page"
+  },
+  {
+   "quote": "These results, detailed in Table 6 and visualized in Figure 5, show that while the tool is broadly effective, its operational impact is significantly shaped by the provider’s professional background",
+   "page": 22,
+   "estimand_id": "E41",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Experience 30-65 years vs 0-9 years",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 6"
+   ],
+   "statement": "In Outpatient clinical documentation, Ambient AI tool versus Control on NoteTime, for Experience 30-65 years vs 0-9 years",
+   "check": "page"
+  },
+  {
+   "quote": "These results, detailed in Table 6 and visualized in Figure 5, show that while the tool is broadly effective, its operational impact is significantly shaped by the provider’s professional background",
+   "page": 22,
+   "estimand_id": "E42",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Proficiency Moderate vs Low",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 6"
+   ],
+   "statement": "In Outpatient clinical documentation, Ambient AI tool versus Control on NoteTime, for Proficiency Moderate vs Low",
+   "check": "page"
+  },
+  {
+   "quote": "These results, detailed in Table 6 and visualized in Figure 5, show that while the tool is broadly effective, its operational impact is significantly shaped by the provider’s professional background",
+   "page": 22,
+   "estimand_id": "E43",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Proficiency High vs Low",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 6"
+   ],
+   "statement": "In Outpatient clinical documentation, Ambient AI tool versus Control on NoteTime, for Proficiency High vs Low",
+   "check": "page"
+  },
+  {
+   "quote": "These results, detailed in Table 6 and visualized in Figure 5, show that while the tool is broadly effective, its operational impact is significantly shaped by the provider’s professional background",
+   "page": 22,
+   "estimand_id": "E44",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Physician vs APP",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 6"
+   ],
+   "statement": "In Outpatient clinical documentation, Ambient AI tool versus Control on NoteTime, for Physician vs APP",
+   "check": "page"
+  },
+  {
+   "quote": "These results, detailed in Table 6 and visualized in Figure 5, show that while the tool is broadly effective, its operational impact is significantly shaped by the provider’s professional background",
+   "page": 22,
+   "estimand_id": "E45",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Resident/Fellow vs APP",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 6"
+   ],
+   "statement": "In Outpatient clinical documentation, Ambient AI tool versus Control on NoteTime, for Resident/Fellow vs APP",
+   "check": "page"
+  },
+  {
+   "quote": "These results, detailed in Table 6 and visualized in Figure 5, show that while the tool is broadly effective, its operational impact is significantly shaped by the provider’s professional background",
+   "page": 22,
+   "estimand_id": "E46",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Primary Care vs Non-Primary Care",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 6"
+   ],
+   "statement": "In Outpatient clinical documentation, Ambient AI tool versus Control on NoteTime, for Primary Care vs Non-Primary Care",
+   "check": "page"
+  },
+  {
+   "quote": "These results, detailed in Table 6 and visualized in Figure 5, show that while the tool is broadly effective, its operational impact is significantly shaped by the provider’s professional background",
+   "page": 22,
+   "estimand_id": "E47",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Experience 0-9 years",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 6",
+    "Figure 5"
+   ],
+   "statement": "In Outpatient clinical documentation, Ambient AI tool versus Control on NoteTime, for Experience 0-9 years",
+   "check": "page",
+   "contrast_type_model": "dose"
+  },
+  {
+   "quote": "These results, detailed in Table 6 and visualized in Figure 5, show that while the tool is broadly effective, its operational impact is significantly shaped by the provider’s professional background",
+   "page": 22,
+   "estimand_id": "E48",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Experience 10-19 years",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 5"
+   ],
+   "statement": "In Outpatient clinical documentation, Ambient AI tool versus Control on NoteTime, for Experience 10-19 years",
+   "check": "page",
+   "contrast_type_model": "dose"
+  },
+  {
+   "quote": "These results, detailed in Table 6 and visualized in Figure 5, show that while the tool is broadly effective, its operational impact is significantly shaped by the provider’s professional background",
+   "page": 22,
+   "estimand_id": "E49",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Experience 20-29 years",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 5"
+   ],
+   "statement": "In Outpatient clinical documentation, Ambient AI tool versus Control on NoteTime, for Experience 20-29 years",
+   "check": "page",
+   "contrast_type_model": "dose"
+  },
+  {
+   "quote": "These results, detailed in Table 6 and visualized in Figure 5, show that while the tool is broadly effective, its operational impact is significantly shaped by the provider’s professional background",
+   "page": 22,
+   "estimand_id": "E50",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Experience 30-65 years",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 5"
+   ],
+   "statement": "In Outpatient clinical documentation, Ambient AI tool versus Control on NoteTime, for Experience 30-65 years",
+   "check": "page",
+   "contrast_type_model": "dose"
+  },
+  {
+   "quote": "These results, detailed in Table 6 and visualized in Figure 5, show that while the tool is broadly effective, its operational impact is significantly shaped by the provider’s professional background",
+   "page": 22,
+   "estimand_id": "E51",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Low Proficiency",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 6",
+    "Figure 5"
+   ],
+   "statement": "In Outpatient clinical documentation, Ambient AI tool versus Control on NoteTime, for Low Proficiency",
+   "check": "page",
+   "contrast_type_model": "dose"
+  },
+  {
+   "quote": "These results, detailed in Table 6 and visualized in Figure 5, show that while the tool is broadly effective, its operational impact is significantly shaped by the provider’s professional background",
+   "page": 22,
+   "estimand_id": "E52",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Moderate Proficiency",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 5"
+   ],
+   "statement": "In Outpatient clinical documentation, Ambient AI tool versus Control on NoteTime, for Moderate Proficiency",
+   "check": "page",
+   "contrast_type_model": "dose"
+  },
+  {
+   "quote": "These results, detailed in Table 6 and visualized in Figure 5, show that while the tool is broadly effective, its operational impact is significantly shaped by the provider’s professional background",
+   "page": 22,
+   "estimand_id": "E53",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "High Proficiency",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 5"
+   ],
+   "statement": "In Outpatient clinical documentation, Ambient AI tool versus Control on NoteTime, for High Proficiency",
+   "check": "page",
+   "contrast_type_model": "dose"
+  },
+  {
+   "quote": "These results, detailed in Table 6 and visualized in Figure 5, show that while the tool is broadly effective, its operational impact is significantly shaped by the provider’s professional background",
+   "page": 22,
+   "estimand_id": "E54",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Advanced Practice Provider",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 6",
+    "Figure 5"
+   ],
+   "statement": "In Outpatient clinical documentation, Ambient AI tool versus Control on NoteTime, for Advanced Practice Provider",
+   "check": "page",
+   "contrast_type_model": "dose"
+  },
+  {
+   "quote": "These results, detailed in Table 6 and visualized in Figure 5, show that while the tool is broadly effective, its operational impact is significantly shaped by the provider’s professional background",
+   "page": 22,
+   "estimand_id": "E55",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Physician",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 5"
+   ],
+   "statement": "In Outpatient clinical documentation, Ambient AI tool versus Control on NoteTime, for Physician",
+   "check": "page",
+   "contrast_type_model": "dose"
+  },
+  {
+   "quote": "These results, detailed in Table 6 and visualized in Figure 5, show that while the tool is broadly effective, its operational impact is significantly shaped by the provider’s professional background",
+   "page": 22,
+   "estimand_id": "E56",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Resident/Fellow",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 5"
+   ],
+   "statement": "In Outpatient clinical documentation, Ambient AI tool versus Control on NoteTime, for Resident/Fellow",
+   "check": "page",
+   "contrast_type_model": "dose"
+  },
+  {
+   "quote": "These results, detailed in Table 6 and visualized in Figure 5, show that while the tool is broadly effective, its operational impact is significantly shaped by the provider’s professional background",
+   "page": 22,
+   "estimand_id": "E57",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Non-Primary Care",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 6",
+    "Figure 5"
+   ],
+   "statement": "In Outpatient clinical documentation, Ambient AI tool versus Control on NoteTime, for Non-Primary Care",
+   "check": "page",
+   "contrast_type_model": "dose"
+  },
+  {
+   "quote": "These results, detailed in Table 6 and visualized in Figure 5, show that while the tool is broadly effective, its operational impact is significantly shaped by the provider’s professional background",
+   "page": 22,
+   "estimand_id": "E58",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Primary Care",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 5"
+   ],
+   "statement": "In Outpatient clinical documentation, Ambient AI tool versus Control on NoteTime, for Primary Care",
+   "check": "page",
+   "contrast_type_model": "dose"
+  }
+ ]
+}

@@ -1,6 +1,6 @@
 # The abstract's claims — Does Generative AI Narrow Education-Based Productivity Gaps? Evidence from a Randomized Experiment (4c7d93af3d88)
 
-Two calls run 2026-11-17 06:57 with gemini-3.1-pro-preview, prompt version de773e57b5; 14,396 input and 12,898 output tokens, about $0.18. The abstract as printed in the PDF (p. 1, head); the introduction pp. 1–11 (30,004 characters, ending at cap), 157 sentences.
+Two calls run 2026-11-17 12:42 with gemini-3.1-pro-preview, prompt version de773e57b5; 14,396 input and 12,898 output tokens, about $0.18. The abstract as printed in the PDF (p. 1, head); the introduction pp. 1–11 (30,004 characters, ending at cap), 157 sentences.
 
 10 sentences, 5 results: 1 with a number, 4 without (2 given one by the introduction); 5 restated in the introduction. Against the record: 1 exact, 0 consistent, 1 partial, 3 none; 3/11 stated numbers printed in the mapped estimates.
 

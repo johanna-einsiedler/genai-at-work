@@ -1,6 +1,6 @@
 # The abstract's claims — Generative artificial intelligence produces differential academic outcomes across socioeconomic, linguistic, and disability contexts (c3dd2c565d1b)
 
-Two calls run 2026-11-17 07:00 with gemini-3.1-pro-preview, prompt version de773e57b5; 8,663 input and 6,976 output tokens, about $0.10. The abstract as printed in the PDF (p. 1, anchored); the introduction pp. 1–5 (13,004 characters, ending at heading: 2 Methods), 65 sentences.
+Two calls run 2026-11-17 13:07 with gemini-3.1-pro-preview, prompt version de773e57b5; 8,663 input and 6,976 output tokens, about $0.10. The abstract as printed in the PDF (p. 1, anchored); the introduction pp. 1–5 (13,004 characters, ending at heading: 2 Methods), 65 sentences.
 
 15 sentences, 5 results: 0 with a number, 5 without (0 given one by the introduction); 0 restated in the introduction. Against the record: 0 exact, 3 consistent, 2 partial, 0 none; 0/0 stated numbers printed in the mapped estimates.
 

@@ -1,0 +1,718 @@
+{
+ "record_id": "9dcb74e22d4e",
+ "title": "Unraveling the Impact: An Empirical Investigation of ChatGPT’s Exclusion from Stack Overflow",
+ "status": "done",
+ "at": "2026-11-17 12:59",
+ "model": "gemini-3.1-pro-preview",
+ "hash": "de773e57b5",
+ "usage": {
+  "input_tokens": 13982,
+  "output_tokens": 1093,
+  "thinking_tokens": 7749
+ },
+ "cost": 0.134068,
+ "abstract": {
+  "source": "pdf",
+  "how": "anchored",
+  "page": 1,
+  "lines": [
+   16,
+   34
+  ],
+  "text": " This study explores the implications of a policy change announced by Stack Overflow, a popular questionand-answer platform, to prohibit the use of ChatGPT for generating questions or answers. T o analyze data from Stack Overflow and Reddit, we employ the difference-in-differences (DID) empirical strategy to examine the impact of Stack Overflow’s policy. Our analysis focuses on the linguistic characteristics of content using natural language processing (NLP) techniques and voting features on both platforms. The results indicate that, after the restriction, the users on Stack Overflow exhibited a change in their answer generation, producing answers that exhibited more language complexity, positivity, and a larger number of words than the users on the AskProgramming subreddit. However, there was no discernible impact on the questions asked on Stack Overflow. Notably, the answers on Stack Overflow received more upvotes after the restriction, suggesting that the community perceived them to be of higher quality than answers on the subreddit. The frequency analysis reveals a noticeable decrease in the number of questions and answers posted by users on Stack Overflow following the restriction. Additionally, our supplementary analysis suggests a decrease in first-time contributors on Stack Overflow after the restriction. W e validate our findings using an independent natural experiment leveraging Italy’s temporary nationwide ChatGPT ban, as well as a scenario-based experiment with 440 participants that provides direct evidence of compensatory knowledge signaling by contributors when AI-generated content is restricted. This study contributes to the existing literature by providing empirical evidence and insights into the decision to prohibit ChatGPT on a question-and-answer platform and provides practical implications to platform managers, informing them about the impact of the restriction on the change in answer content."
+ },
+ "intro": {
+  "lines": [
+   35,
+   136
+  ],
+  "pages": [
+   1,
+   5
+  ],
+  "how": "heading: 2 Theoretical Background",
+  "chars": 10237
+ },
+ "sentences": [
+  {
+   "id": "A1",
+   "page": 1,
+   "text": "This study explores the implications of a policy change announced by Stack Overflow, a popular questionand-answer platform, to prohibit the use of ChatGPT for generating questions or answers.",
+   "kind": "background",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A2",
+   "page": 1,
+   "text": "T o analyze data from Stack Overflow and Reddit, we employ the difference-in-differences (DID) empirical strategy to examine the impact of Stack Overflow’s policy.",
+   "kind": "method",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A3",
+   "page": 1,
+   "text": "Our analysis focuses on the linguistic characteristics of content using natural language processing (NLP) techniques and voting features on both platforms.",
+   "kind": "method",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A4",
+   "page": 1,
+   "text": "The results indicate that, after the restriction, the users on Stack Overflow exhibited a change in their answer generation, producing answers that exhibited more language complexity, positivity, and a larger number of words than the users on the AskProgramming subreddit.",
+   "kind": "result",
+   "numbers": [],
+   "has_number": false,
+   "intro": [
+    {
+     "id": "I19",
+     "page": 3,
+     "text": "Our findings reveal that, relative to the AskProgramming subreddit, answers on Stack Overflow became more positively toned, longer, and more linguistically complex after the restriction."
+    },
+    {
+     "id": "I22",
+     "page": 3,
+     "text": "Additionally, the complexity of answers on Stack Overflow increased following the restriction of ChatGPT."
+    },
+    {
+     "id": "I48",
+     "page": 4,
+     "text": "Particularly, we find that while the restriction policy has a limited impact on users who ask questions, it affects users who provide answers, as their answers tend to be more positive and contain more complex language associated with knowledge signaling."
+    }
+   ],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [
+    "est_T1_AComplexity_Full_T3",
+    "est_T1_APositivity_Full_T3",
+    "est_T1_AWords_Full_T3"
+   ],
+   "coverage": "consistent",
+   "why": null,
+   "number_checks": [],
+   "unknown_estimate_ids": [],
+   "from_estimands": [],
+   "numbers_found": null,
+   "flag": null
+  },
+  {
+   "id": "A5",
+   "page": 1,
+   "text": "However, there was no discernible impact on the questions asked on Stack Overflow.",
+   "kind": "result",
+   "numbers": [],
+   "has_number": false,
+   "intro": [
+    {
+     "id": "I23",
+     "page": 3,
+     "text": "No such impact was observed for the questions asked in Stack Overflow."
+    },
+    {
+     "id": "I48",
+     "page": 4,
+     "text": "Particularly, we find that while the restriction policy has a limited impact on users who ask questions, it affects users who provide answers, as their answers tend to be more positive and contain more complex language associated with knowledge signaling."
+    }
+   ],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [
+    "est_T1_QComplexity_Full_T3",
+    "est_T1_QPositivity_Full_T3",
+    "est_T1_QWords_Full_T3"
+   ],
+   "coverage": "consistent",
+   "why": null,
+   "number_checks": [],
+   "unknown_estimate_ids": [],
+   "from_estimands": [],
+   "numbers_found": null,
+   "flag": null
+  },
+  {
+   "id": "A6",
+   "page": 1,
+   "text": "Notably, the answers on Stack Overflow received more upvotes after the restriction, suggesting that the community perceived them to be of higher quality than answers on the subreddit.",
+   "kind": "result",
+   "numbers": [],
+   "has_number": false,
+   "intro": [
+    {
+     "id": "I25",
+     "page": 3,
+     "text": "Our analysis reveals that, following the restriction of ChatGPT, the answers posted on Stack Overflow received more net upvotes compared to those on the subreddit."
+    },
+    {
+     "id": "I26",
+     "page": 3,
+     "text": "This finding underscores the positive reception and recognition of the answers provided on Stack Overflow in the absence of ChatGPT-generated content."
+    },
+    {
+     "id": "I36",
+     "page": 3,
+     "text": "Also, the content generated in the absence of ChatGPT is perceived as higher quality by the platform’s community, compared to a similar platform that allows the use of ChatGPT."
+    },
+    {
+     "id": "I50",
+     "page": 4,
+     "text": "At the same time, passive users on the platform appreciate the answers more, as evidenced by the increase in net upvotes."
+    }
+   ],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [
+    "est_T1_AVotes_Full_T3"
+   ],
+   "coverage": "consistent",
+   "why": null,
+   "number_checks": [],
+   "unknown_estimate_ids": [],
+   "from_estimands": [],
+   "numbers_found": null,
+   "flag": null
+  },
+  {
+   "id": "A7",
+   "page": 1,
+   "text": "The frequency analysis reveals a noticeable decrease in the number of questions and answers posted by users on Stack Overflow following the restriction.",
+   "kind": "result",
+   "numbers": [],
+   "has_number": false,
+   "intro": [
+    {
+     "id": "I28",
+     "page": 3,
+     "text": "However, on the flip side, we observed a decrease in the frequency of questions and answers from users on Stack Overflow after the ChatGPT restriction was implemented."
+    },
+    {
+     "id": "I35",
+     "page": 3,
+     "text": "Overall, our study demonstrates that implementing a restriction on ChatGPT usage indeed impacts the content-generation behavior of Stack Overflow users, resulting in a lower frequency of question and answer postings."
+    },
+    {
+     "id": "I49",
+     "page": 4,
+     "text": "However, these positive outcomes come with the concern of a lower frequency of question and answer posts."
+    }
+   ],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [
+    "est_T1_QFreq_Full_T8",
+    "est_T1_AFreq_Full_T8"
+   ],
+   "coverage": "consistent",
+   "why": null,
+   "number_checks": [],
+   "unknown_estimate_ids": [],
+   "from_estimands": [],
+   "numbers_found": null,
+   "flag": null
+  },
+  {
+   "id": "A8",
+   "page": 1,
+   "text": "Additionally, our supplementary analysis suggests a decrease in first-time contributors on Stack Overflow after the restriction.",
+   "kind": "result",
+   "numbers": [],
+   "has_number": false,
+   "intro": [
+    {
+     "id": "I29",
+     "page": 3,
+     "text": "Our mechanism analysis indicates that this restriction reduced the number of first-time contributors, which may have contributed to the decline in activity."
+    }
+   ],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [
+    "est_T1_NewQ_T9",
+    "est_T1_NewA_T9"
+   ],
+   "coverage": "consistent",
+   "why": null,
+   "number_checks": [],
+   "unknown_estimate_ids": [],
+   "from_estimands": [],
+   "numbers_found": null,
+   "flag": null
+  },
+  {
+   "id": "A9",
+   "page": 1,
+   "text": "W e validate our findings using an independent natural experiment leveraging Italy’s temporary nationwide ChatGPT ban, as well as a scenario-based experiment with 440 participants that provides direct evidence of compensatory knowledge signaling by contributors when AI-generated content is restricted.",
+   "kind": "result",
+   "numbers": [],
+   "has_number": false,
+   "intro": [
+    {
+     "id": "I21",
+     "page": 3,
+     "text": "Our supplementary analyses, including a natural experiment leveraging Italy’s temporary ChatGPT ban and a scenario-based experiment, provide converging evidence that the improvement on the restricted platform represents a genuine behavioral response rather than solely a relative artifact of degradation on the unrestricted platform."
+    },
+    {
+     "id": "I40",
+     "page": 4,
+     "text": "Using a DID framework similar to our main analysis, we find consistent effects on linguistic complexity and positivity in r/Italy relative to r/France."
+    },
+    {
+     "id": "I44",
+     "page": 4,
+     "text": "In addition, we conduct a scenario-based experiment with 440 participants to provide direct evidence that contributors genuinely increase their effort, positivity, and knowledge depth when AI-generated content is restricted, confirming the compensatory knowledge signaling mechanism at the individual level."
+    }
+   ],
+   "intro_has_number": true,
+   "note": "The quantity '440' was excluded from numbers as it is a sample size.",
+   "estimate_ids": [
+    "est_T2_AComplexity_TD3",
+    "est_T2_APositivity_TD2",
+    "est_T3_Effort_Full_TE1",
+    "est_T3_Friend_Full_TE1",
+    "est_T3_Depth_Full_TE1"
+   ],
+   "coverage": "consistent",
+   "why": null,
+   "number_checks": [
+    {
+     "number": "440",
+     "value": 440.0,
+     "from": "I44",
+     "found": null,
+     "in": null,
+     "field": null
+    }
+   ],
+   "unknown_estimate_ids": [],
+   "from_estimands": [],
+   "numbers_found": "0/1",
+   "flag": null
+  },
+  {
+   "id": "A10",
+   "page": 1,
+   "text": "This study contributes to the existing literature by providing empirical evidence and insights into the decision to prohibit ChatGPT on a question-and-answer platform and provides practical implications to platform managers, informing them about the impact of the restriction on the change in answer content.",
+   "kind": "other",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  }
+ ],
+ "intro_sentences": [
+  {
+   "id": "I1",
+   "page": 1,
+   "text": "Keywords: generative AI, discussion platform, Stack Overﬂow, ChatGPT, Reddit."
+  },
+  {
+   "id": "I2",
+   "page": 2,
+   "text": "1 Introduction The emergence of Large Language Models (LLMs) that allow the implementation of general-purpose AI technologies, such as ChatGPT, has substantial implications for individuals, society, and various business sectors (e.g., Cohen et al., 2026; Susarla et al., 2023)."
+  },
+  {
+   "id": "I3",
+   "page": 2,
+   "text": "These technologies have the potential to reduce search costs for individuals, enabling them to allocate their efforts toward more value-added activities."
+  },
+  {
+   "id": "I4",
+   "page": 2,
+   "text": "At the same time, these AI models can also significantly disrupt existing business models (Eloundou et al., 2024)."
+  },
+  {
+   "id": "I5",
+   "page": 2,
+   "text": "While we, as a society, are still trying to grasp the implications of these AI models on several aspects of our lives (e.g., T anlamai et al., 2026; Hermann et al., 2025), multiple calls have been made to halt the development of these AI models (Ienca, 2023), to develop better regulations (Hacker et al., 2023), or to restrict the use of this technology (Ali et al., 2023)."
+  },
+  {
+   "id": "I6",
+   "page": 2,
+   "text": "Unfortunately, with the lack of empirical evidence, it is difficult for researchers, business managers, and policymakers to evaluate the merit of these calls to develop relevant policies and interventions."
+  },
+  {
+   "id": "I7",
+   "page": 2,
+   "text": "One online platform expected to experience direct impacts from the emergence of LLMs is the online questionand-answer (Q&A) platform."
+  },
+  {
+   "id": "I8",
+   "page": 2,
+   "text": "The Q&A platform is affected by LLMs in multiple ways."
+  },
+  {
+   "id": "I9",
+   "page": 2,
+   "text": "For one, with the convenience of LLMs that can provide instant responses, such as ChatGPT, users may elect to interact with these models instead of participating on Q&A platforms, diminishing the value of these platforms as a result (T eubner et al., 2023)."
+  },
+  {
+   "id": "I10",
+   "page": 2,
+   "text": "In addition, users on the platform may utilize LLMs to answer questions posted on the platform, which also reduces the value of the platform."
+  },
+  {
+   "id": "I11",
+   "page": 2,
+   "text": "Indeed, prior works have shown that LLMs tend to diminish the overall value of online Q&A platforms (Xue et al., 2026)."
+  },
+  {
+   "id": "I12",
+   "page": 2,
+   "text": "With such a challenge, one of the common responses that the platform can implement is to prohibit the use of this technology."
+  },
+  {
+   "id": "I13",
+   "page": 2,
+   "text": "Accordingly, our study investigates this policy and poses the following research question: RQ: What are the implications of a policy to restrict the use of ChatGPT on Q&A platforms?"
+  },
+  {
+   "id": "I14",
+   "page": 2,
+   "text": "T o study the proposed research question, we leverage the natural-occurring experiment when Stack Overflow, one of the most popular online Q&A platforms, announced the restriction on the use of ChatGPT on its platform on December 5, 2022."
+  },
+  {
+   "id": "I15",
+   "page": 2,
+   "text": "W e collect data from Stack Overflow and the AskProgramming community on Reddit, a comparable platform that has not implemented such a restriction, from October 1, 2022, to March 5, 2023."
+  },
+  {
+   "id": "I16",
+   "page": 2,
+   "text": "Exploiting the presence of treatment (Stack Overflow) and control (AskProgramming subreddit) platforms exhibiting parallel trends before December 5, we employ the difference-in-differences (DID) empirical strategy to empirically demonstrate the implications of Stack Overflow’s decision."
+  },
+  {
+   "id": "I17",
+   "page": 2,
+   "text": "Given Stack Overflow’s motivation to uphold content quality, we employ natural language processing (NLP) 1"
+  },
+  {
+   "id": "I18",
+   "page": 3,
+   "text": "techniques to examine the impact of the ChatGPT ban on linguistic characteristics of answers and questions on the platform using measures discussed in the existing literature on knowledge and expertise signaling."
+  },
+  {
+   "id": "I19",
+   "page": 3,
+   "text": "Our findings reveal that, relative to the AskProgramming subreddit, answers on Stack Overflow became more positively toned, longer, and more linguistically complex after the restriction."
+  },
+  {
+   "id": "I20",
+   "page": 3,
+   "text": "This differential may reflect both a genuine behavioral shift by Stack Overflow contributors, who, consistent with symbolic self-completion theory, responded to the implied identity threat by signaling greater knowledge, and concurrent changes on the subreddit, where unrestricted ChatGPT availability may have altered answer characteristics."
+  },
+  {
+   "id": "I21",
+   "page": 3,
+   "text": "Our supplementary analyses, including a natural experiment leveraging Italy’s temporary ChatGPT ban and a scenario-based experiment, provide converging evidence that the improvement on the restricted platform represents a genuine behavioral response rather than solely a relative artifact of degradation on the unrestricted platform."
+  },
+  {
+   "id": "I22",
+   "page": 3,
+   "text": "Additionally, the complexity of answers on Stack Overflow increased following the restriction of ChatGPT."
+  },
+  {
+   "id": "I23",
+   "page": 3,
+   "text": "No such impact was observed for the questions asked in Stack Overflow."
+  },
+  {
+   "id": "I24",
+   "page": 3,
+   "text": "In addition to employing NLP techniques, we leverage the voting features provided by Stack Overflow and Reddit to assess the perceived quality of content by the respective user communities on these platforms."
+  },
+  {
+   "id": "I25",
+   "page": 3,
+   "text": "Our analysis reveals that, following the restriction of ChatGPT, the answers posted on Stack Overflow received more net upvotes compared to those on the subreddit."
+  },
+  {
+   "id": "I26",
+   "page": 3,
+   "text": "This finding underscores the positive reception and recognition of the answers provided on Stack Overflow in the absence of ChatGPT-generated content."
+  },
+  {
+   "id": "I27",
+   "page": 3,
+   "text": "Heterogeneity analysis done by employing the triple DID strategy reveals that the impact of the restriction is homogeneous on users with different levels of experience and credibility."
+  },
+  {
+   "id": "I28",
+   "page": 3,
+   "text": "However, on the flip side, we observed a decrease in the frequency of questions and answers from users on Stack Overflow after the ChatGPT restriction was implemented."
+  },
+  {
+   "id": "I29",
+   "page": 3,
+   "text": "Our mechanism analysis indicates that this restriction reduced the number of first-time contributors, which may have contributed to the decline in activity."
+  },
+  {
+   "id": "I30",
+   "page": 3,
+   "text": "W e conducted two mechanism explorations to better understand the drivers behind the decline in content frequency."
+  },
+  {
+   "id": "I31",
+   "page": 3,
+   "text": "First, we tested whether the restriction disproportionately deterred lowquality contributions by separating answers into high- and low-quality groups based on vote scores."
+  },
+  {
+   "id": "I32",
+   "page": 3,
+   "text": "The decline in participation was similar in both groups, suggesting a broader behavioral shift rather than selective crowding out."
+  },
+  {
+   "id": "I33",
+   "page": 3,
+   "text": "Second, we examined whether users traded off quantity for depth by writing longer responses."
+  },
+  {
+   "id": "I34",
+   "page": 3,
+   "text": "However, controlling for average word count revealed no significant relationship with posting frequency, ruling out content length as a primary explanation."
+  },
+  {
+   "id": "I35",
+   "page": 3,
+   "text": "Overall, our study demonstrates that implementing a restriction on ChatGPT usage indeed impacts the content-generation behavior of Stack Overflow users, resulting in a lower frequency of question and answer postings."
+  },
+  {
+   "id": "I36",
+   "page": 3,
+   "text": "Also, the content generated in the absence of ChatGPT is perceived as higher quality by the platform’s community, compared to a similar platform that allows the use of ChatGPT."
+  },
+  {
+   "id": "I37",
+   "page": 4,
+   "text": "T o validate the robustness of our findings, we draw on an independent natural experiment involving the nationwide restriction on ChatGPT in Italy, which began on March 31, 2023, following concerns about data privacy and user consent raised by the Italian Data Protection Authority."
+  },
+  {
+   "id": "I38",
+   "page": 4,
+   "text": "This temporary ban, which lasted for nearly a month, offers an exogenous shock to ChatGPT’s availability."
+  },
+  {
+   "id": "I39",
+   "page": 4,
+   "text": "W e compare r/Italy (treatment group) activity with that on r/France (control group), two national subreddits."
+  },
+  {
+   "id": "I40",
+   "page": 4,
+   "text": "Using a DID framework similar to our main analysis, we find consistent effects on linguistic complexity and positivity in r/Italy relative to r/France."
+  },
+  {
+   "id": "I41",
+   "page": 4,
+   "text": "Crucially, because the two subreddits serve distinct national populations with no cross-platform competition, this setting is free from the concern that the estimated improvement is driven by simultaneous degradation on a competing unrestricted platform."
+  },
+  {
+   "id": "I42",
+   "page": 4,
+   "text": "The consistency of results across both settings strengthens the interpretation that contributors genuinely improve their output when AI access is restricted."
+  },
+  {
+   "id": "I43",
+   "page": 4,
+   "text": "These results strengthen the generalizability of our findings beyond the Stack Overflow-Reddit comparison and address concerns that our effects are driven by the introduction rather than the restriction of ChatGPT."
+  },
+  {
+   "id": "I44",
+   "page": 4,
+   "text": "In addition, we conduct a scenario-based experiment with 440 participants to provide direct evidence that contributors genuinely increase their effort, positivity, and knowledge depth when AI-generated content is restricted, confirming the compensatory knowledge signaling mechanism at the individual level."
+  },
+  {
+   "id": "I45",
+   "page": 4,
+   "text": "T o strengthen our text characteristic analysis, we also conduct a human subject validation study, demonstrating that automated linguistic complexity scores align with human readers’ perceptions of users’ knowledge and expertise."
+  },
+  {
+   "id": "I46",
+   "page": 4,
+   "text": "This study contributes to the existing literature by being one of the early empirical investigations to evaluate the decision to restrict ChatGPT usage on a Q&A platform."
+  },
+  {
+   "id": "I47",
+   "page": 4,
+   "text": "In employing causal analysis complemented by an independent natural experiment and a controlled scenario-based experiment, we uncover the implications of Stack Overflow’s approach in addressing this issue."
+  },
+  {
+   "id": "I48",
+   "page": 4,
+   "text": "Particularly, we find that while the restriction policy has a limited impact on users who ask questions, it affects users who provide answers, as their answers tend to be more positive and contain more complex language associated with knowledge signaling."
+  },
+  {
+   "id": "I49",
+   "page": 4,
+   "text": "However, these positive outcomes come with the concern of a lower frequency of question and answer posts."
+  },
+  {
+   "id": "I50",
+   "page": 4,
+   "text": "At the same time, passive users on the platform appreciate the answers more, as evidenced by the increase in net upvotes."
+  },
+  {
+   "id": "I51",
+   "page": 4,
+   "text": "Essentially, our findings imply that the policy to restrict the use of ChatGPT may help the platform preserve its value under the threat of LLMs."
+  },
+  {
+   "id": "I52",
+   "page": 4,
+   "text": "Nevertheless, the trade-off between improved perceived answer quality and the potential reduction in the frequency of user interactions remains a notable consideration."
+  },
+  {
+   "id": "I53",
+   "page": 4,
+   "text": "In addition, our work is important and relevant to multiple stakeholders."
+  },
+  {
+   "id": "I54",
+   "page": 4,
+   "text": "For business managers, we provide empirical evidence on the implications of an implementation of a practical policy that can be readily enacted."
+  },
+  {
+   "id": "I55",
+   "page": 4,
+   "text": "In addition, recall that a policy to restrict the use of LLMs is commonly 3"
+  },
+  {
+   "id": "I56",
+   "page": 5,
+   "text": "considered but rarely implemented in several contexts."
+  },
+  {
+   "id": "I57",
+   "page": 5,
+   "text": "While our results may not directly apply to contexts such as education where discussions to prohibit the use of ChatGPT in schools and universities are ongoing (Kasneci et al., 2023), we hope insights from our work can shed light on how individuals react to the restriction policy and corresponding platform implications, which help policymakers develop relevant policies and interventions in this regard."
+  }
+ ],
+ "estimates_claimed": {
+  "est_T1_AComplexity_Full_T3": [
+   "A4"
+  ],
+  "est_T1_APositivity_Full_T3": [
+   "A4"
+  ],
+  "est_T1_AWords_Full_T3": [
+   "A4"
+  ],
+  "est_T1_QComplexity_Full_T3": [
+   "A5"
+  ],
+  "est_T1_QPositivity_Full_T3": [
+   "A5"
+  ],
+  "est_T1_QWords_Full_T3": [
+   "A5"
+  ],
+  "est_T1_AVotes_Full_T3": [
+   "A6"
+  ],
+  "est_T1_QFreq_Full_T8": [
+   "A7"
+  ],
+  "est_T1_AFreq_Full_T8": [
+   "A7"
+  ],
+  "est_T1_NewQ_T9": [
+   "A8"
+  ],
+  "est_T1_NewA_T9": [
+   "A8"
+  ],
+  "est_T2_AComplexity_TD3": [
+   "A9"
+  ],
+  "est_T2_APositivity_TD2": [
+   "A9"
+  ],
+  "est_T3_Effort_Full_TE1": [
+   "A9"
+  ],
+  "est_T3_Friend_Full_TE1": [
+   "A9"
+  ],
+  "est_T3_Depth_Full_TE1": [
+   "A9"
+  ]
+ },
+ "main_unclaimed": [
+  "est_T1_QWords_Exp_T4",
+  "est_T1_QWords_Cred_T5",
+  "est_T1_AWords_Exp_T4",
+  "est_T1_AWords_Cred_T5",
+  "est_T1_QPositivity_Exp_T4",
+  "est_T1_QPositivity_Cred_T5",
+  "est_T1_APositivity_Exp_T4",
+  "est_T1_APositivity_Cred_T5",
+  "est_T1_QComplexity_Exp_T4",
+  "est_T1_QComplexity_Cred_T5",
+  "est_T1_AComplexity_Exp_T4",
+  "est_T1_AComplexity_Cred_T5",
+  "est_T1_AVotes_Exp_T4",
+  "est_T1_AVotes_Cred_T5",
+  "est_T1_QFreq_Exp_T6",
+  "est_T1_QFreq_Rep_TD1",
+  "est_T1_AFreq_Exp_T6",
+  "est_T1_AFreq_Rep_TD1",
+  "est_T1_AFreq_High_T7",
+  "est_T1_AFreq_Low_T7",
+  "est_T2_QWords_TD2",
+  "est_T2_AWords_TD2",
+  "est_T2_QPositivity_TD2",
+  "est_T2_QComplexity_TD3",
+  "est_T2_AVotes_TD3",
+  "est_T2_QFreq_TD4",
+  "est_T2_AFreq_TD4",
+  "est_T3_Effort_Plat_TE2",
+  "est_T3_Effort_Nat_TE2",
+  "est_T3_Effort_Int_TE2",
+  "est_T3_Friend_Plat_TE2",
+  "est_T3_Friend_Nat_TE2",
+  "est_T3_Friend_Int_TE2",
+  "est_T3_Depth_Plat_TE2",
+  "est_T3_Depth_Nat_TE2",
+  "est_T3_Depth_Int_TE2"
+ ],
+ "counts": {
+  "sentences": 10,
+  "results": 6,
+  "with_number": 0,
+  "without_number": 6,
+  "intro_gives_number": 1,
+  "restated": 6,
+  "exact": 0,
+  "consistent": 6,
+  "partial": 0,
+  "none": 0,
+  "numbers_stated": 1,
+  "numbers_found": 0
+ }
+}

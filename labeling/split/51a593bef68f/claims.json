@@ -1,0 +1,859 @@
+{
+ "record_id": "51a593bef68f",
+ "title": "Beyond Code: The Multidimensional Impacts of Large Language Models in Software Development",
+ "status": "done",
+ "at": "2026-11-17 12:43",
+ "model": "gemini-3.1-pro-preview",
+ "hash": "de773e57b5",
+ "usage": {
+  "input_tokens": 21355,
+  "output_tokens": 1272,
+  "thinking_tokens": 7163
+ },
+ "cost": 0.14393,
+ "abstract": {
+  "source": "pdf",
+  "how": "anchored",
+  "page": 1,
+  "lines": [
+   15,
+   36
+  ],
+  "text": "   Large language models (LLMs) are poised to significantly impact software development,  especially in the Open-Source Software (OSS) sector. To understand this impact, we first outline  the mechanisms through which LLMs may influence OSS through code development,  collaborative knowledge transfer, and skill development. We then empirically examine how LLMs  affect OSS developers' work in these three key areas . Leveraging a natural experiment  from a  temporary ChatGPT ban in Italy, we employ a Difference-in-Differences framework with two-way  fixed effects to analyze data from all OSS developers on GitHub in three similar countries—Italy,  France, and Portugal—totaling 88,022 users. We find that access to ChatGPT increases developer  productivity by 6.4%, knowledge sharing by 9.6%, and skill acquisition by 8.4%. These benefits  vary significantly by user experience level: novice developers primarily experience productivity  gains, whereas more experienced developers benefit more from improved knowledge sharing and  accelerated skill acquisition.  In addition, we f ind that LLM -assisted learning is highly context dependent, with the greatest benefits observed in technically complex, fragmented, or rapidly  evolving contexts. We show that the productivity effects of LLMs extend beyond direct code  generation to include enhanced collaborative learning and knowledge exchange among  developers—dynamics that are essential for gaining a holistic understanding of LLMs' impact in  OSS. Our findings offer critical managerial implications: strategically deploying LLMs can  accelerate novice developers' onboarding and productivity, empower intermediate developers to  foster knowledge sharing and collaboration, and support rapid skill acquisition —together  enhancing long-term organizational productivity and agility. "
+ },
+ "intro": {
+  "lines": [
+   37,
+   148
+  ],
+  "pages": [
+   1,
+   6
+  ],
+  "how": "heading: 2 Literature Review",
+  "chars": 9070
+ },
+ "sentences": [
+  {
+   "id": "A1",
+   "page": 1,
+   "text": "Large language models (LLMs) are poised to significantly impact software development, especially in the Open-Source Software (OSS) sector.",
+   "kind": "background",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A2",
+   "page": 1,
+   "text": "To understand this impact, we first outline the mechanisms through which LLMs may influence OSS through code development, collaborative knowledge transfer, and skill development.",
+   "kind": "other",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A3",
+   "page": 1,
+   "text": "We then empirically examine how LLMs affect OSS developers' work in these three key areas .",
+   "kind": "method",
+   "numbers": [
+    "three"
+   ],
+   "has_number": true,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A4",
+   "page": 1,
+   "text": "Leveraging a natural experiment from a temporary ChatGPT ban in Italy, we employ a Difference-in-Differences framework with two-way fixed effects to analyze data from all OSS developers on GitHub in three similar countries—Italy, France, and Portugal—totaling 88,022 users.",
+   "kind": "method",
+   "numbers": [
+    "two",
+    "three",
+    "88,022"
+   ],
+   "has_number": true,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A5",
+   "page": 1,
+   "text": "We find that access to ChatGPT increases developer productivity by 6.4%, knowledge sharing by 9.6%, and skill acquisition by 8.4%.",
+   "kind": "result",
+   "numbers": [
+    "6.4%",
+    "9.6%",
+    "8.4%"
+   ],
+   "has_number": true,
+   "intro": [
+    {
+     "id": "I28",
+     "page": 4,
+     "text": "We find that compared to the pre-treatment period, losing access to ChatGPT leads to a substantial 6.4% decrease in code development productivity, highlighting the magnitude of immediate efficiency gains offered by LLMs."
+    },
+    {
+     "id": "I29",
+     "page": 4,
+     "text": "We further identify an 8.4% decline in developers' skill acquisition, measured through their use of new programming languages, which is an aspect impacting productivity, often overlooked yet critical for sustained innovation and adaptability."
+    },
+    {
+     "id": "I30",
+     "page": 4,
+     "text": "Furthermore, our analysis shows that restoring ChatGPT access boosts knowledge sharing activities by 9.6%, capturing the important indirect effects LLMs have in fac ilitating collaboration, peer feedback, and community engagement."
+    }
+   ],
+   "intro_has_number": true,
+   "note": "The abstract frames the effects as increases from gaining access to ChatGPT, whereas the introduction (I28, I29) frames productivity and skill acquisition as decreases from losing access.",
+   "estimate_ids": [
+    "est_1",
+    "est_4",
+    "est_5"
+   ],
+   "coverage": "exact",
+   "why": "est_1 prints an incidence rate ratio of 0.936 (a 6.4% decrease), est_4 prints 1.096 (a 9.6% increase), and est_5 prints 0.916 (an 8.4% decrease)",
+   "number_checks": [
+    {
+     "number": "6.4%",
+     "value": 6.4,
+     "from": "abstract",
+     "found": null,
+     "in": null,
+     "field": null
+    },
+    {
+     "number": "9.6%",
+     "value": 9.6,
+     "from": "abstract",
+     "found": null,
+     "in": null,
+     "field": null
+    },
+    {
+     "number": "8.4%",
+     "value": 8.4,
+     "from": "abstract",
+     "found": null,
+     "in": null,
+     "field": null
+    },
+    {
+     "number": "6.4%",
+     "value": 6.4,
+     "from": "I28",
+     "found": null,
+     "in": null,
+     "field": null
+    },
+    {
+     "number": "8.4%",
+     "value": 8.4,
+     "from": "I29",
+     "found": null,
+     "in": null,
+     "field": null
+    },
+    {
+     "number": "9.6%",
+     "value": 9.6,
+     "from": "I30",
+     "found": null,
+     "in": null,
+     "field": null
+    }
+   ],
+   "unknown_estimate_ids": [],
+   "from_estimands": [],
+   "numbers_found": "0/6",
+   "flag": "exact, but no stated number is printed in the mapped estimates"
+  },
+  {
+   "id": "A6",
+   "page": 1,
+   "text": "These benefits vary significantly by user experience level: novice developers primarily experience productivity gains, whereas more experienced developers benefit more from improved knowledge sharing and accelerated skill acquisition.",
+   "kind": "result",
+   "numbers": [],
+   "has_number": false,
+   "intro": [
+    {
+     "id": "I33",
+     "page": 4,
+     "text": "We find productivity improvements from using LLMs are most pronounced for less experienced developers, narrowing the productivity gap between novice and experienced developers."
+    },
+    {
+     "id": "I34",
+     "page": 4,
+     "text": "For more experienced developers, however, ChatGPT’s impacts are even more transformative, significantly enhancing their participation in knowledge sharing and accelerating their rate of skill acquisition."
+    }
+   ],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [
+    "est_19",
+    "est_20",
+    "est_21",
+    "est_22",
+    "est_23",
+    "est_24",
+    "est_25",
+    "est_26",
+    "est_27",
+    "est_28",
+    "est_29",
+    "est_30",
+    "est_31",
+    "est_32",
+    "est_33",
+    "est_34",
+    "est_35",
+    "est_36"
+   ],
+   "coverage": "consistent",
+   "why": null,
+   "number_checks": [],
+   "unknown_estimate_ids": [],
+   "from_estimands": [],
+   "numbers_found": null,
+   "flag": null
+  },
+  {
+   "id": "A7",
+   "page": 1,
+   "text": "In addition, we f ind that LLM -assisted learning is highly context dependent, with the greatest benefits observed in technically complex, fragmented, or rapidly evolving contexts.",
+   "kind": "result",
+   "numbers": [],
+   "has_number": false,
+   "intro": [
+    {
+     "id": "I42",
+     "page": 5,
+     "text": "Lastly, we extend the emerging literature on the context-dependent complementary role of LLM -assisted learning (Gao et al. 2023 ; Hemmer et al. 2024 ; Ye et al. 2023), by demonstrating that the benefits of LLMs for skill development are not evenly distributed across learning contexts."
+    },
+    {
+     "id": "I43",
+     "page": 5,
+     "text": "We show that LLMs provide the greatest support in contexts where developers face steep learning curves—namely, when engaging with technically complex, poorly documented, or rapidly evolving programming languages."
+    }
+   ],
+   "intro_has_number": false,
+   "note": "The abstract mentions 'fragmented' contexts, whereas the introduction (I43) refers to them as 'poorly documented'.",
+   "estimate_ids": [
+    "est_42",
+    "est_43",
+    "est_44",
+    "est_45",
+    "est_46",
+    "est_47",
+    "est_48",
+    "est_49",
+    "est_50",
+    "est_51",
+    "est_52",
+    "est_53",
+    "est_54",
+    "est_55",
+    "est_56",
+    "est_57",
+    "est_58",
+    "est_59",
+    "est_60",
+    "est_61",
+    "est_62",
+    "est_63",
+    "est_64",
+    "est_65",
+    "est_66",
+    "est_67",
+    "est_68",
+    "est_69"
+   ],
+   "coverage": "consistent",
+   "why": null,
+   "number_checks": [],
+   "unknown_estimate_ids": [],
+   "from_estimands": [],
+   "numbers_found": null,
+   "flag": null
+  },
+  {
+   "id": "A8",
+   "page": 1,
+   "text": "We show that the productivity effects of LLMs extend beyond direct code generation to include enhanced collaborative learning and knowledge exchange among developers—dynamics that are essential for gaining a holistic understanding of LLMs' impact in OSS.",
+   "kind": "result",
+   "numbers": [],
+   "has_number": false,
+   "intro": [
+    {
+     "id": "I13",
+     "page": 3,
+     "text": "Together, these three dimensions provide a more holistic, ecosystem -level understanding of how LLMs transform the software development landscape in practice."
+    },
+    {
+     "id": "I31",
+     "page": 4,
+     "text": "These findings underscore the multidimensional nature of productivity improvements driven by generative AI and illustrates how traditional productivity metrics alone fail to capture the comprehensive value LLMs deliver in software development."
+    },
+    {
+     "id": "I36",
+     "page": 5,
+     "text": "5 automate routine tasks; they substantially reshape the learning dynamics and collaborative structure of OSS communities, generating long -term value that prior studies focused on productivity have not fully captured."
+    },
+    {
+     "id": "I38",
+     "page": 5,
+     "text": "First, unlike prior studies that predominantly focus on short -term impacts of LLMs on productivity metrics (e.g., Kreitmeir and Raschky 2024 ; Peng et al. 2023 ), we show that LLMs have the potential to deliver substantial long -term benefits through indirect pathways such as accelerated learning and enhanced collaborative knowledge exchange."
+    }
+   ],
+   "intro_has_number": true,
+   "note": null,
+   "estimate_ids": [
+    "est_1",
+    "est_2",
+    "est_3",
+    "est_4",
+    "est_5",
+    "est_6"
+   ],
+   "coverage": "consistent",
+   "why": null,
+   "number_checks": [
+    {
+     "number": "three",
+     "value": 3.0,
+     "from": "I13",
+     "found": "exact",
+     "in": "est_5",
+     "field": "text_quote"
+    },
+    {
+     "number": "5",
+     "value": 5.0,
+     "from": "I36",
+     "found": null,
+     "in": null,
+     "field": null
+    }
+   ],
+   "unknown_estimate_ids": [],
+   "from_estimands": [],
+   "numbers_found": "1/2",
+   "flag": null
+  },
+  {
+   "id": "A9",
+   "page": 1,
+   "text": "Our findings offer critical managerial implications: strategically deploying LLMs can accelerate novice developers' onboarding and productivity, empower intermediate developers to foster knowledge sharing and collaboration, and support rapid skill acquisition —together enhancing long-term organizational productivity and agility.",
+   "kind": "implication",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  }
+ ],
+ "intro_sentences": [
+  {
+   "id": "I1",
+   "page": 1,
+   "text": "Keywords: Large Language Models, Software Development, Productivity, Knowledge Sharing, Skill Acquisition"
+  },
+  {
+   "id": "I2",
+   "page": 2,
+   "text": "2 1 Introduction Generative AI (GenAI) tools, particularly large language models (LLMs), are increasingly recognized for their potential to enhance white-collar productivity."
+  },
+  {
+   "id": "I3",
+   "page": 2,
+   "text": "Among various fields, software development stands out as an area where LLMs may have the most significant impact (Ma et al. 2023)."
+  },
+  {
+   "id": "I4",
+   "page": 2,
+   "text": "The inherently digital nature of software development , well-defined syntax and structure, and fundamental reliance on automation collectively make it a highly promising field for LLMdriven solutions."
+  },
+  {
+   "id": "I5",
+   "page": 2,
+   "text": "While initial studies suggest that LLMs can significantly improve the efficiency of software developers in controlled experimental settings (Cui et al. 2024; Peng et al. 2023), there is a limited understanding of how these tools influence critical dimensions of real-world software development beyond just code development, including collaborative workflows, knowledge sharing, and the acquisition of new skills —all of which are vital to the success and quality of software projects."
+  },
+  {
+   "id": "I6",
+   "page": 2,
+   "text": "To address this gap, we empirically examine how ChatGPT, the world’s most popular LLM, affects real-world, large-scale outcomes for software developers."
+  },
+  {
+   "id": "I7",
+   "page": 2,
+   "text": "Our analysis focuses on Open - Source Software (OSS), an increasingly important knowledge asset in modern economies (Blind et al. 2021 ; Blind and Schubert 2024 ; Robbins et al. 2018 ) and a major driver of societal value (Hoffmann et al. 2024b )."
+  },
+  {
+   "id": "I8",
+   "page": 2,
+   "text": "We focus on three key dimensions of impact: (1) effects on code development activities, (2) contributions to collaborative learning through knowledge sharing, and (3) the acquisition and use of new programming languages."
+  },
+  {
+   "id": "I9",
+   "page": 2,
+   "text": "Each of these dimensions holds distinct importance—code development propels the creation and refinement of software, knowledge sharing fosters collaboration and broader sharing of best practices, and skill acquisition enables developers to adapt and innovate."
+  },
+  {
+   "id": "I10",
+   "page": 2,
+   "text": "Crucially, these dimensions are interdependent: knowledge sharing and skill acquisition generate positive spillover effects that elevate long-term productivity"
+  },
+  {
+   "id": "I11",
+   "page": 3,
+   "text": "3 at both the individual and organizational level."
+  },
+  {
+   "id": "I12",
+   "page": 3,
+   "text": "Enhanced knowledge sharing and accelerated skill acquisition can amplify long -term developer productivity by lowering onboarding barriers, deepening expertise, and strengthening team-level performance."
+  },
+  {
+   "id": "I13",
+   "page": 3,
+   "text": "Together, these three dimensions provide a more holistic, ecosystem -level understanding of how LLMs transform the software development landscape in practice."
+  },
+  {
+   "id": "I14",
+   "page": 3,
+   "text": "To study each of these three dimensions, we analyze the activity of software developers on the world’s largest OSS community, GitHub."
+  },
+  {
+   "id": "I15",
+   "page": 3,
+   "text": "Software developers on GitHub engage in collaborative software development primarily in two ways."
+  },
+  {
+   "id": "I16",
+   "page": 3,
+   "text": "First, by performing tasks that directly contribute code to projects—such as initiating repositories, committing code, and submitting pull requests."
+  },
+  {
+   "id": "I17",
+   "page": 3,
+   "text": "We use these activities as a proxy for productivity."
+  },
+  {
+   "id": "I18",
+   "page": 3,
+   "text": "Second, by reviewing and providing feedback on peers’ contributions—through code reviews, issue discussions, and commenting on pull requests—which we use as a proxy for knowledge sharing."
+  },
+  {
+   "id": "I19",
+   "page": 3,
+   "text": "Moreover, participating in diverse projects and collaborative learning activities on GitHub helps users acquire new skills and programming languages."
+  },
+  {
+   "id": "I20",
+   "page": 3,
+   "text": "These measures of productivity, knowledge sharing, and skill acquisition provide a foundation for examining how LLMs like ChatGPT shape OSS developer outcomes."
+  },
+  {
+   "id": "I21",
+   "page": 3,
+   "text": "Our identification strategy leverages a natural experiment stemming from the abrupt, fourweek ban on ChatGPT in Italy —which was later lifted —to analyze the impacts of both the loss and subsequent restoration of LLM access among OSS developers."
+  },
+  {
+   "id": "I22",
+   "page": 3,
+   "text": "Unlike the gradual adoption of LLMs, this sudden, uniform loss of access acts as an exogenous shock, allowing us to isolate the effect of LLM access."
+  },
+  {
+   "id": "I23",
+   "page": 3,
+   "text": "Using a Difference -in-Differences (DiD) framework with two -way fixed effects, we compare the activity of all OSS developers in Italy (the treatment group) to that of developers in two similar countries, France and Portugal (the control groups), encompassing a total of 88,022 GitHub users."
+  },
+  {
+   "id": "I24",
+   "page": 3,
+   "text": "We also consider the possibility that developers may have switched to"
+  },
+  {
+   "id": "I25",
+   "page": 4,
+   "text": "4 alternative LLMs or used VPNs, posing potential threats to the accuracy of our estimat es."
+  },
+  {
+   "id": "I26",
+   "page": 4,
+   "text": "In Section 6 (Robustness Checks), we empirically demonstrate that such actions are unlikely to have materially affected our results."
+  },
+  {
+   "id": "I27",
+   "page": 4,
+   "text": "Our findings provide significant new insights into how generative AI tools like ChatGPT reshape critical dimensions of OSS development —code productivity, collaborative knowledge sharing, and skill acquisition."
+  },
+  {
+   "id": "I28",
+   "page": 4,
+   "text": "We find that compared to the pre-treatment period, losing access to ChatGPT leads to a substantial 6.4% decrease in code development productivity, highlighting the magnitude of immediate efficiency gains offered by LLMs."
+  },
+  {
+   "id": "I29",
+   "page": 4,
+   "text": "We further identify an 8.4% decline in developers' skill acquisition, measured through their use of new programming languages, which is an aspect impacting productivity, often overlooked yet critical for sustained innovation and adaptability."
+  },
+  {
+   "id": "I30",
+   "page": 4,
+   "text": "Furthermore, our analysis shows that restoring ChatGPT access boosts knowledge sharing activities by 9.6%, capturing the important indirect effects LLMs have in fac ilitating collaboration, peer feedback, and community engagement."
+  },
+  {
+   "id": "I31",
+   "page": 4,
+   "text": "These findings underscore the multidimensional nature of productivity improvements driven by generative AI and illustrates how traditional productivity metrics alone fail to capture the comprehensive value LLMs deliver in software development."
+  },
+  {
+   "id": "I32",
+   "page": 4,
+   "text": "Additionally, our results show that access to LLMs does not produce a uniform impact across all developers, presenting distinct implications for workforce management and talent development in the era of LLMs."
+  },
+  {
+   "id": "I33",
+   "page": 4,
+   "text": "We find productivity improvements from using LLMs are most pronounced for less experienced developers, narrowing the productivity gap between novice and experienced developers."
+  },
+  {
+   "id": "I34",
+   "page": 4,
+   "text": "For more experienced developers, however, ChatGPT’s impacts are even more transformative, significantly enhancing their participation in knowledge sharing and accelerating their rate of skill acquisition."
+  },
+  {
+   "id": "I35",
+   "page": 4,
+   "text": "These results indicate that LLMs do more than simply"
+  },
+  {
+   "id": "I36",
+   "page": 5,
+   "text": "5 automate routine tasks; they substantially reshape the learning dynamics and collaborative structure of OSS communities, generating long -term value that prior studies focused on productivity have not fully captured."
+  },
+  {
+   "id": "I37",
+   "page": 5,
+   "text": "Our study extends existing research on the business value of AI in several ways ."
+  },
+  {
+   "id": "I38",
+   "page": 5,
+   "text": "First, unlike prior studies that predominantly focus on short -term impacts of LLMs on productivity metrics (e.g., Kreitmeir and Raschky 2024 ; Peng et al. 2023 ), we show that LLMs have the potential to deliver substantial long -term benefits through indirect pathways such as accelerated learning and enhanced collaborative knowledge exchange."
+  },
+  {
+   "id": "I39",
+   "page": 5,
+   "text": "Second, while existing studies focus on the impacts of LLMs on knowledge sharing platforms such as Stack Overflow, StackExchange, and Reddit (e.g., Burtch et al. 2024; Quinn and Gutt 2023; Su et al. 2024) which primarily involve standalone question-answer interactions, our research extends the literature by showing how LLMs affect ongoing, more structured, and integrated collaborative work."
+  },
+  {
+   "id": "I40",
+   "page": 5,
+   "text": "Moreover, we contribute to the emerging literature on LLMs' impact on collaborative learning and skill acquisition by providing the first empirical evidence on how it shapes developers' skill acquisition."
+  },
+  {
+   "id": "I41",
+   "page": 5,
+   "text": "While existing research has raised concerns about potential negative effects such as superficial understanding or over reliance (e.g., Bastani et al. 2024; Extance 2023), our findings demonstrate a strong positive impact of LLMs, particularly for mid -level developers acquiring new programming language skills in real-world OSS projects."
+  },
+  {
+   "id": "I42",
+   "page": 5,
+   "text": "Lastly, we extend the emerging literature on the context-dependent complementary role of LLM -assisted learning (Gao et al. 2023 ; Hemmer et al. 2024 ; Ye et al. 2023), by demonstrating that the benefits of LLMs for skill development are not evenly distributed across learning contexts."
+  },
+  {
+   "id": "I43",
+   "page": 5,
+   "text": "We show that LLMs provide the greatest support in contexts where developers face steep learning curves—namely, when engaging with technically complex, poorly documented, or rapidly evolving programming languages."
+  },
+  {
+   "id": "I44",
+   "page": 6,
+   "text": "6 The remainder of the paper is structured as follows."
+  },
+  {
+   "id": "I45",
+   "page": 6,
+   "text": "In the next section, we lay the foundation for this study by reviewing the literature on LLMs within the software development domain."
+  },
+  {
+   "id": "I46",
+   "page": 6,
+   "text": "We then explore how these tools influence the activities and processes integral to modern collaborative software development."
+  },
+  {
+   "id": "I47",
+   "page": 6,
+   "text": "Building on these insights, we present a graphical representation of modern collaborative software development, which serves as the foundation for formulating and examining our research questions."
+  }
+ ],
+ "estimates_claimed": {
+  "est_1": [
+   "A5",
+   "A8"
+  ],
+  "est_4": [
+   "A5",
+   "A8"
+  ],
+  "est_5": [
+   "A5",
+   "A8"
+  ],
+  "est_19": [
+   "A6"
+  ],
+  "est_20": [
+   "A6"
+  ],
+  "est_21": [
+   "A6"
+  ],
+  "est_22": [
+   "A6"
+  ],
+  "est_23": [
+   "A6"
+  ],
+  "est_24": [
+   "A6"
+  ],
+  "est_25": [
+   "A6"
+  ],
+  "est_26": [
+   "A6"
+  ],
+  "est_27": [
+   "A6"
+  ],
+  "est_28": [
+   "A6"
+  ],
+  "est_29": [
+   "A6"
+  ],
+  "est_30": [
+   "A6"
+  ],
+  "est_31": [
+   "A6"
+  ],
+  "est_32": [
+   "A6"
+  ],
+  "est_33": [
+   "A6"
+  ],
+  "est_34": [
+   "A6"
+  ],
+  "est_35": [
+   "A6"
+  ],
+  "est_36": [
+   "A6"
+  ],
+  "est_42": [
+   "A7"
+  ],
+  "est_43": [
+   "A7"
+  ],
+  "est_44": [
+   "A7"
+  ],
+  "est_45": [
+   "A7"
+  ],
+  "est_46": [
+   "A7"
+  ],
+  "est_47": [
+   "A7"
+  ],
+  "est_48": [
+   "A7"
+  ],
+  "est_49": [
+   "A7"
+  ],
+  "est_50": [
+   "A7"
+  ],
+  "est_51": [
+   "A7"
+  ],
+  "est_52": [
+   "A7"
+  ],
+  "est_53": [
+   "A7"
+  ],
+  "est_54": [
+   "A7"
+  ],
+  "est_55": [
+   "A7"
+  ],
+  "est_56": [
+   "A7"
+  ],
+  "est_57": [
+   "A7"
+  ],
+  "est_58": [
+   "A7"
+  ],
+  "est_59": [
+   "A7"
+  ],
+  "est_60": [
+   "A7"
+  ],
+  "est_61": [
+   "A7"
+  ],
+  "est_62": [
+   "A7"
+  ],
+  "est_63": [
+   "A7"
+  ],
+  "est_64": [
+   "A7"
+  ],
+  "est_65": [
+   "A7"
+  ],
+  "est_66": [
+   "A7"
+  ],
+  "est_67": [
+   "A7"
+  ],
+  "est_68": [
+   "A7"
+  ],
+  "est_69": [
+   "A7"
+  ],
+  "est_2": [
+   "A8"
+  ],
+  "est_3": [
+   "A8"
+  ],
+  "est_6": [
+   "A8"
+  ]
+ },
+ "main_unclaimed": [
+  "est_7",
+  "est_8",
+  "est_9",
+  "est_10",
+  "est_11",
+  "est_12",
+  "est_13",
+  "est_14",
+  "est_15",
+  "est_16",
+  "est_17",
+  "est_18",
+  "est_37",
+  "est_38",
+  "est_39",
+  "est_40",
+  "est_41",
+  "est_70",
+  "est_71",
+  "est_72",
+  "est_73",
+  "est_74",
+  "est_75",
+  "est_76",
+  "est_77",
+  "est_78",
+  "est_79",
+  "est_80",
+  "est_81",
+  "est_82",
+  "est_83",
+  "est_84",
+  "est_85",
+  "est_86",
+  "est_87",
+  "est_88",
+  "est_89",
+  "est_90",
+  "est_91",
+  "est_92",
+  "est_93",
+  "est_94",
+  "est_95",
+  "est_96",
+  "est_97",
+  "est_98",
+  "est_99",
+  "est_100",
+  "est_101",
+  "est_102",
+  "est_103",
+  "est_104",
+  "est_105",
+  "est_106",
+  "est_107",
+  "est_108",
+  "est_109",
+  "est_110",
+  "est_111",
+  "est_112",
+  "est_113",
+  "est_114"
+ ],
+ "counts": {
+  "sentences": 9,
+  "results": 4,
+  "with_number": 1,
+  "without_number": 3,
+  "intro_gives_number": 1,
+  "restated": 4,
+  "exact": 1,
+  "consistent": 3,
+  "partial": 0,
+  "none": 0,
+  "numbers_stated": 8,
+  "numbers_found": 1
+ }
+}

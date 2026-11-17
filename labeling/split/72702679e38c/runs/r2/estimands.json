@@ -1,0 +1,1744 @@
+{
+ "tasks": [
+  {
+   "quote": "We randomly selected scholars from all 21 subject categories in the Web of Science (WOS) database.",
+   "page": 3,
+   "task_id": "T1",
+   "name": "Academic publications",
+   "description": "Longitudinal analysis of scholars' publications before and after the release of ChatGPT, assessing quantity, quality, and homogeneity.",
+   "sample": "17,144 authors from the Web of Science database",
+   "check": "page"
+  },
+  {
+   "quote": "First, we administered the Alternative Uses Task (AUT, Guilford, 1967), a classic paradigm widely used to measure divergent thinking, in which participants are given 3 min to generate multiple creative uses for common objects",
+   "page": 6,
+   "task_id": "T2",
+   "name": "Alternative Uses Task (AUT)",
+   "description": "Participants generated multiple creative uses for common objects within 3 minutes. Follow-up unaided tasks on Days 7, 30, and 60 were also conducted but are not evaluated as outcomes here.",
+   "sample": "61 college students",
+   "check": "page"
+  },
+  {
+   "quote": "Second, we employed problem-solving tasks that required participants to propose novel and useful solutions to complex, ill-defined, or open-ended problems (e.g., develop innovative features for the SmartBike; Noy & Zhang, 2023).",
+   "page": 6,
+   "task_id": "T3",
+   "name": "Problem-solving tasks",
+   "description": "Participants proposed novel and useful solutions to complex, open-ended problems. Follow-up unaided tasks on Days 7, 30, and 60 were also conducted but are not evaluated as outcomes here.",
+   "sample": "61 college students",
+   "check": "page"
+  }
+ ],
+ "arms": [
+  {
+   "quote": "publications before 2023, without ChatGPT access",
+   "page": 4,
+   "arm_id": "C",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Pre-ChatGPT",
+   "is_reference": true,
+   "control_type": "no_ai_prior",
+   "treatment": "No access to ChatGPT (publications before 2023)",
+   "sample": "Scholars publishing before 2023",
+   "n": 17144,
+   "n_quote": "The final sample consisted of 17,144 authors and a total of 419,344 target publications.",
+   "n_page": 3,
+   "check": "page",
+   "n_check": "page"
+  },
+  {
+   "quote": "publications in and after 2023, with ChatGPT access",
+   "page": 4,
+   "arm_id": "T1",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Post-ChatGPT",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Access to ChatGPT-3.5 (publications in and after 2023)",
+   "sample": "Scholars publishing in and after 2023",
+   "n": 17144,
+   "n_quote": "The final sample consisted of 17,144 authors and a total of 419,344 target publications.",
+   "n_page": 3,
+   "check": "page",
+   "n_check": "page"
+  },
+  {
+   "quote": "the control group, which completed all tasks without assistance (n = 30).",
+   "page": 6,
+   "arm_id": "C2",
+   "task_ids": [
+    "T2",
+    "T3"
+   ],
+   "label": "Control group",
+   "is_reference": true,
+   "control_type": "no_ai_concurrent",
+   "treatment": "Completed all tasks without AI assistance",
+   "sample": "College students in the control group",
+   "n": 30,
+   "n_quote": "the control group, which completed all tasks without assistance (n = 30).",
+   "n_page": 6,
+   "check": "page",
+   "n_check": "page"
+  },
+  {
+   "quote": "the experimental group, which had access to ChatGPT (n = 31)",
+   "page": 6,
+   "arm_id": "T2",
+   "task_ids": [
+    "T2",
+    "T3"
+   ],
+   "label": "Experimental group",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Access to ChatGPT-4.0 to assist with their creative tasks",
+   "sample": "College students in the experimental group",
+   "n": 31,
+   "n_quote": "the experimental group, which had access to ChatGPT (n = 31)",
+   "n_page": 6,
+   "check": "page",
+   "n_check": "page"
+  }
+ ],
+ "outcomes": [
+  {
+   "quote": "The number of publications served as the objective measure of output.",
+   "page": 3,
+   "outcome_id": "O1",
+   "measure": "Publication quantity",
+   "unit": "Count",
+   "direction": "up",
+   "how_measured": "Number of publications recorded in Web of Science.",
+   "finding_type": "productivity_time",
+   "measure_kind": "output_count",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "The quality of publications was evaluated by Journal Citation Reports (JCR)Quartiles",
+   "page": 3,
+   "outcome_id": "O2",
+   "measure": "Publication quality",
+   "unit": "JCR Quartiles",
+   "direction": "up",
+   "how_measured": "Journal Citation Reports (JCR) Quartiles ranking from 1 to 4.",
+   "finding_type": "productivity_quality",
+   "measure_kind": "rating",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Semantic similarity between two texts was computed as the cosine similarity of their embeddings (range 0–1)",
+   "page": 3,
+   "outcome_id": "O3",
+   "measure": "Content similarity (Task 1)",
+   "unit": "Cosine similarity",
+   "direction": "neutral",
+   "how_measured": "Cosine similarity of sentence-level embeddings using Sentence-BERT.",
+   "finding_type": "output_diversity",
+   "measure_kind": "other",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": "similarity",
+   "check": "page"
+  },
+  {
+   "quote": "we detected repeated character sequences longer than two characters, and aggregated these matches into a stylistic similarity index.",
+   "page": 4,
+   "outcome_id": "O4",
+   "measure": "Linguistic style similarity (Task 1)",
+   "unit": "Stylistic similarity index",
+   "direction": "neutral",
+   "how_measured": "Aggregated repeated character sequences longer than two characters.",
+   "finding_type": "output_diversity",
+   "measure_kind": "other",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": "similarity",
+   "check": "page"
+  },
+  {
+   "quote": "For each idea, two raters evaluated the novelty (i.e., the originality of the idea) and usefulness (i.e., the practicality of the idea) based on their tacit and personal understandings, on a 7-point Likert scale",
+   "page": 6,
+   "outcome_id": "O5",
+   "measure": "Novelty",
+   "unit": "Sum of scores (1-7 scale)",
+   "direction": "up",
+   "how_measured": "Evaluated by two raters on a 7-point Likert scale, indexed by summing scores across ideas.",
+   "finding_type": "productivity_quality",
+   "measure_kind": "rating",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "novelty and usefulness were indexed by summing scores across all generated ideas.",
+   "page": 6,
+   "outcome_id": "O6",
+   "measure": "Usefulness",
+   "unit": "Sum of scores (1-7 scale)",
+   "direction": "up",
+   "how_measured": "Evaluated by two raters on a 7-point Likert scale, indexed by summing scores across ideas.",
+   "finding_type": "productivity_quality",
+   "measure_kind": "rating",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "flexibility was assessed by categorizing the diversity of distinct usage categories proposed.",
+   "page": 6,
+   "outcome_id": "O7",
+   "measure": "Flexibility",
+   "unit": "Count",
+   "direction": "up",
+   "how_measured": "Categorizing the diversity of distinct usage categories proposed.",
+   "finding_type": "productivity_quality",
+   "measure_kind": "other",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": "category_count",
+   "check": "page"
+  },
+  {
+   "quote": "Consistent with Study 1, we employed the same algorithm to compute the content similarity and linguistic style similarity of the generated content.",
+   "page": 8,
+   "outcome_id": "O8",
+   "measure": "Content similarity (Task 2)",
+   "unit": "Cosine similarity",
+   "direction": "neutral",
+   "how_measured": "Cosine similarity of sentence-level embeddings using the same algorithm as Study 1.",
+   "finding_type": "output_diversity",
+   "measure_kind": "other",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": "similarity",
+   "check": "page"
+  },
+  {
+   "quote": "Consistent with Study 1, we employed the same algorithm to compute the content similarity and linguistic style similarity of the generated content.",
+   "page": 8,
+   "outcome_id": "O9",
+   "measure": "Linguistic style similarity (Task 2)",
+   "unit": "Stylistic similarity index",
+   "direction": "neutral",
+   "how_measured": "Linguistic style matching algorithm using the same approach as Study 1.",
+   "finding_type": "output_diversity",
+   "measure_kind": "other",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": "similarity",
+   "check": "page"
+  },
+  {
+   "quote": "novelty and usefulness of the solution",
+   "page": 7,
+   "outcome_id": "O10",
+   "measure": "Creativity",
+   "unit": "Score (1-7 scale)",
+   "direction": "up",
+   "how_measured": "Rated by two independent raters on a 7-point Likert scale.",
+   "finding_type": "productivity_quality",
+   "measure_kind": "rating",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "model_quote": "(1) creativity (i.e., the novelty and usefulness of the solution)",
+   "check": "snapped"
+  },
+  {
+   "quote": "(2) content quality (i.e., clarity, structure, and logic of the solution)",
+   "page": 7,
+   "outcome_id": "O11",
+   "measure": "Content quality",
+   "unit": "Score (1-7 scale)",
+   "direction": "up",
+   "how_measured": "Rated by two independent raters on a 7-point Likert scale.",
+   "finding_type": "productivity_quality",
+   "measure_kind": "rating",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "(3) public favor (i.e., expected consumer acceptance)",
+   "page": 7,
+   "outcome_id": "O12",
+   "measure": "Public favor",
+   "unit": "Score (1-7 scale)",
+   "direction": "up",
+   "how_measured": "Rated by two independent raters on a 7-point Likert scale.",
+   "finding_type": "productivity_quality",
+   "measure_kind": "rating",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "(4) market success (i.e., predicted commercial viability)",
+   "page": 7,
+   "outcome_id": "O13",
+   "measure": "Market success",
+   "unit": "Score (1-7 scale)",
+   "direction": "up",
+   "how_measured": "Rated by two independent raters on a 7-point Likert scale.",
+   "finding_type": "productivity_quality",
+   "measure_kind": "rating",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Similarly, content similarity became significantly higher from Day 2",
+   "page": 10,
+   "outcome_id": "O14",
+   "measure": "Content similarity (Task 3)",
+   "unit": "Cosine similarity",
+   "direction": "neutral",
+   "how_measured": "Cosine similarity of sentence-level embeddings using the same algorithm as Study 1.",
+   "finding_type": "output_diversity",
+   "measure_kind": "other",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": "similarity",
+   "check": "page"
+  },
+  {
+   "quote": "Linguistic style similarity increased dramatically in the experimental group from Day 2",
+   "page": 10,
+   "outcome_id": "O15",
+   "measure": "Linguistic style similarity (Task 3)",
+   "unit": "Stylistic similarity index",
+   "direction": "neutral",
+   "how_measured": "Linguistic style matching algorithm using the same approach as Study 1.",
+   "finding_type": "output_diversity",
+   "measure_kind": "other",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": "similarity",
+   "check": "page"
+  }
+ ],
+ "estimands": [
+  {
+   "quote": "Results from local linear regressions demonstrated a positive causal influence of ChatGPT’s release on scholars’ publication quantity across five subject categories, with an average estimated coefficient of β = 0.90",
+   "page": 5,
+   "estimand_id": "E1",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 2"
+   ],
+   "statement": "In Academic publications, Post-ChatGPT versus Pre-ChatGPT on Publication quantity, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "The strongest effects appeared in Technology (β = 1.18, s.e. = 0.08, 95 % CIs = [1.03, 1.34]) and Physical Sciences",
+   "page": 5,
+   "estimand_id": "E2",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Technology",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 2"
+   ],
+   "statement": "In Academic publications, Post-ChatGPT versus Pre-ChatGPT on Publication quantity, for Technology",
+   "check": "page"
+  },
+  {
+   "quote": "The strongest effects appeared in Technology (β = 1.18, s.e. = 0.08, 95 % CIs = [1.03, 1.34]) and Physical Sciences",
+   "page": 5,
+   "estimand_id": "E3",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Physical Sciences",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 2"
+   ],
+   "statement": "In Academic publications, Post-ChatGPT versus Pre-ChatGPT on Publication quantity, for Physical Sciences",
+   "check": "page"
+  },
+  {
+   "quote": "followed by Life Sciences & Biomedicine (β = 0.86, s.e. = 0.07, 95 % CIs = [0.73, 1.00])",
+   "page": 5,
+   "estimand_id": "E4",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Life Sciences & Biomedicine",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 2"
+   ],
+   "statement": "In Academic publications, Post-ChatGPT versus Pre-ChatGPT on Publication quantity, for Life Sciences & Biomedicine",
+   "check": "page"
+  },
+  {
+   "quote": "followed by Life Sciences & Biomedicine (β = 0.86, s.e. = 0.07, 95 % CIs = [0.73, 1.00]) and Arts & Humanities (β = 0.59, s.e. = 0.06, 95 % CIs = [0.48, 0.70]).",
+   "page": 5,
+   "estimand_id": "E5",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Arts & Humanities",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 2"
+   ],
+   "statement": "In Academic publications, Post-ChatGPT versus Pre-ChatGPT on Publication quantity, for Arts & Humanities",
+   "check": "page"
+  },
+  {
+   "quote": "In contrast, the effect in Social Sciences was relatively smaller (β = 0.39, s.e. = 0.03, 95 % CIs = [0.33, 0.46]).",
+   "page": 5,
+   "estimand_id": "E6",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Social Sciences",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 2"
+   ],
+   "statement": "In Academic publications, Post-ChatGPT versus Pre-ChatGPT on Publication quantity, for Social Sciences",
+   "check": "page"
+  },
+  {
+   "quote": "ChatGPT’s release also showed a positive impact on the JCR Quartile rankings of scholars’ publications in most disciplines, with an average estimated coefficient of β = 0.06",
+   "page": 5,
+   "estimand_id": "E7",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 2"
+   ],
+   "statement": "In Academic publications, Post-ChatGPT versus Pre-ChatGPT on Publication quality, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "However, the effect was weaker in Social Sciences (β = 0.02, s.e. = 0.01, 95 % CIs = [0.002, 0.044]) and nonsignificant in Technology",
+   "page": 5,
+   "estimand_id": "E8",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "Technology",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 2"
+   ],
+   "statement": "In Academic publications, Post-ChatGPT versus Pre-ChatGPT on Publication quality, for Technology",
+   "check": "page"
+  },
+  {
+   "quote": "ChatGPT’s release also showed a positive impact on the JCR Quartile rankings of scholars’ publications in most disciplines, with an average estimated coefficient of β = 0.06",
+   "page": 5,
+   "estimand_id": "E9",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "Physical Sciences",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 2"
+   ],
+   "statement": "In Academic publications, Post-ChatGPT versus Pre-ChatGPT on Publication quality, for Physical Sciences",
+   "check": "page"
+  },
+  {
+   "quote": "ChatGPT’s release also showed a positive impact on the JCR Quartile rankings of scholars’ publications in most disciplines, with an average estimated coefficient of β = 0.06",
+   "page": 5,
+   "estimand_id": "E10",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "Life Sciences & Biomedicine",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 2"
+   ],
+   "statement": "In Academic publications, Post-ChatGPT versus Pre-ChatGPT on Publication quality, for Life Sciences & Biomedicine",
+   "check": "page"
+  },
+  {
+   "quote": "ChatGPT’s release also showed a positive impact on the JCR Quartile rankings of scholars’ publications in most disciplines, with an average estimated coefficient of β = 0.06",
+   "page": 5,
+   "estimand_id": "E11",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "Arts & Humanities",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 2"
+   ],
+   "statement": "In Academic publications, Post-ChatGPT versus Pre-ChatGPT on Publication quality, for Arts & Humanities",
+   "check": "page"
+  },
+  {
+   "quote": "However, the effect was weaker in Social Sciences (β = 0.02, s.e. = 0.01, 95 % CIs = [0.002, 0.044]) and nonsignificant in Technology",
+   "page": 5,
+   "estimand_id": "E12",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "Social Sciences",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 2"
+   ],
+   "statement": "In Academic publications, Post-ChatGPT versus Pre-ChatGPT on Publication quality, for Social Sciences",
+   "check": "page"
+  },
+  {
+   "quote": "Similarly, ChatGPT’s release also exhibited a positive and significant effect on content similarity was β = 0.007",
+   "page": 5,
+   "estimand_id": "E13",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 2"
+   ],
+   "statement": "In Academic publications, Post-ChatGPT versus Pre-ChatGPT on Content similarity (Task 1), for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "These findings were consistent across all five disciplinary fields. Detailed results were presented in Supplementary Tables S3 and S4.",
+   "page": 5,
+   "estimand_id": "E14",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "Technology",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 2"
+   ],
+   "statement": "In Academic publications, Post-ChatGPT versus Pre-ChatGPT on Content similarity (Task 1), for Technology",
+   "check": "page"
+  },
+  {
+   "quote": "These findings were consistent across all five disciplinary fields. Detailed results were presented in Supplementary Tables S3 and S4.",
+   "page": 5,
+   "estimand_id": "E15",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "Physical Sciences",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 2"
+   ],
+   "statement": "In Academic publications, Post-ChatGPT versus Pre-ChatGPT on Content similarity (Task 1), for Physical Sciences",
+   "check": "page"
+  },
+  {
+   "quote": "These findings were consistent across all five disciplinary fields. Detailed results were presented in Supplementary Tables S3 and S4.",
+   "page": 5,
+   "estimand_id": "E16",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "Life Sciences & Biomedicine",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 2"
+   ],
+   "statement": "In Academic publications, Post-ChatGPT versus Pre-ChatGPT on Content similarity (Task 1), for Life Sciences & Biomedicine",
+   "check": "page"
+  },
+  {
+   "quote": "These findings were consistent across all five disciplinary fields. Detailed results were presented in Supplementary Tables S3 and S4.",
+   "page": 5,
+   "estimand_id": "E17",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "Arts & Humanities",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 2"
+   ],
+   "statement": "In Academic publications, Post-ChatGPT versus Pre-ChatGPT on Content similarity (Task 1), for Arts & Humanities",
+   "check": "page"
+  },
+  {
+   "quote": "These findings were consistent across all five disciplinary fields. Detailed results were presented in Supplementary Tables S3 and S4.",
+   "page": 5,
+   "estimand_id": "E18",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "Social Sciences",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 2"
+   ],
+   "statement": "In Academic publications, Post-ChatGPT versus Pre-ChatGPT on Content similarity (Task 1), for Social Sciences",
+   "check": "page"
+  },
+  {
+   "quote": "The average estimated coefficient for linguistic style similarity was β = 0.79",
+   "page": 5,
+   "estimand_id": "E19",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 2"
+   ],
+   "statement": "In Academic publications, Post-ChatGPT versus Pre-ChatGPT on Linguistic style similarity (Task 1), for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "In contrast, the effect was non-significant for scholars in Technology",
+   "page": 5,
+   "estimand_id": "E20",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "Technology",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 2"
+   ],
+   "statement": "In Academic publications, Post-ChatGPT versus Pre-ChatGPT on Linguistic style similarity (Task 1), for Technology",
+   "check": "page"
+  },
+  {
+   "quote": "The strongest effects were observed in Physical Sciences (β = 1.48, s.e. = 0.18, 95 % CIs = [1.13, 1.84]) and Arts & Humanities",
+   "page": 5,
+   "estimand_id": "E21",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "Physical Sciences",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 2"
+   ],
+   "statement": "In Academic publications, Post-ChatGPT versus Pre-ChatGPT on Linguistic style similarity (Task 1), for Physical Sciences",
+   "check": "page"
+  },
+  {
+   "quote": "The average estimated coefficient for linguistic style similarity was β = 0.79",
+   "page": 5,
+   "estimand_id": "E22",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "Life Sciences & Biomedicine",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 2"
+   ],
+   "statement": "In Academic publications, Post-ChatGPT versus Pre-ChatGPT on Linguistic style similarity (Task 1), for Life Sciences & Biomedicine",
+   "check": "page"
+  },
+  {
+   "quote": "The strongest effects were observed in Physical Sciences (β = 1.48, s.e. = 0.18, 95 % CIs = [1.13, 1.84]) and Arts & Humanities",
+   "page": 5,
+   "estimand_id": "E23",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "Arts & Humanities",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 2"
+   ],
+   "statement": "In Academic publications, Post-ChatGPT versus Pre-ChatGPT on Linguistic style similarity (Task 1), for Arts & Humanities",
+   "check": "page"
+  },
+  {
+   "quote": "The average estimated coefficient for linguistic style similarity was β = 0.79",
+   "page": 5,
+   "estimand_id": "E24",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "Social Sciences",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 2"
+   ],
+   "statement": "In Academic publications, Post-ChatGPT versus Pre-ChatGPT on Linguistic style similarity (Task 1), for Social Sciences",
+   "check": "page"
+  },
+  {
+   "quote": "In the Alternative Uses Test (AUT), ChatGPT-assisted participants generated ideas that were more novel, useful, and flexible.",
+   "page": 9,
+   "estimand_id": "E25",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O5",
+   "subgroup": "full sample",
+   "horizon": "Day 2",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 4"
+   ],
+   "statement": "In Alternative Uses Task (AUT), Experimental group versus Control group on Novelty, for full sample, at Day 2",
+   "check": "page"
+  },
+  {
+   "quote": "In the Alternative Uses Test (AUT), ChatGPT-assisted participants generated ideas that were more novel, useful, and flexible.",
+   "page": 9,
+   "estimand_id": "E26",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O5",
+   "subgroup": "full sample",
+   "horizon": "Day 3",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 4"
+   ],
+   "statement": "In Alternative Uses Task (AUT), Experimental group versus Control group on Novelty, for full sample, at Day 3",
+   "check": "page"
+  },
+  {
+   "quote": "In the Alternative Uses Test (AUT), ChatGPT-assisted participants generated ideas that were more novel, useful, and flexible.",
+   "page": 9,
+   "estimand_id": "E27",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O5",
+   "subgroup": "full sample",
+   "horizon": "Day 4",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 4"
+   ],
+   "statement": "In Alternative Uses Task (AUT), Experimental group versus Control group on Novelty, for full sample, at Day 4",
+   "check": "page"
+  },
+  {
+   "quote": "In the Alternative Uses Test (AUT), ChatGPT-assisted participants generated ideas that were more novel, useful, and flexible.",
+   "page": 9,
+   "estimand_id": "E28",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O5",
+   "subgroup": "full sample",
+   "horizon": "Day 5",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 4"
+   ],
+   "statement": "In Alternative Uses Task (AUT), Experimental group versus Control group on Novelty, for full sample, at Day 5",
+   "check": "page"
+  },
+  {
+   "quote": "In the Alternative Uses Test (AUT), ChatGPT-assisted participants generated ideas that were more novel, useful, and flexible.",
+   "page": 9,
+   "estimand_id": "E29",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O5",
+   "subgroup": "full sample",
+   "horizon": "Day 6",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 4"
+   ],
+   "statement": "In Alternative Uses Task (AUT), Experimental group versus Control group on Novelty, for full sample, at Day 6",
+   "check": "page"
+  },
+  {
+   "quote": "In the Alternative Uses Test (AUT), ChatGPT-assisted participants generated ideas that were more novel, useful, and flexible.",
+   "page": 9,
+   "estimand_id": "E30",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O6",
+   "subgroup": "full sample",
+   "horizon": "Day 2",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 4"
+   ],
+   "statement": "In Alternative Uses Task (AUT), Experimental group versus Control group on Usefulness, for full sample, at Day 2",
+   "check": "page"
+  },
+  {
+   "quote": "In the Alternative Uses Test (AUT), ChatGPT-assisted participants generated ideas that were more novel, useful, and flexible.",
+   "page": 9,
+   "estimand_id": "E31",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O6",
+   "subgroup": "full sample",
+   "horizon": "Day 3",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 4"
+   ],
+   "statement": "In Alternative Uses Task (AUT), Experimental group versus Control group on Usefulness, for full sample, at Day 3",
+   "check": "page"
+  },
+  {
+   "quote": "In the Alternative Uses Test (AUT), ChatGPT-assisted participants generated ideas that were more novel, useful, and flexible.",
+   "page": 9,
+   "estimand_id": "E32",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O6",
+   "subgroup": "full sample",
+   "horizon": "Day 4",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 4"
+   ],
+   "statement": "In Alternative Uses Task (AUT), Experimental group versus Control group on Usefulness, for full sample, at Day 4",
+   "check": "page"
+  },
+  {
+   "quote": "In the Alternative Uses Test (AUT), ChatGPT-assisted participants generated ideas that were more novel, useful, and flexible.",
+   "page": 9,
+   "estimand_id": "E33",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O6",
+   "subgroup": "full sample",
+   "horizon": "Day 5",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 4"
+   ],
+   "statement": "In Alternative Uses Task (AUT), Experimental group versus Control group on Usefulness, for full sample, at Day 5",
+   "check": "page"
+  },
+  {
+   "quote": "In the Alternative Uses Test (AUT), ChatGPT-assisted participants generated ideas that were more novel, useful, and flexible.",
+   "page": 9,
+   "estimand_id": "E34",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O6",
+   "subgroup": "full sample",
+   "horizon": "Day 6",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 4"
+   ],
+   "statement": "In Alternative Uses Task (AUT), Experimental group versus Control group on Usefulness, for full sample, at Day 6",
+   "check": "page"
+  },
+  {
+   "quote": "In the Alternative Uses Test (AUT), ChatGPT-assisted participants generated ideas that were more novel, useful, and flexible.",
+   "page": 9,
+   "estimand_id": "E35",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O7",
+   "subgroup": "full sample",
+   "horizon": "Day 2",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 4"
+   ],
+   "statement": "In Alternative Uses Task (AUT), Experimental group versus Control group on Flexibility, for full sample, at Day 2",
+   "check": "page"
+  },
+  {
+   "quote": "In the Alternative Uses Test (AUT), ChatGPT-assisted participants generated ideas that were more novel, useful, and flexible.",
+   "page": 9,
+   "estimand_id": "E36",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O7",
+   "subgroup": "full sample",
+   "horizon": "Day 3",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 4"
+   ],
+   "statement": "In Alternative Uses Task (AUT), Experimental group versus Control group on Flexibility, for full sample, at Day 3",
+   "check": "page"
+  },
+  {
+   "quote": "In the Alternative Uses Test (AUT), ChatGPT-assisted participants generated ideas that were more novel, useful, and flexible.",
+   "page": 9,
+   "estimand_id": "E37",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O7",
+   "subgroup": "full sample",
+   "horizon": "Day 4",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 4"
+   ],
+   "statement": "In Alternative Uses Task (AUT), Experimental group versus Control group on Flexibility, for full sample, at Day 4",
+   "check": "page"
+  },
+  {
+   "quote": "In the Alternative Uses Test (AUT), ChatGPT-assisted participants generated ideas that were more novel, useful, and flexible.",
+   "page": 9,
+   "estimand_id": "E38",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O7",
+   "subgroup": "full sample",
+   "horizon": "Day 5",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 4"
+   ],
+   "statement": "In Alternative Uses Task (AUT), Experimental group versus Control group on Flexibility, for full sample, at Day 5",
+   "check": "page"
+  },
+  {
+   "quote": "In the Alternative Uses Test (AUT), ChatGPT-assisted participants generated ideas that were more novel, useful, and flexible.",
+   "page": 9,
+   "estimand_id": "E39",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O7",
+   "subgroup": "full sample",
+   "horizon": "Day 6",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 4"
+   ],
+   "statement": "In Alternative Uses Task (AUT), Experimental group versus Control group on Flexibility, for full sample, at Day 6",
+   "check": "page"
+  },
+  {
+   "quote": "Starting from Day 2, participants with access to ChatGPT began to show significantly higher content similarity than the control group",
+   "page": 9,
+   "estimand_id": "E40",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O8",
+   "subgroup": "full sample",
+   "horizon": "Day 2",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 5"
+   ],
+   "statement": "In Alternative Uses Task (AUT), Experimental group versus Control group on Content similarity (Task 2), for full sample, at Day 2",
+   "check": "page"
+  },
+  {
+   "quote": "Starting from Day 2, participants with access to ChatGPT began to show significantly higher content similarity than the control group",
+   "page": 9,
+   "estimand_id": "E41",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O8",
+   "subgroup": "full sample",
+   "horizon": "Day 3",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 5"
+   ],
+   "statement": "In Alternative Uses Task (AUT), Experimental group versus Control group on Content similarity (Task 2), for full sample, at Day 3",
+   "check": "page"
+  },
+  {
+   "quote": "Starting from Day 2, participants with access to ChatGPT began to show significantly higher content similarity than the control group",
+   "page": 9,
+   "estimand_id": "E42",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O8",
+   "subgroup": "full sample",
+   "horizon": "Day 4",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 5"
+   ],
+   "statement": "In Alternative Uses Task (AUT), Experimental group versus Control group on Content similarity (Task 2), for full sample, at Day 4",
+   "check": "page"
+  },
+  {
+   "quote": "Starting from Day 2, participants with access to ChatGPT began to show significantly higher content similarity than the control group",
+   "page": 9,
+   "estimand_id": "E43",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O8",
+   "subgroup": "full sample",
+   "horizon": "Day 5",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 5"
+   ],
+   "statement": "In Alternative Uses Task (AUT), Experimental group versus Control group on Content similarity (Task 2), for full sample, at Day 5",
+   "check": "page"
+  },
+  {
+   "quote": "Starting from Day 2, participants with access to ChatGPT began to show significantly higher content similarity than the control group",
+   "page": 9,
+   "estimand_id": "E44",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O8",
+   "subgroup": "full sample",
+   "horizon": "Day 6",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 5"
+   ],
+   "statement": "In Alternative Uses Task (AUT), Experimental group versus Control group on Content similarity (Task 2), for full sample, at Day 6",
+   "check": "page"
+  },
+  {
+   "quote": "A parallel pattern emerged for linguistic style similarity, which rose sharply in the experimental group from Day 2",
+   "page": 10,
+   "estimand_id": "E45",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O9",
+   "subgroup": "full sample",
+   "horizon": "Day 2",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 6"
+   ],
+   "statement": "In Alternative Uses Task (AUT), Experimental group versus Control group on Linguistic style similarity (Task 2), for full sample, at Day 2",
+   "check": "page"
+  },
+  {
+   "quote": "A parallel pattern emerged for linguistic style similarity, which rose sharply in the experimental group from Day 2",
+   "page": 10,
+   "estimand_id": "E46",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O9",
+   "subgroup": "full sample",
+   "horizon": "Day 3",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 6"
+   ],
+   "statement": "In Alternative Uses Task (AUT), Experimental group versus Control group on Linguistic style similarity (Task 2), for full sample, at Day 3",
+   "check": "page"
+  },
+  {
+   "quote": "A parallel pattern emerged for linguistic style similarity, which rose sharply in the experimental group from Day 2",
+   "page": 10,
+   "estimand_id": "E47",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O9",
+   "subgroup": "full sample",
+   "horizon": "Day 4",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 6"
+   ],
+   "statement": "In Alternative Uses Task (AUT), Experimental group versus Control group on Linguistic style similarity (Task 2), for full sample, at Day 4",
+   "check": "page"
+  },
+  {
+   "quote": "A parallel pattern emerged for linguistic style similarity, which rose sharply in the experimental group from Day 2",
+   "page": 10,
+   "estimand_id": "E48",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O9",
+   "subgroup": "full sample",
+   "horizon": "Day 5",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 6"
+   ],
+   "statement": "In Alternative Uses Task (AUT), Experimental group versus Control group on Linguistic style similarity (Task 2), for full sample, at Day 5",
+   "check": "page"
+  },
+  {
+   "quote": "A parallel pattern emerged for linguistic style similarity, which rose sharply in the experimental group from Day 2",
+   "page": 10,
+   "estimand_id": "E49",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O9",
+   "subgroup": "full sample",
+   "horizon": "Day 6",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 6"
+   ],
+   "statement": "In Alternative Uses Task (AUT), Experimental group versus Control group on Linguistic style similarity (Task 2), for full sample, at Day 6",
+   "check": "page"
+  },
+  {
+   "quote": "This trend extended to the problem-solving tasks, where ChatGPT-assisted participants generated solutions that were more creative, of higher quality, and with greater potential for public popularity and market success.",
+   "page": 9,
+   "estimand_id": "E50",
+   "task_id": "T3",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O10",
+   "subgroup": "full sample",
+   "horizon": "Day 2",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 4"
+   ],
+   "statement": "In Problem-solving tasks, Experimental group versus Control group on Creativity, for full sample, at Day 2",
+   "check": "page"
+  },
+  {
+   "quote": "This trend extended to the problem-solving tasks, where ChatGPT-assisted participants generated solutions that were more creative, of higher quality, and with greater potential for public popularity and market success.",
+   "page": 9,
+   "estimand_id": "E51",
+   "task_id": "T3",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O10",
+   "subgroup": "full sample",
+   "horizon": "Day 3",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 4"
+   ],
+   "statement": "In Problem-solving tasks, Experimental group versus Control group on Creativity, for full sample, at Day 3",
+   "check": "page"
+  },
+  {
+   "quote": "This trend extended to the problem-solving tasks, where ChatGPT-assisted participants generated solutions that were more creative, of higher quality, and with greater potential for public popularity and market success.",
+   "page": 9,
+   "estimand_id": "E52",
+   "task_id": "T3",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O10",
+   "subgroup": "full sample",
+   "horizon": "Day 4",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 4"
+   ],
+   "statement": "In Problem-solving tasks, Experimental group versus Control group on Creativity, for full sample, at Day 4",
+   "check": "page"
+  },
+  {
+   "quote": "This trend extended to the problem-solving tasks, where ChatGPT-assisted participants generated solutions that were more creative, of higher quality, and with greater potential for public popularity and market success.",
+   "page": 9,
+   "estimand_id": "E53",
+   "task_id": "T3",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O10",
+   "subgroup": "full sample",
+   "horizon": "Day 5",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 4"
+   ],
+   "statement": "In Problem-solving tasks, Experimental group versus Control group on Creativity, for full sample, at Day 5",
+   "check": "page"
+  },
+  {
+   "quote": "This trend extended to the problem-solving tasks, where ChatGPT-assisted participants generated solutions that were more creative, of higher quality, and with greater potential for public popularity and market success.",
+   "page": 9,
+   "estimand_id": "E54",
+   "task_id": "T3",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O10",
+   "subgroup": "full sample",
+   "horizon": "Day 6",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 4"
+   ],
+   "statement": "In Problem-solving tasks, Experimental group versus Control group on Creativity, for full sample, at Day 6",
+   "check": "page"
+  },
+  {
+   "quote": "This trend extended to the problem-solving tasks, where ChatGPT-assisted participants generated solutions that were more creative, of higher quality, and with greater potential for public popularity and market success.",
+   "page": 9,
+   "estimand_id": "E55",
+   "task_id": "T3",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O11",
+   "subgroup": "full sample",
+   "horizon": "Day 2",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Problem-solving tasks, Experimental group versus Control group on Content quality, for full sample, at Day 2",
+   "check": "page"
+  },
+  {
+   "quote": "This trend extended to the problem-solving tasks, where ChatGPT-assisted participants generated solutions that were more creative, of higher quality, and with greater potential for public popularity and market success.",
+   "page": 9,
+   "estimand_id": "E56",
+   "task_id": "T3",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O11",
+   "subgroup": "full sample",
+   "horizon": "Day 3",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Problem-solving tasks, Experimental group versus Control group on Content quality, for full sample, at Day 3",
+   "check": "page"
+  },
+  {
+   "quote": "This trend extended to the problem-solving tasks, where ChatGPT-assisted participants generated solutions that were more creative, of higher quality, and with greater potential for public popularity and market success.",
+   "page": 9,
+   "estimand_id": "E57",
+   "task_id": "T3",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O11",
+   "subgroup": "full sample",
+   "horizon": "Day 4",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Problem-solving tasks, Experimental group versus Control group on Content quality, for full sample, at Day 4",
+   "check": "page"
+  },
+  {
+   "quote": "This trend extended to the problem-solving tasks, where ChatGPT-assisted participants generated solutions that were more creative, of higher quality, and with greater potential for public popularity and market success.",
+   "page": 9,
+   "estimand_id": "E58",
+   "task_id": "T3",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O11",
+   "subgroup": "full sample",
+   "horizon": "Day 5",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Problem-solving tasks, Experimental group versus Control group on Content quality, for full sample, at Day 5",
+   "check": "page"
+  },
+  {
+   "quote": "This trend extended to the problem-solving tasks, where ChatGPT-assisted participants generated solutions that were more creative, of higher quality, and with greater potential for public popularity and market success.",
+   "page": 9,
+   "estimand_id": "E59",
+   "task_id": "T3",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O11",
+   "subgroup": "full sample",
+   "horizon": "Day 6",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Problem-solving tasks, Experimental group versus Control group on Content quality, for full sample, at Day 6",
+   "check": "page"
+  },
+  {
+   "quote": "This trend extended to the problem-solving tasks, where ChatGPT-assisted participants generated solutions that were more creative, of higher quality, and with greater potential for public popularity and market success.",
+   "page": 9,
+   "estimand_id": "E60",
+   "task_id": "T3",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O12",
+   "subgroup": "full sample",
+   "horizon": "Day 2",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Problem-solving tasks, Experimental group versus Control group on Public favor, for full sample, at Day 2",
+   "check": "page"
+  },
+  {
+   "quote": "This trend extended to the problem-solving tasks, where ChatGPT-assisted participants generated solutions that were more creative, of higher quality, and with greater potential for public popularity and market success.",
+   "page": 9,
+   "estimand_id": "E61",
+   "task_id": "T3",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O12",
+   "subgroup": "full sample",
+   "horizon": "Day 3",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Problem-solving tasks, Experimental group versus Control group on Public favor, for full sample, at Day 3",
+   "check": "page"
+  },
+  {
+   "quote": "This trend extended to the problem-solving tasks, where ChatGPT-assisted participants generated solutions that were more creative, of higher quality, and with greater potential for public popularity and market success.",
+   "page": 9,
+   "estimand_id": "E62",
+   "task_id": "T3",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O12",
+   "subgroup": "full sample",
+   "horizon": "Day 4",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Problem-solving tasks, Experimental group versus Control group on Public favor, for full sample, at Day 4",
+   "check": "page"
+  },
+  {
+   "quote": "This trend extended to the problem-solving tasks, where ChatGPT-assisted participants generated solutions that were more creative, of higher quality, and with greater potential for public popularity and market success.",
+   "page": 9,
+   "estimand_id": "E63",
+   "task_id": "T3",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O12",
+   "subgroup": "full sample",
+   "horizon": "Day 5",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Problem-solving tasks, Experimental group versus Control group on Public favor, for full sample, at Day 5",
+   "check": "page"
+  },
+  {
+   "quote": "This trend extended to the problem-solving tasks, where ChatGPT-assisted participants generated solutions that were more creative, of higher quality, and with greater potential for public popularity and market success.",
+   "page": 9,
+   "estimand_id": "E64",
+   "task_id": "T3",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O12",
+   "subgroup": "full sample",
+   "horizon": "Day 6",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Problem-solving tasks, Experimental group versus Control group on Public favor, for full sample, at Day 6",
+   "check": "page"
+  },
+  {
+   "quote": "This trend extended to the problem-solving tasks, where ChatGPT-assisted participants generated solutions that were more creative, of higher quality, and with greater potential for public popularity and market success.",
+   "page": 9,
+   "estimand_id": "E65",
+   "task_id": "T3",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O13",
+   "subgroup": "full sample",
+   "horizon": "Day 2",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Problem-solving tasks, Experimental group versus Control group on Market success, for full sample, at Day 2",
+   "check": "page"
+  },
+  {
+   "quote": "This trend extended to the problem-solving tasks, where ChatGPT-assisted participants generated solutions that were more creative, of higher quality, and with greater potential for public popularity and market success.",
+   "page": 9,
+   "estimand_id": "E66",
+   "task_id": "T3",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O13",
+   "subgroup": "full sample",
+   "horizon": "Day 3",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Problem-solving tasks, Experimental group versus Control group on Market success, for full sample, at Day 3",
+   "check": "page"
+  },
+  {
+   "quote": "This trend extended to the problem-solving tasks, where ChatGPT-assisted participants generated solutions that were more creative, of higher quality, and with greater potential for public popularity and market success.",
+   "page": 9,
+   "estimand_id": "E67",
+   "task_id": "T3",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O13",
+   "subgroup": "full sample",
+   "horizon": "Day 4",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Problem-solving tasks, Experimental group versus Control group on Market success, for full sample, at Day 4",
+   "check": "page"
+  },
+  {
+   "quote": "This trend extended to the problem-solving tasks, where ChatGPT-assisted participants generated solutions that were more creative, of higher quality, and with greater potential for public popularity and market success.",
+   "page": 9,
+   "estimand_id": "E68",
+   "task_id": "T3",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O13",
+   "subgroup": "full sample",
+   "horizon": "Day 5",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Problem-solving tasks, Experimental group versus Control group on Market success, for full sample, at Day 5",
+   "check": "page"
+  },
+  {
+   "quote": "This trend extended to the problem-solving tasks, where ChatGPT-assisted participants generated solutions that were more creative, of higher quality, and with greater potential for public popularity and market success.",
+   "page": 9,
+   "estimand_id": "E69",
+   "task_id": "T3",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O13",
+   "subgroup": "full sample",
+   "horizon": "Day 6",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Problem-solving tasks, Experimental group versus Control group on Market success, for full sample, at Day 6",
+   "check": "page"
+  },
+  {
+   "quote": "Similarly, content similarity became significantly higher from Day 2",
+   "page": 10,
+   "estimand_id": "E70",
+   "task_id": "T3",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O14",
+   "subgroup": "full sample",
+   "horizon": "Day 2",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 5"
+   ],
+   "statement": "In Problem-solving tasks, Experimental group versus Control group on Content similarity (Task 3), for full sample, at Day 2",
+   "check": "page"
+  },
+  {
+   "quote": "Similarly, content similarity became significantly higher from Day 2",
+   "page": 10,
+   "estimand_id": "E71",
+   "task_id": "T3",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O14",
+   "subgroup": "full sample",
+   "horizon": "Day 3",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 5"
+   ],
+   "statement": "In Problem-solving tasks, Experimental group versus Control group on Content similarity (Task 3), for full sample, at Day 3",
+   "check": "page"
+  },
+  {
+   "quote": "Similarly, content similarity became significantly higher from Day 2",
+   "page": 10,
+   "estimand_id": "E72",
+   "task_id": "T3",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O14",
+   "subgroup": "full sample",
+   "horizon": "Day 4",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 5"
+   ],
+   "statement": "In Problem-solving tasks, Experimental group versus Control group on Content similarity (Task 3), for full sample, at Day 4",
+   "check": "page"
+  },
+  {
+   "quote": "Similarly, content similarity became significantly higher from Day 2",
+   "page": 10,
+   "estimand_id": "E73",
+   "task_id": "T3",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O14",
+   "subgroup": "full sample",
+   "horizon": "Day 5",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 5"
+   ],
+   "statement": "In Problem-solving tasks, Experimental group versus Control group on Content similarity (Task 3), for full sample, at Day 5",
+   "check": "page"
+  },
+  {
+   "quote": "Similarly, content similarity became significantly higher from Day 2",
+   "page": 10,
+   "estimand_id": "E74",
+   "task_id": "T3",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O14",
+   "subgroup": "full sample",
+   "horizon": "Day 6",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 5"
+   ],
+   "statement": "In Problem-solving tasks, Experimental group versus Control group on Content similarity (Task 3), for full sample, at Day 6",
+   "check": "page"
+  },
+  {
+   "quote": "Linguistic style similarity increased dramatically in the experimental group from Day 2",
+   "page": 10,
+   "estimand_id": "E75",
+   "task_id": "T3",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O15",
+   "subgroup": "full sample",
+   "horizon": "Day 2",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 6"
+   ],
+   "statement": "In Problem-solving tasks, Experimental group versus Control group on Linguistic style similarity (Task 3), for full sample, at Day 2",
+   "check": "page"
+  },
+  {
+   "quote": "Linguistic style similarity increased dramatically in the experimental group from Day 2",
+   "page": 10,
+   "estimand_id": "E76",
+   "task_id": "T3",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O15",
+   "subgroup": "full sample",
+   "horizon": "Day 3",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 6"
+   ],
+   "statement": "In Problem-solving tasks, Experimental group versus Control group on Linguistic style similarity (Task 3), for full sample, at Day 3",
+   "check": "page"
+  },
+  {
+   "quote": "Linguistic style similarity increased dramatically in the experimental group from Day 2",
+   "page": 10,
+   "estimand_id": "E77",
+   "task_id": "T3",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O15",
+   "subgroup": "full sample",
+   "horizon": "Day 4",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 6"
+   ],
+   "statement": "In Problem-solving tasks, Experimental group versus Control group on Linguistic style similarity (Task 3), for full sample, at Day 4",
+   "check": "page"
+  },
+  {
+   "quote": "Linguistic style similarity increased dramatically in the experimental group from Day 2",
+   "page": 10,
+   "estimand_id": "E78",
+   "task_id": "T3",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O15",
+   "subgroup": "full sample",
+   "horizon": "Day 5",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 6"
+   ],
+   "statement": "In Problem-solving tasks, Experimental group versus Control group on Linguistic style similarity (Task 3), for full sample, at Day 5",
+   "check": "page"
+  },
+  {
+   "quote": "Linguistic style similarity increased dramatically in the experimental group from Day 2",
+   "page": 10,
+   "estimand_id": "E79",
+   "task_id": "T3",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O15",
+   "subgroup": "full sample",
+   "horizon": "Day 6",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 6"
+   ],
+   "statement": "In Problem-solving tasks, Experimental group versus Control group on Linguistic style similarity (Task 3), for full sample, at Day 6",
+   "check": "page"
+  }
+ ]
+}

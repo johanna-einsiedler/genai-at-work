@@ -1,6 +1,6 @@
 # The abstract's claims — Examining the Impact of Generative AI on Users’ Voluntary Knowledge Contribution: Evidence from a Natural Experiment on Stack Overflow (0fbed6566882)
 
-Two calls run 2026-11-17 06:53 with gemini-3.1-pro-preview, prompt version de773e57b5; 8,371 input and 5,810 output tokens, about $0.09. The abstract as printed in the PDF (p. 1, head); the introduction pp. 1–5 (10,193 characters, ending at heading: 2 Literature Review), 61 sentences.
+Two calls run 2026-11-17 12:27 with gemini-3.1-pro-preview, prompt version de773e57b5; 8,371 input and 5,810 output tokens, about $0.09. The abstract as printed in the PDF (p. 1, head); the introduction pp. 1–5 (10,193 characters, ending at heading: 2 Literature Review), 61 sentences.
 
 14 sentences, 3 results: 0 with a number, 3 without (3 given one by the introduction); 3 restated in the introduction. Against the record: 0 exact, 3 consistent, 0 partial, 0 none; 0/3 stated numbers printed in the mapped estimates.
 

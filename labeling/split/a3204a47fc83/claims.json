@@ -1,0 +1,503 @@
+{
+ "record_id": "a3204a47fc83",
+ "title": "Does a general-purpose large language model improve physicians’ clinical reasoning?",
+ "status": "done",
+ "at": "2026-11-17 13:00",
+ "model": "gemini-3.1-pro-preview",
+ "hash": "de773e57b5",
+ "usage": {
+  "input_tokens": 8291,
+  "output_tokens": 1179,
+  "thinking_tokens": 4398
+ },
+ "cost": 0.083506,
+ "abstract": {
+  "source": "pdf",
+  "how": "anchored",
+  "page": 4,
+  "lines": [
+   84,
+   106
+  ],
+  "text": " This paper investigates whether access to a general-purpose large language model (LLM) improves physicians’ clinical reasoning across diverse healthcare contexts, as well as the possible  implications of using an LLM in healthcare settings. Using a randomized controlled trial with 249  physicians in Indonesia, Kenya, and the Netherlands, the study finds that LLM access enhances  performance on standardized clinical vignettes in all three countries. The magnitude of improvement varies, with the largest gains observed in Kenya (+18%), followed by Indonesia (+10.7%)  and the Netherlands (+7.2%).  The results, however, reveal substantial heterogeneity. Performance distributions overlap, and  some physicians with LLM access perform worse than those without, indicating that access alone  does not guarantee improvement. Higher usage is associated with better outcomes, and less  specialized physicians appear to benefit more, implying that LLMs may help reduce skill gaps.  Importantly, the findings emphasize that LLMs function as complements rather than substitutes  for clinical expertise. However, the study identifies important risks, including automation bias,  hallucinations, and context misalignment, underscoring the importance of careful integration,  training, and governance.  The paper concludes that while LLMs can enhance clinical reasoning, their effectiveness depends  critically on how they are implemented within healthcare systems. The paper recommends that  policymakers prioritize structured integration of LLMs as decision-support tools, combined with  targeted training, local validation, and safeguards against automation bias rather than relying on  access alone. It also emphasizes the need for investment in infrastructure, continuous monitoring, clear liability frameworks, and inclusive governance to ensure equitable, safe, and context-appropriate deployment. It argues for the importance of social dialogue in managing the process."
+ },
+ "intro": {
+  "lines": [
+   107,
+   163
+  ],
+  "pages": [
+   4,
+   8
+  ],
+  "how": "heading: Table 1. Baseline Characteristics   11",
+  "chars": 2853
+ },
+ "sentences": [
+  {
+   "id": "A1",
+   "page": 4,
+   "text": "This paper investigates whether access to a general-purpose large language model (LLM) improves physicians’ clinical reasoning across diverse healthcare contexts, as well as the possible implications of using an LLM in healthcare settings.",
+   "kind": "background",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A2",
+   "page": 4,
+   "text": "Using a randomized controlled trial with 249 physicians in Indonesia, Kenya, and the Netherlands, the study finds that LLM access enhances performance on standardized clinical vignettes in all three countries.",
+   "kind": "result",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": "Mixes method and finding. Sample size and country count are excluded from numbers as per instructions.",
+   "estimate_ids": [
+    "E1_main",
+    "E14_main",
+    "E30_main"
+   ],
+   "coverage": "consistent",
+   "why": null,
+   "number_checks": [],
+   "unknown_estimate_ids": [],
+   "from_estimands": [],
+   "numbers_found": null,
+   "flag": null
+  },
+  {
+   "id": "A3",
+   "page": 4,
+   "text": "The magnitude of improvement varies, with the largest gains observed in Kenya (+18%), followed by Indonesia (+10.7%) and the Netherlands (+7.2%).",
+   "kind": "result",
+   "numbers": [
+    "+18%",
+    "+10.7%",
+    "+7.2%"
+   ],
+   "has_number": true,
+   "intro": [],
+   "intro_has_number": false,
+   "note": "The provided introduction text consists entirely of author affiliations and table of contents, so no findings are restated in prose.",
+   "estimate_ids": [
+    "E1_main",
+    "E14_main",
+    "E30_main"
+   ],
+   "coverage": "exact",
+   "why": "18% in E14_main, 10.7% in E1_main, and 7.2% in E30_main",
+   "number_checks": [
+    {
+     "number": "18%",
+     "value": 18.0,
+     "from": "abstract",
+     "found": "exact",
+     "in": "E1_main",
+     "field": "text_quote"
+    },
+    {
+     "number": "10.7%",
+     "value": 10.7,
+     "from": "abstract",
+     "found": "exact",
+     "in": "E1_main",
+     "field": "effect_reported"
+    },
+    {
+     "number": "7.2%",
+     "value": 7.2,
+     "from": "abstract",
+     "found": "exact",
+     "in": "E1_main",
+     "field": "text_quote"
+    }
+   ],
+   "unknown_estimate_ids": [],
+   "from_estimands": [],
+   "numbers_found": "3/3",
+   "flag": null
+  },
+  {
+   "id": "A4",
+   "page": 4,
+   "text": "The results, however, reveal substantial heterogeneity.",
+   "kind": "result",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [
+    "E7_main",
+    "E23_main",
+    "E36_main",
+    "E41_main",
+    "E42_main",
+    "E43_main"
+   ],
+   "coverage": "consistent",
+   "why": null,
+   "number_checks": [],
+   "unknown_estimate_ids": [],
+   "from_estimands": [],
+   "numbers_found": null,
+   "flag": null
+  },
+  {
+   "id": "A5",
+   "page": 4,
+   "text": "Performance distributions overlap, and some physicians with LLM access perform worse than those without, indicating that access alone does not guarantee improvement.",
+   "kind": "result",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [
+    "E5_main",
+    "E6_main",
+    "E21_main",
+    "E22_main",
+    "E34_main",
+    "E35_main"
+   ],
+   "coverage": "partial",
+   "why": "The record includes dispersion metrics (such as Min-Max and Inter-quartile ranges) that reflect overlapping distributions, but it does not explicitly estimate the proportion of treated physicians who performed worse than control physicians.",
+   "number_checks": [],
+   "unknown_estimate_ids": [],
+   "from_estimands": [],
+   "numbers_found": null,
+   "flag": null
+  },
+  {
+   "id": "A6",
+   "page": 4,
+   "text": "Higher usage is associated with better outcomes, and less specialized physicians appear to benefit more, implying that LLMs may help reduce skill gaps.",
+   "kind": "result",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": "Mixes a finding with its interpretation.",
+   "estimate_ids": [
+    "E2_main",
+    "E15_main",
+    "E18_main",
+    "E19_main",
+    "E31_main"
+   ],
+   "coverage": "consistent",
+   "why": null,
+   "number_checks": [],
+   "unknown_estimate_ids": [],
+   "from_estimands": [],
+   "numbers_found": null,
+   "flag": null
+  },
+  {
+   "id": "A7",
+   "page": 4,
+   "text": "Importantly, the findings emphasize that LLMs function as complements rather than substitutes for clinical expertise.",
+   "kind": "implication",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A8",
+   "page": 4,
+   "text": "However, the study identifies important risks, including automation bias, hallucinations, and context misalignment, underscoring the importance of careful integration, training, and governance.",
+   "kind": "result",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": "Identifies empirical risks in the study, mixing a finding with its implication.",
+   "estimate_ids": [],
+   "coverage": "none",
+   "why": "The record contains outcomes related to vignette scores and survey responses on AI perceptions, but no estimates measuring automation bias, hallucinations, or context misalignment.",
+   "number_checks": [],
+   "unknown_estimate_ids": [],
+   "from_estimands": [],
+   "numbers_found": null,
+   "flag": null
+  },
+  {
+   "id": "A9",
+   "page": 4,
+   "text": "The paper concludes that while LLMs can enhance clinical reasoning, their effectiveness depends critically on how they are implemented within healthcare systems.",
+   "kind": "implication",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A10",
+   "page": 4,
+   "text": "The paper recommends that policymakers prioritize structured integration of LLMs as decision-support tools, combined with targeted training, local validation, and safeguards against automation bias rather than relying on access alone.",
+   "kind": "implication",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A11",
+   "page": 4,
+   "text": "It also emphasizes the need for investment in infrastructure, continuous monitoring, clear liability frameworks, and inclusive governance to ensure equitable, safe, and context-appropriate deployment.",
+   "kind": "implication",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A12",
+   "page": 4,
+   "text": "It argues for the importance of social dialogue in managing the process.",
+   "kind": "implication",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  }
+ ],
+ "intro_sentences": [
+  {
+   "id": "I1",
+   "page": 4,
+   "text": "About the authors Nicholas Rounding, Sander Dijksman, Didier Fouarge, Marie-Christine Fregin, Sanne Steens, Lucia Velasco, Mark Levels, Research Centre for Education and the Labour Market, Maastricht University."
+  },
+  {
+   "id": "I2",
+   "page": 4,
+   "text": "Luthfi Saiful Arif, Ardi Findyartini, Nadia Greviana, Arierta Pujitresnani, Diantha Soemantri, Prasandhya Astagiri Yusuf, Medical Education Center, Indonesian Medical Education and Research Institute, Universitas Indonesia."
+  },
+  {
+   "id": "I3",
+   "page": 4,
+   "text": "Janine Berg, Pawel Gmyrek, Research and Statistics Department, International Labour Organization."
+  },
+  {
+   "id": "I4",
+   "page": 4,
+   "text": "Jochen Cals, Eefje De Bont, Ralph Leijenaar, CAPHRI Care and Public Health Research Institute, Maastricht University."
+  },
+  {
+   "id": "I5",
+   "page": 4,
+   "text": "Diederik De Boer, Maastricht School of Management, Maastricht University."
+  },
+  {
+   "id": "I6",
+   "page": 5,
+   "text": "Soraiya Manji, Anastacia Mbithi, Norah Obungu, Roselyter Rianga, Sairabanu Mohamed Rashid Sokwalla, Aga Khan University Hospital, Nairobi."
+  },
+  {
+   "id": "I7",
+   "page": 5,
+   "text": "Ardy Wildan, Division of Endocrinology, Metabolism, and Diabetes, Department of Internal Medicine, Universitas Indonesia."
+  },
+  {
+   "id": "I8",
+   "page": 6,
+   "text": "Abstract 01 About the authors 01 X Introduction 06 X 1 What Doctors Do: Physicians’ tasks and the scope for automation 07 X 2 Testing the potential of Generative AI to improve clinical reasoning: A randomized control trial (RCT) in Indonesia, Kenya and the Netherlands 10 2.1."
+  },
+  {
+   "id": "I9",
+   "page": 6,
+   "text": "The design of the RCT 11 X 3 Quantitative Findings 14 3.1."
+  },
+  {
+   "id": "I10",
+   "page": 6,
+   "text": "Effect of LLM Access on Cross-Country Differences 15 3.2."
+  },
+  {
+   "id": "I11",
+   "page": 6,
+   "text": "LLM Vignette Performance 16 3.3."
+  },
+  {
+   "id": "I12",
+   "page": 6,
+   "text": "Relationship between LLM Usage on Vignette Performance 16 3.4."
+  },
+  {
+   "id": "I13",
+   "page": 6,
+   "text": "Relationship between Specialisation, LLM use and Vignette Performance 17 X 4 Doctors’ perception of the AI assistance 19 X 5 AI use by doctors: Policy considerations 24 X Conclusion 30 Annex 31 References 33 Table of contents"
+  },
+  {
+   "id": "I14",
+   "page": 7,
+   "text": "List of Figures Figure 1."
+  },
+  {
+   "id": "I15",
+   "page": 7,
+   "text": "Distribution of Potential Task Automation Scores in 6-Digit Medical Occupations in Poland 08 Figure 2."
+  },
+  {
+   "id": "I16",
+   "page": 7,
+   "text": "Performance results of physicians with LLM access compared with those without LLM access, Indonesia, Kenya and the Netherlands 14 Figure 3."
+  },
+  {
+   "id": "I17",
+   "page": 7,
+   "text": "Physician performance with LLM depending on degree of usage 17 Figure 4."
+  },
+  {
+   "id": "I18",
+   "page": 7,
+   "text": "Performance of physicians in internal medicine and other specializations 18 Figure 5."
+  },
+  {
+   "id": "I19",
+   "page": 7,
+   "text": "Responses to “my occupation is at risk of being replaced by Generative AI” 20 Figure 6."
+  },
+  {
+   "id": "I20",
+   "page": 7,
+   "text": "Responses to “Generative AI will make workers in my occupation more productive” 20 Figure 7."
+  },
+  {
+   "id": "I21",
+   "page": 7,
+   "text": "Responses to “using Generative AI at work will reduce my stress” 21 Figure 8."
+  },
+  {
+   "id": "I22",
+   "page": 7,
+   "text": "Responses to “using the chatbot improved my performance in this experiment”, Indonesia and Kenya only 22 Figure 9."
+  },
+  {
+   "id": "I23",
+   "page": 7,
+   "text": "Responses to “using the chatbot was useful in providing diagnosis”, Indonesia and Kenya only 23"
+  }
+ ],
+ "estimates_claimed": {
+  "E1_main": [
+   "A2",
+   "A3"
+  ],
+  "E14_main": [
+   "A2",
+   "A3"
+  ],
+  "E30_main": [
+   "A2",
+   "A3"
+  ],
+  "E7_main": [
+   "A4"
+  ],
+  "E23_main": [
+   "A4"
+  ],
+  "E36_main": [
+   "A4"
+  ],
+  "E41_main": [
+   "A4"
+  ],
+  "E42_main": [
+   "A4"
+  ],
+  "E43_main": [
+   "A4"
+  ],
+  "E5_main": [
+   "A5"
+  ],
+  "E6_main": [
+   "A5"
+  ],
+  "E21_main": [
+   "A5"
+  ],
+  "E22_main": [
+   "A5"
+  ],
+  "E34_main": [
+   "A5"
+  ],
+  "E35_main": [
+   "A5"
+  ],
+  "E2_main": [
+   "A6"
+  ],
+  "E15_main": [
+   "A6"
+  ],
+  "E18_main": [
+   "A6"
+  ],
+  "E19_main": [
+   "A6"
+  ],
+  "E31_main": [
+   "A6"
+  ]
+ },
+ "main_unclaimed": [
+  "E4_main",
+  "E13_main",
+  "E17_main",
+  "E29_main",
+  "E33_main",
+  "E40_main"
+ ],
+ "counts": {
+  "sentences": 12,
+  "results": 6,
+  "with_number": 1,
+  "without_number": 5,
+  "intro_gives_number": 0,
+  "restated": 0,
+  "exact": 1,
+  "consistent": 3,
+  "partial": 1,
+  "none": 1,
+  "numbers_stated": 3,
+  "numbers_found": 3
+ }
+}

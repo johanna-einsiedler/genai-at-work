@@ -1,6 +1,6 @@
 # The abstract's claims — Optimizing Vocational English Writing Teaching with Computer-Assisted Feedback: A Big Data Platform Approach (b735897a5d58)
 
-Two calls run 2026-11-17 07:00 with gemini-3.1-pro-preview, prompt version de773e57b5; 9,836 input and 5,640 output tokens, about $0.09. The abstract as printed in the PDF (p. 1, anchored); the introduction pp. 1–5 (21,855 characters, ending at heading: 6 Discussion), 73 sentences.
+Two calls run 2026-11-17 13:05 with gemini-3.1-pro-preview, prompt version de773e57b5; 9,836 input and 5,640 output tokens, about $0.09. The abstract as printed in the PDF (p. 1, anchored); the introduction pp. 1–5 (21,855 characters, ending at heading: 6 Discussion), 73 sentences.
 
 5 sentences, 1 results: 1 with a number, 0 without (0 given one by the introduction); 1 restated in the introduction. Against the record: 1 exact, 0 consistent, 0 partial, 0 none; 19/34 stated numbers printed in the mapped estimates.
 

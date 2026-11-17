@@ -51,7 +51,7 @@ STUDY_FIELDS = ("scale", "research_design", "identification_strategy", "experime
 
 def client(url):
     import httpx
-    return httpx.Client(base_url=url, timeout=httpx.Timeout(600.0, connect=10.0), headers={"X-Session-Id": "dashboard-build"})
+    return httpx.Client(base_url=url, timeout=httpx.Timeout(1800.0, connect=10.0), headers={"X-Session-Id": "dashboard-build"})
 
 
 def ensure_dataset(c, schema_id):
@@ -84,7 +84,11 @@ def import_papers(c, ds, schema_id, folder, ids, force):
                 continue
         data = {"result": js.read_text(encoding="utf-8"), "schema_id": schema_id, "dataset_id": ds,
                 "produced_by": "gemini-3.1-pro-preview · four-pass extraction (scripts/extraction/split.py), unverified"}
-        r = c.post("/api/ingest-pdf", data=data, files={"pdf": (pdf.name, pdf.read_bytes(), "application/pdf")})
+        try:
+            r = c.post("/api/ingest-pdf", data=data, files={"pdf": (pdf.name, pdf.read_bytes(), "application/pdf")})
+        except Exception as e:                                    # a slow ingest (the engine locates every quote): the next paper still runs
+            print(f"  ✗ {rid}: {type(e).__name__} {str(e)[:120]}", flush=True)
+            continue
         if r.status_code != 200:
             print(f"  ✗ {rid}: {r.status_code} {r.text[:160]}")
             continue
@@ -167,6 +171,7 @@ def main() -> int:
     ap.add_argument("--ids", help="record ids, one per line (default: every split record)")
     ap.add_argument("--force", action="store_true", help="rewrite the import files and re-import papers already in the dataset")
     ap.add_argument("--no-import", action="store_true", help="skip steps 1 and 2 (cut and download only)")
+    ap.add_argument("--no-write", action="store_true", help="skip step 1: import the files as they are in labeling/metalens/import_pilot/")
     a = ap.parse_args()
     ids = [x for x in Path(a.ids).read_text().split() if x] if a.ids else [p.name for p in sorted(M.SPLIT_DIR.glob("*")) if (p / "record.json").exists() and p.name not in SAME_PAPER]
     with client(a.url) as c:
@@ -178,7 +183,7 @@ def main() -> int:
         if not schema_id:
             raise SystemExit(f"the engine does not know the preset {M.PRESET_ID}")
         print(f"preset {schema_id}")
-        if not a.no_import:
+        if not a.no_import and not a.no_write:
             written, skipped, issues = M.write_imports(ids, force=True, split=True, assisted=True)
             print(f"import files: {len(written)} written ({issues} validator issues) -> {M.IMPORT_PILOT.relative_to(ROOT)}/")
         ds, how = ensure_dataset(c, schema_id)

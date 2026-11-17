@@ -1,6 +1,6 @@
 # The abstract's claims — Generative AI Enhances Team Performance and Reduces Need for Traditional Teams (1942be59817d)
 
-Two calls run 2026-11-17 06:53 with gemini-3.1-pro-preview, prompt version de773e57b5; 19,774 input and 5,491 output tokens, about $0.11. The abstract as printed in the PDF (p. 2, anchored); the introduction pp. 3–18 (31,821 characters, ending at cap), 169 sentences.
+Two calls run 2026-11-17 12:29 with gemini-3.1-pro-preview, prompt version de773e57b5; 19,774 input and 5,491 output tokens, about $0.11. The abstract as printed in the PDF (p. 2, anchored); the introduction pp. 3–18 (31,821 characters, ending at cap), 169 sentences.
 
 8 sentences, 5 results: 0 with a number, 5 without (1 given one by the introduction); 5 restated in the introduction. Against the record: 0 exact, 4 consistent, 0 partial, 1 none; 0/1 stated numbers printed in the mapped estimates.
 

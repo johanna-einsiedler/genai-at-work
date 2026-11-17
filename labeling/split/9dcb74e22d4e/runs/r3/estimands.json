@@ -1,0 +1,1303 @@
+{
+ "tasks": [
+  {
+   "quote": "We collect data from Stack Overflow and the AskProgramming community on Reddit... to empirically demonstrate the implications of Stack Overflow’s decision.",
+   "page": 2,
+   "task_id": "T1",
+   "name": "Stack Overflow ChatGPT Restriction",
+   "description": "Users on Stack Overflow and AskProgramming subreddit post and answer programming questions, exposing behavioral shifts after ChatGPT was restricted on one platform.",
+   "sample": "Users of Stack Overflow and AskProgramming subreddit",
+   "check": "fragments"
+  },
+  {
+   "quote": "We compare r/Italy (treatment group) activity with that on r/France (control group), two national subreddits.",
+   "page": 4,
+   "task_id": "T2",
+   "name": "Italy ChatGPT Restriction",
+   "description": "Users on r/Italy and r/France subreddits post and comment, examined around a temporary nationwide ban of ChatGPT in Italy.",
+   "sample": "Users of r/Italy and r/France subreddits",
+   "check": "page"
+  },
+  {
+   "quote": "we conduct a scenario-based experiment with 440 participants to provide direct evidence that contributors genuinely increase their effort",
+   "page": 4,
+   "task_id": "T3",
+   "name": "Scenario-based Experiment",
+   "description": "Participants imagined answering a question on a Q&A forum under conditions where generative AI use is allowed versus restricted.",
+   "sample": "440 participants on Prolific",
+   "model_quote": "we conducted a scenario-based experiment with 440 participants to provide direct evidence that contributors genuinely increase their effort",
+   "check": "snapped"
+  }
+ ],
+ "arms": [
+  {
+   "quote": "Stack Overflow... announced the restriction on the use of ChatGPT on its platform on December 5, 2022.",
+   "page": 2,
+   "arm_id": "C",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Stack Overflow (AI restricted)",
+   "is_reference": true,
+   "control_type": "no_ai_after",
+   "treatment": "ChatGPT use was restricted/banned on the platform.",
+   "sample": "Stack Overflow users",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "fragments"
+  },
+  {
+   "quote": "AskProgramming community on Reddit, a comparable platform that has not implemented such a restriction",
+   "page": 2,
+   "arm_id": "T1",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "AskProgramming (AI allowed)",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "No restriction on ChatGPT use.",
+   "sample": "AskProgramming subreddit users",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "Italy implemented a nationwide restriction on ChatGPT... Italian users were officially restricted from accessing ChatGPT",
+   "page": 20,
+   "arm_id": "C2",
+   "task_ids": [
+    "T2"
+   ],
+   "label": "r/Italy (AI restricted)",
+   "is_reference": true,
+   "control_type": "no_ai_after",
+   "treatment": "Nationwide restriction on ChatGPT in Italy.",
+   "sample": "r/Italy users",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "fragments"
+  },
+  {
+   "quote": "while no such restriction existed in other comparable European contexts such as France.",
+   "page": 21,
+   "arm_id": "T2",
+   "task_ids": [
+    "T2"
+   ],
+   "label": "r/France (AI allowed)",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "No restriction on ChatGPT use.",
+   "sample": "r/France users",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "other_page"
+  },
+  {
+   "quote": "Participants exposed to conditions in which AI-generated content was restricted reported greater effort expenditure",
+   "page": 22,
+   "arm_id": "C3",
+   "task_ids": [
+    "T3"
+   ],
+   "label": "AI restricted scenario",
+   "is_reference": true,
+   "control_type": "no_ai_after",
+   "treatment": "Forum prohibits the use of generative AI.",
+   "sample": "Prolific participants in restricted scenario",
+   "n": 440,
+   "n_quote": "we conduct a scenario-based experiment with 440 participants",
+   "n_page": 4,
+   "check": "other_page",
+   "n_check": "page"
+  },
+  {
+   "quote": "Consider the same forum in both situations: 1) when the use of generative AI is allowed and 2) when it is not.",
+   "page": 34,
+   "arm_id": "T3",
+   "task_ids": [
+    "T3"
+   ],
+   "label": "AI allowed scenario",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Forum allows the use of generative AI.",
+   "sample": "Prolific participants in allowed scenario",
+   "n": 440,
+   "n_quote": "we conduct a scenario-based experiment with 440 participants",
+   "n_page": 4,
+   "check": "other_page",
+   "n_check": "page"
+  }
+ ],
+ "outcomes": [
+  {
+   "quote": "We define Q Words_ikt and A Words_ikt to measure the number of words in the questions and answers",
+   "page": 9,
+   "outcome_id": "O1_QWords",
+   "measure": "Number of words in questions",
+   "unit": "words",
+   "direction": "neutral",
+   "how_measured": "calculated by counting words after excluding code",
+   "finding_type": "other",
+   "measure_kind": "other",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": "content length",
+   "measure_kind_proposed": "word count",
+   "check": "other_page"
+  },
+  {
+   "quote": "We define Q Words_ikt and A Words_ikt to measure the number of words in the questions and answers",
+   "page": 9,
+   "outcome_id": "O1_AWords",
+   "measure": "Number of words in answers",
+   "unit": "words",
+   "direction": "neutral",
+   "how_measured": "calculated by counting words after excluding code",
+   "finding_type": "other",
+   "measure_kind": "other",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": "content length",
+   "measure_kind_proposed": "word count",
+   "check": "other_page"
+  },
+  {
+   "quote": "Variables Q Positivity_ikt and A Positivity_ikt measure the polarity of questions or answers",
+   "page": 10,
+   "outcome_id": "O1_QPositivity",
+   "measure": "Positivity of questions",
+   "unit": "score (0 to 1)",
+   "direction": "up",
+   "how_measured": "TextBlob polarity score rescaled to [0,1]",
+   "finding_type": "productivity_quality",
+   "measure_kind": "other",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": "sentiment",
+   "check": "other_page"
+  },
+  {
+   "quote": "Variables Q Positivity_ikt and A Positivity_ikt measure the polarity of questions or answers",
+   "page": 10,
+   "outcome_id": "O1_APositivity",
+   "measure": "Positivity of answers",
+   "unit": "score (0 to 1)",
+   "direction": "up",
+   "how_measured": "TextBlob polarity score rescaled to [0,1]",
+   "finding_type": "productivity_quality",
+   "measure_kind": "other",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": "sentiment",
+   "check": "other_page"
+  },
+  {
+   "quote": "We define Q Complexity_ikt and A Complexity_ikt for questions and answers, respectively",
+   "page": 10,
+   "outcome_id": "O1_QComplexity",
+   "measure": "Linguistic complexity of questions",
+   "unit": "Flesch-Kincaid score (0 to 100)",
+   "direction": "up",
+   "how_measured": "Flesch-Kincaid score calculated on text",
+   "finding_type": "productivity_quality",
+   "measure_kind": "other",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": "complexity",
+   "check": "other_page"
+  },
+  {
+   "quote": "We define Q Complexity_ikt and A Complexity_ikt for questions and answers, respectively",
+   "page": 10,
+   "outcome_id": "O1_AComplexity",
+   "measure": "Linguistic complexity of answers",
+   "unit": "Flesch-Kincaid score (0 to 100)",
+   "direction": "up",
+   "how_measured": "Flesch-Kincaid score calculated on text",
+   "finding_type": "productivity_quality",
+   "measure_kind": "other",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": "complexity",
+   "check": "other_page"
+  },
+  {
+   "quote": "We use this voting score to define A Votes_ikt, a measure that reflects the subjective quality of answers",
+   "page": 10,
+   "outcome_id": "O1_AVotes",
+   "measure": "Net votes received by answers",
+   "unit": "votes",
+   "direction": "up",
+   "how_measured": "difference between upvotes and downvotes received",
+   "finding_type": "productivity_quality",
+   "measure_kind": "rating",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "other_page"
+  },
+  {
+   "quote": "Y_it is weekly question or answer frequency calculated by counting the number of questions or answers created",
+   "page": 16,
+   "outcome_id": "O1_QFreq",
+   "measure": "Weekly question frequency",
+   "unit": "questions per week",
+   "direction": "up",
+   "how_measured": "number of questions created by user in a week",
+   "finding_type": "productivity_time",
+   "measure_kind": "output_count",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "other_page"
+  },
+  {
+   "quote": "Y_it is weekly question or answer frequency calculated by counting the number of questions or answers created",
+   "page": 16,
+   "outcome_id": "O1_AFreq",
+   "measure": "Weekly answer frequency",
+   "unit": "answers per week",
+   "direction": "up",
+   "how_measured": "number of answers created by user in a week",
+   "finding_type": "productivity_time",
+   "measure_kind": "output_count",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "other_page"
+  },
+  {
+   "quote": "examine whether the restriction of ChatGPT impacted activity by first-time participants",
+   "page": 19,
+   "outcome_id": "O1_NewQ",
+   "measure": "Number of first-time question contributors",
+   "unit": "users",
+   "direction": "up",
+   "how_measured": "number of users posting a question for the first time",
+   "finding_type": "adoption_usage",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "other_page"
+  },
+  {
+   "quote": "examine whether the restriction of ChatGPT impacted activity by first-time participants",
+   "page": 19,
+   "outcome_id": "O1_NewA",
+   "measure": "Number of first-time answer contributors",
+   "unit": "users",
+   "direction": "up",
+   "how_measured": "number of users posting an answer for the first time",
+   "finding_type": "adoption_usage",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "other_page"
+  },
+  {
+   "quote": "indicate how it would affect the effort they invest, the level of friendliness of their response, and the depth of knowledge",
+   "page": 35,
+   "outcome_id": "O3_Effort",
+   "measure": "Self-reported effort",
+   "unit": "5-point scale (-2 to 2)",
+   "direction": "up",
+   "how_measured": "self-reported on a 5-point Likert scale",
+   "finding_type": "other",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "finding_type_proposed": "effort",
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "indicate how it would affect the effort they invest, the level of friendliness of their response, and the depth of knowledge",
+   "page": 35,
+   "outcome_id": "O3_Friendliness",
+   "measure": "Self-reported friendliness",
+   "unit": "5-point scale (-2 to 2)",
+   "direction": "up",
+   "how_measured": "self-reported on a 5-point Likert scale",
+   "finding_type": "other",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "finding_type_proposed": "friendliness",
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "indicate how it would affect the effort they invest, the level of friendliness of their response, and the depth of knowledge",
+   "page": 35,
+   "outcome_id": "O3_Depth",
+   "measure": "Self-reported depth of knowledge",
+   "unit": "5-point scale (-2 to 2)",
+   "direction": "up",
+   "how_measured": "self-reported on a 5-point Likert scale",
+   "finding_type": "other",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "finding_type_proposed": "knowledge depth",
+   "measure_kind_proposed": null,
+   "check": "page"
+  }
+ ],
+ "estimands": [
+  {
+   "quote": "The results of regression Equation 1 are in Table 3.",
+   "page": 13,
+   "estimand_id": "Est_T1_QWords_Full",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1_QWords",
+   "subgroup": "Full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In Task 1, T1 versus C1 on Number of words in questions, for Full sample",
+   "check": "other_page"
+  },
+  {
+   "quote": "The outcomes of Equation 3 pertaining to users’ platform experience can be found in Table 4.",
+   "page": 15,
+   "estimand_id": "Est_T1_QWords_Exp",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1_QWords",
+   "subgroup": "by Experience",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In Task 1, T1 versus C1 on Number of words in questions, for by Experience",
+   "check": "other_page"
+  },
+  {
+   "quote": "This result demonstrates that, for Stack Overflow users with higher credibility, there was a decrease in the number of words in the questions",
+   "page": 16,
+   "estimand_id": "Est_T1_QWords_Cred",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1_QWords",
+   "subgroup": "by Credibility",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "In Task 1, T1 versus C1 on Number of words in questions, for by Credibility",
+   "check": "other_page"
+  },
+  {
+   "quote": "The results of regression Equation 1 are in Table 3.",
+   "page": 13,
+   "estimand_id": "Est_T1_AWords_Full",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1_AWords",
+   "subgroup": "Full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In Task 1, T1 versus C1 on Number of words in answers, for Full sample",
+   "check": "other_page"
+  },
+  {
+   "quote": "The outcomes of Equation 3 pertaining to users’ platform experience can be found in Table 4.",
+   "page": 15,
+   "estimand_id": "Est_T1_AWords_Exp",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1_AWords",
+   "subgroup": "by Experience",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In Task 1, T1 versus C1 on Number of words in answers, for by Experience",
+   "check": "other_page"
+  },
+  {
+   "quote": "This result demonstrates that, for Stack Overflow users with higher credibility, there was a decrease in the number of words in the questions",
+   "page": 16,
+   "estimand_id": "Est_T1_AWords_Cred",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1_AWords",
+   "subgroup": "by Credibility",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "In Task 1, T1 versus C1 on Number of words in answers, for by Credibility",
+   "check": "other_page"
+  },
+  {
+   "quote": "The results of regression Equation 1 are in Table 3.",
+   "page": 13,
+   "estimand_id": "Est_T1_QPositivity_Full",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1_QPositivity",
+   "subgroup": "Full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In Task 1, T1 versus C1 on Positivity of questions, for Full sample",
+   "check": "other_page"
+  },
+  {
+   "quote": "The outcomes of Equation 3 pertaining to users’ platform experience can be found in Table 4.",
+   "page": 15,
+   "estimand_id": "Est_T1_QPositivity_Exp",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1_QPositivity",
+   "subgroup": "by Experience",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In Task 1, T1 versus C1 on Positivity of questions, for by Experience",
+   "check": "other_page"
+  },
+  {
+   "quote": "This result demonstrates that, for Stack Overflow users with higher credibility, there was a decrease in the number of words in the questions",
+   "page": 16,
+   "estimand_id": "Est_T1_QPositivity_Cred",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1_QPositivity",
+   "subgroup": "by Credibility",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "In Task 1, T1 versus C1 on Positivity of questions, for by Credibility",
+   "check": "other_page"
+  },
+  {
+   "quote": "The results of regression Equation 1 are in Table 3.",
+   "page": 13,
+   "estimand_id": "Est_T1_APositivity_Full",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1_APositivity",
+   "subgroup": "Full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In Task 1, T1 versus C1 on Positivity of answers, for Full sample",
+   "check": "other_page"
+  },
+  {
+   "quote": "The outcomes of Equation 3 pertaining to users’ platform experience can be found in Table 4.",
+   "page": 15,
+   "estimand_id": "Est_T1_APositivity_Exp",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1_APositivity",
+   "subgroup": "by Experience",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In Task 1, T1 versus C1 on Positivity of answers, for by Experience",
+   "check": "other_page"
+  },
+  {
+   "quote": "This result demonstrates that, for Stack Overflow users with higher credibility, there was a decrease in the number of words in the questions",
+   "page": 16,
+   "estimand_id": "Est_T1_APositivity_Cred",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1_APositivity",
+   "subgroup": "by Credibility",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "In Task 1, T1 versus C1 on Positivity of answers, for by Credibility",
+   "check": "other_page"
+  },
+  {
+   "quote": "The results of regression Equation 1 are in Table 3.",
+   "page": 13,
+   "estimand_id": "Est_T1_QComplexity_Full",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1_QComplexity",
+   "subgroup": "Full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In Task 1, T1 versus C1 on Linguistic complexity of questions, for Full sample",
+   "check": "other_page"
+  },
+  {
+   "quote": "The outcomes of Equation 3 pertaining to users’ platform experience can be found in Table 4.",
+   "page": 15,
+   "estimand_id": "Est_T1_QComplexity_Exp",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1_QComplexity",
+   "subgroup": "by Experience",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In Task 1, T1 versus C1 on Linguistic complexity of questions, for by Experience",
+   "check": "other_page"
+  },
+  {
+   "quote": "This result demonstrates that, for Stack Overflow users with higher credibility, there was a decrease in the number of words in the questions",
+   "page": 16,
+   "estimand_id": "Est_T1_QComplexity_Cred",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1_QComplexity",
+   "subgroup": "by Credibility",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "In Task 1, T1 versus C1 on Linguistic complexity of questions, for by Credibility",
+   "check": "other_page"
+  },
+  {
+   "quote": "The results of regression Equation 1 are in Table 3.",
+   "page": 13,
+   "estimand_id": "Est_T1_AComplexity_Full",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1_AComplexity",
+   "subgroup": "Full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In Task 1, T1 versus C1 on Linguistic complexity of answers, for Full sample",
+   "check": "other_page"
+  },
+  {
+   "quote": "The outcomes of Equation 3 pertaining to users’ platform experience can be found in Table 4.",
+   "page": 15,
+   "estimand_id": "Est_T1_AComplexity_Exp",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1_AComplexity",
+   "subgroup": "by Experience",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In Task 1, T1 versus C1 on Linguistic complexity of answers, for by Experience",
+   "check": "other_page"
+  },
+  {
+   "quote": "This result demonstrates that, for Stack Overflow users with higher credibility, there was a decrease in the number of words in the questions",
+   "page": 16,
+   "estimand_id": "Est_T1_AComplexity_Cred",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1_AComplexity",
+   "subgroup": "by Credibility",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "In Task 1, T1 versus C1 on Linguistic complexity of answers, for by Credibility",
+   "check": "other_page"
+  },
+  {
+   "quote": "We re-estimate our main model for answer votes with and without this additional control. The results are reported in Table D5",
+   "page": 23,
+   "estimand_id": "Est_T1_AVotes_Full",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1_AVotes",
+   "subgroup": "Full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3",
+    "Table D5"
+   ],
+   "statement": "In Task 1, T1 versus C1 on Net votes received by answers, for Full sample",
+   "check": "other_page"
+  },
+  {
+   "quote": "The outcomes of Equation 3 pertaining to users’ platform experience can be found in Table 4.",
+   "page": 15,
+   "estimand_id": "Est_T1_AVotes_Exp",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1_AVotes",
+   "subgroup": "by Experience",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In Task 1, T1 versus C1 on Net votes received by answers, for by Experience",
+   "check": "other_page"
+  },
+  {
+   "quote": "This result demonstrates that, for Stack Overflow users with higher credibility, there was a decrease in the number of words in the questions",
+   "page": 16,
+   "estimand_id": "Est_T1_AVotes_Cred",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1_AVotes",
+   "subgroup": "by Credibility",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "In Task 1, T1 versus C1 on Net votes received by answers, for by Credibility",
+   "check": "other_page"
+  },
+  {
+   "quote": "The results, reported in Table 8, show that the coefficient on the number of words is positive",
+   "page": 18,
+   "estimand_id": "Est_T1_QFreq_Full",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1_QFreq",
+   "subgroup": "Full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 8"
+   ],
+   "statement": "In Task 1, T1 versus C1 on Weekly question frequency, for Full sample",
+   "check": "other_page"
+  },
+  {
+   "quote": "The results of Equation 4 corresponding to the user experience are in Table 6.",
+   "page": 16,
+   "estimand_id": "Est_T1_QFreq_Exp",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1_QFreq",
+   "subgroup": "by Experience",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 6"
+   ],
+   "statement": "In Task 1, T1 versus C1 on Weekly question frequency, for by Experience",
+   "check": "other_page"
+  },
+  {
+   "quote": "Similar results are observed when we consider the reputation of the users. The corresponding results are in Table D1 of the appendix.",
+   "page": 17,
+   "estimand_id": "Est_T1_QFreq_Rep",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1_QFreq",
+   "subgroup": "by Reputation",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table D1"
+   ],
+   "statement": "In Task 1, T1 versus C1 on Weekly question frequency, for by Reputation",
+   "check": "other_page"
+  },
+  {
+   "quote": "The results, reported in Table 8, show that the coefficient on the number of words is positive",
+   "page": 18,
+   "estimand_id": "Est_T1_AFreq_Full",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1_AFreq",
+   "subgroup": "Full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 8"
+   ],
+   "statement": "In Task 1, T1 versus C1 on Weekly answer frequency, for Full sample",
+   "check": "other_page"
+  },
+  {
+   "quote": "The results of Equation 4 corresponding to the user experience are in Table 6.",
+   "page": 16,
+   "estimand_id": "Est_T1_AFreq_Exp",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1_AFreq",
+   "subgroup": "by Experience",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 6"
+   ],
+   "statement": "In Task 1, T1 versus C1 on Weekly answer frequency, for by Experience",
+   "check": "other_page"
+  },
+  {
+   "quote": "Similar results are observed when we consider the reputation of the users. The corresponding results are in Table D1 of the appendix.",
+   "page": 17,
+   "estimand_id": "Est_T1_AFreq_Rep",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1_AFreq",
+   "subgroup": "by Reputation",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table D1"
+   ],
+   "statement": "In Task 1, T1 versus C1 on Weekly answer frequency, for by Reputation",
+   "check": "other_page"
+  },
+  {
+   "quote": "The results in Table 7 show that the decline in answer frequency following the ChatGPT restriction is statistically similar across both high-quality and low-quality answers.",
+   "page": 17,
+   "estimand_id": "Est_T1_AFreq_High",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1_AFreq",
+   "subgroup": "High-Quality Answers",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 7"
+   ],
+   "statement": "In Task 1, T1 versus C1 on Weekly answer frequency, for High-Quality Answers",
+   "check": "table_cells"
+  },
+  {
+   "quote": "The results in Table 7 show that the decline in answer frequency following the ChatGPT restriction is statistically similar across both high-quality and low-quality answers.",
+   "page": 17,
+   "estimand_id": "Est_T1_AFreq_Low",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1_AFreq",
+   "subgroup": "Low-Quality Answers",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 7"
+   ],
+   "statement": "In Task 1, T1 versus C1 on Weekly answer frequency, for Low-Quality Answers",
+   "check": "table_cells"
+  },
+  {
+   "quote": "The results of this analysis are in Table 9.",
+   "page": 19,
+   "estimand_id": "Est_T1_NewQ",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1_NewQ",
+   "subgroup": "Full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 9"
+   ],
+   "statement": "In Task 1, T1 versus C1 on Number of first-time question contributors, for Full sample",
+   "check": "other_page"
+  },
+  {
+   "quote": "The results of this analysis are in Table 9.",
+   "page": 19,
+   "estimand_id": "Est_T1_NewA",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1_NewA",
+   "subgroup": "Full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 9"
+   ],
+   "statement": "In Task 1, T1 versus C1 on Number of first-time answer contributors, for Full sample",
+   "check": "other_page"
+  },
+  {
+   "quote": "The results of the robustness analysis using ChatGPT restriction in Italy are reported in the appendix Tables D2, D3, and D4.",
+   "page": 21,
+   "estimand_id": "Est_T2_QWords",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O1_QWords",
+   "subgroup": "Full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table D2"
+   ],
+   "statement": "In Task 2, T2 versus C2 on Number of words in questions, for Full sample",
+   "check": "other_page"
+  },
+  {
+   "quote": "The results of the robustness analysis using ChatGPT restriction in Italy are reported in the appendix Tables D2, D3, and D4.",
+   "page": 21,
+   "estimand_id": "Est_T2_AWords",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O1_AWords",
+   "subgroup": "Full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table D2"
+   ],
+   "statement": "In Task 2, T2 versus C2 on Number of words in answers, for Full sample",
+   "check": "other_page"
+  },
+  {
+   "quote": "The results of the robustness analysis using ChatGPT restriction in Italy are reported in the appendix Tables D2, D3, and D4.",
+   "page": 21,
+   "estimand_id": "Est_T2_QPositivity",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O1_QPositivity",
+   "subgroup": "Full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table D2"
+   ],
+   "statement": "In Task 2, T2 versus C2 on Positivity of questions, for Full sample",
+   "check": "other_page"
+  },
+  {
+   "quote": "The results of the robustness analysis using ChatGPT restriction in Italy are reported in the appendix Tables D2, D3, and D4.",
+   "page": 21,
+   "estimand_id": "Est_T2_APositivity",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O1_APositivity",
+   "subgroup": "Full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table D2"
+   ],
+   "statement": "In Task 2, T2 versus C2 on Positivity of answers, for Full sample",
+   "check": "other_page"
+  },
+  {
+   "quote": "The results of the robustness analysis using ChatGPT restriction in Italy are reported in the appendix Tables D2, D3, and D4.",
+   "page": 21,
+   "estimand_id": "Est_T2_QComplexity",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O1_QComplexity",
+   "subgroup": "Full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table D3"
+   ],
+   "statement": "In Task 2, T2 versus C2 on Linguistic complexity of questions, for Full sample",
+   "check": "other_page"
+  },
+  {
+   "quote": "The results of the robustness analysis using ChatGPT restriction in Italy are reported in the appendix Tables D2, D3, and D4.",
+   "page": 21,
+   "estimand_id": "Est_T2_AComplexity",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O1_AComplexity",
+   "subgroup": "Full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table D3"
+   ],
+   "statement": "In Task 2, T2 versus C2 on Linguistic complexity of answers, for Full sample",
+   "check": "other_page"
+  },
+  {
+   "quote": "The results of the robustness analysis using ChatGPT restriction in Italy are reported in the appendix Tables D2, D3, and D4.",
+   "page": 21,
+   "estimand_id": "Est_T2_AVotes",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O1_AVotes",
+   "subgroup": "Full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table D3"
+   ],
+   "statement": "In Task 2, T2 versus C2 on Net votes received by answers, for Full sample",
+   "check": "other_page"
+  },
+  {
+   "quote": "The results of the robustness analysis using ChatGPT restriction in Italy are reported in the appendix Tables D2, D3, and D4.",
+   "page": 21,
+   "estimand_id": "Est_T2_QFreq",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O1_QFreq",
+   "subgroup": "Full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table D4"
+   ],
+   "statement": "In Task 2, T2 versus C2 on Weekly question frequency, for Full sample",
+   "check": "other_page"
+  },
+  {
+   "quote": "The results of the robustness analysis using ChatGPT restriction in Italy are reported in the appendix Tables D2, D3, and D4.",
+   "page": 21,
+   "estimand_id": "Est_T2_AFreq",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O1_AFreq",
+   "subgroup": "Full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table D4"
+   ],
+   "statement": "In Task 2, T2 versus C2 on Weekly answer frequency, for Full sample",
+   "check": "other_page"
+  },
+  {
+   "quote": "The results, presented in Table E1, show that across both scenarios, participants reported they would invest more effort",
+   "page": 35,
+   "estimand_id": "Est_T3_Effort_Full",
+   "task_id": "T3",
+   "arm_id": "T3",
+   "vs_arm_id": "C3",
+   "outcome_id": "O3_Effort",
+   "subgroup": "Full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table E1"
+   ],
+   "statement": "In Task 3, T3 versus C3 on Self-reported effort, for Full sample",
+   "check": "page"
+  },
+  {
+   "quote": "We further tested whether the two scenarios, which mirror the two natural experiments, produce similar results ... The results are presented in Table E2",
+   "page": 35,
+   "estimand_id": "Est_T3_Effort_Plat",
+   "task_id": "T3",
+   "arm_id": "T3",
+   "vs_arm_id": "C3",
+   "outcome_id": "O3_Effort",
+   "subgroup": "Platform Restriction Scenario",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table E2"
+   ],
+   "statement": "In Task 3, T3 versus C3 on Self-reported effort, for Platform Restriction Scenario",
+   "check": "fragments"
+  },
+  {
+   "quote": "We further tested whether the two scenarios, which mirror the two natural experiments, produce similar results ... The results are presented in Table E2",
+   "page": 35,
+   "estimand_id": "Est_T3_Effort_Nat",
+   "task_id": "T3",
+   "arm_id": "T3",
+   "vs_arm_id": "C3",
+   "outcome_id": "O3_Effort",
+   "subgroup": "Full/Nationwide Restriction Scenario",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table E2"
+   ],
+   "statement": "In Task 3, T3 versus C3 on Self-reported effort, for Full/Nationwide Restriction Scenario",
+   "check": "fragments"
+  },
+  {
+   "quote": "We further tested whether the two scenarios, which mirror the two natural experiments, produce similar results ... The results are presented in Table E2",
+   "page": 35,
+   "estimand_id": "Est_T3_Effort_Int",
+   "task_id": "T3",
+   "arm_id": "T3",
+   "vs_arm_id": "C3",
+   "outcome_id": "O3_Effort",
+   "subgroup": "Platform vs Nationwide Restriction",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table E2"
+   ],
+   "statement": "In Task 3, T3 versus C3 on Self-reported effort, for Platform vs Nationwide Restriction",
+   "check": "fragments"
+  },
+  {
+   "quote": "The results, presented in Table E1, show that across both scenarios, participants reported they would invest more effort",
+   "page": 35,
+   "estimand_id": "Est_T3_Friend_Full",
+   "task_id": "T3",
+   "arm_id": "T3",
+   "vs_arm_id": "C3",
+   "outcome_id": "O3_Friendliness",
+   "subgroup": "Full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table E1"
+   ],
+   "statement": "In Task 3, T3 versus C3 on Self-reported friendliness, for Full sample",
+   "check": "page"
+  },
+  {
+   "quote": "We further tested whether the two scenarios, which mirror the two natural experiments, produce similar results ... The results are presented in Table E2",
+   "page": 35,
+   "estimand_id": "Est_T3_Friend_Plat",
+   "task_id": "T3",
+   "arm_id": "T3",
+   "vs_arm_id": "C3",
+   "outcome_id": "O3_Friendliness",
+   "subgroup": "Platform Restriction Scenario",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table E2"
+   ],
+   "statement": "In Task 3, T3 versus C3 on Self-reported friendliness, for Platform Restriction Scenario",
+   "check": "fragments"
+  },
+  {
+   "quote": "We further tested whether the two scenarios, which mirror the two natural experiments, produce similar results ... The results are presented in Table E2",
+   "page": 35,
+   "estimand_id": "Est_T3_Friend_Nat",
+   "task_id": "T3",
+   "arm_id": "T3",
+   "vs_arm_id": "C3",
+   "outcome_id": "O3_Friendliness",
+   "subgroup": "Full/Nationwide Restriction Scenario",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table E2"
+   ],
+   "statement": "In Task 3, T3 versus C3 on Self-reported friendliness, for Full/Nationwide Restriction Scenario",
+   "check": "fragments"
+  },
+  {
+   "quote": "We further tested whether the two scenarios, which mirror the two natural experiments, produce similar results ... The results are presented in Table E2",
+   "page": 35,
+   "estimand_id": "Est_T3_Friend_Int",
+   "task_id": "T3",
+   "arm_id": "T3",
+   "vs_arm_id": "C3",
+   "outcome_id": "O3_Friendliness",
+   "subgroup": "Platform vs Nationwide Restriction",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table E2"
+   ],
+   "statement": "In Task 3, T3 versus C3 on Self-reported friendliness, for Platform vs Nationwide Restriction",
+   "check": "fragments"
+  },
+  {
+   "quote": "The results, presented in Table E1, show that across both scenarios, participants reported they would invest more effort",
+   "page": 35,
+   "estimand_id": "Est_T3_Depth_Full",
+   "task_id": "T3",
+   "arm_id": "T3",
+   "vs_arm_id": "C3",
+   "outcome_id": "O3_Depth",
+   "subgroup": "Full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table E1"
+   ],
+   "statement": "In Task 3, T3 versus C3 on Self-reported depth of knowledge, for Full sample",
+   "check": "page"
+  },
+  {
+   "quote": "We further tested whether the two scenarios, which mirror the two natural experiments, produce similar results ... The results are presented in Table E2",
+   "page": 35,
+   "estimand_id": "Est_T3_Depth_Plat",
+   "task_id": "T3",
+   "arm_id": "T3",
+   "vs_arm_id": "C3",
+   "outcome_id": "O3_Depth",
+   "subgroup": "Platform Restriction Scenario",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table E2"
+   ],
+   "statement": "In Task 3, T3 versus C3 on Self-reported depth of knowledge, for Platform Restriction Scenario",
+   "check": "fragments"
+  },
+  {
+   "quote": "We further tested whether the two scenarios, which mirror the two natural experiments, produce similar results ... The results are presented in Table E2",
+   "page": 35,
+   "estimand_id": "Est_T3_Depth_Nat",
+   "task_id": "T3",
+   "arm_id": "T3",
+   "vs_arm_id": "C3",
+   "outcome_id": "O3_Depth",
+   "subgroup": "Full/Nationwide Restriction Scenario",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table E2"
+   ],
+   "statement": "In Task 3, T3 versus C3 on Self-reported depth of knowledge, for Full/Nationwide Restriction Scenario",
+   "check": "fragments"
+  },
+  {
+   "quote": "We further tested whether the two scenarios, which mirror the two natural experiments, produce similar results ... The results are presented in Table E2",
+   "page": 35,
+   "estimand_id": "Est_T3_Depth_Int",
+   "task_id": "T3",
+   "arm_id": "T3",
+   "vs_arm_id": "C3",
+   "outcome_id": "O3_Depth",
+   "subgroup": "Platform vs Nationwide Restriction",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table E2"
+   ],
+   "statement": "In Task 3, T3 versus C3 on Self-reported depth of knowledge, for Platform vs Nationwide Restriction",
+   "check": "fragments"
+  }
+ ]
+}

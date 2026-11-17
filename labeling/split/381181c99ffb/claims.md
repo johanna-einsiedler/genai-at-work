@@ -1,6 +1,6 @@
 # The abstract's claims — AI-Powered Lawyering: AI Reasoning Models, Retrieval Augmented Generation, and the Future of Legal Practice (381181c99ffb)
 
-Two calls run 2026-11-17 06:56 with gemini-3.1-pro-preview, prompt version de773e57b5; 26,695 input and 12,625 output tokens, about $0.20. The abstract as printed in the PDF (p. 3, anchored); the introduction pp. 3–6 (15,809 characters, ending at heading: 3. Methodology), 90 sentences.
+Two calls run 2026-11-17 12:37 with gemini-3.1-pro-preview, prompt version de773e57b5; 26,695 input and 12,625 output tokens, about $0.20. The abstract as printed in the PDF (p. 3, anchored); the introduction pp. 3–6 (15,809 characters, ending at heading: 3. Methodology), 90 sentences.
 
 9 sentences, 5 results: 1 with a number, 4 without (4 given one by the introduction); 5 restated in the introduction. Against the record: 0 exact, 3 consistent, 2 partial, 0 none; 6/12 stated numbers printed in the mapped estimates.
 

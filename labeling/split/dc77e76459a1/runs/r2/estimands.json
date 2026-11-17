@@ -1,0 +1,1075 @@
+{
+ "tasks": [
+  {
+   "quote": "We access individual, real-time activity data from GitHub users in Italy (treatment), Austria and France (control) in the weeks prior and immediately after the ChatGPT ban in Italy",
+   "page": 5,
+   "task_id": "T1",
+   "name": "GitHub Developer Output",
+   "description": "Analysis of the real-time activity data from GitHub users in Italy, Austria, and France to estimate the effect of the ChatGPT ban on software developers' output.",
+   "sample": "GitHub users in Italy, Austria, and France",
+   "check": "page"
+  },
+  {
+   "quote": "To examine how Italian ChatGPT users adapt after the ban, we collect daily data from two sources Google Trends and Tor Metrics for all 25 countries in the European Union.",
+   "page": 6,
+   "task_id": "T2",
+   "name": "Adaptation to ChatGPT Ban",
+   "description": "Analysis of daily data from Google Trends and Tor Metrics to examine how Italian internet users adapted to the ChatGPT ban using VPNs and Tor to circumvent it.",
+   "sample": "Internet users in Italy and other EU countries",
+   "check": "page"
+  }
+ ],
+ "arms": [
+  {
+   "quote": "On April 1st 2023, the Italian data protection authority (Garante per la protezione dei dati personali) has blocked the use of the ChatGPT chatbot, citing privacy concerns.",
+   "page": 4,
+   "arm_id": "C",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Italy Post-Ban (Reference)",
+   "is_reference": true,
+   "control_type": "no_ai_after",
+   "treatment": "No ChatGPT access due to the ban",
+   "sample": "Italian GitHub users",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "We access individual, real-time activity data from GitHub users in Italy (treatment), Austria and France (control) in the weeks prior and immediately after the ChatGPT ban in Italy",
+   "page": 5,
+   "arm_id": "T1",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Italy Pre-Ban",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Unrestricted access to ChatGPT",
+   "sample": "Italian GitHub users",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "On April 1st 2023, the Italian data protection authority (Garante per la protezione dei dati personali) has blocked the use of the ChatGPT chatbot, citing privacy concerns.",
+   "page": 4,
+   "arm_id": "C2",
+   "task_ids": [
+    "T2"
+   ],
+   "label": "Italy Post-Ban (Reference)",
+   "is_reference": true,
+   "control_type": "no_ai_after",
+   "treatment": "No ChatGPT access due to the ban",
+   "sample": "Italian Internet users",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "We focus on the period after the release of ChatGPT-4 on 13 March 2023 until the end of the work week after the ban on 7 April 2023.",
+   "page": 7,
+   "arm_id": "T2",
+   "task_ids": [
+    "T2"
+   ],
+   "label": "Italy Pre-Ban",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Unrestricted access to ChatGPT",
+   "sample": "Italian Internet users",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  }
+ ],
+ "outcomes": [
+  {
+   "quote": "we create an indicator variable that switches to one if the user has recorded at least one release event during the respective time period (hour or day).",
+   "page": 6,
+   "outcome_id": "O_Release",
+   "measure": "Release likelihood",
+   "unit": "indicator",
+   "direction": "up",
+   "how_measured": "an indicator variable that switches to one if the user has recorded at least one release event during the respective time period",
+   "finding_type": "productivity_time",
+   "measure_kind": "output_count",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "We also use the (log of) number of total GitHub events by a user, Events",
+   "page": 6,
+   "outcome_id": "O_Events",
+   "measure": "GitHub events",
+   "unit": "log number",
+   "direction": "up",
+   "how_measured": "the (log of) number of total GitHub events by a user",
+   "finding_type": "productivity_time",
+   "measure_kind": "output_count",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "an aggregate Output measure based on Holub and Thies (2023), which is the sum of Push, Pull Requests, Pull Request Comments, Commit Comments, Create, and Issues.",
+   "page": 6,
+   "outcome_id": "O_Output",
+   "measure": "Aggregate Output",
+   "unit": "count",
+   "direction": "up",
+   "how_measured": "the sum of Push, Pull Requests, Pull Request Comments, Commit Comments, Create, and Issues.",
+   "finding_type": "productivity_time",
+   "measure_kind": "output_count",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "the sum of Push and Pull events, PushPull",
+   "page": 6,
+   "outcome_id": "O_PushPull",
+   "measure": "Push and Pull events",
+   "unit": "count",
+   "direction": "up",
+   "how_measured": "the sum of Push and Pull events",
+   "finding_type": "productivity_time",
+   "measure_kind": "output_count",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "All outcome variables are indicator variables that switch to one if an event of a specific type occurred and zero otherwise.",
+   "page": 16,
+   "outcome_id": "O_Gollum",
+   "measure": "Gollum events",
+   "unit": "indicator",
+   "direction": "neutral",
+   "how_measured": "indicator variables that switch to one if an event of a specific type occurred",
+   "finding_type": "productivity_time",
+   "measure_kind": "output_count",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "All outcome variables are indicator variables that switch to one if an event of a specific type occurred and zero otherwise.",
+   "page": 16,
+   "outcome_id": "O_Member",
+   "measure": "Member events",
+   "unit": "indicator",
+   "direction": "neutral",
+   "how_measured": "indicator variables that switch to one if an event of a specific type occurred",
+   "finding_type": "productivity_time",
+   "measure_kind": "output_count",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "All outcome variables are indicator variables that switch to one if an event of a specific type occurred and zero otherwise.",
+   "page": 16,
+   "outcome_id": "O_Public",
+   "measure": "Public events",
+   "unit": "indicator",
+   "direction": "neutral",
+   "how_measured": "indicator variables that switch to one if an event of a specific type occurred",
+   "finding_type": "productivity_time",
+   "measure_kind": "output_count",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Google normalizes the number of searches by the total number of searches in the selected country and period and our outcome measure, therefore, is bounded between 0",
+   "page": 7,
+   "outcome_id": "O_VPN",
+   "measure": "Google queries on the topic of VPNs",
+   "unit": "normalized share",
+   "direction": "neutral",
+   "how_measured": "Google normalizes the number of searches by the total number of searches in the selected country",
+   "finding_type": "adoption_usage",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "model_quote": "Google normalizes the number of searches by the total number of searches in the selected country and our outcome measure, therefore, is bounded between 0 and 1.",
+   "check": "snapped"
+  },
+  {
+   "quote": "we collect the number of users of “standard” Tor relays... We apply a log transformation to both user numbers.",
+   "page": 7,
+   "outcome_id": "O_TorRelay",
+   "measure": "standard Tor relay users",
+   "unit": "log number",
+   "direction": "neutral",
+   "how_measured": "We apply a log transformation to both user numbers.",
+   "finding_type": "adoption_usage",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "fragments"
+  },
+  {
+   "quote": "and of Tor bridge relays. The latter are not listed publicly and, therefore, more difficult to identify for firewalls... We apply a log transformation to both user numbers.",
+   "page": 7,
+   "outcome_id": "O_TorBridge",
+   "measure": "Tor bridge relay users",
+   "unit": "log number",
+   "direction": "neutral",
+   "how_measured": "We apply a log transformation to both user numbers.",
+   "finding_type": "adoption_usage",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "fragments"
+  }
+ ],
+ "estimands": [
+  {
+   "quote": "We then proceed and estimate a difference-in-differences specification that combines the Pre and Post period. The results are presented in Table 1.",
+   "page": 7,
+   "estimand_id": "E1",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Events",
+   "subgroup": "Users with Affiliation",
+   "horizon": "Pre 27/28.03 - Post 03/04.04",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In GitHub Developer Output, Italy Pre-Ban versus Italy Post-Ban (Reference) on GitHub events, for Users with Affiliation, at Pre 27/28.03 - Post 03/04.04",
+   "check": "page"
+  },
+  {
+   "quote": "We then proceed and estimate a difference-in-differences specification that combines the Pre and Post period. The results are presented in Table 1.",
+   "page": 7,
+   "estimand_id": "E2",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Release",
+   "subgroup": "Users with Affiliation",
+   "horizon": "Pre 27/28.03 - Post 03/04.04",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In GitHub Developer Output, Italy Pre-Ban versus Italy Post-Ban (Reference) on Release likelihood, for Users with Affiliation, at Pre 27/28.03 - Post 03/04.04",
+   "check": "page"
+  },
+  {
+   "quote": "We then proceed and estimate a difference-in-differences specification that combines the Pre and Post period. The results are presented in Table 1.",
+   "page": 7,
+   "estimand_id": "E3",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Output",
+   "subgroup": "Users with Affiliation",
+   "horizon": "Pre 27/28.03 - Post 03/04.04",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In GitHub Developer Output, Italy Pre-Ban versus Italy Post-Ban (Reference) on Aggregate Output, for Users with Affiliation, at Pre 27/28.03 - Post 03/04.04",
+   "check": "page"
+  },
+  {
+   "quote": "We then proceed and estimate a difference-in-differences specification that combines the Pre and Post period. The results are presented in Table 1.",
+   "page": 7,
+   "estimand_id": "E4",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_PushPull",
+   "subgroup": "Users with Affiliation",
+   "horizon": "Pre 27/28.03 - Post 03/04.04",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In GitHub Developer Output, Italy Pre-Ban versus Italy Post-Ban (Reference) on Push and Pull events, for Users with Affiliation, at Pre 27/28.03 - Post 03/04.04",
+   "check": "page"
+  },
+  {
+   "quote": "We then proceed and estimate a difference-in-differences specification that combines the Pre and Post period. The results are presented in Table 1.",
+   "page": 7,
+   "estimand_id": "E5",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Events",
+   "subgroup": "Users w/o Affiliation",
+   "horizon": "Pre 27/28.03 - Post 03/04.04",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In GitHub Developer Output, Italy Pre-Ban versus Italy Post-Ban (Reference) on GitHub events, for Users w/o Affiliation, at Pre 27/28.03 - Post 03/04.04",
+   "check": "page"
+  },
+  {
+   "quote": "We then proceed and estimate a difference-in-differences specification that combines the Pre and Post period. The results are presented in Table 1.",
+   "page": 7,
+   "estimand_id": "E6",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Release",
+   "subgroup": "Users w/o Affiliation",
+   "horizon": "Pre 27/28.03 - Post 03/04.04",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In GitHub Developer Output, Italy Pre-Ban versus Italy Post-Ban (Reference) on Release likelihood, for Users w/o Affiliation, at Pre 27/28.03 - Post 03/04.04",
+   "check": "page"
+  },
+  {
+   "quote": "We then proceed and estimate a difference-in-differences specification that combines the Pre and Post period. The results are presented in Table 1.",
+   "page": 7,
+   "estimand_id": "E7",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Output",
+   "subgroup": "Users w/o Affiliation",
+   "horizon": "Pre 27/28.03 - Post 03/04.04",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In GitHub Developer Output, Italy Pre-Ban versus Italy Post-Ban (Reference) on Aggregate Output, for Users w/o Affiliation, at Pre 27/28.03 - Post 03/04.04",
+   "check": "page"
+  },
+  {
+   "quote": "We then proceed and estimate a difference-in-differences specification that combines the Pre and Post period. The results are presented in Table 1.",
+   "page": 7,
+   "estimand_id": "E8",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_PushPull",
+   "subgroup": "Users w/o Affiliation",
+   "horizon": "Pre 27/28.03 - Post 03/04.04",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In GitHub Developer Output, Italy Pre-Ban versus Italy Post-Ban (Reference) on Push and Pull events, for Users w/o Affiliation, at Pre 27/28.03 - Post 03/04.04",
+   "check": "page"
+  },
+  {
+   "quote": "Panel B contains results where the post period consists of the next three business days after the ban, Thursday, Friday (April 5th and 6th)7 as well as Monday (April 11th",
+   "page": 8,
+   "estimand_id": "E9",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Events",
+   "subgroup": "Users with Affiliation",
+   "horizon": "Pre 27/28/29.03 - Post 05/06/11.04",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In GitHub Developer Output, Italy Pre-Ban versus Italy Post-Ban (Reference) on GitHub events, for Users with Affiliation, at Pre 27/28/29.03 - Post 05/06/11.04",
+   "model_quote": "Panel B contains results where the post period consists of the next three business days after the ban, Thursday, Friday (April 5th and 6th) as well as Monday (April 11th).",
+   "check": "snapped"
+  },
+  {
+   "quote": "Panel B contains results where the post period consists of the next three business days after the ban, Thursday, Friday (April 5th and 6th)7 as well as Monday (April 11th",
+   "page": 8,
+   "estimand_id": "E10",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Release",
+   "subgroup": "Users with Affiliation",
+   "horizon": "Pre 27/28/29.03 - Post 05/06/11.04",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In GitHub Developer Output, Italy Pre-Ban versus Italy Post-Ban (Reference) on Release likelihood, for Users with Affiliation, at Pre 27/28/29.03 - Post 05/06/11.04",
+   "model_quote": "Panel B contains results where the post period consists of the next three business days after the ban, Thursday, Friday (April 5th and 6th) as well as Monday (April 11th).",
+   "check": "snapped"
+  },
+  {
+   "quote": "Panel B contains results where the post period consists of the next three business days after the ban, Thursday, Friday (April 5th and 6th)7 as well as Monday (April 11th",
+   "page": 8,
+   "estimand_id": "E11",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Output",
+   "subgroup": "Users with Affiliation",
+   "horizon": "Pre 27/28/29.03 - Post 05/06/11.04",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In GitHub Developer Output, Italy Pre-Ban versus Italy Post-Ban (Reference) on Aggregate Output, for Users with Affiliation, at Pre 27/28/29.03 - Post 05/06/11.04",
+   "model_quote": "Panel B contains results where the post period consists of the next three business days after the ban, Thursday, Friday (April 5th and 6th) as well as Monday (April 11th).",
+   "check": "snapped"
+  },
+  {
+   "quote": "Panel B contains results where the post period consists of the next three business days after the ban, Thursday, Friday (April 5th and 6th)7 as well as Monday (April 11th",
+   "page": 8,
+   "estimand_id": "E12",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_PushPull",
+   "subgroup": "Users with Affiliation",
+   "horizon": "Pre 27/28/29.03 - Post 05/06/11.04",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In GitHub Developer Output, Italy Pre-Ban versus Italy Post-Ban (Reference) on Push and Pull events, for Users with Affiliation, at Pre 27/28/29.03 - Post 05/06/11.04",
+   "model_quote": "Panel B contains results where the post period consists of the next three business days after the ban, Thursday, Friday (April 5th and 6th) as well as Monday (April 11th).",
+   "check": "snapped"
+  },
+  {
+   "quote": "Panel B contains results where the post period consists of the next three business days after the ban, Thursday, Friday (April 5th and 6th)7 as well as Monday (April 11th",
+   "page": 8,
+   "estimand_id": "E13",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Events",
+   "subgroup": "Users w/o Affiliation",
+   "horizon": "Pre 27/28/29.03 - Post 05/06/11.04",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In GitHub Developer Output, Italy Pre-Ban versus Italy Post-Ban (Reference) on GitHub events, for Users w/o Affiliation, at Pre 27/28/29.03 - Post 05/06/11.04",
+   "model_quote": "Panel B contains results where the post period consists of the next three business days after the ban, Thursday, Friday (April 5th and 6th) as well as Monday (April 11th).",
+   "check": "snapped"
+  },
+  {
+   "quote": "Panel B contains results where the post period consists of the next three business days after the ban, Thursday, Friday (April 5th and 6th)7 as well as Monday (April 11th",
+   "page": 8,
+   "estimand_id": "E14",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Release",
+   "subgroup": "Users w/o Affiliation",
+   "horizon": "Pre 27/28/29.03 - Post 05/06/11.04",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In GitHub Developer Output, Italy Pre-Ban versus Italy Post-Ban (Reference) on Release likelihood, for Users w/o Affiliation, at Pre 27/28/29.03 - Post 05/06/11.04",
+   "model_quote": "Panel B contains results where the post period consists of the next three business days after the ban, Thursday, Friday (April 5th and 6th) as well as Monday (April 11th).",
+   "check": "snapped"
+  },
+  {
+   "quote": "Panel B contains results where the post period consists of the next three business days after the ban, Thursday, Friday (April 5th and 6th)7 as well as Monday (April 11th",
+   "page": 8,
+   "estimand_id": "E15",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Output",
+   "subgroup": "Users w/o Affiliation",
+   "horizon": "Pre 27/28/29.03 - Post 05/06/11.04",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In GitHub Developer Output, Italy Pre-Ban versus Italy Post-Ban (Reference) on Aggregate Output, for Users w/o Affiliation, at Pre 27/28/29.03 - Post 05/06/11.04",
+   "model_quote": "Panel B contains results where the post period consists of the next three business days after the ban, Thursday, Friday (April 5th and 6th) as well as Monday (April 11th).",
+   "check": "snapped"
+  },
+  {
+   "quote": "Panel B contains results where the post period consists of the next three business days after the ban, Thursday, Friday (April 5th and 6th)7 as well as Monday (April 11th",
+   "page": 8,
+   "estimand_id": "E16",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_PushPull",
+   "subgroup": "Users w/o Affiliation",
+   "horizon": "Pre 27/28/29.03 - Post 05/06/11.04",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In GitHub Developer Output, Italy Pre-Ban versus Italy Post-Ban (Reference) on Push and Pull events, for Users w/o Affiliation, at Pre 27/28/29.03 - Post 05/06/11.04",
+   "model_quote": "Panel B contains results where the post period consists of the next three business days after the ban, Thursday, Friday (April 5th and 6th) as well as Monday (April 11th).",
+   "check": "snapped"
+  },
+  {
+   "quote": "Table 2 presents the results of a heterogeneity analysis using the sample of users with an organisational affiliation.",
+   "page": 8,
+   "estimand_id": "E17",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Events",
+   "subgroup": "Profile created prior 2016",
+   "horizon": "Pre 27/28.03 - Post 03/04.04",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In GitHub Developer Output, Italy Pre-Ban versus Italy Post-Ban (Reference) on GitHub events, for Profile created prior 2016, at Pre 27/28.03 - Post 03/04.04",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 presents the results of a heterogeneity analysis using the sample of users with an organisational affiliation.",
+   "page": 8,
+   "estimand_id": "E18",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Release",
+   "subgroup": "Profile created prior 2016",
+   "horizon": "Pre 27/28.03 - Post 03/04.04",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In GitHub Developer Output, Italy Pre-Ban versus Italy Post-Ban (Reference) on Release likelihood, for Profile created prior 2016, at Pre 27/28.03 - Post 03/04.04",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 presents the results of a heterogeneity analysis using the sample of users with an organisational affiliation.",
+   "page": 8,
+   "estimand_id": "E19",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Output",
+   "subgroup": "Profile created prior 2016",
+   "horizon": "Pre 27/28.03 - Post 03/04.04",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In GitHub Developer Output, Italy Pre-Ban versus Italy Post-Ban (Reference) on Aggregate Output, for Profile created prior 2016, at Pre 27/28.03 - Post 03/04.04",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 presents the results of a heterogeneity analysis using the sample of users with an organisational affiliation.",
+   "page": 8,
+   "estimand_id": "E20",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_PushPull",
+   "subgroup": "Profile created prior 2016",
+   "horizon": "Pre 27/28.03 - Post 03/04.04",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In GitHub Developer Output, Italy Pre-Ban versus Italy Post-Ban (Reference) on Push and Pull events, for Profile created prior 2016, at Pre 27/28.03 - Post 03/04.04",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 presents the results of a heterogeneity analysis using the sample of users with an organisational affiliation.",
+   "page": 8,
+   "estimand_id": "E21",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Events",
+   "subgroup": "Profile created after 2016",
+   "horizon": "Pre 27/28.03 - Post 03/04.04",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In GitHub Developer Output, Italy Pre-Ban versus Italy Post-Ban (Reference) on GitHub events, for Profile created after 2016, at Pre 27/28.03 - Post 03/04.04",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 presents the results of a heterogeneity analysis using the sample of users with an organisational affiliation.",
+   "page": 8,
+   "estimand_id": "E22",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Release",
+   "subgroup": "Profile created after 2016",
+   "horizon": "Pre 27/28.03 - Post 03/04.04",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In GitHub Developer Output, Italy Pre-Ban versus Italy Post-Ban (Reference) on Release likelihood, for Profile created after 2016, at Pre 27/28.03 - Post 03/04.04",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 presents the results of a heterogeneity analysis using the sample of users with an organisational affiliation.",
+   "page": 8,
+   "estimand_id": "E23",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Output",
+   "subgroup": "Profile created after 2016",
+   "horizon": "Pre 27/28.03 - Post 03/04.04",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In GitHub Developer Output, Italy Pre-Ban versus Italy Post-Ban (Reference) on Aggregate Output, for Profile created after 2016, at Pre 27/28.03 - Post 03/04.04",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 presents the results of a heterogeneity analysis using the sample of users with an organisational affiliation.",
+   "page": 8,
+   "estimand_id": "E24",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_PushPull",
+   "subgroup": "Profile created after 2016",
+   "horizon": "Pre 27/28.03 - Post 03/04.04",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In GitHub Developer Output, Italy Pre-Ban versus Italy Post-Ban (Reference) on Push and Pull events, for Profile created after 2016, at Pre 27/28.03 - Post 03/04.04",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 presents the results of a heterogeneity analysis using the sample of users with an organisational affiliation.",
+   "page": 8,
+   "estimand_id": "E25",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Events",
+   "subgroup": "GitHub Followers <= 15",
+   "horizon": "Pre 27/28.03 - Post 03/04.04",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In GitHub Developer Output, Italy Pre-Ban versus Italy Post-Ban (Reference) on GitHub events, for GitHub Followers <= 15, at Pre 27/28.03 - Post 03/04.04",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 presents the results of a heterogeneity analysis using the sample of users with an organisational affiliation.",
+   "page": 8,
+   "estimand_id": "E26",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Release",
+   "subgroup": "GitHub Followers <= 15",
+   "horizon": "Pre 27/28.03 - Post 03/04.04",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In GitHub Developer Output, Italy Pre-Ban versus Italy Post-Ban (Reference) on Release likelihood, for GitHub Followers <= 15, at Pre 27/28.03 - Post 03/04.04",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 presents the results of a heterogeneity analysis using the sample of users with an organisational affiliation.",
+   "page": 8,
+   "estimand_id": "E27",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Output",
+   "subgroup": "GitHub Followers <= 15",
+   "horizon": "Pre 27/28.03 - Post 03/04.04",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In GitHub Developer Output, Italy Pre-Ban versus Italy Post-Ban (Reference) on Aggregate Output, for GitHub Followers <= 15, at Pre 27/28.03 - Post 03/04.04",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 presents the results of a heterogeneity analysis using the sample of users with an organisational affiliation.",
+   "page": 8,
+   "estimand_id": "E28",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_PushPull",
+   "subgroup": "GitHub Followers <= 15",
+   "horizon": "Pre 27/28.03 - Post 03/04.04",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In GitHub Developer Output, Italy Pre-Ban versus Italy Post-Ban (Reference) on Push and Pull events, for GitHub Followers <= 15, at Pre 27/28.03 - Post 03/04.04",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 presents the results of a heterogeneity analysis using the sample of users with an organisational affiliation.",
+   "page": 8,
+   "estimand_id": "E29",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Events",
+   "subgroup": "GitHub Followers > 15",
+   "horizon": "Pre 27/28.03 - Post 03/04.04",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In GitHub Developer Output, Italy Pre-Ban versus Italy Post-Ban (Reference) on GitHub events, for GitHub Followers > 15, at Pre 27/28.03 - Post 03/04.04",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 presents the results of a heterogeneity analysis using the sample of users with an organisational affiliation.",
+   "page": 8,
+   "estimand_id": "E30",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Release",
+   "subgroup": "GitHub Followers > 15",
+   "horizon": "Pre 27/28.03 - Post 03/04.04",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In GitHub Developer Output, Italy Pre-Ban versus Italy Post-Ban (Reference) on Release likelihood, for GitHub Followers > 15, at Pre 27/28.03 - Post 03/04.04",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 presents the results of a heterogeneity analysis using the sample of users with an organisational affiliation.",
+   "page": 8,
+   "estimand_id": "E31",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Output",
+   "subgroup": "GitHub Followers > 15",
+   "horizon": "Pre 27/28.03 - Post 03/04.04",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In GitHub Developer Output, Italy Pre-Ban versus Italy Post-Ban (Reference) on Aggregate Output, for GitHub Followers > 15, at Pre 27/28.03 - Post 03/04.04",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 presents the results of a heterogeneity analysis using the sample of users with an organisational affiliation.",
+   "page": 8,
+   "estimand_id": "E32",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_PushPull",
+   "subgroup": "GitHub Followers > 15",
+   "horizon": "Pre 27/28.03 - Post 03/04.04",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In GitHub Developer Output, Italy Pre-Ban versus Italy Post-Ban (Reference) on Push and Pull events, for GitHub Followers > 15, at Pre 27/28.03 - Post 03/04.04",
+   "check": "page"
+  },
+  {
+   "quote": "In Table A.2 we report the result of a placebo test.",
+   "page": 9,
+   "estimand_id": "E33",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Gollum",
+   "subgroup": "Users with Affiliation",
+   "horizon": "Pre 27/28.03 - Post 03/04.04",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A.2"
+   ],
+   "statement": "In GitHub Developer Output, Italy Pre-Ban versus Italy Post-Ban (Reference) on Gollum events, for Users with Affiliation, at Pre 27/28.03 - Post 03/04.04",
+   "check": "page"
+  },
+  {
+   "quote": "In Table A.2 we report the result of a placebo test.",
+   "page": 9,
+   "estimand_id": "E34",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Member",
+   "subgroup": "Users with Affiliation",
+   "horizon": "Pre 27/28.03 - Post 03/04.04",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A.2"
+   ],
+   "statement": "In GitHub Developer Output, Italy Pre-Ban versus Italy Post-Ban (Reference) on Member events, for Users with Affiliation, at Pre 27/28.03 - Post 03/04.04",
+   "check": "page"
+  },
+  {
+   "quote": "In Table A.2 we report the result of a placebo test.",
+   "page": 9,
+   "estimand_id": "E35",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Public",
+   "subgroup": "Users with Affiliation",
+   "horizon": "Pre 27/28.03 - Post 03/04.04",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A.2"
+   ],
+   "statement": "In GitHub Developer Output, Italy Pre-Ban versus Italy Post-Ban (Reference) on Public events, for Users with Affiliation, at Pre 27/28.03 - Post 03/04.04",
+   "check": "page"
+  },
+  {
+   "quote": "In Table A.2 we report the result of a placebo test.",
+   "page": 9,
+   "estimand_id": "E36",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Gollum",
+   "subgroup": "Users w/o Affiliation",
+   "horizon": "Pre 27/28.03 - Post 03/04.04",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A.2"
+   ],
+   "statement": "In GitHub Developer Output, Italy Pre-Ban versus Italy Post-Ban (Reference) on Gollum events, for Users w/o Affiliation, at Pre 27/28.03 - Post 03/04.04",
+   "check": "page"
+  },
+  {
+   "quote": "In Table A.2 we report the result of a placebo test.",
+   "page": 9,
+   "estimand_id": "E37",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Member",
+   "subgroup": "Users w/o Affiliation",
+   "horizon": "Pre 27/28.03 - Post 03/04.04",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A.2"
+   ],
+   "statement": "In GitHub Developer Output, Italy Pre-Ban versus Italy Post-Ban (Reference) on Member events, for Users w/o Affiliation, at Pre 27/28.03 - Post 03/04.04",
+   "check": "page"
+  },
+  {
+   "quote": "In Table A.2 we report the result of a placebo test.",
+   "page": 9,
+   "estimand_id": "E38",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Public",
+   "subgroup": "Users w/o Affiliation",
+   "horizon": "Pre 27/28.03 - Post 03/04.04",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A.2"
+   ],
+   "statement": "In GitHub Developer Output, Italy Pre-Ban versus Italy Post-Ban (Reference) on Public events, for Users w/o Affiliation, at Pre 27/28.03 - Post 03/04.04",
+   "check": "page"
+  },
+  {
+   "quote": "The results are presented in Figure 1 showing a statistically significant drop in release likelihood in the two first business days after the ChatGPT ban was initiated.",
+   "page": 7,
+   "estimand_id": "E39",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Release",
+   "subgroup": "full sample",
+   "horizon": "daily event study",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 1"
+   ],
+   "statement": "In GitHub Developer Output, Italy Pre-Ban versus Italy Post-Ban (Reference) on Release likelihood, for full sample, at daily event study",
+   "check": "page"
+  },
+  {
+   "quote": "Figure 2 presents the effect of the ChatGPT ban on the number of Google queries on the topic of VPNs.",
+   "page": 11,
+   "estimand_id": "E40",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O_VPN",
+   "subgroup": "full sample",
+   "horizon": "daily event study",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Adaptation to ChatGPT Ban, Italy Pre-Ban versus Italy Post-Ban (Reference) on Google queries on the topic of VPNs, for full sample, at daily event study",
+   "check": "page"
+  },
+  {
+   "quote": "Additionally, the average ATT over the workweek after the ChatGPT ban and its p-value (in parentheses) are presented.",
+   "page": 11,
+   "estimand_id": "E41",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O_VPN",
+   "subgroup": "full sample",
+   "horizon": "average ATT over the workweek",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Adaptation to ChatGPT Ban, Italy Pre-Ban versus Italy Post-Ban (Reference) on Google queries on the topic of VPNs, for full sample, at average ATT over the workweek",
+   "check": "page"
+  },
+  {
+   "quote": "The results for Tor relay (top panel) and Tor bridge users (bottom panel) are presented in Figure 3.",
+   "page": 11,
+   "estimand_id": "E42",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O_TorRelay",
+   "subgroup": "full sample",
+   "horizon": "daily event study",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 3"
+   ],
+   "statement": "In Adaptation to ChatGPT Ban, Italy Pre-Ban versus Italy Post-Ban (Reference) on standard Tor relay users, for full sample, at daily event study",
+   "check": "page"
+  },
+  {
+   "quote": "Additionally, the average ATT over the workweek after the ChatGPT ban and its p-value (in parentheses) are presented.",
+   "page": 12,
+   "estimand_id": "E43",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O_TorRelay",
+   "subgroup": "full sample",
+   "horizon": "average ATT over the workweek",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 3"
+   ],
+   "statement": "In Adaptation to ChatGPT Ban, Italy Pre-Ban versus Italy Post-Ban (Reference) on standard Tor relay users, for full sample, at average ATT over the workweek",
+   "check": "page"
+  },
+  {
+   "quote": "The results for Tor relay (top panel) and Tor bridge users (bottom panel) are presented in Figure 3.",
+   "page": 11,
+   "estimand_id": "E44",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O_TorBridge",
+   "subgroup": "full sample",
+   "horizon": "daily event study",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 3"
+   ],
+   "statement": "In Adaptation to ChatGPT Ban, Italy Pre-Ban versus Italy Post-Ban (Reference) on Tor bridge relay users, for full sample, at daily event study",
+   "check": "page"
+  },
+  {
+   "quote": "Additionally, the average ATT over the workweek after the ChatGPT ban and its p-value (in parentheses) are presented.",
+   "page": 12,
+   "estimand_id": "E45",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O_TorBridge",
+   "subgroup": "full sample",
+   "horizon": "average ATT over the workweek",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 3"
+   ],
+   "statement": "In Adaptation to ChatGPT Ban, Italy Pre-Ban versus Italy Post-Ban (Reference) on Tor bridge relay users, for full sample, at average ATT over the workweek",
+   "check": "page"
+  }
+ ]
+}

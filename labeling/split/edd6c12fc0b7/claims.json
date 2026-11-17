@@ -1,0 +1,1559 @@
+{
+ "record_id": "edd6c12fc0b7",
+ "title": "Essays on Using Large Language Models in Forecasting and Knowledge Augmentation",
+ "status": "done",
+ "at": "2026-11-17 13:18",
+ "model": "gemini-3.1-pro-preview",
+ "hash": "de773e57b5",
+ "usage": {
+  "input_tokens": 29751,
+  "output_tokens": 2586,
+  "thinking_tokens": 9717
+ },
+ "cost": 0.207138,
+ "abstract": {
+  "source": "pdf",
+  "how": "anchored",
+  "page": 3,
+  "lines": [
+   36,
+   67
+  ],
+  "text": " Large language models (LLMs) have advanced rapidly, raising new questions about how their capabilities are evaluated and how they interact with individuals and surrounding communities. This dissertation examines the usage of LLMs across three contexts. It begins by developing a framework for assessing models in isolation on event-based forecasting tasks. It then introduces humans into the loop, evaluating how the value of human–AI collaboration shifts as model capabilities improve. Finally, it moves beyond controlled settings to examine how the diffusion of LLMs correlates with patterns of participation in an online knowledgesharing community. Chapter 1 discusses the evaluation of LLMs on event-based forecasting. This chapter proposes a backtesting framework that evaluates forecasts of public events based only on knowledge that was available before the event occurred. The framework uses frozen context snapshots: forecasting questions paired with contemporaneous, structured summaries of web search results relevant to the questions. The pipeline collects unresolved questions from prediction markets and captures their supporting context at the time of collection, eliminating temporal contamination. Chapter 2 examines how the value of human–AI collaboration changes as LLM systems become more capable. We provide an empirical instantiation through the case of short story writing. From the point of view of speed and quality, our experiment characterizes the progression in three stages: (a) AI provides limited benefit, (b) humans and AI achieve synergy, and (c) the marginal contribution of human input declines. The findings suggest that, as AI capabilities continue to advance, the nature of human–AI collaboration may be redefined, with the human role shifting from direct performance augmentation toward fostering exploration and conceptual diversity. Chapter 3 turns to how the diffusion of LLMs correlates with patterns of contributor engagement on online knowledge communities. Through a descriptive, correlational analysis of Stack Overflow, we document patterns and shifts in contributor engagement following the release of ChatGPT. We cluster 394,295 users into canonical contributor profiles based on pre-ChatGPT behavioral data. Using a two-step method combining graph-based community detection and guided Latent Dirichlet Allocation, we identify nine user roles. A matched panel comparison with a difference-in-differences-style specification documents bounded heterogeneity across clusters within a context of platform-wide decline."
+ },
+ "intro": {
+  "lines": [
+   68,
+   421
+  ],
+  "pages": [
+   3,
+   18
+  ],
+  "how": "heading: 1.2 Related Work",
+  "chars": 22670
+ },
+ "sentences": [
+  {
+   "id": "A1",
+   "page": 3,
+   "text": "Large language models (LLMs) have advanced rapidly, raising new questions about how their capabilities are evaluated and how they interact with individuals and surrounding communities.",
+   "kind": "background",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A2",
+   "page": 3,
+   "text": "This dissertation examines the usage of LLMs across three contexts.",
+   "kind": "other",
+   "numbers": [
+    "three"
+   ],
+   "has_number": true,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A3",
+   "page": 3,
+   "text": "It begins by developing a framework for assessing models in isolation on event-based forecasting tasks.",
+   "kind": "method",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A4",
+   "page": 3,
+   "text": "It then introduces humans into the loop, evaluating how the value of human–AI collaboration shifts as model capabilities improve.",
+   "kind": "method",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A5",
+   "page": 3,
+   "text": "Finally, it moves beyond controlled settings to examine how the diffusion of LLMs correlates with patterns of participation in an online knowledgesharing community.",
+   "kind": "method",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A6",
+   "page": 3,
+   "text": "Chapter 1 discusses the evaluation of LLMs on event-based forecasting.",
+   "kind": "other",
+   "numbers": [
+    "1"
+   ],
+   "has_number": true,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A7",
+   "page": 3,
+   "text": "This chapter proposes a backtesting framework that evaluates forecasts of public events based only on knowledge that was available before the event occurred.",
+   "kind": "method",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A8",
+   "page": 3,
+   "text": "The framework uses frozen context snapshots: forecasting questions paired with contemporaneous, structured summaries of web search results relevant to the questions.",
+   "kind": "method",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A9",
+   "page": 3,
+   "text": "The pipeline collects unresolved questions from prediction markets and captures their supporting context at the time of collection, eliminating temporal contamination.",
+   "kind": "method",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A10",
+   "page": 3,
+   "text": "Chapter 2 examines how the value of human–AI collaboration changes as LLM systems become more capable.",
+   "kind": "other",
+   "numbers": [
+    "2"
+   ],
+   "has_number": true,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A11",
+   "page": 3,
+   "text": "We provide an empirical instantiation through the case of short story writing.",
+   "kind": "method",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A12",
+   "page": 3,
+   "text": "From the point of view of speed and quality, our experiment characterizes the progression in three stages: (a) AI provides limited benefit, (b) humans and AI achieve synergy, and (c) the marginal contribution of human input declines.",
+   "kind": "result",
+   "numbers": [
+    "three"
+   ],
+   "has_number": true,
+   "intro": [],
+   "intro_has_number": false,
+   "note": "The introduction only contains the table of contents for Chapter 2, which outlines the section titles but does not state the findings.",
+   "estimate_ids": [
+    "est_s2_time_rev2_main",
+    "est_s2_time_sel2_main",
+    "est_s2_time_comp2_main",
+    "est_s2_qual_rev2_main",
+    "est_s2_qual_sel2_main",
+    "est_s2_qual_comp2_main",
+    "est_s2_time_rev3_main",
+    "est_s2_time_sel3_main",
+    "est_s2_time_comp3_main",
+    "est_s2_qual_rev3_main",
+    "est_s2_qual_sel3_main",
+    "est_s2_qual_comp3_main",
+    "est_s2_time_rev4_main",
+    "est_s2_time_sel4_main",
+    "est_s2_time_comp4_main",
+    "est_s2_qual_rev4_main",
+    "est_s2_qual_sel4_main",
+    "est_s2_qual_comp4_main"
+   ],
+   "coverage": "consistent",
+   "why": null,
+   "number_checks": [
+    {
+     "number": "three",
+     "value": 3.0,
+     "from": "abstract",
+     "found": "rounded",
+     "in": "est_s2_time_comp2_main",
+     "field": "effect_reported"
+    }
+   ],
+   "unknown_estimate_ids": [],
+   "from_estimands": [],
+   "numbers_found": "1/1",
+   "flag": "every stated number printed, but not called exact"
+  },
+  {
+   "id": "A13",
+   "page": 3,
+   "text": "The findings suggest that, as AI capabilities continue to advance, the nature of human–AI collaboration may be redefined, with the human role shifting from direct performance augmentation toward fostering exploration and conceptual diversity.",
+   "kind": "implication",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A14",
+   "page": 3,
+   "text": "Chapter 3 turns to how the diffusion of LLMs correlates with patterns of contributor engagement on online knowledge communities.",
+   "kind": "other",
+   "numbers": [
+    "3"
+   ],
+   "has_number": true,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A15",
+   "page": 3,
+   "text": "Through a descriptive, correlational analysis of Stack Overflow, we document patterns and shifts in contributor engagement following the release of ChatGPT.",
+   "kind": "method",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A16",
+   "page": 3,
+   "text": "We cluster 394,295 users into canonical contributor profiles based on pre-ChatGPT behavioral data.",
+   "kind": "method",
+   "numbers": [
+    "394,295"
+   ],
+   "has_number": true,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A17",
+   "page": 3,
+   "text": "Using a two-step method combining graph-based community detection and guided Latent Dirichlet Allocation, we identify nine user roles.",
+   "kind": "method",
+   "numbers": [
+    "two",
+    "nine"
+   ],
+   "has_number": true,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A18",
+   "page": 3,
+   "text": "A matched panel comparison with a difference-in-differences-style specification documents bounded heterogeneity across clusters within a context of platform-wide decline.",
+   "kind": "result",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": "The introduction only contains the table of contents for Chapter 3, which lists the sections but does not state the results.",
+   "estimate_ids": [
+    "est_s3_qvol_b1_disciplined_main",
+    "est_s3_qvol_b2_disciplined_main",
+    "est_s3_qvol_b1_steadfast_main",
+    "est_s3_qvol_b2_steadfast_main",
+    "est_s3_qvol_b1_solution_main",
+    "est_s3_qvol_b2_solution_main",
+    "est_s3_qvol_b1_thread_main",
+    "est_s3_qvol_b2_thread_main",
+    "est_s3_qvol_b1_lowfeed_main",
+    "est_s3_qvol_b2_lowfeed_main",
+    "est_s3_qvol_b1_postret_main",
+    "est_s3_qvol_b2_postret_main",
+    "est_s3_qvol_b1_viral_main",
+    "est_s3_qvol_b2_viral_main",
+    "est_s3_qvol_b1_expert_main",
+    "est_s3_qvol_b2_expert_main",
+    "est_s3_qvol_b1_peak_main",
+    "est_s3_qvol_b2_peak_main",
+    "est_s3_qlen_b1_disciplined_main",
+    "est_s3_qlen_b2_disciplined_main",
+    "est_s3_qlen_b1_steadfast_main",
+    "est_s3_qlen_b2_steadfast_main",
+    "est_s3_qlen_b1_solution_main",
+    "est_s3_qlen_b2_solution_main",
+    "est_s3_qlen_b1_thread_main",
+    "est_s3_qlen_b2_thread_main",
+    "est_s3_qlen_b1_lowfeed_main",
+    "est_s3_qlen_b2_lowfeed_main",
+    "est_s3_qlen_b1_postret_main",
+    "est_s3_qlen_b2_postret_main",
+    "est_s3_qlen_b1_viral_main",
+    "est_s3_qlen_b2_viral_main",
+    "est_s3_qlen_b1_expert_main",
+    "est_s3_qlen_b2_expert_main",
+    "est_s3_qlen_b1_peak_main",
+    "est_s3_qlen_b2_peak_main",
+    "est_s3_avol_b1_disciplined_main",
+    "est_s3_avol_b2_disciplined_main",
+    "est_s3_avol_b1_steadfast_main",
+    "est_s3_avol_b2_steadfast_main",
+    "est_s3_avol_b1_solution_main",
+    "est_s3_avol_b2_solution_main",
+    "est_s3_avol_b1_thread_main",
+    "est_s3_avol_b2_thread_main",
+    "est_s3_avol_b1_lowfeed_main",
+    "est_s3_avol_b2_lowfeed_main",
+    "est_s3_avol_b1_postret_main",
+    "est_s3_avol_b2_postret_main",
+    "est_s3_avol_b1_viral_main",
+    "est_s3_avol_b2_viral_main",
+    "est_s3_avol_b1_expert_main",
+    "est_s3_avol_b2_expert_main",
+    "est_s3_avol_b1_peak_main",
+    "est_s3_avol_b2_peak_main",
+    "est_s3_alen_b1_disciplined_main",
+    "est_s3_alen_b2_disciplined_main",
+    "est_s3_alen_b1_steadfast_main",
+    "est_s3_alen_b2_steadfast_main",
+    "est_s3_alen_b1_solution_main",
+    "est_s3_alen_b2_solution_main",
+    "est_s3_alen_b1_thread_main",
+    "est_s3_alen_b2_thread_main",
+    "est_s3_alen_b1_lowfeed_main",
+    "est_s3_alen_b2_lowfeed_main",
+    "est_s3_alen_b1_postret_main",
+    "est_s3_alen_b2_postret_main",
+    "est_s3_alen_b1_viral_main",
+    "est_s3_alen_b2_viral_main",
+    "est_s3_alen_b1_expert_main",
+    "est_s3_alen_b2_expert_main",
+    "est_s3_alen_b1_peak_main",
+    "est_s3_alen_b2_peak_main"
+   ],
+   "coverage": "consistent",
+   "why": null,
+   "number_checks": [],
+   "unknown_estimate_ids": [],
+   "from_estimands": [],
+   "numbers_found": null,
+   "flag": null
+  }
+ ],
+ "intro_sentences": [
+  {
+   "id": "I1",
+   "page": 4,
+   "text": "Thesis supervisor: Thomas W. Malone Title: Patrick J.  McGovern (1959) Professor of Management 4"
+  },
+  {
+   "id": "I2",
+   "page": 5,
+   "text": "Acknowledgments I am deeply grateful to my advisor, Thomas W. Malone, for his steadfast support and understanding throughout my journey at MIT."
+  },
+  {
+   "id": "I3",
+   "page": 5,
+   "text": "I thank my internship mentor, Dan Goldstein, for his generous guidance and kindness."
+  },
+  {
+   "id": "I4",
+   "page": 5,
+   "text": "I am also indebted to my other mentors and colleagues, including Abdullah Almaatouq, Dokyun Lee, Hancheng Cao, Zahra Ashktorab, Benjamin Lira Luttges, Casey Dugan, Werner Geyer, Tim Valicenti, Aileen Menounos, Lauren Koduah, Soya Park, David Karger, Harang Ju, Sung-Chul Lee, and Juho Kim, for their invaluable support and encouragement."
+  },
+  {
+   "id": "I5",
+   "page": 5,
+   "text": "I am grateful to Robin Na, Mohammed Alsobay, Michael Caosun, Rozhina Ghanavi, Jennifer Heyman, Alice Cai, Steven Rick, Michelle Vaccaro, Soohyun Roh, Di Tong, and all fellow students and researchers in the IT Group, the Center for Collective Intelligence, BITLab, and MIT IDE."
+  },
+  {
+   "id": "I6",
+   "page": 5,
+   "text": "I also thank Saetbyeol, Minah Kang, Saebyeok Shin, Manjun Gim, Jiwon Kim, Jimin Park, Bumsoo Kim, Chanyeol Choi, Yoly Liu, and all my friends in South Korea and the United States."
+  },
+  {
+   "id": "I7",
+   "page": 5,
+   "text": "Finally, I dedicate this dissertation to my dearest parents, J. Lee and C. Song."
+  },
+  {
+   "id": "I8",
+   "page": 7,
+   "text": "Contents List of Figures11 List of Tables13 1 Forecasting with LLMs: The Design of Rapid Backtesting Without Temporal Contamination 15 1.1 Introduction . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . ."
+  },
+  {
+   "id": "I9",
+   "page": 7,
+   "text": "15 1.2 Related Work . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . ."
+  },
+  {
+   "id": "I10",
+   "page": 7,
+   "text": "18 1.2.1 Forecasting with LLMs . . . . . . . . . . . . . . . . . . . . . . . . . ."
+  },
+  {
+   "id": "I11",
+   "page": 7,
+   "text": "18 1.2.2 Forecasting Benchmarks . . . . . . . . . . . . . . . . . . . . . . . . ."
+  },
+  {
+   "id": "I12",
+   "page": 7,
+   "text": "18 1.2.3 Information Retrieval for Forecasting . . . . . . . . . . . . . . . . . ."
+  },
+  {
+   "id": "I13",
+   "page": 7,
+   "text": "19 1.3 Value of Context Snapshots . . . . . . . . . . . . . . . . . . . . . . . . . . ."
+  },
+  {
+   "id": "I14",
+   "page": 7,
+   "text": "21 1.3.1 Efficient and Rapid Evaluation . . . . . . . . . . . . . . . . . . . . ."
+  },
+  {
+   "id": "I15",
+   "page": 7,
+   "text": "21 1.3.2 Decoupling Model and Search Quality . . . . . . . . . . . . . . . . ."
+  },
+  {
+   "id": "I16",
+   "page": 7,
+   "text": "21 1.3.3 Reducing Staleness Confounds . . . . . . . . . . . . . . . . . . . . . ."
+  },
+  {
+   "id": "I17",
+   "page": 7,
+   "text": "22 1.3.4 Data Distribution Constraints . . . . . . . . . . . . . . . . . . . . . ."
+  },
+  {
+   "id": "I18",
+   "page": 7,
+   "text": "22 1.4 Instantiation . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . ."
+  },
+  {
+   "id": "I19",
+   "page": 7,
+   "text": "23 1.4.1 Forecasting Questions . . . . . . . . . . . . . . . . . . . . . . . . . ."
+  },
+  {
+   "id": "I20",
+   "page": 7,
+   "text": "23 1.4.2 Context Snapshots . . . . . . . . . . . . . . . . . . . . . . . . . . . ."
+  },
+  {
+   "id": "I21",
+   "page": 7,
+   "text": "25 1.4.3 Market Price Snapshots . . . . . . . . . . . . . . . . . . . . . . . . ."
+  },
+  {
+   "id": "I22",
+   "page": 7,
+   "text": "27 1.5 Experiments . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . ."
+  },
+  {
+   "id": "I23",
+   "page": 7,
+   "text": "28 1.5.1 Metric . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . ."
+  },
+  {
+   "id": "I24",
+   "page": 7,
+   "text": "28 1.5.2 Prompt Granularity . . . . . . . . . . . . . . . . . . . . . . . . . . . ."
+  },
+  {
+   "id": "I25",
+   "page": 7,
+   "text": "28 1.5.3 Context Ensemble Effect . . . . . . . . . . . . . . . . . . . . . . . . ."
+  },
+  {
+   "id": "I26",
+   "page": 7,
+   "text": "30 1.6.1 Retrieving Information Weakly Related in Wording but Strongly Related in Impact . . . . . . . . . . . . . . . . . . . . . . . . . . . . . ."
+  },
+  {
+   "id": "I27",
+   "page": 7,
+   "text": "32 1.6.2 Summarization Versus Retention of Raw Documents . . . . . . . . ."
+  },
+  {
+   "id": "I28",
+   "page": 7,
+   "text": "33 1.6.3 Quality of Summarization . . . . . . . . . . . . . . . . . . . . . . . ."
+  },
+  {
+   "id": "I29",
+   "page": 7,
+   "text": "33 1.7.2 Summary . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . ."
+  },
+  {
+   "id": "I30",
+   "page": 7,
+   "text": "34 1.A Appendix . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . ."
+  },
+  {
+   "id": "I31",
+   "page": 7,
+   "text": "35 1.A.1 Knowledge Cutoffs . . . . . . . . . . . . . . . . . . . . . . . . . . . ."
+  },
+  {
+   "id": "I32",
+   "page": 7,
+   "text": "35 1.A.2 Mixed-Effects Regression Results . . . . . . . . . . . . . . . . . . . ."
+  },
+  {
+   "id": "I33",
+   "page": 7,
+   "text": "36 1.A.3 Context Snapshot Generation . . . . . . . . . . . . . . . . . . . . . ."
+  },
+  {
+   "id": "I34",
+   "page": 8,
+   "text": "1.A.4 Prompts for the Granularity Experiment . . . . . . . . . . . . . . . ."
+  },
+  {
+   "id": "I35",
+   "page": 8,
+   "text": "38 1.A.5 Prompts for the Context Ensemble Experiment . . . . . . . . . . . ."
+  },
+  {
+   "id": "I36",
+   "page": 8,
+   "text": "38 2 How Human-AI Synergy Changes as AI Technology Advances: A Case of Writing Short Stories 41 2.1 Introduction . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . ."
+  },
+  {
+   "id": "I37",
+   "page": 8,
+   "text": "41 2.2 Related Literature . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . ."
+  },
+  {
+   "id": "I38",
+   "page": 8,
+   "text": "44 2.2.1 Human–AI Synergy . . . . . . . . . . . . . . . . . . . . . . . . . . . ."
+  },
+  {
+   "id": "I39",
+   "page": 8,
+   "text": "44 2.2.2 AI for Creative Writing . . . . . . . . . . . . . . . . . . . . . . . . . ."
+  },
+  {
+   "id": "I40",
+   "page": 8,
+   "text": "44 2.2.3 Comparative Studies Across AI Capability Levels . . . . . . . . . . ."
+  },
+  {
+   "id": "I41",
+   "page": 8,
+   "text": "44 2.3 Experiment Design . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . ."
+  },
+  {
+   "id": "I42",
+   "page": 8,
+   "text": "46 2.3.1 Participants . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . ."
+  },
+  {
+   "id": "I43",
+   "page": 8,
+   "text": "46 2.3.2 Procedure . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . ."
+  },
+  {
+   "id": "I44",
+   "page": 8,
+   "text": "47 2.3.3 AI Story Generation . . . . . . . . . . . . . . . . . . . . . . . . . . ."
+  },
+  {
+   "id": "I45",
+   "page": 8,
+   "text": "48 2.3.4 Measures . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . ."
+  },
+  {
+   "id": "I46",
+   "page": 8,
+   "text": "49 2.3.5 Analysis . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . ."
+  },
+  {
+   "id": "I47",
+   "page": 8,
+   "text": "50 2.4 Story Quality Evaluation . . . . . . . . . . . . . . . . . . . . . . . . . . . . ."
+  },
+  {
+   "id": "I48",
+   "page": 8,
+   "text": "51 2.4.1 Rating Scheme . . . . . . . . . . . . . . . . . . . . . . . . . . . . . ."
+  },
+  {
+   "id": "I49",
+   "page": 8,
+   "text": "51 2.4.2 Fine-tuning Procedure . . . . . . . . . . . . . . . . . . . . . . . . . ."
+  },
+  {
+   "id": "I50",
+   "page": 8,
+   "text": "51 2.4.3 Judge Selection . . . . . . . . . . . . . . . . . . . . . . . . . . . . . ."
+  },
+  {
+   "id": "I51",
+   "page": 8,
+   "text": "52 2.5 Results . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . ."
+  },
+  {
+   "id": "I52",
+   "page": 8,
+   "text": "55 2.5.1 Preliminary Analyses . . . . . . . . . . . . . . . . . . . . . . . . . . ."
+  },
+  {
+   "id": "I53",
+   "page": 8,
+   "text": "55 2.5.2 Speed, Quality, and Synergy . . . . . . . . . . . . . . . . . . . . . . ."
+  },
+  {
+   "id": "I54",
+   "page": 8,
+   "text": "55 2.5.3 Story Diversity . . . . . . . . . . . . . . . . . . . . . . . . . . . . . ."
+  },
+  {
+   "id": "I55",
+   "page": 8,
+   "text": "58 2.6.1 Human-AI Collaboration Modes . . . . . . . . . . . . . . . . . . . . ."
+  },
+  {
+   "id": "I56",
+   "page": 8,
+   "text": "60 2.6.2 Generalizability Beyond Romance Short Stories . . . . . . . . . . . ."
+  },
+  {
+   "id": "I57",
+   "page": 8,
+   "text": "60 2.6.3 Implications for Automation Decisions . . . . . . . . . . . . . . . . ."
+  },
+  {
+   "id": "I58",
+   "page": 8,
+   "text": "60 2.A Appendix . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . ."
+  },
+  {
+   "id": "I59",
+   "page": 8,
+   "text": "63 2.A.1 Survey . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . ."
+  },
+  {
+   "id": "I60",
+   "page": 8,
+   "text": "63 2.A.2 Story Generation Prompt . . . . . . . . . . . . . . . . . . . . . . . ."
+  },
+  {
+   "id": "I61",
+   "page": 8,
+   "text": "64 2.A.3 Quality Evaluation Prompt . . . . . . . . . . . . . . . . . . . . . . ."
+  },
+  {
+   "id": "I62",
+   "page": 8,
+   "text": "65 2.A.4 Robustness of Exclusion Criteria . . . . . . . . . . . . . . . . . . . ."
+  },
+  {
+   "id": "I63",
+   "page": 8,
+   "text": "66 3 The Generative AI Divide: A Descriptive Analysis of Heterogeneous Adaptation Among Knowledge Contributors 69 3.1 Introduction . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . ."
+  },
+  {
+   "id": "I64",
+   "page": 8,
+   "text": "69 3.2 Related Work . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . ."
+  },
+  {
+   "id": "I65",
+   "page": 8,
+   "text": "72 3.2.1 User Behavior on Online Knowledge Platforms . . . . . . . . . . . . ."
+  },
+  {
+   "id": "I66",
+   "page": 8,
+   "text": "72 3.2.2 Platform Adaptation to ChatGPT . . . . . . . . . . . . . . . . . . . ."
+  },
+  {
+   "id": "I67",
+   "page": 8,
+   "text": "72 3.2.3 Comparing ChatGPT and Stack Overflow as Information Sources . ."
+  },
+  {
+   "id": "I68",
+   "page": 8,
+   "text": "73 3.3 Method . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . ."
+  },
+  {
+   "id": "I69",
+   "page": 8,
+   "text": "74 3.3.1 Data Collection . . . . . . . . . . . . . . . . . . . . . . . . . . . . . ."
+  },
+  {
+   "id": "I70",
+   "page": 9,
+   "text": "3.3.2 User Clustering . . . . . . . . . . . . . . . . . . . . . . . . . . . . . ."
+  },
+  {
+   "id": "I71",
+   "page": 9,
+   "text": "76 3.3.3 Analysis . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . ."
+  },
+  {
+   "id": "I72",
+   "page": 9,
+   "text": "81 3.3.4 Parallel Trend Assumption . . . . . . . . . . . . . . . . . . . . . . . ."
+  },
+  {
+   "id": "I73",
+   "page": 9,
+   "text": "83 3.4 Results . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . ."
+  },
+  {
+   "id": "I74",
+   "page": 9,
+   "text": "85 3.4.1 Question Volume . . . . . . . . . . . . . . . . . . . . . . . . . . . . ."
+  },
+  {
+   "id": "I75",
+   "page": 9,
+   "text": "85 3.4.2 Question Length . . . . . . . . . . . . . . . . . . . . . . . . . . . . ."
+  },
+  {
+   "id": "I76",
+   "page": 9,
+   "text": "85 3.4.3 Answer Volume . . . . . . . . . . . . . . . . . . . . . . . . . . . . . ."
+  },
+  {
+   "id": "I77",
+   "page": 9,
+   "text": "86 3.4.4 Answer Length . . . . . . . . . . . . . . . . . . . . . . . . . . . . . ."
+  },
+  {
+   "id": "I78",
+   "page": 9,
+   "text": "88 3.5.1 Who remains resilient in the face of AI? . . . . . . . . . . . . . . . ."
+  },
+  {
+   "id": "I79",
+   "page": 9,
+   "text": "91 3.5.2 Who is more likely to disengage from the community? . . . . . . . . ."
+  },
+  {
+   "id": "I80",
+   "page": 9,
+   "text": "91 3.5.3 Implications . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . ."
+  },
+  {
+   "id": "I81",
+   "page": 11,
+   "text": "List of Figures 1.1 (A) Our design summarizes the results of web searches conducted before an event resolves, providing models access to event-relevant information without temporal contamination."
+  },
+  {
+   "id": "I82",
+   "page": 11,
+   "text": "The resulting context snapshots can then be used to evaluate models whose knowledge cutoff precedes the forecasting event (as well as systems composed of such models)."
+  },
+  {
+   "id": "I83",
+   "page": 11,
+   "text": "(B) Aneventis an outcome around which a prediction market is formed, such as “who will win Album of the Year?”, or “will the Federal Reserve raise its benchmark interest rate next month?”"
+  },
+  {
+   "id": "I84",
+   "page": 11,
+   "text": "For events with a known set of options, binary (“yes/no”) markets are constructed for each option; for events with continuous outcomes, binary markets are typically constructed over intervals of the outcome variable."
+  },
+  {
+   "id": "I85",
+   "page": 11,
+   "text": "To generate a forecast, a model can be prompted to make a prediction about a single option without knowledge of the other options (i.e., market-level prompting), or prompted to choose among the full set of options (i.e., event-level prompting)."
+  },
+  {
+   "id": "I86",
+   "page": 11,
+   "text": "(C) For each forecasting event, one or more context snapshots are generated between market creation and resolution."
+  },
+  {
+   "id": "I87",
+   "page": 11,
+   "text": "Models can be prompted with these context snapshots when making forecasts. . . . . . . . . . . . . . . . . . . ."
+  },
+  {
+   "id": "I88",
+   "page": 11,
+   "text": "16 1.2 Mean Brier scores across all models under different prompting granularities and context snapshot conditions."
+  },
+  {
+   "id": "I89",
+   "page": 11,
+   "text": "Bars compare market-level and event-level prompting, each evaluated with and without context snapshots."
+  },
+  {
+   "id": "I90",
+   "page": 11,
+   "text": "Error bars indicate±1standard error of the mean, computed across questions. . . . . ."
+  },
+  {
+   "id": "I91",
+   "page": 11,
+   "text": "30 1.3 Mean Brier scores by condition and domain . . . . . . . . . . . . . . . . . ."
+  },
+  {
+   "id": "I92",
+   "page": 11,
+   "text": "31 2.1 Overview of the experimental design, presenting a summary of the study structure."
+  },
+  {
+   "id": "I93",
+   "page": 11,
+   "text": "Rows correspond to the four conditions—Writing, Revision, Selection, and Computer—while columns correspond to the three language models representing increasing AI capability—GPT-2, GPT-3, and GPT-4."
+  },
+  {
+   "id": "I94",
+   "page": 11,
+   "text": "Each cell depicts one task setting in which a short romance story is produced under a specific combination of condition and model."
+  },
+  {
+   "id": "I95",
+   "page": 11,
+   "text": "Participants completed all three human-involved conditions (within-subject), and were randomly assigned to one of the three models (between-subjects). . . . . . . . . . . . . . . . . . ."
+  },
+  {
+   "id": "I96",
+   "page": 12,
+   "text": "2.2 Power analysis from simulated mixed-effects regression models."
+  },
+  {
+   "id": "I97",
+   "page": 12,
+   "text": "Panels show estimated statistical power as a function of the number of subjects for three hypothesized effects: (1) higher story quality for Writing compared with Selection using GPT-2, assuming 5-point (out of 100) quality effect; (2) higher story quality for Writing compared with Revision using GPT-2, assuming the same 5-point quality effect; and (3) faster performance for Selection compared with Writing using GPT-3, assuming a 50% speed advantage."
+  },
+  {
+   "id": "I98",
+   "page": 12,
+   "text": "Other hypotheses are not subjected to significance testing because they assess comparability rather than directional improvements, or they do not involve human participants.46 2.3 A heatmap of Spearman correlation coefficients comparing the story quality ratings assigned by three human raters (Upworkers 1–3) and the fine-tuned model. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . ."
+  },
+  {
+   "id": "I99",
+   "page": 12,
+   "text": "54 2.4 The mean completion times and quality scores for each condition and each model . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . ."
+  },
+  {
+   "id": "I100",
+   "page": 12,
+   "text": "56 2.5 Story Diversity by Condition for GPT-4 . . . . . . . . . . . . . . . . . . . ."
+  },
+  {
+   "id": "I101",
+   "page": 12,
+   "text": "58 3.1 Monthly question and answer volume per user for Steadfast Contributors and Solution Seekers, alongside their matched reference groups."
+  },
+  {
+   "id": "I102",
+   "page": 12,
+   "text": "The vertical dashed line marks the public release of ChatGPT on November 30, 2022. . ."
+  },
+  {
+   "id": "I103",
+   "page": 12,
+   "text": "69 3.2 Final badge clustering results using our two-step method with guided LDA."
+  },
+  {
+   "id": "I104",
+   "page": 12,
+   "text": "Each row represents a badge, and each column represents a user cluster."
+  },
+  {
+   "id": "I105",
+   "page": 12,
+   "text": "Color intensity reflects the proportion of users in a cluster who earned the badge (1.0 = all users, 0.0 = none). . . . . . . . . . . . . . . . . . . . . . . . . . . ."
+  },
+  {
+   "id": "I106",
+   "page": 13,
+   "text": "List of Tables 1.1 Examples of forecasting questions . . . . . . . . . . . . . . . . . . . . . . . ."
+  },
+  {
+   "id": "I107",
+   "page": 13,
+   "text": "24 1.2 An example of a context snapshot generated with search-integrated LLM. . ."
+  },
+  {
+   "id": "I108",
+   "page": 13,
+   "text": "25 1.3 Summary of post-hoc filtering steps, indicating the resulting number of retained context snapshots and forecasting events after each criterion is applied. . . ."
+  },
+  {
+   "id": "I109",
+   "page": 13,
+   "text": "26 1.4 Mixed-effects regression of Brier score on model, prompting strategy, and context snapshot, with random intercepts by market. . . . . . . . . . . . . ."
+  },
+  {
+   "id": "I110",
+   "page": 13,
+   "text": "36 1.5 Pairwise contrasts of prompting strategy within each model (event-level vs. market-level), based on estimated marginal means averaged over the levels of snapshot inclusion (with vs. without context snapshots)."
+  },
+  {
+   "id": "I111",
+   "page": 13,
+   "text": "Reportedp-values use Holm adjustment. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . ."
+  },
+  {
+   "id": "I112",
+   "page": 13,
+   "text": "37 1.6 The prompt used for generating context snapshots with the search-integrated LLM, specificallyGPT-4oand Grounding with Bing. . . . . . . . . . . . . . ."
+  },
+  {
+   "id": "I113",
+   "page": 13,
+   "text": "38 1.7 The market-level prompt used for the prompt granularity experiment. . . . ."
+  },
+  {
+   "id": "I114",
+   "page": 13,
+   "text": "39 1.8 The event-level prompt used for the prompt granularity experiment. . . . . ."
+  },
+  {
+   "id": "I115",
+   "page": 13,
+   "text": "40 2.1 Lower and upper bounds chosen as exclusion thresholds. . . . . . . . . . . ."
+  },
+  {
+   "id": "I116",
+   "page": 13,
+   "text": "49 2.2 Agreement between candidate LLM judges and human expert raters on the 36-story subset."
+  },
+  {
+   "id": "I117",
+   "page": 13,
+   "text": "Pearson correlation, Spearman correlation, MAE, and RMSE are computed against the mean of three human ratings."
+  },
+  {
+   "id": "I118",
+   "page": 13,
+   "text": "ICC(3,k) is computed treating the LLM judge as a fourth rater alongside the three humans; the last row reports ICC(3,k) among the three human expert raters."
+  },
+  {
+   "id": "I119",
+   "page": 13,
+   "text": "Arrows indicate the direction of better performance. . . . . . . . . . . . . . . . . . . . . . . ."
+  },
+  {
+   "id": "I120",
+   "page": 13,
+   "text": "53 2.3 Number of drafts reviewed by participants by condition and model. . . . . ."
+  },
+  {
+   "id": "I121",
+   "page": 13,
+   "text": "55 2.4 Mixed-effects regression estimates for log-completion time (T) and quality (Q) by AI model."
+  },
+  {
+   "id": "I122",
+   "page": 13,
+   "text": "Standard errors in parentheses. . . . . . . . . . . . . . . . . . ."
+  },
+  {
+   "id": "I123",
+   "page": 13,
+   "text": "57 2.5 Prompt used for story generation across all three models . . . . . . . . . . ."
+  },
+  {
+   "id": "I124",
+   "page": 13,
+   "text": "64 2.6 Prompt used for evaluating the quality of the collected stories . . . . . . . ."
+  },
+  {
+   "id": "I125",
+   "page": 13,
+   "text": "65 2.7 Robustness of log-transformed time to completion estimates under alternative exclusion regimes."
+  },
+  {
+   "id": "I126",
+   "page": 13,
+   "text": "67 2.8 Robustness of story quality estimates under alternative exclusion regimes."
+  },
+  {
+   "id": "I127",
+   "page": 13,
+   "text": "68 3.1 Curated list of 31 Stack Overflow badges used for clustering analysis. . . . ."
+  },
+  {
+   "id": "I128",
+   "page": 13,
+   "text": "75 3.2 Descriptive labels for the user clusters."
+  },
+  {
+   "id": "I129",
+   "page": 13,
+   "text": "Each row reports the cluster’s name, behavioral description, key badges, and user count. . . . . . . . . . . . . . ."
+  },
+  {
+   "id": "I130",
+   "page": 14,
+   "text": "3.3 Standardized mean differences in pre-period questions and answers between focal and comparison groups."
+  },
+  {
+   "id": "I131",
+   "page": 14,
+   "text": "“Before” compares focal users to all non-focal users; “After” compares focal users to their matched reference users only. . ."
+  },
+  {
+   "id": "I132",
+   "page": 14,
+   "text": "82 3.4 Difference in pre-ChatGPT slopes between the focal user group and its matched reference group. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . ."
+  },
+  {
+   "id": "I133",
+   "page": 14,
+   "text": "84 3.5 Matched panel comparison with a DiD-style specification for average monthly questions . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . ."
+  },
+  {
+   "id": "I134",
+   "page": 14,
+   "text": "87 3.6 Matched panel comparison with a DiD-style specification for average question length (characters) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . ."
+  },
+  {
+   "id": "I135",
+   "page": 14,
+   "text": "87 3.7 Matched panel comparison with a DiD-style specification for average monthly answers . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . ."
+  },
+  {
+   "id": "I136",
+   "page": 14,
+   "text": "89 3.8 Matched panel comparison with a DiD-style specification for average answer length (characters) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . ."
+  },
+  {
+   "id": "I137",
+   "page": 14,
+   "text": "89 3.9 Summary of our results in terms of effect sizes from the DiD-style specification 90 14"
+  },
+  {
+   "id": "I138",
+   "page": 15,
+   "text": "Chapter 1 Forecasting with LLMs: The Design of Rapid Backtesting Without Temporal Contamination Forecasting future events requires reasoning under uncertainty and the timely use of external information [1]."
+  },
+  {
+   "id": "I139",
+   "page": 15,
+   "text": "The rise of large language models (LLMs) has made scalable forecasting more tractable, as these models have access to large amounts of context [2–5]."
+  },
+  {
+   "id": "I140",
+   "page": 15,
+   "text": "Yet evaluating their forecasting ability presents several methodological challenges."
+  },
+  {
+   "id": "I141",
+   "page": 15,
+   "text": "A central issue is temporal contamination: when models are tested on events occurring before their knowledge cutoff, it becomes unclear whether they are reasoning about the future or simply echoing past information [6]."
+  },
+  {
+   "id": "I142",
+   "page": 15,
+   "text": "A related concern is the staleness confound: models trained on more recent data may appear superior partly because their training includes fresher information, rather than because of differences in forecasting ability itself."
+  },
+  {
+   "id": "I143",
+   "page": 15,
+   "text": "Traditional benchmarks do not fully address these issues."
+  },
+  {
+   "id": "I144",
+   "page": 15,
+   "text": "Static datasets quickly become outdated as new models are trained on more recent corpora."
+  },
+  {
+   "id": "I145",
+   "page": 15,
+   "text": "Continuously updated, forwardlooking benchmarks that collect unresolved questions prevent leakage but introduce long delays, since evaluation must wait until outcomes are resolved."
+  },
+  {
+   "id": "I146",
+   "page": 15,
+   "text": "To mitigate these challenges, we propose the concept of a forward-only, backtestable evaluation based on frozencontext snapshots: contemporaneous, structured summaries of web search results paired with forecasting questions (see Figure 1.1)."
+  },
+  {
+   "id": "I147",
+   "page": 15,
+   "text": "The core design principle is to collect active, unresolved questions and capture the corresponding context at time points between the market’s initial inclusion and its eventual resolution."
+  },
+  {
+   "id": "I148",
+   "page": 15,
+   "text": "Because these snapshots are fixed when collected, they eliminatetemporalcontamination."
+  },
+  {
+   "id": "I149",
+   "page": 15,
+   "text": "Importantly, oncetheeventresolves, thesefrozensnapshots enable rapid evaluation, allowing researchers to backtest diverse forecasting strategies without waiting for real-world outcomes."
+  },
+  {
+   "id": "I150",
+   "page": 15,
+   "text": "For the design of the pipeline, we use a search-integrated language model, specifically GPT-4o and Grounding with Bing, which performs live web searches and generates summaries based on search results."
+  },
+  {
+   "id": "I151",
+   "page": 15,
+   "text": "We instantiate this pipeline on a collection of 534 forecasting events sourced from Kalshi, a leading prediction market, and context snapshots collected using the 15"
+  },
+  {
+   "id": "I152",
+   "page": 16,
+   "text": "Mark et Open Mark et Open Mark et R esolution Mark et R esolution Scr ape open mark et s Captur e w eb sear ch r esult s Backt esting Simulat e Pr ediction Construction (Bef or e R esolution) Pr ompt Gr anularity Cont e xt Ensemble Eff ect s Ev aluation (A ft er R esolution) Model Cut off Snapshot Ev aluation Mark et T a ylor Swift Mark et P ost Malone Mark et Be y once Mark et T a ylor Swift Cont e x t Snapshot 3 Cont e x t Snapshot 2 Cont e x t Snapshot 1 Cont e x t Snapshot 1 I nstru c tions I nstru c tions Ev ent Gr amm y Winner ..."
+  },
+  {
+   "id": "I153",
+   "page": 16,
+   "text": "Ev ent Gr amm y Winner “ W i l l T a y l o r S w i f t w i n t h e A l b u m o f t h e Y e a r ? ” “ W h o w i l l w i n t h e A l b u m o f t h e Y e a r a m o n g . . . ” Ev ent -L e v el Pr ompting Cont e x t E nsemble M ark et -L e v el Pr ompting N o Cont e x t E nsembleA B C Figure 1.1: (A) Our design summarizes the results of web searches conducted before an event resolves, providing models access to event-relevant information without temporal contamination."
+  },
+  {
+   "id": "I154",
+   "page": 16,
+   "text": "Models can be prompted with these context snapshots when making forecasts. search-integrated language model."
+  },
+  {
+   "id": "I155",
+   "page": 16,
+   "text": "The earliest context snapshot in our instantiation was taken on July 21, 2025, which falls after the knowledge cutoff ofGPT-5 (September 30, 2024) and other contemporaneous frontier LLMs."
+  },
+  {
+   "id": "I156",
+   "page": 16,
+   "text": "As models’ knowledge cutoffs advance, some questions and snapshots will inevitably become outdated."
+  },
+  {
+   "id": "I157",
+   "page": 16,
+   "text": "While our current instantiation consists of a static set of questions, we envision an ideal pipeline to be dynamic in nature."
+  },
+  {
+   "id": "I158",
+   "page": 16,
+   "text": "Such a framework would naturally add new questions that provide fresh evaluable snapshots over time."
+  },
+  {
+   "id": "I159",
+   "page": 16,
+   "text": "In this chapter, however, we focus on articulating the design principles and methodological considerations of this framework, rather than releasing the fully implemented dataset."
+  },
+  {
+   "id": "I160",
+   "page": 16,
+   "text": "Through two experiments, we demonstrate the utility of the proposed framework."
+  },
+  {
+   "id": "I161",
+   "page": 16,
+   "text": "The first experiment shows that event-level prompting outperforms market-level prompting when using GPT-4o, but this advantage does not persist withGPT-5."
+  },
+  {
+   "id": "I162",
+   "page": 16,
+   "text": "This finding underscores the model-specific nature of forecasting strategies and emphasizes the critical role of backtesting in uncovering the nuanced interactions between a given forecasting strategy and the model used to execute it."
+  },
+  {
+   "id": "I163",
+   "page": 16,
+   "text": "The second experiment investigates the effects of ensembling multiple 16"
+  },
+  {
+   "id": "I164",
+   "page": 17,
+   "text": "context snapshots, comparing the performance of combining three distinct snapshots against using a single context snapshot."
+  },
+  {
+   "id": "I165",
+   "page": 17,
+   "text": "Together, these instances underline the value of backtesting as a tool for identifying factors that drive predictive performance, ultimately guiding the systematic identification of reliable forecasting strategies."
+  }
+ ],
+ "estimates_claimed": {
+  "est_s2_time_rev2_main": [
+   "A12"
+  ],
+  "est_s2_time_sel2_main": [
+   "A12"
+  ],
+  "est_s2_time_comp2_main": [
+   "A12"
+  ],
+  "est_s2_qual_rev2_main": [
+   "A12"
+  ],
+  "est_s2_qual_sel2_main": [
+   "A12"
+  ],
+  "est_s2_qual_comp2_main": [
+   "A12"
+  ],
+  "est_s2_time_rev3_main": [
+   "A12"
+  ],
+  "est_s2_time_sel3_main": [
+   "A12"
+  ],
+  "est_s2_time_comp3_main": [
+   "A12"
+  ],
+  "est_s2_qual_rev3_main": [
+   "A12"
+  ],
+  "est_s2_qual_sel3_main": [
+   "A12"
+  ],
+  "est_s2_qual_comp3_main": [
+   "A12"
+  ],
+  "est_s2_time_rev4_main": [
+   "A12"
+  ],
+  "est_s2_time_sel4_main": [
+   "A12"
+  ],
+  "est_s2_time_comp4_main": [
+   "A12"
+  ],
+  "est_s2_qual_rev4_main": [
+   "A12"
+  ],
+  "est_s2_qual_sel4_main": [
+   "A12"
+  ],
+  "est_s2_qual_comp4_main": [
+   "A12"
+  ],
+  "est_s3_qvol_b1_disciplined_main": [
+   "A18"
+  ],
+  "est_s3_qvol_b2_disciplined_main": [
+   "A18"
+  ],
+  "est_s3_qvol_b1_steadfast_main": [
+   "A18"
+  ],
+  "est_s3_qvol_b2_steadfast_main": [
+   "A18"
+  ],
+  "est_s3_qvol_b1_solution_main": [
+   "A18"
+  ],
+  "est_s3_qvol_b2_solution_main": [
+   "A18"
+  ],
+  "est_s3_qvol_b1_thread_main": [
+   "A18"
+  ],
+  "est_s3_qvol_b2_thread_main": [
+   "A18"
+  ],
+  "est_s3_qvol_b1_lowfeed_main": [
+   "A18"
+  ],
+  "est_s3_qvol_b2_lowfeed_main": [
+   "A18"
+  ],
+  "est_s3_qvol_b1_postret_main": [
+   "A18"
+  ],
+  "est_s3_qvol_b2_postret_main": [
+   "A18"
+  ],
+  "est_s3_qvol_b1_viral_main": [
+   "A18"
+  ],
+  "est_s3_qvol_b2_viral_main": [
+   "A18"
+  ],
+  "est_s3_qvol_b1_expert_main": [
+   "A18"
+  ],
+  "est_s3_qvol_b2_expert_main": [
+   "A18"
+  ],
+  "est_s3_qvol_b1_peak_main": [
+   "A18"
+  ],
+  "est_s3_qvol_b2_peak_main": [
+   "A18"
+  ],
+  "est_s3_qlen_b1_disciplined_main": [
+   "A18"
+  ],
+  "est_s3_qlen_b2_disciplined_main": [
+   "A18"
+  ],
+  "est_s3_qlen_b1_steadfast_main": [
+   "A18"
+  ],
+  "est_s3_qlen_b2_steadfast_main": [
+   "A18"
+  ],
+  "est_s3_qlen_b1_solution_main": [
+   "A18"
+  ],
+  "est_s3_qlen_b2_solution_main": [
+   "A18"
+  ],
+  "est_s3_qlen_b1_thread_main": [
+   "A18"
+  ],
+  "est_s3_qlen_b2_thread_main": [
+   "A18"
+  ],
+  "est_s3_qlen_b1_lowfeed_main": [
+   "A18"
+  ],
+  "est_s3_qlen_b2_lowfeed_main": [
+   "A18"
+  ],
+  "est_s3_qlen_b1_postret_main": [
+   "A18"
+  ],
+  "est_s3_qlen_b2_postret_main": [
+   "A18"
+  ],
+  "est_s3_qlen_b1_viral_main": [
+   "A18"
+  ],
+  "est_s3_qlen_b2_viral_main": [
+   "A18"
+  ],
+  "est_s3_qlen_b1_expert_main": [
+   "A18"
+  ],
+  "est_s3_qlen_b2_expert_main": [
+   "A18"
+  ],
+  "est_s3_qlen_b1_peak_main": [
+   "A18"
+  ],
+  "est_s3_qlen_b2_peak_main": [
+   "A18"
+  ],
+  "est_s3_avol_b1_disciplined_main": [
+   "A18"
+  ],
+  "est_s3_avol_b2_disciplined_main": [
+   "A18"
+  ],
+  "est_s3_avol_b1_steadfast_main": [
+   "A18"
+  ],
+  "est_s3_avol_b2_steadfast_main": [
+   "A18"
+  ],
+  "est_s3_avol_b1_solution_main": [
+   "A18"
+  ],
+  "est_s3_avol_b2_solution_main": [
+   "A18"
+  ],
+  "est_s3_avol_b1_thread_main": [
+   "A18"
+  ],
+  "est_s3_avol_b2_thread_main": [
+   "A18"
+  ],
+  "est_s3_avol_b1_lowfeed_main": [
+   "A18"
+  ],
+  "est_s3_avol_b2_lowfeed_main": [
+   "A18"
+  ],
+  "est_s3_avol_b1_postret_main": [
+   "A18"
+  ],
+  "est_s3_avol_b2_postret_main": [
+   "A18"
+  ],
+  "est_s3_avol_b1_viral_main": [
+   "A18"
+  ],
+  "est_s3_avol_b2_viral_main": [
+   "A18"
+  ],
+  "est_s3_avol_b1_expert_main": [
+   "A18"
+  ],
+  "est_s3_avol_b2_expert_main": [
+   "A18"
+  ],
+  "est_s3_avol_b1_peak_main": [
+   "A18"
+  ],
+  "est_s3_avol_b2_peak_main": [
+   "A18"
+  ],
+  "est_s3_alen_b1_disciplined_main": [
+   "A18"
+  ],
+  "est_s3_alen_b2_disciplined_main": [
+   "A18"
+  ],
+  "est_s3_alen_b1_steadfast_main": [
+   "A18"
+  ],
+  "est_s3_alen_b2_steadfast_main": [
+   "A18"
+  ],
+  "est_s3_alen_b1_solution_main": [
+   "A18"
+  ],
+  "est_s3_alen_b2_solution_main": [
+   "A18"
+  ],
+  "est_s3_alen_b1_thread_main": [
+   "A18"
+  ],
+  "est_s3_alen_b2_thread_main": [
+   "A18"
+  ],
+  "est_s3_alen_b1_lowfeed_main": [
+   "A18"
+  ],
+  "est_s3_alen_b2_lowfeed_main": [
+   "A18"
+  ],
+  "est_s3_alen_b1_postret_main": [
+   "A18"
+  ],
+  "est_s3_alen_b2_postret_main": [
+   "A18"
+  ],
+  "est_s3_alen_b1_viral_main": [
+   "A18"
+  ],
+  "est_s3_alen_b2_viral_main": [
+   "A18"
+  ],
+  "est_s3_alen_b1_expert_main": [
+   "A18"
+  ],
+  "est_s3_alen_b2_expert_main": [
+   "A18"
+  ],
+  "est_s3_alen_b1_peak_main": [
+   "A18"
+  ],
+  "est_s3_alen_b2_peak_main": [
+   "A18"
+  ]
+ },
+ "main_unclaimed": [
+  "est_s1_model_main",
+  "est_s1_strat_main",
+  "est_s1_ctx_main",
+  "est_s1_interaction_main",
+  "est_s1_strat_gpt4o_main",
+  "est_s1_strat_gpt5_main",
+  "est_s1_ensemble_main",
+  "est_s1_ens_sports_main",
+  "est_s1_ens_politics_main",
+  "est_s1_ens_econ_main",
+  "est_s1_ens_ent_main",
+  "est_s1_ens_other_main"
+ ],
+ "counts": {
+  "sentences": 18,
+  "results": 2,
+  "with_number": 1,
+  "without_number": 1,
+  "intro_gives_number": 0,
+  "restated": 0,
+  "exact": 0,
+  "consistent": 2,
+  "partial": 0,
+  "none": 0,
+  "numbers_stated": 1,
+  "numbers_found": 1
+ }
+}

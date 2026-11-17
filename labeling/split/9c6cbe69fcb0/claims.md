@@ -1,6 +1,6 @@
 # The abstract's claims — Ambient AI Scribes in Clinical Practice: A Randomized Trial (9c6cbe69fcb0)
 
-Two calls run 2026-11-17 06:59 with gemini-3.1-pro-preview, prompt version de773e57b5; 14,081 input and 10,904 output tokens, about $0.16. The abstract as printed in the PDF (p. 1, anchored); the introduction pp. 2–2 (3,164 characters, ending at heading: Methods), 6 sentences.
+Two calls run 2026-11-17 12:57 with gemini-3.1-pro-preview, prompt version de773e57b5; 14,081 input and 10,904 output tokens, about $0.16. The abstract as printed in the PDF (p. 1, anchored); the introduction pp. 2–2 (3,164 characters, ending at heading: Methods), 6 sentences.
 
 15 sentences, 5 results: 4 with a number, 1 without (0 given one by the introduction); 0 restated in the introduction. Against the record: 1 exact, 1 consistent, 3 partial, 0 none; 34/34 stated numbers printed in the mapped estimates.
 

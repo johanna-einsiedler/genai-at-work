@@ -1,0 +1,582 @@
+{
+ "study": {
+  "scale": {
+   "value": "micro",
+   "quote": "We start with a panel of 187,489 distinct developers observed weekly from June 2022 through June 2023",
+   "page": 6,
+   "_check": "page"
+  },
+  "research_design": {
+   "value": "natural_experiment",
+   "quote": "We exploit aspects of the general access launch of Github Copilot to the broader public in June 2022 to establish causal effects of generative AI where developers below a certain threshold of an internal ranking received free access to the coding AI and others did not.",
+   "page": 6,
+   "proposed": null,
+   "_check": "page"
+  },
+  "identification_strategy": {
+   "value": "regression_discontinuity",
+   "quote": "This setting allows us to employ an RDD which in practice can be interpreted as a localized randomized control trial close to the threshold of AI eligibility.",
+   "page": 16,
+   "proposed": null,
+   "_check": "elsewhere"
+  },
+  "experimental_design": {
+   "value": "across_person",
+   "quote": "Whether a top developer receives a ranking just above or just below the threshold can be considered to be as-good-as-random.",
+   "page": 16,
+   "_check": "elsewhere"
+  },
+  "unit_of_analysis": {
+   "value": "individual",
+   "quote": "We start with a panel of 187,489 distinct developers observed weekly from June 2022 through June 2023",
+   "page": 6,
+   "proposed": null,
+   "_check": "page"
+  },
+  "data_source": {
+   "value": [
+    "online_platform_data",
+    "ai_usage_data"
+   ],
+   "quote": "Developer activity is publicly available while Copilot AI usage and eligibility for complimentary access are proprietary to GitHub.",
+   "page": 13,
+   "proposed": null,
+   "_check": "elsewhere"
+  },
+  "period_start_year": {
+   "value": 2022,
+   "quote": "observed weekly from June 2022 through June 2023",
+   "page": 6,
+   "_check": "page"
+  },
+  "period_start_month": 6,
+  "period_end_year": {
+   "value": 2023,
+   "quote": "observed weekly from June 2022 through June 2023",
+   "page": 6,
+   "_check": "page"
+  },
+  "period_end_month": 6,
+  "sample_size": {
+   "value": 50032,
+   "quote": "This leads to a sample of 50,032 unique “top developers” — those who are maintainers of OSS projects that are among the most popular and widely used on GitHub.",
+   "page": 14,
+   "_check": "elsewhere"
+  },
+  "preregistered": {
+   "value": "not_stated",
+   "quote": "",
+   "page": 1
+  },
+  "incentivized": {
+   "value": "not_stated",
+   "quote": "",
+   "page": 1
+  },
+  "focus_topic": {
+   "value": "substitute_complement",
+   "quote": "Further, whether AI can be a complement to skilled workers (Autor, 2024) and help address critical aspects of team production, especially in the context of distributed work, has gone under-explored.",
+   "page": 4,
+   "proposed": null,
+   "_check": "page"
+  },
+  "focus_topic_secondary": {
+   "value": [
+    "inequality"
+   ],
+   "quote": "we can assess the potential for AI tools to reduce inequality in a setting that is overly dependent on a small number of highly skilled individuals",
+   "page": 24,
+   "proposed": null,
+   "_check": "elsewhere"
+  },
+  "focus_dimension": {
+   "value": [
+    "supply"
+   ],
+   "quote": "Our main findings identify changes in the nature of work of AI adopters in their knowledge work processes.",
+   "page": 7,
+   "_check": "page"
+  },
+  "study_notes": "The study estimates the causal impact of GitHub Copilot on task allocation using a regression discontinuity design based on an internal ranking threshold. A secondary diff-in-diff study leverages student vs. non-student trial periods.",
+  "confidence": {
+   "design": {
+    "level": "high",
+    "notes": "Clearly stated RDD based on internal rankings with a large administrative sample."
+   }
+  }
+ },
+ "tasks": [
+  {
+   "task_id": "T1",
+   "task_name": "Open source software development",
+   "task_label": {
+    "value": "programming",
+    "quote": "coding includes developer activities that form the core of OSS contribution: pushing commits from local repositories to GitHub, forking existing projects to begin new development directions, and submitting pull requests for other developers to integrate proposed changes.",
+    "page": 13,
+    "proposed": null,
+    "_check": "elsewhere"
+   },
+   "soc_major_group": {
+    "value": "15",
+    "quote": "The empirical focus of this paper centers on the introduction of the generative AI coding tool GitHub Copilot.",
+    "page": 11,
+    "_check": "elsewhere"
+   },
+   "task_structure": {
+    "value": "open_ended",
+    "quote": "OSS source code is publicly available and permissively licensed for use, modification, and redistribution. Frequently developed by distributed teams of developers",
+    "page": 5,
+    "_check": "page"
+   },
+   "task_embodiment": {
+    "value": "remote",
+    "quote": "OSS is a classic example of a product that is produced through distributed joint work",
+    "page": 5,
+    "_check": "page"
+   },
+   "knowledge_education": {
+    "value": "Programming skills, version control usage, and understanding of open source codebases.",
+    "quote": "These activities characterize the more technical process of writing lines of software code.",
+    "page": 13,
+    "_check": "elsewhere"
+   },
+   "goal_path_specification": {
+    "value": "Working toward creating software features or resolving issues, involving navigating a codebase.",
+    "quote": "A user who wants to start a new project creates a repository and then writes their code within this repository... Alternatively, a user may “fork” another repository",
+    "page": 10,
+    "_check": "fragments"
+   },
+   "interdependence": {
+    "value": "Highly interdependent work coordinating with other distributed developers, submitting code, and reviewing pull requests.",
+    "quote": "GitHub also has popularized the “pull request” paradigm for OSS contribution in which users without the authority to commit directly to a codebase can contribute to projects by requesting that the project’s maintainer integrate their proposed changes.",
+    "page": 11,
+    "_check": "elsewhere"
+   },
+   "resources_context": {
+    "value": "Access to the GitHub platform, issues boards, and the full repository context.",
+    "quote": "A GitHub repository is a location where all aspects of a project are stored including its source code, documentation, and revision history.",
+    "page": 3,
+    "_check": "elsewhere"
+   },
+   "task_notes": "Observational data of naturally occurring work on GitHub analyzed using an RDD based on internal rankings.",
+   "arms": [
+    {
+     "arm_id": "C",
+     "arm_label": "Ineligible for free Copilot",
+     "is_baseline": true,
+     "control_type": {
+      "value": "no_ai_concurrent",
+      "quote": "Developers who receive a ranking below 0 are eligible for free access to Copilot while others are not.",
+      "page": 17,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "Top developers on GitHub with a normalized minimum ranking above zero.",
+      "quote": "those who are maintainers of OSS projects that are among the most popular and widely used on GitHub.",
+      "page": 14,
+      "_check": "elsewhere"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "those who are maintainers of OSS projects that are among the most popular and widely used on GitHub.",
+      "page": 14,
+      "proposed": null,
+      "_check": "elsewhere"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "those who are maintainers of OSS projects that are among the most popular and widely used on GitHub.",
+      "page": 14,
+      "_check": "elsewhere"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "We use a sample of active top developers who are collaborators on a repository that receives an eligibility ranking",
+      "page": 14,
+      "_check": "elsewhere"
+     },
+     "countries": {
+      "value": [
+       "online, unspecified"
+      ],
+      "quote": "GitHub is the world’s largest hub for OSS development.",
+      "page": 10,
+      "_check": "elsewhere"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "",
+      "page": 1
+     },
+     "arm_description": {
+      "value": "Top developers on GitHub with an eligibility ranking above the threshold, who did not receive complimentary access to Copilot.",
+      "quote": "Developers who receive a ranking below 0 are eligible for free access to Copilot while others are not.",
+      "page": 17
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": null,
+      "quote": "",
+      "page": 1
+     },
+     "ai_role": {
+      "value": "none",
+      "quote": "",
+      "page": 1,
+      "proposed": null
+     },
+     "is_agentic": {
+      "value": null,
+      "quote": "",
+      "page": 1
+     },
+     "ai_measure": {
+      "value": null,
+      "quote": "",
+      "page": 1
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Clear descriptions of the baseline assignment."
+      }
+     }
+    },
+    {
+     "arm_id": "T1",
+     "arm_label": "Eligible for free Copilot",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "",
+      "page": 1,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "Top developers on GitHub with a normalized minimum ranking below zero.",
+      "quote": "Developers who receive a ranking below 0 are eligible for free access to Copilot",
+      "page": 17,
+      "_check": "elsewhere"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "those who are maintainers of OSS projects that are among the most popular and widely used on GitHub.",
+      "page": 14,
+      "proposed": null,
+      "_check": "elsewhere"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "those who are maintainers of OSS projects that are among the most popular and widely used on GitHub.",
+      "page": 14,
+      "_check": "elsewhere"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "We use a sample of active top developers who are collaborators on a repository that receives an eligibility ranking",
+      "page": 14,
+      "_check": "elsewhere"
+     },
+     "countries": {
+      "value": [
+       "online, unspecified"
+      ],
+      "quote": "GitHub is the world’s largest hub for OSS development.",
+      "page": 10,
+      "_check": "elsewhere"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "",
+      "page": 1
+     },
+     "arm_description": {
+      "value": "Eligible for 1 year of free access to GitHub Copilot due to their repository ranking.",
+      "quote": "Developers for projects below a given threshold of the eligibility ranking are granted complimentary Copilot access for one year.",
+      "page": 15
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "GitHub Copilot (GPT-3 series)",
+      "quote": "The version of the Copilot AI under consideration in this study is based on the Generative Pre-trained Transformer 3 series (GPT-3) from OpenAI.",
+      "page": 11,
+      "_check": "elsewhere"
+     },
+     "ai_role": {
+      "value": "open_ended_assistance",
+      "quote": "Copilot can be used by programmers to generate code snippets for work while they are coding that can be easily integrated into the codebase",
+      "page": 11,
+      "proposed": null,
+      "_check": "elsewhere"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "Crucially, GitHub Copilot is not an AI chat tool like ChatGPT... it requires some input from the developer and then provides suggestions based on that new input",
+      "page": 11,
+      "_check": "fragments"
+     },
+     "ai_measure": {
+      "value": "experimental_access",
+      "quote": "Developers who receive a ranking below 0 are eligible for free access to Copilot while others are not.",
+      "page": 17,
+      "_check": "elsewhere"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Clear descriptions of treatment assignment."
+      }
+     }
+    }
+   ],
+   "confidence": {
+    "task": {
+     "level": "high",
+     "notes": "The GitHub programming environment is thoroughly detailed."
+    },
+    "complexity": {
+     "level": "medium",
+     "notes": "Described according to typical open source software coding contexts."
+    }
+   }
+  },
+  {
+   "task_id": "T2",
+   "task_name": "Student open source software development",
+   "task_label": {
+    "value": "programming",
+    "quote": "coding includes developer activities that form the core of OSS contribution: pushing commits from local repositories to GitHub",
+    "page": 13,
+    "proposed": null,
+    "_check": "elsewhere"
+   },
+   "soc_major_group": {
+    "value": "15",
+    "quote": "The empirical focus of this paper centers on the introduction of the generative AI coding tool GitHub Copilot.",
+    "page": 11,
+    "_check": "elsewhere"
+   },
+   "task_structure": {
+    "value": "open_ended",
+    "quote": "OSS source code is publicly available and permissively licensed for use, modification, and redistribution.",
+    "page": 5,
+    "_check": "page"
+   },
+   "task_embodiment": {
+    "value": "remote",
+    "quote": "OSS is a classic example of a product that is produced through distributed joint work",
+    "page": 5,
+    "_check": "page"
+   },
+   "knowledge_education": {
+    "value": "Programming skills and familiarity with the GitHub open source environment.",
+    "quote": "These activities characterize the more technical process of writing lines of software code.",
+    "page": 13,
+    "_check": "elsewhere"
+   },
+   "goal_path_specification": {
+    "value": "Contributions to GitHub repositories.",
+    "quote": "A user who wants to start a new project creates a repository and then writes their code within this repository",
+    "page": 10,
+    "_check": "elsewhere"
+   },
+   "interdependence": {
+    "value": "Coordinated action with maintaining contributors over pull requests and project boards.",
+    "quote": "GitHub also has popularized the “pull request” paradigm for OSS contribution",
+    "page": 11,
+    "_check": "elsewhere"
+   },
+   "resources_context": {
+    "value": "GitHub platform features and active project structures.",
+    "quote": "A GitHub repository is a location where all aspects of a project are stored including its source code, documentation, and revision history.",
+    "page": 3,
+    "_check": "elsewhere"
+   },
+   "task_notes": "Uses a diff-in-diff approach leveraging the difference in free access duration between students and non-students.",
+   "arms": [
+    {
+     "arm_id": "C2",
+     "arm_label": "Non-students (1 month trial)",
+     "is_baseline": true,
+     "control_type": {
+      "value": "other",
+      "quote": "non-students were only eligible for 1 month of trial access",
+      "page": 67,
+      "proposed": "1 month of trial access to GitHub Copilot"
+     },
+     "sample_population": {
+      "value": "GitHub users without education accounts",
+      "quote": "a comparable sample of non-students",
+      "page": 67,
+      "_check": "elsewhere"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "a comparable sample of non-students",
+      "page": 67,
+      "proposed": null,
+      "_check": "elsewhere"
+     },
+     "sample_expertise": {
+      "value": "mixed",
+      "quote": "a comparable sample of non-students",
+      "page": 67,
+      "_check": "elsewhere"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "a comparable sample of non-students",
+      "page": 67,
+      "_check": "elsewhere"
+     },
+     "countries": {
+      "value": [
+       "online, unspecified"
+      ],
+      "quote": "GitHub is the world’s largest hub for OSS development.",
+      "page": 10,
+      "_check": "elsewhere"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "",
+      "page": 1
+     },
+     "arm_description": {
+      "value": "GitHub users without education accounts who were eligible for 1 month of trial access.",
+      "quote": "non-students were only eligible for 1 month of trial access",
+      "page": 67
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "GitHub Copilot (GPT-3 series)",
+      "quote": "The version of the Copilot AI under consideration in this study is based on the Generative Pre-trained Transformer 3 series (GPT-3) from OpenAI.",
+      "page": 11,
+      "_check": "elsewhere"
+     },
+     "ai_role": {
+      "value": "open_ended_assistance",
+      "quote": "Copilot can be used by programmers to generate code snippets for work while they are coding",
+      "page": 11,
+      "proposed": null,
+      "_check": "elsewhere"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "Crucially, GitHub Copilot is not an AI chat tool like ChatGPT... it requires some input from the developer and then provides suggestions based on that new input",
+      "page": 11,
+      "_check": "fragments"
+     },
+     "ai_measure": {
+      "value": "experimental_access",
+      "quote": "non-students were only eligible for 1 month of trial access",
+      "page": 67,
+      "_check": "elsewhere"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Clear descriptions for the student comparison sample."
+      }
+     }
+    },
+    {
+     "arm_id": "T2",
+     "arm_label": "Students (1 year complimentary)",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "",
+      "page": 1,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "GitHub users with education accounts",
+      "quote": "a sample of GitHub users with education accounts (students)",
+      "page": 67,
+      "_check": "elsewhere"
+     },
+     "sample_population_type": {
+      "value": "students",
+      "quote": "a sample of GitHub users with education accounts (students)",
+      "page": 67,
+      "proposed": null,
+      "_check": "elsewhere"
+     },
+     "sample_expertise": {
+      "value": "intermediate",
+      "quote": "a sample of GitHub users with education accounts (students)",
+      "page": 67,
+      "_check": "elsewhere"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "a sample of GitHub users with education accounts (students)",
+      "page": 67,
+      "_check": "elsewhere"
+     },
+     "countries": {
+      "value": [
+       "online, unspecified"
+      ],
+      "quote": "GitHub is the world’s largest hub for OSS development.",
+      "page": 10,
+      "_check": "elsewhere"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "",
+      "page": 1
+     },
+     "arm_description": {
+      "value": "Students who received 1 year of complimentary access to GitHub Copilot.",
+      "quote": "students were eligible for 1 year of complimentary access to GitHub Copilot at GA",
+      "page": 67
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "GitHub Copilot (GPT-3 series)",
+      "quote": "The version of the Copilot AI under consideration in this study is based on the Generative Pre-trained Transformer 3 series (GPT-3) from OpenAI.",
+      "page": 11,
+      "_check": "elsewhere"
+     },
+     "ai_role": {
+      "value": "open_ended_assistance",
+      "quote": "Copilot can be used by programmers to generate code snippets for work while they are coding",
+      "page": 11,
+      "proposed": null,
+      "_check": "elsewhere"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "Crucially, GitHub Copilot is not an AI chat tool like ChatGPT... it requires some input from the developer and then provides suggestions based on that new input",
+      "page": 11,
+      "_check": "fragments"
+     },
+     "ai_measure": {
+      "value": "experimental_access",
+      "quote": "students were eligible for 1 year of complimentary access to GitHub Copilot at GA",
+      "page": 67,
+      "_check": "elsewhere"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Clear description of access allocation in the diff-in-diff setup."
+      }
+     }
+    }
+   ],
+   "confidence": {
+    "task": {
+     "level": "high",
+     "notes": "Task follows the same basic mechanics of OSS as T1."
+    },
+    "complexity": {
+     "level": "medium",
+     "notes": "Matches programming complexity of general GitHub work."
+    }
+   }
+  }
+ ]
+}

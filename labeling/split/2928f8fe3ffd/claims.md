@@ -1,6 +1,6 @@
 # The abstract's claims — Better Technology, Worse Motivation: Generative Artificial Intelligence’s Mediocrity Trap (2928f8fe3ffd)
 
-Two calls run 2026-11-17 06:55 with gemini-3.1-pro-preview, prompt version de773e57b5; 6,689 input and 5,949 output tokens, about $0.08. The abstract as printed in the PDF (p. 1, anchored); the introduction pp. 1–7 (12,685 characters, ending at heading: 2 EXPERIMENTAL DESIGN), 83 sentences.
+Two calls run 2026-11-17 12:31 with gemini-3.1-pro-preview, prompt version de773e57b5; 6,689 input and 5,949 output tokens, about $0.08. The abstract as printed in the PDF (p. 1, anchored); the introduction pp. 1–7 (12,685 characters, ending at heading: 2 EXPERIMENTAL DESIGN), 83 sentences.
 
 6 sentences, 2 results: 0 with a number, 2 without (2 given one by the introduction); 2 restated in the introduction. Against the record: 0 exact, 0 consistent, 1 partial, 1 none; 0/5 stated numbers printed in the mapped estimates.
 

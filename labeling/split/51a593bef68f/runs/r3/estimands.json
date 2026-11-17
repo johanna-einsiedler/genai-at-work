@@ -1,0 +1,2419 @@
+{
+ "tasks": [
+  {
+   "quote": "We collected activity data from GitHub users who listed their locations as Italy, France, or Portugal on their profiles covering a 16-week period from February 4, 2023, to May 26, 2023.",
+   "page": 18,
+   "task_id": "T1",
+   "name": "Collaborative open-source software development on GitHub",
+   "description": "Software developers engaged in collaborative tasks on GitHub, contributing code, reviewing pull requests, discussing issues, and using programming languages. Their activities were observed across a 16-week period before, during, and after a localized ban on ChatGPT.",
+   "sample": "88,022 active open-source software developers located in Italy, France, and Portugal",
+   "check": "page"
+  }
+ ],
+ "arms": [
+  {
+   "quote": "We compare the weekly activity outcomes of users in Italy, identified based on their self-reported location on GitHub, with those in the control group (France and Portugal)",
+   "page": 23,
+   "arm_id": "C",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Italy (Treatment Group)",
+   "is_reference": true,
+   "control_type": "no_ai_after",
+   "treatment": "Access to ChatGPT, interrupted by a 4-week complete ban",
+   "sample": "Software developers located in Italy",
+   "n": 21151,
+   "n_quote": "Count Italy 21151",
+   "n_page": 56,
+   "check": "page",
+   "n_check": "table_cells"
+  },
+  {
+   "quote": "We compare the weekly activity outcomes of users in Italy... with those in the control group (France and Portugal)",
+   "page": 23,
+   "arm_id": "T1",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "France and Portugal (Control Group)",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Continuous, uninterrupted access to ChatGPT throughout the 16-week observation period",
+   "sample": "Software developers located in France and Portugal",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "fragments"
+  }
+ ],
+ "outcomes": [
+  {
+   "quote": "We aggregate these three activities into a composite variable, Productivity, as together, these activities are foundational to project advancement and closely associated with developer productivity.",
+   "page": 12,
+   "outcome_id": "O1",
+   "measure": "Productivity (Repository creations, code commits, and pull requests)",
+   "unit": "count per week",
+   "direction": "up",
+   "how_measured": "extracted from GitHub activity records",
+   "finding_type": "productivity_time",
+   "measure_kind": "output_count",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "We aggregate these three activities into a composite variable, Knowledge Sharing, as these activities are central to enabling effective knowledge sharing among all participants",
+   "page": 12,
+   "outcome_id": "O2",
+   "measure": "Knowledge Sharing (Pull request reviews, issue reports, and discussion participations)",
+   "unit": "count per week",
+   "direction": "up",
+   "how_measured": "extracted from GitHub activity records",
+   "finding_type": "other",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "finding_type_proposed": "knowledge sharing",
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "we construct the Skill Acquisition variable by tracking developers' use of new programming languages in their projects, which reflects their ongoing efforts to expand into new technical domains.",
+   "page": 13,
+   "outcome_id": "O3",
+   "measure": "Skill Acquisition (Number of new programming languages used)",
+   "unit": "count of new programming languages",
+   "direction": "up",
+   "how_measured": "tracked based on the emergence of new languages in a user's repositories",
+   "finding_type": "other",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "finding_type_proposed": "skill acquisition",
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "The dependent variable is Project Initiation. On GitHub, this activity is recorded as Creating a Repository.",
+   "page": 55,
+   "outcome_id": "O4",
+   "measure": "Project Initiation",
+   "unit": "count per week",
+   "direction": "up",
+   "how_measured": "extracted from GitHub activity records (creating a repository)",
+   "finding_type": "productivity_time",
+   "measure_kind": "output_count",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "we construct dependent variables representing the number of new programming languages from each cluster that a user employed in their projects.",
+   "page": 41,
+   "outcome_id": "O5",
+   "measure": "New Programming Language Acquisition: General Purpose",
+   "unit": "count of new programming languages",
+   "direction": "up",
+   "how_measured": "tracked based on the emergence of new languages in a user's repositories",
+   "finding_type": "other",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "finding_type_proposed": "skill acquisition",
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "we construct dependent variables representing the number of new programming languages from each cluster that a user employed in their projects.",
+   "page": 41,
+   "outcome_id": "O6",
+   "measure": "New Programming Language Acquisition: Web Development",
+   "unit": "count of new programming languages",
+   "direction": "up",
+   "how_measured": "tracked based on the emergence of new languages in a user's repositories",
+   "finding_type": "other",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "finding_type_proposed": "skill acquisition",
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "we construct dependent variables representing the number of new programming languages from each cluster that a user employed in their projects.",
+   "page": 41,
+   "outcome_id": "O7",
+   "measure": "New Programming Language Acquisition: System Programming",
+   "unit": "count of new programming languages",
+   "direction": "up",
+   "how_measured": "tracked based on the emergence of new languages in a user's repositories",
+   "finding_type": "other",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "finding_type_proposed": "skill acquisition",
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "we construct dependent variables representing the number of new programming languages from each cluster that a user employed in their projects.",
+   "page": 41,
+   "outcome_id": "O8",
+   "measure": "New Programming Language Acquisition: Scientific Computing",
+   "unit": "count of new programming languages",
+   "direction": "up",
+   "how_measured": "tracked based on the emergence of new languages in a user's repositories",
+   "finding_type": "other",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "finding_type_proposed": "skill acquisition",
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "we construct dependent variables representing the number of new programming languages from each cluster that a user employed in their projects.",
+   "page": 41,
+   "outcome_id": "O9",
+   "measure": "New Programming Language Acquisition: DevOps and Configuration",
+   "unit": "count of new programming languages",
+   "direction": "up",
+   "how_measured": "tracked based on the emergence of new languages in a user's repositories",
+   "finding_type": "other",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "finding_type_proposed": "skill acquisition",
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "we construct dependent variables representing the number of new programming languages from each cluster that a user employed in their projects.",
+   "page": 41,
+   "outcome_id": "O10",
+   "measure": "New Programming Language Acquisition: Templating and Markup",
+   "unit": "count of new programming languages",
+   "direction": "up",
+   "how_measured": "tracked based on the emergence of new languages in a user's repositories",
+   "finding_type": "other",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "finding_type_proposed": "skill acquisition",
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "we construct dependent variables representing the number of new programming languages from each cluster that a user employed in their projects.",
+   "page": 41,
+   "outcome_id": "O11",
+   "measure": "New Programming Language Acquisition: Domain-Specific",
+   "unit": "count of new programming languages",
+   "direction": "up",
+   "how_measured": "tracked based on the emergence of new languages in a user's repositories",
+   "finding_type": "other",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "finding_type_proposed": "skill acquisition",
+   "measure_kind_proposed": null,
+   "check": "page"
+  }
+ ],
+ "estimands": [
+  {
+   "quote": "To estimate the average treatment effect on the treated developers (ATT) for our three main dependent variables, we use a Poisson regression model",
+   "page": 23,
+   "estimand_id": "E1",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": "AfterBan (during the ban)",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4",
+    "Table 6",
+    "Table A4"
+   ],
+   "statement": "In T1, T1 versus C on Productivity, for full sample, at AfterBan (during the ban)",
+   "check": "page"
+  },
+  {
+   "quote": "To estimate the average treatment effect on the treated developers (ATT) for our three main dependent variables, we use a Poisson regression model",
+   "page": 23,
+   "estimand_id": "E2",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": "AfterLift (after the ban was lifted)",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "post-ban recovery",
+   "exhibits": [
+    "Table 4",
+    "Table 6",
+    "Table A4"
+   ],
+   "statement": "In T1, T1 versus C on Productivity, for full sample, at AfterLift (after the ban was lifted)",
+   "check": "page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "To estimate the average treatment effect on the treated developers (ATT) for our three main dependent variables, we use a Poisson regression model",
+   "page": 23,
+   "estimand_id": "E3",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": "AfterBan (during the ban)",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4",
+    "Table 6",
+    "Table A4"
+   ],
+   "statement": "In T1, T1 versus C on Knowledge Sharing, for full sample, at AfterBan (during the ban)",
+   "check": "page"
+  },
+  {
+   "quote": "To estimate the average treatment effect on the treated developers (ATT) for our three main dependent variables, we use a Poisson regression model",
+   "page": 23,
+   "estimand_id": "E4",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": "AfterLift (after the ban was lifted)",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "post-ban recovery",
+   "exhibits": [
+    "Table 4",
+    "Table 6",
+    "Table A4"
+   ],
+   "statement": "In T1, T1 versus C on Knowledge Sharing, for full sample, at AfterLift (after the ban was lifted)",
+   "check": "page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "To estimate the average treatment effect on the treated developers (ATT) for our three main dependent variables, we use a Poisson regression model",
+   "page": 23,
+   "estimand_id": "E5",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "full sample",
+   "horizon": "AfterBan (during the ban)",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4",
+    "Table 6",
+    "Table A4"
+   ],
+   "statement": "In T1, T1 versus C on Skill Acquisition, for full sample, at AfterBan (during the ban)",
+   "check": "page"
+  },
+  {
+   "quote": "To estimate the average treatment effect on the treated developers (ATT) for our three main dependent variables, we use a Poisson regression model",
+   "page": 23,
+   "estimand_id": "E6",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "full sample",
+   "horizon": "AfterLift (after the ban was lifted)",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "post-ban recovery",
+   "exhibits": [
+    "Table 4",
+    "Table 6",
+    "Table A4"
+   ],
+   "statement": "In T1, T1 versus C on Skill Acquisition, for full sample, at AfterLift (after the ban was lifted)",
+   "check": "page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "we re-estimated the models separately for the two subsamples—GHC-covered and non-GHC-covered repositories.",
+   "page": 31,
+   "estimand_id": "E7",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "GHC-covered repositories",
+   "horizon": "AfterBan (during the ban)",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 6"
+   ],
+   "statement": "In T1, T1 versus C on Productivity, for GHC-covered repositories, at AfterBan (during the ban)",
+   "check": "page"
+  },
+  {
+   "quote": "we re-estimated the models separately for the two subsamples—GHC-covered and non-GHC-covered repositories.",
+   "page": 31,
+   "estimand_id": "E8",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "GHC-covered repositories",
+   "horizon": "AfterLift (after the ban was lifted)",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "post-ban recovery",
+   "exhibits": [
+    "Table 6"
+   ],
+   "statement": "In T1, T1 versus C on Productivity, for GHC-covered repositories, at AfterLift (after the ban was lifted)",
+   "check": "page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "we re-estimated the models separately for the two subsamples—GHC-covered and non-GHC-covered repositories.",
+   "page": 31,
+   "estimand_id": "E9",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "GHC-covered repositories",
+   "horizon": "AfterBan (during the ban)",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 6"
+   ],
+   "statement": "In T1, T1 versus C on Knowledge Sharing, for GHC-covered repositories, at AfterBan (during the ban)",
+   "check": "page"
+  },
+  {
+   "quote": "we re-estimated the models separately for the two subsamples—GHC-covered and non-GHC-covered repositories.",
+   "page": 31,
+   "estimand_id": "E10",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "GHC-covered repositories",
+   "horizon": "AfterLift (after the ban was lifted)",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "post-ban recovery",
+   "exhibits": [
+    "Table 6"
+   ],
+   "statement": "In T1, T1 versus C on Knowledge Sharing, for GHC-covered repositories, at AfterLift (after the ban was lifted)",
+   "check": "page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "we re-estimated the models separately for the two subsamples—GHC-covered and non-GHC-covered repositories.",
+   "page": 31,
+   "estimand_id": "E11",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "GHC-covered repositories",
+   "horizon": "AfterBan (during the ban)",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 6"
+   ],
+   "statement": "In T1, T1 versus C on Skill Acquisition, for GHC-covered repositories, at AfterBan (during the ban)",
+   "check": "page"
+  },
+  {
+   "quote": "we re-estimated the models separately for the two subsamples—GHC-covered and non-GHC-covered repositories.",
+   "page": 31,
+   "estimand_id": "E12",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "GHC-covered repositories",
+   "horizon": "AfterLift (after the ban was lifted)",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "post-ban recovery",
+   "exhibits": [
+    "Table 6"
+   ],
+   "statement": "In T1, T1 versus C on Skill Acquisition, for GHC-covered repositories, at AfterLift (after the ban was lifted)",
+   "check": "page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "we re-estimated the models separately for the two subsamples—GHC-covered and non-GHC-covered repositories.",
+   "page": 31,
+   "estimand_id": "E13",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Non-GHC-covered repositories",
+   "horizon": "AfterBan (during the ban)",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 6"
+   ],
+   "statement": "In T1, T1 versus C on Productivity, for Non-GHC-covered repositories, at AfterBan (during the ban)",
+   "check": "page"
+  },
+  {
+   "quote": "we re-estimated the models separately for the two subsamples—GHC-covered and non-GHC-covered repositories.",
+   "page": 31,
+   "estimand_id": "E14",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Non-GHC-covered repositories",
+   "horizon": "AfterLift (after the ban was lifted)",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "post-ban recovery",
+   "exhibits": [
+    "Table 6"
+   ],
+   "statement": "In T1, T1 versus C on Productivity, for Non-GHC-covered repositories, at AfterLift (after the ban was lifted)",
+   "check": "page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "we re-estimated the models separately for the two subsamples—GHC-covered and non-GHC-covered repositories.",
+   "page": 31,
+   "estimand_id": "E15",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "Non-GHC-covered repositories",
+   "horizon": "AfterBan (during the ban)",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 6"
+   ],
+   "statement": "In T1, T1 versus C on Knowledge Sharing, for Non-GHC-covered repositories, at AfterBan (during the ban)",
+   "check": "page"
+  },
+  {
+   "quote": "we re-estimated the models separately for the two subsamples—GHC-covered and non-GHC-covered repositories.",
+   "page": 31,
+   "estimand_id": "E16",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "Non-GHC-covered repositories",
+   "horizon": "AfterLift (after the ban was lifted)",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "post-ban recovery",
+   "exhibits": [
+    "Table 6"
+   ],
+   "statement": "In T1, T1 versus C on Knowledge Sharing, for Non-GHC-covered repositories, at AfterLift (after the ban was lifted)",
+   "check": "page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "we re-estimated the models separately for the two subsamples—GHC-covered and non-GHC-covered repositories.",
+   "page": 31,
+   "estimand_id": "E17",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "Non-GHC-covered repositories",
+   "horizon": "AfterBan (during the ban)",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 6"
+   ],
+   "statement": "In T1, T1 versus C on Skill Acquisition, for Non-GHC-covered repositories, at AfterBan (during the ban)",
+   "check": "page"
+  },
+  {
+   "quote": "we re-estimated the models separately for the two subsamples—GHC-covered and non-GHC-covered repositories.",
+   "page": 31,
+   "estimand_id": "E18",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "Non-GHC-covered repositories",
+   "horizon": "AfterLift (after the ban was lifted)",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "post-ban recovery",
+   "exhibits": [
+    "Table 6"
+   ],
+   "statement": "In T1, T1 versus C on Skill Acquisition, for Non-GHC-covered repositories, at AfterLift (after the ban was lifted)",
+   "check": "page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "We estimate the impact of the ban and lift productivity, knowledge sharing, and skill acquisition for each experience group",
+   "page": 34,
+   "estimand_id": "E19",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Novice users",
+   "horizon": "AfterBan (during the ban)",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 7"
+   ],
+   "statement": "In T1, T1 versus C on Productivity, for Novice users, at AfterBan (during the ban)",
+   "check": "page"
+  },
+  {
+   "quote": "We estimate the impact of the ban and lift productivity, knowledge sharing, and skill acquisition for each experience group",
+   "page": 34,
+   "estimand_id": "E20",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Novice users",
+   "horizon": "AfterLift (after the ban was lifted)",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "post-ban recovery",
+   "exhibits": [
+    "Table 7"
+   ],
+   "statement": "In T1, T1 versus C on Productivity, for Novice users, at AfterLift (after the ban was lifted)",
+   "check": "page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "We estimate the impact of the ban and lift productivity, knowledge sharing, and skill acquisition for each experience group",
+   "page": 34,
+   "estimand_id": "E21",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "Novice users",
+   "horizon": "AfterBan (during the ban)",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 7"
+   ],
+   "statement": "In T1, T1 versus C on Knowledge Sharing, for Novice users, at AfterBan (during the ban)",
+   "check": "page"
+  },
+  {
+   "quote": "We estimate the impact of the ban and lift productivity, knowledge sharing, and skill acquisition for each experience group",
+   "page": 34,
+   "estimand_id": "E22",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "Novice users",
+   "horizon": "AfterLift (after the ban was lifted)",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "post-ban recovery",
+   "exhibits": [
+    "Table 7"
+   ],
+   "statement": "In T1, T1 versus C on Knowledge Sharing, for Novice users, at AfterLift (after the ban was lifted)",
+   "check": "page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "We estimate the impact of the ban and lift productivity, knowledge sharing, and skill acquisition for each experience group",
+   "page": 34,
+   "estimand_id": "E23",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "Novice users",
+   "horizon": "AfterBan (during the ban)",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 7"
+   ],
+   "statement": "In T1, T1 versus C on Skill Acquisition, for Novice users, at AfterBan (during the ban)",
+   "check": "page"
+  },
+  {
+   "quote": "We estimate the impact of the ban and lift productivity, knowledge sharing, and skill acquisition for each experience group",
+   "page": 34,
+   "estimand_id": "E24",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "Novice users",
+   "horizon": "AfterLift (after the ban was lifted)",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "post-ban recovery",
+   "exhibits": [
+    "Table 7"
+   ],
+   "statement": "In T1, T1 versus C on Skill Acquisition, for Novice users, at AfterLift (after the ban was lifted)",
+   "check": "page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "We estimate the impact of the ban and lift productivity, knowledge sharing, and skill acquisition for each experience group",
+   "page": 34,
+   "estimand_id": "E25",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Intermediate users",
+   "horizon": "AfterBan (during the ban)",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 7"
+   ],
+   "statement": "In T1, T1 versus C on Productivity, for Intermediate users, at AfterBan (during the ban)",
+   "check": "page"
+  },
+  {
+   "quote": "We estimate the impact of the ban and lift productivity, knowledge sharing, and skill acquisition for each experience group",
+   "page": 34,
+   "estimand_id": "E26",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Intermediate users",
+   "horizon": "AfterLift (after the ban was lifted)",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "post-ban recovery",
+   "exhibits": [
+    "Table 7"
+   ],
+   "statement": "In T1, T1 versus C on Productivity, for Intermediate users, at AfterLift (after the ban was lifted)",
+   "check": "page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "We estimate the impact of the ban and lift productivity, knowledge sharing, and skill acquisition for each experience group",
+   "page": 34,
+   "estimand_id": "E27",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "Intermediate users",
+   "horizon": "AfterBan (during the ban)",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 7"
+   ],
+   "statement": "In T1, T1 versus C on Knowledge Sharing, for Intermediate users, at AfterBan (during the ban)",
+   "check": "page"
+  },
+  {
+   "quote": "We estimate the impact of the ban and lift productivity, knowledge sharing, and skill acquisition for each experience group",
+   "page": 34,
+   "estimand_id": "E28",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "Intermediate users",
+   "horizon": "AfterLift (after the ban was lifted)",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "post-ban recovery",
+   "exhibits": [
+    "Table 7"
+   ],
+   "statement": "In T1, T1 versus C on Knowledge Sharing, for Intermediate users, at AfterLift (after the ban was lifted)",
+   "check": "page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "We estimate the impact of the ban and lift productivity, knowledge sharing, and skill acquisition for each experience group",
+   "page": 34,
+   "estimand_id": "E29",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "Intermediate users",
+   "horizon": "AfterBan (during the ban)",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 7"
+   ],
+   "statement": "In T1, T1 versus C on Skill Acquisition, for Intermediate users, at AfterBan (during the ban)",
+   "check": "page"
+  },
+  {
+   "quote": "We estimate the impact of the ban and lift productivity, knowledge sharing, and skill acquisition for each experience group",
+   "page": 34,
+   "estimand_id": "E30",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "Intermediate users",
+   "horizon": "AfterLift (after the ban was lifted)",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "post-ban recovery",
+   "exhibits": [
+    "Table 7"
+   ],
+   "statement": "In T1, T1 versus C on Skill Acquisition, for Intermediate users, at AfterLift (after the ban was lifted)",
+   "check": "page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "We estimate the impact of the ban and lift productivity, knowledge sharing, and skill acquisition for each experience group",
+   "page": 34,
+   "estimand_id": "E31",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Advanced users",
+   "horizon": "AfterBan (during the ban)",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 7"
+   ],
+   "statement": "In T1, T1 versus C on Productivity, for Advanced users, at AfterBan (during the ban)",
+   "check": "page"
+  },
+  {
+   "quote": "We estimate the impact of the ban and lift productivity, knowledge sharing, and skill acquisition for each experience group",
+   "page": 34,
+   "estimand_id": "E32",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Advanced users",
+   "horizon": "AfterLift (after the ban was lifted)",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "post-ban recovery",
+   "exhibits": [
+    "Table 7"
+   ],
+   "statement": "In T1, T1 versus C on Productivity, for Advanced users, at AfterLift (after the ban was lifted)",
+   "check": "page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "We estimate the impact of the ban and lift productivity, knowledge sharing, and skill acquisition for each experience group",
+   "page": 34,
+   "estimand_id": "E33",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "Advanced users",
+   "horizon": "AfterBan (during the ban)",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 7"
+   ],
+   "statement": "In T1, T1 versus C on Knowledge Sharing, for Advanced users, at AfterBan (during the ban)",
+   "check": "page"
+  },
+  {
+   "quote": "We estimate the impact of the ban and lift productivity, knowledge sharing, and skill acquisition for each experience group",
+   "page": 34,
+   "estimand_id": "E34",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "Advanced users",
+   "horizon": "AfterLift (after the ban was lifted)",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "post-ban recovery",
+   "exhibits": [
+    "Table 7"
+   ],
+   "statement": "In T1, T1 versus C on Knowledge Sharing, for Advanced users, at AfterLift (after the ban was lifted)",
+   "check": "page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "We estimate the impact of the ban and lift productivity, knowledge sharing, and skill acquisition for each experience group",
+   "page": 34,
+   "estimand_id": "E35",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "Advanced users",
+   "horizon": "AfterBan (during the ban)",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 7"
+   ],
+   "statement": "In T1, T1 versus C on Skill Acquisition, for Advanced users, at AfterBan (during the ban)",
+   "check": "page"
+  },
+  {
+   "quote": "We estimate the impact of the ban and lift productivity, knowledge sharing, and skill acquisition for each experience group",
+   "page": 34,
+   "estimand_id": "E36",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "Advanced users",
+   "horizon": "AfterLift (after the ban was lifted)",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "post-ban recovery",
+   "exhibits": [
+    "Table 7"
+   ],
+   "statement": "In T1, T1 versus C on Skill Acquisition, for Advanced users, at AfterLift (after the ban was lifted)",
+   "check": "page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "we examined the initiation activities of software developers. As shown in Table A1",
+   "page": 14,
+   "estimand_id": "E37",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "full sample",
+   "horizon": "AfterBan (during the ban)",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A1"
+   ],
+   "statement": "In T1, T1 versus C on Project Initiation, for full sample, at AfterBan (during the ban)",
+   "check": "page"
+  },
+  {
+   "quote": "we examined the initiation activities of software developers. As shown in Table A1",
+   "page": 14,
+   "estimand_id": "E38",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "full sample",
+   "horizon": "AfterLift (after the ban was lifted)",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "post-ban recovery",
+   "exhibits": [
+    "Table A1"
+   ],
+   "statement": "In T1, T1 versus C on Project Initiation, for full sample, at AfterLift (after the ban was lifted)",
+   "check": "page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "we conduct a supplementary analysis by restricting our observation window to the first week of the ban",
+   "page": 33,
+   "estimand_id": "E39",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": "Immediate Effect (first week of ban)",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A4"
+   ],
+   "statement": "In T1, T1 versus C on Productivity, for full sample, at Immediate Effect (first week of ban)",
+   "check": "page"
+  },
+  {
+   "quote": "we conduct a supplementary analysis by restricting our observation window to the first week of the ban",
+   "page": 33,
+   "estimand_id": "E40",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": "Immediate Effect (first week of ban)",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A4"
+   ],
+   "statement": "In T1, T1 versus C on Knowledge Sharing, for full sample, at Immediate Effect (first week of ban)",
+   "check": "page"
+  },
+  {
+   "quote": "we conduct a supplementary analysis by restricting our observation window to the first week of the ban",
+   "page": 33,
+   "estimand_id": "E41",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "full sample",
+   "horizon": "Immediate Effect (first week of ban)",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A4"
+   ],
+   "statement": "In T1, T1 versus C on Skill Acquisition, for full sample, at Immediate Effect (first week of ban)",
+   "check": "page"
+  },
+  {
+   "quote": "we restrict this analysis to this subgroup.30 The results of this regression are presented in Table 9",
+   "page": 41,
+   "estimand_id": "E42",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O5",
+   "subgroup": "Intermediate users",
+   "horizon": "AfterBan (during the ban)",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 9"
+   ],
+   "statement": "In T1, T1 versus C on New Programming Language Acquisition: General Purpose, for Intermediate users, at AfterBan (during the ban)",
+   "model_quote": "we restrict this analysis to this subgroup. The results of this regression are presented in Table 9.",
+   "check": "snapped"
+  },
+  {
+   "quote": "we restrict this analysis to this subgroup.30 The results of this regression are presented in Table 9",
+   "page": 41,
+   "estimand_id": "E43",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O5",
+   "subgroup": "Intermediate users",
+   "horizon": "AfterLift (after the ban was lifted)",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "post-ban recovery",
+   "exhibits": [
+    "Table 9"
+   ],
+   "statement": "In T1, T1 versus C on New Programming Language Acquisition: General Purpose, for Intermediate users, at AfterLift (after the ban was lifted)",
+   "model_quote": "we restrict this analysis to this subgroup. The results of this regression are presented in Table 9.",
+   "check": "snapped",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "we restrict this analysis to this subgroup.30 The results of this regression are presented in Table 9",
+   "page": 41,
+   "estimand_id": "E44",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O6",
+   "subgroup": "Intermediate users",
+   "horizon": "AfterBan (during the ban)",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 9"
+   ],
+   "statement": "In T1, T1 versus C on New Programming Language Acquisition: Web Development, for Intermediate users, at AfterBan (during the ban)",
+   "model_quote": "we restrict this analysis to this subgroup. The results of this regression are presented in Table 9.",
+   "check": "snapped"
+  },
+  {
+   "quote": "we restrict this analysis to this subgroup.30 The results of this regression are presented in Table 9",
+   "page": 41,
+   "estimand_id": "E45",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O6",
+   "subgroup": "Intermediate users",
+   "horizon": "AfterLift (after the ban was lifted)",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "post-ban recovery",
+   "exhibits": [
+    "Table 9"
+   ],
+   "statement": "In T1, T1 versus C on New Programming Language Acquisition: Web Development, for Intermediate users, at AfterLift (after the ban was lifted)",
+   "model_quote": "we restrict this analysis to this subgroup. The results of this regression are presented in Table 9.",
+   "check": "snapped",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "we restrict this analysis to this subgroup.30 The results of this regression are presented in Table 9",
+   "page": 41,
+   "estimand_id": "E46",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O7",
+   "subgroup": "Intermediate users",
+   "horizon": "AfterBan (during the ban)",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 9"
+   ],
+   "statement": "In T1, T1 versus C on New Programming Language Acquisition: System Programming, for Intermediate users, at AfterBan (during the ban)",
+   "model_quote": "we restrict this analysis to this subgroup. The results of this regression are presented in Table 9.",
+   "check": "snapped"
+  },
+  {
+   "quote": "we restrict this analysis to this subgroup.30 The results of this regression are presented in Table 9",
+   "page": 41,
+   "estimand_id": "E47",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O7",
+   "subgroup": "Intermediate users",
+   "horizon": "AfterLift (after the ban was lifted)",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "post-ban recovery",
+   "exhibits": [
+    "Table 9"
+   ],
+   "statement": "In T1, T1 versus C on New Programming Language Acquisition: System Programming, for Intermediate users, at AfterLift (after the ban was lifted)",
+   "model_quote": "we restrict this analysis to this subgroup. The results of this regression are presented in Table 9.",
+   "check": "snapped",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "we restrict this analysis to this subgroup.30 The results of this regression are presented in Table 9",
+   "page": 41,
+   "estimand_id": "E48",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O8",
+   "subgroup": "Intermediate users",
+   "horizon": "AfterBan (during the ban)",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 9"
+   ],
+   "statement": "In T1, T1 versus C on New Programming Language Acquisition: Scientific Computing, for Intermediate users, at AfterBan (during the ban)",
+   "model_quote": "we restrict this analysis to this subgroup. The results of this regression are presented in Table 9.",
+   "check": "snapped"
+  },
+  {
+   "quote": "we restrict this analysis to this subgroup.30 The results of this regression are presented in Table 9",
+   "page": 41,
+   "estimand_id": "E49",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O8",
+   "subgroup": "Intermediate users",
+   "horizon": "AfterLift (after the ban was lifted)",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "post-ban recovery",
+   "exhibits": [
+    "Table 9"
+   ],
+   "statement": "In T1, T1 versus C on New Programming Language Acquisition: Scientific Computing, for Intermediate users, at AfterLift (after the ban was lifted)",
+   "model_quote": "we restrict this analysis to this subgroup. The results of this regression are presented in Table 9.",
+   "check": "snapped",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "we restrict this analysis to this subgroup.30 The results of this regression are presented in Table 9",
+   "page": 41,
+   "estimand_id": "E50",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O9",
+   "subgroup": "Intermediate users",
+   "horizon": "AfterBan (during the ban)",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 9"
+   ],
+   "statement": "In T1, T1 versus C on New Programming Language Acquisition: DevOps and Configuration, for Intermediate users, at AfterBan (during the ban)",
+   "model_quote": "we restrict this analysis to this subgroup. The results of this regression are presented in Table 9.",
+   "check": "snapped"
+  },
+  {
+   "quote": "we restrict this analysis to this subgroup.30 The results of this regression are presented in Table 9",
+   "page": 41,
+   "estimand_id": "E51",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O9",
+   "subgroup": "Intermediate users",
+   "horizon": "AfterLift (after the ban was lifted)",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "post-ban recovery",
+   "exhibits": [
+    "Table 9"
+   ],
+   "statement": "In T1, T1 versus C on New Programming Language Acquisition: DevOps and Configuration, for Intermediate users, at AfterLift (after the ban was lifted)",
+   "model_quote": "we restrict this analysis to this subgroup. The results of this regression are presented in Table 9.",
+   "check": "snapped",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "we restrict this analysis to this subgroup.30 The results of this regression are presented in Table 9",
+   "page": 41,
+   "estimand_id": "E52",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O10",
+   "subgroup": "Intermediate users",
+   "horizon": "AfterBan (during the ban)",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 9"
+   ],
+   "statement": "In T1, T1 versus C on New Programming Language Acquisition: Templating and Markup, for Intermediate users, at AfterBan (during the ban)",
+   "model_quote": "we restrict this analysis to this subgroup. The results of this regression are presented in Table 9.",
+   "check": "snapped"
+  },
+  {
+   "quote": "we restrict this analysis to this subgroup.30 The results of this regression are presented in Table 9",
+   "page": 41,
+   "estimand_id": "E53",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O10",
+   "subgroup": "Intermediate users",
+   "horizon": "AfterLift (after the ban was lifted)",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "post-ban recovery",
+   "exhibits": [
+    "Table 9"
+   ],
+   "statement": "In T1, T1 versus C on New Programming Language Acquisition: Templating and Markup, for Intermediate users, at AfterLift (after the ban was lifted)",
+   "model_quote": "we restrict this analysis to this subgroup. The results of this regression are presented in Table 9.",
+   "check": "snapped",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "we restrict this analysis to this subgroup.30 The results of this regression are presented in Table 9",
+   "page": 41,
+   "estimand_id": "E54",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O11",
+   "subgroup": "Intermediate users",
+   "horizon": "AfterBan (during the ban)",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 9"
+   ],
+   "statement": "In T1, T1 versus C on New Programming Language Acquisition: Domain-Specific, for Intermediate users, at AfterBan (during the ban)",
+   "model_quote": "we restrict this analysis to this subgroup. The results of this regression are presented in Table 9.",
+   "check": "snapped"
+  },
+  {
+   "quote": "we restrict this analysis to this subgroup.30 The results of this regression are presented in Table 9",
+   "page": 41,
+   "estimand_id": "E55",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O11",
+   "subgroup": "Intermediate users",
+   "horizon": "AfterLift (after the ban was lifted)",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "post-ban recovery",
+   "exhibits": [
+    "Table 9"
+   ],
+   "statement": "In T1, T1 versus C on New Programming Language Acquisition: Domain-Specific, for Intermediate users, at AfterLift (after the ban was lifted)",
+   "model_quote": "we restrict this analysis to this subgroup. The results of this regression are presented in Table 9.",
+   "check": "snapped",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "we repeated the analysis using the full sample, which includes users across all experience levels. The results, shown in Table A5",
+   "page": 66,
+   "estimand_id": "E56",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O5",
+   "subgroup": "full sample",
+   "horizon": "AfterBan (during the ban)",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A5"
+   ],
+   "statement": "In T1, T1 versus C on New Programming Language Acquisition: General Purpose, for full sample, at AfterBan (during the ban)",
+   "check": "page"
+  },
+  {
+   "quote": "we repeated the analysis using the full sample, which includes users across all experience levels. The results, shown in Table A5",
+   "page": 66,
+   "estimand_id": "E57",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O5",
+   "subgroup": "full sample",
+   "horizon": "AfterLift (after the ban was lifted)",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "post-ban recovery",
+   "exhibits": [
+    "Table A5"
+   ],
+   "statement": "In T1, T1 versus C on New Programming Language Acquisition: General Purpose, for full sample, at AfterLift (after the ban was lifted)",
+   "check": "page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "we repeated the analysis using the full sample, which includes users across all experience levels. The results, shown in Table A5",
+   "page": 66,
+   "estimand_id": "E58",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O6",
+   "subgroup": "full sample",
+   "horizon": "AfterBan (during the ban)",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A5"
+   ],
+   "statement": "In T1, T1 versus C on New Programming Language Acquisition: Web Development, for full sample, at AfterBan (during the ban)",
+   "check": "page"
+  },
+  {
+   "quote": "we repeated the analysis using the full sample, which includes users across all experience levels. The results, shown in Table A5",
+   "page": 66,
+   "estimand_id": "E59",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O6",
+   "subgroup": "full sample",
+   "horizon": "AfterLift (after the ban was lifted)",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "post-ban recovery",
+   "exhibits": [
+    "Table A5"
+   ],
+   "statement": "In T1, T1 versus C on New Programming Language Acquisition: Web Development, for full sample, at AfterLift (after the ban was lifted)",
+   "check": "page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "we repeated the analysis using the full sample, which includes users across all experience levels. The results, shown in Table A5",
+   "page": 66,
+   "estimand_id": "E60",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O7",
+   "subgroup": "full sample",
+   "horizon": "AfterBan (during the ban)",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A5"
+   ],
+   "statement": "In T1, T1 versus C on New Programming Language Acquisition: System Programming, for full sample, at AfterBan (during the ban)",
+   "check": "page"
+  },
+  {
+   "quote": "we repeated the analysis using the full sample, which includes users across all experience levels. The results, shown in Table A5",
+   "page": 66,
+   "estimand_id": "E61",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O7",
+   "subgroup": "full sample",
+   "horizon": "AfterLift (after the ban was lifted)",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "post-ban recovery",
+   "exhibits": [
+    "Table A5"
+   ],
+   "statement": "In T1, T1 versus C on New Programming Language Acquisition: System Programming, for full sample, at AfterLift (after the ban was lifted)",
+   "check": "page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "we repeated the analysis using the full sample, which includes users across all experience levels. The results, shown in Table A5",
+   "page": 66,
+   "estimand_id": "E62",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O8",
+   "subgroup": "full sample",
+   "horizon": "AfterBan (during the ban)",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A5"
+   ],
+   "statement": "In T1, T1 versus C on New Programming Language Acquisition: Scientific Computing, for full sample, at AfterBan (during the ban)",
+   "check": "page"
+  },
+  {
+   "quote": "we repeated the analysis using the full sample, which includes users across all experience levels. The results, shown in Table A5",
+   "page": 66,
+   "estimand_id": "E63",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O8",
+   "subgroup": "full sample",
+   "horizon": "AfterLift (after the ban was lifted)",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "post-ban recovery",
+   "exhibits": [
+    "Table A5"
+   ],
+   "statement": "In T1, T1 versus C on New Programming Language Acquisition: Scientific Computing, for full sample, at AfterLift (after the ban was lifted)",
+   "check": "page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "we repeated the analysis using the full sample, which includes users across all experience levels. The results, shown in Table A5",
+   "page": 66,
+   "estimand_id": "E64",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O9",
+   "subgroup": "full sample",
+   "horizon": "AfterBan (during the ban)",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A5"
+   ],
+   "statement": "In T1, T1 versus C on New Programming Language Acquisition: DevOps and Configuration, for full sample, at AfterBan (during the ban)",
+   "check": "page"
+  },
+  {
+   "quote": "we repeated the analysis using the full sample, which includes users across all experience levels. The results, shown in Table A5",
+   "page": 66,
+   "estimand_id": "E65",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O9",
+   "subgroup": "full sample",
+   "horizon": "AfterLift (after the ban was lifted)",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "post-ban recovery",
+   "exhibits": [
+    "Table A5"
+   ],
+   "statement": "In T1, T1 versus C on New Programming Language Acquisition: DevOps and Configuration, for full sample, at AfterLift (after the ban was lifted)",
+   "check": "page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "we repeated the analysis using the full sample, which includes users across all experience levels. The results, shown in Table A5",
+   "page": 66,
+   "estimand_id": "E66",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O10",
+   "subgroup": "full sample",
+   "horizon": "AfterBan (during the ban)",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A5"
+   ],
+   "statement": "In T1, T1 versus C on New Programming Language Acquisition: Templating and Markup, for full sample, at AfterBan (during the ban)",
+   "check": "page"
+  },
+  {
+   "quote": "we repeated the analysis using the full sample, which includes users across all experience levels. The results, shown in Table A5",
+   "page": 66,
+   "estimand_id": "E67",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O10",
+   "subgroup": "full sample",
+   "horizon": "AfterLift (after the ban was lifted)",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "post-ban recovery",
+   "exhibits": [
+    "Table A5"
+   ],
+   "statement": "In T1, T1 versus C on New Programming Language Acquisition: Templating and Markup, for full sample, at AfterLift (after the ban was lifted)",
+   "check": "page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "we repeated the analysis using the full sample, which includes users across all experience levels. The results, shown in Table A5",
+   "page": 66,
+   "estimand_id": "E68",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O11",
+   "subgroup": "full sample",
+   "horizon": "AfterBan (during the ban)",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A5"
+   ],
+   "statement": "In T1, T1 versus C on New Programming Language Acquisition: Domain-Specific, for full sample, at AfterBan (during the ban)",
+   "check": "page"
+  },
+  {
+   "quote": "we repeated the analysis using the full sample, which includes users across all experience levels. The results, shown in Table A5",
+   "page": 66,
+   "estimand_id": "E69",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O11",
+   "subgroup": "full sample",
+   "horizon": "AfterLift (after the ban was lifted)",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "post-ban recovery",
+   "exhibits": [
+    "Table A5"
+   ],
+   "statement": "In T1, T1 versus C on New Programming Language Acquisition: Domain-Specific, for full sample, at AfterLift (after the ban was lifted)",
+   "check": "page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "To verify whether the assumption of parallel trends holds across our three regression models, we employ a lead-lag specification",
+   "page": 25,
+   "estimand_id": "E70",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": "Relative Week (-8)",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "pre-treatment trend",
+   "exhibits": [
+    "Table 5",
+    "Figure A4"
+   ],
+   "statement": "In T1, T1 versus C on Productivity, for full sample, at Relative Week (-8)",
+   "check": "page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "To verify whether the assumption of parallel trends holds across our three regression models, we employ a lead-lag specification",
+   "page": 25,
+   "estimand_id": "E71",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": "Relative Week (-7)",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "pre-treatment trend",
+   "exhibits": [
+    "Table 5",
+    "Figure A4"
+   ],
+   "statement": "In T1, T1 versus C on Productivity, for full sample, at Relative Week (-7)",
+   "check": "page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "To verify whether the assumption of parallel trends holds across our three regression models, we employ a lead-lag specification",
+   "page": 25,
+   "estimand_id": "E72",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": "Relative Week (-6)",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "pre-treatment trend",
+   "exhibits": [
+    "Table 5",
+    "Figure A4"
+   ],
+   "statement": "In T1, T1 versus C on Productivity, for full sample, at Relative Week (-6)",
+   "check": "page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "To verify whether the assumption of parallel trends holds across our three regression models, we employ a lead-lag specification",
+   "page": 25,
+   "estimand_id": "E73",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": "Relative Week (-5)",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "pre-treatment trend",
+   "exhibits": [
+    "Table 5",
+    "Figure A4"
+   ],
+   "statement": "In T1, T1 versus C on Productivity, for full sample, at Relative Week (-5)",
+   "check": "page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "To verify whether the assumption of parallel trends holds across our three regression models, we employ a lead-lag specification",
+   "page": 25,
+   "estimand_id": "E74",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": "Relative Week (-4)",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "pre-treatment trend",
+   "exhibits": [
+    "Table 5",
+    "Figure A4"
+   ],
+   "statement": "In T1, T1 versus C on Productivity, for full sample, at Relative Week (-4)",
+   "check": "page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "To verify whether the assumption of parallel trends holds across our three regression models, we employ a lead-lag specification",
+   "page": 25,
+   "estimand_id": "E75",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": "Relative Week (-3)",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "pre-treatment trend",
+   "exhibits": [
+    "Table 5",
+    "Figure A4"
+   ],
+   "statement": "In T1, T1 versus C on Productivity, for full sample, at Relative Week (-3)",
+   "check": "page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "To verify whether the assumption of parallel trends holds across our three regression models, we employ a lead-lag specification",
+   "page": 25,
+   "estimand_id": "E76",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": "Relative Week (-2)",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "pre-treatment trend",
+   "exhibits": [
+    "Table 5",
+    "Figure A4"
+   ],
+   "statement": "In T1, T1 versus C on Productivity, for full sample, at Relative Week (-2)",
+   "check": "page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "To verify whether the assumption of parallel trends holds across our three regression models, we employ a lead-lag specification",
+   "page": 25,
+   "estimand_id": "E77",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": "Relative Week (+1)",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 5",
+    "Figure A4"
+   ],
+   "statement": "In T1, T1 versus C on Productivity, for full sample, at Relative Week (+1)",
+   "check": "page"
+  },
+  {
+   "quote": "To verify whether the assumption of parallel trends holds across our three regression models, we employ a lead-lag specification",
+   "page": 25,
+   "estimand_id": "E78",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": "Relative Week (+2)",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 5",
+    "Figure A4"
+   ],
+   "statement": "In T1, T1 versus C on Productivity, for full sample, at Relative Week (+2)",
+   "check": "page"
+  },
+  {
+   "quote": "To verify whether the assumption of parallel trends holds across our three regression models, we employ a lead-lag specification",
+   "page": 25,
+   "estimand_id": "E79",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": "Relative Week (+3)",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 5",
+    "Figure A4"
+   ],
+   "statement": "In T1, T1 versus C on Productivity, for full sample, at Relative Week (+3)",
+   "check": "page"
+  },
+  {
+   "quote": "To verify whether the assumption of parallel trends holds across our three regression models, we employ a lead-lag specification",
+   "page": 25,
+   "estimand_id": "E80",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": "Relative Week (+4)",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 5",
+    "Figure A4"
+   ],
+   "statement": "In T1, T1 versus C on Productivity, for full sample, at Relative Week (+4)",
+   "check": "page"
+  },
+  {
+   "quote": "To verify whether the assumption of parallel trends holds across our three regression models, we employ a lead-lag specification",
+   "page": 25,
+   "estimand_id": "E81",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": "Relative Week (+5)",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "post-ban recovery",
+   "exhibits": [
+    "Table 5",
+    "Figure A4"
+   ],
+   "statement": "In T1, T1 versus C on Productivity, for full sample, at Relative Week (+5)",
+   "check": "page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "To verify whether the assumption of parallel trends holds across our three regression models, we employ a lead-lag specification",
+   "page": 25,
+   "estimand_id": "E82",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": "Relative Week (+6)",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "post-ban recovery",
+   "exhibits": [
+    "Table 5",
+    "Figure A4"
+   ],
+   "statement": "In T1, T1 versus C on Productivity, for full sample, at Relative Week (+6)",
+   "check": "page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "To verify whether the assumption of parallel trends holds across our three regression models, we employ a lead-lag specification",
+   "page": 25,
+   "estimand_id": "E83",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": "Relative Week (+7)",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "post-ban recovery",
+   "exhibits": [
+    "Table 5",
+    "Figure A4"
+   ],
+   "statement": "In T1, T1 versus C on Productivity, for full sample, at Relative Week (+7)",
+   "check": "page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "To verify whether the assumption of parallel trends holds across our three regression models, we employ a lead-lag specification",
+   "page": 25,
+   "estimand_id": "E84",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": "Relative Week (+8)",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "post-ban recovery",
+   "exhibits": [
+    "Table 5",
+    "Figure A4"
+   ],
+   "statement": "In T1, T1 versus C on Productivity, for full sample, at Relative Week (+8)",
+   "check": "page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "To verify whether the assumption of parallel trends holds across our three regression models, we employ a lead-lag specification",
+   "page": 25,
+   "estimand_id": "E85",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": "Relative Week (-8)",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "pre-treatment trend",
+   "exhibits": [
+    "Table 5",
+    "Figure A5"
+   ],
+   "statement": "In T1, T1 versus C on Knowledge Sharing, for full sample, at Relative Week (-8)",
+   "check": "page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "To verify whether the assumption of parallel trends holds across our three regression models, we employ a lead-lag specification",
+   "page": 25,
+   "estimand_id": "E86",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": "Relative Week (-7)",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "pre-treatment trend",
+   "exhibits": [
+    "Table 5",
+    "Figure A5"
+   ],
+   "statement": "In T1, T1 versus C on Knowledge Sharing, for full sample, at Relative Week (-7)",
+   "check": "page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "To verify whether the assumption of parallel trends holds across our three regression models, we employ a lead-lag specification",
+   "page": 25,
+   "estimand_id": "E87",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": "Relative Week (-6)",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "pre-treatment trend",
+   "exhibits": [
+    "Table 5",
+    "Figure A5"
+   ],
+   "statement": "In T1, T1 versus C on Knowledge Sharing, for full sample, at Relative Week (-6)",
+   "check": "page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "To verify whether the assumption of parallel trends holds across our three regression models, we employ a lead-lag specification",
+   "page": 25,
+   "estimand_id": "E88",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": "Relative Week (-5)",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "pre-treatment trend",
+   "exhibits": [
+    "Table 5",
+    "Figure A5"
+   ],
+   "statement": "In T1, T1 versus C on Knowledge Sharing, for full sample, at Relative Week (-5)",
+   "check": "page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "To verify whether the assumption of parallel trends holds across our three regression models, we employ a lead-lag specification",
+   "page": 25,
+   "estimand_id": "E89",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": "Relative Week (-4)",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "pre-treatment trend",
+   "exhibits": [
+    "Table 5",
+    "Figure A5"
+   ],
+   "statement": "In T1, T1 versus C on Knowledge Sharing, for full sample, at Relative Week (-4)",
+   "check": "page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "To verify whether the assumption of parallel trends holds across our three regression models, we employ a lead-lag specification",
+   "page": 25,
+   "estimand_id": "E90",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": "Relative Week (-3)",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "pre-treatment trend",
+   "exhibits": [
+    "Table 5",
+    "Figure A5"
+   ],
+   "statement": "In T1, T1 versus C on Knowledge Sharing, for full sample, at Relative Week (-3)",
+   "check": "page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "To verify whether the assumption of parallel trends holds across our three regression models, we employ a lead-lag specification",
+   "page": 25,
+   "estimand_id": "E91",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": "Relative Week (-2)",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "pre-treatment trend",
+   "exhibits": [
+    "Table 5",
+    "Figure A5"
+   ],
+   "statement": "In T1, T1 versus C on Knowledge Sharing, for full sample, at Relative Week (-2)",
+   "check": "page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "To verify whether the assumption of parallel trends holds across our three regression models, we employ a lead-lag specification",
+   "page": 25,
+   "estimand_id": "E92",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": "Relative Week (+1)",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 5",
+    "Figure A5"
+   ],
+   "statement": "In T1, T1 versus C on Knowledge Sharing, for full sample, at Relative Week (+1)",
+   "check": "page"
+  },
+  {
+   "quote": "To verify whether the assumption of parallel trends holds across our three regression models, we employ a lead-lag specification",
+   "page": 25,
+   "estimand_id": "E93",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": "Relative Week (+2)",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 5",
+    "Figure A5"
+   ],
+   "statement": "In T1, T1 versus C on Knowledge Sharing, for full sample, at Relative Week (+2)",
+   "check": "page"
+  },
+  {
+   "quote": "To verify whether the assumption of parallel trends holds across our three regression models, we employ a lead-lag specification",
+   "page": 25,
+   "estimand_id": "E94",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": "Relative Week (+3)",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 5",
+    "Figure A5"
+   ],
+   "statement": "In T1, T1 versus C on Knowledge Sharing, for full sample, at Relative Week (+3)",
+   "check": "page"
+  },
+  {
+   "quote": "To verify whether the assumption of parallel trends holds across our three regression models, we employ a lead-lag specification",
+   "page": 25,
+   "estimand_id": "E95",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": "Relative Week (+4)",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 5",
+    "Figure A5"
+   ],
+   "statement": "In T1, T1 versus C on Knowledge Sharing, for full sample, at Relative Week (+4)",
+   "check": "page"
+  },
+  {
+   "quote": "To verify whether the assumption of parallel trends holds across our three regression models, we employ a lead-lag specification",
+   "page": 25,
+   "estimand_id": "E96",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": "Relative Week (+5)",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "post-ban recovery",
+   "exhibits": [
+    "Table 5",
+    "Figure A5"
+   ],
+   "statement": "In T1, T1 versus C on Knowledge Sharing, for full sample, at Relative Week (+5)",
+   "check": "page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "To verify whether the assumption of parallel trends holds across our three regression models, we employ a lead-lag specification",
+   "page": 25,
+   "estimand_id": "E97",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": "Relative Week (+6)",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "post-ban recovery",
+   "exhibits": [
+    "Table 5",
+    "Figure A5"
+   ],
+   "statement": "In T1, T1 versus C on Knowledge Sharing, for full sample, at Relative Week (+6)",
+   "check": "page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "To verify whether the assumption of parallel trends holds across our three regression models, we employ a lead-lag specification",
+   "page": 25,
+   "estimand_id": "E98",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": "Relative Week (+7)",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "post-ban recovery",
+   "exhibits": [
+    "Table 5",
+    "Figure A5"
+   ],
+   "statement": "In T1, T1 versus C on Knowledge Sharing, for full sample, at Relative Week (+7)",
+   "check": "page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "To verify whether the assumption of parallel trends holds across our three regression models, we employ a lead-lag specification",
+   "page": 25,
+   "estimand_id": "E99",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": "Relative Week (+8)",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "post-ban recovery",
+   "exhibits": [
+    "Table 5",
+    "Figure A5"
+   ],
+   "statement": "In T1, T1 versus C on Knowledge Sharing, for full sample, at Relative Week (+8)",
+   "check": "page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "To verify whether the assumption of parallel trends holds across our three regression models, we employ a lead-lag specification",
+   "page": 25,
+   "estimand_id": "E100",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "full sample",
+   "horizon": "Relative Week (-8)",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "pre-treatment trend",
+   "exhibits": [
+    "Table 5",
+    "Figure A6"
+   ],
+   "statement": "In T1, T1 versus C on Skill Acquisition, for full sample, at Relative Week (-8)",
+   "check": "page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "To verify whether the assumption of parallel trends holds across our three regression models, we employ a lead-lag specification",
+   "page": 25,
+   "estimand_id": "E101",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "full sample",
+   "horizon": "Relative Week (-7)",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "pre-treatment trend",
+   "exhibits": [
+    "Table 5",
+    "Figure A6"
+   ],
+   "statement": "In T1, T1 versus C on Skill Acquisition, for full sample, at Relative Week (-7)",
+   "check": "page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "To verify whether the assumption of parallel trends holds across our three regression models, we employ a lead-lag specification",
+   "page": 25,
+   "estimand_id": "E102",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "full sample",
+   "horizon": "Relative Week (-6)",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "pre-treatment trend",
+   "exhibits": [
+    "Table 5",
+    "Figure A6"
+   ],
+   "statement": "In T1, T1 versus C on Skill Acquisition, for full sample, at Relative Week (-6)",
+   "check": "page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "To verify whether the assumption of parallel trends holds across our three regression models, we employ a lead-lag specification",
+   "page": 25,
+   "estimand_id": "E103",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "full sample",
+   "horizon": "Relative Week (-5)",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "pre-treatment trend",
+   "exhibits": [
+    "Table 5",
+    "Figure A6"
+   ],
+   "statement": "In T1, T1 versus C on Skill Acquisition, for full sample, at Relative Week (-5)",
+   "check": "page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "To verify whether the assumption of parallel trends holds across our three regression models, we employ a lead-lag specification",
+   "page": 25,
+   "estimand_id": "E104",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "full sample",
+   "horizon": "Relative Week (-4)",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "pre-treatment trend",
+   "exhibits": [
+    "Table 5",
+    "Figure A6"
+   ],
+   "statement": "In T1, T1 versus C on Skill Acquisition, for full sample, at Relative Week (-4)",
+   "check": "page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "To verify whether the assumption of parallel trends holds across our three regression models, we employ a lead-lag specification",
+   "page": 25,
+   "estimand_id": "E105",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "full sample",
+   "horizon": "Relative Week (-3)",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "pre-treatment trend",
+   "exhibits": [
+    "Table 5",
+    "Figure A6"
+   ],
+   "statement": "In T1, T1 versus C on Skill Acquisition, for full sample, at Relative Week (-3)",
+   "check": "page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "To verify whether the assumption of parallel trends holds across our three regression models, we employ a lead-lag specification",
+   "page": 25,
+   "estimand_id": "E106",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "full sample",
+   "horizon": "Relative Week (-2)",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "pre-treatment trend",
+   "exhibits": [
+    "Table 5",
+    "Figure A6"
+   ],
+   "statement": "In T1, T1 versus C on Skill Acquisition, for full sample, at Relative Week (-2)",
+   "check": "page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "To verify whether the assumption of parallel trends holds across our three regression models, we employ a lead-lag specification",
+   "page": 25,
+   "estimand_id": "E107",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "full sample",
+   "horizon": "Relative Week (+1)",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 5",
+    "Figure A6"
+   ],
+   "statement": "In T1, T1 versus C on Skill Acquisition, for full sample, at Relative Week (+1)",
+   "check": "page"
+  },
+  {
+   "quote": "To verify whether the assumption of parallel trends holds across our three regression models, we employ a lead-lag specification",
+   "page": 25,
+   "estimand_id": "E108",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "full sample",
+   "horizon": "Relative Week (+2)",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 5",
+    "Figure A6"
+   ],
+   "statement": "In T1, T1 versus C on Skill Acquisition, for full sample, at Relative Week (+2)",
+   "check": "page"
+  },
+  {
+   "quote": "To verify whether the assumption of parallel trends holds across our three regression models, we employ a lead-lag specification",
+   "page": 25,
+   "estimand_id": "E109",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "full sample",
+   "horizon": "Relative Week (+3)",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 5",
+    "Figure A6"
+   ],
+   "statement": "In T1, T1 versus C on Skill Acquisition, for full sample, at Relative Week (+3)",
+   "check": "page"
+  },
+  {
+   "quote": "To verify whether the assumption of parallel trends holds across our three regression models, we employ a lead-lag specification",
+   "page": 25,
+   "estimand_id": "E110",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "full sample",
+   "horizon": "Relative Week (+4)",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 5",
+    "Figure A6"
+   ],
+   "statement": "In T1, T1 versus C on Skill Acquisition, for full sample, at Relative Week (+4)",
+   "check": "page"
+  },
+  {
+   "quote": "To verify whether the assumption of parallel trends holds across our three regression models, we employ a lead-lag specification",
+   "page": 25,
+   "estimand_id": "E111",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "full sample",
+   "horizon": "Relative Week (+5)",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "post-ban recovery",
+   "exhibits": [
+    "Table 5",
+    "Figure A6"
+   ],
+   "statement": "In T1, T1 versus C on Skill Acquisition, for full sample, at Relative Week (+5)",
+   "check": "page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "To verify whether the assumption of parallel trends holds across our three regression models, we employ a lead-lag specification",
+   "page": 25,
+   "estimand_id": "E112",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "full sample",
+   "horizon": "Relative Week (+6)",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "post-ban recovery",
+   "exhibits": [
+    "Table 5",
+    "Figure A6"
+   ],
+   "statement": "In T1, T1 versus C on Skill Acquisition, for full sample, at Relative Week (+6)",
+   "check": "page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "To verify whether the assumption of parallel trends holds across our three regression models, we employ a lead-lag specification",
+   "page": 25,
+   "estimand_id": "E113",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "full sample",
+   "horizon": "Relative Week (+7)",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "post-ban recovery",
+   "exhibits": [
+    "Table 5",
+    "Figure A6"
+   ],
+   "statement": "In T1, T1 versus C on Skill Acquisition, for full sample, at Relative Week (+7)",
+   "check": "page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "To verify whether the assumption of parallel trends holds across our three regression models, we employ a lead-lag specification",
+   "page": 25,
+   "estimand_id": "E114",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "full sample",
+   "horizon": "Relative Week (+8)",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "post-ban recovery",
+   "exhibits": [
+    "Table 5",
+    "Figure A6"
+   ],
+   "statement": "In T1, T1 versus C on Skill Acquisition, for full sample, at Relative Week (+8)",
+   "check": "page",
+   "contrast_type_model": "other"
+  }
+ ]
+}

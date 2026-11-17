@@ -1,6 +1,6 @@
 # The abstract's claims — The Productivity Effects of Generative AI: Evidence from a Field Experiment with GitHub Copilot (3cd43a897d0a)
 
-Two calls run 2026-11-17 06:56 with gemini-3.1-pro-preview, prompt version de773e57b5; 3,955 input and 3,029 output tokens, about $0.04. The abstract as printed in the PDF (p. 2, anchored); the introduction pp. 2–3 (3,773 characters, ending at heading: 1.1. Related Literature), 23 sentences.
+Two calls run 2026-11-17 12:37 with gemini-3.1-pro-preview, prompt version de773e57b5; 3,955 input and 3,029 output tokens, about $0.04. The abstract as printed in the PDF (p. 2, anchored); the introduction pp. 2–3 (3,773 characters, ending at heading: 1.1. Related Literature), 23 sentences.
 
 4 sentences, 2 results: 1 with a number, 1 without (0 given one by the introduction); 2 restated in the introduction. Against the record: 1 exact, 0 consistent, 0 partial, 1 none; 8/8 stated numbers printed in the mapped estimates.
 

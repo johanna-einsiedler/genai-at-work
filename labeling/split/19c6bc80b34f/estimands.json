@@ -1,0 +1,2027 @@
+{
+ "tasks": [
+  {
+   "quote": "We study the adoption of a generative AI tool that provides conversational support to customer-service agents.",
+   "page": 2,
+   "task_id": "T1",
+   "name": "Customer Support Chats",
+   "description": "Agents answering technical support chat messages from customers of a business-process software firm.",
+   "sample": "5,172 customer-support agents",
+   "check": "page"
+  }
+ ],
+ "arms": [
+  {
+   "quote": "agents who never have access to the AI tool during our sample period (Never treated); pre-AI observations for those who eventually get access (Treated, pre)",
+   "page": 14,
+   "arm_id": "C",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Untreated agents",
+   "is_reference": true,
+   "control_type": "no_ai_concurrent",
+   "treatment": "No AI access (either never treated or prior to treatment).",
+   "sample": "Customer-support agents",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "agents gained access to the AI tool after completing a three-hour online session conducted by the AI ﬁrm.",
+   "page": 13,
+   "arm_id": "T1",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "AI-assisted agents",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Access to a generative AI chat assistant providing real-time suggestions and technical documentation links.",
+   "sample": "Customer-support agents post-AI deployment",
+   "n": 1636,
+   "n_quote": "Within this, we observe 1.2 million chats by 1,636 agents in the post-AI period.",
+   "n_page": 14,
+   "check": "page",
+   "n_check": "page"
+  },
+  {
+   "quote": "We examine how workers perform during periods in which they are not able to access AI recommendations due to technical issues at the AI ﬁrm.",
+   "page": 32,
+   "arm_id": "T2",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "AI-exposed agents during outage",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Prior exposure and access to the AI tool, but currently unavailable due to a technical outage.",
+   "sample": "Customer-support agents during an AI system outage",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  }
+ ],
+ "outcomes": [
+  {
+   "quote": "Our primary productivity measure is resolutions per hour (RPH), which reﬂects the number of chats a worker successfully handles per hour",
+   "page": 15,
+   "outcome_id": "O1",
+   "measure": "Resolutions per hour (RPH)",
+   "unit": "chats per hour",
+   "direction": "up",
+   "how_measured": "firm software systems",
+   "finding_type": "productivity_time",
+   "measure_kind": "throughput",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "model_quote": "Our primary productivity measure is resolutions per hour, which reﬂects the number of chats a worker successfully handles per hour.",
+   "check": "snapped"
+  },
+  {
+   "quote": "average handle time (AHT), the average time an agent takes to ﬁnish a chat",
+   "page": 12,
+   "outcome_id": "O2",
+   "measure": "Average handle time (AHT)",
+   "unit": "minutes",
+   "direction": "down",
+   "how_measured": "firm software systems",
+   "finding_type": "productivity_time",
+   "measure_kind": "duration",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "the number of chats an agent handles per hour, which accounts for multitasking (CPH)",
+   "page": 15,
+   "outcome_id": "O3",
+   "measure": "Chats per hour (CPH)",
+   "unit": "chats per hour",
+   "direction": "up",
+   "how_measured": "firm software systems",
+   "finding_type": "productivity_time",
+   "measure_kind": "throughput",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "resolution rate (RR), the share of conversations successfully resolved",
+   "page": 12,
+   "outcome_id": "O4",
+   "measure": "Resolution rate (RR)",
+   "unit": "share",
+   "direction": "up",
+   "how_measured": "firm software systems",
+   "finding_type": "productivity_quality",
+   "measure_kind": "pass_rate",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "model_quote": "resolution rate (RR), the share of chats that are successfully resolved",
+   "check": "snapped"
+  },
+  {
+   "quote": "net promoter score (NPS), based on a random post-chat survey that measures customer satisfaction",
+   "page": 12,
+   "outcome_id": "O5",
+   "measure": "Net promoter score (NPS)",
+   "unit": "score",
+   "direction": "up",
+   "how_measured": "post-chat survey",
+   "finding_type": "productivity_quality",
+   "measure_kind": "rating",
+   "outcome_class": "performance",
+   "measured_on": "recipient",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "In a given conversation, we compute separate sentiment scores for both agent and customer text. We aggregate these chat-level variables into a measure of average agent sentiment and average customer sentiment",
+   "page": 43,
+   "outcome_id": "O6",
+   "measure": "Mean customer sentiment",
+   "unit": "index (-1 to 1)",
+   "direction": "up",
+   "how_measured": "SiEBERT sentiment analysis of chat transcripts",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "recipient",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "In a given conversation, we compute separate sentiment scores for both agent and customer text. We aggregate these chat-level variables into a measure of average agent sentiment and average customer sentiment",
+   "page": 43,
+   "outcome_id": "O7",
+   "measure": "Mean agent sentiment",
+   "unit": "index (-1 to 1)",
+   "direction": "up",
+   "how_measured": "SiEBERT sentiment analysis of chat transcripts",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "The outcome variable we focus on is the share of an agent’s chats in which a customer requests to speak to a manager or supervisor",
+   "page": 45,
+   "outcome_id": "O8",
+   "measure": "Share of chats requesting manager",
+   "unit": "share",
+   "direction": "down",
+   "how_measured": "chat logs",
+   "finding_type": "productivity_quality",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "recipient",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Because we do not have information on chat resolution at this level of granularity, our main outcome measure is chat duration.",
+   "page": 33,
+   "outcome_id": "O9",
+   "measure": "Chat duration",
+   "unit": "minutes",
+   "direction": "down",
+   "how_measured": "firm software systems",
+   "finding_type": "productivity_time",
+   "measure_kind": "duration",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "The comprehensibility score assesses whether the agent produces text that is cogent and easy to understand, using a scale of 1–5",
+   "page": 39,
+   "outcome_id": "O10",
+   "measure": "Agent comprehensibility",
+   "unit": "score (1-5)",
+   "direction": "up",
+   "how_measured": "Gemini LLM grading of text",
+   "finding_type": "productivity_quality",
+   "measure_kind": "rating",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "native ﬂuency focuses on whether the text was likely to have been produced by a native speaker of American English.",
+   "page": 39,
+   "outcome_id": "O11",
+   "measure": "Native fluency",
+   "unit": "score (1-5)",
+   "direction": "up",
+   "how_measured": "Gemini LLM grading of text",
+   "finding_type": "productivity_quality",
+   "measure_kind": "rating",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "we can analyze turnover patterns as a broad measure of how workers respond to AI implementation. We compare attrition rates between AI-assisted agents and untreated agents",
+   "page": 46,
+   "outcome_id": "O12",
+   "measure": "Attrition",
+   "unit": "rate",
+   "direction": "down",
+   "how_measured": "firm HR records",
+   "finding_type": "employment_hiring",
+   "measure_kind": null,
+   "outcome_class": "labour_market",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "model_quote": "we analyze turnover patterns as a broad measure of how workers respond to AI implementation. We compare attrition rates between AI-assisted agents and untreated agents",
+   "check": "snapped"
+  },
+  {
+   "quote": "We compute the cosine similarity of agents’ text in each given event-time week to their own chats from the month before AI deployment",
+   "page": 41,
+   "outcome_id": "O13",
+   "measure": "Within-agent textual similarity",
+   "unit": "cosine similarity",
+   "direction": "neutral",
+   "how_measured": "text embeddings",
+   "finding_type": "performance_dispersion",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Without AI, high- and low-productivity workers show a moderate level of similarity in their language use... After AI adoption, text similarity between high- and low-skill workers begins increasing",
+   "page": 42,
+   "outcome_id": "O14",
+   "measure": "Across-agent textual similarity",
+   "unit": "cosine similarity",
+   "direction": "neutral",
+   "how_measured": "text embeddings",
+   "finding_type": "performance_dispersion",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "fragments"
+  }
+ ],
+ "estimands": [
+  {
+   "quote": "Table II examines the impact of the deployment of the AI model on our primary measure of productivity, RPH",
+   "page": 19,
+   "estimand_id": "E1",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table II",
+    "Figure I",
+    "Figure II"
+   ],
+   "statement": "In Customer Support Chats, AI-assisted agents versus Untreated agents on Resolutions per hour (RPH), for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "Figure III , Panel A shows how our productivity effects vary across workers in each quintile of our skill index, measured in the month before AI access.",
+   "page": 23,
+   "estimand_id": "E2",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "skill quintile 1",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure III"
+   ],
+   "statement": "In Customer Support Chats, AI-assisted agents versus Untreated agents on Resolutions per hour (RPH), for skill quintile 1",
+   "check": "page"
+  },
+  {
+   "quote": "Figure III , Panel A shows how our productivity effects vary across workers in each quintile of our skill index, measured in the month before AI access.",
+   "page": 23,
+   "estimand_id": "E3",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "skill quintile 2",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure III"
+   ],
+   "statement": "In Customer Support Chats, AI-assisted agents versus Untreated agents on Resolutions per hour (RPH), for skill quintile 2",
+   "check": "page"
+  },
+  {
+   "quote": "Figure III , Panel A shows how our productivity effects vary across workers in each quintile of our skill index, measured in the month before AI access.",
+   "page": 23,
+   "estimand_id": "E4",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "skill quintile 3",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure III"
+   ],
+   "statement": "In Customer Support Chats, AI-assisted agents versus Untreated agents on Resolutions per hour (RPH), for skill quintile 3",
+   "check": "page"
+  },
+  {
+   "quote": "Figure III , Panel A shows how our productivity effects vary across workers in each quintile of our skill index, measured in the month before AI access.",
+   "page": 23,
+   "estimand_id": "E5",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "skill quintile 4",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure III"
+   ],
+   "statement": "In Customer Support Chats, AI-assisted agents versus Untreated agents on Resolutions per hour (RPH), for skill quintile 4",
+   "check": "page"
+  },
+  {
+   "quote": "Figure III , Panel A shows how our productivity effects vary across workers in each quintile of our skill index, measured in the month before AI access.",
+   "page": 23,
+   "estimand_id": "E6",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "skill quintile 5",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure III"
+   ],
+   "statement": "In Customer Support Chats, AI-assisted agents versus Untreated agents on Resolutions per hour (RPH), for skill quintile 5",
+   "check": "page"
+  },
+  {
+   "quote": "In Figure IV , Panel A, we see a clear monotonic pattern in which the least experienced agents see the greatest gains in RPH.",
+   "page": 26,
+   "estimand_id": "E7",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "tenure group 1",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure IV"
+   ],
+   "statement": "In Customer Support Chats, AI-assisted agents versus Untreated agents on Resolutions per hour (RPH), for tenure group 1",
+   "check": "page"
+  },
+  {
+   "quote": "In Figure IV , Panel A, we see a clear monotonic pattern in which the least experienced agents see the greatest gains in RPH.",
+   "page": 26,
+   "estimand_id": "E8",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "tenure group 2",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure IV"
+   ],
+   "statement": "In Customer Support Chats, AI-assisted agents versus Untreated agents on Resolutions per hour (RPH), for tenure group 2",
+   "check": "page"
+  },
+  {
+   "quote": "In Figure IV , Panel A, we see a clear monotonic pattern in which the least experienced agents see the greatest gains in RPH.",
+   "page": 26,
+   "estimand_id": "E9",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "tenure group 3",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure IV"
+   ],
+   "statement": "In Customer Support Chats, AI-assisted agents versus Untreated agents on Resolutions per hour (RPH), for tenure group 3",
+   "check": "page"
+  },
+  {
+   "quote": "In Figure IV , Panel A, we see a clear monotonic pattern in which the least experienced agents see the greatest gains in RPH.",
+   "page": 26,
+   "estimand_id": "E10",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "tenure group 4",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure IV"
+   ],
+   "statement": "In Customer Support Chats, AI-assisted agents versus Untreated agents on Resolutions per hour (RPH), for tenure group 4",
+   "check": "page"
+  },
+  {
+   "quote": "In Figure IV , Panel A, we see a clear monotonic pattern in which the least experienced agents see the greatest gains in RPH.",
+   "page": 26,
+   "estimand_id": "E11",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "tenure group 5",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure IV"
+   ],
+   "statement": "In Customer Support Chats, AI-assisted agents versus Untreated agents on Resolutions per hour (RPH), for tenure group 5",
+   "check": "page"
+  },
+  {
+   "quote": "In Figure V , we plot productivity variables by agent tenure for three distinct groups: agents who never receive access to the AI model (“never treated”), those who have access from the time they join the ﬁrm (“always treated”), Downloaded from academic.oup.com/qje/article/140/2/889/7990658 by guest on 22 October",
+   "page": 27,
+   "estimand_id": "E12",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "always-treated cohort",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure V"
+   ],
+   "statement": "In Customer Support Chats, AI-assisted agents versus Untreated agents on Resolutions per hour (RPH), for always-treated cohort",
+   "model_quote": "In Figure V , we plot productivity variables by agent tenure for three distinct groups: agents who never receive access to the AI model (“never treated”), those who have access from the time they join the ﬁrm (“always treated”), and those who receive access in their ﬁfth month with the ﬁrm (“treated 5 mo.”).",
+   "check": "snapped"
+  },
+  {
+   "quote": "In Figure V , we plot productivity variables by agent tenure for three distinct groups: agents who never receive access to the AI model (“never treated”), those who have access from the time they join the ﬁrm (“always treated”), Downloaded from academic.oup.com/qje/article/140/2/889/7990658 by guest on 22 October",
+   "page": 27,
+   "estimand_id": "E13",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "mid-tenure treated cohort",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure V"
+   ],
+   "statement": "In Customer Support Chats, AI-assisted agents versus Untreated agents on Resolutions per hour (RPH), for mid-tenure treated cohort",
+   "model_quote": "In Figure V , we plot productivity variables by agent tenure for three distinct groups: agents who never receive access to the AI model (“never treated”), those who have access from the time they join the ﬁrm (“always treated”), and those who receive access in their ﬁfth month with the ﬁrm (“treated 5 mo.”).",
+   "check": "snapped"
+  },
+  {
+   "quote": "Figure VI , Panel B shows that returns to AI model deployment are higher when agents follow recommendations.",
+   "page": 29,
+   "estimand_id": "E14",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "adherence quintile 1",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure VI"
+   ],
+   "statement": "In Customer Support Chats, AI-assisted agents versus Untreated agents on Resolutions per hour (RPH), for adherence quintile 1",
+   "check": "page"
+  },
+  {
+   "quote": "Figure VI , Panel B shows that returns to AI model deployment are higher when agents follow recommendations.",
+   "page": 29,
+   "estimand_id": "E15",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "adherence quintile 2",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure VI"
+   ],
+   "statement": "In Customer Support Chats, AI-assisted agents versus Untreated agents on Resolutions per hour (RPH), for adherence quintile 2",
+   "check": "page"
+  },
+  {
+   "quote": "Figure VI , Panel B shows that returns to AI model deployment are higher when agents follow recommendations.",
+   "page": 29,
+   "estimand_id": "E16",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "adherence quintile 3",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure VI"
+   ],
+   "statement": "In Customer Support Chats, AI-assisted agents versus Untreated agents on Resolutions per hour (RPH), for adherence quintile 3",
+   "check": "page"
+  },
+  {
+   "quote": "Figure VI , Panel B shows that returns to AI model deployment are higher when agents follow recommendations.",
+   "page": 29,
+   "estimand_id": "E17",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "adherence quintile 4",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure VI"
+   ],
+   "statement": "In Customer Support Chats, AI-assisted agents versus Untreated agents on Resolutions per hour (RPH), for adherence quintile 4",
+   "check": "page"
+  },
+  {
+   "quote": "Figure VI , Panel B shows that returns to AI model deployment are higher when agents follow recommendations.",
+   "page": 29,
+   "estimand_id": "E18",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "adherence quintile 5",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure VI"
+   ],
+   "statement": "In Customer Support Chats, AI-assisted agents versus Untreated agents on Resolutions per hour (RPH), for adherence quintile 5",
+   "check": "page"
+  },
+  {
+   "quote": "In Table III , we report additional results... documents a 3.7-minute decrease in the average duration of customer chats",
+   "page": 20,
+   "estimand_id": "E19",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table III",
+    "Figure I"
+   ],
+   "statement": "In Customer Support Chats, AI-assisted agents versus Untreated agents on Average handle time (AHT), for full sample",
+   "check": "fragments"
+  },
+  {
+   "quote": "In Figure III , Panels B–E we show that less skilled agents consistently see the largest gains across our other outcomes as well.",
+   "page": 23,
+   "estimand_id": "E20",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "skill quintile 1",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure III"
+   ],
+   "statement": "In Customer Support Chats, AI-assisted agents versus Untreated agents on Average handle time (AHT), for skill quintile 1",
+   "check": "page"
+  },
+  {
+   "quote": "In Figure III , Panels B–E we show that less skilled agents consistently see the largest gains across our other outcomes as well.",
+   "page": 23,
+   "estimand_id": "E21",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "skill quintile 2",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure III"
+   ],
+   "statement": "In Customer Support Chats, AI-assisted agents versus Untreated agents on Average handle time (AHT), for skill quintile 2",
+   "check": "page"
+  },
+  {
+   "quote": "In Figure III , Panels B–E we show that less skilled agents consistently see the largest gains across our other outcomes as well.",
+   "page": 23,
+   "estimand_id": "E22",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "skill quintile 3",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure III"
+   ],
+   "statement": "In Customer Support Chats, AI-assisted agents versus Untreated agents on Average handle time (AHT), for skill quintile 3",
+   "check": "page"
+  },
+  {
+   "quote": "In Figure III , Panels B–E we show that less skilled agents consistently see the largest gains across our other outcomes as well.",
+   "page": 23,
+   "estimand_id": "E23",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "skill quintile 4",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure III"
+   ],
+   "statement": "In Customer Support Chats, AI-assisted agents versus Untreated agents on Average handle time (AHT), for skill quintile 4",
+   "check": "page"
+  },
+  {
+   "quote": "In Figure III , Panels B–E we show that less skilled agents consistently see the largest gains across our other outcomes as well.",
+   "page": 23,
+   "estimand_id": "E24",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "skill quintile 5",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure III"
+   ],
+   "statement": "In Customer Support Chats, AI-assisted agents versus Untreated agents on Average handle time (AHT), for skill quintile 5",
+   "check": "page"
+  },
+  {
+   "quote": "In Figure IV , Panels B–E, we report results for other outcomes. In Panels B and C, we see that AI assistance generates large gains in call-handling efﬁciency",
+   "page": 26,
+   "estimand_id": "E25",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "tenure group 1",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure IV"
+   ],
+   "statement": "In Customer Support Chats, AI-assisted agents versus Untreated agents on Average handle time (AHT), for tenure group 1",
+   "check": "page"
+  },
+  {
+   "quote": "In Figure IV , Panels B–E, we report results for other outcomes. In Panels B and C, we see that AI assistance generates large gains in call-handling efﬁciency",
+   "page": 26,
+   "estimand_id": "E26",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "tenure group 2",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure IV"
+   ],
+   "statement": "In Customer Support Chats, AI-assisted agents versus Untreated agents on Average handle time (AHT), for tenure group 2",
+   "check": "page"
+  },
+  {
+   "quote": "In Figure IV , Panels B–E, we report results for other outcomes. In Panels B and C, we see that AI assistance generates large gains in call-handling efﬁciency",
+   "page": 26,
+   "estimand_id": "E27",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "tenure group 3",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure IV"
+   ],
+   "statement": "In Customer Support Chats, AI-assisted agents versus Untreated agents on Average handle time (AHT), for tenure group 3",
+   "check": "page"
+  },
+  {
+   "quote": "In Figure IV , Panels B–E, we report results for other outcomes. In Panels B and C, we see that AI assistance generates large gains in call-handling efﬁciency",
+   "page": 26,
+   "estimand_id": "E28",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "tenure group 4",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure IV"
+   ],
+   "statement": "In Customer Support Chats, AI-assisted agents versus Untreated agents on Average handle time (AHT), for tenure group 4",
+   "check": "page"
+  },
+  {
+   "quote": "In Figure IV , Panels B–E, we report results for other outcomes. In Panels B and C, we see that AI assistance generates large gains in call-handling efﬁciency",
+   "page": 26,
+   "estimand_id": "E29",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "tenure group 5",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure IV"
+   ],
+   "statement": "In Customer Support Chats, AI-assisted agents versus Untreated agents on Average handle time (AHT), for tenure group 5",
+   "check": "page"
+  },
+  {
+   "quote": "indicates a 0.37 unit increase in the number of chats that an agent can handle per hour.",
+   "page": 20,
+   "estimand_id": "E30",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table III",
+    "Figure I"
+   ],
+   "statement": "In Customer Support Chats, AI-assisted agents versus Untreated agents on Chats per hour (CPH), for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "In Figure III , Panels B–E we show that less skilled agents consistently see the largest gains across our other outcomes as well.",
+   "page": 23,
+   "estimand_id": "E31",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "skill quintile 1",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure III"
+   ],
+   "statement": "In Customer Support Chats, AI-assisted agents versus Untreated agents on Chats per hour (CPH), for skill quintile 1",
+   "check": "page"
+  },
+  {
+   "quote": "In Figure III , Panels B–E we show that less skilled agents consistently see the largest gains across our other outcomes as well.",
+   "page": 23,
+   "estimand_id": "E32",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "skill quintile 2",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure III"
+   ],
+   "statement": "In Customer Support Chats, AI-assisted agents versus Untreated agents on Chats per hour (CPH), for skill quintile 2",
+   "check": "page"
+  },
+  {
+   "quote": "In Figure III , Panels B–E we show that less skilled agents consistently see the largest gains across our other outcomes as well.",
+   "page": 23,
+   "estimand_id": "E33",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "skill quintile 3",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure III"
+   ],
+   "statement": "In Customer Support Chats, AI-assisted agents versus Untreated agents on Chats per hour (CPH), for skill quintile 3",
+   "check": "page"
+  },
+  {
+   "quote": "In Figure III , Panels B–E we show that less skilled agents consistently see the largest gains across our other outcomes as well.",
+   "page": 23,
+   "estimand_id": "E34",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "skill quintile 4",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure III"
+   ],
+   "statement": "In Customer Support Chats, AI-assisted agents versus Untreated agents on Chats per hour (CPH), for skill quintile 4",
+   "check": "page"
+  },
+  {
+   "quote": "In Figure III , Panels B–E we show that less skilled agents consistently see the largest gains across our other outcomes as well.",
+   "page": 23,
+   "estimand_id": "E35",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "skill quintile 5",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure III"
+   ],
+   "statement": "In Customer Support Chats, AI-assisted agents versus Untreated agents on Chats per hour (CPH), for skill quintile 5",
+   "check": "page"
+  },
+  {
+   "quote": "In Figure IV , Panels B–E, we report results for other outcomes. In Panels B and C, we see that AI assistance generates large gains in call-handling efﬁciency",
+   "page": 26,
+   "estimand_id": "E36",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "tenure group 1",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure IV"
+   ],
+   "statement": "In Customer Support Chats, AI-assisted agents versus Untreated agents on Chats per hour (CPH), for tenure group 1",
+   "check": "page"
+  },
+  {
+   "quote": "In Figure IV , Panels B–E, we report results for other outcomes. In Panels B and C, we see that AI assistance generates large gains in call-handling efﬁciency",
+   "page": 26,
+   "estimand_id": "E37",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "tenure group 2",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure IV"
+   ],
+   "statement": "In Customer Support Chats, AI-assisted agents versus Untreated agents on Chats per hour (CPH), for tenure group 2",
+   "check": "page"
+  },
+  {
+   "quote": "In Figure IV , Panels B–E, we report results for other outcomes. In Panels B and C, we see that AI assistance generates large gains in call-handling efﬁciency",
+   "page": 26,
+   "estimand_id": "E38",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "tenure group 3",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure IV"
+   ],
+   "statement": "In Customer Support Chats, AI-assisted agents versus Untreated agents on Chats per hour (CPH), for tenure group 3",
+   "check": "page"
+  },
+  {
+   "quote": "In Figure IV , Panels B–E, we report results for other outcomes. In Panels B and C, we see that AI assistance generates large gains in call-handling efﬁciency",
+   "page": 26,
+   "estimand_id": "E39",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "tenure group 4",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure IV"
+   ],
+   "statement": "In Customer Support Chats, AI-assisted agents versus Untreated agents on Chats per hour (CPH), for tenure group 4",
+   "check": "page"
+  },
+  {
+   "quote": "In Figure IV , Panels B–E, we report results for other outcomes. In Panels B and C, we see that AI assistance generates large gains in call-handling efﬁciency",
+   "page": 26,
+   "estimand_id": "E40",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "tenure group 5",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure IV"
+   ],
+   "statement": "In Customer Support Chats, AI-assisted agents versus Untreated agents on Chats per hour (CPH), for tenure group 5",
+   "check": "page"
+  },
+  {
+   "quote": "small, 1.3 percentage point increase in chat RRs.",
+   "page": 20,
+   "estimand_id": "E41",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table III",
+    "Figure I"
+   ],
+   "statement": "In Customer Support Chats, AI-assisted agents versus Untreated agents on Resolution rate (RR), for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "In Figure III , Panels B–E we show that less skilled agents consistently see the largest gains across our other outcomes as well.",
+   "page": 23,
+   "estimand_id": "E42",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "skill quintile 1",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure III"
+   ],
+   "statement": "In Customer Support Chats, AI-assisted agents versus Untreated agents on Resolution rate (RR), for skill quintile 1",
+   "check": "page"
+  },
+  {
+   "quote": "In Figure III , Panels B–E we show that less skilled agents consistently see the largest gains across our other outcomes as well.",
+   "page": 23,
+   "estimand_id": "E43",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "skill quintile 2",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure III"
+   ],
+   "statement": "In Customer Support Chats, AI-assisted agents versus Untreated agents on Resolution rate (RR), for skill quintile 2",
+   "check": "page"
+  },
+  {
+   "quote": "In Figure III , Panels B–E we show that less skilled agents consistently see the largest gains across our other outcomes as well.",
+   "page": 23,
+   "estimand_id": "E44",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "skill quintile 3",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure III"
+   ],
+   "statement": "In Customer Support Chats, AI-assisted agents versus Untreated agents on Resolution rate (RR), for skill quintile 3",
+   "check": "page"
+  },
+  {
+   "quote": "In Figure III , Panels B–E we show that less skilled agents consistently see the largest gains across our other outcomes as well.",
+   "page": 23,
+   "estimand_id": "E45",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "skill quintile 4",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure III"
+   ],
+   "statement": "In Customer Support Chats, AI-assisted agents versus Untreated agents on Resolution rate (RR), for skill quintile 4",
+   "check": "page"
+  },
+  {
+   "quote": "In Figure III , Panels B–E we show that less skilled agents consistently see the largest gains across our other outcomes as well.",
+   "page": 23,
+   "estimand_id": "E46",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "skill quintile 5",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure III"
+   ],
+   "statement": "In Customer Support Chats, AI-assisted agents versus Untreated agents on Resolution rate (RR), for skill quintile 5",
+   "check": "page"
+  },
+  {
+   "quote": "In Figure IV , Panels B–E, we report results for other outcomes. In Panels B and C, we see that AI assistance generates large gains in call-handling efﬁciency",
+   "page": 26,
+   "estimand_id": "E47",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "tenure group 1",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure IV"
+   ],
+   "statement": "In Customer Support Chats, AI-assisted agents versus Untreated agents on Resolution rate (RR), for tenure group 1",
+   "check": "page"
+  },
+  {
+   "quote": "In Figure IV , Panels B–E, we report results for other outcomes. In Panels B and C, we see that AI assistance generates large gains in call-handling efﬁciency",
+   "page": 26,
+   "estimand_id": "E48",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "tenure group 2",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure IV"
+   ],
+   "statement": "In Customer Support Chats, AI-assisted agents versus Untreated agents on Resolution rate (RR), for tenure group 2",
+   "check": "page"
+  },
+  {
+   "quote": "In Figure IV , Panels B–E, we report results for other outcomes. In Panels B and C, we see that AI assistance generates large gains in call-handling efﬁciency",
+   "page": 26,
+   "estimand_id": "E49",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "tenure group 3",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure IV"
+   ],
+   "statement": "In Customer Support Chats, AI-assisted agents versus Untreated agents on Resolution rate (RR), for tenure group 3",
+   "check": "page"
+  },
+  {
+   "quote": "In Figure IV , Panels B–E, we report results for other outcomes. In Panels B and C, we see that AI assistance generates large gains in call-handling efﬁciency",
+   "page": 26,
+   "estimand_id": "E50",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "tenure group 4",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure IV"
+   ],
+   "statement": "In Customer Support Chats, AI-assisted agents versus Untreated agents on Resolution rate (RR), for tenure group 4",
+   "check": "page"
+  },
+  {
+   "quote": "In Figure IV , Panels B–E, we report results for other outcomes. In Panels B and C, we see that AI assistance generates large gains in call-handling efﬁciency",
+   "page": 26,
+   "estimand_id": "E51",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "tenure group 5",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure IV"
+   ],
+   "statement": "In Customer Support Chats, AI-assisted agents versus Untreated agents on Resolution rate (RR), for tenure group 5",
+   "check": "page"
+  },
+  {
+   "quote": "finds no economically signiﬁcant change in customer satisfaction",
+   "page": 21,
+   "estimand_id": "E52",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O5",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table III",
+    "Figure I"
+   ],
+   "statement": "In Customer Support Chats, AI-assisted agents versus Untreated agents on Net promoter score (NPS), for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "In Figure III , Panels B–E we show that less skilled agents consistently see the largest gains across our other outcomes as well.",
+   "page": 23,
+   "estimand_id": "E53",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O5",
+   "subgroup": "skill quintile 1",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure III"
+   ],
+   "statement": "In Customer Support Chats, AI-assisted agents versus Untreated agents on Net promoter score (NPS), for skill quintile 1",
+   "check": "page"
+  },
+  {
+   "quote": "In Figure III , Panels B–E we show that less skilled agents consistently see the largest gains across our other outcomes as well.",
+   "page": 23,
+   "estimand_id": "E54",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O5",
+   "subgroup": "skill quintile 2",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure III"
+   ],
+   "statement": "In Customer Support Chats, AI-assisted agents versus Untreated agents on Net promoter score (NPS), for skill quintile 2",
+   "check": "page"
+  },
+  {
+   "quote": "In Figure III , Panels B–E we show that less skilled agents consistently see the largest gains across our other outcomes as well.",
+   "page": 23,
+   "estimand_id": "E55",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O5",
+   "subgroup": "skill quintile 3",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure III"
+   ],
+   "statement": "In Customer Support Chats, AI-assisted agents versus Untreated agents on Net promoter score (NPS), for skill quintile 3",
+   "check": "page"
+  },
+  {
+   "quote": "In Figure III , Panels B–E we show that less skilled agents consistently see the largest gains across our other outcomes as well.",
+   "page": 23,
+   "estimand_id": "E56",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O5",
+   "subgroup": "skill quintile 4",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure III"
+   ],
+   "statement": "In Customer Support Chats, AI-assisted agents versus Untreated agents on Net promoter score (NPS), for skill quintile 4",
+   "check": "page"
+  },
+  {
+   "quote": "In Figure III , Panels B–E we show that less skilled agents consistently see the largest gains across our other outcomes as well.",
+   "page": 23,
+   "estimand_id": "E57",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O5",
+   "subgroup": "skill quintile 5",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure III"
+   ],
+   "statement": "In Customer Support Chats, AI-assisted agents versus Untreated agents on Net promoter score (NPS), for skill quintile 5",
+   "check": "page"
+  },
+  {
+   "quote": "In Figure IV , Panels B–E, we report results for other outcomes. In Panels B and C, we see that AI assistance generates large gains in call-handling efﬁciency",
+   "page": 26,
+   "estimand_id": "E58",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O5",
+   "subgroup": "tenure group 1",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure IV"
+   ],
+   "statement": "In Customer Support Chats, AI-assisted agents versus Untreated agents on Net promoter score (NPS), for tenure group 1",
+   "check": "page"
+  },
+  {
+   "quote": "In Figure IV , Panels B–E, we report results for other outcomes. In Panels B and C, we see that AI assistance generates large gains in call-handling efﬁciency",
+   "page": 26,
+   "estimand_id": "E59",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O5",
+   "subgroup": "tenure group 2",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure IV"
+   ],
+   "statement": "In Customer Support Chats, AI-assisted agents versus Untreated agents on Net promoter score (NPS), for tenure group 2",
+   "check": "page"
+  },
+  {
+   "quote": "In Figure IV , Panels B–E, we report results for other outcomes. In Panels B and C, we see that AI assistance generates large gains in call-handling efﬁciency",
+   "page": 26,
+   "estimand_id": "E60",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O5",
+   "subgroup": "tenure group 3",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure IV"
+   ],
+   "statement": "In Customer Support Chats, AI-assisted agents versus Untreated agents on Net promoter score (NPS), for tenure group 3",
+   "check": "page"
+  },
+  {
+   "quote": "In Figure IV , Panels B–E, we report results for other outcomes. In Panels B and C, we see that AI assistance generates large gains in call-handling efﬁciency",
+   "page": 26,
+   "estimand_id": "E61",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O5",
+   "subgroup": "tenure group 4",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure IV"
+   ],
+   "statement": "In Customer Support Chats, AI-assisted agents versus Untreated agents on Net promoter score (NPS), for tenure group 4",
+   "check": "page"
+  },
+  {
+   "quote": "In Figure IV , Panels B–E, we report results for other outcomes. In Panels B and C, we see that AI assistance generates large gains in call-handling efﬁciency",
+   "page": 26,
+   "estimand_id": "E62",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O5",
+   "subgroup": "tenure group 5",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure IV"
+   ],
+   "statement": "In Customer Support Chats, AI-assisted agents versus Untreated agents on Net promoter score (NPS), for tenure group 5",
+   "check": "page"
+  },
+  {
+   "quote": "Table IV , column (1), access to AI improves the mean customer sentiments",
+   "page": 43,
+   "estimand_id": "E63",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O6",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table IV",
+    "Figure X"
+   ],
+   "statement": "In Customer Support Chats, AI-assisted agents versus Untreated agents on Mean customer sentiment, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "agent sentiments increase by only 0.02 points or about 1% of a standard deviation.",
+   "page": 43,
+   "estimand_id": "E64",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O7",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table IV",
+    "Figure X"
+   ],
+   "statement": "In Customer Support Chats, AI-assisted agents versus Untreated agents on Mean agent sentiment, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "AI assistance generates an almost 25% decline in customer requests to speak to a manager.",
+   "page": 45,
+   "estimand_id": "E65",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O8",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table IV",
+    "Figure X"
+   ],
+   "statement": "In Customer Support Chats, AI-assisted agents versus Untreated agents on Share of chats requesting manager, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "Panel A considers the effect of AI assistance using only post-adoption periods in which the AI system is not affected by a softw are outage.",
+   "page": 33,
+   "estimand_id": "E66",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O9",
+   "subgroup": "non-outage periods",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure VII"
+   ],
+   "statement": "In Customer Support Chats, AI-assisted agents versus Untreated agents on Chat duration, for non-outage periods",
+   "check": "page"
+  },
+  {
+   "quote": "In Panel B, we use the same pretreatment observations, but now restrict to post-adoption periods that are affected by large outages.",
+   "page": 33,
+   "estimand_id": "E67",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O9",
+   "subgroup": "outage periods",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure VII"
+   ],
+   "statement": "In Customer Support Chats, AI-exposed agents during outage versus Untreated agents on Chat duration, for outage periods",
+   "check": "page"
+  },
+  {
+   "quote": "Panel C reveals that workers with high initial adherence to AI recommendations experience signiﬁcant and rapid declines in chat processing times , even during outages",
+   "page": 35,
+   "estimand_id": "E68",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O9",
+   "subgroup": "high initial adherence",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure VII"
+   ],
+   "statement": "In Customer Support Chats, AI-exposed agents during outage versus Untreated agents on Chat duration, for high initial adherence",
+   "check": "page"
+  },
+  {
+   "quote": "Panel D shows no such improvement for workers who frequently deviate from AI suggestions",
+   "page": 35,
+   "estimand_id": "E69",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O9",
+   "subgroup": "low initial adherence",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure VII"
+   ],
+   "statement": "In Customer Support Chats, AI-exposed agents during outage versus Untreated agents on Chat duration, for low initial adherence",
+   "check": "page"
+  },
+  {
+   "quote": "Figure VIII , Panel A shows the average treatment effect of AI assistance based on how common the inquiry is.",
+   "page": 36,
+   "estimand_id": "E70",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O9",
+   "subgroup": "topic frequency quartile 1",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure VIII"
+   ],
+   "statement": "In Customer Support Chats, AI-assisted agents versus Untreated agents on Chat duration, for topic frequency quartile 1",
+   "check": "page"
+  },
+  {
+   "quote": "Figure VIII , Panel A shows the average treatment effect of AI assistance based on how common the inquiry is.",
+   "page": 36,
+   "estimand_id": "E71",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O9",
+   "subgroup": "topic frequency quartile 2",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure VIII"
+   ],
+   "statement": "In Customer Support Chats, AI-assisted agents versus Untreated agents on Chat duration, for topic frequency quartile 2",
+   "check": "page"
+  },
+  {
+   "quote": "Figure VIII , Panel A shows the average treatment effect of AI assistance based on how common the inquiry is.",
+   "page": 36,
+   "estimand_id": "E72",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O9",
+   "subgroup": "topic frequency quartile 3",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure VIII"
+   ],
+   "statement": "In Customer Support Chats, AI-assisted agents versus Untreated agents on Chat duration, for topic frequency quartile 3",
+   "check": "page"
+  },
+  {
+   "quote": "Figure VIII , Panel A shows the average treatment effect of AI assistance based on how common the inquiry is.",
+   "page": 36,
+   "estimand_id": "E73",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O9",
+   "subgroup": "topic frequency quartile 4",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure VIII"
+   ],
+   "statement": "In Customer Support Chats, AI-assisted agents versus Untreated agents on Chat duration, for topic frequency quartile 4",
+   "check": "page"
+  },
+  {
+   "quote": "Figure VIII , Panel B plots the effect of AI assistance on chat duration by quartiles of topic frequency with respect to an individual agent",
+   "page": 38,
+   "estimand_id": "E74",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O9",
+   "subgroup": "agent-specific topic frequency quartile 1",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure VIII"
+   ],
+   "statement": "In Customer Support Chats, AI-assisted agents versus Untreated agents on Chat duration, for agent-specific topic frequency quartile 1",
+   "check": "page"
+  },
+  {
+   "quote": "Figure VIII , Panel B plots the effect of AI assistance on chat duration by quartiles of topic frequency with respect to an individual agent",
+   "page": 38,
+   "estimand_id": "E75",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O9",
+   "subgroup": "agent-specific topic frequency quartile 2",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure VIII"
+   ],
+   "statement": "In Customer Support Chats, AI-assisted agents versus Untreated agents on Chat duration, for agent-specific topic frequency quartile 2",
+   "check": "page"
+  },
+  {
+   "quote": "Figure VIII , Panel B plots the effect of AI assistance on chat duration by quartiles of topic frequency with respect to an individual agent",
+   "page": 38,
+   "estimand_id": "E76",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O9",
+   "subgroup": "agent-specific topic frequency quartile 3",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure VIII"
+   ],
+   "statement": "In Customer Support Chats, AI-assisted agents versus Untreated agents on Chat duration, for agent-specific topic frequency quartile 3",
+   "check": "page"
+  },
+  {
+   "quote": "Figure VIII , Panel B plots the effect of AI assistance on chat duration by quartiles of topic frequency with respect to an individual agent",
+   "page": 38,
+   "estimand_id": "E77",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O9",
+   "subgroup": "agent-specific topic frequency quartile 4",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure VIII"
+   ],
+   "statement": "In Customer Support Chats, AI-assisted agents versus Untreated agents on Chat duration, for agent-specific topic frequency quartile 4",
+   "check": "page"
+  },
+  {
+   "quote": "In Figure IX , Panels A and B we report the accompanying event studies, which show that AI access leads to large improvements in both comprehensibility and native ﬂuency.",
+   "page": 40,
+   "estimand_id": "E78",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O10",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure IX"
+   ],
+   "statement": "In Customer Support Chats, AI-assisted agents versus Untreated agents on Agent comprehensibility, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "F inally, in F igure IX , P anels C and D , we report separate coefﬁcients for U.S.- and Philippines-based workers.",
+   "page": 41,
+   "estimand_id": "E79",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O10",
+   "subgroup": "U.S.-based workers",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure IX"
+   ],
+   "statement": "In Customer Support Chats, AI-assisted agents versus Untreated agents on Agent comprehensibility, for U.S.-based workers",
+   "check": "page"
+  },
+  {
+   "quote": "F inally, in F igure IX , P anels C and D , we report separate coefﬁcients for U.S.- and Philippines-based workers.",
+   "page": 41,
+   "estimand_id": "E80",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O10",
+   "subgroup": "Philippines-based workers",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure IX"
+   ],
+   "statement": "In Customer Support Chats, AI-assisted agents versus Untreated agents on Agent comprehensibility, for Philippines-based workers",
+   "check": "page"
+  },
+  {
+   "quote": "In Figure IX , Panels A and B we report the accompanying event studies, which show that AI access leads to large improvements in both comprehensibility and native ﬂuency.",
+   "page": 40,
+   "estimand_id": "E81",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O11",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure IX"
+   ],
+   "statement": "In Customer Support Chats, AI-assisted agents versus Untreated agents on Native fluency, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "F inally, in F igure IX , P anels C and D , we report separate coefﬁcients for U.S.- and Philippines-based workers.",
+   "page": 41,
+   "estimand_id": "E82",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O11",
+   "subgroup": "U.S.-based workers",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure IX"
+   ],
+   "statement": "In Customer Support Chats, AI-assisted agents versus Untreated agents on Native fluency, for U.S.-based workers",
+   "check": "page"
+  },
+  {
+   "quote": "F inally, in F igure IX , P anels C and D , we report separate coefﬁcients for U.S.- and Philippines-based workers.",
+   "page": 41,
+   "estimand_id": "E83",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O11",
+   "subgroup": "Philippines-based workers",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure IX"
+   ],
+   "statement": "In Customer Support Chats, AI-assisted agents versus Untreated agents on Native fluency, for Philippines-based workers",
+   "check": "page"
+  },
+  {
+   "quote": "We compare attrition rates between AI-assisted agents and untreated agents with equal tenure.",
+   "page": 46,
+   "estimand_id": "E84",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O12",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Customer Support Chats, AI-assisted agents versus Untreated agents on Attrition, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "access to AI assistance is associated with the strongest reductions in attrition among newer agents, those with less than six months of experience.",
+   "page": 46,
+   "estimand_id": "E85",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O12",
+   "subgroup": "less than six months of experience",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Customer Support Chats, AI-assisted agents versus Untreated agents on Attrition, for less than six months of experience",
+   "check": "page"
+  },
+  {
+   "quote": "After AI deployment, the similarity of agents’ text drops. ... consistent with the idea that AI assistance changes the content of agents’ messages",
+   "page": 41,
+   "estimand_id": "E86",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O13",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Customer Support Chats, AI-assisted agents versus Untreated agents on Within-agent textual similarity, for full sample",
+   "check": "fragments"
+  },
+  {
+   "quote": "Lower-skill agents experience greater textual change after AI adoption, relative to top performers.",
+   "page": 41,
+   "estimand_id": "E87",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O13",
+   "subgroup": "lower-skill agents",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Customer Support Chats, AI-assisted agents versus Untreated agents on Within-agent textual similarity, for lower-skill agents",
+   "check": "page"
+  },
+  {
+   "quote": "Lower-skill agents experience greater textual change after AI adoption, relative to top performers.",
+   "page": 41,
+   "estimand_id": "E88",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O13",
+   "subgroup": "top performers",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Customer Support Chats, AI-assisted agents versus Untreated agents on Within-agent textual similarity, for top performers",
+   "check": "page"
+  },
+  {
+   "quote": "Without AI, high- and low-productivity workers show a moderate level of similarity... After AI adoption, text similarity between high- and low-skill workers begins increasing",
+   "page": 42,
+   "estimand_id": "E89",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O14",
+   "subgroup": "high- and low-skill workers",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Customer Support Chats, AI-assisted agents versus Untreated agents on Across-agent textual similarity, for high- and low-skill workers",
+   "check": "fragments"
+  },
+  {
+   "quote": "In Online Appendix Figure A.VI, we plot these curves for other outcomes. We see clear evidence that the experience curve for always-treated agents is steeper for handle time, chats per hour, and resolution rates (Panels A–C).",
+   "page": 27,
+   "estimand_id": "E90",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "always-treated cohort",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Customer Support Chats, AI-assisted agents versus Untreated agents on Average handle time (AHT), for always-treated cohort",
+   "check": "other_page"
+  },
+  {
+   "quote": "In Online Appendix Figure A.VI, we plot these curves for other outcomes. We see clear evidence that the experience curve for always-treated agents is steeper for handle time, chats per hour, and resolution rates (Panels A–C).",
+   "page": 27,
+   "estimand_id": "E91",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "mid-tenure treated cohort",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Customer Support Chats, AI-assisted agents versus Untreated agents on Average handle time (AHT), for mid-tenure treated cohort",
+   "check": "other_page"
+  },
+  {
+   "quote": "In Online Appendix Figure A.VI, we plot these curves for other outcomes. We see clear evidence that the experience curve for always-treated agents is steeper for handle time, chats per hour, and resolution rates (Panels A–C).",
+   "page": 27,
+   "estimand_id": "E92",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "always-treated cohort",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Customer Support Chats, AI-assisted agents versus Untreated agents on Chats per hour (CPH), for always-treated cohort",
+   "check": "other_page"
+  },
+  {
+   "quote": "In Online Appendix Figure A.VI, we plot these curves for other outcomes. We see clear evidence that the experience curve for always-treated agents is steeper for handle time, chats per hour, and resolution rates (Panels A–C).",
+   "page": 27,
+   "estimand_id": "E93",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "mid-tenure treated cohort",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Customer Support Chats, AI-assisted agents versus Untreated agents on Chats per hour (CPH), for mid-tenure treated cohort",
+   "check": "other_page"
+  },
+  {
+   "quote": "In Online Appendix Figure A.VI, we plot these curves for other outcomes. We see clear evidence that the experience curve for always-treated agents is steeper for handle time, chats per hour, and resolution rates (Panels A–C).",
+   "page": 27,
+   "estimand_id": "E94",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "always-treated cohort",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Customer Support Chats, AI-assisted agents versus Untreated agents on Resolution rate (RR), for always-treated cohort",
+   "check": "other_page"
+  },
+  {
+   "quote": "In Online Appendix Figure A.VI, we plot these curves for other outcomes. We see clear evidence that the experience curve for always-treated agents is steeper for handle time, chats per hour, and resolution rates (Panels A–C).",
+   "page": 27,
+   "estimand_id": "E95",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "mid-tenure treated cohort",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Customer Support Chats, AI-assisted agents versus Untreated agents on Resolution rate (RR), for mid-tenure treated cohort",
+   "check": "other_page"
+  },
+  {
+   "quote": "In Online Appendix Figure A.VI, we plot these curves for other outcomes. We see clear evidence that the experience curve for always-treated agents is steeper for handle time, chats per hour, and resolution rates (Panels A–C).",
+   "page": 27,
+   "estimand_id": "E96",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O5",
+   "subgroup": "always-treated cohort",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Customer Support Chats, AI-assisted agents versus Untreated agents on Net promoter score (NPS), for always-treated cohort",
+   "check": "other_page"
+  },
+  {
+   "quote": "In Online Appendix Figure A.VI, we plot these curves for other outcomes. We see clear evidence that the experience curve for always-treated agents is steeper for handle time, chats per hour, and resolution rates (Panels A–C).",
+   "page": 27,
+   "estimand_id": "E97",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O5",
+   "subgroup": "mid-tenure treated cohort",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Customer Support Chats, AI-assisted agents versus Untreated agents on Net promoter score (NPS), for mid-tenure treated cohort",
+   "check": "other_page"
+  }
+ ]
+}

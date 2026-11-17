@@ -1,0 +1,2772 @@
+{
+ "tasks": [
+  {
+   "quote": "Our experimental evaluation draws on 1,126 questions corresponding to 407 unique events—the 454 events in our collection minus those associated with only a single market.",
+   "page": 29,
+   "task_id": "T1",
+   "name": "Forecasting the outcome of prediction markets",
+   "description": "Forecasting questions retrieved from Kalshi, where the model predicts the probability of a market resolving to Yes, using various prompting strategies and context snapshots.",
+   "sample": "1,126 questions corresponding to 407 unique events",
+   "check": "page"
+  },
+  {
+   "quote": "We use a sample of 1,082 questions associated with 395 distinct events, each accompanied by at least three context snapshots.",
+   "page": 31,
+   "task_id": "T2",
+   "name": "Forecasting with single vs ensemble context snapshots",
+   "description": "Forecasting questions retrieved from Kalshi to examine the effects of ensembling multiple context snapshots.",
+   "sample": "1,082 questions associated with 395 distinct events",
+   "check": "page"
+  },
+  {
+   "quote": "This resulted in a final sample of 367 valid participants.",
+   "page": 55,
+   "task_id": "T3",
+   "name": "Writing a short romance story",
+   "description": "Producing a 150-250 word romance story under four conditions: writing from scratch, revising an AI draft, selecting an AI draft, or computer-generated.",
+   "sample": "367 valid participants recruited through Prolific",
+   "check": "page"
+  },
+  {
+   "quote": "Of these, 268,940 users exhibited valid question activity—hereafter referred to as question askers. Similarly, 259,397 users demonstrated valid answer activity",
+   "page": 76,
+   "task_id": "T4",
+   "name": "Stack Overflow Participation",
+   "description": "Asking and answering questions on Stack Overflow before and after the public release of ChatGPT.",
+   "sample": "268,940 question askers and 259,397 answer contributors",
+   "check": "page"
+  }
+ ],
+ "arms": [
+  {
+   "quote": "Models. We compare these conditions using both the OpenAI GPT-5 and GPT-4o models.",
+   "page": 29,
+   "arm_id": "C",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "GPT-4o",
+   "is_reference": true,
+   "control_type": "other_ai",
+   "treatment": "GPT-4o model",
+   "sample": "Forecasting questions",
+   "n": 1126,
+   "n_quote": "Our experimental evaluation draws on 1,126 questions",
+   "n_page": 29,
+   "check": "page",
+   "n_check": "page"
+  },
+  {
+   "quote": "Models. We compare these conditions using both the OpenAI GPT-5 and GPT-4o models.",
+   "page": 29,
+   "arm_id": "T1",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "GPT-5",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "GPT-5 model",
+   "sample": "Forecasting questions",
+   "n": 1126,
+   "n_quote": "Our experimental evaluation draws on 1,126 questions",
+   "n_page": 29,
+   "check": "page",
+   "n_check": "page"
+  },
+  {
+   "quote": "Market-level prompting includes only the metadata for a single market... event-level prompting incorporates the broader context of the entire event",
+   "page": 29,
+   "arm_id": "C2",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Event-level prompting",
+   "is_reference": true,
+   "control_type": "other_ai",
+   "treatment": "Event-level prompting strategy",
+   "sample": "Forecasting questions",
+   "n": 1126,
+   "n_quote": "Our experimental evaluation draws on 1,126 questions",
+   "n_page": 29,
+   "check": "fragments",
+   "n_check": "page"
+  },
+  {
+   "quote": "Market-level prompting includes only the metadata for a single market... event-level prompting incorporates the broader context of the entire event",
+   "page": 29,
+   "arm_id": "T2",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Market-level prompting",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Market-level prompting strategy",
+   "sample": "Forecasting questions",
+   "n": 1126,
+   "n_quote": "Our experimental evaluation draws on 1,126 questions",
+   "n_page": 29,
+   "check": "fragments",
+   "n_check": "page"
+  },
+  {
+   "quote": "we compare the performance of event-level and market-level prompting, both with and without the inclusion of context snapshots.",
+   "page": 29,
+   "arm_id": "C3",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "With context snapshots",
+   "is_reference": true,
+   "control_type": "other_ai",
+   "treatment": "Inclusion of context snapshots",
+   "sample": "Forecasting questions",
+   "n": 1126,
+   "n_quote": "Our experimental evaluation draws on 1,126 questions",
+   "n_page": 29,
+   "check": "page",
+   "n_check": "page"
+  },
+  {
+   "quote": "we compare the performance of event-level and market-level prompting, both with and without the inclusion of context snapshots.",
+   "page": 29,
+   "arm_id": "T3",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Without context snapshots",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Exclusion of context snapshots",
+   "sample": "Forecasting questions",
+   "n": 1126,
+   "n_quote": "Our experimental evaluation draws on 1,126 questions",
+   "n_page": 29,
+   "check": "page",
+   "n_check": "page"
+  },
+  {
+   "quote": "we compare LLM forecasting performance when the model is conditioned on a single snapshot versus multiple snapshots provided together in the prompt.",
+   "page": 30,
+   "arm_id": "C4",
+   "task_ids": [
+    "T2"
+   ],
+   "label": "Single context snapshot",
+   "is_reference": true,
+   "control_type": "other_ai",
+   "treatment": "Prompting with a single context snapshot",
+   "sample": "Forecasting questions",
+   "n": 1082,
+   "n_quote": "We use a sample of 1,082 questions",
+   "n_page": 31,
+   "check": "page",
+   "n_check": "page"
+  },
+  {
+   "quote": "we compare LLM forecasting performance when the model is conditioned on a single snapshot versus multiple snapshots provided together in the prompt.",
+   "page": 30,
+   "arm_id": "T4",
+   "task_ids": [
+    "T2"
+   ],
+   "label": "Ensemble of context snapshots",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Prompting with an ensemble of exactly three context snapshots",
+   "sample": "Forecasting questions",
+   "n": 1082,
+   "n_quote": "We use a sample of 1,082 questions",
+   "n_page": 31,
+   "check": "page",
+   "n_check": "page"
+  },
+  {
+   "quote": "Writing condition: Participants wrote a short romance story entirely from scratch.",
+   "page": 47,
+   "arm_id": "C5",
+   "task_ids": [
+    "T3"
+   ],
+   "label": "Writing",
+   "is_reference": true,
+   "control_type": "no_ai_concurrent",
+   "treatment": "Writing a short romance story from scratch",
+   "sample": "Participants on Prolific",
+   "n": 367,
+   "n_quote": "This resulted in a final sample of 367 valid participants.",
+   "n_page": 55,
+   "check": "page",
+   "n_check": "page"
+  },
+  {
+   "quote": "Revision condition: Participants were shown 10 short romance story drafts generated by an AI system. They selected one draft and revised it to complete the story.",
+   "page": 47,
+   "arm_id": "T5",
+   "task_ids": [
+    "T3"
+   ],
+   "label": "Revision (GPT-2)",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Revising a GPT-2 generated story draft",
+   "sample": "Participants assigned to GPT-2",
+   "n": 125,
+   "n_quote": "395 / 125",
+   "n_page": 57,
+   "check": "page",
+   "n_check": "empty"
+  },
+  {
+   "quote": "Selection condition: Participants were shown 10 AI-generated short romance story drafts and were asked to select one that they judged to be of sufficiently high quality, without making any revisions.",
+   "page": 47,
+   "arm_id": "T6",
+   "task_ids": [
+    "T3"
+   ],
+   "label": "Selection (GPT-2)",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Selecting a GPT-2 generated story draft",
+   "sample": "Participants assigned to GPT-2",
+   "n": 125,
+   "n_quote": "395 / 125",
+   "n_page": 57,
+   "check": "page",
+   "n_check": "empty"
+  },
+  {
+   "quote": "a fourth Computer condition was included, in which the AI system generated short romance stories independently, without any human intervention.",
+   "page": 47,
+   "arm_id": "T7",
+   "task_ids": [
+    "T3"
+   ],
+   "label": "Computer (GPT-2)",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "GPT-2 generating stories independently",
+   "sample": "GPT-2 model runs",
+   "n": 20,
+   "n_quote": "The Computer condition consisted of 60 stories, with 20 stories generated by each of the three models.",
+   "n_page": 48,
+   "check": "page",
+   "n_check": "page"
+  },
+  {
+   "quote": "Revision condition: Participants were shown 10 short romance story drafts generated by an AI system. They selected one draft and revised it to complete the story.",
+   "page": 47,
+   "arm_id": "T8",
+   "task_ids": [
+    "T3"
+   ],
+   "label": "Revision (GPT-3)",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Revising a GPT-3 generated story draft",
+   "sample": "Participants assigned to GPT-3",
+   "n": 126,
+   "n_quote": "398 / 126",
+   "n_page": 57,
+   "check": "page",
+   "n_check": "empty"
+  },
+  {
+   "quote": "Selection condition: Participants were shown 10 AI-generated short romance story drafts and were asked to select one that they judged to be of sufficiently high quality, without making any revisions.",
+   "page": 47,
+   "arm_id": "T9",
+   "task_ids": [
+    "T3"
+   ],
+   "label": "Selection (GPT-3)",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Selecting a GPT-3 generated story draft",
+   "sample": "Participants assigned to GPT-3",
+   "n": 126,
+   "n_quote": "398 / 126",
+   "n_page": 57,
+   "check": "page",
+   "n_check": "empty"
+  },
+  {
+   "quote": "a fourth Computer condition was included, in which the AI system generated short romance stories independently, without any human intervention.",
+   "page": 47,
+   "arm_id": "T10",
+   "task_ids": [
+    "T3"
+   ],
+   "label": "Computer (GPT-3)",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "GPT-3 generating stories independently",
+   "sample": "GPT-3 model runs",
+   "n": 20,
+   "n_quote": "The Computer condition consisted of 60 stories, with 20 stories generated by each of the three models.",
+   "n_page": 48,
+   "check": "page",
+   "n_check": "page"
+  },
+  {
+   "quote": "Revision condition: Participants were shown 10 short romance story drafts generated by an AI system. They selected one draft and revised it to complete the story.",
+   "page": 47,
+   "arm_id": "T11",
+   "task_ids": [
+    "T3"
+   ],
+   "label": "Revision (GPT-4)",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Revising a GPT-4 generated story draft",
+   "sample": "Participants assigned to GPT-4",
+   "n": 116,
+   "n_quote": "368 / 116",
+   "n_page": 57,
+   "check": "page",
+   "n_check": "empty"
+  },
+  {
+   "quote": "Selection condition: Participants were shown 10 AI-generated short romance story drafts and were asked to select one that they judged to be of sufficiently high quality, without making any revisions.",
+   "page": 47,
+   "arm_id": "T12",
+   "task_ids": [
+    "T3"
+   ],
+   "label": "Selection (GPT-4)",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Selecting a GPT-4 generated story draft",
+   "sample": "Participants assigned to GPT-4",
+   "n": 116,
+   "n_quote": "368 / 116",
+   "n_page": 57,
+   "check": "page",
+   "n_check": "empty"
+  },
+  {
+   "quote": "a fourth Computer condition was included, in which the AI system generated short romance stories independently, without any human intervention.",
+   "page": 47,
+   "arm_id": "T13",
+   "task_ids": [
+    "T3"
+   ],
+   "label": "Computer (GPT-4)",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "GPT-4 generating stories independently",
+   "sample": "GPT-4 model runs",
+   "n": 20,
+   "n_quote": "The Computer condition consisted of 60 stories, with 20 stories generated by each of the three models.",
+   "n_page": 48,
+   "check": "page",
+   "n_check": "page"
+  },
+  {
+   "quote": "We then conducted a matched panel comparison... to descriptively compare relative changes in two outcome variables",
+   "page": 70,
+   "arm_id": "C6",
+   "task_ids": [
+    "T4"
+   ],
+   "label": "Pre-ChatGPT",
+   "is_reference": true,
+   "control_type": "no_ai_prior",
+   "treatment": "Pre-ChatGPT baseline",
+   "sample": "Question askers and answer contributors",
+   "n": 394295,
+   "n_quote": "the final dataset comprised 394,295 users.",
+   "n_page": 76,
+   "check": "fragments",
+   "n_check": "page"
+  },
+  {
+   "quote": "The public release of ChatGPT constituted a platform-wide shock affecting all users.",
+   "page": 81,
+   "arm_id": "T14",
+   "task_ids": [
+    "T4"
+   ],
+   "label": "Post-ChatGPT",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Post-ChatGPT period",
+   "sample": "Question askers and answer contributors",
+   "n": 394295,
+   "n_quote": "the final dataset comprised 394,295 users.",
+   "n_page": 76,
+   "check": "page",
+   "n_check": "page"
+  }
+ ],
+ "outcomes": [
+  {
+   "quote": "Since our forecasting questions are binary, we evaluate performance using the Brier score, a standard metric for probabilistic predictions.",
+   "page": 28,
+   "outcome_id": "out_brier",
+   "measure": "Brier score",
+   "unit": "score",
+   "direction": "down",
+   "how_measured": "calculated as the squared difference between the forecasted probability and the actual outcome",
+   "finding_type": "productivity_quality",
+   "measure_kind": "other",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": "brier_score",
+   "check": "page"
+  },
+  {
+   "quote": "Completion times were natural-log transformed prior to analysis to correct positive skew and stabilize variance.",
+   "page": 49,
+   "outcome_id": "out_time",
+   "measure": "Completion time",
+   "unit": "log-seconds",
+   "direction": "down",
+   "how_measured": "duration participants take to complete the story task, log-transformed",
+   "finding_type": "productivity_time",
+   "measure_kind": "duration",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Story quality was evaluated using an LLM-as-a-judge... Stories were assigned scalar scores on a 0–100 scale, with higher scores indicating better overall quality.",
+   "page": 49,
+   "outcome_id": "out_quality",
+   "measure": "Story quality",
+   "unit": "score",
+   "direction": "up",
+   "how_measured": "evaluated on a 0-100 scale using an LLM-as-a-judge",
+   "finding_type": "productivity_quality",
+   "measure_kind": "rating",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "fragments"
+  },
+  {
+   "quote": "Within each experimental cell, diversity was operationalized as the mean pairwise cosine distance between all story embeddings.",
+   "page": 58,
+   "outcome_id": "out_diversity",
+   "measure": "Story diversity",
+   "unit": "cosine distance",
+   "direction": "up",
+   "how_measured": "mean pairwise cosine distance between all story embeddings in that group",
+   "finding_type": "performance_dispersion",
+   "measure_kind": "dispersion",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Volume: the average number of questions or answers posted per user per month.",
+   "page": 83,
+   "outcome_id": "out_q_vol",
+   "measure": "Average monthly questions",
+   "unit": "questions per month",
+   "direction": "up",
+   "how_measured": "the average number of questions posted per user per month",
+   "finding_type": "productivity_time",
+   "measure_kind": "output_count",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Length: the average length of questions or answers in characters.",
+   "page": 83,
+   "outcome_id": "out_q_len",
+   "measure": "Average question length",
+   "unit": "characters",
+   "direction": "neutral",
+   "how_measured": "the average length of questions in characters",
+   "finding_type": "other",
+   "measure_kind": "other",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": "content_length",
+   "measure_kind_proposed": "character_count",
+   "check": "page"
+  },
+  {
+   "quote": "Volume: the average number of questions or answers posted per user per month.",
+   "page": 83,
+   "outcome_id": "out_a_vol",
+   "measure": "Average monthly answers",
+   "unit": "answers per month",
+   "direction": "up",
+   "how_measured": "the average number of answers posted per user per month",
+   "finding_type": "productivity_time",
+   "measure_kind": "output_count",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Length: the average length of questions or answers in characters.",
+   "page": 83,
+   "outcome_id": "out_a_len",
+   "measure": "Average answer length",
+   "unit": "characters",
+   "direction": "neutral",
+   "how_measured": "the average length of answers in characters",
+   "finding_type": "other",
+   "measure_kind": "other",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": "content_length",
+   "measure_kind_proposed": "character_count",
+   "check": "page"
+  }
+ ],
+ "estimands": [
+  {
+   "quote": "Table 1.4: Mixed-effects regression of Brier score on model, prompting strategy, and context snapshot, with random intercepts by market.",
+   "page": 36,
+   "estimand_id": "est_s1_model",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_brier",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 1.4"
+   ],
+   "statement": "In Forecasting the outcome of prediction markets, GPT-5 versus GPT-4o on Brier score, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "Table 1.4: Mixed-effects regression of Brier score on model, prompting strategy, and context snapshot, with random intercepts by market.",
+   "page": 36,
+   "estimand_id": "est_s1_strat",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "out_brier",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 1.4"
+   ],
+   "statement": "In Forecasting the outcome of prediction markets, Market-level prompting versus Event-level prompting on Brier score, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "Table 1.4: Mixed-effects regression of Brier score on model, prompting strategy, and context snapshot, with random intercepts by market.",
+   "page": 36,
+   "estimand_id": "est_s1_ctx",
+   "task_id": "T1",
+   "arm_id": "T3",
+   "vs_arm_id": "C3",
+   "outcome_id": "out_brier",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 1.4"
+   ],
+   "statement": "In Forecasting the outcome of prediction markets, Without context snapshots versus With context snapshots on Brier score, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "Table 1.4: Mixed-effects regression of Brier score on model, prompting strategy, and context snapshot, with random intercepts by market.",
+   "page": 36,
+   "estimand_id": "est_s1_interaction",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "out_brier",
+   "subgroup": "GPT-5 vs GPT-4o",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 1.4"
+   ],
+   "statement": "In Forecasting the outcome of prediction markets, Market-level prompting versus Event-level prompting on Brier score, for GPT-5 vs GPT-4o",
+   "check": "page"
+  },
+  {
+   "quote": "Table 1.5: Pairwise contrasts of prompting strategy within each model (event-level vs. market-level)...",
+   "page": 37,
+   "estimand_id": "est_s1_strat_gpt4o",
+   "task_id": "T1",
+   "arm_id": "C2",
+   "vs_arm_id": "T2",
+   "outcome_id": "out_brier",
+   "subgroup": "GPT-4o",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 1.5"
+   ],
+   "statement": "In Forecasting the outcome of prediction markets, Event-level prompting versus Market-level prompting on Brier score, for GPT-4o",
+   "check": "page"
+  },
+  {
+   "quote": "Table 1.5: Pairwise contrasts of prompting strategy within each model (event-level vs. market-level)...",
+   "page": 37,
+   "estimand_id": "est_s1_strat_gpt5",
+   "task_id": "T1",
+   "arm_id": "C2",
+   "vs_arm_id": "T2",
+   "outcome_id": "out_brier",
+   "subgroup": "GPT-5",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 1.5"
+   ],
+   "statement": "In Forecasting the outcome of prediction markets, Event-level prompting versus Market-level prompting on Brier score, for GPT-5",
+   "check": "page"
+  },
+  {
+   "quote": "Ensembling three context snapshots yielded negligible improvement in mean Brier scores compared to using a single snapshot",
+   "page": 31,
+   "estimand_id": "est_s1_ensemble",
+   "task_id": "T2",
+   "arm_id": "T4",
+   "vs_arm_id": "C4",
+   "outcome_id": "out_brier",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Forecasting with single vs ensemble context snapshots, Ensemble of context snapshots versus Single context snapshot on Brier score, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "Results varied across domains. In Sports, the difference was negligible (0.195 vs. 0.196).",
+   "page": 31,
+   "estimand_id": "est_s1_ens_sports",
+   "task_id": "T2",
+   "arm_id": "T4",
+   "vs_arm_id": "C4",
+   "outcome_id": "out_brier",
+   "subgroup": "Sports domain",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Forecasting with single vs ensemble context snapshots, Ensemble of context snapshots versus Single context snapshot on Brier score, for Sports domain",
+   "check": "page"
+  },
+  {
+   "quote": "In Politics, ensembling reduced the mean Brier score from 0.098 to 0.078",
+   "page": 31,
+   "estimand_id": "est_s1_ens_politics",
+   "task_id": "T2",
+   "arm_id": "T4",
+   "vs_arm_id": "C4",
+   "outcome_id": "out_brier",
+   "subgroup": "Politics domain",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Forecasting with single vs ensemble context snapshots, Ensemble of context snapshots versus Single context snapshot on Brier score, for Politics domain",
+   "check": "page"
+  },
+  {
+   "quote": "A similar pattern was observed in Economics, where the mean Brier score decreased",
+   "page": 31,
+   "estimand_id": "est_s1_ens_econ",
+   "task_id": "T2",
+   "arm_id": "T4",
+   "vs_arm_id": "C4",
+   "outcome_id": "out_brier",
+   "subgroup": "Economics domain",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Forecasting with single vs ensemble context snapshots, Ensemble of context snapshots versus Single context snapshot on Brier score, for Economics domain",
+   "check": "page"
+  },
+  {
+   "quote": "In Entertainment, ensembling slightly increased the mean Brier score",
+   "page": 31,
+   "estimand_id": "est_s1_ens_ent",
+   "task_id": "T2",
+   "arm_id": "T4",
+   "vs_arm_id": "C4",
+   "outcome_id": "out_brier",
+   "subgroup": "Entertainment domain",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Forecasting with single vs ensemble context snapshots, Ensemble of context snapshots versus Single context snapshot on Brier score, for Entertainment domain",
+   "check": "page"
+  },
+  {
+   "quote": "The largest improvement was observed in the remaining domains, where the mean Brier score decreased",
+   "page": 31,
+   "estimand_id": "est_s1_ens_other",
+   "task_id": "T2",
+   "arm_id": "T4",
+   "vs_arm_id": "C4",
+   "outcome_id": "out_brier",
+   "subgroup": "Other domains",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Forecasting with single vs ensemble context snapshots, Ensemble of context snapshots versus Single context snapshot on Brier score, for Other domains",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2.4: Mixed-effects regression estimates for log-completion time (T) and quality (Q) by AI model.",
+   "page": 57,
+   "estimand_id": "est_s2_time_rev2",
+   "task_id": "T3",
+   "arm_id": "T5",
+   "vs_arm_id": "C5",
+   "outcome_id": "out_time",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2.4",
+    "Table 2.7"
+   ],
+   "statement": "In Writing a short romance story, Revision (GPT-2) versus Writing on Completion time, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2.4: Mixed-effects regression estimates for log-completion time (T) and quality (Q) by AI model.",
+   "page": 57,
+   "estimand_id": "est_s2_time_sel2",
+   "task_id": "T3",
+   "arm_id": "T6",
+   "vs_arm_id": "C5",
+   "outcome_id": "out_time",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2.4",
+    "Table 2.7"
+   ],
+   "statement": "In Writing a short romance story, Selection (GPT-2) versus Writing on Completion time, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2.4: Mixed-effects regression estimates for log-completion time (T) and quality (Q) by AI model.",
+   "page": 57,
+   "estimand_id": "est_s2_time_comp2",
+   "task_id": "T3",
+   "arm_id": "T7",
+   "vs_arm_id": "C5",
+   "outcome_id": "out_time",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2.4",
+    "Table 2.7"
+   ],
+   "statement": "In Writing a short romance story, Computer (GPT-2) versus Writing on Completion time, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2.4: Mixed-effects regression estimates for log-completion time (T) and quality (Q) by AI model.",
+   "page": 57,
+   "estimand_id": "est_s2_qual_rev2",
+   "task_id": "T3",
+   "arm_id": "T5",
+   "vs_arm_id": "C5",
+   "outcome_id": "out_quality",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2.4",
+    "Table 2.8"
+   ],
+   "statement": "In Writing a short romance story, Revision (GPT-2) versus Writing on Story quality, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2.4: Mixed-effects regression estimates for log-completion time (T) and quality (Q) by AI model.",
+   "page": 57,
+   "estimand_id": "est_s2_qual_sel2",
+   "task_id": "T3",
+   "arm_id": "T6",
+   "vs_arm_id": "C5",
+   "outcome_id": "out_quality",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2.4",
+    "Table 2.8"
+   ],
+   "statement": "In Writing a short romance story, Selection (GPT-2) versus Writing on Story quality, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2.4: Mixed-effects regression estimates for log-completion time (T) and quality (Q) by AI model.",
+   "page": 57,
+   "estimand_id": "est_s2_qual_comp2",
+   "task_id": "T3",
+   "arm_id": "T7",
+   "vs_arm_id": "C5",
+   "outcome_id": "out_quality",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2.4",
+    "Table 2.8"
+   ],
+   "statement": "In Writing a short romance story, Computer (GPT-2) versus Writing on Story quality, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2.4: Mixed-effects regression estimates for log-completion time (T) and quality (Q) by AI model.",
+   "page": 57,
+   "estimand_id": "est_s2_time_rev3",
+   "task_id": "T3",
+   "arm_id": "T8",
+   "vs_arm_id": "C5",
+   "outcome_id": "out_time",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2.4",
+    "Table 2.7"
+   ],
+   "statement": "In Writing a short romance story, Revision (GPT-3) versus Writing on Completion time, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2.4: Mixed-effects regression estimates for log-completion time (T) and quality (Q) by AI model.",
+   "page": 57,
+   "estimand_id": "est_s2_time_sel3",
+   "task_id": "T3",
+   "arm_id": "T9",
+   "vs_arm_id": "C5",
+   "outcome_id": "out_time",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2.4",
+    "Table 2.7"
+   ],
+   "statement": "In Writing a short romance story, Selection (GPT-3) versus Writing on Completion time, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2.4: Mixed-effects regression estimates for log-completion time (T) and quality (Q) by AI model.",
+   "page": 57,
+   "estimand_id": "est_s2_time_comp3",
+   "task_id": "T3",
+   "arm_id": "T10",
+   "vs_arm_id": "C5",
+   "outcome_id": "out_time",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2.4",
+    "Table 2.7"
+   ],
+   "statement": "In Writing a short romance story, Computer (GPT-3) versus Writing on Completion time, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2.4: Mixed-effects regression estimates for log-completion time (T) and quality (Q) by AI model.",
+   "page": 57,
+   "estimand_id": "est_s2_qual_rev3",
+   "task_id": "T3",
+   "arm_id": "T8",
+   "vs_arm_id": "C5",
+   "outcome_id": "out_quality",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2.4",
+    "Table 2.8"
+   ],
+   "statement": "In Writing a short romance story, Revision (GPT-3) versus Writing on Story quality, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2.4: Mixed-effects regression estimates for log-completion time (T) and quality (Q) by AI model.",
+   "page": 57,
+   "estimand_id": "est_s2_qual_sel3",
+   "task_id": "T3",
+   "arm_id": "T9",
+   "vs_arm_id": "C5",
+   "outcome_id": "out_quality",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2.4",
+    "Table 2.8"
+   ],
+   "statement": "In Writing a short romance story, Selection (GPT-3) versus Writing on Story quality, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2.4: Mixed-effects regression estimates for log-completion time (T) and quality (Q) by AI model.",
+   "page": 57,
+   "estimand_id": "est_s2_qual_comp3",
+   "task_id": "T3",
+   "arm_id": "T10",
+   "vs_arm_id": "C5",
+   "outcome_id": "out_quality",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2.4",
+    "Table 2.8"
+   ],
+   "statement": "In Writing a short romance story, Computer (GPT-3) versus Writing on Story quality, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2.4: Mixed-effects regression estimates for log-completion time (T) and quality (Q) by AI model.",
+   "page": 57,
+   "estimand_id": "est_s2_time_rev4",
+   "task_id": "T3",
+   "arm_id": "T11",
+   "vs_arm_id": "C5",
+   "outcome_id": "out_time",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2.4",
+    "Table 2.7"
+   ],
+   "statement": "In Writing a short romance story, Revision (GPT-4) versus Writing on Completion time, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2.4: Mixed-effects regression estimates for log-completion time (T) and quality (Q) by AI model.",
+   "page": 57,
+   "estimand_id": "est_s2_time_sel4",
+   "task_id": "T3",
+   "arm_id": "T12",
+   "vs_arm_id": "C5",
+   "outcome_id": "out_time",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2.4",
+    "Table 2.7"
+   ],
+   "statement": "In Writing a short romance story, Selection (GPT-4) versus Writing on Completion time, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2.4: Mixed-effects regression estimates for log-completion time (T) and quality (Q) by AI model.",
+   "page": 57,
+   "estimand_id": "est_s2_time_comp4",
+   "task_id": "T3",
+   "arm_id": "T13",
+   "vs_arm_id": "C5",
+   "outcome_id": "out_time",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2.4",
+    "Table 2.7"
+   ],
+   "statement": "In Writing a short romance story, Computer (GPT-4) versus Writing on Completion time, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2.4: Mixed-effects regression estimates for log-completion time (T) and quality (Q) by AI model.",
+   "page": 57,
+   "estimand_id": "est_s2_qual_rev4",
+   "task_id": "T3",
+   "arm_id": "T11",
+   "vs_arm_id": "C5",
+   "outcome_id": "out_quality",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2.4",
+    "Table 2.8"
+   ],
+   "statement": "In Writing a short romance story, Revision (GPT-4) versus Writing on Story quality, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2.4: Mixed-effects regression estimates for log-completion time (T) and quality (Q) by AI model.",
+   "page": 57,
+   "estimand_id": "est_s2_qual_sel4",
+   "task_id": "T3",
+   "arm_id": "T12",
+   "vs_arm_id": "C5",
+   "outcome_id": "out_quality",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2.4",
+    "Table 2.8"
+   ],
+   "statement": "In Writing a short romance story, Selection (GPT-4) versus Writing on Story quality, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2.4: Mixed-effects regression estimates for log-completion time (T) and quality (Q) by AI model.",
+   "page": 57,
+   "estimand_id": "est_s2_qual_comp4",
+   "task_id": "T3",
+   "arm_id": "T13",
+   "vs_arm_id": "C5",
+   "outcome_id": "out_quality",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2.4",
+    "Table 2.8"
+   ],
+   "statement": "In Writing a short romance story, Computer (GPT-4) versus Writing on Story quality, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "To evaluate differences between all pairs of experimental conditions, we computed estimated marginal means (EMMs) for each condition and conducted pairwise comparisons",
+   "page": 50,
+   "estimand_id": "est_s2_time_rev2_sel2",
+   "task_id": "T3",
+   "arm_id": "T5",
+   "vs_arm_id": "T6",
+   "outcome_id": "out_time",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Writing a short romance story, Revision (GPT-2) versus Selection (GPT-2) on Completion time, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "To evaluate differences between all pairs of experimental conditions, we computed estimated marginal means (EMMs) for each condition and conducted pairwise comparisons",
+   "page": 50,
+   "estimand_id": "est_s2_time_rev2_comp2",
+   "task_id": "T3",
+   "arm_id": "T5",
+   "vs_arm_id": "T7",
+   "outcome_id": "out_time",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "human_ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Writing a short romance story, Revision (GPT-2) versus Computer (GPT-2) on Completion time, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "To evaluate differences between all pairs of experimental conditions, we computed estimated marginal means (EMMs) for each condition and conducted pairwise comparisons",
+   "page": 50,
+   "estimand_id": "est_s2_time_sel2_comp2",
+   "task_id": "T3",
+   "arm_id": "T6",
+   "vs_arm_id": "T7",
+   "outcome_id": "out_time",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "human_ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Writing a short romance story, Selection (GPT-2) versus Computer (GPT-2) on Completion time, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "To evaluate differences between all pairs of experimental conditions, we computed estimated marginal means (EMMs) for each condition and conducted pairwise comparisons",
+   "page": 50,
+   "estimand_id": "est_s2_qual_rev2_sel2",
+   "task_id": "T3",
+   "arm_id": "T5",
+   "vs_arm_id": "T6",
+   "outcome_id": "out_quality",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Writing a short romance story, Revision (GPT-2) versus Selection (GPT-2) on Story quality, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "To evaluate differences between all pairs of experimental conditions, we computed estimated marginal means (EMMs) for each condition and conducted pairwise comparisons",
+   "page": 50,
+   "estimand_id": "est_s2_qual_rev2_comp2",
+   "task_id": "T3",
+   "arm_id": "T5",
+   "vs_arm_id": "T7",
+   "outcome_id": "out_quality",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "human_ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Writing a short romance story, Revision (GPT-2) versus Computer (GPT-2) on Story quality, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "To evaluate differences between all pairs of experimental conditions, we computed estimated marginal means (EMMs) for each condition and conducted pairwise comparisons",
+   "page": 50,
+   "estimand_id": "est_s2_qual_sel2_comp2",
+   "task_id": "T3",
+   "arm_id": "T6",
+   "vs_arm_id": "T7",
+   "outcome_id": "out_quality",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "human_ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Writing a short romance story, Selection (GPT-2) versus Computer (GPT-2) on Story quality, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "To evaluate differences between all pairs of experimental conditions, we computed estimated marginal means (EMMs) for each condition and conducted pairwise comparisons",
+   "page": 50,
+   "estimand_id": "est_s2_time_rev3_sel3",
+   "task_id": "T3",
+   "arm_id": "T8",
+   "vs_arm_id": "T9",
+   "outcome_id": "out_time",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Writing a short romance story, Revision (GPT-3) versus Selection (GPT-3) on Completion time, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "To evaluate differences between all pairs of experimental conditions, we computed estimated marginal means (EMMs) for each condition and conducted pairwise comparisons",
+   "page": 50,
+   "estimand_id": "est_s2_time_rev3_comp3",
+   "task_id": "T3",
+   "arm_id": "T8",
+   "vs_arm_id": "T10",
+   "outcome_id": "out_time",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "human_ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Writing a short romance story, Revision (GPT-3) versus Computer (GPT-3) on Completion time, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "To evaluate differences between all pairs of experimental conditions, we computed estimated marginal means (EMMs) for each condition and conducted pairwise comparisons",
+   "page": 50,
+   "estimand_id": "est_s2_time_sel3_comp3",
+   "task_id": "T3",
+   "arm_id": "T9",
+   "vs_arm_id": "T10",
+   "outcome_id": "out_time",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "human_ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Writing a short romance story, Selection (GPT-3) versus Computer (GPT-3) on Completion time, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "To evaluate differences between all pairs of experimental conditions, we computed estimated marginal means (EMMs) for each condition and conducted pairwise comparisons",
+   "page": 50,
+   "estimand_id": "est_s2_qual_sel3_rev3",
+   "task_id": "T3",
+   "arm_id": "T9",
+   "vs_arm_id": "T8",
+   "outcome_id": "out_quality",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Writing a short romance story, Selection (GPT-3) versus Revision (GPT-3) on Story quality, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "To evaluate differences between all pairs of experimental conditions, we computed estimated marginal means (EMMs) for each condition and conducted pairwise comparisons",
+   "page": 50,
+   "estimand_id": "est_s2_qual_rev3_comp3",
+   "task_id": "T3",
+   "arm_id": "T8",
+   "vs_arm_id": "T10",
+   "outcome_id": "out_quality",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "human_ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Writing a short romance story, Revision (GPT-3) versus Computer (GPT-3) on Story quality, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "To evaluate differences between all pairs of experimental conditions, we computed estimated marginal means (EMMs) for each condition and conducted pairwise comparisons",
+   "page": 50,
+   "estimand_id": "est_s2_qual_sel3_comp3",
+   "task_id": "T3",
+   "arm_id": "T9",
+   "vs_arm_id": "T10",
+   "outcome_id": "out_quality",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "human_ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Writing a short romance story, Selection (GPT-3) versus Computer (GPT-3) on Story quality, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "To evaluate differences between all pairs of experimental conditions, we computed estimated marginal means (EMMs) for each condition and conducted pairwise comparisons",
+   "page": 50,
+   "estimand_id": "est_s2_time_rev4_sel4",
+   "task_id": "T3",
+   "arm_id": "T11",
+   "vs_arm_id": "T12",
+   "outcome_id": "out_time",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Writing a short romance story, Revision (GPT-4) versus Selection (GPT-4) on Completion time, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "To evaluate differences between all pairs of experimental conditions, we computed estimated marginal means (EMMs) for each condition and conducted pairwise comparisons",
+   "page": 50,
+   "estimand_id": "est_s2_time_rev4_comp4",
+   "task_id": "T3",
+   "arm_id": "T11",
+   "vs_arm_id": "T13",
+   "outcome_id": "out_time",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "human_ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Writing a short romance story, Revision (GPT-4) versus Computer (GPT-4) on Completion time, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "To evaluate differences between all pairs of experimental conditions, we computed estimated marginal means (EMMs) for each condition and conducted pairwise comparisons",
+   "page": 50,
+   "estimand_id": "est_s2_time_sel4_comp4",
+   "task_id": "T3",
+   "arm_id": "T12",
+   "vs_arm_id": "T13",
+   "outcome_id": "out_time",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "human_ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Writing a short romance story, Selection (GPT-4) versus Computer (GPT-4) on Completion time, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "To evaluate differences between all pairs of experimental conditions, we computed estimated marginal means (EMMs) for each condition and conducted pairwise comparisons",
+   "page": 50,
+   "estimand_id": "est_s2_qual_rev4_sel4",
+   "task_id": "T3",
+   "arm_id": "T11",
+   "vs_arm_id": "T12",
+   "outcome_id": "out_quality",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Writing a short romance story, Revision (GPT-4) versus Selection (GPT-4) on Story quality, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "To evaluate differences between all pairs of experimental conditions, we computed estimated marginal means (EMMs) for each condition and conducted pairwise comparisons",
+   "page": 50,
+   "estimand_id": "est_s2_qual_rev4_comp4",
+   "task_id": "T3",
+   "arm_id": "T11",
+   "vs_arm_id": "T13",
+   "outcome_id": "out_quality",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "human_ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Writing a short romance story, Revision (GPT-4) versus Computer (GPT-4) on Story quality, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "To evaluate differences between all pairs of experimental conditions, we computed estimated marginal means (EMMs) for each condition and conducted pairwise comparisons",
+   "page": 50,
+   "estimand_id": "est_s2_qual_sel4_comp4",
+   "task_id": "T3",
+   "arm_id": "T12",
+   "vs_arm_id": "T13",
+   "outcome_id": "out_quality",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "human_ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Writing a short romance story, Selection (GPT-4) versus Computer (GPT-4) on Story quality, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "We compared diversity across conditions (Writing, Revision, Selection, Computer) within GPT-4 using permutation tests",
+   "page": 58,
+   "estimand_id": "est_s2_div_rev4_write",
+   "task_id": "T3",
+   "arm_id": "T11",
+   "vs_arm_id": "C5",
+   "outcome_id": "out_diversity",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2.5"
+   ],
+   "statement": "In Writing a short romance story, Revision (GPT-4) versus Writing on Story diversity, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "We compared diversity across conditions (Writing, Revision, Selection, Computer) within GPT-4 using permutation tests",
+   "page": 58,
+   "estimand_id": "est_s2_div_sel4_write",
+   "task_id": "T3",
+   "arm_id": "T12",
+   "vs_arm_id": "C5",
+   "outcome_id": "out_diversity",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2.5"
+   ],
+   "statement": "In Writing a short romance story, Selection (GPT-4) versus Writing on Story diversity, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "We compared diversity across conditions (Writing, Revision, Selection, Computer) within GPT-4 using permutation tests",
+   "page": 58,
+   "estimand_id": "est_s2_div_comp4_write",
+   "task_id": "T3",
+   "arm_id": "T13",
+   "vs_arm_id": "C5",
+   "outcome_id": "out_diversity",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2.5"
+   ],
+   "statement": "In Writing a short romance story, Computer (GPT-4) versus Writing on Story diversity, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "We compared diversity across conditions (Writing, Revision, Selection, Computer) within GPT-4 using permutation tests",
+   "page": 58,
+   "estimand_id": "est_s2_div_rev4_sel4",
+   "task_id": "T3",
+   "arm_id": "T11",
+   "vs_arm_id": "T12",
+   "outcome_id": "out_diversity",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2.5"
+   ],
+   "statement": "In Writing a short romance story, Revision (GPT-4) versus Selection (GPT-4) on Story diversity, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "We compared diversity across conditions (Writing, Revision, Selection, Computer) within GPT-4 using permutation tests",
+   "page": 58,
+   "estimand_id": "est_s2_div_rev4_comp4",
+   "task_id": "T3",
+   "arm_id": "T11",
+   "vs_arm_id": "T13",
+   "outcome_id": "out_diversity",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "human_ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2.5"
+   ],
+   "statement": "In Writing a short romance story, Revision (GPT-4) versus Computer (GPT-4) on Story diversity, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "We compared diversity across conditions (Writing, Revision, Selection, Computer) within GPT-4 using permutation tests",
+   "page": 58,
+   "estimand_id": "est_s2_div_comp4_sel4",
+   "task_id": "T3",
+   "arm_id": "T13",
+   "vs_arm_id": "T12",
+   "outcome_id": "out_diversity",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "human_ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2.5"
+   ],
+   "statement": "In Writing a short romance story, Computer (GPT-4) versus Selection (GPT-4) on Story diversity, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "Table 3.5: Matched panel comparison with a DiD-style specification for average monthly questions",
+   "page": 87,
+   "estimand_id": "est_s3_qvol_b1_disciplined",
+   "task_id": "T4",
+   "arm_id": "T14",
+   "vs_arm_id": "C6",
+   "outcome_id": "out_q_vol",
+   "subgroup": "matched reference group for Disciplined Users",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3.5"
+   ],
+   "statement": "In Stack Overflow Participation, Post-ChatGPT versus Pre-ChatGPT on Average monthly questions, for matched reference group for Disciplined Users",
+   "check": "page"
+  },
+  {
+   "quote": "Table 3.5: Matched panel comparison with a DiD-style specification for average monthly questions",
+   "page": 87,
+   "estimand_id": "est_s3_qvol_b2_disciplined",
+   "task_id": "T4",
+   "arm_id": "T14",
+   "vs_arm_id": "C6",
+   "outcome_id": "out_q_vol",
+   "subgroup": "Disciplined Users vs matched reference group",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3.5"
+   ],
+   "statement": "In Stack Overflow Participation, Post-ChatGPT versus Pre-ChatGPT on Average monthly questions, for Disciplined Users vs matched reference group",
+   "check": "page"
+  },
+  {
+   "quote": "Table 3.5: Matched panel comparison with a DiD-style specification for average monthly questions",
+   "page": 87,
+   "estimand_id": "est_s3_qvol_b1_steadfast",
+   "task_id": "T4",
+   "arm_id": "T14",
+   "vs_arm_id": "C6",
+   "outcome_id": "out_q_vol",
+   "subgroup": "matched reference group for Steadfast Contributors",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3.5"
+   ],
+   "statement": "In Stack Overflow Participation, Post-ChatGPT versus Pre-ChatGPT on Average monthly questions, for matched reference group for Steadfast Contributors",
+   "check": "page"
+  },
+  {
+   "quote": "Table 3.5: Matched panel comparison with a DiD-style specification for average monthly questions",
+   "page": 87,
+   "estimand_id": "est_s3_qvol_b2_steadfast",
+   "task_id": "T4",
+   "arm_id": "T14",
+   "vs_arm_id": "C6",
+   "outcome_id": "out_q_vol",
+   "subgroup": "Steadfast Contributors vs matched reference group",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3.5"
+   ],
+   "statement": "In Stack Overflow Participation, Post-ChatGPT versus Pre-ChatGPT on Average monthly questions, for Steadfast Contributors vs matched reference group",
+   "check": "page"
+  },
+  {
+   "quote": "Table 3.5: Matched panel comparison with a DiD-style specification for average monthly questions",
+   "page": 87,
+   "estimand_id": "est_s3_qvol_b1_solution",
+   "task_id": "T4",
+   "arm_id": "T14",
+   "vs_arm_id": "C6",
+   "outcome_id": "out_q_vol",
+   "subgroup": "matched reference group for Solution Seekers",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3.5"
+   ],
+   "statement": "In Stack Overflow Participation, Post-ChatGPT versus Pre-ChatGPT on Average monthly questions, for matched reference group for Solution Seekers",
+   "check": "page"
+  },
+  {
+   "quote": "Table 3.5: Matched panel comparison with a DiD-style specification for average monthly questions",
+   "page": 87,
+   "estimand_id": "est_s3_qvol_b2_solution",
+   "task_id": "T4",
+   "arm_id": "T14",
+   "vs_arm_id": "C6",
+   "outcome_id": "out_q_vol",
+   "subgroup": "Solution Seekers vs matched reference group",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3.5"
+   ],
+   "statement": "In Stack Overflow Participation, Post-ChatGPT versus Pre-ChatGPT on Average monthly questions, for Solution Seekers vs matched reference group",
+   "check": "page"
+  },
+  {
+   "quote": "Table 3.5: Matched panel comparison with a DiD-style specification for average monthly questions",
+   "page": 87,
+   "estimand_id": "est_s3_qvol_b1_thread",
+   "task_id": "T4",
+   "arm_id": "T14",
+   "vs_arm_id": "C6",
+   "outcome_id": "out_q_vol",
+   "subgroup": "matched reference group for Thread Revivers",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3.5"
+   ],
+   "statement": "In Stack Overflow Participation, Post-ChatGPT versus Pre-ChatGPT on Average monthly questions, for matched reference group for Thread Revivers",
+   "check": "page"
+  },
+  {
+   "quote": "Table 3.5: Matched panel comparison with a DiD-style specification for average monthly questions",
+   "page": 87,
+   "estimand_id": "est_s3_qvol_b2_thread",
+   "task_id": "T4",
+   "arm_id": "T14",
+   "vs_arm_id": "C6",
+   "outcome_id": "out_q_vol",
+   "subgroup": "Thread Revivers vs matched reference group",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3.5"
+   ],
+   "statement": "In Stack Overflow Participation, Post-ChatGPT versus Pre-ChatGPT on Average monthly questions, for Thread Revivers vs matched reference group",
+   "check": "page"
+  },
+  {
+   "quote": "Table 3.5: Matched panel comparison with a DiD-style specification for average monthly questions",
+   "page": 87,
+   "estimand_id": "est_s3_qvol_b1_lowfeed",
+   "task_id": "T4",
+   "arm_id": "T14",
+   "vs_arm_id": "C6",
+   "outcome_id": "out_q_vol",
+   "subgroup": "matched reference group for Low-Feedback Answerers",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3.5"
+   ],
+   "statement": "In Stack Overflow Participation, Post-ChatGPT versus Pre-ChatGPT on Average monthly questions, for matched reference group for Low-Feedback Answerers",
+   "check": "page"
+  },
+  {
+   "quote": "Table 3.5: Matched panel comparison with a DiD-style specification for average monthly questions",
+   "page": 87,
+   "estimand_id": "est_s3_qvol_b2_lowfeed",
+   "task_id": "T4",
+   "arm_id": "T14",
+   "vs_arm_id": "C6",
+   "outcome_id": "out_q_vol",
+   "subgroup": "Low-Feedback Answerers vs matched reference group",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3.5"
+   ],
+   "statement": "In Stack Overflow Participation, Post-ChatGPT versus Pre-ChatGPT on Average monthly questions, for Low-Feedback Answerers vs matched reference group",
+   "check": "page"
+  },
+  {
+   "quote": "Table 3.5: Matched panel comparison with a DiD-style specification for average monthly questions",
+   "page": 87,
+   "estimand_id": "est_s3_qvol_b1_postret",
+   "task_id": "T4",
+   "arm_id": "T14",
+   "vs_arm_id": "C6",
+   "outcome_id": "out_q_vol",
+   "subgroup": "matched reference group for Post Retractors",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3.5"
+   ],
+   "statement": "In Stack Overflow Participation, Post-ChatGPT versus Pre-ChatGPT on Average monthly questions, for matched reference group for Post Retractors",
+   "check": "page"
+  },
+  {
+   "quote": "Table 3.5: Matched panel comparison with a DiD-style specification for average monthly questions",
+   "page": 87,
+   "estimand_id": "est_s3_qvol_b2_postret",
+   "task_id": "T4",
+   "arm_id": "T14",
+   "vs_arm_id": "C6",
+   "outcome_id": "out_q_vol",
+   "subgroup": "Post Retractors vs matched reference group",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3.5"
+   ],
+   "statement": "In Stack Overflow Participation, Post-ChatGPT versus Pre-ChatGPT on Average monthly questions, for Post Retractors vs matched reference group",
+   "check": "page"
+  },
+  {
+   "quote": "Table 3.5: Matched panel comparison with a DiD-style specification for average monthly questions",
+   "page": 87,
+   "estimand_id": "est_s3_qvol_b1_viral",
+   "task_id": "T4",
+   "arm_id": "T14",
+   "vs_arm_id": "C6",
+   "outcome_id": "out_q_vol",
+   "subgroup": "matched reference group for Viral Askers",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3.5"
+   ],
+   "statement": "In Stack Overflow Participation, Post-ChatGPT versus Pre-ChatGPT on Average monthly questions, for matched reference group for Viral Askers",
+   "check": "page"
+  },
+  {
+   "quote": "Table 3.5: Matched panel comparison with a DiD-style specification for average monthly questions",
+   "page": 87,
+   "estimand_id": "est_s3_qvol_b2_viral",
+   "task_id": "T4",
+   "arm_id": "T14",
+   "vs_arm_id": "C6",
+   "outcome_id": "out_q_vol",
+   "subgroup": "Viral Askers vs matched reference group",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3.5"
+   ],
+   "statement": "In Stack Overflow Participation, Post-ChatGPT versus Pre-ChatGPT on Average monthly questions, for Viral Askers vs matched reference group",
+   "check": "page"
+  },
+  {
+   "quote": "Table 3.5: Matched panel comparison with a DiD-style specification for average monthly questions",
+   "page": 87,
+   "estimand_id": "est_s3_qvol_b1_expert",
+   "task_id": "T4",
+   "arm_id": "T14",
+   "vs_arm_id": "C6",
+   "outcome_id": "out_q_vol",
+   "subgroup": "matched reference group for Expert Answerers",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3.5"
+   ],
+   "statement": "In Stack Overflow Participation, Post-ChatGPT versus Pre-ChatGPT on Average monthly questions, for matched reference group for Expert Answerers",
+   "check": "page"
+  },
+  {
+   "quote": "Table 3.5: Matched panel comparison with a DiD-style specification for average monthly questions",
+   "page": 87,
+   "estimand_id": "est_s3_qvol_b2_expert",
+   "task_id": "T4",
+   "arm_id": "T14",
+   "vs_arm_id": "C6",
+   "outcome_id": "out_q_vol",
+   "subgroup": "Expert Answerers vs matched reference group",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3.5"
+   ],
+   "statement": "In Stack Overflow Participation, Post-ChatGPT versus Pre-ChatGPT on Average monthly questions, for Expert Answerers vs matched reference group",
+   "check": "page"
+  },
+  {
+   "quote": "Table 3.5: Matched panel comparison with a DiD-style specification for average monthly questions",
+   "page": 87,
+   "estimand_id": "est_s3_qvol_b1_peak",
+   "task_id": "T4",
+   "arm_id": "T14",
+   "vs_arm_id": "C6",
+   "outcome_id": "out_q_vol",
+   "subgroup": "matched reference group for Peak Performers",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3.5"
+   ],
+   "statement": "In Stack Overflow Participation, Post-ChatGPT versus Pre-ChatGPT on Average monthly questions, for matched reference group for Peak Performers",
+   "check": "page"
+  },
+  {
+   "quote": "Table 3.5: Matched panel comparison with a DiD-style specification for average monthly questions",
+   "page": 87,
+   "estimand_id": "est_s3_qvol_b2_peak",
+   "task_id": "T4",
+   "arm_id": "T14",
+   "vs_arm_id": "C6",
+   "outcome_id": "out_q_vol",
+   "subgroup": "Peak Performers vs matched reference group",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3.5"
+   ],
+   "statement": "In Stack Overflow Participation, Post-ChatGPT versus Pre-ChatGPT on Average monthly questions, for Peak Performers vs matched reference group",
+   "check": "page"
+  },
+  {
+   "quote": "Table 3.6: Matched panel comparison with a DiD-style specification for average question length (characters)",
+   "page": 87,
+   "estimand_id": "est_s3_qlen_b1_disciplined",
+   "task_id": "T4",
+   "arm_id": "T14",
+   "vs_arm_id": "C6",
+   "outcome_id": "out_q_len",
+   "subgroup": "matched reference group for Disciplined Users",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3.6"
+   ],
+   "statement": "In Stack Overflow Participation, Post-ChatGPT versus Pre-ChatGPT on Average question length, for matched reference group for Disciplined Users",
+   "check": "page"
+  },
+  {
+   "quote": "Table 3.6: Matched panel comparison with a DiD-style specification for average question length (characters)",
+   "page": 87,
+   "estimand_id": "est_s3_qlen_b2_disciplined",
+   "task_id": "T4",
+   "arm_id": "T14",
+   "vs_arm_id": "C6",
+   "outcome_id": "out_q_len",
+   "subgroup": "Disciplined Users vs matched reference group",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3.6"
+   ],
+   "statement": "In Stack Overflow Participation, Post-ChatGPT versus Pre-ChatGPT on Average question length, for Disciplined Users vs matched reference group",
+   "check": "page"
+  },
+  {
+   "quote": "Table 3.6: Matched panel comparison with a DiD-style specification for average question length (characters)",
+   "page": 87,
+   "estimand_id": "est_s3_qlen_b1_steadfast",
+   "task_id": "T4",
+   "arm_id": "T14",
+   "vs_arm_id": "C6",
+   "outcome_id": "out_q_len",
+   "subgroup": "matched reference group for Steadfast Contributors",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3.6"
+   ],
+   "statement": "In Stack Overflow Participation, Post-ChatGPT versus Pre-ChatGPT on Average question length, for matched reference group for Steadfast Contributors",
+   "check": "page"
+  },
+  {
+   "quote": "Table 3.6: Matched panel comparison with a DiD-style specification for average question length (characters)",
+   "page": 87,
+   "estimand_id": "est_s3_qlen_b2_steadfast",
+   "task_id": "T4",
+   "arm_id": "T14",
+   "vs_arm_id": "C6",
+   "outcome_id": "out_q_len",
+   "subgroup": "Steadfast Contributors vs matched reference group",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3.6"
+   ],
+   "statement": "In Stack Overflow Participation, Post-ChatGPT versus Pre-ChatGPT on Average question length, for Steadfast Contributors vs matched reference group",
+   "check": "page"
+  },
+  {
+   "quote": "Table 3.6: Matched panel comparison with a DiD-style specification for average question length (characters)",
+   "page": 87,
+   "estimand_id": "est_s3_qlen_b1_solution",
+   "task_id": "T4",
+   "arm_id": "T14",
+   "vs_arm_id": "C6",
+   "outcome_id": "out_q_len",
+   "subgroup": "matched reference group for Solution Seekers",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3.6"
+   ],
+   "statement": "In Stack Overflow Participation, Post-ChatGPT versus Pre-ChatGPT on Average question length, for matched reference group for Solution Seekers",
+   "check": "page"
+  },
+  {
+   "quote": "Table 3.6: Matched panel comparison with a DiD-style specification for average question length (characters)",
+   "page": 87,
+   "estimand_id": "est_s3_qlen_b2_solution",
+   "task_id": "T4",
+   "arm_id": "T14",
+   "vs_arm_id": "C6",
+   "outcome_id": "out_q_len",
+   "subgroup": "Solution Seekers vs matched reference group",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3.6"
+   ],
+   "statement": "In Stack Overflow Participation, Post-ChatGPT versus Pre-ChatGPT on Average question length, for Solution Seekers vs matched reference group",
+   "check": "page"
+  },
+  {
+   "quote": "Table 3.6: Matched panel comparison with a DiD-style specification for average question length (characters)",
+   "page": 87,
+   "estimand_id": "est_s3_qlen_b1_thread",
+   "task_id": "T4",
+   "arm_id": "T14",
+   "vs_arm_id": "C6",
+   "outcome_id": "out_q_len",
+   "subgroup": "matched reference group for Thread Revivers",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3.6"
+   ],
+   "statement": "In Stack Overflow Participation, Post-ChatGPT versus Pre-ChatGPT on Average question length, for matched reference group for Thread Revivers",
+   "check": "page"
+  },
+  {
+   "quote": "Table 3.6: Matched panel comparison with a DiD-style specification for average question length (characters)",
+   "page": 87,
+   "estimand_id": "est_s3_qlen_b2_thread",
+   "task_id": "T4",
+   "arm_id": "T14",
+   "vs_arm_id": "C6",
+   "outcome_id": "out_q_len",
+   "subgroup": "Thread Revivers vs matched reference group",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3.6"
+   ],
+   "statement": "In Stack Overflow Participation, Post-ChatGPT versus Pre-ChatGPT on Average question length, for Thread Revivers vs matched reference group",
+   "check": "page"
+  },
+  {
+   "quote": "Table 3.6: Matched panel comparison with a DiD-style specification for average question length (characters)",
+   "page": 87,
+   "estimand_id": "est_s3_qlen_b1_lowfeed",
+   "task_id": "T4",
+   "arm_id": "T14",
+   "vs_arm_id": "C6",
+   "outcome_id": "out_q_len",
+   "subgroup": "matched reference group for Low-Feedback Answerers",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3.6"
+   ],
+   "statement": "In Stack Overflow Participation, Post-ChatGPT versus Pre-ChatGPT on Average question length, for matched reference group for Low-Feedback Answerers",
+   "check": "page"
+  },
+  {
+   "quote": "Table 3.6: Matched panel comparison with a DiD-style specification for average question length (characters)",
+   "page": 87,
+   "estimand_id": "est_s3_qlen_b2_lowfeed",
+   "task_id": "T4",
+   "arm_id": "T14",
+   "vs_arm_id": "C6",
+   "outcome_id": "out_q_len",
+   "subgroup": "Low-Feedback Answerers vs matched reference group",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3.6"
+   ],
+   "statement": "In Stack Overflow Participation, Post-ChatGPT versus Pre-ChatGPT on Average question length, for Low-Feedback Answerers vs matched reference group",
+   "check": "page"
+  },
+  {
+   "quote": "Table 3.6: Matched panel comparison with a DiD-style specification for average question length (characters)",
+   "page": 87,
+   "estimand_id": "est_s3_qlen_b1_postret",
+   "task_id": "T4",
+   "arm_id": "T14",
+   "vs_arm_id": "C6",
+   "outcome_id": "out_q_len",
+   "subgroup": "matched reference group for Post Retractors",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3.6"
+   ],
+   "statement": "In Stack Overflow Participation, Post-ChatGPT versus Pre-ChatGPT on Average question length, for matched reference group for Post Retractors",
+   "check": "page"
+  },
+  {
+   "quote": "Table 3.6: Matched panel comparison with a DiD-style specification for average question length (characters)",
+   "page": 87,
+   "estimand_id": "est_s3_qlen_b2_postret",
+   "task_id": "T4",
+   "arm_id": "T14",
+   "vs_arm_id": "C6",
+   "outcome_id": "out_q_len",
+   "subgroup": "Post Retractors vs matched reference group",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3.6"
+   ],
+   "statement": "In Stack Overflow Participation, Post-ChatGPT versus Pre-ChatGPT on Average question length, for Post Retractors vs matched reference group",
+   "check": "page"
+  },
+  {
+   "quote": "Table 3.6: Matched panel comparison with a DiD-style specification for average question length (characters)",
+   "page": 87,
+   "estimand_id": "est_s3_qlen_b1_viral",
+   "task_id": "T4",
+   "arm_id": "T14",
+   "vs_arm_id": "C6",
+   "outcome_id": "out_q_len",
+   "subgroup": "matched reference group for Viral Askers",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3.6"
+   ],
+   "statement": "In Stack Overflow Participation, Post-ChatGPT versus Pre-ChatGPT on Average question length, for matched reference group for Viral Askers",
+   "check": "page"
+  },
+  {
+   "quote": "Table 3.6: Matched panel comparison with a DiD-style specification for average question length (characters)",
+   "page": 87,
+   "estimand_id": "est_s3_qlen_b2_viral",
+   "task_id": "T4",
+   "arm_id": "T14",
+   "vs_arm_id": "C6",
+   "outcome_id": "out_q_len",
+   "subgroup": "Viral Askers vs matched reference group",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3.6"
+   ],
+   "statement": "In Stack Overflow Participation, Post-ChatGPT versus Pre-ChatGPT on Average question length, for Viral Askers vs matched reference group",
+   "check": "page"
+  },
+  {
+   "quote": "Table 3.6: Matched panel comparison with a DiD-style specification for average question length (characters)",
+   "page": 87,
+   "estimand_id": "est_s3_qlen_b1_expert",
+   "task_id": "T4",
+   "arm_id": "T14",
+   "vs_arm_id": "C6",
+   "outcome_id": "out_q_len",
+   "subgroup": "matched reference group for Expert Answerers",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3.6"
+   ],
+   "statement": "In Stack Overflow Participation, Post-ChatGPT versus Pre-ChatGPT on Average question length, for matched reference group for Expert Answerers",
+   "check": "page"
+  },
+  {
+   "quote": "Table 3.6: Matched panel comparison with a DiD-style specification for average question length (characters)",
+   "page": 87,
+   "estimand_id": "est_s3_qlen_b2_expert",
+   "task_id": "T4",
+   "arm_id": "T14",
+   "vs_arm_id": "C6",
+   "outcome_id": "out_q_len",
+   "subgroup": "Expert Answerers vs matched reference group",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3.6"
+   ],
+   "statement": "In Stack Overflow Participation, Post-ChatGPT versus Pre-ChatGPT on Average question length, for Expert Answerers vs matched reference group",
+   "check": "page"
+  },
+  {
+   "quote": "Table 3.6: Matched panel comparison with a DiD-style specification for average question length (characters)",
+   "page": 87,
+   "estimand_id": "est_s3_qlen_b1_peak",
+   "task_id": "T4",
+   "arm_id": "T14",
+   "vs_arm_id": "C6",
+   "outcome_id": "out_q_len",
+   "subgroup": "matched reference group for Peak Performers",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3.6"
+   ],
+   "statement": "In Stack Overflow Participation, Post-ChatGPT versus Pre-ChatGPT on Average question length, for matched reference group for Peak Performers",
+   "check": "page"
+  },
+  {
+   "quote": "Table 3.6: Matched panel comparison with a DiD-style specification for average question length (characters)",
+   "page": 87,
+   "estimand_id": "est_s3_qlen_b2_peak",
+   "task_id": "T4",
+   "arm_id": "T14",
+   "vs_arm_id": "C6",
+   "outcome_id": "out_q_len",
+   "subgroup": "Peak Performers vs matched reference group",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3.6"
+   ],
+   "statement": "In Stack Overflow Participation, Post-ChatGPT versus Pre-ChatGPT on Average question length, for Peak Performers vs matched reference group",
+   "check": "page"
+  },
+  {
+   "quote": "Table 3.7: Matched panel comparison with a DiD-style specification for average monthly answers",
+   "page": 89,
+   "estimand_id": "est_s3_avol_b1_disciplined",
+   "task_id": "T4",
+   "arm_id": "T14",
+   "vs_arm_id": "C6",
+   "outcome_id": "out_a_vol",
+   "subgroup": "matched reference group for Disciplined Users",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3.7"
+   ],
+   "statement": "In Stack Overflow Participation, Post-ChatGPT versus Pre-ChatGPT on Average monthly answers, for matched reference group for Disciplined Users",
+   "check": "page"
+  },
+  {
+   "quote": "Table 3.7: Matched panel comparison with a DiD-style specification for average monthly answers",
+   "page": 89,
+   "estimand_id": "est_s3_avol_b2_disciplined",
+   "task_id": "T4",
+   "arm_id": "T14",
+   "vs_arm_id": "C6",
+   "outcome_id": "out_a_vol",
+   "subgroup": "Disciplined Users vs matched reference group",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3.7"
+   ],
+   "statement": "In Stack Overflow Participation, Post-ChatGPT versus Pre-ChatGPT on Average monthly answers, for Disciplined Users vs matched reference group",
+   "check": "page"
+  },
+  {
+   "quote": "Table 3.7: Matched panel comparison with a DiD-style specification for average monthly answers",
+   "page": 89,
+   "estimand_id": "est_s3_avol_b1_steadfast",
+   "task_id": "T4",
+   "arm_id": "T14",
+   "vs_arm_id": "C6",
+   "outcome_id": "out_a_vol",
+   "subgroup": "matched reference group for Steadfast Contributors",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3.7"
+   ],
+   "statement": "In Stack Overflow Participation, Post-ChatGPT versus Pre-ChatGPT on Average monthly answers, for matched reference group for Steadfast Contributors",
+   "check": "page"
+  },
+  {
+   "quote": "Table 3.7: Matched panel comparison with a DiD-style specification for average monthly answers",
+   "page": 89,
+   "estimand_id": "est_s3_avol_b2_steadfast",
+   "task_id": "T4",
+   "arm_id": "T14",
+   "vs_arm_id": "C6",
+   "outcome_id": "out_a_vol",
+   "subgroup": "Steadfast Contributors vs matched reference group",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3.7"
+   ],
+   "statement": "In Stack Overflow Participation, Post-ChatGPT versus Pre-ChatGPT on Average monthly answers, for Steadfast Contributors vs matched reference group",
+   "check": "page"
+  },
+  {
+   "quote": "Table 3.7: Matched panel comparison with a DiD-style specification for average monthly answers",
+   "page": 89,
+   "estimand_id": "est_s3_avol_b1_solution",
+   "task_id": "T4",
+   "arm_id": "T14",
+   "vs_arm_id": "C6",
+   "outcome_id": "out_a_vol",
+   "subgroup": "matched reference group for Solution Seekers",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3.7"
+   ],
+   "statement": "In Stack Overflow Participation, Post-ChatGPT versus Pre-ChatGPT on Average monthly answers, for matched reference group for Solution Seekers",
+   "check": "page"
+  },
+  {
+   "quote": "Table 3.7: Matched panel comparison with a DiD-style specification for average monthly answers",
+   "page": 89,
+   "estimand_id": "est_s3_avol_b2_solution",
+   "task_id": "T4",
+   "arm_id": "T14",
+   "vs_arm_id": "C6",
+   "outcome_id": "out_a_vol",
+   "subgroup": "Solution Seekers vs matched reference group",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3.7"
+   ],
+   "statement": "In Stack Overflow Participation, Post-ChatGPT versus Pre-ChatGPT on Average monthly answers, for Solution Seekers vs matched reference group",
+   "check": "page"
+  },
+  {
+   "quote": "Table 3.7: Matched panel comparison with a DiD-style specification for average monthly answers",
+   "page": 89,
+   "estimand_id": "est_s3_avol_b1_thread",
+   "task_id": "T4",
+   "arm_id": "T14",
+   "vs_arm_id": "C6",
+   "outcome_id": "out_a_vol",
+   "subgroup": "matched reference group for Thread Revivers",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3.7"
+   ],
+   "statement": "In Stack Overflow Participation, Post-ChatGPT versus Pre-ChatGPT on Average monthly answers, for matched reference group for Thread Revivers",
+   "check": "page"
+  },
+  {
+   "quote": "Table 3.7: Matched panel comparison with a DiD-style specification for average monthly answers",
+   "page": 89,
+   "estimand_id": "est_s3_avol_b2_thread",
+   "task_id": "T4",
+   "arm_id": "T14",
+   "vs_arm_id": "C6",
+   "outcome_id": "out_a_vol",
+   "subgroup": "Thread Revivers vs matched reference group",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3.7"
+   ],
+   "statement": "In Stack Overflow Participation, Post-ChatGPT versus Pre-ChatGPT on Average monthly answers, for Thread Revivers vs matched reference group",
+   "check": "page"
+  },
+  {
+   "quote": "Table 3.7: Matched panel comparison with a DiD-style specification for average monthly answers",
+   "page": 89,
+   "estimand_id": "est_s3_avol_b1_lowfeed",
+   "task_id": "T4",
+   "arm_id": "T14",
+   "vs_arm_id": "C6",
+   "outcome_id": "out_a_vol",
+   "subgroup": "matched reference group for Low-Feedback Answerers",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3.7"
+   ],
+   "statement": "In Stack Overflow Participation, Post-ChatGPT versus Pre-ChatGPT on Average monthly answers, for matched reference group for Low-Feedback Answerers",
+   "check": "page"
+  },
+  {
+   "quote": "Table 3.7: Matched panel comparison with a DiD-style specification for average monthly answers",
+   "page": 89,
+   "estimand_id": "est_s3_avol_b2_lowfeed",
+   "task_id": "T4",
+   "arm_id": "T14",
+   "vs_arm_id": "C6",
+   "outcome_id": "out_a_vol",
+   "subgroup": "Low-Feedback Answerers vs matched reference group",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3.7"
+   ],
+   "statement": "In Stack Overflow Participation, Post-ChatGPT versus Pre-ChatGPT on Average monthly answers, for Low-Feedback Answerers vs matched reference group",
+   "check": "page"
+  },
+  {
+   "quote": "Table 3.7: Matched panel comparison with a DiD-style specification for average monthly answers",
+   "page": 89,
+   "estimand_id": "est_s3_avol_b1_postret",
+   "task_id": "T4",
+   "arm_id": "T14",
+   "vs_arm_id": "C6",
+   "outcome_id": "out_a_vol",
+   "subgroup": "matched reference group for Post Retractors",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3.7"
+   ],
+   "statement": "In Stack Overflow Participation, Post-ChatGPT versus Pre-ChatGPT on Average monthly answers, for matched reference group for Post Retractors",
+   "check": "page"
+  },
+  {
+   "quote": "Table 3.7: Matched panel comparison with a DiD-style specification for average monthly answers",
+   "page": 89,
+   "estimand_id": "est_s3_avol_b2_postret",
+   "task_id": "T4",
+   "arm_id": "T14",
+   "vs_arm_id": "C6",
+   "outcome_id": "out_a_vol",
+   "subgroup": "Post Retractors vs matched reference group",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3.7"
+   ],
+   "statement": "In Stack Overflow Participation, Post-ChatGPT versus Pre-ChatGPT on Average monthly answers, for Post Retractors vs matched reference group",
+   "check": "page"
+  },
+  {
+   "quote": "Table 3.7: Matched panel comparison with a DiD-style specification for average monthly answers",
+   "page": 89,
+   "estimand_id": "est_s3_avol_b1_viral",
+   "task_id": "T4",
+   "arm_id": "T14",
+   "vs_arm_id": "C6",
+   "outcome_id": "out_a_vol",
+   "subgroup": "matched reference group for Viral Askers",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3.7"
+   ],
+   "statement": "In Stack Overflow Participation, Post-ChatGPT versus Pre-ChatGPT on Average monthly answers, for matched reference group for Viral Askers",
+   "check": "page"
+  },
+  {
+   "quote": "Table 3.7: Matched panel comparison with a DiD-style specification for average monthly answers",
+   "page": 89,
+   "estimand_id": "est_s3_avol_b2_viral",
+   "task_id": "T4",
+   "arm_id": "T14",
+   "vs_arm_id": "C6",
+   "outcome_id": "out_a_vol",
+   "subgroup": "Viral Askers vs matched reference group",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3.7"
+   ],
+   "statement": "In Stack Overflow Participation, Post-ChatGPT versus Pre-ChatGPT on Average monthly answers, for Viral Askers vs matched reference group",
+   "check": "page"
+  },
+  {
+   "quote": "Table 3.7: Matched panel comparison with a DiD-style specification for average monthly answers",
+   "page": 89,
+   "estimand_id": "est_s3_avol_b1_expert",
+   "task_id": "T4",
+   "arm_id": "T14",
+   "vs_arm_id": "C6",
+   "outcome_id": "out_a_vol",
+   "subgroup": "matched reference group for Expert Answerers",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3.7"
+   ],
+   "statement": "In Stack Overflow Participation, Post-ChatGPT versus Pre-ChatGPT on Average monthly answers, for matched reference group for Expert Answerers",
+   "check": "page"
+  },
+  {
+   "quote": "Table 3.7: Matched panel comparison with a DiD-style specification for average monthly answers",
+   "page": 89,
+   "estimand_id": "est_s3_avol_b2_expert",
+   "task_id": "T4",
+   "arm_id": "T14",
+   "vs_arm_id": "C6",
+   "outcome_id": "out_a_vol",
+   "subgroup": "Expert Answerers vs matched reference group",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3.7"
+   ],
+   "statement": "In Stack Overflow Participation, Post-ChatGPT versus Pre-ChatGPT on Average monthly answers, for Expert Answerers vs matched reference group",
+   "check": "page"
+  },
+  {
+   "quote": "Table 3.7: Matched panel comparison with a DiD-style specification for average monthly answers",
+   "page": 89,
+   "estimand_id": "est_s3_avol_b1_peak",
+   "task_id": "T4",
+   "arm_id": "T14",
+   "vs_arm_id": "C6",
+   "outcome_id": "out_a_vol",
+   "subgroup": "matched reference group for Peak Performers",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3.7"
+   ],
+   "statement": "In Stack Overflow Participation, Post-ChatGPT versus Pre-ChatGPT on Average monthly answers, for matched reference group for Peak Performers",
+   "check": "page"
+  },
+  {
+   "quote": "Table 3.7: Matched panel comparison with a DiD-style specification for average monthly answers",
+   "page": 89,
+   "estimand_id": "est_s3_avol_b2_peak",
+   "task_id": "T4",
+   "arm_id": "T14",
+   "vs_arm_id": "C6",
+   "outcome_id": "out_a_vol",
+   "subgroup": "Peak Performers vs matched reference group",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3.7"
+   ],
+   "statement": "In Stack Overflow Participation, Post-ChatGPT versus Pre-ChatGPT on Average monthly answers, for Peak Performers vs matched reference group",
+   "check": "page"
+  },
+  {
+   "quote": "Table 3.8: Matched panel comparison with a DiD-style specification for average answer length (characters)",
+   "page": 89,
+   "estimand_id": "est_s3_alen_b1_disciplined",
+   "task_id": "T4",
+   "arm_id": "T14",
+   "vs_arm_id": "C6",
+   "outcome_id": "out_a_len",
+   "subgroup": "matched reference group for Disciplined Users",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3.8"
+   ],
+   "statement": "In Stack Overflow Participation, Post-ChatGPT versus Pre-ChatGPT on Average answer length, for matched reference group for Disciplined Users",
+   "check": "page"
+  },
+  {
+   "quote": "Table 3.8: Matched panel comparison with a DiD-style specification for average answer length (characters)",
+   "page": 89,
+   "estimand_id": "est_s3_alen_b2_disciplined",
+   "task_id": "T4",
+   "arm_id": "T14",
+   "vs_arm_id": "C6",
+   "outcome_id": "out_a_len",
+   "subgroup": "Disciplined Users vs matched reference group",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3.8"
+   ],
+   "statement": "In Stack Overflow Participation, Post-ChatGPT versus Pre-ChatGPT on Average answer length, for Disciplined Users vs matched reference group",
+   "check": "page"
+  },
+  {
+   "quote": "Table 3.8: Matched panel comparison with a DiD-style specification for average answer length (characters)",
+   "page": 89,
+   "estimand_id": "est_s3_alen_b1_steadfast",
+   "task_id": "T4",
+   "arm_id": "T14",
+   "vs_arm_id": "C6",
+   "outcome_id": "out_a_len",
+   "subgroup": "matched reference group for Steadfast Contributors",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3.8"
+   ],
+   "statement": "In Stack Overflow Participation, Post-ChatGPT versus Pre-ChatGPT on Average answer length, for matched reference group for Steadfast Contributors",
+   "check": "page"
+  },
+  {
+   "quote": "Table 3.8: Matched panel comparison with a DiD-style specification for average answer length (characters)",
+   "page": 89,
+   "estimand_id": "est_s3_alen_b2_steadfast",
+   "task_id": "T4",
+   "arm_id": "T14",
+   "vs_arm_id": "C6",
+   "outcome_id": "out_a_len",
+   "subgroup": "Steadfast Contributors vs matched reference group",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3.8"
+   ],
+   "statement": "In Stack Overflow Participation, Post-ChatGPT versus Pre-ChatGPT on Average answer length, for Steadfast Contributors vs matched reference group",
+   "check": "page"
+  },
+  {
+   "quote": "Table 3.8: Matched panel comparison with a DiD-style specification for average answer length (characters)",
+   "page": 89,
+   "estimand_id": "est_s3_alen_b1_solution",
+   "task_id": "T4",
+   "arm_id": "T14",
+   "vs_arm_id": "C6",
+   "outcome_id": "out_a_len",
+   "subgroup": "matched reference group for Solution Seekers",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3.8"
+   ],
+   "statement": "In Stack Overflow Participation, Post-ChatGPT versus Pre-ChatGPT on Average answer length, for matched reference group for Solution Seekers",
+   "check": "page"
+  },
+  {
+   "quote": "Table 3.8: Matched panel comparison with a DiD-style specification for average answer length (characters)",
+   "page": 89,
+   "estimand_id": "est_s3_alen_b2_solution",
+   "task_id": "T4",
+   "arm_id": "T14",
+   "vs_arm_id": "C6",
+   "outcome_id": "out_a_len",
+   "subgroup": "Solution Seekers vs matched reference group",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3.8"
+   ],
+   "statement": "In Stack Overflow Participation, Post-ChatGPT versus Pre-ChatGPT on Average answer length, for Solution Seekers vs matched reference group",
+   "check": "page"
+  },
+  {
+   "quote": "Table 3.8: Matched panel comparison with a DiD-style specification for average answer length (characters)",
+   "page": 89,
+   "estimand_id": "est_s3_alen_b1_thread",
+   "task_id": "T4",
+   "arm_id": "T14",
+   "vs_arm_id": "C6",
+   "outcome_id": "out_a_len",
+   "subgroup": "matched reference group for Thread Revivers",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3.8"
+   ],
+   "statement": "In Stack Overflow Participation, Post-ChatGPT versus Pre-ChatGPT on Average answer length, for matched reference group for Thread Revivers",
+   "check": "page"
+  },
+  {
+   "quote": "Table 3.8: Matched panel comparison with a DiD-style specification for average answer length (characters)",
+   "page": 89,
+   "estimand_id": "est_s3_alen_b2_thread",
+   "task_id": "T4",
+   "arm_id": "T14",
+   "vs_arm_id": "C6",
+   "outcome_id": "out_a_len",
+   "subgroup": "Thread Revivers vs matched reference group",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3.8"
+   ],
+   "statement": "In Stack Overflow Participation, Post-ChatGPT versus Pre-ChatGPT on Average answer length, for Thread Revivers vs matched reference group",
+   "check": "page"
+  },
+  {
+   "quote": "Table 3.8: Matched panel comparison with a DiD-style specification for average answer length (characters)",
+   "page": 89,
+   "estimand_id": "est_s3_alen_b1_lowfeed",
+   "task_id": "T4",
+   "arm_id": "T14",
+   "vs_arm_id": "C6",
+   "outcome_id": "out_a_len",
+   "subgroup": "matched reference group for Low-Feedback Answerers",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3.8"
+   ],
+   "statement": "In Stack Overflow Participation, Post-ChatGPT versus Pre-ChatGPT on Average answer length, for matched reference group for Low-Feedback Answerers",
+   "check": "page"
+  },
+  {
+   "quote": "Table 3.8: Matched panel comparison with a DiD-style specification for average answer length (characters)",
+   "page": 89,
+   "estimand_id": "est_s3_alen_b2_lowfeed",
+   "task_id": "T4",
+   "arm_id": "T14",
+   "vs_arm_id": "C6",
+   "outcome_id": "out_a_len",
+   "subgroup": "Low-Feedback Answerers vs matched reference group",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3.8"
+   ],
+   "statement": "In Stack Overflow Participation, Post-ChatGPT versus Pre-ChatGPT on Average answer length, for Low-Feedback Answerers vs matched reference group",
+   "check": "page"
+  },
+  {
+   "quote": "Table 3.8: Matched panel comparison with a DiD-style specification for average answer length (characters)",
+   "page": 89,
+   "estimand_id": "est_s3_alen_b1_postret",
+   "task_id": "T4",
+   "arm_id": "T14",
+   "vs_arm_id": "C6",
+   "outcome_id": "out_a_len",
+   "subgroup": "matched reference group for Post Retractors",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3.8"
+   ],
+   "statement": "In Stack Overflow Participation, Post-ChatGPT versus Pre-ChatGPT on Average answer length, for matched reference group for Post Retractors",
+   "check": "page"
+  },
+  {
+   "quote": "Table 3.8: Matched panel comparison with a DiD-style specification for average answer length (characters)",
+   "page": 89,
+   "estimand_id": "est_s3_alen_b2_postret",
+   "task_id": "T4",
+   "arm_id": "T14",
+   "vs_arm_id": "C6",
+   "outcome_id": "out_a_len",
+   "subgroup": "Post Retractors vs matched reference group",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3.8"
+   ],
+   "statement": "In Stack Overflow Participation, Post-ChatGPT versus Pre-ChatGPT on Average answer length, for Post Retractors vs matched reference group",
+   "check": "page"
+  },
+  {
+   "quote": "Table 3.8: Matched panel comparison with a DiD-style specification for average answer length (characters)",
+   "page": 89,
+   "estimand_id": "est_s3_alen_b1_viral",
+   "task_id": "T4",
+   "arm_id": "T14",
+   "vs_arm_id": "C6",
+   "outcome_id": "out_a_len",
+   "subgroup": "matched reference group for Viral Askers",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3.8"
+   ],
+   "statement": "In Stack Overflow Participation, Post-ChatGPT versus Pre-ChatGPT on Average answer length, for matched reference group for Viral Askers",
+   "check": "page"
+  },
+  {
+   "quote": "Table 3.8: Matched panel comparison with a DiD-style specification for average answer length (characters)",
+   "page": 89,
+   "estimand_id": "est_s3_alen_b2_viral",
+   "task_id": "T4",
+   "arm_id": "T14",
+   "vs_arm_id": "C6",
+   "outcome_id": "out_a_len",
+   "subgroup": "Viral Askers vs matched reference group",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3.8"
+   ],
+   "statement": "In Stack Overflow Participation, Post-ChatGPT versus Pre-ChatGPT on Average answer length, for Viral Askers vs matched reference group",
+   "check": "page"
+  },
+  {
+   "quote": "Table 3.8: Matched panel comparison with a DiD-style specification for average answer length (characters)",
+   "page": 89,
+   "estimand_id": "est_s3_alen_b1_expert",
+   "task_id": "T4",
+   "arm_id": "T14",
+   "vs_arm_id": "C6",
+   "outcome_id": "out_a_len",
+   "subgroup": "matched reference group for Expert Answerers",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3.8"
+   ],
+   "statement": "In Stack Overflow Participation, Post-ChatGPT versus Pre-ChatGPT on Average answer length, for matched reference group for Expert Answerers",
+   "check": "page"
+  },
+  {
+   "quote": "Table 3.8: Matched panel comparison with a DiD-style specification for average answer length (characters)",
+   "page": 89,
+   "estimand_id": "est_s3_alen_b2_expert",
+   "task_id": "T4",
+   "arm_id": "T14",
+   "vs_arm_id": "C6",
+   "outcome_id": "out_a_len",
+   "subgroup": "Expert Answerers vs matched reference group",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3.8"
+   ],
+   "statement": "In Stack Overflow Participation, Post-ChatGPT versus Pre-ChatGPT on Average answer length, for Expert Answerers vs matched reference group",
+   "check": "page"
+  },
+  {
+   "quote": "Table 3.8: Matched panel comparison with a DiD-style specification for average answer length (characters)",
+   "page": 89,
+   "estimand_id": "est_s3_alen_b1_peak",
+   "task_id": "T4",
+   "arm_id": "T14",
+   "vs_arm_id": "C6",
+   "outcome_id": "out_a_len",
+   "subgroup": "matched reference group for Peak Performers",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3.8"
+   ],
+   "statement": "In Stack Overflow Participation, Post-ChatGPT versus Pre-ChatGPT on Average answer length, for matched reference group for Peak Performers",
+   "check": "page"
+  },
+  {
+   "quote": "Table 3.8: Matched panel comparison with a DiD-style specification for average answer length (characters)",
+   "page": 89,
+   "estimand_id": "est_s3_alen_b2_peak",
+   "task_id": "T4",
+   "arm_id": "T14",
+   "vs_arm_id": "C6",
+   "outcome_id": "out_a_len",
+   "subgroup": "Peak Performers vs matched reference group",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3.8"
+   ],
+   "statement": "In Stack Overflow Participation, Post-ChatGPT versus Pre-ChatGPT on Average answer length, for Peak Performers vs matched reference group",
+   "check": "page"
+  }
+ ]
+}

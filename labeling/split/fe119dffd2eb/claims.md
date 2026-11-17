@@ -1,6 +1,6 @@
 # The abstract's claims — Whose voice counts? The role of large language models in public commenting (fe119dffd2eb)
 
-Two calls run 2026-11-17 07:03 with gemini-3.1-pro-preview, prompt version de773e57b5; 10,519 input and 7,287 output tokens, about $0.11. The abstract as printed in the PDF (p. 1, anchored); the introduction pp. 1–4 (16,814 characters, ending at heading: Methodology), 90 sentences.
+Two calls run 2026-11-17 13:21 with gemini-3.1-pro-preview, prompt version de773e57b5; 10,519 input and 7,287 output tokens, about $0.11. The abstract as printed in the PDF (p. 1, anchored); the introduction pp. 1–4 (16,814 characters, ending at heading: Methodology), 90 sentences.
 
 10 sentences, 4 results: 0 with a number, 4 without (0 given one by the introduction); 4 restated in the introduction. Against the record: 0 exact, 3 consistent, 1 partial, 0 none; 0/0 stated numbers printed in the mapped estimates.
 

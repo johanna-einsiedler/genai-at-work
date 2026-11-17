@@ -1,0 +1,192 @@
+{
+ "tasks": [
+  {
+   "quote": "In both 2022 and 2023, the final project was about vectors, and one phase of the project was to develop a Python program that could perform various distance calculations.",
+   "page": 3,
+   "task_id": "T1",
+   "name": "Vector Project",
+   "description": "A final team programming project where students developed a Python program with a menu loop to perform geographic coordinate conversion and vector distance calculations.",
+   "sample": "Teams of first-year engineering students enrolled in an introductory course in Fall 2022 and Fall 2023",
+   "check": "page"
+  }
+ ],
+ "arms": [
+  {
+   "quote": "In 2022, students completed the vector project without GenAI support.",
+   "page": 3,
+   "arm_id": "C",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "2022 cohort (Without GenAI)",
+   "is_reference": true,
+   "control_type": "other",
+   "treatment": "Completed the final programming project without any GenAI support.",
+   "sample": "Teams of first-year engineering students in Fall 2022",
+   "n": 107,
+   "n_quote": "Participants were assigned to teams of 3–5 people, and there was a total of N = 107 teams in Fall 2022 and N = 110 teams in Fall 2023.",
+   "n_page": 2,
+   "check": "page",
+   "n_check": "page"
+  },
+  {
+   "quote": "In 2023, the same project was assigned, but students were instructed to use GenAI, with guidance.",
+   "page": 3,
+   "arm_id": "T1",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "2023 cohort (With GenAI)",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Completed the final programming project instructed to use GenAI (ChatGPT) with guided instructions on planning, prompting, and testing.",
+   "sample": "Teams of first-year engineering students in Fall 2023",
+   "n": 110,
+   "n_quote": "Participants were assigned to teams of 3–5 people, and there was a total of N = 107 teams in Fall 2022 and N = 110 teams in Fall 2023.",
+   "n_page": 2,
+   "check": "page",
+   "n_check": "page"
+  }
+ ],
+ "outcomes": [
+  {
+   "quote": "Functionality (4 items, Cronbach’s α = 0.83) measured whether the code successfully executed the required loop, branching, and functions.",
+   "page": 4,
+   "outcome_id": "O1",
+   "measure": "Functionality score",
+   "unit": "scale score (0 to 1)",
+   "direction": "up",
+   "how_measured": "Calculated by averaging individual binary item scores measuring successful execution of code functions.",
+   "finding_type": "productivity_quality",
+   "measure_kind": "pass_rate",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Communication (4 items, Cronbach’s α = 0.75) measured the clarity and correctness of the input and output messages.",
+   "page": 4,
+   "outcome_id": "O2",
+   "measure": "Communication score",
+   "unit": "scale score (0 to 1)",
+   "direction": "up",
+   "how_measured": "Calculated by averaging individual binary item scores measuring clear input instructions and accurate output units.",
+   "finding_type": "productivity_quality",
+   "measure_kind": "pass_rate",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Accuracy (4 items, Cronbach’s α = 0.79) was the correctness of a program’s computational results based on predefined test cases",
+   "page": 4,
+   "outcome_id": "O3",
+   "measure": "Accuracy score",
+   "unit": "scale score (0 to 1)",
+   "direction": "up",
+   "how_measured": "Calculated by averaging individual binary item scores for correctness of calculations under test cases.",
+   "finding_type": "productivity_quality",
+   "measure_kind": "pass_rate",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "The mixed-factorial ANOVA revealed a significant main effect of year... with overall student performance significantly higher in 2023",
+   "page": 5,
+   "outcome_id": "O4",
+   "measure": "Overall programming performance",
+   "unit": "scale score (0 to 1)",
+   "direction": "up",
+   "how_measured": "The combined mean of functionality, communication, and accuracy scores analyzed as a main effect.",
+   "finding_type": "productivity_quality",
+   "measure_kind": "pass_rate",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "fragments"
+  }
+ ],
+ "estimands": [
+  {
+   "quote": "Mean differences in Functionality were not significant (p = 0.449).",
+   "page": 5,
+   "estimand_id": "E1",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 1",
+    "Fig. 2"
+   ],
+   "statement": "In the Vector Project, the 2023 cohort (With GenAI) versus the 2022 cohort (Without GenAI) on Functionality score.",
+   "check": "page"
+  },
+  {
+   "quote": "Accuracy significantly improved from 2022 (M = 0.67, SD = 0.39) to 2023 (M = 0.79, SD = 0.30; p = 0.016), as did Communication (2022: M = 0.78, SD = 0.33; 2023: M = 0.90, SD = 0.20; p = 0.011).",
+   "page": 5,
+   "estimand_id": "E2",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 1",
+    "Fig. 2"
+   ],
+   "statement": "In the Vector Project, the 2023 cohort (With GenAI) versus the 2022 cohort (Without GenAI) on Communication score.",
+   "check": "page"
+  },
+  {
+   "quote": "Accuracy significantly improved from 2022 (M = 0.67, SD = 0.39) to 2023 (M = 0.79, SD = 0.30; p = 0.016)",
+   "page": 5,
+   "estimand_id": "E3",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 1",
+    "Fig. 2"
+   ],
+   "statement": "In the Vector Project, the 2023 cohort (With GenAI) versus the 2022 cohort (Without GenAI) on Accuracy score.",
+   "check": "page"
+  },
+  {
+   "quote": "The mixed-factorial ANOVA revealed a significant main effect of year, F(1, 215) = 10.50, p = 0.001, η²ₚ = 0.047, with overall student performance significantly higher in 2023",
+   "page": 5,
+   "estimand_id": "E4",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In the Vector Project, the 2023 cohort (With GenAI) versus the 2022 cohort (Without GenAI) on overall programming performance.",
+   "check": "page"
+  }
+ ]
+}

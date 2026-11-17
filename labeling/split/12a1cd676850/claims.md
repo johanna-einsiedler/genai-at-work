@@ -1,6 +1,6 @@
 # The abstract's claims — Tracing AI Assistance and AI Agents in Survey Research (12a1cd676850)
 
-Two calls run 2026-11-17 06:53 with gemini-3.1-pro-preview, prompt version de773e57b5; 25,551 input and 4,970 output tokens, about $0.11. The abstract as printed in the PDF (p. 1, label); the introduction pp. 1–10 (19,279 characters, ending at heading: 3 Research Design and Validation Benchma), 127 sentences.
+Two calls run 2026-11-17 12:27 with gemini-3.1-pro-preview, prompt version de773e57b5; 25,551 input and 4,970 output tokens, about $0.11. The abstract as printed in the PDF (p. 1, label); the introduction pp. 1–10 (19,279 characters, ending at heading: 3 Research Design and Validation Benchma), 127 sentences.
 
 10 sentences, 2 results: 0 with a number, 2 without (0 given one by the introduction); 2 restated in the introduction. Against the record: 0 exact, 2 consistent, 0 partial, 0 none; 0/0 stated numbers printed in the mapped estimates.
 

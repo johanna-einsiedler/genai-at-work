@@ -1,0 +1,344 @@
+{
+ "study": {
+  "scale": {
+   "value": "micro",
+   "quote": "our study investigates an OIP for IT entrepreneurs, obtaining a large-scale granular dataset of user-generated works before and after the release of ChatGPT. This dataset provides an opportunity to analyze the heterogeneous responses of IT entrepreneurs to this exogenous change.",
+   "page": 2,
+   "_check": "page"
+  },
+  "research_design": {
+   "value": "natural_experiment",
+   "quote": "Employing a quasi-experimental research design, we use NLP methods to examine the textual content of works and comments, quantifying the impact of ChatGPT’s release on user behavior",
+   "page": 2,
+   "proposed": null,
+   "_check": "page"
+  },
+  "identification_strategy": {
+   "value": "difference_in_differences",
+   "quote": "The availability of a control group allows us to employ the DID method to identify the impact of the release of LLMs on user innovation performance",
+   "page": 9,
+   "proposed": null,
+   "_check": "other_page"
+  },
+  "experimental_design": {
+   "value": "across_person",
+   "quote": "Importantly, the same individual is treated as two “different” individuals in the treatment and control groups",
+   "page": 8,
+   "_check": "other_page"
+  },
+  "unit_of_analysis": {
+   "value": "individual",
+   "quote": "These labels are then aggregated at the user-week level.",
+   "page": 8,
+   "proposed": null,
+   "_check": "page"
+  },
+  "data_source": {
+   "value": [
+    "online_platform_data"
+   ],
+   "quote": "We obtain a dataset by scraping the platform’s show module using the website’s API from June 1, 2021, to May 30, 2023.",
+   "page": 8,
+   "proposed": null,
+   "_check": "other_page"
+  },
+  "period_start_year": {
+   "value": 2021,
+   "quote": "from June 1, 2021, to May 30, 2023",
+   "page": 8,
+   "_check": "other_page"
+  },
+  "period_start_month": 6,
+  "period_end_year": {
+   "value": 2023,
+   "quote": "from June 1, 2021, to May 30, 2023",
+   "page": 8,
+   "_check": "other_page"
+  },
+  "period_end_month": 5,
+  "sample_size": {
+   "value": 11048,
+   "quote": "This dataset encompasses a total of 14,625 works, associated with 11,048 distinct users",
+   "page": 8,
+   "_check": "other_page"
+  },
+  "preregistered": {
+   "value": "not_stated",
+   "quote": "",
+   "page": 1
+  },
+  "incentivized": {
+   "value": "not_stated",
+   "quote": "",
+   "page": 1
+  },
+  "focus_topic": {
+   "value": "productivity",
+   "quote": "In this study, we aim to explore the following research questions:\n(1) How does the introduction of LLMs influence user innovation performance within OIPs?",
+   "page": 2,
+   "proposed": null,
+   "_check": "page"
+  },
+  "focus_topic_secondary": {
+   "value": [
+    "inequality"
+   ],
+   "quote": "underscoring how LLM reduces the inequality in innovation performance among knowledge workers by providing more advantages to users with less experience.",
+   "page": 12,
+   "proposed": null,
+   "_check": "other_page"
+  },
+  "focus_dimension": {
+   "value": [
+    "supply"
+   ],
+   "quote": "Our study extends the research to OIPs, providing important insights into the impact of LLMs on individual innovation performance within OIPs in the new generation AI era.",
+   "page": 5,
+   "_check": "other_page"
+  },
+  "study_notes": null,
+  "confidence": {
+   "design": {
+    "level": "high",
+    "notes": "Clear description of data source and DID method."
+   }
+  }
+ },
+ "tasks": [
+  {
+   "task_id": "T1",
+   "task_name": "Posting works and interactions on Hacker News",
+   "task_label": {
+    "value": "other",
+    "quote": "This platform allows IT entrepreneurs and founders to freely share their creations, such as websites, apps, plugins, and receive feedback and opinions from other users.",
+    "page": 7,
+    "proposed": "developing and sharing IT creations",
+    "_check": "other_page"
+   },
+   "soc_major_group": {
+    "value": "15",
+    "quote": "This platform allows IT entrepreneurs and founders to freely share their creations",
+    "page": 7,
+    "_check": "other_page"
+   },
+   "task_structure": {
+    "value": "open_ended",
+    "quote": "From the readers’ perspective, this study establishes two metrics: (1) Pointsit, (2) Noveltyit.",
+    "page": 8,
+    "_check": "other_page"
+   },
+   "task_embodiment": {
+    "value": "remote",
+    "quote": "Hacker News is an OIP for IT entrepreneurs",
+    "page": 7,
+    "_check": "other_page"
+   },
+   "knowledge_education": {
+    "value": "Users needed programming and technical skills to create IT products, and ability to describe them.",
+    "quote": "This platform allows IT entrepreneurs and founders to freely share their creations, such as websites, apps, plugins",
+    "page": 7,
+    "_check": "other_page"
+   },
+   "goal_path_specification": {
+    "value": "Open-ended goal of creating and sharing IT products to receive upvotes and feedback, without a single right answer.",
+    "quote": "users submit links to their creations, and all other users can vote and comment on them.",
+    "page": 7,
+    "_check": "other_page"
+   },
+   "interdependence": {
+    "value": "Developing a product and describing it involves multiple steps where errors might only surface after deployment and sharing.",
+    "quote": "creations, such as websites, apps, plugins, and receive feedback and opinions from other users.",
+    "page": 7,
+    "_check": "other_page"
+   },
+   "resources_context": {
+    "value": "Users needed their own development tools and environments to create the products prior to sharing them.",
+    "quote": "creations, such as websites, apps, plugins",
+    "page": 7,
+    "_check": "other_page"
+   },
+   "task_notes": null,
+   "arms": [
+    {
+     "arm_id": "C",
+     "arm_label": "Control group",
+     "is_baseline": true,
+     "control_type": {
+      "value": "no_ai_prior",
+      "quote": "The control group consists of 5,892 users who published works during this period",
+      "page": 7,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "users who published works during this period",
+      "quote": "The control group consists of 5,892 users who published works during this period",
+      "page": 7,
+      "_check": "other_page"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "This platform allows IT entrepreneurs and founders to freely share their creations",
+      "page": 7,
+      "proposed": null,
+      "_check": "other_page"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "This platform allows IT entrepreneurs and founders to freely share their creations",
+      "page": 7,
+      "_check": "other_page"
+     },
+     "sample_representativeness": {
+      "value": "population_wide",
+      "quote": "We collected all works published in the “show” module of the platform during the study period",
+      "page": 7,
+      "_check": "other_page"
+     },
+     "countries": {
+      "value": [
+       "online, unspecified"
+      ],
+      "quote": "Hacker News is an OIP for IT entrepreneurs",
+      "page": 7,
+      "_check": "other_page"
+     },
+     "n_arm": {
+      "value": 5892,
+      "quote": "The control group consists of 5,892 users who published works during this period",
+      "page": 7
+     },
+     "arm_description": {
+      "value": "Users publishing works in the control period (June 1, 2021– May 30, 2022).",
+      "quote": "we use data from the same period in the previous year (June 1, 2021– May 30, 2022) as the control group.",
+      "page": 7
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": null,
+      "quote": "",
+      "page": 1
+     },
+     "ai_role": {
+      "value": "none",
+      "quote": "",
+      "page": 1,
+      "proposed": null
+     },
+     "is_agentic": {
+      "value": null,
+      "quote": "",
+      "page": 1
+     },
+     "ai_measure": {
+      "value": null,
+      "quote": "",
+      "page": 1
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Arm clearly defined."
+      }
+     }
+    },
+    {
+     "arm_id": "T1",
+     "arm_label": "Treatment group",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "",
+      "page": 1,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "users who published works between June 1, 2022, and May 30, 2023",
+      "quote": "the treatment group comprises 8,143 users who published works between June 1, 2022, and May 30",
+      "page": 6,
+      "model_quote": "the treatment group comprises 8,143 users who published works between June 1, 2022, and May 30, 2023.",
+      "_check": "snapped"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "This platform allows IT entrepreneurs and founders to freely share their creations",
+      "page": 7,
+      "proposed": null,
+      "_check": "other_page"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "This platform allows IT entrepreneurs and founders to freely share their creations",
+      "page": 7,
+      "_check": "other_page"
+     },
+     "sample_representativeness": {
+      "value": "population_wide",
+      "quote": "We collected all works published in the “show” module of the platform during the study period",
+      "page": 7,
+      "_check": "other_page"
+     },
+     "countries": {
+      "value": [
+       "online, unspecified"
+      ],
+      "quote": "Hacker News is an OIP for IT entrepreneurs",
+      "page": 7,
+      "_check": "other_page"
+     },
+     "n_arm": {
+      "value": 8143,
+      "quote": "the treatment group comprises 8,143 users who published works between June 1, 2022, and May 30, 2023.",
+      "page": 8
+     },
+     "arm_description": {
+      "value": "Users publishing works in the treatment period, which includes the time after the release of ChatGPT.",
+      "quote": "the treatment group comprises 8,143 users who published works between June 1, 2022, and May 30, 2023.",
+      "page": 8
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "ChatGPT",
+      "quote": "The release of ChatGPT on November 30, 2022, has an impact on the innovation performance of IT entrepreneurs on this platform.",
+      "page": 7,
+      "_check": "other_page"
+     },
+     "ai_role": {
+      "value": "open_ended_assistance",
+      "quote": "ChatGPT can provide practical assistance to IT entrepreneurs on this platform by offering innovative advice and helping to implement creative ideas.",
+      "page": 7,
+      "proposed": null,
+      "_check": "other_page"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "ChatGPT can provide practical assistance to IT entrepreneurs on this platform by offering innovative advice and helping to implement creative ideas.",
+      "page": 7,
+      "_check": "other_page"
+     },
+     "ai_measure": {
+      "value": "other",
+      "quote": "The release of ChatGPT on November 30, 2022, has an impact on the innovation performance of IT entrepreneurs on this platform.",
+      "page": 7,
+      "_check": "other_page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Arm clearly defined."
+      }
+     }
+    }
+   ],
+   "confidence": {
+    "task": {
+     "level": "high",
+     "notes": "Task is clearly described."
+    },
+    "complexity": {
+     "level": "medium",
+     "notes": "Assessed from general understanding of software development tasks."
+    }
+   }
+  }
+ ]
+}

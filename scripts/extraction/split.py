@@ -58,6 +58,8 @@ SHORT_A = ("\n\nThe previous answer was too long to return. Answer again with th
            "descriptions of one short sentence, and only the estimands the paper reports a number for.")
 SHORT_C = ("\n\nThe previous answer was too long to return. Answer again with the main estimate of each estimand only (role main), "
            "quotes of at most 25 words, and the orphan numbers summarised as one entry per exhibit.")
+PARTS_ABOVE = 100   # estimands: a longer list is asked for in parts (the answer for more does not fit the model's output)
+PART = 40           # estimands per part; the whole list is shown each time, the part's estimands marked
 
 
 # ------------------------------------------------------------------ the text
@@ -371,7 +373,9 @@ def verify_estimands(es, pages, rpages):
     return es
 
 
-def estimands_text(es):
+def estimands_text(es, active=None):
+    """The pass-a output as pass c reads it. With `active` (estimand ids), each estimand line is marked ► when this
+    request answers it and · when another request does; without it the lines carry no mark."""
     out = ["## Tasks"]
     for t in es.get("tasks") or []:
         out.append(f"- {t['task_id']}: {t['name']} — {t['description']} (sample: {t['sample']})")
@@ -384,7 +388,8 @@ def estimands_text(es):
         out.append(f"- {o['outcome_id']}: {o['measure']} [{o.get('unit')}], class = {o.get('outcome_class')}, better = {o.get('direction')}; {o['how_measured']}")
     out.append("## Estimands")
     for e in es.get("estimands") or []:
-        out.append(f"- {e['estimand_id']}: task {e['task_id']}, {e['arm_id']} vs {e['vs_arm_id']}, outcome {e['outcome_id']}, "
+        mark = "" if active is None else ("► " if e["estimand_id"] in active else "· ")
+        out.append(f"- {mark}{e['estimand_id']}: task {e['task_id']}, {e['arm_id']} vs {e['vs_arm_id']}, outcome {e['outcome_id']}, "
                    f"subgroup: {e['subgroup']}, horizon: {e.get('horizon')}, contrast: {e.get('contrast_type')}, exhibits: {', '.join(e.get('exhibits') or []) or '—'}. {e['statement']}")
     return "\n".join(out)
 
@@ -930,6 +935,10 @@ def review_md(rid, title, ex, es, em, de, rec, quotes, issues, meta):
     if em.get("orphan_numbers"):
         out.append("### Effect estimates in the exhibits that belong to no estimand\n")
         out.append("\n".join(f"- {u['exhibit']}, {u['where']}: {u['seems_to_estimate']}" for u in em["orphan_numbers"]) + "\n")
+    parts = em.get("parts") or []
+    if len(parts) > 1 or any(p.get("short") for p in parts):
+        out.append(f"*Pass c was asked in {len(parts)} request(s) of {', '.join(str(p['estimands']) for p in parts)} estimands"
+                   + ("; the short form (main estimates only) was used" if any(p.get("short") for p in parts) else "") + ".*\n")
     out.append("## d. Study, task and arm variables\n")
     st = rec.get("study") or {}
     out.append(_table(["field", "value"], [[v["field"], _v(st.get(v["field"]))] for v in S.model_fields("study")]) + "\n")
@@ -1064,6 +1073,108 @@ def rescore(rid, title, run_tag=None):
                   usage=old.get("usage"), rescored=True)
 
 
+def estimates_user(title, es, ex, text, active=None, note=None):
+    head = f"# This request\n\n{note}\n\n" if note else ""
+    return (f"{head}Title: {title}\n\n# Pass a: what the paper estimates\n\n{estimands_text(es, active)}\n\n# Pass b: the exhibits as printed\n\n{exhibits_text(ex)}"
+            f"\n\n# The paper (for the role of each estimate only)\n\n{text}")
+
+
+def part_note(n_all, n_active, orphans):
+    return (f"The paper's {n_all} estimands are listed in full below. This request answers the {n_active} marked ►; the others (·) are "
+            "answered in other requests, so give them no estimate and no unmatched entry. Every ► estimand appears once, in `estimates` "
+            "or in `unmatched_estimands`. "
+            + ("List `orphan_numbers` as usual: numbers that belong to none of the listed estimands, marked or not."
+               if orphans else "Leave `orphan_numbers` empty in this request; another request lists them."))
+
+
+def fill_note(n_all, n_active):
+    return (f"A completion. The paper's {n_all} estimands are listed in full below; the {n_active} marked ► were not answered by the "
+            "earlier request(s). Answer them now, each once, in `estimates` or in `unmatched_estimands`; give the others (·) nothing "
+            "and leave `orphan_numbers` empty.")
+
+
+def merge_estimates(answers, ids):
+    """The parts' answers as one: each part's estimates and unmatched entries for its own estimands (an estimate naming
+    an estimand pass a does not have is kept for the check), orphan numbers once per cell, estimate ids made unique."""
+    known = set(ids)
+    em = {"estimates": [], "unmatched_estimands": [], "orphan_numbers": []}
+    seen_orphan, seen_id = set(), {}
+    for part_ids, ans in answers:
+        allowed = set(part_ids)
+        for e in ans.get("estimates") or []:
+            if e.get("estimand_id") in allowed or e.get("estimand_id") not in known:
+                em["estimates"].append(e)
+        for u in ans.get("unmatched_estimands") or []:
+            if u.get("estimand_id") in allowed:
+                em["unmatched_estimands"].append(u)
+        for o in ans.get("orphan_numbers") or []:
+            k = (o.get("exhibit"), o.get("where"))
+            if k not in seen_orphan:
+                seen_orphan.add(k); em["orphan_numbers"].append(o)
+    for e in em["estimates"]:
+        eid = e.get("estimate_id")
+        if eid in seen_id:
+            seen_id[eid] += 1; e["estimate_id"] = f"{eid}.{seen_id[eid]}"
+        else:
+            seen_id[eid] = 1
+    return em
+
+
+def covered(em):
+    return {e.get("estimand_id") for e in em.get("estimates") or []} | {u.get("estimand_id") for u in em.get("unmatched_estimands") or []}
+
+
+def run_estimates(cache, client, key, title, es, ex, text, model):
+    """Pass c. One request when the paper has at most PARTS_ABOVE estimands; above that, parts of PART estimands,
+    the whole list shown each time with the part's estimands marked and the orphan numbers asked in the first part
+    only. A request whose answer does not fit is asked again in two halves (the short form only for a handful of
+    estimands). Estimands no answer mentions are asked for once more (a completion); those still missing are written
+    as unmatched, "not answered", so that nothing is dropped silently. Returns the merged answer, with `parts`
+    listing the requests, and the cache keys used."""
+    ids = [e["estimand_id"] for e in es.get("estimands") or []]
+    keys, parts = [], []
+
+    def ask(k, active, note, orphans):
+        n_active = len(active) if active is not None else len(ids)
+        allow_short = n_active <= 8
+        try:
+            ans = cached_call(cache, client, k, estimates_prompt(), estimates_user(title, es, ex, text, active, note), ESTIMATES_SCHEMA,
+                              model=model, max_tokens=MAX_OUT, on_truncated=(lambda u: u + SHORT_C) if allow_short else None)
+        except RuntimeError as e:
+            if "truncated" not in str(e) or n_active <= 8:
+                raise
+            act = list(active) if active is not None else list(ids)
+            half = len(act) // 2
+            print(f"  c estimates: the answer for {n_active} estimands did not fit; asked in two halves", flush=True)
+            return (ask(f"{k}a", act[:half], part_note(len(ids), half, orphans), orphans)
+                    + ask(f"{k}b", act[half:], part_note(len(ids), len(act) - half, False), False))
+        keys.append(k)
+        parts.append({"key": k, "estimands": n_active, "short": bool((cache.get(k) or {}).get("short"))})
+        return [(list(active) if active is not None else list(ids), ans)]
+
+    if len(ids) <= PARTS_ABOVE:
+        answers = ask(key, None, None, True)
+    else:
+        n = -(-len(ids) // PART)
+        answers = []
+        for i in range(n):
+            chunk = ids[i * PART:(i + 1) * PART]
+            answers += ask(f"{key}:part={i + 1}/{n}", chunk, part_note(len(ids), len(chunk), i == 0), i == 0)
+    em = merge_estimates(answers, ids)
+    missing = [i for i in ids if i not in covered(em)]
+    if missing:
+        n = -(-len(missing) // PART)
+        print(f"  c estimates: {len(missing)} estimands not answered; asked once more in {n} request(s)", flush=True)
+        for i in range(n):
+            chunk = missing[i * PART:(i + 1) * PART]
+            answers += ask(f"{key}:fill={i + 1}/{n}", chunk, fill_note(len(ids), len(chunk)), False)
+        em = merge_estimates(answers, ids)
+        for i in [i for i in ids if i not in covered(em)]:
+            em["unmatched_estimands"].append({"estimand_id": i, "reason": "other", "why": "not answered by the model (asked twice)"})
+    em["parts"] = parts
+    return em, keys
+
+
 def run(rid, title, client, model=MODEL, run_tag=None, rerun=("b", "a", "c", "d")):
     """One paper through the four passes. With run_tag, the passes in `rerun` are called again under a cache key
     suffixed ":run=<tag>" (an independent sample of the model's answer, same prompt), the other passes are
@@ -1083,11 +1194,14 @@ def run(rid, title, client, model=MODEL, run_tag=None, rerun=("b", "a", "c", "d"
     out = primary / "runs" / run_tag if run_tag else primary
 
     def load_primary(name):
-        """A pass not rerun: the run's own earlier output when it has one (so `--rerun d` keeps the run's own
-        exhibits, estimands and estimates), else the primary run's."""
+        """A pass not rerun: the run's own earlier output when the run answered that pass itself (the cache holds a
+        key with the run's suffix for it, so a second chain keeps its own exhibits, estimands and estimates), else
+        the primary run's as it stands now."""
         if not run_tag:
             return None
-        for f in (out / f"{name}.json", primary / f"{name}.json"):
+        base = {"exhibits": "exhibits:1", "estimands": "estimands:1", "estimates": "estimates:1", "design": f"design:{design_hash()}"}[name] + sfx
+        own = any(k == base or k.startswith(base + ":") for k in cache.calls)
+        for f in ([out / f"{name}.json"] if own else []) + [primary / f"{name}.json"]:
             if f.exists():
                 return json.loads(f.read_text(encoding="utf-8"))
         return None
@@ -1117,14 +1231,12 @@ def run(rid, title, client, model=MODEL, run_tag=None, rerun=("b", "a", "c", "d"
     # c: the estimates
     em = load_primary("estimates") if "c" not in rerun else None
     if em is None:
-        keys["c"] = "estimates:1" + (sfx if "c" in rerun else "")
-        em = cached_call(cache, client, keys["c"], estimates_prompt(),
-                         f"Title: {title}\n\n# Pass a: what the paper estimates\n\n{estimands_text(es)}\n\n# Pass b: the exhibits as printed\n\n{exhibits_text(ex)}"
-                         f"\n\n# The paper (for the role of each estimate only)\n\n{text}",
-                         ESTIMATES_SCHEMA, model=model, max_tokens=MAX_OUT, on_truncated=lambda u: u + SHORT_C)
+        em, keys["c"] = run_estimates(cache, client, "estimates:1" + (sfx if "c" in rerun else ""), title, es, ex, text, model)
         verify_estimates(em, pages, rpages)
+    parts = em.get("parts") or []
+    how = (f"; {len(parts)} requests" if len(parts) > 1 else "") + ("; short form" if any(p.get("short") for p in parts) else "")
     print(f"  c estimates: {len(em.get('estimates') or [])} estimates ({sum(1 for x in em.get('estimates') or [] if x.get('role') == 'main')} main), "
-          f"{len(em.get('unmatched_estimands') or [])} estimands unmatched, {len(em.get('orphan_numbers') or [])} orphan numbers {time.time() - t0:.0f}s", flush=True)
+          f"{len(em.get('unmatched_estimands') or [])} estimands unmatched, {len(em.get('orphan_numbers') or [])} orphan numbers{how} {time.time() - t0:.0f}s", flush=True)
     # d: the design
     de = load_primary("design") if "d" not in rerun else None
     if de is None:
@@ -1134,7 +1246,7 @@ def run(rid, title, client, model=MODEL, run_tag=None, rerun=("b", "a", "c", "d"
                          DESIGN_SCHEMA, model=model, max_tokens=MAX_OUT)
     print(f"  d design: {len(de.get('tasks') or [])} tasks filled {time.time() - t0:.0f}s", flush=True)
     usage = {}
-    for k in keys.values():
+    for k in [x for v in keys.values() for x in (v if isinstance(v, list) else [v])]:
         u = (cache.get(k) or {}).get("usage") or {}
         for kk in ("input_tokens", "output_tokens", "thinking_tokens"):
             usage[kk] = usage.get(kk, 0) + (u.get(kk) or 0)

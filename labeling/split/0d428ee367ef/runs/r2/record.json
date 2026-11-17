@@ -1,0 +1,6005 @@
+{
+ "record_id": "0d428ee367ef",
+ "title": "Agentic AI and Human-in-the-Loop Interventions: Field Experimental Evidence from Alibaba's Customer Service Operations",
+ "status": "done",
+ "mode": "split",
+ "model": "gemini-3.1-pro-preview",
+ "prompt_hash": "810861b1ac",
+ "run": "r2",
+ "schema_hash": "b5ed1ca67c",
+ "extracted_at": "2026-11-17 11:21",
+ "rescored": false,
+ "abstract_withheld": true,
+ "n_tasks": 1,
+ "n_arms": 2,
+ "n_results": 63,
+ "quotes_total": 140,
+ "quotes_failed": 7,
+ "issues_fail": 7,
+ "issues_warn": 72,
+ "exhibit_coverage": {
+  "coefficient_rows_in_use": 10,
+  "referenced": 10,
+  "ratio": 1.0
+ },
+ "unmatched_reasons": {
+  "figure_no_numbers": 1
+ },
+ "usage": {
+  "input_tokens": 42803,
+  "output_tokens": 3288,
+  "thinking_tokens": 8119
+ },
+ "record": {
+  "study": {
+   "scale": {
+    "value": "micro",
+    "quote": "Using worker-level difference-in-differences analysis, we find that the deployment of agentic AI reduces the average duration of chats",
+    "page": 3,
+    "_check": "page"
+   },
+   "research_design": {
+    "value": "field_rct",
+    "quote": "We examine these questions using a randomized field experiment conducted on Alibaba’s e-commerce platform, Taobao.com, in August 2024",
+    "page": 2,
+    "proposed": null,
+    "_check": "page"
+   },
+   "identification_strategy": {
+    "value": "difference_in_differences",
+    "quote": "To estimate the average treatment effects of deploying the agentic AI system, we estimate the following difference-in-differences model:",
+    "page": 11,
+    "proposed": null,
+    "_check": "page"
+   },
+   "experimental_design": {
+    "value": "across_person",
+    "quote": "Workers were randomly assigned to treatment based on their employee ID, resulting in 345 workers (53.3%) in the control group and 302 workers (46.7%) in the treatment group.",
+    "page": 8,
+    "_check": "page"
+   },
+   "unit_of_analysis": {
+    "value": "individual",
+    "quote": "We aggregate chat-level measures to the worker-day level and construct three parallel worker-day panel datasets.",
+    "page": 10,
+    "proposed": null,
+    "_check": "page"
+   },
+   "data_source": {
+    "value": [
+     "private_admin_data"
+    ],
+    "quote": "Our analysis integrates four primary data sources: (1) worker demographic records, (2) session logs, (3) chat transcripts, and (4) worker activity logs.",
+    "page": 9,
+    "proposed": null,
+    "_check": "page"
+   },
+   "period_start_year": {
+    "value": 2024,
+    "quote": "The first 14 days, from August 1 to August 14, 2024, constitute the pretreatment period",
+    "page": 8,
+    "_check": "page"
+   },
+   "period_start_month": 8,
+   "period_end_year": {
+    "value": 2024,
+    "quote": "The experiment ended on August 31, 2024, after which the agentic AI system was rolled out to all workers beginning the next day.",
+    "page": 8,
+    "_check": "page"
+   },
+   "period_end_month": 8,
+   "sample_size": {
+    "value": 647,
+    "quote": "The experiment involved 647 randomly selected customer service workers and generated 680,676 online service chats during the study period.",
+    "page": 8,
+    "_check": "page"
+   },
+   "preregistered": {
+    "value": "not_stated",
+    "quote": "",
+    "page": 1
+   },
+   "incentivized": {
+    "value": "yes",
+    "quote": "Workers were compensated under a piece-rate scheme. Base pay was proportional to the total number of chats resolved during a shift and was multiplied by a quality-based bonus coefficient determined by service performance.",
+    "page": 6,
+    "_check": "page"
+   },
+   "focus_topic": {
+    "value": "productivity",
+    "quote": "Addressing these questions is critical for understanding the performance implications of deploying agentic AI in customer service operations.",
+    "page": 2,
+    "proposed": null,
+    "_check": "page"
+   },
+   "focus_topic_secondary": {
+    "value": [],
+    "quote": "",
+    "page": 1,
+    "proposed": null
+   },
+   "focus_dimension": {
+    "value": [
+     "supply"
+    ],
+    "quote": "Addressing these questions is critical for understanding the performance implications of deploying agentic AI in customer service operations.",
+    "page": 2,
+    "_check": "page"
+   },
+   "study_notes": "The study employs a randomized field experiment but estimates causal effects using a difference-in-differences approach due to pre- and post-treatment data collection.",
+   "confidence": {
+    "design": {
+     "level": "high",
+     "notes": "Clear descriptions of the study design, assignment, and sample sizes."
+    }
+   }
+  },
+  "tasks": [
+   {
+    "task_id": "T1",
+    "task_name": "Customer service chat resolution",
+    "task_label": {
+     "value": "customer_interaction",
+     "quote": "The task is not only cognitive but also requires workers to manage customer emotions and sustain interpersonal rapport throughout the interaction.",
+     "page": 2,
+     "proposed": null,
+     "_check": "page"
+    },
+    "soc_major_group": {
+     "value": "43",
+     "quote": "To strengthen customer loyalty and encourage repeat purchases, Taobao operates a large customer support system that addresses a broad range of service issues.",
+     "page": 6,
+     "_check": "page"
+    },
+    "task_structure": {
+     "value": "open_ended",
+     "quote": "customers were invited to rate the service experience on a five-point scale, with higher scores indicating greater satisfaction.",
+     "page": 7,
+     "_check": "page"
+    },
+    "task_embodiment": {
+     "value": "remote",
+     "quote": "customer service workers operated as independent remote gig workers who resolved customer inquiries individually.",
+     "page": 6,
+     "_check": "page"
+    },
+    "knowledge_education": {
+     "value": "Workers needed to understand Taobao policies, product issues, SOPs, and possess communication skills to manage customer emotions.",
+     "quote": "The task is not only cognitive but also requires workers to manage customer emotions and sustain interpersonal rapport throughout the interaction.",
+     "page": 2,
+     "_check": "page"
+    },
+    "goal_path_specification": {
+     "value": "The goal was to resolve inquiries effectively following standardized operating procedures and decision trees, navigating the turn-by-turn conversation.",
+     "quote": "resolved the issues through turn-by-turn messaging while following standardized operating procedures (SOPs). These SOPs took the form of decision trees",
+     "page": 6,
+     "_check": "page"
+    },
+    "interdependence": {
+     "value": "The task consists of repeated turn-by-turn conversational exchanges where unresolved issues trigger follow-up questions and potential emotional escalation.",
+     "quote": "agentic AI can engage in turn-by-turn communication to interpret customer inquiries, determine appropriate next actions, and carry out service tasks in real time.",
+     "page": 2,
+     "_check": "page"
+    },
+    "resources_context": {
+     "value": "Workers required access to the Taobao platform interface to view chat history, order details, and escalation alerts.",
+     "quote": "activity logs capture time-stamped worker behaviors such as clicking, typing, or viewing conversation or order histories.",
+     "page": 9,
+     "_check": "page"
+    },
+    "task_notes": "Treated workers supervised the agentic AI on AI-eligible chats, taking over if escalated, while manually solving AI-ineligible chats.",
+    "confidence": {
+     "task": {
+      "level": "high",
+      "notes": "Task correctly captures the customer interaction activity in an e-commerce platform."
+     },
+     "complexity": {
+      "level": "high",
+      "notes": "Descriptions follow the standard operating procedures setup indicated by the paper."
+     }
+    },
+    "outcomes": [
+     {
+      "outcome_id": "O1",
+      "outcome_name": "Service Speed: ln(Chat Duration)",
+      "how_measured": "time elapsed between chat initiation and termination, log-transformed",
+      "outcome_unit": "log seconds",
+      "outcome_direction": "down",
+      "outcome_type": "performance",
+      "outcome_finding": "productivity_time",
+      "outcome_measure_kind": "duration",
+      "outcome_measured_on": "worker"
+     },
+     {
+      "outcome_id": "O2",
+      "outcome_name": "Service Quality: Retrial Rate",
+      "how_measured": "indicator equal to one if the customer contacts the platform again regarding the same issue within seven days",
+      "outcome_unit": "indicator",
+      "outcome_direction": "down",
+      "outcome_type": "performance",
+      "outcome_finding": "productivity_quality",
+      "outcome_measure_kind": "error_count",
+      "outcome_measured_on": "output"
+     },
+     {
+      "outcome_id": "O3",
+      "outcome_name": "Service Quality: Customer Rating",
+      "how_measured": "customers rate the service experience on a five-point scale",
+      "outcome_unit": "1-5 scale",
+      "outcome_direction": "up",
+      "outcome_type": "performance",
+      "outcome_finding": "productivity_quality",
+      "outcome_measure_kind": "rating",
+      "outcome_measured_on": "recipient"
+     },
+     {
+      "outcome_id": "O4",
+      "outcome_name": "Concurrency",
+      "how_measured": "number of simultaneous chats at the start of the focal session",
+      "outcome_unit": "chats",
+      "outcome_direction": "neutral",
+      "outcome_type": "behaviour",
+      "outcome_finding": "other",
+      "outcome_measure_kind": null,
+      "outcome_measured_on": "worker"
+     },
+     {
+      "outcome_id": "O5",
+      "outcome_name": "Number of Chat Switch-Aways",
+      "how_measured": "worker activity logs",
+      "outcome_unit": "count",
+      "outcome_direction": "neutral",
+      "outcome_type": "behaviour",
+      "outcome_finding": "other",
+      "outcome_measure_kind": null,
+      "outcome_measured_on": "worker"
+     },
+     {
+      "outcome_id": "O6",
+      "outcome_name": "Total Away Time from Focal Chat",
+      "how_measured": "worker activity logs",
+      "outcome_unit": "seconds",
+      "outcome_direction": "down",
+      "outcome_type": "behaviour",
+      "outcome_finding": "other",
+      "outcome_measure_kind": null,
+      "outcome_measured_on": "worker"
+     },
+     {
+      "outcome_id": "O7",
+      "outcome_name": "Share of Away Time from Focal Chat",
+      "how_measured": "worker activity logs",
+      "outcome_unit": "share",
+      "outcome_direction": "down",
+      "outcome_type": "behaviour",
+      "outcome_finding": "other",
+      "outcome_measure_kind": null,
+      "outcome_measured_on": "worker"
+     },
+     {
+      "outcome_id": "O8",
+      "outcome_name": "Rating Response Rate",
+      "how_measured": "share of chats that received a customer rating",
+      "outcome_unit": "rate",
+      "outcome_direction": "up",
+      "outcome_type": "behaviour",
+      "outcome_finding": "other",
+      "outcome_measure_kind": null,
+      "outcome_measured_on": "recipient"
+     }
+    ],
+    "arms": [
+     {
+      "arm_id": "C",
+      "arm_label": "Control",
+      "is_baseline": true,
+      "control_type": {
+       "value": "no_ai_concurrent",
+       "quote": "During this period, treated workers supervised AI-eligible chats while continuing to handle AI-ineligible chats themselves. By contrast, control workers fully handled all chats.",
+       "page": 8,
+       "proposed": null,
+       "_check": "page"
+      },
+      "sample_population": {
+       "value": "customer service workers",
+       "quote": "The experiment involved 647 randomly selected customer service workers and generated 680,676 online service chats during the study period.",
+       "page": 8,
+       "_check": "page"
+      },
+      "sample_population_type": {
+       "value": "professionals_in_domain",
+       "quote": "customer service workers operated as independent remote gig workers who resolved customer inquiries individually.",
+       "page": 6,
+       "proposed": null,
+       "_check": "page"
+      },
+      "sample_expertise": {
+       "value": "expert",
+       "quote": "The average worker tenure is 12.5 months, and 19 percent of workers are male.",
+       "page": 9,
+       "_check": "page"
+      },
+      "sample_representativeness": {
+       "value": "non_representative_sample",
+       "quote": "The experiment involved 647 randomly selected customer service workers and generated 680,676 online service chats during the study period.",
+       "page": 8,
+       "_check": "page"
+      },
+      "countries": {
+       "value": [
+        "China"
+       ],
+       "quote": "We examine these questions using a randomized field experiment conducted on Alibaba’s e-commerce platform, Taobao.com, in August 2024",
+       "page": 2,
+       "_check": "page"
+      },
+      "n_arm": {
+       "value": 345,
+       "quote": "Workers were randomly assigned to treatment based on their employee ID, resulting in 345 workers (53.3%) in the control group...",
+       "page": 8,
+       "_check": "page"
+      },
+      "arm_description": {
+       "value": "Fully handled all customer service chats manually without the agentic AI.",
+       "quote": "During this period, treated workers supervised AI-eligible chats while continuing to handle AI-ineligible chats themselves. By contrast, control workers fully handled all chats.",
+       "page": 8,
+       "_check": "page"
+      },
+      "arm_notes": null,
+      "ai_model": {
+       "value": null,
+       "quote": "",
+       "page": 1
+      },
+      "ai_role": {
+       "value": "none",
+       "quote": "Workers in the control condition fully handled all chats throughout the study period.",
+       "page": 3,
+       "proposed": null,
+       "_check": "page"
+      },
+      "is_agentic": {
+       "value": null,
+       "quote": "",
+       "page": 1
+      },
+      "ai_measure": {
+       "value": null,
+       "quote": "",
+       "page": 1
+      },
+      "confidence": {
+       "arm": {
+        "level": "high",
+        "notes": "Clear descriptions for the control condition group."
+       }
+      }
+     },
+     {
+      "arm_id": "T1",
+      "arm_label": "Agentic AI with Human-in-the-loop",
+      "is_baseline": false,
+      "control_type": {
+       "value": null,
+       "quote": "During this period, treated workers supervised AI-eligible chats while continuing to handle AI-ineligible chats themselves.",
+       "page": 8,
+       "proposed": null,
+       "_check": "page"
+      },
+      "sample_population": {
+       "value": "customer service workers",
+       "quote": "The experiment involved 647 randomly selected customer service workers and generated 680,676 online service chats during the study period.",
+       "page": 8,
+       "_check": "page"
+      },
+      "sample_population_type": {
+       "value": "professionals_in_domain",
+       "quote": "customer service workers operated as independent remote gig workers who resolved customer inquiries individually.",
+       "page": 6,
+       "proposed": null,
+       "_check": "page"
+      },
+      "sample_expertise": {
+       "value": "expert",
+       "quote": "The average worker tenure is 12.5 months, and 19 percent of workers are male.",
+       "page": 9,
+       "_check": "page"
+      },
+      "sample_representativeness": {
+       "value": "non_representative_sample",
+       "quote": "The experiment involved 647 randomly selected customer service workers and generated 680,676 online service chats during the study period.",
+       "page": 8,
+       "_check": "page"
+      },
+      "countries": {
+       "value": [
+        "China"
+       ],
+       "quote": "We examine these questions using a randomized field experiment conducted on Alibaba’s e-commerce platform, Taobao.com, in August 2024",
+       "page": 2,
+       "_check": "page"
+      },
+      "n_arm": {
+       "value": 302,
+       "quote": "...and 302 workers (46.7%) in the treatment group.",
+       "page": 8,
+       "_check": "page"
+      },
+      "arm_description": {
+       "value": "Supervised AI-eligible chats handled by an agentic AI system, intervening when necessary, and manually resolved AI-ineligible chats.",
+       "quote": "During this period, treated workers supervised AI-eligible chats while continuing to handle AI-ineligible chats themselves.",
+       "page": 8,
+       "_check": "page"
+      },
+      "arm_notes": null,
+      "ai_model": {
+       "value": "large language model (LLM)",
+       "quote": "The system uses a large language model (LLM) as its core decision engine to coordinate multiple generative AI functionalities",
+       "page": 7,
+       "_check": "page"
+      },
+      "ai_role": {
+       "value": "other",
+       "quote": "Workers assigned to the treatment condition supervised AI-eligible chats and intervened when necessary, while continuing to resolve AI-ineligible chats themselves.",
+       "page": 2,
+       "proposed": "human_supervision",
+       "_check": "not_found"
+      },
+      "is_agentic": {
+       "value": true,
+       "quote": "agentic AI can engage in turn-by-turn communication to interpret customer inquiries, determine appropriate next actions, and carry out service tasks in real time.",
+       "page": 2,
+       "_check": "page"
+      },
+      "ai_measure": {
+       "value": "experimental_access",
+       "quote": "the agentic AI system was deployed exclusively for workers in the treatment group.",
+       "page": 8,
+       "_check": "page"
+      },
+      "confidence": {
+       "arm": {
+        "level": "high",
+        "notes": "Detailed explanation of treatment arm configuration and human-in-the-loop mechanism."
+       }
+      }
+     }
+    ],
+    "results": [
+     {
+      "measure": "Service Speed: ln(Chat Duration)",
+      "measure_unit": "log seconds",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "duration",
+       "proposed": null
+      },
+      "direction": "down",
+      "subgroup": "All chats",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": "workers",
+      "estimated": false,
+      "source": "Table 2, col (1), row Treat",
+      "outcome": "O1",
+      "estimate": "E1_main",
+      "estimand_id": "E1",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 2"
+       }
+      },
+      "arm": "C",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm; no reference statistics printed",
+      "stats_quote": "During this period, treated workers supervised AI-eligible chats while continuing to handle AI-ineligible chats themselves. By contrast, control workers fully handled all chats.",
+      "stats_page": 8,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "E1_main",
+      "role": "reference",
+      "_quote_parts": []
+     },
+     {
+      "measure": "Service Speed: ln(Chat Duration)",
+      "measure_unit": "log seconds",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "duration",
+       "proposed": null
+      },
+      "direction": "down",
+      "subgroup": "All chats",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": "workers",
+      "estimated": false,
+      "source": "Table 2, col (1), row Treat",
+      "outcome": "O1",
+      "estimate": "E1_main",
+      "estimand_id": "E1",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 2"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": 15172,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "-0.032****",
+      "effect_value": -0.032,
+      "effect_type": {
+       "value": "regression_coefficient",
+       "proposed": null
+      },
+      "effect_units": "log points",
+      "se": 0.007,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": "<0.001",
+      "is_main": true,
+      "_cell_as_printed": "-0.032****",
+      "_se_cell_as_printed": "(0.007)",
+      "result_notes": "main: worker-day panel regression — Main text table presenting the primary aggregate result.",
+      "stats_quote": "Treat | -0.032**** | 0.003 | 0.055 | Table 2 shows that the deployment of agentic AI improves service speed at the aggregate level, with average chat duration declining by 3.2 percent (p < 0.001).",
+      "stats_page": 12,
+      "effect_quote": "Treat | -0.032**** | 0.003 | 0.055 | Table 2 shows that the deployment of agentic AI improves service speed at the aggregate level, with average chat duration declining by 3.2 percent (p < 0.001).",
+      "effect_page": 12,
+      "estimate_id": "E1_main",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "Treat | -0.032**** | 0.003 | 0.055",
+        24
+       ],
+       [
+        "Table 2 shows that the deployment of agentic AI improves service speed at the aggregate level, with average chat duration declining by 3.2 percent (p < 0.001).",
+        12
+       ]
+      ]
+     },
+     {
+      "measure": "Service Speed: ln(Chat Duration)",
+      "measure_unit": "log seconds",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "duration",
+       "proposed": null
+      },
+      "direction": "down",
+      "subgroup": "All chats",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": "workers",
+      "estimated": false,
+      "source": "Table A4, col (7), row Treat",
+      "outcome": "O1",
+      "estimate": "E1_robustness",
+      "estimand_id": "E1",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "robustness; mapped from Table A4"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": 95641,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "-0.014**",
+      "effect_value": -0.014,
+      "effect_type": {
+       "value": "regression_coefficient",
+       "proposed": null
+      },
+      "effect_units": "log points",
+      "se": 0.007,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": "<0.05",
+      "is_main": false,
+      "_cell_as_printed": "-0.014**",
+      "_se_cell_as_printed": "(0.007)",
+      "result_notes": "robustness: agent-hour level",
+      "stats_quote": "Treat | -0.025**** | 0.002 | 0.022 | -0.140**** | 0.025** | -0.420**** | -0.014** | 0.000 | 0.058**",
+      "stats_page": 33,
+      "effect_quote": "Treat | -0.025**** | 0.002 | 0.022 | -0.140**** | 0.025** | -0.420**** | -0.014** | 0.000 | 0.058**",
+      "effect_page": 33,
+      "estimate_id": "E1_robustness",
+      "role": "robustness",
+      "_quote_parts": [
+       [
+        "Treat | -0.025**** | 0.002 | 0.022 | -0.140**** | 0.025** | -0.420**** | -0.014** | 0.000 | 0.058**",
+        33
+       ]
+      ]
+     },
+     {
+      "measure": "Service Quality: Retrial Rate",
+      "measure_unit": "indicator",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "error_count",
+       "proposed": null
+      },
+      "direction": "down",
+      "subgroup": "All chats",
+      "horizon": null,
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": "workers",
+      "estimated": false,
+      "source": "Table 2, col (2), row Treat",
+      "outcome": "O2",
+      "estimate": "E2_main",
+      "estimand_id": "E2",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 2"
+       }
+      },
+      "arm": "C",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm; no reference statistics printed",
+      "stats_quote": "During this period, treated workers supervised AI-eligible chats while continuing to handle AI-ineligible chats themselves. By contrast, control workers fully handled all chats.",
+      "stats_page": 8,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "E2_main",
+      "role": "reference",
+      "_quote_parts": []
+     },
+     {
+      "measure": "Service Quality: Retrial Rate",
+      "measure_unit": "indicator",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "error_count",
+       "proposed": null
+      },
+      "direction": "down",
+      "subgroup": "All chats",
+      "horizon": null,
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": "workers",
+      "estimated": false,
+      "source": "Table 2, col (2), row Treat",
+      "outcome": "O2",
+      "estimate": "E2_main",
+      "estimand_id": "E2",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 2"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": 15172,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "0.003",
+      "effect_value": 0.003,
+      "effect_type": {
+       "value": "regression_coefficient",
+       "proposed": null
+      },
+      "effect_units": "percentage points",
+      "se": 0.004,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "_cell_as_printed": "0.003",
+      "_se_cell_as_printed": "(0.004)",
+      "result_notes": "main: worker-day panel regression — Main text table presenting the primary aggregate result.",
+      "stats_quote": "Treat | -0.032**** | 0.003 | 0.055",
+      "stats_page": 24,
+      "effect_quote": "Treat | -0.032**** | 0.003 | 0.055",
+      "effect_page": 24,
+      "estimate_id": "E2_main",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "Treat | -0.032**** | 0.003 | 0.055",
+        24
+       ]
+      ]
+     },
+     {
+      "measure": "Service Quality: Retrial Rate",
+      "measure_unit": "indicator",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "error_count",
+       "proposed": null
+      },
+      "direction": "down",
+      "subgroup": "All chats",
+      "horizon": null,
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": "workers",
+      "estimated": false,
+      "source": "Table A4, col (8), row Treat",
+      "outcome": "O2",
+      "estimate": "E2_robustness",
+      "estimand_id": "E2",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "robustness; mapped from Table A4"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": 95641,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "0.000",
+      "effect_value": 0.0,
+      "effect_type": {
+       "value": "regression_coefficient",
+       "proposed": null
+      },
+      "effect_units": "percentage points",
+      "se": 0.004,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": false,
+      "_cell_as_printed": "0.000",
+      "_se_cell_as_printed": "(0.004)",
+      "result_notes": "robustness: agent-hour level",
+      "stats_quote": "Treat | -0.025**** | 0.002 | 0.022 | -0.140**** | 0.025** | -0.420**** | -0.014** | 0.000 | 0.058**",
+      "stats_page": 33,
+      "effect_quote": "Treat | -0.025**** | 0.002 | 0.022 | -0.140**** | 0.025** | -0.420**** | -0.014** | 0.000 | 0.058**",
+      "effect_page": 33,
+      "estimate_id": "E2_robustness",
+      "role": "robustness",
+      "_quote_parts": [
+       [
+        "Treat | -0.025**** | 0.002 | 0.022 | -0.140**** | 0.025** | -0.420**** | -0.014** | 0.000 | 0.058**",
+        33
+       ]
+      ]
+     },
+     {
+      "measure": "Service Quality: Customer Rating",
+      "measure_unit": "1-5 scale",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "rating",
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "All chats",
+      "horizon": null,
+      "measured_on": "recipient",
+      "statistic": null,
+      "cluster_level": "workers",
+      "estimated": false,
+      "source": "Table 2, col (3), row Treat",
+      "outcome": "O3",
+      "estimate": "E3_main",
+      "estimand_id": "E3",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 2"
+       }
+      },
+      "arm": "C",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm; no reference statistics printed",
+      "stats_quote": "During this period, treated workers supervised AI-eligible chats while continuing to handle AI-ineligible chats themselves. By contrast, control workers fully handled all chats.",
+      "stats_page": 8,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "E3_main",
+      "role": "reference",
+      "_quote_parts": []
+     },
+     {
+      "measure": "Service Quality: Customer Rating",
+      "measure_unit": "1-5 scale",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "rating",
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "All chats",
+      "horizon": null,
+      "measured_on": "recipient",
+      "statistic": null,
+      "cluster_level": "workers",
+      "estimated": false,
+      "source": "Table 2, col (3), row Treat",
+      "outcome": "O3",
+      "estimate": "E3_main",
+      "estimand_id": "E3",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 2"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": 14467,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "0.055",
+      "effect_value": 0.055,
+      "effect_type": {
+       "value": "regression_coefficient",
+       "proposed": null
+      },
+      "effect_units": "points",
+      "se": 0.033,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "_cell_as_printed": "0.055",
+      "_se_cell_as_printed": "(0.033)",
+      "result_notes": "main: worker-day panel regression — Main text table presenting the primary aggregate result.",
+      "stats_quote": "Treat | -0.032**** | 0.003 | 0.055",
+      "stats_page": 24,
+      "effect_quote": "Treat | -0.032**** | 0.003 | 0.055",
+      "effect_page": 24,
+      "estimate_id": "E3_main",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "Treat | -0.032**** | 0.003 | 0.055",
+        24
+       ]
+      ]
+     },
+     {
+      "measure": "Service Quality: Customer Rating",
+      "measure_unit": "1-5 scale",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "rating",
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "All chats",
+      "horizon": null,
+      "measured_on": "recipient",
+      "statistic": null,
+      "cluster_level": "workers",
+      "estimated": false,
+      "source": "Table A4, col (9), row Treat",
+      "outcome": "O3",
+      "estimate": "E3_robustness",
+      "estimand_id": "E3",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "robustness; mapped from Table A4"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": 59855,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "0.058**",
+      "effect_value": 0.058,
+      "effect_type": {
+       "value": "regression_coefficient",
+       "proposed": null
+      },
+      "effect_units": "points",
+      "se": 0.028,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": "<0.05",
+      "is_main": false,
+      "_cell_as_printed": "0.058**",
+      "_se_cell_as_printed": "(0.028)",
+      "result_notes": "robustness: agent-hour level",
+      "stats_quote": "Treat | -0.025**** | 0.002 | 0.022 | -0.140**** | 0.025** | -0.420**** | -0.014** | 0.000 | 0.058**",
+      "stats_page": 33,
+      "effect_quote": "Treat | -0.025**** | 0.002 | 0.022 | -0.140**** | 0.025** | -0.420**** | -0.014** | 0.000 | 0.058**",
+      "effect_page": 33,
+      "estimate_id": "E3_robustness",
+      "role": "robustness",
+      "_quote_parts": [
+       [
+        "Treat | -0.025**** | 0.002 | 0.022 | -0.140**** | 0.025** | -0.420**** | -0.014** | 0.000 | 0.058**",
+        33
+       ]
+      ]
+     },
+     {
+      "measure": "Service Speed: ln(Chat Duration)",
+      "measure_unit": "log seconds",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "duration",
+       "proposed": null
+      },
+      "direction": "down",
+      "subgroup": "AI-eligible chats",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": "workers",
+      "estimated": false,
+      "source": "Table 3, col (1), row Treat",
+      "outcome": "O1",
+      "estimate": "E4_main",
+      "estimand_id": "E4",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 3"
+       }
+      },
+      "arm": "C",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm; no reference statistics printed",
+      "stats_quote": "During this period, treated workers supervised AI-eligible chats while continuing to handle AI-ineligible chats themselves. By contrast, control workers fully handled all chats.",
+      "stats_page": 8,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "E4_main",
+      "role": "reference",
+      "_quote_parts": []
+     },
+     {
+      "measure": "Service Speed: ln(Chat Duration)",
+      "measure_unit": "log seconds",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "duration",
+       "proposed": null
+      },
+      "direction": "down",
+      "subgroup": "AI-eligible chats",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": "workers",
+      "estimated": false,
+      "source": "Table 3, col (1), row Treat",
+      "outcome": "O1",
+      "estimate": "E4_main",
+      "estimand_id": "E4",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 3"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": 8077,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "-0.168****",
+      "effect_value": -0.168,
+      "effect_type": {
+       "value": "regression_coefficient",
+       "proposed": null
+      },
+      "effect_units": "log points",
+      "se": 0.032,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": "<0.001",
+      "is_main": true,
+      "_cell_as_printed": "-0.168****",
+      "_se_cell_as_printed": "(0.032)",
+      "result_notes": "main: worker-day panel regression — Main text table presenting the primary result for AI-eligible chats.",
+      "stats_quote": "Treat | -0.168**** | 0.023 | -0.412**** | As shown in Table 3 Column (1), average chat duration declines by 16.8 percent in AI-eligible chats (p < 0.001).",
+      "stats_page": 12,
+      "effect_quote": "Treat | -0.168**** | 0.023 | -0.412**** | As shown in Table 3 Column (1), average chat duration declines by 16.8 percent in AI-eligible chats (p < 0.001).",
+      "effect_page": 12,
+      "estimate_id": "E4_main",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "Treat | -0.168**** | 0.023 | -0.412****",
+        24
+       ],
+       [
+        "As shown in Table 3 Column (1), average chat duration declines by 16.8 percent in AI-eligible chats (p < 0.001).",
+        12
+       ]
+      ]
+     },
+     {
+      "measure": "Service Speed: ln(Chat Duration)",
+      "measure_unit": "log seconds",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "duration",
+       "proposed": null
+      },
+      "direction": "down",
+      "subgroup": "AI-eligible chats",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": "workers",
+      "estimated": false,
+      "source": "Table A4, col (4), row Treat",
+      "outcome": "O1",
+      "estimate": "E4_robustness",
+      "estimand_id": "E4",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "robustness; mapped from Table A4"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": 22898,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "-0.140****",
+      "effect_value": -0.14,
+      "effect_type": {
+       "value": "regression_coefficient",
+       "proposed": null
+      },
+      "effect_units": "log points",
+      "se": 0.027,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": "<0.001",
+      "is_main": false,
+      "_cell_as_printed": "-0.140****",
+      "_se_cell_as_printed": "(0.027)",
+      "result_notes": "robustness: agent-hour level",
+      "stats_quote": "Treat | -0.025**** | 0.002 | 0.022 | -0.140**** | 0.025** | -0.420**** | -0.014** | 0.000 | 0.058**",
+      "stats_page": 33,
+      "effect_quote": "Treat | -0.025**** | 0.002 | 0.022 | -0.140**** | 0.025** | -0.420**** | -0.014** | 0.000 | 0.058**",
+      "effect_page": 33,
+      "estimate_id": "E4_robustness",
+      "role": "robustness",
+      "_quote_parts": [
+       [
+        "Treat | -0.025**** | 0.002 | 0.022 | -0.140**** | 0.025** | -0.420**** | -0.014** | 0.000 | 0.058**",
+        33
+       ]
+      ]
+     },
+     {
+      "measure": "Service Quality: Retrial Rate",
+      "measure_unit": "indicator",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "error_count",
+       "proposed": null
+      },
+      "direction": "down",
+      "subgroup": "AI-eligible chats",
+      "horizon": null,
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": "workers",
+      "estimated": false,
+      "source": "Table 3, col (2), row Treat",
+      "outcome": "O2",
+      "estimate": "E5_main",
+      "estimand_id": "E5",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 3"
+       }
+      },
+      "arm": "C",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm; no reference statistics printed",
+      "stats_quote": "During this period, treated workers supervised AI-eligible chats while continuing to handle AI-ineligible chats themselves. By contrast, control workers fully handled all chats.",
+      "stats_page": 8,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "E5_main",
+      "role": "reference",
+      "_quote_parts": []
+     },
+     {
+      "measure": "Service Quality: Retrial Rate",
+      "measure_unit": "indicator",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "error_count",
+       "proposed": null
+      },
+      "direction": "down",
+      "subgroup": "AI-eligible chats",
+      "horizon": null,
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": "workers",
+      "estimated": false,
+      "source": "Table 3, col (2), row Treat",
+      "outcome": "O2",
+      "estimate": "E5_main",
+      "estimand_id": "E5",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 3"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": 8077,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "0.023",
+      "effect_value": 0.023,
+      "effect_type": {
+       "value": "regression_coefficient",
+       "proposed": null
+      },
+      "effect_units": "percentage points",
+      "se": 0.015,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "_cell_as_printed": "0.023",
+      "_se_cell_as_printed": "(0.015)",
+      "result_notes": "main: worker-day panel regression — Main text table presenting the primary result for AI-eligible chats.",
+      "stats_quote": "Treat | -0.168**** | 0.023 | -0.412****",
+      "stats_page": 24,
+      "effect_quote": "Treat | -0.168**** | 0.023 | -0.412****",
+      "effect_page": 24,
+      "estimate_id": "E5_main",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "Treat | -0.168**** | 0.023 | -0.412****",
+        24
+       ]
+      ]
+     },
+     {
+      "measure": "Service Quality: Retrial Rate",
+      "measure_unit": "indicator",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "error_count",
+       "proposed": null
+      },
+      "direction": "down",
+      "subgroup": "AI-eligible chats",
+      "horizon": null,
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": "workers",
+      "estimated": false,
+      "source": "Table A4, col (5), row Treat",
+      "outcome": "O2",
+      "estimate": "E5_robustness",
+      "estimand_id": "E5",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "robustness; mapped from Table A4"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": 22898,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "0.025**",
+      "effect_value": 0.025,
+      "effect_type": {
+       "value": "regression_coefficient",
+       "proposed": null
+      },
+      "effect_units": "percentage points",
+      "se": 0.012,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": "<0.05",
+      "is_main": false,
+      "_cell_as_printed": "0.025**",
+      "_se_cell_as_printed": "(0.012)",
+      "result_notes": "robustness: agent-hour level",
+      "stats_quote": "Treat | -0.025**** | 0.002 | 0.022 | -0.140**** | 0.025** | -0.420**** | -0.014** | 0.000 | 0.058**",
+      "stats_page": 33,
+      "effect_quote": "Treat | -0.025**** | 0.002 | 0.022 | -0.140**** | 0.025** | -0.420**** | -0.014** | 0.000 | 0.058**",
+      "effect_page": 33,
+      "estimate_id": "E5_robustness",
+      "role": "robustness",
+      "_quote_parts": [
+       [
+        "Treat | -0.025**** | 0.002 | 0.022 | -0.140**** | 0.025** | -0.420**** | -0.014** | 0.000 | 0.058**",
+        33
+       ]
+      ]
+     },
+     {
+      "measure": "Service Quality: Customer Rating",
+      "measure_unit": "1-5 scale",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "rating",
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "AI-eligible chats",
+      "horizon": null,
+      "measured_on": "recipient",
+      "statistic": null,
+      "cluster_level": "workers",
+      "estimated": false,
+      "source": "Table 3, col (3), row Treat",
+      "outcome": "O3",
+      "estimate": "E6_main",
+      "estimand_id": "E6",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 3"
+       }
+      },
+      "arm": "C",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm; no reference statistics printed",
+      "stats_quote": "During this period, treated workers supervised AI-eligible chats while continuing to handle AI-ineligible chats themselves. By contrast, control workers fully handled all chats.",
+      "stats_page": 8,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "E6_main",
+      "role": "reference",
+      "_quote_parts": []
+     },
+     {
+      "measure": "Service Quality: Customer Rating",
+      "measure_unit": "1-5 scale",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "rating",
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "AI-eligible chats",
+      "horizon": null,
+      "measured_on": "recipient",
+      "statistic": null,
+      "cluster_level": "workers",
+      "estimated": false,
+      "source": "Table 3, col (3), row Treat",
+      "outcome": "O3",
+      "estimate": "E6_main",
+      "estimand_id": "E6",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 3"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": 3865,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "-0.412****",
+      "effect_value": -0.412,
+      "effect_type": {
+       "value": "regression_coefficient",
+       "proposed": null
+      },
+      "effect_units": "points",
+      "se": 0.114,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": "<0.001",
+      "is_main": true,
+      "_cell_as_printed": "-0.412****",
+      "_se_cell_as_printed": "(0.114)",
+      "result_notes": "main: worker-day panel regression — Main text table presenting the primary result for AI-eligible chats.",
+      "stats_quote": "Treat | -0.168**** | 0.023 | -0.412**** | For AI-eligible chats, Table 3 Column (3) shows that customer ratings decline by 0.412 points relative to those of control workers (p < 0.001).",
+      "stats_page": 13,
+      "effect_quote": "Treat | -0.168**** | 0.023 | -0.412**** | For AI-eligible chats, Table 3 Column (3) shows that customer ratings decline by 0.412 points relative to those of control workers (p < 0.001).",
+      "effect_page": 13,
+      "estimate_id": "E6_main",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "Treat | -0.168**** | 0.023 | -0.412****",
+        24
+       ],
+       [
+        "For AI-eligible chats, Table 3 Column (3) shows that customer ratings decline by 0.412 points relative to those of control workers (p < 0.001).",
+        13
+       ]
+      ]
+     },
+     {
+      "measure": "Service Quality: Customer Rating",
+      "measure_unit": "1-5 scale",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "rating",
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "AI-eligible chats",
+      "horizon": null,
+      "measured_on": "recipient",
+      "statistic": null,
+      "cluster_level": "workers",
+      "estimated": false,
+      "source": "Table A4, col (6), row Treat",
+      "outcome": "O3",
+      "estimate": "E6_robustness",
+      "estimand_id": "E6",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "robustness; mapped from Table A4"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": 5939,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "-0.420****",
+      "effect_value": -0.42,
+      "effect_type": {
+       "value": "regression_coefficient",
+       "proposed": null
+      },
+      "effect_units": "points",
+      "se": 0.105,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": "<0.001",
+      "is_main": false,
+      "_cell_as_printed": "-0.420****",
+      "_se_cell_as_printed": "(0.105)",
+      "result_notes": "robustness: agent-hour level",
+      "stats_quote": "Treat | -0.025**** | 0.002 | 0.022 | -0.140**** | 0.025** | -0.420**** | -0.014** | 0.000 | 0.058**",
+      "stats_page": 33,
+      "effect_quote": "Treat | -0.025**** | 0.002 | 0.022 | -0.140**** | 0.025** | -0.420**** | -0.014** | 0.000 | 0.058**",
+      "effect_page": 33,
+      "estimate_id": "E6_robustness",
+      "role": "robustness",
+      "_quote_parts": [
+       [
+        "Treat | -0.025**** | 0.002 | 0.022 | -0.140**** | 0.025** | -0.420**** | -0.014** | 0.000 | 0.058**",
+        33
+       ]
+      ]
+     },
+     {
+      "measure": "Service Speed: ln(Chat Duration)",
+      "measure_unit": "log seconds",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "duration",
+       "proposed": null
+      },
+      "direction": "down",
+      "subgroup": "AI-ineligible chats",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": "workers",
+      "estimated": false,
+      "source": "Table 4, col (1), row Treat",
+      "outcome": "O1",
+      "estimate": "E7_main",
+      "estimand_id": "E7",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 4"
+       }
+      },
+      "arm": "C",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm; no reference statistics printed",
+      "stats_quote": "During this period, treated workers supervised AI-eligible chats while continuing to handle AI-ineligible chats themselves. By contrast, control workers fully handled all chats.",
+      "stats_page": 8,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "E7_main",
+      "role": "reference",
+      "_quote_parts": []
+     },
+     {
+      "measure": "Service Speed: ln(Chat Duration)",
+      "measure_unit": "log seconds",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "duration",
+       "proposed": null
+      },
+      "direction": "down",
+      "subgroup": "AI-ineligible chats",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": "workers",
+      "estimated": false,
+      "source": "Table 4, col (1), row Treat",
+      "outcome": "O1",
+      "estimate": "E7_main",
+      "estimand_id": "E7",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 4"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": 15159,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "-0.018**",
+      "effect_value": -0.018,
+      "effect_type": {
+       "value": "regression_coefficient",
+       "proposed": null
+      },
+      "effect_units": "log points",
+      "se": 0.007,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": "<0.05",
+      "is_main": true,
+      "_cell_as_printed": "-0.018**",
+      "_se_cell_as_printed": "(0.007)",
+      "result_notes": "main: worker-day panel regression — Main text table presenting the primary result for AI-ineligible chats.",
+      "stats_quote": "Treat | -0.018** | 0.002 | 0.091*** | Table 4 Column (1) shows that average chat duration also declines by 1.8 percent in AI-ineligible chats (p < 0.05).",
+      "stats_page": 12,
+      "effect_quote": "Treat | -0.018** | 0.002 | 0.091*** | Table 4 Column (1) shows that average chat duration also declines by 1.8 percent in AI-ineligible chats (p < 0.05).",
+      "effect_page": 12,
+      "estimate_id": "E7_main",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "Treat | -0.018** | 0.002 | 0.091***",
+        25
+       ],
+       [
+        "Table 4 Column (1) shows that average chat duration also declines by 1.8 percent in AI-ineligible chats (p < 0.05).",
+        12
+       ]
+      ]
+     },
+     {
+      "measure": "Service Speed: ln(Chat Duration)",
+      "measure_unit": "log seconds",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "duration",
+       "proposed": null
+      },
+      "direction": "down",
+      "subgroup": "AI-ineligible chats",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": "workers",
+      "estimated": false,
+      "source": "Table A4, col (1), row Treat",
+      "outcome": "O1",
+      "estimate": "E7_robustness",
+      "estimand_id": "E7",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "robustness; mapped from Table A4"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": 96577,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "-0.025****",
+      "effect_value": -0.025,
+      "effect_type": {
+       "value": "regression_coefficient",
+       "proposed": null
+      },
+      "effect_units": "log points",
+      "se": 0.007,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": "<0.001",
+      "is_main": false,
+      "_cell_as_printed": "-0.025****",
+      "_se_cell_as_printed": "(0.007)",
+      "result_notes": "robustness: agent-hour level",
+      "stats_quote": "Treat | -0.025**** | 0.002 | 0.022 | -0.140**** | 0.025** | -0.420**** | -0.014** | 0.000 | 0.058**",
+      "stats_page": 33,
+      "effect_quote": "Treat | -0.025**** | 0.002 | 0.022 | -0.140**** | 0.025** | -0.420**** | -0.014** | 0.000 | 0.058**",
+      "effect_page": 33,
+      "estimate_id": "E7_robustness",
+      "role": "robustness",
+      "_quote_parts": [
+       [
+        "Treat | -0.025**** | 0.002 | 0.022 | -0.140**** | 0.025** | -0.420**** | -0.014** | 0.000 | 0.058**",
+        33
+       ]
+      ]
+     },
+     {
+      "measure": "Service Quality: Retrial Rate",
+      "measure_unit": "indicator",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "error_count",
+       "proposed": null
+      },
+      "direction": "down",
+      "subgroup": "AI-ineligible chats",
+      "horizon": null,
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": "workers",
+      "estimated": false,
+      "source": "Table 4, col (2), row Treat",
+      "outcome": "O2",
+      "estimate": "E8_main",
+      "estimand_id": "E8",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 4"
+       }
+      },
+      "arm": "C",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm; no reference statistics printed",
+      "stats_quote": "During this period, treated workers supervised AI-eligible chats while continuing to handle AI-ineligible chats themselves. By contrast, control workers fully handled all chats.",
+      "stats_page": 8,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "E8_main",
+      "role": "reference",
+      "_quote_parts": []
+     },
+     {
+      "measure": "Service Quality: Retrial Rate",
+      "measure_unit": "indicator",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "error_count",
+       "proposed": null
+      },
+      "direction": "down",
+      "subgroup": "AI-ineligible chats",
+      "horizon": null,
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": "workers",
+      "estimated": false,
+      "source": "Table 4, col (2), row Treat",
+      "outcome": "O2",
+      "estimate": "E8_main",
+      "estimand_id": "E8",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 4"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": 15159,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "0.002",
+      "effect_value": 0.002,
+      "effect_type": {
+       "value": "regression_coefficient",
+       "proposed": null
+      },
+      "effect_units": "percentage points",
+      "se": 0.004,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "_cell_as_printed": "0.002",
+      "_se_cell_as_printed": "(0.004)",
+      "result_notes": "main: worker-day panel regression — Main text table presenting the primary result for AI-ineligible chats.",
+      "stats_quote": "Treat | -0.018** | 0.002 | 0.091***",
+      "stats_page": 25,
+      "effect_quote": "Treat | -0.018** | 0.002 | 0.091***",
+      "effect_page": 25,
+      "estimate_id": "E8_main",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "Treat | -0.018** | 0.002 | 0.091***",
+        25
+       ]
+      ]
+     },
+     {
+      "measure": "Service Quality: Retrial Rate",
+      "measure_unit": "indicator",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "error_count",
+       "proposed": null
+      },
+      "direction": "down",
+      "subgroup": "AI-ineligible chats",
+      "horizon": null,
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": "workers",
+      "estimated": false,
+      "source": "Table A4, col (2), row Treat",
+      "outcome": "O2",
+      "estimate": "E8_robustness",
+      "estimand_id": "E8",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "robustness; mapped from Table A4"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": 95677,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "0.002",
+      "effect_value": 0.002,
+      "effect_type": {
+       "value": "regression_coefficient",
+       "proposed": null
+      },
+      "effect_units": "percentage points",
+      "se": 0.004,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": false,
+      "_cell_as_printed": "0.002",
+      "_se_cell_as_printed": "(0.004)",
+      "result_notes": "robustness: agent-hour level",
+      "stats_quote": "Treat | -0.025**** | 0.002 | 0.022 | -0.140**** | 0.025** | -0.420**** | -0.014** | 0.000 | 0.058**",
+      "stats_page": 33,
+      "effect_quote": "Treat | -0.025**** | 0.002 | 0.022 | -0.140**** | 0.025** | -0.420**** | -0.014** | 0.000 | 0.058**",
+      "effect_page": 33,
+      "estimate_id": "E8_robustness",
+      "role": "robustness",
+      "_quote_parts": [
+       [
+        "Treat | -0.025**** | 0.002 | 0.022 | -0.140**** | 0.025** | -0.420**** | -0.014** | 0.000 | 0.058**",
+        33
+       ]
+      ]
+     },
+     {
+      "measure": "Service Quality: Customer Rating",
+      "measure_unit": "1-5 scale",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "rating",
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "AI-ineligible chats",
+      "horizon": null,
+      "measured_on": "recipient",
+      "statistic": null,
+      "cluster_level": "workers",
+      "estimated": false,
+      "source": "Table 4, col (3), row Treat",
+      "outcome": "O3",
+      "estimate": "E9_main",
+      "estimand_id": "E9",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 4"
+       }
+      },
+      "arm": "C",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm; no reference statistics printed",
+      "stats_quote": "During this period, treated workers supervised AI-eligible chats while continuing to handle AI-ineligible chats themselves. By contrast, control workers fully handled all chats.",
+      "stats_page": 8,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "E9_main",
+      "role": "reference",
+      "_quote_parts": []
+     },
+     {
+      "measure": "Service Quality: Customer Rating",
+      "measure_unit": "1-5 scale",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "rating",
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "AI-ineligible chats",
+      "horizon": null,
+      "measured_on": "recipient",
+      "statistic": null,
+      "cluster_level": "workers",
+      "estimated": false,
+      "source": "Table 4, col (3), row Treat",
+      "outcome": "O3",
+      "estimate": "E9_main",
+      "estimand_id": "E9",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 4"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": 14319,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "0.091***",
+      "effect_value": 0.091,
+      "effect_type": {
+       "value": "regression_coefficient",
+       "proposed": null
+      },
+      "effect_units": "points",
+      "se": 0.033,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": "<0.01",
+      "is_main": true,
+      "_cell_as_printed": "0.091***",
+      "_se_cell_as_printed": "(0.033)",
+      "result_notes": "main: worker-day panel regression — Main text table presenting the primary result for AI-ineligible chats.",
+      "stats_quote": "Treat | -0.018** | 0.002 | 0.091*** | For AI-ineligible chats, by contrast, Table 4 Column (3) shows that treated workers receive customer ratings that are 0.091 points higher than those of control workers (p < 0.01).",
+      "stats_page": 13,
+      "effect_quote": "Treat | -0.018** | 0.002 | 0.091*** | For AI-ineligible chats, by contrast, Table 4 Column (3) shows that treated workers receive customer ratings that are 0.091 points higher than those of control workers (p < 0.01).",
+      "effect_page": 13,
+      "estimate_id": "E9_main",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "Treat | -0.018** | 0.002 | 0.091***",
+        25
+       ],
+       [
+        "For AI-ineligible chats, by contrast, Table 4 Column (3) shows that treated workers receive customer ratings that are 0.091 points higher than those of control workers (p < 0.01).",
+        13
+       ]
+      ]
+     },
+     {
+      "measure": "Service Quality: Customer Rating",
+      "measure_unit": "1-5 scale",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "rating",
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "AI-ineligible chats",
+      "horizon": null,
+      "measured_on": "recipient",
+      "statistic": null,
+      "cluster_level": "workers",
+      "estimated": false,
+      "source": "Table A4, col (3), row Treat",
+      "outcome": "O3",
+      "estimate": "E9_robustness",
+      "estimand_id": "E9",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "robustness; mapped from Table A4"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": 61908,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "0.022",
+      "effect_value": 0.022,
+      "effect_type": {
+       "value": "regression_coefficient",
+       "proposed": null
+      },
+      "effect_units": "points",
+      "se": 0.028,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": false,
+      "_cell_as_printed": "0.022",
+      "_se_cell_as_printed": "(0.028)",
+      "result_notes": "robustness: agent-hour level",
+      "stats_quote": "Treat | -0.025**** | 0.002 | 0.022 | -0.140**** | 0.025** | -0.420**** | -0.014** | 0.000 | 0.058**",
+      "stats_page": 33,
+      "effect_quote": "Treat | -0.025**** | 0.002 | 0.022 | -0.140**** | 0.025** | -0.420**** | -0.014** | 0.000 | 0.058**",
+      "effect_page": 33,
+      "estimate_id": "E9_robustness",
+      "role": "robustness",
+      "_quote_parts": [
+       [
+        "Treat | -0.025**** | 0.002 | 0.022 | -0.140**** | 0.025** | -0.420**** | -0.014** | 0.000 | 0.058**",
+        33
+       ]
+      ]
+     },
+     {
+      "measure": "Service Speed: ln(Chat Duration)",
+      "measure_unit": "log seconds",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "duration",
+       "proposed": null
+      },
+      "direction": "down",
+      "subgroup": "Algorithm-Triggered Technical Escalation",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": "workers",
+      "estimated": false,
+      "source": "Table 5, panel Panel A. Algorithm-Triggered Technical Escalation, col (1), row Treat",
+      "outcome": "O1",
+      "estimate": "E10_main",
+      "estimand_id": "E10",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 5"
+       }
+      },
+      "arm": "C",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm; no reference statistics printed",
+      "stats_quote": "During this period, treated workers supervised AI-eligible chats while continuing to handle AI-ineligible chats themselves. By contrast, control workers fully handled all chats.",
+      "stats_page": 8,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "E10_main",
+      "role": "reference",
+      "_quote_parts": []
+     },
+     {
+      "measure": "Service Speed: ln(Chat Duration)",
+      "measure_unit": "log seconds",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "duration",
+       "proposed": null
+      },
+      "direction": "down",
+      "subgroup": "Algorithm-Triggered Technical Escalation",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": "workers",
+      "estimated": false,
+      "source": "Table 5, panel Panel A. Algorithm-Triggered Technical Escalation, col (1), row Treat",
+      "outcome": "O1",
+      "estimate": "E10_main",
+      "estimand_id": "E10",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 5"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": 9758,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "0.191****",
+      "effect_value": 0.191,
+      "effect_type": {
+       "value": "regression_coefficient",
+       "proposed": null
+      },
+      "effect_units": "log points",
+      "se": 0.017,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": "<0.001",
+      "is_main": true,
+      "_cell_as_printed": "0.191****",
+      "_se_cell_as_printed": "(0.017)",
+      "result_notes": "main: matched sample by escalation type — Main text table presenting the matched subsample analysis by escalation type.",
+      "stats_quote": "Treat | 0.191**** | 0.004 | -0.007 | Relative to comparable chats handled entirely by human workers in the control condition, chat duration increases by 19.1 percent (p < 0.001).",
+      "stats_page": 14,
+      "effect_quote": "Treat | 0.191**** | 0.004 | -0.007 | Relative to comparable chats handled entirely by human workers in the control condition, chat duration increases by 19.1 percent (p < 0.001).",
+      "effect_page": 14,
+      "estimate_id": "E10_main",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "Treat | 0.191**** | 0.004 | -0.007",
+        25
+       ],
+       [
+        "Relative to comparable chats handled entirely by human workers in the control condition, chat duration increases by 19.1 percent (p < 0.001).",
+        14
+       ]
+      ]
+     },
+     {
+      "measure": "Service Quality: Retrial Rate",
+      "measure_unit": "indicator",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "error_count",
+       "proposed": null
+      },
+      "direction": "down",
+      "subgroup": "Algorithm-Triggered Technical Escalation",
+      "horizon": null,
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": "workers",
+      "estimated": false,
+      "source": "Table 5, panel Panel A. Algorithm-Triggered Technical Escalation, col (2), row Treat",
+      "outcome": "O2",
+      "estimate": "E11_main",
+      "estimand_id": "E11",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 5"
+       }
+      },
+      "arm": "C",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm; no reference statistics printed",
+      "stats_quote": "During this period, treated workers supervised AI-eligible chats while continuing to handle AI-ineligible chats themselves. By contrast, control workers fully handled all chats.",
+      "stats_page": 8,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "E11_main",
+      "role": "reference",
+      "_quote_parts": []
+     },
+     {
+      "measure": "Service Quality: Retrial Rate",
+      "measure_unit": "indicator",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "error_count",
+       "proposed": null
+      },
+      "direction": "down",
+      "subgroup": "Algorithm-Triggered Technical Escalation",
+      "horizon": null,
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": "workers",
+      "estimated": false,
+      "source": "Table 5, panel Panel A. Algorithm-Triggered Technical Escalation, col (2), row Treat",
+      "outcome": "O2",
+      "estimate": "E11_main",
+      "estimand_id": "E11",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 5"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": 9758,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "0.004",
+      "effect_value": 0.004,
+      "effect_type": {
+       "value": "regression_coefficient",
+       "proposed": null
+      },
+      "effect_units": "percentage points",
+      "se": 0.009,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "_cell_as_printed": "0.004",
+      "_se_cell_as_printed": "(0.009)",
+      "result_notes": "main: matched sample by escalation type — Main text table presenting the matched subsample analysis by escalation type.",
+      "stats_quote": "Treat | 0.191**** | 0.004 | -0.007",
+      "stats_page": 25,
+      "effect_quote": "Treat | 0.191**** | 0.004 | -0.007",
+      "effect_page": 25,
+      "estimate_id": "E11_main",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "Treat | 0.191**** | 0.004 | -0.007",
+        25
+       ]
+      ]
+     },
+     {
+      "measure": "Service Quality: Customer Rating",
+      "measure_unit": "1-5 scale",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "rating",
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "Algorithm-Triggered Technical Escalation",
+      "horizon": null,
+      "measured_on": "recipient",
+      "statistic": null,
+      "cluster_level": "workers",
+      "estimated": false,
+      "source": "Table 5, panel Panel A. Algorithm-Triggered Technical Escalation, col (3), row Treat",
+      "outcome": "O3",
+      "estimate": "E12_main",
+      "estimand_id": "E12",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 5"
+       }
+      },
+      "arm": "C",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm; no reference statistics printed",
+      "stats_quote": "During this period, treated workers supervised AI-eligible chats while continuing to handle AI-ineligible chats themselves. By contrast, control workers fully handled all chats.",
+      "stats_page": 8,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "E12_main",
+      "role": "reference",
+      "_quote_parts": []
+     },
+     {
+      "measure": "Service Quality: Customer Rating",
+      "measure_unit": "1-5 scale",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "rating",
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "Algorithm-Triggered Technical Escalation",
+      "horizon": null,
+      "measured_on": "recipient",
+      "statistic": null,
+      "cluster_level": "workers",
+      "estimated": false,
+      "source": "Table 5, panel Panel A. Algorithm-Triggered Technical Escalation, col (3), row Treat",
+      "outcome": "O3",
+      "estimate": "E12_main",
+      "estimand_id": "E12",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 5"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": 1667,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "-0.007",
+      "effect_value": -0.007,
+      "effect_type": {
+       "value": "regression_coefficient",
+       "proposed": null
+      },
+      "effect_units": "points",
+      "se": 0.089,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "_cell_as_printed": "-0.007",
+      "_se_cell_as_printed": "(0.089)",
+      "result_notes": "main: matched sample by escalation type — Main text table presenting the matched subsample analysis by escalation type.",
+      "stats_quote": "Treat | 0.191**** | 0.004 | -0.007",
+      "stats_page": 25,
+      "effect_quote": "Treat | 0.191**** | 0.004 | -0.007",
+      "effect_page": 25,
+      "estimate_id": "E12_main",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "Treat | 0.191**** | 0.004 | -0.007",
+        25
+       ]
+      ]
+     },
+     {
+      "measure": "Service Speed: ln(Chat Duration)",
+      "measure_unit": "log seconds",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "duration",
+       "proposed": null
+      },
+      "direction": "down",
+      "subgroup": "Algorithm-Triggered Emotional Escalation",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": "workers",
+      "estimated": false,
+      "source": "Table 5, panel Panel B. Algorithm-Triggered Emotional Escalation, col (1), row Treat",
+      "outcome": "O1",
+      "estimate": "E13_main",
+      "estimand_id": "E13",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 5"
+       }
+      },
+      "arm": "C",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm; no reference statistics printed",
+      "stats_quote": "During this period, treated workers supervised AI-eligible chats while continuing to handle AI-ineligible chats themselves. By contrast, control workers fully handled all chats.",
+      "stats_page": 8,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "E13_main",
+      "role": "reference",
+      "_quote_parts": []
+     },
+     {
+      "measure": "Service Speed: ln(Chat Duration)",
+      "measure_unit": "log seconds",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "duration",
+       "proposed": null
+      },
+      "direction": "down",
+      "subgroup": "Algorithm-Triggered Emotional Escalation",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": "workers",
+      "estimated": false,
+      "source": "Table 5, panel Panel B. Algorithm-Triggered Emotional Escalation, col (1), row Treat",
+      "outcome": "O1",
+      "estimate": "E13_main",
+      "estimand_id": "E13",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 5"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": 1908,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "0.408****",
+      "effect_value": 0.408,
+      "effect_type": {
+       "value": "regression_coefficient",
+       "proposed": null
+      },
+      "effect_units": "log points",
+      "se": 0.035,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": "<0.001",
+      "is_main": true,
+      "_cell_as_printed": "0.408****",
+      "_se_cell_as_printed": "(0.035)",
+      "result_notes": "main: matched sample by escalation type — Main text table presenting the matched subsample analysis by escalation type.",
+      "stats_quote": "Treat | 0.408**** | 0.060*** | -0.928**** | Relative to comparable chats handled entirely by human workers in the control condition, chat duration increases by 40.8 percent (p < 0.001), the retrial rate rises by 6 percentage points (p < 0.01), and customer ratings decline by 0.928 points (p < 0.001).",
+      "stats_page": 25,
+      "effect_quote": "Treat | 0.408**** | 0.060*** | -0.928**** | Relative to comparable chats handled entirely by human workers in the control condition, chat duration increases by 40.8 percent (p < 0.001), the retrial rate rises by 6 percentage points (p < 0.01), and customer ratings decline by 0.928 points (p < 0.001).",
+      "effect_page": 25,
+      "estimate_id": "E13_main",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "Treat | 0.408**** | 0.060*** | -0.928****",
+        25
+       ],
+       [
+        "Relative to comparable chats handled entirely by human workers in the control condition, chat duration increases by 40.8 percent (p < 0.001), the retrial rate rises by 6 percentage points (p < 0.01), and customer ratings decline by 0.928 points (p < 0.001).",
+        14
+       ]
+      ]
+     },
+     {
+      "measure": "Service Quality: Retrial Rate",
+      "measure_unit": "indicator",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "error_count",
+       "proposed": null
+      },
+      "direction": "down",
+      "subgroup": "Algorithm-Triggered Emotional Escalation",
+      "horizon": null,
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": "workers",
+      "estimated": false,
+      "source": "Table 5, panel Panel B. Algorithm-Triggered Emotional Escalation, col (2), row Treat",
+      "outcome": "O2",
+      "estimate": "E14_main",
+      "estimand_id": "E14",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 5"
+       }
+      },
+      "arm": "C",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm; no reference statistics printed",
+      "stats_quote": "During this period, treated workers supervised AI-eligible chats while continuing to handle AI-ineligible chats themselves. By contrast, control workers fully handled all chats.",
+      "stats_page": 8,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "E14_main",
+      "role": "reference",
+      "_quote_parts": []
+     },
+     {
+      "measure": "Service Quality: Retrial Rate",
+      "measure_unit": "indicator",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "error_count",
+       "proposed": null
+      },
+      "direction": "down",
+      "subgroup": "Algorithm-Triggered Emotional Escalation",
+      "horizon": null,
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": "workers",
+      "estimated": false,
+      "source": "Table 5, panel Panel B. Algorithm-Triggered Emotional Escalation, col (2), row Treat",
+      "outcome": "O2",
+      "estimate": "E14_main",
+      "estimand_id": "E14",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 5"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": 1908,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "0.060***",
+      "effect_value": 0.06,
+      "effect_type": {
+       "value": "regression_coefficient",
+       "proposed": null
+      },
+      "effect_units": "percentage points",
+      "se": 0.021,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": "<0.01",
+      "is_main": true,
+      "_cell_as_printed": "0.060***",
+      "_se_cell_as_printed": "(0.021)",
+      "result_notes": "main: matched sample by escalation type — Main text table presenting the matched subsample analysis by escalation type.",
+      "stats_quote": "Treat | 0.408**** | 0.060*** | -0.928**** | Relative to comparable chats handled entirely by human workers in the control condition, chat duration increases by 40.8 percent (p < 0.001), the retrial rate rises by 6 percentage points (p < 0.01), and customer ratings decline by 0.928 points (p < 0.001).",
+      "stats_page": 25,
+      "effect_quote": "Treat | 0.408**** | 0.060*** | -0.928**** | Relative to comparable chats handled entirely by human workers in the control condition, chat duration increases by 40.8 percent (p < 0.001), the retrial rate rises by 6 percentage points (p < 0.01), and customer ratings decline by 0.928 points (p < 0.001).",
+      "effect_page": 25,
+      "estimate_id": "E14_main",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "Treat | 0.408**** | 0.060*** | -0.928****",
+        25
+       ],
+       [
+        "Relative to comparable chats handled entirely by human workers in the control condition, chat duration increases by 40.8 percent (p < 0.001), the retrial rate rises by 6 percentage points (p < 0.01), and customer ratings decline by 0.928 points (p < 0.001).",
+        14
+       ]
+      ]
+     },
+     {
+      "measure": "Service Quality: Customer Rating",
+      "measure_unit": "1-5 scale",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "rating",
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "Algorithm-Triggered Emotional Escalation",
+      "horizon": null,
+      "measured_on": "recipient",
+      "statistic": null,
+      "cluster_level": "workers",
+      "estimated": false,
+      "source": "Table 5, panel Panel B. Algorithm-Triggered Emotional Escalation, col (3), row Treat",
+      "outcome": "O3",
+      "estimate": "E15_main",
+      "estimand_id": "E15",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 5"
+       }
+      },
+      "arm": "C",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm; no reference statistics printed",
+      "stats_quote": "During this period, treated workers supervised AI-eligible chats while continuing to handle AI-ineligible chats themselves. By contrast, control workers fully handled all chats.",
+      "stats_page": 8,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "E15_main",
+      "role": "reference",
+      "_quote_parts": []
+     },
+     {
+      "measure": "Service Quality: Customer Rating",
+      "measure_unit": "1-5 scale",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "rating",
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "Algorithm-Triggered Emotional Escalation",
+      "horizon": null,
+      "measured_on": "recipient",
+      "statistic": null,
+      "cluster_level": "workers",
+      "estimated": false,
+      "source": "Table 5, panel Panel B. Algorithm-Triggered Emotional Escalation, col (3), row Treat",
+      "outcome": "O3",
+      "estimate": "E15_main",
+      "estimand_id": "E15",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 5"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": 446,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "-0.928****",
+      "effect_value": -0.928,
+      "effect_type": {
+       "value": "regression_coefficient",
+       "proposed": null
+      },
+      "effect_units": "points",
+      "se": 0.176,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": "<0.001",
+      "is_main": true,
+      "_cell_as_printed": "-0.928****",
+      "_se_cell_as_printed": "(0.176)",
+      "result_notes": "main: matched sample by escalation type — Main text table presenting the matched subsample analysis by escalation type.",
+      "stats_quote": "Treat | 0.408**** | 0.060*** | -0.928**** | Relative to comparable chats handled entirely by human workers in the control condition, chat duration increases by 40.8 percent (p < 0.001), the retrial rate rises by 6 percentage points (p < 0.01), and customer ratings decline by 0.928 points (p < 0.001).",
+      "stats_page": 25,
+      "effect_quote": "Treat | 0.408**** | 0.060*** | -0.928**** | Relative to comparable chats handled entirely by human workers in the control condition, chat duration increases by 40.8 percent (p < 0.001), the retrial rate rises by 6 percentage points (p < 0.01), and customer ratings decline by 0.928 points (p < 0.001).",
+      "effect_page": 25,
+      "estimate_id": "E15_main",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "Treat | 0.408**** | 0.060*** | -0.928****",
+        25
+       ],
+       [
+        "Relative to comparable chats handled entirely by human workers in the control condition, chat duration increases by 40.8 percent (p < 0.001), the retrial rate rises by 6 percentage points (p < 0.01), and customer ratings decline by 0.928 points (p < 0.001).",
+        14
+       ]
+      ]
+     },
+     {
+      "measure": "Service Speed: ln(Chat Duration)",
+      "measure_unit": "log seconds",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "duration",
+       "proposed": null
+      },
+      "direction": "down",
+      "subgroup": "Human-Initiated Escalation",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": "workers",
+      "estimated": false,
+      "source": "Table 5, panel Panel C. Human-Initiated Escalation, col (1), row Treat",
+      "outcome": "O1",
+      "estimate": "E16_main",
+      "estimand_id": "E16",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 5"
+       }
+      },
+      "arm": "C",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm; no reference statistics printed",
+      "stats_quote": "During this period, treated workers supervised AI-eligible chats while continuing to handle AI-ineligible chats themselves. By contrast, control workers fully handled all chats.",
+      "stats_page": 8,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "E16_main",
+      "role": "reference",
+      "_quote_parts": []
+     },
+     {
+      "measure": "Service Speed: ln(Chat Duration)",
+      "measure_unit": "log seconds",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "duration",
+       "proposed": null
+      },
+      "direction": "down",
+      "subgroup": "Human-Initiated Escalation",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": "workers",
+      "estimated": false,
+      "source": "Table 5, panel Panel C. Human-Initiated Escalation, col (1), row Treat",
+      "outcome": "O1",
+      "estimate": "E16_main",
+      "estimand_id": "E16",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 5"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": 2724,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "0.095***",
+      "effect_value": 0.095,
+      "effect_type": {
+       "value": "regression_coefficient",
+       "proposed": null
+      },
+      "effect_units": "log points",
+      "se": 0.033,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": "<0.01",
+      "is_main": true,
+      "_cell_as_printed": "0.095***",
+      "_se_cell_as_printed": "(0.033)",
+      "result_notes": "main: matched sample by escalation type — Main text table presenting the matched subsample analysis by escalation type.",
+      "stats_quote": "Treat | 0.095*** | -0.032* | -0.524*** | Relative to chats handled entirely by human workers in the control condition, chat duration increases by 9.5 percent (p < 0.01), which is smaller than in either type of algorithm-triggered escalations.",
+      "stats_page": 15,
+      "effect_quote": "Treat | 0.095*** | -0.032* | -0.524*** | Relative to chats handled entirely by human workers in the control condition, chat duration increases by 9.5 percent (p < 0.01), which is smaller than in either type of algorithm-triggered escalations.",
+      "effect_page": 15,
+      "estimate_id": "E16_main",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "Treat | 0.095*** | -0.032* | -0.524***",
+        25
+       ],
+       [
+        "Relative to chats handled entirely by human workers in the control condition, chat duration increases by 9.5 percent (p < 0.01), which is smaller than in either type of algorithm-triggered escalations.",
+        15
+       ]
+      ]
+     },
+     {
+      "measure": "Service Quality: Retrial Rate",
+      "measure_unit": "indicator",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "error_count",
+       "proposed": null
+      },
+      "direction": "down",
+      "subgroup": "Human-Initiated Escalation",
+      "horizon": null,
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": "workers",
+      "estimated": false,
+      "source": "Table 5, panel Panel C. Human-Initiated Escalation, col (2), row Treat",
+      "outcome": "O2",
+      "estimate": "E17_main",
+      "estimand_id": "E17",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 5"
+       }
+      },
+      "arm": "C",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm; no reference statistics printed",
+      "stats_quote": "During this period, treated workers supervised AI-eligible chats while continuing to handle AI-ineligible chats themselves. By contrast, control workers fully handled all chats.",
+      "stats_page": 8,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "E17_main",
+      "role": "reference",
+      "_quote_parts": []
+     },
+     {
+      "measure": "Service Quality: Retrial Rate",
+      "measure_unit": "indicator",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "error_count",
+       "proposed": null
+      },
+      "direction": "down",
+      "subgroup": "Human-Initiated Escalation",
+      "horizon": null,
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": "workers",
+      "estimated": false,
+      "source": "Table 5, panel Panel C. Human-Initiated Escalation, col (2), row Treat",
+      "outcome": "O2",
+      "estimate": "E17_main",
+      "estimand_id": "E17",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 5"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": 2724,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "-0.032*",
+      "effect_value": -0.032,
+      "effect_type": {
+       "value": "regression_coefficient",
+       "proposed": null
+      },
+      "effect_units": "percentage points",
+      "se": 0.019,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": "<0.1",
+      "is_main": true,
+      "_cell_as_printed": "-0.032*",
+      "_se_cell_as_printed": "(0.019)",
+      "result_notes": "main: matched sample by escalation type — Main text table presenting the matched subsample analysis by escalation type.",
+      "stats_quote": "Treat | 0.095*** | -0.032* | -0.524*** | The retrial rate declines by 3.2 percentage points (p < 0.1), and although customer ratings still fall, the decline of 0.524 points (p < 0.01) is substantially smaller than in emotionally escalated chats.",
+      "stats_page": 15,
+      "effect_quote": "Treat | 0.095*** | -0.032* | -0.524*** | The retrial rate declines by 3.2 percentage points (p < 0.1), and although customer ratings still fall, the decline of 0.524 points (p < 0.01) is substantially smaller than in emotionally escalated chats.",
+      "effect_page": 15,
+      "estimate_id": "E17_main",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "Treat | 0.095*** | -0.032* | -0.524***",
+        25
+       ],
+       [
+        "The retrial rate declines by 3.2 percentage points (p < 0.1), and although customer ratings still fall, the decline of 0.524 points (p < 0.01) is substantially smaller than in emotionally escalated chats.",
+        15
+       ]
+      ]
+     },
+     {
+      "measure": "Service Quality: Customer Rating",
+      "measure_unit": "1-5 scale",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "rating",
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "Human-Initiated Escalation",
+      "horizon": null,
+      "measured_on": "recipient",
+      "statistic": null,
+      "cluster_level": "workers",
+      "estimated": false,
+      "source": "Table 5, panel Panel C. Human-Initiated Escalation, col (3), row Treat",
+      "outcome": "O3",
+      "estimate": "E18_main",
+      "estimand_id": "E18",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 5"
+       }
+      },
+      "arm": "C",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm; no reference statistics printed",
+      "stats_quote": "During this period, treated workers supervised AI-eligible chats while continuing to handle AI-ineligible chats themselves. By contrast, control workers fully handled all chats.",
+      "stats_page": 8,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "E18_main",
+      "role": "reference",
+      "_quote_parts": []
+     },
+     {
+      "measure": "Service Quality: Customer Rating",
+      "measure_unit": "1-5 scale",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "rating",
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "Human-Initiated Escalation",
+      "horizon": null,
+      "measured_on": "recipient",
+      "statistic": null,
+      "cluster_level": "workers",
+      "estimated": false,
+      "source": "Table 5, panel Panel C. Human-Initiated Escalation, col (3), row Treat",
+      "outcome": "O3",
+      "estimate": "E18_main",
+      "estimand_id": "E18",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 5"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": 418,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "-0.524***",
+      "effect_value": -0.524,
+      "effect_type": {
+       "value": "regression_coefficient",
+       "proposed": null
+      },
+      "effect_units": "points",
+      "se": 0.185,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": "<0.01",
+      "is_main": true,
+      "_cell_as_printed": "-0.524***",
+      "_se_cell_as_printed": "(0.185)",
+      "result_notes": "main: matched sample by escalation type — Main text table presenting the matched subsample analysis by escalation type.",
+      "stats_quote": "Treat | 0.095*** | -0.032* | -0.524*** | The retrial rate declines by 3.2 percentage points (p < 0.1), and although customer ratings still fall, the decline of 0.524 points (p < 0.01) is substantially smaller than in emotionally escalated chats.",
+      "stats_page": 15,
+      "effect_quote": "Treat | 0.095*** | -0.032* | -0.524*** | The retrial rate declines by 3.2 percentage points (p < 0.1), and although customer ratings still fall, the decline of 0.524 points (p < 0.01) is substantially smaller than in emotionally escalated chats.",
+      "effect_page": 15,
+      "estimate_id": "E18_main",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "Treat | 0.095*** | -0.032* | -0.524***",
+        25
+       ],
+       [
+        "The retrial rate declines by 3.2 percentage points (p < 0.1), and although customer ratings still fall, the decline of 0.524 points (p < 0.01) is substantially smaller than in emotionally escalated chats.",
+        15
+       ]
+      ]
+     },
+     {
+      "measure": "Service Speed: ln(Chat Duration)",
+      "measure_unit": "log seconds",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "duration",
+       "proposed": null
+      },
+      "direction": "down",
+      "subgroup": "No Escalation",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": "workers",
+      "estimated": false,
+      "source": "Table 5, panel Panel D. No Escalation, col (1), row Treat",
+      "outcome": "O1",
+      "estimate": "E19_main",
+      "estimand_id": "E19",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 5"
+       }
+      },
+      "arm": "C",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm; no reference statistics printed",
+      "stats_quote": "During this period, treated workers supervised AI-eligible chats while continuing to handle AI-ineligible chats themselves. By contrast, control workers fully handled all chats.",
+      "stats_page": 8,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "E19_main",
+      "role": "reference",
+      "_quote_parts": []
+     },
+     {
+      "measure": "Service Speed: ln(Chat Duration)",
+      "measure_unit": "log seconds",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "duration",
+       "proposed": null
+      },
+      "direction": "down",
+      "subgroup": "No Escalation",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": "workers",
+      "estimated": false,
+      "source": "Table 5, panel Panel D. No Escalation, col (1), row Treat",
+      "outcome": "O1",
+      "estimate": "E19_main",
+      "estimand_id": "E19",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 5"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": 7748,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "-0.646****",
+      "effect_value": -0.646,
+      "effect_type": {
+       "value": "regression_coefficient",
+       "proposed": null
+      },
+      "effect_units": "log points",
+      "se": 0.021,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": "<0.001",
+      "is_main": true,
+      "_cell_as_printed": "-0.646****",
+      "_se_cell_as_printed": "(0.021)",
+      "result_notes": "main: matched sample by escalation type — Main text table presenting the matched subsample analysis by escalation type.",
+      "stats_quote": "Treat | -0.646**** | -0.006 | -0.858**** | These chats exhibit the largest gain in service speed, with chat duration declining by 64.6 percent (p < 0.001).",
+      "stats_page": 15,
+      "effect_quote": "Treat | -0.646**** | -0.006 | -0.858**** | These chats exhibit the largest gain in service speed, with chat duration declining by 64.6 percent (p < 0.001).",
+      "effect_page": 15,
+      "estimate_id": "E19_main",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "Treat | -0.646**** | -0.006 | -0.858****",
+        26
+       ],
+       [
+        "These chats exhibit the largest gain in service speed, with chat duration declining by 64.6 percent (p < 0.001).",
+        15
+       ]
+      ]
+     },
+     {
+      "measure": "Service Quality: Retrial Rate",
+      "measure_unit": "indicator",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "error_count",
+       "proposed": null
+      },
+      "direction": "down",
+      "subgroup": "No Escalation",
+      "horizon": null,
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": "workers",
+      "estimated": false,
+      "source": "Table 5, panel Panel D. No Escalation, col (2), row Treat",
+      "outcome": "O2",
+      "estimate": "E20_main",
+      "estimand_id": "E20",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 5"
+       }
+      },
+      "arm": "C",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm; no reference statistics printed",
+      "stats_quote": "During this period, treated workers supervised AI-eligible chats while continuing to handle AI-ineligible chats themselves. By contrast, control workers fully handled all chats.",
+      "stats_page": 8,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "E20_main",
+      "role": "reference",
+      "_quote_parts": []
+     },
+     {
+      "measure": "Service Quality: Retrial Rate",
+      "measure_unit": "indicator",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "error_count",
+       "proposed": null
+      },
+      "direction": "down",
+      "subgroup": "No Escalation",
+      "horizon": null,
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": "workers",
+      "estimated": false,
+      "source": "Table 5, panel Panel D. No Escalation, col (2), row Treat",
+      "outcome": "O2",
+      "estimate": "E20_main",
+      "estimand_id": "E20",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 5"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": 7748,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "-0.006",
+      "effect_value": -0.006,
+      "effect_type": {
+       "value": "regression_coefficient",
+       "proposed": null
+      },
+      "effect_units": "percentage points",
+      "se": 0.009,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "_cell_as_printed": "-0.006",
+      "_se_cell_as_printed": "(0.009)",
+      "result_notes": "main: matched sample by escalation type — Main text table presenting the matched subsample analysis by escalation type.",
+      "stats_quote": "Treat | -0.646**** | -0.006 | -0.858****",
+      "stats_page": 26,
+      "effect_quote": "Treat | -0.646**** | -0.006 | -0.858****",
+      "effect_page": 26,
+      "estimate_id": "E20_main",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "Treat | -0.646**** | -0.006 | -0.858****",
+        26
+       ]
+      ]
+     },
+     {
+      "measure": "Service Quality: Customer Rating",
+      "measure_unit": "1-5 scale",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "rating",
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "No Escalation",
+      "horizon": null,
+      "measured_on": "recipient",
+      "statistic": null,
+      "cluster_level": "workers",
+      "estimated": false,
+      "source": "Table 5, panel Panel D. No Escalation, col (3), row Treat",
+      "outcome": "O3",
+      "estimate": "E21_main",
+      "estimand_id": "E21",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 5"
+       }
+      },
+      "arm": "C",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm; no reference statistics printed",
+      "stats_quote": "During this period, treated workers supervised AI-eligible chats while continuing to handle AI-ineligible chats themselves. By contrast, control workers fully handled all chats.",
+      "stats_page": 8,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "E21_main",
+      "role": "reference",
+      "_quote_parts": []
+     },
+     {
+      "measure": "Service Quality: Customer Rating",
+      "measure_unit": "1-5 scale",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "rating",
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "No Escalation",
+      "horizon": null,
+      "measured_on": "recipient",
+      "statistic": null,
+      "cluster_level": "workers",
+      "estimated": false,
+      "source": "Table 5, panel Panel D. No Escalation, col (3), row Treat",
+      "outcome": "O3",
+      "estimate": "E21_main",
+      "estimand_id": "E21",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 5"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": 1208,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "-0.858****",
+      "effect_value": -0.858,
+      "effect_type": {
+       "value": "regression_coefficient",
+       "proposed": null
+      },
+      "effect_units": "points",
+      "se": 0.093,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": "<0.001",
+      "is_main": true,
+      "_cell_as_printed": "-0.858****",
+      "_se_cell_as_printed": "(0.093)",
+      "result_notes": "main: matched sample by escalation type — Main text table presenting the matched subsample analysis by escalation type.",
+      "stats_quote": "Treat | -0.646**** | -0.006 | -0.858**** | However, they also experience a substantial drop in customer ratings of 0.858 points (p < 0.001), which lies between the larger decline for emotional escalations and the smaller decline for human-initiated escalations.",
+      "stats_page": 15,
+      "effect_quote": "Treat | -0.646**** | -0.006 | -0.858**** | However, they also experience a substantial drop in customer ratings of 0.858 points (p < 0.001), which lies between the larger decline for emotional escalations and the smaller decline for human-initiated escalations.",
+      "effect_page": 15,
+      "estimate_id": "E21_main",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "Treat | -0.646**** | -0.006 | -0.858****",
+        26
+       ],
+       [
+        "However, they also experience a substantial drop in customer ratings of 0.858 points (p < 0.001), which lies between the larger decline for emotional escalations and the smaller decline for human-initiated escalations.",
+        15
+       ]
+      ]
+     },
+     {
+      "measure": "Number of Chat Switch-Aways",
+      "measure_unit": "count",
+      "outcome_class": "behaviour",
+      "finding_type": {
+       "value": "other",
+       "proposed": "multitasking"
+      },
+      "measure_kind": {
+       "value": null,
+       "proposed": null
+      },
+      "direction": "neutral",
+      "subgroup": "AI-ineligible chats",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": "workers",
+      "estimated": false,
+      "source": "Table 7, col (1), row Treat",
+      "outcome": "O5",
+      "estimate": "E22_main",
+      "estimand_id": "E22",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 7"
+       }
+      },
+      "arm": "C",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm; no reference statistics printed",
+      "stats_quote": "During this period, treated workers supervised AI-eligible chats while continuing to handle AI-ineligible chats themselves. By contrast, control workers fully handled all chats.",
+      "stats_page": 8,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "E22_main",
+      "role": "reference",
+      "_quote_parts": []
+     },
+     {
+      "measure": "Number of Chat Switch-Aways",
+      "measure_unit": "count",
+      "outcome_class": "behaviour",
+      "finding_type": {
+       "value": "other",
+       "proposed": "multitasking"
+      },
+      "measure_kind": {
+       "value": null,
+       "proposed": null
+      },
+      "direction": "neutral",
+      "subgroup": "AI-ineligible chats",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": "workers",
+      "estimated": false,
+      "source": "Table 7, col (1), row Treat",
+      "outcome": "O5",
+      "estimate": "E22_main",
+      "estimand_id": "E22",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 7"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": 15159,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "-0.150**",
+      "effect_value": -0.15,
+      "effect_type": {
+       "value": "regression_coefficient",
+       "proposed": null
+      },
+      "effect_units": "count",
+      "se": 0.06,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": "<0.05",
+      "is_main": true,
+      "_cell_as_printed": "-0.150**",
+      "_se_cell_as_printed": "(0.060)",
+      "result_notes": "main: worker-day panel regression — Main text table presenting the primary analysis of multitasking behavior.",
+      "stats_quote": "Treat | -0.150** | -5.995** | -0.008**",
+      "stats_page": 27,
+      "effect_quote": "Treat | -0.150** | -5.995** | -0.008**",
+      "effect_page": 27,
+      "estimate_id": "E22_main",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "Treat | -0.150** | -5.995** | -0.008**",
+        27
+       ]
+      ]
+     },
+     {
+      "measure": "Total Away Time from Focal Chat",
+      "measure_unit": "seconds",
+      "outcome_class": "behaviour",
+      "finding_type": {
+       "value": "other",
+       "proposed": "multitasking"
+      },
+      "measure_kind": {
+       "value": null,
+       "proposed": null
+      },
+      "direction": "down",
+      "subgroup": "AI-ineligible chats",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": "workers",
+      "estimated": false,
+      "source": "Table 7, col (2), row Treat",
+      "outcome": "O6",
+      "estimate": "E23_main",
+      "estimand_id": "E23",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 7"
+       }
+      },
+      "arm": "C",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm; no reference statistics printed",
+      "stats_quote": "During this period, treated workers supervised AI-eligible chats while continuing to handle AI-ineligible chats themselves. By contrast, control workers fully handled all chats.",
+      "stats_page": 8,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "E23_main",
+      "role": "reference",
+      "_quote_parts": []
+     },
+     {
+      "measure": "Total Away Time from Focal Chat",
+      "measure_unit": "seconds",
+      "outcome_class": "behaviour",
+      "finding_type": {
+       "value": "other",
+       "proposed": "multitasking"
+      },
+      "measure_kind": {
+       "value": null,
+       "proposed": null
+      },
+      "direction": "down",
+      "subgroup": "AI-ineligible chats",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": "workers",
+      "estimated": false,
+      "source": "Table 7, col (2), row Treat",
+      "outcome": "O6",
+      "estimate": "E23_main",
+      "estimand_id": "E23",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 7"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": 15159,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "-5.995**",
+      "effect_value": -5.995,
+      "effect_type": {
+       "value": "regression_coefficient",
+       "proposed": null
+      },
+      "effect_units": "seconds",
+      "se": 2.502,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": "<0.05",
+      "is_main": true,
+      "_cell_as_printed": "-5.995**",
+      "_se_cell_as_printed": "(2.502)",
+      "result_notes": "main: worker-day panel regression — Main text table presenting the primary analysis of multitasking behavior.",
+      "stats_quote": "Treat | -0.150** | -5.995** | -0.008**",
+      "stats_page": 27,
+      "effect_quote": "Treat | -0.150** | -5.995** | -0.008**",
+      "effect_page": 27,
+      "estimate_id": "E23_main",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "Treat | -0.150** | -5.995** | -0.008**",
+        27
+       ]
+      ]
+     },
+     {
+      "measure": "Share of Away Time from Focal Chat",
+      "measure_unit": "share",
+      "outcome_class": "behaviour",
+      "finding_type": {
+       "value": "other",
+       "proposed": "multitasking"
+      },
+      "measure_kind": {
+       "value": null,
+       "proposed": null
+      },
+      "direction": "down",
+      "subgroup": "AI-ineligible chats",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": "workers",
+      "estimated": false,
+      "source": "Table 7, col (3), row Treat",
+      "outcome": "O7",
+      "estimate": "E24_main",
+      "estimand_id": "E24",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 7"
+       }
+      },
+      "arm": "C",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm; no reference statistics printed",
+      "stats_quote": "During this period, treated workers supervised AI-eligible chats while continuing to handle AI-ineligible chats themselves. By contrast, control workers fully handled all chats.",
+      "stats_page": 8,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "E24_main",
+      "role": "reference",
+      "_quote_parts": []
+     },
+     {
+      "measure": "Share of Away Time from Focal Chat",
+      "measure_unit": "share",
+      "outcome_class": "behaviour",
+      "finding_type": {
+       "value": "other",
+       "proposed": "multitasking"
+      },
+      "measure_kind": {
+       "value": null,
+       "proposed": null
+      },
+      "direction": "down",
+      "subgroup": "AI-ineligible chats",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": "workers",
+      "estimated": false,
+      "source": "Table 7, col (3), row Treat",
+      "outcome": "O7",
+      "estimate": "E24_main",
+      "estimand_id": "E24",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 7"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": 15159,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "-0.008**",
+      "effect_value": -0.008,
+      "effect_type": {
+       "value": "regression_coefficient",
+       "proposed": null
+      },
+      "effect_units": "share",
+      "se": 0.003,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": "<0.05",
+      "is_main": true,
+      "_cell_as_printed": "-0.008**",
+      "_se_cell_as_printed": "(0.003)",
+      "result_notes": "main: worker-day panel regression — Main text table presenting the primary analysis of multitasking behavior.",
+      "stats_quote": "Treat | -0.150** | -5.995** | -0.008**",
+      "stats_page": 27,
+      "effect_quote": "Treat | -0.150** | -5.995** | -0.008**",
+      "effect_page": 27,
+      "estimate_id": "E24_main",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "Treat | -0.150** | -5.995** | -0.008**",
+        27
+       ]
+      ]
+     },
+     {
+      "measure": "Concurrency",
+      "measure_unit": "chats",
+      "outcome_class": "behaviour",
+      "finding_type": {
+       "value": "other",
+       "proposed": "multitasking"
+      },
+      "measure_kind": {
+       "value": null,
+       "proposed": null
+      },
+      "direction": "neutral",
+      "subgroup": "All chats",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": "workers",
+      "estimated": false,
+      "source": "Table A2, col (1), row Treat",
+      "outcome": "O4",
+      "estimate": "E25_robustness",
+      "estimand_id": "E25",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table A2"
+       }
+      },
+      "arm": "C",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm; no reference statistics printed",
+      "stats_quote": "During this period, treated workers supervised AI-eligible chats while continuing to handle AI-ineligible chats themselves. By contrast, control workers fully handled all chats.",
+      "stats_page": 8,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "E25_robustness",
+      "role": "reference",
+      "_quote_parts": []
+     },
+     {
+      "measure": "Concurrency",
+      "measure_unit": "chats",
+      "outcome_class": "behaviour",
+      "finding_type": {
+       "value": "other",
+       "proposed": "multitasking"
+      },
+      "measure_kind": {
+       "value": null,
+       "proposed": null
+      },
+      "direction": "neutral",
+      "subgroup": "All chats",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": "workers",
+      "estimated": false,
+      "source": "Table A2, col (1), row Treat",
+      "outcome": "O4",
+      "estimate": "E25_robustness",
+      "estimand_id": "E25",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table A2"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": 15172,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "-0.005",
+      "effect_value": -0.005,
+      "effect_type": {
+       "value": "regression_coefficient",
+       "proposed": null
+      },
+      "effect_units": "chats",
+      "se": 0.018,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "_cell_as_printed": "-0.005",
+      "_se_cell_as_printed": "(0.018)",
+      "result_notes": "main: worker-day panel regression — Appendix table estimating effects on concurrency.",
+      "stats_quote": "Treat | -0.005 | 0.004 | -0.003",
+      "stats_page": 33,
+      "effect_quote": "Treat | -0.005 | 0.004 | -0.003",
+      "effect_page": 33,
+      "estimate_id": "E25_robustness",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "Treat | -0.005 | 0.004 | -0.003",
+        33
+       ]
+      ]
+     },
+     {
+      "measure": "Concurrency",
+      "measure_unit": "chats",
+      "outcome_class": "behaviour",
+      "finding_type": {
+       "value": "other",
+       "proposed": "multitasking"
+      },
+      "measure_kind": {
+       "value": null,
+       "proposed": null
+      },
+      "direction": "neutral",
+      "subgroup": "AI-eligible chats",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": "workers",
+      "estimated": false,
+      "source": "Table A2, col (2), row Treat",
+      "outcome": "O4",
+      "estimate": "E26_robustness",
+      "estimand_id": "E26",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table A2"
+       }
+      },
+      "arm": "C",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm; no reference statistics printed",
+      "stats_quote": "During this period, treated workers supervised AI-eligible chats while continuing to handle AI-ineligible chats themselves. By contrast, control workers fully handled all chats.",
+      "stats_page": 8,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "E26_robustness",
+      "role": "reference",
+      "_quote_parts": []
+     },
+     {
+      "measure": "Concurrency",
+      "measure_unit": "chats",
+      "outcome_class": "behaviour",
+      "finding_type": {
+       "value": "other",
+       "proposed": "multitasking"
+      },
+      "measure_kind": {
+       "value": null,
+       "proposed": null
+      },
+      "direction": "neutral",
+      "subgroup": "AI-eligible chats",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": "workers",
+      "estimated": false,
+      "source": "Table A2, col (2), row Treat",
+      "outcome": "O4",
+      "estimate": "E26_robustness",
+      "estimand_id": "E26",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table A2"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": 8077,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "0.004",
+      "effect_value": 0.004,
+      "effect_type": {
+       "value": "regression_coefficient",
+       "proposed": null
+      },
+      "effect_units": "chats",
+      "se": 0.031,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "_cell_as_printed": "0.004",
+      "_se_cell_as_printed": "(0.031)",
+      "result_notes": "main: worker-day panel regression — Appendix table estimating effects on concurrency.",
+      "stats_quote": "Treat | -0.005 | 0.004 | -0.003",
+      "stats_page": 33,
+      "effect_quote": "Treat | -0.005 | 0.004 | -0.003",
+      "effect_page": 33,
+      "estimate_id": "E26_robustness",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "Treat | -0.005 | 0.004 | -0.003",
+        33
+       ]
+      ]
+     },
+     {
+      "measure": "Concurrency",
+      "measure_unit": "chats",
+      "outcome_class": "behaviour",
+      "finding_type": {
+       "value": "other",
+       "proposed": "multitasking"
+      },
+      "measure_kind": {
+       "value": null,
+       "proposed": null
+      },
+      "direction": "neutral",
+      "subgroup": "AI-ineligible chats",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": "workers",
+      "estimated": false,
+      "source": "Table A2, col (3), row Treat",
+      "outcome": "O4",
+      "estimate": "E27_robustness",
+      "estimand_id": "E27",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table A2"
+       }
+      },
+      "arm": "C",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm; no reference statistics printed",
+      "stats_quote": "During this period, treated workers supervised AI-eligible chats while continuing to handle AI-ineligible chats themselves. By contrast, control workers fully handled all chats.",
+      "stats_page": 8,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "E27_robustness",
+      "role": "reference",
+      "_quote_parts": []
+     },
+     {
+      "measure": "Concurrency",
+      "measure_unit": "chats",
+      "outcome_class": "behaviour",
+      "finding_type": {
+       "value": "other",
+       "proposed": "multitasking"
+      },
+      "measure_kind": {
+       "value": null,
+       "proposed": null
+      },
+      "direction": "neutral",
+      "subgroup": "AI-ineligible chats",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": "workers",
+      "estimated": false,
+      "source": "Table A2, col (3), row Treat",
+      "outcome": "O4",
+      "estimate": "E27_robustness",
+      "estimand_id": "E27",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table A2"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": 15159,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "-0.003",
+      "effect_value": -0.003,
+      "effect_type": {
+       "value": "regression_coefficient",
+       "proposed": null
+      },
+      "effect_units": "chats",
+      "se": 0.019,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "_cell_as_printed": "-0.003",
+      "_se_cell_as_printed": "(0.019)",
+      "result_notes": "main: worker-day panel regression — Appendix table estimating effects on concurrency.",
+      "stats_quote": "Treat | -0.005 | 0.004 | -0.003",
+      "stats_page": 33,
+      "effect_quote": "Treat | -0.005 | 0.004 | -0.003",
+      "effect_page": 33,
+      "estimate_id": "E27_robustness",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "Treat | -0.005 | 0.004 | -0.003",
+        33
+       ]
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "quotes": [
+  {
+   "path": "study.scale",
+   "quote": "Using worker-level difference-in-differences analysis, we find that the deployment of agentic AI reduces the average duration of chats",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "study.research_design",
+   "quote": "We examine these questions using a randomized field experiment conducted on Alibaba’s e-commerce platform, Taobao.com, in August 2024",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "study.identification_strategy",
+   "quote": "To estimate the average treatment effects of deploying the agentic AI system, we estimate the following difference-in-differences model:",
+   "page": 11,
+   "check": "page"
+  },
+  {
+   "path": "study.experimental_design",
+   "quote": "Workers were randomly assigned to treatment based on their employee ID, resulting in 345 workers (53.3%) in the control group and 302 workers (46.7%) in the treatment group.",
+   "page": 8,
+   "check": "page"
+  },
+  {
+   "path": "study.unit_of_analysis",
+   "quote": "We aggregate chat-level measures to the worker-day level and construct three parallel worker-day panel datasets.",
+   "page": 10,
+   "check": "page"
+  },
+  {
+   "path": "study.data_source",
+   "quote": "Our analysis integrates four primary data sources: (1) worker demographic records, (2) session logs, (3) chat transcripts, and (4) worker activity logs.",
+   "page": 9,
+   "check": "page"
+  },
+  {
+   "path": "study.period_start_year",
+   "quote": "The first 14 days, from August 1 to August 14, 2024, constitute the pretreatment period",
+   "page": 8,
+   "check": "page"
+  },
+  {
+   "path": "study.period_end_year",
+   "quote": "The experiment ended on August 31, 2024, after which the agentic AI system was rolled out to all workers beginning the next day.",
+   "page": 8,
+   "check": "page"
+  },
+  {
+   "path": "study.sample_size",
+   "quote": "The experiment involved 647 randomly selected customer service workers and generated 680,676 online service chats during the study period.",
+   "page": 8,
+   "check": "page"
+  },
+  {
+   "path": "study.incentivized",
+   "quote": "Workers were compensated under a piece-rate scheme. Base pay was proportional to the total number of chats resolved during a shift and was multiplied by a quality-based bonus coefficient determined by service performance.",
+   "page": 6,
+   "check": "page"
+  },
+  {
+   "path": "study.focus_topic",
+   "quote": "Addressing these questions is critical for understanding the performance implications of deploying agentic AI in customer service operations.",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "study.focus_dimension",
+   "quote": "Addressing these questions is critical for understanding the performance implications of deploying agentic AI in customer service operations.",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].task_label",
+   "quote": "The task is not only cognitive but also requires workers to manage customer emotions and sustain interpersonal rapport throughout the interaction.",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].soc_major_group",
+   "quote": "To strengthen customer loyalty and encourage repeat purchases, Taobao operates a large customer support system that addresses a broad range of service issues.",
+   "page": 6,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].task_structure",
+   "quote": "customers were invited to rate the service experience on a five-point scale, with higher scores indicating greater satisfaction.",
+   "page": 7,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].task_embodiment",
+   "quote": "customer service workers operated as independent remote gig workers who resolved customer inquiries individually.",
+   "page": 6,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].knowledge_education",
+   "quote": "The task is not only cognitive but also requires workers to manage customer emotions and sustain interpersonal rapport throughout the interaction.",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].goal_path_specification",
+   "quote": "resolved the issues through turn-by-turn messaging while following standardized operating procedures (SOPs). These SOPs took the form of decision trees",
+   "page": 6,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].interdependence",
+   "quote": "agentic AI can engage in turn-by-turn communication to interpret customer inquiries, determine appropriate next actions, and carry out service tasks in real time.",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].resources_context",
+   "quote": "activity logs capture time-stamped worker behaviors such as clicking, typing, or viewing conversation or order histories.",
+   "page": 9,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[0].control_type",
+   "quote": "During this period, treated workers supervised AI-eligible chats while continuing to handle AI-ineligible chats themselves. By contrast, control workers fully handled all chats.",
+   "page": 8,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[0].sample_population",
+   "quote": "The experiment involved 647 randomly selected customer service workers and generated 680,676 online service chats during the study period.",
+   "page": 8,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[0].sample_population_type",
+   "quote": "customer service workers operated as independent remote gig workers who resolved customer inquiries individually.",
+   "page": 6,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[0].sample_expertise",
+   "quote": "The average worker tenure is 12.5 months, and 19 percent of workers are male.",
+   "page": 9,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[0].sample_representativeness",
+   "quote": "The experiment involved 647 randomly selected customer service workers and generated 680,676 online service chats during the study period.",
+   "page": 8,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[0].countries",
+   "quote": "We examine these questions using a randomized field experiment conducted on Alibaba’s e-commerce platform, Taobao.com, in August 2024",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[0].n_arm",
+   "quote": "Workers were randomly assigned to treatment based on their employee ID, resulting in 345 workers (53.3%) in the control group...",
+   "page": 8,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[0].arm_description",
+   "quote": "During this period, treated workers supervised AI-eligible chats while continuing to handle AI-ineligible chats themselves. By contrast, control workers fully handled all chats.",
+   "page": 8,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[0].ai_role",
+   "quote": "Workers in the control condition fully handled all chats throughout the study period.",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[1].control_type",
+   "quote": "During this period, treated workers supervised AI-eligible chats while continuing to handle AI-ineligible chats themselves.",
+   "page": 8,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[1].sample_population",
+   "quote": "The experiment involved 647 randomly selected customer service workers and generated 680,676 online service chats during the study period.",
+   "page": 8,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[1].sample_population_type",
+   "quote": "customer service workers operated as independent remote gig workers who resolved customer inquiries individually.",
+   "page": 6,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[1].sample_expertise",
+   "quote": "The average worker tenure is 12.5 months, and 19 percent of workers are male.",
+   "page": 9,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[1].sample_representativeness",
+   "quote": "The experiment involved 647 randomly selected customer service workers and generated 680,676 online service chats during the study period.",
+   "page": 8,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[1].countries",
+   "quote": "We examine these questions using a randomized field experiment conducted on Alibaba’s e-commerce platform, Taobao.com, in August 2024",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[1].n_arm",
+   "quote": "...and 302 workers (46.7%) in the treatment group.",
+   "page": 8,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[1].arm_description",
+   "quote": "During this period, treated workers supervised AI-eligible chats while continuing to handle AI-ineligible chats themselves.",
+   "page": 8,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[1].ai_model",
+   "quote": "The system uses a large language model (LLM) as its core decision engine to coordinate multiple generative AI functionalities",
+   "page": 7,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[1].ai_role",
+   "quote": "Workers assigned to the treatment condition supervised AI-eligible chats and intervened when necessary, while continuing to resolve AI-ineligible chats themselves.",
+   "page": 2,
+   "check": "not_found"
+  },
+  {
+   "path": "tasks[0].arms[1].is_agentic",
+   "quote": "agentic AI can engage in turn-by-turn communication to interpret customer inquiries, determine appropriate next actions, and carry out service tasks in real time.",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[1].ai_measure",
+   "quote": "the agentic AI system was deployed exclusively for workers in the treatment group.",
+   "page": 8,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[0].stats",
+   "quote": "During this period, treated workers supervised AI-eligible chats while continuing to handle AI-ineligible chats themselves. By contrast, control workers fully handled all chats.",
+   "page": 8,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[1].stats",
+   "quote": "Treat | -0.032**** | 0.003 | 0.055 | Table 2 shows that the deployment of agentic AI improves service speed at the aggregate level, with average chat duration declining by 3.2 percent (p < 0.001).",
+   "page": 12,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].results[1].effect",
+   "quote": "Treat | -0.032**** | 0.003 | 0.055 | Table 2 shows that the deployment of agentic AI improves service speed at the aggregate level, with average chat duration declining by 3.2 percent (p < 0.001).",
+   "page": 12,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].results[2].stats",
+   "quote": "Treat | -0.025**** | 0.002 | 0.022 | -0.140**** | 0.025** | -0.420**** | -0.014** | 0.000 | 0.058**",
+   "page": 33,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[2].effect",
+   "quote": "Treat | -0.025**** | 0.002 | 0.022 | -0.140**** | 0.025** | -0.420**** | -0.014** | 0.000 | 0.058**",
+   "page": 33,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[3].stats",
+   "quote": "During this period, treated workers supervised AI-eligible chats while continuing to handle AI-ineligible chats themselves. By contrast, control workers fully handled all chats.",
+   "page": 8,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[4].stats",
+   "quote": "Treat | -0.032**** | 0.003 | 0.055",
+   "page": 24,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[4].effect",
+   "quote": "Treat | -0.032**** | 0.003 | 0.055",
+   "page": 24,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[5].stats",
+   "quote": "Treat | -0.025**** | 0.002 | 0.022 | -0.140**** | 0.025** | -0.420**** | -0.014** | 0.000 | 0.058**",
+   "page": 33,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[5].effect",
+   "quote": "Treat | -0.025**** | 0.002 | 0.022 | -0.140**** | 0.025** | -0.420**** | -0.014** | 0.000 | 0.058**",
+   "page": 33,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[6].stats",
+   "quote": "During this period, treated workers supervised AI-eligible chats while continuing to handle AI-ineligible chats themselves. By contrast, control workers fully handled all chats.",
+   "page": 8,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[7].stats",
+   "quote": "Treat | -0.032**** | 0.003 | 0.055",
+   "page": 24,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[7].effect",
+   "quote": "Treat | -0.032**** | 0.003 | 0.055",
+   "page": 24,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[8].stats",
+   "quote": "Treat | -0.025**** | 0.002 | 0.022 | -0.140**** | 0.025** | -0.420**** | -0.014** | 0.000 | 0.058**",
+   "page": 33,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[8].effect",
+   "quote": "Treat | -0.025**** | 0.002 | 0.022 | -0.140**** | 0.025** | -0.420**** | -0.014** | 0.000 | 0.058**",
+   "page": 33,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[9].stats",
+   "quote": "During this period, treated workers supervised AI-eligible chats while continuing to handle AI-ineligible chats themselves. By contrast, control workers fully handled all chats.",
+   "page": 8,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[10].stats",
+   "quote": "Treat | -0.168**** | 0.023 | -0.412**** | As shown in Table 3 Column (1), average chat duration declines by 16.8 percent in AI-eligible chats (p < 0.001).",
+   "page": 12,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].results[10].effect",
+   "quote": "Treat | -0.168**** | 0.023 | -0.412**** | As shown in Table 3 Column (1), average chat duration declines by 16.8 percent in AI-eligible chats (p < 0.001).",
+   "page": 12,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].results[11].stats",
+   "quote": "Treat | -0.025**** | 0.002 | 0.022 | -0.140**** | 0.025** | -0.420**** | -0.014** | 0.000 | 0.058**",
+   "page": 33,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[11].effect",
+   "quote": "Treat | -0.025**** | 0.002 | 0.022 | -0.140**** | 0.025** | -0.420**** | -0.014** | 0.000 | 0.058**",
+   "page": 33,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[12].stats",
+   "quote": "During this period, treated workers supervised AI-eligible chats while continuing to handle AI-ineligible chats themselves. By contrast, control workers fully handled all chats.",
+   "page": 8,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[13].stats",
+   "quote": "Treat | -0.168**** | 0.023 | -0.412****",
+   "page": 24,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[13].effect",
+   "quote": "Treat | -0.168**** | 0.023 | -0.412****",
+   "page": 24,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[14].stats",
+   "quote": "Treat | -0.025**** | 0.002 | 0.022 | -0.140**** | 0.025** | -0.420**** | -0.014** | 0.000 | 0.058**",
+   "page": 33,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[14].effect",
+   "quote": "Treat | -0.025**** | 0.002 | 0.022 | -0.140**** | 0.025** | -0.420**** | -0.014** | 0.000 | 0.058**",
+   "page": 33,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[15].stats",
+   "quote": "During this period, treated workers supervised AI-eligible chats while continuing to handle AI-ineligible chats themselves. By contrast, control workers fully handled all chats.",
+   "page": 8,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[16].stats",
+   "quote": "Treat | -0.168**** | 0.023 | -0.412**** | For AI-eligible chats, Table 3 Column (3) shows that customer ratings decline by 0.412 points relative to those of control workers (p < 0.001).",
+   "page": 13,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].results[16].effect",
+   "quote": "Treat | -0.168**** | 0.023 | -0.412**** | For AI-eligible chats, Table 3 Column (3) shows that customer ratings decline by 0.412 points relative to those of control workers (p < 0.001).",
+   "page": 13,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].results[17].stats",
+   "quote": "Treat | -0.025**** | 0.002 | 0.022 | -0.140**** | 0.025** | -0.420**** | -0.014** | 0.000 | 0.058**",
+   "page": 33,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[17].effect",
+   "quote": "Treat | -0.025**** | 0.002 | 0.022 | -0.140**** | 0.025** | -0.420**** | -0.014** | 0.000 | 0.058**",
+   "page": 33,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[18].stats",
+   "quote": "During this period, treated workers supervised AI-eligible chats while continuing to handle AI-ineligible chats themselves. By contrast, control workers fully handled all chats.",
+   "page": 8,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[19].stats",
+   "quote": "Treat | -0.018** | 0.002 | 0.091*** | Table 4 Column (1) shows that average chat duration also declines by 1.8 percent in AI-ineligible chats (p < 0.05).",
+   "page": 12,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].results[19].effect",
+   "quote": "Treat | -0.018** | 0.002 | 0.091*** | Table 4 Column (1) shows that average chat duration also declines by 1.8 percent in AI-ineligible chats (p < 0.05).",
+   "page": 12,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].results[20].stats",
+   "quote": "Treat | -0.025**** | 0.002 | 0.022 | -0.140**** | 0.025** | -0.420**** | -0.014** | 0.000 | 0.058**",
+   "page": 33,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[20].effect",
+   "quote": "Treat | -0.025**** | 0.002 | 0.022 | -0.140**** | 0.025** | -0.420**** | -0.014** | 0.000 | 0.058**",
+   "page": 33,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[21].stats",
+   "quote": "During this period, treated workers supervised AI-eligible chats while continuing to handle AI-ineligible chats themselves. By contrast, control workers fully handled all chats.",
+   "page": 8,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[22].stats",
+   "quote": "Treat | -0.018** | 0.002 | 0.091***",
+   "page": 25,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[22].effect",
+   "quote": "Treat | -0.018** | 0.002 | 0.091***",
+   "page": 25,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[23].stats",
+   "quote": "Treat | -0.025**** | 0.002 | 0.022 | -0.140**** | 0.025** | -0.420**** | -0.014** | 0.000 | 0.058**",
+   "page": 33,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[23].effect",
+   "quote": "Treat | -0.025**** | 0.002 | 0.022 | -0.140**** | 0.025** | -0.420**** | -0.014** | 0.000 | 0.058**",
+   "page": 33,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[24].stats",
+   "quote": "During this period, treated workers supervised AI-eligible chats while continuing to handle AI-ineligible chats themselves. By contrast, control workers fully handled all chats.",
+   "page": 8,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[25].stats",
+   "quote": "Treat | -0.018** | 0.002 | 0.091*** | For AI-ineligible chats, by contrast, Table 4 Column (3) shows that treated workers receive customer ratings that are 0.091 points higher than those of control workers (p < 0.01).",
+   "page": 13,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].results[25].effect",
+   "quote": "Treat | -0.018** | 0.002 | 0.091*** | For AI-ineligible chats, by contrast, Table 4 Column (3) shows that treated workers receive customer ratings that are 0.091 points higher than those of control workers (p < 0.01).",
+   "page": 13,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].results[26].stats",
+   "quote": "Treat | -0.025**** | 0.002 | 0.022 | -0.140**** | 0.025** | -0.420**** | -0.014** | 0.000 | 0.058**",
+   "page": 33,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[26].effect",
+   "quote": "Treat | -0.025**** | 0.002 | 0.022 | -0.140**** | 0.025** | -0.420**** | -0.014** | 0.000 | 0.058**",
+   "page": 33,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[27].stats",
+   "quote": "During this period, treated workers supervised AI-eligible chats while continuing to handle AI-ineligible chats themselves. By contrast, control workers fully handled all chats.",
+   "page": 8,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[28].stats",
+   "quote": "Treat | 0.191**** | 0.004 | -0.007 | Relative to comparable chats handled entirely by human workers in the control condition, chat duration increases by 19.1 percent (p < 0.001).",
+   "page": 14,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].results[28].effect",
+   "quote": "Treat | 0.191**** | 0.004 | -0.007 | Relative to comparable chats handled entirely by human workers in the control condition, chat duration increases by 19.1 percent (p < 0.001).",
+   "page": 14,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].results[29].stats",
+   "quote": "During this period, treated workers supervised AI-eligible chats while continuing to handle AI-ineligible chats themselves. By contrast, control workers fully handled all chats.",
+   "page": 8,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[30].stats",
+   "quote": "Treat | 0.191**** | 0.004 | -0.007",
+   "page": 25,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[30].effect",
+   "quote": "Treat | 0.191**** | 0.004 | -0.007",
+   "page": 25,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[31].stats",
+   "quote": "During this period, treated workers supervised AI-eligible chats while continuing to handle AI-ineligible chats themselves. By contrast, control workers fully handled all chats.",
+   "page": 8,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[32].stats",
+   "quote": "Treat | 0.191**** | 0.004 | -0.007",
+   "page": 25,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[32].effect",
+   "quote": "Treat | 0.191**** | 0.004 | -0.007",
+   "page": 25,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[33].stats",
+   "quote": "During this period, treated workers supervised AI-eligible chats while continuing to handle AI-ineligible chats themselves. By contrast, control workers fully handled all chats.",
+   "page": 8,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[34].stats",
+   "quote": "Treat | 0.408**** | 0.060*** | -0.928**** | Relative to comparable chats handled entirely by human workers in the control condition, chat duration increases by 40.8 percent (p < 0.001), the retrial rate rises by 6 percentage points (p < 0.01), and customer ratings decline by 0.928 points (p < 0.001).",
+   "page": 25,
+   "check": "not_found"
+  },
+  {
+   "path": "tasks[0].results[34].effect",
+   "quote": "Treat | 0.408**** | 0.060*** | -0.928**** | Relative to comparable chats handled entirely by human workers in the control condition, chat duration increases by 40.8 percent (p < 0.001), the retrial rate rises by 6 percentage points (p < 0.01), and customer ratings decline by 0.928 points (p < 0.001).",
+   "page": 25,
+   "check": "not_found"
+  },
+  {
+   "path": "tasks[0].results[35].stats",
+   "quote": "During this period, treated workers supervised AI-eligible chats while continuing to handle AI-ineligible chats themselves. By contrast, control workers fully handled all chats.",
+   "page": 8,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[36].stats",
+   "quote": "Treat | 0.408**** | 0.060*** | -0.928**** | Relative to comparable chats handled entirely by human workers in the control condition, chat duration increases by 40.8 percent (p < 0.001), the retrial rate rises by 6 percentage points (p < 0.01), and customer ratings decline by 0.928 points (p < 0.001).",
+   "page": 25,
+   "check": "not_found"
+  },
+  {
+   "path": "tasks[0].results[36].effect",
+   "quote": "Treat | 0.408**** | 0.060*** | -0.928**** | Relative to comparable chats handled entirely by human workers in the control condition, chat duration increases by 40.8 percent (p < 0.001), the retrial rate rises by 6 percentage points (p < 0.01), and customer ratings decline by 0.928 points (p < 0.001).",
+   "page": 25,
+   "check": "not_found"
+  },
+  {
+   "path": "tasks[0].results[37].stats",
+   "quote": "During this period, treated workers supervised AI-eligible chats while continuing to handle AI-ineligible chats themselves. By contrast, control workers fully handled all chats.",
+   "page": 8,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[38].stats",
+   "quote": "Treat | 0.408**** | 0.060*** | -0.928**** | Relative to comparable chats handled entirely by human workers in the control condition, chat duration increases by 40.8 percent (p < 0.001), the retrial rate rises by 6 percentage points (p < 0.01), and customer ratings decline by 0.928 points (p < 0.001).",
+   "page": 25,
+   "check": "not_found"
+  },
+  {
+   "path": "tasks[0].results[38].effect",
+   "quote": "Treat | 0.408**** | 0.060*** | -0.928**** | Relative to comparable chats handled entirely by human workers in the control condition, chat duration increases by 40.8 percent (p < 0.001), the retrial rate rises by 6 percentage points (p < 0.01), and customer ratings decline by 0.928 points (p < 0.001).",
+   "page": 25,
+   "check": "not_found"
+  },
+  {
+   "path": "tasks[0].results[39].stats",
+   "quote": "During this period, treated workers supervised AI-eligible chats while continuing to handle AI-ineligible chats themselves. By contrast, control workers fully handled all chats.",
+   "page": 8,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[40].stats",
+   "quote": "Treat | 0.095*** | -0.032* | -0.524*** | Relative to chats handled entirely by human workers in the control condition, chat duration increases by 9.5 percent (p < 0.01), which is smaller than in either type of algorithm-triggered escalations.",
+   "page": 15,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].results[40].effect",
+   "quote": "Treat | 0.095*** | -0.032* | -0.524*** | Relative to chats handled entirely by human workers in the control condition, chat duration increases by 9.5 percent (p < 0.01), which is smaller than in either type of algorithm-triggered escalations.",
+   "page": 15,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].results[41].stats",
+   "quote": "During this period, treated workers supervised AI-eligible chats while continuing to handle AI-ineligible chats themselves. By contrast, control workers fully handled all chats.",
+   "page": 8,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[42].stats",
+   "quote": "Treat | 0.095*** | -0.032* | -0.524*** | The retrial rate declines by 3.2 percentage points (p < 0.1), and although customer ratings still fall, the decline of 0.524 points (p < 0.01) is substantially smaller than in emotionally escalated chats.",
+   "page": 15,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].results[42].effect",
+   "quote": "Treat | 0.095*** | -0.032* | -0.524*** | The retrial rate declines by 3.2 percentage points (p < 0.1), and although customer ratings still fall, the decline of 0.524 points (p < 0.01) is substantially smaller than in emotionally escalated chats.",
+   "page": 15,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].results[43].stats",
+   "quote": "During this period, treated workers supervised AI-eligible chats while continuing to handle AI-ineligible chats themselves. By contrast, control workers fully handled all chats.",
+   "page": 8,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[44].stats",
+   "quote": "Treat | 0.095*** | -0.032* | -0.524*** | The retrial rate declines by 3.2 percentage points (p < 0.1), and although customer ratings still fall, the decline of 0.524 points (p < 0.01) is substantially smaller than in emotionally escalated chats.",
+   "page": 15,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].results[44].effect",
+   "quote": "Treat | 0.095*** | -0.032* | -0.524*** | The retrial rate declines by 3.2 percentage points (p < 0.1), and although customer ratings still fall, the decline of 0.524 points (p < 0.01) is substantially smaller than in emotionally escalated chats.",
+   "page": 15,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].results[45].stats",
+   "quote": "During this period, treated workers supervised AI-eligible chats while continuing to handle AI-ineligible chats themselves. By contrast, control workers fully handled all chats.",
+   "page": 8,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[46].stats",
+   "quote": "Treat | -0.646**** | -0.006 | -0.858**** | These chats exhibit the largest gain in service speed, with chat duration declining by 64.6 percent (p < 0.001).",
+   "page": 15,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].results[46].effect",
+   "quote": "Treat | -0.646**** | -0.006 | -0.858**** | These chats exhibit the largest gain in service speed, with chat duration declining by 64.6 percent (p < 0.001).",
+   "page": 15,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].results[47].stats",
+   "quote": "During this period, treated workers supervised AI-eligible chats while continuing to handle AI-ineligible chats themselves. By contrast, control workers fully handled all chats.",
+   "page": 8,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[48].stats",
+   "quote": "Treat | -0.646**** | -0.006 | -0.858****",
+   "page": 26,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[48].effect",
+   "quote": "Treat | -0.646**** | -0.006 | -0.858****",
+   "page": 26,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[49].stats",
+   "quote": "During this period, treated workers supervised AI-eligible chats while continuing to handle AI-ineligible chats themselves. By contrast, control workers fully handled all chats.",
+   "page": 8,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[50].stats",
+   "quote": "Treat | -0.646**** | -0.006 | -0.858**** | However, they also experience a substantial drop in customer ratings of 0.858 points (p < 0.001), which lies between the larger decline for emotional escalations and the smaller decline for human-initiated escalations.",
+   "page": 15,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].results[50].effect",
+   "quote": "Treat | -0.646**** | -0.006 | -0.858**** | However, they also experience a substantial drop in customer ratings of 0.858 points (p < 0.001), which lies between the larger decline for emotional escalations and the smaller decline for human-initiated escalations.",
+   "page": 15,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].results[51].stats",
+   "quote": "During this period, treated workers supervised AI-eligible chats while continuing to handle AI-ineligible chats themselves. By contrast, control workers fully handled all chats.",
+   "page": 8,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[52].stats",
+   "quote": "Treat | -0.150** | -5.995** | -0.008**",
+   "page": 27,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[52].effect",
+   "quote": "Treat | -0.150** | -5.995** | -0.008**",
+   "page": 27,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[53].stats",
+   "quote": "During this period, treated workers supervised AI-eligible chats while continuing to handle AI-ineligible chats themselves. By contrast, control workers fully handled all chats.",
+   "page": 8,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[54].stats",
+   "quote": "Treat | -0.150** | -5.995** | -0.008**",
+   "page": 27,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[54].effect",
+   "quote": "Treat | -0.150** | -5.995** | -0.008**",
+   "page": 27,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[55].stats",
+   "quote": "During this period, treated workers supervised AI-eligible chats while continuing to handle AI-ineligible chats themselves. By contrast, control workers fully handled all chats.",
+   "page": 8,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[56].stats",
+   "quote": "Treat | -0.150** | -5.995** | -0.008**",
+   "page": 27,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[56].effect",
+   "quote": "Treat | -0.150** | -5.995** | -0.008**",
+   "page": 27,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[57].stats",
+   "quote": "During this period, treated workers supervised AI-eligible chats while continuing to handle AI-ineligible chats themselves. By contrast, control workers fully handled all chats.",
+   "page": 8,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[58].stats",
+   "quote": "Treat | -0.005 | 0.004 | -0.003",
+   "page": 33,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[58].effect",
+   "quote": "Treat | -0.005 | 0.004 | -0.003",
+   "page": 33,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[59].stats",
+   "quote": "During this period, treated workers supervised AI-eligible chats while continuing to handle AI-ineligible chats themselves. By contrast, control workers fully handled all chats.",
+   "page": 8,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[60].stats",
+   "quote": "Treat | -0.005 | 0.004 | -0.003",
+   "page": 33,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[60].effect",
+   "quote": "Treat | -0.005 | 0.004 | -0.003",
+   "page": 33,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[61].stats",
+   "quote": "During this period, treated workers supervised AI-eligible chats while continuing to handle AI-ineligible chats themselves. By contrast, control workers fully handled all chats.",
+   "page": 8,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[62].stats",
+   "quote": "Treat | -0.005 | 0.004 | -0.003",
+   "page": 33,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[62].effect",
+   "quote": "Treat | -0.005 | 0.004 | -0.003",
+   "page": 33,
+   "check": "page"
+  }
+ ],
+ "issues": [
+  {
+   "path": "tasks[0].arms[1].ai_role",
+   "code": "quote_not_found",
+   "severity": "fail",
+   "message": "quote not found in the PDF text (p. 2): \"Workers assigned to the treatment condition supervised AI-eligible chats and intervened when necessary, while continuing\""
+  },
+  {
+   "path": "tasks[0].results[34].stats",
+   "code": "quote_not_found",
+   "severity": "fail",
+   "message": "quote not found in the PDF text (p. 25): \"Treat | 0.408**** | 0.060*** | -0.928**** | Relative to comparable chats handled entirely by human workers in the contro\""
+  },
+  {
+   "path": "tasks[0].results[34].effect",
+   "code": "quote_not_found",
+   "severity": "fail",
+   "message": "quote not found in the PDF text (p. 25): \"Treat | 0.408**** | 0.060*** | -0.928**** | Relative to comparable chats handled entirely by human workers in the contro\""
+  },
+  {
+   "path": "tasks[0].results[36].stats",
+   "code": "quote_not_found",
+   "severity": "fail",
+   "message": "quote not found in the PDF text (p. 25): \"Treat | 0.408**** | 0.060*** | -0.928**** | Relative to comparable chats handled entirely by human workers in the contro\""
+  },
+  {
+   "path": "tasks[0].results[36].effect",
+   "code": "quote_not_found",
+   "severity": "fail",
+   "message": "quote not found in the PDF text (p. 25): \"Treat | 0.408**** | 0.060*** | -0.928**** | Relative to comparable chats handled entirely by human workers in the contro\""
+  },
+  {
+   "path": "tasks[0].results[38].stats",
+   "code": "quote_not_found",
+   "severity": "fail",
+   "message": "quote not found in the PDF text (p. 25): \"Treat | 0.408**** | 0.060*** | -0.928**** | Relative to comparable chats handled entirely by human workers in the contro\""
+  },
+  {
+   "path": "tasks[0].results[38].effect",
+   "code": "quote_not_found",
+   "severity": "fail",
+   "message": "quote not found in the PDF text (p. 25): \"Treat | 0.408**** | 0.060*** | -0.928**** | Relative to comparable chats handled entirely by human workers in the contro\""
+  },
+  {
+   "path": "tasks[0].results[1].effect:n_obs",
+   "code": "n_not_in_quote",
+   "severity": "warn",
+   "message": "n_obs = 15172 is not in the quote (counts are often stated elsewhere)"
+  },
+  {
+   "path": "tasks[0].results[1].effect:se",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "se = 0.007 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[2].effect:n_obs",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "n_obs = 95641 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[2].effect:se",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "se = 0.007 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[4].effect:n_obs",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "n_obs = 15172 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[4].effect:se",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "se = 0.004 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[5].effect:n_obs",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "n_obs = 95641 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[5].effect:se",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "se = 0.004 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[7].effect:n_obs",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "n_obs = 14467 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[7].effect:se",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "se = 0.033 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[8].effect:n_obs",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "n_obs = 59855 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[8].effect:se",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "se = 0.028 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[10].effect:n_obs",
+   "code": "n_not_in_quote",
+   "severity": "warn",
+   "message": "n_obs = 8077 is not in the quote (counts are often stated elsewhere)"
+  },
+  {
+   "path": "tasks[0].results[10].effect:se",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "se = 0.032 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[11].effect:n_obs",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "n_obs = 22898 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[11].effect:se",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "se = 0.027 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[13].effect:n_obs",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "n_obs = 8077 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[13].effect:se",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "se = 0.015 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[14].effect:n_obs",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "n_obs = 22898 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[14].effect:se",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "se = 0.012 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[16].effect:n_obs",
+   "code": "n_not_in_quote",
+   "severity": "warn",
+   "message": "n_obs = 3865 is not in the quote (counts are often stated elsewhere)"
+  },
+  {
+   "path": "tasks[0].results[16].effect:se",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "se = 0.114 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[17].effect:n_obs",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "n_obs = 5939 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[17].effect:se",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "se = 0.105 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[19].effect:n_obs",
+   "code": "n_not_in_quote",
+   "severity": "warn",
+   "message": "n_obs = 15159 is not in the quote (counts are often stated elsewhere)"
+  },
+  {
+   "path": "tasks[0].results[19].effect:se",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "se = 0.007 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[20].effect:n_obs",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "n_obs = 96577 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[20].effect:se",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "se = 0.007 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[22].effect:n_obs",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "n_obs = 15159 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[22].effect:se",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "se = 0.004 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[23].effect:n_obs",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "n_obs = 95677 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[23].effect:se",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "se = 0.004 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[25].effect:n_obs",
+   "code": "n_not_in_quote",
+   "severity": "warn",
+   "message": "n_obs = 14319 is not in the quote (counts are often stated elsewhere)"
+  },
+  {
+   "path": "tasks[0].results[25].effect:se",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "se = 0.033 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[26].effect:n_obs",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "n_obs = 61908 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[26].effect:se",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "se = 0.028 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[28].effect:n_obs",
+   "code": "n_not_in_quote",
+   "severity": "warn",
+   "message": "n_obs = 9758 is not in the quote (counts are often stated elsewhere)"
+  },
+  {
+   "path": "tasks[0].results[28].effect:se",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "se = 0.017 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[30].effect:n_obs",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "n_obs = 9758 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[30].effect:se",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "se = 0.009 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[32].effect:n_obs",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "n_obs = 1667 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[32].effect:se",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "se = 0.089 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[34].effect:n_obs",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "n_obs = 1908 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[34].effect:se",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "se = 0.035 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[36].effect:n_obs",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "n_obs = 1908 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[36].effect:se",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "se = 0.021 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[38].effect:n_obs",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "n_obs = 446 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[38].effect:se",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "se = 0.176 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[40].effect:n_obs",
+   "code": "n_not_in_quote",
+   "severity": "warn",
+   "message": "n_obs = 2724 is not in the quote (counts are often stated elsewhere)"
+  },
+  {
+   "path": "tasks[0].results[40].effect:se",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "se = 0.033 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[42].effect:n_obs",
+   "code": "n_not_in_quote",
+   "severity": "warn",
+   "message": "n_obs = 2724 is not in the quote (counts are often stated elsewhere)"
+  },
+  {
+   "path": "tasks[0].results[42].effect:se",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "se = 0.019 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[44].effect:n_obs",
+   "code": "n_not_in_quote",
+   "severity": "warn",
+   "message": "n_obs = 418 is not in the quote (counts are often stated elsewhere)"
+  },
+  {
+   "path": "tasks[0].results[44].effect:se",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "se = 0.185 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[46].effect:n_obs",
+   "code": "n_not_in_quote",
+   "severity": "warn",
+   "message": "n_obs = 7748 is not in the quote (counts are often stated elsewhere)"
+  },
+  {
+   "path": "tasks[0].results[46].effect:se",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "se = 0.021 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[48].effect:n_obs",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "n_obs = 7748 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[48].effect:se",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "se = 0.009 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[50].effect:n_obs",
+   "code": "n_not_in_quote",
+   "severity": "warn",
+   "message": "n_obs = 1208 is not in the quote (counts are often stated elsewhere)"
+  },
+  {
+   "path": "tasks[0].results[50].effect:se",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "se = 0.093 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[52].effect:n_obs",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "n_obs = 15159 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[52].effect:se",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "se = 0.06 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[54].effect:n_obs",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "n_obs = 15159 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[54].effect:se",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "se = 2.502 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[56].effect:n_obs",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "n_obs = 15159 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[56].effect:se",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "se = 0.003 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[58].effect:n_obs",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "n_obs = 15172 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[58].effect:se",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "se = 0.018 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[60].effect:n_obs",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "n_obs = 8077 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[60].effect:se",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "se = 0.031 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[62].effect:n_obs",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "n_obs = 15159 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[62].effect:se",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "se = 0.019 is on the cited page but not in the quote"
+  }
+ ]
+}

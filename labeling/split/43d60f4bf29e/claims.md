@@ -1,6 +1,6 @@
 # The abstract's claims — Navigating the Jagged Technological Frontier: Field Experimental Evidence of the Effects of Artificial Intelligence on Knowledge Worker Productivity and Quality (43d60f4bf29e)
 
-Two calls run 2026-11-17 06:56 with gemini-3.1-pro-preview, prompt version de773e57b5; 11,301 input and 6,354 output tokens, about $0.10. The abstract as printed in the PDF (p. 2, anchored); the introduction pp. 2–5 (16,466 characters, ending at heading: Online Appendix F), 82 sentences.
+Two calls run 2026-11-17 12:38 with gemini-3.1-pro-preview, prompt version de773e57b5; 11,301 input and 6,354 output tokens, about $0.10. The abstract as printed in the PDF (p. 2, anchored); the introduction pp. 2–5 (16,466 characters, ending at heading: Online Appendix F), 82 sentences.
 
 7 sentences, 3 results: 2 with a number, 1 without (0 given one by the introduction); 3 restated in the introduction. Against the record: 0 exact, 1 consistent, 2 partial, 0 none; 0/3 stated numbers printed in the mapped estimates.
 

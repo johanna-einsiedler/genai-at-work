@@ -1,0 +1,433 @@
+{
+ "study": {
+  "scale": {
+   "value": "micro",
+   "quote": "access to AI assistance increases the productivity of agents by 15%",
+   "page": 2,
+   "_check": "page"
+  },
+  "research_design": {
+   "value": "natural_experiment",
+   "quote": "We examine the staggered deployment of a chat assistant, using data from 5,172 customer-support agents",
+   "page": 2,
+   "proposed": null,
+   "_check": "page"
+  },
+  "identification_strategy": {
+   "value": "difference_in_differences",
+   "quote": "We isolate the causal impact of access to AI recommendations using a standard difference-in-differences regression",
+   "page": 16,
+   "proposed": null,
+   "_check": "page"
+  },
+  "experimental_design": {
+   "value": "within_person",
+   "quote": "we include agent ﬁxed effects, αi, to control for time-invariant differences in productivity across agents",
+   "page": 18,
+   "_check": "page"
+  },
+  "unit_of_analysis": {
+   "value": "individual",
+   "quote": "Our outcome variables, y it , are performance measures for agent i in year-month t",
+   "page": 16,
+   "proposed": null,
+   "_check": "page"
+  },
+  "data_source": {
+   "value": [
+    "private_admin_data"
+   ],
+   "quote": "using data from 5,172 customer-support agents working for a Fortune 500 ﬁrm that sells business-process software",
+   "page": 15,
+   "proposed": null,
+   "_check": "table_cells"
+  },
+  "period_start_year": {
+   "value": 2020,
+   "quote": "The timing of the rollout, which primarily took place during fall 2020 and winter 2021.",
+   "page": 13,
+   "_check": "page"
+  },
+  "period_start_month": null,
+  "period_end_year": {
+   "value": 2021,
+   "quote": "The timing of the rollout, which primarily took place during fall 2020 and winter 2021.",
+   "page": 13,
+   "_check": "page"
+  },
+  "period_end_month": null,
+  "sample_size": {
+   "value": 5172,
+   "quote": "using data from 5,172 customer-support agents",
+   "page": 2,
+   "_check": "page"
+  },
+  "preregistered": {
+   "value": "not_stated",
+   "quote": "",
+   "page": 1
+  },
+  "incentivized": {
+   "value": "yes",
+   "quote": "Agents employed by the data ﬁrm are generally paid a baseline hourly wage and receive bonuses for hitting speciﬁc performance targets",
+   "page": 12,
+   "_check": "page"
+  },
+  "focus_topic": {
+   "value": "productivity",
+   "quote": "We ﬁnd that access to AI assistance increases the productivity of agents by 15%",
+   "page": 2,
+   "proposed": null,
+   "_check": "page"
+  },
+  "focus_topic_secondary": {
+   "value": [
+    "inequality"
+   ],
+   "quote": "The gains accrue disproportionately to less experienced and lower-skill customer-support workers",
+   "page": 2,
+   "proposed": null,
+   "_check": "page"
+  },
+  "focus_dimension": {
+   "value": [
+    "supply"
+   ],
+   "quote": "using data from 5,172 customer-support agents",
+   "page": 2,
+   "_check": "page"
+  },
+  "study_notes": "Staggered rollout of an AI assistant across customer service agents, analyzed via difference-in-differences on observational data.",
+  "confidence": {
+   "design": {
+    "level": "high",
+    "notes": "Research design and identification strategy clearly stated in text."
+   }
+  }
+ },
+ "tasks": [
+  {
+   "task_id": "T1",
+   "task_name": "Customer Support Chats",
+   "task_label": {
+    "value": "customer_interaction",
+    "quote": "answering technical support questions from U.S.-based small business owners.",
+    "page": 11,
+    "proposed": null,
+    "_check": "page"
+   },
+   "soc_major_group": {
+    "value": "43",
+    "quote": "customer-service sector",
+    "page": 2,
+    "_check": "page"
+   },
+   "task_structure": {
+    "value": "open_ended",
+    "quote": "The agent’s job requires a combination of detailed product knowledge, problem-solving skills, and the ability to handle frustrated customers.",
+    "page": 11,
+    "_check": "page"
+   },
+   "task_embodiment": {
+    "value": "remote",
+    "quote": "The majority of agents in our sample work from ofﬁces in the Philippines... answering technical support questions from U.S.-based small business owners.",
+    "page": 11,
+    "_check": "fragments"
+   },
+   "knowledge_education": {
+    "value": "The agent’s job requires a combination of detailed product knowledge, problem-solving skills, and the ability to handle frustrated customers.",
+    "quote": "The agent’s job requires a combination of detailed product knowledge, problem-solving skills, and the ability to handle frustrated customers.",
+    "page": 11,
+    "_check": "page"
+   },
+   "goal_path_specification": {
+    "value": "Agents must diagnose technical issues based on customer descriptions and provide appropriate solutions while managing emotional responses.",
+    "quote": "When confronted with an issue such as “I can’t log in,” an AI/agent must identify the likely problems and their solutions",
+    "page": 11,
+    "_check": "page"
+   },
+   "interdependence": {
+    "value": "Agents work individually on their assigned chats.",
+    "quote": "Agents work individually, and the quality of their output does not directly affect others.",
+    "page": 12,
+    "_check": "page"
+   },
+   "resources_context": {
+    "value": "Agents have access to the firm's internal technical documentation to resolve issues.",
+    "quote": "links to the data ﬁrm’s internal documentation for relevant technical issues.",
+    "page": 13,
+    "_check": "page"
+   },
+   "task_notes": null,
+   "arms": [
+    {
+     "arm_id": "C",
+     "arm_label": "Untreated agents",
+     "is_baseline": true,
+     "control_type": {
+      "value": "no_ai_concurrent",
+      "quote": "agents who never have access to the AI tool during our sample period",
+      "page": 14,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "customer-support agents working for a Fortune 500 ﬁrm",
+      "quote": "customer-support agents working for a Fortune 500 ﬁrm",
+      "page": 11,
+      "_check": "table_cells"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "customer-support agents working for a Fortune 500 ﬁrm",
+      "page": 11,
+      "proposed": null,
+      "_check": "table_cells"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "customer-support agents working for a Fortune 500 ﬁrm",
+      "page": 11,
+      "_check": "table_cells"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "customer-support agents working for a Fortune 500 ﬁrm",
+      "page": 11,
+      "_check": "table_cells"
+     },
+     "countries": {
+      "value": [
+       "Philippines",
+       "United States"
+      ],
+      "quote": "The majority of agents in our sample work from ofﬁces in the Philippines, with smaller groups working in the United States and other countries.",
+      "page": 11,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": 3517,
+      "quote": "3,517",
+      "page": 15
+     },
+     "arm_description": {
+      "value": "Agents working without access to the generative AI tool.",
+      "quote": "agents who never have access to the AI tool during our sample period",
+      "page": 14
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": null,
+      "quote": "",
+      "page": 1
+     },
+     "ai_role": {
+      "value": "none",
+      "quote": "",
+      "page": 1,
+      "proposed": null
+     },
+     "is_agentic": {
+      "value": null,
+      "quote": "",
+      "page": 1
+     },
+     "ai_measure": {
+      "value": null,
+      "quote": "",
+      "page": 1
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Information for the control arm is clearly summarized in text and summary statistics tables."
+      }
+     }
+    },
+    {
+     "arm_id": "T1",
+     "arm_label": "AI-assisted agents",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "",
+      "page": 1,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "customer-support agents working for a Fortune 500 ﬁrm",
+      "quote": "customer-support agents working for a Fortune 500 ﬁrm",
+      "page": 11,
+      "_check": "table_cells"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "customer-support agents working for a Fortune 500 ﬁrm",
+      "page": 11,
+      "proposed": null,
+      "_check": "table_cells"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "customer-support agents working for a Fortune 500 ﬁrm",
+      "page": 11,
+      "_check": "table_cells"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "customer-support agents working for a Fortune 500 ﬁrm",
+      "page": 11,
+      "_check": "table_cells"
+     },
+     "countries": {
+      "value": [
+       "Philippines",
+       "United States"
+      ],
+      "quote": "The majority of agents in our sample work from ofﬁces in the Philippines, with smaller groups working in the United States and other countries.",
+      "page": 11,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": 1636,
+      "quote": "1,636",
+      "page": 15
+     },
+     "arm_description": {
+      "value": "Agents granted access to an AI chat assistant providing real-time suggestions during customer chats.",
+      "quote": "generative AI tool that provides conversational support to customer-service agents.",
+      "page": 2
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "Generative Pre-trained Transformer 3 (GPT-3)",
+      "quote": "Generative Pre-trained Transformer 3 (GPT-3)",
+      "page": 3,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "ai_advice",
+      "quote": "The AI system monitors customer chats and provides agents with real-time suggestions for how to respond.",
+      "page": 3,
+      "proposed": null,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "The AI system is designed to augment agents, who remain responsible for the conversation and are free to ignore or edit the AI’s suggestions.",
+      "page": 3,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "adoption",
+      "quote": "The timing of the rollout, which primarily took place during fall 2020 and winter 2021.",
+      "page": 13,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Details on AI tool and its exact capabilities explicitly provided."
+      }
+     }
+    },
+    {
+     "arm_id": "T2",
+     "arm_label": "AI-exposed agents during outage",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "",
+      "page": 1,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "AI-exposed agents",
+      "quote": "AI-exposed agents continue to handle calls faster",
+      "page": 33,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "AI-exposed agents continue to handle calls faster",
+      "page": 33,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "AI-exposed agents continue to handle calls faster",
+      "page": 33,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "AI-exposed agents continue to handle calls faster",
+      "page": 33,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "Philippines",
+       "United States"
+      ],
+      "quote": "The majority of agents in our sample work from ofﬁces in the Philippines, with smaller groups working in the United States and other countries.",
+      "page": 11,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "",
+      "page": 1
+     },
+     "arm_description": {
+      "value": "Agents who were previously treated with AI, analyzed during periods when the system failed to work.",
+      "quote": "periods in which they are not able to access AI recommendations due to technical issues at the AI ﬁrm",
+      "page": 32
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "Generative Pre-trained Transformer 3 (GPT-3)",
+      "quote": "Generative Pre-trained Transformer 3 (GPT-3)",
+      "page": 3,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "none",
+      "quote": "periods in which they are not able to access AI recommendations due to technical issues at the AI ﬁrm",
+      "page": 32,
+      "proposed": null,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "periods in which they are not able to access AI recommendations due to technical issues at the AI ﬁrm",
+      "page": 32,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "adoption",
+      "quote": "The timing of the rollout, which primarily took place during fall 2020 and winter 2021.",
+      "page": 13,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Described explicitly in the text regarding learning effects during outages."
+      }
+     }
+    }
+   ],
+   "confidence": {
+    "task": {
+     "level": "high",
+     "notes": "Task correctly maps to conversational customer interactions."
+    },
+    "complexity": {
+     "level": "high",
+     "notes": "Details about how agents perform the work are clear in the text."
+    }
+   }
+  }
+ ]
+}

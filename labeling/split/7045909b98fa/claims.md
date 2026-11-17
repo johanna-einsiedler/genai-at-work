@@ -1,6 +1,6 @@
 # The abstract's claims — GenAI Adoption Increases the Density of Knowledge and Collaboration Networks: Evidence from a Field Experiment (7045909b98fa)
 
-Two calls run 2026-11-17 06:57 with gemini-3.1-pro-preview, prompt version de773e57b5; 5,817 input and 4,151 output tokens, about $0.06. The abstract from the pool (not found in the PDF); the introduction pp. 2–4 (5,191 characters, ending at heading: Theoretical Background and Hypotheses), 28 sentences.
+Two calls run 2026-11-17 12:46 with gemini-3.1-pro-preview, prompt version de773e57b5; 5,817 input and 4,151 output tokens, about $0.06. The abstract from the pool (not found in the PDF); the introduction pp. 2–4 (5,191 characters, ending at heading: Theoretical Background and Hypotheses), 28 sentences.
 
 2 sentences, 2 results: 0 with a number, 2 without (0 given one by the introduction); 2 restated in the introduction. Against the record: 0 exact, 1 consistent, 1 partial, 0 none; 0/0 stated numbers printed in the mapped estimates.
 

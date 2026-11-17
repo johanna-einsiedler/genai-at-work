@@ -1,0 +1,1640 @@
+{
+ "tasks": [
+  {
+   "quote": "Our sample consists of 268 external accountants recruited through Prolific and Connect, and 9 internal accountants employed by the Partner Firm.",
+   "page": 8,
+   "task_id": "T1",
+   "name": "Survey on GenAI Adoption and Perceptions",
+   "description": "Repeated weekly surveys of professional accountants to measure self-reported productivity and time allocation across different tasks depending on their intensity of GenAI usage.",
+   "sample": "268 external accountants and 9 internal accountants",
+   "check": "page"
+  },
+  {
+   "quote": "Table 4 presents within-firm evidence on how these outcomes evolved over time vis-à-vis meaningful productivity gains among the Partner Firm’s internal accountants.",
+   "page": 19,
+   "task_id": "T2",
+   "name": "Partner Firm Internal Accountant Productivity",
+   "description": "Observation of internal accountants' client capacity and time allocation to auto-categorization over time using product analytics.",
+   "sample": "Internal accountants at the Partner Firm",
+   "check": "page"
+  },
+  {
+   "quote": "The data span January 2023 through March 2025 and cover 79 firms across ten two-digit GICS industries.",
+   "page": 18,
+   "task_id": "T3",
+   "name": "SME Client Financial Reporting",
+   "description": "Measurement of financial reporting quality (chart of accounts granularity and reporting timeliness) for SME clients before and after adopting the GenAI accounting platform.",
+   "sample": "79 US private SME clients",
+   "check": "page"
+  },
+  {
+   "quote": "The data include approximately 200,000 transaction-level records with AI-generated categorizations, confidence scores, and subsequent human revisions.",
+   "page": 18,
+   "task_id": "T4",
+   "name": "Transaction-Level Human-AI Interaction",
+   "description": "Analysis of whether accountants revise AI-generated transaction categorizations based on the AI's reported confidence score and their own professional experience.",
+   "sample": "Approximately 200,000 transaction-level records",
+   "check": "page"
+  },
+  {
+   "quote": "In the platform, GenAI utilization is observed at the task level, including transaction categorization, prepaid-expense recognition, and accrued-expense recognition",
+   "page": 28,
+   "task_id": "T5",
+   "name": "Task-Level AI Utilization",
+   "description": "Analysis of the extent to which accountants utilize the AI for specific tasks (categorization, bank transactions, accruals) and how this varies with experience and over time.",
+   "sample": "Client-month observations of AI task utilization",
+   "check": "page"
+  },
+  {
+   "quote": "We recruited 99 professional accountants via the survey provider Connect following prior studies (e.g., Noy and Zhang [2023]) and randomly assigned them to complete transaction-classification tasks with or without AI assistance",
+   "page": 30,
+   "task_id": "T6",
+   "name": "Framed Field Experiment",
+   "description": "Accountants were randomly assigned to classify transactions with or without AI-generated category recommendations to assess accuracy, duration, and efficiency.",
+   "sample": "99 professional accountants",
+   "check": "page"
+  }
+ ],
+ "arms": [
+  {
+   "quote": "Usage of AI in ACCTi,t ranges from 0 to 1 and captures GenAI usage intensity.",
+   "page": 13,
+   "arm_id": "C",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Lower GenAI usage",
+   "is_reference": true,
+   "control_type": "other",
+   "treatment": "Lower reported intensity of GenAI usage in accounting tasks",
+   "sample": "Survey respondents",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "Usage of AI in ACCTi,t ranges from 0 to 1 and captures GenAI usage intensity.",
+   "page": 13,
+   "arm_id": "T1",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Higher GenAI usage",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Higher reported intensity of GenAI usage in accounting tasks",
+   "sample": "Survey respondents",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "Because the regressor is a month trend rather than a direct adoption indicator, these estimates should be interpreted as documenting increasing client capacity over the period",
+   "page": 19,
+   "arm_id": "C2",
+   "task_ids": [
+    "T2"
+   ],
+   "label": "Earlier time period",
+   "is_reference": true,
+   "control_type": "no_ai_prior",
+   "treatment": "Earlier period in the platform's deployment with less AI integration/experience",
+   "sample": "Internal accountants",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "Because the regressor is a month trend rather than a direct adoption indicator, these estimates should be interpreted as documenting increasing client capacity over the period",
+   "page": 19,
+   "arm_id": "T2",
+   "task_ids": [
+    "T2"
+   ],
+   "label": "Later time period",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Later period in the platform's deployment with more AI integration/experience",
+   "sample": "Internal accountants",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "The key treatment variable, Post AI in FR, equals 1 starting with the month in which a client first uses the Partner Firm’s system and remains 1 thereafter.",
+   "page": 21,
+   "arm_id": "C3",
+   "task_ids": [
+    "T3"
+   ],
+   "label": "Pre-AI Adoption",
+   "is_reference": true,
+   "control_type": "no_ai_prior",
+   "treatment": "Months before the client started using the Partner Firm's AI system",
+   "sample": "79 US private SME clients",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "The key treatment variable, Post AI in FR, equals 1 starting with the month in which a client first uses the Partner Firm’s system and remains 1 thereafter.",
+   "page": 21,
+   "arm_id": "T3",
+   "task_ids": [
+    "T3"
+   ],
+   "label": "Post-AI Adoption",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Months after the client started using the Partner Firm's AI system",
+   "sample": "79 US private SME clients",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "We estimate the probability that an accountant revises an AI-generated categorization as a function of the confidence score",
+   "page": 27,
+   "arm_id": "C4",
+   "task_ids": [
+    "T4"
+   ],
+   "label": "Low AI Confidence",
+   "is_reference": true,
+   "control_type": "other",
+   "treatment": "AI-generated category recommendation with a lower internal confidence score",
+   "sample": "Transaction-level records",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "We estimate the probability that an accountant revises an AI-generated categorization as a function of the confidence score",
+   "page": 27,
+   "arm_id": "T4",
+   "task_ids": [
+    "T4"
+   ],
+   "label": "High AI Confidence",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "AI-generated category recommendation with a higher internal confidence score",
+   "sample": "Transaction-level records",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "we examine how accountant characteristics relate to AI utilization with respect to three task-level field outcomes.",
+   "page": 28,
+   "arm_id": "C5",
+   "task_ids": [
+    "T5"
+   ],
+   "label": "Less Experienced",
+   "is_reference": true,
+   "control_type": "other",
+   "treatment": "GenAI platform use by accountants with less experience",
+   "sample": "Accountants",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "we examine how accountant characteristics relate to AI utilization with respect to three task-level field outcomes.",
+   "page": 28,
+   "arm_id": "T5",
+   "task_ids": [
+    "T5"
+   ],
+   "label": "More Experienced",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "GenAI platform use by accountants with more experience",
+   "sample": "Accountants",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "we examine how accountant characteristics relate to AI utilization with respect to three task-level field outcomes.",
+   "page": 28,
+   "arm_id": "C6",
+   "task_ids": [
+    "T5"
+   ],
+   "label": "Non-CPA",
+   "is_reference": true,
+   "control_type": "other",
+   "treatment": "GenAI platform use by non-CPA accountants",
+   "sample": "Accountants",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "we examine how accountant characteristics relate to AI utilization with respect to three task-level field outcomes.",
+   "page": 28,
+   "arm_id": "T6",
+   "task_ids": [
+    "T5"
+   ],
+   "label": "CPA",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "GenAI platform use by CPA accountants",
+   "sample": "Accountants",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "we examine how AI utilization evolves over time in two distinct modules: prepaid-expense recognition and accrued-expense recognition.",
+   "page": 29,
+   "arm_id": "C7",
+   "task_ids": [
+    "T5"
+   ],
+   "label": "Earlier time period",
+   "is_reference": true,
+   "control_type": "other",
+   "treatment": "GenAI platform use in earlier months",
+   "sample": "Accountants",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "we examine how AI utilization evolves over time in two distinct modules: prepaid-expense recognition and accrued-expense recognition.",
+   "page": 29,
+   "arm_id": "T7",
+   "task_ids": [
+    "T5"
+   ],
+   "label": "Later time period",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "GenAI platform use in later months",
+   "sample": "Accountants",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "Participants in the treatment group (52 accountants) received AIgenerated category recommendations, while participants in the control group (47 accountants) completed the tasks manually without automa19 Twenty-one",
+   "page": 30,
+   "arm_id": "C8",
+   "task_ids": [
+    "T6"
+   ],
+   "label": "Manual Control",
+   "is_reference": true,
+   "control_type": "no_ai_concurrent",
+   "treatment": "completed the tasks manually without automation",
+   "sample": "Professional accountants",
+   "n": 47,
+   "n_quote": "while participants in the control group (47 accountants) completed the tasks manually without automa19 Twenty-one",
+   "n_page": 30,
+   "model_quote": "Participants in the treatment group (52 accountants) received AI-generated category recommendations, while participants in the control group (47 accountants) completed the tasks manually without automation.",
+   "check": "snapped",
+   "model_n_quote": "while participants in the control group (47 accountants) completed the tasks manually without automation.",
+   "n_check": "snapped"
+  },
+  {
+   "quote": "Participants in the treatment group (52 accountants) received AIgenerated category recommendations, while participants in the control group (47 accountants) completed the tasks manually without automa19 Twenty-one",
+   "page": 30,
+   "arm_id": "T8",
+   "task_ids": [
+    "T6"
+   ],
+   "label": "AI-Assisted",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "received AI-generated category recommendations",
+   "sample": "Professional accountants",
+   "n": 52,
+   "n_quote": "Participants in the treatment group (52 accountants) received AI-generated category recommendations",
+   "n_page": 30,
+   "model_quote": "Participants in the treatment group (52 accountants) received AI-generated category recommendations, while participants in the control group (47 accountants) completed the tasks manually without automation.",
+   "check": "snapped",
+   "n_check": "page"
+  },
+  {
+   "quote": "Table 11 tests whether participants are more likely to select a minority category when the AI presents that minority suggestion.",
+   "page": 32,
+   "arm_id": "C9",
+   "task_ids": [
+    "T6"
+   ],
+   "label": "Majority AI Suggestion",
+   "is_reference": true,
+   "control_type": "other",
+   "treatment": "AI suggestion is the majority category across participants",
+   "sample": "Transactions classified by treated participants",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "Table 11 tests whether participants are more likely to select a minority category when the AI presents that minority suggestion.",
+   "page": 32,
+   "arm_id": "T9",
+   "task_ids": [
+    "T6"
+   ],
+   "label": "Minority AI Suggestion",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "AI suggestion is a minority category across participants",
+   "sample": "Transactions classified by treated participants",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  }
+ ],
+ "outcomes": [
+  {
+   "quote": "GenAI usage is positively associated with productivity: accountants with higher GenAI usage support more weekly clients and log more billable hours",
+   "page": 13,
+   "outcome_id": "O1",
+   "measure": "Total Clients",
+   "unit": "number",
+   "direction": "up",
+   "how_measured": "Self-reported total clients managed",
+   "finding_type": "productivity_time",
+   "measure_kind": "output_count",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "GenAI usage is positively associated with productivity: accountants with higher GenAI usage support more weekly clients and log more billable hours",
+   "page": 13,
+   "outcome_id": "O2",
+   "measure": "Weekly Clients",
+   "unit": "number",
+   "direction": "up",
+   "how_measured": "Self-reported weekly clients served or observed in product analytics",
+   "finding_type": "productivity_time",
+   "measure_kind": "output_count",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "GenAI usage is positively associated with productivity: accountants with higher GenAI usage support more weekly clients and log more billable hours",
+   "page": 13,
+   "outcome_id": "O3",
+   "measure": "Billable Hours",
+   "unit": "hours",
+   "direction": "up",
+   "how_measured": "Self-reported billable hours",
+   "finding_type": "productivity_time",
+   "measure_kind": "duration",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "with no corresponding increase in non-billable hours, consistent with a shift from non-billable to billable work",
+   "page": 15,
+   "outcome_id": "O4",
+   "measure": "Non-billable Hours",
+   "unit": "hours",
+   "direction": "down",
+   "how_measured": "Self-reported non-billable hours",
+   "finding_type": "productivity_time",
+   "measure_kind": "duration",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "greater GenAI usage is associated with reduced time spent on routine data entry and increased time allocated to business communication and quality assurance.",
+   "page": 16,
+   "outcome_id": "O5",
+   "measure": "Time allocated to Data Entry",
+   "unit": "percentage of time",
+   "direction": "neutral",
+   "how_measured": "Self-reported weekly time allocation",
+   "finding_type": "other",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "finding_type_proposed": "task time allocation",
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "GenAI usage is also negatively associated with time allocated to financial reporting",
+   "page": 16,
+   "outcome_id": "O6",
+   "measure": "Time allocated to Financial Reporting",
+   "unit": "percentage of time",
+   "direction": "neutral",
+   "how_measured": "Self-reported weekly time allocation",
+   "finding_type": "other",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "finding_type_proposed": "task time allocation",
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "and financial analysis, and positively associated with quality assurance",
+   "page": 16,
+   "outcome_id": "O7",
+   "measure": "Time allocated to Financial Analysis",
+   "unit": "percentage of time",
+   "direction": "neutral",
+   "how_measured": "Self-reported weekly time allocation",
+   "finding_type": "other",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "finding_type_proposed": "task time allocation",
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "and increased time allocated to business communication and quality assurance.",
+   "page": 16,
+   "outcome_id": "O8",
+   "measure": "Time allocated to Business Communication",
+   "unit": "percentage of time",
+   "direction": "neutral",
+   "how_measured": "Self-reported weekly time allocation",
+   "finding_type": "other",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "finding_type_proposed": "task time allocation",
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "and increased time allocated to business communication and quality assurance.",
+   "page": 16,
+   "outcome_id": "O9",
+   "measure": "Time allocated to Quality Assurance",
+   "unit": "percentage of time",
+   "direction": "neutral",
+   "how_measured": "Self-reported weekly time allocation",
+   "finding_type": "other",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "finding_type_proposed": "task time allocation",
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "positively associated with quality assurance, administrative work, and advisory services.",
+   "page": 16,
+   "outcome_id": "O10",
+   "measure": "Time allocated to Administrative Work",
+   "unit": "percentage of time",
+   "direction": "neutral",
+   "how_measured": "Self-reported weekly time allocation",
+   "finding_type": "other",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "finding_type_proposed": "task time allocation",
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "positively associated with quality assurance, administrative work, and advisory services.",
+   "page": 16,
+   "outcome_id": "O11",
+   "measure": "Time allocated to Advisory Services",
+   "unit": "percentage of time",
+   "direction": "neutral",
+   "how_measured": "Self-reported weekly time allocation",
+   "finding_type": "other",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "finding_type_proposed": "task time allocation",
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Panel B reports regressions of time allocation shares (e.g., data entry, financial reporting, business communication, and quality assurance)",
+   "page": 15,
+   "outcome_id": "O12",
+   "measure": "Time allocated to Learning & Training",
+   "unit": "percentage of time",
+   "direction": "neutral",
+   "how_measured": "Self-reported weekly time allocation",
+   "finding_type": "other",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "finding_type_proposed": "task time allocation",
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Columns 1 and 2 show a positive linear time trend in the average number of weekly clients per internal accountant.",
+   "page": 19,
+   "outcome_id": "O13",
+   "measure": "Weekly Clients (Field Data)",
+   "unit": "number",
+   "direction": "up",
+   "how_measured": "Observed client capacity among internal accountants",
+   "finding_type": "productivity_time",
+   "measure_kind": "output_count",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Columns 3 and 4 of table 4 examine labor allocation using product analytics’ pageview logs. Results show that the share of pageviews devoted to auto-categorization declines",
+   "page": 19,
+   "outcome_id": "O14",
+   "measure": "Auto-Categorization Time Allocation",
+   "unit": "proportion of pageviews",
+   "direction": "neutral",
+   "how_measured": "Product analytics pageview logs",
+   "finding_type": "other",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "finding_type_proposed": "task time allocation",
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "The first is the number of unique accounts in a client’s general ledger, which captures the granularity and complexity of financial reporting",
+   "page": 22,
+   "outcome_id": "O15",
+   "measure": "Number of Unique Accounts",
+   "unit": "count",
+   "direction": "up",
+   "how_measured": "Count of distinct accounts used in the general ledger per firm-month",
+   "finding_type": "productivity_quality",
+   "measure_kind": "other",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": "account granularity",
+   "check": "page"
+  },
+  {
+   "quote": "The second is reporting timeliness, measured as the lag between a transaction date and its entry in the ledger",
+   "page": 23,
+   "outcome_id": "O16",
+   "measure": "Average Days to Record Transactions",
+   "unit": "days",
+   "direction": "down",
+   "how_measured": "Lag between transaction date and its entry in the ledger",
+   "finding_type": "productivity_time",
+   "measure_kind": "duration",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Category Change τ(f,t) is an indicator variable equal to 1 if a human accountant revised the categorization of the GenAI and 0 otherwise.",
+   "page": 27,
+   "outcome_id": "O17",
+   "measure": "Category Change",
+   "unit": "indicator",
+   "direction": "neutral",
+   "how_measured": "Indicator for whether the human accountant revised the AI's categorization",
+   "finding_type": "adoption_usage",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Column 1 reports auto-categorization overall accuracy, defined as the share of AI-generated bank-transaction categorizations that are finalized without revision.",
+   "page": 28,
+   "outcome_id": "O18",
+   "measure": "Auto-Categorization Overall Accuracy",
+   "unit": "share",
+   "direction": "up",
+   "how_measured": "Share of AI-generated transaction categorizations finalized without revision",
+   "finding_type": "productivity_quality",
+   "measure_kind": "pass_rate",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Column 2 reports bank-transaction utilization, defined as the share of bank-transaction journal entries in a client–month for which the AI generated the initial entry.",
+   "page": 28,
+   "outcome_id": "O19",
+   "measure": "Software Utilization (Bank Transaction)",
+   "unit": "share",
+   "direction": "up",
+   "how_measured": "Share of bank-transaction journal entries generated by AI",
+   "finding_type": "adoption_usage",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Column 3 reports prepaid-expense utilization, deﬁned as the share of prepaid-expense journal entries in a client–month for which the AI generated the initial 18 With a larger",
+   "page": 28,
+   "outcome_id": "O20",
+   "measure": "Prepaid Expense Utilization",
+   "unit": "share",
+   "direction": "up",
+   "how_measured": "Share of prepaid-expense journal entries generated by AI",
+   "finding_type": "adoption_usage",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "model_quote": "Column 3 reports prepaid-expense utilization, defined as the share of prepaid-expense journal entries in a client–month for which the AI generated the initial entry.",
+   "check": "snapped"
+  },
+  {
+   "quote": "we examine how AI utilization evolves over time in two distinct modules: prepaid-expense recognition and accrued-expense recognition.",
+   "page": 29,
+   "outcome_id": "O21",
+   "measure": "Accrued Expense Utilization",
+   "unit": "share",
+   "direction": "up",
+   "how_measured": "Share of accrued-expense journal entries generated by AI",
+   "finding_type": "adoption_usage",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "For each participant, we measure classification accuracy, completion time, and efficiency, defined as task duration divided by accuracy.",
+   "page": 31,
+   "outcome_id": "O22",
+   "measure": "Accuracy",
+   "unit": "proportion",
+   "direction": "up",
+   "how_measured": "Proportion of transactions classified correctly",
+   "finding_type": "productivity_quality",
+   "measure_kind": "pass_rate",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "For each participant, we measure classification accuracy, completion time, and efficiency, defined as task duration divided by accuracy.",
+   "page": 31,
+   "outcome_id": "O23",
+   "measure": "Duration",
+   "unit": "seconds",
+   "direction": "down",
+   "how_measured": "Total time to complete the task set in seconds",
+   "finding_type": "productivity_time",
+   "measure_kind": "duration",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Column 3 indicates that the review time increased by 173 seconds, although the increase is statistically insignificant.",
+   "page": 31,
+   "outcome_id": "O24",
+   "measure": "Review time",
+   "unit": "seconds",
+   "direction": "down",
+   "how_measured": "Time to review categorized transactions",
+   "finding_type": "productivity_time",
+   "measure_kind": "duration",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "efficiency, defined as task duration divided by accuracy.",
+   "page": 31,
+   "outcome_id": "O25",
+   "measure": "Efficiency",
+   "unit": "seconds per correct classification",
+   "direction": "down",
+   "how_measured": "Duration divided by accuracy",
+   "finding_type": "productivity_time",
+   "measure_kind": "other",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": "time per correct classification",
+   "check": "page"
+  },
+  {
+   "quote": "The dependent variable is an indicator equal to one if the participant adopts a minority AI suggestion.",
+   "page": 33,
+   "outcome_id": "O26",
+   "measure": "Minority Chosen",
+   "unit": "indicator",
+   "direction": "neutral",
+   "how_measured": "Indicator equal to one if the participant adopts a minority AI suggestion",
+   "finding_type": "adoption_usage",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  }
+ ],
+ "estimands": [
+  {
+   "quote": "Table 3, panel A, reports the results. GenAI usage is positively associated with productivity:",
+   "page": 13,
+   "estimand_id": "E1",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Full sample",
+   "horizon": null,
+   "contrast_type": "association",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In T1, T1 versus C1 on O1, for Full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "Table 3, panel A, reports the results. GenAI usage is positively associated with productivity:",
+   "page": 13,
+   "estimand_id": "E2",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "Full sample",
+   "horizon": null,
+   "contrast_type": "association",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In T1, T1 versus C1 on O2, for Full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "Table 3, panel A, reports the results. GenAI usage is positively associated with productivity:",
+   "page": 13,
+   "estimand_id": "E3",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "Full sample",
+   "horizon": null,
+   "contrast_type": "association",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In T1, T1 versus C1 on O3, for Full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "Table 3, panel A, reports the results. GenAI usage is positively associated with productivity:",
+   "page": 13,
+   "estimand_id": "E4",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "Full sample",
+   "horizon": null,
+   "contrast_type": "association",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In T1, T1 versus C1 on O4, for Full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "Table 3, panel B, shows that greater GenAI usage is associated with reduced time spent on routine data entry",
+   "page": 16,
+   "estimand_id": "E5",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O5",
+   "subgroup": "Full sample",
+   "horizon": null,
+   "contrast_type": "association",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In T1, T1 versus C1 on O5, for Full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "Table 3, panel B, shows that greater GenAI usage is associated with reduced time spent on routine data entry",
+   "page": 16,
+   "estimand_id": "E6",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O6",
+   "subgroup": "Full sample",
+   "horizon": null,
+   "contrast_type": "association",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In T1, T1 versus C1 on O6, for Full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "Table 3, panel B, shows that greater GenAI usage is associated with reduced time spent on routine data entry",
+   "page": 16,
+   "estimand_id": "E7",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O7",
+   "subgroup": "Full sample",
+   "horizon": null,
+   "contrast_type": "association",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In T1, T1 versus C1 on O7, for Full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "Table 3, panel B, shows that greater GenAI usage is associated with reduced time spent on routine data entry",
+   "page": 16,
+   "estimand_id": "E8",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O8",
+   "subgroup": "Full sample",
+   "horizon": null,
+   "contrast_type": "association",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In T1, T1 versus C1 on O8, for Full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "Table 3, panel B, shows that greater GenAI usage is associated with reduced time spent on routine data entry",
+   "page": 16,
+   "estimand_id": "E9",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O9",
+   "subgroup": "Full sample",
+   "horizon": null,
+   "contrast_type": "association",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In T1, T1 versus C1 on O9, for Full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "Table 3, panel B, shows that greater GenAI usage is associated with reduced time spent on routine data entry",
+   "page": 16,
+   "estimand_id": "E10",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O10",
+   "subgroup": "Full sample",
+   "horizon": null,
+   "contrast_type": "association",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In T1, T1 versus C1 on O10, for Full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "Table 3, panel B, shows that greater GenAI usage is associated with reduced time spent on routine data entry",
+   "page": 16,
+   "estimand_id": "E11",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O11",
+   "subgroup": "Full sample",
+   "horizon": null,
+   "contrast_type": "association",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In T1, T1 versus C1 on O11, for Full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "Table 3, panel B, shows that greater GenAI usage is associated with reduced time spent on routine data entry",
+   "page": 16,
+   "estimand_id": "E12",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O12",
+   "subgroup": "Full sample",
+   "horizon": null,
+   "contrast_type": "association",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In T1, T1 versus C1 on O12, for Full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "Table 4 presents within-firm evidence on how these outcomes evolved over time vis-à-vis meaningful productivity gains",
+   "page": 19,
+   "estimand_id": "E13",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O13",
+   "subgroup": "Full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "time trend",
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In T2, T2 versus C2 on O13, for Full sample.",
+   "check": "page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "Table 4 presents within-firm evidence on how these outcomes evolved over time vis-à-vis meaningful productivity gains",
+   "page": 19,
+   "estimand_id": "E14",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O14",
+   "subgroup": "Full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "time trend",
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In T2, T2 versus C2 on O14, for Full sample.",
+   "check": "page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "Table 6 presents the evidence on whether GenAI adoption is associated with higher-quality financial reporting.",
+   "page": 23,
+   "estimand_id": "E15",
+   "task_id": "T3",
+   "arm_id": "T3",
+   "vs_arm_id": "C3",
+   "outcome_id": "O15",
+   "subgroup": "Full sample",
+   "horizon": "Average post-adoption",
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 6"
+   ],
+   "statement": "In T3, T3 versus C3 on O15, for Full sample, at Average post-adoption.",
+   "check": "page"
+  },
+  {
+   "quote": "Table 6 presents the evidence on whether GenAI adoption is associated with higher-quality financial reporting.",
+   "page": 23,
+   "estimand_id": "E16",
+   "task_id": "T3",
+   "arm_id": "T3",
+   "vs_arm_id": "C3",
+   "outcome_id": "O15",
+   "subgroup": "Full sample",
+   "horizon": "Month t+1",
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 6"
+   ],
+   "statement": "In T3, T3 versus C3 on O15, for Full sample, at Month t+1.",
+   "check": "page"
+  },
+  {
+   "quote": "Table 6 presents the evidence on whether GenAI adoption is associated with higher-quality financial reporting.",
+   "page": 23,
+   "estimand_id": "E17",
+   "task_id": "T3",
+   "arm_id": "T3",
+   "vs_arm_id": "C3",
+   "outcome_id": "O15",
+   "subgroup": "Full sample",
+   "horizon": "Month t+2",
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 6"
+   ],
+   "statement": "In T3, T3 versus C3 on O15, for Full sample, at Month t+2.",
+   "check": "page"
+  },
+  {
+   "quote": "Table 6 presents the evidence on whether GenAI adoption is associated with higher-quality financial reporting.",
+   "page": 23,
+   "estimand_id": "E18",
+   "task_id": "T3",
+   "arm_id": "T3",
+   "vs_arm_id": "C3",
+   "outcome_id": "O15",
+   "subgroup": "Full sample",
+   "horizon": "Month t+3",
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 6"
+   ],
+   "statement": "In T3, T3 versus C3 on O15, for Full sample, at Month t+3.",
+   "check": "page"
+  },
+  {
+   "quote": "Table 6 presents the evidence on whether GenAI adoption is associated with higher-quality financial reporting.",
+   "page": 23,
+   "estimand_id": "E19",
+   "task_id": "T3",
+   "arm_id": "T3",
+   "vs_arm_id": "C3",
+   "outcome_id": "O15",
+   "subgroup": "Full sample",
+   "horizon": "Month t+4 and beyond",
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 6"
+   ],
+   "statement": "In T3, T3 versus C3 on O15, for Full sample, at Month t+4 and beyond.",
+   "check": "page"
+  },
+  {
+   "quote": "Table 6 presents the evidence on whether GenAI adoption is associated with higher-quality financial reporting.",
+   "page": 23,
+   "estimand_id": "E20",
+   "task_id": "T3",
+   "arm_id": "T3",
+   "vs_arm_id": "C3",
+   "outcome_id": "O16",
+   "subgroup": "Full sample",
+   "horizon": "Average post-adoption",
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 6"
+   ],
+   "statement": "In T3, T3 versus C3 on O16, for Full sample, at Average post-adoption.",
+   "check": "page"
+  },
+  {
+   "quote": "Table 6 presents the evidence on whether GenAI adoption is associated with higher-quality financial reporting.",
+   "page": 23,
+   "estimand_id": "E21",
+   "task_id": "T3",
+   "arm_id": "T3",
+   "vs_arm_id": "C3",
+   "outcome_id": "O16",
+   "subgroup": "Full sample",
+   "horizon": "Month t+1",
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 6"
+   ],
+   "statement": "In T3, T3 versus C3 on O16, for Full sample, at Month t+1.",
+   "check": "page"
+  },
+  {
+   "quote": "Table 6 presents the evidence on whether GenAI adoption is associated with higher-quality financial reporting.",
+   "page": 23,
+   "estimand_id": "E22",
+   "task_id": "T3",
+   "arm_id": "T3",
+   "vs_arm_id": "C3",
+   "outcome_id": "O16",
+   "subgroup": "Full sample",
+   "horizon": "Month t+2",
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 6"
+   ],
+   "statement": "In T3, T3 versus C3 on O16, for Full sample, at Month t+2.",
+   "check": "page"
+  },
+  {
+   "quote": "Table 6 presents the evidence on whether GenAI adoption is associated with higher-quality financial reporting.",
+   "page": 23,
+   "estimand_id": "E23",
+   "task_id": "T3",
+   "arm_id": "T3",
+   "vs_arm_id": "C3",
+   "outcome_id": "O16",
+   "subgroup": "Full sample",
+   "horizon": "Month t+3",
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 6"
+   ],
+   "statement": "In T3, T3 versus C3 on O16, for Full sample, at Month t+3.",
+   "check": "page"
+  },
+  {
+   "quote": "Table 6 presents the evidence on whether GenAI adoption is associated with higher-quality financial reporting.",
+   "page": 23,
+   "estimand_id": "E24",
+   "task_id": "T3",
+   "arm_id": "T3",
+   "vs_arm_id": "C3",
+   "outcome_id": "O16",
+   "subgroup": "Full sample",
+   "horizon": "Month t+4 and beyond",
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 6"
+   ],
+   "statement": "In T3, T3 versus C3 on O16, for Full sample, at Month t+4 and beyond.",
+   "check": "page"
+  },
+  {
+   "quote": "Table 6, panel B, shows that the effects of GenAI adoption are concentrated among later-stage SMEs",
+   "page": 26,
+   "estimand_id": "E25",
+   "task_id": "T3",
+   "arm_id": "T3",
+   "vs_arm_id": "C3",
+   "outcome_id": "O15",
+   "subgroup": "Early-Stage Funding firms",
+   "horizon": "Average post-adoption",
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 6"
+   ],
+   "statement": "In T3, T3 versus C3 on O15, for Early-Stage Funding firms, at Average post-adoption.",
+   "check": "page"
+  },
+  {
+   "quote": "Table 6, panel B, shows that the effects of GenAI adoption are concentrated among later-stage SMEs",
+   "page": 26,
+   "estimand_id": "E26",
+   "task_id": "T3",
+   "arm_id": "T3",
+   "vs_arm_id": "C3",
+   "outcome_id": "O15",
+   "subgroup": "Late-Stage Funding firms",
+   "horizon": "Average post-adoption",
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 6"
+   ],
+   "statement": "In T3, T3 versus C3 on O15, for Late-Stage Funding firms, at Average post-adoption.",
+   "check": "page"
+  },
+  {
+   "quote": "Table 6, panel B, shows that the effects of GenAI adoption are concentrated among later-stage SMEs",
+   "page": 26,
+   "estimand_id": "E27",
+   "task_id": "T3",
+   "arm_id": "T3",
+   "vs_arm_id": "C3",
+   "outcome_id": "O16",
+   "subgroup": "Early-Stage Funding firms",
+   "horizon": "Average post-adoption",
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 6"
+   ],
+   "statement": "In T3, T3 versus C3 on O16, for Early-Stage Funding firms, at Average post-adoption.",
+   "check": "page"
+  },
+  {
+   "quote": "Table 6, panel B, shows that the effects of GenAI adoption are concentrated among later-stage SMEs",
+   "page": 26,
+   "estimand_id": "E28",
+   "task_id": "T3",
+   "arm_id": "T3",
+   "vs_arm_id": "C3",
+   "outcome_id": "O16",
+   "subgroup": "Late-Stage Funding firms",
+   "horizon": "Average post-adoption",
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 6"
+   ],
+   "statement": "In T3, T3 versus C3 on O16, for Late-Stage Funding firms, at Average post-adoption.",
+   "check": "page"
+  },
+  {
+   "quote": "Table 7, panel B, shows a strong negative relationship between the confidence score and the probability of human revision.",
+   "page": 27,
+   "estimand_id": "E29",
+   "task_id": "T4",
+   "arm_id": "T4",
+   "vs_arm_id": "C4",
+   "outcome_id": "O17",
+   "subgroup": "Full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 7"
+   ],
+   "statement": "In T4, T4 versus C4 on O17, for Full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "Table 7, panel C, shows that experience significantly moderates intervention behavior.",
+   "page": 28,
+   "estimand_id": "E30",
+   "task_id": "T4",
+   "arm_id": "T4",
+   "vs_arm_id": "C4",
+   "outcome_id": "O17",
+   "subgroup": "Accountants with more vs less experience",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 7"
+   ],
+   "statement": "In T4, T4 versus C4 on O17, for Accountants with more vs less experience.",
+   "check": "page"
+  },
+  {
+   "quote": "Table 8, panel A, column 1, reports auto-categorization overall accuracy, defined as the share of AI-generated bank-transaction categorizations",
+   "page": 28,
+   "estimand_id": "E31",
+   "task_id": "T5",
+   "arm_id": "T5",
+   "vs_arm_id": "C5",
+   "outcome_id": "O18",
+   "subgroup": "Full sample",
+   "horizon": null,
+   "contrast_type": "other",
+   "contrast_type_proposed": "subgroup comparison",
+   "exhibits": [
+    "Table 8"
+   ],
+   "statement": "In T5, T5 versus C5 on O18, for Full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "Table 8, panel A, column 1, reports auto-categorization overall accuracy, defined as the share of AI-generated bank-transaction categorizations",
+   "page": 28,
+   "estimand_id": "E32",
+   "task_id": "T5",
+   "arm_id": "T5",
+   "vs_arm_id": "C5",
+   "outcome_id": "O19",
+   "subgroup": "Full sample",
+   "horizon": null,
+   "contrast_type": "other",
+   "contrast_type_proposed": "subgroup comparison",
+   "exhibits": [
+    "Table 8"
+   ],
+   "statement": "In T5, T5 versus C5 on O19, for Full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "Table 8, panel A, column 1, reports auto-categorization overall accuracy, defined as the share of AI-generated bank-transaction categorizations",
+   "page": 28,
+   "estimand_id": "E33",
+   "task_id": "T5",
+   "arm_id": "T5",
+   "vs_arm_id": "C5",
+   "outcome_id": "O20",
+   "subgroup": "Full sample",
+   "horizon": null,
+   "contrast_type": "other",
+   "contrast_type_proposed": "subgroup comparison",
+   "exhibits": [
+    "Table 8"
+   ],
+   "statement": "In T5, T5 versus C5 on O20, for Full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "Table 8, panel A, column 1, reports auto-categorization overall accuracy, defined as the share of AI-generated bank-transaction categorizations",
+   "page": 28,
+   "estimand_id": "E34",
+   "task_id": "T5",
+   "arm_id": "T6",
+   "vs_arm_id": "C6",
+   "outcome_id": "O18",
+   "subgroup": "Full sample",
+   "horizon": null,
+   "contrast_type": "other",
+   "contrast_type_proposed": "subgroup comparison",
+   "exhibits": [
+    "Table 8"
+   ],
+   "statement": "In T5, T6 versus C6 on O18, for Full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "Table 8, panel A, column 1, reports auto-categorization overall accuracy, defined as the share of AI-generated bank-transaction categorizations",
+   "page": 28,
+   "estimand_id": "E35",
+   "task_id": "T5",
+   "arm_id": "T6",
+   "vs_arm_id": "C6",
+   "outcome_id": "O19",
+   "subgroup": "Full sample",
+   "horizon": null,
+   "contrast_type": "other",
+   "contrast_type_proposed": "subgroup comparison",
+   "exhibits": [
+    "Table 8"
+   ],
+   "statement": "In T5, T6 versus C6 on O19, for Full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "Table 8, panel A, column 1, reports auto-categorization overall accuracy, defined as the share of AI-generated bank-transaction categorizations",
+   "page": 28,
+   "estimand_id": "E36",
+   "task_id": "T5",
+   "arm_id": "T6",
+   "vs_arm_id": "C6",
+   "outcome_id": "O20",
+   "subgroup": "Full sample",
+   "horizon": null,
+   "contrast_type": "other",
+   "contrast_type_proposed": "subgroup comparison",
+   "exhibits": [
+    "Table 8"
+   ],
+   "statement": "In T5, T6 versus C6 on O20, for Full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "Table 8, panel B, shows a strong positive trend to GenAI utilization, particularly for accrual-related tasks such as prepaid-expense",
+   "page": 29,
+   "estimand_id": "E37",
+   "task_id": "T5",
+   "arm_id": "T7",
+   "vs_arm_id": "C7",
+   "outcome_id": "O20",
+   "subgroup": "Full sample",
+   "horizon": null,
+   "contrast_type": "other",
+   "contrast_type_proposed": "time trend",
+   "exhibits": [
+    "Table 8"
+   ],
+   "statement": "In T5, T7 versus C7 on O20, for Full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "Table 8, panel B, shows a strong positive trend to GenAI utilization, particularly for accrual-related tasks such as prepaid-expense",
+   "page": 29,
+   "estimand_id": "E38",
+   "task_id": "T5",
+   "arm_id": "T7",
+   "vs_arm_id": "C7",
+   "outcome_id": "O21",
+   "subgroup": "Full sample",
+   "horizon": null,
+   "contrast_type": "other",
+   "contrast_type_proposed": "time trend",
+   "exhibits": [
+    "Table 8"
+   ],
+   "statement": "In T5, T7 versus C7 on O21, for Full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "Table 8, panel B, shows a strong positive trend to GenAI utilization, particularly for accrual-related tasks such as prepaid-expense",
+   "page": 29,
+   "estimand_id": "E39",
+   "task_id": "T5",
+   "arm_id": "T7",
+   "vs_arm_id": "C7",
+   "outcome_id": "O20",
+   "subgroup": "More vs less experienced accountants",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 8"
+   ],
+   "statement": "In T5, T7 versus C7 on O20, for More vs less experienced accountants.",
+   "check": "page"
+  },
+  {
+   "quote": "Table 8, panel B, shows a strong positive trend to GenAI utilization, particularly for accrual-related tasks such as prepaid-expense",
+   "page": 29,
+   "estimand_id": "E40",
+   "task_id": "T5",
+   "arm_id": "T7",
+   "vs_arm_id": "C7",
+   "outcome_id": "O21",
+   "subgroup": "More vs less experienced accountants",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 8"
+   ],
+   "statement": "In T5, T7 versus C7 on O21, for More vs less experienced accountants.",
+   "check": "page"
+  },
+  {
+   "quote": "Table 8, panel B, shows a strong positive trend to GenAI utilization, particularly for accrual-related tasks such as prepaid-expense",
+   "page": 29,
+   "estimand_id": "E41",
+   "task_id": "T5",
+   "arm_id": "T7",
+   "vs_arm_id": "C7",
+   "outcome_id": "O20",
+   "subgroup": "CPA vs non-CPA accountants",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 8"
+   ],
+   "statement": "In T5, T7 versus C7 on O20, for CPA vs non-CPA accountants.",
+   "check": "page"
+  },
+  {
+   "quote": "Table 8, panel B, shows a strong positive trend to GenAI utilization, particularly for accrual-related tasks such as prepaid-expense",
+   "page": 29,
+   "estimand_id": "E42",
+   "task_id": "T5",
+   "arm_id": "T7",
+   "vs_arm_id": "C7",
+   "outcome_id": "O21",
+   "subgroup": "CPA vs non-CPA accountants",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 8"
+   ],
+   "statement": "In T5, T7 versus C7 on O21, for CPA vs non-CPA accountants.",
+   "check": "page"
+  },
+  {
+   "quote": "Table 10 shows that AI assistance increases classification accuracy by approximately 17.5 percentage points relative to the control group",
+   "page": 31,
+   "estimand_id": "E43",
+   "task_id": "T6",
+   "arm_id": "T8",
+   "vs_arm_id": "C8",
+   "outcome_id": "O22",
+   "subgroup": "Full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 10"
+   ],
+   "statement": "In T6, T8 versus C8 on O22, for Full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "Table 10 shows that AI assistance increases classification accuracy by approximately 17.5 percentage points relative to the control group",
+   "page": 31,
+   "estimand_id": "E44",
+   "task_id": "T6",
+   "arm_id": "T8",
+   "vs_arm_id": "C8",
+   "outcome_id": "O23",
+   "subgroup": "Full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 10"
+   ],
+   "statement": "In T6, T8 versus C8 on O23, for Full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "Table 10 shows that AI assistance increases classification accuracy by approximately 17.5 percentage points relative to the control group",
+   "page": 31,
+   "estimand_id": "E45",
+   "task_id": "T6",
+   "arm_id": "T8",
+   "vs_arm_id": "C8",
+   "outcome_id": "O24",
+   "subgroup": "Full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 10"
+   ],
+   "statement": "In T6, T8 versus C8 on O24, for Full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "Table 10 shows that AI assistance increases classification accuracy by approximately 17.5 percentage points relative to the control group",
+   "page": 31,
+   "estimand_id": "E46",
+   "task_id": "T6",
+   "arm_id": "T8",
+   "vs_arm_id": "C8",
+   "outcome_id": "O25",
+   "subgroup": "Full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 10"
+   ],
+   "statement": "In T6, T8 versus C8 on O25, for Full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "Table 11 tests whether participants are more likely to select a minority category when the AI presents that minority suggestion.",
+   "page": 32,
+   "estimand_id": "E47",
+   "task_id": "T6",
+   "arm_id": "T9",
+   "vs_arm_id": "C9",
+   "outcome_id": "O26",
+   "subgroup": "Full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 11"
+   ],
+   "statement": "In T6, T9 versus C9 on O26, for Full sample.",
+   "check": "page"
+  }
+ ]
+}

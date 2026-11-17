@@ -1,0 +1,878 @@
+{
+ "tasks": [
+  {
+   "quote": "The SALUTE Report presents an incident that happened during a peacekeeping mission.",
+   "page": 6,
+   "task_id": "T1",
+   "name": "Vignette 1 - The SALUTE report",
+   "description": "Draft a SALUTE report based on a military incident, assessing report drafting capabilities.",
+   "sample": "Military personnel (novices and experienced)",
+   "check": "page"
+  },
+  {
+   "quote": "Should I go by my feeling? introduces George, the commander of an infantry platoon",
+   "page": 6,
+   "task_id": "T2",
+   "name": "Vignette 2 - Should I go by my feeling?",
+   "description": "Determine if a commander should trust his intuition, assessing knowledge summarization.",
+   "sample": "Military personnel (novices and experienced)",
+   "check": "page"
+  },
+  {
+   "quote": "Reducing insurgency control describes a situation in which a platoon leader, part of a counterinsurgency mission, manages an area",
+   "page": 6,
+   "task_id": "T3",
+   "name": "Vignette 3 - Reducing insurgency control",
+   "description": "Choose a project and generate ideas to solve six problems, assessing idea generation.",
+   "sample": "Military personnel (novices and experienced)",
+   "check": "page"
+  },
+  {
+   "quote": "A kiss on the cheek presents a young officer who commands a patrol in collaboration with local security forces",
+   "page": 6,
+   "task_id": "T4",
+   "name": "Vignette 4 - A kiss on the cheek",
+   "description": "Choose an appropriate reaction to a local leader's gesture, assessing problem solving based on knowledge of principles.",
+   "sample": "Military personnel (novices and experienced)",
+   "check": "page"
+  },
+  {
+   "quote": "The dubious bag pack exposes the situation of a company commander stationed in an operations theatre",
+   "page": 7,
+   "task_id": "T5",
+   "name": "Vignette 5 - The dubious bag pack",
+   "description": "Choose an appropriate reaction to a suspicious backpack, assessing problem solving based on procedural knowledge.",
+   "sample": "Military personnel (novices and experienced)",
+   "check": "page"
+  }
+ ],
+ "arms": [
+  {
+   "quote": "Google Advanced Search was chosen as the control condition to reflect the dominant current practice, where decision-makers rely on online research to inform their choices.",
+   "page": 5,
+   "arm_id": "C",
+   "task_ids": [
+    "T1",
+    "T2",
+    "T3",
+    "T4",
+    "T5"
+   ],
+   "label": "Control (Google Advanced Search)",
+   "is_reference": true,
+   "control_type": "placebo_tool",
+   "treatment": "Google Advanced Search",
+   "sample": "Military personnel",
+   "n": 95,
+   "n_quote": "while the control group used Google Advanced Search and consisted of 95 participants (51 novices, 44 experienced) to solve five decision-making vignettes.",
+   "n_page": 5,
+   "check": "page",
+   "n_check": "page"
+  },
+  {
+   "quote": "The study involved an intervention where the experimental group used GPT-3.5 and included 125 participants (81 novices, 44 experienced)",
+   "page": 5,
+   "arm_id": "T1",
+   "task_ids": [
+    "T1",
+    "T2",
+    "T3",
+    "T4",
+    "T5"
+   ],
+   "label": "Experimental (ChatGPT)",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "GPT-3.5 (ChatGPT)",
+   "sample": "Military personnel",
+   "n": 125,
+   "n_quote": "The study involved an intervention where the experimental group used GPT-3.5 and included 125 participants (81 novices, 44 experienced)",
+   "n_page": 5,
+   "check": "page",
+   "n_check": "page"
+  }
+ ],
+ "outcomes": [
+  {
+   "quote": "Accuracy was measured based on correctness of the responses given by participants, as judged by assessors.",
+   "page": 5,
+   "outcome_id": "O_Acc",
+   "measure": "Accuracy of answers",
+   "unit": "score",
+   "direction": "up",
+   "how_measured": "Scored by assessors based on correctness of open-ended responses or an answer key for closed answers",
+   "finding_type": "productivity_quality",
+   "measure_kind": "rating",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Time spent on solving each of the vignettes was self-measured by participants in minutes.",
+   "page": 5,
+   "outcome_id": "O_Time",
+   "measure": "Time spent on task",
+   "unit": "minutes",
+   "direction": "down",
+   "how_measured": "Self-measured by participants in minutes",
+   "finding_type": "productivity_time",
+   "measure_kind": "duration",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "The retention of answers was estimated by participants as a percentage.",
+   "page": 5,
+   "outcome_id": "O_Contrib",
+   "measure": "Contribution of assistant",
+   "unit": "percentage",
+   "direction": "neutral",
+   "how_measured": "Estimated by participants as a percentage of the final output attributed to the assistant",
+   "finding_type": "adoption_usage",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Data regarding perception on relevance, sufficiency, and trustworthiness of ChatGPT output was obtained by collecting participants’ ratings on a scale from 1 (totally disagree) to 5 (totally agree)",
+   "page": 7,
+   "outcome_id": "O_Rel",
+   "measure": "Perceived relevance of output",
+   "unit": "1-5 scale",
+   "direction": "up",
+   "how_measured": "Participants' ratings on a scale from 1 to 5",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Data regarding perception on relevance, sufficiency, and trustworthiness of ChatGPT output was obtained by collecting participants’ ratings on a scale from 1 (totally disagree) to 5 (totally agree)",
+   "page": 7,
+   "outcome_id": "O_Suff",
+   "measure": "Perceived sufficiency of output",
+   "unit": "1-5 scale",
+   "direction": "up",
+   "how_measured": "Participants' ratings on a scale from 1 to 5",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Data regarding perception on relevance, sufficiency, and trustworthiness of ChatGPT output was obtained by collecting participants’ ratings on a scale from 1 (totally disagree) to 5 (totally agree)",
+   "page": 7,
+   "outcome_id": "O_Trust",
+   "measure": "Perceived trustworthiness of output",
+   "unit": "1-5 scale",
+   "direction": "up",
+   "how_measured": "Participants' ratings on a scale from 1 to 5",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "A Chi-square test of independence showed that there was indeed a significant association between group and the proportion of justified/unjustified true answers",
+   "page": 9,
+   "outcome_id": "O_Unjustified",
+   "measure": "Proportion of unjustified true answers",
+   "unit": "proportion",
+   "direction": "down",
+   "how_measured": "Qualitative analysis evaluating outputs that contain correct answers but for the wrong reasons",
+   "finding_type": "productivity_quality",
+   "measure_kind": "pass_rate",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "ChatGPT was more successful in signaling to participants the importance of just one of the three conditions for validity of expert intuition (i.e., environment stability) in comparison to the control group",
+   "page": 9,
+   "outcome_id": "O_Env",
+   "measure": "Signaling environment stability condition",
+   "unit": "score",
+   "direction": "up",
+   "how_measured": "Scored based on recognizing the specific condition for validity of expert intuition",
+   "finding_type": "productivity_quality",
+   "measure_kind": "rating",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  }
+ ],
+ "estimands": [
+  {
+   "quote": "Compared with the control group, the experimental group scored lower on accuracy (t(218) ¼ −3.99, p < 0.001, d ¼ −0.53",
+   "page": 9,
+   "estimand_id": "E_T1_Acc",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Acc",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In T1, T versus C on O_Acc, for full sample",
+   "model_quote": "Compared with the control group, the experimental group scored lower on accuracy (t(218) = -3.99, p < 0.001, d = -0.53)",
+   "check": "snapped"
+  },
+  {
+   "quote": "spent less time solving the vignette (t(218) ¼ −3.29, p < 0.001, d ¼ −0.44",
+   "page": 9,
+   "estimand_id": "E_T1_Time",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Time",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In T1, T versus C on O_Time, for full sample",
+   "model_quote": "spent less time solving the vignette (t(218) = -3.29, p < 0.001, d = -0.44)",
+   "check": "snapped"
+  },
+  {
+   "quote": "and perceived the con tribution from the assistant as being higher (t(218) ¼ 8.88, p < 0.001, d ¼ 1.24",
+   "page": 9,
+   "estimand_id": "E_T1_Contrib",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Contrib",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In T1, T versus C on O_Contrib, for full sample",
+   "model_quote": "and perceived the contribution from the assistant as being higher (t(218) = 8.88, p < 0.001, d = 1.24).",
+   "check": "snapped"
+  },
+  {
+   "quote": "Across all vignettes, participants in the ChatGPT group rated the information as significantly more relevant, sufficient, and trustworthy than those in the Google Advanced Search group",
+   "page": 10,
+   "estimand_id": "E_T1_Rel",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Rel",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 1"
+   ],
+   "statement": "In T1, T versus C on O_Rel, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "Across all vignettes, participants in the ChatGPT group rated the information as significantly more relevant, sufficient, and trustworthy than those in the Google Advanced Search group",
+   "page": 10,
+   "estimand_id": "E_T1_Suff",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Suff",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In T1, T versus C on O_Suff, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "Across all vignettes, participants in the ChatGPT group rated the information as significantly more relevant, sufficient, and trustworthy than those in the Google Advanced Search group",
+   "page": 10,
+   "estimand_id": "E_T1_Trust",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Trust",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 3"
+   ],
+   "statement": "In T1, T versus C on O_Trust, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "The average accuracy score of the 49 participants (82.00%) who used ChatGPT’s answer verbatim, was significantly lower than the control group scores",
+   "page": 9,
+   "estimand_id": "E_T1_Acc_Verb",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Acc",
+   "subgroup": "verbatim users",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In T1, T versus C on O_Acc, for verbatim users",
+   "check": "page"
+  },
+  {
+   "quote": "Compared with the control group, the experimental group scored higher on accuracy (t(213) ¼ 2.40, p ¼ 0.017, d ¼ 0.33",
+   "page": 9,
+   "estimand_id": "E_T2_Acc",
+   "task_id": "T2",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Acc",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In T2, T versus C on O_Acc, for full sample",
+   "model_quote": "Compared with the control group, the experimental group scored higher on accuracy (t(213) = 2.40, p = 0.017, d = 0.33)",
+   "check": "snapped"
+  },
+  {
+   "quote": "spent less time solving the vignette (t(162) ¼ −4.83, p < 0.001, d ¼ −0.67",
+   "page": 9,
+   "estimand_id": "E_T2_Time",
+   "task_id": "T2",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Time",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In T2, T versus C on O_Time, for full sample",
+   "model_quote": "spent less time solving the vignette (t(162) = -4.83, p < 0.001, d = -0.67)",
+   "check": "snapped"
+  },
+  {
+   "quote": "and perceived the contribution from the assistant as being higher (t(167) ¼ 16.09, p < 0.001, d ¼ 2.24",
+   "page": 9,
+   "estimand_id": "E_T2_Contrib",
+   "task_id": "T2",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Contrib",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In T2, T versus C on O_Contrib, for full sample",
+   "model_quote": "and perceived the contribution from the assistant as being higher (t(167) = 16.09, p < 0.001, d = 2.24).",
+   "check": "snapped"
+  },
+  {
+   "quote": "Across all vignettes, participants in the ChatGPT group rated the information as significantly more relevant, sufficient, and trustworthy than those in the Google Advanced Search group",
+   "page": 10,
+   "estimand_id": "E_T2_Rel",
+   "task_id": "T2",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Rel",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 1"
+   ],
+   "statement": "In T2, T versus C on O_Rel, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "Across all vignettes, participants in the ChatGPT group rated the information as significantly more relevant, sufficient, and trustworthy than those in the Google Advanced Search group",
+   "page": 10,
+   "estimand_id": "E_T2_Suff",
+   "task_id": "T2",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Suff",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In T2, T versus C on O_Suff, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "Across all vignettes, participants in the ChatGPT group rated the information as significantly more relevant, sufficient, and trustworthy than those in the Google Advanced Search group",
+   "page": 10,
+   "estimand_id": "E_T2_Trust",
+   "task_id": "T2",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Trust",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 3"
+   ],
+   "statement": "In T2, T versus C on O_Trust, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "focused on the recordings of the 48 participants (66.66%) that used the answer provided by ChatGPT either verbatim or in summarized form. Their average accuracy score was significantly higher than the score of the control group",
+   "page": 9,
+   "estimand_id": "E_T2_Acc_Verb_Sum",
+   "task_id": "T2",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Acc",
+   "subgroup": "verbatim or summarized users",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In T2, T versus C on O_Acc, for verbatim or summarized users",
+   "check": "page"
+  },
+  {
+   "quote": "A Chi-square test of independence showed that there was indeed a significant association between group and the proportion of justified/unjustified true answers in favor of the experimental group",
+   "page": 9,
+   "estimand_id": "E_T2_Unjust",
+   "task_id": "T2",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Unjustified",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In T2, T versus C on O_Unjustified, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "ChatGPT was more successful in signaling to participants the importance of just one of the three conditions for validity of expert intuition (i.e., environment stability) in comparison to the control group",
+   "page": 9,
+   "estimand_id": "E_T2_Env",
+   "task_id": "T2",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Env",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In T2, T versus C on O_Env, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "Compared with the control group, the experimental group scored higher on accuracy (t(142) ¼ 6.82, p < 0.001, d ¼ 0.96",
+   "page": 9,
+   "estimand_id": "E_T3_Acc",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Acc",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In T3, T versus C on O_Acc, for full sample",
+   "model_quote": "Compared with the control group, the experimental group scored higher on accuracy (t(142) = 6.82, p < 0.001, d = 0.96)",
+   "check": "snapped"
+  },
+  {
+   "quote": "spent less time solving the vignette (t(218) ¼ −3.29, p < 0.001, d ¼ −0.44",
+   "page": 9,
+   "estimand_id": "E_T3_Time",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Time",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In T3, T versus C on O_Time, for full sample",
+   "model_quote": "spent less time solving the vignette (t(218) = -3.28, p = 0.001, d = -0.44)",
+   "check": "snapped"
+  },
+  {
+   "quote": "and perceived the contribution from the assistant as being higher (t(153) ¼ 18.54, p < 0.001, d ¼ 2.57",
+   "page": 9,
+   "estimand_id": "E_T3_Contrib",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Contrib",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In T3, T versus C on O_Contrib, for full sample",
+   "model_quote": "and perceived the contribution from the assistant as being higher (t(153) = 18.54, p < 0.001, d = 2.57).",
+   "check": "snapped"
+  },
+  {
+   "quote": "Across all vignettes, participants in the ChatGPT group rated the information as significantly more relevant, sufficient, and trustworthy than those in the Google Advanced Search group",
+   "page": 10,
+   "estimand_id": "E_T3_Rel",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Rel",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 1"
+   ],
+   "statement": "In T3, T versus C on O_Rel, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "Across all vignettes, participants in the ChatGPT group rated the information as significantly more relevant, sufficient, and trustworthy than those in the Google Advanced Search group",
+   "page": 10,
+   "estimand_id": "E_T3_Suff",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Suff",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In T3, T versus C on O_Suff, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "Across all vignettes, participants in the ChatGPT group rated the information as significantly more relevant, sufficient, and trustworthy than those in the Google Advanced Search group",
+   "page": 10,
+   "estimand_id": "E_T3_Trust",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Trust",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 3"
+   ],
+   "statement": "In T3, T versus C on O_Trust, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "the novices in the experimental group scored significantly higher than the experienced participants from the control group",
+   "page": 9,
+   "estimand_id": "E_T3_Acc_NovVsExp",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Acc",
+   "subgroup": "novices (experimental) vs experienced (control)",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In T3, T versus C on O_Acc, for novices (experimental) vs experienced (control)",
+   "check": "page"
+  },
+  {
+   "quote": "we focused on the recordings of the participants that took verbatim the answer provided by ChatGPT... their accuracy scores were significantly higher than the control group scores.",
+   "page": 10,
+   "estimand_id": "E_T3_Acc_Verb",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Acc",
+   "subgroup": "verbatim users",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In T3, T versus C on O_Acc, for verbatim users",
+   "check": "fragments"
+  },
+  {
+   "quote": "Compared with the control group, the experimental group scored lower on accuracy (t(218) ¼ −3.00, p ¼ 0.003, d ¼ −0.27",
+   "page": 10,
+   "estimand_id": "E_T4_Acc",
+   "task_id": "T4",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Acc",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In T4, T versus C on O_Acc, for full sample",
+   "model_quote": "Compared with the control group, the experimental group scored lower on accuracy (t(218) = -3.00, p = 0.003, d = -0.27)",
+   "check": "snapped"
+  },
+  {
+   "quote": "spent less time solving the vignette (t(161) ¼ −1.99, p ¼ 0.038, d ¼ −0.28",
+   "page": 10,
+   "estimand_id": "E_T4_Time",
+   "task_id": "T4",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Time",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In T4, T versus C on O_Time, for full sample",
+   "model_quote": "spent less time solving the vignette (t(161) = -1.99, p = 0.038, d = -0.28)",
+   "check": "snapped"
+  },
+  {
+   "quote": "and perceived the contribution from the assistant as being higher (t(188) ¼ 7.89, p < 0.001, d ¼ 1.06",
+   "page": 10,
+   "estimand_id": "E_T4_Contrib",
+   "task_id": "T4",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Contrib",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In T4, T versus C on O_Contrib, for full sample",
+   "model_quote": "and perceived the contribution from the assistant as being higher (t(188) = 7.89, p < 0.001, d = 1.06).",
+   "check": "snapped"
+  },
+  {
+   "quote": "Across all vignettes, participants in the ChatGPT group rated the information as significantly more relevant, sufficient, and trustworthy than those in the Google Advanced Search group",
+   "page": 10,
+   "estimand_id": "E_T4_Rel",
+   "task_id": "T4",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Rel",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 1"
+   ],
+   "statement": "In T4, T versus C on O_Rel, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "Across all vignettes, participants in the ChatGPT group rated the information as significantly more relevant, sufficient, and trustworthy than those in the Google Advanced Search group",
+   "page": 10,
+   "estimand_id": "E_T4_Suff",
+   "task_id": "T4",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Suff",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In T4, T versus C on O_Suff, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "Across all vignettes, participants in the ChatGPT group rated the information as significantly more relevant, sufficient, and trustworthy than those in the Google Advanced Search group",
+   "page": 10,
+   "estimand_id": "E_T4_Trust",
+   "task_id": "T4",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Trust",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 3"
+   ],
+   "statement": "In T4, T versus C on O_Trust, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "Compared with the control group, the experimental group results did not significantly differ on accuracy (t(218) ¼ −0.40, p ¼ 0.691, d ¼ −0.06",
+   "page": 10,
+   "estimand_id": "E_T5_Acc",
+   "task_id": "T5",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Acc",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In T5, T versus C on O_Acc, for full sample",
+   "model_quote": "Compared with the control group, the experimental group results did not significantly differ on accuracy (t(218) = -0.40, p = 0.691, d = -0.06)",
+   "check": "snapped"
+  },
+  {
+   "quote": "spent more time solving the vignette (t(218) ¼ −1.48, p ¼ 0.142, d ¼ −.20",
+   "page": 10,
+   "estimand_id": "E_T5_Time",
+   "task_id": "T5",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Time",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In T5, T versus C on O_Time, for full sample",
+   "model_quote": "spent more time solving the vignette (t(218) = 1.48, p = 0.142, d = .20)",
+   "check": "snapped"
+  },
+  {
+   "quote": "and perceived the contribution from the assistant as being higher (t(218) ¼ 14.34, p < 0.001, d ¼ 2.37",
+   "page": 10,
+   "estimand_id": "E_T5_Contrib",
+   "task_id": "T5",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Contrib",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In T5, T versus C on O_Contrib, for full sample",
+   "model_quote": "and perceived the contribution from the assistant as being higher (t(218) = 14.34, p < 0.001, d = 2.37).",
+   "check": "snapped"
+  },
+  {
+   "quote": "Across all vignettes, participants in the ChatGPT group rated the information as significantly more relevant, sufficient, and trustworthy than those in the Google Advanced Search group",
+   "page": 10,
+   "estimand_id": "E_T5_Rel",
+   "task_id": "T5",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Rel",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 1"
+   ],
+   "statement": "In T5, T versus C on O_Rel, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "Across all vignettes, participants in the ChatGPT group rated the information as significantly more relevant, sufficient, and trustworthy than those in the Google Advanced Search group",
+   "page": 10,
+   "estimand_id": "E_T5_Suff",
+   "task_id": "T5",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Suff",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In T5, T versus C on O_Suff, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "Across all vignettes, participants in the ChatGPT group rated the information as significantly more relevant, sufficient, and trustworthy than those in the Google Advanced Search group",
+   "page": 10,
+   "estimand_id": "E_T5_Trust",
+   "task_id": "T5",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Trust",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 3"
+   ],
+   "statement": "In T5, T versus C on O_Trust, for full sample",
+   "check": "page"
+  }
+ ]
+}

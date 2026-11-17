@@ -612,6 +612,9 @@ def main() -> int:
     rids = a.rid or ([d.name for d in sorted(SPLIT.iterdir()) if (d / "runs" / a.run / "record.json").exists()] if a.all else [])
     rows = []
     for rid in rids:
+        if not all((SPLIT / rid / f"{n}.json").exists() for n in ("exhibits", "estimands", "estimates", "design", "record")):
+            print(f"{rid}: no primary record; skipped", flush=True)   # a run dir without a primary (the primary failed)
+            continue
         runs = [x.strip() for x in a.runs.split(",") if x.strip()] if a.runs else ([a.run] + [r for r in runs_of(rid) if r != a.run])
         m = one(rid, runs)
         rows.append({"record_id": rid, "runs": "|".join(runs), **{k: (v if not isinstance(v, dict) else json.dumps(v)) for k, v in m.items()}})

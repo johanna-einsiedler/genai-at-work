@@ -1,0 +1,697 @@
+{
+ "tasks": [
+  {
+   "quote": "The experiment involved 647 randomly selected customer service workers and generated 680,676 online service chats during the study period.",
+   "page": 8,
+   "task_id": "T1",
+   "name": "Customer service chat resolution",
+   "description": "Workers handle customer service inquiries on the Taobao platform via text-based chat. In the treatment period, they supervise an agentic AI for AI-eligible chats and manually resolve AI-ineligible chats.",
+   "sample": "647 customer service workers",
+   "check": "page"
+  }
+ ],
+ "arms": [
+  {
+   "quote": "During this period, treated workers supervised AI-eligible chats while continuing to handle AI-ineligible chats themselves. By contrast, control workers fully handled all chats.",
+   "page": 8,
+   "arm_id": "C",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Control",
+   "is_reference": true,
+   "control_type": "no_ai_concurrent",
+   "treatment": "Fully handled all customer service chats manually without the agentic AI.",
+   "sample": "345 workers",
+   "n": 345,
+   "n_quote": "Workers were randomly assigned to treatment based on their employee ID, resulting in 345 workers (53.3%) in the control group...",
+   "n_page": 8,
+   "check": "page",
+   "n_check": "page"
+  },
+  {
+   "quote": "During this period, treated workers supervised AI-eligible chats while continuing to handle AI-ineligible chats themselves.",
+   "page": 8,
+   "arm_id": "T1",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Agentic AI with Human-in-the-loop",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Supervised AI-eligible chats handled by an agentic AI system, intervening when necessary, and manually resolved AI-ineligible chats.",
+   "sample": "302 workers",
+   "n": 302,
+   "n_quote": "...and 302 workers (46.7%) in the treatment group.",
+   "n_page": 8,
+   "check": "page",
+   "n_check": "page"
+  }
+ ],
+ "outcomes": [
+  {
+   "quote": "Service speed is captured by chat duration, defined as the time elapsed between chat initiation and termination; the average chat lasts 462.36 seconds",
+   "page": 9,
+   "outcome_id": "O1",
+   "measure": "Service Speed: ln(Chat Duration)",
+   "unit": "log seconds",
+   "direction": "down",
+   "how_measured": "time elapsed between chat initiation and termination, log-transformed",
+   "finding_type": "productivity_time",
+   "measure_kind": "duration",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "model_quote": "Service speed is measured by chat duration, defined as the time elapsed between chat initiation and termination; the average chat lasts 462.36 seconds.",
+   "check": "snapped"
+  },
+  {
+   "quote": "Objective quality is captured by retrial rate (𝑄𝑟), an important operational measure within Alibaba, which has also been used in prior research as a proxy for ultimate issue resolution",
+   "page": 11,
+   "outcome_id": "O2",
+   "measure": "Service Quality: Retrial Rate",
+   "unit": "indicator",
+   "direction": "down",
+   "how_measured": "indicator equal to one if the customer contacts the platform again regarding the same issue within seven days",
+   "finding_type": "productivity_quality",
+   "measure_kind": "error_count",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Subjective quality is captured by customer rating (𝑄𝑐), which reflects the customer’s overall evaluation of the service experience.",
+   "page": 11,
+   "outcome_id": "O3",
+   "measure": "Service Quality: Customer Rating",
+   "unit": "1-5 scale",
+   "direction": "up",
+   "how_measured": "customers rate the service experience on a five-point scale",
+   "finding_type": "productivity_quality",
+   "measure_kind": "rating",
+   "outcome_class": "performance",
+   "measured_on": "recipient",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "To capture multitasking intensity, we construct three measures from overlapping chat timelines: concurrency, defined as the number of simultaneous chats at the start of the focal session",
+   "page": 10,
+   "outcome_id": "O4",
+   "measure": "Concurrency",
+   "unit": "chats",
+   "direction": "neutral",
+   "how_measured": "number of simultaneous chats at the start of the focal session",
+   "finding_type": "other",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "finding_type_proposed": "multitasking",
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Table 7 shows that when workers in the treated condition handle AI-ineligible chats, they switch away from the focal chat less often, spend less total time away from it, and devote a smaller share of chat time to other chats.",
+   "page": 18,
+   "outcome_id": "O5",
+   "measure": "Number of Chat Switch-Aways",
+   "unit": "count",
+   "direction": "neutral",
+   "how_measured": "worker activity logs",
+   "finding_type": "other",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "finding_type_proposed": "multitasking",
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Table 7 shows that when workers in the treated condition handle AI-ineligible chats, they switch away from the focal chat less often, spend less total time away from it, and devote a smaller share of chat time to other chats.",
+   "page": 18,
+   "outcome_id": "O6",
+   "measure": "Total Away Time from Focal Chat",
+   "unit": "seconds",
+   "direction": "down",
+   "how_measured": "worker activity logs",
+   "finding_type": "other",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "finding_type_proposed": "multitasking",
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Table 7 shows that when workers in the treated condition handle AI-ineligible chats, they switch away from the focal chat less often, spend less total time away from it, and devote a smaller share of chat time to other chats.",
+   "page": 18,
+   "outcome_id": "O7",
+   "measure": "Share of Away Time from Focal Chat",
+   "unit": "share",
+   "direction": "down",
+   "how_measured": "worker activity logs",
+   "finding_type": "other",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "finding_type_proposed": "multitasking",
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Rating response rates remain stable and comparable across treatment and control groups throughout the experiment (Figure A3, Online Appendix A).",
+   "page": 9,
+   "outcome_id": "O8",
+   "measure": "Rating Response Rate",
+   "unit": "rate",
+   "direction": "up",
+   "how_measured": "share of chats that received a customer rating",
+   "finding_type": "other",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "recipient",
+   "finding_type_proposed": "response_rate",
+   "measure_kind_proposed": null,
+   "check": "page"
+  }
+ ],
+ "estimands": [
+  {
+   "quote": "Table 2 shows that the deployment of agentic AI improves service speed at the aggregate level, with average chat duration declining by 3.2 percent (p < 0.001).",
+   "page": 12,
+   "estimand_id": "E1",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "All chats",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2",
+    "Table A4"
+   ],
+   "statement": "In Customer service chat resolution, Agentic AI with Human-in-the-loop versus Control on Service Speed: ln(Chat Duration), for All chats.",
+   "check": "page"
+  },
+  {
+   "quote": "The estimated effect on objective service quality, measured by retrial rates, is close to zero and statistically insignificant, and the estimated effect on subjective service quality, measured by customer ratings, is likewise statistically insignificant.",
+   "page": 12,
+   "estimand_id": "E2",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "All chats",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2",
+    "Table A4"
+   ],
+   "statement": "In Customer service chat resolution, Agentic AI with Human-in-the-loop versus Control on Service Quality: Retrial Rate, for All chats.",
+   "check": "page"
+  },
+  {
+   "quote": "The estimated effect on objective service quality, measured by retrial rates, is close to zero and statistically insignificant, and the estimated effect on subjective service quality, measured by customer ratings, is likewise statistically insignificant.",
+   "page": 12,
+   "estimand_id": "E3",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "All chats",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2",
+    "Table A4"
+   ],
+   "statement": "In Customer service chat resolution, Agentic AI with Human-in-the-loop versus Control on Service Quality: Customer Rating, for All chats.",
+   "check": "page"
+  },
+  {
+   "quote": "As shown in Table 3 Column (1), average chat duration declines by 16.8 percent in AI-eligible chats (p < 0.001).",
+   "page": 12,
+   "estimand_id": "E4",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "AI-eligible chats",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3",
+    "Table A4"
+   ],
+   "statement": "In Customer service chat resolution, Agentic AI with Human-in-the-loop versus Control on Service Speed: ln(Chat Duration), for AI-eligible chats.",
+   "check": "page"
+  },
+  {
+   "quote": "Table 3 Column (2) shows that the estimated effect on retrial rates in AI-eligible chats is statistically insignificant, and Table 4 Column (2) shows the same null result for AI-ineligible chats.",
+   "page": 12,
+   "estimand_id": "E5",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "AI-eligible chats",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3",
+    "Table A4"
+   ],
+   "statement": "In Customer service chat resolution, Agentic AI with Human-in-the-loop versus Control on Service Quality: Retrial Rate, for AI-eligible chats.",
+   "check": "near_page"
+  },
+  {
+   "quote": "For AI-eligible chats, Table 3 Column (3) shows that customer ratings decline by 0.412 points relative to those of control workers (p < 0.001).",
+   "page": 13,
+   "estimand_id": "E6",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "AI-eligible chats",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3",
+    "Table A4"
+   ],
+   "statement": "In Customer service chat resolution, Agentic AI with Human-in-the-loop versus Control on Service Quality: Customer Rating, for AI-eligible chats.",
+   "check": "page"
+  },
+  {
+   "quote": "Table 4 Column (1) shows that average chat duration also declines by 1.8 percent in AI-ineligible chats (p < 0.05).",
+   "page": 12,
+   "estimand_id": "E7",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "AI-ineligible chats",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4",
+    "Table A4"
+   ],
+   "statement": "In Customer service chat resolution, Agentic AI with Human-in-the-loop versus Control on Service Speed: ln(Chat Duration), for AI-ineligible chats.",
+   "check": "page"
+  },
+  {
+   "quote": "Table 3 Column (2) shows that the estimated effect on retrial rates in AI-eligible chats is statistically insignificant, and Table 4 Column (2) shows the same null result for AI-ineligible chats.",
+   "page": 12,
+   "estimand_id": "E8",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "AI-ineligible chats",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4",
+    "Table A4"
+   ],
+   "statement": "In Customer service chat resolution, Agentic AI with Human-in-the-loop versus Control on Service Quality: Retrial Rate, for AI-ineligible chats.",
+   "check": "near_page"
+  },
+  {
+   "quote": "For AI-ineligible chats, by contrast, Table 4 Column (3) shows that treated workers receive customer ratings that are 0.091 points higher than those of control workers (p < 0.01).",
+   "page": 13,
+   "estimand_id": "E9",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "AI-ineligible chats",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4",
+    "Table A4"
+   ],
+   "statement": "In Customer service chat resolution, Agentic AI with Human-in-the-loop versus Control on Service Quality: Customer Rating, for AI-ineligible chats.",
+   "check": "page"
+  },
+  {
+   "quote": "Relative to comparable chats handled entirely by human workers in the control condition, chat duration increases by 19.1 percent (p < 0.001).",
+   "page": 14,
+   "estimand_id": "E10",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Algorithm-Triggered Technical Escalation",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "In Customer service chat resolution, Agentic AI with Human-in-the-loop versus Control on Service Speed: ln(Chat Duration), for Algorithm-Triggered Technical Escalation.",
+   "check": "page"
+  },
+  {
+   "quote": "Service quality, however, is preserved: the estimated effects on retrial rates and customer ratings are statistically indistinguishable from those of fully human-handled chats.",
+   "page": 14,
+   "estimand_id": "E11",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "Algorithm-Triggered Technical Escalation",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "In Customer service chat resolution, Agentic AI with Human-in-the-loop versus Control on Service Quality: Retrial Rate, for Algorithm-Triggered Technical Escalation.",
+   "check": "page"
+  },
+  {
+   "quote": "Service quality, however, is preserved: the estimated effects on retrial rates and customer ratings are statistically indistinguishable from those of fully human-handled chats.",
+   "page": 14,
+   "estimand_id": "E12",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "Algorithm-Triggered Technical Escalation",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "In Customer service chat resolution, Agentic AI with Human-in-the-loop versus Control on Service Quality: Customer Rating, for Algorithm-Triggered Technical Escalation.",
+   "check": "page"
+  },
+  {
+   "quote": "Relative to comparable chats handled entirely by human workers in the control condition, chat duration increases by 40.8 percent (p < 0.001), the retrial rate rises by 6 percentage points (p < 0.01), and customer ratings decline by 0.928 points (p < 0.001).",
+   "page": 14,
+   "estimand_id": "E13",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Algorithm-Triggered Emotional Escalation",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "In Customer service chat resolution, Agentic AI with Human-in-the-loop versus Control on Service Speed: ln(Chat Duration), for Algorithm-Triggered Emotional Escalation.",
+   "check": "not_found"
+  },
+  {
+   "quote": "Relative to comparable chats handled entirely by human workers in the control condition, chat duration increases by 40.8 percent (p < 0.001), the retrial rate rises by 6 percentage points (p < 0.01), and customer ratings decline by 0.928 points (p < 0.001).",
+   "page": 14,
+   "estimand_id": "E14",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "Algorithm-Triggered Emotional Escalation",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "In Customer service chat resolution, Agentic AI with Human-in-the-loop versus Control on Service Quality: Retrial Rate, for Algorithm-Triggered Emotional Escalation.",
+   "check": "not_found"
+  },
+  {
+   "quote": "Relative to comparable chats handled entirely by human workers in the control condition, chat duration increases by 40.8 percent (p < 0.001), the retrial rate rises by 6 percentage points (p < 0.01), and customer ratings decline by 0.928 points (p < 0.001).",
+   "page": 14,
+   "estimand_id": "E15",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "Algorithm-Triggered Emotional Escalation",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "In Customer service chat resolution, Agentic AI with Human-in-the-loop versus Control on Service Quality: Customer Rating, for Algorithm-Triggered Emotional Escalation.",
+   "check": "not_found"
+  },
+  {
+   "quote": "Relative to chats handled entirely by human workers in the control condition, chat duration increases by 9.5 percent (p < 0.01), which is smaller than in either type of algorithm-triggered escalations.",
+   "page": 15,
+   "estimand_id": "E16",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Human-Initiated Escalation",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "In Customer service chat resolution, Agentic AI with Human-in-the-loop versus Control on Service Speed: ln(Chat Duration), for Human-Initiated Escalation.",
+   "check": "page"
+  },
+  {
+   "quote": "The retrial rate declines by 3.2 percentage points (p < 0.1), and although customer ratings still fall, the decline of 0.524 points (p < 0.01) is substantially smaller than in emotionally escalated chats.",
+   "page": 15,
+   "estimand_id": "E17",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "Human-Initiated Escalation",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "In Customer service chat resolution, Agentic AI with Human-in-the-loop versus Control on Service Quality: Retrial Rate, for Human-Initiated Escalation.",
+   "check": "page"
+  },
+  {
+   "quote": "The retrial rate declines by 3.2 percentage points (p < 0.1), and although customer ratings still fall, the decline of 0.524 points (p < 0.01) is substantially smaller than in emotionally escalated chats.",
+   "page": 15,
+   "estimand_id": "E18",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "Human-Initiated Escalation",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "In Customer service chat resolution, Agentic AI with Human-in-the-loop versus Control on Service Quality: Customer Rating, for Human-Initiated Escalation.",
+   "check": "page"
+  },
+  {
+   "quote": "These chats exhibit the largest gain in service speed, with chat duration declining by 64.6 percent (p < 0.001).",
+   "page": 15,
+   "estimand_id": "E19",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "No Escalation",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "In Customer service chat resolution, Agentic AI with Human-in-the-loop versus Control on Service Speed: ln(Chat Duration), for No Escalation.",
+   "check": "page"
+  },
+  {
+   "quote": "The retrial rate, by contrast, is statistically indistinguishable from that of chats handled entirely by human workers in the control condition.",
+   "page": 15,
+   "estimand_id": "E20",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "No Escalation",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "In Customer service chat resolution, Agentic AI with Human-in-the-loop versus Control on Service Quality: Retrial Rate, for No Escalation.",
+   "check": "page"
+  },
+  {
+   "quote": "However, they also experience a substantial drop in customer ratings of 0.858 points (p < 0.001), which lies between the larger decline for emotional escalations and the smaller decline for human-initiated escalations.",
+   "page": 15,
+   "estimand_id": "E21",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "No Escalation",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "In Customer service chat resolution, Agentic AI with Human-in-the-loop versus Control on Service Quality: Customer Rating, for No Escalation.",
+   "check": "page"
+  },
+  {
+   "quote": "Table 7 shows that when workers in the treated condition handle AI-ineligible chats, they switch away from the focal chat less often, spend less total time away from it, and devote a smaller share of chat time to other chats.",
+   "page": 18,
+   "estimand_id": "E22",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O5",
+   "subgroup": "AI-ineligible chats",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 7"
+   ],
+   "statement": "In Customer service chat resolution, Agentic AI with Human-in-the-loop versus Control on Number of Chat Switch-Aways, for AI-ineligible chats.",
+   "check": "page"
+  },
+  {
+   "quote": "Table 7 shows that when workers in the treated condition handle AI-ineligible chats, they switch away from the focal chat less often, spend less total time away from it, and devote a smaller share of chat time to other chats.",
+   "page": 18,
+   "estimand_id": "E23",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O6",
+   "subgroup": "AI-ineligible chats",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 7"
+   ],
+   "statement": "In Customer service chat resolution, Agentic AI with Human-in-the-loop versus Control on Total Away Time from Focal Chat, for AI-ineligible chats.",
+   "check": "page"
+  },
+  {
+   "quote": "Table 7 shows that when workers in the treated condition handle AI-ineligible chats, they switch away from the focal chat less often, spend less total time away from it, and devote a smaller share of chat time to other chats.",
+   "page": 18,
+   "estimand_id": "E24",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O7",
+   "subgroup": "AI-ineligible chats",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 7"
+   ],
+   "statement": "In Customer service chat resolution, Agentic AI with Human-in-the-loop versus Control on Share of Away Time from Focal Chat, for AI-ineligible chats.",
+   "check": "page"
+  },
+  {
+   "quote": "We further regress worker concurrency on treatment status separately for different chat types. As reported by Table A2, across all specifications, the estimated effects on concurrency are statistically insignificant.",
+   "page": 18,
+   "estimand_id": "E25",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "All chats",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A2"
+   ],
+   "statement": "In Customer service chat resolution, Agentic AI with Human-in-the-loop versus Control on Concurrency, for All chats.",
+   "check": "page"
+  },
+  {
+   "quote": "We further regress worker concurrency on treatment status separately for different chat types. As reported by Table A2, across all specifications, the estimated effects on concurrency are statistically insignificant.",
+   "page": 18,
+   "estimand_id": "E26",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "AI-eligible chats",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A2"
+   ],
+   "statement": "In Customer service chat resolution, Agentic AI with Human-in-the-loop versus Control on Concurrency, for AI-eligible chats.",
+   "check": "page"
+  },
+  {
+   "quote": "We further regress worker concurrency on treatment status separately for different chat types. As reported by Table A2, across all specifications, the estimated effects on concurrency are statistically insignificant.",
+   "page": 18,
+   "estimand_id": "E27",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "AI-ineligible chats",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A2"
+   ],
+   "statement": "In Customer service chat resolution, Agentic AI with Human-in-the-loop versus Control on Concurrency, for AI-ineligible chats.",
+   "check": "page"
+  },
+  {
+   "quote": "Rating response rates remain stable and comparable across treatment and control groups throughout the experiment (Figure A3, Online Appendix A).",
+   "page": 9,
+   "estimand_id": "E28",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O8",
+   "subgroup": "All chats",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure A3"
+   ],
+   "statement": "In Customer service chat resolution, Agentic AI with Human-in-the-loop versus Control on Rating Response Rate, for All chats.",
+   "check": "page"
+  }
+ ]
+}

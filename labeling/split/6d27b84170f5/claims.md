@@ -1,6 +1,6 @@
 # The abstract's claims — The impact of large language models on collaborative learning processes and outcomes in higher education for English translation (6d27b84170f5)
 
-Two calls run 2026-11-17 06:57 with gemini-3.1-pro-preview, prompt version de773e57b5; 5,390 input and 3,434 output tokens, about $0.05. The abstract as printed in the PDF (p. 2, label); the introduction pp. 2–5 (5,836 characters, ending at heading: 2 Literature Review), 31 sentences.
+Two calls run 2026-11-17 12:45 with gemini-3.1-pro-preview, prompt version de773e57b5; 5,390 input and 3,434 output tokens, about $0.05. The abstract as printed in the PDF (p. 2, label); the introduction pp. 2–5 (5,836 characters, ending at heading: 2 Literature Review), 31 sentences.
 
 6 sentences, 1 results: 0 with a number, 1 without (0 given one by the introduction); 1 restated in the introduction. Against the record: 0 exact, 1 consistent, 0 partial, 0 none; 0/0 stated numbers printed in the mapped estimates.
 

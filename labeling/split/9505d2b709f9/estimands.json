@@ -1,0 +1,992 @@
+{
+ "tasks": [
+  {
+   "quote": "Participants completed one of three tasks specific to their profession during the experiment. These tasks were designed to simulate real-world workflows",
+   "page": 6,
+   "task_id": "T1",
+   "name": "Professional workflow tasks",
+   "description": "Participants completed complex workflows representative of their professions (Management, Consulting, Data Analysis), categorized into agentic and non-agentic tasks, with performance evaluated by expert peer graders.",
+   "sample": "Professionals across three high-skill domains (management, data analysis, and consulting)",
+   "check": "page"
+  }
+ ],
+ "arms": [
+  {
+   "quote": "Workers were randomly assigned to a control group or to a treatment group equipped with one of thirteen different LLMs",
+   "page": 2,
+   "arm_id": "C",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Control group",
+   "is_reference": true,
+   "control_type": "no_ai_concurrent",
+   "treatment": "Completed the task without AI assistance.",
+   "sample": "Professionals assigned to control",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "Workers were randomly assigned to a control group or to a treatment group equipped with one of thirteen different LLMs",
+   "page": 2,
+   "arm_id": "T1",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Any AI",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Equipped with one of thirteen different LLMs.",
+   "sample": "Professionals assigned to AI access",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "we replace calendar time with log training compute and recover elasticities with respect to a tenfold increase in compute.",
+   "page": 11,
+   "arm_id": "C2",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Lower compute AI models",
+   "is_reference": true,
+   "control_type": "other_ai",
+   "treatment": "Assigned to an AI model with lower log training compute.",
+   "sample": "Professionals assigned to AI access",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "we replace calendar time with log training compute and recover elasticities with respect to a tenfold increase in compute.",
+   "page": 11,
+   "arm_id": "T2",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Higher compute AI models",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Assigned to an AI model with higher log training compute.",
+   "sample": "Professionals assigned to AI access",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "We collected \"AI-only\" responses for the same non-agentic tasks across a range of models, grading them using the same expert rubric",
+   "page": 18,
+   "arm_id": "C3",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Lower compute AI models (AI alone)",
+   "is_reference": true,
+   "control_type": "ai_alone",
+   "treatment": "AI model's autonomous output with no human, for lower compute models.",
+   "sample": "AI models",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "near_page"
+  },
+  {
+   "quote": "We collected \"AI-only\" responses for the same non-agentic tasks across a range of models, grading them using the same expert rubric",
+   "page": 18,
+   "arm_id": "T3",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Higher compute AI models (AI alone)",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "AI model's autonomous output with no human, for higher compute models.",
+   "sample": "AI models",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "near_page"
+  }
+ ],
+ "outcomes": [
+  {
+   "quote": "AI usage drives a statistically significant increase in base Earnings Per Minute (EPM) of $0.56 (p = 0.001), representing a 81.3% increase",
+   "page": 7,
+   "outcome_id": "O1",
+   "measure": "Earnings Per Minute (EPM)",
+   "unit": "$/min",
+   "direction": "up",
+   "how_measured": "Base payment for task divided by time taken",
+   "finding_type": "productivity_time",
+   "measure_kind": "throughput",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "AI assistance raised output quality by 0.6 points (p < 0.001), an increase of 18% or 0.34 standard deviations.",
+   "page": 7,
+   "outcome_id": "O2",
+   "measure": "Output Quality (Grade)",
+   "unit": "0-7 scale",
+   "direction": "up",
+   "how_measured": "Assigned by expert peer graders",
+   "finding_type": "productivity_quality",
+   "measure_kind": "rating",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "we consider the impact of AI assistance on Total Earnings Per Minute (TEPM), which incorporates both base pay and performance bonuses.",
+   "page": 7,
+   "outcome_id": "O3",
+   "measure": "Total Earnings Per Minute (TEPM)",
+   "unit": "$/min",
+   "direction": "up",
+   "how_measured": "Total payment including bonuses divided by time taken",
+   "finding_type": "productivity_time",
+   "measure_kind": "throughput",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "we estimate how log time taken, earnings per minute (EPM), and total earnings per minute (TEPM) vary with model release month",
+   "page": 11,
+   "outcome_id": "O4",
+   "measure": "Time Taken",
+   "unit": "seconds",
+   "direction": "down",
+   "how_measured": "Time to complete the assigned task",
+   "finding_type": "productivity_time",
+   "measure_kind": "duration",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  }
+ ],
+ "estimands": [
+  {
+   "quote": "For tasks meeting the minimum quality threshold... the average earnings rose from $0.69 per minute for the control group to $1.24 per minute",
+   "page": 7,
+   "estimand_id": "E1",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 1",
+    "Figure 1"
+   ],
+   "statement": "In T1, T1 versus C on EPM, for Full sample.",
+   "check": "fragments"
+  },
+  {
+   "quote": "the average grade increases from 3.32 without AI to 3.91 with AI, an improvement of 0.60 points on a seven-point scale",
+   "page": 7,
+   "estimand_id": "E2",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "Full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2",
+    "Figure 2"
+   ],
+   "statement": "In T1, T1 versus C on Grade, for Full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "Using the same paid-task sample and controlling for profession and task, AI assistance raises TEPM from $0.73 per minute to $1.79 per minute",
+   "page": 9,
+   "estimand_id": "E3",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "Full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3",
+    "Figure 3"
+   ],
+   "statement": "In T1, T1 versus C on TEPM, for Full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "For Earnings Per Minute, the effect of any AI usage is $0.83 per minute on non-agentic tasks (p < 0.001) but only $0.18 per minute on agentic tasks",
+   "page": 10,
+   "estimand_id": "E4",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Non-agentic vs Agentic tasks",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In T1, T1 versus C on EPM, for Non-agentic vs Agentic tasks.",
+   "check": "page"
+  },
+  {
+   "quote": "For Earnings Per Minute, the effect of any AI usage is $0.83 per minute on non-agentic tasks (p < 0.001)",
+   "page": 10,
+   "estimand_id": "E5",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Non-agentic tasks",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In T1, T1 versus C on EPM, for Non-agentic tasks.",
+   "check": "page"
+  },
+  {
+   "quote": "but only $0.18 per minute on agentic tasks (p= 0.48), with the difference between the two significant at the 5% level",
+   "page": 10,
+   "estimand_id": "E6",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Agentic tasks",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In T1, T1 versus C on EPM, for Agentic tasks.",
+   "check": "page"
+  },
+  {
+   "quote": "For grades, AI raises quality by 0.82 points on a seven-point scale on non-agentic tasks... compared to 0.27 points on agentic tasks",
+   "page": 10,
+   "estimand_id": "E7",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "Non-agentic vs Agentic tasks",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "In T1, T1 versus C on Grade, for Non-agentic vs Agentic tasks.",
+   "check": "fragments"
+  },
+  {
+   "quote": "For grades, AI raises quality by 0.82 points on a seven-point scale on non-agentic tasks",
+   "page": 10,
+   "estimand_id": "E8",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "Non-agentic tasks",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 11"
+   ],
+   "statement": "In T1, T1 versus C on Grade, for Non-agentic tasks.",
+   "check": "page"
+  },
+  {
+   "quote": "compared to 0.27 points on agentic tasks (p= 0.31); the difference is not statistically significant",
+   "page": 10,
+   "estimand_id": "E9",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "Agentic tasks",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In T1, T1 versus C on Grade, for Agentic tasks.",
+   "check": "page"
+  },
+  {
+   "quote": "Total Earnings Per Minute displays the sharpest heterogeneity: AI increases total earnings by $1.58 per minute on non-agentic tasks",
+   "page": 10,
+   "estimand_id": "E10",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "Non-agentic vs Agentic tasks",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 6"
+   ],
+   "statement": "In T1, T1 versus C on TEPM, for Non-agentic vs Agentic tasks.",
+   "check": "page"
+  },
+  {
+   "quote": "Total Earnings Per Minute displays the sharpest heterogeneity: AI increases total earnings by $1.58 per minute on non-agentic tasks",
+   "page": 10,
+   "estimand_id": "E11",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "Non-agentic tasks",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 4"
+   ],
+   "statement": "In T1, T1 versus C on TEPM, for Non-agentic tasks.",
+   "check": "page"
+  },
+  {
+   "quote": "but only $0.34 per minute on agentic tasks (p = 0.46), with the difference between these effects significant",
+   "page": 10,
+   "estimand_id": "E12",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "Agentic tasks",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 4"
+   ],
+   "statement": "In T1, T1 versus C on TEPM, for Agentic tasks.",
+   "check": "page"
+  },
+  {
+   "quote": "Table 7: Impact of AI Assistance on Time Taken (Grade≥2)",
+   "page": 33,
+   "estimand_id": "E13",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "Full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 7",
+    "Figure A1"
+   ],
+   "statement": "In T1, T1 versus C on Time Taken, for Full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "Table 8: Heterogeneity by Task Type: Impact of AI on Time Taken",
+   "page": 33,
+   "estimand_id": "E14",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "Non-agentic vs Agentic tasks",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 8"
+   ],
+   "statement": "In T1, T1 versus C on Time Taken, for Non-agentic vs Agentic tasks.",
+   "check": "page"
+  },
+  {
+   "quote": "Moving one year forward in model release date is associated with roughly an 8% reduction in time taken to complete a task",
+   "page": 11,
+   "estimand_id": "E15",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "Full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "calendar time trend",
+   "exhibits": [
+    "Table 9",
+    "Figure 5"
+   ],
+   "statement": "In T1, T1 versus C on Time Taken, for Full sample.",
+   "check": "page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "full regression results and a breakdown of the scaling law by profession can be found in Table 9 and Figure A2 of Appendix A respectively",
+   "page": 11,
+   "estimand_id": "E16",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "Consultants",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "calendar time trend",
+   "exhibits": [
+    "Figure A2"
+   ],
+   "statement": "In T1, T1 versus C on Time Taken, for Consultants.",
+   "check": "page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "full regression results and a breakdown of the scaling law by profession can be found in Table 9 and Figure A2 of Appendix A respectively",
+   "page": 11,
+   "estimand_id": "E17",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "Data Analysts",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "calendar time trend",
+   "exhibits": [
+    "Figure A2"
+   ],
+   "statement": "In T1, T1 versus C on Time Taken, for Data Analysts.",
+   "check": "page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "full regression results and a breakdown of the scaling law by profession can be found in Table 9 and Figure A2 of Appendix A respectively",
+   "page": 11,
+   "estimand_id": "E18",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "Managers",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "calendar time trend",
+   "exhibits": [
+    "Figure A2"
+   ],
+   "statement": "In T1, T1 versus C on Time Taken, for Managers.",
+   "check": "page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "Our regression estimates indicate that each month of frontier model progress is associated with an increase in base earnings of $0.019 per minute",
+   "page": 12,
+   "estimand_id": "E19",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "calendar time trend",
+   "exhibits": [
+    "Table 10",
+    "Figure 6"
+   ],
+   "statement": "In T1, T1 versus C on EPM, for Full sample.",
+   "check": "page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "our estimates indicate that for every month of frontier model progress, a worker’s total earnings capacity increases by $0.037 per minute",
+   "page": 13,
+   "estimand_id": "E20",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "Full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "calendar time trend",
+   "exhibits": [
+    "Table 11",
+    "Figure 7"
+   ],
+   "statement": "In T1, T1 versus C on TEPM, for Full sample.",
+   "check": "page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "Table 16: Scaling Laws for Time Taken over Calendar Time (Non-agentic Tasks)",
+   "page": 39,
+   "estimand_id": "E21",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "Non-agentic tasks",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "calendar time trend",
+   "exhibits": [
+    "Table 16",
+    "Figure 8"
+   ],
+   "statement": "In T1, T1 versus C on Time Taken, for Non-agentic tasks.",
+   "check": "page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "Table 17: Scaling Laws for Time Taken over Calendar Time (Agentic Tasks)",
+   "page": 39,
+   "estimand_id": "E22",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "Agentic tasks",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "calendar time trend",
+   "exhibits": [
+    "Table 17",
+    "Figure 8"
+   ],
+   "statement": "In T1, T1 versus C on Time Taken, for Agentic tasks.",
+   "check": "page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "Table 20: Scaling Laws for Earnings Per Minute over Calendar Time (Non-agentic Tasks)",
+   "page": 42,
+   "estimand_id": "E23",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Non-agentic tasks",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "calendar time trend",
+   "exhibits": [
+    "Table 20",
+    "Figure 9"
+   ],
+   "statement": "In T1, T1 versus C on EPM, for Non-agentic tasks.",
+   "check": "page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "Table 21: Scaling Laws for Earnings Per Minute over Calendar Time (Agentic Tasks)",
+   "page": 42,
+   "estimand_id": "E24",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Agentic tasks",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "calendar time trend",
+   "exhibits": [
+    "Table 21",
+    "Figure 9"
+   ],
+   "statement": "In T1, T1 versus C on EPM, for Agentic tasks.",
+   "check": "page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "Table 24: Scaling Laws for Total Earnings Per Minute over Calendar Time (Non-agentic Tasks)",
+   "page": 45,
+   "estimand_id": "E25",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "Non-agentic tasks",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "calendar time trend",
+   "exhibits": [
+    "Table 24",
+    "Figure A7"
+   ],
+   "statement": "In T1, T1 versus C on TEPM, for Non-agentic tasks.",
+   "check": "page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "Table 25: Scaling Laws for Total Earnings Per Minute over Calendar Time (Agentic Tasks)",
+   "page": 45,
+   "estimand_id": "E26",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "Agentic tasks",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "calendar time trend",
+   "exhibits": [
+    "Table 25",
+    "Figure A7"
+   ],
+   "statement": "In T1, T1 versus C on TEPM, for Agentic tasks.",
+   "check": "page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "Table 28: Scaling Laws for Output Quality over Calendar Time, by Task Type",
+   "page": 47,
+   "estimand_id": "E27",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "Non-agentic tasks",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "calendar time trend",
+   "exhibits": [
+    "Table 28"
+   ],
+   "statement": "In T1, T1 versus C on Grade, for Non-agentic tasks.",
+   "check": "page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "Table 28: Scaling Laws for Output Quality over Calendar Time, by Task Type",
+   "page": 47,
+   "estimand_id": "E28",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "Agentic tasks",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "calendar time trend",
+   "exhibits": [
+    "Table 28"
+   ],
+   "statement": "In T1, T1 versus C on Grade, for Agentic tasks.",
+   "check": "page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "The regression analysis reveals a log-linear relationship where a ten-fold increase in training compute corresponds to approximately a 6% reduction in task completion time",
+   "page": 17,
+   "estimand_id": "E29",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O4",
+   "subgroup": "Full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 12",
+    "Figure 8"
+   ],
+   "statement": "In T1, T2 versus C2 on Time Taken, for Full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "Table 13: Scaling Laws for Time Taken over Log Compute, by Profession (AI Users Only, Grade>0)",
+   "page": 36,
+   "estimand_id": "E30",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O4",
+   "subgroup": "Consultants",
+   "horizon": null,
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 13"
+   ],
+   "statement": "In T1, T2 versus C2 on Time Taken, for Consultants.",
+   "check": "page"
+  },
+  {
+   "quote": "Table 13: Scaling Laws for Time Taken over Log Compute, by Profession (AI Users Only, Grade>0)",
+   "page": 36,
+   "estimand_id": "E31",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O4",
+   "subgroup": "Data Analysts",
+   "horizon": null,
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 13"
+   ],
+   "statement": "In T1, T2 versus C2 on Time Taken, for Data Analysts.",
+   "check": "page"
+  },
+  {
+   "quote": "Table 13: Scaling Laws for Time Taken over Log Compute, by Profession (AI Users Only, Grade>0)",
+   "page": 36,
+   "estimand_id": "E32",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O4",
+   "subgroup": "Managers",
+   "horizon": null,
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 13"
+   ],
+   "statement": "In T1, T2 versus C2 on Time Taken, for Managers.",
+   "check": "page"
+  },
+  {
+   "quote": "Table 14: Scaling Laws for Earnings Per Minute over Log Compute (AI Users Only, Grade>0)",
+   "page": 37,
+   "estimand_id": "E33",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O1",
+   "subgroup": "Full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 14",
+    "Figure A3"
+   ],
+   "statement": "In T1, T2 versus C2 on EPM, for Full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "Table 15: Scaling Laws for Total Earnings Per Minute over Log Compute (AI Users Only, Grade>0)",
+   "page": 38,
+   "estimand_id": "E34",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O3",
+   "subgroup": "Full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 15",
+    "Figure A4"
+   ],
+   "statement": "In T1, T2 versus C2 on TEPM, for Full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "Table 18: Scaling Laws for Time Taken over Log Compute (Non-agentic Tasks, AI Users Only)",
+   "page": 40,
+   "estimand_id": "E35",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O4",
+   "subgroup": "Non-agentic tasks",
+   "horizon": null,
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 18",
+    "Figure A5"
+   ],
+   "statement": "In T1, T2 versus C2 on Time Taken, for Non-agentic tasks.",
+   "check": "page"
+  },
+  {
+   "quote": "Table 19: Scaling Laws for Time Taken over Log Compute (Agentic Tasks, AI Users Only)",
+   "page": 41,
+   "estimand_id": "E36",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O4",
+   "subgroup": "Agentic tasks",
+   "horizon": null,
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 19",
+    "Figure A5"
+   ],
+   "statement": "In T1, T2 versus C2 on Time Taken, for Agentic tasks.",
+   "check": "page"
+  },
+  {
+   "quote": "Table 22: Scaling Laws for Earnings Per Minute over Log Compute (Non-agentic Tasks, AI Users Only)",
+   "page": 43,
+   "estimand_id": "E37",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O1",
+   "subgroup": "Non-agentic tasks",
+   "horizon": null,
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 22",
+    "Figure A6"
+   ],
+   "statement": "In T1, T2 versus C2 on EPM, for Non-agentic tasks.",
+   "check": "page"
+  },
+  {
+   "quote": "Table 23: Scaling Laws for Earnings Per Minute over Log Compute (Agentic Tasks, AI Users Only)",
+   "page": 43,
+   "estimand_id": "E38",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O1",
+   "subgroup": "Agentic tasks",
+   "horizon": null,
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 23",
+    "Figure A6"
+   ],
+   "statement": "In T1, T2 versus C2 on EPM, for Agentic tasks.",
+   "check": "page"
+  },
+  {
+   "quote": "Table 26: Scaling Laws for Total Earnings Per Minute over Log Compute (Non-agentic Tasks, AI Users Only)",
+   "page": 46,
+   "estimand_id": "E39",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O3",
+   "subgroup": "Non-agentic tasks",
+   "horizon": null,
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 26",
+    "Figure A8"
+   ],
+   "statement": "In T1, T2 versus C2 on TEPM, for Non-agentic tasks.",
+   "check": "page"
+  },
+  {
+   "quote": "Table 27: Scaling Laws for Total Earnings Per Minute over Log Compute (Agentic Tasks, AI Users Only)",
+   "page": 46,
+   "estimand_id": "E40",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O3",
+   "subgroup": "Agentic tasks",
+   "horizon": null,
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 27",
+    "Figure A8"
+   ],
+   "statement": "In T1, T2 versus C2 on TEPM, for Agentic tasks.",
+   "check": "page"
+  },
+  {
+   "quote": "The average grades of human participants assisted by AI are displayed against the log compute of the model they used in Figure 13.",
+   "page": 19,
+   "estimand_id": "E41",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O2",
+   "subgroup": "Non-agentic tasks",
+   "horizon": null,
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 29",
+    "Figure 13"
+   ],
+   "statement": "In T1, T2 versus C2 on Grade, for Non-agentic tasks.",
+   "check": "page"
+  },
+  {
+   "quote": "Table 29: Scaling Laws for Output Quality over Log Compute, by Task Type (AI Users Only)",
+   "page": 47,
+   "estimand_id": "E42",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O2",
+   "subgroup": "Agentic tasks",
+   "horizon": null,
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 29"
+   ],
+   "statement": "In T1, T2 versus C2 on Grade, for Agentic tasks.",
+   "check": "page"
+  },
+  {
+   "quote": "The relationship between these grades and the log training compute of the model is plotted in Figure 12",
+   "page": 19,
+   "estimand_id": "E43",
+   "task_id": "T1",
+   "arm_id": "T3",
+   "vs_arm_id": "C3",
+   "outcome_id": "O2",
+   "subgroup": "Non-agentic tasks",
+   "horizon": null,
+   "contrast_type": "human_ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 30",
+    "Figure 12"
+   ],
+   "statement": "In T1, T3 versus C3 on Grade, for Non-agentic tasks.",
+   "check": "page",
+   "contrast_type_model": "ai_vs_ai"
+  }
+ ]
+}

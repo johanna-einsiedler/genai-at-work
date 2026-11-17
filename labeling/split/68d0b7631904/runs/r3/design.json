@@ -1,0 +1,510 @@
+{
+ "study": {
+  "scale": {
+   "value": "micro",
+   "quote": "We simulate a realistic writing environment where authors (domain experts), the intended users of an AI assistant, use and edit model-generated text to create scientific prose",
+   "page": 2,
+   "_check": "page"
+  },
+  "research_design": {
+   "value": "online_rct",
+   "quote": "Authors from a shared pool were randomly assigned to one of four treatments varying abstract source (AI-generated vs. human-written) and information disclosure",
+   "page": 5,
+   "proposed": null,
+   "_check": "page"
+  },
+  "identification_strategy": {
+   "value": "random_assignment",
+   "quote": "Authors from a shared pool were randomly assigned to one of four treatments varying abstract source (AI-generated vs. human-written) and information disclosure",
+   "page": 5,
+   "proposed": null,
+   "_check": "page"
+  },
+  "experimental_design": {
+   "value": "across_person",
+   "quote": "In a between-subject experiment, we compare two treatments, Human-noInfo and AI-noInfo. Authors are uniformly randomly assigned to either of the two treatment groups.",
+   "page": 9,
+   "_check": "page"
+  },
+  "unit_of_analysis": {
+   "value": "individual",
+   "quote": "The main task of the authors is to make edits to the provided abstracts.",
+   "page": 6,
+   "proposed": null,
+   "_check": "page"
+  },
+  "data_source": {
+   "value": [
+    "experimental_data"
+   ],
+   "quote": "We simulate an abstract editing and reviewing process mimicking the process of scientific publication in a laboratory setting using the methodology of incentivized behavioral experiments",
+   "page": 2,
+   "proposed": null,
+   "_check": "page"
+  },
+  "period_start_year": {
+   "value": null,
+   "quote": "",
+   "page": 1
+  },
+  "period_start_month": null,
+  "period_end_year": {
+   "value": null,
+   "quote": "",
+   "page": 1
+  },
+  "period_end_month": null,
+  "sample_size": {
+   "value": 297,
+   "quote": "For our analysis, we exclude 3 authors owing to malformed responses, resulting in 297 authors.",
+   "page": 7,
+   "_check": "page"
+  },
+  "preregistered": {
+   "value": "yes",
+   "quote": "We also pre-registered for our trial at AEA RCT Registry: https://doi.org/10.1257/rct.16740-1.0",
+   "page": 7,
+   "_check": "page"
+  },
+  "incentivized": {
+   "value": "yes",
+   "quote": "we additionally incentivize the participants to receive a bonus pay of $15 if a randomly selected abstract out of the three edited abstracts receives at least two Accept decisions",
+   "page": 6,
+   "_check": "page"
+  },
+  "focus_topic": {
+   "value": "other",
+   "quote": "maintaining the standard for scientific writing quality, to what extent do researchers rely on model-generated content for academic publishing?",
+   "page": 2,
+   "proposed": "reliance on AI-generated content",
+   "_check": "page"
+  },
+  "focus_topic_secondary": {
+   "value": [],
+   "quote": "",
+   "page": 1,
+   "proposed": null
+  },
+  "focus_dimension": {
+   "value": [
+    "supply"
+   ],
+   "quote": "We simulate a realistic writing environment where authors (domain experts), the intended users of an AI assistant, use and edit model-generated text",
+   "page": 2,
+   "_check": "page"
+  },
+  "study_notes": "The study employs a separate pool of 159 reviewers who evaluate the abstracts edited by the 297 authors.",
+  "confidence": {
+   "design": {
+    "level": "high",
+    "notes": "The research design, sample size, and incentives are explicitly described."
+   }
+  }
+ },
+ "tasks": [
+  {
+   "task_id": "T1",
+   "task_name": "Editing scientific abstracts",
+   "task_label": {
+    "value": "editing_feedback",
+    "quote": "The main task of the authors is to make edits to the provided abstracts.",
+    "page": 6,
+    "proposed": null,
+    "_check": "page"
+   },
+   "soc_major_group": {
+    "value": "15",
+    "quote": "We focus on the computer science (CS) domain",
+    "page": 4,
+    "_check": "page"
+   },
+   "task_structure": {
+    "value": "open_ended",
+    "quote": "The edited abstracts are then evaluated by a group of (incentivized) reviewers in a double-blind fashion, who vote to accept or reject the submitted abstract.",
+    "page": 2,
+    "_check": "page"
+   },
+   "task_embodiment": {
+    "value": "remote",
+    "quote": "We recruit 300 authors via the online crowd-sourcing platform Prolific.",
+    "page": 7,
+    "_check": "page"
+   },
+   "knowledge_education": {
+    "value": "Participants needed to possess domain knowledge in computer science, specifically understanding the terminology and conventions of research abstracts to effectively edit them.",
+    "quote": "Since all our source material for creating the abstracts is strictly limited to the CS domain, we restrict authors to belonging to the CS domain",
+    "page": 7,
+    "_check": "page"
+   },
+   "goal_path_specification": {
+    "value": "Authors were tasked with editing a provided abstract in a text editor to improve its quality, aiming for reviewers to accept the text as a publication-ready abstract.",
+    "quote": "The main goal of the authors is to receive at least two Accept decisions by the reviewers on their edited abstracts.",
+    "page": 6,
+    "_check": "page"
+   },
+   "interdependence": {
+    "value": "The editing task involved evaluating an excerpt and making localized or structural edits to a short, standalone abstract. It was a single self-contained piece of work with no mid-task interactive feedback.",
+    "quote": "After the screening questions, the authors go through each excerpt-provided abstract combination and make relevant edits.",
+    "page": 6,
+    "_check": "page"
+   },
+   "resources_context": {
+    "value": "Authors were provided with a research excerpt extracted from a published computer science paper to base their edits on, displayed alongside the abstract draft.",
+    "quote": "Authors are instructed to first review the excerpts in the left panel of the screen.",
+    "page": 6,
+    "_check": "page"
+   },
+   "task_notes": "Reviewers also participated in the experiment, evaluating the edited outputs.",
+   "arms": [
+    {
+     "arm_id": "C",
+     "arm_label": "Human-noInfo",
+     "is_baseline": true,
+     "control_type": {
+      "value": "placebo_tool",
+      "quote": "Authors in Human-noInfo treatment edit the original abstracts from the selected published research paper",
+      "page": 9,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "authors",
+      "quote": "Authors in Human-noInfo treatment edit the original abstracts",
+      "page": 9,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "crowdworkers_online_panel",
+      "quote": "We recruit 300 authors via the online crowd-sourcing platform Prolific.",
+      "page": 7,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "intermediate",
+      "quote": "80.00% of authors are currently maintaining their student status, with 55.56% of authors having at least an undergraduate degree with a major/minor in CS.",
+      "page": 7,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "We recruit 300 authors via the online crowd-sourcing platform Prolific.",
+      "page": 7,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "online, unspecified"
+      ],
+      "quote": "We recruit 300 authors via the online crowd-sourcing platform Prolific.",
+      "page": 7,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "",
+      "page": 10
+     },
+     "arm_description": {
+      "value": "Authors edited a human-written abstract without being informed of its source.",
+      "quote": "Authors in Human-noInfo treatment edit the original abstracts from the selected published research paper",
+      "page": 9
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": null,
+      "quote": "",
+      "page": 9
+     },
+     "ai_role": {
+      "value": "none",
+      "quote": "Authors in Human-noInfo treatment edit the original abstracts",
+      "page": 9,
+      "proposed": null,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": null,
+      "quote": "",
+      "page": 9
+     },
+     "ai_measure": {
+      "value": null,
+      "quote": "",
+      "page": 9
+     },
+     "confidence": {
+      "arm": {
+       "level": "medium",
+       "notes": "The exact number of authors per arm is not explicitly stated, only the total authors and the number of abstracts edited per condition are provided."
+      }
+     }
+    },
+    {
+     "arm_id": "C2",
+     "arm_label": "Human-withInfo",
+     "is_baseline": true,
+     "control_type": {
+      "value": "placebo_tool",
+      "quote": "In both treatment conditions, we inform authors of the source of the provided abstract. As outlined earlier, the provided abstract could either be the original abstract",
+      "page": 10,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "authors",
+      "quote": "In both treatment conditions, we inform authors of the source of the provided abstract.",
+      "page": 10,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "crowdworkers_online_panel",
+      "quote": "We recruit 300 authors via the online crowd-sourcing platform Prolific.",
+      "page": 7,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "intermediate",
+      "quote": "80.00% of authors are currently maintaining their student status, with 55.56% of authors having at least an undergraduate degree with a major/minor in CS.",
+      "page": 7,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "We recruit 300 authors via the online crowd-sourcing platform Prolific.",
+      "page": 7,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "online, unspecified"
+      ],
+      "quote": "We recruit 300 authors via the online crowd-sourcing platform Prolific.",
+      "page": 7,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "",
+      "page": 10
+     },
+     "arm_description": {
+      "value": "Authors edited a human-written abstract and were explicitly told that it was human-written.",
+      "quote": "In both treatment conditions, we inform authors of the source of the provided abstract. As outlined earlier, the provided abstract could either be the original abstract",
+      "page": 10
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": null,
+      "quote": "",
+      "page": 10
+     },
+     "ai_role": {
+      "value": "none",
+      "quote": "the provided abstract could either be the original abstract",
+      "page": 10,
+      "proposed": null,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": null,
+      "quote": "",
+      "page": 10
+     },
+     "ai_measure": {
+      "value": null,
+      "quote": "",
+      "page": 10
+     },
+     "confidence": {
+      "arm": {
+       "level": "medium",
+       "notes": "Exact N for arm is not provided in terms of individuals."
+      }
+     }
+    },
+    {
+     "arm_id": "T1",
+     "arm_label": "AI-noInfo",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "",
+      "page": 9,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "authors",
+      "quote": "authors in the AI-noInfo treatment edit the pre-populated AI-generated abstracts",
+      "page": 9,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "crowdworkers_online_panel",
+      "quote": "We recruit 300 authors via the online crowd-sourcing platform Prolific.",
+      "page": 7,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "intermediate",
+      "quote": "80.00% of authors are currently maintaining their student status, with 55.56% of authors having at least an undergraduate degree with a major/minor in CS.",
+      "page": 7,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "We recruit 300 authors via the online crowd-sourcing platform Prolific.",
+      "page": 7,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "online, unspecified"
+      ],
+      "quote": "We recruit 300 authors via the online crowd-sourcing platform Prolific.",
+      "page": 7,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "",
+      "page": 10
+     },
+     "arm_description": {
+      "value": "Authors edited an AI-generated abstract without being informed of its source.",
+      "quote": "authors in the AI-noInfo treatment edit the pre-populated AI-generated abstracts of the selected published research paper.",
+      "page": 9
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "GPT-4o",
+      "quote": "we also generate versions of AI-generated abstracts with respect to their original counterpart, also using GPT-4o.",
+      "page": 5,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "human_review",
+      "quote": "authors in the AI-noInfo treatment edit the pre-populated AI-generated abstracts",
+      "page": 9,
+      "proposed": null,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "authors in the AI-noInfo treatment edit the pre-populated AI-generated abstracts",
+      "page": 9,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "experimental_access",
+      "quote": "authors in the AI-noInfo treatment edit the pre-populated AI-generated abstracts",
+      "page": 9,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "medium",
+       "notes": "Exact N for arm is not provided in terms of individuals."
+      }
+     }
+    },
+    {
+     "arm_id": "T2",
+     "arm_label": "AI-withInfo",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "",
+      "page": 10,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "authors",
+      "quote": "In both treatment conditions, we inform authors of the source of the provided abstract.",
+      "page": 10,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "crowdworkers_online_panel",
+      "quote": "We recruit 300 authors via the online crowd-sourcing platform Prolific.",
+      "page": 7,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "intermediate",
+      "quote": "80.00% of authors are currently maintaining their student status, with 55.56% of authors having at least an undergraduate degree with a major/minor in CS.",
+      "page": 7,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "We recruit 300 authors via the online crowd-sourcing platform Prolific.",
+      "page": 7,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "online, unspecified"
+      ],
+      "quote": "We recruit 300 authors via the online crowd-sourcing platform Prolific.",
+      "page": 7,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "",
+      "page": 10
+     },
+     "arm_description": {
+      "value": "Authors edited an AI-generated abstract and were explicitly informed that it was AI-generated.",
+      "quote": "In both treatment conditions, we inform authors of the source of the provided abstract. As outlined earlier, the provided abstract could either be the original abstract or the AI-generated abstract.",
+      "page": 10
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "GPT-4o",
+      "quote": "we also generate versions of AI-generated abstracts with respect to their original counterpart, also using GPT-4o.",
+      "page": 5,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "human_review",
+      "quote": "the provided abstract could either be the original abstract or the AI-generated abstract.",
+      "page": 10,
+      "proposed": null,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "the provided abstract could either be the original abstract or the AI-generated abstract.",
+      "page": 10,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "experimental_access",
+      "quote": "In both treatment conditions, we inform authors of the source of the provided abstract.",
+      "page": 10,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "medium",
+       "notes": "Exact N for arm is not provided in terms of individuals."
+      }
+     }
+    }
+   ],
+   "confidence": {
+    "task": {
+     "level": "high",
+     "notes": "Task and sample characteristics are clearly stated."
+    },
+    "complexity": {
+     "level": "high",
+     "notes": "The nature of the task and the required skills are well described in the methodology section."
+    }
+   }
+  }
+ ]
+}

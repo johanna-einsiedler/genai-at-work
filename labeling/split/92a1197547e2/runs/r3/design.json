@@ -1,0 +1,946 @@
+{
+ "study": {
+  "scale": {
+   "value": "micro",
+   "quote": "we identified employees who used CodeFuse as the treatment group and paired them with comparable employees in the control group to assess the impact of AI on their productivity.",
+   "page": 2,
+   "_check": "page"
+  },
+  "research_design": {
+   "value": "natural_experiment",
+   "quote": "Prior to its widespread release, for an initial six-week trial period this LLM was accessible only to a select group of programmers. Leveraging this event, we conduct a quasi experiment",
+   "page": 2,
+   "proposed": null,
+   "_check": "page"
+  },
+  "identification_strategy": {
+   "value": "difference_in_differences",
+   "quote": "we use propensity score matching combined with a difference-in-differences analysis.",
+   "page": 3,
+   "proposed": null,
+   "_check": "page"
+  },
+  "experimental_design": {
+   "value": "across_person",
+   "quote": "comparing a treatment group of programmers with access to CodeFuse to a matched control group that was not informed about the tool",
+   "page": 8,
+   "_check": "page"
+  },
+  "unit_of_analysis": {
+   "value": "individual",
+   "quote": "match each programmer in the treated group with one or more programmers in the control group",
+   "page": 3,
+   "proposed": null,
+   "model_quote": "matched each programmer in the treated group with one or more programmers in the control group",
+   "_check": "snapped"
+  },
+  "data_source": {
+   "value": [
+    "private_admin_data",
+    "worker_household_survey"
+   ],
+   "quote": "leverage data from Ant Group, a major Chinese big tech.",
+   "page": 2,
+   "proposed": null,
+   "_check": "page"
+  },
+  "period_start_year": {
+   "value": 2023,
+   "quote": "It began on Monday September 4th, 2023, and ended on Friday November 24th 2023",
+   "page": 2,
+   "_check": "page"
+  },
+  "period_start_month": 9,
+  "period_end_year": {
+   "value": 2023,
+   "quote": "It began on Monday September 4th, 2023, and ended on Friday November 24th 2023",
+   "page": 2,
+   "_check": "page"
+  },
+  "period_end_month": 11,
+  "sample_size": {
+   "value": 1219,
+   "quote": "For the experiment, we considered a random sample of 1219 programmers.",
+   "page": 2,
+   "_check": "page"
+  },
+  "preregistered": {
+   "value": "not_stated",
+   "quote": "",
+   "page": 0
+  },
+  "incentivized": {
+   "value": "not_stated",
+   "quote": "",
+   "page": 0
+  },
+  "focus_topic": {
+   "value": "productivity",
+   "quote": "To study the impact of Gen AI on productivity, in this paper we leverage data from Ant Group",
+   "page": 2,
+   "proposed": null,
+   "_check": "page"
+  },
+  "focus_topic_secondary": {
+   "value": [],
+   "quote": "",
+   "page": 0,
+   "proposed": null
+  },
+  "focus_dimension": {
+   "value": [
+    "supply"
+   ],
+   "quote": "assess the impact of AI on their productivity.",
+   "page": 2,
+   "_check": "page"
+  },
+  "study_notes": "The study evaluates a staged rollout of a generative AI coding tool. The treatment group consists of programmers given early access to the tool.",
+  "confidence": {
+   "design": {
+    "level": "high",
+    "notes": "Study design is clearly stated as a quasi-experiment with pre- and post-periods leveraging a rollout event."
+   }
+  }
+ },
+ "tasks": [
+  {
+   "task_id": "T1",
+   "task_name": "software development work",
+   "task_label": {
+    "value": "programming",
+    "quote": "assist teams of software programmers with coding.",
+    "page": 2,
+    "proposed": null,
+    "_check": "page"
+   },
+   "soc_major_group": {
+    "value": "15",
+    "quote": "software programmers with coding.",
+    "page": 2,
+    "_check": "page"
+   },
+   "task_structure": {
+    "value": "open_ended",
+    "quote": "key dependent variable is the volume of lines of code",
+    "page": 3,
+    "model_quote": "The key dependent variable is the volume of lines of code",
+    "_check": "snapped"
+   },
+   "task_embodiment": {
+    "value": "remote",
+    "quote": "software programmers with coding.",
+    "page": 2,
+    "_check": "page"
+   },
+   "knowledge_education": {
+    "value": "Requires advanced programming skills and contextual domain knowledge in a tech company.",
+    "quote": "software programmers with coding.",
+    "page": 2,
+    "_check": "page"
+   },
+   "goal_path_specification": {
+    "value": "The task involves completing software development goals with many possible implementations.",
+    "quote": "assist teams of software programmers with coding.",
+    "page": 2,
+    "_check": "page"
+   },
+   "interdependence": {
+    "value": "Code is integrated into shared remote repositories requiring coordination and checking.",
+    "quote": "lines pulled from remote repositories (reflecting the integration of collaborators’ code",
+    "page": 2,
+    "_check": "page"
+   },
+   "resources_context": {
+    "value": "Requires access to the company codebase, environments, and team repositories.",
+    "quote": "lines committed to the local repository",
+    "page": 2,
+    "_check": "page"
+   },
+   "task_notes": null,
+   "arms": [
+    {
+     "arm_id": "C",
+     "arm_label": "control group",
+     "is_baseline": true,
+     "control_type": {
+      "value": "no_ai_concurrent",
+      "quote": "a control group of 884 programmers working in other departments",
+      "page": 2,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "programmers working in other departments",
+      "quote": "programmers working in other departments who were not informed about the introduction of CodeFuse",
+      "page": 2,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "programmers working in other departments",
+      "page": 2,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "programmers working in other departments",
+      "page": 2,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "a random sample of 1219 programmers.",
+      "page": 2,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "China"
+      ],
+      "quote": "leverage data from Ant Group, a major Chinese big tech.",
+      "page": 2,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": 884,
+      "quote": "a control group of 884 programmers",
+      "page": 2
+     },
+     "arm_description": {
+      "value": "programmers working in other departments who were not informed about the introduction of CodeFuse.",
+      "quote": "programmers working in other departments who were not informed about the introduction of CodeFuse.",
+      "page": 2
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": null,
+      "quote": "",
+      "page": 0
+     },
+     "ai_role": {
+      "value": "none",
+      "quote": "who were not informed about the introduction of CodeFuse.",
+      "page": 2,
+      "proposed": null,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": null,
+      "quote": "",
+      "page": 0
+     },
+     "ai_measure": {
+      "value": null,
+      "quote": "",
+      "page": 0
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Arm properties and assignments are explicitly detailed."
+      }
+     }
+    },
+    {
+     "arm_id": "T1",
+     "arm_label": "treatment group",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "",
+      "page": 0,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "programmers, belonging to two specific departments",
+      "quote": "A treatment group of 335 programmers, belonging to two specific departments",
+      "page": 2,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "A treatment group of 335 programmers",
+      "page": 2,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "A treatment group of 335 programmers",
+      "page": 2,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "a random sample of 1219 programmers.",
+      "page": 2,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "China"
+      ],
+      "quote": "leverage data from Ant Group, a major Chinese big tech.",
+      "page": 2,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": 335,
+      "quote": "A treatment group of 335 programmers",
+      "page": 2
+     },
+     "arm_description": {
+      "value": "informed and received precise instructions about the new LLM from September 4th, 2023 to October 14th and started to use the CodeFuse",
+      "quote": "was informed and received precise instructions about the new LLM from September 4th, 2023 to October 14th and started to use the CodeFuse",
+      "page": 2
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "CodeFuse",
+      "quote": "CodeFuse, a large language model (LLM)",
+      "page": 2,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "open_ended_assistance",
+      "quote": "CodeFuse, a large language model (LLM) designed to assist teams of software programmers with coding.",
+      "page": 2,
+      "proposed": null,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "CodeFuse, a large language model (LLM) designed to assist teams of software programmers with coding.",
+      "page": 2,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "experimental_access",
+      "quote": "was informed and received precise instructions about the new LLM",
+      "page": 2,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Treatment group variables clearly articulated."
+      }
+     }
+    },
+    {
+     "arm_id": "C2",
+     "arm_label": "Model Version 1",
+     "is_baseline": true,
+     "control_type": {
+      "value": "other_ai",
+      "quote": "the model underwent three iterations (Model Version 1, 2, and 3)",
+      "page": 6,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "programmers",
+      "quote": "analyse acceptance behaviour at the level of individual code suggestions.",
+      "page": 6,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "analyse acceptance behaviour at the level of individual code suggestions.",
+      "page": 6,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "analyse acceptance behaviour at the level of individual code suggestions.",
+      "page": 6,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "analyse acceptance behaviour at the level of individual code suggestions.",
+      "page": 6,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "China"
+      ],
+      "quote": "leverage data from Ant Group, a major Chinese big tech.",
+      "page": 2,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "",
+      "page": 0
+     },
+     "arm_description": {
+      "value": "Model Version 1 of CodeFuse",
+      "quote": "the model underwent three iterations (Model Version 1, 2, and 3)",
+      "page": 6
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "CodeFuse Model Version 1",
+      "quote": "the model underwent three iterations (Model Version 1, 2, and 3)",
+      "page": 6,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "open_ended_assistance",
+      "quote": "assist teams of software programmers with coding.",
+      "page": 2,
+      "proposed": null,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "assist teams of software programmers with coding.",
+      "page": 2,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "experimental_access",
+      "quote": "the model underwent three iterations (Model Version 1, 2, and 3)",
+      "page": 6,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "medium",
+       "notes": "Values derived from descriptions of version-based performance analyses on the treated users."
+      }
+     }
+    },
+    {
+     "arm_id": "T2",
+     "arm_label": "Model Version 2",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "",
+      "page": 0,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "programmers",
+      "quote": "analyse acceptance behaviour at the level of individual code suggestions.",
+      "page": 6,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "analyse acceptance behaviour at the level of individual code suggestions.",
+      "page": 6,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "analyse acceptance behaviour at the level of individual code suggestions.",
+      "page": 6,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "analyse acceptance behaviour at the level of individual code suggestions.",
+      "page": 6,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "China"
+      ],
+      "quote": "leverage data from Ant Group, a major Chinese big tech.",
+      "page": 2,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "",
+      "page": 0
+     },
+     "arm_description": {
+      "value": "Model Version 2 of CodeFuse",
+      "quote": "Model version 2",
+      "page": 7
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "CodeFuse Model Version 2",
+      "quote": "Model version 2",
+      "page": 7,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "open_ended_assistance",
+      "quote": "assist teams of software programmers with coding.",
+      "page": 2,
+      "proposed": null,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "assist teams of software programmers with coding.",
+      "page": 2,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "experimental_access",
+      "quote": "Model version 2",
+      "page": 7,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "medium",
+       "notes": "Extracted from sub-analysis across model versions."
+      }
+     }
+    },
+    {
+     "arm_id": "T3",
+     "arm_label": "Model Version 3",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "",
+      "page": 0,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "programmers",
+      "quote": "analyse acceptance behaviour at the level of individual code suggestions.",
+      "page": 6,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "analyse acceptance behaviour at the level of individual code suggestions.",
+      "page": 6,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "analyse acceptance behaviour at the level of individual code suggestions.",
+      "page": 6,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "analyse acceptance behaviour at the level of individual code suggestions.",
+      "page": 6,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "China"
+      ],
+      "quote": "leverage data from Ant Group, a major Chinese big tech.",
+      "page": 2,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "",
+      "page": 0
+     },
+     "arm_description": {
+      "value": "Model Version 3 of CodeFuse",
+      "quote": "Model version 3",
+      "page": 7
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "CodeFuse Model Version 3",
+      "quote": "Model version 3",
+      "page": 7,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "open_ended_assistance",
+      "quote": "assist teams of software programmers with coding.",
+      "page": 2,
+      "proposed": null,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "assist teams of software programmers with coding.",
+      "page": 2,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "experimental_access",
+      "quote": "Model version 3",
+      "page": 7,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "medium",
+       "notes": "Extracted from sub-analysis across model versions."
+      }
+     }
+    },
+    {
+     "arm_id": "C3",
+     "arm_label": "User interface version 1",
+     "is_baseline": true,
+     "control_type": {
+      "value": "other_ai",
+      "quote": "the user interface evolved through four versions (UI Version 1 – 4).",
+      "page": 6,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "programmers",
+      "quote": "analyse acceptance behaviour at the level of individual code suggestions.",
+      "page": 6,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "analyse acceptance behaviour at the level of individual code suggestions.",
+      "page": 6,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "analyse acceptance behaviour at the level of individual code suggestions.",
+      "page": 6,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "analyse acceptance behaviour at the level of individual code suggestions.",
+      "page": 6,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "China"
+      ],
+      "quote": "leverage data from Ant Group, a major Chinese big tech.",
+      "page": 2,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "",
+      "page": 0
+     },
+     "arm_description": {
+      "value": "UI Version 1 of CodeFuse",
+      "quote": "the user interface evolved through four versions (UI Version 1 – 4).",
+      "page": 6
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "CodeFuse UI Version 1",
+      "quote": "the user interface evolved through four versions (UI Version 1 – 4).",
+      "page": 6,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "open_ended_assistance",
+      "quote": "assist teams of software programmers with coding.",
+      "page": 2,
+      "proposed": null,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "assist teams of software programmers with coding.",
+      "page": 2,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "experimental_access",
+      "quote": "the user interface evolved through four versions (UI Version 1 – 4).",
+      "page": 6,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "medium",
+       "notes": "Extracted from sub-analysis across UI versions."
+      }
+     }
+    },
+    {
+     "arm_id": "T4",
+     "arm_label": "User interface version 2",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "",
+      "page": 0,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "programmers",
+      "quote": "analyse acceptance behaviour at the level of individual code suggestions.",
+      "page": 6,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "analyse acceptance behaviour at the level of individual code suggestions.",
+      "page": 6,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "analyse acceptance behaviour at the level of individual code suggestions.",
+      "page": 6,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "analyse acceptance behaviour at the level of individual code suggestions.",
+      "page": 6,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "China"
+      ],
+      "quote": "leverage data from Ant Group, a major Chinese big tech.",
+      "page": 2,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "",
+      "page": 0
+     },
+     "arm_description": {
+      "value": "UI Version 2 of CodeFuse",
+      "quote": "User interface version 2",
+      "page": 7
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "CodeFuse UI Version 2",
+      "quote": "User interface version 2",
+      "page": 7,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "open_ended_assistance",
+      "quote": "assist teams of software programmers with coding.",
+      "page": 2,
+      "proposed": null,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "assist teams of software programmers with coding.",
+      "page": 2,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "experimental_access",
+      "quote": "User interface version 2",
+      "page": 7,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "medium",
+       "notes": "Extracted from sub-analysis across UI versions."
+      }
+     }
+    },
+    {
+     "arm_id": "T5",
+     "arm_label": "User interface version 3",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "",
+      "page": 0,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "programmers",
+      "quote": "analyse acceptance behaviour at the level of individual code suggestions.",
+      "page": 6,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "analyse acceptance behaviour at the level of individual code suggestions.",
+      "page": 6,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "analyse acceptance behaviour at the level of individual code suggestions.",
+      "page": 6,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "analyse acceptance behaviour at the level of individual code suggestions.",
+      "page": 6,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "China"
+      ],
+      "quote": "leverage data from Ant Group, a major Chinese big tech.",
+      "page": 2,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "",
+      "page": 0
+     },
+     "arm_description": {
+      "value": "UI Version 3 of CodeFuse",
+      "quote": "User interface version 3",
+      "page": 7
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "CodeFuse UI Version 3",
+      "quote": "User interface version 3",
+      "page": 7,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "open_ended_assistance",
+      "quote": "assist teams of software programmers with coding.",
+      "page": 2,
+      "proposed": null,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "assist teams of software programmers with coding.",
+      "page": 2,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "experimental_access",
+      "quote": "User interface version 3",
+      "page": 7,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "medium",
+       "notes": "Extracted from sub-analysis across UI versions."
+      }
+     }
+    },
+    {
+     "arm_id": "T6",
+     "arm_label": "User interface version 4",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "",
+      "page": 0,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "programmers",
+      "quote": "analyse acceptance behaviour at the level of individual code suggestions.",
+      "page": 6,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "analyse acceptance behaviour at the level of individual code suggestions.",
+      "page": 6,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "analyse acceptance behaviour at the level of individual code suggestions.",
+      "page": 6,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "analyse acceptance behaviour at the level of individual code suggestions.",
+      "page": 6,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "China"
+      ],
+      "quote": "leverage data from Ant Group, a major Chinese big tech.",
+      "page": 2,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "",
+      "page": 0
+     },
+     "arm_description": {
+      "value": "UI Version 4 of CodeFuse",
+      "quote": "User interface version 4",
+      "page": 7
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "CodeFuse UI Version 4",
+      "quote": "User interface version 4",
+      "page": 7,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "open_ended_assistance",
+      "quote": "assist teams of software programmers with coding.",
+      "page": 2,
+      "proposed": null,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "assist teams of software programmers with coding.",
+      "page": 2,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "experimental_access",
+      "quote": "User interface version 4",
+      "page": 7,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "medium",
+       "notes": "Extracted from sub-analysis across UI versions."
+      }
+     }
+    }
+   ],
+   "confidence": {
+    "task": {
+     "level": "high",
+     "notes": "Task type and details clearly align with typical programming paradigms."
+    },
+    "complexity": {
+     "level": "high",
+     "notes": "Descriptions are derived directly from the task context provided in the paper."
+    }
+   }
+  }
+ ]
+}

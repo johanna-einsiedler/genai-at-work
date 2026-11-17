@@ -1,6 +1,6 @@
 # The abstract's claims — AIDev: Studying AI Coding Agents on GitHub (0e925a5517f8)
 
-Two calls run 2026-11-17 06:53 with gemini-3.1-pro-preview, prompt version de773e57b5; 8,745 input and 8,778 output tokens, about $0.12. The abstract as printed in the PDF (p. 1, anchored); the introduction pp. 1–2 (4,204 characters, ending at heading: 2 Related Work), 22 sentences.
+Two calls run 2026-11-17 12:27 with gemini-3.1-pro-preview, prompt version de773e57b5; 8,745 input and 8,778 output tokens, about $0.12. The abstract as printed in the PDF (p. 1, anchored); the introduction pp. 1–2 (4,204 characters, ending at heading: 2 Related Work), 22 sentences.
 
 11 sentences, 5 results: 1 with a number, 4 without (0 given one by the introduction); 5 restated in the introduction. Against the record: 0 exact, 4 consistent, 1 partial, 0 none; 2/2 stated numbers printed in the mapped estimates.
 

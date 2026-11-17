@@ -1,0 +1,3102 @@
+{
+ "tasks": [
+  {
+   "quote": "we conduct a randomized field experiment on Upwork.com, a leading global online freelancing platform.",
+   "page": 2,
+   "task_id": "T1",
+   "name": "Upwork freelance work",
+   "description": "Freelancers apply for hourly and fixed-price jobs on the Upwork platform and complete contracted projects.",
+   "sample": "Freelancers on Upwork in administrative support, writing, and sales and marketing who use Microsoft Word",
+   "check": "page"
+  }
+ ],
+ "arms": [
+  {
+   "quote": "we randomly assigned 301 of the 647 freelancers to the treatment group and the remaining 346 to the control group.",
+   "page": 8,
+   "arm_id": "C",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Control",
+   "is_reference": true,
+   "control_type": "no_ai_concurrent",
+   "treatment": "Standard platform access without assigned Microsoft 365 Copilot.",
+   "sample": "Freelancers on Upwork in selected categories.",
+   "n": 346,
+   "n_quote": "we randomly assigned 301 of the 647 freelancers to the treatment group and the remaining 346 to the control group.",
+   "n_page": 8,
+   "check": "page",
+   "n_check": "page"
+  },
+  {
+   "quote": "The treatment group received access to Microsoft 365 Copilot in October 2023",
+   "page": 8,
+   "arm_id": "T1",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Microsoft 365 Copilot",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Granted access to Microsoft 365 Copilot.",
+   "sample": "Freelancers on Upwork in selected categories.",
+   "n": 301,
+   "n_quote": "we randomly assigned 301 of the 647 freelancers to the treatment group and the remaining 346 to the control group.",
+   "n_page": 8,
+   "check": "page",
+   "n_check": "page"
+  }
+ ],
+ "outcomes": [
+  {
+   "quote": "number of applications a freelancer submits",
+   "page": 13,
+   "outcome_id": "O_Nbr_Bids",
+   "measure": "Number of bids submitted",
+   "unit": "count",
+   "direction": "neutral",
+   "how_measured": "Platform data",
+   "finding_type": "productivity_time",
+   "measure_kind": "output_count",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "the share of applications that result in a hire",
+   "page": 13,
+   "outcome_id": "O_Win_Prob",
+   "measure": "Share of applications that result in a hire",
+   "unit": "share",
+   "direction": "up",
+   "how_measured": "Platform data",
+   "finding_type": "productivity_quality",
+   "measure_kind": "pass_rate",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "the share of applications that are for fixed-price jobs",
+   "page": 13,
+   "outcome_id": "O_Fixed_Percent",
+   "measure": "Share of applications that are for fixed-price jobs",
+   "unit": "share",
+   "direction": "neutral",
+   "how_measured": "Platform data",
+   "finding_type": "task_shift",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "analysis of the bid price and proposed completion time that freelancers submit",
+   "page": 14,
+   "outcome_id": "O_Bid_Price",
+   "measure": "Bid price for fixed-price applications",
+   "unit": "dollars",
+   "direction": "neutral",
+   "how_measured": "Platform data",
+   "finding_type": "other",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "finding_type_proposed": "bidding price",
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "analysis of the bid price and proposed completion time that freelancers submit",
+   "page": 14,
+   "outcome_id": "O_Completion_Time",
+   "measure": "Proposed completion time for fixed-price applications",
+   "unit": "months",
+   "direction": "down",
+   "how_measured": "Platform data",
+   "finding_type": "other",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "finding_type_proposed": "proposed completion time",
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "the median price bid submitted by other freelancers as a proxy for the general value of the project",
+   "page": 10,
+   "outcome_id": "O_Median_Bid",
+   "measure": "Median price bid by other freelancers on the hourly job",
+   "unit": "dollars/hour",
+   "direction": "neutral",
+   "how_measured": "Platform data",
+   "finding_type": "other",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "finding_type_proposed": "job value preference",
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "measure of ‘relative bid’, calculated as the difference between the freelancer’s price bid and the median bid price",
+   "page": 10,
+   "outcome_id": "O_Relative_Bid",
+   "measure": "Relative bid compared to median bid",
+   "unit": "ratio",
+   "direction": "neutral",
+   "how_measured": "Platform data",
+   "finding_type": "other",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "finding_type_proposed": "relative bid",
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "For hourly jobs, we observe the bid hourly wage.",
+   "page": 10,
+   "outcome_id": "O_Hourly_Rate",
+   "measure": "Hourly rate bid",
+   "unit": "dollars/hour",
+   "direction": "neutral",
+   "how_measured": "Platform data",
+   "finding_type": "other",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "finding_type_proposed": "hourly rate bid",
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "instead of taking logs, we use the inverse hyperbolic sine",
+   "page": 11,
+   "outcome_id": "O_Norm_Monthly_Earnings",
+   "measure": "Normalized monthly earnings",
+   "unit": "asinh(dollars)",
+   "direction": "up",
+   "how_measured": "Platform data",
+   "finding_type": "wages_earnings",
+   "measure_kind": null,
+   "outcome_class": "labour_market",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "share of completed jobs that received a client rating",
+   "page": 11,
+   "outcome_id": "O_Overall_Rating_Share",
+   "measure": "Share of completed jobs that received a client rating",
+   "unit": "share",
+   "direction": "up",
+   "how_measured": "Platform data",
+   "finding_type": "productivity_quality",
+   "measure_kind": "pass_rate",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "share of contracts that received public ratings especially on hourly contracts",
+   "page": 17,
+   "outcome_id": "O_Hourly_Rating_Share",
+   "measure": "Share of hourly jobs that received a client rating",
+   "unit": "share",
+   "direction": "up",
+   "how_measured": "Platform data",
+   "finding_type": "productivity_quality",
+   "measure_kind": "pass_rate",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Number of fixed-price proposals",
+   "page": 31,
+   "outcome_id": "O_Num_Fixed_Proposals",
+   "measure": "Number of fixed-price proposals",
+   "unit": "count",
+   "direction": "neutral",
+   "how_measured": "Platform data",
+   "finding_type": "productivity_time",
+   "measure_kind": "output_count",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Fixed-price-job hiring success rate",
+   "page": 31,
+   "outcome_id": "O_Fixed_Hiring_Success",
+   "measure": "Fixed-price-job hiring success rate",
+   "unit": "share",
+   "direction": "up",
+   "how_measured": "Platform data",
+   "finding_type": "productivity_quality",
+   "measure_kind": "pass_rate",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Hourly-job hiring success rate",
+   "page": 31,
+   "outcome_id": "O_Hourly_Hiring_Success",
+   "measure": "Hourly-job hiring success rate",
+   "unit": "share",
+   "direction": "up",
+   "how_measured": "Platform data",
+   "finding_type": "productivity_quality",
+   "measure_kind": "pass_rate",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Number of new jobs",
+   "page": 31,
+   "outcome_id": "O_Num_New_Jobs",
+   "measure": "Number of new jobs",
+   "unit": "count",
+   "direction": "up",
+   "how_measured": "Platform data",
+   "finding_type": "productivity_time",
+   "measure_kind": "output_count",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Number of new fixed-price jobs",
+   "page": 31,
+   "outcome_id": "O_Num_New_Fixed_Jobs",
+   "measure": "Number of new fixed-price jobs",
+   "unit": "count",
+   "direction": "up",
+   "how_measured": "Platform data",
+   "finding_type": "productivity_time",
+   "measure_kind": "output_count",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Number of new hourly jobs",
+   "page": 31,
+   "outcome_id": "O_Num_New_Hourly_Jobs",
+   "measure": "Number of new hourly jobs",
+   "unit": "count",
+   "direction": "up",
+   "how_measured": "Platform data",
+   "finding_type": "productivity_time",
+   "measure_kind": "output_count",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Monthly earnings",
+   "page": 31,
+   "outcome_id": "O_Monthly_Earnings",
+   "measure": "Monthly earnings",
+   "unit": "dollars",
+   "direction": "up",
+   "how_measured": "Platform data",
+   "finding_type": "wages_earnings",
+   "measure_kind": null,
+   "outcome_class": "labour_market",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Fixed-price job earnings",
+   "page": 31,
+   "outcome_id": "O_Fixed_Job_Earnings",
+   "measure": "Fixed-price job earnings",
+   "unit": "dollars",
+   "direction": "up",
+   "how_measured": "Platform data",
+   "finding_type": "wages_earnings",
+   "measure_kind": null,
+   "outcome_class": "labour_market",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Normalized fixed-price job earnings",
+   "page": 31,
+   "outcome_id": "O_Norm_Fixed_Job_Earnings",
+   "measure": "Normalized fixed-price job earnings",
+   "unit": "asinh(dollars)",
+   "direction": "up",
+   "how_measured": "Platform data",
+   "finding_type": "wages_earnings",
+   "measure_kind": null,
+   "outcome_class": "labour_market",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Normalized hourly-job earnings",
+   "page": 31,
+   "outcome_id": "O_Norm_Hourly_Job_Earnings",
+   "measure": "Normalized hourly-job earnings",
+   "unit": "asinh(dollars)",
+   "direction": "up",
+   "how_measured": "Platform data",
+   "finding_type": "wages_earnings",
+   "measure_kind": null,
+   "outcome_class": "labour_market",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Median completion time for fixed-price jobs",
+   "page": 31,
+   "outcome_id": "O_Median_Completion_Time_Fixed",
+   "measure": "Median completion time for fixed-price jobs",
+   "unit": "months",
+   "direction": "down",
+   "how_measured": "Platform data",
+   "finding_type": "productivity_time",
+   "measure_kind": "duration",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Relative fixed-price job completion time bid",
+   "page": 31,
+   "outcome_id": "O_Relative_Fixed_Completion_Time_Bid",
+   "measure": "Relative fixed-price job completion time bid",
+   "unit": "ratio",
+   "direction": "neutral",
+   "how_measured": "Platform data",
+   "finding_type": "other",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "finding_type_proposed": "relative completion time bid",
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Overall ratings",
+   "page": 32,
+   "outcome_id": "O_Overall_Ratings",
+   "measure": "Overall ratings",
+   "unit": "score",
+   "direction": "up",
+   "how_measured": "Platform data",
+   "finding_type": "productivity_quality",
+   "measure_kind": "rating",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Fixed-price job ratings",
+   "page": 32,
+   "outcome_id": "O_Fixed_Job_Ratings",
+   "measure": "Fixed-price job ratings",
+   "unit": "score",
+   "direction": "up",
+   "how_measured": "Platform data",
+   "finding_type": "productivity_quality",
+   "measure_kind": "rating",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Share of fixed-price ratings",
+   "page": 32,
+   "outcome_id": "O_Share_Fixed_Price_Ratings",
+   "measure": "Share of fixed-price ratings",
+   "unit": "share",
+   "direction": "up",
+   "how_measured": "Platform data",
+   "finding_type": "productivity_quality",
+   "measure_kind": "pass_rate",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Hourly-job rating",
+   "page": 32,
+   "outcome_id": "O_Hourly_Job_Rating",
+   "measure": "Hourly-job rating",
+   "unit": "score",
+   "direction": "up",
+   "how_measured": "Platform data",
+   "finding_type": "productivity_quality",
+   "measure_kind": "rating",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "log Nbr Bids",
+   "page": 32,
+   "outcome_id": "O_Log_Nbr_Bids",
+   "measure": "log Nbr Bids",
+   "unit": "log count",
+   "direction": "neutral",
+   "how_measured": "Platform data",
+   "finding_type": "productivity_time",
+   "measure_kind": "output_count",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "log Fixed Bid Price",
+   "page": 32,
+   "outcome_id": "O_Log_Fixed_Bid_Price",
+   "measure": "log Fixed Bid Price",
+   "unit": "log dollars",
+   "direction": "neutral",
+   "how_measured": "Platform data",
+   "finding_type": "other",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "finding_type_proposed": "bidding price",
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "log Hourly Bid Price",
+   "page": 32,
+   "outcome_id": "O_Log_Hourly_Bid_Price",
+   "measure": "log Hourly Bid Price",
+   "unit": "log dollars/hour",
+   "direction": "neutral",
+   "how_measured": "Platform data",
+   "finding_type": "other",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "finding_type_proposed": "hourly rate bid",
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "The dependent variable measure the average likelihood of having a feedback in a month.",
+   "page": 32,
+   "outcome_id": "O_If_Rating",
+   "measure": "Likelihood of having a feedback in a month",
+   "unit": "probability",
+   "direction": "up",
+   "how_measured": "Platform data",
+   "finding_type": "productivity_quality",
+   "measure_kind": "pass_rate",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "If Hourly Rating All (4) | If Hourly Rating Top 25% (5)",
+   "page": 32,
+   "outcome_id": "O_If_Hourly_Rating",
+   "measure": "Likelihood of having an hourly feedback in a month",
+   "unit": "probability",
+   "direction": "up",
+   "how_measured": "Platform data",
+   "finding_type": "productivity_quality",
+   "measure_kind": "pass_rate",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "table_cells"
+  },
+  {
+   "quote": "If Fixed Rating All (7) | If Fixed Rating Top 25% (8)",
+   "page": 32,
+   "outcome_id": "O_If_Fixed_Rating",
+   "measure": "Likelihood of having a fixed feedback in a month",
+   "unit": "probability",
+   "direction": "up",
+   "how_measured": "Platform data",
+   "finding_type": "productivity_quality",
+   "measure_kind": "pass_rate",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "table_cells"
+  },
+  {
+   "quote": "comparison on usage between the treated and control groups",
+   "page": 12,
+   "outcome_id": "O_Copilot_Usage",
+   "measure": "Copilot usage",
+   "unit": "indicator",
+   "direction": "neutral",
+   "how_measured": "Survey",
+   "finding_type": "adoption_usage",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "treated freelancers reported using other generative AI tools less frequently than those in the control group",
+   "page": 12,
+   "outcome_id": "O_Other_AI_Usage",
+   "measure": "Usage frequency of other generative AI tools",
+   "unit": "scale",
+   "direction": "neutral",
+   "how_measured": "Survey",
+   "finding_type": "adoption_usage",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  }
+ ],
+ "estimands": [
+  {
+   "quote": "Table 1 Effects on Applications",
+   "page": 14,
+   "estimand_id": "E_Nbr_Bids_All",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Nbr_Bids",
+   "subgroup": "All",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In T1, T1 versus C on O_Nbr_Bids, for All",
+   "check": "page"
+  },
+  {
+   "quote": "Table 1 Effects on Applications",
+   "page": 14,
+   "estimand_id": "E_Nbr_Bids_Top25",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Nbr_Bids",
+   "subgroup": "Top 25% Earners",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In T1, T1 versus C on O_Nbr_Bids, for Top 25% Earners",
+   "check": "page"
+  },
+  {
+   "quote": "Table 1 Effects on Applications",
+   "page": 14,
+   "estimand_id": "E_Nbr_Bids_Bot75",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Nbr_Bids",
+   "subgroup": "Bottom 75% Earners",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In T1, T1 versus C on O_Nbr_Bids, for Bottom 75% Earners",
+   "check": "page"
+  },
+  {
+   "quote": "Table 1 Effects on Applications",
+   "page": 14,
+   "estimand_id": "E_Win_Prob_All",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Win_Prob",
+   "subgroup": "All",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In T1, T1 versus C on O_Win_Prob, for All",
+   "check": "page"
+  },
+  {
+   "quote": "Table 1 Effects on Applications",
+   "page": 14,
+   "estimand_id": "E_Win_Prob_Top25",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Win_Prob",
+   "subgroup": "Top 25% Earners",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In T1, T1 versus C on O_Win_Prob, for Top 25% Earners",
+   "check": "page"
+  },
+  {
+   "quote": "Table 1 Effects on Applications",
+   "page": 14,
+   "estimand_id": "E_Win_Prob_Bot75",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Win_Prob",
+   "subgroup": "Bottom 75% Earners",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In T1, T1 versus C on O_Win_Prob, for Bottom 75% Earners",
+   "check": "page"
+  },
+  {
+   "quote": "Table A4 Difference-in-Difference Model on Panel",
+   "page": 30,
+   "estimand_id": "E_Fixed_Percent_All",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Fixed_Percent",
+   "subgroup": "All",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 1",
+    "Table A4"
+   ],
+   "statement": "In T1, T1 versus C on O_Fixed_Percent, for All",
+   "check": "page"
+  },
+  {
+   "quote": "Table A4 Difference-in-Difference Model on Panel",
+   "page": 30,
+   "estimand_id": "E_Fixed_Percent_Top25",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Fixed_Percent",
+   "subgroup": "Top 25% Earners",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 1",
+    "Table A4"
+   ],
+   "statement": "In T1, T1 versus C on O_Fixed_Percent, for Top 25% Earners",
+   "check": "page"
+  },
+  {
+   "quote": "Table A4 Difference-in-Difference Model on Panel",
+   "page": 30,
+   "estimand_id": "E_Fixed_Percent_Bot75",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Fixed_Percent",
+   "subgroup": "Bottom 75% Earners",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 1",
+    "Table A4"
+   ],
+   "statement": "In T1, T1 versus C on O_Fixed_Percent, for Bottom 75% Earners",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 Effects on Fixed-Price Applications",
+   "page": 15,
+   "estimand_id": "E_Bid_Price_All",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Bid_Price",
+   "subgroup": "All",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In T1, T1 versus C on O_Bid_Price, for All",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 Effects on Fixed-Price Applications",
+   "page": 15,
+   "estimand_id": "E_Bid_Price_Top25",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Bid_Price",
+   "subgroup": "Top 25% Earners",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In T1, T1 versus C on O_Bid_Price, for Top 25% Earners",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 Effects on Fixed-Price Applications",
+   "page": 15,
+   "estimand_id": "E_Bid_Price_Bot75",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Bid_Price",
+   "subgroup": "Bottom 75% Earners",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In T1, T1 versus C on O_Bid_Price, for Bottom 75% Earners",
+   "check": "page"
+  },
+  {
+   "quote": "Table A4 Difference-in-Difference Model on Panel",
+   "page": 30,
+   "estimand_id": "E_Completion_Time_All",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Completion_Time",
+   "subgroup": "All",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2",
+    "Table A4"
+   ],
+   "statement": "In T1, T1 versus C on O_Completion_Time, for All",
+   "check": "page"
+  },
+  {
+   "quote": "Table A4 Difference-in-Difference Model on Panel",
+   "page": 30,
+   "estimand_id": "E_Completion_Time_Top25",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Completion_Time",
+   "subgroup": "Top 25% Earners",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2",
+    "Table A4"
+   ],
+   "statement": "In T1, T1 versus C on O_Completion_Time, for Top 25% Earners",
+   "check": "page"
+  },
+  {
+   "quote": "Table A4 Difference-in-Difference Model on Panel",
+   "page": 30,
+   "estimand_id": "E_Completion_Time_Bot75",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Completion_Time",
+   "subgroup": "Bottom 75% Earners",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2",
+    "Table A4"
+   ],
+   "statement": "In T1, T1 versus C on O_Completion_Time, for Bottom 75% Earners",
+   "check": "page"
+  },
+  {
+   "quote": "Table A4 Difference-in-Difference Model on Panel",
+   "page": 30,
+   "estimand_id": "E_Median_Bid_All",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Median_Bid",
+   "subgroup": "All",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3",
+    "Table A4"
+   ],
+   "statement": "In T1, T1 versus C on O_Median_Bid, for All",
+   "check": "page"
+  },
+  {
+   "quote": "Table A4 Difference-in-Difference Model on Panel",
+   "page": 30,
+   "estimand_id": "E_Median_Bid_Top25",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Median_Bid",
+   "subgroup": "Top 25% Earners",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3",
+    "Table A4"
+   ],
+   "statement": "In T1, T1 versus C on O_Median_Bid, for Top 25% Earners",
+   "check": "page"
+  },
+  {
+   "quote": "Table A4 Difference-in-Difference Model on Panel",
+   "page": 30,
+   "estimand_id": "E_Median_Bid_Bot75",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Median_Bid",
+   "subgroup": "Bottom 75% Earners",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3",
+    "Table A4"
+   ],
+   "statement": "In T1, T1 versus C on O_Median_Bid, for Bottom 75% Earners",
+   "check": "page"
+  },
+  {
+   "quote": "Table A4 Difference-in-Difference Model on Panel",
+   "page": 30,
+   "estimand_id": "E_Relative_Bid_All",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Relative_Bid",
+   "subgroup": "All",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3",
+    "Table A4"
+   ],
+   "statement": "In T1, T1 versus C on O_Relative_Bid, for All",
+   "check": "page"
+  },
+  {
+   "quote": "Table A4 Difference-in-Difference Model on Panel",
+   "page": 30,
+   "estimand_id": "E_Relative_Bid_Top25",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Relative_Bid",
+   "subgroup": "Top 25% Earners",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3",
+    "Table A4"
+   ],
+   "statement": "In T1, T1 versus C on O_Relative_Bid, for Top 25% Earners",
+   "check": "page"
+  },
+  {
+   "quote": "Table A4 Difference-in-Difference Model on Panel",
+   "page": 30,
+   "estimand_id": "E_Relative_Bid_Bot75",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Relative_Bid",
+   "subgroup": "Bottom 75% Earners",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3",
+    "Table A4"
+   ],
+   "statement": "In T1, T1 versus C on O_Relative_Bid, for Bottom 75% Earners",
+   "check": "page"
+  },
+  {
+   "quote": "Table A4 Difference-in-Difference Model on Panel",
+   "page": 30,
+   "estimand_id": "E_Hourly_Rate_All",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Hourly_Rate",
+   "subgroup": "All",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3",
+    "Table A4"
+   ],
+   "statement": "In T1, T1 versus C on O_Hourly_Rate, for All",
+   "check": "page"
+  },
+  {
+   "quote": "Table A4 Difference-in-Difference Model on Panel",
+   "page": 30,
+   "estimand_id": "E_Hourly_Rate_Top25",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Hourly_Rate",
+   "subgroup": "Top 25% Earners",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3",
+    "Table A4"
+   ],
+   "statement": "In T1, T1 versus C on O_Hourly_Rate, for Top 25% Earners",
+   "check": "page"
+  },
+  {
+   "quote": "Table A4 Difference-in-Difference Model on Panel",
+   "page": 30,
+   "estimand_id": "E_Hourly_Rate_Bot75",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Hourly_Rate",
+   "subgroup": "Bottom 75% Earners",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3",
+    "Table A4"
+   ],
+   "statement": "In T1, T1 versus C on O_Hourly_Rate, for Bottom 75% Earners",
+   "check": "page"
+  },
+  {
+   "quote": "Table A5 Null results",
+   "page": 31,
+   "estimand_id": "E_Norm_Monthly_Earnings_All",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Norm_Monthly_Earnings",
+   "subgroup": "All",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4",
+    "Table A5"
+   ],
+   "statement": "In T1, T1 versus C on O_Norm_Monthly_Earnings, for All",
+   "check": "page"
+  },
+  {
+   "quote": "Table A5 Null results",
+   "page": 31,
+   "estimand_id": "E_Norm_Monthly_Earnings_Top25",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Norm_Monthly_Earnings",
+   "subgroup": "Top 25% Earners",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4",
+    "Table A5"
+   ],
+   "statement": "In T1, T1 versus C on O_Norm_Monthly_Earnings, for Top 25% Earners",
+   "check": "page"
+  },
+  {
+   "quote": "Table A5 Null results",
+   "page": 31,
+   "estimand_id": "E_Norm_Monthly_Earnings_Bot75",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Norm_Monthly_Earnings",
+   "subgroup": "Bottom 75% Earners",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4",
+    "Table A5"
+   ],
+   "statement": "In T1, T1 versus C on O_Norm_Monthly_Earnings, for Bottom 75% Earners",
+   "check": "page"
+  },
+  {
+   "quote": "Table A4 Difference-in-Difference Model on Panel",
+   "page": 30,
+   "estimand_id": "E_Overall_Rating_Share_All",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Overall_Rating_Share",
+   "subgroup": "All",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4",
+    "Table A4"
+   ],
+   "statement": "In T1, T1 versus C on O_Overall_Rating_Share, for All",
+   "check": "page"
+  },
+  {
+   "quote": "Table A4 Difference-in-Difference Model on Panel",
+   "page": 30,
+   "estimand_id": "E_Overall_Rating_Share_Top25",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Overall_Rating_Share",
+   "subgroup": "Top 25% Earners",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4",
+    "Table A4"
+   ],
+   "statement": "In T1, T1 versus C on O_Overall_Rating_Share, for Top 25% Earners",
+   "check": "page"
+  },
+  {
+   "quote": "Table A4 Difference-in-Difference Model on Panel",
+   "page": 30,
+   "estimand_id": "E_Overall_Rating_Share_Bot75",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Overall_Rating_Share",
+   "subgroup": "Bottom 75% Earners",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4",
+    "Table A4"
+   ],
+   "statement": "In T1, T1 versus C on O_Overall_Rating_Share, for Bottom 75% Earners",
+   "check": "page"
+  },
+  {
+   "quote": "Table 4 Effects on Earnings and Ratings",
+   "page": 18,
+   "estimand_id": "E_Hourly_Rating_Share_All",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Hourly_Rating_Share",
+   "subgroup": "All",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In T1, T1 versus C on O_Hourly_Rating_Share, for All",
+   "check": "page"
+  },
+  {
+   "quote": "Table 4 Effects on Earnings and Ratings",
+   "page": 18,
+   "estimand_id": "E_Hourly_Rating_Share_Top25",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Hourly_Rating_Share",
+   "subgroup": "Top 25% Earners",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In T1, T1 versus C on O_Hourly_Rating_Share, for Top 25% Earners",
+   "check": "page"
+  },
+  {
+   "quote": "Table 4 Effects on Earnings and Ratings",
+   "page": 18,
+   "estimand_id": "E_Hourly_Rating_Share_Bot75",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Hourly_Rating_Share",
+   "subgroup": "Bottom 75% Earners",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In T1, T1 versus C on O_Hourly_Rating_Share, for Bottom 75% Earners",
+   "check": "page"
+  },
+  {
+   "quote": "Table A5 Null results",
+   "page": 31,
+   "estimand_id": "E_Num_Fixed_Proposals_All",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Num_Fixed_Proposals",
+   "subgroup": "All",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A5"
+   ],
+   "statement": "In T1, T1 versus C on O_Num_Fixed_Proposals, for All",
+   "check": "page"
+  },
+  {
+   "quote": "Table A5 Null results",
+   "page": 31,
+   "estimand_id": "E_Num_Fixed_Proposals_Top25",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Num_Fixed_Proposals",
+   "subgroup": "Top 25% Earners",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A5"
+   ],
+   "statement": "In T1, T1 versus C on O_Num_Fixed_Proposals, for Top 25% Earners",
+   "check": "page"
+  },
+  {
+   "quote": "Table A5 Null results",
+   "page": 31,
+   "estimand_id": "E_Num_Fixed_Proposals_Bot75",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Num_Fixed_Proposals",
+   "subgroup": "Bottom 75% Earners",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A5"
+   ],
+   "statement": "In T1, T1 versus C on O_Num_Fixed_Proposals, for Bottom 75% Earners",
+   "check": "page"
+  },
+  {
+   "quote": "Table A5 Null results",
+   "page": 31,
+   "estimand_id": "E_Fixed_Hiring_Success_All",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Fixed_Hiring_Success",
+   "subgroup": "All",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A5"
+   ],
+   "statement": "In T1, T1 versus C on O_Fixed_Hiring_Success, for All",
+   "check": "page"
+  },
+  {
+   "quote": "Table A5 Null results",
+   "page": 31,
+   "estimand_id": "E_Fixed_Hiring_Success_Top25",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Fixed_Hiring_Success",
+   "subgroup": "Top 25% Earners",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A5"
+   ],
+   "statement": "In T1, T1 versus C on O_Fixed_Hiring_Success, for Top 25% Earners",
+   "check": "page"
+  },
+  {
+   "quote": "Table A5 Null results",
+   "page": 31,
+   "estimand_id": "E_Fixed_Hiring_Success_Bot75",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Fixed_Hiring_Success",
+   "subgroup": "Bottom 75% Earners",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A5"
+   ],
+   "statement": "In T1, T1 versus C on O_Fixed_Hiring_Success, for Bottom 75% Earners",
+   "check": "page"
+  },
+  {
+   "quote": "Table A5 Null results",
+   "page": 31,
+   "estimand_id": "E_Hourly_Hiring_Success_All",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Hourly_Hiring_Success",
+   "subgroup": "All",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A5"
+   ],
+   "statement": "In T1, T1 versus C on O_Hourly_Hiring_Success, for All",
+   "check": "page"
+  },
+  {
+   "quote": "Table A5 Null results",
+   "page": 31,
+   "estimand_id": "E_Hourly_Hiring_Success_Top25",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Hourly_Hiring_Success",
+   "subgroup": "Top 25% Earners",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A5"
+   ],
+   "statement": "In T1, T1 versus C on O_Hourly_Hiring_Success, for Top 25% Earners",
+   "check": "page"
+  },
+  {
+   "quote": "Table A5 Null results",
+   "page": 31,
+   "estimand_id": "E_Hourly_Hiring_Success_Bot75",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Hourly_Hiring_Success",
+   "subgroup": "Bottom 75% Earners",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A5"
+   ],
+   "statement": "In T1, T1 versus C on O_Hourly_Hiring_Success, for Bottom 75% Earners",
+   "check": "page"
+  },
+  {
+   "quote": "Table A5 Null results",
+   "page": 31,
+   "estimand_id": "E_Num_New_Jobs_All",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Num_New_Jobs",
+   "subgroup": "All",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A5"
+   ],
+   "statement": "In T1, T1 versus C on O_Num_New_Jobs, for All",
+   "check": "page"
+  },
+  {
+   "quote": "Table A5 Null results",
+   "page": 31,
+   "estimand_id": "E_Num_New_Jobs_Top25",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Num_New_Jobs",
+   "subgroup": "Top 25% Earners",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A5"
+   ],
+   "statement": "In T1, T1 versus C on O_Num_New_Jobs, for Top 25% Earners",
+   "check": "page"
+  },
+  {
+   "quote": "Table A5 Null results",
+   "page": 31,
+   "estimand_id": "E_Num_New_Jobs_Bot75",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Num_New_Jobs",
+   "subgroup": "Bottom 75% Earners",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A5"
+   ],
+   "statement": "In T1, T1 versus C on O_Num_New_Jobs, for Bottom 75% Earners",
+   "check": "page"
+  },
+  {
+   "quote": "Table A5 Null results",
+   "page": 31,
+   "estimand_id": "E_Num_New_Fixed_Jobs_All",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Num_New_Fixed_Jobs",
+   "subgroup": "All",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A5"
+   ],
+   "statement": "In T1, T1 versus C on O_Num_New_Fixed_Jobs, for All",
+   "check": "page"
+  },
+  {
+   "quote": "Table A5 Null results",
+   "page": 31,
+   "estimand_id": "E_Num_New_Fixed_Jobs_Top25",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Num_New_Fixed_Jobs",
+   "subgroup": "Top 25% Earners",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A5"
+   ],
+   "statement": "In T1, T1 versus C on O_Num_New_Fixed_Jobs, for Top 25% Earners",
+   "check": "page"
+  },
+  {
+   "quote": "Table A5 Null results",
+   "page": 31,
+   "estimand_id": "E_Num_New_Fixed_Jobs_Bot75",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Num_New_Fixed_Jobs",
+   "subgroup": "Bottom 75% Earners",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A5"
+   ],
+   "statement": "In T1, T1 versus C on O_Num_New_Fixed_Jobs, for Bottom 75% Earners",
+   "check": "page"
+  },
+  {
+   "quote": "Table A5 Null results",
+   "page": 31,
+   "estimand_id": "E_Num_New_Hourly_Jobs_All",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Num_New_Hourly_Jobs",
+   "subgroup": "All",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A5"
+   ],
+   "statement": "In T1, T1 versus C on O_Num_New_Hourly_Jobs, for All",
+   "check": "page"
+  },
+  {
+   "quote": "Table A5 Null results",
+   "page": 31,
+   "estimand_id": "E_Num_New_Hourly_Jobs_Top25",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Num_New_Hourly_Jobs",
+   "subgroup": "Top 25% Earners",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A5"
+   ],
+   "statement": "In T1, T1 versus C on O_Num_New_Hourly_Jobs, for Top 25% Earners",
+   "check": "page"
+  },
+  {
+   "quote": "Table A5 Null results",
+   "page": 31,
+   "estimand_id": "E_Num_New_Hourly_Jobs_Bot75",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Num_New_Hourly_Jobs",
+   "subgroup": "Bottom 75% Earners",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A5"
+   ],
+   "statement": "In T1, T1 versus C on O_Num_New_Hourly_Jobs, for Bottom 75% Earners",
+   "check": "page"
+  },
+  {
+   "quote": "Table A5 Null results",
+   "page": 31,
+   "estimand_id": "E_Monthly_Earnings_All",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Monthly_Earnings",
+   "subgroup": "All",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A5"
+   ],
+   "statement": "In T1, T1 versus C on O_Monthly_Earnings, for All",
+   "check": "page"
+  },
+  {
+   "quote": "Table A5 Null results",
+   "page": 31,
+   "estimand_id": "E_Monthly_Earnings_Top25",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Monthly_Earnings",
+   "subgroup": "Top 25% Earners",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A5"
+   ],
+   "statement": "In T1, T1 versus C on O_Monthly_Earnings, for Top 25% Earners",
+   "check": "page"
+  },
+  {
+   "quote": "Table A5 Null results",
+   "page": 31,
+   "estimand_id": "E_Monthly_Earnings_Bot75",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Monthly_Earnings",
+   "subgroup": "Bottom 75% Earners",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A5"
+   ],
+   "statement": "In T1, T1 versus C on O_Monthly_Earnings, for Bottom 75% Earners",
+   "check": "page"
+  },
+  {
+   "quote": "Table A5 Null results",
+   "page": 31,
+   "estimand_id": "E_Fixed_Job_Earnings_All",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Fixed_Job_Earnings",
+   "subgroup": "All",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A5"
+   ],
+   "statement": "In T1, T1 versus C on O_Fixed_Job_Earnings, for All",
+   "check": "page"
+  },
+  {
+   "quote": "Table A5 Null results",
+   "page": 31,
+   "estimand_id": "E_Fixed_Job_Earnings_Top25",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Fixed_Job_Earnings",
+   "subgroup": "Top 25% Earners",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A5"
+   ],
+   "statement": "In T1, T1 versus C on O_Fixed_Job_Earnings, for Top 25% Earners",
+   "check": "page"
+  },
+  {
+   "quote": "Table A5 Null results",
+   "page": 31,
+   "estimand_id": "E_Fixed_Job_Earnings_Bot75",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Fixed_Job_Earnings",
+   "subgroup": "Bottom 75% Earners",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A5"
+   ],
+   "statement": "In T1, T1 versus C on O_Fixed_Job_Earnings, for Bottom 75% Earners",
+   "check": "page"
+  },
+  {
+   "quote": "Table A5 Null results",
+   "page": 31,
+   "estimand_id": "E_Norm_Fixed_Job_Earnings_All",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Norm_Fixed_Job_Earnings",
+   "subgroup": "All",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A5"
+   ],
+   "statement": "In T1, T1 versus C on O_Norm_Fixed_Job_Earnings, for All",
+   "check": "page"
+  },
+  {
+   "quote": "Table A5 Null results",
+   "page": 31,
+   "estimand_id": "E_Norm_Fixed_Job_Earnings_Top25",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Norm_Fixed_Job_Earnings",
+   "subgroup": "Top 25% Earners",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A5"
+   ],
+   "statement": "In T1, T1 versus C on O_Norm_Fixed_Job_Earnings, for Top 25% Earners",
+   "check": "page"
+  },
+  {
+   "quote": "Table A5 Null results",
+   "page": 31,
+   "estimand_id": "E_Norm_Fixed_Job_Earnings_Bot75",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Norm_Fixed_Job_Earnings",
+   "subgroup": "Bottom 75% Earners",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A5"
+   ],
+   "statement": "In T1, T1 versus C on O_Norm_Fixed_Job_Earnings, for Bottom 75% Earners",
+   "check": "page"
+  },
+  {
+   "quote": "Table A5 Null results",
+   "page": 31,
+   "estimand_id": "E_Norm_Hourly_Job_Earnings_All",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Norm_Hourly_Job_Earnings",
+   "subgroup": "All",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A5"
+   ],
+   "statement": "In T1, T1 versus C on O_Norm_Hourly_Job_Earnings, for All",
+   "check": "page"
+  },
+  {
+   "quote": "Table A5 Null results",
+   "page": 31,
+   "estimand_id": "E_Norm_Hourly_Job_Earnings_Top25",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Norm_Hourly_Job_Earnings",
+   "subgroup": "Top 25% Earners",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A5"
+   ],
+   "statement": "In T1, T1 versus C on O_Norm_Hourly_Job_Earnings, for Top 25% Earners",
+   "check": "page"
+  },
+  {
+   "quote": "Table A5 Null results",
+   "page": 31,
+   "estimand_id": "E_Norm_Hourly_Job_Earnings_Bot75",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Norm_Hourly_Job_Earnings",
+   "subgroup": "Bottom 75% Earners",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A5"
+   ],
+   "statement": "In T1, T1 versus C on O_Norm_Hourly_Job_Earnings, for Bottom 75% Earners",
+   "check": "page"
+  },
+  {
+   "quote": "Table A5 Null results",
+   "page": 31,
+   "estimand_id": "E_Median_Completion_Time_Fixed_All",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Median_Completion_Time_Fixed",
+   "subgroup": "All",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A5"
+   ],
+   "statement": "In T1, T1 versus C on O_Median_Completion_Time_Fixed, for All",
+   "check": "page"
+  },
+  {
+   "quote": "Table A5 Null results",
+   "page": 31,
+   "estimand_id": "E_Median_Completion_Time_Fixed_Top25",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Median_Completion_Time_Fixed",
+   "subgroup": "Top 25% Earners",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A5"
+   ],
+   "statement": "In T1, T1 versus C on O_Median_Completion_Time_Fixed, for Top 25% Earners",
+   "check": "page"
+  },
+  {
+   "quote": "Table A5 Null results",
+   "page": 31,
+   "estimand_id": "E_Median_Completion_Time_Fixed_Bot75",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Median_Completion_Time_Fixed",
+   "subgroup": "Bottom 75% Earners",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A5"
+   ],
+   "statement": "In T1, T1 versus C on O_Median_Completion_Time_Fixed, for Bottom 75% Earners",
+   "check": "page"
+  },
+  {
+   "quote": "Table A5 Null results",
+   "page": 31,
+   "estimand_id": "E_Relative_Fixed_Completion_Time_Bid_All",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Relative_Fixed_Completion_Time_Bid",
+   "subgroup": "All",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A5"
+   ],
+   "statement": "In T1, T1 versus C on O_Relative_Fixed_Completion_Time_Bid, for All",
+   "check": "page"
+  },
+  {
+   "quote": "Table A5 Null results",
+   "page": 31,
+   "estimand_id": "E_Relative_Fixed_Completion_Time_Bid_Top25",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Relative_Fixed_Completion_Time_Bid",
+   "subgroup": "Top 25% Earners",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A5"
+   ],
+   "statement": "In T1, T1 versus C on O_Relative_Fixed_Completion_Time_Bid, for Top 25% Earners",
+   "check": "page"
+  },
+  {
+   "quote": "Table A5 Null results",
+   "page": 31,
+   "estimand_id": "E_Relative_Fixed_Completion_Time_Bid_Bot75",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Relative_Fixed_Completion_Time_Bid",
+   "subgroup": "Bottom 75% Earners",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A5"
+   ],
+   "statement": "In T1, T1 versus C on O_Relative_Fixed_Completion_Time_Bid, for Bottom 75% Earners",
+   "check": "page"
+  },
+  {
+   "quote": "Table A6 Null Results on Ratings",
+   "page": 32,
+   "estimand_id": "E_Overall_Ratings_All",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Overall_Ratings",
+   "subgroup": "All",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A6"
+   ],
+   "statement": "In T1, T1 versus C on O_Overall_Ratings, for All",
+   "check": "page"
+  },
+  {
+   "quote": "Table A6 Null Results on Ratings",
+   "page": 32,
+   "estimand_id": "E_Overall_Ratings_Top25",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Overall_Ratings",
+   "subgroup": "Top 25% Earners",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A6"
+   ],
+   "statement": "In T1, T1 versus C on O_Overall_Ratings, for Top 25% Earners",
+   "check": "page"
+  },
+  {
+   "quote": "Table A6 Null Results on Ratings",
+   "page": 32,
+   "estimand_id": "E_Overall_Ratings_Bot75",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Overall_Ratings",
+   "subgroup": "Bottom 75% Earners",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A6"
+   ],
+   "statement": "In T1, T1 versus C on O_Overall_Ratings, for Bottom 75% Earners",
+   "check": "page"
+  },
+  {
+   "quote": "Table A6 Null Results on Ratings",
+   "page": 32,
+   "estimand_id": "E_Fixed_Job_Ratings_All",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Fixed_Job_Ratings",
+   "subgroup": "All",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A6"
+   ],
+   "statement": "In T1, T1 versus C on O_Fixed_Job_Ratings, for All",
+   "check": "page"
+  },
+  {
+   "quote": "Table A6 Null Results on Ratings",
+   "page": 32,
+   "estimand_id": "E_Fixed_Job_Ratings_Top25",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Fixed_Job_Ratings",
+   "subgroup": "Top 25% Earners",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A6"
+   ],
+   "statement": "In T1, T1 versus C on O_Fixed_Job_Ratings, for Top 25% Earners",
+   "check": "page"
+  },
+  {
+   "quote": "Table A6 Null Results on Ratings",
+   "page": 32,
+   "estimand_id": "E_Fixed_Job_Ratings_Bot75",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Fixed_Job_Ratings",
+   "subgroup": "Bottom 75% Earners",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A6"
+   ],
+   "statement": "In T1, T1 versus C on O_Fixed_Job_Ratings, for Bottom 75% Earners",
+   "check": "page"
+  },
+  {
+   "quote": "Table A6 Null Results on Ratings",
+   "page": 32,
+   "estimand_id": "E_Share_Fixed_Price_Ratings_All",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Share_Fixed_Price_Ratings",
+   "subgroup": "All",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A6"
+   ],
+   "statement": "In T1, T1 versus C on O_Share_Fixed_Price_Ratings, for All",
+   "check": "page"
+  },
+  {
+   "quote": "Table A6 Null Results on Ratings",
+   "page": 32,
+   "estimand_id": "E_Share_Fixed_Price_Ratings_Top25",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Share_Fixed_Price_Ratings",
+   "subgroup": "Top 25% Earners",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A6"
+   ],
+   "statement": "In T1, T1 versus C on O_Share_Fixed_Price_Ratings, for Top 25% Earners",
+   "check": "page"
+  },
+  {
+   "quote": "Table A6 Null Results on Ratings",
+   "page": 32,
+   "estimand_id": "E_Share_Fixed_Price_Ratings_Bot75",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Share_Fixed_Price_Ratings",
+   "subgroup": "Bottom 75% Earners",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A6"
+   ],
+   "statement": "In T1, T1 versus C on O_Share_Fixed_Price_Ratings, for Bottom 75% Earners",
+   "check": "page"
+  },
+  {
+   "quote": "Table A6 Null Results on Ratings",
+   "page": 32,
+   "estimand_id": "E_Hourly_Job_Rating_All",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Hourly_Job_Rating",
+   "subgroup": "All",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A6"
+   ],
+   "statement": "In T1, T1 versus C on O_Hourly_Job_Rating, for All",
+   "check": "page"
+  },
+  {
+   "quote": "Table A6 Null Results on Ratings",
+   "page": 32,
+   "estimand_id": "E_Hourly_Job_Rating_Top25",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Hourly_Job_Rating",
+   "subgroup": "Top 25% Earners",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A6"
+   ],
+   "statement": "In T1, T1 versus C on O_Hourly_Job_Rating, for Top 25% Earners",
+   "check": "page"
+  },
+  {
+   "quote": "Table A6 Null Results on Ratings",
+   "page": 32,
+   "estimand_id": "E_Hourly_Job_Rating_Bot75",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Hourly_Job_Rating",
+   "subgroup": "Bottom 75% Earners",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A6"
+   ],
+   "statement": "In T1, T1 versus C on O_Hourly_Job_Rating, for Bottom 75% Earners",
+   "check": "page"
+  },
+  {
+   "quote": "Table A7 Effects on Logged Measures",
+   "page": 32,
+   "estimand_id": "E_Log_Nbr_Bids_All",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Log_Nbr_Bids",
+   "subgroup": "All",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A7"
+   ],
+   "statement": "In T1, T1 versus C on O_Log_Nbr_Bids, for All",
+   "check": "page"
+  },
+  {
+   "quote": "Table A7 Effects on Logged Measures",
+   "page": 32,
+   "estimand_id": "E_Log_Nbr_Bids_Top25",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Log_Nbr_Bids",
+   "subgroup": "Top 25% Earners",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A7"
+   ],
+   "statement": "In T1, T1 versus C on O_Log_Nbr_Bids, for Top 25% Earners",
+   "check": "page"
+  },
+  {
+   "quote": "Table A7 Effects on Logged Measures",
+   "page": 32,
+   "estimand_id": "E_Log_Nbr_Bids_Bot75",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Log_Nbr_Bids",
+   "subgroup": "Bottom 75% Earners",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A7"
+   ],
+   "statement": "In T1, T1 versus C on O_Log_Nbr_Bids, for Bottom 75% Earners",
+   "check": "page"
+  },
+  {
+   "quote": "Table A7 Effects on Logged Measures",
+   "page": 32,
+   "estimand_id": "E_Log_Fixed_Bid_Price_All",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Log_Fixed_Bid_Price",
+   "subgroup": "All",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A7"
+   ],
+   "statement": "In T1, T1 versus C on O_Log_Fixed_Bid_Price, for All",
+   "check": "page"
+  },
+  {
+   "quote": "Table A7 Effects on Logged Measures",
+   "page": 32,
+   "estimand_id": "E_Log_Fixed_Bid_Price_Top25",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Log_Fixed_Bid_Price",
+   "subgroup": "Top 25% Earners",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A7"
+   ],
+   "statement": "In T1, T1 versus C on O_Log_Fixed_Bid_Price, for Top 25% Earners",
+   "check": "page"
+  },
+  {
+   "quote": "Table A7 Effects on Logged Measures",
+   "page": 32,
+   "estimand_id": "E_Log_Fixed_Bid_Price_Bot75",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Log_Fixed_Bid_Price",
+   "subgroup": "Bottom 75% Earners",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A7"
+   ],
+   "statement": "In T1, T1 versus C on O_Log_Fixed_Bid_Price, for Bottom 75% Earners",
+   "check": "page"
+  },
+  {
+   "quote": "Table A7 Effects on Logged Measures",
+   "page": 32,
+   "estimand_id": "E_Log_Hourly_Bid_Price_All",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Log_Hourly_Bid_Price",
+   "subgroup": "All",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A7"
+   ],
+   "statement": "In T1, T1 versus C on O_Log_Hourly_Bid_Price, for All",
+   "check": "page"
+  },
+  {
+   "quote": "Table A7 Effects on Logged Measures",
+   "page": 32,
+   "estimand_id": "E_Log_Hourly_Bid_Price_Top25",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Log_Hourly_Bid_Price",
+   "subgroup": "Top 25% Earners",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A7"
+   ],
+   "statement": "In T1, T1 versus C on O_Log_Hourly_Bid_Price, for Top 25% Earners",
+   "check": "page"
+  },
+  {
+   "quote": "Table A7 Effects on Logged Measures",
+   "page": 32,
+   "estimand_id": "E_Log_Hourly_Bid_Price_Bot75",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Log_Hourly_Bid_Price",
+   "subgroup": "Bottom 75% Earners",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A7"
+   ],
+   "statement": "In T1, T1 versus C on O_Log_Hourly_Bid_Price, for Bottom 75% Earners",
+   "check": "page"
+  },
+  {
+   "quote": "Table A8 Effects on Earnings and Ratings",
+   "page": 32,
+   "estimand_id": "E_If_Rating_All",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_If_Rating",
+   "subgroup": "All",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A8"
+   ],
+   "statement": "In T1, T1 versus C on O_If_Rating, for All",
+   "check": "page"
+  },
+  {
+   "quote": "Table A8 Effects on Earnings and Ratings",
+   "page": 32,
+   "estimand_id": "E_If_Rating_Top25",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_If_Rating",
+   "subgroup": "Top 25% Earners",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A8"
+   ],
+   "statement": "In T1, T1 versus C on O_If_Rating, for Top 25% Earners",
+   "check": "page"
+  },
+  {
+   "quote": "Table A8 Effects on Earnings and Ratings",
+   "page": 32,
+   "estimand_id": "E_If_Rating_Bot75",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_If_Rating",
+   "subgroup": "Bottom 75% Earners",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A8"
+   ],
+   "statement": "In T1, T1 versus C on O_If_Rating, for Bottom 75% Earners",
+   "check": "page"
+  },
+  {
+   "quote": "Table A8 Effects on Earnings and Ratings",
+   "page": 32,
+   "estimand_id": "E_If_Hourly_Rating_All",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_If_Hourly_Rating",
+   "subgroup": "All",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A8"
+   ],
+   "statement": "In T1, T1 versus C on O_If_Hourly_Rating, for All",
+   "check": "page"
+  },
+  {
+   "quote": "Table A8 Effects on Earnings and Ratings",
+   "page": 32,
+   "estimand_id": "E_If_Hourly_Rating_Top25",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_If_Hourly_Rating",
+   "subgroup": "Top 25% Earners",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A8"
+   ],
+   "statement": "In T1, T1 versus C on O_If_Hourly_Rating, for Top 25% Earners",
+   "check": "page"
+  },
+  {
+   "quote": "Table A8 Effects on Earnings and Ratings",
+   "page": 32,
+   "estimand_id": "E_If_Hourly_Rating_Bot75",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_If_Hourly_Rating",
+   "subgroup": "Bottom 75% Earners",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A8"
+   ],
+   "statement": "In T1, T1 versus C on O_If_Hourly_Rating, for Bottom 75% Earners",
+   "check": "page"
+  },
+  {
+   "quote": "Table A8 Effects on Earnings and Ratings",
+   "page": 32,
+   "estimand_id": "E_If_Fixed_Rating_All",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_If_Fixed_Rating",
+   "subgroup": "All",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A8"
+   ],
+   "statement": "In T1, T1 versus C on O_If_Fixed_Rating, for All",
+   "check": "page"
+  },
+  {
+   "quote": "Table A8 Effects on Earnings and Ratings",
+   "page": 32,
+   "estimand_id": "E_If_Fixed_Rating_Top25",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_If_Fixed_Rating",
+   "subgroup": "Top 25% Earners",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A8"
+   ],
+   "statement": "In T1, T1 versus C on O_If_Fixed_Rating, for Top 25% Earners",
+   "check": "page"
+  },
+  {
+   "quote": "Table A8 Effects on Earnings and Ratings",
+   "page": 32,
+   "estimand_id": "E_If_Fixed_Rating_Bot75",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_If_Fixed_Rating",
+   "subgroup": "Bottom 75% Earners",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A8"
+   ],
+   "statement": "In T1, T1 versus C on O_If_Fixed_Rating, for Bottom 75% Earners",
+   "check": "page"
+  },
+  {
+   "quote": "comparison on usage between the treated and control groups",
+   "page": 12,
+   "estimand_id": "E_Copilot_Usage_All",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Copilot_Usage",
+   "subgroup": "All",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure A2"
+   ],
+   "statement": "In T1, T1 versus C on O_Copilot_Usage, for All",
+   "check": "page"
+  },
+  {
+   "quote": "treated freelancers reported using other generative AI tools less frequently than those in the control group",
+   "page": 12,
+   "estimand_id": "E_Other_AI_Usage_All",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Other_AI_Usage",
+   "subgroup": "All",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure A3"
+   ],
+   "statement": "In T1, T1 versus C on O_Other_AI_Usage, for All",
+   "check": "page"
+  },
+  {
+   "quote": "Table A3 Linear Projection of Causal Forest Estimates",
+   "page": 28,
+   "estimand_id": "E_A3_Hourly_PreEarnings",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Hourly_Rate",
+   "subgroup": "interaction with Pre Earnings",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A3"
+   ],
+   "statement": "In T1, T1 versus C on O_Hourly_Rate, for interaction with Pre Earnings",
+   "check": "page"
+  },
+  {
+   "quote": "Table A3 Linear Projection of Causal Forest Estimates",
+   "page": 28,
+   "estimand_id": "E_A3_Relative_PreEarnings",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Relative_Bid",
+   "subgroup": "interaction with Pre Earnings",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A3"
+   ],
+   "statement": "In T1, T1 versus C on O_Relative_Bid, for interaction with Pre Earnings",
+   "check": "page"
+  },
+  {
+   "quote": "Table A3 Linear Projection of Causal Forest Estimates",
+   "page": 28,
+   "estimand_id": "E_A3_RatingShare_PreEarnings",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Overall_Rating_Share",
+   "subgroup": "interaction with Pre Earnings",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A3"
+   ],
+   "statement": "In T1, T1 versus C on O_Overall_Rating_Share, for interaction with Pre Earnings",
+   "check": "page"
+  },
+  {
+   "quote": "Table A3 Linear Projection of Causal Forest Estimates",
+   "page": 28,
+   "estimand_id": "E_A3_Hourly_PreExpertise",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Hourly_Rate",
+   "subgroup": "interaction with Pre Expertise Level",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A3"
+   ],
+   "statement": "In T1, T1 versus C on O_Hourly_Rate, for interaction with Pre Expertise Level",
+   "check": "page"
+  },
+  {
+   "quote": "Table A3 Linear Projection of Causal Forest Estimates",
+   "page": 28,
+   "estimand_id": "E_A3_Relative_PreExpertise",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Relative_Bid",
+   "subgroup": "interaction with Pre Expertise Level",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A3"
+   ],
+   "statement": "In T1, T1 versus C on O_Relative_Bid, for interaction with Pre Expertise Level",
+   "check": "page"
+  },
+  {
+   "quote": "Table A3 Linear Projection of Causal Forest Estimates",
+   "page": 28,
+   "estimand_id": "E_A3_RatingShare_PreExpertise",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Overall_Rating_Share",
+   "subgroup": "interaction with Pre Expertise Level",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A3"
+   ],
+   "statement": "In T1, T1 versus C on O_Overall_Rating_Share, for interaction with Pre Expertise Level",
+   "check": "page"
+  },
+  {
+   "quote": "Table A3 Linear Projection of Causal Forest Estimates",
+   "page": 28,
+   "estimand_id": "E_A3_Hourly_PreFixedJobPct",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Hourly_Rate",
+   "subgroup": "interaction with Pre Fixed Job Percent",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A3"
+   ],
+   "statement": "In T1, T1 versus C on O_Hourly_Rate, for interaction with Pre Fixed Job Percent",
+   "check": "page"
+  },
+  {
+   "quote": "Table A3 Linear Projection of Causal Forest Estimates",
+   "page": 28,
+   "estimand_id": "E_A3_Relative_PreFixedJobPct",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Relative_Bid",
+   "subgroup": "interaction with Pre Fixed Job Percent",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A3"
+   ],
+   "statement": "In T1, T1 versus C on O_Relative_Bid, for interaction with Pre Fixed Job Percent",
+   "check": "page"
+  },
+  {
+   "quote": "Table A3 Linear Projection of Causal Forest Estimates",
+   "page": 28,
+   "estimand_id": "E_A3_RatingShare_PreFixedJobPct",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Overall_Rating_Share",
+   "subgroup": "interaction with Pre Fixed Job Percent",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A3"
+   ],
+   "statement": "In T1, T1 versus C on O_Overall_Rating_Share, for interaction with Pre Fixed Job Percent",
+   "check": "page"
+  },
+  {
+   "quote": "Table A3 Linear Projection of Causal Forest Estimates",
+   "page": 28,
+   "estimand_id": "E_A3_Hourly_PreWordFreq",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Hourly_Rate",
+   "subgroup": "interaction with Pre Word Frequency",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A3"
+   ],
+   "statement": "In T1, T1 versus C on O_Hourly_Rate, for interaction with Pre Word Frequency",
+   "check": "page"
+  },
+  {
+   "quote": "Table A3 Linear Projection of Causal Forest Estimates",
+   "page": 28,
+   "estimand_id": "E_A3_Relative_PreWordFreq",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Relative_Bid",
+   "subgroup": "interaction with Pre Word Frequency",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A3"
+   ],
+   "statement": "In T1, T1 versus C on O_Relative_Bid, for interaction with Pre Word Frequency",
+   "check": "page"
+  },
+  {
+   "quote": "Table A3 Linear Projection of Causal Forest Estimates",
+   "page": 28,
+   "estimand_id": "E_A3_RatingShare_PreWordFreq",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Overall_Rating_Share",
+   "subgroup": "interaction with Pre Word Frequency",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A3"
+   ],
+   "statement": "In T1, T1 versus C on O_Overall_Rating_Share, for interaction with Pre Word Frequency",
+   "check": "page"
+  },
+  {
+   "quote": "Table A3 Linear Projection of Causal Forest Estimates",
+   "page": 28,
+   "estimand_id": "E_A3_Hourly_PreAIProf",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Hourly_Rate",
+   "subgroup": "interaction with Pre AI Proficiency",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A3"
+   ],
+   "statement": "In T1, T1 versus C on O_Hourly_Rate, for interaction with Pre AI Proficiency",
+   "check": "page"
+  },
+  {
+   "quote": "Table A3 Linear Projection of Causal Forest Estimates",
+   "page": 28,
+   "estimand_id": "E_A3_Relative_PreAIProf",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Relative_Bid",
+   "subgroup": "interaction with Pre AI Proficiency",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A3"
+   ],
+   "statement": "In T1, T1 versus C on O_Relative_Bid, for interaction with Pre AI Proficiency",
+   "check": "page"
+  },
+  {
+   "quote": "Table A3 Linear Projection of Causal Forest Estimates",
+   "page": 28,
+   "estimand_id": "E_A3_RatingShare_PreAIProf",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Overall_Rating_Share",
+   "subgroup": "interaction with Pre AI Proficiency",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A3"
+   ],
+   "statement": "In T1, T1 versus C on O_Overall_Rating_Share, for interaction with Pre AI Proficiency",
+   "check": "page"
+  },
+  {
+   "quote": "Table A3 Linear Projection of Causal Forest Estimates",
+   "page": 28,
+   "estimand_id": "E_A3_Hourly_PreAIFreq",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Hourly_Rate",
+   "subgroup": "interaction with Pre AI Frequency",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A3"
+   ],
+   "statement": "In T1, T1 versus C on O_Hourly_Rate, for interaction with Pre AI Frequency",
+   "check": "page"
+  },
+  {
+   "quote": "Table A3 Linear Projection of Causal Forest Estimates",
+   "page": 28,
+   "estimand_id": "E_A3_Relative_PreAIFreq",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Relative_Bid",
+   "subgroup": "interaction with Pre AI Frequency",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A3"
+   ],
+   "statement": "In T1, T1 versus C on O_Relative_Bid, for interaction with Pre AI Frequency",
+   "check": "page"
+  },
+  {
+   "quote": "Table A3 Linear Projection of Causal Forest Estimates",
+   "page": 28,
+   "estimand_id": "E_A3_RatingShare_PreAIFreq",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Overall_Rating_Share",
+   "subgroup": "interaction with Pre AI Frequency",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A3"
+   ],
+   "statement": "In T1, T1 versus C on O_Overall_Rating_Share, for interaction with Pre AI Frequency",
+   "check": "page"
+  },
+  {
+   "quote": "Table A3 Linear Projection of Causal Forest Estimates",
+   "page": 28,
+   "estimand_id": "E_A3_Hourly_PreUpworkMembership",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Hourly_Rate",
+   "subgroup": "interaction with Pre Upwork Membership",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A3"
+   ],
+   "statement": "In T1, T1 versus C on O_Hourly_Rate, for interaction with Pre Upwork Membership",
+   "check": "page"
+  },
+  {
+   "quote": "Table A3 Linear Projection of Causal Forest Estimates",
+   "page": 28,
+   "estimand_id": "E_A3_Relative_PreUpworkMembership",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Relative_Bid",
+   "subgroup": "interaction with Pre Upwork Membership",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A3"
+   ],
+   "statement": "In T1, T1 versus C on O_Relative_Bid, for interaction with Pre Upwork Membership",
+   "check": "page"
+  },
+  {
+   "quote": "Table A3 Linear Projection of Causal Forest Estimates",
+   "page": 28,
+   "estimand_id": "E_A3_RatingShare_PreUpworkMembership",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Overall_Rating_Share",
+   "subgroup": "interaction with Pre Upwork Membership",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A3"
+   ],
+   "statement": "In T1, T1 versus C on O_Overall_Rating_Share, for interaction with Pre Upwork Membership",
+   "check": "page"
+  },
+  {
+   "quote": "Table A3 Linear Projection of Causal Forest Estimates",
+   "page": 28,
+   "estimand_id": "E_A3_Hourly_PreProfileHourlyRate",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Hourly_Rate",
+   "subgroup": "interaction with Pre Profile Hourly Rate",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A3"
+   ],
+   "statement": "In T1, T1 versus C on O_Hourly_Rate, for interaction with Pre Profile Hourly Rate",
+   "check": "page"
+  },
+  {
+   "quote": "Table A3 Linear Projection of Causal Forest Estimates",
+   "page": 28,
+   "estimand_id": "E_A3_Relative_PreProfileHourlyRate",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Relative_Bid",
+   "subgroup": "interaction with Pre Profile Hourly Rate",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A3"
+   ],
+   "statement": "In T1, T1 versus C on O_Relative_Bid, for interaction with Pre Profile Hourly Rate",
+   "check": "page"
+  },
+  {
+   "quote": "Table A3 Linear Projection of Causal Forest Estimates",
+   "page": 28,
+   "estimand_id": "E_A3_RatingShare_PreProfileHourlyRate",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Overall_Rating_Share",
+   "subgroup": "interaction with Pre Profile Hourly Rate",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A3"
+   ],
+   "statement": "In T1, T1 versus C on O_Overall_Rating_Share, for interaction with Pre Profile Hourly Rate",
+   "check": "page"
+  },
+  {
+   "quote": "Table A3 Linear Projection of Causal Forest Estimates",
+   "page": 28,
+   "estimand_id": "E_A3_Hourly_PreTenure",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Hourly_Rate",
+   "subgroup": "interaction with Pre Tenure",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A3"
+   ],
+   "statement": "In T1, T1 versus C on O_Hourly_Rate, for interaction with Pre Tenure",
+   "check": "page"
+  },
+  {
+   "quote": "Table A3 Linear Projection of Causal Forest Estimates",
+   "page": 28,
+   "estimand_id": "E_A3_Relative_PreTenure",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Relative_Bid",
+   "subgroup": "interaction with Pre Tenure",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A3"
+   ],
+   "statement": "In T1, T1 versus C on O_Relative_Bid, for interaction with Pre Tenure",
+   "check": "page"
+  },
+  {
+   "quote": "Table A3 Linear Projection of Causal Forest Estimates",
+   "page": 28,
+   "estimand_id": "E_A3_RatingShare_PreTenure",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Overall_Rating_Share",
+   "subgroup": "interaction with Pre Tenure",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A3"
+   ],
+   "statement": "In T1, T1 versus C on O_Overall_Rating_Share, for interaction with Pre Tenure",
+   "check": "page"
+  },
+  {
+   "quote": "Table A3 Linear Projection of Causal Forest Estimates",
+   "page": 28,
+   "estimand_id": "E_A3_Hourly_PreNbrJobs",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Hourly_Rate",
+   "subgroup": "interaction with Pre Nbr Jobs",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A3"
+   ],
+   "statement": "In T1, T1 versus C on O_Hourly_Rate, for interaction with Pre Nbr Jobs",
+   "check": "page"
+  },
+  {
+   "quote": "Table A3 Linear Projection of Causal Forest Estimates",
+   "page": 28,
+   "estimand_id": "E_A3_Relative_PreNbrJobs",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Relative_Bid",
+   "subgroup": "interaction with Pre Nbr Jobs",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A3"
+   ],
+   "statement": "In T1, T1 versus C on O_Relative_Bid, for interaction with Pre Nbr Jobs",
+   "check": "page"
+  },
+  {
+   "quote": "Table A3 Linear Projection of Causal Forest Estimates",
+   "page": 28,
+   "estimand_id": "E_A3_RatingShare_PreNbrJobs",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Overall_Rating_Share",
+   "subgroup": "interaction with Pre Nbr Jobs",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A3"
+   ],
+   "statement": "In T1, T1 versus C on O_Overall_Rating_Share, for interaction with Pre Nbr Jobs",
+   "check": "page"
+  },
+  {
+   "quote": "Table A3 Linear Projection of Causal Forest Estimates",
+   "page": 28,
+   "estimand_id": "E_A3_Hourly_PreHourlyAvgDuration",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Hourly_Rate",
+   "subgroup": "interaction with Pre Hourly Average Duration",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A3"
+   ],
+   "statement": "In T1, T1 versus C on O_Hourly_Rate, for interaction with Pre Hourly Average Duration",
+   "check": "page"
+  },
+  {
+   "quote": "Table A3 Linear Projection of Causal Forest Estimates",
+   "page": 28,
+   "estimand_id": "E_A3_Relative_PreHourlyAvgDuration",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Relative_Bid",
+   "subgroup": "interaction with Pre Hourly Average Duration",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A3"
+   ],
+   "statement": "In T1, T1 versus C on O_Relative_Bid, for interaction with Pre Hourly Average Duration",
+   "check": "page"
+  },
+  {
+   "quote": "Table A3 Linear Projection of Causal Forest Estimates",
+   "page": 28,
+   "estimand_id": "E_A3_RatingShare_PreHourlyAvgDuration",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Overall_Rating_Share",
+   "subgroup": "interaction with Pre Hourly Average Duration",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A3"
+   ],
+   "statement": "In T1, T1 versus C on O_Overall_Rating_Share, for interaction with Pre Hourly Average Duration",
+   "check": "page"
+  },
+  {
+   "quote": "Table A3 Linear Projection of Causal Forest Estimates",
+   "page": 28,
+   "estimand_id": "E_A3_Hourly_PreWinProb",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Hourly_Rate",
+   "subgroup": "interaction with Pre Win Prob",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A3"
+   ],
+   "statement": "In T1, T1 versus C on O_Hourly_Rate, for interaction with Pre Win Prob",
+   "check": "page"
+  },
+  {
+   "quote": "Table A3 Linear Projection of Causal Forest Estimates",
+   "page": 28,
+   "estimand_id": "E_A3_Relative_PreWinProb",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Relative_Bid",
+   "subgroup": "interaction with Pre Win Prob",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A3"
+   ],
+   "statement": "In T1, T1 versus C on O_Relative_Bid, for interaction with Pre Win Prob",
+   "check": "page"
+  },
+  {
+   "quote": "Table A3 Linear Projection of Causal Forest Estimates",
+   "page": 28,
+   "estimand_id": "E_A3_RatingShare_PreWinProb",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Overall_Rating_Share",
+   "subgroup": "interaction with Pre Win Prob",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A3"
+   ],
+   "statement": "In T1, T1 versus C on O_Overall_Rating_Share, for interaction with Pre Win Prob",
+   "check": "page"
+  }
+ ]
+}

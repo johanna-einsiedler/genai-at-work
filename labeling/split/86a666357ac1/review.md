@@ -1,0 +1,1036 @@
+# Split extraction, a trial — Adoption of Generative AI in the Workplace: Increasing and Shifting the Balance of Productivity and Communication Activity (86a666357ac1)
+
+Four passes run 2026-11-17 08:26 with gemini-3.1-pro-preview, prompt version 810861b1ac+afbb8492d2; 145,571 input and 105,476 output tokens, about $1.56. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+
+## a. What the paper estimates
+
+### Tasks
+
+| id | name | description | sample | quote |
+|---|---|---|---|---|
+| T1 | Everyday knowledge work tracked in M365 | Employees' daily work activities recorded via digital trace data in the Microsoft M365 application suite (including apps like Word, Excel, Outlook, Teams), comparing periods before and after the enablement of Microsoft Copilot. | Knowledge workers at 11 international companies. | p. 1 ✓ “In this study, we examine the impact of AI system use on the quantity and nature of information work, as measured by user actions recorded in the Microsoft M365 application suite.” |
+
+### Arms
+
+| id | tasks | reference | control type | label | got | sample | n | n printed in | quote |
+|---|---|---|---|---|---|---|---|---|---|
+| C | T1 | yes | no_ai_concurrent | Control (Later adopters) | No AI access during the observation window (enabled Copilot after the 20-week period). | Users matched on pre-enablement activity and management position. |  |  | p. 4 ✓ “For comparison, we also present results for a control group of users who enabled Copilot after our observation window (post-20 weeks).” |
+| T1 | T1 |  |  | Copilot users (>=100 uses) | Enabled Microsoft Copilot and used it at least 100 times in the first 20 weeks. | Early adopters of Copilot. | 7831 | p. 10 ✓ “In total, we have 40,164 users who are enabled during this time, and 7,831 users used Copilot more than 100 times in the first 20 weeks of adoption.” | p. 4 ✓ “The treatment group consists of users who enabled Copilot and used it at least 100 times during the enablement period.” |
+| T2 | T1 |  |  | Copilot users (>=200 uses) | Enabled Microsoft Copilot and used it at least 200 times in the first 20 weeks. | Early adopters of Copilot. |  |  | p. 5 ✓ “filtering users who used Copilot at least 100, 200, 300, 400, or 500 times within the first 20 weeks after enablement.” |
+| T3 | T1 |  |  | Copilot users (>=300 uses) | Enabled Microsoft Copilot and used it at least 300 times in the first 20 weeks. | Early adopters of Copilot. |  |  | p. 5 ✓ “filtering users who used Copilot at least 100, 200, 300, 400, or 500 times within the first 20 weeks after enablement.” |
+| T4 | T1 |  |  | Copilot users (>=400 uses) | Enabled Microsoft Copilot and used it at least 400 times in the first 20 weeks. | Early adopters of Copilot. |  |  | p. 5 ✓ “filtering users who used Copilot at least 100, 200, 300, 400, or 500 times within the first 20 weeks after enablement.” |
+| T5 | T1 |  |  | Copilot users (>=500 uses) | Enabled Microsoft Copilot and used it at least 500 times in the first 20 weeks. | Early adopters of Copilot. |  |  | p. 5 ✓ “filtering users who used Copilot at least 100, 200, 300, 400, or 500 times within the first 20 weeks after enablement.” |
+
+### Outcomes
+
+| id | measure | unit | better | class | kind | finding type | measured on | how measured | quote |
+|---|---|---|---|---|---|---|---|---|---|
+| O1 | Productivity application action count | count | up | performance | output_count | productivity_time | worker | System logs of user-initiated actions in productivity apps (Word, Excel, PowerPoint). | p. 16 ✓ “using productivity application action count as the dependent variable and enablement/adoption of AI tools as the key independent variable.” |
+| O2 | Communication application action count | count | up | performance | output_count | productivity_time | worker | System logs of user-initiated actions in communication apps (Outlook, Teams). | p. 19 ✓ “using communication application action count as the dependent variable and enablement/adoption of AI tools as the key independent variable.” |
+| O3 | Productivity application action count ratio | ratio | neutral | behaviour |  | task_shift | worker | Number of actions in productivity apps divided by total actions in both productivity and communication apps. | p. 21 ✓ “using the ratio of productivity application action count as the dependent variable and enablement/adoption of AI tools as the key independent variable.” |
+| O4 | Top weekly actions in Word | percentage increase | neutral | behaviour |  | task_shift | worker | System logs of specific actions in Word. | p. 7 ✓ “Percentage increase in the top weekly actions in Word, representing changes in human activity within productivity applications.” |
+| O5 | Top weekly actions in Outlook | percentage increase | neutral | behaviour |  | task_shift | worker | System logs of specific actions in Outlook. | p. 7 ✓ “Percentage increase in the top weekly actions in Outlook, representing changes in human activity within communication applications.” |
+| O6 | Number of small group emails sent | count | neutral | performance | output_count | productivity_time | worker | System logs of emails sent with fewer than 10 recipients. | p. 6 ✓ “there is a significant decrease in 4.7% (p <0.05) in the number of small group emails sent” |
+| O7 | Number of unique recipients for small group emails | count | neutral | behaviour |  | other | worker | System logs of unique users emailed in small group emails. | p. 6 ✓ “1.6% (p<0.05) in the number of unique users” |
+| O8 | Rounds of email conversation | count | neutral | performance | output_count | productivity_time | worker | System logs of email exchange rounds. | p. 6 ✓ “and 2.1% (p<0.05) in rounds of email conversation for users who use Copilot at least 100 times.” |
+| O10 | Total emails sent | count | neutral | performance | output_count | productivity_time | worker | System logs of all emails sent, including group emails and calendar invites. | p. 6 ✓ “After the adoption of AI, while we observe no significant effect (p<0.05) in total emails sent” |
+
+### Estimands
+
+| id | task | arm vs ref | outcome | subgroup | horizon | contrast | estimand type | exhibits | statement | quote |
+|---|---|---|---|---|---|---|---|---|---|---|
+| E1 | T1 | T1 vs C | O1 | full sample |  | ai_vs_no_ai |  | Table S1, Figure 1, Figure 2 | In Everyday knowledge work tracked in M365, Copilot users (>=100 uses) versus Control (Later adopters) on Productivity application action count. | p. 4 ✓ “Using a DiD design, we observe a 21.2% increase (p<0.05) weekly compared with propensity score-matched users who gain enablement after week 20, among users who used Copilot at least 100 times.” |
+| E2 | T1 | T2 vs C | O1 | full sample |  | ai_vs_no_ai |  | Table S2, Figure 2 | In Everyday knowledge work tracked in M365, Copilot users (>=200 uses) versus Control (Later adopters) on Productivity application action count. | p. 5 ✓ “users who adopt Copilot more than 100 to 500 times receive a 21.2% to 27.0% increase, respectively (see Tables S1–S5 in the SI).” |
+| E3 | T1 | T3 vs C | O1 | full sample |  | ai_vs_no_ai |  | Table S3, Figure 2 | In Everyday knowledge work tracked in M365, Copilot users (>=300 uses) versus Control (Later adopters) on Productivity application action count. | p. 5 ✓ “users who adopt Copilot more than 100 to 500 times receive a 21.2% to 27.0% increase, respectively (see Tables S1–S5 in the SI).” |
+| E4 | T1 | T4 vs C | O1 | full sample |  | ai_vs_no_ai |  | Table S4, Figure 2 | In Everyday knowledge work tracked in M365, Copilot users (>=400 uses) versus Control (Later adopters) on Productivity application action count. | p. 5 ✓ “users who adopt Copilot more than 100 to 500 times receive a 21.2% to 27.0% increase, respectively (see Tables S1–S5 in the SI).” |
+| E5 | T1 | T5 vs C | O1 | full sample |  | ai_vs_no_ai |  | Table S5, Figure 2 | In Everyday knowledge work tracked in M365, Copilot users (>=500 uses) versus Control (Later adopters) on Productivity application action count. | p. 5 ✓ “users who adopt Copilot more than 100 to 500 times receive a 21.2% to 27.0% increase, respectively (see Tables S1–S5 in the SI).” |
+| E6 | T1 | T1 vs C | O2 | full sample |  | ai_vs_no_ai |  | Table S6, Figure 1, Figure 2 | In Everyday knowledge work tracked in M365, Copilot users (>=100 uses) versus Control (Later adopters) on Communication application action count. | p. 4 ✓ “in the DiD design, we see a 7.1% (p<0.05) weekly increase compared with users who gain enablement after week 20.” |
+| E7 | T1 | T2 vs C | O2 | full sample |  | ai_vs_no_ai |  | Table S7, Figure 2 | In Everyday knowledge work tracked in M365, Copilot users (>=200 uses) versus Control (Later adopters) on Communication application action count. | p. 5 ✓ “when Copilot use increases from 100 to 500 times, Copilot users receive a 7.1% to 13.0% increase (see Tables S6–S10 in the SI).” |
+| E8 | T1 | T3 vs C | O2 | full sample |  | ai_vs_no_ai |  | Table S8, Figure 2 | In Everyday knowledge work tracked in M365, Copilot users (>=300 uses) versus Control (Later adopters) on Communication application action count. | p. 5 ✓ “when Copilot use increases from 100 to 500 times, Copilot users receive a 7.1% to 13.0% increase (see Tables S6–S10 in the SI).” |
+| E9 | T1 | T4 vs C | O2 | full sample |  | ai_vs_no_ai |  | Table S9, Figure 2 | In Everyday knowledge work tracked in M365, Copilot users (>=400 uses) versus Control (Later adopters) on Communication application action count. | p. 5 ✓ “when Copilot use increases from 100 to 500 times, Copilot users receive a 7.1% to 13.0% increase (see Tables S6–S10 in the SI).” |
+| E10 | T1 | T5 vs C | O2 | full sample |  | ai_vs_no_ai |  | Table S10, Figure 2 | In Everyday knowledge work tracked in M365, Copilot users (>=500 uses) versus Control (Later adopters) on Communication application action count. | p. 5 ✓ “when Copilot use increases from 100 to 500 times, Copilot users receive a 7.1% to 13.0% increase (see Tables S6–S10 in the SI).” |
+| E11 | T1 | T1 vs C | O3 | full sample |  | ai_vs_no_ai |  | Table S11, Figure 1, Figure 2 | In Everyday knowledge work tracked in M365, Copilot users (>=100 uses) versus Control (Later adopters) on Productivity application action count ratio. | p. 5 ✓ “In the DiD model, we observe a 1.4% shift toward productivity action (see Table S11 in the SI).” |
+| E12 | T1 | T2 vs C | O3 | full sample |  | ai_vs_no_ai |  | Table S12, Figure 2 | In Everyday knowledge work tracked in M365, Copilot users (>=200 uses) versus Control (Later adopters) on Productivity application action count ratio. | p. 5 ✓ “Altogether, the shift toward the productivity action ratio is from 1.4% to 2.1% (see Tables S11–S15 in the SI).” |
+| E13 | T1 | T3 vs C | O3 | full sample |  | ai_vs_no_ai |  | Table S13, Figure 2 | In Everyday knowledge work tracked in M365, Copilot users (>=300 uses) versus Control (Later adopters) on Productivity application action count ratio. | p. 5 ✓ “Altogether, the shift toward the productivity action ratio is from 1.4% to 2.1% (see Tables S11–S15 in the SI).” |
+| E14 | T1 | T4 vs C | O3 | full sample |  | ai_vs_no_ai |  | Table S14, Figure 2 | In Everyday knowledge work tracked in M365, Copilot users (>=400 uses) versus Control (Later adopters) on Productivity application action count ratio. | p. 5 ✓ “Altogether, the shift toward the productivity action ratio is from 1.4% to 2.1% (see Tables S11–S15 in the SI).” |
+| E15 | T1 | T5 vs C | O3 | full sample |  | ai_vs_no_ai |  | Table S15, Figure 2 | In Everyday knowledge work tracked in M365, Copilot users (>=500 uses) versus Control (Later adopters) on Productivity application action count ratio. | p. 5 ✓ “Altogether, the shift toward the productivity action ratio is from 1.4% to 2.1% (see Tables S11–S15 in the SI).” |
+| E16 | T1 | T1 vs C | O4 | full sample |  | ai_vs_no_ai |  | Figure 3 | In Everyday knowledge work tracked in M365, Copilot users (>=100 uses) versus Control (Later adopters) on Top weekly actions in Word. | p. 7 ✓ “Percentage increase in the top weekly actions in Word, representing changes in human activity within productivity applications.” |
+| E17 | T1 | T1 vs C | O5 | full sample |  | ai_vs_no_ai |  | Figure 3 | In Everyday knowledge work tracked in M365, Copilot users (>=100 uses) versus Control (Later adopters) on Top weekly actions in Outlook. | p. 7 ✓ “Percentage increase in the top weekly actions in Outlook, representing changes in human activity within communication applications.” |
+| E18 | T1 | T1 vs C | O6 | full sample |  | ai_vs_no_ai |  | Figure 3 | In Everyday knowledge work tracked in M365, Copilot users (>=100 uses) versus Control (Later adopters) on Number of small group emails sent. | p. 6 ✓ “there is a significant decrease in 4.7% (p <0.05) in the number of small group emails sent, 1.6% (p<0.05) in the number of unique users, and 2.1% (p<0.05) in rounds of email conversation” |
+| E19 | T1 | T1 vs C | O7 | full sample |  | ai_vs_no_ai |  | Figure 3 | In Everyday knowledge work tracked in M365, Copilot users (>=100 uses) versus Control (Later adopters) on Number of unique recipients for small group emails. | p. 6 ✓ “there is a significant decrease in 4.7% (p <0.05) in the number of small group emails sent, 1.6% (p<0.05) in the number of unique users, and 2.1% (p<0.05) in rounds of email conversation” |
+| E20 | T1 | T1 vs C | O8 | full sample |  | ai_vs_no_ai |  | Figure 3 | In Everyday knowledge work tracked in M365, Copilot users (>=100 uses) versus Control (Later adopters) on Rounds of email conversation. | p. 6 ✓ “there is a significant decrease in 4.7% (p <0.05) in the number of small group emails sent, 1.6% (p<0.05) in the number of unique users, and 2.1% (p<0.05) in rounds of email conversation” |
+| E21a | T1 | T1 vs C | O5 | Summarization prompt dose |  | ai_vs_no_ai |  | Figure 4 | In Everyday knowledge work tracked in M365, Copilot users (>=100 uses) versus Control (Later adopters) on Top weekly actions in Outlook, for Summarization prompt dose. | p. 8 ✓ “Association between summarization prompt usage counts and the top five Outlook actions.” |
+| E21b | T1 | T1 vs C | O5 | Suggested-reply prompt dose |  | ai_vs_no_ai |  | Figure 4 | In Everyday knowledge work tracked in M365, Copilot users (>=100 uses) versus Control (Later adopters) on Top weekly actions in Outlook, for Suggested-reply prompt dose. | p. 8 ✓ “Association between suggested-reply prompt usage counts and the top five Outlook actions.” |
+| E22 | T1 | T1 vs C | O10 | full sample |  | ai_vs_no_ai |  |  | In Everyday knowledge work tracked in M365, Copilot users (>=100 uses) versus Control (Later adopters) on Total emails sent. | p. 6 ✓ “After the adoption of AI, while we observe no significant effect (p<0.05) in total emails sent (including all group emails or calendar invites)” |
+
+## b. The exhibits as printed
+
+### Table S1 (p. 16) — Table S1: OLS regression with Results from the Difference-in-Differences design and Ordinary Least Squares regression, using productivity application action count as the dependent variable and enablement/adoption of AI tools as the key independent variable.
+
+Cells found on the page: 60/60 (table_cells).
+
+| Dep. V ariable:Productitity Application ActionCount | coef | std err | t | P>|t| | [0.025 | 0.975] |
+|---|---|---|---|---|---|---|
+| Intercept | 4.2004 | 0.013 | 323.729 | 0.000 | 4.175 | 4.226 |
+| T enant1 | 2.2122 | 0.015 | 144.005 | 0.000 | 2.182 | 2.242 |
+| T enant2 | 1.4142 | 0.018 | 78.241 | 0.000 | 1.379 | 1.450 |
+| T enant3 | 0.6189 | 0.015 | 41.248 | 0.000 | 0.590 | 0.648 |
+| T enant4 | 1.3089 | 0.014 | 92.692 | 0.000 | 1.281 | 1.337 |
+| T enant5 | 2.1161 | 0.024 | 89.588 | 0.000 | 2.070 | 2.162 |
+| T enant6 | 2.2670 | 0.013 | 177.127 | 0.000 | 2.242 | 2.292 |
+| T enant7 | 1.4636 | 0.016 | 90.066 | 0.000 | 1.432 | 1.495 |
+| T enant8 | 1.3904 | 0.014 | 99.437 | 0.000 | 1.363 | 1.418 |
+| T enant9 | 1.8018 | 0.012 | 145.190 | 0.000 | 1.777 | 1.826 |
+| T enant10 | 1.8695 | 0.014 | 131.215 | 0.000 | 1.842 | 1.897 |
+| D | 0.2546 | 0.010 | 25.287 | 0.000 | 0.235 | 0.274 |
+| T | 0.0543 | 0.012 | 4.552 | 0.000 | 0.031 | 0.078 |
+| D T | 0.2127 | 0.012 | 17.488 | 0.000 | 0.189 | 0.237 |
+| week | 0.0013 | 0.001 | 2.451 | 0.014 | 0.000 | 0.002 |
+| No. Observations: | 473733 | Model: | OLS | Method: | Least Squares |  |
+| Df Residuals: | 473718 | Df Model: | 14 | Covariance Type: | nonrobust |  |
+| R-squared: | 0.102 | Adj. R-squared: | 0.102 | F-statistic: | 3856.0 |  |
+| Prob (F-statistic): | 0.000 | Log-Likelihood: | -9.8727e+05 | AIC: | 1.975e+06 |  |
+| BIC: | 1.975e+06 | Omnibus: | 105083.353 | Prob(Omnibus): | 0.000 |  |
+| Skew: | -1.313 | Kurtosis: | 5.041 | Durbin-W atson: | 1.095 |  |
+| Jarque-Bera (JB): | 218396.013 | Prob(JB): | 0.000 | Cond. No: | 137 |  |
+
+*Notes:* The sample includes only human-triggered actions (AI-triggered actions excluded). In the model, D denotes the treatment indicator (with the treatment group defined as users who generated at least 100 Gen-AI inputs within the first 20 weeks of Gen-AI enablement), T denotes the post-enablement time period, and D×T represents the treatment effect. week corresponds to the number of weeks relative to the enablement event.
+
+### Table S2 (p. 17) — Table S2: OLS regression with Results from the Difference-in-Differences design and Ordinary Least Squares regression, using productivity application action count as the dependent variable and enablement/adoption of AI tools as the key independent variable.
+
+Cells found on the page: 60/60 (table_cells).
+
+| Dep. V ariable:Productitity Application ActionCount | coef | std err | t | P>|t| | [0.025 | 0.975] |
+|---|---|---|---|---|---|---|
+| Intercept | 4.1810 | 0.017 | 241.363 | 0.000 | 4.147 | 4.215 |
+| T enant1 | 2.2532 | 0.021 | 106.223 | 0.000 | 2.212 | 2.295 |
+| T enant2 | 1.5253 | 0.031 | 49.658 | 0.000 | 1.465 | 1.585 |
+| T enant3 | 0.7757 | 0.021 | 37.060 | 0.000 | 0.735 | 0.817 |
+| T enant4 | 1.3975 | 0.019 | 72.725 | 0.000 | 1.360 | 1.435 |
+| T enant5 | 2.2126 | 0.037 | 60.099 | 0.000 | 2.140 | 2.285 |
+| T enant6 | 2.3170 | 0.017 | 137.700 | 0.000 | 2.284 | 2.350 |
+| T enant7 | 1.5054 | 0.022 | 68.413 | 0.000 | 1.462 | 1.548 |
+| T enant8 | 1.4344 | 0.019 | 75.156 | 0.000 | 1.397 | 1.472 |
+| T enant9 | 1.8929 | 0.016 | 115.409 | 0.000 | 1.861 | 1.925 |
+| T enant10 | 1.8767 | 0.019 | 97.075 | 0.000 | 1.839 | 1.915 |
+| D | 0.2519 | 0.014 | 17.430 | 0.000 | 0.224 | 0.280 |
+| T | 0.0358 | 0.017 | 2.091 | 0.037 | 0.002 | 0.069 |
+| D T | 0.2542 | 0.017 | 14.554 | 0.000 | 0.220 | 0.288 |
+| week | 0.0037 | 0.001 | 4.824 | 0.000 | 0.002 | 0.005 |
+| No. Observations: | 226277 | Model: | OLS | Method: | Least Squares |  |
+| Df Residuals: | 226262 | Df Model: | 14 | Covariance Type: | nonrobust |  |
+| R-squared: | 0.114 | Adj. R-squared: | 0.114 | F-statistic: | 2088.0 |  |
+| Prob (F-statistic): | 0.000 | Log-Likelihood: | -4.6990e+05 | AIC: | 9.398e+05 |  |
+| BIC: | 9.400e+05 | Omnibus: | 52190.256 | Prob(Omnibus): | 0.000 |  |
+| Skew: | -1.340 | Kurtosis: | 5.195 | Durbin-W atson: | 1.099 |  |
+| Jarque-Bera (JB): | 113175.896 | Prob(JB): | 0.000 | Cond. No.: | 127 |  |
+
+*Notes:* The sample includes only human-triggered actions (AI-triggered actions excluded). In the model, D denotes the treatment indicator (with the treatment group defined as users who generated at least 200 Gen-AI inputs within the first 20 weeks of Gen-AI enablement), T denotes the post-enablement time period, and D×T represents the treatment effect. week corresponds to the number of weeks relative to the enablement event.
+
+### Table S3 (p. 17) — Table S3: OLS regression with Results from the Difference-in-Differences design and Ordinary Least Squares regression, using productivity application action count as the dependent variable and enablement/adoption of AI tools as the key independent variable.
+
+Cells found on the page: 60/60 (table_cells).
+
+| Dep. V ariable:Productitity Application ActionCount | coef | std err | t | P>|t| | [0.025 | 0.975] |
+|---|---|---|---|---|---|---|
+| Intercept | 4.1897 | 0.022 | 189.558 | 0.000 | 4.146 | 4.233 |
+| T enant1 | 2.2619 | 0.027 | 82.353 | 0.000 | 2.208 | 2.316 |
+| T enant2 | 1.6935 | 0.046 | 36.942 | 0.000 | 1.604 | 1.783 |
+| T enant3 | 0.7085 | 0.027 | 26.637 | 0.000 | 0.656 | 0.761 |
+| T enant4 | 1.4255 | 0.024 | 58.871 | 0.000 | 1.378 | 1.473 |
+| T enant5 | 2.3379 | 0.058 | 40.392 | 0.000 | 2.225 | 2.451 |
+| T enant6 | 2.3439 | 0.021 | 110.668 | 0.000 | 2.302 | 2.385 |
+| T enant7 | 1.5758 | 0.029 | 54.592 | 0.000 | 1.519 | 1.632 |
+| T enant8 | 1.4407 | 0.024 | 59.125 | 0.000 | 1.393 | 1.488 |
+| T enant9 | 1.8793 | 0.021 | 89.460 | 0.000 | 1.838 | 1.920 |
+| T enant10 | 1.9123 | 0.025 | 75.556 | 0.000 | 1.863 | 1.962 |
+| D | 0.2808 | 0.019 | 14.866 | 0.000 | 0.244 | 0.318 |
+| T | 0.0289 | 0.022 | 1.289 | 0.197 | -0.015 | 0.073 |
+| D T | 0.2534 | 0.023 | 11.098 | 0.000 | 0.209 | 0.298 |
+| week | 0.0046 | 0.001 | 4.570 | 0.000 | 0.003 | 0.007 |
+| No. Observations: | 133456 | Model: | OLS | Method: | Least Squares |  |
+| Df Residuals: | 133441 | Df Model: | 14 | Covariance Type: | nonrobust |  |
+| R-squared: | 0.123 | Adj. R-squared: | 0.123 | F-statistic: | 1341.0 |  |
+| Prob (F-statistic): | 0.000 | Log-Likelihood: | -2.7768e+05 | AIC: | 5.554e+05 |  |
+| BIC: | 5.555e+05 | Omnibus: | 30788.623 | Prob(Omnibus): | 0.000 |  |
+| Skew: | -1.342 | Kurtosis: | 5.187 | Durbin-W atson: | 1.086 |  |
+| Jarque-Bera (JB): | 66633.487 | Prob(JB): | 0.000 | Cond. No.: | 129 |  |
+
+*Notes:* The sample includes only human-triggered actions (AI-triggered actions excluded). In the model, D denotes the treatment indicator (with the treatment group defined as users who generated at least 300 Gen-AI inputs within the first 20 weeks of Gen-AI enablement), T denotes the post-enablement time period, and D×T represents the treatment effect. week corresponds to the number of weeks relative to the enablement event.
+
+### Table S4 (p. 18) — Table S4: OLS regression with Results from the Difference-in-Differences design and Ordinary Least Squares regression, using productivity application action count as the dependent variable and enablement/adoption of AI tools as the key independent variable.
+
+Cells found on the page: 60/60 (table_cells).
+
+| Dep. V ariable:Productitity Application ActionCount | coef | std err | t | P>|t| | [0.025 | 0.975] |
+|---|---|---|---|---|---|---|
+| Intercept | 4.1763 | 0.026 | 158.358 | 0.000 | 4.125 | 4.228 |
+| T enant1 | 2.3110 | 0.033 | 69.070 | 0.000 | 2.245 | 2.377 |
+| T enant2 | 1.8697 | 0.060 | 31.028 | 0.000 | 1.752 | 1.988 |
+| T enant3 | 0.7110 | 0.032 | 22.172 | 0.000 | 0.648 | 0.774 |
+| T enant4 | 1.4375 | 0.029 | 48.960 | 0.000 | 1.380 | 1.495 |
+| T enant5 | 2.4374 | 0.078 | 31.247 | 0.000 | 2.285 | 2.590 |
+| T enant6 | 2.3152 | 0.025 | 92.589 | 0.000 | 2.266 | 2.364 |
+| T enant7 | 1.5896 | 0.036 | 44.713 | 0.000 | 1.520 | 1.659 |
+| T enant8 | 1.4298 | 0.030 | 48.249 | 0.000 | 1.372 | 1.488 |
+| T enant9 | 1.9028 | 0.025 | 75.926 | 0.000 | 1.854 | 1.952 |
+| T enant10 | 1.9888 | 0.031 | 64.443 | 0.000 | 1.928 | 2.049 |
+| D | 0.2966 | 0.024 | 12.561 | 0.000 | 0.250 | 0.343 |
+| T | 0.0270 | 0.028 | 0.962 | 0.336 | -0.028 | 0.082 |
+| D T | 0.2731 | 0.029 | 9.568 | 0.000 | 0.217 | 0.329 |
+| week | 0.0059 | 0.001 | 4.699 | 0.000 | 0.003 | 0.008 |
+| No. Observations: | 87407 | Model: | OLS | Method: | Least Squares |  |
+| Df Residuals: | 87392 | Df Model: | 14 | Covariance Type: | nonrobust |  |
+| R-squared: | 0.132 | Adj. R-squared: | 0.132 | F-statistic: | 950.7 |  |
+| Prob (F-statistic): | 0.000 | Log-Likelihood: | -1.8288e+05 | AIC: | 3.658e+05 |  |
+| BIC: | 3.659e+05 | Omnibus: | 19787.534 | Prob(Omnibus): | 0.000 |  |
+| Skew: | -1.327 | Kurtosis: | 5.122 | Durbin-W atson: | 1.070 |  |
+| Jarque-Bera (JB): | 42036.421 | Prob(JB): | 0.000 | Cond. No.: | 129 |  |
+
+*Notes:* The sample includes only human-triggered actions (AI-triggered actions excluded). In the model, D denotes the treatment indicator (with the treatment group defined as users who generated at least 400 Gen-AI inputs within the first 20 weeks of Gen-AI enablement), T denotes the post-enablement time period, and D×T represents the treatment effect. week corresponds to the number of weeks relative to the enablement event.
+
+### Table S5 (p. 18) — Table S5: OLS regression with Results from the Difference-in-Differences design and Ordinary Least Squares regression, using productivity application action count as the dependent variable and enablement/adoption of AI tools as the key independent variable.
+
+Cells found on the page: 60/60 (table_cells).
+
+| Dep. V ariable:Productitity Application ActionCount | coef | std err | t | P>|t| | [0.025 | 0.975] |
+|---|---|---|---|---|---|---|
+| Intercept | 4.2202 | 0.032 | 131.692 | 0.000 | 4.157 | 4.283 |
+| T enant1 | 2.3425 | 0.041 | 57.130 | 0.000 | 2.262 | 2.423 |
+| T enant2 | 1.8124 | 0.080 | 22.522 | 0.000 | 1.655 | 1.970 |
+| T enant3 | 0.7317 | 0.039 | 18.834 | 0.000 | 0.656 | 0.808 |
+| T enant4 | 1.3777 | 0.035 | 39.535 | 0.000 | 1.309 | 1.446 |
+| T enant5 | 2.4929 | 0.092 | 27.234 | 0.000 | 2.313 | 2.672 |
+| T enant6 | 2.3039 | 0.030 | 76.921 | 0.000 | 2.245 | 2.363 |
+| T enant7 | 1.6128 | 0.047 | 34.541 | 0.000 | 1.521 | 1.704 |
+| T enant8 | 1.5502 | 0.037 | 42.414 | 0.000 | 1.479 | 1.622 |
+| T enant9 | 1.9005 | 0.030 | 62.374 | 0.000 | 1.841 | 1.960 |
+| T enant10 | 1.9124 | 0.037 | 51.127 | 0.000 | 1.839 | 1.986 |
+| D | 0.2692 | 0.028 | 9.562 | 0.000 | 0.214 | 0.324 |
+| T | 0.0194 | 0.033 | 0.579 | 0.563 | -0.046 | 0.085 |
+| D T | 0.2703 | 0.034 | 7.941 | 0.000 | 0.204 | 0.337 |
+| week | 0.0053 | 0.002 | 3.509 | 0.000 | 0.002 | 0.008 |
+| No. Observations: | 61375 | Model: | OLS | Method: | Least Squares |  |
+| Df Residuals: | 61360 | Df Model: | 14 | Covariance Type: | nonrobust |  |
+| R-squared: | 0.127 | Adj. R-squared: | 0.127 | F-statistic: | 638.8 |  |
+| Prob (F-statistic): | 0.000 | Log-Likelihood: | -1.2835e+05 | AIC: | 2.567e+05 |  |
+| BIC: | 2.569e+05 | Omnibus: | 14510.173 | Prob(Omnibus): | 0.000 |  |
+| Skew: | -1.365 | Kurtosis: | 5.246 | Durbin-W atson: | 1.069 |  |
+| Jarque-Bera (JB): | 31957.309 | Prob(JB): | 0.000 | Cond. No.: | 131 |  |
+
+*Notes:* The sample includes only human-triggered actions (AI-triggered actions excluded). In the model, D denotes the treatment indicator (with the treatment group defined as users who generated at least 500 Gen-AI inputs within the first 20 weeks of Gen-AI enablement), T denotes the post-enablement time period, and D×T represents the treatment effect. week corresponds to the number of weeks relative to the enablement event.
+
+### Table S6 (p. 19) — Table S6: OLS regression with Results from the Difference-in-Differences design and Ordinary Least Squares regression, using communication application action count as the dependent variable and enablement/adoption of AI tools as the key independent variable.
+
+Cells found on the page: 60/60 (table_cells).
+
+| Dep. V ariable:Communication Application ActionCount | coef | std err | t | P>|t| | [0.025 | 0.975] |
+|---|---|---|---|---|---|---|
+| Intercept | 8.0868 | 0.007 | 1229.850 | 0.000 | 8.074 | 8.100 |
+| T enant1 | -0.2121 | 0.008 | -27.201 | 0.000 | -0.227 | -0.197 |
+| T enant2 | -0.2991 | 0.009 | -32.508 | 0.000 | -0.317 | -0.281 |
+| T enant3 | -0.9319 | 0.008 | -122.351 | 0.000 | -0.947 | -0.917 |
+| T enant4 | -0.7450 | 0.007 | -104.456 | 0.000 | -0.759 | -0.731 |
+| T enant5 | -0.3554 | 0.012 | -29.629 | 0.000 | -0.379 | -0.332 |
+| T enant6 | -0.4618 | 0.006 | -71.122 | 0.000 | -0.475 | -0.449 |
+| T enant7 | -0.1690 | 0.008 | -20.534 | 0.000 | -0.185 | -0.153 |
+| T enant8 | -0.4402 | 0.007 | -61.917 | 0.000 | -0.454 | -0.426 |
+| T enant9 | -0.0608 | 0.006 | -9.651 | 0.000 | -0.073 | -0.048 |
+| T enant10 | -0.1989 | 0.007 | -27.512 | 0.000 | -0.213 | -0.185 |
+| D | 0.0934 | 0.005 | 18.316 | 0.000 | 0.083 | 0.103 |
+| T | -0.0093 | 0.006 | -1.535 | 0.125 | -0.021 | 0.003 |
+| D T | 0.0711 | 0.006 | 11.528 | 0.000 | 0.059 | 0.083 |
+| week | -0.0089 | 0.000 | -32.589 | 0.000 | -0.009 | -0.008 |
+| No. Observations: | 474471 | Model: | OLS | Method: | Least Squares |  |
+| Df Residuals: | 474456 | Df Model: | 14 | Covariance Type: | nonrobust |  |
+| R-squared: | 0.080 | Adj. R-squared: | 0.080 | F-statistic: | 2966.0 |  |
+| Prob (F-statistic): | 0.000 | Log-Likelihood: | -6.6722e+05 | AIC: | 1.334e+06 |  |
+| BIC: | 1.335e+06 | Omnibus: | 283450.705 | Prob(Omnibus): | 0.000 |  |
+| Skew: | -2.638 | Kurtosis: | 16.189 | Durbin-W atson: | 1.033 |  |
+| Jarque-Bera (JB): | 3989180.034 | Prob(JB): | 0.000 | Cond. No.: | 137 |  |
+
+*Notes:* The sample includes only human-triggered actions (AI-triggered actions excluded). In the model, D denotes the treatment indicator (with the treatment group defined as users who generated at least 100 Gen-AI inputs within the first 20 weeks of Gen-AI enablement), T denotes the post-enablement time period, and D×T represents the treatment effect. week corresponds to the number of weeks relative to the enablement event.
+
+### Table S7 (p. 19) — Table S7: OLS regression with Results from the Difference-in-Differences design and Ordinary Least Squares regression, using communication application action count as the dependent variable and enablement/adoption of AI tools as the key independent variable.
+
+Cells found on the page: 60/60 (table_cells).
+
+| Dep. V ariable:Communication Application ActionCount | coef | std err | t | P>|t| | [0.025 | 0.975] |
+|---|---|---|---|---|---|---|
+| Intercept | 8.0934 | 0.009 | 923.365 | 0.000 | 8.076 | 8.111 |
+| T enant1 | -0.2109 | 0.011 | -19.631 | 0.000 | -0.232 | -0.190 |
+| T enant2 | -0.2382 | 0.016 | -15.272 | 0.000 | -0.269 | -0.208 |
+| T enant3 | -0.9030 | 0.011 | -85.133 | 0.000 | -0.924 | -0.882 |
+| T enant4 | -0.7479 | 0.010 | -77.231 | 0.000 | -0.767 | -0.729 |
+| T enant5 | -0.2710 | 0.019 | -14.507 | 0.000 | -0.308 | -0.234 |
+| T enant6 | -0.4449 | 0.009 | -52.173 | 0.000 | -0.462 | -0.428 |
+| T enant7 | -0.1815 | 0.011 | -16.293 | 0.000 | -0.203 | -0.160 |
+| T enant8 | -0.4226 | 0.010 | -43.555 | 0.000 | -0.442 | -0.404 |
+| T enant9 | -0.0472 | 0.008 | -5.674 | 0.000 | -0.063 | -0.031 |
+| T enant10 | -0.2126 | 0.010 | -21.695 | 0.000 | -0.232 | -0.193 |
+| D | 0.0936 | 0.007 | 12.816 | 0.000 | 0.079 | 0.108 |
+| T | -0.0092 | 0.009 | -1.057 | 0.291 | -0.026 | 0.008 |
+| D T | 0.0923 | 0.009 | 10.442 | 0.000 | 0.075 | 0.110 |
+| week | -0.0095 | 0.000 | -24.205 | 0.000 | -0.010 | -0.009 |
+| No. Observations: | 226742 | Model: | OLS | Method: | Least Squares |  |
+| Df Residuals: | 226727 | Df Model: | 14 | Covariance Type: | nonrobust |  |
+| R-squared: | 0.081 | Adj. R-squared: | 0.081 | F-statistic: | 1428.0 |  |
+| Prob (F-statistic): | 0.000 | Log-Likelihood: | -3.1685e+05 | AIC: | 6.337e+05 |  |
+| BIC: | 6.339e+05 | Omnibus: | 138253.059 | Prob(Omnibus): | 0.000 |  |
+| Skew: | -2.696 | Kurtosis: | 16.651 | Durbin-W atson: | 1.056 |  |
+| Jarque-Bera (JB): | 2035259.083 | Prob(JB): | 0.000 | Cond. No.: | 127 |  |
+
+*Notes:* The sample includes only human-triggered actions (AI-triggered actions excluded). In the model, D denotes the treatment indicator (with the treatment group defined as users who generated at least 200 Gen-AI inputs within the first 20 weeks of Gen-AI enablement), T denotes the post-enablement time period, and D×T represents the treatment effect. week corresponds to the number of weeks relative to the enablement event.
+
+### Table S8 (p. 20) — Table S8: OLS regression with Results from the Difference-in-Differences design and Ordinary Least Squares regression, using communication application action count as the dependent variable and enablement/adoption of AI tools as the key independent variable.
+
+Cells found on the page: 60/60 (table_cells).
+
+| Dep. V ariable:Communication Application ActionCount | coef | std err | t | P>|t| | [0.025 | 0.975] |
+|---|---|---|---|---|---|---|
+| Intercept | 8.0672 | 0.011 | 727.073 | 0.000 | 8.045 | 8.089 |
+| T enant1 | -0.2038 | 0.014 | -14.749 | 0.000 | -0.231 | -0.177 |
+| T enant2 | -0.1779 | 0.023 | -7.671 | 0.000 | -0.223 | -0.132 |
+| T enant3 | -0.8371 | 0.013 | -62.591 | 0.000 | -0.863 | -0.811 |
+| T enant4 | -0.6754 | 0.012 | -55.768 | 0.000 | -0.699 | -0.652 |
+| T enant5 | -0.2232 | 0.029 | -7.657 | 0.000 | -0.280 | -0.166 |
+| T enant6 | -0.3997 | 0.011 | -37.542 | 0.000 | -0.421 | -0.379 |
+| T enant7 | -0.1057 | 0.014 | -7.294 | 0.000 | -0.134 | -0.077 |
+| T enant8 | -0.3963 | 0.012 | -32.227 | 0.000 | -0.420 | -0.372 |
+| T enant9 | 0.0000 | 0.011 | 0.000 | 1.000 | -0.021 | 0.021 |
+| T enant10 | -0.1564 | 0.013 | -12.283 | 0.000 | -0.181 | -0.131 |
+| D | 0.1017 | 0.009 | 10.725 | 0.000 | 0.083 | 0.120 |
+| T | -0.0168 | 0.011 | -1.491 | 0.136 | -0.039 | 0.005 |
+| D T | 0.1117 | 0.011 | 9.742 | 0.000 | 0.089 | 0.134 |
+| week | -0.0102 | 0.001 | -20.114 | 0.000 | -0.011 | -0.009 |
+| No. Observations: | 133743 | Model: | OLS | Method: | Least Squares |  |
+| Df Residuals: | 133728 | Df Model: | 14 | Covariance Type: | nonrobust |  |
+| R-squared: | 0.081 | Adj. R-squared: | 0.081 | F-statistic: | 842.9 |  |
+| Prob (F-statistic): | 0.000 | Log-Likelihood: | -1.8648e+05 | AIC: | 3.730e+05 |  |
+| BIC: | 3.731e+05 | Omnibus: | 79574.794 | Prob(Omnibus): | 0.000 |  |
+| Skew: | -2.629 | Kurtosis: | 16.038 | Durbin-W atson: | 1.059 |  |
+| Jarque-Bera (JB): | 1101348.527 | Prob(JB): | 0.000 | Cond. No.: | 129 |  |
+
+*Notes:* The sample includes only human-triggered actions (AI-triggered actions excluded). In the model, D denotes the treatment indicator (with the treatment group defined as users who generated at least 300 Gen-AI inputs within the first 20 weeks of Gen-AI enablement), T denotes the post-enablement time period, and D×T represents the treatment effect. week corresponds to the number of weeks relative to the enablement event.
+
+### Table S9 (p. 20) — Table S9: OLS regression with Results from the Difference-in-Differences design and Ordinary Least Squares regression, using communication application action count as the dependent variable and enablement/adoption of AI tools as the key independent variable.
+
+Cells found on the page: 60/60 (table_cells).
+
+| Dep. V ariable:Communication Application ActionCount | coef | std err | t | P>|t| | [0.025 | 0.975] |
+|---|---|---|---|---|---|---|
+| Intercept | 8.0964 | 0.013 | 615.100 | 0.000 | 8.071 | 8.122 |
+| T enant1 | -0.2677 | 0.017 | -15.990 | 0.000 | -0.301 | -0.235 |
+| T enant2 | -0.2278 | 0.030 | -7.524 | 0.000 | -0.287 | -0.168 |
+| T enant3 | -0.8897 | 0.016 | -55.456 | 0.000 | -0.921 | -0.858 |
+| T enant4 | -0.7961 | 0.015 | -54.535 | 0.000 | -0.825 | -0.767 |
+| T enant5 | -0.2320 | 0.039 | -5.936 | 0.000 | -0.309 | -0.155 |
+| T enant6 | -0.4378 | 0.013 | -34.999 | 0.000 | -0.462 | -0.413 |
+| T enant7 | -0.1565 | 0.018 | -8.803 | 0.000 | -0.191 | -0.122 |
+| T enant8 | -0.4244 | 0.015 | -28.488 | 0.000 | -0.454 | -0.395 |
+| T enant9 | -0.0195 | 0.013 | -1.554 | 0.120 | -0.044 | 0.005 |
+| T enant10 | -0.1655 | 0.015 | -10.719 | 0.000 | -0.196 | -0.135 |
+| D | 0.1253 | 0.012 | 10.632 | 0.000 | 0.102 | 0.148 |
+| T | -0.0239 | 0.014 | -1.708 | 0.088 | -0.051 | 0.004 |
+| D T | 0.1289 | 0.014 | 9.034 | 0.000 | 0.101 | 0.157 |
+| week | -0.0103 | 0.001 | -16.285 | 0.000 | -0.012 | -0.009 |
+| No. Observations: | 87614 | Model: | OLS | Method: | Least Squares |  |
+| Df Residuals: | 87599 | Df Model: | 14 | Covariance Type: | nonrobust |  |
+| R-squared: | 0.095 | Adj. R-squared: | 0.095 | F-statistic: | 656.1 |  |
+| Prob (F-statistic): | 0.000 | Log-Likelihood: | -1.2276e+05 | AIC: | 2.456e+05 |  |
+| BIC: | 2.457e+05 | Omnibus: | 52408.313 | Prob(Omnibus): | 0.000 |  |
+| Skew: | -2.645 | Kurtosis: | 16.117 | Durbin-W atson: | 1.056 |  |
+| Jarque-Bera (JB): | 730301.113 | Prob(JB): | 0.000 | Cond. No.: | 129 |  |
+
+*Notes:* The sample includes only human-triggered actions (AI-triggered actions excluded). In the model, D denotes the treatment indicator (with the treatment group defined as users who generated at least 400 Gen-AI inputs within the first 20 weeks of Gen-AI enablement), T denotes the post-enablement time period, and D×T represents the treatment effect. week corresponds to the number of weeks relative to the enablement event.
+
+### Table S10 (p. 21) — Table S10: OLS regression with Results from the Difference-in-Differences design and Ordinary Least Squares regression, using communication application action count as the dependent variable and enablement/adoption of AI tools as the key independent variable.
+
+Cells found on the page: 60/60 (table_cells).
+
+| Dep. V ariable:Communication Application ActionCount | coef | std err | t | P>|t| | [0.025 | 0.975] |
+|---|---|---|---|---|---|---|
+| Intercept | 8.0994 | 0.016 | 511.181 | 0.000 | 8.068 | 8.130 |
+| T enant1 | -0.2769 | 0.020 | -13.616 | 0.000 | -0.317 | -0.237 |
+| T enant2 | -0.2718 | 0.040 | -6.785 | 0.000 | -0.350 | -0.193 |
+| T enant3 | -0.8548 | 0.019 | -44.408 | 0.000 | -0.893 | -0.817 |
+| T enant4 | -0.7937 | 0.017 | -46.249 | 0.000 | -0.827 | -0.760 |
+| T enant5 | -0.2586 | 0.045 | -5.687 | 0.000 | -0.348 | -0.169 |
+| T enant6 | -0.4163 | 0.015 | -28.050 | 0.000 | -0.445 | -0.387 |
+| T enant7 | -0.1877 | 0.023 | -8.108 | 0.000 | -0.233 | -0.142 |
+| T enant8 | -0.3958 | 0.018 | -21.732 | 0.000 | -0.432 | -0.360 |
+| T enant9 | -0.0455 | 0.015 | -3.013 | 0.003 | -0.075 | -0.016 |
+| T enant10 | -0.1254 | 0.019 | -6.757 | 0.000 | -0.162 | -0.089 |
+| D | 0.1352 | 0.014 | 9.708 | 0.000 | 0.108 | 0.162 |
+| T | -0.0143 | 0.017 | -0.864 | 0.388 | -0.047 | 0.018 |
+| D T | 0.1307 | 0.017 | 7.758 | 0.000 | 0.098 | 0.164 |
+| week | -0.0114 | 0.001 | -15.293 | 0.000 | -0.013 | -0.010 |
+| No. Observations: | 61553 | Model: | OLS | Method: | Least Squares |  |
+| Df Residuals: | 61538 | Df Model: | 14 | Covariance Type: | nonrobust |  |
+| R-squared: | 0.093 | Adj. R-squared: | 0.093 | F-statistic: | 453.3 |  |
+| Prob (F-statistic): | 0.000 | Log-Likelihood: | -8.5626e+04 | AIC: | 1.713e+05 |  |
+| BIC: | 1.714e+05 | Omnibus: | 35829.497 | Prob(Omnibus): | 0.000 |  |
+| Skew: | -2.574 | Kurtosis: | 15.434 | Durbin-W atson: | 1.083 |  |
+| Jarque-Bera (JB): | 464516.219 | Prob(JB): | 0.000 | Cond. No.: | 131 |  |
+
+*Notes:* The sample includes only human-triggered actions (AI-triggered actions excluded). In the model, D denotes the treatment indicator (with the treatment group defined as users who generated at least 500 Gen-AI inputs within the first 20 weeks of Gen-AI enablement), T denotes the post-enablement time period, and D×T represents the treatment effect. week corresponds to the number of weeks relative to the enablement event.
+
+### Table S11 (p. 21) — Table S11: OLS regression with Results from the Difference-in-Differences design and Ordinary Least Squares regression, using the ratio of productivity application action count as the dependent variable and enablement/adoption of AI tools as the key independent variable.
+
+Cells found on the page: 60/60 (table_cells).
+
+| Dep. V ariable:productivity application action count ratio | coef | std err | t | P>|t| | [0.025 | 0.975] |
+|---|---|---|---|---|---|---|
+| Intercept | 0.0647 | 0.001 | 65.270 | 0.000 | 0.063 | 0.067 |
+| T enant1 | 0.1733 | 0.001 | 147.654 | 0.000 | 0.171 | 0.176 |
+| T enant2 | 0.1110 | 0.001 | 80.329 | 0.000 | 0.108 | 0.114 |
+| T enant3 | 0.0993 | 0.001 | 86.518 | 0.000 | 0.097 | 0.102 |
+| T enant4 | 0.1450 | 0.001 | 134.791 | 0.000 | 0.143 | 0.147 |
+| T enant5 | 0.2041 | 0.002 | 113.147 | 0.000 | 0.201 | 0.208 |
+| T enant6 | 0.2079 | 0.001 | 212.472 | 0.000 | 0.206 | 0.210 |
+| T enant7 | 0.1164 | 0.001 | 93.793 | 0.000 | 0.114 | 0.119 |
+| T enant8 | 0.1351 | 0.001 | 126.480 | 0.000 | 0.133 | 0.137 |
+| T enant9 | 0.1186 | 0.001 | 125.053 | 0.000 | 0.117 | 0.120 |
+| T enant10 | 0.1332 | 0.001 | 122.362 | 0.000 | 0.131 | 0.135 |
+| D | 0.0025 | 0.001 | 3.217 | 0.001 | 0.001 | 0.004 |
+| T | 0.0034 | 0.001 | 3.720 | 0.000 | 0.002 | 0.005 |
+| D T | 0.0144 | 0.001 | 15.456 | 0.000 | 0.013 | 0.016 |
+| week | 0.0007 | 4.11e-05 | 18.214 | 0.000 | 0.001 | 0.001 |
+| No. Observations: | 473763 | Model: | OLS | Method: | Least Squares |  |
+| Df Residuals: | 473748 | Df Model: | 14 | Covariance Type: | nonrobust |  |
+| R-squared: | 0.109 | Adj. R-squared: | 0.109 | F-statistic: | 4148.0 |  |
+| Prob (F-statistic): | 0.000 | Log-Likelihood: | 2.3105e+05 | AIC: | -4.621e+05 |  |
+| BIC: | -4.619e+05 | Omnibus: | 24773.080 | Prob(Omnibus): | 0.000 |  |
+| Skew: | 0.559 | Kurtosis: | 2.667 | Durbin-W atson: | 0.949 |  |
+| Jarque-Bera (JB): | 26877.700 | Prob(JB): | 0.000 | Cond. No.: | 137 |  |
+
+*Notes:* The sample includes only human-triggered actions (AI-triggered actions excluded). In the model, D denotes the treatment indicator (with the treatment group defined as users who generated at least 100 Gen-AI inputs within the first 20 weeks of Gen-AI enablement), T denotes the post-enablement time period, and D×T represents the treatment effect. week corresponds to the number of weeks relative to the enablement event.
+
+### Table S12 (p. 22) — Table S12: OLS regression with Results from the Difference-in-Differences design and Ordinary Least Squares regression, using the ratio of productivity application action count as the dependent variable and enablement/adoption of AI tools as the key independent variable.
+
+Cells found on the page: 60/60 (table_cells).
+
+| Dep. V ariable:productivity application action count ratio | coef | std err | t | P>|t| | [0.025 | 0.975] |
+|---|---|---|---|---|---|---|
+| Intercept | 0.0624 | 0.001 | 46.973 | 0.000 | 0.060 | 0.065 |
+| T enant1 | 0.1766 | 0.002 | 108.575 | 0.000 | 0.173 | 0.180 |
+| T enant2 | 0.1141 | 0.002 | 48.358 | 0.000 | 0.109 | 0.119 |
+| T enant3 | 0.1076 | 0.002 | 66.911 | 0.000 | 0.104 | 0.111 |
+| T enant4 | 0.1533 | 0.001 | 104.248 | 0.000 | 0.150 | 0.156 |
+| T enant5 | 0.1973 | 0.003 | 69.856 | 0.000 | 0.192 | 0.203 |
+| T enant6 | 0.2063 | 0.001 | 159.759 | 0.000 | 0.204 | 0.209 |
+| T enant7 | 0.1226 | 0.002 | 72.598 | 0.000 | 0.119 | 0.126 |
+| T enant8 | 0.1397 | 0.001 | 95.480 | 0.000 | 0.137 | 0.143 |
+| T enant9 | 0.1246 | 0.001 | 99.027 | 0.000 | 0.122 | 0.127 |
+| T enant10 | 0.1331 | 0.001 | 89.765 | 0.000 | 0.130 | 0.136 |
+| D | 0.0036 | 0.001 | 3.235 | 0.001 | 0.001 | 0.006 |
+| T | 0.0022 | 0.001 | 1.668 | 0.095 | -0.000 | 0.005 |
+| D T | 0.0166 | 0.001 | 12.411 | 0.000 | 0.014 | 0.019 |
+| week | 0.0009 | 5.93e-05 | 14.631 | 0.000 | 0.001 | 0.001 |
+| No. Observations: | 226179 | Model: | OLS | Method: | Least Squares |  |
+| Df Residuals: | 226164 | Df Model: | 14 | Covariance Type: | nonrobust |  |
+| R-squared: | 0.120 | Adj. R-squared: | 0.120 | F-statistic: | 2206.0 |  |
+| Prob (F-statistic): | 0.000 | Log-Likelihood: | 1.1106e+05 | AIC: | -2.221e+05 |  |
+| BIC: | -2.219e+05 | Omnibus: | 11314.016 | Prob(Omnibus): | 0.000 |  |
+| Skew: | 0.537 | Kurtosis: | 2.648 | Durbin-W atson: | 0.962 |  |
+| Jarque-Bera (JB): | 12016.577 | Prob(JB): | 0.000 | Cond. No.: | 127 |  |
+
+*Notes:* The sample includes only human-triggered actions (AI-triggered actions excluded). In the model, D denotes the treatment indicator (with the treatment group defined as users who generated at least 200 Gen-AI inputs within the first 20 weeks of Gen-AI enablement), T denotes the post-enablement time period, and D×T represents the treatment effect. week corresponds to the number of weeks relative to the enablement event.
+
+### Table S13 (p. 22) — Table S13: OLS regression with Results from the Difference-in-Differences design and Ordinary Least Squares regression, using the ratio of productivity application action count as the dependent variable and enablement/adoption of AI tools as the key independent variable.
+
+Cells found on the page: 60/60 (table_cells).
+
+| Dep. V ariable:productivity application action count ratio | coef | std err | t | P>|t| | [0.025 | 0.975] |
+|---|---|---|---|---|---|---|
+| Intercept | 0.0659 | 0.002 | 38.931 | 0.000 | 0.063 | 0.069 |
+| T enant1 | 0.1772 | 0.002 | 84.245 | 0.000 | 0.173 | 0.181 |
+| T enant2 | 0.1224 | 0.004 | 34.814 | 0.000 | 0.116 | 0.129 |
+| T enant3 | 0.0972 | 0.002 | 47.601 | 0.000 | 0.093 | 0.101 |
+| T enant4 | 0.1477 | 0.002 | 79.812 | 0.000 | 0.144 | 0.151 |
+| T enant5 | 0.2116 | 0.004 | 47.743 | 0.000 | 0.203 | 0.220 |
+| T enant6 | 0.2058 | 0.002 | 126.794 | 0.000 | 0.203 | 0.209 |
+| T enant7 | 0.1174 | 0.002 | 53.058 | 0.000 | 0.113 | 0.122 |
+| T enant8 | 0.1395 | 0.002 | 74.772 | 0.000 | 0.136 | 0.143 |
+| T enant9 | 0.1226 | 0.002 | 76.237 | 0.000 | 0.119 | 0.126 |
+| T enant10 | 0.1255 | 0.002 | 64.782 | 0.000 | 0.122 | 0.129 |
+| D | 0.0035 | 0.001 | 2.418 | 0.016 | 0.001 | 0.006 |
+| T | 0.0014 | 0.002 | 0.812 | 0.417 | -0.002 | 0.005 |
+| D T | 0.0198 | 0.002 | 11.322 | 0.000 | 0.016 | 0.023 |
+| week | 0.0008 | 7.75e-05 | 10.617 | 0.000 | 0.001 | 0.001 |
+| No. Observations: | 133340 | Model: | OLS | Method: | Least Squares |  |
+| Df Residuals: | 133325 | Df Model: | 14 | Covariance Type: | nonrobust |  |
+| R-squared: | 0.129 | Adj. R-squared: | 0.129 | F-statistic: | 1406.0 |  |
+| Prob (F-statistic): | 0.000 | Log-Likelihood: | 6.5160e+04 | AIC: | -1.303e+05 |  |
+| BIC: | -1.301e+05 | Omnibus: | 6474.973 | Prob(Omnibus): | 0.000 |  |
+| Skew: | 0.530 | Kurtosis: | 2.659 | Durbin-W atson: | 0.965 |  |
+| Jarque-Bera (JB): | 6892.922 | Prob(JB): | 0.000 | Cond. No.: | 129 |  |
+
+*Notes:* The sample includes only human-triggered actions (AI-triggered actions excluded). In the model, D denotes the treatment indicator (with the treatment group defined as users who generated at least 300 Gen-AI inputs within the first 20 weeks of Gen-AI enablement), T denotes the post-enablement time period, and D×T represents the treatment effect. week corresponds to the number of weeks relative to the enablement event.
+
+### Table S14 (p. 23) — Table S14: OLS regression with Results from the Difference-in-Differences design and Ordinary Least Squares regression, using the ratio of productivity application action count as the dependent variable and enablement/adoption of AI tools as the key independent variable.
+
+Cells found on the page: 60/60 (table_cells).
+
+| Dep. V ariable:productivity application action count ratio | coef | std err | t | P>|t| | [0.025 | 0.975] |
+|---|---|---|---|---|---|---|
+| Intercept | 0.0629 | 0.002 | 31.389 | 0.000 | 0.059 | 0.067 |
+| T enant1 | 0.1858 | 0.003 | 73.197 | 0.000 | 0.181 | 0.191 |
+| T enant2 | 0.1527 | 0.005 | 33.325 | 0.000 | 0.144 | 0.162 |
+| T enant3 | 0.0992 | 0.002 | 40.627 | 0.000 | 0.094 | 0.104 |
+| T enant4 | 0.1501 | 0.002 | 67.554 | 0.000 | 0.146 | 0.154 |
+| T enant5 | 0.2294 | 0.006 | 38.715 | 0.000 | 0.218 | 0.241 |
+| T enant6 | 0.2055 | 0.002 | 108.146 | 0.000 | 0.202 | 0.209 |
+| T enant7 | 0.1186 | 0.003 | 43.844 | 0.000 | 0.113 | 0.124 |
+| T enant8 | 0.1418 | 0.002 | 62.973 | 0.000 | 0.137 | 0.146 |
+| T enant9 | 0.1266 | 0.002 | 66.531 | 0.000 | 0.123 | 0.130 |
+| T enant10 | 0.1338 | 0.002 | 57.065 | 0.000 | 0.129 | 0.138 |
+| D | 0.0049 | 0.002 | 2.718 | 0.007 | 0.001 | 0.008 |
+| T | 0.0023 | 0.002 | 1.080 | 0.280 | -0.002 | 0.006 |
+| D T | 0.0211 | 0.002 | 9.718 | 0.000 | 0.017 | 0.025 |
+| week | 0.0008 | 9.61e-05 | 8.479 | 0.000 | 0.001 | 0.001 |
+| No. Observations: | 87364 | Model: | OLS | Method: | Least Squares |  |
+| Df Residuals: | 87349 | Df Model: | 14 | Covariance Type: | nonrobust |  |
+| R-squared: | 0.141 | Adj. R-squared: | 0.140 | F-statistic: | 1021.0 |  |
+| Prob (F-statistic): | 0.000 | Log-Likelihood: | 4.2387e+04 | AIC: | -8.474e+04 |  |
+| BIC: | -8.460e+04 | Omnibus: | 4143.583 | Prob(Omnibus): | 0.000 |  |
+| Skew: | 0.530 | Kurtosis: | 2.681 | Durbin-W atson: | 0.963 |  |
+| Jarque-Bera (JB): | 4455.120 | Prob(JB): | 0.000 | Cond. No.: | 129 |  |
+
+*Notes:* The sample includes only human-triggered actions (AI-triggered actions excluded). In the model, D denotes the treatment indicator (with the treatment group defined as users who generated at least 400 Gen-AI inputs within the first 20 weeks of Gen-AI enablement), T denotes the post-enablement time period, and D×T represents the treatment effect. week corresponds to the number of weeks relative to the enablement event.
+
+### Table S15 (p. 23) — Table S15: OLS regression with Results from the Difference-in-Differences design and Ordinary Least Squares regression, using the ratio of productivity application action count as the dependent variable and enablement/adoption of AI tools as the key independent variable.
+
+Cells found on the page: 60/60 (table_cells).
+
+| Dep. V ariable:productivity application action count ratio | coef | std err | t | P>|t| | [0.025 | 0.975] |
+|---|---|---|---|---|---|---|
+| Intercept | 0.0613 | 0.002 | 25.316 | 0.000 | 0.057 | 0.066 |
+| T enant1 | 0.1977 | 0.003 | 63.730 | 0.000 | 0.192 | 0.204 |
+| T enant2 | 0.1556 | 0.006 | 25.520 | 0.000 | 0.144 | 0.168 |
+| T enant3 | 0.1039 | 0.003 | 35.300 | 0.000 | 0.098 | 0.110 |
+| T enant4 | 0.1445 | 0.003 | 55.113 | 0.000 | 0.139 | 0.150 |
+| T enant5 | 0.1997 | 0.007 | 28.815 | 0.000 | 0.186 | 0.213 |
+| T enant6 | 0.2069 | 0.002 | 91.408 | 0.000 | 0.203 | 0.211 |
+| T enant7 | 0.1116 | 0.004 | 31.486 | 0.000 | 0.105 | 0.119 |
+| T enant8 | 0.1488 | 0.003 | 53.872 | 0.000 | 0.143 | 0.154 |
+| T enant9 | 0.1298 | 0.002 | 56.398 | 0.000 | 0.125 | 0.134 |
+| T enant10 | 0.1257 | 0.003 | 44.443 | 0.000 | 0.120 | 0.131 |
+| D | 0.0055 | 0.002 | 2.599 | 0.009 | 0.001 | 0.010 |
+| T | 0.0015 | 0.003 | 0.594 | 0.552 | -0.003 | 0.006 |
+| D T | 0.0214 | 0.003 | 8.310 | 0.000 | 0.016 | 0.026 |
+| week | 0.0008 | 0.000 | 6.920 | 0.000 | 0.001 | 0.001 |
+| No. Observations: | 61409 | Model: | OLS | Method: | Least Squares |  |
+| Df Residuals: | 61394 | Df Model: | 14 | Covariance Type: | nonrobust |  |
+| R-squared: | 0.143 | Adj. R-squared: | 0.143 | F-statistic: | 732.4 |  |
+| Prob (F-statistic): | 0.000 | Log-Likelihood: | 30114.0 | AIC: | -6.020e+04 |  |
+| BIC: | -6.006e+04 | Omnibus: | 2826.570 | Prob(Omnibus): | 0.000 |  |
+| Skew: | 0.521 | Kurtosis: | 2.687 | Durbin-W atson: | 0.968 |  |
+| Jarque-Bera (JB): | 3033.781 | Prob(JB): | 0.000 | Cond. No.: | 131 |  |
+
+*Notes:* The sample includes only human-triggered actions (AI-triggered actions excluded). In the model, D denotes the treatment indicator (with the treatment group defined as users who generated at least 500 Gen-AI inputs within the first 20 weeks of Gen-AI enablement), T denotes the post-enablement time period, and D×T represents the treatment effect. week corresponds to the number of weeks relative to the enablement event.
+
+### Figure 1 (p. 3) — Figure 1: Human actions in productivity applications show much greater gains when com-pared to communication applications. (A) Temporal trend of human actions in productivity apps (including Word, Excel, and PowerPoint)–showing average weekly actions and 95% confidence intervals for 10 weeks before and 20 weeks after AI enablement. The action count is normalized by converting it to percentiles. (B) Temporal trend of human actions in com-munication apps (including Outlook and Teams)–showing average weekly actions and 95% confidence intervals for 10 weeks before and 20 weeks after AI enablement. The action count is normalized by converting it to percentiles. (C) Ratio of productivity app use over time, calculated as the number of human actions in productivity apps divided by the total number of human actions in both productivity and communication apps.
+
+
+
+### Figure 2 (p. 5) — Figure 2: Human actions across productivity and communication applications increase as users engage more frequently with AI tools at work. (A) Percentage increase in human actions within productivity applications, conditional on users who used AI at least 100, 200, 300, 400, and 500 times. Error bars represent 95% confidence intervals. (B) Percentage increase in the Productivity App Use Ratio, defined as human actions in productivity applications divided by the total human actions in productivity and communication applications, conditional on users who used AI at least 100, 200, 300, 400, and 500 times. Error bars represent 95% confidence intervals. (C) Percentage increase in human actions within communication applications, conditional on users who used AI at least 100, 200, 300, 400, and 500 times. Error bars represent 95% confidence intervals.
+
+
+
+### Figure 3 (p. 7) — Figure 3: Case study on how specific human actions change after AI enablement. We ob-serve a significant decrease in small, group email activity, including the number of emails, recipients, and communication rounds–as well as a substantial reduction in overall email con-sumption. (A) Percentage increase in the top weekly actions in Word, representing changes in human activity within productivity applications. Error bars indicate 95% confidence in-tervals. (B) Percentage increase in the top weekly actions in Outlook, representing changes in human activity within communication applications. Error bars indicate 95% confidence intervals. (C) Percentage increase in weekly small-group email actions in Outlook, repre-senting changes in human activity within communication applications. Error bars indicate 95% confidence intervals.
+
+
+
+### Figure 4 (p. 8) — Figure 4: Case study on how specific email actions relate to different functions of AI use. We examine two main AI functionalities: (1) automatically generated replies, which assist users in creating new information, and (2) summarization, which condenses existing information. (A) Association between summarization prompt usage counts and the top five Outlook ac-tions. Error bars represent 95% confidence intervals.(B) Association between suggested-reply prompt usage counts and the top five Outlook actions. Error bars represent 95% confidence intervals.
+
+
+
+### Numbers stated in the text
+
+- p. 4 ✓ “We first conduct a model-free descriptive analysis by comparing the average number of user-initiated actions (which exclude AI-triggered actions) in productivity and communication applications over two periods: 10 weeks before and 20 weeks after Copilot enablement.” — study periods
+- p. 4 ✓ “The treatment group consists of users who enabled Copilot and used it at least 100 times during the enablement period.” — treatment group definition
+- p. 4 ✓ “For comparison, we also present results for a control group of users who enabled Copilot after our observation window (post-20 weeks).” — control group definition
+- p. 4 ✓ “Using a DiD design, we observe a 21.2% increase (p<0.05) weekly compared with propensity score-matched users who gain enablement after week 20, among users who used Copilot at least 100 times.” — productivity actions effect
+- p. 4 ✓ “In the DiD design, we see a 7.1% (p<0.05) weekly increase compared with users who gain enablement after week 20.” — communication actions effect
+- p. 4 ✓ “Putting it all together, we observe a significant gain in productivity adoption actions and a mild gain in communication actions (21.2% vs 7.1%), which indicates a shift toward productivity actions (see Tables S1 and S6 in the SI).” — effect comparison
+- p. 4 ✓ “To do this, we compute the productivity application use ratio (mean = 22.8%, sd = 20.1%, max = 1, min = 0), which simply divides productivity application action count by the total action count that includes both productivity and communication app actions.” — productivity use ratio statistics
+- p. 5 ✓ “In the DiD model, we observe a 1.4% shift toward productivity action (see Table S11 in the SI).” — productivity shift effect
+- p. 5 ✓ “While the increase in this measurement seems small, our baseline action in communication is much higher; on average, weekly communication app actions is 2.43 times larger than productivity app actions.” — baseline comparison
+- p. 5 ✓ “To test this, we conduct a Difference-in-Differences analysis by filtering users who used Copilot at least 100, 200, 300, 400, or 500 times within the first 20 weeks after enablement.” — subgroup usage thresholds
+- p. 5 ✓ “Figure 2(A) shows that we observe a significant increase: users who adopt Copilot more than 100 to 500 times receive a 21.2% to 27.0% increase, respectively (see Tables S1–S5 in the SI).” — productivity increase by usage intensity
+- p. 5 ✓ “Like the increase in productivity actions, this happens at a similar rate: when Copilot use increases from 100 to 500 times, Copilot users receive a 7.1% to 13.0% increase (see Tables S6–S10 in the SI).” — communication increase by usage intensity
+- p. 5 ✓ “Altogether, the shift toward the productivity action ratio is from 1.4% to 2.1% (see Tables S11–S15 in the SI).” — productivity shift range
+- p. 6 ✓ “We primarily look at Word, PowerPoint, and Excel for productivity applications, as they represent 94.6% of total productivity actions with better data quality.” — coverage of productivity apps
+- p. 6 ✓ “We consider Outlook and Teams, which represent the two primary types of communication channels and also represent 99.1% of communication applications actions.” — coverage of communication apps
+- p. 6 ✓ “For example, the adoption of AI leads to a 4.4% increase in Paste (p<0.05) and 7.1% in Open App (p<0.05), both of which indicate working more in the application.” — effect on specific actions in Word
+- p. 6 ✓ “However, at the same time, we observe significant decreases in organizing and reading email, indicating a decrease in direct consumption of information by 5.5% (p<0.05) and a decrease in managing mail (moving mail) by 7% (p<0.05).” — effect on email consumption and management
+- p. 6 ✓ “We access a different dataset that tracks emails sent with fewer than 10 recipients (we focus on this group of users to avoid counting emails without meaningful information, such as large group emails).” — sample restriction for email dataset
+- p. 6 ✓ “After the adoption of AI, while we observe no significant effect (p<0.05) in total emails sent (including all group emails or calendar invites), there is a significant decrease in 4.7% (p <0.05) in the number of small group emails sent, 1.6% (p<0.05) in the number of unique users, and 2.1% (p<0.05) in rounds of email conversation for users who use Copilot at least 100 times.” — effect on small group email communication
+- p. 10 ✓ “We consider 11 international companies across different industries, collectively employing more than 10,000 employees, with at least 1,000 Copilot licenses enabled between weeks 10 and 15.” — study population and firm characteristics
+- p. 10 ✓ “In total, we have 40,164 users who are enabled during this time, and 7,831 users used Copilot more than 100 times in the first 20 weeks of adoption.” — user sample size
+- p. 10 ✓ “Using this framework, we can track work actions 10 weeks before and 20 weeks after the adoption of Copilot.” — observation window
+- p. 10 ✓ “We retain employees with recorded work activity in at least 25 of the 30 observed weeks.” — inclusion criteria for activity
+- p. 10 ✓ “Among the retained employees, 97.16% have recorded work activity in all 30 weeks.” — data completeness
+- p. 10 ✓ “The primary applications used are Word, PowerPoint, Excel, Outlook, and Teams, since they account for 97.8% of all actions.” — dominant applications in the dataset
+
+## c. The estimates mapped to the estimands
+
+### E1 — In Everyday knowledge work tracked in M365, Copilot users (>=100 uses) versus Control (Later adopters) on Productivity application action count.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E1_TableS1 | main | Table S1, col coef, row D T | Difference-in-Differences, OLS, users with >=100 uses |  |  |  |  |  |  | 473733 | 0.2127 | 0.2127 | difference_in_differences |  | 0.012 | [0.189, 0.237] | 0.0 | 0.000 | 17.488 |  | p. 16 ✓ “\| D T \| 0.2127 \| 0.012 \| 17.488 \| 0.000 \| 0.189 \| 0.237 \|” | p. 4 ✓ “Using a DiD design, we observe a 21.2% increase (p<0.05) weekly compared with propensity score-matched users who gain enablement after week 20, among users who used Copilot at least 100 times.” |
+
+*Why E1_TableS1 is the main estimate:* It is the primary specification for this outcome (>= 100 uses threshold), highlighted first in the main text.
+
+### E2 — In Everyday knowledge work tracked in M365, Copilot users (>=200 uses) versus Control (Later adopters) on Productivity application action count.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E2_TableS2 | main | Table S2, col coef, row D T | Difference-in-Differences, OLS, users with >=200 uses |  |  |  |  |  |  | 226277 | 0.2542 | 0.2542 | difference_in_differences |  | 0.017 | [0.22, 0.288] | 0.0 | 0.000 | 14.554 |  | p. 17 ✓ “\| D T \| 0.2542 \| 0.017 \| 14.554 \| 0.000 \| 0.220 \| 0.288 \|” |  |
+
+*Why E2_TableS2 is the main estimate:* Shows variation by usage intensity, presented alongside main in the text.
+
+### E3 — In Everyday knowledge work tracked in M365, Copilot users (>=300 uses) versus Control (Later adopters) on Productivity application action count.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E3_TableS3 | main | Table S3, col coef, row D T | Difference-in-Differences, OLS, users with >=300 uses |  |  |  |  |  |  | 133456 | 0.2534 | 0.2534 | difference_in_differences |  | 0.023 | [0.209, 0.298] | 0.0 | 0.000 | 11.098 |  | p. 17 ✓ “\| D T \| 0.2534 \| 0.023 \| 11.098 \| 0.000 \| 0.209 \| 0.298 \|” |  |
+
+*Why E3_TableS3 is the main estimate:* Shows variation by usage intensity, presented alongside main in the text.
+
+### E4 — In Everyday knowledge work tracked in M365, Copilot users (>=400 uses) versus Control (Later adopters) on Productivity application action count.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E4_TableS4 | main | Table S4, col coef, row D T | Difference-in-Differences, OLS, users with >=400 uses |  |  |  |  |  |  | 87407 | 0.2731 | 0.2731 | difference_in_differences |  | 0.029 | [0.217, 0.329] | 0.0 | 0.000 | 9.568 |  | p. 18 ✓ “\| D T \| 0.2731 \| 0.029 \| 9.568 \| 0.000 \| 0.217 \| 0.329 \|” |  |
+
+*Why E4_TableS4 is the main estimate:* Shows variation by usage intensity, presented alongside main in the text.
+
+### E5 — In Everyday knowledge work tracked in M365, Copilot users (>=500 uses) versus Control (Later adopters) on Productivity application action count.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E5_TableS5 | main | Table S5, col coef, row D T | Difference-in-Differences, OLS, users with >=500 uses |  |  |  |  |  |  | 61375 | 0.2703 | 0.2703 | difference_in_differences |  | 0.034 | [0.204, 0.337] | 0.0 | 0.000 | 7.941 |  | p. 18 ✓ “\| D T \| 0.2703 \| 0.034 \| 7.941 \| 0.000 \| 0.204 \| 0.337 \|” | p. 5 ✓ “users who adopt Copilot more than 100 to 500 times receive a 21.2% to 27.0% increase” |
+
+*Why E5_TableS5 is the main estimate:* Shows variation by usage intensity, presented alongside main in the text.
+
+### E6 — In Everyday knowledge work tracked in M365, Copilot users (>=100 uses) versus Control (Later adopters) on Communication application action count.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E6_TableS6 | main | Table S6, col coef, row D T | Difference-in-Differences, OLS, users with >=100 uses |  |  |  |  |  |  | 474471 | 0.0711 | 0.0711 | difference_in_differences |  | 0.006 | [0.059, 0.083] | 0.0 | 0.000 | 11.528 |  | p. 19 ✓ “\| D T \| 0.0711 \| 0.006 \| 11.528 \| 0.000 \| 0.059 \| 0.083 \|” | p. 4 ✓ “In the DiD design, we see a 7.1% (p<0.05) weekly increase compared with users who gain enablement after week 20.” |
+
+*Why E6_TableS6 is the main estimate:* It is the primary specification for this outcome (>= 100 uses threshold), highlighted first in the main text.
+
+### E7 — In Everyday knowledge work tracked in M365, Copilot users (>=200 uses) versus Control (Later adopters) on Communication application action count.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E7_TableS7 | main | Table S7, col coef, row D T | Difference-in-Differences, OLS, users with >=200 uses |  |  |  |  |  |  | 226742 | 0.0923 | 0.0923 | difference_in_differences |  | 0.009 | [0.075, 0.11] | 0.0 | 0.000 | 10.442 |  | p. 19 ✓ “\| D T \| 0.0923 \| 0.009 \| 10.442 \| 0.000 \| 0.075 \| 0.110 \|” |  |
+
+*Why E7_TableS7 is the main estimate:* Shows variation by usage intensity, presented alongside main in the text.
+
+### E8 — In Everyday knowledge work tracked in M365, Copilot users (>=300 uses) versus Control (Later adopters) on Communication application action count.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E8_TableS8 | main | Table S8, col coef, row D T | Difference-in-Differences, OLS, users with >=300 uses |  |  |  |  |  |  | 133743 | 0.1117 | 0.1117 | difference_in_differences |  | 0.011 | [0.089, 0.134] | 0.0 | 0.000 | 9.742 |  | p. 20 ✓ “\| D T \| 0.1117 \| 0.011 \| 9.742 \| 0.000 \| 0.089 \| 0.134 \|” |  |
+
+*Why E8_TableS8 is the main estimate:* Shows variation by usage intensity, presented alongside main in the text.
+
+### E9 — In Everyday knowledge work tracked in M365, Copilot users (>=400 uses) versus Control (Later adopters) on Communication application action count.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E9_TableS9 | main | Table S9, col coef, row D T | Difference-in-Differences, OLS, users with >=400 uses |  |  |  |  |  |  | 87614 | 0.1289 | 0.1289 | difference_in_differences |  | 0.014 | [0.101, 0.157] | 0.0 | 0.000 | 9.034 |  | p. 20 ✓ “\| D T \| 0.1289 \| 0.014 \| 9.034 \| 0.000 \| 0.101 \| 0.157 \|” |  |
+
+*Why E9_TableS9 is the main estimate:* Shows variation by usage intensity, presented alongside main in the text.
+
+### E10 — In Everyday knowledge work tracked in M365, Copilot users (>=500 uses) versus Control (Later adopters) on Communication application action count.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E10_TableS10 | main | Table S10, col coef, row D T | Difference-in-Differences, OLS, users with >=500 uses |  |  |  |  |  |  | 61553 | 0.1307 | 0.1307 | difference_in_differences |  | 0.017 | [0.098, 0.164] | 0.0 | 0.000 | 7.758 |  | p. 21 ✓ “\| D T \| 0.1307 \| 0.017 \| 7.758 \| 0.000 \| 0.098 \| 0.164 \|” | p. 5 ✓ “when Copilot use increases from 100 to 500 times, Copilot users receive a 7.1% to 13.0% increase” |
+
+*Why E10_TableS10 is the main estimate:* Shows variation by usage intensity, presented alongside main in the text.
+
+### E11 — In Everyday knowledge work tracked in M365, Copilot users (>=100 uses) versus Control (Later adopters) on Productivity application action count ratio.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E11_TableS11 | main | Table S11, col coef, row D T | Difference-in-Differences, OLS, users with >=100 uses |  |  |  |  |  |  | 473763 | 0.0144 | 0.0144 | difference_in_differences |  | 0.001 | [0.013, 0.016] | 0.0 | 0.000 | 15.456 |  | p. 21 ✓ “\| D T \| 0.0144 \| 0.001 \| 15.456 \| 0.000 \| 0.013 \| 0.016 \|” | p. 5 ✓ “In the DiD model, we observe a 1.4% shift toward productivity action (see Table S11 in the SI).” |
+
+*Why E11_TableS11 is the main estimate:* It is the primary specification for this outcome (>= 100 uses threshold), highlighted first in the main text.
+
+### E12 — In Everyday knowledge work tracked in M365, Copilot users (>=200 uses) versus Control (Later adopters) on Productivity application action count ratio.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E12_TableS12 | main | Table S12, col coef, row D T | Difference-in-Differences, OLS, users with >=200 uses |  |  |  |  |  |  | 226179 | 0.0166 | 0.0166 | difference_in_differences |  | 0.001 | [0.014, 0.019] | 0.0 | 0.000 | 12.411 |  | p. 22 ✓ “\| D T \| 0.0166 \| 0.001 \| 12.411 \| 0.000 \| 0.014 \| 0.019 \|” |  |
+
+*Why E12_TableS12 is the main estimate:* Shows variation by usage intensity, presented alongside main in the text.
+
+### E13 — In Everyday knowledge work tracked in M365, Copilot users (>=300 uses) versus Control (Later adopters) on Productivity application action count ratio.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E13_TableS13 | main | Table S13, col coef, row D T | Difference-in-Differences, OLS, users with >=300 uses |  |  |  |  |  |  | 133340 | 0.0198 | 0.0198 | difference_in_differences |  | 0.002 | [0.016, 0.023] | 0.0 | 0.000 | 11.322 |  | p. 22 ✓ “\| D T \| 0.0198 \| 0.002 \| 11.322 \| 0.000 \| 0.016 \| 0.023 \|” |  |
+
+*Why E13_TableS13 is the main estimate:* Shows variation by usage intensity, presented alongside main in the text.
+
+### E14 — In Everyday knowledge work tracked in M365, Copilot users (>=400 uses) versus Control (Later adopters) on Productivity application action count ratio.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E14_TableS14 | main | Table S14, col coef, row D T | Difference-in-Differences, OLS, users with >=400 uses |  |  |  |  |  |  | 87364 | 0.0211 | 0.0211 | difference_in_differences |  | 0.002 | [0.017, 0.025] | 0.0 | 0.000 | 9.718 |  | p. 23 ✓ “\| D T \| 0.0211 \| 0.002 \| 9.718 \| 0.000 \| 0.017 \| 0.025 \|” |  |
+
+*Why E14_TableS14 is the main estimate:* Shows variation by usage intensity, presented alongside main in the text.
+
+### E15 — In Everyday knowledge work tracked in M365, Copilot users (>=500 uses) versus Control (Later adopters) on Productivity application action count ratio.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E15_TableS15 | main | Table S15, col coef, row D T | Difference-in-Differences, OLS, users with >=500 uses |  |  |  |  |  |  | 61409 | 0.0214 | 0.0214 | difference_in_differences |  | 0.003 | [0.016, 0.026] | 0.0 | 0.000 | 8.310 |  | p. 23 ✓ “\| D T \| 0.0214 \| 0.003 \| 8.310 \| 0.000 \| 0.016 \| 0.026 \|” | p. 5 ✓ “Altogether, the shift toward the productivity action ratio is from 1.4% to 2.1% (see Tables S11–S15 in the SI).” |
+
+*Why E15_TableS15 is the main estimate:* Shows variation by usage intensity, presented alongside main in the text.
+
+### E16 — In Everyday knowledge work tracked in M365, Copilot users (>=100 uses) versus Control (Later adopters) on Top weekly actions in Word.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E16_Paste | main | text | Paste action in Word |  |  |  |  |  |  |  | 4.4% | 4.4 | percent_change | percent |  |  |  | <0.05 |  |  | p. 6 ✓ “For example, the adoption of AI leads to a 4.4% increase in Paste (p<0.05)” |  |
+| E16_OpenApp | supporting | text | Open App action in Word |  |  |  |  |  |  |  | 7.1% | 7.1 | percent_change | percent |  |  |  | <0.05 |  |  | p. 6 ✓ “and 7.1% in Open App (p<0.05), both of which indicate working more in the application.” |  |
+
+*Why E16_Paste is the main estimate:* Reported in text as example of Word actions.
+
+### E17 — In Everyday knowledge work tracked in M365, Copilot users (>=100 uses) versus Control (Later adopters) on Top weekly actions in Outlook.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E17_Reading | main | text | Reading email |  |  |  |  |  |  |  | 5.5% | -5.5 | percent_change | percent |  |  |  | <0.05 |  |  | p. 6 ✓ “indicating a decrease in direct consumption of information by 5.5% (p<0.05)” |  |
+| E17_Managing | supporting | text | Managing mail |  |  |  |  |  |  |  | 7% | -7.0 | percent_change | percent |  |  |  | <0.05 |  |  | p. 6 ✓ “and a decrease in managing mail (moving mail) by 7% (p<0.05).” |  |
+
+*Why E17_Reading is the main estimate:* Reported in text as example of Outlook actions.
+
+### E18 — In Everyday knowledge work tracked in M365, Copilot users (>=100 uses) versus Control (Later adopters) on Number of small group emails sent.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E18_main | main | text | Small group emails sent |  |  |  |  |  |  |  | 4.7% | -4.7 | percent_change | percent |  |  |  | <0.05 |  |  | p. 6 ✓ “there is a significant decrease in 4.7% (p <0.05) in the number of small group emails sent” |  |
+
+*Why E18_main is the main estimate:* Reported in text.
+
+### E19 — In Everyday knowledge work tracked in M365, Copilot users (>=100 uses) versus Control (Later adopters) on Number of unique recipients for small group emails.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E19_main | main | text | Unique users |  |  |  |  |  |  |  | 1.6% | -1.6 | percent_change | percent |  |  |  | <0.05 |  |  | p. 6 ✓ “1.6% (p<0.05) in the number of unique users” |  |
+
+*Why E19_main is the main estimate:* Reported in text.
+
+### E20 — In Everyday knowledge work tracked in M365, Copilot users (>=100 uses) versus Control (Later adopters) on Rounds of email conversation.
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E20_main | main | text | Rounds of email conversation |  |  |  |  |  |  |  | 2.1% | -2.1 | percent_change | percent |  |  |  | <0.05 |  |  | p. 6 ✓ “and 2.1% (p<0.05) in rounds of email conversation for users who use Copilot at least 100 times.” |  |
+
+*Why E20_main is the main estimate:* Reported in text.
+
+### E21a — In Everyday knowledge work tracked in M365, Copilot users (>=100 uses) versus Control (Later adopters) on Top weekly actions in Outlook, for Summarization prompt dose.
+
+*No estimate mapped.*
+
+### E21b — In Everyday knowledge work tracked in M365, Copilot users (>=100 uses) versus Control (Later adopters) on Top weekly actions in Outlook, for Suggested-reply prompt dose.
+
+*No estimate mapped.*
+
+### E22 — In Everyday knowledge work tracked in M365, Copilot users (>=100 uses) versus Control (Later adopters) on Total emails sent.
+
+*No estimate mapped.*
+
+### Estimands without a number
+
+- E21a: Figure 4 displays results for this estimand but reports no numeric values, and they are not stated in the text.
+- E21b: Figure 4 displays results for this estimand but reports no numeric values, and they are not stated in the text.
+- E22: The text states 'we observe no significant effect' on total emails sent but provides no point estimate.
+
+## d. Study, task and arm variables
+
+| field | value |
+|---|---|
+| scale | "micro" (p. 1 ✓) |
+| research_design | "observational" (p. 3 ✓) |
+| identification_strategy | "difference_in_differences" (p. 10 ✓) |
+| experimental_design | "across_person" (p. 3 ✓) |
+| unit_of_analysis | "individual" (p. 10 ✓) |
+| data_source | ["private_admin_data", "ai_usage_data"] (p. 1 ✓) |
+| period_start_year | 2024 (p. 10 ✓) |
+| period_start_month | 1 |
+| period_end_year | 2024 (p. 10 ✓) |
+| period_end_month | 9 |
+| sample_size | 40164 (p. 10 ✓) |
+| preregistered | "not_stated" |
+| incentivized | "not_stated" |
+| focus_topic | "productivity" (p. 1 ✓) |
+| focus_topic_secondary | [] |
+| focus_dimension | ["supply"] (p. 1 ✓) |
+| study_notes | "Observational study using a staggered rollout DiD design to measure productivity vs communication actions via M365 trace data." |
+
+### Task T1
+
+| field | value |
+|---|---|
+| task_id | "T1" |
+| task_name | "Everyday knowledge work tracked in M365" |
+| task_label | "other" [proposed: knowledge work] (p. 2 ✓) |
+| soc_major_group | "not_applicable" (p. 2 ✓) |
+| task_structure | "open_ended" (p. 2 ✓) |
+| task_embodiment | "remote" (p. 1 ✓) |
+| task_notes | "Users' daily work activities were passively recorded via digital trace data in the Microsoft M365 application suite." |
+
+**Arm C**
+
+| field | value |
+|---|---|
+| arm_id | "C" |
+| arm_label | "Control (Later adopters)" |
+| is_baseline | true |
+| control_type | "no_ai_concurrent" (p. 4 ✓) |
+| sample_population | "Employees at 11 international companies across different industries" (p. 10 ✓) |
+| sample_population_type | "professionals_in_domain" (p. 10 ✓) |
+| sample_expertise | "expert" (p. 10 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 10 ✓) |
+| countries | ["online, unspecified"] (p. 10 ✓) |
+| n_arm | null (p. 4 ✓) |
+| arm_description | "No AI access during the observation window (enabled Copilot after the 20-week period)." (p. 4 ✓) |
+| arm_notes | null |
+| ai_model | null |
+| ai_role | "none" |
+| is_agentic | null |
+| ai_measure | null |
+
+**Arm T1**
+
+| field | value |
+|---|---|
+| arm_id | "T1" |
+| arm_label | "Copilot users (>=100 uses)" |
+| is_baseline | false |
+| control_type | null (p. 4 ✓) |
+| sample_population | "Employees at 11 international companies across different industries" (p. 10 ✓) |
+| sample_population_type | "professionals_in_domain" (p. 10 ✓) |
+| sample_expertise | "expert" (p. 10 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 10 ✓) |
+| countries | ["online, unspecified"] (p. 10 ✓) |
+| n_arm | 7831 (p. 10 ✓) |
+| arm_description | "Enabled Microsoft Copilot and used it at least 100 times in the first 20 weeks." (p. 4 ✓) |
+| arm_notes | null |
+| ai_model | "Microsoft Copilot" (p. 3 ✓) |
+| ai_role | "open_ended_assistance" (p. 3 ✓) |
+| is_agentic | false (p. 3 ✓) |
+| ai_measure | "observed_usage" (p. 4 ✓) |
+
+**Arm T2**
+
+| field | value |
+|---|---|
+| arm_id | "T2" |
+| arm_label | "Copilot users (>=200 uses)" |
+| is_baseline | false |
+| control_type | null (p. 5 ✓) |
+| sample_population | "Employees at 11 international companies across different industries" (p. 10 ✓) |
+| sample_population_type | "professionals_in_domain" (p. 10 ✓) |
+| sample_expertise | "expert" (p. 10 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 10 ✓) |
+| countries | ["online, unspecified"] (p. 10 ✓) |
+| n_arm | null (p. 5 ✓) |
+| arm_description | "Enabled Microsoft Copilot and used it at least 200 times in the first 20 weeks." (p. 5 ✓) |
+| arm_notes | null |
+| ai_model | "Microsoft Copilot" (p. 3 ✓) |
+| ai_role | "open_ended_assistance" (p. 3 ✓) |
+| is_agentic | false (p. 3 ✓) |
+| ai_measure | "observed_usage" (p. 5 ✓) |
+
+**Arm T3**
+
+| field | value |
+|---|---|
+| arm_id | "T3" |
+| arm_label | "Copilot users (>=300 uses)" |
+| is_baseline | false |
+| control_type | null (p. 5 ✓) |
+| sample_population | "Employees at 11 international companies across different industries" (p. 10 ✓) |
+| sample_population_type | "professionals_in_domain" (p. 10 ✓) |
+| sample_expertise | "expert" (p. 10 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 10 ✓) |
+| countries | ["online, unspecified"] (p. 10 ✓) |
+| n_arm | null (p. 5 ✓) |
+| arm_description | "Enabled Microsoft Copilot and used it at least 300 times in the first 20 weeks." (p. 5 ✓) |
+| arm_notes | null |
+| ai_model | "Microsoft Copilot" (p. 3 ✓) |
+| ai_role | "open_ended_assistance" (p. 3 ✓) |
+| is_agentic | false (p. 3 ✓) |
+| ai_measure | "observed_usage" (p. 5 ✓) |
+
+**Arm T4**
+
+| field | value |
+|---|---|
+| arm_id | "T4" |
+| arm_label | "Copilot users (>=400 uses)" |
+| is_baseline | false |
+| control_type | null (p. 5 ✓) |
+| sample_population | "Employees at 11 international companies across different industries" (p. 10 ✓) |
+| sample_population_type | "professionals_in_domain" (p. 10 ✓) |
+| sample_expertise | "expert" (p. 10 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 10 ✓) |
+| countries | ["online, unspecified"] (p. 10 ✓) |
+| n_arm | null (p. 5 ✓) |
+| arm_description | "Enabled Microsoft Copilot and used it at least 400 times in the first 20 weeks." (p. 5 ✓) |
+| arm_notes | null |
+| ai_model | "Microsoft Copilot" (p. 3 ✓) |
+| ai_role | "open_ended_assistance" (p. 3 ✓) |
+| is_agentic | false (p. 3 ✓) |
+| ai_measure | "observed_usage" (p. 5 ✓) |
+
+**Arm T5**
+
+| field | value |
+|---|---|
+| arm_id | "T5" |
+| arm_label | "Copilot users (>=500 uses)" |
+| is_baseline | false |
+| control_type | null (p. 5 ✓) |
+| sample_population | "Employees at 11 international companies across different industries" (p. 10 ✓) |
+| sample_population_type | "professionals_in_domain" (p. 10 ✓) |
+| sample_expertise | "expert" (p. 10 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 10 ✓) |
+| countries | ["online, unspecified"] (p. 10 ✓) |
+| n_arm | null (p. 5 ✓) |
+| arm_description | "Enabled Microsoft Copilot and used it at least 500 times in the first 20 weeks." (p. 5 ✓) |
+| arm_notes | null |
+| ai_model | "Microsoft Copilot" (p. 3 ✓) |
+| ai_role | "open_ended_assistance" (p. 3 ✓) |
+| is_agentic | false (p. 3 ✓) |
+| ai_measure | "observed_usage" (p. 5 ✓) |
+
+## The assembled record and its checks
+
+1 task(s), 6 arm(s), 30 result row(s) (8 reference-arm rows, 28 marked main). Quotes found: 139/139.
+
+### Result rows
+
+| task | arm | vs | measure | subgroup | horizon | role | main | n | mean | sd | effect | se | p | source |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| T1 | C |  | Productivity application action count | full sample |  | reference | ✓ |  |  |  |  |  |  | Table S1, col coef, row D T |
+| T1 | T1 | C | Productivity application action count | full sample |  | main | ✓ |  |  |  | 0.2127 | 0.012 | 0.0 | Table S1, col coef, row D T |
+| T1 | T2 | C | Productivity application action count | full sample |  | main | ✓ |  |  |  | 0.2542 | 0.017 | 0.0 | Table S2, col coef, row D T |
+| T1 | T3 | C | Productivity application action count | full sample |  | main | ✓ |  |  |  | 0.2534 | 0.023 | 0.0 | Table S3, col coef, row D T |
+| T1 | T4 | C | Productivity application action count | full sample |  | main | ✓ |  |  |  | 0.2731 | 0.029 | 0.0 | Table S4, col coef, row D T |
+| T1 | T5 | C | Productivity application action count | full sample |  | main | ✓ |  |  |  | 0.2703 | 0.034 | 0.0 | Table S5, col coef, row D T |
+| T1 | C |  | Communication application action count | full sample |  | reference | ✓ |  |  |  |  |  |  | Table S6, col coef, row D T |
+| T1 | T1 | C | Communication application action count | full sample |  | main | ✓ |  |  |  | 0.0711 | 0.006 | 0.0 | Table S6, col coef, row D T |
+| T1 | T2 | C | Communication application action count | full sample |  | main | ✓ |  |  |  | 0.0923 | 0.009 | 0.0 | Table S7, col coef, row D T |
+| T1 | T3 | C | Communication application action count | full sample |  | main | ✓ |  |  |  | 0.1117 | 0.011 | 0.0 | Table S8, col coef, row D T |
+| T1 | T4 | C | Communication application action count | full sample |  | main | ✓ |  |  |  | 0.1289 | 0.014 | 0.0 | Table S9, col coef, row D T |
+| T1 | T5 | C | Communication application action count | full sample |  | main | ✓ |  |  |  | 0.1307 | 0.017 | 0.0 | Table S10, col coef, row D T |
+| T1 | C |  | Productivity application action count ratio | full sample |  | reference | ✓ |  |  |  |  |  |  | Table S11, col coef, row D T |
+| T1 | T1 | C | Productivity application action count ratio | full sample |  | main | ✓ |  |  |  | 0.0144 | 0.001 | 0.0 | Table S11, col coef, row D T |
+| T1 | T2 | C | Productivity application action count ratio | full sample |  | main | ✓ |  |  |  | 0.0166 | 0.001 | 0.0 | Table S12, col coef, row D T |
+| T1 | T3 | C | Productivity application action count ratio | full sample |  | main | ✓ |  |  |  | 0.0198 | 0.002 | 0.0 | Table S13, col coef, row D T |
+| T1 | T4 | C | Productivity application action count ratio | full sample |  | main | ✓ |  |  |  | 0.0211 | 0.002 | 0.0 | Table S14, col coef, row D T |
+| T1 | T5 | C | Productivity application action count ratio | full sample |  | main | ✓ |  |  |  | 0.0214 | 0.003 | 0.0 | Table S15, col coef, row D T |
+| T1 | C |  | Top weekly actions in Word | full sample |  | reference | ✓ |  |  |  |  |  |  | text |
+| T1 | T1 | C | Top weekly actions in Word | full sample |  | main | ✓ |  |  |  | 4.4% |  | <0.05 | text |
+| T1 | T1 | C | Top weekly actions in Word | full sample |  | supporting |  |  |  |  | 7.1% |  | <0.05 | text |
+| T1 | C |  | Top weekly actions in Outlook | full sample |  | reference | ✓ |  |  |  |  |  |  | text |
+| T1 | T1 | C | Top weekly actions in Outlook | full sample |  | main | ✓ |  |  |  | 5.5% |  | <0.05 | text |
+| T1 | T1 | C | Top weekly actions in Outlook | full sample |  | supporting |  |  |  |  | 7% |  | <0.05 | text |
+| T1 | C |  | Number of small group emails sent | full sample |  | reference | ✓ |  |  |  |  |  |  | text |
+| T1 | T1 | C | Number of small group emails sent | full sample |  | main | ✓ |  |  |  | 4.7% |  | <0.05 | text |
+| T1 | C |  | Number of unique recipients for small group emails | full sample |  | reference | ✓ |  |  |  |  |  |  | text |
+| T1 | T1 | C | Number of unique recipients for small group emails | full sample |  | main | ✓ |  |  |  | 1.6% |  | <0.05 | text |
+| T1 | C |  | Rounds of email conversation | full sample |  | reference | ✓ |  |  |  |  |  |  | text |
+| T1 | T1 | C | Rounds of email conversation | full sample |  | main | ✓ |  |  |  | 2.1% |  | <0.05 | text |
+
+### Checks: 0 failing, 328 warnings
+
+- **warn** `tasks[0].results[1].effect:n_obs` number_on_page_not_in_quote: n_obs = 473733 is on the cited page but not in the quote
+- **warn** `tasks[0].results[2].effect:n_obs` number_on_page_not_in_quote: n_obs = 226277 is on the cited page but not in the quote
+- **warn** `tasks[0].results[3].effect:n_obs` number_on_page_not_in_quote: n_obs = 133456 is on the cited page but not in the quote
+- **warn** `tasks[0].results[4].effect:n_obs` number_on_page_not_in_quote: n_obs = 87407 is on the cited page but not in the quote
+- **warn** `tasks[0].results[5].effect:n_obs` number_on_page_not_in_quote: n_obs = 61375 is on the cited page but not in the quote
+- **warn** `tasks[0].results[7].effect:n_obs` number_on_page_not_in_quote: n_obs = 474471 is on the cited page but not in the quote
+- **warn** `tasks[0].results[8].effect:n_obs` number_on_page_not_in_quote: n_obs = 226742 is on the cited page but not in the quote
+- **warn** `tasks[0].results[9].effect:n_obs` number_on_page_not_in_quote: n_obs = 133743 is on the cited page but not in the quote
+- **warn** `tasks[0].results[10].effect:n_obs` number_on_page_not_in_quote: n_obs = 87614 is on the cited page but not in the quote
+- **warn** `tasks[0].results[11].effect:n_obs` number_on_page_not_in_quote: n_obs = 61553 is on the cited page but not in the quote
+- **warn** `tasks[0].results[13].effect:n_obs` number_on_page_not_in_quote: n_obs = 473763 is on the cited page but not in the quote
+- **warn** `tasks[0].results[14].effect:n_obs` number_on_page_not_in_quote: n_obs = 226179 is on the cited page but not in the quote
+- **warn** `tasks[0].results[15].effect:n_obs` number_on_page_not_in_quote: n_obs = 133340 is on the cited page but not in the quote
+- **warn** `tasks[0].results[16].effect:n_obs` number_on_page_not_in_quote: n_obs = 87364 is on the cited page but not in the quote
+- **warn** `tasks[0].results[17].effect:n_obs` number_on_page_not_in_quote: n_obs = 61409 is on the cited page but not in the quote
+- **warn** `exhibits[Table S1].panels[0].rows[1]` exhibit_row_unreferenced: row “T enant1” of Table S1 carries coefficients but no estimate cites it
+- **warn** `exhibits[Table S1].panels[0].rows[2]` exhibit_row_unreferenced: row “T enant2” of Table S1 carries coefficients but no estimate cites it
+- **warn** `exhibits[Table S1].panels[0].rows[3]` exhibit_row_unreferenced: row “T enant3” of Table S1 carries coefficients but no estimate cites it
+- **warn** `exhibits[Table S1].panels[0].rows[4]` exhibit_row_unreferenced: row “T enant4” of Table S1 carries coefficients but no estimate cites it
+- **warn** `exhibits[Table S1].panels[0].rows[5]` exhibit_row_unreferenced: row “T enant5” of Table S1 carries coefficients but no estimate cites it
+- **warn** `exhibits[Table S1].panels[0].rows[6]` exhibit_row_unreferenced: row “T enant6” of Table S1 carries coefficients but no estimate cites it
+- **warn** `exhibits[Table S1].panels[0].rows[7]` exhibit_row_unreferenced: row “T enant7” of Table S1 carries coefficients but no estimate cites it
+- **warn** `exhibits[Table S1].panels[0].rows[8]` exhibit_row_unreferenced: row “T enant8” of Table S1 carries coefficients but no estimate cites it
+- **warn** `exhibits[Table S1].panels[0].rows[9]` exhibit_row_unreferenced: row “T enant9” of Table S1 carries coefficients but no estimate cites it
+- **warn** `exhibits[Table S1].panels[0].rows[10]` exhibit_row_unreferenced: row “T enant10” of Table S1 carries coefficients but no estimate cites it
+- **warn** `exhibits[Table S1].panels[0].rows[11]` exhibit_row_unreferenced: row “D” of Table S1 carries coefficients but no estimate cites it
+- **warn** `exhibits[Table S1].panels[0].rows[12]` exhibit_row_unreferenced: row “T” of Table S1 carries coefficients but no estimate cites it
+- **warn** `exhibits[Table S1].panels[0].rows[14]` exhibit_row_unreferenced: row “week” of Table S1 carries coefficients but no estimate cites it
+- **warn** `exhibits[Table S1].panels[0].rows[16]` exhibit_row_unreferenced: row “Df Residuals:” of Table S1 carries coefficients but no estimate cites it
+- **warn** `exhibits[Table S1].panels[0].rows[18]` exhibit_row_unreferenced: row “Prob (F-statistic):” of Table S1 carries coefficients but no estimate cites it
+- **warn** `exhibits[Table S1].panels[0].rows[20]` exhibit_row_unreferenced: row “Skew:” of Table S1 carries coefficients but no estimate cites it
+- **warn** `exhibits[Table S1].panels[0].rows[21]` exhibit_row_unreferenced: row “Jarque-Bera (JB):” of Table S1 carries coefficients but no estimate cites it
+- **warn** `exhibits[Table S1].panels[0].header[5]` exhibit_column_unreferenced: column “[0.025” of Table S1 is never cited although the panel is in use
+- **warn** `exhibits[Table S1].panels[0].header[6]` exhibit_column_unreferenced: column “0.975]” of Table S1 is never cited although the panel is in use
+- **warn** `exhibits[Table S2].panels[0].rows[1]` exhibit_row_unreferenced: row “T enant1” of Table S2 carries coefficients but no estimate cites it
+- **warn** `exhibits[Table S2].panels[0].rows[2]` exhibit_row_unreferenced: row “T enant2” of Table S2 carries coefficients but no estimate cites it
+- **warn** `exhibits[Table S2].panels[0].rows[3]` exhibit_row_unreferenced: row “T enant3” of Table S2 carries coefficients but no estimate cites it
+- **warn** `exhibits[Table S2].panels[0].rows[4]` exhibit_row_unreferenced: row “T enant4” of Table S2 carries coefficients but no estimate cites it
+- **warn** `exhibits[Table S2].panels[0].rows[5]` exhibit_row_unreferenced: row “T enant5” of Table S2 carries coefficients but no estimate cites it
+- **warn** `exhibits[Table S2].panels[0].rows[6]` exhibit_row_unreferenced: row “T enant6” of Table S2 carries coefficients but no estimate cites it
+- **warn** `exhibits[Table S2].panels[0].rows[7]` exhibit_row_unreferenced: row “T enant7” of Table S2 carries coefficients but no estimate cites it
+- **warn** `exhibits[Table S2].panels[0].rows[8]` exhibit_row_unreferenced: row “T enant8” of Table S2 carries coefficients but no estimate cites it
+- **warn** `exhibits[Table S2].panels[0].rows[9]` exhibit_row_unreferenced: row “T enant9” of Table S2 carries coefficients but no estimate cites it
+- **warn** `exhibits[Table S2].panels[0].rows[10]` exhibit_row_unreferenced: row “T enant10” of Table S2 carries coefficients but no estimate cites it
+- **warn** `exhibits[Table S2].panels[0].rows[11]` exhibit_row_unreferenced: row “D” of Table S2 carries coefficients but no estimate cites it
+- **warn** `exhibits[Table S2].panels[0].rows[12]` exhibit_row_unreferenced: row “T” of Table S2 carries coefficients but no estimate cites it
+- **warn** `exhibits[Table S2].panels[0].rows[14]` exhibit_row_unreferenced: row “week” of Table S2 carries coefficients but no estimate cites it
+- **warn** `exhibits[Table S2].panels[0].rows[16]` exhibit_row_unreferenced: row “Df Residuals:” of Table S2 carries coefficients but no estimate cites it
+- **warn** `exhibits[Table S2].panels[0].rows[18]` exhibit_row_unreferenced: row “Prob (F-statistic):” of Table S2 carries coefficients but no estimate cites it
+- **warn** `exhibits[Table S2].panels[0].rows[20]` exhibit_row_unreferenced: row “Skew:” of Table S2 carries coefficients but no estimate cites it
+- **warn** `exhibits[Table S2].panels[0].rows[21]` exhibit_row_unreferenced: row “Jarque-Bera (JB):” of Table S2 carries coefficients but no estimate cites it
+- **warn** `exhibits[Table S2].panels[0].header[5]` exhibit_column_unreferenced: column “[0.025” of Table S2 is never cited although the panel is in use
+- **warn** `exhibits[Table S2].panels[0].header[6]` exhibit_column_unreferenced: column “0.975]” of Table S2 is never cited although the panel is in use
+- **warn** `exhibits[Table S3].panels[0].rows[1]` exhibit_row_unreferenced: row “T enant1” of Table S3 carries coefficients but no estimate cites it
+- **warn** `exhibits[Table S3].panels[0].rows[2]` exhibit_row_unreferenced: row “T enant2” of Table S3 carries coefficients but no estimate cites it
+- **warn** `exhibits[Table S3].panels[0].rows[3]` exhibit_row_unreferenced: row “T enant3” of Table S3 carries coefficients but no estimate cites it
+- **warn** `exhibits[Table S3].panels[0].rows[4]` exhibit_row_unreferenced: row “T enant4” of Table S3 carries coefficients but no estimate cites it
+- **warn** `exhibits[Table S3].panels[0].rows[5]` exhibit_row_unreferenced: row “T enant5” of Table S3 carries coefficients but no estimate cites it
+- **warn** `exhibits[Table S3].panels[0].rows[6]` exhibit_row_unreferenced: row “T enant6” of Table S3 carries coefficients but no estimate cites it
+- **warn** `exhibits[Table S3].panels[0].rows[7]` exhibit_row_unreferenced: row “T enant7” of Table S3 carries coefficients but no estimate cites it
+- …
+
+## Stability across runs (primary vs r2)
+
+- tasks: 1 of 1 aligned (1 in r2); arms 6 of 6; outcomes 9 of 9
+- estimands: 23 in both runs, 0 only here, 0 only in r2
+- estimates: 22 stable, 0 with a differing field, 0 without a counterpart in r2, 0 extra in r2
+- design cells equal: study 9/14, tasks 4/4, arms 48/48
+- design cells over 0 runs and the primary: 61 agree, 5 settled by a majority (uncertainty marker), 0 unsettled (for a coder)
+
+Disagreements:
+
+- `study.research_design`: 'observational' by 2 of 3 readings; also natural_experiment (1)
+- `study.experimental_design`: 'across_person' by 2 of 3 readings; also within_person (1)
+- `study.data_source`: ('private_admin_data',) by 2 of 3 readings; also ('ai_usage_data', 'private_admin_data') (1)
+- `study.sample_size`: 40164 by 2 of 3 readings; also -1 (1)
+- `study.focus_topic_secondary`: ('other',) by 2 of 3 readings; also () (1)

@@ -1,0 +1,820 @@
+{
+ "study": {
+  "scale": {
+   "value": "micro",
+   "quote": "Specifically, this paper examines how AIGS affects both individual decision-making and the collective information aggregation process.",
+   "page": 4,
+   "_check": "page"
+  },
+  "research_design": {
+   "value": "natural_experiment",
+   "quote": "we leverage the introduction of AIGS on Polymarket as a natural experiment",
+   "page": 6,
+   "proposed": null,
+   "_check": "other_page"
+  },
+  "identification_strategy": {
+   "value": "regression_discontinuity",
+   "quote": "we employ a regression discontinuity in time (RDiT) design (Hausman & Rapson, 2018) to identify its causal effect on user participation",
+   "page": 5,
+   "proposed": null,
+   "model_quote": "we employ a regression discontinuity in time (RDiT) design to identify its causal effect on user participation.",
+   "_check": "snapped"
+  },
+  "experimental_design": {
+   "value": "within_person",
+   "quote": "we focus on existing users who had joined the platform prior to the beginning of the observation period, which enables us to track changes in participation among the same users over time",
+   "page": 13,
+   "_check": "not_found"
+  },
+  "unit_of_analysis": {
+   "value": "individual",
+   "quote": "Our primary focus is on understanding how the introduction of AIGS affects user participation.",
+   "page": 14,
+   "proposed": null,
+   "_check": "page"
+  },
+  "data_source": {
+   "value": [
+    "online_platform_data",
+    "experimental_data"
+   ],
+   "quote": "Our empirical analysis leverages data from Polymarket... we conduct a laboratory experiment",
+   "page": 12,
+   "proposed": null,
+   "_check": "fragments"
+  },
+  "period_start_year": {
+   "value": 2024,
+   "quote": "Our analyses cover an observation period from June 10 to October 20, 2024",
+   "page": 13,
+   "_check": "page"
+  },
+  "period_start_month": 6,
+  "period_end_year": {
+   "value": 2024,
+   "quote": "Our analyses cover an observation period from June 10 to October 20, 2024",
+   "page": 13,
+   "_check": "page"
+  },
+  "period_end_month": 10,
+  "sample_size": {
+   "value": 6967,
+   "quote": "The final sample consists of 6,967 users.",
+   "page": 14,
+   "_check": "page"
+  },
+  "preregistered": {
+   "value": "not_stated",
+   "quote": "",
+   "page": 1
+  },
+  "incentivized": {
+   "value": "yes",
+   "quote": "Participants receive a fixed show-up fee for participating in the experiment and additional performance-based compensation based on their decisions in the five formal rounds.",
+   "page": 26,
+   "_check": "other_page"
+  },
+  "focus_topic": {
+   "value": "other",
+   "quote": "Specifically, this paper examines how AIGS affects both individual decision-making and the collective information aggregation process.",
+   "page": 4,
+   "proposed": "information aggregation and decision-making",
+   "_check": "page"
+  },
+  "focus_topic_secondary": {
+   "value": [
+    "other"
+   ],
+   "quote": "What is the impact of AIGS on user participation in prediction markets?",
+   "page": 4,
+   "proposed": "market participation",
+   "_check": "page"
+  },
+  "focus_dimension": {
+   "value": [
+    "supply"
+   ],
+   "quote": "Specifically, this paper examines how AIGS affects both individual decision-making and the collective information aggregation process.",
+   "page": 4,
+   "_check": "page"
+  },
+  "study_notes": "The paper uses RDiT for the individual-level analysis on Polymarket, a lab experiment, and a DiD design for the market-level analysis between Polymarket and Kalshi.",
+  "confidence": {
+   "design": {
+    "level": "high",
+    "notes": "Study explicitly details the data sources, sample sizes, design types, and time periods for all tasks."
+   }
+  }
+ },
+ "tasks": [
+  {
+   "task_id": "T1",
+   "task_name": "Prediction market trading",
+   "task_label": {
+    "value": "forecasting",
+    "quote": "users can trade contracts tied to the outcomes of real-world future events.",
+    "page": 12,
+    "proposed": null,
+    "_check": "page"
+   },
+   "soc_major_group": {
+    "value": "not_applicable",
+    "quote": "users can trade contracts tied to the outcomes of real-world future events.",
+    "page": 12,
+    "_check": "page"
+   },
+   "task_structure": {
+    "value": "closed",
+    "quote": "contracts are settled based on the realized result.",
+    "page": 12,
+    "_check": "page"
+   },
+   "task_embodiment": {
+    "value": "remote",
+    "quote": "directly on the trading interface",
+    "page": 4,
+    "_check": "page"
+   },
+   "knowledge_education": {
+    "value": "Traders need to understand the platform mechanics and be able to evaluate the likelihood of real-world events based on news.",
+    "quote": "evaluate uncertain signals, and translate those signals into trading decisions under uncertainty",
+    "page": 3,
+    "_check": "page"
+   },
+   "goal_path_specification": {
+    "value": "Participants try to predict real-world future events correctly. They do this by buying or selling shares based on their beliefs.",
+    "quote": "Participants who believe the probability is higher than market-implied 61% have incentives to buy Yes shares, whereas those who believe it is lower can profit by taking the opposite position",
+    "page": 12,
+    "_check": "page"
+   },
+   "interdependence": {
+    "value": "Individual trading decisions are independent, but prices aggregate collective beliefs.",
+    "quote": "Because participants may hold heterogeneous beliefs and continuously revise their positions based on new information or updated beliefs, this continuous double auction process aggregates dispersed information from participants",
+    "page": 12,
+    "_check": "page"
+   },
+   "resources_context": {
+    "value": "Users review available news, market prices, and historical trends to inform their trades.",
+    "quote": "process large volumes of dispersed information, evaluate uncertain signals",
+    "page": 3,
+    "_check": "page"
+   },
+   "task_notes": "Observational study of users trading on Polymarket before and after the introduction of AI-generated summaries.",
+   "arms": [
+    {
+     "arm_id": "C",
+     "arm_label": "Pre-AIGS",
+     "is_baseline": true,
+     "control_type": {
+      "value": "no_ai_prior",
+      "quote": "nine weeks before and nine weeks after the introduction of AIGS.",
+      "page": 13,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "existing users",
+      "quote": "we focus on existing users who had joined the platform prior to the beginning of the observation period",
+      "page": 13,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "general_population",
+      "quote": "we focus on existing users who had joined the platform prior to the beginning of the observation period",
+      "page": 13,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "novice",
+      "quote": "we focus on existing users who had joined the platform prior to the beginning of the observation period",
+      "page": 13,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "randomly sampling 10,000 existing users from the platform",
+      "page": 14,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "online, unspecified"
+      ],
+      "quote": "Polymarket, the largest prediction marketplace in the world.",
+      "page": 12,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": 6967,
+      "quote": "The final sample consists of 6,967 users.",
+      "page": 14
+     },
+     "arm_description": {
+      "value": "Users trade in prediction markets without AI-generated summaries during the pre-treatment period.",
+      "quote": "nine weeks before and nine weeks after the introduction of AIGS.",
+      "page": 13
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": null,
+      "quote": "",
+      "page": 1
+     },
+     "ai_role": {
+      "value": "none",
+      "quote": "",
+      "page": 1,
+      "proposed": null
+     },
+     "is_agentic": {
+      "value": null,
+      "quote": "",
+      "page": 1
+     },
+     "ai_measure": {
+      "value": null,
+      "quote": "",
+      "page": 1
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Arm conditions clearly stated."
+      }
+     }
+    },
+    {
+     "arm_id": "T1",
+     "arm_label": "Post-AIGS",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "",
+      "page": 1,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "existing users",
+      "quote": "we focus on existing users who had joined the platform prior to the beginning of the observation period",
+      "page": 13,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "general_population",
+      "quote": "we focus on existing users who had joined the platform prior to the beginning of the observation period",
+      "page": 13,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "novice",
+      "quote": "we focus on existing users who had joined the platform prior to the beginning of the observation period",
+      "page": 13,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "randomly sampling 10,000 existing users from the platform",
+      "page": 14,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "online, unspecified"
+      ],
+      "quote": "Polymarket, the largest prediction marketplace in the world.",
+      "page": 12,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": 6967,
+      "quote": "The final sample consists of 6,967 users.",
+      "page": 14
+     },
+     "arm_description": {
+      "value": "Users are exposed to AI-generated summaries of market-relevant news on the trading interface.",
+      "quote": "This feature provides users with AI-generated summaries of market-relevant news and information directly on the trading interface",
+      "page": 4
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "Perplexity",
+      "quote": "These summaries are generated through a partnership with Perplexity",
+      "page": 12,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "other",
+      "quote": "synthesize relevant news and contextual information",
+      "page": 3,
+      "proposed": "information synthesis",
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "displays event-specific summaries that summarize recent news and articles related to the focal event",
+      "page": 13,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "adoption",
+      "quote": "Polymarket began integrating AI-generated news summaries directly into the trading interface",
+      "page": 12,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Treatment arm clearly described in paper."
+      }
+     }
+    }
+   ],
+   "confidence": {
+    "task": {
+     "level": "high",
+     "notes": "Task and characteristics well defined in text."
+    },
+    "complexity": {
+     "level": "high",
+     "notes": "Task complexity is consistent with prediction market descriptions."
+    }
+   }
+  },
+  {
+   "task_id": "T2",
+   "task_name": "Prediction tasks in a laboratory experiment",
+   "task_label": {
+    "value": "forecasting",
+    "quote": "participants complete prediction tasks based on real-world events",
+    "page": 5,
+    "proposed": null,
+    "_check": "page"
+   },
+   "soc_major_group": {
+    "value": "not_applicable",
+    "quote": "participants complete prediction tasks based on real-world events",
+    "page": 5,
+    "_check": "page"
+   },
+   "task_structure": {
+    "value": "closed",
+    "quote": "Performance-based compensation is determined by the realized outcomes of the prediction markets",
+    "page": 27,
+    "_check": "page"
+   },
+   "task_embodiment": {
+    "value": "remote",
+    "quote": "complete the experiment using only the information provided within the experimental interface.",
+    "page": 26,
+    "_check": "page"
+   },
+   "knowledge_education": {
+    "value": "Participants need general knowledge to read news articles and assess event probabilities.",
+    "quote": "Participants are asked to review market information, form probability judgments, and make trading decisions.",
+    "page": 25,
+    "_check": "page"
+   },
+   "goal_path_specification": {
+    "value": "Participants evaluate news and predict whether an event will happen, allocating a budget.",
+    "quote": "decide whether to “Buy YES”, “Buy NO”, or “Do not trade”, and specify the amount to invest",
+    "page": 27,
+    "_check": "page"
+   },
+   "interdependence": {
+    "value": "Each prediction round is independent.",
+    "quote": "Each round is independent and provides participants with a separate trading budget of $1.",
+    "page": 26,
+    "_check": "page"
+   },
+   "resources_context": {
+    "value": "Participants are provided with news articles to evaluate the market.",
+    "quote": "presented with ten news articles related to the event.",
+    "page": 26,
+    "_check": "other_page"
+   },
+   "task_notes": "Laboratory experiment with university students.",
+   "arms": [
+    {
+     "arm_id": "C2",
+     "arm_label": "Control condition",
+     "is_baseline": true,
+     "control_type": {
+      "value": "no_ai_concurrent",
+      "quote": "participants randomly assigned to either the treatment or the control condition",
+      "page": 25,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "students from a large university",
+      "quote": "We recruit 120 students (55 females, Mage = 21.82, SDage = 2.12) from a large university",
+      "page": 25,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "students",
+      "quote": "We recruit 120 students (55 females, Mage = 21.82, SDage = 2.12) from a large university",
+      "page": 25,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "novice",
+      "quote": "We recruit 120 students (55 females, Mage = 21.82, SDage = 2.12) from a large university",
+      "page": 25,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "We recruit 120 students (55 females, Mage = 21.82, SDage = 2.12) from a large university",
+      "page": 25,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "online, unspecified"
+      ],
+      "quote": "We recruit 120 students (55 females, Mage = 21.82, SDage = 2.12) from a large university",
+      "page": 25,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "We recruit 120 students",
+      "page": 25
+     },
+     "arm_description": {
+      "value": "Participants read identical news articles without any AI summaries.",
+      "quote": "Participants in the control condition view the identical news articles without AIGS.",
+      "page": 26
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": null,
+      "quote": "",
+      "page": 1
+     },
+     "ai_role": {
+      "value": "none",
+      "quote": "",
+      "page": 1,
+      "proposed": null
+     },
+     "is_agentic": {
+      "value": null,
+      "quote": "",
+      "page": 1
+     },
+     "ai_measure": {
+      "value": null,
+      "quote": "",
+      "page": 1
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Experimental condition explicitly outlined."
+      }
+     }
+    },
+    {
+     "arm_id": "T2",
+     "arm_label": "Treatment condition",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "",
+      "page": 1,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "students from a large university",
+      "quote": "We recruit 120 students (55 females, Mage = 21.82, SDage = 2.12) from a large university",
+      "page": 25,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "students",
+      "quote": "We recruit 120 students (55 females, Mage = 21.82, SDage = 2.12) from a large university",
+      "page": 25,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "novice",
+      "quote": "We recruit 120 students (55 females, Mage = 21.82, SDage = 2.12) from a large university",
+      "page": 25,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "We recruit 120 students (55 females, Mage = 21.82, SDage = 2.12) from a large university",
+      "page": 25,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "online, unspecified"
+      ],
+      "quote": "We recruit 120 students (55 females, Mage = 21.82, SDage = 2.12) from a large university",
+      "page": 25,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "We recruit 120 students",
+      "page": 25
+     },
+     "arm_description": {
+      "value": "Participants read news articles with an AI-generated summary provided above them.",
+      "quote": "participants are additionally presented with an AI-generated summary positioned above the news articles.",
+      "page": 26
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "Perplexity",
+      "quote": "The summary is generated using Perplexity to resemble the AIGS displayed on Polymarket",
+      "page": 26,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "other",
+      "quote": "AI-generated summary positioned above the news articles",
+      "page": 26,
+      "proposed": "information synthesis",
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "AI-generated summary positioned above the news articles",
+      "page": 26,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "experimental_access",
+      "quote": "participants randomly assigned to either the treatment or the control condition",
+      "page": 25,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Experimental condition explicitly outlined."
+      }
+     }
+    }
+   ],
+   "confidence": {
+    "task": {
+     "level": "high",
+     "notes": "Task and procedures well documented in the lab experiment section."
+    },
+    "complexity": {
+     "level": "high",
+     "notes": "Task complexity is clear based on the task description provided."
+    }
+   }
+  },
+  {
+   "task_id": "T3",
+   "task_name": "Market-level information aggregation",
+   "task_label": {
+    "value": "forecasting",
+    "quote": "aggregate dispersed information to forecast realized outcomes",
+    "page": 31,
+    "proposed": null,
+    "model_quote": "aggregating dispersed information to forecast realized outcomes",
+    "_check": "snapped"
+   },
+   "soc_major_group": {
+    "value": "not_applicable",
+    "quote": "aggregate dispersed information to forecast realized outcomes",
+    "page": 31,
+    "model_quote": "aggregating dispersed information to forecast realized outcomes",
+    "_check": "snapped"
+   },
+   "task_structure": {
+    "value": "closed",
+    "quote": "average squared error between the market-predicted probability and the realized outcome",
+    "page": 32,
+    "_check": "page"
+   },
+   "task_embodiment": {
+    "value": "remote",
+    "quote": "trade contracts tied to the outcomes of real-world future events.",
+    "page": 30,
+    "_check": "elsewhere"
+   },
+   "knowledge_education": {
+    "value": "Traders process available market information to price assets appropriately.",
+    "quote": "aggregate dispersed information to forecast realized outcomes",
+    "page": 31,
+    "model_quote": "aggregates dispersed information to forecast realized outcomes",
+    "_check": "snapped"
+   },
+   "goal_path_specification": {
+    "value": "Market prices dynamically adjust to form a probability estimate based on the trades.",
+    "quote": "how well market prices aggregate dispersed information to forecast realized outcomes",
+    "page": 31,
+    "_check": "page"
+   },
+   "interdependence": {
+    "value": "Prices update based on continuous double auction trades.",
+    "quote": "continuous double auction process aggregates dispersed information from participants",
+    "page": 12,
+    "_check": "page"
+   },
+   "resources_context": {
+    "value": "Participants utilize various external news and trading histories.",
+    "quote": "all available information, implying that future price changes are driven only by new information",
+    "page": 32,
+    "_check": "page"
+   },
+   "task_notes": "Market-level DID analysis comparing Polymarket and Kalshi.",
+   "arms": [
+    {
+     "arm_id": "C3",
+     "arm_label": "Control platform (Kalshi)",
+     "is_baseline": true,
+     "control_type": {
+      "value": "no_ai_concurrent",
+      "quote": "markets on Kalshi (i.e., the control platform)",
+      "page": 6,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "prediction markets on Kalshi",
+      "quote": "and those on Kalshi (i.e., the control platform",
+      "page": 7,
+      "model_quote": "markets on Kalshi (i.e., the control platform)",
+      "_check": "snapped"
+     },
+     "sample_population_type": {
+      "value": "general_population",
+      "quote": "and those on Kalshi (i.e., the control platform",
+      "page": 7,
+      "proposed": null,
+      "model_quote": "markets on Kalshi (i.e., the control platform)",
+      "_check": "snapped"
+     },
+     "sample_expertise": {
+      "value": "novice",
+      "quote": "and those on Kalshi (i.e., the control platform",
+      "page": 7,
+      "model_quote": "markets on Kalshi (i.e., the control platform)",
+      "_check": "snapped"
+     },
+     "sample_representativeness": {
+      "value": "population_wide",
+      "quote": "all trade records within each market",
+      "page": 31,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "online, unspecified"
+      ],
+      "quote": "Kalshi operates prediction markets that are highly comparable to those on Polymarket",
+      "page": 30,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "1,916 control markets",
+      "page": 31
+     },
+     "arm_description": {
+      "value": "Markets on a platform without AI summaries.",
+      "quote": "Kalshi did not introduce a similar feature during our observation period.",
+      "page": 30
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": null,
+      "quote": "",
+      "page": 1
+     },
+     "ai_role": {
+      "value": "none",
+      "quote": "",
+      "page": 1,
+      "proposed": null
+     },
+     "is_agentic": {
+      "value": null,
+      "quote": "",
+      "page": 1
+     },
+     "ai_measure": {
+      "value": null,
+      "quote": "",
+      "page": 1
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Clearly described as a platform comparison."
+      }
+     }
+    },
+    {
+     "arm_id": "T3",
+     "arm_label": "Treated platform (Polymarket)",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "",
+      "page": 1,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "prediction markets on Polymarket",
+      "quote": "prediction markets on Polymarket (i.e., the treated platform)",
+      "page": 6,
+      "_check": "other_page"
+     },
+     "sample_population_type": {
+      "value": "general_population",
+      "quote": "prediction markets on Polymarket (i.e., the treated platform)",
+      "page": 6,
+      "proposed": null,
+      "_check": "other_page"
+     },
+     "sample_expertise": {
+      "value": "novice",
+      "quote": "prediction markets on Polymarket (i.e., the treated platform)",
+      "page": 6,
+      "_check": "other_page"
+     },
+     "sample_representativeness": {
+      "value": "population_wide",
+      "quote": "all trade records within each market",
+      "page": 31,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "online, unspecified"
+      ],
+      "quote": "prediction markets on Polymarket",
+      "page": 6,
+      "_check": "other_page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "1,076 treated markets",
+      "page": 31
+     },
+     "arm_description": {
+      "value": "Markets on a platform with AI summaries available in the trading interface.",
+      "quote": "Polymarket introduced AIGS",
+      "page": 30
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "Perplexity",
+      "quote": "These summaries are generated through a partnership with Perplexity",
+      "page": 12,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "other",
+      "quote": "synthesize relevant news and contextual information",
+      "page": 3,
+      "proposed": "information synthesis",
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "displays event-specific summaries",
+      "page": 13,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "adoption",
+      "quote": "Polymarket began integrating AI-generated news summaries directly into the trading interface",
+      "page": 12,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Clearly described as a platform comparison."
+      }
+     }
+    }
+   ],
+   "confidence": {
+    "task": {
+     "level": "high",
+     "notes": "Market-level details are explicit."
+    },
+    "complexity": {
+     "level": "high",
+     "notes": "Market structure details are explicit."
+    }
+   }
+  }
+ ]
+}

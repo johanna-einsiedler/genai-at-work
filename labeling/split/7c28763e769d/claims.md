@@ -1,6 +1,6 @@
 # The abstract's claims — Experimental evidence on the productivity effects of generative artificial intelligence (7c28763e769d)
 
-Two calls run 2026-11-17 06:58 with gemini-3.1-pro-preview, prompt version de773e57b5; 7,164 input and 4,327 output tokens, about $0.07. The abstract as printed in the PDF (p. 1, head); the introduction pp. 1–1 (3,371 characters, ending at heading: Methods), 22 sentences.
+Two calls run 2026-11-17 12:48 with gemini-3.1-pro-preview, prompt version de773e57b5; 7,164 input and 4,327 output tokens, about $0.07. The abstract as printed in the PDF (p. 1, head); the introduction pp. 1–1 (3,371 characters, ending at heading: Methods), 22 sentences.
 
 5 sentences, 3 results: 2 with a number, 1 without (0 given one by the introduction); 0 restated in the introduction. Against the record: 0 exact, 1 consistent, 2 partial, 0 none; 1/4 stated numbers printed in the mapped estimates.
 

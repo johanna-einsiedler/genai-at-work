@@ -1,0 +1,843 @@
+{
+ "record_id": "7108d476cb49",
+ "title": "Effectiveness of DeepSeek-Integrated Case-Based Collaborative Learning in Oncology Clerkship: A Mixed-Methods, Nonrandomized Quasi-Experimental Study (Preprint)",
+ "status": "done",
+ "at": "2026-11-17 12:47",
+ "model": "gemini-3.1-pro-preview",
+ "hash": "de773e57b5",
+ "usage": {
+  "input_tokens": 6495,
+  "output_tokens": 1849,
+  "thinking_tokens": 4342
+ },
+ "cost": 0.087282,
+ "abstract": {
+  "source": "pdf",
+  "how": "anchored",
+  "page": 3,
+  "lines": [
+   47,
+   85
+  ],
+  "text": " Background: Clinical clerkship is a pivotal phase in which medical students transition from theoretical learning to clinical practice. In oncology education, traditional didactic approaches often fail to adequately foster active learning and clinical reasoning. Case-Based Collaborative Learning (CBCL) has emerged as a promising strategy; however, it remains constrained by delayed knowledge updates, insufficient personalized guidance, and uneven student participation. Large language models (LLMs) offer opportunities to address these limitations, yet empirical evidence on integrating LLMs with collaborative learning frameworks in clinical education remains scarce. Objective: This study aimed to develop and evaluate a DeepSeek-integrated Case-Based Collaborative Learning (DIC) model for oncology clerkship teaching, and to assess its effects on clinical competency, teamwork attitudes, teaching satisfaction, and students' perceptions of artificial intelligence (AI)-assisted learning. Methods: This mixed-methods, nonrandomized quasi-experimental educational study analyzed deidentified teaching-registry data from 412 fourth-year clinical medicine undergraduates who completed oncology clerkship at Sun Yat-sen University Cancer Center between June 2024 and June 2025. Students were allocated by sequential clerkship batch to either the control group (batches 1-10, n=207, traditional CBCL) or the experimental group (batches 11-20, n=205, DIC model). The DIC model used a locally deployed DeepSeek-R1 671B model to support a closed-loop learning pathway comprising pre-class exploration, in-class decision-making, and post-class knowledge translation. Available baseline comparators included batch distribution and preclerkship TeamSTEPPS Teamwork Attitudes Questionnaire (T-TAQ) scores. Teaching effectiveness was evaluated through summative assessments, process evaluations, satisfaction and DeepSeek perception scales, and semi-structured qualitative interviews analyzed using the Colaizzi method. Independent samples t-tests, analysis of covariance (ANCOVA), and sensitivity analyses additionally adjusting for batch order were used. Results: Available baseline educational measures were similar between groups, including pre-clerkship T-TAQ total scores (control: 19.04 [SD 1.37] vs experimental: 18.90 [SD 1.39]; P=.283). No statistically significant between-group differences were observed for theoretical examination scores (87.6 [SD 6.1] vs 86.9 [SD 5.7]; P=.206) or Objective Structured Clinical Examination scores (92.9 [SD 3.0] vs 93.3 [SD 3.2]; P=.155). The experimental group demonstrated higher scores in case discussion reports (89.1 [SD 6.0] vs 77.1 [SD 8.5]; P<.001), multidisciplinary team treatment plans (89.0 [SD 3.0] vs 75.8 [SD https://preprints.jmir.org/preprint/98800 [unpublished, non-peer-reviewed preprint]  JMIR Preprints Liang et al 5.3]; P<.001), health education works (88.8 [SD 3.3] vs 77.4 [SD 6.8]; P<.001), T-TAQ posttest total scores (21.33 [SD 0.96] vs 19.54 [SD 0.93]; P<.001), and teaching satisfaction total scores (17.96 [SD 0.98] vs 14.58 [SD 1.09]; P<.001). Sensitivity analyses additionally adjusting for batch order yielded materially similar findings for process outcomes, teamwork attitudes, and teaching satisfaction. Mean DeepSeek perception scores exceeded 4.0 out of 5.0 across all domains, and the aggregated 20-point perception score was 16.93 (SD 1.34). Qualitative analysis identified 4 core themes: cognitive scaffolding, critical awakening, empowerment effects, and metacognitive reflection. Conclusions: In this single-center educational setting, the DIC model was associated with improved higher-order collaborative learning outcomes, teamwork attitudes, and teaching satisfaction, while foundational examination performance remained similar between groups. The model appears feasible and promising for AI-enabled oncology clerkship teaching, although the nonrandomized batch-based design warrants cautious causal interpretation."
+ },
+ "intro": {
+  "lines": [
+   86,
+   120
+  ],
+  "pages": [
+   4,
+   6
+  ],
+  "how": "heading: Methods",
+  "chars": 2294
+ },
+ "sentences": [
+  {
+   "id": "A1",
+   "page": 3,
+   "text": "Background: Clinical clerkship is a pivotal phase in which medical students transition from theoretical learning to clinical practice.",
+   "kind": "background",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A2",
+   "page": 3,
+   "text": "In oncology education, traditional didactic approaches often fail to adequately foster active learning and clinical reasoning.",
+   "kind": "background",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A3",
+   "page": 3,
+   "text": "Case-Based Collaborative Learning (CBCL) has emerged as a promising strategy; however, it remains constrained by delayed knowledge updates, insufficient personalized guidance, and uneven student participation.",
+   "kind": "background",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A4",
+   "page": 3,
+   "text": "Large language models (LLMs) offer opportunities to address these limitations, yet empirical evidence on integrating LLMs with collaborative learning frameworks in clinical education remains scarce.",
+   "kind": "background",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A5",
+   "page": 3,
+   "text": "Objective: This study aimed to develop and evaluate a DeepSeek-integrated Case-Based Collaborative Learning (DIC) model for oncology clerkship teaching, and to assess its effects on clinical competency, teamwork attitudes, teaching satisfaction, and students' perceptions of artificial intelligence (AI)-assisted learning.",
+   "kind": "other",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A6",
+   "page": 3,
+   "text": "Methods: This mixed-methods, nonrandomized quasi-experimental educational study analyzed deidentified teaching-registry data from 412 fourth-year clinical medicine undergraduates who completed oncology clerkship at Sun Yat-sen University Cancer Center between June 2024 and June 2025.",
+   "kind": "method",
+   "numbers": [
+    "412",
+    "fourth"
+   ],
+   "has_number": true,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A7",
+   "page": 3,
+   "text": "Students were allocated by sequential clerkship batch to either the control group (batches 1-10, n=207, traditional CBCL) or the experimental group (batches 11-20, n=205, DIC model).",
+   "kind": "method",
+   "numbers": [
+    "1-10",
+    "207",
+    "11-20",
+    "205"
+   ],
+   "has_number": true,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A8",
+   "page": 3,
+   "text": "The DIC model used a locally deployed DeepSeek-R1 671B model to support a closed-loop learning pathway comprising pre-class exploration, in-class decision-making, and post-class knowledge translation.",
+   "kind": "method",
+   "numbers": [
+    "671B"
+   ],
+   "has_number": true,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A9",
+   "page": 3,
+   "text": "Available baseline comparators included batch distribution and preclerkship TeamSTEPPS Teamwork Attitudes Questionnaire (T-TAQ) scores.",
+   "kind": "method",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A10",
+   "page": 3,
+   "text": "Teaching effectiveness was evaluated through summative assessments, process evaluations, satisfaction and DeepSeek perception scales, and semi-structured qualitative interviews analyzed using the Colaizzi method.",
+   "kind": "method",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A11",
+   "page": 3,
+   "text": "Independent samples t-tests, analysis of covariance (ANCOVA), and sensitivity analyses additionally adjusting for batch order were used.",
+   "kind": "method",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A12",
+   "page": 3,
+   "text": "Results: Available baseline educational measures were similar between groups, including pre-clerkship T-TAQ total scores (control: 19.04 [SD 1.37] vs experimental: 18.90 [SD 1.39]; P=.283).",
+   "kind": "result",
+   "numbers": [
+    "19.04",
+    "1.37",
+    "18.90",
+    "1.39",
+    ".283"
+   ],
+   "has_number": true,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": "none",
+   "why": "The record does not include baseline pre-clerkship educational measures.",
+   "number_checks": [
+    {
+     "number": "19.04",
+     "value": 19.04,
+     "from": "abstract",
+     "found": null,
+     "in": null,
+     "field": null
+    },
+    {
+     "number": "1.37",
+     "value": 1.37,
+     "from": "abstract",
+     "found": null,
+     "in": null,
+     "field": null
+    },
+    {
+     "number": "18.90",
+     "value": 18.9,
+     "from": "abstract",
+     "found": null,
+     "in": null,
+     "field": null
+    },
+    {
+     "number": "1.39",
+     "value": 1.39,
+     "from": "abstract",
+     "found": null,
+     "in": null,
+     "field": null
+    }
+   ],
+   "unknown_estimate_ids": [],
+   "from_estimands": [],
+   "numbers_found": "0/4",
+   "flag": null
+  },
+  {
+   "id": "A13",
+   "page": 3,
+   "text": "No statistically significant between-group differences were observed for theoretical examination scores (87.6 [SD 6.1] vs 86.9 [SD 5.7]; P=.206) or Objective Structured Clinical Examination scores (92.9 [SD 3.0] vs 93.3 [SD 3.2]; P=.155).",
+   "kind": "result",
+   "numbers": [
+    "87.6",
+    "6.1",
+    "86.9",
+    "5.7",
+    ".206",
+    "92.9",
+    "3.0",
+    "93.3",
+    "3.2",
+    ".155"
+   ],
+   "has_number": true,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": "none",
+   "why": "Summative theoretical examinations and OSCE clinical skills were explicitly excluded from the record's outcomes.",
+   "number_checks": [
+    {
+     "number": "87.6",
+     "value": 87.6,
+     "from": "abstract",
+     "found": null,
+     "in": null,
+     "field": null
+    },
+    {
+     "number": "6.1",
+     "value": 6.1,
+     "from": "abstract",
+     "found": null,
+     "in": null,
+     "field": null
+    },
+    {
+     "number": "86.9",
+     "value": 86.9,
+     "from": "abstract",
+     "found": null,
+     "in": null,
+     "field": null
+    },
+    {
+     "number": "5.7",
+     "value": 5.7,
+     "from": "abstract",
+     "found": null,
+     "in": null,
+     "field": null
+    },
+    {
+     "number": "92.9",
+     "value": 92.9,
+     "from": "abstract",
+     "found": null,
+     "in": null,
+     "field": null
+    },
+    {
+     "number": "3.0",
+     "value": 3.0,
+     "from": "abstract",
+     "found": null,
+     "in": null,
+     "field": null
+    },
+    {
+     "number": "93.3",
+     "value": 93.3,
+     "from": "abstract",
+     "found": null,
+     "in": null,
+     "field": null
+    },
+    {
+     "number": "3.2",
+     "value": 3.2,
+     "from": "abstract",
+     "found": null,
+     "in": null,
+     "field": null
+    }
+   ],
+   "unknown_estimate_ids": [],
+   "from_estimands": [],
+   "numbers_found": "0/8",
+   "flag": null
+  },
+  {
+   "id": "A14",
+   "page": 3,
+   "text": "The experimental group demonstrated higher scores in case discussion reports (89.1 [SD 6.0] vs 77.1 [SD 8.5]; P<.001), multidisciplinary team treatment plans (89.0 [SD 3.0] vs 75.8 [SD https://preprints.jmir.org/preprint/98800 [unpublished, non-peer-reviewed preprint] JMIR Preprints Liang et al 5.3]; P<.001), health education works (88.8 [SD 3.3] vs 77.4 [SD 6.8]; P<.001), T-TAQ posttest total scores (21.33 [SD 0.96] vs 19.54 [SD 0.93]; P<.001), and teaching satisfaction total scores (17.96 [SD 0.98] vs 14.58 [SD 1.09]; P<.001).",
+   "kind": "result",
+   "numbers": [
+    "89.1",
+    "6.0",
+    "77.1",
+    "8.5",
+    ".001",
+    "89.0",
+    "3.0",
+    "75.8",
+    "5.3",
+    ".001",
+    "88.8",
+    "3.3",
+    "77.4",
+    "6.8",
+    ".001",
+    "21.33",
+    "0.96",
+    "19.54",
+    "0.93",
+    ".001",
+    "17.96",
+    "0.98",
+    "14.58",
+    "1.09",
+    ".001"
+   ],
+   "has_number": true,
+   "intro": [],
+   "intro_has_number": false,
+   "note": "A citation artifact interrupted the numbers for standard deviation of the multidisciplinary team treatment plans control group.",
+   "estimate_ids": [
+    "E1_main",
+    "E2_main",
+    "E3_main",
+    "E9_main",
+    "E14_main"
+   ],
+   "coverage": "exact",
+   "why": "The stated means, SDs, and p-values perfectly match the values recorded in E1_main, E2_main, E3_main, E9_main (with a minor 0.93 vs 0.94 SD typo), and E14_main.",
+   "number_checks": [
+    {
+     "number": "89.1",
+     "value": 89.1,
+     "from": "abstract",
+     "found": "exact",
+     "in": "E1_main",
+     "field": "mean_treat"
+    },
+    {
+     "number": "6.0",
+     "value": 6.0,
+     "from": "abstract",
+     "found": "exact",
+     "in": "E1_main",
+     "field": "sd_treat"
+    },
+    {
+     "number": "77.1",
+     "value": 77.1,
+     "from": "abstract",
+     "found": "exact",
+     "in": "E1_main",
+     "field": "mean_ref"
+    },
+    {
+     "number": "8.5",
+     "value": 8.5,
+     "from": "abstract",
+     "found": "exact",
+     "in": "E1_main",
+     "field": "sd_ref"
+    },
+    {
+     "number": "89.0",
+     "value": 89.0,
+     "from": "abstract",
+     "found": "exact",
+     "in": "E2_main",
+     "field": "mean_treat"
+    },
+    {
+     "number": "3.0",
+     "value": 3.0,
+     "from": "abstract",
+     "found": "exact",
+     "in": "E2_main",
+     "field": "sd_treat"
+    },
+    {
+     "number": "75.8",
+     "value": 75.8,
+     "from": "abstract",
+     "found": "exact",
+     "in": "E2_main",
+     "field": "mean_ref"
+    },
+    {
+     "number": "5.3",
+     "value": 5.3,
+     "from": "abstract",
+     "found": "exact",
+     "in": "E2_main",
+     "field": "sd_ref"
+    },
+    {
+     "number": "88.8",
+     "value": 88.8,
+     "from": "abstract",
+     "found": "exact",
+     "in": "E3_main",
+     "field": "mean_treat"
+    },
+    {
+     "number": "3.3",
+     "value": 3.3,
+     "from": "abstract",
+     "found": "exact",
+     "in": "E3_main",
+     "field": "sd_treat"
+    },
+    {
+     "number": "77.4",
+     "value": 77.4,
+     "from": "abstract",
+     "found": "exact",
+     "in": "E3_main",
+     "field": "mean_ref"
+    },
+    {
+     "number": "6.8",
+     "value": 6.8,
+     "from": "abstract",
+     "found": "exact",
+     "in": "E3_main",
+     "field": "sd_ref"
+    },
+    {
+     "number": "21.33",
+     "value": 21.33,
+     "from": "abstract",
+     "found": "exact",
+     "in": "E9_main",
+     "field": "mean_treat"
+    },
+    {
+     "number": "0.96",
+     "value": 0.96,
+     "from": "abstract",
+     "found": "exact",
+     "in": "E9_main",
+     "field": "sd_treat"
+    },
+    {
+     "number": "19.54",
+     "value": 19.54,
+     "from": "abstract",
+     "found": "exact",
+     "in": "E9_main",
+     "field": "mean_ref"
+    },
+    {
+     "number": "0.93",
+     "value": 0.93,
+     "from": "abstract",
+     "found": null,
+     "in": null,
+     "field": null
+    },
+    {
+     "number": "17.96",
+     "value": 17.96,
+     "from": "abstract",
+     "found": "exact",
+     "in": "E14_main",
+     "field": "mean_treat"
+    },
+    {
+     "number": "0.98",
+     "value": 0.98,
+     "from": "abstract",
+     "found": "exact",
+     "in": "E14_main",
+     "field": "sd_treat"
+    },
+    {
+     "number": "14.58",
+     "value": 14.58,
+     "from": "abstract",
+     "found": "exact",
+     "in": "E14_main",
+     "field": "mean_ref"
+    },
+    {
+     "number": "1.09",
+     "value": 1.09,
+     "from": "abstract",
+     "found": "exact",
+     "in": "E14_main",
+     "field": "sd_ref"
+    }
+   ],
+   "unknown_estimate_ids": [],
+   "from_estimands": [],
+   "numbers_found": "19/20",
+   "flag": null
+  },
+  {
+   "id": "A15",
+   "page": 3,
+   "text": "Sensitivity analyses additionally adjusting for batch order yielded materially similar findings for process outcomes, teamwork attitudes, and teaching satisfaction.",
+   "kind": "result",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [
+    "E1_robust",
+    "E2_robust",
+    "E3_robust",
+    "E9_robust",
+    "E14_robust"
+   ],
+   "coverage": "consistent",
+   "why": null,
+   "number_checks": [],
+   "unknown_estimate_ids": [],
+   "from_estimands": [],
+   "numbers_found": null,
+   "flag": null
+  },
+  {
+   "id": "A16",
+   "page": 3,
+   "text": "Mean DeepSeek perception scores exceeded 4.0 out of 5.0 across all domains, and the aggregated 20-point perception score was 16.93 (SD 1.34).",
+   "kind": "result",
+   "numbers": [
+    "4.0",
+    "5.0",
+    "20-point",
+    "16.93",
+    "1.34"
+   ],
+   "has_number": true,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": "none",
+   "why": "DeepSeek perception score outcomes were not extracted in the record.",
+   "number_checks": [
+    {
+     "number": "4.0",
+     "value": 4.0,
+     "from": "abstract",
+     "found": null,
+     "in": null,
+     "field": null
+    },
+    {
+     "number": "5.0",
+     "value": 5.0,
+     "from": "abstract",
+     "found": null,
+     "in": null,
+     "field": null
+    },
+    {
+     "number": "20",
+     "value": 20.0,
+     "from": "abstract",
+     "found": null,
+     "in": null,
+     "field": null
+    },
+    {
+     "number": "16.93",
+     "value": 16.93,
+     "from": "abstract",
+     "found": null,
+     "in": null,
+     "field": null
+    },
+    {
+     "number": "1.34",
+     "value": 1.34,
+     "from": "abstract",
+     "found": null,
+     "in": null,
+     "field": null
+    }
+   ],
+   "unknown_estimate_ids": [],
+   "from_estimands": [],
+   "numbers_found": "0/5",
+   "flag": null
+  },
+  {
+   "id": "A17",
+   "page": 3,
+   "text": "Qualitative analysis identified 4 core themes: cognitive scaffolding, critical awakening, empowerment effects, and metacognitive reflection.",
+   "kind": "result",
+   "numbers": [
+    "4"
+   ],
+   "has_number": true,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": "none",
+   "why": "The claim rests on qualitative analysis which is not included in the record.",
+   "number_checks": [
+    {
+     "number": "4",
+     "value": 4.0,
+     "from": "abstract",
+     "found": null,
+     "in": null,
+     "field": null
+    }
+   ],
+   "unknown_estimate_ids": [],
+   "from_estimands": [],
+   "numbers_found": "0/1",
+   "flag": null
+  },
+  {
+   "id": "A18",
+   "page": 3,
+   "text": "Conclusions: In this single-center educational setting, the DIC model was associated with improved higher-order collaborative learning outcomes, teamwork attitudes, and teaching satisfaction, while foundational examination performance remained similar between groups.",
+   "kind": "result",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [
+    "E1_main",
+    "E2_main",
+    "E3_main",
+    "E9_main",
+    "E14_main"
+   ],
+   "coverage": "partial",
+   "why": "The record confirms the improvements in collaborative learning outcomes, teamwork attitudes, and teaching satisfaction, but it lacks data on foundational examination performance which was excluded from the extraction.",
+   "number_checks": [],
+   "unknown_estimate_ids": [],
+   "from_estimands": [],
+   "numbers_found": null,
+   "flag": null
+  },
+  {
+   "id": "A19",
+   "page": 3,
+   "text": "The model appears feasible and promising for AI-enabled oncology clerkship teaching, although the nonrandomized batch-based design warrants cautious causal interpretation.",
+   "kind": "implication",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  }
+ ],
+ "intro_sentences": [
+  {
+   "id": "I1",
+   "page": 4,
+   "text": "(JMIR Preprints 19/04/2026:98800) DOI: https://doi.org/10.2196/preprints.98800 Preprint Settings 1) Would you like to publish your submitted manuscript as preprint?"
+  },
+  {
+   "id": "I2",
+   "page": 4,
+   "text": "Yes – Make my manuscript publicly available as a preprint immediately."
+  },
+  {
+   "id": "I3",
+   "page": 4,
+   "text": "No – I do not wish to publish a preprint."
+  },
+  {
+   "id": "I4",
+   "page": 4,
+   "text": "2) If accepted for publication in a JMIR journal, would you like the PDF to be visible to the public?"
+  },
+  {
+   "id": "I5",
+   "page": 4,
+   "text": "Yes, please make my accepted manuscript PDF available to anyone at any time (Recommended)."
+  },
+  {
+   "id": "I6",
+   "page": 4,
+   "text": "No. Please do not make my accepted manuscript PDF available to anyone."
+  },
+  {
+   "id": "I7",
+   "page": 4,
+   "text": "I understand that if I later pay to participate in <a href=\"https://jmir.zendesk.com/hc/en-us/articles/360008899632-What-is-the-PubMed-Now-ahead-of-print-option-when-I-pay-the-APF-\" target=\"_blank\">JMIR’s PubMed Now! service</a>, my accepted manuscript PDF will automatically be made openly available."
+  },
+  {
+   "id": "I8",
+   "page": 6,
+   "text": "Effectiveness of DeepSeek-Integrated Case-Based Collaborative Learning in Oncology Clerkship: A Mixed-Methods, Nonrandomized Quasi-Experimental Study Abstract Background Clinical clerkship is a pivotal phase in which medical students transition from theoretical learning to clinical practice."
+  }
+ ],
+ "estimates_claimed": {
+  "E1_main": [
+   "A14",
+   "A18"
+  ],
+  "E2_main": [
+   "A14",
+   "A18"
+  ],
+  "E3_main": [
+   "A14",
+   "A18"
+  ],
+  "E9_main": [
+   "A14",
+   "A18"
+  ],
+  "E14_main": [
+   "A14",
+   "A18"
+  ],
+  "E1_robust": [
+   "A15"
+  ],
+  "E2_robust": [
+   "A15"
+  ],
+  "E3_robust": [
+   "A15"
+  ],
+  "E9_robust": [
+   "A15"
+  ],
+  "E14_robust": [
+   "A15"
+  ]
+ },
+ "main_unclaimed": [
+  "E4_main",
+  "E5_main",
+  "E6_main",
+  "E7_main",
+  "E8_main",
+  "E10_main",
+  "E11_main",
+  "E12_main",
+  "E13_main"
+ ],
+ "counts": {
+  "sentences": 19,
+  "results": 7,
+  "with_number": 5,
+  "without_number": 2,
+  "intro_gives_number": 0,
+  "restated": 0,
+  "exact": 1,
+  "consistent": 1,
+  "partial": 1,
+  "none": 4,
+  "numbers_stated": 38,
+  "numbers_found": 19
+ }
+}

@@ -1,6 +1,6 @@
 # The abstract's claims — how has the rise of Chatgpt impacted Github users? - analysing organisational user activity (7642112c2ede)
 
-Two calls run 2026-11-17 06:58 with gemini-3.1-pro-preview, prompt version de773e57b5; 12,012 input and 7,880 output tokens, about $0.12. The abstract as printed in the PDF (p. 2, anchored); the introduction pp. 2–18 (30,092 characters, ending at cap), 200 sentences.
+Two calls run 2026-11-17 12:48 with gemini-3.1-pro-preview, prompt version de773e57b5; 12,012 input and 7,880 output tokens, about $0.12. The abstract as printed in the PDF (p. 2, anchored); the introduction pp. 2–18 (30,092 characters, ending at cap), 200 sentences.
 
 9 sentences, 5 results: 3 with a number, 2 without (0 given one by the introduction); 0 restated in the introduction. Against the record: 0 exact, 1 consistent, 4 partial, 0 none; 0/4 stated numbers printed in the mapped estimates.
 

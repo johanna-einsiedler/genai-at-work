@@ -1,0 +1,4620 @@
+{
+ "record_id": "edb4f164dc5c",
+ "title": "Supporting Rising-Risk Medicaid Patients Through Early Intervention",
+ "status": "done",
+ "mode": "split",
+ "model": "gemini-3.1-pro-preview",
+ "prompt_hash": "810861b1ac",
+ "run": null,
+ "schema_hash": "b5ed1ca67c",
+ "extracted_at": "2026-11-17 09:48",
+ "rescored": false,
+ "abstract_withheld": true,
+ "n_tasks": 4,
+ "n_arms": 9,
+ "n_results": 22,
+ "quotes_total": 187,
+ "quotes_failed": 0,
+ "issues_fail": 4,
+ "issues_warn": 2,
+ "exhibit_coverage": {
+  "coefficient_rows_in_use": 0,
+  "referenced": 0,
+  "ratio": null
+ },
+ "unmatched_reasons": {
+  "figure_no_numbers": 1
+ },
+ "usage": {
+  "input_tokens": 91567,
+  "output_tokens": 23771,
+  "thinking_tokens": 43581
+ },
+ "record": {
+  "study": {
+   "scale": {
+    "value": "micro",
+    "quote": "The intervention group had a 22.9% relative reduction (95% CI: 13.4%–31.4%; P<0.0001) in all-cause acute events",
+    "page": 15,
+    "_check": "page"
+   },
+   "research_design": {
+    "value": "observational",
+    "quote": "we performed difference-in-differences analysis, to control for secular trends and time-invariant unmeasured differences between intervention and control groups, where the control group was propensity score–matched patients targeted for outreach who did not receive intervention.",
+    "page": 13,
+    "proposed": "observational comparison",
+    "_check": "page"
+   },
+   "identification_strategy": {
+    "value": "difference_in_differences",
+    "quote": "we performed difference-in-differences analysis, to control for secular trends and time-invariant unmeasured differences between intervention and control groups",
+    "page": 13,
+    "proposed": null,
+    "_check": "page"
+   },
+   "experimental_design": {
+    "value": "across_person",
+    "quote": "versus a matched control group of nonintervened patients studied in a difference-in-differences analysis",
+    "page": 2,
+    "_check": "page"
+   },
+   "unit_of_analysis": {
+    "value": "individual",
+    "quote": "Huber–White standard errors were clustered at the patient level to control for heteroskedasticity.",
+    "page": 14,
+    "proposed": null,
+    "_check": "page"
+   },
+   "data_source": {
+    "value": [
+     "private_admin_data"
+    ],
+    "quote": "team utilized data from health plans (eligibility and utilization data), partnering primary care providers (EHRs",
+    "page": 7,
+    "proposed": null,
+    "_check": "page"
+   },
+   "period_start_year": {
+    "value": 2023,
+    "quote": "January 1, 2023, through December 31, 2023",
+    "page": 6,
+    "_check": "page"
+   },
+   "period_start_month": 1,
+   "period_end_year": {
+    "value": 2023,
+    "quote": "January 1, 2023, through December 31, 2023",
+    "page": 6,
+    "_check": "page"
+   },
+   "period_end_month": 12,
+   "sample_size": {
+    "value": 23283,
+    "quote": "intervention group (n=1,652) ... matched comparison group (n=21,631)",
+    "page": 15,
+    "_check": "fragments"
+   },
+   "preregistered": {
+    "value": "not_stated",
+    "quote": "We prospectively monitored three sets of metrics",
+    "page": 12,
+    "_check": "page"
+   },
+   "incentivized": {
+    "value": "not_stated",
+    "quote": "The team utilized data from health plans",
+    "page": 7,
+    "_check": "page"
+   },
+   "focus_topic": {
+    "value": "other",
+    "quote": "reduce acute care utilization, and lower care costs.",
+    "page": 2,
+    "proposed": "healthcare utilization",
+    "_check": "page"
+   },
+   "focus_topic_secondary": {
+    "value": [],
+    "quote": "reduced intake administrative time per patient from 38 to 25 minutes",
+    "page": 9,
+    "proposed": null,
+    "_check": "page",
+    "settled_by": "r2"
+   },
+   "focus_dimension": {
+    "value": [
+     "supply"
+    ],
+    "quote": "The model we deployed includes teams of community health workers, social workers, care coordinators, and pharmacists",
+    "page": 3,
+    "_check": "page"
+   },
+   "study_notes": "The study deploys a team of community health workers and other professionals who use predictive machine learning and generative AI tools to assist in care delivery and administrative workflows. The primary empirical evaluation compares patient health care utilization across matched samples (an observational difference-in-differences design). The administrative time measurement relies on keystroke analysis for a single group without a separated formal control arm but provides a baseline comparison.",
+   "confidence": {
+    "design": {
+     "level": "high",
+     "notes": "The study design and sample sizes are explicitly stated in the text."
+    }
+   },
+   "_runs": {
+    "found": 2,
+    "of": 3,
+    "alt": {
+     "focus_topic_secondary": [
+      [
+       "('productivity',)",
+       1
+      ]
+     ]
+    }
+   }
+  },
+  "tasks": [
+   {
+    "task_id": "T1",
+    "task_name": "Intake Administration",
+    "task_label": {
+     "value": "writing",
+     "quote": "automating prior authorization and medical equipment paperwork completion",
+     "page": 9,
+     "proposed": null,
+     "_check": "page"
+    },
+    "soc_major_group": {
+     "value": "21",
+     "quote": "teams of community health workers, social workers, care coordinators, and pharmacists",
+     "page": 3,
+     "_check": "page"
+    },
+    "task_structure": {
+     "value": "open_ended",
+     "quote": "identifying relevant social services and automating prior authorization and medical equipment paperwork",
+     "page": 9,
+     "_check": "page"
+    },
+    "task_embodiment": {
+     "value": "remote",
+     "quote": "reduced intake administrative time per patient from 38 to 25 minutes (a 34.2% reduction), according to keystroke analysis.",
+     "page": 9,
+     "_check": "page"
+    },
+    "knowledge_education": {
+     "value": "Requires knowledge of health plan formularies, social services terminology, and medical coding systems to navigate care gaps and prior authorizations.",
+     "quote": "identifying relevant social services and automating prior authorization and medical equipment paperwork",
+     "page": 9,
+     "_check": "page"
+    },
+    "goal_path_specification": {
+     "value": "The goal is clear (complete administrative requests and find resources), but the path requires matching patient characteristics to complex criteria of various community-based organizations and health plans.",
+     "quote": "match patients to the correct programs based on detailed inclusion/exclusion criteria",
+     "page": 11,
+     "_check": "page"
+    },
+    "interdependence": {
+     "value": "Administrative work involves gathering patient data, selecting matching resources, and drafting documents to fit specific insurance constraints.",
+     "quote": "provides the appropriate language for documentation required for the prior authorization for a specific medication",
+     "page": 11,
+     "_check": "page"
+    },
+    "resources_context": {
+     "value": "Requires access to electronic health records, insurance formularies, and detailed registries of community-based organizations.",
+     "quote": "find community-based organizations that offer patient-relevant social services resources",
+     "page": 11,
+     "_check": "page"
+    },
+    "task_notes": "Measures reduction in care team's administrative time per patient using the tool platform. Evaluated using keystroke analysis.",
+    "confidence": {
+     "task": {
+      "level": "high",
+      "notes": "The nature of the administrative task is clearly described."
+     },
+     "complexity": {
+      "level": "high",
+      "notes": "Information about process and requirements is described in the text and exhibits."
+     }
+    },
+    "outcomes": [
+     {
+      "outcome_id": "o1_time",
+      "outcome_name": "Intake administrative time per patient",
+      "how_measured": "Keystroke analysis.",
+      "outcome_unit": "minutes",
+      "outcome_direction": "down",
+      "outcome_type": "performance",
+      "outcome_finding": "productivity_time",
+      "outcome_measure_kind": "duration",
+      "outcome_measured_on": "worker"
+     }
+    ],
+    "arms": [
+     {
+      "arm_id": "C",
+      "arm_label": "Baseline Without Generative AI",
+      "is_baseline": true,
+      "control_type": {
+       "value": "no_ai_prior",
+       "quote": "These technologies reduced intake administrative time per patient from 38 to 25 minutes",
+       "page": 9,
+       "proposed": null,
+       "_check": "page"
+      },
+      "sample_population": {
+       "value": "patient-facing Waymark staff",
+       "quote": "stream reconciled data to patient-facing Waymark staff",
+       "page": 9,
+       "_check": "page"
+      },
+      "sample_population_type": {
+       "value": "professionals_in_domain",
+       "quote": "stream reconciled data to patient-facing Waymark staff",
+       "page": 9,
+       "proposed": null,
+       "_check": "page"
+      },
+      "sample_expertise": {
+       "value": "expert",
+       "quote": "teams of community health workers, social workers, care coordinators, and pharmacists",
+       "page": 3,
+       "_check": "page"
+      },
+      "sample_representativeness": {
+       "value": "non_representative_sample",
+       "quote": "stream reconciled data to patient-facing Waymark staff",
+       "page": 9,
+       "_check": "page"
+      },
+      "countries": {
+       "value": [
+        "United States"
+       ],
+       "quote": "operated in Washington state and Virginia.",
+       "page": 4,
+       "_check": "page"
+      },
+      "n_arm": {
+       "value": null,
+       "quote": "These technologies reduced intake administrative time per patient from 38 to 25 minutes",
+       "page": 9,
+       "_check": "page"
+      },
+      "arm_description": {
+       "value": "Standard manual intake administration without generative AI tools.",
+       "quote": "These technologies reduced intake administrative time per patient from 38 to 25 minutes",
+       "page": 9,
+       "_check": "page"
+      },
+      "arm_notes": "Number of care team members studied via keystroke analysis is not given.",
+      "ai_model": {
+       "value": null,
+       "quote": "reduced intake administrative time per patient from 38",
+       "page": 9,
+       "_check": "page"
+      },
+      "ai_role": {
+       "value": "none",
+       "quote": "reduced intake administrative time per patient from 38",
+       "page": 9,
+       "proposed": null,
+       "_check": "page"
+      },
+      "is_agentic": {
+       "value": null,
+       "quote": "reduced intake administrative time per patient from 38",
+       "page": 9,
+       "_check": "page"
+      },
+      "ai_measure": {
+       "value": null,
+       "quote": "reduced intake administrative time per patient from 38",
+       "page": 9,
+       "_check": "page"
+      },
+      "confidence": {
+       "arm": {
+        "level": "medium",
+        "notes": "Exact arm n is not stated; administrative time reduction is reported generally."
+       }
+      },
+      "_runs": {
+       "found": 3,
+       "of": 3,
+       "alt": {}
+      }
+     },
+     {
+      "arm_id": "T1",
+      "arm_label": "Generative AI Tools",
+      "is_baseline": false,
+      "control_type": {
+       "value": null,
+       "quote": "We enhanced the platform using data reconciliation algorithms ... and creating generative AI tools identifying relevant social services",
+       "page": 9,
+       "proposed": null,
+       "_check": "fragments"
+      },
+      "sample_population": {
+       "value": "patient-facing Waymark staff",
+       "quote": "stream reconciled data to patient-facing Waymark staff",
+       "page": 9,
+       "_check": "page"
+      },
+      "sample_population_type": {
+       "value": "professionals_in_domain",
+       "quote": "stream reconciled data to patient-facing Waymark staff",
+       "page": 9,
+       "proposed": null,
+       "_check": "page"
+      },
+      "sample_expertise": {
+       "value": "expert",
+       "quote": "teams of community health workers, social workers, care coordinators, and pharmacists",
+       "page": 3,
+       "_check": "page"
+      },
+      "sample_representativeness": {
+       "value": "non_representative_sample",
+       "quote": "stream reconciled data to patient-facing Waymark staff",
+       "page": 9,
+       "_check": "page"
+      },
+      "countries": {
+       "value": [
+        "United States"
+       ],
+       "quote": "operated in Washington state and Virginia.",
+       "page": 4,
+       "_check": "page"
+      },
+      "n_arm": {
+       "value": null,
+       "quote": "We enhanced the platform using data reconciliation algorithms ... and creating generative AI tools identifying relevant social services",
+       "page": 9,
+       "_check": "fragments"
+      },
+      "arm_description": {
+       "value": "Platform enhanced with data reconciliation algorithms and generative AI tools.",
+       "quote": "We enhanced the platform using data reconciliation algorithms ... and creating generative AI tools identifying relevant social services",
+       "page": 9,
+       "_check": "fragments"
+      },
+      "arm_notes": null,
+      "ai_model": {
+       "value": null,
+       "quote": "creating generative AI tools identifying relevant social services and automating prior authorization and medical equipment paperwork",
+       "page": 9,
+       "_check": "page"
+      },
+      "ai_role": {
+       "value": "open_ended_assistance",
+       "quote": "creating generative AI tools identifying relevant social services and automating prior authorization and medical equipment paperwork",
+       "page": 9,
+       "proposed": null,
+       "_check": "page"
+      },
+      "is_agentic": {
+       "value": false,
+       "quote": "Both tools are designed to be Health Information Portability and Accountability Act compliant and require human oversight for form completion to ensure patient safety.",
+       "page": 11,
+       "_check": "page"
+      },
+      "ai_measure": {
+       "value": "experimental_access",
+       "quote": "creating generative AI tools identifying relevant social services and automating prior authorization and medical equipment paperwork",
+       "page": 9,
+       "_check": "page"
+      },
+      "confidence": {
+       "arm": {
+        "level": "medium",
+        "notes": "Exact arm n is not stated; administrative time reduction is reported generally."
+       }
+      },
+      "_runs": {
+       "found": 2,
+       "of": 3,
+       "alt": {
+        "ai_model": [
+         [
+          "generative AI tools",
+          1
+         ]
+        ],
+        "ai_measure": [
+         [
+          "adoption",
+          1
+         ]
+        ]
+       }
+      }
+     }
+    ],
+    "results": [
+     {
+      "measure": "Intake administrative time per patient",
+      "measure_unit": "minutes",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "duration",
+       "proposed": null
+      },
+      "direction": "down",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "text",
+      "outcome": "o1_time",
+      "estimate": "est_e1",
+      "estimand_id": "e1",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from text"
+       }
+      },
+      "arm": "C",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": 38,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm",
+      "stats_quote": "These technologies reduced intake administrative time per patient from 38 to 25 minutes (a 34.2% reduction), according to keystroke analysis.33",
+      "stats_page": 9,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "est_e1",
+      "role": "reference",
+      "_quote_parts": [
+       [
+        "These technologies reduced intake administrative time per patient from 38 to 25 minutes (a 34.2% reduction), according to keystroke analysis.33",
+        9
+       ]
+      ]
+     },
+     {
+      "measure": "Intake administrative time per patient",
+      "measure_unit": "minutes",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "duration",
+       "proposed": null
+      },
+      "direction": "down",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "text",
+      "outcome": "o1_time",
+      "estimate": "est_e1",
+      "estimand_id": "e1",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from text"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "pre_vs_post",
+       "proposed": null
+      },
+      "estimand_type": "not_applicable",
+      "n": null,
+      "n_obs": null,
+      "mean": 25,
+      "sd": null,
+      "effect_reported": "34.2%",
+      "effect_value": 34.2,
+      "effect_type": {
+       "value": "percent_change",
+       "proposed": null
+      },
+      "effect_units": "percent",
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
+      "result_notes": "main: keystroke analysis — Only estimate of intake administrative time per patient.",
+      "stats_quote": "These technologies reduced intake administrative time per patient from 38 to 25 minutes (a 34.2% reduction), according to keystroke analysis.33",
+      "stats_page": 9,
+      "effect_quote": "These technologies reduced intake administrative time per patient from 38 to 25 minutes (a 34.2% reduction), according to keystroke analysis.33",
+      "effect_page": 9,
+      "estimate_id": "est_e1",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "These technologies reduced intake administrative time per patient from 38 to 25 minutes (a 34.2% reduction), according to keystroke analysis.33",
+        9
+       ]
+      ],
+      "_runs": {
+       "found": 2,
+       "of": 2,
+       "alt": {}
+      }
+     }
+    ],
+    "_runs": {
+     "found": 2,
+     "of": 3,
+     "alt": {
+      "task_label": [
+       [
+        "other",
+        1
+       ]
+      ],
+      "soc_major_group": [
+       [
+        "29",
+        1
+       ]
+      ],
+      "task_structure": [
+       [
+        "closed",
+        1
+       ]
+      ]
+     }
+    }
+   },
+   {
+    "task_id": "T2",
+    "task_name": "Community-Based Early Intervention",
+    "task_label": {
+     "value": "advising_recommending",
+     "quote": "providing early interventions to Medicaid patients",
+     "page": 4,
+     "proposed": null,
+     "_check": "page"
+    },
+    "soc_major_group": {
+     "value": "21",
+     "quote": "teams of community health workers, social workers, care coordinators, and pharmacists",
+     "page": 3,
+     "_check": "page"
+    },
+    "task_structure": {
+     "value": "open_ended",
+     "quote": "assisting the patients in meeting the goals identified by the primary care provider’s treatment plan, and additional social goals identified by the patient themselves.",
+     "page": 8,
+     "_check": "page"
+    },
+    "task_embodiment": {
+     "value": "co_present",
+     "quote": "engage patients in physical community settings (e.g., homes, public libraries, barbershops) and virtually",
+     "page": 3,
+     "_check": "page"
+    },
+    "knowledge_education": {
+     "value": "Patients receive guidance tailored to their health and social needs from domain-trained community health professionals.",
+     "quote": "assisting the patients in meeting the goals identified by the primary care provider’s treatment plan, and additional social goals",
+     "page": 8,
+     "_check": "page"
+    },
+    "goal_path_specification": {
+     "value": "The objective is to reduce acute care utilization by meeting personalized physical and social goals.",
+     "quote": "assisting the patients in meeting the goals identified by the primary care provider’s treatment plan, and additional social goals",
+     "page": 8,
+     "_check": "page"
+    },
+    "interdependence": {
+     "value": "Requires following a treatment plan and closing care gaps, where addressing social and behavioral needs clears the way for medical adherence.",
+     "quote": "addressing the patient’s goal of successfully obtaining funds for improving their nutrition by assisting the patient through the Supplemental Nutrition Assistance Program application process",
+     "page": 8,
+     "_check": "page"
+    },
+    "resources_context": {
+     "value": "Requires extensive community and medical context, provided to the patients by the care team using aggregated data and platforms.",
+     "quote": "team utilized data from health plans (eligibility and utilization data), partnering primary care providers (EHRs",
+     "page": 7,
+     "_check": "page"
+    },
+    "task_notes": "The AI is used by the care team to predict intervention windows and automate paperwork, which drives the intervention received by the patients. Outcomes are measured on the patients.",
+    "confidence": {
+     "task": {
+      "level": "high",
+      "notes": "Task and intervention parameters are clearly identified."
+     },
+     "complexity": {
+      "level": "high",
+      "notes": "Described according to text."
+     }
+    },
+    "outcomes": [
+     {
+      "outcome_id": "o2_all_acute",
+      "outcome_name": "All-cause acute events",
+      "how_measured": "Difference-in-differences analysis of health plan utilization data.",
+      "outcome_unit": "events per 1,000 patient-months",
+      "outcome_direction": "down",
+      "outcome_type": "behaviour",
+      "outcome_finding": "other",
+      "outcome_measure_kind": null,
+      "outcome_measured_on": "recipient"
+     },
+     {
+      "outcome_id": "o3_amb_hosp",
+      "outcome_name": "Ambulatory care–sensitive hospitalizations",
+      "how_measured": "Defined by Prevention Quality Indicators by the Agency for Healthcare Research and Quality.",
+      "outcome_unit": "events per 1,000 patient-months",
+      "outcome_direction": "down",
+      "outcome_type": "behaviour",
+      "outcome_finding": "other",
+      "outcome_measure_kind": null,
+      "outcome_measured_on": "recipient"
+     },
+     {
+      "outcome_id": "o4_amb_ed",
+      "outcome_name": "Ambulatory care–sensitive ED visits",
+      "how_measured": "Defined by a patched New York University algorithm.",
+      "outcome_unit": "events per 1,000 patient-months",
+      "outcome_direction": "down",
+      "outcome_type": "behaviour",
+      "outcome_finding": "other",
+      "outcome_measure_kind": null,
+      "outcome_measured_on": "recipient"
+     },
+     {
+      "outcome_id": "o5_hosp",
+      "outcome_name": "Hospitalizations",
+      "how_measured": "Difference-in-differences analysis of health plan utilization data.",
+      "outcome_unit": "relative reduction (%)",
+      "outcome_direction": "down",
+      "outcome_type": "behaviour",
+      "outcome_finding": "other",
+      "outcome_measure_kind": null,
+      "outcome_measured_on": "recipient"
+     },
+     {
+      "outcome_id": "o6_ed",
+      "outcome_name": "Emergency visits",
+      "how_measured": "Difference-in-differences analysis of health plan utilization data.",
+      "outcome_unit": "relative reduction (%)",
+      "outcome_direction": "down",
+      "outcome_type": "behaviour",
+      "outcome_finding": "other",
+      "outcome_measure_kind": null,
+      "outcome_measured_on": "recipient"
+     },
+     {
+      "outcome_id": "o7_amb_acute",
+      "outcome_name": "Ambulatory care–sensitive acute events",
+      "how_measured": "Difference-in-differences analysis of health plan utilization data.",
+      "outcome_unit": "relative reduction (%)",
+      "outcome_direction": "down",
+      "outcome_type": "behaviour",
+      "outcome_finding": "other",
+      "outcome_measure_kind": null,
+      "outcome_measured_on": "recipient"
+     }
+    ],
+    "arms": [
+     {
+      "arm_id": "C2",
+      "arm_label": "Matched Comparison Group",
+      "is_baseline": true,
+      "control_type": {
+       "value": "no_ai_concurrent",
+       "quote": "versus a matched control group of nonintervened patients studied in a difference-in-differences analysis to control for secular trends and unmeasured differences between the groups.",
+       "page": 2,
+       "proposed": null,
+       "_check": "page"
+      },
+      "sample_population": {
+       "value": "propensity score–matched patients targeted for outreach who did not receive intervention",
+       "quote": "where the control group was propensity score–matched patients targeted for outreach who did not receive intervention.",
+       "page": 13,
+       "_check": "page"
+      },
+      "sample_population_type": {
+       "value": "recipients",
+       "quote": "where the control group was propensity score–matched patients targeted for outreach who did not receive intervention.",
+       "page": 13,
+       "proposed": null,
+       "_check": "page"
+      },
+      "sample_expertise": {
+       "value": "novice",
+       "quote": "where the control group was propensity score–matched patients targeted for outreach who did not receive intervention.",
+       "page": 13,
+       "_check": "page"
+      },
+      "sample_representativeness": {
+       "value": "non_representative_sample",
+       "quote": "unique Medicaid patients appeared at least once on monthly health plan eligibility files in the targeted geographies",
+       "page": 6,
+       "_check": "page",
+       "settled_by": "r2"
+      },
+      "countries": {
+       "value": [
+        "United States"
+       ],
+       "quote": "operated in Washington state and Virginia.",
+       "page": 4,
+       "_check": "page"
+      },
+      "n_arm": {
+       "value": 21631,
+       "quote": "Matched Comparison Group (n=21,631)",
+       "page": 15,
+       "_check": "page"
+      },
+      "arm_description": {
+       "value": "Usual care without the early intervention program.",
+       "quote": "versus a matched control group of nonintervened patients studied in a difference-in-differences analysis to control for secular trends and unmeasured differences between the groups.",
+       "page": 2,
+       "_check": "page"
+      },
+      "arm_notes": null,
+      "ai_model": {
+       "value": null,
+       "quote": "propensity score–matched patients targeted for outreach who did not receive intervention.",
+       "page": 13,
+       "_check": "page"
+      },
+      "ai_role": {
+       "value": "none",
+       "quote": "propensity score–matched patients targeted for outreach who did not receive intervention.",
+       "page": 13,
+       "proposed": null,
+       "_check": "page"
+      },
+      "is_agentic": {
+       "value": null,
+       "quote": "propensity score–matched patients targeted for outreach who did not receive intervention.",
+       "page": 13,
+       "_check": "page"
+      },
+      "ai_measure": {
+       "value": null,
+       "quote": "propensity score–matched patients targeted for outreach who did not receive intervention.",
+       "page": 13,
+       "_check": "page"
+      },
+      "confidence": {
+       "arm": {
+        "level": "high",
+        "notes": "Matched control group well described."
+       }
+      },
+      "_runs": {
+       "found": 2,
+       "of": 3,
+       "alt": {
+        "sample_representativeness": [
+         [
+          "population_wide",
+          1
+         ]
+        ]
+       }
+      }
+     },
+     {
+      "arm_id": "T2",
+      "arm_label": "Intervention Group",
+      "is_baseline": false,
+      "control_type": {
+       "value": null,
+       "quote": "among patients receiving the intervention, versus a matched control group of nonintervened patients studied in a difference-in-differences analysis",
+       "page": 2,
+       "proposed": null,
+       "_check": "page"
+      },
+      "sample_population": {
+       "value": "patients who received the intervention",
+       "quote": "patients who received the intervention (n=1,652)",
+       "page": 15,
+       "_check": "page"
+      },
+      "sample_population_type": {
+       "value": "recipients",
+       "quote": "patients who received the intervention (n=1,652)",
+       "page": 15,
+       "proposed": null,
+       "_check": "page"
+      },
+      "sample_expertise": {
+       "value": "novice",
+       "quote": "patients who received the intervention (n=1,652)",
+       "page": 15,
+       "_check": "page"
+      },
+      "sample_representativeness": {
+       "value": "non_representative_sample",
+       "quote": "unique Medicaid patients appeared at least once on monthly health plan eligibility files in the targeted geographies",
+       "page": 6,
+       "_check": "page",
+       "settled_by": "r2"
+      },
+      "countries": {
+       "value": [
+        "United States"
+       ],
+       "quote": "operated in Washington state and Virginia.",
+       "page": 4,
+       "_check": "page"
+      },
+      "n_arm": {
+       "value": 1652,
+       "quote": "Intervention (n=1,652)",
+       "page": 15,
+       "_check": "page"
+      },
+      "arm_description": {
+       "value": "Early intervention program with multidisciplinary care teams supported by predictive machine learning and generative AI tools.",
+       "quote": "among patients receiving the intervention, versus a matched control group of nonintervened patients studied in a difference-in-differences analysis",
+       "page": 2,
+       "_check": "page"
+      },
+      "arm_notes": null,
+      "ai_model": {
+       "value": null,
+       "quote": "patients receiving the intervention",
+       "page": 2,
+       "_check": "page"
+      },
+      "ai_role": {
+       "value": "ai_advice",
+       "quote": "creating generative AI tools identifying relevant social services and automating prior authorization and medical equipment paperwork",
+       "page": 9,
+       "proposed": null,
+       "_check": "page",
+       "settled_by": "r2"
+      },
+      "is_agentic": {
+       "value": false,
+       "quote": "Both tools are designed to be Health Information Portability and Accountability Act compliant and require human oversight for form completion to ensure patient safety.",
+       "page": 11,
+       "_check": "page"
+      },
+      "ai_measure": {
+       "value": "adoption",
+       "quote": "patients who received the intervention (n=1,652)",
+       "page": 15,
+       "_check": "page"
+      },
+      "confidence": {
+       "arm": {
+        "level": "high",
+        "notes": "Intervention group well described."
+       }
+      },
+      "_runs": {
+       "found": 2,
+       "of": 3,
+       "alt": {
+        "sample_representativeness": [
+         [
+          "population_wide",
+          1
+         ]
+        ],
+        "ai_model": [
+         [
+          "machine learning models and generative AI tools",
+          1
+         ]
+        ],
+        "ai_role": [
+         [
+          "open_ended_assistance",
+          1
+         ]
+        ],
+        "ai_measure": [
+         [
+          "experimental_access",
+          1
+         ]
+        ]
+       }
+      }
+     }
+    ],
+    "results": [
+     {
+      "measure": "All-cause acute events",
+      "measure_unit": "events per 1,000 patient-months",
+      "outcome_class": "behaviour",
+      "finding_type": {
+       "value": "other",
+       "proposed": "health_care_utilization"
+      },
+      "measure_kind": {
+       "value": null,
+       "proposed": null
+      },
+      "direction": "down",
+      "subgroup": "full sample",
+      "horizon": "6-month follow-up period",
+      "measured_on": "recipient",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Figure 4, row All-cause acute events",
+      "outcome": "o2_all_acute",
+      "estimate": "est_e2",
+      "estimand_id": "e2",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Figure 4"
+       }
+      },
+      "arm": "C2",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": 21631,
+      "n_obs": null,
+      "mean": 220.4,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm",
+      "stats_quote": "Figure 4: Relative reduction in all-cause acute events: 22.9%; 95% CI for all-cause acute events relative reduction: 13.4%–31.4%; P-value for all-cause acute events relative reduction: <0.0001; Intervention group (n): 1,652; Matched comparison group (n): 21,631; P-value for ambulatory care–sensitive hospitalizations: <0.0001; P-value for ambulatory care–sensitive ED visits: 0.006; Reduction in all acute events: 22.9% | Over the 6-month follow-up period from the time of intervention for each patient, the intervention was associated with a 22.9% reduction (95% CI: 13.4%–31.4%; P<0.0001) in all-cause acute events to 169.9 from 220.4 per 1,000 patient-months.",
+      "stats_page": 15,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "est_e2",
+      "role": "reference",
+      "_quote_parts": [
+       [
+        "Figure 4: Relative reduction in all-cause acute events: 22.9%; 95% CI for all-cause acute events relative reduction: 13.4%–31.4%; P-value for all-cause acute events relative reduction: <0.0001; Intervention group (n): 1,652; Matched comparison group (n): 21,631; P-value for ambulatory care–sensitive hospitalizations: <0.0001; P-value for ambulatory care–sensitive ED visits: 0.006; Reduction in all acute events: 22.9%",
+        15
+       ],
+       [
+        "Over the 6-month follow-up period from the time of intervention for each patient, the intervention was associated with a 22.9% reduction (95% CI: 13.4%–31.4%; P<0.0001) in all-cause acute events to 169.9 from 220.4 per 1,000 patient-months.",
+        16
+       ]
+      ]
+     },
+     {
+      "measure": "All-cause acute events",
+      "measure_unit": "events per 1,000 patient-months",
+      "outcome_class": "behaviour",
+      "finding_type": {
+       "value": "other",
+       "proposed": "health_care_utilization"
+      },
+      "measure_kind": {
+       "value": null,
+       "proposed": null
+      },
+      "direction": "down",
+      "subgroup": "full sample",
+      "horizon": "6-month follow-up period",
+      "measured_on": "recipient",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": true,
+      "source": "Figure 4, row All-cause acute events",
+      "outcome": "o2_all_acute",
+      "estimate": "est_e2",
+      "estimand_id": "e2",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Figure 4"
+       }
+      },
+      "arm": "T2",
+      "vs_arm": "C2",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "per_protocol",
+      "n": 1652,
+      "n_obs": null,
+      "mean": 169.9,
+      "sd": null,
+      "effect_reported": "22.9%",
+      "effect_value": 22.9,
+      "effect_type": {
+       "value": "percent_change",
+       "proposed": null
+      },
+      "effect_units": "percent",
+      "se": null,
+      "ci_low": 13.4,
+      "ci_high": 31.4,
+      "p_value": null,
+      "p_reported": "<0.0001",
+      "is_main": true,
+      "_cell_as_printed": "22.9%",
+      "_se_cell_as_printed": "13.4%–31.4%",
+      "result_notes": "main: difference-in-differences analysis with propensity score matching — Only estimate of all-cause acute events for the full sample.",
+      "stats_quote": "Figure 4: Relative reduction in all-cause acute events: 22.9%; 95% CI for all-cause acute events relative reduction: 13.4%–31.4%; P-value for all-cause acute events relative reduction: <0.0001; Intervention group (n): 1,652; Matched comparison group (n): 21,631; P-value for ambulatory care–sensitive hospitalizations: <0.0001; P-value for ambulatory care–sensitive ED visits: 0.006; Reduction in all acute events: 22.9% | Over the 6-month follow-up period from the time of intervention for each patient, the intervention was associated with a 22.9% reduction (95% CI: 13.4%–31.4%; P<0.0001) in all-cause acute events to 169.9 from 220.4 per 1,000 patient-months.",
+      "stats_page": 15,
+      "effect_quote": "Figure 4: Relative reduction in all-cause acute events: 22.9%; 95% CI for all-cause acute events relative reduction: 13.4%–31.4%; P-value for all-cause acute events relative reduction: <0.0001; Intervention group (n): 1,652; Matched comparison group (n): 21,631; P-value for ambulatory care–sensitive hospitalizations: <0.0001; P-value for ambulatory care–sensitive ED visits: 0.006; Reduction in all acute events: 22.9% | Over the 6-month follow-up period from the time of intervention for each patient, the intervention was associated with a 22.9% reduction (95% CI: 13.4%–31.4%; P<0.0001) in all-cause acute events to 169.9 from 220.4 per 1,000 patient-months.",
+      "effect_page": 15,
+      "estimate_id": "est_e2",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "Figure 4: Relative reduction in all-cause acute events: 22.9%; 95% CI for all-cause acute events relative reduction: 13.4%–31.4%; P-value for all-cause acute events relative reduction: <0.0001; Intervention group (n): 1,652; Matched comparison group (n): 21,631; P-value for ambulatory care–sensitive hospitalizations: <0.0001; P-value for ambulatory care–sensitive ED visits: 0.006; Reduction in all acute events: 22.9%",
+        15
+       ],
+       [
+        "Over the 6-month follow-up period from the time of intervention for each patient, the intervention was associated with a 22.9% reduction (95% CI: 13.4%–31.4%; P<0.0001) in all-cause acute events to 169.9 from 220.4 per 1,000 patient-months.",
+        16
+       ]
+      ],
+      "_runs": {
+       "found": 2,
+       "of": 2,
+       "alt": {}
+      }
+     },
+     {
+      "measure": "Ambulatory care–sensitive hospitalizations",
+      "measure_unit": "events per 1,000 patient-months",
+      "outcome_class": "behaviour",
+      "finding_type": {
+       "value": "other",
+       "proposed": "health_care_utilization"
+      },
+      "measure_kind": {
+       "value": null,
+       "proposed": null
+      },
+      "direction": "down",
+      "subgroup": "full sample",
+      "horizon": "6-month follow-up period",
+      "measured_on": "recipient",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Figure 4, row Ambulatory care–sensitive hospitalizations",
+      "outcome": "o3_amb_hosp",
+      "estimate": "est_e3",
+      "estimand_id": "e3",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Figure 4"
+       }
+      },
+      "arm": "C2",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": 21631,
+      "n_obs": null,
+      "mean": 19.4,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm",
+      "stats_quote": "Figure 4: Reduction in ambulatory care–sensitive hospitalizations: 48.3%; 95% CI for reduction in ambulatory care–sensitive hospitalizations: 26.5%–63.7%; P-value for ambulatory care–sensitive hospitalizations: <0.0001; Intervention group (n): 1,652; Matched comparison group (n): 21,631; P-value for all-cause acute events relative reduction: <0.0001; P-value for ambulatory care–sensitive ED visits: 0.006 | in ambulatory care–sensitive hospitalizations (95% CI: 26.5%–63.7%; P<0.0001), to 10.0 from 19.4 per 1,000 patient-months,",
+      "stats_page": 15,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "est_e3",
+      "role": "reference",
+      "_quote_parts": [
+       [
+        "Figure 4: Reduction in ambulatory care–sensitive hospitalizations: 48.3%; 95% CI for reduction in ambulatory care–sensitive hospitalizations: 26.5%–63.7%; P-value for ambulatory care–sensitive hospitalizations: <0.0001; Intervention group (n): 1,652; Matched comparison group (n): 21,631; P-value for all-cause acute events relative reduction: <0.0001; P-value for ambulatory care–sensitive ED visits: 0.006",
+        15
+       ],
+       [
+        "in ambulatory care–sensitive hospitalizations (95% CI: 26.5%–63.7%; P<0.0001), to 10.0 from 19.4 per 1,000 patient-months,",
+        2
+       ]
+      ]
+     },
+     {
+      "measure": "Ambulatory care–sensitive hospitalizations",
+      "measure_unit": "events per 1,000 patient-months",
+      "outcome_class": "behaviour",
+      "finding_type": {
+       "value": "other",
+       "proposed": "health_care_utilization"
+      },
+      "measure_kind": {
+       "value": null,
+       "proposed": null
+      },
+      "direction": "down",
+      "subgroup": "full sample",
+      "horizon": "6-month follow-up period",
+      "measured_on": "recipient",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": true,
+      "source": "Figure 4, row Ambulatory care–sensitive hospitalizations",
+      "outcome": "o3_amb_hosp",
+      "estimate": "est_e3",
+      "estimand_id": "e3",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Figure 4"
+       }
+      },
+      "arm": "T2",
+      "vs_arm": "C2",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "per_protocol",
+      "n": 1652,
+      "n_obs": null,
+      "mean": 10.0,
+      "sd": null,
+      "effect_reported": "48.3%",
+      "effect_value": 48.3,
+      "effect_type": {
+       "value": "percent_change",
+       "proposed": null
+      },
+      "effect_units": "percent",
+      "se": null,
+      "ci_low": 26.5,
+      "ci_high": 63.7,
+      "p_value": null,
+      "p_reported": "<0.0001",
+      "is_main": true,
+      "_cell_as_printed": "48.3%",
+      "_se_cell_as_printed": "26.5%–63.7%",
+      "result_notes": "main: difference-in-differences analysis with propensity score matching — Only estimate of ambulatory care–sensitive hospitalizations for the full sample.",
+      "stats_quote": "Figure 4: Reduction in ambulatory care–sensitive hospitalizations: 48.3%; 95% CI for reduction in ambulatory care–sensitive hospitalizations: 26.5%–63.7%; P-value for ambulatory care–sensitive hospitalizations: <0.0001; Intervention group (n): 1,652; Matched comparison group (n): 21,631; P-value for all-cause acute events relative reduction: <0.0001; P-value for ambulatory care–sensitive ED visits: 0.006 | in ambulatory care–sensitive hospitalizations (95% CI: 26.5%–63.7%; P<0.0001), to 10.0 from 19.4 per 1,000 patient-months,",
+      "stats_page": 15,
+      "effect_quote": "Figure 4: Reduction in ambulatory care–sensitive hospitalizations: 48.3%; 95% CI for reduction in ambulatory care–sensitive hospitalizations: 26.5%–63.7%; P-value for ambulatory care–sensitive hospitalizations: <0.0001; Intervention group (n): 1,652; Matched comparison group (n): 21,631; P-value for all-cause acute events relative reduction: <0.0001; P-value for ambulatory care–sensitive ED visits: 0.006 | in ambulatory care–sensitive hospitalizations (95% CI: 26.5%–63.7%; P<0.0001), to 10.0 from 19.4 per 1,000 patient-months,",
+      "effect_page": 15,
+      "estimate_id": "est_e3",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "Figure 4: Reduction in ambulatory care–sensitive hospitalizations: 48.3%; 95% CI for reduction in ambulatory care–sensitive hospitalizations: 26.5%–63.7%; P-value for ambulatory care–sensitive hospitalizations: <0.0001; Intervention group (n): 1,652; Matched comparison group (n): 21,631; P-value for all-cause acute events relative reduction: <0.0001; P-value for ambulatory care–sensitive ED visits: 0.006",
+        15
+       ],
+       [
+        "in ambulatory care–sensitive hospitalizations (95% CI: 26.5%–63.7%; P<0.0001), to 10.0 from 19.4 per 1,000 patient-months,",
+        2
+       ]
+      ],
+      "_runs": {
+       "found": 2,
+       "of": 2,
+       "alt": {}
+      }
+     },
+     {
+      "measure": "Ambulatory care–sensitive ED visits",
+      "measure_unit": "events per 1,000 patient-months",
+      "outcome_class": "behaviour",
+      "finding_type": {
+       "value": "other",
+       "proposed": "health_care_utilization"
+      },
+      "measure_kind": {
+       "value": null,
+       "proposed": null
+      },
+      "direction": "down",
+      "subgroup": "full sample",
+      "horizon": "6-month follow-up period",
+      "measured_on": "recipient",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Figure 4, row Ambulatory care–sensitive ED visits",
+      "outcome": "o4_amb_ed",
+      "estimate": "est_e4",
+      "estimand_id": "e4",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Figure 4"
+       }
+      },
+      "arm": "C2",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": 21631,
+      "n_obs": null,
+      "mean": 76.6,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm",
+      "stats_quote": "Figure 4: Reduction in ambulatory care–sensitive ED visits: 20.4%; 95% CI for reduction in ambulatory care–sensitive ED visits: 6.4%–32.4%; P-value for ambulatory care–sensitive ED visits: 0.006; Intervention group (n): 1,652; Matched comparison group (n): 21,631; P-value for all-cause acute events relative reduction: <0.0001; P-value for ambulatory care–sensitive hospitalizations: <0.0001 | and 20.4% in ambulatory care–sensitive ED visits (95% CI: 6.4%–32.4%; P=0.006), to 61.0 from 76.6 per 1,000 patient-months,",
+      "stats_page": 15,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "est_e4",
+      "role": "reference",
+      "_quote_parts": [
+       [
+        "Figure 4: Reduction in ambulatory care–sensitive ED visits: 20.4%; 95% CI for reduction in ambulatory care–sensitive ED visits: 6.4%–32.4%; P-value for ambulatory care–sensitive ED visits: 0.006; Intervention group (n): 1,652; Matched comparison group (n): 21,631; P-value for all-cause acute events relative reduction: <0.0001; P-value for ambulatory care–sensitive hospitalizations: <0.0001",
+        15
+       ],
+       [
+        "and 20.4% in ambulatory care–sensitive ED visits (95% CI: 6.4%–32.4%; P=0.006), to 61.0 from 76.6 per 1,000 patient-months,",
+        2
+       ]
+      ]
+     },
+     {
+      "measure": "Ambulatory care–sensitive ED visits",
+      "measure_unit": "events per 1,000 patient-months",
+      "outcome_class": "behaviour",
+      "finding_type": {
+       "value": "other",
+       "proposed": "health_care_utilization"
+      },
+      "measure_kind": {
+       "value": null,
+       "proposed": null
+      },
+      "direction": "down",
+      "subgroup": "full sample",
+      "horizon": "6-month follow-up period",
+      "measured_on": "recipient",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": true,
+      "source": "Figure 4, row Ambulatory care–sensitive ED visits",
+      "outcome": "o4_amb_ed",
+      "estimate": "est_e4",
+      "estimand_id": "e4",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Figure 4"
+       }
+      },
+      "arm": "T2",
+      "vs_arm": "C2",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "per_protocol",
+      "n": 1652,
+      "n_obs": null,
+      "mean": 61.0,
+      "sd": null,
+      "effect_reported": "20.4%",
+      "effect_value": 20.4,
+      "effect_type": {
+       "value": "percent_change",
+       "proposed": null
+      },
+      "effect_units": "percent",
+      "se": null,
+      "ci_low": 6.4,
+      "ci_high": 32.4,
+      "p_value": 0.006,
+      "p_reported": "0.006",
+      "is_main": true,
+      "_cell_as_printed": "20.4%",
+      "_se_cell_as_printed": "6.4%–32.4%",
+      "result_notes": "main: difference-in-differences analysis with propensity score matching — Only estimate of ambulatory care–sensitive ED visits for the full sample.",
+      "stats_quote": "Figure 4: Reduction in ambulatory care–sensitive ED visits: 20.4%; 95% CI for reduction in ambulatory care–sensitive ED visits: 6.4%–32.4%; P-value for ambulatory care–sensitive ED visits: 0.006; Intervention group (n): 1,652; Matched comparison group (n): 21,631; P-value for all-cause acute events relative reduction: <0.0001; P-value for ambulatory care–sensitive hospitalizations: <0.0001 | and 20.4% in ambulatory care–sensitive ED visits (95% CI: 6.4%–32.4%; P=0.006), to 61.0 from 76.6 per 1,000 patient-months,",
+      "stats_page": 15,
+      "effect_quote": "Figure 4: Reduction in ambulatory care–sensitive ED visits: 20.4%; 95% CI for reduction in ambulatory care–sensitive ED visits: 6.4%–32.4%; P-value for ambulatory care–sensitive ED visits: 0.006; Intervention group (n): 1,652; Matched comparison group (n): 21,631; P-value for all-cause acute events relative reduction: <0.0001; P-value for ambulatory care–sensitive hospitalizations: <0.0001 | and 20.4% in ambulatory care–sensitive ED visits (95% CI: 6.4%–32.4%; P=0.006), to 61.0 from 76.6 per 1,000 patient-months,",
+      "effect_page": 15,
+      "estimate_id": "est_e4",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "Figure 4: Reduction in ambulatory care–sensitive ED visits: 20.4%; 95% CI for reduction in ambulatory care–sensitive ED visits: 6.4%–32.4%; P-value for ambulatory care–sensitive ED visits: 0.006; Intervention group (n): 1,652; Matched comparison group (n): 21,631; P-value for all-cause acute events relative reduction: <0.0001; P-value for ambulatory care–sensitive hospitalizations: <0.0001",
+        15
+       ],
+       [
+        "and 20.4% in ambulatory care–sensitive ED visits (95% CI: 6.4%–32.4%; P=0.006), to 61.0 from 76.6 per 1,000 patient-months,",
+        2
+       ]
+      ],
+      "_runs": {
+       "found": 2,
+       "of": 2,
+       "alt": {}
+      }
+     },
+     {
+      "measure": "Hospitalizations",
+      "measure_unit": "relative reduction (%)",
+      "outcome_class": "behaviour",
+      "finding_type": {
+       "value": "other",
+       "proposed": "health_care_utilization"
+      },
+      "measure_kind": {
+       "value": null,
+       "proposed": null
+      },
+      "direction": "down",
+      "subgroup": "full sample",
+      "horizon": "6-month follow-up period",
+      "measured_on": "recipient",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Figure 4, row Hospitalizations",
+      "outcome": "o5_hosp",
+      "estimate": "est_e5",
+      "estimand_id": "e5",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Figure 4"
+       }
+      },
+      "arm": "C2",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": 21631,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm",
+      "stats_quote": "Figure 4: Reduction in ambulatory care–sensitive hospitalizations: 48.3%; 95% CI for reduction in ambulatory care–sensitive hospitalizations: 26.5%–63.7%; P-value for ambulatory care–sensitive hospitalizations: <0.0001; Reduction in hospitalizations: 39.4%; Intervention group (n): 1,652; Matched comparison group (n): 21,631",
+      "stats_page": 15,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "est_e5",
+      "role": "reference",
+      "_quote_parts": [
+       [
+        "Figure 4: Reduction in ambulatory care–sensitive hospitalizations: 48.3%; 95% CI for reduction in ambulatory care–sensitive hospitalizations: 26.5%–63.7%; P-value for ambulatory care–sensitive hospitalizations: <0.0001; Reduction in hospitalizations: 39.4%; Intervention group (n): 1,652; Matched comparison group (n): 21,631",
+        15
+       ]
+      ]
+     },
+     {
+      "measure": "Hospitalizations",
+      "measure_unit": "relative reduction (%)",
+      "outcome_class": "behaviour",
+      "finding_type": {
+       "value": "other",
+       "proposed": "health_care_utilization"
+      },
+      "measure_kind": {
+       "value": null,
+       "proposed": null
+      },
+      "direction": "down",
+      "subgroup": "full sample",
+      "horizon": "6-month follow-up period",
+      "measured_on": "recipient",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": true,
+      "source": "Figure 4, row Hospitalizations",
+      "outcome": "o5_hosp",
+      "estimate": "est_e5",
+      "estimand_id": "e5",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Figure 4"
+       }
+      },
+      "arm": "T2",
+      "vs_arm": "C2",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "per_protocol",
+      "n": 1652,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "39.4%",
+      "effect_value": 39.4,
+      "effect_type": {
+       "value": "percent_change",
+       "proposed": null
+      },
+      "effect_units": "percent",
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "_cell_as_printed": "39.4%",
+      "_se_cell_as_printed": null,
+      "result_notes": "main: difference-in-differences analysis with propensity score matching — Only estimate of hospitalizations relative reduction.",
+      "stats_quote": "Figure 4: Reduction in ambulatory care–sensitive hospitalizations: 48.3%; 95% CI for reduction in ambulatory care–sensitive hospitalizations: 26.5%–63.7%; P-value for ambulatory care–sensitive hospitalizations: <0.0001; Reduction in hospitalizations: 39.4%; Intervention group (n): 1,652; Matched comparison group (n): 21,631",
+      "stats_page": 15,
+      "effect_quote": "Figure 4: Reduction in ambulatory care–sensitive hospitalizations: 48.3%; 95% CI for reduction in ambulatory care–sensitive hospitalizations: 26.5%–63.7%; P-value for ambulatory care–sensitive hospitalizations: <0.0001; Reduction in hospitalizations: 39.4%; Intervention group (n): 1,652; Matched comparison group (n): 21,631",
+      "effect_page": 15,
+      "estimate_id": "est_e5",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "Figure 4: Reduction in ambulatory care–sensitive hospitalizations: 48.3%; 95% CI for reduction in ambulatory care–sensitive hospitalizations: 26.5%–63.7%; P-value for ambulatory care–sensitive hospitalizations: <0.0001; Reduction in hospitalizations: 39.4%; Intervention group (n): 1,652; Matched comparison group (n): 21,631",
+        15
+       ]
+      ],
+      "_runs": {
+       "found": 2,
+       "of": 2,
+       "alt": {}
+      }
+     },
+     {
+      "measure": "Emergency visits",
+      "measure_unit": "relative reduction (%)",
+      "outcome_class": "behaviour",
+      "finding_type": {
+       "value": "other",
+       "proposed": "health_care_utilization"
+      },
+      "measure_kind": {
+       "value": null,
+       "proposed": null
+      },
+      "direction": "down",
+      "subgroup": "full sample",
+      "horizon": "6-month follow-up period",
+      "measured_on": "recipient",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Figure 4, row Emergency visits",
+      "outcome": "o6_ed",
+      "estimate": "est_e6",
+      "estimand_id": "e6",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Figure 4"
+       }
+      },
+      "arm": "C2",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": 21631,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm",
+      "stats_quote": "Figure 4: Reduction in emergency visits: 19.1%; Intervention group (n): 1,652; Matched comparison group (n): 21,631",
+      "stats_page": 15,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "est_e6",
+      "role": "reference",
+      "_quote_parts": [
+       [
+        "Figure 4: Reduction in emergency visits: 19.1%; Intervention group (n): 1,652; Matched comparison group (n): 21,631",
+        15
+       ]
+      ]
+     },
+     {
+      "measure": "Emergency visits",
+      "measure_unit": "relative reduction (%)",
+      "outcome_class": "behaviour",
+      "finding_type": {
+       "value": "other",
+       "proposed": "health_care_utilization"
+      },
+      "measure_kind": {
+       "value": null,
+       "proposed": null
+      },
+      "direction": "down",
+      "subgroup": "full sample",
+      "horizon": "6-month follow-up period",
+      "measured_on": "recipient",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": true,
+      "source": "Figure 4, row Emergency visits",
+      "outcome": "o6_ed",
+      "estimate": "est_e6",
+      "estimand_id": "e6",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Figure 4"
+       }
+      },
+      "arm": "T2",
+      "vs_arm": "C2",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "per_protocol",
+      "n": 1652,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "19.1%",
+      "effect_value": 19.1,
+      "effect_type": {
+       "value": "percent_change",
+       "proposed": null
+      },
+      "effect_units": "percent",
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "_cell_as_printed": "19.1%",
+      "_se_cell_as_printed": null,
+      "result_notes": "main: difference-in-differences analysis with propensity score matching — Only estimate of emergency visits relative reduction.",
+      "stats_quote": "Figure 4: Reduction in emergency visits: 19.1%; Intervention group (n): 1,652; Matched comparison group (n): 21,631",
+      "stats_page": 15,
+      "effect_quote": "Figure 4: Reduction in emergency visits: 19.1%; Intervention group (n): 1,652; Matched comparison group (n): 21,631",
+      "effect_page": 15,
+      "estimate_id": "est_e6",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "Figure 4: Reduction in emergency visits: 19.1%; Intervention group (n): 1,652; Matched comparison group (n): 21,631",
+        15
+       ]
+      ],
+      "_runs": {
+       "found": 2,
+       "of": 2,
+       "alt": {}
+      }
+     }
+    ],
+    "_runs": {
+     "found": 1,
+     "of": 3,
+     "alt": {
+      "task_label": [
+       [
+        "other",
+        1
+       ]
+      ],
+      "soc_major_group": [
+       [
+        "21",
+        1
+       ],
+       [
+        "not_applicable",
+        1
+       ],
+       [
+        "29",
+        1
+       ]
+      ]
+     }
+    }
+   },
+   {
+    "task_id": "T3",
+    "task_name": "Quality Metric Improvement",
+    "task_label": {
+     "value": "other",
+     "quote": "providing early interventions to Medicaid patients",
+     "page": 4,
+     "proposed": null,
+     "_check": "page",
+     "settled_by": "r2"
+    },
+    "soc_major_group": {
+     "value": "21",
+     "quote": "teams of community health workers, social workers, care coordinators, and pharmacists",
+     "page": 3,
+     "_check": "page"
+    },
+    "task_structure": {
+     "value": "open_ended",
+     "quote": "assisting the patients in meeting the goals identified by the primary care provider’s treatment plan, and additional social goals",
+     "page": 8,
+     "_check": "page"
+    },
+    "task_embodiment": {
+     "value": "co_present",
+     "quote": "engage patients in physical community settings (e.g., homes, public libraries, barbershops) and virtually",
+     "page": 3,
+     "_check": "page"
+    },
+    "knowledge_education": {
+     "value": "Patients receive assistance to close preventive care gaps, which requires care team knowledge to guide them.",
+     "quote": "assisting the patients in meeting the goals identified by the primary care provider’s treatment plan, and additional social goals",
+     "page": 8,
+     "_check": "page"
+    },
+    "goal_path_specification": {
+     "value": "The goal is to complete recommended preventive care metrics (HEDIS).",
+     "quote": "achieving higher quality metrics in the population",
+     "page": 6,
+     "_check": "page"
+    },
+    "interdependence": {
+     "value": "Requires overcoming social and logistical barriers to access health visits.",
+     "quote": "assisting the patients in meeting the goals identified by the primary care provider’s treatment plan, and additional social goals",
+     "page": 8,
+     "_check": "page"
+    },
+    "resources_context": {
+     "value": "Access to health care facilities and appointments, mediated by the care team.",
+     "quote": "team utilized data from health plans (eligibility and utilization data), partnering primary care providers (EHRs",
+     "page": 7,
+     "_check": "page"
+    },
+    "task_notes": "Compares performance on HEDIS metrics across the eligible Medicaid population against the prior 3 years baseline.",
+    "confidence": {
+     "task": {
+      "level": "high",
+      "notes": "Identified as a distinct measure."
+     },
+     "complexity": {
+      "level": "high",
+      "notes": "Clearly mapped to the text."
+     }
+    },
+    "outcomes": [
+     {
+      "outcome_id": "o8_quality",
+      "outcome_name": "Quality metrics (HEDIS)",
+      "how_measured": "Tracking of nine preselected HEDIS quality metrics.",
+      "outcome_unit": "percentage points",
+      "outcome_direction": "up",
+      "outcome_type": "performance",
+      "outcome_finding": "productivity_quality",
+      "outcome_measure_kind": "pass_rate",
+      "outcome_measured_on": "recipient"
+     }
+    ],
+    "arms": [
+     {
+      "arm_id": "C3",
+      "arm_label": "Prior 3 Years Baseline",
+      "is_baseline": true,
+      "control_type": {
+       "value": "no_ai_prior",
+       "quote": "versus −2.7 points per year over the prior 3 years",
+       "page": 13,
+       "proposed": null,
+       "_check": "page"
+      },
+      "sample_population": {
+       "value": "prior 3 years",
+       "quote": "versus −2.7 points per year over the prior 3 years",
+       "page": 13,
+       "_check": "page"
+      },
+      "sample_population_type": {
+       "value": "recipients",
+       "quote": "versus −2.7 points per year over the prior 3 years",
+       "page": 13,
+       "proposed": null,
+       "_check": "page"
+      },
+      "sample_expertise": {
+       "value": "novice",
+       "quote": "versus −2.7 points per year over the prior 3 years",
+       "page": 13,
+       "_check": "page"
+      },
+      "sample_representativeness": {
+       "value": "non_representative_sample",
+       "quote": "unique Medicaid patients appeared at least once on monthly health plan eligibility files in the targeted geographies",
+       "page": 6,
+       "_check": "page",
+       "settled_by": "r2"
+      },
+      "countries": {
+       "value": [
+        "United States"
+       ],
+       "quote": "operated in Washington state and Virginia.",
+       "page": 4,
+       "_check": "page"
+      },
+      "n_arm": {
+       "value": null,
+       "quote": "versus −2.7 points per year over the prior 3 years",
+       "page": 13,
+       "_check": "page"
+      },
+      "arm_description": {
+       "value": "Care provided in the 3 years before the deployment of the early intervention program.",
+       "quote": "versus −2.7 points per year over the prior 3 years",
+       "page": 13,
+       "_check": "page"
+      },
+      "arm_notes": null,
+      "ai_model": {
+       "value": null,
+       "quote": "versus −2.7 points per year over the prior 3 years",
+       "page": 13,
+       "_check": "page"
+      },
+      "ai_role": {
+       "value": "none",
+       "quote": "versus −2.7 points per year over the prior 3 years",
+       "page": 13,
+       "proposed": null,
+       "_check": "page"
+      },
+      "is_agentic": {
+       "value": null,
+       "quote": "versus −2.7 points per year over the prior 3 years",
+       "page": 13,
+       "_check": "page"
+      },
+      "ai_measure": {
+       "value": null,
+       "quote": "versus −2.7 points per year over the prior 3 years",
+       "page": 13,
+       "_check": "page"
+      },
+      "confidence": {
+       "arm": {
+        "level": "high",
+        "notes": "Historical comparison for HEDIS metrics."
+       }
+      },
+      "_runs": {
+       "found": 2,
+       "of": 3,
+       "alt": {
+        "sample_representativeness": [
+         [
+          "population_wide",
+          1
+         ]
+        ]
+       }
+      }
+     },
+     {
+      "arm_id": "T3",
+      "arm_label": "Overall Population Year 1",
+      "is_baseline": false,
+      "control_type": {
+       "value": null,
+       "quote": "Seven of nine preselected quality metrics improved over the first year in the overall population",
+       "page": 13,
+       "proposed": null,
+       "_check": "page"
+      },
+      "sample_population": {
+       "value": "overall population",
+       "quote": "improved over the first year in the overall population (n=64,278",
+       "page": 13,
+       "_check": "page"
+      },
+      "sample_population_type": {
+       "value": "recipients",
+       "quote": "improved over the first year in the overall population (n=64,278",
+       "page": 13,
+       "proposed": null,
+       "_check": "page"
+      },
+      "sample_expertise": {
+       "value": "novice",
+       "quote": "improved over the first year in the overall population (n=64,278",
+       "page": 13,
+       "_check": "page"
+      },
+      "sample_representativeness": {
+       "value": "non_representative_sample",
+       "quote": "unique Medicaid patients appeared at least once on monthly health plan eligibility files in the targeted geographies",
+       "page": 6,
+       "_check": "page",
+       "settled_by": "r2"
+      },
+      "countries": {
+       "value": [
+        "United States"
+       ],
+       "quote": "operated in Washington state and Virginia.",
+       "page": 4,
+       "_check": "page"
+      },
+      "n_arm": {
+       "value": 64278,
+       "quote": "overall population (n=64,278",
+       "page": 13,
+       "_check": "page"
+      },
+      "arm_description": {
+       "value": "First year of the early intervention program availability.",
+       "quote": "Seven of nine preselected quality metrics improved over the first year in the overall population",
+       "page": 13,
+       "_check": "page"
+      },
+      "arm_notes": null,
+      "ai_model": {
+       "value": null,
+       "quote": "improved over the first year in the overall population (n=64,278",
+       "page": 13,
+       "_check": "page"
+      },
+      "ai_role": {
+       "value": "ai_advice",
+       "quote": "creating generative AI tools identifying relevant social services and automating prior authorization and medical equipment paperwork",
+       "page": 9,
+       "proposed": null,
+       "_check": "page",
+       "settled_by": "r2"
+      },
+      "is_agentic": {
+       "value": false,
+       "quote": "Both tools are designed to be Health Information Portability and Accountability Act compliant and require human oversight for form completion to ensure patient safety.",
+       "page": 11,
+       "_check": "page"
+      },
+      "ai_measure": {
+       "value": "adoption",
+       "quote": "improved over the first year in the overall population (n=64,278",
+       "page": 13,
+       "_check": "page"
+      },
+      "confidence": {
+       "arm": {
+        "level": "high",
+        "notes": "HEDIS measurement on the entire geographic population over the first year."
+       }
+      },
+      "_runs": {
+       "found": 2,
+       "of": 3,
+       "alt": {
+        "sample_representativeness": [
+         [
+          "population_wide",
+          1
+         ]
+        ],
+        "ai_model": [
+         [
+          "machine learning models and generative AI tools",
+          1
+         ]
+        ],
+        "ai_role": [
+         [
+          "open_ended_assistance",
+          1
+         ]
+        ],
+        "ai_measure": [
+         [
+          "experimental_access",
+          1
+         ]
+        ]
+       }
+      }
+     }
+    ],
+    "results": [
+     {
+      "measure": "Quality metrics (HEDIS)",
+      "measure_unit": "percentage points",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "pass_rate",
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "full sample",
+      "horizon": "first year",
+      "measured_on": "recipient",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "text",
+      "outcome": "o8_quality",
+      "estimate": "est_e8",
+      "estimand_id": "e8",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from text"
+       }
+      },
+      "arm": "C3",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": -2.7,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm",
+      "stats_quote": "Seven of nine preselected quality metrics improved over the first year in the overall population (n=64,278; an average change of +11.8 percentage points, versus −2.7 points per year over the prior 3 years).",
+      "stats_page": 13,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "est_e8",
+      "role": "reference",
+      "_quote_parts": [
+       [
+        "Seven of nine preselected quality metrics improved over the first year in the overall population (n=64,278; an average change of +11.8 percentage points, versus −2.7 points per year over the prior 3 years).",
+        13
+       ]
+      ]
+     },
+     {
+      "measure": "Quality metrics (HEDIS)",
+      "measure_unit": "percentage points",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "pass_rate",
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "full sample",
+      "horizon": "first year",
+      "measured_on": "recipient",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "text",
+      "outcome": "o8_quality",
+      "estimate": "est_e8",
+      "estimand_id": "e8",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from text"
+       }
+      },
+      "arm": "T3",
+      "vs_arm": "C3",
+      "contrast_type": {
+       "value": "pre_vs_post",
+       "proposed": null
+      },
+      "estimand_type": "not_applicable",
+      "n": null,
+      "n_obs": 64278,
+      "mean": 11.8,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
+      "result_notes": "main: comparison of first year against prior 3 years baseline — Only estimate of quality metrics.",
+      "stats_quote": "Seven of nine preselected quality metrics improved over the first year in the overall population (n=64,278; an average change of +11.8 percentage points, versus −2.7 points per year over the prior 3 years).",
+      "stats_page": 13,
+      "effect_quote": "Seven of nine preselected quality metrics improved over the first year in the overall population (n=64,278; an average change of +11.8 percentage points, versus −2.7 points per year over the prior 3 years).",
+      "effect_page": 13,
+      "estimate_id": "est_e8",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "Seven of nine preselected quality metrics improved over the first year in the overall population (n=64,278; an average change of +11.8 percentage points, versus −2.7 points per year over the prior 3 years).",
+        13
+       ]
+      ],
+      "_runs": {
+       "found": 2,
+       "of": 2,
+       "alt": {}
+      }
+     }
+    ],
+    "_runs": {
+     "found": 1,
+     "of": 3,
+     "alt": {
+      "task_label": [
+       [
+        "advising_recommending",
+        1
+       ]
+      ],
+      "soc_major_group": [
+       [
+        "21",
+        1
+       ],
+       [
+        "not_applicable",
+        1
+       ],
+       [
+        "29",
+        1
+       ]
+      ],
+      "task_embodiment": [
+       [
+        "remote",
+        1
+       ]
+      ]
+     }
+    }
+   },
+   {
+    "task_id": "T4",
+    "task_name": "Patient Outreach and Engagement",
+    "task_label": {
+     "value": "persuasion_negotiation",
+     "quote": "agreed to continued interaction with the team",
+     "page": 13,
+     "proposed": null,
+     "_check": "page"
+    },
+    "soc_major_group": {
+     "value": "21",
+     "quote": "teams of community health workers, social workers, care coordinators, and pharmacists",
+     "page": 3,
+     "_check": "page"
+    },
+    "task_structure": {
+     "value": "open_ended",
+     "quote": "agreed to continued interaction with the team",
+     "page": 13,
+     "_check": "page"
+    },
+    "task_embodiment": {
+     "value": "remote",
+     "quote": "engage patients in physical community settings (e.g., homes, public libraries, barbershops) and virtually",
+     "page": 3,
+     "_check": "page",
+     "settled_by": "r2"
+    },
+    "knowledge_education": {
+     "value": "Requires street medicine engagement strategies, trauma-informed care, and motivational interviewing to build patient trust.",
+     "quote": "street medicine engagement strategies, chronic and behavioral health conditions, social determinants of health, trauma-informed care, motivational interviewing",
+     "page": 7,
+     "_check": "page"
+    },
+    "goal_path_specification": {
+     "value": "Aims to reach patients and persuade them to engage in the intervention program despite initial mistrust or contact barriers.",
+     "quote": "agreed to continued interaction with the team",
+     "page": 13,
+     "_check": "page"
+    },
+    "interdependence": {
+     "value": "Relies on repeatedly contacting patients at optimal times and locations, managing communication through multiple avenues until successful.",
+     "quote": "identify the optimal time and location to contact patients, as opposed to cold-calling or performing random door-to-door outreach.",
+     "page": 9,
+     "_check": "page"
+    },
+    "resources_context": {
+     "value": "Requires predictive alerts, ADT feeds for emergency room arrivals, and updated contact directories.",
+     "quote": "utilized ADT feeds to notify team members within 15 minutes of a patient arriving in the ED or hospital",
+     "page": 9,
+     "_check": "page"
+    },
+    "task_notes": "Compares patient reach and intervention rates achieved by the early intervention program against typical benchmarks from health plans and primary care embedded efforts.",
+    "confidence": {
+     "task": {
+      "level": "high",
+      "notes": "Task and intervention parameters clearly identified."
+     },
+     "complexity": {
+      "level": "high",
+      "notes": "Described according to text."
+     }
+    },
+    "outcomes": [
+     {
+      "outcome_id": "o9_reach",
+      "outcome_name": "Reach rate",
+      "how_measured": "Tracking of successful patient contact by outreach teams.",
+      "outcome_unit": "percentage (%)",
+      "outcome_direction": "up",
+      "outcome_type": "behaviour",
+      "outcome_finding": "other",
+      "outcome_measure_kind": null,
+      "outcome_measured_on": "recipient"
+     },
+     {
+      "outcome_id": "o10_intervention",
+      "outcome_name": "Intervention rate",
+      "how_measured": "Tracking of patients who successfully received an intervention.",
+      "outcome_unit": "percentage (%)",
+      "outcome_direction": "up",
+      "outcome_type": "behaviour",
+      "outcome_finding": "other",
+      "outcome_measure_kind": null,
+      "outcome_measured_on": "recipient"
+     }
+    ],
+    "arms": [
+     {
+      "arm_id": "C4",
+      "arm_label": "Health Plan-Led Outreach",
+      "is_baseline": true,
+      "control_type": {
+       "value": "external_norm",
+       "quote": "those typically found in health plan–led outreach efforts (15.0% reach, 8.0% intervention)",
+       "page": 13,
+       "proposed": null,
+       "_check": "page"
+      },
+      "sample_population": {
+       "value": "health plan–led outreach efforts",
+       "quote": "health plan–led outreach efforts (15.0% reach, 8.0% intervention)",
+       "page": 13,
+       "_check": "page"
+      },
+      "sample_population_type": {
+       "value": "recipients",
+       "quote": "health plan–led outreach efforts (15.0% reach, 8.0% intervention)",
+       "page": 13,
+       "proposed": null,
+       "_check": "page"
+      },
+      "sample_expertise": {
+       "value": "novice",
+       "quote": "health plan–led outreach efforts (15.0% reach, 8.0% intervention)",
+       "page": 13,
+       "_check": "page"
+      },
+      "sample_representativeness": {
+       "value": "non_representative_sample",
+       "quote": "health plan–led outreach efforts (15.0% reach, 8.0% intervention)",
+       "page": 13,
+       "_check": "page",
+       "settled_by": "r2"
+      },
+      "countries": {
+       "value": [
+        "United States"
+       ],
+       "quote": "operated in Washington state and Virginia.",
+       "page": 4,
+       "_check": "page"
+      },
+      "n_arm": {
+       "value": null,
+       "quote": "those typically found in health plan–led outreach efforts (15.0% reach, 8.0% intervention)",
+       "page": 13,
+       "_check": "page"
+      },
+      "arm_description": {
+       "value": "Typical health plan-led outreach efforts.",
+       "quote": "those typically found in health plan–led outreach efforts (15.0% reach, 8.0% intervention)",
+       "page": 13,
+       "_check": "page"
+      },
+      "arm_notes": null,
+      "ai_model": {
+       "value": null,
+       "quote": "health plan–led outreach efforts (15.0% reach, 8.0% intervention)",
+       "page": 13,
+       "_check": "page"
+      },
+      "ai_role": {
+       "value": "none",
+       "quote": "health plan–led outreach efforts (15.0% reach, 8.0% intervention)",
+       "page": 13,
+       "proposed": null,
+       "_check": "page"
+      },
+      "is_agentic": {
+       "value": null,
+       "quote": "health plan–led outreach efforts (15.0% reach, 8.0% intervention)",
+       "page": 13,
+       "_check": "page"
+      },
+      "ai_measure": {
+       "value": null,
+       "quote": "health plan–led outreach efforts (15.0% reach, 8.0% intervention)",
+       "page": 13,
+       "_check": "page"
+      },
+      "confidence": {
+       "arm": {
+        "level": "high",
+        "notes": "Historical benchmark comparison."
+       }
+      },
+      "_runs": {
+       "found": 2,
+       "of": 3,
+       "alt": {
+        "sample_representativeness": [
+         [
+          "population_wide",
+          1
+         ]
+        ]
+       }
+      }
+     },
+     {
+      "arm_id": "C5",
+      "arm_label": "Primary Care-Embedded Efforts",
+      "is_baseline": true,
+      "control_type": {
+       "value": "external_norm",
+       "quote": "some in primary care–embedded efforts (64.9% reach, 40.0% intervention)",
+       "page": 13,
+       "proposed": null,
+       "_check": "page"
+      },
+      "sample_population": {
+       "value": "primary care–embedded efforts",
+       "quote": "primary care–embedded efforts (64.9% reach, 40.0% intervention)",
+       "page": 13,
+       "_check": "page"
+      },
+      "sample_population_type": {
+       "value": "recipients",
+       "quote": "primary care–embedded efforts (64.9% reach, 40.0% intervention)",
+       "page": 13,
+       "proposed": null,
+       "_check": "page"
+      },
+      "sample_expertise": {
+       "value": "novice",
+       "quote": "primary care–embedded efforts (64.9% reach, 40.0% intervention)",
+       "page": 13,
+       "_check": "page"
+      },
+      "sample_representativeness": {
+       "value": "non_representative_sample",
+       "quote": "primary care–embedded efforts (64.9% reach, 40.0% intervention)",
+       "page": 13,
+       "_check": "page",
+       "settled_by": "r2"
+      },
+      "countries": {
+       "value": [
+        "United States"
+       ],
+       "quote": "operated in Washington state and Virginia.",
+       "page": 4,
+       "_check": "page"
+      },
+      "n_arm": {
+       "value": null,
+       "quote": "some in primary care–embedded efforts (64.9% reach, 40.0% intervention)",
+       "page": 13,
+       "_check": "page"
+      },
+      "arm_description": {
+       "value": "Typical primary care-embedded outreach efforts.",
+       "quote": "some in primary care–embedded efforts (64.9% reach, 40.0% intervention)",
+       "page": 13,
+       "_check": "page"
+      },
+      "arm_notes": null,
+      "ai_model": {
+       "value": null,
+       "quote": "primary care–embedded efforts (64.9% reach, 40.0% intervention)",
+       "page": 13,
+       "_check": "page"
+      },
+      "ai_role": {
+       "value": "none",
+       "quote": "primary care–embedded efforts (64.9% reach, 40.0% intervention)",
+       "page": 13,
+       "proposed": null,
+       "_check": "page"
+      },
+      "is_agentic": {
+       "value": null,
+       "quote": "primary care–embedded efforts (64.9% reach, 40.0% intervention)",
+       "page": 13,
+       "_check": "page"
+      },
+      "ai_measure": {
+       "value": null,
+       "quote": "primary care–embedded efforts (64.9% reach, 40.0% intervention)",
+       "page": 13,
+       "_check": "page"
+      },
+      "confidence": {
+       "arm": {
+        "level": "high",
+        "notes": "Historical benchmark comparison."
+       }
+      },
+      "_runs": {
+       "found": 2,
+       "of": 3,
+       "alt": {
+        "sample_representativeness": [
+         [
+          "population_wide",
+          1
+         ]
+        ]
+       }
+      }
+     },
+     {
+      "arm_id": "T4",
+      "arm_label": "Waymark Early Intervention Program",
+      "is_baseline": false,
+      "control_type": {
+       "value": null,
+       "quote": "Of 15,768 patients outreached (29.3% due to acute care utilization, 20.3% due to gaps in care, and 50.5% due to being identified as rising risk by our machine learning models), 6,494 (41.2%) were reached",
+       "page": 12,
+       "proposed": null,
+       "_check": "page"
+      },
+      "sample_population": {
+       "value": "patients outreached",
+       "quote": "Of 15,768 patients outreached",
+       "page": 12,
+       "_check": "page"
+      },
+      "sample_population_type": {
+       "value": "recipients",
+       "quote": "Of 15,768 patients outreached",
+       "page": 12,
+       "proposed": null,
+       "_check": "page"
+      },
+      "sample_expertise": {
+       "value": "novice",
+       "quote": "Of 15,768 patients outreached",
+       "page": 12,
+       "_check": "page"
+      },
+      "sample_representativeness": {
+       "value": "non_representative_sample",
+       "quote": "unique Medicaid patients appeared at least once on monthly health plan eligibility files in the targeted geographies",
+       "page": 6,
+       "_check": "page",
+       "settled_by": "r2"
+      },
+      "countries": {
+       "value": [
+        "United States"
+       ],
+       "quote": "operated in Washington state and Virginia.",
+       "page": 4,
+       "_check": "page"
+      },
+      "n_arm": {
+       "value": 15768,
+       "quote": "Of 15,768 patients outreached",
+       "page": 12,
+       "_check": "page"
+      },
+      "arm_description": {
+       "value": "Outreach and intervention using the Waymark early intervention program and predictive models.",
+       "quote": "Of 15,768 patients outreached (29.3% due to acute care utilization, 20.3% due to gaps in care, and 50.5% due to being identified as rising risk by our machine learning models), 6,494 (41.2%) were reached",
+       "page": 12,
+       "_check": "page"
+      },
+      "arm_notes": null,
+      "ai_model": {
+       "value": null,
+       "quote": "Of 15,768 patients outreached",
+       "page": 12,
+       "_check": "page"
+      },
+      "ai_role": {
+       "value": "ai_advice",
+       "quote": "creating generative AI tools identifying relevant social services and automating prior authorization and medical equipment paperwork",
+       "page": 9,
+       "proposed": null,
+       "_check": "page",
+       "settled_by": "r2"
+      },
+      "is_agentic": {
+       "value": false,
+       "quote": "Both tools are designed to be Health Information Portability and Accountability Act compliant and require human oversight for form completion to ensure patient safety.",
+       "page": 11,
+       "_check": "page"
+      },
+      "ai_measure": {
+       "value": "adoption",
+       "quote": "Of 15,768 patients outreached",
+       "page": 12,
+       "_check": "page"
+      },
+      "confidence": {
+       "arm": {
+        "level": "high",
+        "notes": "Intervention group metrics clearly provided."
+       }
+      },
+      "_runs": {
+       "found": 2,
+       "of": 3,
+       "alt": {
+        "sample_representativeness": [
+         [
+          "population_wide",
+          1
+         ]
+        ],
+        "ai_model": [
+         [
+          "machine learning and generative AI tools",
+          1
+         ]
+        ],
+        "ai_role": [
+         [
+          "open_ended_assistance",
+          1
+         ]
+        ],
+        "ai_measure": [
+         [
+          "experimental_access",
+          1
+         ]
+        ]
+       }
+      }
+     }
+    ],
+    "results": [
+     {
+      "measure": "Reach rate",
+      "measure_unit": "percentage (%)",
+      "outcome_class": "behaviour",
+      "finding_type": {
+       "value": "other",
+       "proposed": "engagement_rate"
+      },
+      "measure_kind": {
+       "value": null,
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "recipient",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "text",
+      "outcome": "o9_reach",
+      "estimate": "est_e9",
+      "estimand_id": "e9",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from text"
+       }
+      },
+      "arm": "C4",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": 15.0,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm",
+      "stats_quote": "These reach and intervention rates are higher than those typically found in health plan–led outreach efforts (15.0% reach, 8.0% intervention), but lower than some in primary care–embedded efforts (64.9% reach, 40.0% intervention). 5 ,37 | Of 15,768 patients outreached... 6,494 (41.2%) were reached",
+      "stats_page": 13,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "est_e9",
+      "role": "reference",
+      "_quote_parts": [
+       [
+        "These reach and intervention rates are higher than those typically found in health plan–led outreach efforts (15.0% reach, 8.0% intervention), but lower than some in primary care–embedded efforts (64.9% reach, 40.0% intervention). 5 ,37",
+        13
+       ],
+       [
+        "Of 15,768 patients outreached... 6,494 (41.2%) were reached",
+        12
+       ]
+      ]
+     },
+     {
+      "measure": "Reach rate",
+      "measure_unit": "percentage (%)",
+      "outcome_class": "behaviour",
+      "finding_type": {
+       "value": "other",
+       "proposed": "engagement_rate"
+      },
+      "measure_kind": {
+       "value": null,
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "recipient",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "text",
+      "outcome": "o9_reach",
+      "estimate": "est_e9",
+      "estimand_id": "e9",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from text"
+       }
+      },
+      "arm": "T4",
+      "vs_arm": "C4",
+      "contrast_type": {
+       "value": "vs_benchmark",
+       "proposed": null
+      },
+      "estimand_type": "not_applicable",
+      "n": 15768,
+      "n_obs": null,
+      "mean": 41.2,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
+      "result_notes": "main: comparison to typical health plan-led efforts — Only estimate of reach rate compared to health plan benchmark.",
+      "stats_quote": "These reach and intervention rates are higher than those typically found in health plan–led outreach efforts (15.0% reach, 8.0% intervention), but lower than some in primary care–embedded efforts (64.9% reach, 40.0% intervention). 5 ,37 | Of 15,768 patients outreached... 6,494 (41.2%) were reached",
+      "stats_page": 13,
+      "effect_quote": "These reach and intervention rates are higher than those typically found in health plan–led outreach efforts (15.0% reach, 8.0% intervention), but lower than some in primary care–embedded efforts (64.9% reach, 40.0% intervention). 5 ,37 | Of 15,768 patients outreached... 6,494 (41.2%) were reached",
+      "effect_page": 13,
+      "estimate_id": "est_e9",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "These reach and intervention rates are higher than those typically found in health plan–led outreach efforts (15.0% reach, 8.0% intervention), but lower than some in primary care–embedded efforts (64.9% reach, 40.0% intervention). 5 ,37",
+        13
+       ],
+       [
+        "Of 15,768 patients outreached... 6,494 (41.2%) were reached",
+        12
+       ]
+      ],
+      "_runs": {
+       "found": 2,
+       "of": 2,
+       "alt": {}
+      }
+     },
+     {
+      "measure": "Reach rate",
+      "measure_unit": "percentage (%)",
+      "outcome_class": "behaviour",
+      "finding_type": {
+       "value": "other",
+       "proposed": "engagement_rate"
+      },
+      "measure_kind": {
+       "value": null,
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "recipient",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "text",
+      "outcome": "o9_reach",
+      "estimate": "est_e10",
+      "estimand_id": "e10",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from text"
+       }
+      },
+      "arm": "C5",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": 64.9,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm",
+      "stats_quote": "These reach and intervention rates are higher than those typically found in health plan–led outreach efforts (15.0% reach, 8.0% intervention), but lower than some in primary care–embedded efforts (64.9% reach, 40.0% intervention). 5 ,37 | Of 15,768 patients outreached... 6,494 (41.2%) were reached",
+      "stats_page": 13,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "est_e10",
+      "role": "reference",
+      "_quote_parts": [
+       [
+        "These reach and intervention rates are higher than those typically found in health plan–led outreach efforts (15.0% reach, 8.0% intervention), but lower than some in primary care–embedded efforts (64.9% reach, 40.0% intervention). 5 ,37",
+        13
+       ],
+       [
+        "Of 15,768 patients outreached... 6,494 (41.2%) were reached",
+        12
+       ]
+      ]
+     },
+     {
+      "measure": "Reach rate",
+      "measure_unit": "percentage (%)",
+      "outcome_class": "behaviour",
+      "finding_type": {
+       "value": "other",
+       "proposed": "engagement_rate"
+      },
+      "measure_kind": {
+       "value": null,
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "recipient",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "text",
+      "outcome": "o9_reach",
+      "estimate": "est_e10",
+      "estimand_id": "e10",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from text"
+       }
+      },
+      "arm": "T4",
+      "vs_arm": "C5",
+      "contrast_type": {
+       "value": "vs_benchmark",
+       "proposed": null
+      },
+      "estimand_type": "not_applicable",
+      "n": 15768,
+      "n_obs": null,
+      "mean": 41.2,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
+      "result_notes": "main: comparison to typical primary care-embedded efforts — Only estimate of reach rate compared to primary care benchmark.",
+      "stats_quote": "These reach and intervention rates are higher than those typically found in health plan–led outreach efforts (15.0% reach, 8.0% intervention), but lower than some in primary care–embedded efforts (64.9% reach, 40.0% intervention). 5 ,37 | Of 15,768 patients outreached... 6,494 (41.2%) were reached",
+      "stats_page": 13,
+      "effect_quote": "These reach and intervention rates are higher than those typically found in health plan–led outreach efforts (15.0% reach, 8.0% intervention), but lower than some in primary care–embedded efforts (64.9% reach, 40.0% intervention). 5 ,37 | Of 15,768 patients outreached... 6,494 (41.2%) were reached",
+      "effect_page": 13,
+      "estimate_id": "est_e10",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "These reach and intervention rates are higher than those typically found in health plan–led outreach efforts (15.0% reach, 8.0% intervention), but lower than some in primary care–embedded efforts (64.9% reach, 40.0% intervention). 5 ,37",
+        13
+       ],
+       [
+        "Of 15,768 patients outreached... 6,494 (41.2%) were reached",
+        12
+       ]
+      ],
+      "_runs": {
+       "found": 2,
+       "of": 2,
+       "alt": {}
+      }
+     },
+     {
+      "measure": "Intervention rate",
+      "measure_unit": "percentage (%)",
+      "outcome_class": "behaviour",
+      "finding_type": {
+       "value": "other",
+       "proposed": "engagement_rate"
+      },
+      "measure_kind": {
+       "value": null,
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "recipient",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "text",
+      "outcome": "o10_intervention",
+      "estimate": "est_e11",
+      "estimand_id": "e11",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from text"
+       }
+      },
+      "arm": "C4",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": 8.0,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm",
+      "stats_quote": "These reach and intervention rates are higher than those typically found in health plan–led outreach efforts (15.0% reach, 8.0% intervention), but lower than some in primary care–embedded efforts (64.9% reach, 40.0% intervention). 5 ,37 | 1,652 (25.4%) received an intervention from the team",
+      "stats_page": 13,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "est_e11",
+      "role": "reference",
+      "_quote_parts": [
+       [
+        "These reach and intervention rates are higher than those typically found in health plan–led outreach efforts (15.0% reach, 8.0% intervention), but lower than some in primary care–embedded efforts (64.9% reach, 40.0% intervention). 5 ,37",
+        13
+       ],
+       [
+        "1,652 (25.4%) received an intervention from the team",
+        12
+       ]
+      ]
+     },
+     {
+      "measure": "Intervention rate",
+      "measure_unit": "percentage (%)",
+      "outcome_class": "behaviour",
+      "finding_type": {
+       "value": "other",
+       "proposed": "engagement_rate"
+      },
+      "measure_kind": {
+       "value": null,
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "recipient",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "text",
+      "outcome": "o10_intervention",
+      "estimate": "est_e11",
+      "estimand_id": "e11",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from text"
+       }
+      },
+      "arm": "T4",
+      "vs_arm": "C4",
+      "contrast_type": {
+       "value": "vs_benchmark",
+       "proposed": null
+      },
+      "estimand_type": "not_applicable",
+      "n": 6494,
+      "n_obs": null,
+      "mean": 25.4,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
+      "result_notes": "main: comparison to typical health plan-led efforts — Only estimate of intervention rate compared to health plan benchmark.",
+      "stats_quote": "These reach and intervention rates are higher than those typically found in health plan–led outreach efforts (15.0% reach, 8.0% intervention), but lower than some in primary care–embedded efforts (64.9% reach, 40.0% intervention). 5 ,37 | 1,652 (25.4%) received an intervention from the team",
+      "stats_page": 13,
+      "effect_quote": "These reach and intervention rates are higher than those typically found in health plan–led outreach efforts (15.0% reach, 8.0% intervention), but lower than some in primary care–embedded efforts (64.9% reach, 40.0% intervention). 5 ,37 | 1,652 (25.4%) received an intervention from the team",
+      "effect_page": 13,
+      "estimate_id": "est_e11",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "These reach and intervention rates are higher than those typically found in health plan–led outreach efforts (15.0% reach, 8.0% intervention), but lower than some in primary care–embedded efforts (64.9% reach, 40.0% intervention). 5 ,37",
+        13
+       ],
+       [
+        "1,652 (25.4%) received an intervention from the team",
+        12
+       ]
+      ],
+      "_runs": {
+       "found": 2,
+       "of": 2,
+       "alt": {}
+      }
+     },
+     {
+      "measure": "Intervention rate",
+      "measure_unit": "percentage (%)",
+      "outcome_class": "behaviour",
+      "finding_type": {
+       "value": "other",
+       "proposed": "engagement_rate"
+      },
+      "measure_kind": {
+       "value": null,
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "recipient",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "text",
+      "outcome": "o10_intervention",
+      "estimate": "est_e12",
+      "estimand_id": "e12",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from text"
+       }
+      },
+      "arm": "C5",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": 40.0,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm",
+      "stats_quote": "These reach and intervention rates are higher than those typically found in health plan–led outreach efforts (15.0% reach, 8.0% intervention), but lower than some in primary care–embedded efforts (64.9% reach, 40.0% intervention). 5 ,37 | 1,652 (25.4%) received an intervention from the team",
+      "stats_page": 13,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "est_e12",
+      "role": "reference",
+      "_quote_parts": [
+       [
+        "These reach and intervention rates are higher than those typically found in health plan–led outreach efforts (15.0% reach, 8.0% intervention), but lower than some in primary care–embedded efforts (64.9% reach, 40.0% intervention). 5 ,37",
+        13
+       ],
+       [
+        "1,652 (25.4%) received an intervention from the team",
+        12
+       ]
+      ]
+     },
+     {
+      "measure": "Intervention rate",
+      "measure_unit": "percentage (%)",
+      "outcome_class": "behaviour",
+      "finding_type": {
+       "value": "other",
+       "proposed": "engagement_rate"
+      },
+      "measure_kind": {
+       "value": null,
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "recipient",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "text",
+      "outcome": "o10_intervention",
+      "estimate": "est_e12",
+      "estimand_id": "e12",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from text"
+       }
+      },
+      "arm": "T4",
+      "vs_arm": "C5",
+      "contrast_type": {
+       "value": "vs_benchmark",
+       "proposed": null
+      },
+      "estimand_type": "not_applicable",
+      "n": 6494,
+      "n_obs": null,
+      "mean": 25.4,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
+      "result_notes": "main: comparison to typical primary care-embedded efforts — Only estimate of intervention rate compared to primary care benchmark.",
+      "stats_quote": "These reach and intervention rates are higher than those typically found in health plan–led outreach efforts (15.0% reach, 8.0% intervention), but lower than some in primary care–embedded efforts (64.9% reach, 40.0% intervention). 5 ,37 | 1,652 (25.4%) received an intervention from the team",
+      "stats_page": 13,
+      "effect_quote": "These reach and intervention rates are higher than those typically found in health plan–led outreach efforts (15.0% reach, 8.0% intervention), but lower than some in primary care–embedded efforts (64.9% reach, 40.0% intervention). 5 ,37 | 1,652 (25.4%) received an intervention from the team",
+      "effect_page": 13,
+      "estimate_id": "est_e12",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "These reach and intervention rates are higher than those typically found in health plan–led outreach efforts (15.0% reach, 8.0% intervention), but lower than some in primary care–embedded efforts (64.9% reach, 40.0% intervention). 5 ,37",
+        13
+       ],
+       [
+        "1,652 (25.4%) received an intervention from the team",
+        12
+       ]
+      ],
+      "_runs": {
+       "found": 2,
+       "of": 2,
+       "alt": {}
+      }
+     }
+    ],
+    "_runs": {
+     "found": 1,
+     "of": 3,
+     "alt": {
+      "task_label": [
+       [
+        "persuasion_negotiation",
+        1
+       ],
+       [
+        "other",
+        1
+       ],
+       [
+        "customer_interaction",
+        1
+       ]
+      ],
+      "soc_major_group": [
+       [
+        "not_applicable",
+        1
+       ]
+      ],
+      "task_embodiment": [
+       [
+        "co_present",
+        1
+       ]
+      ]
+     }
+    }
+   }
+  ],
+  "_runs": {
+   "found": 2,
+   "of": 2,
+   "alt": {
+    "focus_topic_secondary": [
+     [
+      [],
+      1
+     ]
+    ]
+   }
+  }
+ },
+ "quotes": [
+  {
+   "path": "study.scale",
+   "quote": "The intervention group had a 22.9% relative reduction (95% CI: 13.4%–31.4%; P<0.0001) in all-cause acute events",
+   "page": 15,
+   "check": "page"
+  },
+  {
+   "path": "study.research_design",
+   "quote": "we performed difference-in-differences analysis, to control for secular trends and time-invariant unmeasured differences between intervention and control groups, where the control group was propensity score–matched patients targeted for outreach who did not receive intervention.",
+   "page": 13,
+   "check": "page"
+  },
+  {
+   "path": "study.identification_strategy",
+   "quote": "we performed difference-in-differences analysis, to control for secular trends and time-invariant unmeasured differences between intervention and control groups",
+   "page": 13,
+   "check": "page"
+  },
+  {
+   "path": "study.experimental_design",
+   "quote": "versus a matched control group of nonintervened patients studied in a difference-in-differences analysis",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "study.unit_of_analysis",
+   "quote": "Huber–White standard errors were clustered at the patient level to control for heteroskedasticity.",
+   "page": 14,
+   "check": "page"
+  },
+  {
+   "path": "study.data_source",
+   "quote": "team utilized data from health plans (eligibility and utilization data), partnering primary care providers (EHRs",
+   "page": 7,
+   "check": "page"
+  },
+  {
+   "path": "study.period_start_year",
+   "quote": "January 1, 2023, through December 31, 2023",
+   "page": 6,
+   "check": "page"
+  },
+  {
+   "path": "study.period_end_year",
+   "quote": "January 1, 2023, through December 31, 2023",
+   "page": 6,
+   "check": "page"
+  },
+  {
+   "path": "study.sample_size",
+   "quote": "intervention group (n=1,652) ... matched comparison group (n=21,631)",
+   "page": 15,
+   "check": "fragments"
+  },
+  {
+   "path": "study.preregistered",
+   "quote": "We prospectively monitored three sets of metrics",
+   "page": 12,
+   "check": "page"
+  },
+  {
+   "path": "study.incentivized",
+   "quote": "The team utilized data from health plans",
+   "page": 7,
+   "check": "page"
+  },
+  {
+   "path": "study.focus_topic",
+   "quote": "reduce acute care utilization, and lower care costs.",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "study.focus_topic_secondary",
+   "quote": "reduced intake administrative time per patient from 38 to 25 minutes",
+   "page": 9,
+   "check": "page"
+  },
+  {
+   "path": "study.focus_dimension",
+   "quote": "The model we deployed includes teams of community health workers, social workers, care coordinators, and pharmacists",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].task_label",
+   "quote": "automating prior authorization and medical equipment paperwork completion",
+   "page": 9,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].soc_major_group",
+   "quote": "teams of community health workers, social workers, care coordinators, and pharmacists",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].task_structure",
+   "quote": "identifying relevant social services and automating prior authorization and medical equipment paperwork",
+   "page": 9,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].task_embodiment",
+   "quote": "reduced intake administrative time per patient from 38 to 25 minutes (a 34.2% reduction), according to keystroke analysis.",
+   "page": 9,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].knowledge_education",
+   "quote": "identifying relevant social services and automating prior authorization and medical equipment paperwork",
+   "page": 9,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].goal_path_specification",
+   "quote": "match patients to the correct programs based on detailed inclusion/exclusion criteria",
+   "page": 11,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].interdependence",
+   "quote": "provides the appropriate language for documentation required for the prior authorization for a specific medication",
+   "page": 11,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].resources_context",
+   "quote": "find community-based organizations that offer patient-relevant social services resources",
+   "page": 11,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[0].control_type",
+   "quote": "These technologies reduced intake administrative time per patient from 38 to 25 minutes",
+   "page": 9,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[0].sample_population",
+   "quote": "stream reconciled data to patient-facing Waymark staff",
+   "page": 9,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[0].sample_population_type",
+   "quote": "stream reconciled data to patient-facing Waymark staff",
+   "page": 9,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[0].sample_expertise",
+   "quote": "teams of community health workers, social workers, care coordinators, and pharmacists",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[0].sample_representativeness",
+   "quote": "stream reconciled data to patient-facing Waymark staff",
+   "page": 9,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[0].countries",
+   "quote": "operated in Washington state and Virginia.",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[0].n_arm",
+   "quote": "These technologies reduced intake administrative time per patient from 38 to 25 minutes",
+   "page": 9,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[0].arm_description",
+   "quote": "These technologies reduced intake administrative time per patient from 38 to 25 minutes",
+   "page": 9,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[0].ai_model",
+   "quote": "reduced intake administrative time per patient from 38",
+   "page": 9,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[0].ai_role",
+   "quote": "reduced intake administrative time per patient from 38",
+   "page": 9,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[0].is_agentic",
+   "quote": "reduced intake administrative time per patient from 38",
+   "page": 9,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[0].ai_measure",
+   "quote": "reduced intake administrative time per patient from 38",
+   "page": 9,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[1].control_type",
+   "quote": "We enhanced the platform using data reconciliation algorithms ... and creating generative AI tools identifying relevant social services",
+   "page": 9,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].arms[1].sample_population",
+   "quote": "stream reconciled data to patient-facing Waymark staff",
+   "page": 9,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[1].sample_population_type",
+   "quote": "stream reconciled data to patient-facing Waymark staff",
+   "page": 9,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[1].sample_expertise",
+   "quote": "teams of community health workers, social workers, care coordinators, and pharmacists",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[1].sample_representativeness",
+   "quote": "stream reconciled data to patient-facing Waymark staff",
+   "page": 9,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[1].countries",
+   "quote": "operated in Washington state and Virginia.",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[1].n_arm",
+   "quote": "We enhanced the platform using data reconciliation algorithms ... and creating generative AI tools identifying relevant social services",
+   "page": 9,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].arms[1].arm_description",
+   "quote": "We enhanced the platform using data reconciliation algorithms ... and creating generative AI tools identifying relevant social services",
+   "page": 9,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].arms[1].ai_model",
+   "quote": "creating generative AI tools identifying relevant social services and automating prior authorization and medical equipment paperwork",
+   "page": 9,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[1].ai_role",
+   "quote": "creating generative AI tools identifying relevant social services and automating prior authorization and medical equipment paperwork",
+   "page": 9,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[1].is_agentic",
+   "quote": "Both tools are designed to be Health Information Portability and Accountability Act compliant and require human oversight for form completion to ensure patient safety.",
+   "page": 11,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[1].ai_measure",
+   "quote": "creating generative AI tools identifying relevant social services and automating prior authorization and medical equipment paperwork",
+   "page": 9,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].task_label",
+   "quote": "providing early interventions to Medicaid patients",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].soc_major_group",
+   "quote": "teams of community health workers, social workers, care coordinators, and pharmacists",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].task_structure",
+   "quote": "assisting the patients in meeting the goals identified by the primary care provider’s treatment plan, and additional social goals identified by the patient themselves.",
+   "page": 8,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].task_embodiment",
+   "quote": "engage patients in physical community settings (e.g., homes, public libraries, barbershops) and virtually",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].knowledge_education",
+   "quote": "assisting the patients in meeting the goals identified by the primary care provider’s treatment plan, and additional social goals",
+   "page": 8,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].goal_path_specification",
+   "quote": "assisting the patients in meeting the goals identified by the primary care provider’s treatment plan, and additional social goals",
+   "page": 8,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].interdependence",
+   "quote": "addressing the patient’s goal of successfully obtaining funds for improving their nutrition by assisting the patient through the Supplemental Nutrition Assistance Program application process",
+   "page": 8,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].resources_context",
+   "quote": "team utilized data from health plans (eligibility and utilization data), partnering primary care providers (EHRs",
+   "page": 7,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].arms[0].control_type",
+   "quote": "versus a matched control group of nonintervened patients studied in a difference-in-differences analysis to control for secular trends and unmeasured differences between the groups.",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].arms[0].sample_population",
+   "quote": "where the control group was propensity score–matched patients targeted for outreach who did not receive intervention.",
+   "page": 13,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].arms[0].sample_population_type",
+   "quote": "where the control group was propensity score–matched patients targeted for outreach who did not receive intervention.",
+   "page": 13,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].arms[0].sample_expertise",
+   "quote": "where the control group was propensity score–matched patients targeted for outreach who did not receive intervention.",
+   "page": 13,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].arms[0].sample_representativeness",
+   "quote": "unique Medicaid patients appeared at least once on monthly health plan eligibility files in the targeted geographies",
+   "page": 6,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].arms[0].countries",
+   "quote": "operated in Washington state and Virginia.",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].arms[0].n_arm",
+   "quote": "Matched Comparison Group (n=21,631)",
+   "page": 15,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].arms[0].arm_description",
+   "quote": "versus a matched control group of nonintervened patients studied in a difference-in-differences analysis to control for secular trends and unmeasured differences between the groups.",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].arms[0].ai_model",
+   "quote": "propensity score–matched patients targeted for outreach who did not receive intervention.",
+   "page": 13,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].arms[0].ai_role",
+   "quote": "propensity score–matched patients targeted for outreach who did not receive intervention.",
+   "page": 13,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].arms[0].is_agentic",
+   "quote": "propensity score–matched patients targeted for outreach who did not receive intervention.",
+   "page": 13,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].arms[0].ai_measure",
+   "quote": "propensity score–matched patients targeted for outreach who did not receive intervention.",
+   "page": 13,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].arms[1].control_type",
+   "quote": "among patients receiving the intervention, versus a matched control group of nonintervened patients studied in a difference-in-differences analysis",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].arms[1].sample_population",
+   "quote": "patients who received the intervention (n=1,652)",
+   "page": 15,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].arms[1].sample_population_type",
+   "quote": "patients who received the intervention (n=1,652)",
+   "page": 15,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].arms[1].sample_expertise",
+   "quote": "patients who received the intervention (n=1,652)",
+   "page": 15,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].arms[1].sample_representativeness",
+   "quote": "unique Medicaid patients appeared at least once on monthly health plan eligibility files in the targeted geographies",
+   "page": 6,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].arms[1].countries",
+   "quote": "operated in Washington state and Virginia.",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].arms[1].n_arm",
+   "quote": "Intervention (n=1,652)",
+   "page": 15,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].arms[1].arm_description",
+   "quote": "among patients receiving the intervention, versus a matched control group of nonintervened patients studied in a difference-in-differences analysis",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].arms[1].ai_model",
+   "quote": "patients receiving the intervention",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].arms[1].ai_role",
+   "quote": "creating generative AI tools identifying relevant social services and automating prior authorization and medical equipment paperwork",
+   "page": 9,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].arms[1].is_agentic",
+   "quote": "Both tools are designed to be Health Information Portability and Accountability Act compliant and require human oversight for form completion to ensure patient safety.",
+   "page": 11,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].arms[1].ai_measure",
+   "quote": "patients who received the intervention (n=1,652)",
+   "page": 15,
+   "check": "page"
+  },
+  {
+   "path": "tasks[2].task_label",
+   "quote": "providing early interventions to Medicaid patients",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[2].soc_major_group",
+   "quote": "teams of community health workers, social workers, care coordinators, and pharmacists",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[2].task_structure",
+   "quote": "assisting the patients in meeting the goals identified by the primary care provider’s treatment plan, and additional social goals",
+   "page": 8,
+   "check": "page"
+  },
+  {
+   "path": "tasks[2].task_embodiment",
+   "quote": "engage patients in physical community settings (e.g., homes, public libraries, barbershops) and virtually",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[2].knowledge_education",
+   "quote": "assisting the patients in meeting the goals identified by the primary care provider’s treatment plan, and additional social goals",
+   "page": 8,
+   "check": "page"
+  },
+  {
+   "path": "tasks[2].goal_path_specification",
+   "quote": "achieving higher quality metrics in the population",
+   "page": 6,
+   "check": "page"
+  },
+  {
+   "path": "tasks[2].interdependence",
+   "quote": "assisting the patients in meeting the goals identified by the primary care provider’s treatment plan, and additional social goals",
+   "page": 8,
+   "check": "page"
+  },
+  {
+   "path": "tasks[2].resources_context",
+   "quote": "team utilized data from health plans (eligibility and utilization data), partnering primary care providers (EHRs",
+   "page": 7,
+   "check": "page"
+  },
+  {
+   "path": "tasks[2].arms[0].control_type",
+   "quote": "versus −2.7 points per year over the prior 3 years",
+   "page": 13,
+   "check": "page"
+  },
+  {
+   "path": "tasks[2].arms[0].sample_population",
+   "quote": "versus −2.7 points per year over the prior 3 years",
+   "page": 13,
+   "check": "page"
+  },
+  {
+   "path": "tasks[2].arms[0].sample_population_type",
+   "quote": "versus −2.7 points per year over the prior 3 years",
+   "page": 13,
+   "check": "page"
+  },
+  {
+   "path": "tasks[2].arms[0].sample_expertise",
+   "quote": "versus −2.7 points per year over the prior 3 years",
+   "page": 13,
+   "check": "page"
+  },
+  {
+   "path": "tasks[2].arms[0].sample_representativeness",
+   "quote": "unique Medicaid patients appeared at least once on monthly health plan eligibility files in the targeted geographies",
+   "page": 6,
+   "check": "page"
+  },
+  {
+   "path": "tasks[2].arms[0].countries",
+   "quote": "operated in Washington state and Virginia.",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[2].arms[0].n_arm",
+   "quote": "versus −2.7 points per year over the prior 3 years",
+   "page": 13,
+   "check": "page"
+  },
+  {
+   "path": "tasks[2].arms[0].arm_description",
+   "quote": "versus −2.7 points per year over the prior 3 years",
+   "page": 13,
+   "check": "page"
+  },
+  {
+   "path": "tasks[2].arms[0].ai_model",
+   "quote": "versus −2.7 points per year over the prior 3 years",
+   "page": 13,
+   "check": "page"
+  },
+  {
+   "path": "tasks[2].arms[0].ai_role",
+   "quote": "versus −2.7 points per year over the prior 3 years",
+   "page": 13,
+   "check": "page"
+  },
+  {
+   "path": "tasks[2].arms[0].is_agentic",
+   "quote": "versus −2.7 points per year over the prior 3 years",
+   "page": 13,
+   "check": "page"
+  },
+  {
+   "path": "tasks[2].arms[0].ai_measure",
+   "quote": "versus −2.7 points per year over the prior 3 years",
+   "page": 13,
+   "check": "page"
+  },
+  {
+   "path": "tasks[2].arms[1].control_type",
+   "quote": "Seven of nine preselected quality metrics improved over the first year in the overall population",
+   "page": 13,
+   "check": "page"
+  },
+  {
+   "path": "tasks[2].arms[1].sample_population",
+   "quote": "improved over the first year in the overall population (n=64,278",
+   "page": 13,
+   "check": "page"
+  },
+  {
+   "path": "tasks[2].arms[1].sample_population_type",
+   "quote": "improved over the first year in the overall population (n=64,278",
+   "page": 13,
+   "check": "page"
+  },
+  {
+   "path": "tasks[2].arms[1].sample_expertise",
+   "quote": "improved over the first year in the overall population (n=64,278",
+   "page": 13,
+   "check": "page"
+  },
+  {
+   "path": "tasks[2].arms[1].sample_representativeness",
+   "quote": "unique Medicaid patients appeared at least once on monthly health plan eligibility files in the targeted geographies",
+   "page": 6,
+   "check": "page"
+  },
+  {
+   "path": "tasks[2].arms[1].countries",
+   "quote": "operated in Washington state and Virginia.",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[2].arms[1].n_arm",
+   "quote": "overall population (n=64,278",
+   "page": 13,
+   "check": "page"
+  },
+  {
+   "path": "tasks[2].arms[1].arm_description",
+   "quote": "Seven of nine preselected quality metrics improved over the first year in the overall population",
+   "page": 13,
+   "check": "page"
+  },
+  {
+   "path": "tasks[2].arms[1].ai_model",
+   "quote": "improved over the first year in the overall population (n=64,278",
+   "page": 13,
+   "check": "page"
+  },
+  {
+   "path": "tasks[2].arms[1].ai_role",
+   "quote": "creating generative AI tools identifying relevant social services and automating prior authorization and medical equipment paperwork",
+   "page": 9,
+   "check": "page"
+  },
+  {
+   "path": "tasks[2].arms[1].is_agentic",
+   "quote": "Both tools are designed to be Health Information Portability and Accountability Act compliant and require human oversight for form completion to ensure patient safety.",
+   "page": 11,
+   "check": "page"
+  },
+  {
+   "path": "tasks[2].arms[1].ai_measure",
+   "quote": "improved over the first year in the overall population (n=64,278",
+   "page": 13,
+   "check": "page"
+  },
+  {
+   "path": "tasks[3].task_label",
+   "quote": "agreed to continued interaction with the team",
+   "page": 13,
+   "check": "page"
+  },
+  {
+   "path": "tasks[3].soc_major_group",
+   "quote": "teams of community health workers, social workers, care coordinators, and pharmacists",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[3].task_structure",
+   "quote": "agreed to continued interaction with the team",
+   "page": 13,
+   "check": "page"
+  },
+  {
+   "path": "tasks[3].task_embodiment",
+   "quote": "engage patients in physical community settings (e.g., homes, public libraries, barbershops) and virtually",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[3].knowledge_education",
+   "quote": "street medicine engagement strategies, chronic and behavioral health conditions, social determinants of health, trauma-informed care, motivational interviewing",
+   "page": 7,
+   "check": "page"
+  },
+  {
+   "path": "tasks[3].goal_path_specification",
+   "quote": "agreed to continued interaction with the team",
+   "page": 13,
+   "check": "page"
+  },
+  {
+   "path": "tasks[3].interdependence",
+   "quote": "identify the optimal time and location to contact patients, as opposed to cold-calling or performing random door-to-door outreach.",
+   "page": 9,
+   "check": "page"
+  },
+  {
+   "path": "tasks[3].resources_context",
+   "quote": "utilized ADT feeds to notify team members within 15 minutes of a patient arriving in the ED or hospital",
+   "page": 9,
+   "check": "page"
+  },
+  {
+   "path": "tasks[3].arms[0].control_type",
+   "quote": "those typically found in health plan–led outreach efforts (15.0% reach, 8.0% intervention)",
+   "page": 13,
+   "check": "page"
+  },
+  {
+   "path": "tasks[3].arms[0].sample_population",
+   "quote": "health plan–led outreach efforts (15.0% reach, 8.0% intervention)",
+   "page": 13,
+   "check": "page"
+  },
+  {
+   "path": "tasks[3].arms[0].sample_population_type",
+   "quote": "health plan–led outreach efforts (15.0% reach, 8.0% intervention)",
+   "page": 13,
+   "check": "page"
+  },
+  {
+   "path": "tasks[3].arms[0].sample_expertise",
+   "quote": "health plan–led outreach efforts (15.0% reach, 8.0% intervention)",
+   "page": 13,
+   "check": "page"
+  },
+  {
+   "path": "tasks[3].arms[0].sample_representativeness",
+   "quote": "health plan–led outreach efforts (15.0% reach, 8.0% intervention)",
+   "page": 13,
+   "check": "page"
+  },
+  {
+   "path": "tasks[3].arms[0].countries",
+   "quote": "operated in Washington state and Virginia.",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[3].arms[0].n_arm",
+   "quote": "those typically found in health plan–led outreach efforts (15.0% reach, 8.0% intervention)",
+   "page": 13,
+   "check": "page"
+  },
+  {
+   "path": "tasks[3].arms[0].arm_description",
+   "quote": "those typically found in health plan–led outreach efforts (15.0% reach, 8.0% intervention)",
+   "page": 13,
+   "check": "page"
+  },
+  {
+   "path": "tasks[3].arms[0].ai_model",
+   "quote": "health plan–led outreach efforts (15.0% reach, 8.0% intervention)",
+   "page": 13,
+   "check": "page"
+  },
+  {
+   "path": "tasks[3].arms[0].ai_role",
+   "quote": "health plan–led outreach efforts (15.0% reach, 8.0% intervention)",
+   "page": 13,
+   "check": "page"
+  },
+  {
+   "path": "tasks[3].arms[0].is_agentic",
+   "quote": "health plan–led outreach efforts (15.0% reach, 8.0% intervention)",
+   "page": 13,
+   "check": "page"
+  },
+  {
+   "path": "tasks[3].arms[0].ai_measure",
+   "quote": "health plan–led outreach efforts (15.0% reach, 8.0% intervention)",
+   "page": 13,
+   "check": "page"
+  },
+  {
+   "path": "tasks[3].arms[1].control_type",
+   "quote": "some in primary care–embedded efforts (64.9% reach, 40.0% intervention)",
+   "page": 13,
+   "check": "page"
+  },
+  {
+   "path": "tasks[3].arms[1].sample_population",
+   "quote": "primary care–embedded efforts (64.9% reach, 40.0% intervention)",
+   "page": 13,
+   "check": "page"
+  },
+  {
+   "path": "tasks[3].arms[1].sample_population_type",
+   "quote": "primary care–embedded efforts (64.9% reach, 40.0% intervention)",
+   "page": 13,
+   "check": "page"
+  },
+  {
+   "path": "tasks[3].arms[1].sample_expertise",
+   "quote": "primary care–embedded efforts (64.9% reach, 40.0% intervention)",
+   "page": 13,
+   "check": "page"
+  },
+  {
+   "path": "tasks[3].arms[1].sample_representativeness",
+   "quote": "primary care–embedded efforts (64.9% reach, 40.0% intervention)",
+   "page": 13,
+   "check": "page"
+  },
+  {
+   "path": "tasks[3].arms[1].countries",
+   "quote": "operated in Washington state and Virginia.",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[3].arms[1].n_arm",
+   "quote": "some in primary care–embedded efforts (64.9% reach, 40.0% intervention)",
+   "page": 13,
+   "check": "page"
+  },
+  {
+   "path": "tasks[3].arms[1].arm_description",
+   "quote": "some in primary care–embedded efforts (64.9% reach, 40.0% intervention)",
+   "page": 13,
+   "check": "page"
+  },
+  {
+   "path": "tasks[3].arms[1].ai_model",
+   "quote": "primary care–embedded efforts (64.9% reach, 40.0% intervention)",
+   "page": 13,
+   "check": "page"
+  },
+  {
+   "path": "tasks[3].arms[1].ai_role",
+   "quote": "primary care–embedded efforts (64.9% reach, 40.0% intervention)",
+   "page": 13,
+   "check": "page"
+  },
+  {
+   "path": "tasks[3].arms[1].is_agentic",
+   "quote": "primary care–embedded efforts (64.9% reach, 40.0% intervention)",
+   "page": 13,
+   "check": "page"
+  },
+  {
+   "path": "tasks[3].arms[1].ai_measure",
+   "quote": "primary care–embedded efforts (64.9% reach, 40.0% intervention)",
+   "page": 13,
+   "check": "page"
+  },
+  {
+   "path": "tasks[3].arms[2].control_type",
+   "quote": "Of 15,768 patients outreached (29.3% due to acute care utilization, 20.3% due to gaps in care, and 50.5% due to being identified as rising risk by our machine learning models), 6,494 (41.2%) were reached",
+   "page": 12,
+   "check": "page"
+  },
+  {
+   "path": "tasks[3].arms[2].sample_population",
+   "quote": "Of 15,768 patients outreached",
+   "page": 12,
+   "check": "page"
+  },
+  {
+   "path": "tasks[3].arms[2].sample_population_type",
+   "quote": "Of 15,768 patients outreached",
+   "page": 12,
+   "check": "page"
+  },
+  {
+   "path": "tasks[3].arms[2].sample_expertise",
+   "quote": "Of 15,768 patients outreached",
+   "page": 12,
+   "check": "page"
+  },
+  {
+   "path": "tasks[3].arms[2].sample_representativeness",
+   "quote": "unique Medicaid patients appeared at least once on monthly health plan eligibility files in the targeted geographies",
+   "page": 6,
+   "check": "page"
+  },
+  {
+   "path": "tasks[3].arms[2].countries",
+   "quote": "operated in Washington state and Virginia.",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[3].arms[2].n_arm",
+   "quote": "Of 15,768 patients outreached",
+   "page": 12,
+   "check": "page"
+  },
+  {
+   "path": "tasks[3].arms[2].arm_description",
+   "quote": "Of 15,768 patients outreached (29.3% due to acute care utilization, 20.3% due to gaps in care, and 50.5% due to being identified as rising risk by our machine learning models), 6,494 (41.2%) were reached",
+   "page": 12,
+   "check": "page"
+  },
+  {
+   "path": "tasks[3].arms[2].ai_model",
+   "quote": "Of 15,768 patients outreached",
+   "page": 12,
+   "check": "page"
+  },
+  {
+   "path": "tasks[3].arms[2].ai_role",
+   "quote": "creating generative AI tools identifying relevant social services and automating prior authorization and medical equipment paperwork",
+   "page": 9,
+   "check": "page"
+  },
+  {
+   "path": "tasks[3].arms[2].is_agentic",
+   "quote": "Both tools are designed to be Health Information Portability and Accountability Act compliant and require human oversight for form completion to ensure patient safety.",
+   "page": 11,
+   "check": "page"
+  },
+  {
+   "path": "tasks[3].arms[2].ai_measure",
+   "quote": "Of 15,768 patients outreached",
+   "page": 12,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[0].stats",
+   "quote": "These technologies reduced intake administrative time per patient from 38 to 25 minutes (a 34.2% reduction), according to keystroke analysis.33",
+   "page": 9,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[1].stats",
+   "quote": "These technologies reduced intake administrative time per patient from 38 to 25 minutes (a 34.2% reduction), according to keystroke analysis.33",
+   "page": 9,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[1].effect",
+   "quote": "These technologies reduced intake administrative time per patient from 38 to 25 minutes (a 34.2% reduction), according to keystroke analysis.33",
+   "page": 9,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].results[0].stats",
+   "quote": "Figure 4: Relative reduction in all-cause acute events: 22.9%; 95% CI for all-cause acute events relative reduction: 13.4%–31.4%; P-value for all-cause acute events relative reduction: <0.0001; Intervention group (n): 1,652; Matched comparison group (n): 21,631; P-value for ambulatory care–sensitive hospitalizations: <0.0001; P-value for ambulatory care–sensitive ED visits: 0.006; Reduction in all acute events: 22.9% | Over the 6-month follow-up period from the time of intervention for each patient, the intervention was associated with a 22.9% reduction (95% CI: 13.4%–31.4%; P<0.0001) in all-cause acute events to 169.9 from 220.4 per 1,000 patient-months.",
+   "page": 15,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[1].results[1].stats",
+   "quote": "Figure 4: Relative reduction in all-cause acute events: 22.9%; 95% CI for all-cause acute events relative reduction: 13.4%–31.4%; P-value for all-cause acute events relative reduction: <0.0001; Intervention group (n): 1,652; Matched comparison group (n): 21,631; P-value for ambulatory care–sensitive hospitalizations: <0.0001; P-value for ambulatory care–sensitive ED visits: 0.006; Reduction in all acute events: 22.9% | Over the 6-month follow-up period from the time of intervention for each patient, the intervention was associated with a 22.9% reduction (95% CI: 13.4%–31.4%; P<0.0001) in all-cause acute events to 169.9 from 220.4 per 1,000 patient-months.",
+   "page": 15,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[1].results[1].effect",
+   "quote": "Figure 4: Relative reduction in all-cause acute events: 22.9%; 95% CI for all-cause acute events relative reduction: 13.4%–31.4%; P-value for all-cause acute events relative reduction: <0.0001; Intervention group (n): 1,652; Matched comparison group (n): 21,631; P-value for ambulatory care–sensitive hospitalizations: <0.0001; P-value for ambulatory care–sensitive ED visits: 0.006; Reduction in all acute events: 22.9% | Over the 6-month follow-up period from the time of intervention for each patient, the intervention was associated with a 22.9% reduction (95% CI: 13.4%–31.4%; P<0.0001) in all-cause acute events to 169.9 from 220.4 per 1,000 patient-months.",
+   "page": 15,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[1].results[2].stats",
+   "quote": "Figure 4: Reduction in ambulatory care–sensitive hospitalizations: 48.3%; 95% CI for reduction in ambulatory care–sensitive hospitalizations: 26.5%–63.7%; P-value for ambulatory care–sensitive hospitalizations: <0.0001; Intervention group (n): 1,652; Matched comparison group (n): 21,631; P-value for all-cause acute events relative reduction: <0.0001; P-value for ambulatory care–sensitive ED visits: 0.006 | in ambulatory care–sensitive hospitalizations (95% CI: 26.5%–63.7%; P<0.0001), to 10.0 from 19.4 per 1,000 patient-months,",
+   "page": 15,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[1].results[3].stats",
+   "quote": "Figure 4: Reduction in ambulatory care–sensitive hospitalizations: 48.3%; 95% CI for reduction in ambulatory care–sensitive hospitalizations: 26.5%–63.7%; P-value for ambulatory care–sensitive hospitalizations: <0.0001; Intervention group (n): 1,652; Matched comparison group (n): 21,631; P-value for all-cause acute events relative reduction: <0.0001; P-value for ambulatory care–sensitive ED visits: 0.006 | in ambulatory care–sensitive hospitalizations (95% CI: 26.5%–63.7%; P<0.0001), to 10.0 from 19.4 per 1,000 patient-months,",
+   "page": 15,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[1].results[3].effect",
+   "quote": "Figure 4: Reduction in ambulatory care–sensitive hospitalizations: 48.3%; 95% CI for reduction in ambulatory care–sensitive hospitalizations: 26.5%–63.7%; P-value for ambulatory care–sensitive hospitalizations: <0.0001; Intervention group (n): 1,652; Matched comparison group (n): 21,631; P-value for all-cause acute events relative reduction: <0.0001; P-value for ambulatory care–sensitive ED visits: 0.006 | in ambulatory care–sensitive hospitalizations (95% CI: 26.5%–63.7%; P<0.0001), to 10.0 from 19.4 per 1,000 patient-months,",
+   "page": 15,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[1].results[4].stats",
+   "quote": "Figure 4: Reduction in ambulatory care–sensitive ED visits: 20.4%; 95% CI for reduction in ambulatory care–sensitive ED visits: 6.4%–32.4%; P-value for ambulatory care–sensitive ED visits: 0.006; Intervention group (n): 1,652; Matched comparison group (n): 21,631; P-value for all-cause acute events relative reduction: <0.0001; P-value for ambulatory care–sensitive hospitalizations: <0.0001 | and 20.4% in ambulatory care–sensitive ED visits (95% CI: 6.4%–32.4%; P=0.006), to 61.0 from 76.6 per 1,000 patient-months,",
+   "page": 15,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[1].results[5].stats",
+   "quote": "Figure 4: Reduction in ambulatory care–sensitive ED visits: 20.4%; 95% CI for reduction in ambulatory care–sensitive ED visits: 6.4%–32.4%; P-value for ambulatory care–sensitive ED visits: 0.006; Intervention group (n): 1,652; Matched comparison group (n): 21,631; P-value for all-cause acute events relative reduction: <0.0001; P-value for ambulatory care–sensitive hospitalizations: <0.0001 | and 20.4% in ambulatory care–sensitive ED visits (95% CI: 6.4%–32.4%; P=0.006), to 61.0 from 76.6 per 1,000 patient-months,",
+   "page": 15,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[1].results[5].effect",
+   "quote": "Figure 4: Reduction in ambulatory care–sensitive ED visits: 20.4%; 95% CI for reduction in ambulatory care–sensitive ED visits: 6.4%–32.4%; P-value for ambulatory care–sensitive ED visits: 0.006; Intervention group (n): 1,652; Matched comparison group (n): 21,631; P-value for all-cause acute events relative reduction: <0.0001; P-value for ambulatory care–sensitive hospitalizations: <0.0001 | and 20.4% in ambulatory care–sensitive ED visits (95% CI: 6.4%–32.4%; P=0.006), to 61.0 from 76.6 per 1,000 patient-months,",
+   "page": 15,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[1].results[6].stats",
+   "quote": "Figure 4: Reduction in ambulatory care–sensitive hospitalizations: 48.3%; 95% CI for reduction in ambulatory care–sensitive hospitalizations: 26.5%–63.7%; P-value for ambulatory care–sensitive hospitalizations: <0.0001; Reduction in hospitalizations: 39.4%; Intervention group (n): 1,652; Matched comparison group (n): 21,631",
+   "page": 15,
+   "check": "table_cells"
+  },
+  {
+   "path": "tasks[1].results[7].stats",
+   "quote": "Figure 4: Reduction in ambulatory care–sensitive hospitalizations: 48.3%; 95% CI for reduction in ambulatory care–sensitive hospitalizations: 26.5%–63.7%; P-value for ambulatory care–sensitive hospitalizations: <0.0001; Reduction in hospitalizations: 39.4%; Intervention group (n): 1,652; Matched comparison group (n): 21,631",
+   "page": 15,
+   "check": "table_cells"
+  },
+  {
+   "path": "tasks[1].results[7].effect",
+   "quote": "Figure 4: Reduction in ambulatory care–sensitive hospitalizations: 48.3%; 95% CI for reduction in ambulatory care–sensitive hospitalizations: 26.5%–63.7%; P-value for ambulatory care–sensitive hospitalizations: <0.0001; Reduction in hospitalizations: 39.4%; Intervention group (n): 1,652; Matched comparison group (n): 21,631",
+   "page": 15,
+   "check": "table_cells"
+  },
+  {
+   "path": "tasks[1].results[8].stats",
+   "quote": "Figure 4: Reduction in emergency visits: 19.1%; Intervention group (n): 1,652; Matched comparison group (n): 21,631",
+   "page": 15,
+   "check": "table_cells"
+  },
+  {
+   "path": "tasks[1].results[9].stats",
+   "quote": "Figure 4: Reduction in emergency visits: 19.1%; Intervention group (n): 1,652; Matched comparison group (n): 21,631",
+   "page": 15,
+   "check": "table_cells"
+  },
+  {
+   "path": "tasks[1].results[9].effect",
+   "quote": "Figure 4: Reduction in emergency visits: 19.1%; Intervention group (n): 1,652; Matched comparison group (n): 21,631",
+   "page": 15,
+   "check": "table_cells"
+  },
+  {
+   "path": "tasks[2].results[0].stats",
+   "quote": "Seven of nine preselected quality metrics improved over the first year in the overall population (n=64,278; an average change of +11.8 percentage points, versus −2.7 points per year over the prior 3 years).",
+   "page": 13,
+   "check": "page"
+  },
+  {
+   "path": "tasks[2].results[1].stats",
+   "quote": "Seven of nine preselected quality metrics improved over the first year in the overall population (n=64,278; an average change of +11.8 percentage points, versus −2.7 points per year over the prior 3 years).",
+   "page": 13,
+   "check": "page"
+  },
+  {
+   "path": "tasks[2].results[1].effect",
+   "quote": "Seven of nine preselected quality metrics improved over the first year in the overall population (n=64,278; an average change of +11.8 percentage points, versus −2.7 points per year over the prior 3 years).",
+   "page": 13,
+   "check": "page"
+  },
+  {
+   "path": "tasks[3].results[0].stats",
+   "quote": "These reach and intervention rates are higher than those typically found in health plan–led outreach efforts (15.0% reach, 8.0% intervention), but lower than some in primary care–embedded efforts (64.9% reach, 40.0% intervention). 5 ,37 | Of 15,768 patients outreached... 6,494 (41.2%) were reached",
+   "page": 13,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[3].results[1].stats",
+   "quote": "These reach and intervention rates are higher than those typically found in health plan–led outreach efforts (15.0% reach, 8.0% intervention), but lower than some in primary care–embedded efforts (64.9% reach, 40.0% intervention). 5 ,37 | Of 15,768 patients outreached... 6,494 (41.2%) were reached",
+   "page": 13,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[3].results[1].effect",
+   "quote": "These reach and intervention rates are higher than those typically found in health plan–led outreach efforts (15.0% reach, 8.0% intervention), but lower than some in primary care–embedded efforts (64.9% reach, 40.0% intervention). 5 ,37 | Of 15,768 patients outreached... 6,494 (41.2%) were reached",
+   "page": 13,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[3].results[2].stats",
+   "quote": "These reach and intervention rates are higher than those typically found in health plan–led outreach efforts (15.0% reach, 8.0% intervention), but lower than some in primary care–embedded efforts (64.9% reach, 40.0% intervention). 5 ,37 | Of 15,768 patients outreached... 6,494 (41.2%) were reached",
+   "page": 13,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[3].results[3].stats",
+   "quote": "These reach and intervention rates are higher than those typically found in health plan–led outreach efforts (15.0% reach, 8.0% intervention), but lower than some in primary care–embedded efforts (64.9% reach, 40.0% intervention). 5 ,37 | Of 15,768 patients outreached... 6,494 (41.2%) were reached",
+   "page": 13,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[3].results[3].effect",
+   "quote": "These reach and intervention rates are higher than those typically found in health plan–led outreach efforts (15.0% reach, 8.0% intervention), but lower than some in primary care–embedded efforts (64.9% reach, 40.0% intervention). 5 ,37 | Of 15,768 patients outreached... 6,494 (41.2%) were reached",
+   "page": 13,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[3].results[4].stats",
+   "quote": "These reach and intervention rates are higher than those typically found in health plan–led outreach efforts (15.0% reach, 8.0% intervention), but lower than some in primary care–embedded efforts (64.9% reach, 40.0% intervention). 5 ,37 | 1,652 (25.4%) received an intervention from the team",
+   "page": 13,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[3].results[5].stats",
+   "quote": "These reach and intervention rates are higher than those typically found in health plan–led outreach efforts (15.0% reach, 8.0% intervention), but lower than some in primary care–embedded efforts (64.9% reach, 40.0% intervention). 5 ,37 | 1,652 (25.4%) received an intervention from the team",
+   "page": 13,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[3].results[5].effect",
+   "quote": "These reach and intervention rates are higher than those typically found in health plan–led outreach efforts (15.0% reach, 8.0% intervention), but lower than some in primary care–embedded efforts (64.9% reach, 40.0% intervention). 5 ,37 | 1,652 (25.4%) received an intervention from the team",
+   "page": 13,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[3].results[6].stats",
+   "quote": "These reach and intervention rates are higher than those typically found in health plan–led outreach efforts (15.0% reach, 8.0% intervention), but lower than some in primary care–embedded efforts (64.9% reach, 40.0% intervention). 5 ,37 | 1,652 (25.4%) received an intervention from the team",
+   "page": 13,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[3].results[7].stats",
+   "quote": "These reach and intervention rates are higher than those typically found in health plan–led outreach efforts (15.0% reach, 8.0% intervention), but lower than some in primary care–embedded efforts (64.9% reach, 40.0% intervention). 5 ,37 | 1,652 (25.4%) received an intervention from the team",
+   "page": 13,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[3].results[7].effect",
+   "quote": "These reach and intervention rates are higher than those typically found in health plan–led outreach efforts (15.0% reach, 8.0% intervention), but lower than some in primary care–embedded efforts (64.9% reach, 40.0% intervention). 5 ,37 | 1,652 (25.4%) received an intervention from the team",
+   "page": 13,
+   "check": "fragments"
+  }
+ ],
+ "issues": [
+  {
+   "path": "study.sample_size",
+   "code": "number_not_in_quote",
+   "severity": "fail",
+   "message": "sample_size = 23283 does not appear in its quote"
+  },
+  {
+   "path": "tasks[3].results[5].stats:n",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "n = 6494 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[3].results[7].stats:n",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "n = 6494 is on the cited page but not in the quote"
+  },
+  {
+   "severity": "info",
+   "path": "study.focus_topic_secondary",
+   "code": "runs_settled",
+   "message": "() by 2 of 3 readings; also ('productivity',) (1)"
+  },
+  {
+   "severity": "info",
+   "path": "tasks[0].task_label",
+   "code": "runs_settled",
+   "message": "'writing' by 2 of 3 readings; also other (1)"
+  },
+  {
+   "severity": "info",
+   "path": "tasks[0].soc_major_group",
+   "code": "runs_settled",
+   "message": "'21' by 2 of 3 readings; also 29 (1)"
+  },
+  {
+   "severity": "info",
+   "path": "tasks[0].task_structure",
+   "code": "runs_settled",
+   "message": "'open_ended' by 2 of 3 readings; also closed (1)"
+  },
+  {
+   "severity": "info",
+   "path": "tasks[0].arms[1].ai_model",
+   "code": "runs_wording",
+   "message": "free text worded differently: None | generative AI tools"
+  },
+  {
+   "severity": "info",
+   "path": "tasks[0].arms[1].ai_measure",
+   "code": "runs_settled",
+   "message": "'experimental_access' by 2 of 3 readings; also adoption (1)"
+  },
+  {
+   "severity": "info",
+   "path": "tasks[1].task_label",
+   "code": "runs_settled",
+   "message": "'advising_recommending' by 2 of 3 readings; also other (1)"
+  },
+  {
+   "severity": "fail",
+   "path": "tasks[1].soc_major_group",
+   "code": "runs_unsettled",
+   "message": "3 readings, no majority: 21 (1), not_applicable (1), 29 (1)"
+  },
+  {
+   "severity": "info",
+   "path": "tasks[1].arms[0].sample_representativeness",
+   "code": "runs_settled",
+   "message": "'non_representative_sample' by 2 of 3 readings; also population_wide (1)"
+  },
+  {
+   "severity": "info",
+   "path": "tasks[1].arms[1].sample_representativeness",
+   "code": "runs_settled",
+   "message": "'non_representative_sample' by 2 of 3 readings; also population_wide (1)"
+  },
+  {
+   "severity": "info",
+   "path": "tasks[1].arms[1].ai_model",
+   "code": "runs_wording",
+   "message": "free text worded differently: None | machine learning models and generative AI tools"
+  },
+  {
+   "severity": "info",
+   "path": "tasks[1].arms[1].ai_role",
+   "code": "runs_settled",
+   "message": "'ai_advice' by 2 of 3 readings; also open_ended_assistance (1)"
+  },
+  {
+   "severity": "info",
+   "path": "tasks[1].arms[1].ai_measure",
+   "code": "runs_settled",
+   "message": "'adoption' by 2 of 3 readings; also experimental_access (1)"
+  },
+  {
+   "severity": "info",
+   "path": "tasks[2].task_label",
+   "code": "runs_settled",
+   "message": "'other' by 2 of 3 readings; also advising_recommending (1)"
+  },
+  {
+   "severity": "fail",
+   "path": "tasks[2].soc_major_group",
+   "code": "runs_unsettled",
+   "message": "3 readings, no majority: 21 (1), not_applicable (1), 29 (1)"
+  },
+  {
+   "severity": "info",
+   "path": "tasks[2].task_embodiment",
+   "code": "runs_settled",
+   "message": "'co_present' by 2 of 3 readings; also remote (1)"
+  },
+  {
+   "severity": "info",
+   "path": "tasks[2].arms[0].sample_representativeness",
+   "code": "runs_settled",
+   "message": "'non_representative_sample' by 2 of 3 readings; also population_wide (1)"
+  },
+  {
+   "severity": "info",
+   "path": "tasks[2].arms[1].sample_representativeness",
+   "code": "runs_settled",
+   "message": "'non_representative_sample' by 2 of 3 readings; also population_wide (1)"
+  },
+  {
+   "severity": "info",
+   "path": "tasks[2].arms[1].ai_model",
+   "code": "runs_wording",
+   "message": "free text worded differently: None | machine learning models and generative AI tools"
+  },
+  {
+   "severity": "info",
+   "path": "tasks[2].arms[1].ai_role",
+   "code": "runs_settled",
+   "message": "'ai_advice' by 2 of 3 readings; also open_ended_assistance (1)"
+  },
+  {
+   "severity": "info",
+   "path": "tasks[2].arms[1].ai_measure",
+   "code": "runs_settled",
+   "message": "'adoption' by 2 of 3 readings; also experimental_access (1)"
+  },
+  {
+   "severity": "fail",
+   "path": "tasks[3].task_label",
+   "code": "runs_unsettled",
+   "message": "3 readings, no majority: persuasion_negotiation (1), other (1), customer_interaction (1)"
+  },
+  {
+   "severity": "info",
+   "path": "tasks[3].soc_major_group",
+   "code": "runs_settled",
+   "message": "'21' by 2 of 3 readings; also not_applicable (1)"
+  },
+  {
+   "severity": "info",
+   "path": "tasks[3].task_embodiment",
+   "code": "runs_settled",
+   "message": "'remote' by 2 of 3 readings; also co_present (1)"
+  },
+  {
+   "severity": "info",
+   "path": "tasks[3].arms[0].sample_representativeness",
+   "code": "runs_settled",
+   "message": "'non_representative_sample' by 2 of 3 readings; also population_wide (1)"
+  },
+  {
+   "severity": "info",
+   "path": "tasks[3].arms[1].sample_representativeness",
+   "code": "runs_settled",
+   "message": "'non_representative_sample' by 2 of 3 readings; also population_wide (1)"
+  },
+  {
+   "severity": "info",
+   "path": "tasks[3].arms[2].sample_representativeness",
+   "code": "runs_settled",
+   "message": "'non_representative_sample' by 2 of 3 readings; also population_wide (1)"
+  },
+  {
+   "severity": "info",
+   "path": "tasks[3].arms[2].ai_model",
+   "code": "runs_wording",
+   "message": "free text worded differently: None | machine learning and generative AI tools"
+  },
+  {
+   "severity": "info",
+   "path": "tasks[3].arms[2].ai_role",
+   "code": "runs_settled",
+   "message": "'ai_advice' by 2 of 3 readings; also open_ended_assistance (1)"
+  },
+  {
+   "severity": "info",
+   "path": "tasks[3].arms[2].ai_measure",
+   "code": "runs_settled",
+   "message": "'adoption' by 2 of 3 readings; also experimental_access (1)"
+  }
+ ],
+ "stability": {
+  "run": "r2",
+  "tasks_primary": 4,
+  "tasks_run": 4,
+  "tasks_matched": 4,
+  "arms_primary": 9,
+  "arms_matched": 9,
+  "outcomes_primary": 10,
+  "outcomes_matched": 10,
+  "estimands_both": 12,
+  "estimands_only_primary": 0,
+  "estimands_only_run": 0,
+  "estimates_primary": 11,
+  "estimates_stable": 11,
+  "estimates_differ": 0,
+  "estimates_missing": 0,
+  "estimates_extra_in_run": 0,
+  "estimates_other_estimand": 0,
+  "share_unstable_estimates": 0.0,
+  "design_agreement": {
+   "study": [
+    13,
+    14
+   ],
+   "tasks": [
+    7,
+    16
+   ],
+   "arms": [
+    55,
+    72
+   ]
+  },
+  "design_majority": {
+   "runs": [
+    "r2",
+    "r3"
+   ],
+   "agree": 72,
+   "settled": 23,
+   "wording": 4,
+   "unsettled": 3
+  }
+ }
+}

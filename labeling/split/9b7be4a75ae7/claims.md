@@ -1,6 +1,6 @@
 # The abstract's claims — How Large Language Models Can Affect Clinical Reasoning: A Randomized Clinical Trial (9b7be4a75ae7)
 
-Two calls run 2026-11-17 06:59 with gemini-3.1-pro-preview, prompt version de773e57b5; 2,016 input and 3,852 output tokens, about $0.05. The abstract as printed in the PDF (p. 1, head); the introduction pp. 2–4 (4,940 characters, ending at heading: Methods), 25 sentences.
+Two calls run 2026-11-17 12:57 with gemini-3.1-pro-preview, prompt version de773e57b5; 2,016 input and 3,852 output tokens, about $0.05. The abstract as printed in the PDF (p. 1, head); the introduction pp. 2–4 (4,940 characters, ending at heading: Methods), 25 sentences.
 
 6 sentences, 0 results: 0 with a number, 0 without (0 given one by the introduction); 0 restated in the introduction. Against the record: 0 exact, 0 consistent, 0 partial, 0 none; 0/0 stated numbers printed in the mapped estimates.
 

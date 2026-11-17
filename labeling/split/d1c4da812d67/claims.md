@@ -1,6 +1,6 @@
 # The abstract's claims — "I'm Not Sure, But...": Examining the Impact of Large Language Models' Uncertainty Expression on User Reliance and Trust (d1c4da812d67)
 
-Two calls run 2026-11-17 07:01 with gemini-3.1-pro-preview, prompt version de773e57b5; 21,544 input and 6,482 output tokens, about $0.12. The abstract as printed in the PDF (p. 1, head); the introduction pp. 1–2 (7,112 characters, ending at heading: 2 RELATED WORK), 38 sentences.
+Two calls run 2026-11-17 13:11 with gemini-3.1-pro-preview, prompt version de773e57b5; 21,544 input and 6,482 output tokens, about $0.12. The abstract as printed in the PDF (p. 1, head); the introduction pp. 1–2 (7,112 characters, ending at heading: 2 RELATED WORK), 38 sentences.
 
 12 sentences, 3 results: 0 with a number, 3 without (0 given one by the introduction); 3 restated in the introduction. Against the record: 0 exact, 2 consistent, 1 partial, 0 none; 0/0 stated numbers printed in the mapped estimates.
 

@@ -1,6 +1,6 @@
 # The abstract's claims — AI in Performance Management: AI as a Tool for Instant Assessments and Feedback in the Flow of Employee Transactions (8f5f0d2e244d)
 
-Two calls run 2026-11-17 06:59 with gemini-3.1-pro-preview, prompt version de773e57b5; 6,777 input and 2,578 output tokens, about $0.04. The abstract from the pool (not found in the PDF); the introduction pp. 1–4 (9,378 characters, ending at heading: Methodology), 50 sentences.
+Two calls run 2026-11-17 12:53 with gemini-3.1-pro-preview, prompt version de773e57b5; 6,777 input and 2,578 output tokens, about $0.04. The abstract from the pool (not found in the PDF); the introduction pp. 1–4 (9,378 characters, ending at heading: Methodology), 50 sentences.
 
 3 sentences, 1 results: 1 with a number, 0 without (0 given one by the introduction); 0 restated in the introduction. Against the record: 1 exact, 0 consistent, 0 partial, 0 none; 3/3 stated numbers printed in the mapped estimates.
 

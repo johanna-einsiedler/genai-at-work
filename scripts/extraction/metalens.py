@@ -826,7 +826,7 @@ def write_imports(ids=None, blind=False, force=False, out_dir=None, evidence_onl
         if not m or m.get("status") != "done":
             continue
         _, pages = load_text(rid)
-        if sp and (workflow or split) and unusable(sp):
+        if sp and workflow and unusable(sp):                      # the gate holds for the coders' workflows; the dashboard shows every record
             blocked.append((rid, "; ".join(unusable(sp)))); print(f"   {rid}: not imported, {blocked[-1][1]}"); continue
         units = units_from_file(units_file, rid) if units_file else frame_units(rid) if (frame or workflow == "values") else None
         if (frame or workflow == "values") and not units:

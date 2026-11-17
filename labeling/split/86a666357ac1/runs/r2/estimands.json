@@ -1,0 +1,702 @@
+{
+ "tasks": [
+  {
+   "quote": "In this study, we examine the impact of AI system use on the quantity and nature of information work, as measured by user actions recorded in the Microsoft M365 application suite.",
+   "page": 1,
+   "task_id": "T1",
+   "name": "Everyday knowledge work tracked in M365",
+   "description": "Employees' daily work activities recorded via digital trace data in the Microsoft M365 application suite (including apps like Word, Excel, Outlook, Teams), comparing periods before and after the enablement of Microsoft Copilot.",
+   "sample": "Knowledge workers at 11 international companies.",
+   "check": "page"
+  }
+ ],
+ "arms": [
+  {
+   "quote": "For comparison, we also present results for a control group of users who enabled Copilot after our observation window (post-20 weeks).",
+   "page": 4,
+   "arm_id": "C",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Control (Later adopters)",
+   "is_reference": true,
+   "control_type": "no_ai_concurrent",
+   "treatment": "No AI access during the observation window (enabled Copilot after the 20-week period).",
+   "sample": "Users matched on pre-enablement activity and management position.",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "The treatment group consists of users who enabled Copilot and used it at least 100 times during the enablement period.",
+   "page": 4,
+   "arm_id": "T1",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Copilot users (>=100 uses)",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Enabled Microsoft Copilot and used it at least 100 times in the first 20 weeks.",
+   "sample": "Early adopters of Copilot.",
+   "n": 7831,
+   "n_quote": "In total, we have 40,164 users who are enabled during this time, and 7,831 users used Copilot more than 100 times in the first 20 weeks of adoption.",
+   "n_page": 10,
+   "check": "page",
+   "n_check": "page"
+  },
+  {
+   "quote": "filtering users who used Copilot at least 100, 200, 300, 400, or 500 times within the first 20 weeks after enablement.",
+   "page": 5,
+   "arm_id": "T2",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Copilot users (>=200 uses)",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Enabled Microsoft Copilot and used it at least 200 times in the first 20 weeks.",
+   "sample": "Early adopters of Copilot.",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "filtering users who used Copilot at least 100, 200, 300, 400, or 500 times within the first 20 weeks after enablement.",
+   "page": 5,
+   "arm_id": "T3",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Copilot users (>=300 uses)",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Enabled Microsoft Copilot and used it at least 300 times in the first 20 weeks.",
+   "sample": "Early adopters of Copilot.",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "filtering users who used Copilot at least 100, 200, 300, 400, or 500 times within the first 20 weeks after enablement.",
+   "page": 5,
+   "arm_id": "T4",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Copilot users (>=400 uses)",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Enabled Microsoft Copilot and used it at least 400 times in the first 20 weeks.",
+   "sample": "Early adopters of Copilot.",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "filtering users who used Copilot at least 100, 200, 300, 400, or 500 times within the first 20 weeks after enablement.",
+   "page": 5,
+   "arm_id": "T5",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Copilot users (>=500 uses)",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Enabled Microsoft Copilot and used it at least 500 times in the first 20 weeks.",
+   "sample": "Early adopters of Copilot.",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  }
+ ],
+ "outcomes": [
+  {
+   "quote": "using productivity application action count as the dependent variable and enablement/adoption of AI tools as the key independent variable.",
+   "page": 16,
+   "outcome_id": "O1",
+   "measure": "Productivity application action count",
+   "unit": "count",
+   "direction": "up",
+   "how_measured": "System logs of user-initiated actions in productivity apps (Word, Excel, PowerPoint).",
+   "finding_type": "productivity_time",
+   "measure_kind": "output_count",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "using communication application action count as the dependent variable and enablement/adoption of AI tools as the key independent variable.",
+   "page": 19,
+   "outcome_id": "O2",
+   "measure": "Communication application action count",
+   "unit": "count",
+   "direction": "up",
+   "how_measured": "System logs of user-initiated actions in communication apps (Outlook, Teams).",
+   "finding_type": "productivity_time",
+   "measure_kind": "output_count",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "using the ratio of productivity application action count as the dependent variable and enablement/adoption of AI tools as the key independent variable.",
+   "page": 21,
+   "outcome_id": "O3",
+   "measure": "Productivity application action count ratio",
+   "unit": "ratio",
+   "direction": "neutral",
+   "how_measured": "Number of actions in productivity apps divided by total actions in both productivity and communication apps.",
+   "finding_type": "task_shift",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Percentage increase in the top weekly actions in Word, representing changes in human activity within productivity applications.",
+   "page": 7,
+   "outcome_id": "O4",
+   "measure": "Top weekly actions in Word",
+   "unit": "percentage increase",
+   "direction": "neutral",
+   "how_measured": "System logs of specific actions in Word.",
+   "finding_type": "task_shift",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Percentage increase in the top weekly actions in Outlook, representing changes in human activity within communication applications.",
+   "page": 7,
+   "outcome_id": "O5",
+   "measure": "Top weekly actions in Outlook",
+   "unit": "percentage increase",
+   "direction": "neutral",
+   "how_measured": "System logs of specific actions in Outlook.",
+   "finding_type": "task_shift",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "there is a significant decrease in 4.7% (p <0.05) in the number of small group emails sent",
+   "page": 6,
+   "outcome_id": "O6",
+   "measure": "Number of small group emails sent",
+   "unit": "count",
+   "direction": "neutral",
+   "how_measured": "System logs of emails sent with fewer than 10 recipients.",
+   "finding_type": "productivity_time",
+   "measure_kind": "output_count",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "model_quote": "we observe a significant decrease in 4.7% (p <0.05) in the number of small group emails sent",
+   "check": "snapped"
+  },
+  {
+   "quote": "1.6% (p<0.05) in the number of unique users",
+   "page": 6,
+   "outcome_id": "O7",
+   "measure": "Number of unique recipients for small group emails",
+   "unit": "count",
+   "direction": "neutral",
+   "how_measured": "System logs of unique users emailed in small group emails.",
+   "finding_type": "other",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "finding_type_proposed": "communication_network_size",
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "and 2.1% (p<0.05) in rounds of email conversation for users who use Copilot at least 100 times.",
+   "page": 6,
+   "outcome_id": "O8",
+   "measure": "Rounds of email conversation",
+   "unit": "count",
+   "direction": "neutral",
+   "how_measured": "System logs of email exchange rounds.",
+   "finding_type": "productivity_time",
+   "measure_kind": "output_count",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "After the adoption of AI, while we observe no significant effect (p<0.05) in total emails sent",
+   "page": 6,
+   "outcome_id": "O10",
+   "measure": "Total emails sent",
+   "unit": "count",
+   "direction": "neutral",
+   "how_measured": "System logs of all emails sent, including group emails and calendar invites.",
+   "finding_type": "productivity_time",
+   "measure_kind": "output_count",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  }
+ ],
+ "estimands": [
+  {
+   "quote": "Using a DiD design, we observe a 21.2% increase (p<0.05) weekly compared with propensity score-matched users who gain enablement after week 20, among users who used Copilot at least 100 times.",
+   "page": 4,
+   "estimand_id": "E1",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table S1",
+    "Figure 1",
+    "Figure 2"
+   ],
+   "statement": "In Everyday knowledge work tracked in M365, Copilot users (>=100 uses) versus Control (Later adopters) on Productivity application action count.",
+   "check": "page"
+  },
+  {
+   "quote": "users who adopt Copilot more than 100 to 500 times receive a 21.2% to 27.0% increase, respectively (see Tables S1–S5 in the SI).",
+   "page": 5,
+   "estimand_id": "E2",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table S2",
+    "Figure 2"
+   ],
+   "statement": "In Everyday knowledge work tracked in M365, Copilot users (>=200 uses) versus Control (Later adopters) on Productivity application action count.",
+   "check": "page"
+  },
+  {
+   "quote": "users who adopt Copilot more than 100 to 500 times receive a 21.2% to 27.0% increase, respectively (see Tables S1–S5 in the SI).",
+   "page": 5,
+   "estimand_id": "E3",
+   "task_id": "T1",
+   "arm_id": "T3",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table S3",
+    "Figure 2"
+   ],
+   "statement": "In Everyday knowledge work tracked in M365, Copilot users (>=300 uses) versus Control (Later adopters) on Productivity application action count.",
+   "check": "page"
+  },
+  {
+   "quote": "users who adopt Copilot more than 100 to 500 times receive a 21.2% to 27.0% increase, respectively (see Tables S1–S5 in the SI).",
+   "page": 5,
+   "estimand_id": "E4",
+   "task_id": "T1",
+   "arm_id": "T4",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table S4",
+    "Figure 2"
+   ],
+   "statement": "In Everyday knowledge work tracked in M365, Copilot users (>=400 uses) versus Control (Later adopters) on Productivity application action count.",
+   "check": "page"
+  },
+  {
+   "quote": "users who adopt Copilot more than 100 to 500 times receive a 21.2% to 27.0% increase, respectively (see Tables S1–S5 in the SI).",
+   "page": 5,
+   "estimand_id": "E5",
+   "task_id": "T1",
+   "arm_id": "T5",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table S5",
+    "Figure 2"
+   ],
+   "statement": "In Everyday knowledge work tracked in M365, Copilot users (>=500 uses) versus Control (Later adopters) on Productivity application action count.",
+   "check": "page"
+  },
+  {
+   "quote": "in the DiD design, we see a 7.1% (p<0.05) weekly increase compared with users who gain enablement after week 20.",
+   "page": 4,
+   "estimand_id": "E6",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table S6",
+    "Figure 1",
+    "Figure 2"
+   ],
+   "statement": "In Everyday knowledge work tracked in M365, Copilot users (>=100 uses) versus Control (Later adopters) on Communication application action count.",
+   "check": "page"
+  },
+  {
+   "quote": "when Copilot use increases from 100 to 500 times, Copilot users receive a 7.1% to 13.0% increase (see Tables S6–S10 in the SI).",
+   "page": 5,
+   "estimand_id": "E7",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table S7",
+    "Figure 2"
+   ],
+   "statement": "In Everyday knowledge work tracked in M365, Copilot users (>=200 uses) versus Control (Later adopters) on Communication application action count.",
+   "check": "page"
+  },
+  {
+   "quote": "when Copilot use increases from 100 to 500 times, Copilot users receive a 7.1% to 13.0% increase (see Tables S6–S10 in the SI).",
+   "page": 5,
+   "estimand_id": "E8",
+   "task_id": "T1",
+   "arm_id": "T3",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table S8",
+    "Figure 2"
+   ],
+   "statement": "In Everyday knowledge work tracked in M365, Copilot users (>=300 uses) versus Control (Later adopters) on Communication application action count.",
+   "check": "page"
+  },
+  {
+   "quote": "when Copilot use increases from 100 to 500 times, Copilot users receive a 7.1% to 13.0% increase (see Tables S6–S10 in the SI).",
+   "page": 5,
+   "estimand_id": "E9",
+   "task_id": "T1",
+   "arm_id": "T4",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table S9",
+    "Figure 2"
+   ],
+   "statement": "In Everyday knowledge work tracked in M365, Copilot users (>=400 uses) versus Control (Later adopters) on Communication application action count.",
+   "check": "page"
+  },
+  {
+   "quote": "when Copilot use increases from 100 to 500 times, Copilot users receive a 7.1% to 13.0% increase (see Tables S6–S10 in the SI).",
+   "page": 5,
+   "estimand_id": "E10",
+   "task_id": "T1",
+   "arm_id": "T5",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table S10",
+    "Figure 2"
+   ],
+   "statement": "In Everyday knowledge work tracked in M365, Copilot users (>=500 uses) versus Control (Later adopters) on Communication application action count.",
+   "check": "page"
+  },
+  {
+   "quote": "In the DiD model, we observe a 1.4% shift toward productivity action (see Table S11 in the SI).",
+   "page": 5,
+   "estimand_id": "E11",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table S11",
+    "Figure 1",
+    "Figure 2"
+   ],
+   "statement": "In Everyday knowledge work tracked in M365, Copilot users (>=100 uses) versus Control (Later adopters) on Productivity application action count ratio.",
+   "check": "page"
+  },
+  {
+   "quote": "Altogether, the shift toward the productivity action ratio is from 1.4% to 2.1% (see Tables S11–S15 in the SI).",
+   "page": 5,
+   "estimand_id": "E12",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table S12",
+    "Figure 2"
+   ],
+   "statement": "In Everyday knowledge work tracked in M365, Copilot users (>=200 uses) versus Control (Later adopters) on Productivity application action count ratio.",
+   "check": "page"
+  },
+  {
+   "quote": "Altogether, the shift toward the productivity action ratio is from 1.4% to 2.1% (see Tables S11–S15 in the SI).",
+   "page": 5,
+   "estimand_id": "E13",
+   "task_id": "T1",
+   "arm_id": "T3",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table S13",
+    "Figure 2"
+   ],
+   "statement": "In Everyday knowledge work tracked in M365, Copilot users (>=300 uses) versus Control (Later adopters) on Productivity application action count ratio.",
+   "check": "page"
+  },
+  {
+   "quote": "Altogether, the shift toward the productivity action ratio is from 1.4% to 2.1% (see Tables S11–S15 in the SI).",
+   "page": 5,
+   "estimand_id": "E14",
+   "task_id": "T1",
+   "arm_id": "T4",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table S14",
+    "Figure 2"
+   ],
+   "statement": "In Everyday knowledge work tracked in M365, Copilot users (>=400 uses) versus Control (Later adopters) on Productivity application action count ratio.",
+   "check": "page"
+  },
+  {
+   "quote": "Altogether, the shift toward the productivity action ratio is from 1.4% to 2.1% (see Tables S11–S15 in the SI).",
+   "page": 5,
+   "estimand_id": "E15",
+   "task_id": "T1",
+   "arm_id": "T5",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table S15",
+    "Figure 2"
+   ],
+   "statement": "In Everyday knowledge work tracked in M365, Copilot users (>=500 uses) versus Control (Later adopters) on Productivity application action count ratio.",
+   "check": "page"
+  },
+  {
+   "quote": "Percentage increase in the top weekly actions in Word, representing changes in human activity within productivity applications.",
+   "page": 7,
+   "estimand_id": "E16",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 3"
+   ],
+   "statement": "In Everyday knowledge work tracked in M365, Copilot users (>=100 uses) versus Control (Later adopters) on Top weekly actions in Word.",
+   "check": "page"
+  },
+  {
+   "quote": "Percentage increase in the top weekly actions in Outlook, representing changes in human activity within communication applications.",
+   "page": 7,
+   "estimand_id": "E17",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O5",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 3"
+   ],
+   "statement": "In Everyday knowledge work tracked in M365, Copilot users (>=100 uses) versus Control (Later adopters) on Top weekly actions in Outlook.",
+   "check": "page"
+  },
+  {
+   "quote": "there is a significant decrease in 4.7% (p <0.05) in the number of small group emails sent, 1.6% (p<0.05) in the number of unique users, and 2.1% (p<0.05) in rounds of email conversation",
+   "page": 6,
+   "estimand_id": "E18",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O6",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 3"
+   ],
+   "statement": "In Everyday knowledge work tracked in M365, Copilot users (>=100 uses) versus Control (Later adopters) on Number of small group emails sent.",
+   "model_quote": "we observe a significant decrease in 4.7% (p <0.05) in the number of small group emails sent, 1.6% (p<0.05) in the number of unique users, and 2.1% (p<0.05) in rounds of email conversation",
+   "check": "snapped"
+  },
+  {
+   "quote": "there is a significant decrease in 4.7% (p <0.05) in the number of small group emails sent, 1.6% (p<0.05) in the number of unique users, and 2.1% (p<0.05) in rounds of email conversation",
+   "page": 6,
+   "estimand_id": "E19",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O7",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 3"
+   ],
+   "statement": "In Everyday knowledge work tracked in M365, Copilot users (>=100 uses) versus Control (Later adopters) on Number of unique recipients for small group emails.",
+   "model_quote": "we observe a significant decrease in 4.7% (p <0.05) in the number of small group emails sent, 1.6% (p<0.05) in the number of unique users, and 2.1% (p<0.05) in rounds of email conversation",
+   "check": "snapped"
+  },
+  {
+   "quote": "there is a significant decrease in 4.7% (p <0.05) in the number of small group emails sent, 1.6% (p<0.05) in the number of unique users, and 2.1% (p<0.05) in rounds of email conversation",
+   "page": 6,
+   "estimand_id": "E20",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O8",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 3"
+   ],
+   "statement": "In Everyday knowledge work tracked in M365, Copilot users (>=100 uses) versus Control (Later adopters) on Rounds of email conversation.",
+   "model_quote": "we observe a significant decrease in 4.7% (p <0.05) in the number of small group emails sent, 1.6% (p<0.05) in the number of unique users, and 2.1% (p<0.05) in rounds of email conversation",
+   "check": "snapped"
+  },
+  {
+   "quote": "Association between summarization prompt usage counts and the top five Outlook actions.",
+   "page": 8,
+   "estimand_id": "E21a",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O5",
+   "subgroup": "Summarization prompt dose",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 4"
+   ],
+   "statement": "In Everyday knowledge work tracked in M365, Copilot users (>=100 uses) versus Control (Later adopters) on Top weekly actions in Outlook, for Summarization prompt dose.",
+   "check": "page",
+   "contrast_type_model": "dose"
+  },
+  {
+   "quote": "Association between suggested-reply prompt usage counts and the top five Outlook actions.",
+   "page": 8,
+   "estimand_id": "E21b",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O5",
+   "subgroup": "Suggested-reply prompt dose",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 4"
+   ],
+   "statement": "In Everyday knowledge work tracked in M365, Copilot users (>=100 uses) versus Control (Later adopters) on Top weekly actions in Outlook, for Suggested-reply prompt dose.",
+   "check": "page",
+   "contrast_type_model": "dose"
+  },
+  {
+   "quote": "After the adoption of AI, while we observe no significant effect (p<0.05) in total emails sent (including all group emails or calendar invites)",
+   "page": 6,
+   "estimand_id": "E22",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O10",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Everyday knowledge work tracked in M365, Copilot users (>=100 uses) versus Control (Later adopters) on Total emails sent.",
+   "check": "page"
+  }
+ ]
+}

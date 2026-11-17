@@ -2,15 +2,15 @@
  "record_id": "2eef8259dbde",
  "title": "Shifting Work Patterns with Generative AI",
  "status": "done",
- "at": "2026-11-17 06:55",
+ "at": "2026-11-17 16:49",
  "model": "gemini-3.1-pro-preview",
  "hash": "de773e57b5",
  "usage": {
-  "input_tokens": 17969,
-  "output_tokens": 543,
-  "thinking_tokens": 5277
+  "input_tokens": 34728,
+  "output_tokens": 507,
+  "thinking_tokens": 4540
  },
- "cost": 0.105778,
+ "cost": 0.13002,
  "abstract": {
   "source": "pdf",
   "how": "anchored",
@@ -92,12 +92,11 @@
    "intro_has_number": true,
    "note": "The abstract mentions 80% of treated workers used the tool, but the introduction states over 90% used it at least once and usage stabilized at just under 40%.",
    "estimate_ids": [
-    "E1_1_T2_IV",
-    "E18_1_T2_IV",
-    "E18_1_T2_OLS"
+    "E1_1_IV",
+    "est_E18_1_1"
    ],
    "coverage": "partial",
-   "why": "The record supports the reduction in time with a 2.03-hour IV estimate for Outlook time (rounded to two) and a 0.25-hour OLS estimate for out-of-hours session time, but it lacks the 80% adoption rate among treated workers.",
+   "why": "The record contains the approximate 2 hours reduction in email time (as -2.03 in E1_1_IV) and the 0.25 hours reduction in total out-of-hours time (in est_E18_1_1), but it does not contain the 80% tool usage rate.",
    "number_checks": [
     {
      "number": "80%",
@@ -112,7 +111,7 @@
      "value": 2.0,
      "from": "abstract",
      "found": "exact",
-     "in": "E1_1_T2_IV",
+     "in": "E1_1_IV",
      "field": "text_quote"
     },
     {
@@ -120,7 +119,7 @@
      "value": 2.0,
      "from": "I30",
      "found": "exact",
-     "in": "E1_1_T2_IV",
+     "in": "E1_1_IV",
      "field": "text_quote"
     },
     {
@@ -128,7 +127,7 @@
      "value": 17.0,
      "from": "I30",
      "found": "exact",
-     "in": "E1_1_T2_IV",
+     "in": "E1_1_IV",
      "field": "text_quote"
     },
     {
@@ -136,21 +135,21 @@
      "value": 0.25,
      "from": "I34",
      "found": "exact",
-     "in": "E18_1_T2_IV",
-     "field": "quote"
+     "in": "est_E18_1_1",
+     "field": "effect_reported"
     },
     {
      "number": "9%",
      "value": 9.0,
      "from": "I34",
-     "found": null,
-     "in": null,
-     "field": null
+     "found": "exact",
+     "in": "est_E18_1_1",
+     "field": "text_quote"
     }
    ],
    "unknown_estimate_ids": [],
    "from_estimands": [],
-   "numbers_found": "4/6",
+   "numbers_found": "5/6",
    "flag": null
   },
   {
@@ -175,11 +174,12 @@
    "intro_has_number": false,
    "note": null,
    "estimate_ids": [
-    "E6_1_T2_OLS",
-    "E6_1_T2_IV"
+    "E6_1_OLS",
+    "E9_1_1",
+    "est_E16_1_1"
    ],
-   "coverage": "partial",
-   "why": "The record shows no significant effect on the number of unique email threads replied to, but lacks the estimates for Teams meetings and Word documents, which were omitted from the record.",
+   "coverage": "consistent",
+   "why": null,
    "number_checks": [],
    "unknown_estimate_ids": [],
    "from_estimands": [],
@@ -430,37 +430,59 @@
   }
  ],
  "estimates_claimed": {
-  "E1_1_T2_IV": [
+  "E1_1_IV": [
    "A3"
   ],
-  "E18_1_T2_IV": [
+  "est_E18_1_1": [
    "A3"
   ],
-  "E18_1_T2_OLS": [
-   "A3"
-  ],
-  "E6_1_T2_OLS": [
+  "E6_1_OLS": [
    "A4"
   ],
-  "E6_1_T2_IV": [
+  "E9_1_1": [
+   "A4"
+  ],
+  "est_E16_1_1": [
    "A4"
   ]
  },
  "main_unclaimed": [
-  "E1_1_T2_OLS",
-  "E1_7_D4",
-  "E1_8_D4",
-  "E1_9_D4",
-  "E1_10_D4",
-  "E1_11_D4",
-  "E1_12_D4",
-  "E2_1_T2_OLS",
-  "E3_1_T2_OLS",
-  "E4_1_T2_OLS",
-  "E5_1_T2_OLS",
-  "E7_1_T2_OLS",
-  "E8_1_T2_OLS",
-  "E12_1_T2_OLS"
+  "E1_1_OLS",
+  "E1_7_EN",
+  "E1_8_EN",
+  "E1_9_EN",
+  "E1_10_NN",
+  "E1_11_NN",
+  "E1_12_NN",
+  "E2_1_OLS",
+  "E3_1_OLS",
+  "E4_1_OLS",
+  "E5_1_OLS",
+  "E6_5_1",
+  "E7_1_1",
+  "E7_5_1",
+  "E8_1_1",
+  "E8_5_1",
+  "E9_5_1",
+  "E10_1_1",
+  "E10_5_1",
+  "E11_1_1",
+  "E11_5_1",
+  "E12_1_1",
+  "E12_5_1",
+  "E13_1_1",
+  "est_E14_1_1",
+  "est_E15_1_1",
+  "est_E17_1_1",
+  "est_E19_1_1",
+  "est_E20_1_1",
+  "est_E21_1_1",
+  "E22_1_ITT",
+  "E23_1_ITT",
+  "E24_1_ITT",
+  "E25_1_ITT",
+  "E26_1_ITT",
+  "E27_1_ITT"
  ],
  "counts": {
   "sentences": 4,
@@ -470,10 +492,10 @@
   "intro_gives_number": 0,
   "restated": 2,
   "exact": 0,
-  "consistent": 0,
-  "partial": 2,
+  "consistent": 1,
+  "partial": 1,
   "none": 0,
   "numbers_stated": 6,
-  "numbers_found": 4
+  "numbers_found": 5
  }
 }

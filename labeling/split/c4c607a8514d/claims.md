@@ -1,6 +1,6 @@
 # The abstract's claims — Voice AI in Firms: A Natural Field Experiment on Automated Job Interviews (c4c607a8514d)
 
-Two calls run 2026-11-17 07:01 with gemini-3.1-pro-preview, prompt version de773e57b5; 22,436 input and 6,607 output tokens, about $0.12. The abstract as printed in the PDF (p. 3, anchored); the introduction pp. 3–13 (30,010 characters, ending at cap), 195 sentences.
+Two calls run 2026-11-17 13:08 with gemini-3.1-pro-preview, prompt version de773e57b5; 22,436 input and 6,607 output tokens, about $0.12. The abstract as printed in the PDF (p. 3, anchored); the introduction pp. 3–13 (30,010 characters, ending at cap), 195 sentences.
 
 7 sentences, 2 results: 1 with a number, 1 without (0 given one by the introduction); 2 restated in the introduction. Against the record: 0 exact, 1 consistent, 1 partial, 0 none; 10/18 stated numbers printed in the mapped estimates.
 

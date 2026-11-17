@@ -77,18 +77,23 @@ def call(client, system, user, schema, *, model=MODEL, max_tokens=48000, tries=6
 def cached_call(cache, client, key, system, user, schema, *, model=MODEL, max_tokens=48000, tries_bad=2,
                 on_truncated=None):
     """The cached answer for `key`, or a new call. A truncated answer is retried once with
-    `on_truncated(user)` as the user message when given (a shorter request), else reported."""
+    `on_truncated(user)` as the user message when given (a shorter request; the cache record then says
+    `short`), else reported at once: the same request would run out of room again."""
     hit = cache.get(key)
     if hit:
         return hit["answer"]
     err = None
     for _ in range(tries_bad):
+        short = False
         ans, err, usage = call(client, system, user, schema, model=model, max_tokens=max_tokens)
-        if ans is None and err == "truncated" and on_truncated:
+        if ans is None and err == "truncated":
+            if not on_truncated:
+                break
             user = on_truncated(user)
             ans, err, usage = call(client, system, user, schema, model=model, max_tokens=max_tokens)
+            short = True
         if ans is not None:
-            cache.put(key, {"key": key, "answer": ans, "usage": usage, "model": model,
+            cache.put(key, {"key": key, "answer": ans, "usage": usage, "model": model, "short": short,
                             "at": time.strftime("%Y-%m-%dT%H:%M:%S")})
             return ans
     raise RuntimeError(f"bad answer ({err})")

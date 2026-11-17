@@ -1,0 +1,2991 @@
+{
+ "tables": [
+  {
+   "id": "Table 1",
+   "page": 14,
+   "caption": "Variable Definitions",
+   "panels": [
+    {
+     "panel": null,
+     "header": [
+      "Variable",
+      "Description"
+     ],
+     "rows": [
+      [
+       "Treatij",
+       "Coded as 1 if producer i of video j was assigned to the treatment group, or else as 0."
+      ],
+      [
+       "Adoptij",
+       "Coded as 1 if the title of video j posted by producer i exactly matches the AI-generated title."
+      ],
+      [
+       "ValidWatchij",
+       "Number of valid watches for video j of producer i."
+      ],
+      [
+       "WatchDurationij",
+       "Viewers’ total watch duration (in minutes) for video j of producer i."
+      ],
+      [
+       "Utilitarianij",
+       "Coded as 1 if video j of producer i is a utilitarian-content video, or else as 0."
+      ],
+      [
+       "LowSkilli",
+       "Coded as 1 if producer i is a low-skilled producer, or else as 0."
+      ],
+      [
+       "Followeri",
+       "Number of users that follow producer i."
+      ],
+      [
+       "KOLi",
+       "Coded as 1 if producer i is a key opinion leader, or else as 0."
+      ],
+      [
+       "Experiencei",
+       "Tenure of producer i (in years) on the platform."
+      ],
+      [
+       "Followingi",
+       "Number of users that producer i follows."
+      ],
+      [
+       "Multihomei",
+       "Coded as 1 if producer i multihomes on other short video platforms, or else as 0."
+      ],
+      [
+       "Femalei",
+       "Coded as 1 if producer i is female, or else as 0."
+      ],
+      [
+       "Provincei",
+       "Province location dummies for producer i."
+      ],
+      [
+       "PublicVisibleij",
+       "Coded as 1 if video j is publicly visible."
+      ],
+      [
+       "VideoDurationij",
+       "Duration of video j (in minutes)."
+      ],
+      [
+       "Coverij",
+       "Coded as 1 if producer i manually sets a video cover for video j."
+      ],
+      [
+       "ContentTypeij",
+       "Coded as 1 if video j is composed of videos (i.e., not images), or else as 0."
+      ],
+      [
+       "PostDateij",
+       "Video posting date dummies."
+      ],
+      [
+       "Categoryij",
+       "First-level category dummies for video j of producer i."
+      ]
+     ],
+     "markdown": "| Variable | Description |\n|---|---|\n| Treatij | Coded as 1 if producer i of video j was assigned to the treatment group, or else as 0. |\n| Adoptij | Coded as 1 if the title of video j posted by producer i exactly matches the AI-generated title. |\n| ValidWatchij | Number of valid watches for video j of producer i. |\n| WatchDurationij | Viewers’ total watch duration (in minutes) for video j of producer i. |\n| Utilitarianij | Coded as 1 if video j of producer i is a utilitarian-content video, or else as 0. |\n| LowSkilli | Coded as 1 if producer i is a low-skilled producer, or else as 0. |\n| Followeri | Number of users that follow producer i. |\n| KOLi | Coded as 1 if producer i is a key opinion leader, or else as 0. |\n| Experiencei | Tenure of producer i (in years) on the platform. |\n| Followingi | Number of users that producer i follows. |\n| Multihomei | Coded as 1 if producer i multihomes on other short video platforms, or else as 0. |\n| Femalei | Coded as 1 if producer i is female, or else as 0. |\n| Provincei | Province location dummies for producer i. |\n| PublicVisibleij | Coded as 1 if video j is publicly visible. |\n| VideoDurationij | Duration of video j (in minutes). |\n| Coverij | Coded as 1 if producer i manually sets a video cover for video j. |\n| ContentTypeij | Coded as 1 if video j is composed of videos (i.e., not images), or else as 0. |\n| PostDateij | Video posting date dummies. |\n| Categoryij | First-level category dummies for video j of producer i. |"
+    }
+   ],
+   "notes": "Notes: All variables are coded as described in the table. Video metadata variables are collected from the platform’s system logs. The variables WatchDurationij and ValidWatchij measure engagement metrics.",
+   "cells_checked": 10,
+   "cells_found": 10,
+   "check": "table_cells"
+  },
+  {
+   "id": "Table 2",
+   "page": 15,
+   "caption": "Summary Statistics of Focal Variables",
+   "panels": [
+    {
+     "panel": null,
+     "header": [
+      "Variable",
+      "Mean",
+      "SD",
+      "Min",
+      "Max"
+     ],
+     "rows": [
+      [
+       "Treat",
+       "0.501",
+       "0.500",
+       "0",
+       "1"
+      ],
+      [
+       "Adopt",
+       "0.117",
+       "0.322",
+       "0",
+       "1"
+      ],
+      [
+       "ValidWatch",
+       "236.543",
+       "8,718.901",
+       "0",
+       "10,504,166"
+      ],
+      [
+       "WatchDuration",
+       "249.240",
+       "10,995.043",
+       "0",
+       "16,021,141.428"
+      ],
+      [
+       "Utilitarian",
+       "0.067",
+       "0.251",
+       "0",
+       "1"
+      ],
+      [
+       "LowSkill",
+       "0.500",
+       "0.500",
+       "0",
+       "1"
+      ],
+      [
+       "Follower",
+       "477.066",
+       "649.083",
+       "0",
+       "5,133"
+      ],
+      [
+       "KOL",
+       "0.005",
+       "0.073",
+       "0",
+       "1"
+      ],
+      [
+       "Experience",
+       "2.209",
+       "1.763",
+       "0.003",
+       "5.631"
+      ],
+      [
+       "Following",
+       "2,940.926",
+       "50,989.248",
+       "0",
+       "37,260,268"
+      ],
+      [
+       "Multihome",
+       "0.732",
+       "0.443",
+       "0",
+       "1"
+      ],
+      [
+       "Female",
+       "0.649",
+       "0.477",
+       "0",
+       "1"
+      ],
+      [
+       "PublicVisible",
+       "0.921",
+       "0.270",
+       "0",
+       "1"
+      ],
+      [
+       "VideoDuration",
+       "0.466",
+       "1.020",
+       "0",
+       "43.532"
+      ],
+      [
+       "Cover",
+       "0.137",
+       "0.344",
+       "0",
+       "1"
+      ],
+      [
+       "ContentType",
+       "0.744",
+       "0.437",
+       "0",
+       "1"
+      ]
+     ],
+     "markdown": "| Variable | Mean | SD | Min | Max |\n|---|---|---|---|---|\n| Treat | 0.501 | 0.500 | 0 | 1 |\n| Adopt | 0.117 | 0.322 | 0 | 1 |\n| ValidWatch | 236.543 | 8,718.901 | 0 | 10,504,166 |\n| WatchDuration | 249.240 | 10,995.043 | 0 | 16,021,141.428 |\n| Utilitarian | 0.067 | 0.251 | 0 | 1 |\n| LowSkill | 0.500 | 0.500 | 0 | 1 |\n| Follower | 477.066 | 649.083 | 0 | 5,133 |\n| KOL | 0.005 | 0.073 | 0 | 1 |\n| Experience | 2.209 | 1.763 | 0.003 | 5.631 |\n| Following | 2,940.926 | 50,989.248 | 0 | 37,260,268 |\n| Multihome | 0.732 | 0.443 | 0 | 1 |\n| Female | 0.649 | 0.477 | 0 | 1 |\n| PublicVisible | 0.921 | 0.270 | 0 | 1 |\n| VideoDuration | 0.466 | 1.020 | 0 | 43.532 |\n| Cover | 0.137 | 0.344 | 0 | 1 |\n| ContentType | 0.744 | 0.437 | 0 | 1 |"
+    }
+   ],
+   "notes": "Notes: All variables are calculated based on video-level and producer-level data. SD stands for standard deviation, and Min and Max represent the minimum and maximum values observed for each variable. Values for ValidWatch, WatchDuration, Follower, and Following have been scaled.",
+   "cells_checked": 60,
+   "cells_found": 60,
+   "check": "table_cells"
+  },
+  {
+   "id": "Table 3",
+   "page": 16,
+   "caption": "Randomization Check Results",
+   "panels": [
+    {
+     "panel": null,
+     "header": [
+      "Variable",
+      "Treatment Producers",
+      "Control Producers",
+      "P -value of t-test"
+     ],
+     "rows": [
+      [
+       "ValidWatch",
+       "163.055",
+       "176.388",
+       "0.248"
+      ],
+      [
+       "WatchDuration",
+       "137.386",
+       "146.698",
+       "0.453"
+      ],
+      [
+       "Utilitarian",
+       "0.065",
+       "0.066",
+       "0.238"
+      ],
+      [
+       "LowSkill",
+       "0.627",
+       "0.627",
+       "0.652"
+      ],
+      [
+       "Follower",
+       "1286.531",
+       "1261.090",
+       "0.601"
+      ],
+      [
+       "KOL",
+       "0.003",
+       "0.003",
+       "0.830"
+      ],
+      [
+       "Experience",
+       "2.343",
+       "2.341",
+       "0.553"
+      ],
+      [
+       "Following",
+       "378.537",
+       "378.720",
+       "0.817"
+      ],
+      [
+       "Multihome",
+       "0.856",
+       "0.855",
+       "0.103"
+      ],
+      [
+       "Female",
+       "0.610",
+       "0.610",
+       "0.597"
+      ],
+      [
+       "PublicVisible",
+       "0.940",
+       "0.941",
+       "0.259"
+      ],
+      [
+       "VideoDuration",
+       "0.465",
+       "0.465",
+       "0.897"
+      ],
+      [
+       "Cover",
+       "0.155",
+       "0.156",
+       "0.135"
+      ],
+      [
+       "ContentType",
+       "0.757",
+       "0.757",
+       "0.725"
+      ]
+     ],
+     "markdown": "| Variable | Treatment Producers | Control Producers | P -value of t-test |\n|---|---|---|---|\n| ValidWatch | 163.055 | 176.388 | 0.248 |\n| WatchDuration | 137.386 | 146.698 | 0.453 |\n| Utilitarian | 0.065 | 0.066 | 0.238 |\n| LowSkill | 0.627 | 0.627 | 0.652 |\n| Follower | 1286.531 | 1261.090 | 0.601 |\n| KOL | 0.003 | 0.003 | 0.830 |\n| Experience | 2.343 | 2.341 | 0.553 |\n| Following | 378.537 | 378.720 | 0.817 |\n| Multihome | 0.856 | 0.855 | 0.103 |\n| Female | 0.610 | 0.610 | 0.597 |\n| PublicVisible | 0.940 | 0.941 | 0.259 |\n| VideoDuration | 0.465 | 0.465 | 0.897 |\n| Cover | 0.155 | 0.156 | 0.135 |\n| ContentType | 0.757 | 0.757 | 0.725 |"
+    }
+   ],
+   "notes": "Notes: The p-value column represents the significance level from a T -test comparing the treatment and control groups. Values for ValidWatch, WatchDuration, Follower, and Following have been scaled.",
+   "cells_checked": 42,
+   "cells_found": 42,
+   "check": "table_cells"
+  },
+  {
+   "id": "Table 4",
+   "page": 17,
+   "caption": "Results of Having Access to AI-generated Titles on Content Consumption",
+   "panels": [
+    {
+     "panel": null,
+     "header": [
+      "Dependent Variable",
+      "ValidWatch",
+      "WatchDuration"
+     ],
+     "rows": [
+      [
+       "",
+       "(1)",
+       "(2)"
+      ],
+      [
+       "Treat",
+       "0.016∗∗∗",
+       "0.009∗∗∗"
+      ],
+      [
+       "Treat (SE)",
+       "(0.001)",
+       "(0.001)"
+      ],
+      [
+       "Relative Effect Size",
+       "1.6%",
+       "0.9%"
+      ],
+      [
+       "Controls",
+       "YES",
+       "YES"
+      ],
+      [
+       "Observations",
+       "10,738,984",
+       "10,738,984"
+      ],
+      [
+       "R-square",
+       "0.297",
+       "0.322"
+      ]
+     ],
+     "markdown": "| Dependent Variable | ValidWatch | WatchDuration |\n|---|---|---|\n|  | (1) | (2) |\n| Treat | 0.016∗∗∗ | 0.009∗∗∗ |\n| Treat (SE) | (0.001) | (0.001) |\n| Relative Effect Size | 1.6% | 0.9% |\n| Controls | YES | YES |\n| Observations | 10,738,984 | 10,738,984 |\n| R-square | 0.297 | 0.322 |"
+    }
+   ],
+   "notes": "Notes: ∗∗∗p<0.01; ∗∗p<0.05; ∗p<0.1. Values in parentheses are robust standard errors.",
+   "cells_checked": 12,
+   "cells_found": 12,
+   "check": "table_cells"
+  },
+  {
+   "id": "Table 5",
+   "page": 17,
+   "caption": "Results of Video Title Characteristics Analysis",
+   "panels": [
+    {
+     "panel": null,
+     "header": [
+      "Dependent Variable",
+      "Is title",
+      "Is tag"
+     ],
+     "rows": [
+      [
+       "",
+       "(1)",
+       "(2)"
+      ],
+      [
+       "Treat",
+       "0.244∗∗∗",
+       "0.247∗∗∗"
+      ],
+      [
+       "Treat (SE)",
+       "(0.0003)",
+       "(0.0003)"
+      ],
+      [
+       "Control Baseline (Mean)",
+       "0.590",
+       "0.341"
+      ],
+      [
+       "Relative Effect Size",
+       "41.4%",
+       "72.4%"
+      ],
+      [
+       "Controls",
+       "YES",
+       "YES"
+      ],
+      [
+       "Observations",
+       "10,738,984",
+       "10,738,984"
+      ],
+      [
+       "R-square",
+       "0.165",
+       "0.126"
+      ]
+     ],
+     "markdown": "| Dependent Variable | Is title | Is tag |\n|---|---|---|\n|  | (1) | (2) |\n| Treat | 0.244∗∗∗ | 0.247∗∗∗ |\n| Treat (SE) | (0.0003) | (0.0003) |\n| Control Baseline (Mean) | 0.590 | 0.341 |\n| Relative Effect Size | 41.4% | 72.4% |\n| Controls | YES | YES |\n| Observations | 10,738,984 | 10,738,984 |\n| R-square | 0.165 | 0.126 |"
+    }
+   ],
+   "notes": "Notes: ∗∗∗p<0.01; ∗∗p<0.05; ∗p<0.1. Values in parentheses are robust standard errors.",
+   "cells_checked": 14,
+   "cells_found": 14,
+   "check": "table_cells"
+  },
+  {
+   "id": "Table 6",
+   "page": 18,
+   "caption": "Heterogeneous Effects of AI-generated Metadata Access on Content Consumption Across Video Types",
+   "panels": [
+    {
+     "panel": null,
+     "header": [
+      "Dependent Variable",
+      "ValidWatch",
+      "WatchDuration"
+     ],
+     "rows": [
+      [
+       "",
+       "(1)",
+       "(2)"
+      ],
+      [
+       "Treat",
+       "0.018∗∗∗",
+       "0.011∗∗∗"
+      ],
+      [
+       "Treat (SE)",
+       "(0.001)",
+       "(0.001)"
+      ],
+      [
+       "Treat * Utilitarian",
+       "-0.032∗∗∗",
+       "-0.030∗∗∗"
+      ],
+      [
+       "Treat * Utilitarian (SE)",
+       "(0.004)",
+       "(0.004)"
+      ],
+      [
+       "Controls",
+       "YES",
+       "YES"
+      ],
+      [
+       "Observations",
+       "10,738,984",
+       "10,738,984"
+      ],
+      [
+       "R-square",
+       "0.297",
+       "0.322"
+      ]
+     ],
+     "markdown": "| Dependent Variable | ValidWatch | WatchDuration |\n|---|---|---|\n|  | (1) | (2) |\n| Treat | 0.018∗∗∗ | 0.011∗∗∗ |\n| Treat (SE) | (0.001) | (0.001) |\n| Treat * Utilitarian | -0.032∗∗∗ | -0.030∗∗∗ |\n| Treat * Utilitarian (SE) | (0.004) | (0.004) |\n| Controls | YES | YES |\n| Observations | 10,738,984 | 10,738,984 |\n| R-square | 0.297 | 0.322 |"
+    }
+   ],
+   "notes": "Notes: ∗∗∗p<0.01, ∗∗p<0.05, ∗p<0.1. Values in parentheses are robust standard errors.Utilitarian is absorbed by the video category dummies in Controls and therefore not reported in the table.",
+   "cells_checked": 14,
+   "cells_found": 14,
+   "check": "table_cells"
+  },
+  {
+   "id": "Table 7",
+   "page": 19,
+   "caption": "Heterogeneous Effects of AI-generated Metadata Access on Content Consumption Across Producer Types",
+   "panels": [
+    {
+     "panel": null,
+     "header": [
+      "Dependent Variable",
+      "ValidWatch",
+      "WatchDuration"
+     ],
+     "rows": [
+      [
+       "",
+       "(1)",
+       "(2)"
+      ],
+      [
+       "Treat",
+       "0.004∗∗∗",
+       "-0.001"
+      ],
+      [
+       "Treat (SE)",
+       "(0.002)",
+       "(0.001)"
+      ],
+      [
+       "LowSkill",
+       "-0.783∗∗∗",
+       "-0.755∗∗∗"
+      ],
+      [
+       "LowSkill (SE)",
+       "(0.002)",
+       "(0.001)"
+      ],
+      [
+       "Treat * LowSkill",
+       "0.016∗∗∗",
+       "0.013∗∗∗"
+      ],
+      [
+       "Treat * LowSkill (SE)",
+       "(0.002)",
+       "(0.002)"
+      ],
+      [
+       "Controls",
+       "YES",
+       "YES"
+      ],
+      [
+       "Observations",
+       "10,738,984",
+       "10,738,984"
+      ],
+      [
+       "R-square",
+       "0.235",
+       "0.256"
+      ]
+     ],
+     "markdown": "| Dependent Variable | ValidWatch | WatchDuration |\n|---|---|---|\n|  | (1) | (2) |\n| Treat | 0.004∗∗∗ | -0.001 |\n| Treat (SE) | (0.002) | (0.001) |\n| LowSkill | -0.783∗∗∗ | -0.755∗∗∗ |\n| LowSkill (SE) | (0.002) | (0.001) |\n| Treat * LowSkill | 0.016∗∗∗ | 0.013∗∗∗ |\n| Treat * LowSkill (SE) | (0.002) | (0.002) |\n| Controls | YES | YES |\n| Observations | 10,738,984 | 10,738,984 |\n| R-square | 0.235 | 0.256 |"
+    }
+   ],
+   "notes": "Notes: ∗∗∗p<0.01, ∗∗p<0.05, ∗p<0.1. Values in parentheses are robust standard errors.",
+   "cells_checked": 18,
+   "cells_found": 18,
+   "check": "table_cells"
+  },
+  {
+   "id": "Table 8",
+   "page": 20,
+   "caption": "Results of Adopting AI-generated Titles on Content Consumption",
+   "panels": [
+    {
+     "panel": null,
+     "header": [
+      "Dependent Variable",
+      "ValidWatch",
+      "WatchDuration"
+     ],
+     "rows": [
+      [
+       "",
+       "(1)",
+       "(2)"
+      ],
+      [
+       "Adopt",
+       "0.069∗∗∗",
+       "0.040∗∗∗"
+      ],
+      [
+       "Adopt (SE)",
+       "(0.004)",
+       "(0.004)"
+      ],
+      [
+       "Relative Effect Size",
+       "7.1%",
+       "4.1%"
+      ],
+      [
+       "Controls",
+       "YES",
+       "YES"
+      ],
+      [
+       "Observations",
+       "10,738,984",
+       "10,738,984"
+      ],
+      [
+       "R-square",
+       "0.297",
+       "0.322"
+      ]
+     ],
+     "markdown": "| Dependent Variable | ValidWatch | WatchDuration |\n|---|---|---|\n|  | (1) | (2) |\n| Adopt | 0.069∗∗∗ | 0.040∗∗∗ |\n| Adopt (SE) | (0.004) | (0.004) |\n| Relative Effect Size | 7.1% | 4.1% |\n| Controls | YES | YES |\n| Observations | 10,738,984 | 10,738,984 |\n| R-square | 0.297 | 0.322 |"
+    }
+   ],
+   "notes": "Notes: ∗∗∗p<0.01, ∗∗p<0.05, ∗p<0.1. Values in parentheses are robust standard errors.",
+   "cells_checked": 12,
+   "cells_found": 12,
+   "check": "table_cells"
+  },
+  {
+   "id": "Table 9",
+   "page": 20,
+   "caption": "Heterogeneous Effects of Adopting AI-generated Titles on Content Consumption Across Video Types",
+   "panels": [
+    {
+     "panel": null,
+     "header": [
+      "Dependent Variable",
+      "ValidWatch",
+      "WatchDuration"
+     ],
+     "rows": [
+      [
+       "",
+       "(1)",
+       "(2)"
+      ],
+      [
+       "Adopt",
+       "0.078∗∗∗",
+       "0.049∗∗∗"
+      ],
+      [
+       "Adopt (SE)",
+       "(0.004)",
+       "(0.004)"
+      ],
+      [
+       "Adopt * Utilitarian",
+       "-0.151∗∗∗",
+       "-0.141∗∗∗"
+      ],
+      [
+       "Adopt * Utilitarian (SE)",
+       "(0.019)",
+       "(0.018)"
+      ],
+      [
+       "Controls",
+       "YES",
+       "YES"
+      ],
+      [
+       "Observations",
+       "10,738,984",
+       "10,738,984"
+      ],
+      [
+       "R-square",
+       "0.297",
+       "0.322"
+      ]
+     ],
+     "markdown": "| Dependent Variable | ValidWatch | WatchDuration |\n|---|---|---|\n|  | (1) | (2) |\n| Adopt | 0.078∗∗∗ | 0.049∗∗∗ |\n| Adopt (SE) | (0.004) | (0.004) |\n| Adopt * Utilitarian | -0.151∗∗∗ | -0.141∗∗∗ |\n| Adopt * Utilitarian (SE) | (0.019) | (0.018) |\n| Controls | YES | YES |\n| Observations | 10,738,984 | 10,738,984 |\n| R-square | 0.297 | 0.322 |"
+    }
+   ],
+   "notes": "Notes: ∗∗∗p<0.01; ∗∗p<0.05; ∗p<0.1. Values in parentheses are robust standard errors.Utilitarian is absorbed by the video category dummies in Controls and therefore not reported in the table.",
+   "cells_checked": 14,
+   "cells_found": 14,
+   "check": "table_cells"
+  },
+  {
+   "id": "Table 10",
+   "page": 21,
+   "caption": "Heterogeneous Effects of Adopting AI-generated Titles on Content Consumption Across Producer Types",
+   "panels": [
+    {
+     "panel": null,
+     "header": [
+      "Dependent Variable",
+      "ValidWatch",
+      "WatchDuration"
+     ],
+     "rows": [
+      [
+       "",
+       "(1)",
+       "(2)"
+      ],
+      [
+       "Adopt",
+       "0.019∗∗∗",
+       "-0.004"
+      ],
+      [
+       "Adopt (SE)",
+       "(0.007)",
+       "(0.006)"
+      ],
+      [
+       "Lowskill",
+       "-0.785∗∗∗",
+       "-0.756∗∗∗"
+      ],
+      [
+       "Lowskill (SE)",
+       "(0.002)",
+       "(0.001)"
+      ],
+      [
+       "Adopt * LowSkill",
+       "0.065∗∗∗",
+       "0.054∗∗∗"
+      ],
+      [
+       "Adopt * LowSkill (SE)",
+       "(0.008)",
+       "(0.007)"
+      ],
+      [
+       "Controls",
+       "YES",
+       "YES"
+      ],
+      [
+       "Observations",
+       "10,738,984",
+       "10,738,984"
+      ],
+      [
+       "R-square",
+       "0.235",
+       "0.256"
+      ]
+     ],
+     "markdown": "| Dependent Variable | ValidWatch | WatchDuration |\n|---|---|---|\n|  | (1) | (2) |\n| Adopt | 0.019∗∗∗ | -0.004 |\n| Adopt (SE) | (0.007) | (0.006) |\n| Lowskill | -0.785∗∗∗ | -0.756∗∗∗ |\n| Lowskill (SE) | (0.002) | (0.001) |\n| Adopt * LowSkill | 0.065∗∗∗ | 0.054∗∗∗ |\n| Adopt * LowSkill (SE) | (0.008) | (0.007) |\n| Controls | YES | YES |\n| Observations | 10,738,984 | 10,738,984 |\n| R-square | 0.235 | 0.256 |"
+    }
+   ],
+   "notes": "Notes: ∗∗∗p<0.01; ∗∗p<0.05; ∗p<0.1. Values in parentheses are robust standard errors.",
+   "cells_checked": 18,
+   "cells_found": 18,
+   "check": "table_cells"
+  },
+  {
+   "id": "Table 11",
+   "page": 22,
+   "caption": "AUC Comparison",
+   "panels": [
+    {
+     "panel": null,
+     "header": [
+      "Variable",
+      "Treatment Group",
+      "Control Group",
+      "Difference",
+      "P -value"
+     ],
+     "rows": [
+      [
+       "Share",
+       "0.848",
+       "0.823",
+       "0.026",
+       "<0.01"
+      ],
+      [
+       "Like",
+       "0.921",
+       "0.892",
+       "0.029",
+       "<0.01"
+      ],
+      [
+       "Follow",
+       "0.887",
+       "0.867",
+       "0.019",
+       "<0.01"
+      ]
+     ],
+     "markdown": "| Variable | Treatment Group | Control Group | Difference | P -value |\n|---|---|---|---|---|\n| Share | 0.848 | 0.823 | 0.026 | <0.01 |\n| Like | 0.921 | 0.892 | 0.029 | <0.01 |\n| Follow | 0.887 | 0.867 | 0.019 | <0.01 |"
+    }
+   ],
+   "notes": "",
+   "cells_checked": 12,
+   "cells_found": 12,
+   "check": "table_cells"
+  },
+  {
+   "id": "Table 12",
+   "page": 23,
+   "caption": "Model Estimation Results for Titled Videos (Matched Sample)",
+   "panels": [
+    {
+     "panel": null,
+     "header": [
+      "Dependent Variable",
+      "ValidWatch",
+      "WatchDuration"
+     ],
+     "rows": [
+      [
+       "",
+       "(1)",
+       "(2)"
+      ],
+      [
+       "Treat",
+       "-0.476∗∗∗",
+       "-0.394∗∗∗"
+      ],
+      [
+       "Treat (SE)",
+       "(0.002)",
+       "(0.001)"
+      ],
+      [
+       "Relative Effect Size",
+       "-37.9%",
+       "-32.6%"
+      ],
+      [
+       "Controls",
+       "YES",
+       "YES"
+      ],
+      [
+       "Observations",
+       "3,885,089",
+       "3,885,089"
+      ],
+      [
+       "R-square",
+       "0.329",
+       "0.351"
+      ]
+     ],
+     "markdown": "| Dependent Variable | ValidWatch | WatchDuration |\n|---|---|---|\n|  | (1) | (2) |\n| Treat | -0.476∗∗∗ | -0.394∗∗∗ |\n| Treat (SE) | (0.002) | (0.001) |\n| Relative Effect Size | -37.9% | -32.6% |\n| Controls | YES | YES |\n| Observations | 3,885,089 | 3,885,089 |\n| R-square | 0.329 | 0.351 |"
+    }
+   ],
+   "notes": "Notes: ∗∗∗p<0.01, ∗∗p<0.05, ∗p<0.1. Values in parentheses are robust standard errors. The control baseline used here is calculated based on the matched sample.",
+   "cells_checked": 12,
+   "cells_found": 12,
+   "check": "table_cells"
+  },
+  {
+   "id": "Table 13",
+   "page": 24,
+   "caption": "Heterogeneous Estimation Results for Titled Videos (Matched Sample)",
+   "panels": [
+    {
+     "panel": null,
+     "header": [
+      "Dependent Variable",
+      "ValidWatch",
+      "WatchDuration"
+     ],
+     "rows": [
+      [
+       "",
+       "(1)",
+       "(2)"
+      ],
+      [
+       "Treat",
+       "0.213∗∗∗",
+       "0.178∗∗∗"
+      ],
+      [
+       "Treat (SE)",
+       "(0.002)",
+       "(0.002)"
+      ],
+      [
+       "Treat * Similarity",
+       "-1.026∗∗∗",
+       "-0.852∗∗∗"
+      ],
+      [
+       "Treat * Similarity (SE)",
+       "(0.003)",
+       "(0.002)"
+      ],
+      [
+       "Controls",
+       "YES",
+       "YES"
+      ],
+      [
+       "Observations",
+       "3,885,089",
+       "3,885,089"
+      ],
+      [
+       "R-square",
+       "0.382",
+       "0.393"
+      ]
+     ],
+     "markdown": "| Dependent Variable | ValidWatch | WatchDuration |\n|---|---|---|\n|  | (1) | (2) |\n| Treat | 0.213∗∗∗ | 0.178∗∗∗ |\n| Treat (SE) | (0.002) | (0.002) |\n| Treat * Similarity | -1.026∗∗∗ | -0.852∗∗∗ |\n| Treat * Similarity (SE) | (0.003) | (0.002) |\n| Controls | YES | YES |\n| Observations | 3,885,089 | 3,885,089 |\n| R-square | 0.382 | 0.393 |"
+    }
+   ],
+   "notes": "Notes: ∗∗∗p<0.01, ∗∗p<0.05, ∗p<0.1. Values in parentheses are robust standard errors.",
+   "cells_checked": 14,
+   "cells_found": 14,
+   "check": "table_cells"
+  },
+  {
+   "id": "Table 14",
+   "page": 25,
+   "caption": "Model Estimation Results for Titled Videos with Lower Textual Similarity (Matched Sample)",
+   "panels": [
+    {
+     "panel": null,
+     "header": [
+      "Dependent Variable",
+      "ValidWatch",
+      "WatchDuration"
+     ],
+     "rows": [
+      [
+       "",
+       "(1)",
+       "(2)"
+      ],
+      [
+       "Treat",
+       "0.153∗∗∗",
+       "0.121∗∗∗"
+      ],
+      [
+       "Treat (SE)",
+       "(0.002)",
+       "(0.002)"
+      ],
+      [
+       "Relative Effect Size",
+       "16.5%",
+       "12.9%"
+      ],
+      [
+       "Controls",
+       "YES",
+       "YES"
+      ],
+      [
+       "Observations",
+       "3,533,720",
+       "3,533,720"
+      ],
+      [
+       "R-square",
+       "0.242",
+       "0.269"
+      ]
+     ],
+     "markdown": "| Dependent Variable | ValidWatch | WatchDuration |\n|---|---|---|\n|  | (1) | (2) |\n| Treat | 0.153∗∗∗ | 0.121∗∗∗ |\n| Treat (SE) | (0.002) | (0.002) |\n| Relative Effect Size | 16.5% | 12.9% |\n| Controls | YES | YES |\n| Observations | 3,533,720 | 3,533,720 |\n| R-square | 0.242 | 0.269 |"
+    }
+   ],
+   "notes": "Notes: ∗∗∗p<0.01, ∗∗p<0.05, ∗p<0.1. Values in parentheses are robust standard errors. The control baseline used here is calculated based on the matched sample.",
+   "cells_checked": 12,
+   "cells_found": 12,
+   "check": "table_cells"
+  },
+  {
+   "id": "Table 15",
+   "page": 26,
+   "caption": "Results of Lexical Richness Analysis (Matched Sample)",
+   "panels": [
+    {
+     "panel": null,
+     "header": [
+      "Dependent Variable",
+      "LexicalDensity",
+      "LexicalVariation",
+      "Entropy"
+     ],
+     "rows": [
+      [
+       "",
+       "(1)",
+       "(2)",
+       "(3)"
+      ],
+      [
+       "Treat",
+       "0.016∗∗∗",
+       "0.017∗∗∗",
+       "0.011∗∗∗"
+      ],
+      [
+       "Treat (SE)",
+       "(0.0002)",
+       "(0.0002)",
+       "(0.0007)"
+      ],
+      [
+       "Treat * Similarity",
+       "-0.245∗∗∗",
+       "-0.301∗∗∗",
+       "-0.442∗∗∗"
+      ],
+      [
+       "Treat * Similarity (SE)",
+       "(0.0002)",
+       "(0.0002)",
+       "(0.0007)"
+      ],
+      [
+       "Control Baseline (Mean)",
+       "0.509",
+       "0.812",
+       "3.889"
+      ],
+      [
+       "Controls",
+       "YES",
+       "YES",
+       "YES"
+      ],
+      [
+       "Observations",
+       "3,885,089",
+       "3,885,089",
+       "3,885,089"
+      ],
+      [
+       "R-square",
+       "0.621",
+       "0.674",
+       "0.803"
+      ]
+     ],
+     "markdown": "| Dependent Variable | LexicalDensity | LexicalVariation | Entropy |\n|---|---|---|---|\n|  | (1) | (2) | (3) |\n| Treat | 0.016∗∗∗ | 0.017∗∗∗ | 0.011∗∗∗ |\n| Treat (SE) | (0.0002) | (0.0002) | (0.0007) |\n| Treat * Similarity | -0.245∗∗∗ | -0.301∗∗∗ | -0.442∗∗∗ |\n| Treat * Similarity (SE) | (0.0002) | (0.0002) | (0.0007) |\n| Control Baseline (Mean) | 0.509 | 0.812 | 3.889 |\n| Controls | YES | YES | YES |\n| Observations | 3,885,089 | 3,885,089 | 3,885,089 |\n| R-square | 0.621 | 0.674 | 0.803 |"
+    }
+   ],
+   "notes": "Notes: ∗∗∗p<0.01, ∗∗p<0.05, ∗p<0.1. Values in parentheses are robust standard errors.",
+   "cells_checked": 24,
+   "cells_found": 24,
+   "check": "table_cells"
+  },
+  {
+   "id": "Table 16",
+   "page": 35,
+   "caption": "Pearson Correlation Matrix of Focal Variables",
+   "panels": [
+    {
+     "panel": null,
+     "header": [
+      "",
+      "(1)",
+      "(2)",
+      "(3)",
+      "(4)",
+      "(5)",
+      "(6)",
+      "(7)",
+      "(8)",
+      "(9)",
+      "(10)",
+      "(11)",
+      "(12)",
+      "(13)",
+      "(14)"
+     ],
+     "rows": [
+      [
+       "(1) Treat",
+       "1"
+      ],
+      [
+       "(2) Adopt",
+       "0.36",
+       "1"
+      ],
+      [
+       "(3) ValidWatch",
+       "0.00",
+       "-0.01",
+       "1"
+      ],
+      [
+       "(4) WatchDuration",
+       "0.00",
+       "-0.01",
+       "0.80",
+       "1"
+      ],
+      [
+       "(5) Utilitarian",
+       "0.01",
+       "-0.01",
+       "0.01",
+       "0.01",
+       "1"
+      ],
+      [
+       "(6) LowSkill",
+       "0.00",
+       "0.02",
+       "-0.02",
+       "-0.02",
+       "0.00",
+       "1"
+      ],
+      [
+       "(7) Follower",
+       "0.00",
+       "-0.02",
+       "-0.17",
+       "0.13",
+       "0.01",
+       "-0.06",
+       "1"
+      ],
+      [
+       "(8) KOL",
+       "0.00",
+       "-0.02",
+       "0.02",
+       "0.01",
+       "0.01",
+       "-0.07",
+       "0.12",
+       "1"
+      ],
+      [
+       "(9) Experience",
+       "0.00",
+       "0.09",
+       "0.00",
+       "0.00",
+       "-0.05",
+       "-0.29",
+       "0.04",
+       "0.06",
+       "1"
+      ],
+      [
+       "(10)Following",
+       "0.00",
+       "0.08",
+       "0.01",
+       "-0.01",
+       "0.02",
+       "-0.42",
+       "-0.01",
+       "0.00",
+       "0.15",
+       "1"
+      ],
+      [
+       "(11)Multihome",
+       "0.00",
+       "-0.03",
+       "0.01",
+       "0.01",
+       "-0.01",
+       "-0.02",
+       "0.02",
+       "0.03",
+       "0.11",
+       "-0.05",
+       "1"
+      ],
+      [
+       "(12)Female",
+       "0.00",
+       "0.01",
+       "-0.01",
+       "-0.01",
+       "-0.03",
+       "-0.04",
+       "-0.01",
+       "-0.03",
+       "0.04",
+       "-0.03",
+       "0.06",
+       "1"
+      ],
+      [
+       "(13)PublicVisible",
+       "0.00",
+       "-0.04",
+       "0.01",
+       "0.01",
+       "0.03",
+       "-0.06",
+       "0.01",
+       "0.02",
+       "-0.03",
+       "0.06",
+       "-0.01",
+       "-0.09",
+       "1"
+      ],
+      [
+       "(14)VideoDuration",
+       "0.00",
+       "0.02",
+       "0.03",
+       "0.04",
+       "0.05",
+       "-0.01",
+       "0.03",
+       "0.01",
+       "0.06",
+       "0.05",
+       "0.00",
+       "-0.06",
+       "0.02",
+       "1"
+      ]
+     ],
+     "markdown": "|  | (1) | (2) | (3) | (4) | (5) | (6) | (7) | (8) | (9) | (10) | (11) | (12) | (13) | (14) |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|\n| (1) Treat | 1 |  |  |  |  |  |  |  |  |  |  |  |  |  |\n| (2) Adopt | 0.36 | 1 |  |  |  |  |  |  |  |  |  |  |  |  |\n| (3) ValidWatch | 0.00 | -0.01 | 1 |  |  |  |  |  |  |  |  |  |  |  |\n| (4) WatchDuration | 0.00 | -0.01 | 0.80 | 1 |  |  |  |  |  |  |  |  |  |  |\n| (5) Utilitarian | 0.01 | -0.01 | 0.01 | 0.01 | 1 |  |  |  |  |  |  |  |  |  |\n| (6) LowSkill | 0.00 | 0.02 | -0.02 | -0.02 | 0.00 | 1 |  |  |  |  |  |  |  |  |\n| (7) Follower | 0.00 | -0.02 | -0.17 | 0.13 | 0.01 | -0.06 | 1 |  |  |  |  |  |  |  |\n| (8) KOL | 0.00 | -0.02 | 0.02 | 0.01 | 0.01 | -0.07 | 0.12 | 1 |  |  |  |  |  |  |\n| (9) Experience | 0.00 | 0.09 | 0.00 | 0.00 | -0.05 | -0.29 | 0.04 | 0.06 | 1 |  |  |  |  |  |\n| (10)Following | 0.00 | 0.08 | 0.01 | -0.01 | 0.02 | -0.42 | -0.01 | 0.00 | 0.15 | 1 |  |  |  |  |\n| (11)Multihome | 0.00 | -0.03 | 0.01 | 0.01 | -0.01 | -0.02 | 0.02 | 0.03 | 0.11 | -0.05 | 1 |  |  |  |\n| (12)Female | 0.00 | 0.01 | -0.01 | -0.01 | -0.03 | -0.04 | -0.01 | -0.03 | 0.04 | -0.03 | 0.06 | 1 |  |  |\n| (13)PublicVisible | 0.00 | -0.04 | 0.01 | 0.01 | 0.03 | -0.06 | 0.01 | 0.02 | -0.03 | 0.06 | -0.01 | -0.09 | 1 |  |\n| (14)VideoDuration | 0.00 | 0.02 | 0.03 | 0.04 | 0.05 | -0.01 | 0.03 | 0.01 | 0.06 | 0.05 | 0.00 | -0.06 | 0.02 | 1 |"
+    }
+   ],
+   "notes": "",
+   "cells_checked": 60,
+   "cells_found": 60,
+   "check": "table_cells"
+  },
+  {
+   "id": "Table 17",
+   "page": 36,
+   "caption": "Differences in Mean Before and After Matching (PSM, Radius Matching)",
+   "panels": [
+    {
+     "panel": null,
+     "header": [
+      "Variable",
+      "Sample",
+      "Mean Treated",
+      "Mean Control",
+      "%Bias",
+      "T -statistics",
+      "P -value"
+     ],
+     "rows": [
+      [
+       "Utilitarian",
+       "Before-matched",
+       "0.065",
+       "0.069",
+       "-1.900",
+       "-20.650",
+       "0.000"
+      ],
+      [
+       "",
+       "After-matched",
+       "0.065",
+       "0.073",
+       "-3.400",
+       "-0.050",
+       "0.960"
+      ],
+      [
+       "LowSkill",
+       "Before-matched",
+       "0.523",
+       "0.471",
+       "10.200",
+       "113.610",
+       "0.000"
+      ],
+      [
+       "",
+       "After-matched",
+       "0.523",
+       "0.528",
+       "-1.000",
+       "-0.010",
+       "0.989"
+      ],
+      [
+       "Ln( Follower )",
+       "Before-matched",
+       "2.975",
+       "2.710",
+       "28.700",
+       "315.750",
+       "0.000"
+      ],
+      [
+       "",
+       "After-matched",
+       "2.975",
+       "2.905",
+       "3.800",
+       "0.110",
+       "0.911"
+      ],
+      [
+       "KOL",
+       "Before-matched",
+       "0.004",
+       "0.008",
+       "-4.500",
+       "-48.470",
+       "0.000"
+      ],
+      [
+       "",
+       "After-matched",
+       "0.004",
+       "0.005",
+       "-1.100",
+       "-0.020",
+       "0.986"
+      ],
+      [
+       "Experience",
+       "Before-matched",
+       "2.642",
+       "2.072",
+       "31.900",
+       "354.270",
+       "0.000"
+      ],
+      [
+       "",
+       "After-matched",
+       "2.642",
+       "2.505",
+       "7.700",
+       "0.110",
+       "0.915"
+      ],
+      [
+       "Ln( Following )",
+       "Before-matched",
+       "2.907",
+       "2.989",
+       "-8.200",
+       "-89.620",
+       "0.000"
+      ],
+      [
+       "",
+       "After-matched",
+       "2.907",
+       "2.881",
+       "2.600",
+       "0.040",
+       "0.968"
+      ],
+      [
+       "Multihome",
+       "Before-matched",
+       "0.720",
+       "0.768",
+       "-10.900",
+       "-121.070",
+       "0.000"
+      ],
+      [
+       "",
+       "After-matched",
+       "0.720",
+       "0.735",
+       "-3.400",
+       "-0.050",
+       "0.962"
+      ],
+      [
+       "Female",
+       "Before-matched",
+       "0.658",
+       "0.658",
+       "-0.100",
+       "-1.500",
+       "0.000"
+      ],
+      [
+       "",
+       "After-matched",
+       "0.658",
+       "0.649",
+       "1.900",
+       "0.030",
+       "0.979"
+      ],
+      [
+       "PublicVisible",
+       "Before-matched",
+       "0.921",
+       "0.949",
+       "-11.200",
+       "-126.320",
+       "0.000"
+      ],
+      [
+       "",
+       "After-matched",
+       "0.921",
+       "0.930",
+       "-3.400",
+       "-0.040",
+       "0.965"
+      ],
+      [
+       "Ln( VideoDuration )",
+       "Before-matched",
+       "0.327",
+       "0.269",
+       "16.000",
+       "177.980",
+       "0.000"
+      ],
+      [
+       "",
+       "After-matched",
+       "0.327",
+       "0.337",
+       "-2.600",
+       "-0.040",
+       "0.971"
+      ],
+      [
+       "Cover",
+       "Before-matched",
+       "0.135",
+       "0.196",
+       "-16.300",
+       "-178.890",
+       "0.000"
+      ],
+      [
+       "",
+       "After-matched",
+       "0.135",
+       "0.160",
+       "-6.700",
+       "-0.100",
+       "0.918"
+      ],
+      [
+       "ContentType",
+       "Before-matched",
+       "0.828",
+       "0.660",
+       "39.200",
+       "425.900",
+       "0.000"
+      ],
+      [
+       "",
+       "After-matched",
+       "0.828",
+       "0.850",
+       "-5.100",
+       "-0.080",
+       "0.934"
+      ]
+     ],
+     "markdown": "| Variable | Sample | Mean Treated | Mean Control | %Bias | T -statistics | P -value |\n|---|---|---|---|---|---|---|\n| Utilitarian | Before-matched | 0.065 | 0.069 | -1.900 | -20.650 | 0.000 |\n|  | After-matched | 0.065 | 0.073 | -3.400 | -0.050 | 0.960 |\n| LowSkill | Before-matched | 0.523 | 0.471 | 10.200 | 113.610 | 0.000 |\n|  | After-matched | 0.523 | 0.528 | -1.000 | -0.010 | 0.989 |\n| Ln( Follower ) | Before-matched | 2.975 | 2.710 | 28.700 | 315.750 | 0.000 |\n|  | After-matched | 2.975 | 2.905 | 3.800 | 0.110 | 0.911 |\n| KOL | Before-matched | 0.004 | 0.008 | -4.500 | -48.470 | 0.000 |\n|  | After-matched | 0.004 | 0.005 | -1.100 | -0.020 | 0.986 |\n| Experience | Before-matched | 2.642 | 2.072 | 31.900 | 354.270 | 0.000 |\n|  | After-matched | 2.642 | 2.505 | 7.700 | 0.110 | 0.915 |\n| Ln( Following ) | Before-matched | 2.907 | 2.989 | -8.200 | -89.620 | 0.000 |\n|  | After-matched | 2.907 | 2.881 | 2.600 | 0.040 | 0.968 |\n| Multihome | Before-matched | 0.720 | 0.768 | -10.900 | -121.070 | 0.000 |\n|  | After-matched | 0.720 | 0.735 | -3.400 | -0.050 | 0.962 |\n| Female | Before-matched | 0.658 | 0.658 | -0.100 | -1.500 | 0.000 |\n|  | After-matched | 0.658 | 0.649 | 1.900 | 0.030 | 0.979 |\n| PublicVisible | Before-matched | 0.921 | 0.949 | -11.200 | -126.320 | 0.000 |\n|  | After-matched | 0.921 | 0.930 | -3.400 | -0.040 | 0.965 |\n| Ln( VideoDuration ) | Before-matched | 0.327 | 0.269 | 16.000 | 177.980 | 0.000 |\n|  | After-matched | 0.327 | 0.337 | -2.600 | -0.040 | 0.971 |\n| Cover | Before-matched | 0.135 | 0.196 | -16.300 | -178.890 | 0.000 |\n|  | After-matched | 0.135 | 0.160 | -6.700 | -0.100 | 0.918 |\n| ContentType | Before-matched | 0.828 | 0.660 | 39.200 | 425.900 | 0.000 |\n|  | After-matched | 0.828 | 0.850 | -5.100 | -0.080 | 0.934 |"
+    }
+   ],
+   "notes": "Notes: ***p <0.01; **p <0.05; *p <0.1. %Bias measures the standardized difference in covariate means, scaled by the standard deviation of the sample including both treatment and control groups. The closer it is to zero, the better the balance between the treatment and control groups. Values for Follower and Following have been scaled.",
+   "cells_checked": 60,
+   "cells_found": 60,
+   "check": "table_cells"
+  },
+  {
+   "id": "Table 18",
+   "page": 37,
+   "caption": "Differences in Mean Before and After Matching (PSM, Radius Matching)",
+   "panels": [
+    {
+     "panel": null,
+     "header": [
+      "Variable",
+      "Sample",
+      "Mean Treated",
+      "Mean Control",
+      "%Bias",
+      "T -statistics",
+      "P -value"
+     ],
+     "rows": [
+      [
+       "Utilitarian",
+       "Before-matched",
+       "0.065",
+       "0.069",
+       "-1.900",
+       "-20.650",
+       "0.000"
+      ],
+      [
+       "",
+       "After-matched",
+       "0.066",
+       "0.069",
+       "-1.100",
+       "-0.040",
+       "0.966"
+      ],
+      [
+       "LowSkill",
+       "Before-matched",
+       "0.523",
+       "0.471",
+       "10.200",
+       "113.610",
+       "0.000"
+      ],
+      [
+       "",
+       "After-matched",
+       "0.533",
+       "0.485",
+       "9.700",
+       "0.360",
+       "0.717"
+      ],
+      [
+       "Ln( Follower )",
+       "Before-matched",
+       "2.975",
+       "2.710",
+       "28.700",
+       "315.750",
+       "0.000"
+      ],
+      [
+       "",
+       "After-matched",
+       "2.716",
+       "2.700",
+       "1.700",
+       "0.070",
+       "0.948"
+      ],
+      [
+       "KOL",
+       "Before-matched",
+       "0.004",
+       "0.008",
+       "-4.500",
+       "-48.470",
+       "0.000"
+      ],
+      [
+       "",
+       "After-matched",
+       "0.006",
+       "0.007",
+       "-1.400",
+       "-0.060",
+       "0.955"
+      ],
+      [
+       "Experience",
+       "Before-matched",
+       "2.642",
+       "2.072",
+       "31.900",
+       "354.270",
+       "0.000"
+      ],
+      [
+       "",
+       "After-matched",
+       "2.541",
+       "2.075",
+       "25.600",
+       "0.930",
+       "0.353"
+      ],
+      [
+       "Ln( Following )",
+       "Before-matched",
+       "2.907",
+       "2.989",
+       "-8.200",
+       "-89.620",
+       "0.000"
+      ],
+      [
+       "",
+       "After-matched",
+       "2.911",
+       "2.947",
+       "-3.600",
+       "-0.140",
+       "0.886"
+      ],
+      [
+       "Multihome",
+       "Before-matched",
+       "0.720",
+       "0.768",
+       "-10.900",
+       "-121.070",
+       "0.000"
+      ],
+      [
+       "",
+       "After-matched",
+       "0.777",
+       "0.767",
+       "2.600",
+       "0.100",
+       "0.922"
+      ],
+      [
+       "Female",
+       "Before-matched",
+       "0.658",
+       "0.658",
+       "-0.100",
+       "-1.500",
+       "0.000"
+      ],
+      [
+       "",
+       "After-matched",
+       "0.660",
+       "0.657",
+       "0.700",
+       "0.030",
+       "0.980"
+      ],
+      [
+       "PublicVisible",
+       "Before-matched",
+       "0.921",
+       "0.949",
+       "-11.200",
+       "-126.320",
+       "0.000"
+      ],
+      [
+       "",
+       "After-matched",
+       "0.959",
+       "0.952",
+       "3.200",
+       "0.130",
+       "0.898"
+      ],
+      [
+       "Ln( VideoDuration )",
+       "Before-matched",
+       "0.327",
+       "0.269",
+       "16.000",
+       "177.980",
+       "0.000"
+      ],
+      [
+       "",
+       "After-matched",
+       "0.277",
+       "0.263",
+       "4.000",
+       "0.150",
+       "0.881"
+      ],
+      [
+       "Cover",
+       "Before-matched",
+       "0.135",
+       "0.196",
+       "-16.300",
+       "-178.890",
+       "0.000"
+      ],
+      [
+       "",
+       "After-matched",
+       "0.226",
+       "0.194",
+       "7.800",
+       "0.280",
+       "0.777"
+      ],
+      [
+       "ContentType",
+       "Before-matched",
+       "0.828",
+       "0.660",
+       "39.200",
+       "425.900",
+       "0.000"
+      ],
+      [
+       "",
+       "After-matched",
+       "0.648",
+       "0.647",
+       "0.200",
+       "0.010",
+       "0.994"
+      ]
+     ],
+     "markdown": "| Variable | Sample | Mean Treated | Mean Control | %Bias | T -statistics | P -value |\n|---|---|---|---|---|---|---|\n| Utilitarian | Before-matched | 0.065 | 0.069 | -1.900 | -20.650 | 0.000 |\n|  | After-matched | 0.066 | 0.069 | -1.100 | -0.040 | 0.966 |\n| LowSkill | Before-matched | 0.523 | 0.471 | 10.200 | 113.610 | 0.000 |\n|  | After-matched | 0.533 | 0.485 | 9.700 | 0.360 | 0.717 |\n| Ln( Follower ) | Before-matched | 2.975 | 2.710 | 28.700 | 315.750 | 0.000 |\n|  | After-matched | 2.716 | 2.700 | 1.700 | 0.070 | 0.948 |\n| KOL | Before-matched | 0.004 | 0.008 | -4.500 | -48.470 | 0.000 |\n|  | After-matched | 0.006 | 0.007 | -1.400 | -0.060 | 0.955 |\n| Experience | Before-matched | 2.642 | 2.072 | 31.900 | 354.270 | 0.000 |\n|  | After-matched | 2.541 | 2.075 | 25.600 | 0.930 | 0.353 |\n| Ln( Following ) | Before-matched | 2.907 | 2.989 | -8.200 | -89.620 | 0.000 |\n|  | After-matched | 2.911 | 2.947 | -3.600 | -0.140 | 0.886 |\n| Multihome | Before-matched | 0.720 | 0.768 | -10.900 | -121.070 | 0.000 |\n|  | After-matched | 0.777 | 0.767 | 2.600 | 0.100 | 0.922 |\n| Female | Before-matched | 0.658 | 0.658 | -0.100 | -1.500 | 0.000 |\n|  | After-matched | 0.660 | 0.657 | 0.700 | 0.030 | 0.980 |\n| PublicVisible | Before-matched | 0.921 | 0.949 | -11.200 | -126.320 | 0.000 |\n|  | After-matched | 0.959 | 0.952 | 3.200 | 0.130 | 0.898 |\n| Ln( VideoDuration ) | Before-matched | 0.327 | 0.269 | 16.000 | 177.980 | 0.000 |\n|  | After-matched | 0.277 | 0.263 | 4.000 | 0.150 | 0.881 |\n| Cover | Before-matched | 0.135 | 0.196 | -16.300 | -178.890 | 0.000 |\n|  | After-matched | 0.226 | 0.194 | 7.800 | 0.280 | 0.777 |\n| ContentType | Before-matched | 0.828 | 0.660 | 39.200 | 425.900 | 0.000 |\n|  | After-matched | 0.648 | 0.647 | 0.200 | 0.010 | 0.994 |"
+    }
+   ],
+   "notes": "Notes: ***p <0.01; **p <0.05; *p <0.1. %Bias measures the standardized difference in covariate means, scaled by the standard deviation of the sample including both treatment and control groups. The closer it is to zero, the better the balance between the treatment and control groups. Values for Follower and Following have been scaled.",
+   "cells_checked": 60,
+   "cells_found": 60,
+   "check": "table_cells"
+  },
+  {
+   "id": "Table 19",
+   "page": 38,
+   "caption": "Results of Platform-level HHI Analysis",
+   "panels": [
+    {
+     "panel": null,
+     "header": [
+      "Treatment Group",
+      "Control Group",
+      "Difference",
+      "P -value"
+     ],
+     "rows": [
+      [
+       "(1)",
+       "(2)",
+       "(3)",
+       "(4)"
+      ],
+      [
+       "0.0003",
+       "0.0002",
+       "-0.0001",
+       "< 0.05"
+      ]
+     ],
+     "markdown": "| Treatment Group | Control Group | Difference | P -value |\n|---|---|---|---|\n| (1) | (2) | (3) | (4) |\n| 0.0003 | 0.0002 | -0.0001 | < 0.05 |"
+    }
+   ],
+   "notes": "Notes: We perform 1000 bootstrap iterations to compute the HHI and p-value.",
+   "cells_checked": 8,
+   "cells_found": 8,
+   "check": "table_cells"
+  },
+  {
+   "id": "Table 20",
+   "page": 38,
+   "caption": "Results for Search-Oriented Recommendations",
+   "panels": [
+    {
+     "panel": null,
+     "header": [
+      "Dependent Variable",
+      "ValidWatch",
+      "WatchDuration"
+     ],
+     "rows": [
+      [
+       "",
+       "(1)",
+       "(2)"
+      ],
+      [
+       "Treat",
+       "0.003∗∗∗",
+       "0.003∗∗∗"
+      ],
+      [
+       "Treat (SE)",
+       "(0.0003)",
+       "(0.0002)"
+      ],
+      [
+       "Controls",
+       "YES",
+       "YES"
+      ],
+      [
+       "Observations",
+       "10,738,984",
+       "10,738,984"
+      ],
+      [
+       "R-square",
+       "0.166",
+       "0.165"
+      ]
+     ],
+     "markdown": "| Dependent Variable | ValidWatch | WatchDuration |\n|---|---|---|\n|  | (1) | (2) |\n| Treat | 0.003∗∗∗ | 0.003∗∗∗ |\n| Treat (SE) | (0.0003) | (0.0002) |\n| Controls | YES | YES |\n| Observations | 10,738,984 | 10,738,984 |\n| R-square | 0.166 | 0.165 |"
+    }
+   ],
+   "notes": "Notes: ∗∗∗p<0.01; ∗∗p<0.05; ∗p<0.1. Values in parentheses are robust standard errors.",
+   "cells_checked": 10,
+   "cells_found": 10,
+   "check": "table_cells"
+  },
+  {
+   "id": "Table 21",
+   "page": 39,
+   "caption": "Results for Organic Recommendations",
+   "panels": [
+    {
+     "panel": null,
+     "header": [
+      "Dependent Variable",
+      "ValidWatch",
+      "WatchDuration"
+     ],
+     "rows": [
+      [
+       "",
+       "(1)",
+       "(2)"
+      ],
+      [
+       "Treat",
+       "0.015∗∗∗",
+       "0.009∗∗∗"
+      ],
+      [
+       "Treat (SE)",
+       "(0.001)",
+       "(0.001)"
+      ],
+      [
+       "Controls",
+       "YES",
+       "YES"
+      ],
+      [
+       "Observations",
+       "10,738,984",
+       "10,738,984"
+      ],
+      [
+       "R-square",
+       "0.295",
+       "0.321"
+      ]
+     ],
+     "markdown": "| Dependent Variable | ValidWatch | WatchDuration |\n|---|---|---|\n|  | (1) | (2) |\n| Treat | 0.015∗∗∗ | 0.009∗∗∗ |\n| Treat (SE) | (0.001) | (0.001) |\n| Controls | YES | YES |\n| Observations | 10,738,984 | 10,738,984 |\n| R-square | 0.295 | 0.321 |"
+    }
+   ],
+   "notes": "Notes: ∗∗∗p<0.01; ∗∗p<0.05; ∗p<0.1. Values in parentheses are robust standard errors.",
+   "cells_checked": 10,
+   "cells_found": 10,
+   "check": "table_cells"
+  },
+  {
+   "id": "Table 22",
+   "page": 39,
+   "caption": "Comparison of Video Production Between Treatment and Control Producers",
+   "panels": [
+    {
+     "panel": null,
+     "header": [
+      "Variable",
+      "Treatment Group",
+      "Control Group",
+      "Difference",
+      "P-value"
+     ],
+     "rows": [
+      [
+       "NumVideo",
+       "5.246",
+       "5.240",
+       "0.006",
+       "0.660"
+      ],
+      [
+       "TimeGap",
+       "51.241",
+       "51.249",
+       "-0.008",
+       "0.928"
+      ]
+     ],
+     "markdown": "| Variable | Treatment Group | Control Group | Difference | P-value |\n|---|---|---|---|---|\n| NumVideo | 5.246 | 5.240 | 0.006 | 0.660 |\n| TimeGap | 51.241 | 51.249 | -0.008 | 0.928 |"
+    }
+   ],
+   "notes": "",
+   "cells_checked": 8,
+   "cells_found": 8,
+   "check": "table_cells"
+  },
+  {
+   "id": "Table 23",
+   "page": 40,
+   "caption": "ITT Results Using Alternative Dependent Variables",
+   "panels": [
+    {
+     "panel": null,
+     "header": [
+      "Dependent Variable",
+      "Watch",
+      "CompleteWatch",
+      "Like"
+     ],
+     "rows": [
+      [
+       "",
+       "(1)",
+       "(2)",
+       "(3)"
+      ],
+      [
+       "Treat",
+       "0.015∗∗∗",
+       "0.007∗∗∗",
+       "0.021∗∗∗"
+      ],
+      [
+       "Treat (SE)",
+       "(0.001)",
+       "(0.001)",
+       "(0.001)"
+      ],
+      [
+       "Controls",
+       "YES",
+       "YES",
+       "YES"
+      ],
+      [
+       "Observations",
+       "10,738,984",
+       "10,738,984",
+       "10,738,984"
+      ],
+      [
+       "R-square",
+       "0.313",
+       "0.252",
+       "0.297"
+      ]
+     ],
+     "markdown": "| Dependent Variable | Watch | CompleteWatch | Like |\n|---|---|---|---|\n|  | (1) | (2) | (3) |\n| Treat | 0.015∗∗∗ | 0.007∗∗∗ | 0.021∗∗∗ |\n| Treat (SE) | (0.001) | (0.001) | (0.001) |\n| Controls | YES | YES | YES |\n| Observations | 10,738,984 | 10,738,984 | 10,738,984 |\n| R-square | 0.313 | 0.252 | 0.297 |"
+    }
+   ],
+   "notes": "Notes: ∗∗∗p<0.01; ∗∗p<0.05; ∗p<0.1. Values in parentheses are robust standard errors.",
+   "cells_checked": 15,
+   "cells_found": 15,
+   "check": "table_cells"
+  },
+  {
+   "id": "Table 24",
+   "page": 40,
+   "caption": "Heterogeneous ITT Results Using Alternative Dependent Variables",
+   "panels": [
+    {
+     "panel": null,
+     "header": [
+      "Dependent Variable",
+      "(1)",
+      "(2)",
+      "(3)",
+      "(4)",
+      "(5)",
+      "(6)"
+     ],
+     "rows": [
+      [
+       "Treat",
+       "0.017∗∗∗",
+       "-0.0003",
+       "0.008 ∗∗∗",
+       "-0.001",
+       "0.025 ∗∗∗",
+       "0.011∗∗∗"
+      ],
+      [
+       "Treat (SE)",
+       "(0.001)",
+       "(0.002)",
+       "(0.001)",
+       "(0.001)",
+       "(0.001)",
+       "(0.001)"
+      ],
+      [
+       "LowSkill",
+       "",
+       "-0.911∗∗∗",
+       "",
+       "-0.623∗∗∗",
+       "",
+       "-0.849∗∗∗"
+      ],
+      [
+       "LowSkill (SE)",
+       "",
+       "(0.002)",
+       "",
+       "(0.001)",
+       "",
+       "(0.001)"
+      ],
+      [
+       "Treat * Utilitarian",
+       "-0.035∗∗∗",
+       "",
+       "-0.013∗∗∗",
+       "",
+       "-0.056∗∗∗",
+       ""
+      ],
+      [
+       "Treat * Utilitarian (SE)",
+       "(0.004)",
+       "",
+       "(0.004)",
+       "",
+       "(0.003)",
+       ""
+      ],
+      [
+       "Treat * LowSkill",
+       "",
+       "0.022∗∗∗",
+       "",
+       "0.010∗∗∗",
+       "",
+       "0.014∗∗∗"
+      ],
+      [
+       "Treat * LowSkill (SE)",
+       "",
+       "(0.002)",
+       "",
+       "(0.002)",
+       "",
+       "(0.002)"
+      ],
+      [
+       "Controls",
+       "YES",
+       "YES",
+       "YES",
+       "YES",
+       "YES",
+       "YES"
+      ],
+      [
+       "Observations",
+       "10,738,984",
+       "10,738,984",
+       "10,738,984",
+       "10,738,984",
+       "10,738,984",
+       "10,738,984"
+      ],
+      [
+       "R-square",
+       "0.313",
+       "0.252",
+       "0.252",
+       "0.190",
+       "0.297",
+       "0.258"
+      ]
+     ],
+     "markdown": "| Dependent Variable | (1) | (2) | (3) | (4) | (5) | (6) |\n|---|---|---|---|---|---|---|\n| Treat | 0.017∗∗∗ | -0.0003 | 0.008 ∗∗∗ | -0.001 | 0.025 ∗∗∗ | 0.011∗∗∗ |\n| Treat (SE) | (0.001) | (0.002) | (0.001) | (0.001) | (0.001) | (0.001) |\n| LowSkill |  | -0.911∗∗∗ |  | -0.623∗∗∗ |  | -0.849∗∗∗ |\n| LowSkill (SE) |  | (0.002) |  | (0.001) |  | (0.001) |\n| Treat * Utilitarian | -0.035∗∗∗ |  | -0.013∗∗∗ |  | -0.056∗∗∗ |  |\n| Treat * Utilitarian (SE) | (0.004) |  | (0.004) |  | (0.003) |  |\n| Treat * LowSkill |  | 0.022∗∗∗ |  | 0.010∗∗∗ |  | 0.014∗∗∗ |\n| Treat * LowSkill (SE) |  | (0.002) |  | (0.002) |  | (0.002) |\n| Controls | YES | YES | YES | YES | YES | YES |\n| Observations | 10,738,984 | 10,738,984 | 10,738,984 | 10,738,984 | 10,738,984 | 10,738,984 |\n| R-square | 0.313 | 0.252 | 0.252 | 0.190 | 0.297 | 0.258 |"
+    }
+   ],
+   "notes": "Notes: ∗∗∗p<0.01; ∗∗p<0.05; ∗p<0.1. Values in parentheses are robust standard errors.Utilitarian is absorbed by the video category dummies in Controls and therefore not reported in the table.",
+   "cells_checked": 42,
+   "cells_found": 42,
+   "check": "table_cells"
+  },
+  {
+   "id": "Table 25",
+   "page": 40,
+   "caption": "LATE Results for Main Effects Using Alternative Dependent Variables",
+   "panels": [
+    {
+     "panel": null,
+     "header": [
+      "Dependent Variable",
+      "Watch",
+      "CompleteWatch",
+      "Like"
+     ],
+     "rows": [
+      [
+       "",
+       "(1)",
+       "(2)",
+       "(3)"
+      ],
+      [
+       "Adopt",
+       "0.063∗∗∗",
+       "0.029∗∗∗",
+       "0.091∗∗∗"
+      ],
+      [
+       "Adopt (SE)",
+       "(0.004)",
+       "(0.004)",
+       "(0.004)"
+      ],
+      [
+       "Controls",
+       "YES",
+       "YES",
+       "YES"
+      ],
+      [
+       "Observations",
+       "10,738,984",
+       "10,738,984",
+       "10,738,984"
+      ],
+      [
+       "R-square",
+       "0.313",
+       "0.252",
+       "0.297"
+      ]
+     ],
+     "markdown": "| Dependent Variable | Watch | CompleteWatch | Like |\n|---|---|---|---|\n|  | (1) | (2) | (3) |\n| Adopt | 0.063∗∗∗ | 0.029∗∗∗ | 0.091∗∗∗ |\n| Adopt (SE) | (0.004) | (0.004) | (0.004) |\n| Controls | YES | YES | YES |\n| Observations | 10,738,984 | 10,738,984 | 10,738,984 |\n| R-square | 0.313 | 0.252 | 0.297 |"
+    }
+   ],
+   "notes": "Notes: ∗∗∗p<0.01; ∗∗p<0.05; ∗p<0.1. Values in parentheses are robust standard errors.",
+   "cells_checked": 15,
+   "cells_found": 15,
+   "check": "table_cells"
+  },
+  {
+   "id": "Table 26",
+   "page": 41,
+   "caption": "Heterogeneous LATE Results Using Alternative Dependent Variables",
+   "panels": [
+    {
+     "panel": null,
+     "header": [
+      "Dependent Variable",
+      "(1)",
+      "(2)",
+      "(3)",
+      "(4)",
+      "(5)",
+      "(6)"
+     ],
+     "rows": [
+      [
+       "Adopt",
+       "0.073∗∗∗",
+       "-0.0008",
+       "0.033 ∗∗∗",
+       "-0.006",
+       "0.107 ∗∗∗",
+       "0.051∗∗∗"
+      ],
+      [
+       "Adopt (SE)",
+       "(0.005)",
+       "(0.007)",
+       "(0.004)",
+       "(0.006)",
+       "(0.004)",
+       "(0.006)"
+      ],
+      [
+       "LowSkill",
+       "",
+       "-0.913∗∗∗",
+       "",
+       "-0.624∗∗∗",
+       "",
+       "-0.852∗∗∗"
+      ],
+      [
+       "LowSkill (SE)",
+       "",
+       "(0.002)",
+       "",
+       "(0.001)",
+       "",
+       "(0.001)"
+      ],
+      [
+       "Adopt * Utilitarian",
+       "-0.162∗∗∗",
+       "",
+       "-0.250∗∗∗",
+       "",
+       "-0.058∗∗∗",
+       ""
+      ],
+      [
+       "Adopt * Utilitarian (SE)",
+       "(0.020)",
+       "",
+       "(0.016)",
+       "",
+       "(0.018)",
+       ""
+      ],
+      [
+       "Adopt * LowSkill",
+       "",
+       "0.089∗∗∗",
+       "",
+       "0.052∗∗∗",
+       "",
+       "0.042∗∗∗"
+      ],
+      [
+       "Adopt * LowSkill (SE)",
+       "",
+       "(0.008)",
+       "",
+       "(0.007)",
+       "",
+       "(0.008)"
+      ],
+      [
+       "Controls",
+       "YES",
+       "YES",
+       "YES",
+       "YES",
+       "YES",
+       "YES"
+      ],
+      [
+       "Observations",
+       "10,738,984",
+       "10,738,984",
+       "10,738,984",
+       "10,738,984",
+       "10,738,984",
+       "10,738,984"
+      ],
+      [
+       "R-square",
+       "0.313",
+       "0.252",
+       "0.252",
+       "0.190",
+       "0.297",
+       "0.258"
+      ]
+     ],
+     "markdown": "| Dependent Variable | (1) | (2) | (3) | (4) | (5) | (6) |\n|---|---|---|---|---|---|---|\n| Adopt | 0.073∗∗∗ | -0.0008 | 0.033 ∗∗∗ | -0.006 | 0.107 ∗∗∗ | 0.051∗∗∗ |\n| Adopt (SE) | (0.005) | (0.007) | (0.004) | (0.006) | (0.004) | (0.006) |\n| LowSkill |  | -0.913∗∗∗ |  | -0.624∗∗∗ |  | -0.852∗∗∗ |\n| LowSkill (SE) |  | (0.002) |  | (0.001) |  | (0.001) |\n| Adopt * Utilitarian | -0.162∗∗∗ |  | -0.250∗∗∗ |  | -0.058∗∗∗ |  |\n| Adopt * Utilitarian (SE) | (0.020) |  | (0.016) |  | (0.018) |  |\n| Adopt * LowSkill |  | 0.089∗∗∗ |  | 0.052∗∗∗ |  | 0.042∗∗∗ |\n| Adopt * LowSkill (SE) |  | (0.008) |  | (0.007) |  | (0.008) |\n| Controls | YES | YES | YES | YES | YES | YES |\n| Observations | 10,738,984 | 10,738,984 | 10,738,984 | 10,738,984 | 10,738,984 | 10,738,984 |\n| R-square | 0.313 | 0.252 | 0.252 | 0.190 | 0.297 | 0.258 |"
+    }
+   ],
+   "notes": "Notes: ∗∗∗p<0.01; ∗∗p<0.05; ∗p<0.1. Values in parentheses are robust standard errors.Utilitarian is absorbed by the video category dummies in Controls and therefore not reported in the table.",
+   "cells_checked": 42,
+   "cells_found": 42,
+   "check": "table_cells"
+  },
+  {
+   "id": "Table 27",
+   "page": 41,
+   "caption": "Model Estimation Results Using Alternative Measures for Low-skilled Producers",
+   "panels": [
+    {
+     "panel": null,
+     "header": [
+      "Dependent Variable",
+      "V alidW atch",
+      "W atchDuration",
+      "V alidW atch",
+      "W atchDuration"
+     ],
+     "rows": [
+      [
+       "",
+       "(1)",
+       "(2)",
+       "(3)",
+       "(4)"
+      ],
+      [
+       "Treat",
+       "0.006∗∗∗",
+       "-0.0002",
+       "0.025 ∗∗∗",
+       "-0.0005"
+      ],
+      [
+       "Treat (SE)",
+       "(0.001)",
+       "(0.001)",
+       "(0.006)",
+       "(0.005)"
+      ],
+      [
+       "LowSkill",
+       "-0.162∗∗∗",
+       "-0.188∗∗∗",
+       "-0.164∗∗∗",
+       "-0.189∗∗∗"
+      ],
+      [
+       "LowSkill (SE)",
+       "(0.002)",
+       "(0.001)",
+       "(0.002)",
+       "(0.001)"
+      ],
+      [
+       "Treat * LowSkill",
+       "0.009∗∗∗",
+       "0.009∗∗∗",
+       "0.050∗∗∗",
+       "0.043∗∗∗"
+      ],
+      [
+       "Treat * LowSkill (SE)",
+       "(0.002)",
+       "(0.002)",
+       "(0.000)",
+       "(0.008)"
+      ],
+      [
+       "Controls",
+       "YES",
+       "YES",
+       "YES",
+       "YES"
+      ],
+      [
+       "Observations",
+       "10,738,984",
+       "10,738,984",
+       "10,738,984",
+       "10,738,984"
+      ],
+      [
+       "R-square",
+       "0.204",
+       "0.223",
+       "0.203",
+       "0.222"
+      ]
+     ],
+     "markdown": "| Dependent Variable | V alidW atch | W atchDuration | V alidW atch | W atchDuration |\n|---|---|---|---|---|\n|  | (1) | (2) | (3) | (4) |\n| Treat | 0.006∗∗∗ | -0.0002 | 0.025 ∗∗∗ | -0.0005 |\n| Treat (SE) | (0.001) | (0.001) | (0.006) | (0.005) |\n| LowSkill | -0.162∗∗∗ | -0.188∗∗∗ | -0.164∗∗∗ | -0.189∗∗∗ |\n| LowSkill (SE) | (0.002) | (0.001) | (0.002) | (0.001) |\n| Treat * LowSkill | 0.009∗∗∗ | 0.009∗∗∗ | 0.050∗∗∗ | 0.043∗∗∗ |\n| Treat * LowSkill (SE) | (0.002) | (0.002) | (0.000) | (0.008) |\n| Controls | YES | YES | YES | YES |\n| Observations | 10,738,984 | 10,738,984 | 10,738,984 | 10,738,984 |\n| R-square | 0.204 | 0.223 | 0.203 | 0.222 |"
+    }
+   ],
+   "notes": "Notes: ∗∗∗p<0.01; ∗∗p<0.05; ∗p<0.1. Values in parentheses are robust standard errors.",
+   "cells_checked": 36,
+   "cells_found": 36,
+   "check": "table_cells"
+  },
+  {
+   "id": "Table 28",
+   "page": 42,
+   "caption": "Alternative Adoption Thresholds of AI-generated Titles and Effect on Content Consumption, DV = ValidWatch",
+   "panels": [
+    {
+     "panel": null,
+     "header": [
+      "Similarity Threshold",
+      "> 95%",
+      "> 90%",
+      "> 85%",
+      "> 80%"
+     ],
+     "rows": [
+      [
+       "",
+       "(1)",
+       "(2)",
+       "(3)",
+       "(4)"
+      ],
+      [
+       "Adopt",
+       "0.068∗∗∗",
+       "0.068∗∗∗",
+       "0.067∗∗∗",
+       "0.066∗∗∗"
+      ],
+      [
+       "Adopt (SE)",
+       "(0.004)",
+       "(0.004)",
+       "(0.004)",
+       "(0.004)"
+      ],
+      [
+       "Controls",
+       "YES",
+       "YES",
+       "YES",
+       "YES"
+      ],
+      [
+       "Observations",
+       "10,738,984",
+       "10,738,984",
+       "10,738,984",
+       "10,738,984"
+      ],
+      [
+       "R-square",
+       "0.295",
+       "0.295",
+       "0.295",
+       "0.295"
+      ]
+     ],
+     "markdown": "| Similarity Threshold | > 95% | > 90% | > 85% | > 80% |\n|---|---|---|---|---|\n|  | (1) | (2) | (3) | (4) |\n| Adopt | 0.068∗∗∗ | 0.068∗∗∗ | 0.067∗∗∗ | 0.066∗∗∗ |\n| Adopt (SE) | (0.004) | (0.004) | (0.004) | (0.004) |\n| Controls | YES | YES | YES | YES |\n| Observations | 10,738,984 | 10,738,984 | 10,738,984 | 10,738,984 |\n| R-square | 0.295 | 0.295 | 0.295 | 0.295 |"
+    }
+   ],
+   "notes": "Notes: ∗∗∗p<0.01; ∗∗p<0.05; ∗p<0.1. Values in parentheses are robust standard errors.",
+   "cells_checked": 20,
+   "cells_found": 20,
+   "check": "table_cells"
+  },
+  {
+   "id": "Table 29",
+   "page": 42,
+   "caption": "Model Estimation Results Using Levenshtein Algorithm (Matched Sample)",
+   "panels": [
+    {
+     "panel": null,
+     "header": [
+      "Dependent Variable",
+      "ValidWatch",
+      "WatchDuration"
+     ],
+     "rows": [
+      [
+       "",
+       "(1)",
+       "(2)"
+      ],
+      [
+       "Treat",
+       "0.251∗∗∗",
+       "0.208∗∗∗"
+      ],
+      [
+       "Treat (SE)",
+       "(0.002)",
+       "(0.002)"
+      ],
+      [
+       "Treat * Similarity",
+       "-1.062∗∗∗",
+       "-0.880∗∗∗"
+      ],
+      [
+       "Treat * Similarity (SE)",
+       "(0.003)",
+       "(0.002)"
+      ],
+      [
+       "Controls",
+       "YES",
+       "YES"
+      ],
+      [
+       "Observations",
+       "3,885,089",
+       "3,885,089"
+      ],
+      [
+       "R-square",
+       "0.385",
+       "0.396"
+      ]
+     ],
+     "markdown": "| Dependent Variable | ValidWatch | WatchDuration |\n|---|---|---|\n|  | (1) | (2) |\n| Treat | 0.251∗∗∗ | 0.208∗∗∗ |\n| Treat (SE) | (0.002) | (0.002) |\n| Treat * Similarity | -1.062∗∗∗ | -0.880∗∗∗ |\n| Treat * Similarity (SE) | (0.003) | (0.002) |\n| Controls | YES | YES |\n| Observations | 3,885,089 | 3,885,089 |\n| R-square | 0.385 | 0.396 |"
+    }
+   ],
+   "notes": "Notes: ∗∗∗p<0.01; ∗∗p<0.05; ∗p<0.1. Values in parentheses are robust standard errors.",
+   "cells_checked": 14,
+   "cells_found": 14,
+   "check": "table_cells"
+  },
+  {
+   "id": "Table 30",
+   "page": 42,
+   "caption": "Results of Lexical Richness Analysis Using Levenshtein Algorithm (Matched Sample)",
+   "panels": [
+    {
+     "panel": null,
+     "header": [
+      "Dependent Variable",
+      "LexicalDensity",
+      "LexicalVariation",
+      "Entropy"
+     ],
+     "rows": [
+      [
+       "",
+       "(1)",
+       "(2)",
+       "(3)"
+      ],
+      [
+       "Treat",
+       "0.031∗∗∗",
+       "0.034∗∗∗",
+       "0.030∗∗∗"
+      ],
+      [
+       "Treat (SE)",
+       "(0.0002)",
+       "(0.0002)",
+       "(0.001)"
+      ],
+      [
+       "Treat * Similarity",
+       "-0.263∗∗∗",
+       "-0.322∗∗∗",
+       "-0.464∗∗∗"
+      ],
+      [
+       "Treat * Similarity (SE)",
+       "(0.0003)",
+       "(0.0002)",
+       "(0.001)"
+      ],
+      [
+       "Controls",
+       "YES",
+       "YES",
+       "YES"
+      ],
+      [
+       "Observations",
+       "3,885,089",
+       "3,885,089",
+       "3,885,089"
+      ],
+      [
+       "R-square",
+       "0.634",
+       "0.689",
+       "0.802"
+      ]
+     ],
+     "markdown": "| Dependent Variable | LexicalDensity | LexicalVariation | Entropy |\n|---|---|---|---|\n|  | (1) | (2) | (3) |\n| Treat | 0.031∗∗∗ | 0.034∗∗∗ | 0.030∗∗∗ |\n| Treat (SE) | (0.0002) | (0.0002) | (0.001) |\n| Treat * Similarity | -0.263∗∗∗ | -0.322∗∗∗ | -0.464∗∗∗ |\n| Treat * Similarity (SE) | (0.0003) | (0.0002) | (0.001) |\n| Controls | YES | YES | YES |\n| Observations | 3,885,089 | 3,885,089 | 3,885,089 |\n| R-square | 0.634 | 0.689 | 0.802 |"
+    }
+   ],
+   "notes": "Notes: ∗∗∗p<0.01; ∗∗p<0.05; ∗p<0.1. Values in parentheses are robust standard errors.",
+   "cells_checked": 21,
+   "cells_found": 21,
+   "check": "table_cells"
+  }
+ ],
+ "figures": [
+  {
+   "id": "Figure 1",
+   "page": 4,
+   "caption": "Viewer Interface for Watching Videos on Platform A",
+   "numbers": [],
+   "note": "",
+   "numbers_checked": 0,
+   "numbers_found": 0
+  },
+  {
+   "id": "Figure 2",
+   "page": 10,
+   "caption": "Recommender System Workflow on Platform A",
+   "numbers": [],
+   "note": "",
+   "numbers_checked": 0,
+   "numbers_found": 0
+  },
+  {
+   "id": "Figure 3",
+   "page": 11,
+   "caption": "Using AI-generated titles on producers’ video posting page",
+   "numbers": [],
+   "note": "",
+   "numbers_checked": 0,
+   "numbers_found": 0
+  },
+  {
+   "id": "Figure 4",
+   "page": 12,
+   "caption": "Process of Generating Titles",
+   "numbers": [],
+   "note": "",
+   "numbers_checked": 0,
+   "numbers_found": 0
+  }
+ ],
+ "text_numbers": [
+  {
+   "page": 2,
+   "quote": "Market research 2 shows that after adopting GAI, 75% of marketers reported higher content production, while 79% observed improvements in content quality",
+   "about": "market research on GAI outcome",
+   "model_quote": "Market research shows that after adopting GAI, 75% of marketers reported higher content production, while 79% observed improvements in content quality.",
+   "check": "snapped"
+  },
+  {
+   "page": 2,
+   "quote": "Research on YouTube (Hoiles et al. 2017) has shown that improved video metadata correlated with a 25% increase in video search visibility.",
+   "about": "effect of metadata on visibility",
+   "check": "page"
+  },
+  {
+   "page": 2,
+   "quote": "A Nielsen report indicates that books with complete metadata related to 2.2 times higher sales than those with incomplete metadata.",
+   "about": "effect of metadata on sales",
+   "check": "page"
+  },
+  {
+   "page": 2,
+   "quote": "Malik and Tian (2017) observe that only 42,000 (i.e., 0.26%) of 1.6 million YouTube videos had complete metadata.",
+   "about": "sample metadata completeness",
+   "check": "page"
+  },
+  {
+   "page": 2,
+   "quote": "Similarly, a dataset of over 50,000 IMDb movies showed that less than 25% had complete metadata.",
+   "about": "sample metadata completeness",
+   "check": "page"
+  },
+  {
+   "page": 3,
+   "quote": "In our dataset (see Section 3.3 for details), only 60.7% of videos had titles during the pre-treatment period.",
+   "about": "sample metadata completeness",
+   "check": "page"
+  },
+  {
+   "page": 4,
+   "quote": "Our study covered the treatment period from August 8 th to 21 st, 2023 and included 2,048,033 producers, each of whom posted at least one video.",
+   "about": "sample size",
+   "check": "page"
+  },
+  {
+   "page": 4,
+   "quote": "First, we find that access to AI-generated video titles significantly boosted video consumption, increasing valid watches9 by 1.6%, and watch duration by 0.9",
+   "about": "effect of access to AI titles on consumption",
+   "model_quote": "First, we find that access to AI-generated video titles significantly boosted video consumption, increasing valid watches by 1.6%, and watch duration by 0.9%.",
+   "check": "snapped"
+  },
+  {
+   "page": 4,
+   "quote": "When producers adopted these titles, the increase jumped to 7.1% and 4.1% respectively.",
+   "about": "effect of adopting AI titles on consumption",
+   "check": "page"
+  },
+  {
+   "page": 5,
+   "quote": "We find that access to AI-generated titles increased the likelihood of a video having a title by 41.4% and tags by 72.4%.",
+   "about": "effect of access to AI titles on metadata completeness",
+   "check": "page"
+  },
+  {
+   "page": 5,
+   "quote": "Specifically, utilitarian-content videos (e.g., news and reviews) in the treatment group saw a relative decrease of 3.1% in valid watches and 3.0% in watch duration compared to hedonic-content videos.",
+   "about": "heterogeneous effect by video type",
+   "check": "page"
+  },
+  {
+   "page": 5,
+   "quote": "In contrast, low-skilled producers experienced an additional increase of 1.6% in valid watches, and 1.3% in watch duration.",
+   "about": "heterogeneous effect by producer skill",
+   "check": "page"
+  },
+  {
+   "page": 5,
+   "quote": "To validate this hypothesis, we analyzed an additional dataset of 93,618,096 recommendation sessions of the videos produced during our experiment.",
+   "about": "dataset size for mechanism analysis",
+   "check": "page"
+  },
+  {
+   "page": 5,
+   "quote": "Interestingly, we find that when videos already had human-generated titles, access to AI-generated titles decreased content consumption, with declines of 37.9% in valid watches and 32.6% in watch duration.",
+   "about": "effect of access to AI titles on human-titled videos",
+   "check": "page"
+  },
+  {
+   "page": 5,
+   "quote": "Specifically, each 10% decrease in textual similarity between AI-generated titles and actual titles adopted by the producers increased the video valid watch by 9.8% in valid watches and watch duration by 9.2%.",
+   "about": "effect of textual similarity on consumption",
+   "check": "page"
+  },
+  {
+   "page": 5,
+   "quote": "Moreover, lower similarity scores were also associated with richer linguistic attributes, where a 10% decrease in similarity correlated with a 4.8% increase in lexical density, 3.7% in lexical variation, and 1.1% in entropy.",
+   "about": "effect of textual similarity on linguistic richness",
+   "check": "page"
+  },
+  {
+   "page": 5,
+   "quote": "Additionally, we surveyed 1,925 treatment group users with open-ended questions on the usage of AI-generated titles.",
+   "about": "survey sample size",
+   "check": "table_cells"
+  },
+  {
+   "page": 9,
+   "quote": "We collaborated with one of the largest short-video platforms in Asia (Platform A), which has over 300 million daily active users.",
+   "about": "platform scale",
+   "check": "page"
+  },
+  {
+   "page": 11,
+   "quote": "In our study, organic recommendations drove the vast majority of video discovery, and search-oriented recommendations only accounted for less than 1% of total viewership.",
+   "about": "viewership share by recommendation type",
+   "check": "page"
+  },
+  {
+   "page": 11,
+   "quote": "In our dataset (details are presented in Section 3.3), only 60.7% of videos had titles during the pre-treatment period.",
+   "about": "sample metadata completeness",
+   "check": "page"
+  },
+  {
+   "page": 13,
+   "quote": "Our study included 2 , 048, 033 producers who posted at least one video during our treatment period, with 1,024,940 in the treatment group and 1,023,093 in the control group.",
+   "about": "sample size and arm assignment",
+   "check": "page"
+  },
+  {
+   "page": 13,
+   "quote": "During the treatment period, producers in the treatment group uploaded 5,377,560 videos, while those in the control group posted 5,361,424 videos.",
+   "about": "videos uploaded by arm",
+   "check": "page"
+  },
+  {
+   "page": 13,
+   "quote": "During the pre-treatment period, only 60.7% of videos had titles, which indicates that metadata sparsity is prevalent on Platform A.",
+   "about": "sample metadata completeness",
+   "check": "page"
+  },
+  {
+   "page": 15,
+   "quote": "To verify the randomization effectiveness, we compared treatment producers ( N=1,024,940) and control producers ( N=1,023,093) on their pre-treatment video engagement outcomes, producer characteristics, and video attributes.",
+   "about": "sample size per arm for randomization check",
+   "check": "page"
+  },
+  {
+   "page": 16,
+   "quote": "Specifically, column (1) indicates an increase of 1.6% 16 in valid watches in the treatment group compared to the control group ( β1 = 0.016, p-value < 0.01",
+   "about": "ITT effect on valid watches",
+   "model_quote": "Specifically, column (1) indicates an increase of 1.6% in valid watches in the treatment group compared to the control group ( β1 = 0.016, p-value < 0.01).",
+   "check": "snapped"
+  },
+  {
+   "page": 16,
+   "quote": "Results in column (2) indicate that treatment group videos enhanced watch duration by 0.9% from the control group (β1 = 0.009, p-value < 0.01).",
+   "about": "ITT effect on watch duration",
+   "check": "page"
+  },
+  {
+   "page": 16,
+   "quote": "Given our sample covers 2% of total platform users, who posted over 10 million videos during our experiment, this result translates to billions of additional valid watches and billions of extra minutes in watch duration across the platform, demonstrating significant economic benefits.",
+   "about": "sample coverage and total videos",
+   "check": "page"
+  },
+  {
+   "page": 17,
+   "quote": "After re-estimating the OLS Equation (1) with these variables, the results in Table 5 demonstrate that having access to AI-generated titles increased the likelihood of a video having a title by 41.4% and enhances the probability of having tags by 72.4%.",
+   "about": "effect on title and tag completeness",
+   "check": "page"
+  },
+  {
+   "page": 18,
+   "quote": "During the pre-treatment period, 61.3% of utilitarian videos had titles, compared to 57.3% of hedonic videos.",
+   "about": "metadata completeness by video type",
+   "check": "page"
+  },
+  {
+   "page": 18,
+   "quote": "Similarly, 65.3% of videos from low-skilled producers had titles, compared to 70.5% of those from high-skilled producers.",
+   "about": "metadata completeness by producer skill",
+   "check": "page"
+  },
+  {
+   "page": 18,
+   "quote": "Results in Table 6 show that utilitarian-content videos in the treatment group experienced a relative decrease in valid watches by 3.1% (p-value<0.01), and watch duration by 3.0% (p-value<0.01) than hedonic-content videos.",
+   "about": "heterogeneous effect by video type",
+   "check": "page"
+  },
+  {
+   "page": 18,
+   "quote": "Overall, utilitarian-content videos in the treatment group showed a 1.4%18 decrease in valid watches, and a 1.9% decrease in watch duration, which is likely due to the more detailed human-generated metadata already associated with utilitarian-content videos",
+   "about": "net effect on utilitarian videos",
+   "model_quote": "Overall, utilitarian-content videos in the treatment group showed a 1.4% decrease in valid watches, and a 1.9% decrease in watch duration, which is likely due to the more detailed human-generated metadata already associated with utilitarian-content videos.",
+   "check": "snapped"
+  },
+  {
+   "page": 18,
+   "quote": "In contrast, Table 7 shows that low-skilled producers, compared to high-skilled ones, experienced an increase of 1.61% in valid watches ( p-value<0.01), and 1.31% in watch duration ( p-value<0.01) due to the access to AI-generated titles.",
+   "about": "heterogeneous effect by producer skill",
+   "check": "page"
+  },
+  {
+   "page": 19,
+   "quote": "This is evidenced by a high first-stage F -statistic of 1,700,000.",
+   "about": "F-statistic for IV relevance",
+   "check": "page"
+  },
+  {
+   "page": 19,
+   "quote": "The positive coefficients ofAdoptij indicate that adopting AI-generated titles increased valid watches by 7.1% ( p-value<0.01), and watch duration by 4.1% (p-value<0.01).",
+   "about": "LATE effect on consumption",
+   "check": "page"
+  },
+  {
+   "page": 20,
+   "quote": "Specifically, utilitarian-content videos showed a relative decrease of 14.0% in valid watches (p-value<0.01), and 13.2% in watch duration (p-value<0.01) compared with hedonic-content videos.",
+   "about": "heterogeneous LATE effect by video type",
+   "check": "page"
+  },
+  {
+   "page": 20,
+   "quote": "In contrast, low-skilled producers, relative to high-skilled ones, received an incremental increase of 6.7% in valid watches ( p-value<0.01), and 5.5% in watch duration ( p-value<0.01) due to the adoption of AI-generated titles.",
+   "about": "heterogeneous LATE effect by producer skill",
+   "check": "page"
+  },
+  {
+   "page": 20,
+   "quote": "However, the net effect was negative for utilitarian-content videos, with a decrease of 1.2% in valid watches, and 8.8% in watch duration.",
+   "about": "net LATE effect on utilitarian videos",
+   "check": "page"
+  },
+  {
+   "page": 21,
+   "quote": "It included 93,618,096 records with details on predicted engagement probabilities (i.e., like videos, share videos, and follow producers) and actual viewer behaviors for each user-video pair.",
+   "about": "dataset size for mechanism analysis",
+   "check": "page"
+  },
+  {
+   "page": 22,
+   "quote": "The AUC for shares increased from 0.823 in the control group to 0.848 in the treatment group, an improvement of 0.026 ( p-value<0.01).",
+   "about": "effect on AUC for shares",
+   "check": "page"
+  },
+  {
+   "page": 22,
+   "quote": "For likes, the AUC rose from 0.892 to 0.921, an increase of 0.029 (p-value<0.01), and for follows, it increased from 0.867 to 0.887, a rise of 0.019 ( p-value<0.01).",
+   "about": "effect on AUC for likes and follows",
+   "check": "page"
+  },
+  {
+   "page": 23,
+   "quote": "Interestingly, the results in Table 12 show that videos in the treatment group experienced a decrease of 37.9% 22 in valid watches and 32.6% in watch duration compared to the control group",
+   "about": "effect of access to AI titles for already titled videos",
+   "model_quote": "Interestingly, the results in Table 12 show that videos in the treatment group experienced a decrease of 37.9% in valid watches and 32.6% in watch duration compared to the control group.",
+   "check": "snapped"
+  },
+  {
+   "page": 24,
+   "quote": "The negative coefficient of the interaction term in Table 13 indicates that a 10% increase in similarity between AI- and human-generated titles led to an 9.8% decrease in valid watches 25, and a 8.2% decrease in watch duration",
+   "about": "effect of similarity on consumption",
+   "model_quote": "The negative coefficient of the interaction term in Table 13 indicates that a 10% increase in similarity between AI- and human-generated titles led to an 9.8% decrease in valid watches, and a 8.2% decrease in watch duration.",
+   "check": "snapped"
+  },
+  {
+   "page": 24,
+   "quote": "However, interestingly, when considering the positive coefficient for T reati, we find that treatment group videos with less than 20.8% 26 and 20.9% similarity (i.e., low overlap with AI-generated titles) outperformed the control group in both valid watches and watch duration",
+   "about": "threshold of similarity for positive outcomes",
+   "model_quote": "However, interestingly, when considering the positive coefficient for T reati, we find that treatment group videos with less than 20.8% and 20.9% similarity (i.e., low overlap with AI-generated titles) outperformed the control group in both valid watches and watch duration.",
+   "check": "snapped"
+  },
+  {
+   "page": 26,
+   "quote": "The results in Table 15 show that each 10% increase in similarity score related to a 4.8%,27 3.7%, and 1.1% decrease in lexical density, lexical variation, and entropy, respectively",
+   "about": "effect of similarity on lexical richness",
+   "model_quote": "The results in Table 15 show that each 10% increase in similarity score related to a 4.8%, 3.7%, and 1.1% decrease in lexical density, lexical variation, and entropy, respectively.",
+   "check": "snapped"
+  },
+  {
+   "page": 26,
+   "quote": "To investigate why AI-generated titles led to high-quality but dissimilar titles, we surveyed 1,925 treatment group users in August.",
+   "about": "survey sample size",
+   "check": "page"
+  },
+  {
+   "page": 27,
+   "quote": "As shown in Table 19, the treatment group with access to AI-generated titles had a significantly lower HHI of 0.0002 compared to 0.0003 in the control group, representing a 50% reduction in platform-level HHI.",
+   "about": "effect on HHI",
+   "check": "page"
+  },
+  {
+   "page": 38,
+   "quote": "The results, presented in Table 20 and 21, show a 0.3% increase in both valid watches and watch duration for treatment group videos in the search-oriented channel, and a stronger 1.5% increase in valid watches with a 0.9% increase in watch duration in the organic channel.",
+   "about": "effect across recommendation channels",
+   "check": "page"
+  },
+  {
+   "page": 35,
+   "quote": "From the total of 10,738,984 videos, we first excluded 3,444,235 videos which do not have titles from both the treatment and control groups.",
+   "about": "sample filtering steps",
+   "check": "page"
+  },
+  {
+   "page": 35,
+   "quote": "Additionally, we removed 2,226,922 titled videos (51.56%) in our treatment group that do not receive AI-generated titles due to algorithmic limitations.",
+   "about": "sample filtering steps",
+   "check": "page"
+  },
+  {
+   "page": 35,
+   "quote": "The filtered sample consisted of 2,092,219 videos in the treatment group and 2,975,608 in the control group.",
+   "about": "filtered sample size",
+   "check": "page"
+  },
+  {
+   "page": 35,
+   "quote": "Next, we obtained a new sample after discarding unmatched units (3,885,089 videos are matched).",
+   "about": "matched sample size",
+   "check": "page"
+  },
+  {
+   "page": 36,
+   "quote": "From the 2,092,219 titled videos in the treatment group and 2,975,608 in the control group (as described in Online Appendix B), we first excluded 1,532,819 treatment videos with cosine similarity to AI-generated titles higher than 20%.",
+   "about": "sample filtering for similarity analysis",
+   "check": "page"
+  },
+  {
+   "page": 36,
+   "quote": "This filtering resulted in 559,400 videos in the treatment group and 2,975,608 in the control group.",
+   "about": "filtered sample size for similarity analysis",
+   "check": "page"
+  },
+  {
+   "page": 36,
+   "quote": "After discarding unmatched units, the final matched sample included 3,533,720 videos.",
+   "about": "matched sample size for similarity analysis",
+   "check": "page"
+  },
+  {
+   "page": 38,
+   "quote": "The results in Table 19 show that the treatment group with access to AI-generated titles had a significantly lower HHI of 0.0002 compared to 0.0003 in the control group ( p < 0.05), representing a 50% reduction in platform-level HHI.",
+   "about": "effect on platform HHI",
+   "check": "page"
+  },
+  {
+   "page": 29,
+   "quote": "Specifically, access to AI-generated video titles increased valid watches by 1.6% and watch duration by 0.9%.",
+   "about": "ITT effect on consumption",
+   "check": "page"
+  },
+  {
+   "page": 29,
+   "quote": "Specifically, utilitarian-content videos in the treatment group saw a relative decrease of 3.1% in valid watches and 3.0% in watch duration compared to hedonic-content videos.",
+   "about": "heterogeneous ITT effect by video type",
+   "check": "page"
+  },
+  {
+   "page": 29,
+   "quote": "In contrast, low-skilled producers experienced an additional increase of 1.6% in valid watches, and 1.3% in watch duration.",
+   "about": "heterogeneous ITT effect by producer skill",
+   "check": "page"
+  }
+ ]
+}

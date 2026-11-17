@@ -1,0 +1,698 @@
+{
+ "record_id": "6e50e8745e1b",
+ "title": "The Heterogeneous Productivity Effects of Generative AI",
+ "status": "done",
+ "at": "2026-11-17 15:32",
+ "model": "gemini-3.1-pro-preview",
+ "hash": "de773e57b5",
+ "usage": {
+  "input_tokens": 55321,
+  "output_tokens": 199,
+  "thinking_tokens": 5929
+ },
+ "cost": 0.184178,
+ "abstract": {
+  "source": "pdf",
+  "how": "anchored",
+  "page": 1,
+  "lines": [
+   7,
+   14
+  ],
+  "text": " We analyse the individual productivity effects of Italy’s ban on ChatGPT, a generative pretrained transformer chatbot. We compile data on the daily coding output quantity and quality of over 36,000 GitHub users in Italy and other European countries and combine these data with the sudden announcement of the ban in a difference-in-differences framework. Among the affected users in Italy, we find a short-term increase in output quantity and quality for less experienced users and a decrease in productivity on more routine tasks for experienced users."
+ },
+ "intro": {
+  "lines": [
+   15,
+   204
+  ],
+  "pages": [
+   1,
+   7
+  ],
+  "how": "heading: 3 Data",
+  "chars": 14630
+ },
+ "sentences": [
+  {
+   "id": "A1",
+   "page": 1,
+   "text": "We analyse the individual productivity effects of Italy’s ban on ChatGPT, a generative pretrained transformer chatbot.",
+   "kind": "other",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A2",
+   "page": 1,
+   "text": "We compile data on the daily coding output quantity and quality of over 36,000 GitHub users in Italy and other European countries and combine these data with the sudden announcement of the ban in a difference-in-differences framework.",
+   "kind": "method",
+   "numbers": [
+    "36,000"
+   ],
+   "has_number": true,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A3",
+   "page": 1,
+   "text": "Among the affected users in Italy, we find a short-term increase in output quantity and quality for less experienced users and a decrease in productivity on more routine tasks for experienced users.",
+   "kind": "result",
+   "numbers": [],
+   "has_number": false,
+   "intro": [
+    {
+     "id": "I29",
+     "page": 4,
+     "text": "We find that the ban had no systematic effect on the overall output of more experienced developers and only some small negative effects on their output for more routine tasks (resolving issues and debugging)."
+    },
+    {
+     "id": "I30",
+     "page": 4,
+     "text": "However, among less experienced users, the short-term lack of access to ChatGPT increased both the amount of output and its quality."
+    }
+   ],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [
+    "e2_main",
+    "e6_main",
+    "e10_main",
+    "e18_main",
+    "e3_main",
+    "e7_main",
+    "e11_main",
+    "e15_main"
+   ],
+   "coverage": "consistent",
+   "why": null,
+   "number_checks": [],
+   "unknown_estimate_ids": [],
+   "from_estimands": [],
+   "numbers_found": null,
+   "flag": null
+  }
+ ],
+ "intro_sentences": [
+  {
+   "id": "I1",
+   "page": 1,
+   "text": "JEL: D8, J24, O33 Keywords: artificial intelligence, productivity ∗We would like to thank Yashdeep Dahiya for outstanding research assistance and Samantha Eyler- Driscoll for manuscript editing and proofreading."
+  },
+  {
+   "id": "I2",
+   "page": 1,
+   "text": "This paper supersedes a previous version titled “The Unintended Consequences of Censoring Digital Technology – Evidence from Italy’s ChatGPT Ban”, April 2023. †Department of Economics and SoDa Labs, Monash University (davidkreitmeir.github.io and david.kreitmeir1@monash.edu) ‡Department of Economics and SoDa Labs, Monash University (praschky.github.io and paul.raschky@monash.edu) arXiv:2403.01964v2 [econ.GN] 3 Jun 2024"
+  },
+  {
+   "id": "I3",
+   "page": 2,
+   "text": "1 Introduction The public release of OpenAI’s ChatGPT provided near universal 1 access to generative artificial intelligence (AI) tools at no or very low cost."
+  },
+  {
+   "id": "I4",
+   "page": 2,
+   "text": "Its subsequent quick adoption 2 broadened the discussion about the impact of generative AI on society and its potential to boost worker productivity by performing relatively complex tasks and producing (seemingly) novel output, all while requiring only minimal technological knowledge on the part of users."
+  },
+  {
+   "id": "I5",
+   "page": 2,
+   "text": "However, ChatGPT also has the tendency to produce wrong or faulty outputs (e.g., “hallucinations”) that, in the absence of expert knowledge, are difficult to detect and costly to rectify and might ultimately undermine the productivity of some workers (Dell’Acqua et al., 2023)."
+  },
+  {
+   "id": "I6",
+   "page": 2,
+   "text": "One of the focal points in the discussion on generative AI’s societal impact is its ability to create and generate new content and knowledge."
+  },
+  {
+   "id": "I7",
+   "page": 2,
+   "text": "Similarly to prior advances in AI, generative AI can enhance productivity by replacing more routine tasks (Brynjolfsson et al., 2023; Kanazawa et al., 2022; Noy and Zhang, 2023; Peng et al., 2023) or improving users’ decision accuracy (Kleinberg et al., 2017; Almog et al., 2024; Cho, 2023)."
+  },
+  {
+   "id": "I8",
+   "page": 2,
+   "text": "The feature that sets this generation of AI apart from previous ones is that, with its access to the universe of online knowledge, generative AI combines domain-specific information with rules, lending it the ability to create new content and ultimately opening the possibility of extending the production possibility frontier beyond an individual’s current level of training or expertise."
+  },
+  {
+   "id": "I9",
+   "page": 2,
+   "text": "However, the accuracy of current generative AI models’ performance in some tasks such as text summarization or generation, combined with its clarity and confidence of delivery, might create the illusion that it enhances productivity in other domains."
+  },
+  {
+   "id": "I10",
+   "page": 2,
+   "text": "Inaccurate, faulty or “hallucinated” output may not be immediately detected and could be used as an input in a knowledge worker’s subsequent production flow."
+  },
+  {
+   "id": "I11",
+   "page": 2,
+   "text": "For instance, Kabir et al. (2024) analysed ChatGPT’s response to 517 programming questions and 1Countries where ChatGPT is not accessible include China, Eritrea, Iran, North Korea, Russia and Saudi Arabia, among others."
+  },
+  {
+   "id": "I12",
+   "page": 2,
+   "text": "2According to OpenAI, by November 2023, ChatGPT was recording approximately 100 million weekly users. https://techcrunch.com/2023/11/06/openais-chatgpt-now-has-100-million-weekly-active-users/ 1"
+  },
+  {
+   "id": "I13",
+   "page": 3,
+   "text": "found that 52% of its answers were incorrect and that the users presented with these answers overlooked these errors 39% of the time."
+  },
+  {
+   "id": "I14",
+   "page": 3,
+   "text": "Nevertheless, users still tend to prefer to use ChatGPT because of its comprehensive responses (Kabir et al., 2024) and the confident language of the responses (Li et al., 2023)."
+  },
+  {
+   "id": "I15",
+   "page": 3,
+   "text": "The biggest online discussion and help forum for developers, stack overflow, has banned the use of LLM generated content on the forum because the rate of “getting correct answers” from these tools, it too low."
+  },
+  {
+   "id": "I16",
+   "page": 3,
+   "text": "3 For some tasks (e.g., content writing), the process of detecting faulty output or rectifying generative AI–driven errors might be quick, while for others (e.g., software development), the same process can be tedious and time consuming."
+  },
+  {
+   "id": "I17",
+   "page": 3,
+   "text": "4 There are also wide differences in the accuracy of generative AI output, driven not only by the complexity of the underlying task but also the size and quality of the underlying training data."
+  },
+  {
+   "id": "I18",
+   "page": 3,
+   "text": "The tools can leverage a very large online text corpus to predict the next word in tasks such as creative writing and chatting, but the training data for software development and code creation are limited to a relatively small number of online forums (e.g., Stack Overflow), where the ground truth can be noisy."
+  },
+  {
+   "id": "I19",
+   "page": 3,
+   "text": "5 In cases where the underlying task is more complex and the output requires accuracy to be ultimately useful (e.g. software development), relying on generative AI might prolong task completion and decrease workers’ output quality (Dell’Acqua et al., 2023)."
+  },
+  {
+   "id": "I20",
+   "page": 3,
+   "text": "Such problems might be more acute among less experienced workers, who may have less domain knowledge and require more time to detect and correct errors."
+  },
+  {
+   "id": "I21",
+   "page": 3,
+   "text": "Less experienced workers might also be more prone to continue using the tool because the alternatives 3https://meta.stackoverflow.com/questions/421831/policy-generative-ai-e-g-chatgpt-is-banned 4While the motivation for the relatively early public release of ChatGPT and other large-language models (LLMs) was to improve their performance with the human-generated data collected from user interactions with the tools, their output quality remains noisy, and expert knowledge is often required to accurately judge this quality."
+  },
+  {
+   "id": "I22",
+   "page": 3,
+   "text": "Moreover, Chen et al. (2023) show that ChatGPT’s performance on a number of tasks, including generating code, actually declined from version 3.5 to version 4.0, calling into question whether its performance and accuracy will continuously improve over time."
+  },
+  {
+   "id": "I23",
+   "page": 3,
+   "text": "In addition, del Rio-Chanona et al. (2023) show that the widespread use of ChatGPT has led to a decline in usage of online help forums such as Stack Overflow, which in return will decrease the human-generated ground truth data that can be used to improve AI models."
+  },
+  {
+   "id": "I24",
+   "page": 3,
+   "text": "5For example, for less routine, more complex and more niche questions, the answers provided on Stack Overflow are not necessarily correct or are just initial solution suggestions instead of working solutions."
+  },
+  {
+   "id": "I25",
+   "page": 3,
+   "text": "While these suggestions might have received upvotes, signaling to the LLM their “usefulness” for its training, in reality, the content of the answers and ChatGPT subsequent output might be only an untested and ultimately not functioning code routines."
+  },
+  {
+   "id": "I26",
+   "page": 4,
+   "text": "(e.g., acquiring the knowledge and skills themselves) appear to be even costlier."
+  },
+  {
+   "id": "I27",
+   "page": 4,
+   "text": "In this paper, we use observational data to analyse the heterogeneous effects of Chat- GPT on the output quantity and quality of experienced and less experienced software developers."
+  },
+  {
+   "id": "I28",
+   "page": 4,
+   "text": "In particular, we exploit Italy’s sudden announcement of a ChatGPT ban as a natural experiment to examine the ban’s short-run effects on GitHub users’ productivity."
+  },
+  {
+   "id": "I29",
+   "page": 4,
+   "text": "We find that the ban had no systematic effect on the overall output of more experienced developers and only some small negative effects on their output for more routine tasks (resolving issues and debugging)."
+  },
+  {
+   "id": "I30",
+   "page": 4,
+   "text": "However, among less experienced users, the short-term lack of access to ChatGPT increased both the amount of output and its quality."
+  },
+  {
+   "id": "I31",
+   "page": 4,
+   "text": "For this group of users, the likelihood that we observe any output-related activity on GitHub is approximately 10% higher for the two business days following the ban."
+  },
+  {
+   "id": "I32",
+   "page": 4,
+   "text": "This effect size shrinks for the subsequent days."
+  },
+  {
+   "id": "I33",
+   "page": 4,
+   "text": "In the same vein, we find some tentative evidence that Internet users in Italy adapted fairly quickly to the legislation by increasing their use of virtual private networks (VPNs) and encrypted routing to circumvent the ban."
+  },
+  {
+   "id": "I34",
+   "page": 4,
+   "text": "Finding high-frequency and consistently measured, observational data on the output of knowledge workers that is comparable across countries is challenging."
+  },
+  {
+   "id": "I35",
+   "page": 4,
+   "text": "We follow a the approach from a number of recent papers (e.g., McDermott and Hansen, 2021; Holub and Thies, 2023; Shen, 2023) that have already exploited the temporal granularity of GitHub activity data and used this data as a proxy for software developers’ productivity."
+  },
+  {
+   "id": "I36",
+   "page": 4,
+   "text": "When using this data to proxy productivity, we rely on a number of assumptions which we test in a subsequent robustness section."
+  },
+  {
+   "id": "I37",
+   "page": 4,
+   "text": "We show that the results are not driven by changes in working hours or the level of complexity of the task."
+  },
+  {
+   "id": "I38",
+   "page": 4,
+   "text": "Considering that the ban was implemented close to a major holiday in the treatment and control countries, we also show that the changes in behaviour are not driven by seasonal factors."
+  },
+  {
+   "id": "I39",
+   "page": 4,
+   "text": "Our results are also robust to the use of a set of alternative outcome variables and also analysing the effect at the user–repository–day level."
+  },
+  {
+   "id": "I40",
+   "page": 4,
+   "text": "Our results present some first, nonexperimental empirical evidence on the effects of restricting access to generative AI on workers’ performance in more complex tasks."
+  },
+  {
+   "id": "I41",
+   "page": 4,
+   "text": "Importantly, we show that the effects of generative AI are heterogeneous by worker’s experience."
+  },
+  {
+   "id": "I42",
+   "page": 5,
+   "text": "Our study complements the existing, largely experimental, literature on the effects of generative AI on worker productivity in less complex tasks (e.g., content writing, customer support), where generative AI output is less error-prone, by examining a setting with more complex tasks, where AI-generated output can be less accurate or more faulty."
+  },
+  {
+   "id": "I43",
+   "page": 5,
+   "text": "Existing work by Brynjolfsson et al. (2023) and Noy and Zhang (2023) has found mainly positive productivity effects of generative AI and stronger effects for less experienced workers in the contexts of customer support and content writing tasks."
+  },
+  {
+   "id": "I44",
+   "page": 5,
+   "text": "In contrast, our results suggest that, for more complex tasks (e.g., code development), 6 generative AI does not necessarily boost the productivity of less experienced workers and can even decrease their output quantity and quality."
+  },
+  {
+   "id": "I45",
+   "page": 5,
+   "text": "Our results, therefore, confirm the findings of Dell’Acqua et al. (2023) in a controlled experiment environment that, for tasks beyond ChatGPT’s current capabilities, using ChatGPT increases the time a worker spends on a task."
+  },
+  {
+   "id": "I46",
+   "page": 5,
+   "text": "We complement their results by highlighting the differential effects by knowledge worker’s level of experience."
+  },
+  {
+   "id": "I47",
+   "page": 5,
+   "text": "Our finding of heterogeneous effects for more complex tasks also empirically complements the larger discussion in economics on technological change and inequality in the labour market (e.g., Acemoglu, 2002; Autor et al., 2003; Goldfarb and Tucker, 2019; Acemoglu and Restrepo, 2020), in particular the productivity and labour market effects of AI (e.g., Brynjolfsson et al., 2017; Agrawal et al., 2019; Acemoglu, 2021; Eloundou et al., 2023)."
+  },
+  {
+   "id": "I48",
+   "page": 5,
+   "text": "The paper is organised as follows: Section 2 provides some background on ChatGPT and the Italian ban on the technology in 2023."
+  },
+  {
+   "id": "I49",
+   "page": 5,
+   "text": "Section 3 describes the data."
+  },
+  {
+   "id": "I50",
+   "page": 5,
+   "text": "Section 4 presents empirical results on the ban’s effect on worker productivity, and Section 5 concludes."
+  },
+  {
+   "id": "I51",
+   "page": 5,
+   "text": "6Related work by Peng et al. (2023) and Chatterjee et al. (2024) has found positive effects of GitHub Copilot on both the productivity and job satisfaction of software developers."
+  },
+  {
+   "id": "I52",
+   "page": 5,
+   "text": "While GitHub Copilot is also an AI-based tool developed by GitHub and OpenAI, it is specifically a code completion tool."
+  },
+  {
+   "id": "I53",
+   "page": 5,
+   "text": "In contrast, ChatGPT is a chat-based (rather than auto-complete) tool and can be used to produce entirely new code segments/programs based on a human language prompt; in such cases, the accuracy of generative AI is highly variable (Kabir et al., 2024)."
+  },
+  {
+   "id": "I54",
+   "page": 6,
+   "text": "2 ChatGPT and the Italian Ban ChatGPT, an LLM created by US startup OpenAI, has been used by millions of people since it launched in November 2022."
+  },
+  {
+   "id": "I55",
+   "page": 6,
+   "text": "Trained on a vast corpus of text data from the Internet as it was in 2021, this large-scale AI language model uses a transformer-based neural network to process natural language."
+  },
+  {
+   "id": "I56",
+   "page": 6,
+   "text": "During the training process, the model learned to identify patterns and relationships between words, phrases, and sentences, enabling it to generate text."
+  },
+  {
+   "id": "I57",
+   "page": 6,
+   "text": "ChatGPT is accessible via a public website (chatgpt.openai.com) or an application programming interface (API), and almost anyone 7 can sign up for a free account."
+  },
+  {
+   "id": "I58",
+   "page": 6,
+   "text": "The interface is designed like a chat environment where the user writes “prompts” and Chat- GPT answers."
+  },
+  {
+   "id": "I59",
+   "page": 6,
+   "text": "Interactions can range from casual chats and search-like queries to more complex exchanges such as creative writing of a text or creation of recipes based on prompts."
+  },
+  {
+   "id": "I60",
+   "page": 6,
+   "text": "ChatGPT can also write code in multiple programming languages on the basis of a simple prompt."
+  },
+  {
+   "id": "I61",
+   "page": 6,
+   "text": "On April 1, 2023, the Italian data protection authority (Garante per la protezione dei dati personali) blocked use of the ChatGPT chatbot, citing privacy concerns, and announced an investigation into OpenAI’s compliance with the European Union’s General Data Protection Regulation (GDPR)."
+  },
+  {
+   "id": "I62",
+   "page": 6,
+   "text": "In particular, the authority stated that there was no legal basis for the mass collection and storage of personal data to train the algorithms underlying the platform’s operation."
+  },
+  {
+   "id": "I63",
+   "page": 6,
+   "text": "8 There are a number of reasons to expect that the ban did not have an effect on software developers."
+  },
+  {
+   "id": "I64",
+   "page": 6,
+   "text": "During the ban access to other Natural Language Processing (NLP) powered tools that are powered by Open AI, such as GitHub CoPilot, was not affected."
+  },
+  {
+   "id": "I65",
+   "page": 6,
+   "text": "In contrast to ChatGPT which was trained on the universe of available online text corpus, GitHub Copilot was specifically trained only on code-repositories and build to produce context-aware codes."
+  },
+  {
+   "id": "I66",
+   "page": 6,
+   "text": "It provides more accurate results and is also widely used by code-developers."
+  },
+  {
+   "id": "I67",
+   "page": 6,
+   "text": "It is important to note, that our study only estimates the effects of a ban of ChatGPT on developer’s output and not a ban on 7Before Italy, countries including China, Russia and North Korea had already banned ChatGPT."
+  },
+  {
+   "id": "I68",
+   "page": 6,
+   "text": "8Shiona McCallum, “ChatGPT banned in Italy over privacy concerns”, BBC 01/04/2023, https://www.bbc.com/news/technology-65139406 5"
+  },
+  {
+   "id": "I69",
+   "page": 7,
+   "text": "all LLM based coding support tools."
+  },
+  {
+   "id": "I70",
+   "page": 7,
+   "text": "Alternative generative AI tools such as Claude and Bard which were launched a few weeks prior to the ban were still accessible."
+  },
+  {
+   "id": "I71",
+   "page": 7,
+   "text": "There were also multiple ways for programmers to immediately circumvent the ban (i.e. VPN) and guides on how to do that where shared online."
+  },
+  {
+   "id": "I72",
+   "page": 7,
+   "text": "9 However, anecdotal evidence shows that shortly after the inception of the ban, Italian developers went online and complained about the disruption caused by restricting access to ChatGPT, “[...] a tool that has become an essential part of [their] daily routine” as software developers.10 Concerns were raised that restricting access to ChatGPT during a time when the field of software development is increasingly fast-paced, poses a severe threat to the competitiveness Italian developers and businesses."
+  },
+  {
+   "id": "I73",
+   "page": 7,
+   "text": "11 Whether the ban was effective or not is ultimately an empirical question, which this paper aims to shed light on."
+  },
+  {
+   "id": "I74",
+   "page": 7,
+   "text": "The ban was lifted in late April after OpenAI responded to the data protection authority’s privacy concerns.12"
+  }
+ ],
+ "estimates_claimed": {
+  "e2_main": [
+   "A3"
+  ],
+  "e6_main": [
+   "A3"
+  ],
+  "e10_main": [
+   "A3"
+  ],
+  "e18_main": [
+   "A3"
+  ],
+  "e3_main": [
+   "A3"
+  ],
+  "e7_main": [
+   "A3"
+  ],
+  "e11_main": [
+   "A3"
+  ],
+  "e15_main": [
+   "A3"
+  ]
+ },
+ "main_unclaimed": [
+  "e1_main",
+  "e4_main",
+  "e5_main",
+  "e8_main",
+  "e9_main",
+  "e12_main",
+  "e13_main",
+  "e14_main",
+  "e16_main",
+  "e17_main",
+  "e19_main",
+  "e20_main",
+  "e21_1",
+  "e22_1",
+  "e23_1",
+  "e24_1",
+  "e25_1",
+  "e26_1",
+  "e27_1",
+  "e28_1",
+  "e29_1",
+  "e30_1",
+  "e31_1",
+  "e32_1",
+  "e33_1",
+  "e34_1",
+  "e35_1",
+  "e36_1",
+  "e37_1",
+  "e38_1",
+  "e39_1",
+  "e40_1",
+  "e41_table_c4",
+  "e42_table_c4",
+  "e43_table_c4",
+  "e44_table_c4",
+  "e45_table_c4",
+  "e46_table_c4",
+  "e47_table_c4",
+  "e48_table_c4",
+  "e49_table_c4",
+  "e50_table_c4",
+  "e51_table_c4",
+  "e52_table_c4",
+  "e53_table_c4",
+  "e54_table_c4",
+  "e55_table_c4",
+  "e56_table_c4",
+  "e57_table_c4",
+  "e58_table_c4",
+  "e59_table_c4",
+  "e60_table_c4",
+  "e61_table_c4",
+  "e62_table_c4",
+  "e63_table_c4",
+  "e64_table_c4",
+  "e65_table_c4",
+  "e66_table_c4",
+  "e67_table_c4",
+  "e68_table_c4",
+  "e69_table_c4",
+  "e70_table_c4",
+  "e71_table_c4",
+  "e72_table_c4",
+  "e73_table_c4",
+  "e74_table_c4",
+  "e75_table_c4",
+  "e76_table_c4",
+  "e77_table_c4",
+  "e78_table_c4",
+  "e79_table_c4",
+  "e80_table_c4",
+  "e81_a",
+  "e82_a",
+  "e83_a",
+  "e84_a",
+  "e85_a",
+  "e86_a",
+  "e87_a",
+  "e88_a",
+  "e89_a",
+  "e90_a",
+  "e91_a",
+  "e92_a",
+  "e93_a",
+  "e94_a",
+  "e95_a",
+  "e96_a",
+  "e97_a",
+  "e98_a",
+  "e99_a",
+  "e100_a",
+  "e101_a",
+  "e102_a",
+  "e103_a",
+  "e104_a",
+  "e105_a",
+  "e106_a",
+  "e107_a",
+  "e108_a",
+  "e109_a",
+  "e110_a",
+  "e111_a",
+  "e112_a",
+  "e113_a",
+  "e114_a",
+  "e115_a",
+  "e116_a",
+  "e117_a",
+  "e118_a",
+  "e119_a",
+  "e120_a",
+  "est_121",
+  "est_122",
+  "est_123",
+  "est_124",
+  "est_125",
+  "est_126",
+  "est_127",
+  "est_128",
+  "est_129",
+  "est_130",
+  "est_131",
+  "est_132",
+  "est_133",
+  "est_134",
+  "est_135",
+  "est_136",
+  "est_137",
+  "est_138",
+  "est_139",
+  "est_140",
+  "est_141",
+  "est_142",
+  "est_143",
+  "est_144",
+  "est_145",
+  "est_146",
+  "est_147",
+  "est_148",
+  "est_149",
+  "est_150",
+  "est_151",
+  "est_152",
+  "est_153",
+  "est_154",
+  "est_155",
+  "est_156",
+  "est_157",
+  "est_158",
+  "est_159",
+  "est_160",
+  "est_e161",
+  "est_e162",
+  "est_e163",
+  "est_e164",
+  "est_e165",
+  "est_e166",
+  "est_e167",
+  "est_e168",
+  "est_e169",
+  "est_e170",
+  "est_e171",
+  "est_e172",
+  "est_e173",
+  "est_e174",
+  "est_e175",
+  "est_e176",
+  "est_e177",
+  "est_e178",
+  "est_e179",
+  "est_e180",
+  "est_e181",
+  "est_e182",
+  "est_e183"
+ ],
+ "counts": {
+  "sentences": 3,
+  "results": 1,
+  "with_number": 0,
+  "without_number": 1,
+  "intro_gives_number": 0,
+  "restated": 1,
+  "exact": 0,
+  "consistent": 1,
+  "partial": 0,
+  "none": 0,
+  "numbers_stated": 0,
+  "numbers_found": 0
+ }
+}

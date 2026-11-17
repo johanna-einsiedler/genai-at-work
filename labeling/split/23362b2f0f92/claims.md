@@ -1,6 +1,6 @@
 # The abstract's claims — Collaborating with AI Agents: Field Experiments on Teamwork, Productivity, and Performance (23362b2f0f92)
 
-Two calls run 2026-11-17 06:55 with gemini-3.1-pro-preview, prompt version de773e57b5; 13,138 input and 7,485 output tokens, about $0.12. The abstract as printed in the PDF (p. 1, anchored); the introduction pp. 1–6 (10,803 characters, ending at heading: 2 Theory), 53 sentences.
+Two calls run 2026-11-17 12:30 with gemini-3.1-pro-preview, prompt version de773e57b5; 13,138 input and 7,485 output tokens, about $0.12. The abstract as printed in the PDF (p. 1, anchored); the introduction pp. 1–6 (10,803 characters, ending at heading: 2 Theory), 53 sentences.
 
 12 sentences, 8 results: 4 with a number, 4 without (1 given one by the introduction); 8 restated in the introduction. Against the record: 0 exact, 2 consistent, 4 partial, 2 none; 6/15 stated numbers printed in the mapped estimates.
 

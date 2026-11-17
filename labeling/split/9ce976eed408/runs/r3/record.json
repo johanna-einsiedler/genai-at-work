@@ -1,0 +1,5437 @@
+{
+ "record_id": "9ce976eed408",
+ "title": "A Pragmatic Randomized Trial of an EHR-Integrated Generative AI Chart Summarization Tool for Ambulatory Clinicians",
+ "status": "done",
+ "mode": "split",
+ "model": "gemini-3.1-pro-preview",
+ "prompt_hash": "810861b1ac",
+ "run": "r3",
+ "schema_hash": "b5ed1ca67c",
+ "extracted_at": "2026-11-17 11:40",
+ "rescored": false,
+ "abstract_withheld": true,
+ "n_tasks": 1,
+ "n_arms": 3,
+ "n_results": 53,
+ "quotes_total": 135,
+ "quotes_failed": 21,
+ "issues_fail": 25,
+ "issues_warn": 11,
+ "exhibit_coverage": {
+  "coefficient_rows_in_use": 2,
+  "referenced": 1,
+  "ratio": 0.5
+ },
+ "unmatched_reasons": {},
+ "usage": {
+  "input_tokens": 34071,
+  "output_tokens": 3989,
+  "thinking_tokens": 6644
+ },
+ "record": {
+  "study": {
+   "scale": {
+    "value": "micro",
+    "quote": "284 outpatient clinicians across forty-8 two specialties were assigned 1:1 to Epic's outpatient chart summarization tool or a usual-care 9 control arm",
+    "page": 3,
+    "model_quote": "284 outpatient clinicians across forty-two specialties were assigned 1:1 to Epic's outpatient chart summarization tool or a usual-care control arm",
+    "_check": "snapped"
+   },
+   "research_design": {
+    "value": "field_rct",
+    "quote": "In this pragmatic RCT at a single academic health system, 284 outpatient clinicians across forty-8 two specialties were assigned 1:1",
+    "page": 3,
+    "proposed": null,
+    "model_quote": "In this pragmatic RCT at a single academic health system, 284 outpatient clinicians across forty-two specialties were assigned 1:1",
+    "_check": "snapped"
+   },
+   "identification_strategy": {
+    "value": "random_assignment",
+    "quote": "Enrolled participants (N = 284) were randomized 1:1 to either the intervention or control group 7 over a 90-day period",
+    "page": 6,
+    "proposed": null,
+    "model_quote": "Enrolled participants (N = 284) were randomized 1:1 to either the intervention or control group over a 90-day period",
+    "_check": "snapped"
+   },
+   "experimental_design": {
+    "value": "across_person",
+    "quote": "randomized 1:1 to either the intervention or control group",
+    "page": 6,
+    "_check": "page"
+   },
+   "unit_of_analysis": {
+    "value": "individual",
+    "quote": "Enrolled participants (N = 284) were randomized 1:1 to either the intervention or control group",
+    "page": 6,
+    "proposed": null,
+    "_check": "page"
+   },
+   "data_source": {
+    "value": [
+     "experimental_data",
+     "private_admin_data",
+     "worker_household_survey"
+    ],
+    "quote": "Outcomes were drawn from survey instruments and EHR-derived metrics. Survey-based measures were collected at baseline (pre-study Qualtrics survey) and follow-up (post-study survey). EHR-derived time metrics were drawn from two Epic sources, the Caboodle User Action Log and Signal.",
+    "page": 7,
+    "proposed": null,
+    "_check": "not_found"
+   },
+   "period_start_year": {
+    "value": 2026,
+    "quote": "midnight of February 23 to May 23, 2026",
+    "page": 6,
+    "_check": "page"
+   },
+   "period_start_month": 2,
+   "period_end_year": {
+    "value": 2026,
+    "quote": "midnight of February 23 to May 23, 2026",
+    "page": 6,
+    "_check": "page"
+   },
+   "period_end_month": 5,
+   "sample_size": {
+    "value": 284,
+    "quote": "Enrolled participants (N = 284) were randomized 1:1 to either the intervention or control group",
+    "page": 6,
+    "_check": "page"
+   },
+   "preregistered": {
+    "value": "yes",
+    "quote": "registered on ClinicalTrials.gov (NCT07438743)",
+    "page": 6,
+    "_check": "page"
+   },
+   "incentivized": {
+    "value": "not_stated",
+    "quote": "This study was approved by the University of California, Los Angeles Institutional Review 7 Board",
+    "page": 21,
+    "model_quote": "This study was approved by the University of California, Los Angeles Institutional Review Board",
+    "_check": "snapped"
+   },
+   "focus_topic": {
+    "value": "productivity",
+    "quote": "determine whether it meaningfully reduces physician 3 task load (PTL) compared with usual practice",
+    "page": 6,
+    "proposed": null,
+    "model_quote": "determine whether it meaningfully reduces physician task load (PTL) compared with usual practice.",
+    "_check": "snapped"
+   },
+   "focus_topic_secondary": {
+    "value": [
+     "other"
+    ],
+    "quote": "The improvement in work 17 exhaustion and overall burnout is consistent with prior work identifying task load as a mediator 18 between EHR usability and burnout",
+    "page": 15,
+    "proposed": "burnout and well-being",
+    "model_quote": "The improvement in work exhaustion and overall burnout is consistent with prior work identifying task load as a mediator between EHR usability and burnout",
+    "_check": "snapped"
+   },
+   "focus_dimension": {
+    "value": [
+     "supply"
+    ],
+    "quote": "clinician task load significantly decreased relative to control. Despite task 3 load benefits, usage decreased over the course of the three-month trial",
+    "page": 15,
+    "model_quote": "clinician task load significantly decreased relative to control. Despite task load benefits, usage decreased over the course of the three-month trial",
+    "_check": "snapped"
+   },
+   "study_notes": "Pragmatic RCT at UCLA Health evaluating Epic's Outpatient Insights chart summarization tool on clinician task load and burnout.",
+   "confidence": {
+    "design": {
+     "level": "high",
+     "notes": "Clear description of RCT and sample."
+    }
+   }
+  },
+  "tasks": [
+   {
+    "task_id": "T1",
+    "task_name": "Ambulatory clinical practice and pre-charting",
+    "task_label": {
+     "value": "other",
+     "quote": "Outpatient clinicians conducted their usual ambulatory clinical practice and pre-charting",
+     "page": 1,
+     "proposed": "clinical practice and chart review",
+     "_check": "not_found"
+    },
+    "soc_major_group": {
+     "value": "29",
+     "quote": "ambulatory physicians and advanced practice providers (APPs; e.g., 4 nurse practitioners) across forty-two specialties",
+     "page": 7,
+     "model_quote": "ambulatory physicians and advanced practice providers (APPs; e.g., nurse practitioners) across forty-two specialties",
+     "_check": "snapped"
+    },
+    "task_structure": {
+     "value": "open_ended",
+     "quote": "Intervention arm participants continued usual clinical practice with optional access to the tool",
+     "page": 7,
+     "_check": "page"
+    },
+    "task_embodiment": {
+     "value": "co_present",
+     "quote": "ambulatory physicians and advanced practice providers (APPs; e.g., 4 nurse practitioners) across forty-two specialties who held at least one half-day of clinic per week",
+     "page": 7,
+     "model_quote": "ambulatory physicians and advanced practice providers (APPs; e.g., nurse practitioners) across forty-two specialties who held at least one half-day of clinic per week",
+     "_check": "snapped"
+    },
+    "knowledge_education": {
+     "value": "Clinicians must have completed medical training and hold credentials to practice in one of forty-two medical specialties.",
+     "quote": "ambulatory physicians and advanced practice providers (APPs; e.g., 4 nurse practitioners) across forty-two specialties",
+     "page": 7,
+     "model_quote": "ambulatory physicians and advanced practice providers (APPs; e.g., nurse practitioners) across forty-two specialties",
+     "_check": "snapped"
+    },
+    "goal_path_specification": {
+     "value": "Clinicians review patient records prior to a clinical encounter to prepare for the visit and make clinical decisions.",
+     "quote": "The tool automatically generates 10 general or topic-focused summaries of recent clinical notes for patients on a clinician’s schedule 11 and is intended to support chart review and visit preparation",
+     "page": 7,
+     "model_quote": "The tool automatically generates general or topic-focused summaries of recent clinical notes for patients on a clinician’s schedule and is intended to support chart review and visit preparation.",
+     "_check": "snapped"
+    },
+    "interdependence": {
+     "value": "Reviewing a chart is typically done independently per patient, but omissions or inaccuracies can negatively impact downstream clinical decisions during the visit.",
+     "quote": "Flagged omissions included clinically 2 significant recent events such as new high-impact diagnoses (for example, new cancer diagnoses 3 or new hilar masses) and recent hospital admissions",
+     "page": 14,
+     "model_quote": "Flagged omissions included clinically significant recent events such as new high-impact diagnoses (for example, new cancer diagnoses or new hilar masses) and recent hospital admissions.",
+     "_check": "snapped"
+    },
+    "resources_context": {
+     "value": "Clinicians use the Epic electronic health record system to access recent clinical notes, patient histories, and other relevant medical data.",
+     "quote": "Epic's outpatient chart summarization tool or a usual-care 9 control arm",
+     "page": 3,
+     "model_quote": "Epic's outpatient chart summarization tool or a usual-care control arm",
+     "_check": "snapped"
+    },
+    "task_notes": "The task being evaluated is the pre-charting and visit preparation component of ambulatory clinical practice.",
+    "confidence": {
+     "task": {
+      "level": "high",
+      "notes": "Task and output metric contexts clearly explained."
+     },
+     "complexity": {
+      "level": "high",
+      "notes": "Ambulatory practice and chart review involve obvious steps for professionals but rely on complex medical domain knowledge."
+     }
+    },
+    "outcomes": [
+     {
+      "outcome_id": "O1",
+      "outcome_name": "Physician task load (PTL)",
+      "how_measured": "survey",
+      "outcome_unit": "0-400 scale",
+      "outcome_direction": "down",
+      "outcome_type": "subjective",
+      "outcome_finding": "other",
+      "outcome_measure_kind": null,
+      "outcome_measured_on": "worker"
+     },
+     {
+      "outcome_id": "O2",
+      "outcome_name": "Modified total chart time per encounter",
+      "how_measured": "EHR data",
+      "outcome_unit": "seconds/encounter",
+      "outcome_direction": "down",
+      "outcome_type": "performance",
+      "outcome_finding": "productivity_time",
+      "outcome_measure_kind": "duration",
+      "outcome_measured_on": "worker"
+     },
+     {
+      "outcome_id": "O3",
+      "outcome_name": "Time outside scheduled hours",
+      "how_measured": "EHR data",
+      "outcome_unit": "minutes/day",
+      "outcome_direction": "down",
+      "outcome_type": "performance",
+      "outcome_finding": "productivity_time",
+      "outcome_measure_kind": "duration",
+      "outcome_measured_on": "worker"
+     },
+     {
+      "outcome_id": "O4",
+      "outcome_name": "PFI: professional fulfillment",
+      "how_measured": "survey",
+      "outcome_unit": "0-4 scale",
+      "outcome_direction": "up",
+      "outcome_type": "subjective",
+      "outcome_finding": "secondary_outcome",
+      "outcome_measure_kind": null,
+      "outcome_measured_on": "worker"
+     },
+     {
+      "outcome_id": "O5",
+      "outcome_name": "PFI: work exhaustion",
+      "how_measured": "survey",
+      "outcome_unit": "0-4 scale",
+      "outcome_direction": "down",
+      "outcome_type": "subjective",
+      "outcome_finding": "secondary_outcome",
+      "outcome_measure_kind": null,
+      "outcome_measured_on": "worker"
+     },
+     {
+      "outcome_id": "O6",
+      "outcome_name": "PFI: interpersonal disengagement",
+      "how_measured": "survey",
+      "outcome_unit": "0-4 scale",
+      "outcome_direction": "down",
+      "outcome_type": "subjective",
+      "outcome_finding": "secondary_outcome",
+      "outcome_measure_kind": null,
+      "outcome_measured_on": "worker"
+     },
+     {
+      "outcome_id": "O7",
+      "outcome_name": "PFI: overall burnout",
+      "how_measured": "survey",
+      "outcome_unit": "0-4 scale",
+      "outcome_direction": "down",
+      "outcome_type": "subjective",
+      "outcome_finding": "secondary_outcome",
+      "outcome_measure_kind": null,
+      "outcome_measured_on": "worker"
+     },
+     {
+      "outcome_id": "O8",
+      "outcome_name": "Feel that pre-charting was efficient and effective",
+      "how_measured": "survey",
+      "outcome_unit": "5-point scale",
+      "outcome_direction": "up",
+      "outcome_type": "subjective",
+      "outcome_finding": "secondary_outcome",
+      "outcome_measure_kind": null,
+      "outcome_measured_on": "worker"
+     },
+     {
+      "outcome_id": "O9",
+      "outcome_name": "Feel well-prepared for visits",
+      "how_measured": "survey",
+      "outcome_unit": "5-point scale",
+      "outcome_direction": "up",
+      "outcome_type": "subjective",
+      "outcome_finding": "secondary_outcome",
+      "outcome_measure_kind": null,
+      "outcome_measured_on": "worker"
+     },
+     {
+      "outcome_id": "O10",
+      "outcome_name": "Pre-charting prevents lookup",
+      "how_measured": "survey",
+      "outcome_unit": "5-point scale",
+      "outcome_direction": "up",
+      "outcome_type": "subjective",
+      "outcome_finding": "secondary_outcome",
+      "outcome_measure_kind": null,
+      "outcome_measured_on": "worker"
+     },
+     {
+      "outcome_id": "O11",
+      "outcome_name": "Proportion of generated summaries interacted with",
+      "how_measured": "EHR logs",
+      "outcome_unit": "percentage",
+      "outcome_direction": "up",
+      "outcome_type": "behaviour",
+      "outcome_finding": "adoption_usage",
+      "outcome_measure_kind": null,
+      "outcome_measured_on": "worker"
+     },
+     {
+      "outcome_id": "O12",
+      "outcome_name": "Proportion of clinicians using the tool at least once per month",
+      "how_measured": "EHR logs",
+      "outcome_unit": "percentage",
+      "outcome_direction": "up",
+      "outcome_type": "behaviour",
+      "outcome_finding": "adoption_usage",
+      "outcome_measure_kind": null,
+      "outcome_measured_on": "worker"
+     },
+     {
+      "outcome_id": "O13",
+      "outcome_name": "Copy rate among interacted-with summaries",
+      "how_measured": "EHR logs",
+      "outcome_unit": "percentage",
+      "outcome_direction": "up",
+      "outcome_type": "behaviour",
+      "outcome_finding": "adoption_usage",
+      "outcome_measure_kind": null,
+      "outcome_measured_on": "worker"
+     },
+     {
+      "outcome_id": "O14",
+      "outcome_name": "System usability scale (SUS)",
+      "how_measured": "survey",
+      "outcome_unit": "0-100 score",
+      "outcome_direction": "up",
+      "outcome_type": "subjective",
+      "outcome_finding": "secondary_outcome",
+      "outcome_measure_kind": null,
+      "outcome_measured_on": "worker"
+     },
+     {
+      "outcome_id": "O15",
+      "outcome_name": "Net promoter score (NPS)",
+      "how_measured": "survey",
+      "outcome_unit": "score (-100 to 100)",
+      "outcome_direction": "up",
+      "outcome_type": "subjective",
+      "outcome_finding": "secondary_outcome",
+      "outcome_measure_kind": null,
+      "outcome_measured_on": "worker"
+     },
+     {
+      "outcome_id": "O16",
+      "outcome_name": "Perceived frequency of bias",
+      "how_measured": "survey",
+      "outcome_unit": "5-point scale",
+      "outcome_direction": "down",
+      "outcome_type": "subjective",
+      "outcome_finding": "secondary_outcome",
+      "outcome_measure_kind": null,
+      "outcome_measured_on": "worker"
+     },
+     {
+      "outcome_id": "O17",
+      "outcome_name": "Perceived frequency of clinically significant inaccuracy",
+      "how_measured": "survey",
+      "outcome_unit": "5-point scale",
+      "outcome_direction": "down",
+      "outcome_type": "subjective",
+      "outcome_finding": "secondary_outcome",
+      "outcome_measure_kind": null,
+      "outcome_measured_on": "worker"
+     },
+     {
+      "outcome_id": "O18",
+      "outcome_name": "Frequency of needing to verify summary contents",
+      "how_measured": "survey",
+      "outcome_unit": "percentage / 5-point scale",
+      "outcome_direction": "down",
+      "outcome_type": "subjective",
+      "outcome_finding": "secondary_outcome",
+      "outcome_measure_kind": null,
+      "outcome_measured_on": "worker"
+     }
+    ],
+    "arms": [
+     {
+      "arm_id": "C",
+      "arm_label": "Usual care control",
+      "is_baseline": true,
+      "control_type": {
+       "value": "no_ai_concurrent",
+       "quote": "were assigned 1:1 to Epic's outpatient chart summarization tool or a usual-care 9 control arm over 90 days",
+       "page": 3,
+       "proposed": null,
+       "_check": "page"
+      },
+      "sample_population": {
+       "value": "ambulatory physicians and advanced practice providers",
+       "quote": "Eligible clinicians were ambulatory physicians and advanced practice providers (APPs; e.g., 4 nurse practitioners) across forty-two specialties",
+       "page": 7,
+       "model_quote": "Eligible clinicians were ambulatory physicians and advanced practice providers (APPs; e.g., nurse practitioners) across forty-two specialties",
+       "_check": "snapped"
+      },
+      "sample_population_type": {
+       "value": "professionals_in_domain",
+       "quote": "Eligible clinicians were ambulatory physicians and advanced practice providers (APPs; e.g., 4 nurse practitioners) across forty-two specialties",
+       "page": 7,
+       "proposed": null,
+       "model_quote": "Eligible clinicians were ambulatory physicians and advanced practice providers (APPs; e.g., nurse practitioners) across forty-two specialties",
+       "_check": "snapped"
+      },
+      "sample_expertise": {
+       "value": "expert",
+       "quote": "Eligible clinicians were ambulatory physicians and advanced practice providers (APPs; e.g., 4 nurse practitioners) across forty-two specialties",
+       "page": 7,
+       "model_quote": "Eligible clinicians were ambulatory physicians and advanced practice providers (APPs; e.g., nurse practitioners) across forty-two specialties",
+       "_check": "snapped"
+      },
+      "sample_representativeness": {
+       "value": "non_representative_sample",
+       "quote": "pragmatic RCT at a single academic health system",
+       "page": 3,
+       "_check": "page"
+      },
+      "countries": {
+       "value": [
+        "United States"
+       ],
+       "quote": "UCLA Health Information Technology, UCLA Health, University of California, Los Angeles, 8 Los Angeles, CA, USA",
+       "page": 1,
+       "model_quote": "UCLA Health Information Technology, UCLA Health, University of California, Los Angeles, Los Angeles, CA, USA",
+       "_check": "snapped"
+      },
+      "n_arm": {
+       "value": 142,
+       "quote": "Intervention (N=142) | Control (N=142)",
+       "page": 23,
+       "_check": "page"
+      },
+      "arm_description": {
+       "value": "Usual clinical practice without the chart summarization tool",
+       "quote": "were assigned 1:1 to Epic's outpatient chart summarization tool or a usual-care 9 control arm over 90 days",
+       "page": 3,
+       "_check": "page"
+      },
+      "arm_notes": null,
+      "ai_model": {
+       "value": null,
+       "quote": "",
+       "page": 3
+      },
+      "ai_role": {
+       "value": "none",
+       "quote": "usual-care control arm",
+       "page": 3,
+       "proposed": null,
+       "_check": "not_found"
+      },
+      "is_agentic": {
+       "value": null,
+       "quote": "",
+       "page": 3
+      },
+      "ai_measure": {
+       "value": null,
+       "quote": "",
+       "page": 3
+      },
+      "confidence": {
+       "arm": {
+        "level": "high",
+        "notes": "Control group is clearly described."
+       }
+      }
+     },
+     {
+      "arm_id": "C2",
+      "arm_label": "Descriptive reference",
+      "is_baseline": true,
+      "control_type": {
+       "value": "none",
+       "quote": "Descriptive statistics included interaction and usage of the tool.",
+       "page": 3,
+       "proposed": null,
+       "_check": "page"
+      },
+      "sample_population": {
+       "value": "intervention arm clinicians",
+       "quote": "The proportion of 9 intervention-arm clinicians who used the tool at least once during each month declined",
+       "page": 11,
+       "model_quote": "The proportion of intervention-arm clinicians who used the tool at least once during each month declined",
+       "_check": "snapped"
+      },
+      "sample_population_type": {
+       "value": "professionals_in_domain",
+       "quote": "ambulatory physicians and advanced practice providers (APPs; e.g., 4 nurse practitioners) across forty-two specialties",
+       "page": 7,
+       "proposed": null,
+       "model_quote": "ambulatory physicians and advanced practice providers (APPs; e.g., nurse practitioners) across forty-two specialties",
+       "_check": "snapped"
+      },
+      "sample_expertise": {
+       "value": "expert",
+       "quote": "ambulatory physicians and advanced practice providers (APPs; e.g., 4 nurse practitioners) across forty-two specialties",
+       "page": 7,
+       "model_quote": "ambulatory physicians and advanced practice providers (APPs; e.g., nurse practitioners) across forty-two specialties",
+       "_check": "snapped"
+      },
+      "sample_representativeness": {
+       "value": "non_representative_sample",
+       "quote": "pragmatic RCT at a single academic health system",
+       "page": 3,
+       "_check": "page"
+      },
+      "countries": {
+       "value": [
+        "United States"
+       ],
+       "quote": "UCLA Health Information Technology, UCLA Health, University of California, Los Angeles, 8 Los Angeles, CA, USA",
+       "page": 1,
+       "model_quote": "UCLA Health Information Technology, UCLA Health, University of California, Los Angeles, Los Angeles, CA, USA",
+       "_check": "snapped"
+      },
+      "n_arm": {
+       "value": null,
+       "quote": "Descriptive statistics included interaction and usage of the tool.",
+       "page": 3,
+       "_check": "page"
+      },
+      "arm_description": {
+       "value": "No comparison (single arm descriptive statistic)",
+       "quote": "Descriptive statistics included interaction and usage of the tool.",
+       "page": 3,
+       "_check": "page"
+      },
+      "arm_notes": "A reference arm to capture descriptive statistics of usage among the intervention group.",
+      "ai_model": {
+       "value": "Epic's outpatient chart summarization tool (Outpatient Insights)",
+       "quote": "assigned 1:1 to Epic's outpatient chart summarization tool",
+       "page": 3,
+       "_check": "page"
+      },
+      "ai_role": {
+       "value": "other",
+       "quote": "The tool automatically generates 10 general or topic-focused summaries of recent clinical notes",
+       "page": 7,
+       "proposed": "AI chart summarization",
+       "model_quote": "The tool automatically generates general or topic-focused summaries of recent clinical notes",
+       "_check": "snapped"
+      },
+      "is_agentic": {
+       "value": false,
+       "quote": "The tool automatically generates 10 general or topic-focused summaries of recent clinical notes",
+       "page": 7,
+       "model_quote": "The tool automatically generates general or topic-focused summaries of recent clinical notes",
+       "_check": "snapped"
+      },
+      "ai_measure": {
+       "value": "observed_usage",
+       "quote": "Descriptive statistics included interaction and usage of the tool.",
+       "page": 3,
+       "_check": "page"
+      },
+      "confidence": {
+       "arm": {
+        "level": "medium",
+        "notes": "Constructed as a reference arm for usage statistics."
+       }
+      }
+     },
+     {
+      "arm_id": "T1",
+      "arm_label": "Generative AI chart summarization tool",
+      "is_baseline": false,
+      "control_type": {
+       "value": null,
+       "quote": "Intervention arm participants continued usual clinical practice with optional access to the tool, 9 presented in an easily accessible sidebar in the patient’s chart",
+       "page": 7,
+       "proposed": null,
+       "_check": "page"
+      },
+      "sample_population": {
+       "value": "ambulatory physicians and advanced practice providers",
+       "quote": "Eligible clinicians were ambulatory physicians and advanced practice providers (APPs; e.g., 4 nurse practitioners) across forty-two specialties",
+       "page": 7,
+       "model_quote": "Eligible clinicians were ambulatory physicians and advanced practice providers (APPs; e.g., nurse practitioners) across forty-two specialties",
+       "_check": "snapped"
+      },
+      "sample_population_type": {
+       "value": "professionals_in_domain",
+       "quote": "Eligible clinicians were ambulatory physicians and advanced practice providers (APPs; e.g., 4 nurse practitioners) across forty-two specialties",
+       "page": 7,
+       "proposed": null,
+       "model_quote": "Eligible clinicians were ambulatory physicians and advanced practice providers (APPs; e.g., nurse practitioners) across forty-two specialties",
+       "_check": "snapped"
+      },
+      "sample_expertise": {
+       "value": "expert",
+       "quote": "Eligible clinicians were ambulatory physicians and advanced practice providers (APPs; e.g., 4 nurse practitioners) across forty-two specialties",
+       "page": 7,
+       "model_quote": "Eligible clinicians were ambulatory physicians and advanced practice providers (APPs; e.g., nurse practitioners) across forty-two specialties",
+       "_check": "snapped"
+      },
+      "sample_representativeness": {
+       "value": "non_representative_sample",
+       "quote": "pragmatic RCT at a single academic health system",
+       "page": 3,
+       "_check": "page"
+      },
+      "countries": {
+       "value": [
+        "United States"
+       ],
+       "quote": "UCLA Health Information Technology, UCLA Health, University of California, Los Angeles, 8 Los Angeles, CA, USA",
+       "page": 1,
+       "model_quote": "UCLA Health Information Technology, UCLA Health, University of California, Los Angeles, Los Angeles, CA, USA",
+       "_check": "snapped"
+      },
+      "n_arm": {
+       "value": 142,
+       "quote": "Intervention (N=142) | Control (N=142)",
+       "page": 23,
+       "_check": "page"
+      },
+      "arm_description": {
+       "value": "Optional access to an EHR-integrated AI chart summarization tool (Outpatient Insights) that automatically generates summaries of recent clinical notes.",
+       "quote": "Intervention arm participants continued usual clinical practice with optional access to the tool, 9 presented in an easily accessible sidebar in the patient’s chart",
+       "page": 7,
+       "_check": "page"
+      },
+      "arm_notes": null,
+      "ai_model": {
+       "value": "Epic's outpatient chart summarization tool (Outpatient Insights)",
+       "quote": "testing Epic’s ambulatory chart 2 summarization tool (Outpatient Insights",
+       "page": 6,
+       "model_quote": "test Epic’s ambulatory chart summarization tool (Outpatient Insights)",
+       "_check": "snapped"
+      },
+      "ai_role": {
+       "value": "other",
+       "quote": "The tool automatically generates 10 general or topic-focused summaries of recent clinical notes for patients on a clinician’s schedule 11 and is intended to support chart review and visit preparation",
+       "page": 7,
+       "proposed": "AI chart summarization",
+       "model_quote": "The tool automatically generates general or topic-focused summaries of recent clinical notes for patients on a clinician’s schedule and is intended to support chart review and visit preparation.",
+       "_check": "snapped"
+      },
+      "is_agentic": {
+       "value": false,
+       "quote": "The tool automatically generates 10 general or topic-focused summaries of recent clinical notes for patients on a clinician’s schedule",
+       "page": 7,
+       "model_quote": "The tool automatically generates general or topic-focused summaries of recent clinical notes for patients on a clinician’s schedule",
+       "_check": "snapped"
+      },
+      "ai_measure": {
+       "value": "experimental_access",
+       "quote": "Intervention arm participants continued usual clinical practice with optional access to the tool",
+       "page": 7,
+       "_check": "page"
+      },
+      "confidence": {
+       "arm": {
+        "level": "high",
+        "notes": "Treatment group is clearly described."
+       }
+      }
+     }
+    ],
+    "results": [
+     {
+      "measure": "Physician task load (PTL)",
+      "measure_unit": "0-400 scale",
+      "outcome_class": "subjective",
+      "finding_type": {
+       "value": "other",
+       "proposed": "task load"
+      },
+      "measure_kind": {
+       "value": null,
+       "proposed": null
+      },
+      "direction": "down",
+      "subgroup": "full sample",
+      "horizon": "Follow-up",
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Table 2, panel Primary outcome, col Effect estimate, row Physician task load/i1",
+      "outcome": "O1",
+      "estimate": "est_1",
+      "estimand_id": "E1",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 2"
+       }
+      },
+      "arm": "C",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm; no reference statistics printed",
+      "stats_quote": "were assigned 1:1 to Epic's outpatient chart summarization tool or a usual-care 9 control arm over 90 days",
+      "stats_page": 3,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "est_1",
+      "role": "reference",
+      "_quote_parts": []
+     },
+     {
+      "measure": "Physician task load (PTL)",
+      "measure_unit": "0-400 scale",
+      "outcome_class": "subjective",
+      "finding_type": {
+       "value": "other",
+       "proposed": "task load"
+      },
+      "measure_kind": {
+       "value": null,
+       "proposed": null
+      },
+      "direction": "down",
+      "subgroup": "full sample",
+      "horizon": "Follow-up",
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Table 2, panel Primary outcome, col Effect estimate, row Physician task load/i1",
+      "outcome": "O1",
+      "estimate": "est_1",
+      "estimand_id": "E1",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 2"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "−27.4",
+      "effect_value": -27.4,
+      "effect_type": {
+       "value": "mean_difference",
+       "proposed": null
+      },
+      "effect_units": "points",
+      "se": null,
+      "ci_low": -49.4,
+      "ci_high": -5.3,
+      "p_value": 0.02,
+      "p_reported": "P=0.02",
+      "is_main": true,
+      "_cell_as_printed": "−27.4",
+      "_se_cell_as_printed": "−49.4 to −5.3",
+      "result_notes": "main: Linear mixed model adjusting for baseline covariates — Primary outcome presented in the main table.",
+      "stats_quote": "Physician task load/i1 | Follow-up | −27.4 | −49.4 to −5.3 | The 18 adjusted between-arm difference at follow-up was −27.4 points (95% CI, −49.4 to −5.3; P=0.02) 19 (Table 2",
+      "stats_page": 3,
+      "effect_quote": "Physician task load/i1 | Follow-up | −27.4 | −49.4 to −5.3 | The 18 adjusted between-arm difference at follow-up was −27.4 points (95% CI, −49.4 to −5.3; P=0.02) 19 (Table 2",
+      "effect_page": 3,
+      "estimate_id": "est_1",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "Physician task load/i1 | Follow-up | −27.4 | −49.4 to −5.3",
+        25
+       ],
+       [
+        "The 18 adjusted between-arm difference at follow-up was −27.4 points (95% CI, −49.4 to −5.3; P=0.02) 19 (Table 2",
+        11
+       ]
+      ]
+     },
+     {
+      "measure": "Physician task load (PTL)",
+      "measure_unit": "0-400 scale",
+      "outcome_class": "subjective",
+      "finding_type": {
+       "value": "other",
+       "proposed": "task load"
+      },
+      "measure_kind": {
+       "value": null,
+       "proposed": null
+      },
+      "direction": "down",
+      "subgroup": "full sample",
+      "horizon": "Follow-up",
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "text",
+      "outcome": "O1",
+      "estimate": "est_2",
+      "estimand_id": "E1",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "supporting; mapped from text"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": null,
+      "mean": 193.4,
+      "sd": 91.7,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": false,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
+      "result_notes": "supporting: Unadjusted means at follow-up",
+      "stats_quote": "Mean PTL decreased from 210.1 (SD, 87.5) at baseline to 193.4 (SD, 91.7) at follow-up in the 17 intervention arm and increased from 210.9 (SD, 89.7) to 218.2 (SD, 86.7) in the control arm",
+      "stats_page": 11,
+      "effect_quote": "Mean PTL decreased from 210.1 (SD, 87.5) at baseline to 193.4 (SD, 91.7) at follow-up in the 17 intervention arm and increased from 210.9 (SD, 89.7) to 218.2 (SD, 86.7) in the control arm",
+      "effect_page": 11,
+      "estimate_id": "est_2",
+      "role": "supporting",
+      "_quote_parts": [
+       [
+        "Mean PTL decreased from 210.1 (SD, 87.5) at baseline to 193.4 (SD, 91.7) at follow-up in the 17 intervention arm and increased from 210.9 (SD, 89.7) to 218.2 (SD, 86.7) in the control arm",
+        11
+       ]
+      ]
+     },
+     {
+      "measure": "Modified total chart time per encounter",
+      "measure_unit": "seconds/encounter",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "duration",
+       "proposed": null
+      },
+      "direction": "down",
+      "subgroup": "full sample",
+      "horizon": "Learning curve (month 1)",
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Table 2, panel Exploratory outcomes: EHR-derived, col Effect estimate, row Modified total chart time, sec/encounter",
+      "outcome": "O2",
+      "estimate": "est_3",
+      "estimand_id": "E2",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 2"
+       }
+      },
+      "arm": "C",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm; no reference statistics printed",
+      "stats_quote": "were assigned 1:1 to Epic's outpatient chart summarization tool or a usual-care 9 control arm over 90 days",
+      "stats_page": 3,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "est_3",
+      "role": "reference",
+      "_quote_parts": []
+     },
+     {
+      "measure": "Modified total chart time per encounter",
+      "measure_unit": "seconds/encounter",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "duration",
+       "proposed": null
+      },
+      "direction": "down",
+      "subgroup": "full sample",
+      "horizon": "Learning curve (month 1)",
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Table 2, panel Exploratory outcomes: EHR-derived, col Effect estimate, row Modified total chart time, sec/encounter",
+      "outcome": "O2",
+      "estimate": "est_3",
+      "estimand_id": "E2",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 2"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "-6.2",
+      "effect_value": -6.2,
+      "effect_type": {
+       "value": "mean_difference",
+       "proposed": null
+      },
+      "effect_units": "seconds",
+      "se": null,
+      "ci_low": -24.1,
+      "ci_high": 11.6,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "_cell_as_printed": "-6.2",
+      "_se_cell_as_printed": "-24.1 to 11.6",
+      "result_notes": "main: Linear mixed model adjusting for baseline covariates — Main table result for learning curve horizon.",
+      "stats_quote": "Modified total chart time, sec/encounter | Learning curve (month 1) | -6.2 | -24.1 to 11.6 | Modified total chart time per encounter showed an adjusted between-arm difference of -6.2 15 seconds during month 1 (95% CI, -24.1 to 11.6)",
+      "stats_page": 25,
+      "effect_quote": "Modified total chart time, sec/encounter | Learning curve (month 1) | -6.2 | -24.1 to 11.6 | Modified total chart time per encounter showed an adjusted between-arm difference of -6.2 15 seconds during month 1 (95% CI, -24.1 to 11.6)",
+      "effect_page": 25,
+      "estimate_id": "est_3",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "Modified total chart time, sec/encounter | Learning curve (month 1) | -6.2 | -24.1 to 11.6",
+        25
+       ],
+       [
+        "Modified total chart time per encounter showed an adjusted between-arm difference of -6.2 15 seconds during month 1 (95% CI, -24.1 to 11.6)",
+        12
+       ]
+      ]
+     },
+     {
+      "measure": "Modified total chart time per encounter",
+      "measure_unit": "seconds/encounter",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "duration",
+       "proposed": null
+      },
+      "direction": "down",
+      "subgroup": "full sample",
+      "horizon": "Steady state (months 2 to 3)",
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Table 2, panel Exploratory outcomes: EHR-derived, col Effect estimate, row Modified total chart time, sec/encounter",
+      "outcome": "O2",
+      "estimate": "est_4",
+      "estimand_id": "E3",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 2"
+       }
+      },
+      "arm": "C",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm; no reference statistics printed",
+      "stats_quote": "were assigned 1:1 to Epic's outpatient chart summarization tool or a usual-care 9 control arm over 90 days",
+      "stats_page": 3,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "est_4",
+      "role": "reference",
+      "_quote_parts": []
+     },
+     {
+      "measure": "Modified total chart time per encounter",
+      "measure_unit": "seconds/encounter",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "duration",
+       "proposed": null
+      },
+      "direction": "down",
+      "subgroup": "full sample",
+      "horizon": "Steady state (months 2 to 3)",
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Table 2, panel Exploratory outcomes: EHR-derived, col Effect estimate, row Modified total chart time, sec/encounter",
+      "outcome": "O2",
+      "estimate": "est_4",
+      "estimand_id": "E3",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 2"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "-1.2",
+      "effect_value": -1.2,
+      "effect_type": {
+       "value": "mean_difference",
+       "proposed": null
+      },
+      "effect_units": "seconds",
+      "se": null,
+      "ci_low": -19.0,
+      "ci_high": 16.6,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "_cell_as_printed": "-1.2",
+      "_se_cell_as_printed": "-19.0 to 16.6",
+      "result_notes": "main: Linear mixed model adjusting for baseline covariates — Main table result for steady state horizon.",
+      "stats_quote": "Modified total chart time, sec/encounter | Steady state (months 2 to 3) | -1.2 | -19.0 to 16.6 | and -1.2 seconds during steady state (95% CI, -16 19.0 to 16.6",
+      "stats_page": 25,
+      "effect_quote": "Modified total chart time, sec/encounter | Steady state (months 2 to 3) | -1.2 | -19.0 to 16.6 | and -1.2 seconds during steady state (95% CI, -16 19.0 to 16.6",
+      "effect_page": 25,
+      "estimate_id": "est_4",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "Modified total chart time, sec/encounter | Steady state (months 2 to 3) | -1.2 | -19.0 to 16.6",
+        25
+       ],
+       [
+        "and -1.2 seconds during steady state (95% CI, -16 19.0 to 16.6",
+        12
+       ]
+      ]
+     },
+     {
+      "measure": "Time outside scheduled hours",
+      "measure_unit": "minutes/day",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "duration",
+       "proposed": null
+      },
+      "direction": "down",
+      "subgroup": "full sample",
+      "horizon": "Learning curve (month 1)",
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Table 2, panel Exploratory outcomes: EHR-derived, col Effect estimate, row Time outside scheduled hours, min/day",
+      "outcome": "O3",
+      "estimate": "est_5",
+      "estimand_id": "E4",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 2"
+       }
+      },
+      "arm": "C",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm; no reference statistics printed",
+      "stats_quote": "were assigned 1:1 to Epic's outpatient chart summarization tool or a usual-care 9 control arm over 90 days",
+      "stats_page": 3,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "est_5",
+      "role": "reference",
+      "_quote_parts": []
+     },
+     {
+      "measure": "Time outside scheduled hours",
+      "measure_unit": "minutes/day",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "duration",
+       "proposed": null
+      },
+      "direction": "down",
+      "subgroup": "full sample",
+      "horizon": "Learning curve (month 1)",
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Table 2, panel Exploratory outcomes: EHR-derived, col Effect estimate, row Time outside scheduled hours, min/day",
+      "outcome": "O3",
+      "estimate": "est_5",
+      "estimand_id": "E4",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 2"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "+1.5",
+      "effect_value": 1.5,
+      "effect_type": {
+       "value": "mean_difference",
+       "proposed": null
+      },
+      "effect_units": "minutes",
+      "se": null,
+      "ci_low": -5.9,
+      "ci_high": 9.0,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "_cell_as_printed": "+1.5",
+      "_se_cell_as_printed": "-5.9 to 9.0",
+      "result_notes": "main: Linear mixed model adjusting for baseline covariates — Main table result for learning curve horizon.",
+      "stats_quote": "Time outside scheduled hours, min/day | Learning curve (month 1) | +1.5 | -5.9 to 9.0 | Time outside scheduled hours showed adjusted between-arm differences of +1.5 17 minutes per day during month 1 (95% CI, -5.9 to 9.0)",
+      "stats_page": 12,
+      "effect_quote": "Time outside scheduled hours, min/day | Learning curve (month 1) | +1.5 | -5.9 to 9.0 | Time outside scheduled hours showed adjusted between-arm differences of +1.5 17 minutes per day during month 1 (95% CI, -5.9 to 9.0)",
+      "effect_page": 12,
+      "estimate_id": "est_5",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "Time outside scheduled hours, min/day | Learning curve (month 1) | +1.5 | -5.9 to 9.0",
+        25
+       ],
+       [
+        "Time outside scheduled hours showed adjusted between-arm differences of +1.5 17 minutes per day during month 1 (95% CI, -5.9 to 9.0)",
+        12
+       ]
+      ]
+     },
+     {
+      "measure": "Time outside scheduled hours",
+      "measure_unit": "minutes/day",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "duration",
+       "proposed": null
+      },
+      "direction": "down",
+      "subgroup": "full sample",
+      "horizon": "Steady state (months 2 to 3)",
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Table 2, panel Exploratory outcomes: EHR-derived, col Effect estimate, row Time outside scheduled hours, min/day",
+      "outcome": "O3",
+      "estimate": "est_6",
+      "estimand_id": "E5",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 2"
+       }
+      },
+      "arm": "C",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm; no reference statistics printed",
+      "stats_quote": "were assigned 1:1 to Epic's outpatient chart summarization tool or a usual-care 9 control arm over 90 days",
+      "stats_page": 3,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "est_6",
+      "role": "reference",
+      "_quote_parts": []
+     },
+     {
+      "measure": "Time outside scheduled hours",
+      "measure_unit": "minutes/day",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "duration",
+       "proposed": null
+      },
+      "direction": "down",
+      "subgroup": "full sample",
+      "horizon": "Steady state (months 2 to 3)",
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Table 2, panel Exploratory outcomes: EHR-derived, col Effect estimate, row Time outside scheduled hours, min/day",
+      "outcome": "O3",
+      "estimate": "est_6",
+      "estimand_id": "E5",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 2"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "-0.2",
+      "effect_value": -0.2,
+      "effect_type": {
+       "value": "mean_difference",
+       "proposed": null
+      },
+      "effect_units": "minutes",
+      "se": null,
+      "ci_low": -7.6,
+      "ci_high": 7.2,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "_cell_as_printed": "-0.2",
+      "_se_cell_as_printed": "-7.6 to 7.2",
+      "result_notes": "main: Linear mixed model adjusting for baseline covariates — Main table result for steady state horizon.",
+      "stats_quote": "Time outside scheduled hours, min/day | Steady state (months 2 to 3) | -0.2 | -7.6 to 7.2 | and -0.2 minutes per day during steady 18 state (95% CI, -7.6 to 7.2",
+      "stats_page": 12,
+      "effect_quote": "Time outside scheduled hours, min/day | Steady state (months 2 to 3) | -0.2 | -7.6 to 7.2 | and -0.2 minutes per day during steady 18 state (95% CI, -7.6 to 7.2",
+      "effect_page": 12,
+      "estimate_id": "est_6",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "Time outside scheduled hours, min/day | Steady state (months 2 to 3) | -0.2 | -7.6 to 7.2",
+        25
+       ],
+       [
+        "and -0.2 minutes per day during steady 18 state (95% CI, -7.6 to 7.2",
+        12
+       ]
+      ]
+     },
+     {
+      "measure": "PFI: professional fulfillment",
+      "measure_unit": "0-4 scale",
+      "outcome_class": "subjective",
+      "finding_type": {
+       "value": "secondary_outcome",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": null,
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "full sample",
+      "horizon": "Follow-up",
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Table 2, panel Exploratory outcomes: Self-reported, col Effect estimate, row PFI: professional fulfillment/i1",
+      "outcome": "O4",
+      "estimate": "est_7",
+      "estimand_id": "E6",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 2"
+       }
+      },
+      "arm": "C",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm; no reference statistics printed",
+      "stats_quote": "were assigned 1:1 to Epic's outpatient chart summarization tool or a usual-care 9 control arm over 90 days",
+      "stats_page": 3,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "est_7",
+      "role": "reference",
+      "_quote_parts": []
+     },
+     {
+      "measure": "PFI: professional fulfillment",
+      "measure_unit": "0-4 scale",
+      "outcome_class": "subjective",
+      "finding_type": {
+       "value": "secondary_outcome",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": null,
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "full sample",
+      "horizon": "Follow-up",
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Table 2, panel Exploratory outcomes: Self-reported, col Effect estimate, row PFI: professional fulfillment/i1",
+      "outcome": "O4",
+      "estimate": "est_7",
+      "estimand_id": "E6",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 2"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "+0.04",
+      "effect_value": 0.04,
+      "effect_type": {
+       "value": "mean_difference",
+       "proposed": null
+      },
+      "effect_units": "points",
+      "se": null,
+      "ci_low": -0.16,
+      "ci_high": 0.25,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "_cell_as_printed": "+0.04",
+      "_se_cell_as_printed": "-0.16 to 0.25",
+      "result_notes": "main: Linear mixed model adjusting for baseline covariates — Main table result for professional fulfillment.",
+      "stats_quote": "PFI: professional fulfillment/i1 | Follow-up | +0.04 | -0.16 to 0.25 | Overall professional fulfillment showed little between-arm difference at follow-up (adjusted 1 difference, +0.04; 95% CI, -0.16 to 0.25",
+      "stats_page": 12,
+      "effect_quote": "PFI: professional fulfillment/i1 | Follow-up | +0.04 | -0.16 to 0.25 | Overall professional fulfillment showed little between-arm difference at follow-up (adjusted 1 difference, +0.04; 95% CI, -0.16 to 0.25",
+      "effect_page": 12,
+      "estimate_id": "est_7",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "PFI: professional fulfillment/i1 | Follow-up | +0.04 | -0.16 to 0.25",
+        25
+       ],
+       [
+        "Overall professional fulfillment showed little between-arm difference at follow-up (adjusted 1 difference, +0.04; 95% CI, -0.16 to 0.25",
+        12
+       ]
+      ]
+     },
+     {
+      "measure": "PFI: work exhaustion",
+      "measure_unit": "0-4 scale",
+      "outcome_class": "subjective",
+      "finding_type": {
+       "value": "secondary_outcome",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": null,
+       "proposed": null
+      },
+      "direction": "down",
+      "subgroup": "full sample",
+      "horizon": "Follow-up",
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Table 2, panel Exploratory outcomes: Self-reported, col Effect estimate, row PFI: work exhaustion/i1",
+      "outcome": "O5",
+      "estimate": "est_8",
+      "estimand_id": "E7",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 2"
+       }
+      },
+      "arm": "C",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm; no reference statistics printed",
+      "stats_quote": "were assigned 1:1 to Epic's outpatient chart summarization tool or a usual-care 9 control arm over 90 days",
+      "stats_page": 3,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "est_8",
+      "role": "reference",
+      "_quote_parts": []
+     },
+     {
+      "measure": "PFI: work exhaustion",
+      "measure_unit": "0-4 scale",
+      "outcome_class": "subjective",
+      "finding_type": {
+       "value": "secondary_outcome",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": null,
+       "proposed": null
+      },
+      "direction": "down",
+      "subgroup": "full sample",
+      "horizon": "Follow-up",
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Table 2, panel Exploratory outcomes: Self-reported, col Effect estimate, row PFI: work exhaustion/i1",
+      "outcome": "O5",
+      "estimate": "est_8",
+      "estimand_id": "E7",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 2"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "-0.24",
+      "effect_value": -0.24,
+      "effect_type": {
+       "value": "mean_difference",
+       "proposed": null
+      },
+      "effect_units": "points",
+      "se": null,
+      "ci_low": -0.47,
+      "ci_high": -0.02,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "_cell_as_printed": "-0.24",
+      "_se_cell_as_printed": "-0.47 to -0.02",
+      "result_notes": "main: Linear mixed model adjusting for baseline covariates — Main table result for work exhaustion.",
+      "stats_quote": "PFI: work exhaustion/i1 | Follow-up | -0.24 | -0.47 to -0.02 | as was the work exhaustion subscale (-0.24; 95% CI, -0.47 to -3 0.02",
+      "stats_page": 25,
+      "effect_quote": "PFI: work exhaustion/i1 | Follow-up | -0.24 | -0.47 to -0.02 | as was the work exhaustion subscale (-0.24; 95% CI, -0.47 to -3 0.02",
+      "effect_page": 25,
+      "estimate_id": "est_8",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "PFI: work exhaustion/i1 | Follow-up | -0.24 | -0.47 to -0.02",
+        25
+       ],
+       [
+        "as was the work exhaustion subscale (-0.24; 95% CI, -0.47 to -3 0.02",
+        12
+       ]
+      ]
+     },
+     {
+      "measure": "PFI: interpersonal disengagement",
+      "measure_unit": "0-4 scale",
+      "outcome_class": "subjective",
+      "finding_type": {
+       "value": "secondary_outcome",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": null,
+       "proposed": null
+      },
+      "direction": "down",
+      "subgroup": "full sample",
+      "horizon": "Follow-up",
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Table 2, panel Exploratory outcomes: Self-reported, col Effect estimate, row PFI: interpersonal disengagement/i1",
+      "outcome": "O6",
+      "estimate": "est_9",
+      "estimand_id": "E8",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 2"
+       }
+      },
+      "arm": "C",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm; no reference statistics printed",
+      "stats_quote": "were assigned 1:1 to Epic's outpatient chart summarization tool or a usual-care 9 control arm over 90 days",
+      "stats_page": 3,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "est_9",
+      "role": "reference",
+      "_quote_parts": []
+     },
+     {
+      "measure": "PFI: interpersonal disengagement",
+      "measure_unit": "0-4 scale",
+      "outcome_class": "subjective",
+      "finding_type": {
+       "value": "secondary_outcome",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": null,
+       "proposed": null
+      },
+      "direction": "down",
+      "subgroup": "full sample",
+      "horizon": "Follow-up",
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Table 2, panel Exploratory outcomes: Self-reported, col Effect estimate, row PFI: interpersonal disengagement/i1",
+      "outcome": "O6",
+      "estimate": "est_9",
+      "estimand_id": "E8",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 2"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "-0.15",
+      "effect_value": -0.15,
+      "effect_type": {
+       "value": "mean_difference",
+       "proposed": null
+      },
+      "effect_units": "points",
+      "se": null,
+      "ci_low": -0.34,
+      "ci_high": 0.05,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "_cell_as_printed": "-0.15",
+      "_se_cell_as_printed": "-0.34 to 0.05",
+      "result_notes": "main: Linear mixed model adjusting for baseline covariates — Main table result for interpersonal disengagement.",
+      "stats_quote": "PFI: interpersonal disengagement/i1 | Follow-up | -0.15 | -0.34 to 0.05 | The between-arm difference for interpersonal disengagement was the same directionally, 4 but the CI included zero (-0.15; 95% CI, -0.34 to 0.05",
+      "stats_page": 25,
+      "effect_quote": "PFI: interpersonal disengagement/i1 | Follow-up | -0.15 | -0.34 to 0.05 | The between-arm difference for interpersonal disengagement was the same directionally, 4 but the CI included zero (-0.15; 95% CI, -0.34 to 0.05",
+      "effect_page": 25,
+      "estimate_id": "est_9",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "PFI: interpersonal disengagement/i1 | Follow-up | -0.15 | -0.34 to 0.05",
+        25
+       ],
+       [
+        "The between-arm difference for interpersonal disengagement was the same directionally, 4 but the CI included zero (-0.15; 95% CI, -0.34 to 0.05",
+        12
+       ]
+      ]
+     },
+     {
+      "measure": "PFI: overall burnout",
+      "measure_unit": "0-4 scale",
+      "outcome_class": "subjective",
+      "finding_type": {
+       "value": "secondary_outcome",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": null,
+       "proposed": null
+      },
+      "direction": "down",
+      "subgroup": "full sample",
+      "horizon": "Follow-up",
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Table 2, panel Exploratory outcomes: Self-reported, col Effect estimate, row PFI: overall burnout/i1",
+      "outcome": "O7",
+      "estimate": "est_10",
+      "estimand_id": "E9",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 2"
+       }
+      },
+      "arm": "C",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm; no reference statistics printed",
+      "stats_quote": "were assigned 1:1 to Epic's outpatient chart summarization tool or a usual-care 9 control arm over 90 days",
+      "stats_page": 3,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "est_10",
+      "role": "reference",
+      "_quote_parts": []
+     },
+     {
+      "measure": "PFI: overall burnout",
+      "measure_unit": "0-4 scale",
+      "outcome_class": "subjective",
+      "finding_type": {
+       "value": "secondary_outcome",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": null,
+       "proposed": null
+      },
+      "direction": "down",
+      "subgroup": "full sample",
+      "horizon": "Follow-up",
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Table 2, panel Exploratory outcomes: Self-reported, col Effect estimate, row PFI: overall burnout/i1",
+      "outcome": "O7",
+      "estimate": "est_10",
+      "estimand_id": "E9",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 2"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "-0.20",
+      "effect_value": -0.2,
+      "effect_type": {
+       "value": "mean_difference",
+       "proposed": null
+      },
+      "effect_units": "points",
+      "se": null,
+      "ci_low": -0.38,
+      "ci_high": -0.01,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "_cell_as_printed": "-0.20",
+      "_se_cell_as_printed": "-0.38 to -0.01",
+      "result_notes": "main: Linear mixed model adjusting for baseline covariates — Main table result for overall burnout.",
+      "stats_quote": "PFI: overall burnout/i1 | Follow-up | -0.20 | -0.38 to -0.01 | Overall burnout was lower in the intervention arm (-2 0.20; 95% CI, -0.38 to -0.01)",
+      "stats_page": 25,
+      "effect_quote": "PFI: overall burnout/i1 | Follow-up | -0.20 | -0.38 to -0.01 | Overall burnout was lower in the intervention arm (-2 0.20; 95% CI, -0.38 to -0.01)",
+      "effect_page": 25,
+      "estimate_id": "est_10",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "PFI: overall burnout/i1 | Follow-up | -0.20 | -0.38 to -0.01",
+        25
+       ],
+       [
+        "Overall burnout was lower in the intervention arm (-2 0.20; 95% CI, -0.38 to -0.01)",
+        12
+       ]
+      ]
+     },
+     {
+      "measure": "Feel that pre-charting was efficient and effective",
+      "measure_unit": "5-point scale",
+      "outcome_class": "subjective",
+      "finding_type": {
+       "value": "secondary_outcome",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": null,
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "full sample",
+      "horizon": "Follow-up",
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Table 2, panel Exploratory outcomes: Self-reported, col Effect estimate, row Feel that pre-charting was efficient and effective/i1",
+      "outcome": "O8",
+      "estimate": "est_11",
+      "estimand_id": "E10",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 2"
+       }
+      },
+      "arm": "C",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm; no reference statistics printed",
+      "stats_quote": "were assigned 1:1 to Epic's outpatient chart summarization tool or a usual-care 9 control arm over 90 days",
+      "stats_page": 3,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "est_11",
+      "role": "reference",
+      "_quote_parts": []
+     },
+     {
+      "measure": "Feel that pre-charting was efficient and effective",
+      "measure_unit": "5-point scale",
+      "outcome_class": "subjective",
+      "finding_type": {
+       "value": "secondary_outcome",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": null,
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "full sample",
+      "horizon": "Follow-up",
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Table 2, panel Exploratory outcomes: Self-reported, col Effect estimate, row Feel that pre-charting was efficient and effective/i1",
+      "outcome": "O8",
+      "estimate": "est_11",
+      "estimand_id": "E10",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 2"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "+0.20",
+      "effect_value": 0.2,
+      "effect_type": {
+       "value": "mean_difference",
+       "proposed": null
+      },
+      "effect_units": "points",
+      "se": null,
+      "ci_low": -0.1,
+      "ci_high": 0.51,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "_cell_as_printed": "+0.20",
+      "_se_cell_as_printed": "-0.10 to 0.51",
+      "result_notes": "main: Linear mixed model adjusting for baseline covariates — Main table result for efficiency perception.",
+      "stats_quote": "Feel that pre-charting was efficient and effective/i1 | Follow-up | +0.20 | -0.10 to 0.51 | and +0.20 for agreement that pre-charting was efficient and effective (95% CI, -0.10 to 12 0",
+      "stats_page": 25,
+      "effect_quote": "Feel that pre-charting was efficient and effective/i1 | Follow-up | +0.20 | -0.10 to 0.51 | and +0.20 for agreement that pre-charting was efficient and effective (95% CI, -0.10 to 12 0",
+      "effect_page": 25,
+      "estimate_id": "est_11",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "Feel that pre-charting was efficient and effective/i1 | Follow-up | +0.20 | -0.10 to 0.51",
+        25
+       ],
+       [
+        "and +0.20 for agreement that pre-charting was efficient and effective (95% CI, -0.10 to 12 0",
+        12
+       ]
+      ]
+     },
+     {
+      "measure": "Feel well-prepared for visits",
+      "measure_unit": "5-point scale",
+      "outcome_class": "subjective",
+      "finding_type": {
+       "value": "secondary_outcome",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": null,
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "full sample",
+      "horizon": "Follow-up",
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Table 2, panel Exploratory outcomes: Self-reported, col Effect estimate, row Feel well-prepared for visits/i1",
+      "outcome": "O9",
+      "estimate": "est_12",
+      "estimand_id": "E11",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 2"
+       }
+      },
+      "arm": "C",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm; no reference statistics printed",
+      "stats_quote": "were assigned 1:1 to Epic's outpatient chart summarization tool or a usual-care 9 control arm over 90 days",
+      "stats_page": 3,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "est_12",
+      "role": "reference",
+      "_quote_parts": []
+     },
+     {
+      "measure": "Feel well-prepared for visits",
+      "measure_unit": "5-point scale",
+      "outcome_class": "subjective",
+      "finding_type": {
+       "value": "secondary_outcome",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": null,
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "full sample",
+      "horizon": "Follow-up",
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Table 2, panel Exploratory outcomes: Self-reported, col Effect estimate, row Feel well-prepared for visits/i1",
+      "outcome": "O9",
+      "estimate": "est_12",
+      "estimand_id": "E11",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 2"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "-0.04",
+      "effect_value": -0.04,
+      "effect_type": {
+       "value": "mean_difference",
+       "proposed": null
+      },
+      "effect_units": "points",
+      "se": null,
+      "ci_low": -0.33,
+      "ci_high": 0.25,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "_cell_as_printed": "-0.04",
+      "_se_cell_as_printed": "-0.33 to 0.25",
+      "result_notes": "main: Linear mixed model adjusting for baseline covariates — Main table result for preparedness perception.",
+      "stats_quote": "Feel well-prepared for visits/i1 | Follow-up | -0.04 | -0.33 to 0.25 | -0.04 for feeling well-prepared for visits (95% CI, -0.33 to 10 0.25)",
+      "stats_page": 25,
+      "effect_quote": "Feel well-prepared for visits/i1 | Follow-up | -0.04 | -0.33 to 0.25 | -0.04 for feeling well-prepared for visits (95% CI, -0.33 to 10 0.25)",
+      "effect_page": 25,
+      "estimate_id": "est_12",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "Feel well-prepared for visits/i1 | Follow-up | -0.04 | -0.33 to 0.25",
+        25
+       ],
+       [
+        "-0.04 for feeling well-prepared for visits (95% CI, -0.33 to 10 0.25)",
+        12
+       ]
+      ]
+     },
+     {
+      "measure": "Pre-charting prevents lookup",
+      "measure_unit": "5-point scale",
+      "outcome_class": "subjective",
+      "finding_type": {
+       "value": "secondary_outcome",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": null,
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "full sample",
+      "horizon": "Follow-up",
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Table 2, panel Exploratory outcomes: Self-reported, col Effect estimate, row Pre-charting prevents lookup/i1",
+      "outcome": "O10",
+      "estimate": "est_13",
+      "estimand_id": "E12",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 2"
+       }
+      },
+      "arm": "C",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm; no reference statistics printed",
+      "stats_quote": "were assigned 1:1 to Epic's outpatient chart summarization tool or a usual-care 9 control arm over 90 days",
+      "stats_page": 3,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "est_13",
+      "role": "reference",
+      "_quote_parts": []
+     },
+     {
+      "measure": "Pre-charting prevents lookup",
+      "measure_unit": "5-point scale",
+      "outcome_class": "subjective",
+      "finding_type": {
+       "value": "secondary_outcome",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": null,
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "full sample",
+      "horizon": "Follow-up",
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Table 2, panel Exploratory outcomes: Self-reported, col Effect estimate, row Pre-charting prevents lookup/i1",
+      "outcome": "O10",
+      "estimate": "est_13",
+      "estimand_id": "E12",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 2"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "-0.13",
+      "effect_value": -0.13,
+      "effect_type": {
+       "value": "mean_difference",
+       "proposed": null
+      },
+      "effect_units": "points",
+      "se": null,
+      "ci_low": -0.33,
+      "ci_high": 0.08,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "_cell_as_printed": "-0.13",
+      "_se_cell_as_printed": "-0.33 to 0.08",
+      "result_notes": "main: Linear mixed model adjusting for baseline covariates — Main table result for lookup prevention perception.",
+      "stats_quote": "Pre-charting prevents lookup/i1 | Follow-up | -0.13 | -0.33 to 0.08 | -0.13 for agreement that pre-charting prevents lookup during visits (95% CI, -0.33 to 11 0.08)",
+      "stats_page": 25,
+      "effect_quote": "Pre-charting prevents lookup/i1 | Follow-up | -0.13 | -0.33 to 0.08 | -0.13 for agreement that pre-charting prevents lookup during visits (95% CI, -0.33 to 11 0.08)",
+      "effect_page": 25,
+      "estimate_id": "est_13",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "Pre-charting prevents lookup/i1 | Follow-up | -0.13 | -0.33 to 0.08",
+        25
+       ],
+       [
+        "-0.13 for agreement that pre-charting prevents lookup during visits (95% CI, -0.33 to 11 0.08)",
+        12
+       ]
+      ]
+     },
+     {
+      "measure": "Proportion of generated summaries interacted with",
+      "measure_unit": "percentage",
+      "outcome_class": "behaviour",
+      "finding_type": {
+       "value": "adoption_usage",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": null,
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "full sample",
+      "horizon": "Month 1",
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Figure 2, panel A. Summary interaction, as % of summaries generated, col Summaries interacted with (total), row Period 1",
+      "outcome": "O11",
+      "estimate": "est_14",
+      "estimand_id": "E13",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Figure 2"
+       }
+      },
+      "arm": "C2",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm; no reference statistics printed",
+      "stats_quote": "Descriptive statistics included interaction and usage of the tool.",
+      "stats_page": 3,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "est_14",
+      "role": "reference",
+      "_quote_parts": []
+     },
+     {
+      "measure": "Proportion of generated summaries interacted with",
+      "measure_unit": "percentage",
+      "outcome_class": "behaviour",
+      "finding_type": {
+       "value": "adoption_usage",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": null,
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "full sample",
+      "horizon": "Month 1",
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": true,
+      "source": "Figure 2, panel A. Summary interaction, as % of summaries generated, col Summaries interacted with (total), row Period 1",
+      "outcome": "O11",
+      "estimate": "est_14",
+      "estimand_id": "E13",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Figure 2"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C2",
+      "contrast_type": {
+       "value": "other",
+       "proposed": "descriptive"
+      },
+      "estimand_type": "not_applicable",
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "21.5%",
+      "effect_value": 21.5,
+      "effect_type": {
+       "value": "other",
+       "proposed": "proportion"
+      },
+      "effect_units": "percent",
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "_cell_as_printed": "21.5%",
+      "_se_cell_as_printed": null,
+      "result_notes": "main: Proportion of generated summaries interacted with — Primary summary descriptive statistic for month 1.",
+      "stats_quote": "Figure 2: Summaries interacted with (total) Period 1: 21.5%; Manually generated summaries Period 1: 16.3%; Auto-generated summaries interacted with Period 1: 5.2%; Generated Period 1: 21,847; Clinicians using tool at least once Period 1: 88.7% | The proportion of generated summaries interacted with 8 declined from 21.5% in month 1",
+      "stats_page": 32,
+      "effect_quote": "Figure 2: Summaries interacted with (total) Period 1: 21.5%; Manually generated summaries Period 1: 16.3%; Auto-generated summaries interacted with Period 1: 5.2%; Generated Period 1: 21,847; Clinicians using tool at least once Period 1: 88.7% | The proportion of generated summaries interacted with 8 declined from 21.5% in month 1",
+      "effect_page": 32,
+      "estimate_id": "est_14",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "Figure 2: Summaries interacted with (total) Period 1: 21.5%; Manually generated summaries Period 1: 16.3%; Auto-generated summaries interacted with Period 1: 5.2%; Generated Period 1: 21,847; Clinicians using tool at least once Period 1: 88.7%",
+        32
+       ],
+       [
+        "The proportion of generated summaries interacted with 8 declined from 21.5% in month 1",
+        11
+       ]
+      ]
+     },
+     {
+      "measure": "Proportion of generated summaries interacted with",
+      "measure_unit": "percentage",
+      "outcome_class": "behaviour",
+      "finding_type": {
+       "value": "adoption_usage",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": null,
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "full sample",
+      "horizon": "Month 2",
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Figure 2, panel A. Summary interaction, as % of summaries generated, col Summaries interacted with (total), row Period 2",
+      "outcome": "O11",
+      "estimate": "est_15",
+      "estimand_id": "E14",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Figure 2"
+       }
+      },
+      "arm": "C2",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm; no reference statistics printed",
+      "stats_quote": "Descriptive statistics included interaction and usage of the tool.",
+      "stats_page": 3,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "est_15",
+      "role": "reference",
+      "_quote_parts": []
+     },
+     {
+      "measure": "Proportion of generated summaries interacted with",
+      "measure_unit": "percentage",
+      "outcome_class": "behaviour",
+      "finding_type": {
+       "value": "adoption_usage",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": null,
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "full sample",
+      "horizon": "Month 2",
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": true,
+      "source": "Figure 2, panel A. Summary interaction, as % of summaries generated, col Summaries interacted with (total), row Period 2",
+      "outcome": "O11",
+      "estimate": "est_15",
+      "estimand_id": "E14",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Figure 2"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C2",
+      "contrast_type": {
+       "value": "other",
+       "proposed": "descriptive"
+      },
+      "estimand_type": "not_applicable",
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "12.0%",
+      "effect_value": 12.0,
+      "effect_type": {
+       "value": "other",
+       "proposed": "proportion"
+      },
+      "effect_units": "percent",
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "_cell_as_printed": "12.0%",
+      "_se_cell_as_printed": null,
+      "result_notes": "main: Proportion of generated summaries interacted with — Primary summary descriptive statistic for month 2.",
+      "stats_quote": "Figure 2: Summaries interacted with (total) Period 2: 12.0%; Manually generated summaries Period 2: 7.5%; Auto-generated summaries interacted with Period 2: 4.5%; Generated Period 2: 22,706; Clinicians using tool at least once Period 2: 77.5% | to 12.0% in month 2",
+      "stats_page": 32,
+      "effect_quote": "Figure 2: Summaries interacted with (total) Period 2: 12.0%; Manually generated summaries Period 2: 7.5%; Auto-generated summaries interacted with Period 2: 4.5%; Generated Period 2: 22,706; Clinicians using tool at least once Period 2: 77.5% | to 12.0% in month 2",
+      "effect_page": 32,
+      "estimate_id": "est_15",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "Figure 2: Summaries interacted with (total) Period 2: 12.0%; Manually generated summaries Period 2: 7.5%; Auto-generated summaries interacted with Period 2: 4.5%; Generated Period 2: 22,706; Clinicians using tool at least once Period 2: 77.5%",
+        32
+       ],
+       [
+        "to 12.0% in month 2",
+        11
+       ]
+      ]
+     },
+     {
+      "measure": "Proportion of generated summaries interacted with",
+      "measure_unit": "percentage",
+      "outcome_class": "behaviour",
+      "finding_type": {
+       "value": "adoption_usage",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": null,
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "full sample",
+      "horizon": "Month 3",
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Figure 2, panel A. Summary interaction, as % of summaries generated, col Summaries interacted with (total), row Period 3",
+      "outcome": "O11",
+      "estimate": "est_16",
+      "estimand_id": "E15",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Figure 2"
+       }
+      },
+      "arm": "C2",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm; no reference statistics printed",
+      "stats_quote": "Descriptive statistics included interaction and usage of the tool.",
+      "stats_page": 3,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "est_16",
+      "role": "reference",
+      "_quote_parts": []
+     },
+     {
+      "measure": "Proportion of generated summaries interacted with",
+      "measure_unit": "percentage",
+      "outcome_class": "behaviour",
+      "finding_type": {
+       "value": "adoption_usage",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": null,
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "full sample",
+      "horizon": "Month 3",
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": true,
+      "source": "Figure 2, panel A. Summary interaction, as % of summaries generated, col Summaries interacted with (total), row Period 3",
+      "outcome": "O11",
+      "estimate": "est_16",
+      "estimand_id": "E15",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Figure 2"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C2",
+      "contrast_type": {
+       "value": "other",
+       "proposed": "descriptive"
+      },
+      "estimand_type": "not_applicable",
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "10.5%",
+      "effect_value": 10.5,
+      "effect_type": {
+       "value": "other",
+       "proposed": "proportion"
+      },
+      "effect_units": "percent",
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "_cell_as_printed": "10.5%",
+      "_se_cell_as_printed": null,
+      "result_notes": "main: Proportion of generated summaries interacted with — Primary summary descriptive statistic for month 3.",
+      "stats_quote": "Figure 2: Summaries interacted with (total) Period 3: 10.5%; Manually generated summaries Period 3: 6.2%; Auto-generated summaries interacted with Period 3: 4.4%; Generated Period 3: 29,921; Clinicians using tool at least once Period 3: 66.2% | and 10.5% in month 3",
+      "stats_page": 32,
+      "effect_quote": "Figure 2: Summaries interacted with (total) Period 3: 10.5%; Manually generated summaries Period 3: 6.2%; Auto-generated summaries interacted with Period 3: 4.4%; Generated Period 3: 29,921; Clinicians using tool at least once Period 3: 66.2% | and 10.5% in month 3",
+      "effect_page": 32,
+      "estimate_id": "est_16",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "Figure 2: Summaries interacted with (total) Period 3: 10.5%; Manually generated summaries Period 3: 6.2%; Auto-generated summaries interacted with Period 3: 4.4%; Generated Period 3: 29,921; Clinicians using tool at least once Period 3: 66.2%",
+        32
+       ],
+       [
+        "and 10.5% in month 3",
+        11
+       ]
+      ]
+     },
+     {
+      "measure": "Proportion of clinicians using the tool at least once per month",
+      "measure_unit": "percentage",
+      "outcome_class": "behaviour",
+      "finding_type": {
+       "value": "adoption_usage",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": null,
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "full sample",
+      "horizon": "Month 1",
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Figure 2, panel B. Percentage of clinicians using the tool at least once, col Clinicians using tool at least once, row Period 1",
+      "outcome": "O12",
+      "estimate": "est_17",
+      "estimand_id": "E16",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Figure 2"
+       }
+      },
+      "arm": "C2",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm; no reference statistics printed",
+      "stats_quote": "Descriptive statistics included interaction and usage of the tool.",
+      "stats_page": 3,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "est_17",
+      "role": "reference",
+      "_quote_parts": []
+     },
+     {
+      "measure": "Proportion of clinicians using the tool at least once per month",
+      "measure_unit": "percentage",
+      "outcome_class": "behaviour",
+      "finding_type": {
+       "value": "adoption_usage",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": null,
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "full sample",
+      "horizon": "Month 1",
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": true,
+      "source": "Figure 2, panel B. Percentage of clinicians using the tool at least once, col Clinicians using tool at least once, row Period 1",
+      "outcome": "O12",
+      "estimate": "est_17",
+      "estimand_id": "E16",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Figure 2"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C2",
+      "contrast_type": {
+       "value": "other",
+       "proposed": "descriptive"
+      },
+      "estimand_type": "not_applicable",
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "88.7%",
+      "effect_value": 88.7,
+      "effect_type": {
+       "value": "other",
+       "proposed": "proportion"
+      },
+      "effect_units": "percent",
+      "se": null,
+      "ci_low": 82.5,
+      "ci_high": 92.9,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "_cell_as_printed": "88.7%",
+      "_se_cell_as_printed": null,
+      "result_notes": "main: Proportion of clinicians using tool — Primary clinician usage descriptive statistic for month 1.",
+      "stats_quote": "Figure 2: Summaries interacted with (total) Period 1: 21.5%; Manually generated summaries Period 1: 16.3%; Auto-generated summaries interacted with Period 1: 5.2%; Generated Period 1: 21,847; Clinicians using tool at least once Period 1: 88.7% | 88.7% (95% CI, 82.5 to 92.9) in month 1",
+      "stats_page": 32,
+      "effect_quote": "Figure 2: Summaries interacted with (total) Period 1: 21.5%; Manually generated summaries Period 1: 16.3%; Auto-generated summaries interacted with Period 1: 5.2%; Generated Period 1: 21,847; Clinicians using tool at least once Period 1: 88.7% | 88.7% (95% CI, 82.5 to 92.9) in month 1",
+      "effect_page": 32,
+      "estimate_id": "est_17",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "Figure 2: Summaries interacted with (total) Period 1: 21.5%; Manually generated summaries Period 1: 16.3%; Auto-generated summaries interacted with Period 1: 5.2%; Generated Period 1: 21,847; Clinicians using tool at least once Period 1: 88.7%",
+        32
+       ],
+       [
+        "88.7% (95% CI, 82.5 to 92.9) in month 1",
+        11
+       ]
+      ]
+     },
+     {
+      "measure": "Proportion of clinicians using the tool at least once per month",
+      "measure_unit": "percentage",
+      "outcome_class": "behaviour",
+      "finding_type": {
+       "value": "adoption_usage",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": null,
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "full sample",
+      "horizon": "Month 2",
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Figure 2, panel B. Percentage of clinicians using the tool at least once, col Clinicians using tool at least once, row Period 2",
+      "outcome": "O12",
+      "estimate": "est_18",
+      "estimand_id": "E17",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Figure 2"
+       }
+      },
+      "arm": "C2",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm; no reference statistics printed",
+      "stats_quote": "Descriptive statistics included interaction and usage of the tool.",
+      "stats_page": 3,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "est_18",
+      "role": "reference",
+      "_quote_parts": []
+     },
+     {
+      "measure": "Proportion of clinicians using the tool at least once per month",
+      "measure_unit": "percentage",
+      "outcome_class": "behaviour",
+      "finding_type": {
+       "value": "adoption_usage",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": null,
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "full sample",
+      "horizon": "Month 2",
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": true,
+      "source": "Figure 2, panel B. Percentage of clinicians using the tool at least once, col Clinicians using tool at least once, row Period 2",
+      "outcome": "O12",
+      "estimate": "est_18",
+      "estimand_id": "E17",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Figure 2"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C2",
+      "contrast_type": {
+       "value": "other",
+       "proposed": "descriptive"
+      },
+      "estimand_type": "not_applicable",
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "77.5%",
+      "effect_value": 77.5,
+      "effect_type": {
+       "value": "other",
+       "proposed": "proportion"
+      },
+      "effect_units": "percent",
+      "se": null,
+      "ci_low": 69.9,
+      "ci_high": 83.6,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "_cell_as_printed": "77.5%",
+      "_se_cell_as_printed": null,
+      "result_notes": "main: Proportion of clinicians using tool — Primary clinician usage descriptive statistic for month 2.",
+      "stats_quote": "Figure 2: Summaries interacted with (total) Period 2: 12.0%; Manually generated summaries Period 2: 7.5%; Auto-generated summaries interacted with Period 2: 4.5%; Generated Period 2: 22,706; Clinicians using tool at least once Period 2: 77.5% | to 77.5% (95% CI, 69.9 to 83.6) in month 2",
+      "stats_page": 32,
+      "effect_quote": "Figure 2: Summaries interacted with (total) Period 2: 12.0%; Manually generated summaries Period 2: 7.5%; Auto-generated summaries interacted with Period 2: 4.5%; Generated Period 2: 22,706; Clinicians using tool at least once Period 2: 77.5% | to 77.5% (95% CI, 69.9 to 83.6) in month 2",
+      "effect_page": 32,
+      "estimate_id": "est_18",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "Figure 2: Summaries interacted with (total) Period 2: 12.0%; Manually generated summaries Period 2: 7.5%; Auto-generated summaries interacted with Period 2: 4.5%; Generated Period 2: 22,706; Clinicians using tool at least once Period 2: 77.5%",
+        32
+       ],
+       [
+        "to 77.5% (95% CI, 69.9 to 83.6) in month 2",
+        11
+       ]
+      ]
+     },
+     {
+      "measure": "Proportion of clinicians using the tool at least once per month",
+      "measure_unit": "percentage",
+      "outcome_class": "behaviour",
+      "finding_type": {
+       "value": "adoption_usage",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": null,
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "full sample",
+      "horizon": "Month 3",
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Figure 2, panel B. Percentage of clinicians using the tool at least once, col Clinicians using tool at least once, row Period 3",
+      "outcome": "O12",
+      "estimate": "est_19",
+      "estimand_id": "E18",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Figure 2"
+       }
+      },
+      "arm": "C2",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm; no reference statistics printed",
+      "stats_quote": "Descriptive statistics included interaction and usage of the tool.",
+      "stats_page": 3,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "est_19",
+      "role": "reference",
+      "_quote_parts": []
+     },
+     {
+      "measure": "Proportion of clinicians using the tool at least once per month",
+      "measure_unit": "percentage",
+      "outcome_class": "behaviour",
+      "finding_type": {
+       "value": "adoption_usage",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": null,
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "full sample",
+      "horizon": "Month 3",
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": true,
+      "source": "Figure 2, panel B. Percentage of clinicians using the tool at least once, col Clinicians using tool at least once, row Period 3",
+      "outcome": "O12",
+      "estimate": "est_19",
+      "estimand_id": "E18",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Figure 2"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C2",
+      "contrast_type": {
+       "value": "other",
+       "proposed": "descriptive"
+      },
+      "estimand_type": "not_applicable",
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "66.2%",
+      "effect_value": 66.2,
+      "effect_type": {
+       "value": "other",
+       "proposed": "proportion"
+      },
+      "effect_units": "percent",
+      "se": null,
+      "ci_low": 58.1,
+      "ci_high": 73.5,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "_cell_as_printed": "66.2%",
+      "_se_cell_as_printed": null,
+      "result_notes": "main: Proportion of clinicians using tool — Primary clinician usage descriptive statistic for month 3.",
+      "stats_quote": "Figure 2: Summaries interacted with (total) Period 3: 10.5%; Manually generated summaries Period 3: 6.2%; Auto-generated summaries interacted with Period 3: 4.4%; Generated Period 3: 29,921; Clinicians using tool at least once Period 3: 66.2% | and 66.2% 11 (95% CI, 58.1 to 73.5) in month 3",
+      "stats_page": 32,
+      "effect_quote": "Figure 2: Summaries interacted with (total) Period 3: 10.5%; Manually generated summaries Period 3: 6.2%; Auto-generated summaries interacted with Period 3: 4.4%; Generated Period 3: 29,921; Clinicians using tool at least once Period 3: 66.2% | and 66.2% 11 (95% CI, 58.1 to 73.5) in month 3",
+      "effect_page": 32,
+      "estimate_id": "est_19",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "Figure 2: Summaries interacted with (total) Period 3: 10.5%; Manually generated summaries Period 3: 6.2%; Auto-generated summaries interacted with Period 3: 4.4%; Generated Period 3: 29,921; Clinicians using tool at least once Period 3: 66.2%",
+        32
+       ],
+       [
+        "and 66.2% 11 (95% CI, 58.1 to 73.5) in month 3",
+        11
+       ]
+      ]
+     },
+     {
+      "measure": "Copy rate among interacted-with summaries",
+      "measure_unit": "percentage",
+      "outcome_class": "behaviour",
+      "finding_type": {
+       "value": "adoption_usage",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": null,
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "full sample",
+      "horizon": "Month 1",
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Figure 2, panel C. Copy rate among summaries interacted with, col Copied summaries as % of summaries interacted with, row Period 1",
+      "outcome": "O13",
+      "estimate": "est_20",
+      "estimand_id": "E19",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Figure 2"
+       }
+      },
+      "arm": "C2",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm; no reference statistics printed",
+      "stats_quote": "Descriptive statistics included interaction and usage of the tool.",
+      "stats_page": 3,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "est_20",
+      "role": "reference",
+      "_quote_parts": []
+     },
+     {
+      "measure": "Copy rate among interacted-with summaries",
+      "measure_unit": "percentage",
+      "outcome_class": "behaviour",
+      "finding_type": {
+       "value": "adoption_usage",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": null,
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "full sample",
+      "horizon": "Month 1",
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": true,
+      "source": "Figure 2, panel C. Copy rate among summaries interacted with, col Copied summaries as % of summaries interacted with, row Period 1",
+      "outcome": "O13",
+      "estimate": "est_20",
+      "estimand_id": "E19",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Figure 2"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C2",
+      "contrast_type": {
+       "value": "other",
+       "proposed": "descriptive"
+      },
+      "estimand_type": "not_applicable",
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "17.7%",
+      "effect_value": 17.7,
+      "effect_type": {
+       "value": "other",
+       "proposed": "proportion"
+      },
+      "effect_units": "percent",
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "_cell_as_printed": "17.7%",
+      "_se_cell_as_printed": null,
+      "result_notes": "main: Copy rate among interacted summaries — Primary copy rate descriptive statistic for month 1.",
+      "stats_quote": "Figure 2: Summaries interacted with (total) Period 1: 21.5%; Manually generated summaries Period 1: 16.3%; Auto-generated summaries interacted with Period 1: 5.2%; Generated Period 1: 21,847; Clinicians using tool at least once Period 1: 88.7% | from 17.7% in month 1",
+      "stats_page": 32,
+      "effect_quote": "Figure 2: Summaries interacted with (total) Period 1: 21.5%; Manually generated summaries Period 1: 16.3%; Auto-generated summaries interacted with Period 1: 5.2%; Generated Period 1: 21,847; Clinicians using tool at least once Period 1: 88.7% | from 17.7% in month 1",
+      "effect_page": 32,
+      "estimate_id": "est_20",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "Figure 2: Summaries interacted with (total) Period 1: 21.5%; Manually generated summaries Period 1: 16.3%; Auto-generated summaries interacted with Period 1: 5.2%; Generated Period 1: 21,847; Clinicians using tool at least once Period 1: 88.7%",
+        32
+       ],
+       [
+        "from 17.7% in month 1",
+        11
+       ]
+      ]
+     },
+     {
+      "measure": "Copy rate among interacted-with summaries",
+      "measure_unit": "percentage",
+      "outcome_class": "behaviour",
+      "finding_type": {
+       "value": "adoption_usage",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": null,
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "full sample",
+      "horizon": "Month 2",
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Figure 2, panel C. Copy rate among summaries interacted with, col Copied summaries as % of summaries interacted with, row Period 2",
+      "outcome": "O13",
+      "estimate": "est_21",
+      "estimand_id": "E20",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Figure 2"
+       }
+      },
+      "arm": "C2",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm; no reference statistics printed",
+      "stats_quote": "Descriptive statistics included interaction and usage of the tool.",
+      "stats_page": 3,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "est_21",
+      "role": "reference",
+      "_quote_parts": []
+     },
+     {
+      "measure": "Copy rate among interacted-with summaries",
+      "measure_unit": "percentage",
+      "outcome_class": "behaviour",
+      "finding_type": {
+       "value": "adoption_usage",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": null,
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "full sample",
+      "horizon": "Month 2",
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": true,
+      "source": "Figure 2, panel C. Copy rate among summaries interacted with, col Copied summaries as % of summaries interacted with, row Period 2",
+      "outcome": "O13",
+      "estimate": "est_21",
+      "estimand_id": "E20",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Figure 2"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C2",
+      "contrast_type": {
+       "value": "other",
+       "proposed": "descriptive"
+      },
+      "estimand_type": "not_applicable",
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "24.9%",
+      "effect_value": 24.9,
+      "effect_type": {
+       "value": "other",
+       "proposed": "proportion"
+      },
+      "effect_units": "percent",
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "_cell_as_printed": "24.9%",
+      "_se_cell_as_printed": null,
+      "result_notes": "main: Copy rate among interacted summaries — Primary copy rate descriptive statistic for month 2.",
+      "stats_quote": "Figure 2: Summaries interacted with (total) Period 2: 12.0%; Manually generated summaries Period 2: 7.5%; Auto-generated summaries interacted with Period 2: 4.5%; Generated Period 2: 22,706; Clinicians using tool at least once Period 2: 77.5% | to 24.9% in month 2",
+      "stats_page": 32,
+      "effect_quote": "Figure 2: Summaries interacted with (total) Period 2: 12.0%; Manually generated summaries Period 2: 7.5%; Auto-generated summaries interacted with Period 2: 4.5%; Generated Period 2: 22,706; Clinicians using tool at least once Period 2: 77.5% | to 24.9% in month 2",
+      "effect_page": 32,
+      "estimate_id": "est_21",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "Figure 2: Summaries interacted with (total) Period 2: 12.0%; Manually generated summaries Period 2: 7.5%; Auto-generated summaries interacted with Period 2: 4.5%; Generated Period 2: 22,706; Clinicians using tool at least once Period 2: 77.5%",
+        32
+       ],
+       [
+        "to 24.9% in month 2",
+        11
+       ]
+      ]
+     },
+     {
+      "measure": "Copy rate among interacted-with summaries",
+      "measure_unit": "percentage",
+      "outcome_class": "behaviour",
+      "finding_type": {
+       "value": "adoption_usage",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": null,
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "full sample",
+      "horizon": "Month 3",
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Figure 2, panel C. Copy rate among summaries interacted with, col Copied summaries as % of summaries interacted with, row Period 3",
+      "outcome": "O13",
+      "estimate": "est_22",
+      "estimand_id": "E21",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Figure 2"
+       }
+      },
+      "arm": "C2",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm; no reference statistics printed",
+      "stats_quote": "Descriptive statistics included interaction and usage of the tool.",
+      "stats_page": 3,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "est_22",
+      "role": "reference",
+      "_quote_parts": []
+     },
+     {
+      "measure": "Copy rate among interacted-with summaries",
+      "measure_unit": "percentage",
+      "outcome_class": "behaviour",
+      "finding_type": {
+       "value": "adoption_usage",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": null,
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "full sample",
+      "horizon": "Month 3",
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": true,
+      "source": "Figure 2, panel C. Copy rate among summaries interacted with, col Copied summaries as % of summaries interacted with, row Period 3",
+      "outcome": "O13",
+      "estimate": "est_22",
+      "estimand_id": "E21",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Figure 2"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C2",
+      "contrast_type": {
+       "value": "other",
+       "proposed": "descriptive"
+      },
+      "estimand_type": "not_applicable",
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "27.3%",
+      "effect_value": 27.3,
+      "effect_type": {
+       "value": "other",
+       "proposed": "proportion"
+      },
+      "effect_units": "percent",
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "_cell_as_printed": "27.3%",
+      "_se_cell_as_printed": null,
+      "result_notes": "main: Copy rate among interacted summaries — Primary copy rate descriptive statistic for month 3.",
+      "stats_quote": "Figure 2: Summaries interacted with (total) Period 3: 10.5%; Manually generated summaries Period 3: 6.2%; Auto-generated summaries interacted with Period 3: 4.4%; Generated Period 3: 29,921; Clinicians using tool at least once Period 3: 66.2% | and 27.3% in month 14 3 (Figure 2C",
+      "stats_page": 32,
+      "effect_quote": "Figure 2: Summaries interacted with (total) Period 3: 10.5%; Manually generated summaries Period 3: 6.2%; Auto-generated summaries interacted with Period 3: 4.4%; Generated Period 3: 29,921; Clinicians using tool at least once Period 3: 66.2% | and 27.3% in month 14 3 (Figure 2C",
+      "effect_page": 32,
+      "estimate_id": "est_22",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "Figure 2: Summaries interacted with (total) Period 3: 10.5%; Manually generated summaries Period 3: 6.2%; Auto-generated summaries interacted with Period 3: 4.4%; Generated Period 3: 29,921; Clinicians using tool at least once Period 3: 66.2%",
+        32
+       ],
+       [
+        "and 27.3% in month 14 3 (Figure 2C",
+        11
+       ]
+      ]
+     },
+     {
+      "measure": "System usability scale (SUS)",
+      "measure_unit": "0-100 score",
+      "outcome_class": "subjective",
+      "finding_type": {
+       "value": "secondary_outcome",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": null,
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "text",
+      "outcome": "O14",
+      "estimate": "est_23",
+      "estimand_id": "E22",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from text"
+       }
+      },
+      "arm": "C2",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm; no reference statistics printed",
+      "stats_quote": "Descriptive statistics included interaction and usage of the tool.",
+      "stats_page": 3,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "est_23",
+      "role": "reference",
+      "_quote_parts": []
+     },
+     {
+      "measure": "System usability scale (SUS)",
+      "measure_unit": "0-100 score",
+      "outcome_class": "subjective",
+      "finding_type": {
+       "value": "secondary_outcome",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": null,
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "text",
+      "outcome": "O14",
+      "estimate": "est_23",
+      "estimand_id": "E22",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from text"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C2",
+      "contrast_type": {
+       "value": "other",
+       "proposed": "descriptive"
+      },
+      "estimand_type": "not_applicable",
+      "n": 116,
+      "n_obs": null,
+      "mean": 74.1,
+      "sd": 16.3,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
+      "result_notes": "main: Mean system usability scale score — Mean SUS score reported in the text.",
+      "stats_quote": "The SUS produced a mean total score of 74.1 (SD, 16.3; n=116).",
+      "stats_page": 12,
+      "effect_quote": "The SUS produced a mean total score of 74.1 (SD, 16.3; n=116).",
+      "effect_page": 12,
+      "estimate_id": "est_23",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "The SUS produced a mean total score of 74.1 (SD, 16.3; n=116).",
+        12
+       ]
+      ]
+     },
+     {
+      "measure": "Net promoter score (NPS)",
+      "measure_unit": "score (-100 to 100)",
+      "outcome_class": "subjective",
+      "finding_type": {
+       "value": "secondary_outcome",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": null,
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Figure 3, panel Net Promoter Score (NPS) (n = 118)",
+      "outcome": "O15",
+      "estimate": "est_24",
+      "estimand_id": "E23",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Figure 3"
+       }
+      },
+      "arm": "C2",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm; no reference statistics printed",
+      "stats_quote": "Descriptive statistics included interaction and usage of the tool.",
+      "stats_page": 3,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "est_24",
+      "role": "reference",
+      "_quote_parts": []
+     },
+     {
+      "measure": "Net promoter score (NPS)",
+      "measure_unit": "score (-100 to 100)",
+      "outcome_class": "subjective",
+      "finding_type": {
+       "value": "secondary_outcome",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": null,
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": true,
+      "source": "Figure 3, panel Net Promoter Score (NPS) (n = 118)",
+      "outcome": "O15",
+      "estimate": "est_24",
+      "estimand_id": "E23",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Figure 3"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C2",
+      "contrast_type": {
+       "value": "other",
+       "proposed": "descriptive"
+      },
+      "estimand_type": "not_applicable",
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "-22",
+      "effect_value": -22,
+      "effect_type": {
+       "value": "other",
+       "proposed": "score"
+      },
+      "effect_units": "points",
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "_cell_as_printed": "NPS: -22",
+      "_se_cell_as_printed": null,
+      "result_notes": "main: Net promoter score derived from likelihood to recommend — NPS value from the survey results.",
+      "stats_quote": "Figure 3: NPS: -22 | yielding an NPS of -22",
+      "stats_page": 13,
+      "effect_quote": "Figure 3: NPS: -22 | yielding an NPS of -22",
+      "effect_page": 13,
+      "estimate_id": "est_24",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "Figure 3: NPS: -22",
+        33
+       ],
+       [
+        "yielding an NPS of -22",
+        13
+       ]
+      ]
+     },
+     {
+      "measure": "Perceived frequency of bias",
+      "measure_unit": "5-point scale",
+      "outcome_class": "subjective",
+      "finding_type": {
+       "value": "secondary_outcome",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": null,
+       "proposed": null
+      },
+      "direction": "down",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "text",
+      "outcome": "O16",
+      "estimate": "est_25",
+      "estimand_id": "E24",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from text"
+       }
+      },
+      "arm": "C2",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm; no reference statistics printed",
+      "stats_quote": "Descriptive statistics included interaction and usage of the tool.",
+      "stats_page": 3,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "est_25",
+      "role": "reference",
+      "_quote_parts": []
+     },
+     {
+      "measure": "Perceived frequency of bias",
+      "measure_unit": "5-point scale",
+      "outcome_class": "subjective",
+      "finding_type": {
+       "value": "secondary_outcome",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": null,
+       "proposed": null
+      },
+      "direction": "down",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "text",
+      "outcome": "O16",
+      "estimate": "est_25",
+      "estimand_id": "E24",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from text"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C2",
+      "contrast_type": {
+       "value": "other",
+       "proposed": "descriptive"
+      },
+      "estimand_type": "not_applicable",
+      "n": 118,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "79.7%",
+      "effect_value": 79.7,
+      "effect_type": {
+       "value": "other",
+       "proposed": "percentage"
+      },
+      "effect_units": "percent",
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
+      "result_notes": "main: Percentage of respondents reporting bias never or rarely — Percentage reporting bias never or rarely, presented in text.",
+      "stats_quote": "Bias was reported as never or rarely occurring by 79.7% of 118 clinicians (median, 2 [IQR, 1 to 9 2]; scale, 1=never to 5=always)",
+      "stats_page": 13,
+      "effect_quote": "Bias was reported as never or rarely occurring by 79.7% of 118 clinicians (median, 2 [IQR, 1 to 9 2]; scale, 1=never to 5=always)",
+      "effect_page": 13,
+      "estimate_id": "est_25",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "Bias was reported as never or rarely occurring by 79.7% of 118 clinicians (median, 2 [IQR, 1 to 9 2]; scale, 1=never to 5=always)",
+        13
+       ]
+      ]
+     },
+     {
+      "measure": "Perceived frequency of clinically significant inaccuracy",
+      "measure_unit": "5-point scale",
+      "outcome_class": "subjective",
+      "finding_type": {
+       "value": "secondary_outcome",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": null,
+       "proposed": null
+      },
+      "direction": "down",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "text",
+      "outcome": "O17",
+      "estimate": "est_26",
+      "estimand_id": "E25",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from text"
+       }
+      },
+      "arm": "C2",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm; no reference statistics printed",
+      "stats_quote": "Descriptive statistics included interaction and usage of the tool.",
+      "stats_page": 3,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "est_26",
+      "role": "reference",
+      "_quote_parts": []
+     },
+     {
+      "measure": "Perceived frequency of clinically significant inaccuracy",
+      "measure_unit": "5-point scale",
+      "outcome_class": "subjective",
+      "finding_type": {
+       "value": "secondary_outcome",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": null,
+       "proposed": null
+      },
+      "direction": "down",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "text",
+      "outcome": "O17",
+      "estimate": "est_26",
+      "estimand_id": "E25",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from text"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C2",
+      "contrast_type": {
+       "value": "other",
+       "proposed": "descriptive"
+      },
+      "estimand_type": "not_applicable",
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "68.6%",
+      "effect_value": 68.6,
+      "effect_type": {
+       "value": "other",
+       "proposed": "percentage"
+      },
+      "effect_units": "percent",
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
+      "result_notes": "main: Percentage of respondents reporting clinically significant inaccuracy never or rarely — Percentage reporting inaccuracy never or rarely, presented in text.",
+      "stats_quote": "and clinically significant inaccuracy by 68.6% (median, 2 [IQR, 10 2 to 3",
+      "stats_page": 13,
+      "effect_quote": "and clinically significant inaccuracy by 68.6% (median, 2 [IQR, 10 2 to 3",
+      "effect_page": 13,
+      "estimate_id": "est_26",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "and clinically significant inaccuracy by 68.6% (median, 2 [IQR, 10 2 to 3",
+        13
+       ]
+      ]
+     },
+     {
+      "measure": "Frequency of needing to verify summary contents",
+      "measure_unit": "percentage / 5-point scale",
+      "outcome_class": "subjective",
+      "finding_type": {
+       "value": "secondary_outcome",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": null,
+       "proposed": null
+      },
+      "direction": "down",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "text",
+      "outcome": "O18",
+      "estimate": "est_27",
+      "estimand_id": "E26",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from text"
+       }
+      },
+      "arm": "C2",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm; no reference statistics printed",
+      "stats_quote": "Descriptive statistics included interaction and usage of the tool.",
+      "stats_page": 3,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "est_27",
+      "role": "reference",
+      "_quote_parts": []
+     },
+     {
+      "measure": "Frequency of needing to verify summary contents",
+      "measure_unit": "percentage / 5-point scale",
+      "outcome_class": "subjective",
+      "finding_type": {
+       "value": "secondary_outcome",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": null,
+       "proposed": null
+      },
+      "direction": "down",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "text",
+      "outcome": "O18",
+      "estimate": "est_27",
+      "estimand_id": "E26",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from text"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C2",
+      "contrast_type": {
+       "value": "other",
+       "proposed": "descriptive"
+      },
+      "estimand_type": "not_applicable",
+      "n": 118,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "3",
+      "effect_value": 3,
+      "effect_type": {
+       "value": "other",
+       "proposed": "median"
+      },
+      "effect_units": "points",
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
+      "result_notes": "main: Percentage of respondents needing to verify often or always — Percentage reporting often or always verifying summary contents, presented in text.",
+      "stats_quote": "and 48 (40.7%) reported often or always (median, 3 [IQR, 3 to 4",
+      "stats_page": 13,
+      "effect_quote": "and 48 (40.7%) reported often or always (median, 3 [IQR, 3 to 4",
+      "effect_page": 13,
+      "estimate_id": "est_27",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "and 48 (40.7%) reported often or always (median, 3 [IQR, 3 to 4",
+        13
+       ]
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "quotes": [
+  {
+   "path": "study.scale",
+   "quote": "284 outpatient clinicians across forty-8 two specialties were assigned 1:1 to Epic's outpatient chart summarization tool or a usual-care 9 control arm",
+   "page": 3,
+   "check": "snapped",
+   "model_quote": "284 outpatient clinicians across forty-two specialties were assigned 1:1 to Epic's outpatient chart summarization tool or a usual-care control arm"
+  },
+  {
+   "path": "study.research_design",
+   "quote": "In this pragmatic RCT at a single academic health system, 284 outpatient clinicians across forty-8 two specialties were assigned 1:1",
+   "page": 3,
+   "check": "snapped",
+   "model_quote": "In this pragmatic RCT at a single academic health system, 284 outpatient clinicians across forty-two specialties were assigned 1:1"
+  },
+  {
+   "path": "study.identification_strategy",
+   "quote": "Enrolled participants (N = 284) were randomized 1:1 to either the intervention or control group 7 over a 90-day period",
+   "page": 6,
+   "check": "snapped",
+   "model_quote": "Enrolled participants (N = 284) were randomized 1:1 to either the intervention or control group over a 90-day period"
+  },
+  {
+   "path": "study.experimental_design",
+   "quote": "randomized 1:1 to either the intervention or control group",
+   "page": 6,
+   "check": "page"
+  },
+  {
+   "path": "study.unit_of_analysis",
+   "quote": "Enrolled participants (N = 284) were randomized 1:1 to either the intervention or control group",
+   "page": 6,
+   "check": "page"
+  },
+  {
+   "path": "study.data_source",
+   "quote": "Outcomes were drawn from survey instruments and EHR-derived metrics. Survey-based measures were collected at baseline (pre-study Qualtrics survey) and follow-up (post-study survey). EHR-derived time metrics were drawn from two Epic sources, the Caboodle User Action Log and Signal.",
+   "page": 7,
+   "check": "not_found"
+  },
+  {
+   "path": "study.period_start_year",
+   "quote": "midnight of February 23 to May 23, 2026",
+   "page": 6,
+   "check": "page"
+  },
+  {
+   "path": "study.period_end_year",
+   "quote": "midnight of February 23 to May 23, 2026",
+   "page": 6,
+   "check": "page"
+  },
+  {
+   "path": "study.sample_size",
+   "quote": "Enrolled participants (N = 284) were randomized 1:1 to either the intervention or control group",
+   "page": 6,
+   "check": "page"
+  },
+  {
+   "path": "study.preregistered",
+   "quote": "registered on ClinicalTrials.gov (NCT07438743)",
+   "page": 6,
+   "check": "page"
+  },
+  {
+   "path": "study.incentivized",
+   "quote": "This study was approved by the University of California, Los Angeles Institutional Review 7 Board",
+   "page": 21,
+   "check": "snapped",
+   "model_quote": "This study was approved by the University of California, Los Angeles Institutional Review Board"
+  },
+  {
+   "path": "study.focus_topic",
+   "quote": "determine whether it meaningfully reduces physician 3 task load (PTL) compared with usual practice",
+   "page": 6,
+   "check": "snapped",
+   "model_quote": "determine whether it meaningfully reduces physician task load (PTL) compared with usual practice."
+  },
+  {
+   "path": "study.focus_topic_secondary",
+   "quote": "The improvement in work 17 exhaustion and overall burnout is consistent with prior work identifying task load as a mediator 18 between EHR usability and burnout",
+   "page": 15,
+   "check": "snapped",
+   "model_quote": "The improvement in work exhaustion and overall burnout is consistent with prior work identifying task load as a mediator between EHR usability and burnout"
+  },
+  {
+   "path": "study.focus_dimension",
+   "quote": "clinician task load significantly decreased relative to control. Despite task 3 load benefits, usage decreased over the course of the three-month trial",
+   "page": 15,
+   "check": "snapped",
+   "model_quote": "clinician task load significantly decreased relative to control. Despite task load benefits, usage decreased over the course of the three-month trial"
+  },
+  {
+   "path": "tasks[0].task_label",
+   "quote": "Outpatient clinicians conducted their usual ambulatory clinical practice and pre-charting",
+   "page": 1,
+   "check": "not_found"
+  },
+  {
+   "path": "tasks[0].soc_major_group",
+   "quote": "ambulatory physicians and advanced practice providers (APPs; e.g., 4 nurse practitioners) across forty-two specialties",
+   "page": 7,
+   "check": "snapped",
+   "model_quote": "ambulatory physicians and advanced practice providers (APPs; e.g., nurse practitioners) across forty-two specialties"
+  },
+  {
+   "path": "tasks[0].task_structure",
+   "quote": "Intervention arm participants continued usual clinical practice with optional access to the tool",
+   "page": 7,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].task_embodiment",
+   "quote": "ambulatory physicians and advanced practice providers (APPs; e.g., 4 nurse practitioners) across forty-two specialties who held at least one half-day of clinic per week",
+   "page": 7,
+   "check": "snapped",
+   "model_quote": "ambulatory physicians and advanced practice providers (APPs; e.g., nurse practitioners) across forty-two specialties who held at least one half-day of clinic per week"
+  },
+  {
+   "path": "tasks[0].knowledge_education",
+   "quote": "ambulatory physicians and advanced practice providers (APPs; e.g., 4 nurse practitioners) across forty-two specialties",
+   "page": 7,
+   "check": "snapped",
+   "model_quote": "ambulatory physicians and advanced practice providers (APPs; e.g., nurse practitioners) across forty-two specialties"
+  },
+  {
+   "path": "tasks[0].goal_path_specification",
+   "quote": "The tool automatically generates 10 general or topic-focused summaries of recent clinical notes for patients on a clinician’s schedule 11 and is intended to support chart review and visit preparation",
+   "page": 7,
+   "check": "snapped",
+   "model_quote": "The tool automatically generates general or topic-focused summaries of recent clinical notes for patients on a clinician’s schedule and is intended to support chart review and visit preparation."
+  },
+  {
+   "path": "tasks[0].interdependence",
+   "quote": "Flagged omissions included clinically 2 significant recent events such as new high-impact diagnoses (for example, new cancer diagnoses 3 or new hilar masses) and recent hospital admissions",
+   "page": 14,
+   "check": "snapped",
+   "model_quote": "Flagged omissions included clinically significant recent events such as new high-impact diagnoses (for example, new cancer diagnoses or new hilar masses) and recent hospital admissions."
+  },
+  {
+   "path": "tasks[0].resources_context",
+   "quote": "Epic's outpatient chart summarization tool or a usual-care 9 control arm",
+   "page": 3,
+   "check": "snapped",
+   "model_quote": "Epic's outpatient chart summarization tool or a usual-care control arm"
+  },
+  {
+   "path": "tasks[0].arms[0].control_type",
+   "quote": "were assigned 1:1 to Epic's outpatient chart summarization tool or a usual-care 9 control arm over 90 days",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[0].sample_population",
+   "quote": "Eligible clinicians were ambulatory physicians and advanced practice providers (APPs; e.g., 4 nurse practitioners) across forty-two specialties",
+   "page": 7,
+   "check": "snapped",
+   "model_quote": "Eligible clinicians were ambulatory physicians and advanced practice providers (APPs; e.g., nurse practitioners) across forty-two specialties"
+  },
+  {
+   "path": "tasks[0].arms[0].sample_population_type",
+   "quote": "Eligible clinicians were ambulatory physicians and advanced practice providers (APPs; e.g., 4 nurse practitioners) across forty-two specialties",
+   "page": 7,
+   "check": "snapped",
+   "model_quote": "Eligible clinicians were ambulatory physicians and advanced practice providers (APPs; e.g., nurse practitioners) across forty-two specialties"
+  },
+  {
+   "path": "tasks[0].arms[0].sample_expertise",
+   "quote": "Eligible clinicians were ambulatory physicians and advanced practice providers (APPs; e.g., 4 nurse practitioners) across forty-two specialties",
+   "page": 7,
+   "check": "snapped",
+   "model_quote": "Eligible clinicians were ambulatory physicians and advanced practice providers (APPs; e.g., nurse practitioners) across forty-two specialties"
+  },
+  {
+   "path": "tasks[0].arms[0].sample_representativeness",
+   "quote": "pragmatic RCT at a single academic health system",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[0].countries",
+   "quote": "UCLA Health Information Technology, UCLA Health, University of California, Los Angeles, 8 Los Angeles, CA, USA",
+   "page": 1,
+   "check": "snapped",
+   "model_quote": "UCLA Health Information Technology, UCLA Health, University of California, Los Angeles, Los Angeles, CA, USA"
+  },
+  {
+   "path": "tasks[0].arms[0].n_arm",
+   "quote": "Intervention (N=142) | Control (N=142)",
+   "page": 23,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[0].arm_description",
+   "quote": "were assigned 1:1 to Epic's outpatient chart summarization tool or a usual-care 9 control arm over 90 days",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[0].ai_role",
+   "quote": "usual-care control arm",
+   "page": 3,
+   "check": "not_found"
+  },
+  {
+   "path": "tasks[0].arms[1].control_type",
+   "quote": "Descriptive statistics included interaction and usage of the tool.",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[1].sample_population",
+   "quote": "The proportion of 9 intervention-arm clinicians who used the tool at least once during each month declined",
+   "page": 11,
+   "check": "snapped",
+   "model_quote": "The proportion of intervention-arm clinicians who used the tool at least once during each month declined"
+  },
+  {
+   "path": "tasks[0].arms[1].sample_population_type",
+   "quote": "ambulatory physicians and advanced practice providers (APPs; e.g., 4 nurse practitioners) across forty-two specialties",
+   "page": 7,
+   "check": "snapped",
+   "model_quote": "ambulatory physicians and advanced practice providers (APPs; e.g., nurse practitioners) across forty-two specialties"
+  },
+  {
+   "path": "tasks[0].arms[1].sample_expertise",
+   "quote": "ambulatory physicians and advanced practice providers (APPs; e.g., 4 nurse practitioners) across forty-two specialties",
+   "page": 7,
+   "check": "snapped",
+   "model_quote": "ambulatory physicians and advanced practice providers (APPs; e.g., nurse practitioners) across forty-two specialties"
+  },
+  {
+   "path": "tasks[0].arms[1].sample_representativeness",
+   "quote": "pragmatic RCT at a single academic health system",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[1].countries",
+   "quote": "UCLA Health Information Technology, UCLA Health, University of California, Los Angeles, 8 Los Angeles, CA, USA",
+   "page": 1,
+   "check": "snapped",
+   "model_quote": "UCLA Health Information Technology, UCLA Health, University of California, Los Angeles, Los Angeles, CA, USA"
+  },
+  {
+   "path": "tasks[0].arms[1].n_arm",
+   "quote": "Descriptive statistics included interaction and usage of the tool.",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[1].arm_description",
+   "quote": "Descriptive statistics included interaction and usage of the tool.",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[1].ai_model",
+   "quote": "assigned 1:1 to Epic's outpatient chart summarization tool",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[1].ai_role",
+   "quote": "The tool automatically generates 10 general or topic-focused summaries of recent clinical notes",
+   "page": 7,
+   "check": "snapped",
+   "model_quote": "The tool automatically generates general or topic-focused summaries of recent clinical notes"
+  },
+  {
+   "path": "tasks[0].arms[1].is_agentic",
+   "quote": "The tool automatically generates 10 general or topic-focused summaries of recent clinical notes",
+   "page": 7,
+   "check": "snapped",
+   "model_quote": "The tool automatically generates general or topic-focused summaries of recent clinical notes"
+  },
+  {
+   "path": "tasks[0].arms[1].ai_measure",
+   "quote": "Descriptive statistics included interaction and usage of the tool.",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[2].control_type",
+   "quote": "Intervention arm participants continued usual clinical practice with optional access to the tool, 9 presented in an easily accessible sidebar in the patient’s chart",
+   "page": 7,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[2].sample_population",
+   "quote": "Eligible clinicians were ambulatory physicians and advanced practice providers (APPs; e.g., 4 nurse practitioners) across forty-two specialties",
+   "page": 7,
+   "check": "snapped",
+   "model_quote": "Eligible clinicians were ambulatory physicians and advanced practice providers (APPs; e.g., nurse practitioners) across forty-two specialties"
+  },
+  {
+   "path": "tasks[0].arms[2].sample_population_type",
+   "quote": "Eligible clinicians were ambulatory physicians and advanced practice providers (APPs; e.g., 4 nurse practitioners) across forty-two specialties",
+   "page": 7,
+   "check": "snapped",
+   "model_quote": "Eligible clinicians were ambulatory physicians and advanced practice providers (APPs; e.g., nurse practitioners) across forty-two specialties"
+  },
+  {
+   "path": "tasks[0].arms[2].sample_expertise",
+   "quote": "Eligible clinicians were ambulatory physicians and advanced practice providers (APPs; e.g., 4 nurse practitioners) across forty-two specialties",
+   "page": 7,
+   "check": "snapped",
+   "model_quote": "Eligible clinicians were ambulatory physicians and advanced practice providers (APPs; e.g., nurse practitioners) across forty-two specialties"
+  },
+  {
+   "path": "tasks[0].arms[2].sample_representativeness",
+   "quote": "pragmatic RCT at a single academic health system",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[2].countries",
+   "quote": "UCLA Health Information Technology, UCLA Health, University of California, Los Angeles, 8 Los Angeles, CA, USA",
+   "page": 1,
+   "check": "snapped",
+   "model_quote": "UCLA Health Information Technology, UCLA Health, University of California, Los Angeles, Los Angeles, CA, USA"
+  },
+  {
+   "path": "tasks[0].arms[2].n_arm",
+   "quote": "Intervention (N=142) | Control (N=142)",
+   "page": 23,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[2].arm_description",
+   "quote": "Intervention arm participants continued usual clinical practice with optional access to the tool, 9 presented in an easily accessible sidebar in the patient’s chart",
+   "page": 7,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[2].ai_model",
+   "quote": "testing Epic’s ambulatory chart 2 summarization tool (Outpatient Insights",
+   "page": 6,
+   "check": "snapped",
+   "model_quote": "test Epic’s ambulatory chart summarization tool (Outpatient Insights)"
+  },
+  {
+   "path": "tasks[0].arms[2].ai_role",
+   "quote": "The tool automatically generates 10 general or topic-focused summaries of recent clinical notes for patients on a clinician’s schedule 11 and is intended to support chart review and visit preparation",
+   "page": 7,
+   "check": "snapped",
+   "model_quote": "The tool automatically generates general or topic-focused summaries of recent clinical notes for patients on a clinician’s schedule and is intended to support chart review and visit preparation."
+  },
+  {
+   "path": "tasks[0].arms[2].is_agentic",
+   "quote": "The tool automatically generates 10 general or topic-focused summaries of recent clinical notes for patients on a clinician’s schedule",
+   "page": 7,
+   "check": "snapped",
+   "model_quote": "The tool automatically generates general or topic-focused summaries of recent clinical notes for patients on a clinician’s schedule"
+  },
+  {
+   "path": "tasks[0].arms[2].ai_measure",
+   "quote": "Intervention arm participants continued usual clinical practice with optional access to the tool",
+   "page": 7,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[0].stats",
+   "quote": "were assigned 1:1 to Epic's outpatient chart summarization tool or a usual-care 9 control arm over 90 days",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[1].stats",
+   "quote": "Physician task load/i1 | Follow-up | −27.4 | −49.4 to −5.3 | The 18 adjusted between-arm difference at follow-up was −27.4 points (95% CI, −49.4 to −5.3; P=0.02) 19 (Table 2",
+   "page": 3,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].results[1].effect",
+   "quote": "Physician task load/i1 | Follow-up | −27.4 | −49.4 to −5.3 | The 18 adjusted between-arm difference at follow-up was −27.4 points (95% CI, −49.4 to −5.3; P=0.02) 19 (Table 2",
+   "page": 3,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].results[2].stats",
+   "quote": "Mean PTL decreased from 210.1 (SD, 87.5) at baseline to 193.4 (SD, 91.7) at follow-up in the 17 intervention arm and increased from 210.9 (SD, 89.7) to 218.2 (SD, 86.7) in the control arm",
+   "page": 11,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[2].effect",
+   "quote": "Mean PTL decreased from 210.1 (SD, 87.5) at baseline to 193.4 (SD, 91.7) at follow-up in the 17 intervention arm and increased from 210.9 (SD, 89.7) to 218.2 (SD, 86.7) in the control arm",
+   "page": 11,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[3].stats",
+   "quote": "were assigned 1:1 to Epic's outpatient chart summarization tool or a usual-care 9 control arm over 90 days",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[4].stats",
+   "quote": "Modified total chart time, sec/encounter | Learning curve (month 1) | -6.2 | -24.1 to 11.6 | Modified total chart time per encounter showed an adjusted between-arm difference of -6.2 15 seconds during month 1 (95% CI, -24.1 to 11.6)",
+   "page": 25,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].results[4].effect",
+   "quote": "Modified total chart time, sec/encounter | Learning curve (month 1) | -6.2 | -24.1 to 11.6 | Modified total chart time per encounter showed an adjusted between-arm difference of -6.2 15 seconds during month 1 (95% CI, -24.1 to 11.6)",
+   "page": 25,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].results[5].stats",
+   "quote": "were assigned 1:1 to Epic's outpatient chart summarization tool or a usual-care 9 control arm over 90 days",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[6].stats",
+   "quote": "Modified total chart time, sec/encounter | Steady state (months 2 to 3) | -1.2 | -19.0 to 16.6 | and -1.2 seconds during steady state (95% CI, -16 19.0 to 16.6",
+   "page": 25,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].results[6].effect",
+   "quote": "Modified total chart time, sec/encounter | Steady state (months 2 to 3) | -1.2 | -19.0 to 16.6 | and -1.2 seconds during steady state (95% CI, -16 19.0 to 16.6",
+   "page": 25,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].results[7].stats",
+   "quote": "were assigned 1:1 to Epic's outpatient chart summarization tool or a usual-care 9 control arm over 90 days",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[8].stats",
+   "quote": "Time outside scheduled hours, min/day | Learning curve (month 1) | +1.5 | -5.9 to 9.0 | Time outside scheduled hours showed adjusted between-arm differences of +1.5 17 minutes per day during month 1 (95% CI, -5.9 to 9.0)",
+   "page": 12,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].results[8].effect",
+   "quote": "Time outside scheduled hours, min/day | Learning curve (month 1) | +1.5 | -5.9 to 9.0 | Time outside scheduled hours showed adjusted between-arm differences of +1.5 17 minutes per day during month 1 (95% CI, -5.9 to 9.0)",
+   "page": 12,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].results[9].stats",
+   "quote": "were assigned 1:1 to Epic's outpatient chart summarization tool or a usual-care 9 control arm over 90 days",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[10].stats",
+   "quote": "Time outside scheduled hours, min/day | Steady state (months 2 to 3) | -0.2 | -7.6 to 7.2 | and -0.2 minutes per day during steady 18 state (95% CI, -7.6 to 7.2",
+   "page": 12,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].results[10].effect",
+   "quote": "Time outside scheduled hours, min/day | Steady state (months 2 to 3) | -0.2 | -7.6 to 7.2 | and -0.2 minutes per day during steady 18 state (95% CI, -7.6 to 7.2",
+   "page": 12,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].results[11].stats",
+   "quote": "were assigned 1:1 to Epic's outpatient chart summarization tool or a usual-care 9 control arm over 90 days",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[12].stats",
+   "quote": "PFI: professional fulfillment/i1 | Follow-up | +0.04 | -0.16 to 0.25 | Overall professional fulfillment showed little between-arm difference at follow-up (adjusted 1 difference, +0.04; 95% CI, -0.16 to 0.25",
+   "page": 12,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].results[12].effect",
+   "quote": "PFI: professional fulfillment/i1 | Follow-up | +0.04 | -0.16 to 0.25 | Overall professional fulfillment showed little between-arm difference at follow-up (adjusted 1 difference, +0.04; 95% CI, -0.16 to 0.25",
+   "page": 12,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].results[13].stats",
+   "quote": "were assigned 1:1 to Epic's outpatient chart summarization tool or a usual-care 9 control arm over 90 days",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[14].stats",
+   "quote": "PFI: work exhaustion/i1 | Follow-up | -0.24 | -0.47 to -0.02 | as was the work exhaustion subscale (-0.24; 95% CI, -0.47 to -3 0.02",
+   "page": 25,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].results[14].effect",
+   "quote": "PFI: work exhaustion/i1 | Follow-up | -0.24 | -0.47 to -0.02 | as was the work exhaustion subscale (-0.24; 95% CI, -0.47 to -3 0.02",
+   "page": 25,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].results[15].stats",
+   "quote": "were assigned 1:1 to Epic's outpatient chart summarization tool or a usual-care 9 control arm over 90 days",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[16].stats",
+   "quote": "PFI: interpersonal disengagement/i1 | Follow-up | -0.15 | -0.34 to 0.05 | The between-arm difference for interpersonal disengagement was the same directionally, 4 but the CI included zero (-0.15; 95% CI, -0.34 to 0.05",
+   "page": 25,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].results[16].effect",
+   "quote": "PFI: interpersonal disengagement/i1 | Follow-up | -0.15 | -0.34 to 0.05 | The between-arm difference for interpersonal disengagement was the same directionally, 4 but the CI included zero (-0.15; 95% CI, -0.34 to 0.05",
+   "page": 25,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].results[17].stats",
+   "quote": "were assigned 1:1 to Epic's outpatient chart summarization tool or a usual-care 9 control arm over 90 days",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[18].stats",
+   "quote": "PFI: overall burnout/i1 | Follow-up | -0.20 | -0.38 to -0.01 | Overall burnout was lower in the intervention arm (-2 0.20; 95% CI, -0.38 to -0.01)",
+   "page": 25,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].results[18].effect",
+   "quote": "PFI: overall burnout/i1 | Follow-up | -0.20 | -0.38 to -0.01 | Overall burnout was lower in the intervention arm (-2 0.20; 95% CI, -0.38 to -0.01)",
+   "page": 25,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].results[19].stats",
+   "quote": "were assigned 1:1 to Epic's outpatient chart summarization tool or a usual-care 9 control arm over 90 days",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[20].stats",
+   "quote": "Feel that pre-charting was efficient and effective/i1 | Follow-up | +0.20 | -0.10 to 0.51 | and +0.20 for agreement that pre-charting was efficient and effective (95% CI, -0.10 to 12 0",
+   "page": 25,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].results[20].effect",
+   "quote": "Feel that pre-charting was efficient and effective/i1 | Follow-up | +0.20 | -0.10 to 0.51 | and +0.20 for agreement that pre-charting was efficient and effective (95% CI, -0.10 to 12 0",
+   "page": 25,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].results[21].stats",
+   "quote": "were assigned 1:1 to Epic's outpatient chart summarization tool or a usual-care 9 control arm over 90 days",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[22].stats",
+   "quote": "Feel well-prepared for visits/i1 | Follow-up | -0.04 | -0.33 to 0.25 | -0.04 for feeling well-prepared for visits (95% CI, -0.33 to 10 0.25)",
+   "page": 25,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].results[22].effect",
+   "quote": "Feel well-prepared for visits/i1 | Follow-up | -0.04 | -0.33 to 0.25 | -0.04 for feeling well-prepared for visits (95% CI, -0.33 to 10 0.25)",
+   "page": 25,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].results[23].stats",
+   "quote": "were assigned 1:1 to Epic's outpatient chart summarization tool or a usual-care 9 control arm over 90 days",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[24].stats",
+   "quote": "Pre-charting prevents lookup/i1 | Follow-up | -0.13 | -0.33 to 0.08 | -0.13 for agreement that pre-charting prevents lookup during visits (95% CI, -0.33 to 11 0.08)",
+   "page": 25,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].results[24].effect",
+   "quote": "Pre-charting prevents lookup/i1 | Follow-up | -0.13 | -0.33 to 0.08 | -0.13 for agreement that pre-charting prevents lookup during visits (95% CI, -0.33 to 11 0.08)",
+   "page": 25,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].results[25].stats",
+   "quote": "Descriptive statistics included interaction and usage of the tool.",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[26].stats",
+   "quote": "Figure 2: Summaries interacted with (total) Period 1: 21.5%; Manually generated summaries Period 1: 16.3%; Auto-generated summaries interacted with Period 1: 5.2%; Generated Period 1: 21,847; Clinicians using tool at least once Period 1: 88.7% | The proportion of generated summaries interacted with 8 declined from 21.5% in month 1",
+   "page": 32,
+   "check": "not_found"
+  },
+  {
+   "path": "tasks[0].results[26].effect",
+   "quote": "Figure 2: Summaries interacted with (total) Period 1: 21.5%; Manually generated summaries Period 1: 16.3%; Auto-generated summaries interacted with Period 1: 5.2%; Generated Period 1: 21,847; Clinicians using tool at least once Period 1: 88.7% | The proportion of generated summaries interacted with 8 declined from 21.5% in month 1",
+   "page": 32,
+   "check": "not_found"
+  },
+  {
+   "path": "tasks[0].results[27].stats",
+   "quote": "Descriptive statistics included interaction and usage of the tool.",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[28].stats",
+   "quote": "Figure 2: Summaries interacted with (total) Period 2: 12.0%; Manually generated summaries Period 2: 7.5%; Auto-generated summaries interacted with Period 2: 4.5%; Generated Period 2: 22,706; Clinicians using tool at least once Period 2: 77.5% | to 12.0% in month 2",
+   "page": 32,
+   "check": "not_found"
+  },
+  {
+   "path": "tasks[0].results[28].effect",
+   "quote": "Figure 2: Summaries interacted with (total) Period 2: 12.0%; Manually generated summaries Period 2: 7.5%; Auto-generated summaries interacted with Period 2: 4.5%; Generated Period 2: 22,706; Clinicians using tool at least once Period 2: 77.5% | to 12.0% in month 2",
+   "page": 32,
+   "check": "not_found"
+  },
+  {
+   "path": "tasks[0].results[29].stats",
+   "quote": "Descriptive statistics included interaction and usage of the tool.",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[30].stats",
+   "quote": "Figure 2: Summaries interacted with (total) Period 3: 10.5%; Manually generated summaries Period 3: 6.2%; Auto-generated summaries interacted with Period 3: 4.4%; Generated Period 3: 29,921; Clinicians using tool at least once Period 3: 66.2% | and 10.5% in month 3",
+   "page": 32,
+   "check": "not_found"
+  },
+  {
+   "path": "tasks[0].results[30].effect",
+   "quote": "Figure 2: Summaries interacted with (total) Period 3: 10.5%; Manually generated summaries Period 3: 6.2%; Auto-generated summaries interacted with Period 3: 4.4%; Generated Period 3: 29,921; Clinicians using tool at least once Period 3: 66.2% | and 10.5% in month 3",
+   "page": 32,
+   "check": "not_found"
+  },
+  {
+   "path": "tasks[0].results[31].stats",
+   "quote": "Descriptive statistics included interaction and usage of the tool.",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[32].stats",
+   "quote": "Figure 2: Summaries interacted with (total) Period 1: 21.5%; Manually generated summaries Period 1: 16.3%; Auto-generated summaries interacted with Period 1: 5.2%; Generated Period 1: 21,847; Clinicians using tool at least once Period 1: 88.7% | 88.7% (95% CI, 82.5 to 92.9) in month 1",
+   "page": 32,
+   "check": "not_found"
+  },
+  {
+   "path": "tasks[0].results[32].effect",
+   "quote": "Figure 2: Summaries interacted with (total) Period 1: 21.5%; Manually generated summaries Period 1: 16.3%; Auto-generated summaries interacted with Period 1: 5.2%; Generated Period 1: 21,847; Clinicians using tool at least once Period 1: 88.7% | 88.7% (95% CI, 82.5 to 92.9) in month 1",
+   "page": 32,
+   "check": "not_found"
+  },
+  {
+   "path": "tasks[0].results[33].stats",
+   "quote": "Descriptive statistics included interaction and usage of the tool.",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[34].stats",
+   "quote": "Figure 2: Summaries interacted with (total) Period 2: 12.0%; Manually generated summaries Period 2: 7.5%; Auto-generated summaries interacted with Period 2: 4.5%; Generated Period 2: 22,706; Clinicians using tool at least once Period 2: 77.5% | to 77.5% (95% CI, 69.9 to 83.6) in month 2",
+   "page": 32,
+   "check": "not_found"
+  },
+  {
+   "path": "tasks[0].results[34].effect",
+   "quote": "Figure 2: Summaries interacted with (total) Period 2: 12.0%; Manually generated summaries Period 2: 7.5%; Auto-generated summaries interacted with Period 2: 4.5%; Generated Period 2: 22,706; Clinicians using tool at least once Period 2: 77.5% | to 77.5% (95% CI, 69.9 to 83.6) in month 2",
+   "page": 32,
+   "check": "not_found"
+  },
+  {
+   "path": "tasks[0].results[35].stats",
+   "quote": "Descriptive statistics included interaction and usage of the tool.",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[36].stats",
+   "quote": "Figure 2: Summaries interacted with (total) Period 3: 10.5%; Manually generated summaries Period 3: 6.2%; Auto-generated summaries interacted with Period 3: 4.4%; Generated Period 3: 29,921; Clinicians using tool at least once Period 3: 66.2% | and 66.2% 11 (95% CI, 58.1 to 73.5) in month 3",
+   "page": 32,
+   "check": "not_found"
+  },
+  {
+   "path": "tasks[0].results[36].effect",
+   "quote": "Figure 2: Summaries interacted with (total) Period 3: 10.5%; Manually generated summaries Period 3: 6.2%; Auto-generated summaries interacted with Period 3: 4.4%; Generated Period 3: 29,921; Clinicians using tool at least once Period 3: 66.2% | and 66.2% 11 (95% CI, 58.1 to 73.5) in month 3",
+   "page": 32,
+   "check": "not_found"
+  },
+  {
+   "path": "tasks[0].results[37].stats",
+   "quote": "Descriptive statistics included interaction and usage of the tool.",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[38].stats",
+   "quote": "Figure 2: Summaries interacted with (total) Period 1: 21.5%; Manually generated summaries Period 1: 16.3%; Auto-generated summaries interacted with Period 1: 5.2%; Generated Period 1: 21,847; Clinicians using tool at least once Period 1: 88.7% | from 17.7% in month 1",
+   "page": 32,
+   "check": "not_found"
+  },
+  {
+   "path": "tasks[0].results[38].effect",
+   "quote": "Figure 2: Summaries interacted with (total) Period 1: 21.5%; Manually generated summaries Period 1: 16.3%; Auto-generated summaries interacted with Period 1: 5.2%; Generated Period 1: 21,847; Clinicians using tool at least once Period 1: 88.7% | from 17.7% in month 1",
+   "page": 32,
+   "check": "not_found"
+  },
+  {
+   "path": "tasks[0].results[39].stats",
+   "quote": "Descriptive statistics included interaction and usage of the tool.",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[40].stats",
+   "quote": "Figure 2: Summaries interacted with (total) Period 2: 12.0%; Manually generated summaries Period 2: 7.5%; Auto-generated summaries interacted with Period 2: 4.5%; Generated Period 2: 22,706; Clinicians using tool at least once Period 2: 77.5% | to 24.9% in month 2",
+   "page": 32,
+   "check": "not_found"
+  },
+  {
+   "path": "tasks[0].results[40].effect",
+   "quote": "Figure 2: Summaries interacted with (total) Period 2: 12.0%; Manually generated summaries Period 2: 7.5%; Auto-generated summaries interacted with Period 2: 4.5%; Generated Period 2: 22,706; Clinicians using tool at least once Period 2: 77.5% | to 24.9% in month 2",
+   "page": 32,
+   "check": "not_found"
+  },
+  {
+   "path": "tasks[0].results[41].stats",
+   "quote": "Descriptive statistics included interaction and usage of the tool.",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[42].stats",
+   "quote": "Figure 2: Summaries interacted with (total) Period 3: 10.5%; Manually generated summaries Period 3: 6.2%; Auto-generated summaries interacted with Period 3: 4.4%; Generated Period 3: 29,921; Clinicians using tool at least once Period 3: 66.2% | and 27.3% in month 14 3 (Figure 2C",
+   "page": 32,
+   "check": "not_found"
+  },
+  {
+   "path": "tasks[0].results[42].effect",
+   "quote": "Figure 2: Summaries interacted with (total) Period 3: 10.5%; Manually generated summaries Period 3: 6.2%; Auto-generated summaries interacted with Period 3: 4.4%; Generated Period 3: 29,921; Clinicians using tool at least once Period 3: 66.2% | and 27.3% in month 14 3 (Figure 2C",
+   "page": 32,
+   "check": "not_found"
+  },
+  {
+   "path": "tasks[0].results[43].stats",
+   "quote": "Descriptive statistics included interaction and usage of the tool.",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[44].stats",
+   "quote": "The SUS produced a mean total score of 74.1 (SD, 16.3; n=116).",
+   "page": 12,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[44].effect",
+   "quote": "The SUS produced a mean total score of 74.1 (SD, 16.3; n=116).",
+   "page": 12,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[45].stats",
+   "quote": "Descriptive statistics included interaction and usage of the tool.",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[46].stats",
+   "quote": "Figure 3: NPS: -22 | yielding an NPS of -22",
+   "page": 13,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].results[46].effect",
+   "quote": "Figure 3: NPS: -22 | yielding an NPS of -22",
+   "page": 13,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].results[47].stats",
+   "quote": "Descriptive statistics included interaction and usage of the tool.",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[48].stats",
+   "quote": "Bias was reported as never or rarely occurring by 79.7% of 118 clinicians (median, 2 [IQR, 1 to 9 2]; scale, 1=never to 5=always)",
+   "page": 13,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[48].effect",
+   "quote": "Bias was reported as never or rarely occurring by 79.7% of 118 clinicians (median, 2 [IQR, 1 to 9 2]; scale, 1=never to 5=always)",
+   "page": 13,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[49].stats",
+   "quote": "Descriptive statistics included interaction and usage of the tool.",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[50].stats",
+   "quote": "and clinically significant inaccuracy by 68.6% (median, 2 [IQR, 10 2 to 3",
+   "page": 13,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[50].effect",
+   "quote": "and clinically significant inaccuracy by 68.6% (median, 2 [IQR, 10 2 to 3",
+   "page": 13,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[51].stats",
+   "quote": "Descriptive statistics included interaction and usage of the tool.",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[52].stats",
+   "quote": "and 48 (40.7%) reported often or always (median, 3 [IQR, 3 to 4",
+   "page": 13,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[52].effect",
+   "quote": "and 48 (40.7%) reported often or always (median, 3 [IQR, 3 to 4",
+   "page": 13,
+   "check": "page"
+  }
+ ],
+ "issues": [
+  {
+   "path": "study.data_source",
+   "code": "quote_not_found",
+   "severity": "fail",
+   "message": "quote not found in the PDF text (p. 7): \"Outcomes were drawn from survey instruments and EHR-derived metrics. Survey-based measures were collected at baseline (p\""
+  },
+  {
+   "path": "tasks[0].task_label",
+   "code": "quote_not_found",
+   "severity": "fail",
+   "message": "quote not found in the PDF text (p. 1): \"Outpatient clinicians conducted their usual ambulatory clinical practice and pre-charting\""
+  },
+  {
+   "path": "tasks[0].arms[0].ai_role",
+   "code": "quote_not_found",
+   "severity": "fail",
+   "message": "quote not found in the PDF text (p. 3): \"usual-care control arm\""
+  },
+  {
+   "path": "tasks[0].results[26].stats",
+   "code": "quote_not_found",
+   "severity": "fail",
+   "message": "quote not found in the PDF text (p. 32): \"Figure 2: Summaries interacted with (total) Period 1: 21.5%; Manually generated summaries Period 1: 16.3%; Auto-generate\""
+  },
+  {
+   "path": "tasks[0].results[26].effect",
+   "code": "quote_not_found",
+   "severity": "fail",
+   "message": "quote not found in the PDF text (p. 32): \"Figure 2: Summaries interacted with (total) Period 1: 21.5%; Manually generated summaries Period 1: 16.3%; Auto-generate\""
+  },
+  {
+   "path": "tasks[0].results[28].stats",
+   "code": "quote_not_found",
+   "severity": "fail",
+   "message": "quote not found in the PDF text (p. 32): \"Figure 2: Summaries interacted with (total) Period 2: 12.0%; Manually generated summaries Period 2: 7.5%; Auto-generated\""
+  },
+  {
+   "path": "tasks[0].results[28].effect",
+   "code": "quote_not_found",
+   "severity": "fail",
+   "message": "quote not found in the PDF text (p. 32): \"Figure 2: Summaries interacted with (total) Period 2: 12.0%; Manually generated summaries Period 2: 7.5%; Auto-generated\""
+  },
+  {
+   "path": "tasks[0].results[30].stats",
+   "code": "quote_not_found",
+   "severity": "fail",
+   "message": "quote not found in the PDF text (p. 32): \"Figure 2: Summaries interacted with (total) Period 3: 10.5%; Manually generated summaries Period 3: 6.2%; Auto-generated\""
+  },
+  {
+   "path": "tasks[0].results[30].effect",
+   "code": "quote_not_found",
+   "severity": "fail",
+   "message": "quote not found in the PDF text (p. 32): \"Figure 2: Summaries interacted with (total) Period 3: 10.5%; Manually generated summaries Period 3: 6.2%; Auto-generated\""
+  },
+  {
+   "path": "tasks[0].results[32].stats",
+   "code": "quote_not_found",
+   "severity": "fail",
+   "message": "quote not found in the PDF text (p. 32): \"Figure 2: Summaries interacted with (total) Period 1: 21.5%; Manually generated summaries Period 1: 16.3%; Auto-generate\""
+  },
+  {
+   "path": "tasks[0].results[32].effect",
+   "code": "quote_not_found",
+   "severity": "fail",
+   "message": "quote not found in the PDF text (p. 32): \"Figure 2: Summaries interacted with (total) Period 1: 21.5%; Manually generated summaries Period 1: 16.3%; Auto-generate\""
+  },
+  {
+   "path": "tasks[0].results[34].stats",
+   "code": "quote_not_found",
+   "severity": "fail",
+   "message": "quote not found in the PDF text (p. 32): \"Figure 2: Summaries interacted with (total) Period 2: 12.0%; Manually generated summaries Period 2: 7.5%; Auto-generated\""
+  },
+  {
+   "path": "tasks[0].results[34].effect",
+   "code": "quote_not_found",
+   "severity": "fail",
+   "message": "quote not found in the PDF text (p. 32): \"Figure 2: Summaries interacted with (total) Period 2: 12.0%; Manually generated summaries Period 2: 7.5%; Auto-generated\""
+  },
+  {
+   "path": "tasks[0].results[36].stats",
+   "code": "quote_not_found",
+   "severity": "fail",
+   "message": "quote not found in the PDF text (p. 32): \"Figure 2: Summaries interacted with (total) Period 3: 10.5%; Manually generated summaries Period 3: 6.2%; Auto-generated\""
+  },
+  {
+   "path": "tasks[0].results[36].effect",
+   "code": "quote_not_found",
+   "severity": "fail",
+   "message": "quote not found in the PDF text (p. 32): \"Figure 2: Summaries interacted with (total) Period 3: 10.5%; Manually generated summaries Period 3: 6.2%; Auto-generated\""
+  },
+  {
+   "path": "tasks[0].results[38].stats",
+   "code": "quote_not_found",
+   "severity": "fail",
+   "message": "quote not found in the PDF text (p. 32): \"Figure 2: Summaries interacted with (total) Period 1: 21.5%; Manually generated summaries Period 1: 16.3%; Auto-generate\""
+  },
+  {
+   "path": "tasks[0].results[38].effect",
+   "code": "quote_not_found",
+   "severity": "fail",
+   "message": "quote not found in the PDF text (p. 32): \"Figure 2: Summaries interacted with (total) Period 1: 21.5%; Manually generated summaries Period 1: 16.3%; Auto-generate\""
+  },
+  {
+   "path": "tasks[0].results[40].stats",
+   "code": "quote_not_found",
+   "severity": "fail",
+   "message": "quote not found in the PDF text (p. 32): \"Figure 2: Summaries interacted with (total) Period 2: 12.0%; Manually generated summaries Period 2: 7.5%; Auto-generated\""
+  },
+  {
+   "path": "tasks[0].results[40].effect",
+   "code": "quote_not_found",
+   "severity": "fail",
+   "message": "quote not found in the PDF text (p. 32): \"Figure 2: Summaries interacted with (total) Period 2: 12.0%; Manually generated summaries Period 2: 7.5%; Auto-generated\""
+  },
+  {
+   "path": "tasks[0].results[42].stats",
+   "code": "quote_not_found",
+   "severity": "fail",
+   "message": "quote not found in the PDF text (p. 32): \"Figure 2: Summaries interacted with (total) Period 3: 10.5%; Manually generated summaries Period 3: 6.2%; Auto-generated\""
+  },
+  {
+   "path": "tasks[0].results[42].effect",
+   "code": "quote_not_found",
+   "severity": "fail",
+   "message": "quote not found in the PDF text (p. 32): \"Figure 2: Summaries interacted with (total) Period 3: 10.5%; Manually generated summaries Period 3: 6.2%; Auto-generated\""
+  },
+  {
+   "path": "tasks[0].results[52].stats:n",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "n = 118 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].arms",
+   "code": "baseline_ai_role",
+   "severity": "warn",
+   "message": "a no-AI reference arm has an AI role"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[est_1]",
+   "code": "number_not_in_source_row",
+   "message": "p_value = 0.02 is not in the cited row “Physician task load/i1” nor its SE row"
+  },
+  {
+   "severity": "fail",
+   "path": "estimates[est_4]",
+   "code": "source_cell_mismatch",
+   "message": "effect -1.2 is not printed in the cited cell “-6.2” (Table 2, row “Modified total chart time, sec/encounter”, column “Effect estimate”)"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[est_4]",
+   "code": "number_not_in_source_row",
+   "message": "ci_low = -19.0 is not in the cited row “Modified total chart time, sec/encounter” nor its SE row"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[est_4]",
+   "code": "number_not_in_source_row",
+   "message": "ci_high = 16.6 is not in the cited row “Modified total chart time, sec/encounter” nor its SE row"
+  },
+  {
+   "severity": "fail",
+   "path": "estimates[est_6]",
+   "code": "source_cell_mismatch",
+   "message": "effect -0.2 is not printed in the cited cell “+1.5” (Table 2, row “Time outside scheduled hours, min/day”, column “Effect estimate”)"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[est_6]",
+   "code": "number_not_in_source_row",
+   "message": "ci_low = -7.6 is not in the cited row “Time outside scheduled hours, min/day” nor its SE row"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[est_6]",
+   "code": "number_not_in_source_row",
+   "message": "ci_high = 7.2 is not in the cited row “Time outside scheduled hours, min/day” nor its SE row"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 2].panels[0].rows[6]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Time outside scheduled hours, min/day” of Table 2 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 2].panels[0].header[1]",
+   "code": "exhibit_column_unreferenced",
+   "message": "column “Time Point” of Table 2 is never cited although the panel is in use"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T1 vs C on O15"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T1 vs C on O12"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T1 vs C on O14"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T1 vs C on O13"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T1 vs C on O16"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T1 vs C on O17"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T1 vs C on O18"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T1 vs C on O11"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T1 vs C2 on O4"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T1 vs C2 on O10"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T1 vs C2 on O8"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T1 vs C2 on O5"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T1 vs C2 on O1"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T1 vs C2 on O7"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T1 vs C2 on O9"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T1 vs C2 on O3"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T1 vs C2 on O6"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T1 vs C2 on O2"
+  },
+  {
+   "severity": "fail",
+   "path": "estimates[est_3]",
+   "code": "duplicate_source_cell",
+   "message": "2 estimates cite the same cell (Table 2, row 3, column 2): est_3, est_4"
+  },
+  {
+   "severity": "fail",
+   "path": "estimates[est_5]",
+   "code": "duplicate_source_cell",
+   "message": "2 estimates cite the same cell (Table 2, row 5, column 2): est_5, est_6"
+  },
+  {
+   "path": "estimates[3]",
+   "code": "cell_text_mismatch",
+   "severity": "warn",
+   "message": "cell_as_printed '-1.2' differs from the transcribed cell '-6.2'"
+  },
+  {
+   "path": "estimates[5]",
+   "code": "cell_text_mismatch",
+   "severity": "warn",
+   "message": "cell_as_printed '-0.2' differs from the transcribed cell '+1.5'"
+  }
+ ]
+}

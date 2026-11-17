@@ -1,0 +1,817 @@
+{
+ "study": {
+  "scale": {
+   "value": "micro",
+   "quote": "i indexes individual scholar, and t indexes time.",
+   "page": 4,
+   "_check": "page"
+  },
+  "research_design": {
+   "value": "natural_experiment",
+   "quote": "We manipulate the release of ChatGPT-3.5 in December 2022 as a natural experimental condition",
+   "page": 3,
+   "proposed": null,
+   "_check": "page"
+  },
+  "identification_strategy": {
+   "value": "regression_discontinuity",
+   "quote": "We employed a regression discontinuity design (RDD) to estimate the causal effect of ChatGPT’s availability on scholars’ creative output",
+   "page": 4,
+   "proposed": null,
+   "_check": "page"
+  },
+  "experimental_design": {
+   "value": "within_person",
+   "quote": "For each scholar, we collect all articles recorded in Web of Science, separate the articles into two subgroups (pre-2023 vs. post-2023)",
+   "page": 3,
+   "_check": "page"
+  },
+  "unit_of_analysis": {
+   "value": "individual",
+   "quote": "i indexes individual scholar, and t indexes time.",
+   "page": 4,
+   "proposed": null,
+   "_check": "page"
+  },
+  "data_source": {
+   "value": [
+    "experimental_data",
+    "other"
+   ],
+   "quote": "Study 1 leverages the longitudinal archival data of 419,473 academic papers... Study 2 is a seven-day longitudinal laboratory experiment",
+   "page": 3,
+   "proposed": "bibliometric database",
+   "_check": "fragments"
+  },
+  "period_start_year": {
+   "value": 2021,
+   "quote": "specifically from 2021 to 2025",
+   "page": 4,
+   "_check": "page"
+  },
+  "period_start_month": null,
+  "period_end_year": {
+   "value": 2025,
+   "quote": "specifically from 2021 to 2025",
+   "page": 4,
+   "_check": "page"
+  },
+  "period_end_month": null,
+  "sample_size": {
+   "value": 17144,
+   "quote": "the final sample consisted of 17,144 authors",
+   "page": 3,
+   "_check": "page"
+  },
+  "preregistered": {
+   "value": "yes",
+   "quote": "Both studies were pre-registered in advance (Study 1, https://aspredicted.org/see_one.php; Study 2, https://osf.io/h ea8r).",
+   "page": 3,
+   "_check": "page"
+  },
+  "incentivized": {
+   "value": "no",
+   "quote": "They received 20 dollars in total after completion.",
+   "page": 6,
+   "_check": "page"
+  },
+  "focus_topic": {
+   "value": "other",
+   "quote": "this research yields three key findings regarding the impact of generative AI on creativity and homogeneity.",
+   "page": 10,
+   "proposed": "creativity and homogeneity",
+   "_check": "page"
+  },
+  "focus_topic_secondary": {
+   "value": [
+    "productivity"
+   ],
+   "quote": "The release of ChatGPT significantly accelerated scholars’ publication rates",
+   "page": 6,
+   "proposed": null,
+   "_check": "page"
+  },
+  "focus_dimension": {
+   "value": [
+    "supply"
+   ],
+   "quote": "how generative AI shapes creativity over time",
+   "page": 2,
+   "_check": "page"
+  },
+  "study_notes": "The paper contains two studies: Study 1 is a natural experiment with 17,144 authors using an RDD, and Study 2 is a laboratory RCT with 61 students. The study variables capture the overall paper and Study 1 as it is the largest sample.",
+  "confidence": {
+   "design": {
+    "level": "high",
+    "notes": "Research design, sample sizes, and study parameters are clearly stated in the methodology section."
+   }
+  }
+ },
+ "tasks": [
+  {
+   "task_id": "T1",
+   "task_name": "Academic publication quantity and quality",
+   "task_label": {
+    "value": "writing",
+    "quote": "The number of publications served as the objective measure of output... The quality of publications was evaluated by Journal Citation Reports",
+    "page": 3,
+    "proposed": null,
+    "_check": "fragments"
+   },
+   "soc_major_group": {
+    "value": "19",
+    "quote": "We randomly selected scholars from all 21 subject categories in the Web of Science (WOS) database.",
+    "page": 3,
+    "_check": "page"
+   },
+   "task_structure": {
+    "value": "open_ended",
+    "quote": "The quality of publications was evaluated by Journal Citation Reports (JCR)Quartiles",
+    "page": 3,
+    "_check": "page"
+   },
+   "task_embodiment": {
+    "value": "remote",
+    "quote": "academic papers across all 21 disciplines",
+    "page": 3,
+    "_check": "page"
+   },
+   "knowledge_education": {
+    "value": "Requires doctoral-level domain expertise and specialized knowledge across 21 disciplines to produce publishable academic research.",
+    "quote": "scholars from all 21 subject categories in the Web of Science (WOS) database",
+    "page": 3,
+    "_check": "page"
+   },
+   "goal_path_specification": {
+    "value": "Open-ended objective to discover novel findings and publish them; no single correct route, highly subjective and exploratory.",
+    "quote": "The quality of publications was evaluated by Journal Citation Reports (JCR)Quartiles",
+    "page": 3,
+    "_check": "page"
+   },
+   "interdependence": {
+    "value": "Academic research is highly interdependent, involving literature review, data collection, analysis, and writing, with slow feedback from peer review.",
+    "quote": "academic papers across all 21 disciplines",
+    "page": 3,
+    "_check": "page"
+   },
+   "resources_context": {
+    "value": "Requires access to literature, data, lab equipment (for physical sciences), and deep domain-specific context.",
+    "quote": "scholars from all 21 subject categories in the Web of Science (WOS) database",
+    "page": 3,
+    "_check": "page"
+   },
+   "task_notes": "Study 1 relies on a natural experiment using Web of Science data around the ChatGPT release date. The task involves real-world academic research and publishing by scholars.",
+   "arms": [
+    {
+     "arm_id": "C",
+     "arm_label": "pre-ChatGPT group",
+     "is_baseline": true,
+     "control_type": {
+      "value": "no_ai_prior",
+      "quote": "control group (i.e., publications before 2023, without ChatGPT access)",
+      "page": 4,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "scholars from all 21 subject categories in the Web of Science (WOS) database",
+      "quote": "scholars from all 21 subject categories in the Web of Science (WOS) database",
+      "page": 3,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "scholars from all 21 subject categories in the Web of Science (WOS) database",
+      "page": 3,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "scholars from all 21 subject categories in the Web of Science (WOS) database",
+      "page": 3,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "population_wide",
+      "quote": "scholars from all 21 subject categories in the Web of Science (WOS) database",
+      "page": 3,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "online, unspecified"
+      ],
+      "quote": "scholars from all 21 subject categories in the Web of Science (WOS) database",
+      "page": 3,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": 17144,
+      "quote": "the final sample consisted of 17,144 authors",
+      "page": 3
+     },
+     "arm_description": {
+      "value": "control group (i.e., publications before 2023, without ChatGPT access)",
+      "quote": "control group (i.e., publications before 2023, without ChatGPT access)",
+      "page": 4
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": null,
+      "quote": "",
+      "page": 0
+     },
+     "ai_role": {
+      "value": "none",
+      "quote": "control group (i.e., publications before 2023, without ChatGPT access)",
+      "page": 4,
+      "proposed": null,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": null,
+      "quote": "",
+      "page": 0
+     },
+     "ai_measure": {
+      "value": null,
+      "quote": "",
+      "page": 0
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Arm clearly defined by the pre-2023 date cutoff."
+      }
+     }
+    },
+    {
+     "arm_id": "T1",
+     "arm_label": "post-ChatGPT group",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "",
+      "page": 0,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "scholars from all 21 subject categories in the Web of Science (WOS) database",
+      "quote": "scholars from all 21 subject categories in the Web of Science (WOS) database",
+      "page": 3,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "scholars from all 21 subject categories in the Web of Science (WOS) database",
+      "page": 3,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "scholars from all 21 subject categories in the Web of Science (WOS) database",
+      "page": 3,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "population_wide",
+      "quote": "scholars from all 21 subject categories in the Web of Science (WOS) database",
+      "page": 3,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "online, unspecified"
+      ],
+      "quote": "scholars from all 21 subject categories in the Web of Science (WOS) database",
+      "page": 3,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": 17144,
+      "quote": "the final sample consisted of 17,144 authors",
+      "page": 3
+     },
+     "arm_description": {
+      "value": "treatment group (i.e., publications in and after 2023, with ChatGPT access)",
+      "quote": "treatment group (i.e., publications in and after 2023, with ChatGPT access)",
+      "page": 4
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "ChatGPT-3.5",
+      "quote": "We manipulate the release of ChatGPT-3.5 in December 2022 as a natural experimental condition",
+      "page": 3,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "open_ended_assistance",
+      "quote": "treatment group (i.e., publications in and after 2023, with ChatGPT access)",
+      "page": 4,
+      "proposed": null,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "treatment group (i.e., publications in and after 2023, with ChatGPT access)",
+      "page": 4,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "adoption",
+      "quote": "We manipulate the release of ChatGPT-3.5 in December 2022 as a natural experimental condition",
+      "page": 3,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Treatment arm based on the temporal cutoff of the natural experiment."
+      }
+     }
+    }
+   ],
+   "confidence": {
+    "task": {
+     "level": "high",
+     "notes": "Task and metric well-described."
+    },
+    "complexity": {
+     "level": "high",
+     "notes": "Standard real-world academic research process."
+    }
+   }
+  },
+  {
+   "task_id": "T2",
+   "task_name": "Alternative Uses Task",
+   "task_label": {
+    "value": "ideation",
+    "quote": "generate multiple creative uses for common objects",
+    "page": 6,
+    "proposed": null,
+    "_check": "page"
+   },
+   "soc_major_group": {
+    "value": "not_applicable",
+    "quote": "college students... from thirty-one diverse academic disciplines",
+    "page": 6,
+    "_check": "fragments"
+   },
+   "task_structure": {
+    "value": "open_ended",
+    "quote": "two raters evaluated the novelty (i.e., the originality of the idea) and usefulness",
+    "page": 6,
+    "_check": "page"
+   },
+   "task_embodiment": {
+    "value": "remote",
+    "quote": "a week-long series of creative tasks, conducted daily",
+    "page": 6,
+    "_check": "page"
+   },
+   "knowledge_education": {
+    "value": "Requires only basic everyday knowledge of common objects like a brick.",
+    "quote": "generate multiple creative uses for common objects",
+    "page": 6,
+    "_check": "page"
+   },
+   "goal_path_specification": {
+    "value": "The goal is to generate as many novel and useful alternative uses for a common object as possible within 3 minutes; there is no single right answer, and participants are free to list anything.",
+    "quote": "generate multiple creative uses for common objects",
+    "page": 6,
+    "_check": "page"
+   },
+   "interdependence": {
+    "value": "The task consists of independent ideas generated in a short time frame; an uncreative idea does not ruin subsequent ideas.",
+    "quote": "generate multiple creative uses for common objects",
+    "page": 6,
+    "_check": "page"
+   },
+   "resources_context": {
+    "value": "No external resources needed beyond the prompt itself.",
+    "quote": "generate multiple creative uses for common objects",
+    "page": 6,
+    "_check": "page"
+   },
+   "task_notes": "Study 2 is a lab RCT. The AUT was performed daily. Measurement on days 2-6 with/without AI is the main intervention.",
+   "arms": [
+    {
+     "arm_id": "C2",
+     "arm_label": "control group",
+     "is_baseline": true,
+     "control_type": {
+      "value": "no_ai_concurrent",
+      "quote": "control group, which completed all tasks without assistance",
+      "page": 6,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "college students... from thirty-one diverse academic disciplines at a leading university in Asia",
+      "quote": "college students... from thirty-one diverse academic disciplines at a leading university in Asia",
+      "page": 6,
+      "_check": "fragments"
+     },
+     "sample_population_type": {
+      "value": "students",
+      "quote": "college students... from thirty-one diverse academic disciplines at a leading university in Asia",
+      "page": 6,
+      "proposed": null,
+      "_check": "fragments"
+     },
+     "sample_expertise": {
+      "value": "novice",
+      "quote": "college students... from thirty-one diverse academic disciplines at a leading university in Asia",
+      "page": 6,
+      "_check": "fragments"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "college students... from thirty-one diverse academic disciplines at a leading university in Asia",
+      "page": 6,
+      "_check": "fragments"
+     },
+     "countries": {
+      "value": [
+       "Asia, unspecified"
+      ],
+      "quote": "college students... from thirty-one diverse academic disciplines at a leading university in Asia",
+      "page": 6,
+      "_check": "fragments"
+     },
+     "n_arm": {
+      "value": 30,
+      "quote": "control group, which completed all tasks without assistance (n = 30)",
+      "page": 6
+     },
+     "arm_description": {
+      "value": "control group, which completed all tasks without assistance",
+      "quote": "control group, which completed all tasks without assistance",
+      "page": 6
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": null,
+      "quote": "",
+      "page": 0
+     },
+     "ai_role": {
+      "value": "none",
+      "quote": "control group, which completed all tasks without assistance",
+      "page": 6,
+      "proposed": null,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": null,
+      "quote": "",
+      "page": 0
+     },
+     "ai_measure": {
+      "value": null,
+      "quote": "",
+      "page": 0
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Control arm for the lab experiment clearly specified."
+      }
+     }
+    },
+    {
+     "arm_id": "T2",
+     "arm_label": "experimental group",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "",
+      "page": 0,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "college students... from thirty-one diverse academic disciplines at a leading university in Asia",
+      "quote": "college students... from thirty-one diverse academic disciplines at a leading university in Asia",
+      "page": 6,
+      "_check": "fragments"
+     },
+     "sample_population_type": {
+      "value": "students",
+      "quote": "college students... from thirty-one diverse academic disciplines at a leading university in Asia",
+      "page": 6,
+      "proposed": null,
+      "_check": "fragments"
+     },
+     "sample_expertise": {
+      "value": "novice",
+      "quote": "college students... from thirty-one diverse academic disciplines at a leading university in Asia",
+      "page": 6,
+      "_check": "fragments"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "college students... from thirty-one diverse academic disciplines at a leading university in Asia",
+      "page": 6,
+      "_check": "fragments"
+     },
+     "countries": {
+      "value": [
+       "Asia, unspecified"
+      ],
+      "quote": "college students... from thirty-one diverse academic disciplines at a leading university in Asia",
+      "page": 6,
+      "_check": "fragments"
+     },
+     "n_arm": {
+      "value": 31,
+      "quote": "experimental group, which had access to ChatGPT (n = 31)",
+      "page": 6
+     },
+     "arm_description": {
+      "value": "experimental group, which had access to ChatGPT... to assist with their creative tasks",
+      "quote": "experimental group, which had access to ChatGPT... to assist with their creative tasks",
+      "page": 6
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "ChatGPT-4",
+      "quote": "experimental group had access to ChatGPT-4 to assist with their creative tasks",
+      "page": 6,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "open_ended_assistance",
+      "quote": "experimental group had access to ChatGPT-4 to assist with their creative tasks",
+      "page": 6,
+      "proposed": null,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "experimental group had access to ChatGPT-4 to assist with their creative tasks",
+      "page": 6,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "experimental_access",
+      "quote": "experimental group had access to ChatGPT-4 to assist with their creative tasks",
+      "page": 6,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Treatment arm for the lab experiment clearly specified."
+      }
+     }
+    }
+   ],
+   "confidence": {
+    "task": {
+     "level": "high",
+     "notes": "Lab task details clearly stated."
+    },
+    "complexity": {
+     "level": "high",
+     "notes": "AUT is a standard widely known ideation task."
+    }
+   }
+  },
+  {
+   "task_id": "T3",
+   "task_name": "Problem-solving tasks",
+   "task_label": {
+    "value": "ideation",
+    "quote": "propose novel and useful solutions to complex, ill-defined, or open-ended problems",
+    "page": 6,
+    "proposed": null,
+    "_check": "page"
+   },
+   "soc_major_group": {
+    "value": "not_applicable",
+    "quote": "college students... from thirty-one diverse academic disciplines",
+    "page": 6,
+    "_check": "fragments"
+   },
+   "task_structure": {
+    "value": "open_ended",
+    "quote": "independently evaluated each project on four different dimensions: (1) creativity... (2) content quality",
+    "page": 6,
+    "_check": "fragments"
+   },
+   "task_embodiment": {
+    "value": "remote",
+    "quote": "a week-long series of creative tasks, conducted daily",
+    "page": 6,
+    "_check": "page"
+   },
+   "knowledge_education": {
+    "value": "Requires general knowledge and common sense to propose features for consumer products.",
+    "quote": "propose novel and useful solutions to complex, ill-defined, or open-ended problems",
+    "page": 6,
+    "_check": "page"
+   },
+   "goal_path_specification": {
+    "value": "Open-ended goal to propose novel and useful solutions to complex problems with no single right answer, evaluated by experts.",
+    "quote": "propose novel and useful solutions to complex, ill-defined, or open-ended problems",
+    "page": 6,
+    "_check": "page"
+   },
+   "interdependence": {
+    "value": "Proposing solutions involves generating and structuring ideas; relatively straightforward without complex sequential dependencies.",
+    "quote": "propose novel and useful solutions to complex, ill-defined, or open-ended problems",
+    "page": 6,
+    "_check": "page"
+   },
+   "resources_context": {
+    "value": "Self-contained task relying on the provided problem prompt without external resources.",
+    "quote": "propose novel and useful solutions to complex, ill-defined, or open-ended problems",
+    "page": 6,
+    "_check": "page"
+   },
+   "task_notes": "Lab RCT. Participants solved complex open-ended problems (e.g. SmartBike features) without time limits.",
+   "arms": [
+    {
+     "arm_id": "C2",
+     "arm_label": "control group",
+     "is_baseline": true,
+     "control_type": {
+      "value": "no_ai_concurrent",
+      "quote": "control group, which completed all tasks without assistance",
+      "page": 6,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "college students... from thirty-one diverse academic disciplines at a leading university in Asia",
+      "quote": "college students... from thirty-one diverse academic disciplines at a leading university in Asia",
+      "page": 6,
+      "_check": "fragments"
+     },
+     "sample_population_type": {
+      "value": "students",
+      "quote": "college students... from thirty-one diverse academic disciplines at a leading university in Asia",
+      "page": 6,
+      "proposed": null,
+      "_check": "fragments"
+     },
+     "sample_expertise": {
+      "value": "novice",
+      "quote": "college students... from thirty-one diverse academic disciplines at a leading university in Asia",
+      "page": 6,
+      "_check": "fragments"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "college students... from thirty-one diverse academic disciplines at a leading university in Asia",
+      "page": 6,
+      "_check": "fragments"
+     },
+     "countries": {
+      "value": [
+       "Asia, unspecified"
+      ],
+      "quote": "college students... from thirty-one diverse academic disciplines at a leading university in Asia",
+      "page": 6,
+      "_check": "fragments"
+     },
+     "n_arm": {
+      "value": 30,
+      "quote": "control group, which completed all tasks without assistance (n = 30)",
+      "page": 6
+     },
+     "arm_description": {
+      "value": "control group, which completed all tasks without assistance",
+      "quote": "control group, which completed all tasks without assistance",
+      "page": 6
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": null,
+      "quote": "",
+      "page": 0
+     },
+     "ai_role": {
+      "value": "none",
+      "quote": "control group, which completed all tasks without assistance",
+      "page": 6,
+      "proposed": null,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": null,
+      "quote": "",
+      "page": 0
+     },
+     "ai_measure": {
+      "value": null,
+      "quote": "",
+      "page": 0
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Control arm uses the same participant pool as T2."
+      }
+     }
+    },
+    {
+     "arm_id": "T2",
+     "arm_label": "experimental group",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "",
+      "page": 0,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "college students... from thirty-one diverse academic disciplines at a leading university in Asia",
+      "quote": "college students... from thirty-one diverse academic disciplines at a leading university in Asia",
+      "page": 6,
+      "_check": "fragments"
+     },
+     "sample_population_type": {
+      "value": "students",
+      "quote": "college students... from thirty-one diverse academic disciplines at a leading university in Asia",
+      "page": 6,
+      "proposed": null,
+      "_check": "fragments"
+     },
+     "sample_expertise": {
+      "value": "novice",
+      "quote": "college students... from thirty-one diverse academic disciplines at a leading university in Asia",
+      "page": 6,
+      "_check": "fragments"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "college students... from thirty-one diverse academic disciplines at a leading university in Asia",
+      "page": 6,
+      "_check": "fragments"
+     },
+     "countries": {
+      "value": [
+       "Asia, unspecified"
+      ],
+      "quote": "college students... from thirty-one diverse academic disciplines at a leading university in Asia",
+      "page": 6,
+      "_check": "fragments"
+     },
+     "n_arm": {
+      "value": 31,
+      "quote": "experimental group, which had access to ChatGPT (n = 31)",
+      "page": 6
+     },
+     "arm_description": {
+      "value": "experimental group, which had access to ChatGPT... to assist with their creative tasks",
+      "quote": "experimental group, which had access to ChatGPT... to assist with their creative tasks",
+      "page": 6
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "ChatGPT-4",
+      "quote": "experimental group had access to ChatGPT-4 to assist with their creative tasks",
+      "page": 6,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "open_ended_assistance",
+      "quote": "experimental group had access to ChatGPT-4 to assist with their creative tasks",
+      "page": 6,
+      "proposed": null,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "experimental group had access to ChatGPT-4 to assist with their creative tasks",
+      "page": 6,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "experimental_access",
+      "quote": "experimental group had access to ChatGPT-4 to assist with their creative tasks",
+      "page": 6,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Treatment arm uses the same participant pool as T2."
+      }
+     }
+    }
+   ],
+   "confidence": {
+    "task": {
+     "level": "high",
+     "notes": "Problem-solving task clearly described."
+    },
+    "complexity": {
+     "level": "high",
+     "notes": "Standard ideation product design task."
+    }
+   }
+  }
+ ]
+}

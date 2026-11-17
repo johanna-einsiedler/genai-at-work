@@ -1,0 +1,346 @@
+{
+ "study": {
+  "scale": {
+   "value": "micro",
+   "quote": "Using worker-level difference-in-differences analysis...",
+   "page": 3,
+   "_check": "page"
+  },
+  "research_design": {
+   "value": "field_rct",
+   "quote": "randomized field experiment conducted on Alibaba’s e-commerce platform...",
+   "page": 2,
+   "proposed": null,
+   "_check": "page"
+  },
+  "identification_strategy": {
+   "value": "difference_in_differences",
+   "quote": "Using worker-level difference-in-differences analysis...",
+   "page": 3,
+   "proposed": null,
+   "_check": "page"
+  },
+  "experimental_design": {
+   "value": "across_person",
+   "quote": "Workers were randomly assigned to treatment based on their employee ID, resulting in 345 workers (53.3%) in the control group and 302 workers (46.7%) in the treatment group.",
+   "page": 8,
+   "_check": "page"
+  },
+  "unit_of_analysis": {
+   "value": "individual",
+   "quote": "treatment is randomized at the worker level...",
+   "page": 10,
+   "proposed": null,
+   "_check": "page"
+  },
+  "data_source": {
+   "value": [
+    "experimental_data",
+    "private_admin_data"
+   ],
+   "quote": "Our analysis integrates four primary data sources: (1) worker demographic records, (2) session logs, (3) chat transcripts, and (4) worker activity logs.",
+   "page": 9,
+   "proposed": null,
+   "_check": "page"
+  },
+  "period_start_year": {
+   "value": 2024,
+   "quote": "conducted on Alibaba’s e-commerce platform, Taobao.com, in August 2024",
+   "page": 2,
+   "_check": "page"
+  },
+  "period_start_month": 8,
+  "period_end_year": {
+   "value": 2024,
+   "quote": "conducted on Alibaba’s e-commerce platform, Taobao.com, in August 2024",
+   "page": 2,
+   "_check": "page"
+  },
+  "period_end_month": 8,
+  "sample_size": {
+   "value": 647,
+   "quote": "involving 647 customer service workers",
+   "page": 2,
+   "_check": "page"
+  },
+  "preregistered": {
+   "value": "not_stated",
+   "quote": "",
+   "page": 1
+  },
+  "incentivized": {
+   "value": "yes",
+   "quote": "Workers were compensated under a piece-rate scheme. Base pay was proportional to the total number of chats resolved during a shift and was multiplied by a quality-based bonus coefficient determined by service performance.",
+   "page": 6,
+   "_check": "page"
+  },
+  "focus_topic": {
+   "value": "productivity",
+   "quote": "How does deploying agentic AI under human-in-the-loop intervention affect customer service performance?",
+   "page": 2,
+   "proposed": null,
+   "_check": "page"
+  },
+  "focus_topic_secondary": {
+   "value": [],
+   "quote": "",
+   "page": 1,
+   "proposed": null
+  },
+  "focus_dimension": {
+   "value": [
+    "supply"
+   ],
+   "quote": "How does deploying agentic AI under human-in-the-loop intervention affect customer service performance?",
+   "page": 2,
+   "_check": "page"
+  },
+  "study_notes": null,
+  "confidence": {
+   "design": {
+    "level": "high",
+    "notes": "Clear field RCT setup with individual-level analysis."
+   }
+  }
+ },
+ "tasks": [
+  {
+   "task_id": "T1",
+   "task_name": "Customer service chat resolution",
+   "task_label": {
+    "value": "customer_interaction",
+    "quote": "The task is not only cognitive but also requires workers to manage customer emotions and sustain interpersonal rapport throughout the interaction.",
+    "page": 2,
+    "proposed": null,
+    "_check": "page"
+   },
+   "soc_major_group": {
+    "value": "43",
+    "quote": "customer service workers",
+    "page": 2,
+    "_check": "page"
+   },
+   "task_structure": {
+    "value": "open_ended",
+    "quote": "Upon completion of each chat, customers were invited to rate the service experience on a five-point scale",
+    "page": 7,
+    "_check": "page"
+   },
+   "task_embodiment": {
+    "value": "remote",
+    "quote": "remote gig workers who resolved customer inquiries individually.",
+    "page": 6,
+    "_check": "page"
+   },
+   "knowledge_education": {
+    "value": "Basic knowledge of customer service on Taobao, resolving inquiries using predefined rules and decision trees.",
+    "quote": "workers, who resolved the issues through turn -by-turn messaging while following standardized operating procedures (SOPs",
+    "page": 6,
+    "model_quote": "workers... resolved the issues through turn-by-turn messaging while following standardized operating procedures (SOPs).",
+    "_check": "snapped"
+   },
+   "goal_path_specification": {
+    "value": "Handling customer issues until resolution, following standard operating procedures and adapting to the customer's emotions.",
+    "quote": "customer issues by following standardized operating procedures (SOPs",
+    "page": 35,
+    "model_quote": "resolve customer inquiries individually... following standardized operating procedures (SOPs).",
+    "_check": "snapped"
+   },
+   "interdependence": {
+    "value": "Multi-turn, real-time messaging with customers, requiring ongoing adjustments based on customer responses.",
+    "quote": "turn-by-turn messaging... manage customer emotions and sustain interpersonal rapport throughout the interaction.",
+    "page": 2,
+    "_check": "fragments"
+   },
+   "resources_context": {
+    "value": "Access to standard operating procedure guidelines, order information, and chat history.",
+    "quote": "decision trees that specified predefined responses and recommended actions... analyze order information and prior chat history",
+    "page": 6,
+    "_check": "not_found"
+   },
+   "task_notes": null,
+   "arms": [
+    {
+     "arm_id": "C",
+     "arm_label": "Control",
+     "is_baseline": true,
+     "control_type": {
+      "value": "no_ai_concurrent",
+      "quote": "Workers in the control condition fully handled all chats throughout the study period.",
+      "page": 3,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "customer service workers",
+      "quote": "customer service workers",
+      "page": 2,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "customer service workers",
+      "page": 2,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "customer service workers",
+      "page": 2,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "randomized field experiment conducted on Alibaba’s e-commerce platform, Taobao.com, in August 2024, involving 647 customer service workers",
+      "page": 2,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "China"
+      ],
+      "quote": "conducted on Alibaba’s e-commerce platform, Taobao.com",
+      "page": 2,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": 345,
+      "quote": "345 workers (53.3%) in the control group",
+      "page": 8
+     },
+     "arm_description": {
+      "value": "Fully handled all customer service chats manually without the agentic AI.",
+      "quote": "Workers in the control condition fully handled all chats throughout the study period.",
+      "page": 3
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": null,
+      "quote": "",
+      "page": 1
+     },
+     "ai_role": {
+      "value": "none",
+      "quote": "Workers in the control condition fully handled all chats throughout the study period.",
+      "page": 3,
+      "proposed": null,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": null,
+      "quote": "",
+      "page": 1
+     },
+     "ai_measure": {
+      "value": null,
+      "quote": "",
+      "page": 1
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Clearly described control arm with exact sample size."
+      }
+     }
+    },
+    {
+     "arm_id": "T1",
+     "arm_label": "Treatment",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "",
+      "page": 1,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "customer service workers",
+      "quote": "customer service workers",
+      "page": 2,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "customer service workers",
+      "page": 2,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "customer service workers",
+      "page": 2,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "randomized field experiment conducted on Alibaba’s e-commerce platform, Taobao.com, in August 2024, involving 647 customer service workers",
+      "page": 2,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "China"
+      ],
+      "quote": "conducted on Alibaba’s e-commerce platform, Taobao.com",
+      "page": 2,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": 302,
+      "quote": "302 workers (46.7%) in the treatment group.",
+      "page": 8
+     },
+     "arm_description": {
+      "value": "Supervised AI-eligible chats handled by an agentic AI system, intervening when necessary, and manually resolved AI-ineligible chats.",
+      "quote": "Workers assigned to the treatment condition supervised AI-eligible chats and intervened when necessary, while continuing to resolve AI-ineligible chats themselves.",
+      "page": 2
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "large language model (LLM)",
+      "quote": "uses a large language model (LLM) as its core decision engine",
+      "page": 7,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "other",
+      "quote": "Workers assigned to the treatment condition supervised AI -eligible chats and intervened when",
+      "page": 2,
+      "proposed": "human supervision and intervention",
+      "model_quote": "Workers assigned to the treatment condition supervised AI-eligible chats and intervened when necessary",
+      "_check": "snapped"
+     },
+     "is_agentic": {
+      "value": true,
+      "quote": "agentic AI system capable of autonomously resolving",
+      "page": 2,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "experimental_access",
+      "quote": "Workers were randomly assigned to treatment based on their employee ID",
+      "page": 8,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Treatment arm characteristics explicitly stated."
+      }
+     }
+    }
+   ],
+   "confidence": {
+    "task": {
+     "level": "high",
+     "notes": "Task perfectly fits standard real-time customer service."
+    },
+    "complexity": {
+     "level": "high",
+     "notes": "Task complexity dimensions straightforward based on the customer support description."
+    }
+   }
+  }
+ ]
+}

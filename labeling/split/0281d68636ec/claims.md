@@ -1,6 +1,6 @@
 # The abstract's claims — Bringing Everyone to the Table: An Experimental Study of LLM-Facilitated Group Decision Making (0281d68636ec)
 
-Two calls run 2026-11-17 06:52 with gemini-3.1-pro-preview, prompt version de773e57b5; 9,116 input and 6,238 output tokens, about $0.09. The abstract as printed in the PDF (p. 1, anchored); the introduction pp. 1–3 (4,937 characters, ending at heading: 2 Related Work), 19 sentences.
+Two calls run 2026-11-17 12:26 with gemini-3.1-pro-preview, prompt version de773e57b5; 9,116 input and 6,238 output tokens, about $0.09. The abstract as printed in the PDF (p. 1, anchored); the introduction pp. 1–3 (4,937 characters, ending at heading: 2 Related Work), 19 sentences.
 
 16 sentences, 2 results: 0 with a number, 2 without (0 given one by the introduction); 2 restated in the introduction. Against the record: 0 exact, 0 consistent, 2 partial, 0 none; 0/0 stated numbers printed in the mapped estimates.
 

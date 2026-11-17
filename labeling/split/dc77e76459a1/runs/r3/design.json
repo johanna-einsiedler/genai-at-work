@@ -1,0 +1,578 @@
+{
+ "study": {
+  "scale": {
+   "value": "micro",
+   "quote": "We compile high-frequency data on GitHub activity from over 8,000 users in Italy and other European countries to measure individual level output of software and code developers.",
+   "page": 13,
+   "_check": "page"
+  },
+  "research_design": {
+   "value": "natural_experiment",
+   "quote": "In particular, we exploit the sudden announcement of a ban of ChatGPT, a, in Italy and analyse its short-run effects of productivity of GitHub users.",
+   "page": 2,
+   "proposed": null,
+   "_check": "page"
+  },
+  "identification_strategy": {
+   "value": "difference_in_differences",
+   "quote": "To analyse the effect of the Italian ChatGPT ban on output by GitHub users, we estimate variants of the following Difference-in-Difference (DID) event study model",
+   "page": 7,
+   "proposed": null,
+   "_check": "page"
+  },
+  "experimental_design": {
+   "value": "within_person",
+   "quote": "All specifications include user fixed effects.",
+   "page": 9,
+   "_check": "page"
+  },
+  "unit_of_analysis": {
+   "value": "individual",
+   "quote": "We access individual, real-time activity data from GitHub users in Italy (treatment), Austria and France (control)",
+   "page": 5,
+   "proposed": null,
+   "_check": "page"
+  },
+  "data_source": {
+   "value": [
+    "online_platform_data"
+   ],
+   "quote": "GitHub is the world’s largest online code hosting platform, used for storing and jointly working on coding projects, so called repositories.",
+   "page": 5,
+   "proposed": null,
+   "_check": "page"
+  },
+  "period_start_year": {
+   "value": 2023,
+   "quote": "March 27th – April 11th 2023.",
+   "page": 5,
+   "_check": "page"
+  },
+  "period_start_month": 3,
+  "period_end_year": {
+   "value": 2023,
+   "quote": "March 27th – April 11th 2023.",
+   "page": 5,
+   "_check": "page"
+  },
+  "period_end_month": 4,
+  "sample_size": {
+   "value": 8193,
+   "quote": "8193",
+   "page": 16,
+   "_check": "table_cells"
+  },
+  "preregistered": {
+   "value": "not_stated",
+   "quote": "",
+   "page": 1
+  },
+  "incentivized": {
+   "value": "not_stated",
+   "quote": "",
+   "page": 1
+  },
+  "focus_topic": {
+   "value": "productivity",
+   "quote": "This paper provides an empirical analysis of the effects of Internet censorship on productivity.",
+   "page": 2,
+   "proposed": null,
+   "_check": "page"
+  },
+  "focus_topic_secondary": {
+   "value": [],
+   "quote": "",
+   "page": 1,
+   "proposed": null
+  },
+  "focus_dimension": {
+   "value": [
+    "supply"
+   ],
+   "quote": "evaluating its effects on individual productivity of knowledge workers.",
+   "page": 3,
+   "_check": "page"
+  },
+  "study_notes": "The paper uses a natural experiment (ban of ChatGPT in Italy) combined with a difference-in-differences design using neighboring countries as controls. For the purpose of the AI extraction framework, the pre-ban period in Italy is treated as the 'treatment' arm (with AI access) and the post-ban period as the 'reference' arm (no AI), capturing the effect of removing the technology.",
+  "confidence": {
+   "design": {
+    "level": "high",
+    "notes": "Research design, DID strategy, and data sources are explicitly documented in the methods section."
+   }
+  }
+ },
+ "tasks": [
+  {
+   "task_id": "T1",
+   "task_name": "labor activity of software and code developers",
+   "task_label": {
+    "value": "programming",
+    "quote": "storing and jointly working on coding projects, so called repositories.",
+    "page": 5,
+    "proposed": null,
+    "_check": "page"
+   },
+   "soc_major_group": {
+    "value": "15",
+    "quote": "real-time measurement of labor activity of software and code developers",
+    "page": 5,
+    "_check": "page"
+   },
+   "task_structure": {
+    "value": "open_ended",
+    "quote": "storing and jointly working on coding projects, so called repositories.",
+    "page": 5,
+    "_check": "page"
+   },
+   "task_embodiment": {
+    "value": "remote",
+    "quote": "GitHub is the world’s largest online code hosting platform",
+    "page": 5,
+    "_check": "page"
+   },
+   "knowledge_education": {
+    "value": "Second-year undergraduate equivalent or higher knowledge of programming languages, algorithms, and collaborative tools (like Git) is necessary to contribute to and release software.",
+    "quote": "writing and debugging of code",
+    "page": 9,
+    "_check": "page"
+   },
+   "goal_path_specification": {
+    "value": "The objective is to successfully write code, debug, and execute a deployable release, which involves navigating open-ended logic and resolving undefined bugs.",
+    "quote": "A release is a deployable version of a software project that make it available for a wider audience",
+    "page": 6,
+    "_check": "page"
+   },
+   "interdependence": {
+    "value": "Software projects consist of multiple dependent files and functions. Commits and pulls build upon previous work, meaning an early logical error can propagate.",
+    "quote": "keeping details about the kind and substance of the modification, the files and code lines affected",
+    "page": 5,
+    "_check": "page"
+   },
+   "resources_context": {
+    "value": "Requires a computer with internet access, a GitHub account, a code repository, and potentially domain-specific knowledge of the software being developed.",
+    "quote": "storing and jointly working on coding projects, so called repositories.",
+    "page": 5,
+    "_check": "page"
+   },
+   "task_notes": "The task encompasses pushing code and producing releases on GitHub. The ban on ChatGPT removed a tool developers were using for this task.",
+   "arms": [
+    {
+     "arm_id": "C",
+     "arm_label": "Italy Post-Ban (Reference)",
+     "is_baseline": true,
+     "control_type": {
+      "value": "no_ai_after",
+      "quote": "blocked the use of the ChatGPT chatbot, citing privacy concerns.",
+      "page": 4,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "GitHub users in Italy",
+      "quote": "individual, real-time activity data from GitHub users in Italy",
+      "page": 5,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "real-time measurement of labor activity of software and code developers",
+      "page": 5,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "labor activity of software and code developers",
+      "page": 5,
+      "model_quote": "labor activity of software and code developers",
+      "_check": "snapped"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "all public event data.",
+      "page": 5,
+      "_check": "other_page"
+     },
+     "countries": {
+      "value": [
+       "Italy"
+      ],
+      "quote": "GitHub users in Italy",
+      "page": 5,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": 1786,
+      "quote": "1786",
+      "page": 16
+     },
+     "arm_description": {
+      "value": "No ChatGPT access due to the ban",
+      "quote": "blocked the use of the ChatGPT chatbot, citing privacy concerns.",
+      "page": 4
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": null,
+      "quote": "",
+      "page": 1
+     },
+     "ai_role": {
+      "value": "none",
+      "quote": "blocked the use of the ChatGPT chatbot",
+      "page": 4,
+      "proposed": null,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": null,
+      "quote": "",
+      "page": 1
+     },
+     "ai_measure": {
+      "value": null,
+      "quote": "",
+      "page": 1
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Clearly described as a ban on the tool."
+      }
+     }
+    },
+    {
+     "arm_id": "T1",
+     "arm_label": "Italy Pre-Ban",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "",
+      "page": 1,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "GitHub users in Italy",
+      "quote": "individual, real-time activity data from GitHub users in Italy",
+      "page": 5,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "real-time measurement of labor activity of software and code developers",
+      "page": 5,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "labor activity of software and code developers",
+      "page": 5,
+      "model_quote": "labor activity of software and code developers",
+      "_check": "snapped"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "all public event data.",
+      "page": 5,
+      "_check": "other_page"
+     },
+     "countries": {
+      "value": [
+       "Italy"
+      ],
+      "quote": "GitHub users in Italy",
+      "page": 5,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": 1786,
+      "quote": "1786",
+      "page": 16
+     },
+     "arm_description": {
+      "value": "Unrestricted access to ChatGPT prior to the ban",
+      "quote": "Unrestricted access to the Internet and digital technologies",
+      "page": 2
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "ChatGPT",
+      "quote": "ChatGPT, is a large language models (LLM), which was created by US start-up OpenAI",
+      "page": 4,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "open_ended_assistance",
+      "quote": "write code in multiple programming languages based on a simply prompt.",
+      "page": 4,
+      "proposed": null,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "the user writes “prompts” and ChatGPT answers.",
+      "page": 4,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "adoption",
+      "quote": "has been used by millions of people since it launched in November 2022.",
+      "page": 4,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Tool usage prior to the ban corresponds to naturally occurring adoption."
+      }
+     }
+    }
+   ],
+   "confidence": {
+    "task": {
+     "level": "high",
+     "notes": "Task and complexity profiles clearly reflect coding and software development tasks on GitHub."
+    },
+    "complexity": {
+     "level": "high",
+     "notes": "Software development involves distinct subtasks with high coupling and context requirements."
+    }
+   }
+  },
+  {
+   "task_id": "T2",
+   "task_name": "searching for VPNs and using Tor",
+   "task_label": {
+    "value": "information_search",
+    "quote": "obtain the number of Google searches on the topic of “Virtual Private Networks”.",
+    "page": 7,
+    "proposed": null,
+    "_check": "page"
+   },
+   "soc_major_group": {
+    "value": "not_applicable",
+    "quote": "how Italian internet users adapted to the ChatGPT ban",
+    "page": 2,
+    "_check": "not_found"
+   },
+   "task_structure": {
+    "value": "open_ended",
+    "quote": "looking for ways to access ChatGPT even after the ban and succeeding",
+    "page": 10,
+    "_check": "other_page"
+   },
+   "task_embodiment": {
+    "value": "remote",
+    "quote": "obtain the number of Google searches on the topic of “Virtual Private Networks”.",
+    "page": 7,
+    "_check": "page"
+   },
+   "knowledge_education": {
+    "value": "Requires basic internet literacy, knowing what a VPN or Tor is, and the ability to search for and install new software tools.",
+    "quote": "how Italian internet users adapted to the ChatGPT ban by an increased use of VPN",
+    "page": 2,
+    "_check": "not_found"
+   },
+   "goal_path_specification": {
+    "value": "The objective is to successfully restore access to the banned ChatGPT site by routing traffic through another location.",
+    "quote": "looking for ways to access ChatGPT even after the ban and succeeding after some initial search costs.",
+    "page": 10,
+    "_check": "other_page"
+   },
+   "interdependence": {
+    "value": "This is a self-contained action done by individual users without dependence on a broader team or repeated subtasks.",
+    "quote": "looking for ways to access ChatGPT",
+    "page": 10,
+    "_check": "other_page"
+   },
+   "resources_context": {
+    "value": "Requires a web browser, internet connection, and search engine to find and download the necessary circumvention tools.",
+    "quote": "obtain the number of Google searches on the topic of “Virtual Private Networks”.",
+    "page": 7,
+    "_check": "page"
+   },
+   "task_notes": "Measures how general internet users bypass censorship through VPNs and Tor tools.",
+   "arms": [
+    {
+     "arm_id": "C2",
+     "arm_label": "Italy Post-Ban (Reference)",
+     "is_baseline": true,
+     "control_type": {
+      "value": "no_ai_after",
+      "quote": "blocked the use of the ChatGPT chatbot, citing privacy concerns.",
+      "page": 4,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "Italian internet users",
+      "quote": "how Italian internet users adapted to the ChatGPT ban",
+      "page": 2,
+      "_check": "not_found"
+     },
+     "sample_population_type": {
+      "value": "general_population",
+      "quote": "how Italian internet users adapted to the ChatGPT ban",
+      "page": 2,
+      "proposed": null,
+      "_check": "not_found"
+     },
+     "sample_expertise": {
+      "value": "novice",
+      "quote": "how Italian internet users adapted to the ChatGPT ban",
+      "page": 2,
+      "_check": "not_found"
+     },
+     "sample_representativeness": {
+      "value": "population_wide",
+      "quote": "all 25 countries in the European Union",
+      "page": 6,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "Italy"
+      ],
+      "quote": "Italy",
+      "page": 2,
+      "_check": "empty"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "",
+      "page": 1
+     },
+     "arm_description": {
+      "value": "No ChatGPT access due to the ban",
+      "quote": "blocked the use of the ChatGPT chatbot, citing privacy concerns.",
+      "page": 4
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": null,
+      "quote": "",
+      "page": 1
+     },
+     "ai_role": {
+      "value": "none",
+      "quote": "blocked the use of the ChatGPT chatbot",
+      "page": 4,
+      "proposed": null,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": null,
+      "quote": "",
+      "page": 1
+     },
+     "ai_measure": {
+      "value": null,
+      "quote": "",
+      "page": 1
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Clear measurement of country-level online search behavior directly following the technology ban."
+      }
+     }
+    },
+    {
+     "arm_id": "T2",
+     "arm_label": "Italy Pre-Ban",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "",
+      "page": 1,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "Italian internet users",
+      "quote": "how Italian internet users adapted to the ChatGPT ban",
+      "page": 2,
+      "_check": "not_found"
+     },
+     "sample_population_type": {
+      "value": "general_population",
+      "quote": "how Italian internet users adapted to the ChatGPT ban",
+      "page": 2,
+      "proposed": null,
+      "_check": "not_found"
+     },
+     "sample_expertise": {
+      "value": "novice",
+      "quote": "how Italian internet users adapted to the ChatGPT ban",
+      "page": 2,
+      "_check": "not_found"
+     },
+     "sample_representativeness": {
+      "value": "population_wide",
+      "quote": "all 25 countries in the European Union",
+      "page": 6,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "Italy"
+      ],
+      "quote": "Italy",
+      "page": 2,
+      "_check": "empty"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "",
+      "page": 1
+     },
+     "arm_description": {
+      "value": "Unrestricted access prior to the ban",
+      "quote": "Unrestricted access to the Internet and digital technologies",
+      "page": 2
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "ChatGPT",
+      "quote": "ChatGPT, is a large language models",
+      "page": 4,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "open_ended_assistance",
+      "quote": "the user writes “prompts” and ChatGPT answers.",
+      "page": 4,
+      "proposed": null,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "the user writes “prompts” and ChatGPT answers.",
+      "page": 4,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "adoption",
+      "quote": "has been used by millions of people since it launched",
+      "page": 4,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Tool usage corresponds to naturally occurring widespread adoption."
+      }
+     }
+    }
+   ],
+   "confidence": {
+    "task": {
+     "level": "high",
+     "notes": "Task and measurements correspond well to typical search and adaptation behaviors."
+    },
+    "complexity": {
+     "level": "high",
+     "notes": "Straightforward setup for searching the internet to overcome a restriction."
+    }
+   }
+  }
+ ]
+}

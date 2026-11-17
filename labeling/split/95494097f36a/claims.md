@@ -1,6 +1,6 @@
 # The abstract's claims — Lawyering in the Age of Artificial Intelligence (95494097f36a)
 
-Two calls run 2026-11-17 06:59 with gemini-3.1-pro-preview, prompt version de773e57b5; 14,485 input and 6,787 output tokens, about $0.11. The abstract from the pool (not found in the PDF); the introduction pp. 2–13 (30,018 characters, ending at cap), 144 sentences.
+Two calls run 2026-11-17 12:55 with gemini-3.1-pro-preview, prompt version de773e57b5; 14,485 input and 6,787 output tokens, about $0.11. The abstract from the pool (not found in the PDF); the introduction pp. 2–13 (30,018 characters, ending at cap), 144 sentences.
 
 10 sentences, 4 results: 0 with a number, 4 without (4 given one by the introduction); 4 restated in the introduction. Against the record: 1 exact, 1 consistent, 0 partial, 2 none; 8/15 stated numbers printed in the mapped estimates.
 

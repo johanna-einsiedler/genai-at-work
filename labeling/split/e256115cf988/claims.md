@@ -1,6 +1,6 @@
 # The abstract's claims — Promotion or substitution? The effect of AI assistants on physician performance in online healthcare platforms (e256115cf988)
 
-Two calls run 2026-11-17 07:02 with gemini-3.1-pro-preview, prompt version de773e57b5; 12,884 input and 5,733 output tokens, about $0.09. The abstract as printed in the PDF (p. 1, head); the introduction pp. 1–9 (30,006 characters, ending at cap), 179 sentences.
+Two calls run 2026-11-17 13:15 with gemini-3.1-pro-preview, prompt version de773e57b5; 12,884 input and 5,733 output tokens, about $0.09. The abstract as printed in the PDF (p. 1, head); the introduction pp. 1–9 (30,006 characters, ending at cap), 179 sentences.
 
 12 sentences, 3 results: 1 with a number, 2 without (0 given one by the introduction); 3 restated in the introduction. Against the record: 1 exact, 1 consistent, 1 partial, 0 none; 1/1 stated numbers printed in the mapped estimates.
 

@@ -1,0 +1,217 @@
+{
+ "tasks": [
+  {
+   "quote": "Both control and treatment group participants took the reading and writing task (hereinafter W-task)",
+   "page": 12,
+   "task_id": "T1",
+   "name": "Reading and writing task (W-task)",
+   "description": "A task assessing reading and writing competency, where participants answered questions based on an announcement and composed a formal email application.",
+   "sample": "Korean-speaking university students",
+   "check": "page"
+  },
+  {
+   "quote": "they were randomly assigned to take either the mathematical problem-solving task (M-task) or the computational thinking task (C-task).",
+   "page": 12,
+   "task_id": "T2",
+   "name": "Mathematical problem-solving task (M-task)",
+   "description": "A task assessing mathematical competency involving questions on compound interest, data interpretation, probability, and pattern recognition.",
+   "sample": "Korean-speaking university students",
+   "check": "page"
+  },
+  {
+   "quote": "For the C-task, we asked participants to complete natural language algorithms, pseudo codes, and logic flowcharts",
+   "page": 6,
+   "task_id": "T3",
+   "name": "Computational thinking task (C-task)",
+   "description": "A computational thinking task requiring participants to construct algorithms using natural language and pseudo code without needing prior programming language experience.",
+   "sample": "Korean-speaking university students",
+   "check": "page"
+  }
+ ],
+ "arms": [
+  {
+   "quote": "The control group was allowed to use the Internet except for ChatGPT, while the treatment group was instructed to utilize ChatGPT actively.",
+   "page": 6,
+   "arm_id": "C",
+   "task_ids": [
+    "T1",
+    "T2",
+    "T3"
+   ],
+   "label": "Control Group",
+   "is_reference": true,
+   "control_type": "placebo_tool",
+   "treatment": "Not allowed to use ChatGPT; practiced advanced search functions by querying Google.",
+   "sample": "Korean-speaking university students",
+   "n": 168,
+   "n_quote": "This randomization lead to 181 subjects being in the treatment group and 168 in the control group.",
+   "n_page": 12,
+   "check": "page",
+   "n_check": "page"
+  },
+  {
+   "quote": "To give a common experience with ChatGPT, the treatment group participants copied and pasted the prepared three prompts into ChatGPT before performing the required task.",
+   "page": 6,
+   "arm_id": "T1",
+   "task_ids": [
+    "T1",
+    "T2",
+    "T3"
+   ],
+   "label": "Treatment Group",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Instructed to actively utilize ChatGPT and practiced by copying and pasting prepared prompts.",
+   "sample": "Korean-speaking university students",
+   "n": 181,
+   "n_quote": "This randomization lead to 181 subjects being in the treatment group and 168 in the control group.",
+   "n_page": 12,
+   "check": "page",
+   "n_check": "page"
+  }
+ ],
+ "outcomes": [
+  {
+   "quote": "Figure 2 shows the average scores of three tasks in each control and treatment group.",
+   "page": 7,
+   "outcome_id": "O1",
+   "measure": "Average task score",
+   "unit": "points",
+   "direction": "up",
+   "how_measured": "Evaluated by three hired experts based on a scoring rubric and test responses.",
+   "finding_type": "productivity_quality",
+   "measure_kind": "rating",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Line plots showing the empirical cumulative distribution functions of scores for the three assigned tasks across the control and treatment groups.",
+   "page": 8,
+   "outcome_id": "O2",
+   "measure": "Score distribution",
+   "unit": "distribution",
+   "direction": "neutral",
+   "how_measured": "Empirical cumulative distribution function (CDF) and Wilcoxon rank-sum test.",
+   "finding_type": "performance_dispersion",
+   "measure_kind": "dispersion",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "not_found"
+  }
+ ],
+ "estimands": [
+  {
+   "quote": "In the W-task, the null hypothesis that the average score of the treatment group is the same as the control group cannot be rejected",
+   "page": 7,
+   "estimand_id": "E1",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In the reading and writing task, the Treatment Group versus the Control Group on the average task score.",
+   "check": "page"
+  },
+  {
+   "quote": "the null hypothesis that the score distribution of the control group and the treatment group is the same is rejected at the 5% significance level",
+   "page": 7,
+   "estimand_id": "E2",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 3"
+   ],
+   "statement": "In the reading and writing task, the Treatment Group versus the Control Group on the score distribution.",
+   "check": "page"
+  },
+  {
+   "quote": "For the M-task, the average score of the treatment group is also significantly lower than the control group",
+   "page": 8,
+   "estimand_id": "E3",
+   "task_id": "T2",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In the mathematical problem-solving task, the Treatment Group versus the Control Group on the average task score.",
+   "check": "page"
+  },
+  {
+   "quote": "Line plots showing the empirical cumulative distribution functions of scores for the three assigned tasks across the control and treatment groups.",
+   "page": 8,
+   "estimand_id": "E4",
+   "task_id": "T2",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 3"
+   ],
+   "statement": "In the mathematical problem-solving task, the Treatment Group versus the Control Group on the score distribution.",
+   "check": "not_found"
+  },
+  {
+   "quote": "The null hypothesis that the data were drawn from the same population is not rejected (p-value=0.482), and the mean score difference is statistically insignificant (p-value=0.544).",
+   "page": 8,
+   "estimand_id": "E5",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In the computational thinking task, the Treatment Group versus the Control Group on the average task score.",
+   "check": "page"
+  },
+  {
+   "quote": "The null hypothesis that the data were drawn from the same population is not rejected (p-value=0.482), and the mean score difference is statistically insignificant (p-value=0.544).",
+   "page": 8,
+   "estimand_id": "E6",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 3"
+   ],
+   "statement": "In the computational thinking task, the Treatment Group versus the Control Group on the score distribution.",
+   "check": "page"
+  }
+ ]
+}

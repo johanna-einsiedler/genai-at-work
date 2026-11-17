@@ -1,0 +1,724 @@
+{
+ "record_id": "b27d8359b676",
+ "title": "Generative AI and Physician Productivity",
+ "status": "done",
+ "at": "2026-11-17 13:04",
+ "model": "gemini-3.1-pro-preview",
+ "hash": "de773e57b5",
+ "usage": {
+  "input_tokens": 11604,
+  "output_tokens": 857,
+  "thinking_tokens": 4394
+ },
+ "cost": 0.08622,
+ "abstract": {
+  "source": "pdf",
+  "how": "anchored",
+  "page": 1,
+  "lines": [
+   7,
+   19
+  ],
+  "text": "Clinical documentation imposes a significant burden on healthcare providers, consuming substantial clinician time and contributing to after-hours work that extends well beyond the clinical day. We study whether a rapidly diffusing generative AI application, ambient clinical documentation, can meaningfully reduce this burden. We partner with a large East Coast healthcare system that implemented an ambient AI tool across a range of outpatient settings and provider types. We link detailed adoption and utilization data to operational outcomes measured in the EHR: note activity time, total EHR time, after-hours documentation, and productivity measures tied to reimbursement, specifically relative value units (RVUs) and patient charges. Leveraging staggered adoption, we employ a difference-in-differences design complemented by models that exploit variation in utilization intensity. We find that adoption reduces note activity time by approximately 12% on average, with reductions exceeding 20% among higher-utilization adopters. The benefits arise immediately, extend to reductions in total EHR time and after-hours work, and are accompanied by increases in RVUs and charges. Effects are heterogeneous and scale with intensity of use. The largest gains accrue to less experienced clinicians, advanced practice providers, and primary care settings. Taken together, the findings provide strong evidence that ambient GenAI can simultaneously reduce administrative burden and improve operational and financial performance across a wide range of provider types and practice contexts."
+ },
+ "intro": {
+  "lines": [
+   20,
+   152
+  ],
+  "pages": [
+   1,
+   5
+  ],
+  "how": "heading: 2. Institutional Setting and Ambient Doc",
+  "chars": 10979
+ },
+ "sentences": [
+  {
+   "id": "A1",
+   "page": 1,
+   "text": "Clinical documentation imposes a significant burden on healthcare providers, consuming substantial clinician time and contributing to after-hours work that extends well beyond the clinical day.",
+   "kind": "background",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A2",
+   "page": 1,
+   "text": "We study whether a rapidly diffusing generative AI application, ambient clinical documentation, can meaningfully reduce this burden.",
+   "kind": "background",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A3",
+   "page": 1,
+   "text": "We partner with a large East Coast healthcare system that implemented an ambient AI tool across a range of outpatient settings and provider types.",
+   "kind": "method",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A4",
+   "page": 1,
+   "text": "We link detailed adoption and utilization data to operational outcomes measured in the EHR: note activity time, total EHR time, after-hours documentation, and productivity measures tied to reimbursement, specifically relative value units (RVUs) and patient charges.",
+   "kind": "method",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A5",
+   "page": 1,
+   "text": "Leveraging staggered adoption, we employ a difference-in-differences design complemented by models that exploit variation in utilization intensity.",
+   "kind": "method",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A6",
+   "page": 1,
+   "text": "We find that adoption reduces note activity time by approximately 12% on average, with reductions exceeding 20% among higher-utilization adopters.",
+   "kind": "result",
+   "numbers": [
+    "12%",
+    "20%"
+   ],
+   "has_number": true,
+   "intro": [
+    {
+     "id": "I37",
+     "page": 3,
+     "text": "On average, adoption reduces note activity time by approximately 12%, with reductions exceeding 20% among higher-utilization adopters."
+    }
+   ],
+   "intro_has_number": true,
+   "note": null,
+   "estimate_ids": [
+    "E1_1",
+    "E3"
+   ],
+   "coverage": "partial",
+   "why": "The record supports the average reduction of approximately 12% (corresponding to -0.112 or -0.127 log points), but does not print the numerical estimates for higher-utilization adopters to support the 20% figure.",
+   "number_checks": [
+    {
+     "number": "12%",
+     "value": 12.0,
+     "from": "abstract",
+     "found": "rounded",
+     "in": "E3",
+     "field": "text_quote"
+    },
+    {
+     "number": "20%",
+     "value": 20.0,
+     "from": "abstract",
+     "found": null,
+     "in": null,
+     "field": null
+    },
+    {
+     "number": "12%",
+     "value": 12.0,
+     "from": "I37",
+     "found": "rounded",
+     "in": "E3",
+     "field": "text_quote"
+    },
+    {
+     "number": "20%",
+     "value": 20.0,
+     "from": "I37",
+     "found": null,
+     "in": null,
+     "field": null
+    }
+   ],
+   "unknown_estimate_ids": [],
+   "from_estimands": [],
+   "numbers_found": "2/4",
+   "flag": null
+  },
+  {
+   "id": "A7",
+   "page": 1,
+   "text": "The benefits arise immediately, extend to reductions in total EHR time and after-hours work, and are accompanied by increases in RVUs and charges.",
+   "kind": "result",
+   "numbers": [],
+   "has_number": false,
+   "intro": [
+    {
+     "id": "I36",
+     "page": 3,
+     "text": "We find that GenAI-enabled ambient documentation meaningfully reduces documentationrelated administrative burden, and that the benefits arise immediately rather than after an extended learning period."
+    },
+    {
+     "id": "I38",
+     "page": 3,
+     "text": "These efficiency gains extend beyond the narrow task of note writing: higher utilization is associated with significant reductions in total EHR time and after-hours documentation."
+    },
+    {
+     "id": "I42",
+     "page": 3,
+     "text": "Following adoption, providers record higher RVUs and associated charges."
+    }
+   ],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [
+    "E19",
+    "E30",
+    "E31",
+    "E32",
+    "E33"
+   ],
+   "coverage": "consistent",
+   "why": null,
+   "number_checks": [],
+   "unknown_estimate_ids": [],
+   "from_estimands": [],
+   "numbers_found": null,
+   "flag": null
+  },
+  {
+   "id": "A8",
+   "page": 1,
+   "text": "Effects are heterogeneous and scale with intensity of use.",
+   "kind": "result",
+   "numbers": [],
+   "has_number": false,
+   "intro": [
+    {
+     "id": "I47",
+     "page": 4,
+     "text": "Finally, we find that the impact of ambient documentation is heterogeneous, with benefits varying systematically by intensity of use."
+    }
+   ],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [
+    "E29"
+   ],
+   "coverage": "consistent",
+   "why": null,
+   "number_checks": [],
+   "unknown_estimate_ids": [],
+   "from_estimands": [],
+   "numbers_found": null,
+   "flag": null
+  },
+  {
+   "id": "A9",
+   "page": 1,
+   "text": "The largest gains accrue to less experienced clinicians, advanced practice providers, and primary care settings.",
+   "kind": "result",
+   "numbers": [],
+   "has_number": false,
+   "intro": [
+    {
+     "id": "I48",
+     "page": 4,
+     "text": "The largest efficiency gains accrue to less experienced clinicians, advanced practice providers (APPs), and primary care settings, contexts where documentation workload is high and where the tool has greater opportunity to substitute for clerical work."
+    }
+   ],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [
+    "E39",
+    "E40",
+    "E41",
+    "E44",
+    "E45",
+    "E46",
+    "E47",
+    "E54",
+    "E57"
+   ],
+   "coverage": "consistent",
+   "why": null,
+   "number_checks": [],
+   "unknown_estimate_ids": [],
+   "from_estimands": [],
+   "numbers_found": null,
+   "flag": null
+  },
+  {
+   "id": "A10",
+   "page": 1,
+   "text": "Taken together, the findings provide strong evidence that ambient GenAI can simultaneously reduce administrative burden and improve operational and financial performance across a wide range of provider types and practice contexts.",
+   "kind": "implication",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  }
+ ],
+ "intro_sentences": [
+  {
+   "id": "I1",
+   "page": 1,
+   "text": "Key words:AI Adoption, Healthcare Delivery, Operational Improvement 1."
+  },
+  {
+   "id": "I2",
+   "page": 1,
+   "text": "Introduction Healthcare expenditures in the US have exceeded $4.9 trillion (Centers for Medicare & Medicaid Services 2025), accounting for nearly a fifth of GDP."
+  },
+  {
+   "id": "I3",
+   "page": 1,
+   "text": "As the population ages and patients present with greater clinical complexity, the demand for healthcare services is likely to place a growing strain on the US economy."
+  },
+  {
+   "id": "I4",
+   "page": 1,
+   "text": "Compounding this, the supply of care providers is shrinking, driven by demographic shifts in the professional workforce, but also by occupational factors such as rising job dissatisfaction and burnout (Association of American Medical Colleges 2024)."
+  },
+  {
+   "id": "I5",
+   "page": 1,
+   "text": "The delivery of care is further burdened by operational inefficiencies, including administrative overload associated with clinical documentation, reimbursement processes, and related non–value-added activities (Shrank et al. 2019)."
+  },
+  {
+   "id": "I6",
+   "page": 1,
+   "text": "Collectively, rising demand, shrinking provider capacity, and operational inefficiencies have created an urgent need to improve healthcare delivery, whether through capacity expansion, the reduction of non–value-added work, or more effective clinical processes."
+  },
+  {
+   "id": "I7",
+   "page": 2,
+   "text": "2 A commonly cited source of both inefficiency in healthcare delivery and growing provider dissatisfaction is the documentation burden associated with electronic health record (EHR) systems, following the widespread adoption mandated by the Affordable Care Act."
+  },
+  {
+   "id": "I8",
+   "page": 2,
+   "text": "The scale of this burden is striking."
+  },
+  {
+   "id": "I9",
+   "page": 2,
+   "text": "In a foundational time-and-motion study, physicians spent only 27% of their office day in direct patient care, while nearly half of their time was consumed by EHR and desk work (Sinsky et al. 2016)."
+  },
+  {
+   "id": "I10",
+   "page": 2,
+   "text": "Physicians also reported an additional one to two hours of after-hours documentation beyond the clinical day."
+  },
+  {
+   "id": "I11",
+   "page": 2,
+   "text": "A large national survey found that EHRs ranked among the greatest sources of professional dissatisfaction, even as patient relationships remained the greatest source of satisfaction (The Physicians Foundation 2018)."
+  },
+  {
+   "id": "I12",
+   "page": 2,
+   "text": "This is perhaps unsurprising: much of the documentation burden is driven by billing, compliance, and risk management rather than direct clinical value."
+  },
+  {
+   "id": "I13",
+   "page": 2,
+   "text": "The consequences extend beyond provider well-being."
+  },
+  {
+   "id": "I14",
+   "page": 2,
+   "text": "Burnout has been linked to turnover, reductions in clinical effort, and significant staffing and recruitment costs (Han et al. 2019)."
+  },
+  {
+   "id": "I15",
+   "page": 2,
+   "text": "Although many healthcare organizations have implemented mitigations such as scribes, dictation, and workflow redesign, clinical documentation remains a limiting factor in many ambulatory settings."
+  },
+  {
+   "id": "I16",
+   "page": 2,
+   "text": "Recent advances in generative artificial intelligence (GenAI) have been promoted as potentially transformative for professional work, including healthcare delivery — and the documentation burden in particular represents a natural target for automation."
+  },
+  {
+   "id": "I17",
+   "page": 2,
+   "text": "Yet in high-stakes service operations such as medicine, adoption is often slower and more challenging to implement than in traditional manufacturing or back-office contexts."
+  },
+  {
+   "id": "I18",
+   "page": 2,
+   "text": "Clinical workflows are multidimensional and tightly coupled; quality is difficult to observe in real time; and changes must satisfy multiple stakeholders, including clinicians, patients, payers, and regulators."
+  },
+  {
+   "id": "I19",
+   "page": 2,
+   "text": "Moreover, prior research on enterprise IT frequently finds that productivity gains are delayed, as users require time to learn, redesign routines, and integrate new tools into existing workflows."
+  },
+  {
+   "id": "I20",
+   "page": 2,
+   "text": "All of this raises an important empirical question for GenAI in healthcare: will the benefits be immediate and operationally meaningful, or will they be delayed and heterogeneous if at all?"
+  },
+  {
+   "id": "I21",
+   "page": 2,
+   "text": "In this paper, we study an important and rapidly diffusing GenAI application: ambient clinical documentation."
+  },
+  {
+   "id": "I22",
+   "page": 2,
+   "text": "Ambient documentation tools listen to the clinician-patient encounter and automatically generate a structured draft clinical note, which the provider can then review, edit, and enter into the EHR system."
+  },
+  {
+   "id": "I23",
+   "page": 2,
+   "text": "Early clinical studies and field reports suggest that such tools can reduce perceived documentation burden while improving clinician experience and note quality (Albrecht et al. 2025, Balloch et al. 2024, Guo et al. 2025, Ma et al. 2025, Misurac et al. 2025, Owens et al. 2024, Shah et al. 2025)."
+  },
+  {
+   "id": "I24",
+   "page": 2,
+   "text": "However, the prior work is limited in two important ways."
+  },
+  {
+   "id": "I25",
+   "page": 3,
+   "text": "3 evaluations rely on small pilots or before-and-after comparisons that are vulnerable to confounding from contemporaneous operational changes and selection into use."
+  },
+  {
+   "id": "I26",
+   "page": 3,
+   "text": "Second, the operational and financial consequences of ambient documentation have not been established."
+  },
+  {
+   "id": "I27",
+   "page": 3,
+   "text": "Time savings do not necessarily translate into increased capacity utilization, and financial implications depend on whether the technology affects coding effectiveness, documentation completeness, or downstream billing."
+  },
+  {
+   "id": "I28",
+   "page": 3,
+   "text": "To address these gaps, we partner with a large East Coast healthcare system that implemented an AI ambient documentation tool across a range of outpatient settings."
+  },
+  {
+   "id": "I29",
+   "page": 3,
+   "text": "We observe a panel of 2,094 providers, from which a subset adopted the tool at different points between April 2023 and July 2024, and link detailed adoption and usage data to operational outcomes measured in the EHR."
+  },
+  {
+   "id": "I30",
+   "page": 3,
+   "text": "Our setting is especially well-suited to studying GenAI as an operational intervention for three reasons."
+  },
+  {
+   "id": "I31",
+   "page": 3,
+   "text": "First, adoption is staggered over time, enabling quasi-experimental identification."
+  },
+  {
+   "id": "I32",
+   "page": 3,
+   "text": "Second, we observe not only whether a provider has access to the tool, but also the intensity of use."
+  },
+  {
+   "id": "I33",
+   "page": 3,
+   "text": "Third, we evaluate outcomes that map directly to core operational constructs: time spent on note activities, total time in the EHR, after-hours documentation, and productivity measures tied to reimbursement, specifically relative value units (RVUs) and patient charges."
+  },
+  {
+   "id": "I34",
+   "page": 3,
+   "text": "Our empirical approach leverages the staggered rollout to estimate causal effects using a difference-in-differences design, comparing adopters to not-yet-adopters while accounting for provider heterogeneity and time-varying factors."
+  },
+  {
+   "id": "I35",
+   "page": 3,
+   "text": "Specifically, we implement a staggered differencein-differences estimator and complement it with models that exploit variation in utilization intensity."
+  },
+  {
+   "id": "I36",
+   "page": 3,
+   "text": "We find that GenAI-enabled ambient documentation meaningfully reduces documentationrelated administrative burden, and that the benefits arise immediately rather than after an extended learning period."
+  },
+  {
+   "id": "I37",
+   "page": 3,
+   "text": "On average, adoption reduces note activity time by approximately 12%, with reductions exceeding 20% among higher-utilization adopters."
+  },
+  {
+   "id": "I38",
+   "page": 3,
+   "text": "These efficiency gains extend beyond the narrow task of note writing: higher utilization is associated with significant reductions in total EHR time and after-hours documentation."
+  },
+  {
+   "id": "I39",
+   "page": 3,
+   "text": "In contrast to the common pattern in the enterprise IT literature, where productivity initially declines before improving as users learn and adapt (Autor et al. 2003, Brynjolfsson 1993, Brynjolfsson and Hitt 2003) , the benefits here are front-loaded."
+  },
+  {
+   "id": "I40",
+   "page": 3,
+   "text": "The system delivers measurable time savings within the first month of adoption, and effects remain stable thereafter."
+  },
+  {
+   "id": "I41",
+   "page": 3,
+   "text": "We also document economically important downstream effects on measured clinical output and revenue proxies."
+  },
+  {
+   "id": "I42",
+   "page": 3,
+   "text": "Following adoption, providers record higher RVUs and associated charges."
+  },
+  {
+   "id": "I43",
+   "page": 4,
+   "text": "4 is consistent with two complementary mechanisms: freed from documentation burden, providers can devote greater attention to diagnosis and clinical analysis; and AI-generated draft notes may more reliably capture clinically relevant detail that maps into coding and billing."
+  },
+  {
+   "id": "I44",
+   "page": 4,
+   "text": "This result is operationally significant."
+  },
+  {
+   "id": "I45",
+   "page": 4,
+   "text": "It suggests that ambient documentation simultaneously reduces provider administrative burden and improves financial performance."
+  },
+  {
+   "id": "I46",
+   "page": 4,
+   "text": "This is particularly consequential in healthcare, where clinician, payer, and administrator incentives are often misaligned, and such alignment may be an important driver of broader adoption."
+  },
+  {
+   "id": "I47",
+   "page": 4,
+   "text": "Finally, we find that the impact of ambient documentation is heterogeneous, with benefits varying systematically by intensity of use."
+  },
+  {
+   "id": "I48",
+   "page": 4,
+   "text": "The largest efficiency gains accrue to less experienced clinicians, advanced practice providers (APPs), and primary care settings, contexts where documentation workload is high and where the tool has greater opportunity to substitute for clerical work."
+  },
+  {
+   "id": "I49",
+   "page": 4,
+   "text": "This pattern is consistent with recent evidence that generative AI assistance disproportionately benefits less experienced workers, primarily by making high-quality technical guidance and best-practice knowledge readily available at the point of care (Brynjolfsson et al. 2025)."
+  },
+  {
+   "id": "I50",
+   "page": 4,
+   "text": "At the same time, older and more experienced clinicians also benefit in economically meaningful magnitudes."
+  },
+  {
+   "id": "I51",
+   "page": 4,
+   "text": "We find that GenAI lowers the technology skill barrier by embedding automation directly into natural clinical workflows, rather than requiring complex user interactions."
+  },
+  {
+   "id": "I52",
+   "page": 4,
+   "text": "Moreover, providers who engage most deeply with the tool realize roughly twice the reduction in documentation time relative to light users."
+  },
+  {
+   "id": "I53",
+   "page": 4,
+   "text": "This finding is central to implementation strategy: health systems seeking to maximize the operational impact of ambient documentation should prioritize driving sustained utilization, not merely securing initial adoption."
+  },
+  {
+   "id": "I54",
+   "page": 4,
+   "text": "This study contributes to the information systems and operations management literatures in three ways."
+  },
+  {
+   "id": "I55",
+   "page": 4,
+   "text": "First, we provide causal evidence on a high-profile GenAI application in a high-stakes service setting, using a staggered adoption design with a contemporaneous control group rather than a simple before-and-after comparison."
+  },
+  {
+   "id": "I56",
+   "page": 4,
+   "text": "Second, we expand the set of evaluated outcomes beyond documentation time to include after-hours work and revenue-relevant productivity — specifically RVUs and patient charges — with implications for clinician well-being, operational efficiency, and financial performance."
+  },
+  {
+   "id": "I57",
+   "page": 4,
+   "text": "Third, by analyzing usage intensity and heterogeneous treatment effects, we identify where ambient documentation delivers the greatest returns and offer guidance for targeted rollout, training, and ongoing support."
+  },
+  {
+   "id": "I58",
+   "page": 4,
+   "text": "The remainder of the paper proceeds as follows."
+  },
+  {
+   "id": "I59",
+   "page": 4,
+   "text": "Section 2 describes the institutional setting and the ambient documentation technology."
+  },
+  {
+   "id": "I60",
+   "page": 4,
+   "text": "Section 3 presents our hypotheses."
+  },
+  {
+   "id": "I61",
+   "page": 4,
+   "text": "Section 4 details the data"
+  },
+  {
+   "id": "I62",
+   "page": 5,
+   "text": "5 sources and operational measures derived from the EHR."
+  },
+  {
+   "id": "I63",
+   "page": 5,
+   "text": "Section 5 presents our empirical strategy, including the identification of treatment effects under staggered adoption and the estimation of impact scaling through utilization intensity."
+  },
+  {
+   "id": "I64",
+   "page": 5,
+   "text": "We then report our primary results and robustness analyses, with a focus on pre-trend diagnostics and alternative counterfactual specifications."
+  },
+  {
+   "id": "I65",
+   "page": 5,
+   "text": "We also explore heterogeneity by clinician characteristics and discuss mechanisms."
+  },
+  {
+   "id": "I66",
+   "page": 5,
+   "text": "Finally, we conclude in Section 6 with implications for health system leaders, payers, and policymakers, and outline directions for future research."
+  }
+ ],
+ "estimates_claimed": {
+  "E1_1": [
+   "A6"
+  ],
+  "E3": [
+   "A6"
+  ],
+  "E19": [
+   "A7"
+  ],
+  "E30": [
+   "A7"
+  ],
+  "E31": [
+   "A7"
+  ],
+  "E32": [
+   "A7"
+  ],
+  "E33": [
+   "A7"
+  ],
+  "E29": [
+   "A8"
+  ],
+  "E39": [
+   "A9"
+  ],
+  "E40": [
+   "A9"
+  ],
+  "E41": [
+   "A9"
+  ],
+  "E44": [
+   "A9"
+  ],
+  "E45": [
+   "A9"
+  ],
+  "E46": [
+   "A9"
+  ],
+  "E47": [
+   "A9"
+  ],
+  "E54": [
+   "A9"
+  ],
+  "E57": [
+   "A9"
+  ]
+ },
+ "main_unclaimed": [
+  "E2",
+  "E4",
+  "E5",
+  "E6",
+  "E7",
+  "E8",
+  "E9",
+  "E10",
+  "E11",
+  "E12",
+  "E13",
+  "E14",
+  "E15",
+  "E16",
+  "E17",
+  "E18",
+  "E20",
+  "E21",
+  "E22",
+  "E23",
+  "E24",
+  "E25",
+  "E26",
+  "E27",
+  "E28",
+  "E42",
+  "E43",
+  "E51"
+ ],
+ "counts": {
+  "sentences": 10,
+  "results": 4,
+  "with_number": 1,
+  "without_number": 3,
+  "intro_gives_number": 0,
+  "restated": 4,
+  "exact": 0,
+  "consistent": 3,
+  "partial": 1,
+  "none": 0,
+  "numbers_stated": 4,
+  "numbers_found": 2
+ }
+}

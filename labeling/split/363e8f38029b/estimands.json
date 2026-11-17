@@ -1,0 +1,839 @@
+{
+ "tasks": [
+  {
+   "quote": "Participants completed a 90-minute, auto-graded programming task covering concurrent programming concepts using Java.",
+   "page": 2,
+   "task_id": "T1",
+   "name": "Divide and Conquer concurrent programming exercise",
+   "description": "A 90-minute, auto-graded programming task covering concurrent programming concepts using Java. Students were evaluated on exercise performance and duration, as well as subjective measures of cognitive load, motivation, and frustration. Post-tests (Knowledge Assessment and Code Comprehension) measured learning without AI and are excluded from outcomes.",
+   "sample": "Students enrolled in an introductory programming (CS1) course at TUM",
+   "check": "page"
+  }
+ ],
+ "arms": [
+  {
+   "quote": "Students relied on lecture slides and web resources, such as StackOverflow, Google, or YouTube, to complete the exercise.",
+   "page": 7,
+   "arm_id": "C",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "NOAI",
+   "is_reference": true,
+   "control_type": "no_ai_concurrent",
+   "treatment": "Traditional web resources such as StackOverflow, Google, or YouTube. Explicitly prohibited from using any AI tools.",
+   "sample": "Students in introductory programming (CS1) course",
+   "n": 96,
+   "n_quote": "NOAI (n = 96)",
+   "n_page": 11,
+   "check": "page",
+   "n_check": "empty"
+  },
+  {
+   "quote": "Students used only Iris (see Section 3) within Artemis based on OpenAI’s GPT-4.0 for the experiment, avoiding the web, ChatGPT, or other AI assistants.",
+   "page": 7,
+   "arm_id": "C2",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "IRIS (Reference)",
+   "is_reference": true,
+   "control_type": "other_ai",
+   "treatment": "Scaffolded AI support via Iris, a context-aware tutor that provides incremental hints but withholds full solutions, based on OpenAI's GPT-4.0.",
+   "sample": "Students in introductory programming (CS1) course",
+   "n": 91,
+   "n_quote": "IRIS (n = 91)",
+   "n_page": 11,
+   "check": "page",
+   "n_check": "empty"
+  },
+  {
+   "quote": "Students used only Iris (see Section 3) within Artemis based on OpenAI’s GPT-4.0 for the experiment, avoiding the web, ChatGPT, or other AI assistants.",
+   "page": 7,
+   "arm_id": "T1",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "IRIS",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Scaffolded AI support via Iris, a context-aware tutor that provides incremental hints but withholds full solutions, based on OpenAI's GPT-4.0.",
+   "sample": "Students in introductory programming (CS1) course",
+   "n": 91,
+   "n_quote": "IRIS (n = 91)",
+   "n_page": 11,
+   "check": "page",
+   "n_check": "empty"
+  },
+  {
+   "quote": "Students used only ChatGPT within Artemis based on OpenAI’s GPT-4.0 for the experiment, excluding the web, Iris, or other AI assistants.",
+   "page": 7,
+   "arm_id": "T2",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "GPT",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Unrestricted AI assistance via ChatGPT based on OpenAI's GPT-4.0, which follows all requests including full solutions, without access to course context.",
+   "sample": "Students in introductory programming (CS1) course",
+   "n": 88,
+   "n_quote": "GPT (n = 88)",
+   "n_page": 11,
+   "check": "page",
+   "n_check": "empty"
+  }
+ ],
+ "outcomes": [
+  {
+   "quote": "Performance was measured as the percentage of test cases passed (0 %–100 %), while duration represented the elapsed time from exercise start to final submission in minutes.",
+   "page": 8,
+   "outcome_id": "O_EP",
+   "measure": "Exercise Performance",
+   "unit": "%",
+   "direction": "up",
+   "how_measured": "Automatically captured by Artemis learning platform as the percentage of test cases passed (0%–100%).",
+   "finding_type": "productivity_quality",
+   "measure_kind": "pass_rate",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Performance was measured as the percentage of test cases passed (0 %–100 %), while duration represented the elapsed time from exercise start to final submission in minutes.",
+   "page": 8,
+   "outcome_id": "O_ED",
+   "measure": "Exercise Duration",
+   "unit": "minutes",
+   "direction": "down",
+   "how_measured": "Automatically recorded by the learning management system, representing the elapsed time from exercise start to final submission in minutes.",
+   "finding_type": "productivity_time",
+   "measure_kind": "duration",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "The analysis evaluated this construct using seven items from the well-validated Interest & Enjoyment subscale of the Intrinsic Motivation Inventory",
+   "page": 9,
+   "outcome_id": "O_IM",
+   "measure": "Intrinsic Motivation",
+   "unit": "score",
+   "direction": "up",
+   "how_measured": "Mean of 7 items from the Interest & Enjoyment subscale of the Intrinsic Motivation Inventory using a 5-point Likert scale.",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Intrinsic Cognitive Load (ICL) represents the mental effort inherent in the learning material itself",
+   "page": 9,
+   "outcome_id": "O_ICL",
+   "measure": "Intrinsic Cognitive Load",
+   "unit": "score",
+   "direction": "down",
+   "how_measured": "Mean of 2 items using a 5-point Likert scale ranging from 1 (very low) to 5 (very high).",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Germane Cognitive Load (GCL) reflects the mental effort devoted to processing and constructing knowledge schemas.",
+   "page": 9,
+   "outcome_id": "O_GCL",
+   "measure": "Germane Cognitive Load",
+   "unit": "score",
+   "direction": "up",
+   "how_measured": "Mean of 2 items using a 5-point Likert scale ranging from 1 (very low) to 5 (very high).",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Extraneous Cognitive Load (ECL) refers to the mental effort caused by poor instructional design or irrelevant information",
+   "page": 9,
+   "outcome_id": "O_ECL",
+   "measure": "Extraneous Cognitive Load",
+   "unit": "score",
+   "direction": "down",
+   "how_measured": "Mean of 3 items using a 5-point Likert scale ranging from 1 (very low) to 5 (very high).",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Frustration levels differed significantly across groups, with both AI groups reporting lower frustration than the NOAI group",
+   "page": 12,
+   "outcome_id": "O_FR",
+   "measure": "Frustration level",
+   "unit": "score",
+   "direction": "down",
+   "how_measured": "Single item using a 5-point Likert scale.",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "The table presents results from independent samples t-tests comparing user perceptions and experiences with the two AI assistants across multiple dimensions.",
+   "page": 14,
+   "outcome_id": "O_AI_EXP",
+   "measure": "Overall AI experience",
+   "unit": "score",
+   "direction": "up",
+   "how_measured": "Single item using a 5-point Likert scale.",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "The table presents results from independent samples t-tests comparing user perceptions and experiences with the two AI assistants across multiple dimensions.",
+   "page": 14,
+   "outcome_id": "O_AI_EASE",
+   "measure": "AI was easy to use",
+   "unit": "score",
+   "direction": "up",
+   "how_measured": "Single item using a 5-point Likert scale.",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "The table presents results from independent samples t-tests comparing user perceptions and experiences with the two AI assistants across multiple dimensions.",
+   "page": 14,
+   "outcome_id": "O_AI_TRAD",
+   "measure": "More effective than traditional",
+   "unit": "score",
+   "direction": "up",
+   "how_measured": "Single item using a 5-point Likert scale.",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "The table presents results from independent samples t-tests comparing user perceptions and experiences with the two AI assistants across multiple dimensions.",
+   "page": 14,
+   "outcome_id": "O_AI_FEEDBACK",
+   "measure": "Feedback was helpful",
+   "unit": "score",
+   "direction": "up",
+   "how_measured": "Single item using a 5-point Likert scale.",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "The table presents results from independent samples t-tests comparing user perceptions and experiences with the two AI assistants across multiple dimensions.",
+   "page": 14,
+   "outcome_id": "O_AI_QUERY",
+   "measure": "AI understood queries",
+   "unit": "score",
+   "direction": "up",
+   "how_measured": "Single item using a 5-point Likert scale.",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "The table presents results from independent samples t-tests comparing user perceptions and experiences with the two AI assistants across multiple dimensions.",
+   "page": 14,
+   "outcome_id": "O_AI_RESOLVE",
+   "measure": "Helped resolve exercise issues",
+   "unit": "score",
+   "direction": "up",
+   "how_measured": "Single item using a 5-point Likert scale.",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "The table presents results from independent samples t-tests comparing user perceptions and experiences with the two AI assistants across multiple dimensions.",
+   "page": 14,
+   "outcome_id": "O_AI_CONCEPT",
+   "measure": "Improved concept understanding",
+   "unit": "score",
+   "direction": "up",
+   "how_measured": "Single item using a 5-point Likert scale.",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "The table presents results from independent samples t-tests comparing user perceptions and experiences with the two AI assistants across multiple dimensions.",
+   "page": 14,
+   "outcome_id": "O_AI_GENHELP",
+   "measure": "General helpfulness",
+   "unit": "score",
+   "direction": "up",
+   "how_measured": "Single item using a 5-point Likert scale.",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  }
+ ],
+ "estimands": [
+  {
+   "quote": "Tukey HSD test results show that all three groups differed significantly from each other.",
+   "page": 12,
+   "estimand_id": "E1",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_EP",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4",
+    "Table 5",
+    "Fig 3"
+   ],
+   "statement": "In T1, T1 versus C1 on O_EP, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "GPT users outperformed both IRIS (p = .031) and NOAI (p < .001) groups, while IRIS users also significantly outperformed the NOAI group (p < .001).",
+   "page": 12,
+   "estimand_id": "E2",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O_EP",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4",
+    "Table 5",
+    "Fig 3"
+   ],
+   "statement": "In T1, T2 versus C1 on O_EP, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "GPT users outperformed both IRIS (p = .031) and NOAI (p < .001) groups, while IRIS users also significantly outperformed the NOAI group (p < .001).",
+   "page": 12,
+   "estimand_id": "E3",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O_EP",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "In T1, T2 versus C2 on O_EP, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "Despite these performance differences, exercise duration remained similar across all three groups, suggesting that AI assistance improved efficiency rather than simply allowing more time on task.",
+   "page": 12,
+   "estimand_id": "E4",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_ED",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In T1, T1 versus C1 on O_ED, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "Despite these performance differences, exercise duration remained similar across all three groups, suggesting that AI assistance improved efficiency rather than simply allowing more time on task.",
+   "page": 12,
+   "estimand_id": "E5",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O_ED",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In T1, T2 versus C1 on O_ED, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "Frustration levels differed significantly across groups, with both AI groups reporting lower frustration than the NOAI group",
+   "page": 12,
+   "estimand_id": "E6",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_FR",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 7",
+    "Table 8",
+    "Fig 4"
+   ],
+   "statement": "In T1, T1 versus C1 on O_FR, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "Frustration levels differed significantly across groups, with both AI groups reporting lower frustration than the NOAI group",
+   "page": 12,
+   "estimand_id": "E7",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O_FR",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 7",
+    "Table 8",
+    "Fig 4"
+   ],
+   "statement": "In T1, T2 versus C1 on O_FR, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "while the two AI groups did not differ from each other (p = .886).",
+   "page": 12,
+   "estimand_id": "E8",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O_FR",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 8"
+   ],
+   "statement": "In T1, T2 versus C2 on O_FR, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "only the IRIS group demonstrated significantly higher motivation compared to the NOAI group",
+   "page": 12,
+   "estimand_id": "E9",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_IM",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 7",
+    "Table 8",
+    "Fig 4"
+   ],
+   "statement": "In T1, T1 versus C1 on O_IM, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "while the GPT group showed no motivational advantage over traditional resources (p = .076).",
+   "page": 12,
+   "estimand_id": "E10",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O_IM",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 7",
+    "Table 8",
+    "Fig 4"
+   ],
+   "statement": "In T1, T2 versus C1 on O_IM, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "Effect sizes (Cohen’s d) indicate medium to large practical significance for most comparisons, with FR and extraneous load showing the strongest effects.",
+   "page": 13,
+   "estimand_id": "E11",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O_IM",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 8"
+   ],
+   "statement": "In T1, T2 versus C2 on O_IM, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "ICL showed no significant differences between groups (p = .080), with all three conditions reporting similar task complexity.",
+   "page": 12,
+   "estimand_id": "E12",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_ICL",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 7",
+    "Fig 5"
+   ],
+   "statement": "In T1, T1 versus C1 on O_ICL, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "ICL showed no significant differences between groups (p = .080), with all three conditions reporting similar task complexity.",
+   "page": 12,
+   "estimand_id": "E13",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O_ICL",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 7",
+    "Fig 5"
+   ],
+   "statement": "In T1, T2 versus C1 on O_ICL, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "For GCL, both AI groups showed significant reductions compared to NOAI (p < .001).",
+   "page": 12,
+   "estimand_id": "E14",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_GCL",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 7",
+    "Table 8",
+    "Fig 5"
+   ],
+   "statement": "In T1, T1 versus C1 on O_GCL, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "For GCL, both AI groups showed significant reductions compared to NOAI (p < .001).",
+   "page": 12,
+   "estimand_id": "E15",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O_GCL",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 7",
+    "Table 8",
+    "Fig 5"
+   ],
+   "statement": "In T1, T2 versus C1 on O_GCL, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "The GPT group demonstrated the largest reduction (d = -0.77), followed by the IRIS group (d = -0.56)",
+   "page": 12,
+   "estimand_id": "E16",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O_GCL",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 8"
+   ],
+   "statement": "In T1, T2 versus C2 on O_GCL, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "Similarly, ECL decreased significantly in both AI groups compared to NOAI (p < .001).",
+   "page": 12,
+   "estimand_id": "E17",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_ECL",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 7",
+    "Table 8",
+    "Fig 5"
+   ],
+   "statement": "In T1, T1 versus C1 on O_ECL, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "Similarly, ECL decreased significantly in both AI groups compared to NOAI (p < .001).",
+   "page": 12,
+   "estimand_id": "E18",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O_ECL",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 7",
+    "Table 8",
+    "Fig 5"
+   ],
+   "statement": "In T1, T2 versus C1 on O_ECL, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "The GPT group showed the strongest reduction (d = -0.87) and the IRIS group also demonstrated substantial reduction (d = -0.70)",
+   "page": 13,
+   "estimand_id": "E19",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O_ECL",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 8"
+   ],
+   "statement": "In T1, T2 versus C2 on O_ECL, for full sample",
+   "check": "table_cells"
+  },
+  {
+   "quote": "The table presents results from independent samples t-tests comparing user perceptions and experiences with the two AI assistants across multiple dimensions.",
+   "page": 14,
+   "estimand_id": "E20",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O_AI_EXP",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 9"
+   ],
+   "statement": "In T1, T2 versus C2 on O_AI_EXP, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "The table presents results from independent samples t-tests comparing user perceptions and experiences with the two AI assistants across multiple dimensions.",
+   "page": 14,
+   "estimand_id": "E21",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O_AI_EASE",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 9"
+   ],
+   "statement": "In T1, T2 versus C2 on O_AI_EASE, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "The table presents results from independent samples t-tests comparing user perceptions and experiences with the two AI assistants across multiple dimensions.",
+   "page": 14,
+   "estimand_id": "E22",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O_AI_TRAD",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 9"
+   ],
+   "statement": "In T1, T2 versus C2 on O_AI_TRAD, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "The table presents results from independent samples t-tests comparing user perceptions and experiences with the two AI assistants across multiple dimensions.",
+   "page": 14,
+   "estimand_id": "E23",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O_AI_FEEDBACK",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 9"
+   ],
+   "statement": "In T1, T2 versus C2 on O_AI_FEEDBACK, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "The table presents results from independent samples t-tests comparing user perceptions and experiences with the two AI assistants across multiple dimensions.",
+   "page": 14,
+   "estimand_id": "E24",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O_AI_QUERY",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 9"
+   ],
+   "statement": "In T1, T2 versus C2 on O_AI_QUERY, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "The table presents results from independent samples t-tests comparing user perceptions and experiences with the two AI assistants across multiple dimensions.",
+   "page": 14,
+   "estimand_id": "E25",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O_AI_RESOLVE",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 9"
+   ],
+   "statement": "In T1, T2 versus C2 on O_AI_RESOLVE, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "The table presents results from independent samples t-tests comparing user perceptions and experiences with the two AI assistants across multiple dimensions.",
+   "page": 14,
+   "estimand_id": "E26",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O_AI_CONCEPT",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 9"
+   ],
+   "statement": "In T1, T2 versus C2 on O_AI_CONCEPT, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "The table presents results from independent samples t-tests comparing user perceptions and experiences with the two AI assistants across multiple dimensions.",
+   "page": 14,
+   "estimand_id": "E27",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O_AI_GENHELP",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 9"
+   ],
+   "statement": "In T1, T2 versus C2 on O_AI_GENHELP, for full sample",
+   "check": "page"
+  }
+ ]
+}

@@ -1,6 +1,6 @@
 # The abstract's claims — Longitudinal effects of ambient AI scribe use on documentation burden and financial productivity in primary care: A quasi-experimental study (7bded40500ba)
 
-Two calls run 2026-11-17 06:58 with gemini-3.1-pro-preview, prompt version de773e57b5; 9,014 input and 9,122 output tokens, about $0.13. The abstract as printed in the PDF (p. 2, label); the introduction pp. 2–4 (4,354 characters, ending at heading: Methods), 9 sentences.
+Two calls run 2026-11-17 12:48 with gemini-3.1-pro-preview, prompt version de773e57b5; 9,014 input and 9,122 output tokens, about $0.13. The abstract as printed in the PDF (p. 2, label); the introduction pp. 2–4 (4,354 characters, ending at heading: Methods), 9 sentences.
 
 10 sentences, 5 results: 2 with a number, 3 without (0 given one by the introduction); 0 restated in the introduction. Against the record: 2 exact, 3 consistent, 0 partial, 0 none; 22/22 stated numbers printed in the mapped estimates.
 

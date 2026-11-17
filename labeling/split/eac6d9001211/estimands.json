@@ -1,0 +1,4034 @@
+{
+ "tasks": [
+  {
+   "quote": "We track all teachers for eight months through administrative platform data and a blind-graded endline survey",
+   "page": 4,
+   "task_id": "T1",
+   "name": "AI adoption and usage",
+   "description": "Teachers' take-up of training and use of the Microsoft Copilot platform over the school year.",
+   "sample": "Sixth-grade public school teachers in Metropolitan Lima",
+   "check": "page"
+  },
+  {
+   "quote": "Across seven core professional tasks—lesson planning, differentiating materials, designing assessments, grading, collaborative work, administrative tasks, and parent communication—treated teachers saved no time",
+   "page": 4,
+   "task_id": "T2",
+   "name": "Time allocation on professional tasks",
+   "description": "Self-reported engagement in and time spent on seven core professional teaching activities.",
+   "sample": "Sixth-grade public school teachers in Metropolitan Lima",
+   "check": "page"
+  },
+  {
+   "quote": "we assess teachers’ beliefs about equity, including which groups of teachers benefit most from AI use and their willingness to pay.",
+   "page": 10,
+   "task_id": "T3",
+   "name": "Beliefs about AI equity",
+   "description": "Teachers self-reported their beliefs regarding AI's impact on equity and their willingness to pay for it.",
+   "sample": "Sixth-grade public school teachers in Metropolitan Lima",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "In the survey, teachers were asked to complete a set of tasks designed to capture both prompt generation and evaluation skills.",
+   "page": 9,
+   "task_id": "T4",
+   "name": "Endline survey prompt skills test",
+   "description": "Teachers completed a post-test assessing their prompt generation and evaluation skills without AI assistance. This was measured afterwards without the AI in use, so no outcomes or estimands are listed for these measures.",
+   "sample": "Sixth-grade public school teachers in Metropolitan Lima",
+   "check": "elsewhere"
+  }
+ ],
+ "arms": [
+  {
+   "quote": "Control schools (194 schools, 609 teachers) received no intervention but retained access to publicly available AI tools.",
+   "page": 4,
+   "arm_id": "C",
+   "task_ids": [
+    "T1",
+    "T2",
+    "T3"
+   ],
+   "label": "Control",
+   "is_reference": true,
+   "control_type": "no_ai_concurrent",
+   "treatment": "No intervention, but retained access to publicly available AI tools.",
+   "sample": "Sixth-grade public school teachers",
+   "n": 609,
+   "n_quote": "Control schools (194 schools, 609 teachers) received no intervention",
+   "n_page": 4,
+   "check": "page",
+   "n_check": "page"
+  },
+  {
+   "quote": "In the peer networks arm, messages were sent by a teacher selected based on their participation",
+   "page": 6,
+   "arm_id": "C2",
+   "task_ids": [
+    "T1",
+    "T2",
+    "T3"
+   ],
+   "label": "Peer message (reference)",
+   "is_reference": true,
+   "control_type": "other_ai",
+   "treatment": "WhatsApp follow-up messages sent by a peer teacher.",
+   "sample": "Sixth-grade public school teachers assigned to peer messages",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "elsewhere"
+  },
+  {
+   "quote": "messages that either focused on general instructional support",
+   "page": 6,
+   "arm_id": "C3",
+   "task_ids": [
+    "T1",
+    "T2",
+    "T3"
+   ],
+   "label": "Non-TaRL message (reference)",
+   "is_reference": true,
+   "control_type": "other_ai",
+   "treatment": "WhatsApp follow-up messages with general AI-use support without TaRL emphasis.",
+   "sample": "Sixth-grade public school teachers assigned to non-TaRL messages",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "elsewhere"
+  },
+  {
+   "quote": "Treatment schools (196 schools, 660 teachers) received a one-day, in-person training... along with a Microsoft Copilot license",
+   "page": 4,
+   "arm_id": "T1",
+   "task_ids": [
+    "T1",
+    "T2",
+    "T3"
+   ],
+   "label": "Main Treatment",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "One-day, in-person training, a Microsoft Copilot license, and eight months of WhatsApp-based follow-up.",
+   "sample": "Sixth-grade public school teachers",
+   "n": 660,
+   "n_quote": "Treatment schools (196 schools, 660 teachers) received a one-day, in-person training",
+   "n_page": 4,
+   "check": "fragments",
+   "n_check": "page"
+  },
+  {
+   "quote": "In the peer networks arm, messages were sent by a teacher selected based on their participation",
+   "page": 6,
+   "arm_id": "T2",
+   "task_ids": [
+    "T1",
+    "T2",
+    "T3"
+   ],
+   "label": "Peer message",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "WhatsApp follow-up messages sent by a peer teacher.",
+   "sample": "Sixth-grade public school teachers assigned to peer messages",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "elsewhere"
+  },
+  {
+   "quote": "In the authority arm, messages were sent by an education specialist from the Office of Pedagogical Management",
+   "page": 6,
+   "arm_id": "T3",
+   "task_ids": [
+    "T1",
+    "T2",
+    "T3"
+   ],
+   "label": "Authority message",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "WhatsApp follow-up messages sent by an education specialist.",
+   "sample": "Sixth-grade public school teachers assigned to authority messages",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "elsewhere"
+  },
+  {
+   "quote": "messages that either focused on general instructional support",
+   "page": 6,
+   "arm_id": "T4",
+   "task_ids": [
+    "T1",
+    "T2",
+    "T3"
+   ],
+   "label": "Non-TaRL message",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "WhatsApp follow-up messages with general AI-use support without TaRL emphasis.",
+   "sample": "Sixth-grade public school teachers assigned to non-TaRL messages",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "elsewhere"
+  },
+  {
+   "quote": "or emphasized teaching at the right level (TaRL) practices",
+   "page": 6,
+   "arm_id": "T5",
+   "task_ids": [
+    "T1",
+    "T2",
+    "T3"
+   ],
+   "label": "TaRL message",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "WhatsApp follow-up messages emphasizing teaching at the right level.",
+   "sample": "Sixth-grade public school teachers assigned to TaRL messages",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "elsewhere"
+  }
+ ],
+ "outcomes": [
+  {
+   "quote": "TABLE 2: First Stage: Take-up of AI Training Program",
+   "page": 19,
+   "outcome_id": "o1",
+   "measure": "Attended training",
+   "unit": "probability",
+   "direction": "up",
+   "how_measured": "attendance records",
+   "finding_type": "adoption_usage",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "TABLE 2: First Stage: Take-up of AI Training Program",
+   "page": 19,
+   "outcome_id": "o2",
+   "measure": "Active user",
+   "unit": "probability",
+   "direction": "up",
+   "how_measured": "administrative platform data",
+   "finding_type": "adoption_usage",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "TABLE 2: First Stage: Take-up of AI Training Program",
+   "page": 19,
+   "outcome_id": "o3",
+   "measure": "Active weeks",
+   "unit": "weeks",
+   "direction": "up",
+   "how_measured": "administrative platform data",
+   "finding_type": "adoption_usage",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "TABLE 2: First Stage: Take-up of AI Training Program",
+   "page": 19,
+   "outcome_id": "o4",
+   "measure": "Responded endline",
+   "unit": "probability",
+   "direction": "up",
+   "how_measured": "survey completion records",
+   "finding_type": "other",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "finding_type_proposed": "study_attrition",
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "TABLE 2: First Stage: Take-up of AI Training Program",
+   "page": 19,
+   "outcome_id": "o5",
+   "measure": "Copilot most used AI",
+   "unit": "probability",
+   "direction": "up",
+   "how_measured": "self-report in endline survey",
+   "finding_type": "adoption_usage",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "TABLE 2: First Stage: Take-up of AI Training Program",
+   "page": 19,
+   "outcome_id": "o6",
+   "measure": "Tasks Index",
+   "unit": "standard deviations",
+   "direction": "up",
+   "how_measured": "self-report in endline survey",
+   "finding_type": "adoption_usage",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "TABLE 2: First Stage: Take-up of AI Training Program",
+   "page": 19,
+   "outcome_id": "o7",
+   "measure": "Personal >= Prof",
+   "unit": "probability",
+   "direction": "down",
+   "how_measured": "self-report in endline survey",
+   "finding_type": "adoption_usage",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "TABLE 3: Time Allocation",
+   "page": 19,
+   "outcome_id": "o8",
+   "measure": "Reported performing Lesson Plan",
+   "unit": "probability",
+   "direction": "neutral",
+   "how_measured": "self-report in endline survey",
+   "finding_type": "other",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "finding_type_proposed": "time_allocation",
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "TABLE 3: Time Allocation",
+   "page": 19,
+   "outcome_id": "o9",
+   "measure": "Reported performing Diff. Materials",
+   "unit": "probability",
+   "direction": "neutral",
+   "how_measured": "self-report in endline survey",
+   "finding_type": "other",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "finding_type_proposed": "time_allocation",
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "TABLE 3: Time Allocation",
+   "page": 19,
+   "outcome_id": "o10",
+   "measure": "Reported performing Design Evaluation",
+   "unit": "probability",
+   "direction": "neutral",
+   "how_measured": "self-report in endline survey",
+   "finding_type": "other",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "finding_type_proposed": "time_allocation",
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "TABLE 3: Time Allocation",
+   "page": 19,
+   "outcome_id": "o11",
+   "measure": "Reported performing Grading",
+   "unit": "probability",
+   "direction": "neutral",
+   "how_measured": "self-report in endline survey",
+   "finding_type": "other",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "finding_type_proposed": "time_allocation",
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "TABLE 3: Time Allocation",
+   "page": 19,
+   "outcome_id": "o12",
+   "measure": "Reported performing Collab Work",
+   "unit": "probability",
+   "direction": "neutral",
+   "how_measured": "self-report in endline survey",
+   "finding_type": "other",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "finding_type_proposed": "time_allocation",
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "TABLE 3: Time Allocation",
+   "page": 19,
+   "outcome_id": "o13",
+   "measure": "Reported performing Admin Work",
+   "unit": "probability",
+   "direction": "neutral",
+   "how_measured": "self-report in endline survey",
+   "finding_type": "other",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "finding_type_proposed": "time_allocation",
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "TABLE 3: Time Allocation",
+   "page": 19,
+   "outcome_id": "o14",
+   "measure": "Reported performing Comm w/ Parents",
+   "unit": "probability",
+   "direction": "neutral",
+   "how_measured": "self-report in endline survey",
+   "finding_type": "other",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "finding_type_proposed": "time_allocation",
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "TABLE 3: Time Allocation",
+   "page": 19,
+   "outcome_id": "o15",
+   "measure": "Time spent on Lesson Plan",
+   "unit": "minutes",
+   "direction": "down",
+   "how_measured": "self-report in endline survey",
+   "finding_type": "productivity_time",
+   "measure_kind": "duration",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "TABLE 3: Time Allocation",
+   "page": 19,
+   "outcome_id": "o16",
+   "measure": "Time spent on Diff. Materials",
+   "unit": "minutes",
+   "direction": "down",
+   "how_measured": "self-report in endline survey",
+   "finding_type": "productivity_time",
+   "measure_kind": "duration",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "TABLE 3: Time Allocation",
+   "page": 19,
+   "outcome_id": "o17",
+   "measure": "Time spent on Design Evaluation",
+   "unit": "minutes",
+   "direction": "down",
+   "how_measured": "self-report in endline survey",
+   "finding_type": "productivity_time",
+   "measure_kind": "duration",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "TABLE 3: Time Allocation",
+   "page": 19,
+   "outcome_id": "o18",
+   "measure": "Time spent on Grading",
+   "unit": "minutes",
+   "direction": "down",
+   "how_measured": "self-report in endline survey",
+   "finding_type": "productivity_time",
+   "measure_kind": "duration",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "TABLE 3: Time Allocation",
+   "page": 19,
+   "outcome_id": "o19",
+   "measure": "Time spent on Collab Work",
+   "unit": "minutes",
+   "direction": "down",
+   "how_measured": "self-report in endline survey",
+   "finding_type": "productivity_time",
+   "measure_kind": "duration",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "TABLE 3: Time Allocation",
+   "page": 19,
+   "outcome_id": "o20",
+   "measure": "Time spent on Admin Work",
+   "unit": "minutes",
+   "direction": "down",
+   "how_measured": "self-report in endline survey",
+   "finding_type": "productivity_time",
+   "measure_kind": "duration",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "TABLE 3: Time Allocation",
+   "page": 19,
+   "outcome_id": "o21",
+   "measure": "Time spent on Comm w/ Parents",
+   "unit": "minutes",
+   "direction": "down",
+   "how_measured": "self-report in endline survey",
+   "finding_type": "productivity_time",
+   "measure_kind": "duration",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "TABLE A6: Equity",
+   "page": 26,
+   "outcome_id": "o37",
+   "measure": "Benefits Particular Group",
+   "unit": "probability",
+   "direction": "neutral",
+   "how_measured": "endline survey",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "TABLE A6: Equity",
+   "page": 26,
+   "outcome_id": "o38",
+   "measure": "Benefits Everyone",
+   "unit": "probability",
+   "direction": "neutral",
+   "how_measured": "endline survey",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "TABLE A6: Equity",
+   "page": 26,
+   "outcome_id": "o39",
+   "measure": "Reduce Disparities",
+   "unit": "probability",
+   "direction": "neutral",
+   "how_measured": "endline survey",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "TABLE A6: Equity",
+   "page": 26,
+   "outcome_id": "o40",
+   "measure": "Would not Pay",
+   "unit": "probability",
+   "direction": "neutral",
+   "how_measured": "endline survey",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "TABLE A6: Equity",
+   "page": 26,
+   "outcome_id": "o41",
+   "measure": "Would Pay Market Price Or More",
+   "unit": "probability",
+   "direction": "neutral",
+   "how_measured": "endline survey",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "TABLE A6: Equity",
+   "page": 26,
+   "outcome_id": "o42",
+   "measure": "Price Bracket",
+   "unit": "bracket",
+   "direction": "neutral",
+   "how_measured": "endline survey",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  }
+ ],
+ "estimands": [
+  {
+   "quote": "TABLE 2: First Stage: Take-up of AI Training Program",
+   "page": 19,
+   "estimand_id": "e1",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE 2"
+   ],
+   "statement": "In t1, T versus C on o1, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "TABLE 2: First Stage: Take-up of AI Training Program",
+   "page": 19,
+   "estimand_id": "e2",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "o1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE 2"
+   ],
+   "statement": "In t1, T_peer versus C on o1, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "TABLE 2: First Stage: Take-up of AI Training Program",
+   "page": 19,
+   "estimand_id": "e3",
+   "task_id": "T1",
+   "arm_id": "T3",
+   "vs_arm_id": "C",
+   "outcome_id": "o1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE 2"
+   ],
+   "statement": "In t1, T_auth versus C on o1, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "TABLE 2: First Stage: Take-up of AI Training Program",
+   "page": 19,
+   "estimand_id": "e4",
+   "task_id": "T1",
+   "arm_id": "T3",
+   "vs_arm_id": "C2",
+   "outcome_id": "o1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE 2"
+   ],
+   "statement": "In t1, T_auth versus C_peer on o1, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "TABLE 2: First Stage: Take-up of AI Training Program",
+   "page": 19,
+   "estimand_id": "e5",
+   "task_id": "T1",
+   "arm_id": "T4",
+   "vs_arm_id": "C",
+   "outcome_id": "o1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE 2"
+   ],
+   "statement": "In t1, T_notarl versus C on o1, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "TABLE 2: First Stage: Take-up of AI Training Program",
+   "page": 19,
+   "estimand_id": "e6",
+   "task_id": "T1",
+   "arm_id": "T5",
+   "vs_arm_id": "C",
+   "outcome_id": "o1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE 2"
+   ],
+   "statement": "In t1, T_tarl versus C on o1, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "TABLE 2: First Stage: Take-up of AI Training Program",
+   "page": 19,
+   "estimand_id": "e7",
+   "task_id": "T1",
+   "arm_id": "T5",
+   "vs_arm_id": "C3",
+   "outcome_id": "o1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE 2"
+   ],
+   "statement": "In t1, T_tarl versus C_notarl on o1, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "TABLE 2: First Stage: Take-up of AI Training Program",
+   "page": 19,
+   "estimand_id": "e8",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o2",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE 2"
+   ],
+   "statement": "In t1, T versus C on o2, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "TABLE 2: First Stage: Take-up of AI Training Program",
+   "page": 19,
+   "estimand_id": "e9",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "o2",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE 2"
+   ],
+   "statement": "In t1, T_peer versus C on o2, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "TABLE 2: First Stage: Take-up of AI Training Program",
+   "page": 19,
+   "estimand_id": "e10",
+   "task_id": "T1",
+   "arm_id": "T3",
+   "vs_arm_id": "C",
+   "outcome_id": "o2",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE 2"
+   ],
+   "statement": "In t1, T_auth versus C on o2, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "TABLE 2: First Stage: Take-up of AI Training Program",
+   "page": 19,
+   "estimand_id": "e11",
+   "task_id": "T1",
+   "arm_id": "T3",
+   "vs_arm_id": "C2",
+   "outcome_id": "o2",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE 2"
+   ],
+   "statement": "In t1, T_auth versus C_peer on o2, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "TABLE 2: First Stage: Take-up of AI Training Program",
+   "page": 19,
+   "estimand_id": "e12",
+   "task_id": "T1",
+   "arm_id": "T4",
+   "vs_arm_id": "C",
+   "outcome_id": "o2",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE 2"
+   ],
+   "statement": "In t1, T_notarl versus C on o2, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "TABLE 2: First Stage: Take-up of AI Training Program",
+   "page": 19,
+   "estimand_id": "e13",
+   "task_id": "T1",
+   "arm_id": "T5",
+   "vs_arm_id": "C",
+   "outcome_id": "o2",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE 2"
+   ],
+   "statement": "In t1, T_tarl versus C on o2, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "TABLE 2: First Stage: Take-up of AI Training Program",
+   "page": 19,
+   "estimand_id": "e14",
+   "task_id": "T1",
+   "arm_id": "T5",
+   "vs_arm_id": "C3",
+   "outcome_id": "o2",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE 2"
+   ],
+   "statement": "In t1, T_tarl versus C_notarl on o2, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "TABLE 2: First Stage: Take-up of AI Training Program",
+   "page": 19,
+   "estimand_id": "e15",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o3",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE 2"
+   ],
+   "statement": "In t1, T versus C on o3, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "TABLE 2: First Stage: Take-up of AI Training Program",
+   "page": 19,
+   "estimand_id": "e16",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "o3",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE 2"
+   ],
+   "statement": "In t1, T_peer versus C on o3, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "TABLE 2: First Stage: Take-up of AI Training Program",
+   "page": 19,
+   "estimand_id": "e17",
+   "task_id": "T1",
+   "arm_id": "T3",
+   "vs_arm_id": "C",
+   "outcome_id": "o3",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE 2"
+   ],
+   "statement": "In t1, T_auth versus C on o3, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "TABLE 2: First Stage: Take-up of AI Training Program",
+   "page": 19,
+   "estimand_id": "e18",
+   "task_id": "T1",
+   "arm_id": "T3",
+   "vs_arm_id": "C2",
+   "outcome_id": "o3",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE 2"
+   ],
+   "statement": "In t1, T_auth versus C_peer on o3, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "TABLE 2: First Stage: Take-up of AI Training Program",
+   "page": 19,
+   "estimand_id": "e19",
+   "task_id": "T1",
+   "arm_id": "T4",
+   "vs_arm_id": "C",
+   "outcome_id": "o3",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE 2"
+   ],
+   "statement": "In t1, T_notarl versus C on o3, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "TABLE 2: First Stage: Take-up of AI Training Program",
+   "page": 19,
+   "estimand_id": "e20",
+   "task_id": "T1",
+   "arm_id": "T5",
+   "vs_arm_id": "C",
+   "outcome_id": "o3",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE 2"
+   ],
+   "statement": "In t1, T_tarl versus C on o3, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "TABLE 2: First Stage: Take-up of AI Training Program",
+   "page": 19,
+   "estimand_id": "e21",
+   "task_id": "T1",
+   "arm_id": "T5",
+   "vs_arm_id": "C3",
+   "outcome_id": "o3",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE 2"
+   ],
+   "statement": "In t1, T_tarl versus C_notarl on o3, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "TABLE 2: First Stage: Take-up of AI Training Program",
+   "page": 19,
+   "estimand_id": "e22",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o4",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE 2"
+   ],
+   "statement": "In t1, T versus C on o4, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "TABLE 2: First Stage: Take-up of AI Training Program",
+   "page": 19,
+   "estimand_id": "e23",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "o4",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE 2"
+   ],
+   "statement": "In t1, T_peer versus C on o4, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "TABLE 2: First Stage: Take-up of AI Training Program",
+   "page": 19,
+   "estimand_id": "e24",
+   "task_id": "T1",
+   "arm_id": "T3",
+   "vs_arm_id": "C",
+   "outcome_id": "o4",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE 2"
+   ],
+   "statement": "In t1, T_auth versus C on o4, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "TABLE 2: First Stage: Take-up of AI Training Program",
+   "page": 19,
+   "estimand_id": "e25",
+   "task_id": "T1",
+   "arm_id": "T3",
+   "vs_arm_id": "C2",
+   "outcome_id": "o4",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE 2"
+   ],
+   "statement": "In t1, T_auth versus C_peer on o4, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "TABLE 2: First Stage: Take-up of AI Training Program",
+   "page": 19,
+   "estimand_id": "e26",
+   "task_id": "T1",
+   "arm_id": "T4",
+   "vs_arm_id": "C",
+   "outcome_id": "o4",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE 2"
+   ],
+   "statement": "In t1, T_notarl versus C on o4, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "TABLE 2: First Stage: Take-up of AI Training Program",
+   "page": 19,
+   "estimand_id": "e27",
+   "task_id": "T1",
+   "arm_id": "T5",
+   "vs_arm_id": "C",
+   "outcome_id": "o4",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE 2"
+   ],
+   "statement": "In t1, T_tarl versus C on o4, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "TABLE 2: First Stage: Take-up of AI Training Program",
+   "page": 19,
+   "estimand_id": "e28",
+   "task_id": "T1",
+   "arm_id": "T5",
+   "vs_arm_id": "C3",
+   "outcome_id": "o4",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE 2"
+   ],
+   "statement": "In t1, T_tarl versus C_notarl on o4, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "TABLE 2: First Stage: Take-up of AI Training Program",
+   "page": 19,
+   "estimand_id": "e29",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o5",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE 2"
+   ],
+   "statement": "In t1, T versus C on o5, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "TABLE 2: First Stage: Take-up of AI Training Program",
+   "page": 19,
+   "estimand_id": "e30",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "o5",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE 2"
+   ],
+   "statement": "In t1, T_peer versus C on o5, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "TABLE 2: First Stage: Take-up of AI Training Program",
+   "page": 19,
+   "estimand_id": "e31",
+   "task_id": "T1",
+   "arm_id": "T3",
+   "vs_arm_id": "C",
+   "outcome_id": "o5",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE 2"
+   ],
+   "statement": "In t1, T_auth versus C on o5, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "TABLE 2: First Stage: Take-up of AI Training Program",
+   "page": 19,
+   "estimand_id": "e32",
+   "task_id": "T1",
+   "arm_id": "T3",
+   "vs_arm_id": "C2",
+   "outcome_id": "o5",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE 2"
+   ],
+   "statement": "In t1, T_auth versus C_peer on o5, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "TABLE 2: First Stage: Take-up of AI Training Program",
+   "page": 19,
+   "estimand_id": "e33",
+   "task_id": "T1",
+   "arm_id": "T4",
+   "vs_arm_id": "C",
+   "outcome_id": "o5",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE 2"
+   ],
+   "statement": "In t1, T_notarl versus C on o5, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "TABLE 2: First Stage: Take-up of AI Training Program",
+   "page": 19,
+   "estimand_id": "e34",
+   "task_id": "T1",
+   "arm_id": "T5",
+   "vs_arm_id": "C",
+   "outcome_id": "o5",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE 2"
+   ],
+   "statement": "In t1, T_tarl versus C on o5, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "TABLE 2: First Stage: Take-up of AI Training Program",
+   "page": 19,
+   "estimand_id": "e35",
+   "task_id": "T1",
+   "arm_id": "T5",
+   "vs_arm_id": "C3",
+   "outcome_id": "o5",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE 2"
+   ],
+   "statement": "In t1, T_tarl versus C_notarl on o5, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "TABLE 2: First Stage: Take-up of AI Training Program",
+   "page": 19,
+   "estimand_id": "e36",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o6",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE 2"
+   ],
+   "statement": "In t1, T versus C on o6, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "TABLE 2: First Stage: Take-up of AI Training Program",
+   "page": 19,
+   "estimand_id": "e37",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "o6",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE 2"
+   ],
+   "statement": "In t1, T_peer versus C on o6, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "TABLE 2: First Stage: Take-up of AI Training Program",
+   "page": 19,
+   "estimand_id": "e38",
+   "task_id": "T1",
+   "arm_id": "T3",
+   "vs_arm_id": "C",
+   "outcome_id": "o6",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE 2"
+   ],
+   "statement": "In t1, T_auth versus C on o6, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "TABLE 2: First Stage: Take-up of AI Training Program",
+   "page": 19,
+   "estimand_id": "e39",
+   "task_id": "T1",
+   "arm_id": "T3",
+   "vs_arm_id": "C2",
+   "outcome_id": "o6",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE 2"
+   ],
+   "statement": "In t1, T_auth versus C_peer on o6, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "TABLE 2: First Stage: Take-up of AI Training Program",
+   "page": 19,
+   "estimand_id": "e40",
+   "task_id": "T1",
+   "arm_id": "T4",
+   "vs_arm_id": "C",
+   "outcome_id": "o6",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE 2"
+   ],
+   "statement": "In t1, T_notarl versus C on o6, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "TABLE 2: First Stage: Take-up of AI Training Program",
+   "page": 19,
+   "estimand_id": "e41",
+   "task_id": "T1",
+   "arm_id": "T5",
+   "vs_arm_id": "C",
+   "outcome_id": "o6",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE 2"
+   ],
+   "statement": "In t1, T_tarl versus C on o6, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "TABLE 2: First Stage: Take-up of AI Training Program",
+   "page": 19,
+   "estimand_id": "e42",
+   "task_id": "T1",
+   "arm_id": "T5",
+   "vs_arm_id": "C3",
+   "outcome_id": "o6",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE 2"
+   ],
+   "statement": "In t1, T_tarl versus C_notarl on o6, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "TABLE 2: First Stage: Take-up of AI Training Program",
+   "page": 19,
+   "estimand_id": "e43",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o7",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE 2"
+   ],
+   "statement": "In t1, T versus C on o7, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "TABLE 2: First Stage: Take-up of AI Training Program",
+   "page": 19,
+   "estimand_id": "e44",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "o7",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE 2"
+   ],
+   "statement": "In t1, T_peer versus C on o7, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "TABLE 2: First Stage: Take-up of AI Training Program",
+   "page": 19,
+   "estimand_id": "e45",
+   "task_id": "T1",
+   "arm_id": "T3",
+   "vs_arm_id": "C",
+   "outcome_id": "o7",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE 2"
+   ],
+   "statement": "In t1, T_auth versus C on o7, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "TABLE 2: First Stage: Take-up of AI Training Program",
+   "page": 19,
+   "estimand_id": "e46",
+   "task_id": "T1",
+   "arm_id": "T3",
+   "vs_arm_id": "C2",
+   "outcome_id": "o7",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE 2"
+   ],
+   "statement": "In t1, T_auth versus C_peer on o7, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "TABLE 2: First Stage: Take-up of AI Training Program",
+   "page": 19,
+   "estimand_id": "e47",
+   "task_id": "T1",
+   "arm_id": "T4",
+   "vs_arm_id": "C",
+   "outcome_id": "o7",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE 2"
+   ],
+   "statement": "In t1, T_notarl versus C on o7, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "TABLE 2: First Stage: Take-up of AI Training Program",
+   "page": 19,
+   "estimand_id": "e48",
+   "task_id": "T1",
+   "arm_id": "T5",
+   "vs_arm_id": "C",
+   "outcome_id": "o7",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE 2"
+   ],
+   "statement": "In t1, T_tarl versus C on o7, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "TABLE 2: First Stage: Take-up of AI Training Program",
+   "page": 19,
+   "estimand_id": "e49",
+   "task_id": "T1",
+   "arm_id": "T5",
+   "vs_arm_id": "C3",
+   "outcome_id": "o7",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE 2"
+   ],
+   "statement": "In t1, T_tarl versus C_notarl on o7, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "TABLE 3: Time Allocation",
+   "page": 19,
+   "estimand_id": "e50",
+   "task_id": "T2",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o8",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE 3"
+   ],
+   "statement": "In t2, T versus C on o8, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "TABLE A3: Time Allocation by Cross-Randomized Treatment Arms",
+   "page": 23,
+   "estimand_id": "e51",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "o8",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE A3"
+   ],
+   "statement": "In t2, T_peer versus C on o8, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "TABLE A3: Time Allocation by Cross-Randomized Treatment Arms",
+   "page": 23,
+   "estimand_id": "e52",
+   "task_id": "T2",
+   "arm_id": "T3",
+   "vs_arm_id": "C",
+   "outcome_id": "o8",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE A3"
+   ],
+   "statement": "In t2, T_auth versus C on o8, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "TABLE A3: Time Allocation by Cross-Randomized Treatment Arms",
+   "page": 23,
+   "estimand_id": "e53",
+   "task_id": "T2",
+   "arm_id": "T3",
+   "vs_arm_id": "C2",
+   "outcome_id": "o8",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE A3"
+   ],
+   "statement": "In t2, T_auth versus C_peer on o8, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "TABLE A3: Time Allocation by Cross-Randomized Treatment Arms",
+   "page": 23,
+   "estimand_id": "e54",
+   "task_id": "T2",
+   "arm_id": "T4",
+   "vs_arm_id": "C",
+   "outcome_id": "o8",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE A3"
+   ],
+   "statement": "In t2, T_notarl versus C on o8, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "TABLE A3: Time Allocation by Cross-Randomized Treatment Arms",
+   "page": 23,
+   "estimand_id": "e55",
+   "task_id": "T2",
+   "arm_id": "T5",
+   "vs_arm_id": "C",
+   "outcome_id": "o8",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE A3"
+   ],
+   "statement": "In t2, T_tarl versus C on o8, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "TABLE A3: Time Allocation by Cross-Randomized Treatment Arms",
+   "page": 23,
+   "estimand_id": "e56",
+   "task_id": "T2",
+   "arm_id": "T5",
+   "vs_arm_id": "C3",
+   "outcome_id": "o8",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE A3"
+   ],
+   "statement": "In t2, T_tarl versus C_notarl on o8, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "TABLE 3: Time Allocation",
+   "page": 19,
+   "estimand_id": "e57",
+   "task_id": "T2",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o9",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE 3"
+   ],
+   "statement": "In t2, T versus C on o9, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "TABLE A3: Time Allocation by Cross-Randomized Treatment Arms",
+   "page": 23,
+   "estimand_id": "e58",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "o9",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE A3"
+   ],
+   "statement": "In t2, T_peer versus C on o9, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "TABLE A3: Time Allocation by Cross-Randomized Treatment Arms",
+   "page": 23,
+   "estimand_id": "e59",
+   "task_id": "T2",
+   "arm_id": "T3",
+   "vs_arm_id": "C",
+   "outcome_id": "o9",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE A3"
+   ],
+   "statement": "In t2, T_auth versus C on o9, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "TABLE A3: Time Allocation by Cross-Randomized Treatment Arms",
+   "page": 23,
+   "estimand_id": "e60",
+   "task_id": "T2",
+   "arm_id": "T3",
+   "vs_arm_id": "C2",
+   "outcome_id": "o9",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE A3"
+   ],
+   "statement": "In t2, T_auth versus C_peer on o9, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "TABLE A3: Time Allocation by Cross-Randomized Treatment Arms",
+   "page": 23,
+   "estimand_id": "e61",
+   "task_id": "T2",
+   "arm_id": "T4",
+   "vs_arm_id": "C",
+   "outcome_id": "o9",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE A3"
+   ],
+   "statement": "In t2, T_notarl versus C on o9, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "TABLE A3: Time Allocation by Cross-Randomized Treatment Arms",
+   "page": 23,
+   "estimand_id": "e62",
+   "task_id": "T2",
+   "arm_id": "T5",
+   "vs_arm_id": "C",
+   "outcome_id": "o9",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE A3"
+   ],
+   "statement": "In t2, T_tarl versus C on o9, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "TABLE A3: Time Allocation by Cross-Randomized Treatment Arms",
+   "page": 23,
+   "estimand_id": "e63",
+   "task_id": "T2",
+   "arm_id": "T5",
+   "vs_arm_id": "C3",
+   "outcome_id": "o9",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE A3"
+   ],
+   "statement": "In t2, T_tarl versus C_notarl on o9, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "TABLE 3: Time Allocation",
+   "page": 19,
+   "estimand_id": "e64",
+   "task_id": "T2",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o10",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE 3"
+   ],
+   "statement": "In t2, T versus C on o10, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "TABLE A3: Time Allocation by Cross-Randomized Treatment Arms",
+   "page": 23,
+   "estimand_id": "e65",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "o10",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE A3"
+   ],
+   "statement": "In t2, T_peer versus C on o10, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "TABLE A3: Time Allocation by Cross-Randomized Treatment Arms",
+   "page": 23,
+   "estimand_id": "e66",
+   "task_id": "T2",
+   "arm_id": "T3",
+   "vs_arm_id": "C",
+   "outcome_id": "o10",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE A3"
+   ],
+   "statement": "In t2, T_auth versus C on o10, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "TABLE A3: Time Allocation by Cross-Randomized Treatment Arms",
+   "page": 23,
+   "estimand_id": "e67",
+   "task_id": "T2",
+   "arm_id": "T3",
+   "vs_arm_id": "C2",
+   "outcome_id": "o10",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE A3"
+   ],
+   "statement": "In t2, T_auth versus C_peer on o10, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "TABLE A3: Time Allocation by Cross-Randomized Treatment Arms",
+   "page": 23,
+   "estimand_id": "e68",
+   "task_id": "T2",
+   "arm_id": "T4",
+   "vs_arm_id": "C",
+   "outcome_id": "o10",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE A3"
+   ],
+   "statement": "In t2, T_notarl versus C on o10, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "TABLE A3: Time Allocation by Cross-Randomized Treatment Arms",
+   "page": 23,
+   "estimand_id": "e69",
+   "task_id": "T2",
+   "arm_id": "T5",
+   "vs_arm_id": "C",
+   "outcome_id": "o10",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE A3"
+   ],
+   "statement": "In t2, T_tarl versus C on o10, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "TABLE A3: Time Allocation by Cross-Randomized Treatment Arms",
+   "page": 23,
+   "estimand_id": "e70",
+   "task_id": "T2",
+   "arm_id": "T5",
+   "vs_arm_id": "C3",
+   "outcome_id": "o10",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE A3"
+   ],
+   "statement": "In t2, T_tarl versus C_notarl on o10, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "TABLE 3: Time Allocation",
+   "page": 19,
+   "estimand_id": "e71",
+   "task_id": "T2",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o11",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE 3"
+   ],
+   "statement": "In t2, T versus C on o11, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "TABLE A3: Time Allocation by Cross-Randomized Treatment Arms",
+   "page": 23,
+   "estimand_id": "e72",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "o11",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE A3"
+   ],
+   "statement": "In t2, T_peer versus C on o11, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "TABLE A3: Time Allocation by Cross-Randomized Treatment Arms",
+   "page": 23,
+   "estimand_id": "e73",
+   "task_id": "T2",
+   "arm_id": "T3",
+   "vs_arm_id": "C",
+   "outcome_id": "o11",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE A3"
+   ],
+   "statement": "In t2, T_auth versus C on o11, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "TABLE A3: Time Allocation by Cross-Randomized Treatment Arms",
+   "page": 23,
+   "estimand_id": "e74",
+   "task_id": "T2",
+   "arm_id": "T3",
+   "vs_arm_id": "C2",
+   "outcome_id": "o11",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE A3"
+   ],
+   "statement": "In t2, T_auth versus C_peer on o11, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "TABLE A3: Time Allocation by Cross-Randomized Treatment Arms",
+   "page": 23,
+   "estimand_id": "e75",
+   "task_id": "T2",
+   "arm_id": "T4",
+   "vs_arm_id": "C",
+   "outcome_id": "o11",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE A3"
+   ],
+   "statement": "In t2, T_notarl versus C on o11, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "TABLE A3: Time Allocation by Cross-Randomized Treatment Arms",
+   "page": 23,
+   "estimand_id": "e76",
+   "task_id": "T2",
+   "arm_id": "T5",
+   "vs_arm_id": "C",
+   "outcome_id": "o11",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE A3"
+   ],
+   "statement": "In t2, T_tarl versus C on o11, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "TABLE A3: Time Allocation by Cross-Randomized Treatment Arms",
+   "page": 23,
+   "estimand_id": "e77",
+   "task_id": "T2",
+   "arm_id": "T5",
+   "vs_arm_id": "C3",
+   "outcome_id": "o11",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE A3"
+   ],
+   "statement": "In t2, T_tarl versus C_notarl on o11, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "TABLE 3: Time Allocation",
+   "page": 19,
+   "estimand_id": "e78",
+   "task_id": "T2",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o12",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE 3"
+   ],
+   "statement": "In t2, T versus C on o12, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "TABLE A3: Time Allocation by Cross-Randomized Treatment Arms",
+   "page": 23,
+   "estimand_id": "e79",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "o12",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE A3"
+   ],
+   "statement": "In t2, T_peer versus C on o12, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "TABLE A3: Time Allocation by Cross-Randomized Treatment Arms",
+   "page": 23,
+   "estimand_id": "e80",
+   "task_id": "T2",
+   "arm_id": "T3",
+   "vs_arm_id": "C",
+   "outcome_id": "o12",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE A3"
+   ],
+   "statement": "In t2, T_auth versus C on o12, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "TABLE A3: Time Allocation by Cross-Randomized Treatment Arms",
+   "page": 23,
+   "estimand_id": "e81",
+   "task_id": "T2",
+   "arm_id": "T3",
+   "vs_arm_id": "C2",
+   "outcome_id": "o12",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE A3"
+   ],
+   "statement": "In t2, T_auth versus C_peer on o12, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "TABLE A3: Time Allocation by Cross-Randomized Treatment Arms",
+   "page": 23,
+   "estimand_id": "e82",
+   "task_id": "T2",
+   "arm_id": "T4",
+   "vs_arm_id": "C",
+   "outcome_id": "o12",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE A3"
+   ],
+   "statement": "In t2, T_notarl versus C on o12, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "TABLE A3: Time Allocation by Cross-Randomized Treatment Arms",
+   "page": 23,
+   "estimand_id": "e83",
+   "task_id": "T2",
+   "arm_id": "T5",
+   "vs_arm_id": "C",
+   "outcome_id": "o12",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE A3"
+   ],
+   "statement": "In t2, T_tarl versus C on o12, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "TABLE A3: Time Allocation by Cross-Randomized Treatment Arms",
+   "page": 23,
+   "estimand_id": "e84",
+   "task_id": "T2",
+   "arm_id": "T5",
+   "vs_arm_id": "C3",
+   "outcome_id": "o12",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE A3"
+   ],
+   "statement": "In t2, T_tarl versus C_notarl on o12, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "TABLE 3: Time Allocation",
+   "page": 19,
+   "estimand_id": "e85",
+   "task_id": "T2",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o13",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE 3"
+   ],
+   "statement": "In t2, T versus C on o13, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "TABLE A3: Time Allocation by Cross-Randomized Treatment Arms",
+   "page": 23,
+   "estimand_id": "e86",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "o13",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE A3"
+   ],
+   "statement": "In t2, T_peer versus C on o13, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "TABLE A3: Time Allocation by Cross-Randomized Treatment Arms",
+   "page": 23,
+   "estimand_id": "e87",
+   "task_id": "T2",
+   "arm_id": "T3",
+   "vs_arm_id": "C",
+   "outcome_id": "o13",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE A3"
+   ],
+   "statement": "In t2, T_auth versus C on o13, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "TABLE A3: Time Allocation by Cross-Randomized Treatment Arms",
+   "page": 23,
+   "estimand_id": "e88",
+   "task_id": "T2",
+   "arm_id": "T3",
+   "vs_arm_id": "C2",
+   "outcome_id": "o13",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE A3"
+   ],
+   "statement": "In t2, T_auth versus C_peer on o13, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "TABLE A3: Time Allocation by Cross-Randomized Treatment Arms",
+   "page": 23,
+   "estimand_id": "e89",
+   "task_id": "T2",
+   "arm_id": "T4",
+   "vs_arm_id": "C",
+   "outcome_id": "o13",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE A3"
+   ],
+   "statement": "In t2, T_notarl versus C on o13, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "TABLE A3: Time Allocation by Cross-Randomized Treatment Arms",
+   "page": 23,
+   "estimand_id": "e90",
+   "task_id": "T2",
+   "arm_id": "T5",
+   "vs_arm_id": "C",
+   "outcome_id": "o13",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE A3"
+   ],
+   "statement": "In t2, T_tarl versus C on o13, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "TABLE A3: Time Allocation by Cross-Randomized Treatment Arms",
+   "page": 23,
+   "estimand_id": "e91",
+   "task_id": "T2",
+   "arm_id": "T5",
+   "vs_arm_id": "C3",
+   "outcome_id": "o13",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE A3"
+   ],
+   "statement": "In t2, T_tarl versus C_notarl on o13, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "TABLE 3: Time Allocation",
+   "page": 19,
+   "estimand_id": "e92",
+   "task_id": "T2",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o14",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE 3"
+   ],
+   "statement": "In t2, T versus C on o14, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "TABLE A3: Time Allocation by Cross-Randomized Treatment Arms",
+   "page": 23,
+   "estimand_id": "e93",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "o14",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE A3"
+   ],
+   "statement": "In t2, T_peer versus C on o14, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "TABLE A3: Time Allocation by Cross-Randomized Treatment Arms",
+   "page": 23,
+   "estimand_id": "e94",
+   "task_id": "T2",
+   "arm_id": "T3",
+   "vs_arm_id": "C",
+   "outcome_id": "o14",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE A3"
+   ],
+   "statement": "In t2, T_auth versus C on o14, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "TABLE A3: Time Allocation by Cross-Randomized Treatment Arms",
+   "page": 23,
+   "estimand_id": "e95",
+   "task_id": "T2",
+   "arm_id": "T3",
+   "vs_arm_id": "C2",
+   "outcome_id": "o14",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE A3"
+   ],
+   "statement": "In t2, T_auth versus C_peer on o14, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "TABLE A3: Time Allocation by Cross-Randomized Treatment Arms",
+   "page": 23,
+   "estimand_id": "e96",
+   "task_id": "T2",
+   "arm_id": "T4",
+   "vs_arm_id": "C",
+   "outcome_id": "o14",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE A3"
+   ],
+   "statement": "In t2, T_notarl versus C on o14, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "TABLE A3: Time Allocation by Cross-Randomized Treatment Arms",
+   "page": 23,
+   "estimand_id": "e97",
+   "task_id": "T2",
+   "arm_id": "T5",
+   "vs_arm_id": "C",
+   "outcome_id": "o14",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE A3"
+   ],
+   "statement": "In t2, T_tarl versus C on o14, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "TABLE A3: Time Allocation by Cross-Randomized Treatment Arms",
+   "page": 23,
+   "estimand_id": "e98",
+   "task_id": "T2",
+   "arm_id": "T5",
+   "vs_arm_id": "C3",
+   "outcome_id": "o14",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE A3"
+   ],
+   "statement": "In t2, T_tarl versus C_notarl on o14, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "TABLE 3: Time Allocation",
+   "page": 19,
+   "estimand_id": "e99",
+   "task_id": "T2",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o15",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE 3"
+   ],
+   "statement": "In t2, T versus C on o15, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "TABLE A3: Time Allocation by Cross-Randomized Treatment Arms",
+   "page": 23,
+   "estimand_id": "e100",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "o15",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE A3"
+   ],
+   "statement": "In t2, T_peer versus C on o15, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "TABLE A3: Time Allocation by Cross-Randomized Treatment Arms",
+   "page": 23,
+   "estimand_id": "e101",
+   "task_id": "T2",
+   "arm_id": "T3",
+   "vs_arm_id": "C",
+   "outcome_id": "o15",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE A3"
+   ],
+   "statement": "In t2, T_auth versus C on o15, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "TABLE A3: Time Allocation by Cross-Randomized Treatment Arms",
+   "page": 23,
+   "estimand_id": "e102",
+   "task_id": "T2",
+   "arm_id": "T3",
+   "vs_arm_id": "C2",
+   "outcome_id": "o15",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE A3"
+   ],
+   "statement": "In t2, T_auth versus C_peer on o15, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "TABLE A3: Time Allocation by Cross-Randomized Treatment Arms",
+   "page": 23,
+   "estimand_id": "e103",
+   "task_id": "T2",
+   "arm_id": "T4",
+   "vs_arm_id": "C",
+   "outcome_id": "o15",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE A3"
+   ],
+   "statement": "In t2, T_notarl versus C on o15, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "TABLE A3: Time Allocation by Cross-Randomized Treatment Arms",
+   "page": 23,
+   "estimand_id": "e104",
+   "task_id": "T2",
+   "arm_id": "T5",
+   "vs_arm_id": "C",
+   "outcome_id": "o15",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE A3"
+   ],
+   "statement": "In t2, T_tarl versus C on o15, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "TABLE A3: Time Allocation by Cross-Randomized Treatment Arms",
+   "page": 23,
+   "estimand_id": "e105",
+   "task_id": "T2",
+   "arm_id": "T5",
+   "vs_arm_id": "C3",
+   "outcome_id": "o15",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE A3"
+   ],
+   "statement": "In t2, T_tarl versus C_notarl on o15, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "TABLE 3: Time Allocation",
+   "page": 19,
+   "estimand_id": "e106",
+   "task_id": "T2",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o16",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE 3"
+   ],
+   "statement": "In t2, T versus C on o16, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "TABLE A3: Time Allocation by Cross-Randomized Treatment Arms",
+   "page": 23,
+   "estimand_id": "e107",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "o16",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE A3"
+   ],
+   "statement": "In t2, T_peer versus C on o16, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "TABLE A3: Time Allocation by Cross-Randomized Treatment Arms",
+   "page": 23,
+   "estimand_id": "e108",
+   "task_id": "T2",
+   "arm_id": "T3",
+   "vs_arm_id": "C",
+   "outcome_id": "o16",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE A3"
+   ],
+   "statement": "In t2, T_auth versus C on o16, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "TABLE A3: Time Allocation by Cross-Randomized Treatment Arms",
+   "page": 23,
+   "estimand_id": "e109",
+   "task_id": "T2",
+   "arm_id": "T3",
+   "vs_arm_id": "C2",
+   "outcome_id": "o16",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE A3"
+   ],
+   "statement": "In t2, T_auth versus C_peer on o16, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "TABLE A3: Time Allocation by Cross-Randomized Treatment Arms",
+   "page": 23,
+   "estimand_id": "e110",
+   "task_id": "T2",
+   "arm_id": "T4",
+   "vs_arm_id": "C",
+   "outcome_id": "o16",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE A3"
+   ],
+   "statement": "In t2, T_notarl versus C on o16, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "TABLE A3: Time Allocation by Cross-Randomized Treatment Arms",
+   "page": 23,
+   "estimand_id": "e111",
+   "task_id": "T2",
+   "arm_id": "T5",
+   "vs_arm_id": "C",
+   "outcome_id": "o16",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE A3"
+   ],
+   "statement": "In t2, T_tarl versus C on o16, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "TABLE A3: Time Allocation by Cross-Randomized Treatment Arms",
+   "page": 23,
+   "estimand_id": "e112",
+   "task_id": "T2",
+   "arm_id": "T5",
+   "vs_arm_id": "C3",
+   "outcome_id": "o16",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE A3"
+   ],
+   "statement": "In t2, T_tarl versus C_notarl on o16, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "TABLE 3: Time Allocation",
+   "page": 19,
+   "estimand_id": "e113",
+   "task_id": "T2",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o17",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE 3"
+   ],
+   "statement": "In t2, T versus C on o17, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "TABLE A3: Time Allocation by Cross-Randomized Treatment Arms",
+   "page": 23,
+   "estimand_id": "e114",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "o17",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE A3"
+   ],
+   "statement": "In t2, T_peer versus C on o17, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "TABLE A3: Time Allocation by Cross-Randomized Treatment Arms",
+   "page": 23,
+   "estimand_id": "e115",
+   "task_id": "T2",
+   "arm_id": "T3",
+   "vs_arm_id": "C",
+   "outcome_id": "o17",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE A3"
+   ],
+   "statement": "In t2, T_auth versus C on o17, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "TABLE A3: Time Allocation by Cross-Randomized Treatment Arms",
+   "page": 23,
+   "estimand_id": "e116",
+   "task_id": "T2",
+   "arm_id": "T3",
+   "vs_arm_id": "C2",
+   "outcome_id": "o17",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE A3"
+   ],
+   "statement": "In t2, T_auth versus C_peer on o17, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "TABLE A3: Time Allocation by Cross-Randomized Treatment Arms",
+   "page": 23,
+   "estimand_id": "e117",
+   "task_id": "T2",
+   "arm_id": "T4",
+   "vs_arm_id": "C",
+   "outcome_id": "o17",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE A3"
+   ],
+   "statement": "In t2, T_notarl versus C on o17, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "TABLE A3: Time Allocation by Cross-Randomized Treatment Arms",
+   "page": 23,
+   "estimand_id": "e118",
+   "task_id": "T2",
+   "arm_id": "T5",
+   "vs_arm_id": "C",
+   "outcome_id": "o17",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE A3"
+   ],
+   "statement": "In t2, T_tarl versus C on o17, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "TABLE A3: Time Allocation by Cross-Randomized Treatment Arms",
+   "page": 23,
+   "estimand_id": "e119",
+   "task_id": "T2",
+   "arm_id": "T5",
+   "vs_arm_id": "C3",
+   "outcome_id": "o17",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE A3"
+   ],
+   "statement": "In t2, T_tarl versus C_notarl on o17, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "TABLE 3: Time Allocation",
+   "page": 19,
+   "estimand_id": "e120",
+   "task_id": "T2",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o18",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE 3"
+   ],
+   "statement": "In t2, T versus C on o18, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "TABLE A3: Time Allocation by Cross-Randomized Treatment Arms",
+   "page": 23,
+   "estimand_id": "e121",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "o18",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE A3"
+   ],
+   "statement": "In t2, T_peer versus C on o18, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "TABLE A3: Time Allocation by Cross-Randomized Treatment Arms",
+   "page": 23,
+   "estimand_id": "e122",
+   "task_id": "T2",
+   "arm_id": "T3",
+   "vs_arm_id": "C",
+   "outcome_id": "o18",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE A3"
+   ],
+   "statement": "In t2, T_auth versus C on o18, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "TABLE A3: Time Allocation by Cross-Randomized Treatment Arms",
+   "page": 23,
+   "estimand_id": "e123",
+   "task_id": "T2",
+   "arm_id": "T3",
+   "vs_arm_id": "C2",
+   "outcome_id": "o18",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE A3"
+   ],
+   "statement": "In t2, T_auth versus C_peer on o18, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "TABLE A3: Time Allocation by Cross-Randomized Treatment Arms",
+   "page": 23,
+   "estimand_id": "e124",
+   "task_id": "T2",
+   "arm_id": "T4",
+   "vs_arm_id": "C",
+   "outcome_id": "o18",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE A3"
+   ],
+   "statement": "In t2, T_notarl versus C on o18, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "TABLE A3: Time Allocation by Cross-Randomized Treatment Arms",
+   "page": 23,
+   "estimand_id": "e125",
+   "task_id": "T2",
+   "arm_id": "T5",
+   "vs_arm_id": "C",
+   "outcome_id": "o18",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE A3"
+   ],
+   "statement": "In t2, T_tarl versus C on o18, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "TABLE A3: Time Allocation by Cross-Randomized Treatment Arms",
+   "page": 23,
+   "estimand_id": "e126",
+   "task_id": "T2",
+   "arm_id": "T5",
+   "vs_arm_id": "C3",
+   "outcome_id": "o18",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE A3"
+   ],
+   "statement": "In t2, T_tarl versus C_notarl on o18, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "TABLE 3: Time Allocation",
+   "page": 19,
+   "estimand_id": "e127",
+   "task_id": "T2",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o19",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE 3"
+   ],
+   "statement": "In t2, T versus C on o19, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "TABLE A3: Time Allocation by Cross-Randomized Treatment Arms",
+   "page": 23,
+   "estimand_id": "e128",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "o19",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE A3"
+   ],
+   "statement": "In t2, T_peer versus C on o19, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "TABLE A3: Time Allocation by Cross-Randomized Treatment Arms",
+   "page": 23,
+   "estimand_id": "e129",
+   "task_id": "T2",
+   "arm_id": "T3",
+   "vs_arm_id": "C",
+   "outcome_id": "o19",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE A3"
+   ],
+   "statement": "In t2, T_auth versus C on o19, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "TABLE A3: Time Allocation by Cross-Randomized Treatment Arms",
+   "page": 23,
+   "estimand_id": "e130",
+   "task_id": "T2",
+   "arm_id": "T3",
+   "vs_arm_id": "C2",
+   "outcome_id": "o19",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE A3"
+   ],
+   "statement": "In t2, T_auth versus C_peer on o19, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "TABLE A3: Time Allocation by Cross-Randomized Treatment Arms",
+   "page": 23,
+   "estimand_id": "e131",
+   "task_id": "T2",
+   "arm_id": "T4",
+   "vs_arm_id": "C",
+   "outcome_id": "o19",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE A3"
+   ],
+   "statement": "In t2, T_notarl versus C on o19, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "TABLE A3: Time Allocation by Cross-Randomized Treatment Arms",
+   "page": 23,
+   "estimand_id": "e132",
+   "task_id": "T2",
+   "arm_id": "T5",
+   "vs_arm_id": "C",
+   "outcome_id": "o19",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE A3"
+   ],
+   "statement": "In t2, T_tarl versus C on o19, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "TABLE A3: Time Allocation by Cross-Randomized Treatment Arms",
+   "page": 23,
+   "estimand_id": "e133",
+   "task_id": "T2",
+   "arm_id": "T5",
+   "vs_arm_id": "C3",
+   "outcome_id": "o19",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE A3"
+   ],
+   "statement": "In t2, T_tarl versus C_notarl on o19, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "TABLE 3: Time Allocation",
+   "page": 19,
+   "estimand_id": "e134",
+   "task_id": "T2",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o20",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE 3"
+   ],
+   "statement": "In t2, T versus C on o20, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "TABLE A3: Time Allocation by Cross-Randomized Treatment Arms",
+   "page": 23,
+   "estimand_id": "e135",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "o20",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE A3"
+   ],
+   "statement": "In t2, T_peer versus C on o20, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "TABLE A3: Time Allocation by Cross-Randomized Treatment Arms",
+   "page": 23,
+   "estimand_id": "e136",
+   "task_id": "T2",
+   "arm_id": "T3",
+   "vs_arm_id": "C",
+   "outcome_id": "o20",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE A3"
+   ],
+   "statement": "In t2, T_auth versus C on o20, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "TABLE A3: Time Allocation by Cross-Randomized Treatment Arms",
+   "page": 23,
+   "estimand_id": "e137",
+   "task_id": "T2",
+   "arm_id": "T3",
+   "vs_arm_id": "C2",
+   "outcome_id": "o20",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE A3"
+   ],
+   "statement": "In t2, T_auth versus C_peer on o20, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "TABLE A3: Time Allocation by Cross-Randomized Treatment Arms",
+   "page": 23,
+   "estimand_id": "e138",
+   "task_id": "T2",
+   "arm_id": "T4",
+   "vs_arm_id": "C",
+   "outcome_id": "o20",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE A3"
+   ],
+   "statement": "In t2, T_notarl versus C on o20, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "TABLE A3: Time Allocation by Cross-Randomized Treatment Arms",
+   "page": 23,
+   "estimand_id": "e139",
+   "task_id": "T2",
+   "arm_id": "T5",
+   "vs_arm_id": "C",
+   "outcome_id": "o20",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE A3"
+   ],
+   "statement": "In t2, T_tarl versus C on o20, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "TABLE A3: Time Allocation by Cross-Randomized Treatment Arms",
+   "page": 23,
+   "estimand_id": "e140",
+   "task_id": "T2",
+   "arm_id": "T5",
+   "vs_arm_id": "C3",
+   "outcome_id": "o20",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE A3"
+   ],
+   "statement": "In t2, T_tarl versus C_notarl on o20, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "TABLE 3: Time Allocation",
+   "page": 19,
+   "estimand_id": "e141",
+   "task_id": "T2",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o21",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE 3"
+   ],
+   "statement": "In t2, T versus C on o21, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "TABLE A3: Time Allocation by Cross-Randomized Treatment Arms",
+   "page": 23,
+   "estimand_id": "e142",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "o21",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE A3"
+   ],
+   "statement": "In t2, T_peer versus C on o21, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "TABLE A3: Time Allocation by Cross-Randomized Treatment Arms",
+   "page": 23,
+   "estimand_id": "e143",
+   "task_id": "T2",
+   "arm_id": "T3",
+   "vs_arm_id": "C",
+   "outcome_id": "o21",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE A3"
+   ],
+   "statement": "In t2, T_auth versus C on o21, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "TABLE A3: Time Allocation by Cross-Randomized Treatment Arms",
+   "page": 23,
+   "estimand_id": "e144",
+   "task_id": "T2",
+   "arm_id": "T3",
+   "vs_arm_id": "C2",
+   "outcome_id": "o21",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE A3"
+   ],
+   "statement": "In t2, T_auth versus C_peer on o21, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "TABLE A3: Time Allocation by Cross-Randomized Treatment Arms",
+   "page": 23,
+   "estimand_id": "e145",
+   "task_id": "T2",
+   "arm_id": "T4",
+   "vs_arm_id": "C",
+   "outcome_id": "o21",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE A3"
+   ],
+   "statement": "In t2, T_notarl versus C on o21, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "TABLE A3: Time Allocation by Cross-Randomized Treatment Arms",
+   "page": 23,
+   "estimand_id": "e146",
+   "task_id": "T2",
+   "arm_id": "T5",
+   "vs_arm_id": "C",
+   "outcome_id": "o21",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE A3"
+   ],
+   "statement": "In t2, T_tarl versus C on o21, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "TABLE A3: Time Allocation by Cross-Randomized Treatment Arms",
+   "page": 23,
+   "estimand_id": "e147",
+   "task_id": "T2",
+   "arm_id": "T5",
+   "vs_arm_id": "C3",
+   "outcome_id": "o21",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE A3"
+   ],
+   "statement": "In t2, T_tarl versus C_notarl on o21, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "TABLE A6: Equity",
+   "page": 26,
+   "estimand_id": "e148",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o37",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE A6"
+   ],
+   "statement": "In t3, T versus C on o37, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "TABLE A6: Equity",
+   "page": 26,
+   "estimand_id": "e149",
+   "task_id": "T3",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "o37",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE A6"
+   ],
+   "statement": "In t3, T_peer versus C on o37, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "TABLE A6: Equity",
+   "page": 26,
+   "estimand_id": "e150",
+   "task_id": "T3",
+   "arm_id": "T3",
+   "vs_arm_id": "C",
+   "outcome_id": "o37",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE A6"
+   ],
+   "statement": "In t3, T_auth versus C on o37, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "TABLE A6: Equity",
+   "page": 26,
+   "estimand_id": "e151",
+   "task_id": "T3",
+   "arm_id": "T3",
+   "vs_arm_id": "C2",
+   "outcome_id": "o37",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE A6"
+   ],
+   "statement": "In t3, T_auth versus C_peer on o37, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "TABLE A6: Equity",
+   "page": 26,
+   "estimand_id": "e152",
+   "task_id": "T3",
+   "arm_id": "T4",
+   "vs_arm_id": "C",
+   "outcome_id": "o37",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE A6"
+   ],
+   "statement": "In t3, T_notarl versus C on o37, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "TABLE A6: Equity",
+   "page": 26,
+   "estimand_id": "e153",
+   "task_id": "T3",
+   "arm_id": "T5",
+   "vs_arm_id": "C",
+   "outcome_id": "o37",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE A6"
+   ],
+   "statement": "In t3, T_tarl versus C on o37, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "TABLE A6: Equity",
+   "page": 26,
+   "estimand_id": "e154",
+   "task_id": "T3",
+   "arm_id": "T5",
+   "vs_arm_id": "C3",
+   "outcome_id": "o37",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE A6"
+   ],
+   "statement": "In t3, T_tarl versus C_notarl on o37, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "TABLE A6: Equity",
+   "page": 26,
+   "estimand_id": "e155",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o38",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE A6"
+   ],
+   "statement": "In t3, T versus C on o38, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "TABLE A6: Equity",
+   "page": 26,
+   "estimand_id": "e156",
+   "task_id": "T3",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "o38",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE A6"
+   ],
+   "statement": "In t3, T_peer versus C on o38, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "TABLE A6: Equity",
+   "page": 26,
+   "estimand_id": "e157",
+   "task_id": "T3",
+   "arm_id": "T3",
+   "vs_arm_id": "C",
+   "outcome_id": "o38",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE A6"
+   ],
+   "statement": "In t3, T_auth versus C on o38, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "TABLE A6: Equity",
+   "page": 26,
+   "estimand_id": "e158",
+   "task_id": "T3",
+   "arm_id": "T3",
+   "vs_arm_id": "C2",
+   "outcome_id": "o38",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE A6"
+   ],
+   "statement": "In t3, T_auth versus C_peer on o38, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "TABLE A6: Equity",
+   "page": 26,
+   "estimand_id": "e159",
+   "task_id": "T3",
+   "arm_id": "T4",
+   "vs_arm_id": "C",
+   "outcome_id": "o38",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE A6"
+   ],
+   "statement": "In t3, T_notarl versus C on o38, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "TABLE A6: Equity",
+   "page": 26,
+   "estimand_id": "e160",
+   "task_id": "T3",
+   "arm_id": "T5",
+   "vs_arm_id": "C",
+   "outcome_id": "o38",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE A6"
+   ],
+   "statement": "In t3, T_tarl versus C on o38, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "TABLE A6: Equity",
+   "page": 26,
+   "estimand_id": "e161",
+   "task_id": "T3",
+   "arm_id": "T5",
+   "vs_arm_id": "C3",
+   "outcome_id": "o38",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE A6"
+   ],
+   "statement": "In t3, T_tarl versus C_notarl on o38, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "TABLE A6: Equity",
+   "page": 26,
+   "estimand_id": "e162",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o39",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE A6"
+   ],
+   "statement": "In t3, T versus C on o39, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "TABLE A6: Equity",
+   "page": 26,
+   "estimand_id": "e163",
+   "task_id": "T3",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "o39",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE A6"
+   ],
+   "statement": "In t3, T_peer versus C on o39, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "TABLE A6: Equity",
+   "page": 26,
+   "estimand_id": "e164",
+   "task_id": "T3",
+   "arm_id": "T3",
+   "vs_arm_id": "C",
+   "outcome_id": "o39",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE A6"
+   ],
+   "statement": "In t3, T_auth versus C on o39, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "TABLE A6: Equity",
+   "page": 26,
+   "estimand_id": "e165",
+   "task_id": "T3",
+   "arm_id": "T3",
+   "vs_arm_id": "C2",
+   "outcome_id": "o39",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE A6"
+   ],
+   "statement": "In t3, T_auth versus C_peer on o39, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "TABLE A6: Equity",
+   "page": 26,
+   "estimand_id": "e166",
+   "task_id": "T3",
+   "arm_id": "T4",
+   "vs_arm_id": "C",
+   "outcome_id": "o39",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE A6"
+   ],
+   "statement": "In t3, T_notarl versus C on o39, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "TABLE A6: Equity",
+   "page": 26,
+   "estimand_id": "e167",
+   "task_id": "T3",
+   "arm_id": "T5",
+   "vs_arm_id": "C",
+   "outcome_id": "o39",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE A6"
+   ],
+   "statement": "In t3, T_tarl versus C on o39, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "TABLE A6: Equity",
+   "page": 26,
+   "estimand_id": "e168",
+   "task_id": "T3",
+   "arm_id": "T5",
+   "vs_arm_id": "C3",
+   "outcome_id": "o39",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE A6"
+   ],
+   "statement": "In t3, T_tarl versus C_notarl on o39, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "TABLE A6: Equity",
+   "page": 26,
+   "estimand_id": "e169",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o40",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE A6"
+   ],
+   "statement": "In t3, T versus C on o40, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "TABLE A6: Equity",
+   "page": 26,
+   "estimand_id": "e170",
+   "task_id": "T3",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "o40",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE A6"
+   ],
+   "statement": "In t3, T_peer versus C on o40, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "TABLE A6: Equity",
+   "page": 26,
+   "estimand_id": "e171",
+   "task_id": "T3",
+   "arm_id": "T3",
+   "vs_arm_id": "C",
+   "outcome_id": "o40",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE A6"
+   ],
+   "statement": "In t3, T_auth versus C on o40, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "TABLE A6: Equity",
+   "page": 26,
+   "estimand_id": "e172",
+   "task_id": "T3",
+   "arm_id": "T3",
+   "vs_arm_id": "C2",
+   "outcome_id": "o40",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE A6"
+   ],
+   "statement": "In t3, T_auth versus C_peer on o40, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "TABLE A6: Equity",
+   "page": 26,
+   "estimand_id": "e173",
+   "task_id": "T3",
+   "arm_id": "T4",
+   "vs_arm_id": "C",
+   "outcome_id": "o40",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE A6"
+   ],
+   "statement": "In t3, T_notarl versus C on o40, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "TABLE A6: Equity",
+   "page": 26,
+   "estimand_id": "e174",
+   "task_id": "T3",
+   "arm_id": "T5",
+   "vs_arm_id": "C",
+   "outcome_id": "o40",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE A6"
+   ],
+   "statement": "In t3, T_tarl versus C on o40, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "TABLE A6: Equity",
+   "page": 26,
+   "estimand_id": "e175",
+   "task_id": "T3",
+   "arm_id": "T5",
+   "vs_arm_id": "C3",
+   "outcome_id": "o40",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE A6"
+   ],
+   "statement": "In t3, T_tarl versus C_notarl on o40, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "TABLE A6: Equity",
+   "page": 26,
+   "estimand_id": "e176",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o41",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE A6"
+   ],
+   "statement": "In t3, T versus C on o41, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "TABLE A6: Equity",
+   "page": 26,
+   "estimand_id": "e177",
+   "task_id": "T3",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "o41",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE A6"
+   ],
+   "statement": "In t3, T_peer versus C on o41, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "TABLE A6: Equity",
+   "page": 26,
+   "estimand_id": "e178",
+   "task_id": "T3",
+   "arm_id": "T3",
+   "vs_arm_id": "C",
+   "outcome_id": "o41",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE A6"
+   ],
+   "statement": "In t3, T_auth versus C on o41, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "TABLE A6: Equity",
+   "page": 26,
+   "estimand_id": "e179",
+   "task_id": "T3",
+   "arm_id": "T3",
+   "vs_arm_id": "C2",
+   "outcome_id": "o41",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE A6"
+   ],
+   "statement": "In t3, T_auth versus C_peer on o41, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "TABLE A6: Equity",
+   "page": 26,
+   "estimand_id": "e180",
+   "task_id": "T3",
+   "arm_id": "T4",
+   "vs_arm_id": "C",
+   "outcome_id": "o41",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE A6"
+   ],
+   "statement": "In t3, T_notarl versus C on o41, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "TABLE A6: Equity",
+   "page": 26,
+   "estimand_id": "e181",
+   "task_id": "T3",
+   "arm_id": "T5",
+   "vs_arm_id": "C",
+   "outcome_id": "o41",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE A6"
+   ],
+   "statement": "In t3, T_tarl versus C on o41, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "TABLE A6: Equity",
+   "page": 26,
+   "estimand_id": "e182",
+   "task_id": "T3",
+   "arm_id": "T5",
+   "vs_arm_id": "C3",
+   "outcome_id": "o41",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE A6"
+   ],
+   "statement": "In t3, T_tarl versus C_notarl on o41, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "TABLE A6: Equity",
+   "page": 26,
+   "estimand_id": "e183",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o42",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE A6"
+   ],
+   "statement": "In t3, T versus C on o42, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "TABLE A6: Equity",
+   "page": 26,
+   "estimand_id": "e184",
+   "task_id": "T3",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "o42",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE A6"
+   ],
+   "statement": "In t3, T_peer versus C on o42, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "TABLE A6: Equity",
+   "page": 26,
+   "estimand_id": "e185",
+   "task_id": "T3",
+   "arm_id": "T3",
+   "vs_arm_id": "C",
+   "outcome_id": "o42",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE A6"
+   ],
+   "statement": "In t3, T_auth versus C on o42, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "TABLE A6: Equity",
+   "page": 26,
+   "estimand_id": "e186",
+   "task_id": "T3",
+   "arm_id": "T3",
+   "vs_arm_id": "C2",
+   "outcome_id": "o42",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE A6"
+   ],
+   "statement": "In t3, T_auth versus C_peer on o42, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "TABLE A6: Equity",
+   "page": 26,
+   "estimand_id": "e187",
+   "task_id": "T3",
+   "arm_id": "T4",
+   "vs_arm_id": "C",
+   "outcome_id": "o42",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE A6"
+   ],
+   "statement": "In t3, T_notarl versus C on o42, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "TABLE A6: Equity",
+   "page": 26,
+   "estimand_id": "e188",
+   "task_id": "T3",
+   "arm_id": "T5",
+   "vs_arm_id": "C",
+   "outcome_id": "o42",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE A6"
+   ],
+   "statement": "In t3, T_tarl versus C on o42, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "TABLE A6: Equity",
+   "page": 26,
+   "estimand_id": "e189",
+   "task_id": "T3",
+   "arm_id": "T5",
+   "vs_arm_id": "C3",
+   "outcome_id": "o42",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE A6"
+   ],
+   "statement": "In t3, T_tarl versus C_notarl on o42, for full sample.",
+   "check": "page"
+  }
+ ]
+}

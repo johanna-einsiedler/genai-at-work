@@ -1,0 +1,187 @@
+{
+ "tasks": [
+  {
+   "quote": "In the completion sample, participants were randomly assigned to complete tasks either independently or with AI assistance.",
+   "page": 2,
+   "task_id": "T1",
+   "name": "Completion of cognitive tasks",
+   "description": "Participants completed 24 cognitive tasks spanning four categories (Information Seeking, Information Processing & Synthesis, Procedural Guidance & Execution, Content Creation & Transformation) and two difficulty levels. (A separate prediction sample of 401 participants predicted completion times to establish a 'speedup illusion'; as they did not use AI, their predictions are not listed as outcomes).",
+   "sample": "836 US adults from Prolific",
+   "check": "page"
+  }
+ ],
+ "arms": [
+  {
+   "quote": "In the completion sample, participants were randomly assigned to complete tasks either independently or with AI assistance.",
+   "page": 2,
+   "arm_id": "C",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Independent completion",
+   "is_reference": true,
+   "control_type": "no_ai_concurrent",
+   "treatment": "Completed tasks independently without AI assistance.",
+   "sample": "US adults from Prolific",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "For the AI assistance condition, we provided an embedded chat interface with GPT-4o on the task page that participants could interact with.",
+   "page": 2,
+   "arm_id": "T1",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "AI assistance",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Completed tasks with an embedded chat interface with GPT-4o.",
+   "sample": "US adults from Prolific",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  }
+ ],
+ "outcomes": [
+  {
+   "quote": "We used a hidden timer to record the completion time for each task.",
+   "page": 2,
+   "outcome_id": "O1",
+   "measure": "Actual completion time",
+   "unit": "seconds",
+   "direction": "down",
+   "how_measured": "Hidden timer recording the completion time for each task.",
+   "finding_type": "productivity_time",
+   "measure_kind": "duration",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "After the completion of each task, participants answered the 5-question version of the NASA-TLX, a measure of subjective effort",
+   "page": 2,
+   "outcome_id": "O2",
+   "measure": "Subjective mental effort",
+   "unit": "points on a 7-point scale",
+   "direction": "down",
+   "how_measured": "5-question version of the NASA-TLX",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  }
+ ],
+ "estimands": [
+  {
+   "quote": "Furthermore, while AI assistance did not reduce actual completion times, it reduced people’s experienced subjective effort.",
+   "page": 1,
+   "estimand_id": "E1",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Completion of cognitive tasks, AI assistance versus Independent completion on Actual completion time, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "task completion with AI assistance was faster by 26.14 seconds (SE=11.9, z=2.19, p<0.05) on difficult tasks",
+   "page": 3,
+   "estimand_id": "E2",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "difficult tasks",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Completion of cognitive tasks, AI assistance versus Independent completion on Actual completion time, for difficult tasks.",
+   "check": "page"
+  },
+  {
+   "quote": "no difference between independent completion time and AI-assisted completion time was found for easy tasks.",
+   "page": 3,
+   "estimand_id": "E3",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "easy tasks",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Completion of cognitive tasks, AI assistance versus Independent completion on Actual completion time, for easy tasks.",
+   "check": "page"
+  },
+  {
+   "quote": "The difference between the two conditions per task in terms of time (left) and NASA-TLX (right), ordered by effect size.",
+   "page": 5,
+   "estimand_id": "E4",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "each of the 24 individual tasks",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 3"
+   ],
+   "statement": "In Completion of cognitive tasks, AI assistance versus Independent completion on Actual completion time, for each of the 24 individual tasks.",
+   "check": "page"
+  },
+  {
+   "quote": "while AI assistance sped up completion of only a few tasks, it reduced mental effort for all tasks — on average, the NASA-TLX average",
+   "page": 4,
+   "estimand_id": "E5",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Completion of cognitive tasks, AI assistance versus Independent completion on Subjective mental effort, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "The difference between the two conditions per task in terms of time (left) and NASA-TLX (right), ordered by effect size.",
+   "page": 5,
+   "estimand_id": "E6",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "each of the 24 individual tasks",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 3"
+   ],
+   "statement": "In Completion of cognitive tasks, AI assistance versus Independent completion on Subjective mental effort, for each of the 24 individual tasks.",
+   "check": "page"
+  }
+ ]
+}

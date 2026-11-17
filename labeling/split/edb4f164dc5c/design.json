@@ -1,0 +1,1149 @@
+{
+ "study": {
+  "scale": {
+   "value": "micro",
+   "quote": "The intervention group had a 22.9% relative reduction (95% CI: 13.4%–31.4%; P<0.0001) in all-cause acute events",
+   "page": 15,
+   "_check": "page"
+  },
+  "research_design": {
+   "value": "observational",
+   "quote": "we performed difference-in-differences analysis, to control for secular trends and time-invariant unmeasured differences between intervention and control groups, where the control group was propensity score–matched patients targeted for outreach who did not receive intervention.",
+   "page": 13,
+   "proposed": "observational comparison",
+   "_check": "page"
+  },
+  "identification_strategy": {
+   "value": "difference_in_differences",
+   "quote": "we performed difference-in-differences analysis, to control for secular trends and time-invariant unmeasured differences between intervention and control groups",
+   "page": 13,
+   "proposed": null,
+   "_check": "page"
+  },
+  "experimental_design": {
+   "value": "across_person",
+   "quote": "versus a matched control group of nonintervened patients studied in a difference-in-differences analysis",
+   "page": 2,
+   "_check": "page"
+  },
+  "unit_of_analysis": {
+   "value": "individual",
+   "quote": "Huber–White standard errors were clustered at the patient level to control for heteroskedasticity.",
+   "page": 14,
+   "proposed": null,
+   "_check": "page"
+  },
+  "data_source": {
+   "value": [
+    "private_admin_data"
+   ],
+   "quote": "team utilized data from health plans (eligibility and utilization data), partnering primary care providers (EHRs",
+   "page": 7,
+   "proposed": null,
+   "_check": "page"
+  },
+  "period_start_year": {
+   "value": 2023,
+   "quote": "January 1, 2023, through December 31, 2023",
+   "page": 6,
+   "_check": "page"
+  },
+  "period_start_month": 1,
+  "period_end_year": {
+   "value": 2023,
+   "quote": "January 1, 2023, through December 31, 2023",
+   "page": 6,
+   "_check": "page"
+  },
+  "period_end_month": 12,
+  "sample_size": {
+   "value": 23283,
+   "quote": "intervention group (n=1,652) ... matched comparison group (n=21,631)",
+   "page": 15,
+   "_check": "fragments"
+  },
+  "preregistered": {
+   "value": "not_stated",
+   "quote": "We prospectively monitored three sets of metrics",
+   "page": 12,
+   "_check": "page"
+  },
+  "incentivized": {
+   "value": "not_stated",
+   "quote": "The team utilized data from health plans",
+   "page": 7,
+   "_check": "page"
+  },
+  "focus_topic": {
+   "value": "other",
+   "quote": "reduce acute care utilization, and lower care costs.",
+   "page": 2,
+   "proposed": "healthcare utilization",
+   "_check": "page"
+  },
+  "focus_topic_secondary": {
+   "value": [
+    "productivity"
+   ],
+   "quote": "reduced intake administrative time per patient from 38 to 25 minutes",
+   "page": 9,
+   "proposed": null,
+   "_check": "page"
+  },
+  "focus_dimension": {
+   "value": [
+    "supply"
+   ],
+   "quote": "The model we deployed includes teams of community health workers, social workers, care coordinators, and pharmacists",
+   "page": 3,
+   "_check": "page"
+  },
+  "study_notes": "The study deploys a team of community health workers and other professionals who use predictive machine learning and generative AI tools to assist in care delivery and administrative workflows. The primary empirical evaluation compares patient health care utilization across matched samples (an observational difference-in-differences design). The administrative time measurement relies on keystroke analysis for a single group without a separated formal control arm but provides a baseline comparison.",
+  "confidence": {
+   "design": {
+    "level": "high",
+    "notes": "The study design and sample sizes are explicitly stated in the text."
+   }
+  }
+ },
+ "tasks": [
+  {
+   "task_id": "T1",
+   "task_name": "Intake Administration",
+   "task_label": {
+    "value": "writing",
+    "quote": "automating prior authorization and medical equipment paperwork completion",
+    "page": 9,
+    "proposed": null,
+    "_check": "page"
+   },
+   "soc_major_group": {
+    "value": "21",
+    "quote": "teams of community health workers, social workers, care coordinators, and pharmacists",
+    "page": 3,
+    "_check": "page"
+   },
+   "task_structure": {
+    "value": "open_ended",
+    "quote": "identifying relevant social services and automating prior authorization and medical equipment paperwork",
+    "page": 9,
+    "_check": "page"
+   },
+   "task_embodiment": {
+    "value": "remote",
+    "quote": "reduced intake administrative time per patient from 38 to 25 minutes (a 34.2% reduction), according to keystroke analysis.",
+    "page": 9,
+    "_check": "page"
+   },
+   "knowledge_education": {
+    "value": "Requires knowledge of health plan formularies, social services terminology, and medical coding systems to navigate care gaps and prior authorizations.",
+    "quote": "identifying relevant social services and automating prior authorization and medical equipment paperwork",
+    "page": 9,
+    "_check": "page"
+   },
+   "goal_path_specification": {
+    "value": "The goal is clear (complete administrative requests and find resources), but the path requires matching patient characteristics to complex criteria of various community-based organizations and health plans.",
+    "quote": "match patients to the correct programs based on detailed inclusion/exclusion criteria",
+    "page": 11,
+    "_check": "page"
+   },
+   "interdependence": {
+    "value": "Administrative work involves gathering patient data, selecting matching resources, and drafting documents to fit specific insurance constraints.",
+    "quote": "provides the appropriate language for documentation required for the prior authorization for a specific medication",
+    "page": 11,
+    "_check": "page"
+   },
+   "resources_context": {
+    "value": "Requires access to electronic health records, insurance formularies, and detailed registries of community-based organizations.",
+    "quote": "find community-based organizations that offer patient-relevant social services resources",
+    "page": 11,
+    "_check": "page"
+   },
+   "task_notes": "Measures reduction in care team's administrative time per patient using the tool platform. Evaluated using keystroke analysis.",
+   "arms": [
+    {
+     "arm_id": "C",
+     "arm_label": "Baseline Without Generative AI",
+     "is_baseline": true,
+     "control_type": {
+      "value": "no_ai_prior",
+      "quote": "reduced intake administrative time per patient from 38 to 25 minutes",
+      "page": 9,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "patient-facing Waymark staff",
+      "quote": "stream reconciled data to patient-facing Waymark staff",
+      "page": 9,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "stream reconciled data to patient-facing Waymark staff",
+      "page": 9,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "teams of community health workers, social workers, care coordinators, and pharmacists",
+      "page": 3,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "stream reconciled data to patient-facing Waymark staff",
+      "page": 9,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "United States"
+      ],
+      "quote": "operated in Washington state and Virginia.",
+      "page": 4,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "reduced intake administrative time per patient from 38 to 25 minutes",
+      "page": 9
+     },
+     "arm_description": {
+      "value": "Standard manual administration without generative AI tools.",
+      "quote": "reduced intake administrative time per patient from 38",
+      "page": 9
+     },
+     "arm_notes": "Number of care team members studied via keystroke analysis is not given.",
+     "ai_model": {
+      "value": null,
+      "quote": "reduced intake administrative time per patient from 38",
+      "page": 9,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "none",
+      "quote": "reduced intake administrative time per patient from 38",
+      "page": 9,
+      "proposed": null,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": null,
+      "quote": "reduced intake administrative time per patient from 38",
+      "page": 9,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": null,
+      "quote": "reduced intake administrative time per patient from 38",
+      "page": 9,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "medium",
+       "notes": "Exact arm n is not stated; administrative time reduction is reported generally."
+      }
+     }
+    },
+    {
+     "arm_id": "T1",
+     "arm_label": "Generative AI Tools",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "creating generative AI tools identifying relevant social services and automating prior authorization and medical equipment paperwork",
+      "page": 9,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "patient-facing Waymark staff",
+      "quote": "stream reconciled data to patient-facing Waymark staff",
+      "page": 9,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "stream reconciled data to patient-facing Waymark staff",
+      "page": 9,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "teams of community health workers, social workers, care coordinators, and pharmacists",
+      "page": 3,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "stream reconciled data to patient-facing Waymark staff",
+      "page": 9,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "United States"
+      ],
+      "quote": "operated in Washington state and Virginia.",
+      "page": 4,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "reduced intake administrative time per patient from 38 to 25 minutes",
+      "page": 9
+     },
+     "arm_description": {
+      "value": "Platform enhanced with data reconciliation algorithms and generative AI tools for automating paperwork.",
+      "quote": "creating generative AI tools identifying relevant social services and automating prior authorization and medical equipment paperwork",
+      "page": 9
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": null,
+      "quote": "creating generative AI tools identifying relevant social services and automating prior authorization and medical equipment paperwork",
+      "page": 9,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "open_ended_assistance",
+      "quote": "creating generative AI tools identifying relevant social services and automating prior authorization and medical equipment paperwork",
+      "page": 9,
+      "proposed": null,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "Both tools are designed to be Health Information Portability and Accountability Act compliant and require human oversight for form completion to ensure patient safety.",
+      "page": 11,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "experimental_access",
+      "quote": "creating generative AI tools identifying relevant social services and automating prior authorization and medical equipment paperwork",
+      "page": 9,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "medium",
+       "notes": "Exact arm n is not stated; administrative time reduction is reported generally."
+      }
+     }
+    }
+   ],
+   "confidence": {
+    "task": {
+     "level": "high",
+     "notes": "The nature of the administrative task is clearly described."
+    },
+    "complexity": {
+     "level": "high",
+     "notes": "Information about process and requirements is described in the text and exhibits."
+    }
+   }
+  },
+  {
+   "task_id": "T2",
+   "task_name": "Community-Based Early Intervention",
+   "task_label": {
+    "value": "advising_recommending",
+    "quote": "providing early interventions to Medicaid patients",
+    "page": 4,
+    "proposed": null,
+    "_check": "page"
+   },
+   "soc_major_group": {
+    "value": "21",
+    "quote": "teams of community health workers, social workers, care coordinators, and pharmacists",
+    "page": 3,
+    "_check": "page"
+   },
+   "task_structure": {
+    "value": "open_ended",
+    "quote": "assisting the patients in meeting the goals identified by the primary care provider’s treatment plan, and additional social goals identified by the patient themselves.",
+    "page": 8,
+    "_check": "page"
+   },
+   "task_embodiment": {
+    "value": "co_present",
+    "quote": "engage patients in physical community settings (e.g., homes, public libraries, barbershops) and virtually",
+    "page": 3,
+    "_check": "page"
+   },
+   "knowledge_education": {
+    "value": "Patients receive guidance tailored to their health and social needs from domain-trained community health professionals.",
+    "quote": "assisting the patients in meeting the goals identified by the primary care provider’s treatment plan, and additional social goals",
+    "page": 8,
+    "_check": "page"
+   },
+   "goal_path_specification": {
+    "value": "The objective is to reduce acute care utilization by meeting personalized physical and social goals.",
+    "quote": "assisting the patients in meeting the goals identified by the primary care provider’s treatment plan, and additional social goals",
+    "page": 8,
+    "_check": "page"
+   },
+   "interdependence": {
+    "value": "Requires following a treatment plan and closing care gaps, where addressing social and behavioral needs clears the way for medical adherence.",
+    "quote": "addressing the patient’s goal of successfully obtaining funds for improving their nutrition by assisting the patient through the Supplemental Nutrition Assistance Program application process",
+    "page": 8,
+    "_check": "page"
+   },
+   "resources_context": {
+    "value": "Requires extensive community and medical context, provided to the patients by the care team using aggregated data and platforms.",
+    "quote": "team utilized data from health plans (eligibility and utilization data), partnering primary care providers (EHRs",
+    "page": 7,
+    "_check": "page"
+   },
+   "task_notes": "The AI is used by the care team to predict intervention windows and automate paperwork, which drives the intervention received by the patients. Outcomes are measured on the patients.",
+   "arms": [
+    {
+     "arm_id": "C2",
+     "arm_label": "Matched Comparison Group",
+     "is_baseline": true,
+     "control_type": {
+      "value": "no_ai_concurrent",
+      "quote": "where the control group was propensity score–matched patients targeted for outreach who did not receive intervention.",
+      "page": 13,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "propensity score–matched patients targeted for outreach who did not receive intervention",
+      "quote": "where the control group was propensity score–matched patients targeted for outreach who did not receive intervention.",
+      "page": 13,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "recipients",
+      "quote": "where the control group was propensity score–matched patients targeted for outreach who did not receive intervention.",
+      "page": 13,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "novice",
+      "quote": "where the control group was propensity score–matched patients targeted for outreach who did not receive intervention.",
+      "page": 13,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "population_wide",
+      "quote": "unique Medicaid patients appeared at least once on monthly health plan eligibility files in the targeted geographies",
+      "page": 6,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "United States"
+      ],
+      "quote": "operated in Washington state and Virginia.",
+      "page": 4,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": 21631,
+      "quote": "Matched Comparison Group (n=21,631)",
+      "page": 15
+     },
+     "arm_description": {
+      "value": "Propensity score-matched Medicaid patients who were targeted but did not receive the early intervention.",
+      "quote": "propensity score–matched patients targeted for outreach who did not receive intervention.",
+      "page": 13
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": null,
+      "quote": "propensity score–matched patients targeted for outreach who did not receive intervention.",
+      "page": 13,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "none",
+      "quote": "propensity score–matched patients targeted for outreach who did not receive intervention.",
+      "page": 13,
+      "proposed": null,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": null,
+      "quote": "propensity score–matched patients targeted for outreach who did not receive intervention.",
+      "page": 13,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": null,
+      "quote": "propensity score–matched patients targeted for outreach who did not receive intervention.",
+      "page": 13,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Matched control group well described."
+      }
+     }
+    },
+    {
+     "arm_id": "T2",
+     "arm_label": "Intervention Group",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "patients who received the intervention (n=1,652)",
+      "page": 15,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "patients who received the intervention",
+      "quote": "patients who received the intervention (n=1,652)",
+      "page": 15,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "recipients",
+      "quote": "patients who received the intervention (n=1,652)",
+      "page": 15,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "novice",
+      "quote": "patients who received the intervention (n=1,652)",
+      "page": 15,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "population_wide",
+      "quote": "unique Medicaid patients appeared at least once on monthly health plan eligibility files in the targeted geographies",
+      "page": 6,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "United States"
+      ],
+      "quote": "operated in Washington state and Virginia.",
+      "page": 4,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": 1652,
+      "quote": "patients who received the intervention (n=1,652)",
+      "page": 15
+     },
+     "arm_description": {
+      "value": "Medicaid patients who received community-based early intervention services supported by the ML predictive and generative AI platform.",
+      "quote": "patients receiving the intervention",
+      "page": 2
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": null,
+      "quote": "patients receiving the intervention",
+      "page": 2,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "open_ended_assistance",
+      "quote": "creating generative AI tools identifying relevant social services and automating prior authorization and medical equipment paperwork",
+      "page": 9,
+      "proposed": null,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "Both tools are designed to be Health Information Portability and Accountability Act compliant and require human oversight for form completion to ensure patient safety.",
+      "page": 11,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "adoption",
+      "quote": "patients who received the intervention (n=1,652)",
+      "page": 15,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Intervention group well described."
+      }
+     }
+    }
+   ],
+   "confidence": {
+    "task": {
+     "level": "high",
+     "notes": "Task and intervention parameters are clearly identified."
+    },
+    "complexity": {
+     "level": "high",
+     "notes": "Described according to text."
+    }
+   }
+  },
+  {
+   "task_id": "T3",
+   "task_name": "Quality Metric Improvement",
+   "task_label": {
+    "value": "advising_recommending",
+    "quote": "providing early interventions to Medicaid patients",
+    "page": 4,
+    "proposed": null,
+    "_check": "page"
+   },
+   "soc_major_group": {
+    "value": "21",
+    "quote": "teams of community health workers, social workers, care coordinators, and pharmacists",
+    "page": 3,
+    "_check": "page"
+   },
+   "task_structure": {
+    "value": "open_ended",
+    "quote": "assisting the patients in meeting the goals identified by the primary care provider’s treatment plan, and additional social goals",
+    "page": 8,
+    "_check": "page"
+   },
+   "task_embodiment": {
+    "value": "co_present",
+    "quote": "engage patients in physical community settings (e.g., homes, public libraries, barbershops) and virtually",
+    "page": 3,
+    "_check": "page"
+   },
+   "knowledge_education": {
+    "value": "Patients receive assistance to close preventive care gaps, which requires care team knowledge to guide them.",
+    "quote": "assisting the patients in meeting the goals identified by the primary care provider’s treatment plan, and additional social goals",
+    "page": 8,
+    "_check": "page"
+   },
+   "goal_path_specification": {
+    "value": "The goal is to complete recommended preventive care metrics (HEDIS).",
+    "quote": "achieving higher quality metrics in the population",
+    "page": 6,
+    "_check": "page"
+   },
+   "interdependence": {
+    "value": "Requires overcoming social and logistical barriers to access health visits.",
+    "quote": "assisting the patients in meeting the goals identified by the primary care provider’s treatment plan, and additional social goals",
+    "page": 8,
+    "_check": "page"
+   },
+   "resources_context": {
+    "value": "Access to health care facilities and appointments, mediated by the care team.",
+    "quote": "team utilized data from health plans (eligibility and utilization data), partnering primary care providers (EHRs",
+    "page": 7,
+    "_check": "page"
+   },
+   "task_notes": "Compares performance on HEDIS metrics across the eligible Medicaid population against the prior 3 years baseline.",
+   "arms": [
+    {
+     "arm_id": "C3",
+     "arm_label": "Prior 3 Years Baseline",
+     "is_baseline": true,
+     "control_type": {
+      "value": "no_ai_prior",
+      "quote": "versus −2.7 points per year over the prior 3 years",
+      "page": 13,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "prior 3 years",
+      "quote": "versus −2.7 points per year over the prior 3 years",
+      "page": 13,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "recipients",
+      "quote": "versus −2.7 points per year over the prior 3 years",
+      "page": 13,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "novice",
+      "quote": "versus −2.7 points per year over the prior 3 years",
+      "page": 13,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "population_wide",
+      "quote": "unique Medicaid patients appeared at least once on monthly health plan eligibility files in the targeted geographies",
+      "page": 6,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "United States"
+      ],
+      "quote": "operated in Washington state and Virginia.",
+      "page": 4,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "versus −2.7 points per year over the prior 3 years",
+      "page": 13
+     },
+     "arm_description": {
+      "value": "Care provided in the 3 years before the deployment of the early intervention program.",
+      "quote": "versus −2.7 points per year over the prior 3 years",
+      "page": 13
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": null,
+      "quote": "versus −2.7 points per year over the prior 3 years",
+      "page": 13,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "none",
+      "quote": "versus −2.7 points per year over the prior 3 years",
+      "page": 13,
+      "proposed": null,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": null,
+      "quote": "versus −2.7 points per year over the prior 3 years",
+      "page": 13,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": null,
+      "quote": "versus −2.7 points per year over the prior 3 years",
+      "page": 13,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Historical comparison for HEDIS metrics."
+      }
+     }
+    },
+    {
+     "arm_id": "T3",
+     "arm_label": "Overall Population Year 1",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "improved over the first year in the overall population (n=64,278",
+      "page": 13,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "overall population",
+      "quote": "improved over the first year in the overall population (n=64,278",
+      "page": 13,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "recipients",
+      "quote": "improved over the first year in the overall population (n=64,278",
+      "page": 13,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "novice",
+      "quote": "improved over the first year in the overall population (n=64,278",
+      "page": 13,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "population_wide",
+      "quote": "unique Medicaid patients appeared at least once on monthly health plan eligibility files in the targeted geographies",
+      "page": 6,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "United States"
+      ],
+      "quote": "operated in Washington state and Virginia.",
+      "page": 4,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": 64278,
+      "quote": "improved over the first year in the overall population (n=64,278",
+      "page": 13
+     },
+     "arm_description": {
+      "value": "First year of the early intervention program availability.",
+      "quote": "improved over the first year in the overall population (n=64,278",
+      "page": 13
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": null,
+      "quote": "improved over the first year in the overall population (n=64,278",
+      "page": 13,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "open_ended_assistance",
+      "quote": "creating generative AI tools identifying relevant social services and automating prior authorization and medical equipment paperwork",
+      "page": 9,
+      "proposed": null,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "Both tools are designed to be Health Information Portability and Accountability Act compliant and require human oversight for form completion to ensure patient safety.",
+      "page": 11,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "adoption",
+      "quote": "improved over the first year in the overall population (n=64,278",
+      "page": 13,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "HEDIS measurement on the entire geographic population over the first year."
+      }
+     }
+    }
+   ],
+   "confidence": {
+    "task": {
+     "level": "high",
+     "notes": "Identified as a distinct measure."
+    },
+    "complexity": {
+     "level": "high",
+     "notes": "Clearly mapped to the text."
+    }
+   }
+  },
+  {
+   "task_id": "T4",
+   "task_name": "Patient Outreach and Engagement",
+   "task_label": {
+    "value": "persuasion_negotiation",
+    "quote": "agreed to continued interaction with the team",
+    "page": 13,
+    "proposed": null,
+    "_check": "page"
+   },
+   "soc_major_group": {
+    "value": "21",
+    "quote": "teams of community health workers, social workers, care coordinators, and pharmacists",
+    "page": 3,
+    "_check": "page"
+   },
+   "task_structure": {
+    "value": "open_ended",
+    "quote": "agreed to continued interaction with the team",
+    "page": 13,
+    "_check": "page"
+   },
+   "task_embodiment": {
+    "value": "co_present",
+    "quote": "engage patients in physical community settings (e.g., homes, public libraries, barbershops) and virtually",
+    "page": 3,
+    "_check": "page"
+   },
+   "knowledge_education": {
+    "value": "Requires street medicine engagement strategies, trauma-informed care, and motivational interviewing to build patient trust.",
+    "quote": "street medicine engagement strategies, chronic and behavioral health conditions, social determinants of health, trauma-informed care, motivational interviewing",
+    "page": 7,
+    "_check": "page"
+   },
+   "goal_path_specification": {
+    "value": "Aims to reach patients and persuade them to engage in the intervention program despite initial mistrust or contact barriers.",
+    "quote": "agreed to continued interaction with the team",
+    "page": 13,
+    "_check": "page"
+   },
+   "interdependence": {
+    "value": "Relies on repeatedly contacting patients at optimal times and locations, managing communication through multiple avenues until successful.",
+    "quote": "identify the optimal time and location to contact patients, as opposed to cold-calling or performing random door-to-door outreach.",
+    "page": 9,
+    "_check": "page"
+   },
+   "resources_context": {
+    "value": "Requires predictive alerts, ADT feeds for emergency room arrivals, and updated contact directories.",
+    "quote": "utilized ADT feeds to notify team members within 15 minutes of a patient arriving in the ED or hospital",
+    "page": 9,
+    "_check": "page"
+   },
+   "task_notes": "Compares patient reach and intervention rates achieved by the early intervention program against typical benchmarks from health plans and primary care embedded efforts.",
+   "arms": [
+    {
+     "arm_id": "C4",
+     "arm_label": "Health Plan-Led Outreach",
+     "is_baseline": true,
+     "control_type": {
+      "value": "external_norm",
+      "quote": "health plan–led outreach efforts (15.0% reach, 8.0% intervention)",
+      "page": 13,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "health plan–led outreach efforts",
+      "quote": "health plan–led outreach efforts (15.0% reach, 8.0% intervention)",
+      "page": 13,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "recipients",
+      "quote": "health plan–led outreach efforts (15.0% reach, 8.0% intervention)",
+      "page": 13,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "novice",
+      "quote": "health plan–led outreach efforts (15.0% reach, 8.0% intervention)",
+      "page": 13,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "population_wide",
+      "quote": "health plan–led outreach efforts (15.0% reach, 8.0% intervention)",
+      "page": 13,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "United States"
+      ],
+      "quote": "operated in Washington state and Virginia.",
+      "page": 4,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "health plan–led outreach efforts (15.0% reach, 8.0% intervention)",
+      "page": 13
+     },
+     "arm_description": {
+      "value": "Typical health plan-led outreach efforts.",
+      "quote": "health plan–led outreach efforts (15.0% reach, 8.0% intervention)",
+      "page": 13
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": null,
+      "quote": "health plan–led outreach efforts (15.0% reach, 8.0% intervention)",
+      "page": 13,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "none",
+      "quote": "health plan–led outreach efforts (15.0% reach, 8.0% intervention)",
+      "page": 13,
+      "proposed": null,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": null,
+      "quote": "health plan–led outreach efforts (15.0% reach, 8.0% intervention)",
+      "page": 13,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": null,
+      "quote": "health plan–led outreach efforts (15.0% reach, 8.0% intervention)",
+      "page": 13,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Historical benchmark comparison."
+      }
+     }
+    },
+    {
+     "arm_id": "C5",
+     "arm_label": "Primary Care-Embedded Efforts",
+     "is_baseline": true,
+     "control_type": {
+      "value": "external_norm",
+      "quote": "primary care–embedded efforts (64.9% reach, 40.0% intervention)",
+      "page": 13,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "primary care–embedded efforts",
+      "quote": "primary care–embedded efforts (64.9% reach, 40.0% intervention)",
+      "page": 13,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "recipients",
+      "quote": "primary care–embedded efforts (64.9% reach, 40.0% intervention)",
+      "page": 13,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "novice",
+      "quote": "primary care–embedded efforts (64.9% reach, 40.0% intervention)",
+      "page": 13,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "population_wide",
+      "quote": "primary care–embedded efforts (64.9% reach, 40.0% intervention)",
+      "page": 13,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "United States"
+      ],
+      "quote": "operated in Washington state and Virginia.",
+      "page": 4,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "primary care–embedded efforts (64.9% reach, 40.0% intervention)",
+      "page": 13
+     },
+     "arm_description": {
+      "value": "Typical primary care-embedded outreach efforts.",
+      "quote": "primary care–embedded efforts (64.9% reach, 40.0% intervention)",
+      "page": 13
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": null,
+      "quote": "primary care–embedded efforts (64.9% reach, 40.0% intervention)",
+      "page": 13,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "none",
+      "quote": "primary care–embedded efforts (64.9% reach, 40.0% intervention)",
+      "page": 13,
+      "proposed": null,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": null,
+      "quote": "primary care–embedded efforts (64.9% reach, 40.0% intervention)",
+      "page": 13,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": null,
+      "quote": "primary care–embedded efforts (64.9% reach, 40.0% intervention)",
+      "page": 13,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Historical benchmark comparison."
+      }
+     }
+    },
+    {
+     "arm_id": "T4",
+     "arm_label": "Waymark Early Intervention Program",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "Of 15,768 patients outreached",
+      "page": 12,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "patients outreached",
+      "quote": "Of 15,768 patients outreached",
+      "page": 12,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "recipients",
+      "quote": "Of 15,768 patients outreached",
+      "page": 12,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "novice",
+      "quote": "Of 15,768 patients outreached",
+      "page": 12,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "population_wide",
+      "quote": "unique Medicaid patients appeared at least once on monthly health plan eligibility files in the targeted geographies",
+      "page": 6,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "United States"
+      ],
+      "quote": "operated in Washington state and Virginia.",
+      "page": 4,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": 15768,
+      "quote": "Of 15,768 patients outreached",
+      "page": 12
+     },
+     "arm_description": {
+      "value": "Outreach and intervention using the Waymark early intervention program and predictive models.",
+      "quote": "Of 15,768 patients outreached",
+      "page": 12
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": null,
+      "quote": "Of 15,768 patients outreached",
+      "page": 12,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "open_ended_assistance",
+      "quote": "creating generative AI tools identifying relevant social services and automating prior authorization and medical equipment paperwork",
+      "page": 9,
+      "proposed": null,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "Both tools are designed to be Health Information Portability and Accountability Act compliant and require human oversight for form completion to ensure patient safety.",
+      "page": 11,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "adoption",
+      "quote": "Of 15,768 patients outreached",
+      "page": 12,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Intervention group metrics clearly provided."
+      }
+     }
+    }
+   ],
+   "confidence": {
+    "task": {
+     "level": "high",
+     "notes": "Task and intervention parameters clearly identified."
+    },
+    "complexity": {
+     "level": "high",
+     "notes": "Described according to text."
+    }
+   }
+  }
+ ]
+}

@@ -1,6 +1,6 @@
 # The abstract's claims — Who performs better? Exploring the role of generative AI in creativity and brainstorming (f4bc4448815e)
 
-Two calls run 2026-11-17 07:02 with gemini-3.1-pro-preview, prompt version de773e57b5; 11,758 input and 6,058 output tokens, about $0.10. The abstract as printed in the PDF (p. 1, head); the introduction pp. 1–4 (25,862 characters, ending at heading: 4. Method), 129 sentences.
+Two calls run 2026-11-17 13:20 with gemini-3.1-pro-preview, prompt version de773e57b5; 11,758 input and 6,058 output tokens, about $0.10. The abstract as printed in the PDF (p. 1, head); the introduction pp. 1–4 (25,862 characters, ending at heading: 4. Method), 129 sentences.
 
 9 sentences, 2 results: 0 with a number, 2 without (0 given one by the introduction); 0 restated in the introduction. Against the record: 0 exact, 1 consistent, 1 partial, 0 none; 0/0 stated numbers printed in the mapped estimates.
 

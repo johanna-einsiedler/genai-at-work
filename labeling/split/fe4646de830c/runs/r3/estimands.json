@@ -1,0 +1,358 @@
+{
+ "tasks": [
+  {
+   "quote": "The data for this study were collected through a field experiment with a longitudinal survey design at a US-based IT service company",
+   "page": 14,
+   "task_id": "T1",
+   "name": "Idea implementation and communication at an IT service company",
+   "description": "Employees generated and implemented innovation ideas over a 5-month period, interacting with colleagues and being evaluated on their innovation implementation and generation performance.",
+   "sample": "262 knowledge workers at a US-based IT service company",
+   "check": "other_page"
+  }
+ ],
+ "arms": [
+  {
+   "quote": "140 were randomly assigned to the treatment group and granted access to ChatGPT Enterprise, while the remaining 147 employees formed the control group.",
+   "page": 16,
+   "arm_id": "C",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Control group",
+   "is_reference": true,
+   "control_type": "no_ai_concurrent",
+   "treatment": "Did not use ChatGPT Enterprise",
+   "sample": "Knowledge workers in the control group",
+   "n": 127,
+   "n_quote": "obtained responses from 135 treatment-group members (of 138) and 127 control-group members (of 136).",
+   "n_page": 17,
+   "check": "other_page",
+   "n_check": "other_page"
+  },
+  {
+   "quote": "140 were randomly assigned to the treatment group and granted access to ChatGPT Enterprise, while the remaining 147 employees formed the control group.",
+   "page": 16,
+   "arm_id": "T1",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Treatment group",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Access to and use of ChatGPT Enterprise for communication purposes",
+   "sample": "Knowledge workers in the treatment group",
+   "n": 135,
+   "n_quote": "obtained responses from 135 treatment-group members (of 138) and 127 control-group members (of 136).",
+   "n_page": 17,
+   "check": "other_page",
+   "n_check": "other_page"
+  },
+  {
+   "quote": "The first wave yielded responses from 138 treatment-group members and 136 control-group members, corresponding to response rates of 98.6% and 92.5%.",
+   "page": 17,
+   "arm_id": "C2",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Control group in the pre-treatment period",
+   "is_reference": true,
+   "control_type": "no_ai_prior",
+   "treatment": "Baseline period with no ChatGPT Enterprise",
+   "sample": "Knowledge workers in the control group",
+   "n": 127,
+   "n_quote": "For the control group (left panel), there was no significant change in attention between the pre- and treatment periods (t = 0.114, df = 126, p = 0.907).",
+   "n_page": 29,
+   "check": "other_page",
+   "n_check": "other_page"
+  },
+  {
+   "quote": "The first wave yielded responses from 138 treatment-group members and 136 control-group members, corresponding to response rates of 98.6% and 92.5%.",
+   "page": 17,
+   "arm_id": "C3",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Treatment group in the pre-treatment period",
+   "is_reference": true,
+   "control_type": "no_ai_prior",
+   "treatment": "Baseline period with no ChatGPT Enterprise",
+   "sample": "Knowledge workers in the treatment group",
+   "n": 135,
+   "n_quote": "the treatment group (right panel) exhibited a significant increase in attention received following adoption of ChatGPT Enterprise (t = 2.328, df = 134, p = 0.008).",
+   "n_page": 29,
+   "check": "other_page",
+   "n_check": "other_page"
+  }
+ ],
+ "outcomes": [
+  {
+   "quote": "we operationalized the dependent variable as the change in each employee’s idea implementation performance score, calculated as the mean score for innovations implemented during the treatment period",
+   "page": 26,
+   "outcome_id": "O1",
+   "measure": "Change in Idea Implementation Performance",
+   "unit": "10-point scale",
+   "direction": "up",
+   "how_measured": "Evaluated by a review committee based on direct observations and documentation",
+   "finding_type": "productivity_quality",
+   "measure_kind": "rating",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "other_page"
+  },
+  {
+   "quote": "To test H2, we operationalized the mediator as the change in AFCi between the first and second survey waves.",
+   "page": 26,
+   "outcome_id": "O2",
+   "measure": "Change in Attention from Colleagues (AFC)",
+   "unit": "Normalized 7-point scale score",
+   "direction": "up",
+   "how_measured": "Average of the attention ratings the employee received from their communication partners",
+   "finding_type": "other",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "recipient",
+   "finding_type_proposed": "attention received",
+   "measure_kind_proposed": null,
+   "check": "other_page"
+  },
+  {
+   "quote": "the orange bars represent the average AFC score from the second survey (capturing attention received during the five-month treatment period).",
+   "page": 29,
+   "outcome_id": "O3",
+   "measure": "Attention from Colleagues (AFC)",
+   "unit": "Normalized 7-point scale score",
+   "direction": "up",
+   "how_measured": "Average of the attention ratings the employee received from their communication partners",
+   "finding_type": "other",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "recipient",
+   "finding_type_proposed": "attention received",
+   "measure_kind_proposed": null,
+   "check": "other_page"
+  },
+  {
+   "quote": "We used a difference-in-differences regression model, with the dependent variable as the change in the score of POR from the first to the second survey.",
+   "page": 35,
+   "outcome_id": "O4",
+   "measure": "Change in Perception of Relevance (POR)",
+   "unit": "7-point scale score",
+   "direction": "up",
+   "how_measured": "Average of the perceived relevance ratings each partner assigned to the employee's information",
+   "finding_type": "other",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "recipient",
+   "finding_type_proposed": "perceived relevance",
+   "measure_kind_proposed": null,
+   "check": "other_page"
+  },
+  {
+   "quote": "As reported in Model 5 of Table 7, where the dependent variable is the change in each employee’s idea performance score, the coefficient on the treatment indicator is not statistically significant.",
+   "page": 38,
+   "outcome_id": "O5",
+   "measure": "Change in Idea Performance",
+   "unit": "10-point scale",
+   "direction": "up",
+   "how_measured": "Evaluated by a review committee as an independent measure of idea performance",
+   "finding_type": "productivity_quality",
+   "measure_kind": "rating",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "other_page"
+  }
+ ],
+ "estimands": [
+  {
+   "quote": "This result indicates that employees who used ChatGPT Enterprise were evaluated as making greater contributions to idea implementation than those in the control group.",
+   "page": 28,
+   "estimand_id": "E1",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 5",
+    "Figure 1"
+   ],
+   "statement": "In T1, T1 versus C on Change in Idea Implementation Performance, for full sample.",
+   "check": "other_page"
+  },
+  {
+   "quote": "using ChatGPT Enterprise is stronger as focal employees function as a network broker (i.e., as their network constraint score decreases",
+   "page": 32,
+   "estimand_id": "E2",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "by network constraint",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 5",
+    "Figure 3"
+   ],
+   "statement": "In T1, T1 versus C on Change in Idea Implementation Performance, by network constraint.",
+   "model_quote": "This result suggests that the benefit of using ChatGPT Enterprise is stronger as focal employees function as a network broker (i.e., as their network constraint score decreases).",
+   "check": "snapped"
+  },
+  {
+   "quote": "Specifically, holding constant all other covariates, the use of ChatGPT Enterprise is associated with a 0.092 increase in AFC scores compared to the control group.",
+   "page": 30,
+   "estimand_id": "E3",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 5",
+    "Figure 1",
+    "Table 7"
+   ],
+   "statement": "In T1, T1 versus C on Change in Attention from Colleagues (AFC), for full sample.",
+   "check": "other_page"
+  },
+  {
+   "quote": "In contrast, the treatment group (right panel) exhibited a significant increase in attention received following adoption of ChatGPT Enterprise (t = 2.328, df = 134, p = 0.008).",
+   "page": 29,
+   "estimand_id": "E4",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C3",
+   "outcome_id": "O3",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In T1, T1 versus T1_pre on Attention from Colleagues (AFC), for full sample.",
+   "check": "other_page"
+  },
+  {
+   "quote": "For the control group (left panel), there was no significant change in attention between the pre- and treatment periods (t = 0.114, df = 126, p = 0.907).",
+   "page": 29,
+   "estimand_id": "E5",
+   "task_id": "T1",
+   "arm_id": "C",
+   "vs_arm_id": "C2",
+   "outcome_id": "O3",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In T1, C versus C_pre on Attention from Colleagues (AFC), for full sample.",
+   "check": "other_page"
+  },
+  {
+   "quote": "This result indicates that employees using ChatGPT Enterprise experienced a significantly greater increase in the perceived relevance of their communications, as evaluated by their colleagues, than employees in the control group.",
+   "page": 35,
+   "estimand_id": "E6",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 7"
+   ],
+   "statement": "In T1, T1 versus C on Change in Perception of Relevance (POR), for full sample.",
+   "check": "other_page"
+  },
+  {
+   "quote": "These results indicate that employees who used the tool more frequently experienced greater improvements in the perceived relevance of their communications and attracted more attention from colleagues than those who used it less often.",
+   "page": 36,
+   "estimand_id": "E7",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "more versus less frequent users",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 7"
+   ],
+   "statement": "In T1, T1 versus C on Change in Perception of Relevance (POR), for more versus less frequent users.",
+   "check": "other_page",
+   "contrast_type_model": "dose"
+  },
+  {
+   "quote": "These results indicate that employees who used the tool more frequently experienced greater improvements in the perceived relevance of their communications and attracted more attention from colleagues than those who used it less often.",
+   "page": 36,
+   "estimand_id": "E8",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "more versus less frequent users",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 7"
+   ],
+   "statement": "In T1, T1 versus C on Change in Attention from Colleagues (AFC), for more versus less frequent users.",
+   "check": "other_page",
+   "contrast_type_model": "dose"
+  },
+  {
+   "quote": "As reported in Model 5 of Table 7, where the dependent variable is the change in each employee’s idea performance score, the coefficient on the treatment indicator is not statistically significant.",
+   "page": 38,
+   "estimand_id": "E9",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O5",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 7"
+   ],
+   "statement": "In T1, T1 versus C on Change in Idea Performance, for full sample.",
+   "check": "other_page"
+  },
+  {
+   "quote": "As reported in Model 4 of Table 7, the coefficient on this variable is not statistically significant, indicating that the use of additional AI tools does not explain variation in employees’ ability to attract colleagues’ attention.",
+   "page": 37,
+   "estimand_id": "E10",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "other AI tool users versus non-users",
+   "horizon": null,
+   "contrast_type": "association",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 7"
+   ],
+   "statement": "In T1, T1 versus C on Change in Attention from Colleagues (AFC), for other AI tool users versus non-users.",
+   "check": "other_page"
+  }
+ ]
+}

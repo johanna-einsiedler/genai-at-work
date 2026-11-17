@@ -1,0 +1,342 @@
+{
+ "study": {
+  "scale": {
+   "value": "micro",
+   "quote": "Using worker-level difference-in-differences analysis, we find that the deployment of agentic AI reduces the average duration of chats",
+   "page": 3,
+   "_check": "page"
+  },
+  "research_design": {
+   "value": "field_rct",
+   "quote": "We examine these questions using a randomized field experiment conducted on Alibaba’s e-commerce platform, Taobao.com, in August 2024",
+   "page": 2,
+   "proposed": null,
+   "_check": "page"
+  },
+  "identification_strategy": {
+   "value": "difference_in_differences",
+   "quote": "To estimate the average treatment effects of deploying the agentic AI system, we estimate the following difference-in-differences model:",
+   "page": 11,
+   "proposed": null,
+   "_check": "page"
+  },
+  "experimental_design": {
+   "value": "across_person",
+   "quote": "Workers were randomly assigned to treatment based on their employee ID, resulting in 345 workers (53.3%) in the control group and 302 workers (46.7%) in the treatment group.",
+   "page": 8,
+   "_check": "page"
+  },
+  "unit_of_analysis": {
+   "value": "individual",
+   "quote": "We aggregate chat-level measures to the worker-day level and construct three parallel worker-day panel datasets.",
+   "page": 10,
+   "proposed": null,
+   "_check": "page"
+  },
+  "data_source": {
+   "value": [
+    "private_admin_data"
+   ],
+   "quote": "Our analysis integrates four primary data sources: (1) worker demographic records, (2) session logs, (3) chat transcripts, and (4) worker activity logs.",
+   "page": 9,
+   "proposed": null,
+   "_check": "page"
+  },
+  "period_start_year": {
+   "value": 2024,
+   "quote": "The first 14 days, from August 1 to August 14, 2024, constitute the pretreatment period",
+   "page": 8,
+   "_check": "page"
+  },
+  "period_start_month": 8,
+  "period_end_year": {
+   "value": 2024,
+   "quote": "The experiment ended on August 31, 2024, after which the agentic AI system was rolled out to all workers beginning the next day.",
+   "page": 8,
+   "_check": "page"
+  },
+  "period_end_month": 8,
+  "sample_size": {
+   "value": 647,
+   "quote": "The experiment involved 647 randomly selected customer service workers and generated 680,676 online service chats during the study period.",
+   "page": 8,
+   "_check": "page"
+  },
+  "preregistered": {
+   "value": "not_stated",
+   "quote": "",
+   "page": 1
+  },
+  "incentivized": {
+   "value": "yes",
+   "quote": "Workers were compensated under a piece-rate scheme. Base pay was proportional to the total number of chats resolved during a shift and was multiplied by a quality-based bonus coefficient determined by service performance.",
+   "page": 6,
+   "_check": "page"
+  },
+  "focus_topic": {
+   "value": "productivity",
+   "quote": "Addressing these questions is critical for understanding the performance implications of deploying agentic AI in customer service operations.",
+   "page": 2,
+   "proposed": null,
+   "_check": "page"
+  },
+  "focus_topic_secondary": {
+   "value": [],
+   "quote": "",
+   "page": 1,
+   "proposed": null
+  },
+  "focus_dimension": {
+   "value": [
+    "supply"
+   ],
+   "quote": "Addressing these questions is critical for understanding the performance implications of deploying agentic AI in customer service operations.",
+   "page": 2,
+   "_check": "page"
+  },
+  "study_notes": "The study employs a randomized field experiment but estimates causal effects using a difference-in-differences approach due to pre- and post-treatment data collection.",
+  "confidence": {
+   "design": {
+    "level": "high",
+    "notes": "Clear descriptions of the study design, assignment, and sample sizes."
+   }
+  }
+ },
+ "tasks": [
+  {
+   "task_id": "T1",
+   "task_name": "Customer service chat resolution",
+   "task_label": {
+    "value": "customer_interaction",
+    "quote": "The task is not only cognitive but also requires workers to manage customer emotions and sustain interpersonal rapport throughout the interaction.",
+    "page": 2,
+    "proposed": null,
+    "_check": "page"
+   },
+   "soc_major_group": {
+    "value": "43",
+    "quote": "To strengthen customer loyalty and encourage repeat purchases, Taobao operates a large customer support system that addresses a broad range of service issues.",
+    "page": 6,
+    "_check": "page"
+   },
+   "task_structure": {
+    "value": "open_ended",
+    "quote": "customers were invited to rate the service experience on a five-point scale, with higher scores indicating greater satisfaction.",
+    "page": 7,
+    "_check": "page"
+   },
+   "task_embodiment": {
+    "value": "remote",
+    "quote": "customer service workers operated as independent remote gig workers who resolved customer inquiries individually.",
+    "page": 6,
+    "_check": "page"
+   },
+   "knowledge_education": {
+    "value": "Workers needed to understand Taobao policies, product issues, SOPs, and possess communication skills to manage customer emotions.",
+    "quote": "The task is not only cognitive but also requires workers to manage customer emotions and sustain interpersonal rapport throughout the interaction.",
+    "page": 2,
+    "_check": "page"
+   },
+   "goal_path_specification": {
+    "value": "The goal was to resolve inquiries effectively following standardized operating procedures and decision trees, navigating the turn-by-turn conversation.",
+    "quote": "resolved the issues through turn-by-turn messaging while following standardized operating procedures (SOPs). These SOPs took the form of decision trees",
+    "page": 6,
+    "_check": "page"
+   },
+   "interdependence": {
+    "value": "The task consists of repeated turn-by-turn conversational exchanges where unresolved issues trigger follow-up questions and potential emotional escalation.",
+    "quote": "agentic AI can engage in turn-by-turn communication to interpret customer inquiries, determine appropriate next actions, and carry out service tasks in real time.",
+    "page": 2,
+    "_check": "page"
+   },
+   "resources_context": {
+    "value": "Workers required access to the Taobao platform interface to view chat history, order details, and escalation alerts.",
+    "quote": "activity logs capture time-stamped worker behaviors such as clicking, typing, or viewing conversation or order histories.",
+    "page": 9,
+    "_check": "page"
+   },
+   "task_notes": "Treated workers supervised the agentic AI on AI-eligible chats, taking over if escalated, while manually solving AI-ineligible chats.",
+   "arms": [
+    {
+     "arm_id": "C",
+     "arm_label": "control condition",
+     "is_baseline": true,
+     "control_type": {
+      "value": "no_ai_concurrent",
+      "quote": "Workers in the control condition fully handled all chats throughout the study period.",
+      "page": 3,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "customer service workers",
+      "quote": "The experiment involved 647 randomly selected customer service workers and generated 680,676 online service chats during the study period.",
+      "page": 8,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "customer service workers operated as independent remote gig workers who resolved customer inquiries individually.",
+      "page": 6,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "The average worker tenure is 12.5 months, and 19 percent of workers are male.",
+      "page": 9,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "The experiment involved 647 randomly selected customer service workers and generated 680,676 online service chats during the study period.",
+      "page": 8,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "China"
+      ],
+      "quote": "We examine these questions using a randomized field experiment conducted on Alibaba’s e-commerce platform, Taobao.com, in August 2024",
+      "page": 2,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": 345,
+      "quote": "Workers were randomly assigned to treatment based on their employee ID, resulting in 345 workers (53.3%) in the control group",
+      "page": 8
+     },
+     "arm_description": {
+      "value": "Workers in the control condition fully handled all chats throughout the study period.",
+      "quote": "Workers in the control condition fully handled all chats throughout the study period.",
+      "page": 3
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": null,
+      "quote": "",
+      "page": 1
+     },
+     "ai_role": {
+      "value": "none",
+      "quote": "Workers in the control condition fully handled all chats throughout the study period.",
+      "page": 3,
+      "proposed": null,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": null,
+      "quote": "",
+      "page": 1
+     },
+     "ai_measure": {
+      "value": null,
+      "quote": "",
+      "page": 1
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Clear descriptions for the control condition group."
+      }
+     }
+    },
+    {
+     "arm_id": "T1",
+     "arm_label": "treatment group",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "",
+      "page": 1,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "customer service workers",
+      "quote": "The experiment involved 647 randomly selected customer service workers and generated 680,676 online service chats during the study period.",
+      "page": 8,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "customer service workers operated as independent remote gig workers who resolved customer inquiries individually.",
+      "page": 6,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "The average worker tenure is 12.5 months, and 19 percent of workers are male.",
+      "page": 9,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "The experiment involved 647 randomly selected customer service workers and generated 680,676 online service chats during the study period.",
+      "page": 8,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "China"
+      ],
+      "quote": "We examine these questions using a randomized field experiment conducted on Alibaba’s e-commerce platform, Taobao.com, in August 2024",
+      "page": 2,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": 302,
+      "quote": "resulting in 345 workers (53.3%) in the control group and 302 workers (46.7%) in the treatment group.",
+      "page": 8
+     },
+     "arm_description": {
+      "value": "Treated workers supervised AI-eligible chats autonomously managed by AI and intervened when necessary, while also handling AI-ineligible chats.",
+      "quote": "Workers assigned to the treatment condition supervised AI-eligible chats and intervened when necessary, while continuing to resolve AI-ineligible chats themselves.",
+      "page": 2
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "large language model (LLM)",
+      "quote": "The system uses a large language model (LLM) as its core decision engine to coordinate multiple generative AI functionalities",
+      "page": 7,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "other",
+      "quote": "Workers assigned to the treatment condition supervised AI-eligible chats and intervened when necessary, while continuing to resolve AI-ineligible chats themselves.",
+      "page": 2,
+      "proposed": "human_supervision",
+      "_check": "not_found"
+     },
+     "is_agentic": {
+      "value": true,
+      "quote": "agentic AI can engage in turn-by-turn communication to interpret customer inquiries, determine appropriate next actions, and carry out service tasks in real time.",
+      "page": 2,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "experimental_access",
+      "quote": "the agentic AI system was deployed exclusively for workers in the treatment group.",
+      "page": 8,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Detailed explanation of treatment arm configuration and human-in-the-loop mechanism."
+      }
+     }
+    }
+   ],
+   "confidence": {
+    "task": {
+     "level": "high",
+     "notes": "Task correctly captures the customer interaction activity in an e-commerce platform."
+    },
+    "complexity": {
+     "level": "high",
+     "notes": "Descriptions follow the standard operating procedures setup indicated by the paper."
+    }
+   }
+  }
+ ]
+}

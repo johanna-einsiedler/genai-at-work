@@ -1,6 +1,6 @@
 # The abstract's claims — AI Can Help Workers Gain New Technical Capabilities Without Gaining Knowledge (af044e33a478)
 
-Two calls run 2026-11-17 07:00 with gemini-3.1-pro-preview, prompt version de773e57b5; 14,124 input and 6,487 output tokens, about $0.11. The abstract from the pool (not found in the PDF); the introduction pp. 1–4 (7,785 characters, ending at heading: 2 Methods), 50 sentences.
+Two calls run 2026-11-17 13:03 with gemini-3.1-pro-preview, prompt version de773e57b5; 14,124 input and 6,487 output tokens, about $0.11. The abstract from the pool (not found in the PDF); the introduction pp. 1–4 (7,785 characters, ending at heading: 2 Methods), 50 sentences.
 
 8 sentences, 4 results: 1 with a number, 3 without (0 given one by the introduction); 4 restated in the introduction. Against the record: 0 exact, 0 consistent, 2 partial, 2 none; 7/10 stated numbers printed in the mapped estimates.
 

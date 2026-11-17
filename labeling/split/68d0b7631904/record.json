@@ -1,0 +1,6014 @@
+{
+ "record_id": "68d0b7631904",
+ "title": "Accepted with Minor Revisions: Value of AI-Assisted Scientific Writing",
+ "status": "done",
+ "mode": "split",
+ "model": "gemini-3.1-pro-preview",
+ "prompt_hash": "810861b1ac",
+ "run": null,
+ "schema_hash": "b5ed1ca67c",
+ "extracted_at": "2026-11-17 08:02",
+ "rescored": false,
+ "abstract_withheld": true,
+ "n_tasks": 1,
+ "n_arms": 4,
+ "n_results": 58,
+ "quotes_total": 151,
+ "quotes_failed": 0,
+ "issues_fail": 2,
+ "issues_warn": 1,
+ "exhibit_coverage": {
+  "coefficient_rows_in_use": 0,
+  "referenced": 0,
+  "ratio": null
+ },
+ "unmatched_reasons": {
+  "text_without_number": 1
+ },
+ "usage": {
+  "input_tokens": 152495,
+  "output_tokens": 37782,
+  "thinking_tokens": 54814
+ },
+ "record": {
+  "study": {
+   "scale": {
+    "value": "micro",
+    "quote": "We simulate an abstract editing and reviewing process mimicking the process of scientific publication in a laboratory setting",
+    "page": 2,
+    "_check": "page"
+   },
+   "research_design": {
+    "value": "online_rct",
+    "quote": "Authors from a shared pool were randomly assigned to one of four treatments varying abstract source (AI-generated vs. human-written) and information disclosure",
+    "page": 5,
+    "proposed": null,
+    "_check": "page"
+   },
+   "identification_strategy": {
+    "value": "random_assignment",
+    "quote": "Authors from a shared pool were randomly assigned to one of four treatments",
+    "page": 5,
+    "proposed": null,
+    "_check": "page"
+   },
+   "experimental_design": {
+    "value": "across_person",
+    "quote": "In a between-subject experiment, we compare two treatments",
+    "page": 9,
+    "_check": "page"
+   },
+   "unit_of_analysis": {
+    "value": "individual",
+    "quote": "We use ordinary least squares (OLS) regression with heteroskedasticity-consistent standard errors to estimate that the authors made significantly smaller edits",
+    "page": 9,
+    "proposed": null,
+    "_check": "page"
+   },
+   "data_source": {
+    "value": [
+     "experimental_data"
+    ],
+    "quote": "We simulate an abstract editing and reviewing process mimicking the process of scientific publication in a laboratory setting using the methodology of incentivized behavioral experiments",
+    "page": 2,
+    "proposed": null,
+    "_check": "page"
+   },
+   "period_start_year": {
+    "value": null,
+    "quote": "",
+    "page": 0
+   },
+   "period_start_month": null,
+   "period_end_year": {
+    "value": null,
+    "quote": "",
+    "page": 0
+   },
+   "period_end_month": null,
+   "sample_size": {
+    "value": 297,
+    "quote": "For our analysis, we exclude 3 authors owing to malformed responses, resulting in 297 authors.",
+    "page": 7,
+    "_check": "page"
+   },
+   "preregistered": {
+    "value": "yes",
+    "quote": "We also pre-registered for our trial at AEA RCT Registry",
+    "page": 7,
+    "_check": "page"
+   },
+   "incentivized": {
+    "value": "yes",
+    "quote": "we additionally incentivize the participants to receive a bonus pay of $15 if a randomly selected abstract out of the three edited abstracts receives at least two Accept decisions",
+    "page": 6,
+    "_check": "page"
+   },
+   "focus_topic": {
+    "value": "other",
+    "quote": "Towards understanding scientific writing capabilities, we seek to answer the following research question in this work: maintaining the standard for scientific writing quality, to what extent do researchers rely on model-generated content for academic publishing?",
+    "page": 2,
+    "proposed": null,
+    "_check": "page",
+    "settled_by": "r2"
+   },
+   "focus_topic_secondary": {
+    "value": [],
+    "quote": "",
+    "page": 0,
+    "proposed": null
+   },
+   "focus_dimension": {
+    "value": [
+     "supply"
+    ],
+    "quote": "we simulate a realistic writing environment where authors (domain experts), the intended users of an AI assistant, use and edit model-generated text",
+    "page": 2,
+    "_check": "page"
+   },
+   "study_notes": "The study comprises an author pool making edits and a reviewer pool making accept/reject decisions. The author pool evaluates human editing behavior on abstracts and is the primary analytical sample mapping to the experimental conditions.",
+   "confidence": {
+    "design": {
+     "level": "high",
+     "notes": "Experimental setting and design are clearly outlined."
+    }
+   },
+   "_runs": {
+    "found": 2,
+    "of": 3,
+    "alt": {
+     "focus_topic": [
+      [
+       "substitute_complement",
+       1
+      ]
+     ]
+    }
+   }
+  },
+  "tasks": [
+   {
+    "task_id": "T1",
+    "task_name": "Editing scientific abstracts",
+    "task_label": {
+     "value": "editing_feedback",
+     "quote": "The main task of the authors is to make edits to the provided abstracts.",
+     "page": 6,
+     "proposed": null,
+     "_check": "page"
+    },
+    "soc_major_group": {
+     "value": "15",
+     "quote": "For the scope of this study, we focus on the computer science (CS) domain",
+     "page": 4,
+     "_check": "page"
+    },
+    "task_structure": {
+     "value": "open_ended",
+     "quote": "The main goal of the authors is to receive at least two Accept decisions by the reviewers on their edited abstracts.",
+     "page": 6,
+     "_check": "page"
+    },
+    "task_embodiment": {
+     "value": "remote",
+     "quote": "We recruit 300 authors via the online crowd-sourcing platform Prolific.",
+     "page": 7,
+     "_check": "page"
+    },
+    "knowledge_education": {
+     "value": "Participants needed an understanding of computer science research, specifically enough formal training to comprehend and edit abstracts of papers published in top-tier computer science conferences.",
+     "quote": "To optimize for authors to have some experience with formal writing in CS, we also filter authors by their Highest education level completed.",
+     "page": 7,
+     "_check": "page"
+    },
+    "goal_path_specification": {
+     "value": "Authors were asked to edit the provided abstract (AI or human-generated) based on the excerpts to make it submission-ready, aiming to get at least two Accept decisions from peer reviewers.",
+     "quote": "The main goal of the authors is to receive at least two Accept decisions by the reviewers on their edited abstracts.",
+     "page": 6,
+     "_check": "page"
+    },
+    "interdependence": {
+     "value": "Each author edited three independent abstracts sequentially. The edits were done locally on a single text box without mid-task feedback from reviewers.",
+     "quote": "Every author is presented with three independent research excerpts and their respective provided abstracts.",
+     "page": 6,
+     "_check": "page"
+    },
+    "resources_context": {
+     "value": "Authors were provided with research excerpts from the original computer science papers alongside the initial abstract to be edited in a custom text interface.",
+     "quote": "Every author is presented with three independent research excerpts and their respective provided abstracts... Authors are instructed to first review the excerpts in the left panel",
+     "page": 6,
+     "_check": "fragments"
+    },
+    "task_notes": "The participants are editing already-written abstracts inside a custom Firepad interface that disabled external tools, ensuring the human edits are capturing true individual effort without further AI generation assistance.",
+    "confidence": {
+     "task": {
+      "level": "high",
+      "notes": "Task structure and process clearly documented."
+     },
+     "complexity": {
+      "level": "high",
+      "notes": "Description of edits and requirements provided clearly."
+     }
+    },
+    "outcomes": [
+     {
+      "outcome_id": "O1",
+      "outcome_name": "Edit distance",
+      "how_measured": "Computed character-level Levenshtein distance between original and edited texts",
+      "outcome_unit": "characters",
+      "outcome_direction": "neutral",
+      "outcome_type": "behaviour",
+      "outcome_finding": "other",
+      "outcome_measure_kind": null,
+      "outcome_measured_on": "worker"
+     },
+     {
+      "outcome_id": "O2",
+      "outcome_name": "Perceived readability",
+      "how_measured": "Self-reported on a slider scale",
+      "outcome_unit": "0-100 scale",
+      "outcome_direction": "up",
+      "outcome_type": "subjective",
+      "outcome_finding": "secondary_outcome",
+      "outcome_measure_kind": null,
+      "outcome_measured_on": "output"
+     },
+     {
+      "outcome_id": "O3",
+      "outcome_name": "Original confidence",
+      "how_measured": "Self-reported expected acceptance of the unedited abstract",
+      "outcome_unit": "0-50 scale",
+      "outcome_direction": "up",
+      "outcome_type": "subjective",
+      "outcome_finding": "secondary_outcome",
+      "outcome_measure_kind": null,
+      "outcome_measured_on": "worker"
+     },
+     {
+      "outcome_id": "O4",
+      "outcome_name": "Confidence change",
+      "how_measured": "Self-reported expected acceptance of the edited abstract",
+      "outcome_unit": "0-50 scale",
+      "outcome_direction": "up",
+      "outcome_type": "subjective",
+      "outcome_finding": "secondary_outcome",
+      "outcome_measure_kind": null,
+      "outcome_measured_on": "worker"
+     },
+     {
+      "outcome_id": "O5",
+      "outcome_name": "Acceptance rate",
+      "how_measured": "Majority vote by three independent reviewers",
+      "outcome_unit": "probability",
+      "outcome_direction": "up",
+      "outcome_type": "performance",
+      "outcome_finding": "productivity_quality",
+      "outcome_measure_kind": "pass_rate",
+      "outcome_measured_on": "output"
+     },
+     {
+      "outcome_id": "O6",
+      "outcome_name": "Topic-Continuity Index",
+      "how_measured": "Extracted linguistic feature using Spacy",
+      "outcome_unit": "index",
+      "outcome_direction": "up",
+      "outcome_type": "performance",
+      "outcome_finding": "productivity_quality",
+      "outcome_measure_kind": "other",
+      "outcome_measured_on": "output"
+     },
+     {
+      "outcome_id": "O7",
+      "outcome_name": "Nominalization Density",
+      "how_measured": "Extracted linguistic feature using Spacy",
+      "outcome_unit": "density",
+      "outcome_direction": "down",
+      "outcome_type": "performance",
+      "outcome_finding": "productivity_quality",
+      "outcome_measure_kind": "other",
+      "outcome_measured_on": "output"
+     },
+     {
+      "outcome_id": "O8",
+      "outcome_name": "New-at-End Score",
+      "how_measured": "Extracted linguistic feature using Spacy",
+      "outcome_unit": "score",
+      "outcome_direction": "up",
+      "outcome_type": "performance",
+      "outcome_finding": "productivity_quality",
+      "outcome_measure_kind": "other",
+      "outcome_measured_on": "output"
+     },
+     {
+      "outcome_id": "O9",
+      "outcome_name": "Passive-Voice Share",
+      "how_measured": "Extracted linguistic feature using Spacy",
+      "outcome_unit": "share",
+      "outcome_direction": "down",
+      "outcome_type": "performance",
+      "outcome_finding": "productivity_quality",
+      "outcome_measure_kind": "other",
+      "outcome_measured_on": "output"
+     },
+     {
+      "outcome_id": "O10",
+      "outcome_name": "Initial-Momentum",
+      "how_measured": "Extracted linguistic feature using Spacy",
+      "outcome_unit": "score",
+      "outcome_direction": "down",
+      "outcome_type": "performance",
+      "outcome_finding": "productivity_quality",
+      "outcome_measure_kind": "other",
+      "outcome_measured_on": "output"
+     },
+     {
+      "outcome_id": "O11",
+      "outcome_name": "Subject-Onset Distance",
+      "how_measured": "Extracted linguistic feature using Spacy",
+      "outcome_unit": "distance",
+      "outcome_direction": "down",
+      "outcome_type": "performance",
+      "outcome_finding": "productivity_quality",
+      "outcome_measure_kind": "other",
+      "outcome_measured_on": "output"
+     },
+     {
+      "outcome_id": "O12",
+      "outcome_name": "Pre-Main-Clause Length",
+      "how_measured": "Extracted linguistic feature using Spacy",
+      "outcome_unit": "length",
+      "outcome_direction": "down",
+      "outcome_type": "performance",
+      "outcome_finding": "productivity_quality",
+      "outcome_measure_kind": "other",
+      "outcome_measured_on": "output"
+     },
+     {
+      "outcome_id": "O13",
+      "outcome_name": "Human-like classification rate",
+      "how_measured": "Automated classification using Pangram AI detection tool",
+      "outcome_unit": "probability",
+      "outcome_direction": "up",
+      "outcome_type": "performance",
+      "outcome_finding": "productivity_quality",
+      "outcome_measure_kind": "pass_rate",
+      "outcome_measured_on": "output"
+     }
+    ],
+    "arms": [
+     {
+      "arm_id": "C",
+      "arm_label": "Human-noInfo",
+      "is_baseline": true,
+      "control_type": {
+       "value": "placebo_tool",
+       "quote": "Authors in Human-noInfo treatment edit the original abstracts from the selected published research paper",
+       "page": 9,
+       "proposed": null,
+       "_check": "page"
+      },
+      "sample_population": {
+       "value": "Authors in Human-noInfo treatment",
+       "quote": "Authors in Human-noInfo treatment edit the original abstracts from the selected published research paper",
+       "page": 9,
+       "_check": "page"
+      },
+      "sample_population_type": {
+       "value": "crowdworkers_online_panel",
+       "quote": "We recruit 300 authors via the online crowd-sourcing platform Prolific.",
+       "page": 7,
+       "proposed": null,
+       "_check": "page"
+      },
+      "sample_expertise": {
+       "value": "intermediate",
+       "quote": "80.00% of authors are currently maintaining their student status",
+       "page": 7,
+       "_check": "page"
+      },
+      "sample_representativeness": {
+       "value": "non_representative_sample",
+       "quote": "We recruit 300 authors via the online crowd-sourcing platform Prolific.",
+       "page": 7,
+       "_check": "page"
+      },
+      "countries": {
+       "value": [
+        "online, unspecified"
+       ],
+       "quote": "We recruit 300 authors via the online crowd-sourcing platform Prolific.",
+       "page": 7,
+       "_check": "page"
+      },
+      "n_arm": {
+       "value": 225,
+       "quote": "when they were not told that the abstract was human-written (M = 309.98, SD = 353.40, N = 225).",
+       "page": 10,
+       "_check": "page"
+      },
+      "arm_description": {
+       "value": "Provided with a human-written abstract to edit, without disclosure of its source.",
+       "quote": "Authors in Human-noInfo treatment edit the original abstracts from the selected published research paper",
+       "page": 9,
+       "_check": "page"
+      },
+      "arm_notes": "The exact number of participants per arm (n_arm) is not explicitly stated; the study mentions N=225 abstracts were assigned to this arm.",
+      "ai_model": {
+       "value": null,
+       "quote": "",
+       "page": 0
+      },
+      "ai_role": {
+       "value": "none",
+       "quote": "Authors in Human-noInfo treatment edit the original abstracts from the selected published research paper",
+       "page": 9,
+       "proposed": null,
+       "_check": "page"
+      },
+      "is_agentic": {
+       "value": null,
+       "quote": "",
+       "page": 0
+      },
+      "ai_measure": {
+       "value": null,
+       "quote": "",
+       "page": 0
+      },
+      "confidence": {
+       "arm": {
+        "level": "medium",
+        "notes": "Exact arm participant counts were not listed, though abstract counts were."
+       }
+      },
+      "_runs": {
+       "found": 2,
+       "of": 3,
+       "alt": {
+        "sample_population_type": [
+         [
+          "students",
+          1
+         ]
+        ]
+       }
+      }
+     },
+     {
+      "arm_id": "C2",
+      "arm_label": "Human-withInfo",
+      "is_baseline": true,
+      "control_type": {
+       "value": "placebo_tool",
+       "quote": "In both treatment conditions, we inform authors of the source of the provided abstract.",
+       "page": 10,
+       "proposed": null,
+       "_check": "page"
+      },
+      "sample_population": {
+       "value": "authors",
+       "quote": "inform authors of the source of the provided abstract... provided abstract could either be the original abstract",
+       "page": 10,
+       "_check": "fragments"
+      },
+      "sample_population_type": {
+       "value": "crowdworkers_online_panel",
+       "quote": "We recruit 300 authors via the online crowd-sourcing platform Prolific.",
+       "page": 7,
+       "proposed": null,
+       "_check": "page"
+      },
+      "sample_expertise": {
+       "value": "intermediate",
+       "quote": "80.00% of authors are currently maintaining their student status",
+       "page": 7,
+       "_check": "page"
+      },
+      "sample_representativeness": {
+       "value": "non_representative_sample",
+       "quote": "We recruit 300 authors via the online crowd-sourcing platform Prolific.",
+       "page": 7,
+       "_check": "page"
+      },
+      "countries": {
+       "value": [
+        "online, unspecified"
+       ],
+       "quote": "We recruit 300 authors via the online crowd-sourcing platform Prolific.",
+       "page": 7,
+       "_check": "page"
+      },
+      "n_arm": {
+       "value": 219,
+       "quote": "than when source information is disclosed (M = 247.87, SD = 294.86, N = 219)",
+       "page": 10,
+       "_check": "page"
+      },
+      "arm_description": {
+       "value": "Provided with a human-written abstract to edit, with disclosure that it is human-written.",
+       "quote": "In both treatment conditions, we inform authors of the source of the provided abstract.",
+       "page": 10,
+       "_check": "page"
+      },
+      "arm_notes": "The exact number of participants per arm (n_arm) is not explicitly stated; the study mentions N=219 abstracts were assigned to this arm.",
+      "ai_model": {
+       "value": null,
+       "quote": "",
+       "page": 0
+      },
+      "ai_role": {
+       "value": "none",
+       "quote": "inform authors of the source of the provided abstract... provided abstract could either be the original abstract",
+       "page": 10,
+       "proposed": null,
+       "_check": "fragments"
+      },
+      "is_agentic": {
+       "value": null,
+       "quote": "",
+       "page": 0
+      },
+      "ai_measure": {
+       "value": null,
+       "quote": "",
+       "page": 0
+      },
+      "confidence": {
+       "arm": {
+        "level": "medium",
+        "notes": "Exact arm participant counts were not listed, though abstract counts were."
+       }
+      },
+      "_runs": {
+       "found": 2,
+       "of": 3,
+       "alt": {
+        "sample_population_type": [
+         [
+          "students",
+          1
+         ]
+        ]
+       }
+      }
+     },
+     {
+      "arm_id": "T1",
+      "arm_label": "AI-noInfo",
+      "is_baseline": false,
+      "control_type": {
+       "value": null,
+       "quote": "authors in the AI-noInfo treatment edit the pre-populated AI-generated abstracts of the selected published research paper.",
+       "page": 9,
+       "proposed": null,
+       "_check": "page"
+      },
+      "sample_population": {
+       "value": "authors in the AI-noInfo treatment",
+       "quote": "authors in the AI-noInfo treatment edit the pre-populated AI-generated abstracts",
+       "page": 9,
+       "_check": "page"
+      },
+      "sample_population_type": {
+       "value": "crowdworkers_online_panel",
+       "quote": "We recruit 300 authors via the online crowd-sourcing platform Prolific.",
+       "page": 7,
+       "proposed": null,
+       "_check": "page"
+      },
+      "sample_expertise": {
+       "value": "intermediate",
+       "quote": "80.00% of authors are currently maintaining their student status",
+       "page": 7,
+       "_check": "page"
+      },
+      "sample_representativeness": {
+       "value": "non_representative_sample",
+       "quote": "We recruit 300 authors via the online crowd-sourcing platform Prolific.",
+       "page": 7,
+       "_check": "page"
+      },
+      "countries": {
+       "value": [
+        "online, unspecified"
+       ],
+       "quote": "We recruit 300 authors via the online crowd-sourcing platform Prolific.",
+       "page": 7,
+       "_check": "page"
+      },
+      "n_arm": {
+       "value": 225,
+       "quote": "in the no-information condition (M = 245.09, SD = 306.50, N = 225)",
+       "page": 10,
+       "_check": "page"
+      },
+      "arm_description": {
+       "value": "Provided with an AI-generated abstract to edit, without disclosure of its source.",
+       "quote": "authors in the AI-noInfo treatment edit the pre-populated AI-generated abstracts of the selected published research paper.",
+       "page": 9,
+       "_check": "page"
+      },
+      "arm_notes": "The exact number of participants per arm (n_arm) is not explicitly stated; the study mentions N=225 abstracts were assigned to this arm.",
+      "ai_model": {
+       "value": "GPT-4o",
+       "quote": "We also generate versions of AI-generated abstracts... also using GPT-4o.",
+       "page": 5,
+       "_check": "fragments"
+      },
+      "ai_role": {
+       "value": "human_review",
+       "quote": "authors in the AI-noInfo treatment edit the pre-populated AI-generated abstracts",
+       "page": 9,
+       "proposed": null,
+       "_check": "page"
+      },
+      "is_agentic": {
+       "value": false,
+       "quote": "authors in the AI-noInfo treatment edit the pre-populated AI-generated abstracts",
+       "page": 9,
+       "_check": "page"
+      },
+      "ai_measure": {
+       "value": "experimental_access",
+       "quote": "authors in the AI-noInfo treatment edit the pre-populated AI-generated abstracts",
+       "page": 9,
+       "_check": "page"
+      },
+      "confidence": {
+       "arm": {
+        "level": "medium",
+        "notes": "Exact arm participant counts were not listed, though abstract counts were."
+       }
+      },
+      "_runs": {
+       "found": 2,
+       "of": 3,
+       "alt": {
+        "sample_population_type": [
+         [
+          "students",
+          1
+         ]
+        ]
+       }
+      }
+     },
+     {
+      "arm_id": "T2",
+      "arm_label": "AI-withInfo",
+      "is_baseline": false,
+      "control_type": {
+       "value": null,
+       "quote": "In both treatment conditions, we inform authors of the source of the provided abstract.",
+       "page": 10,
+       "proposed": null,
+       "_check": "page"
+      },
+      "sample_population": {
+       "value": "authors",
+       "quote": "inform authors of the source of the provided abstract... the AI-generated abstract.",
+       "page": 10,
+       "_check": "fragments"
+      },
+      "sample_population_type": {
+       "value": "crowdworkers_online_panel",
+       "quote": "We recruit 300 authors via the online crowd-sourcing platform Prolific.",
+       "page": 7,
+       "proposed": null,
+       "_check": "page"
+      },
+      "sample_expertise": {
+       "value": "intermediate",
+       "quote": "80.00% of authors are currently maintaining their student status",
+       "page": 7,
+       "_check": "page"
+      },
+      "sample_representativeness": {
+       "value": "non_representative_sample",
+       "quote": "We recruit 300 authors via the online crowd-sourcing platform Prolific.",
+       "page": 7,
+       "_check": "page"
+      },
+      "countries": {
+       "value": [
+        "online, unspecified"
+       ],
+       "quote": "We recruit 300 authors via the online crowd-sourcing platform Prolific.",
+       "page": 7,
+       "_check": "page"
+      },
+      "n_arm": {
+       "value": 222,
+       "quote": "when AI origin was disclosed (M = 210.50, SD = 228.27, N = 222)",
+       "page": 10,
+       "_check": "page"
+      },
+      "arm_description": {
+       "value": "Provided with an AI-generated abstract to edit, with disclosure that it is AI-generated.",
+       "quote": "In both treatment conditions, we inform authors of the source of the provided abstract.",
+       "page": 10,
+       "_check": "page"
+      },
+      "arm_notes": "The exact number of participants per arm (n_arm) is not explicitly stated; the study mentions N=222 abstracts were assigned to this arm.",
+      "ai_model": {
+       "value": "GPT-4o",
+       "quote": "We also generate versions of AI-generated abstracts... also using GPT-4o.",
+       "page": 5,
+       "_check": "fragments"
+      },
+      "ai_role": {
+       "value": "human_review",
+       "quote": "inform authors of the source of the provided abstract... provided abstract could either be... the AI-generated abstract.",
+       "page": 10,
+       "proposed": null,
+       "_check": "fragments"
+      },
+      "is_agentic": {
+       "value": false,
+       "quote": "inform authors of the source of the provided abstract... provided abstract could either be... the AI-generated abstract.",
+       "page": 10,
+       "_check": "fragments"
+      },
+      "ai_measure": {
+       "value": "experimental_access",
+       "quote": "inform authors of the source of the provided abstract... provided abstract could either be... the AI-generated abstract.",
+       "page": 10,
+       "_check": "fragments"
+      },
+      "confidence": {
+       "arm": {
+        "level": "medium",
+        "notes": "Exact arm participant counts were not listed, though abstract counts were."
+       }
+      },
+      "_runs": {
+       "found": 2,
+       "of": 3,
+       "alt": {
+        "sample_population_type": [
+         [
+          "students",
+          1
+         ]
+        ]
+       }
+      }
+     }
+    ],
+    "results": [
+     {
+      "measure": "Edit distance",
+      "measure_unit": "characters",
+      "outcome_class": "behaviour",
+      "finding_type": {
+       "value": "other",
+       "proposed": "editing effort"
+      },
+      "measure_kind": {
+       "value": null,
+       "proposed": null
+      },
+      "direction": "neutral",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "text",
+      "outcome": "O1",
+      "estimate": "E1_main",
+      "estimand_id": "E1",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from text"
+       }
+      },
+      "arm": "C",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm; no reference statistics printed",
+      "stats_quote": "Authors in Human-noInfo treatment edit the original abstracts from the selected published research paper",
+      "stats_page": 9,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "E1_main",
+      "role": "reference",
+      "_quote_parts": []
+     },
+     {
+      "measure": "Edit distance",
+      "measure_unit": "characters",
+      "outcome_class": "behaviour",
+      "finding_type": {
+       "value": "other",
+       "proposed": "editing effort"
+      },
+      "measure_kind": {
+       "value": null,
+       "proposed": null
+      },
+      "direction": "neutral",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "text",
+      "outcome": "O1",
+      "estimate": "E1_main",
+      "estimand_id": "E1",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from text"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "-64.9",
+      "effect_value": -64.9,
+      "effect_type": {
+       "value": "regression_coefficient",
+       "proposed": null
+      },
+      "effect_units": "characters",
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": 0.038,
+      "p_reported": null,
+      "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
+      "result_notes": "main: OLS regression with demographic controls — Authors state 'The main treatment effect remains robust and negative' for this specification with covariates.",
+      "stats_quote": "The main treatment effect remains robust and negative (𝛽 = −64.9, 𝑝 = 0.038).",
+      "stats_page": 10,
+      "effect_quote": "The main treatment effect remains robust and negative (𝛽 = −64.9, 𝑝 = 0.038).",
+      "effect_page": 10,
+      "estimate_id": "E1_main",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "The main treatment effect remains robust and negative (𝛽 = −64.9, 𝑝 = 0.038).",
+        10
+       ]
+      ],
+      "_runs": {
+       "found": 2,
+       "of": 2,
+       "alt": {}
+      }
+     },
+     {
+      "measure": "Edit distance",
+      "measure_unit": "characters",
+      "outcome_class": "behaviour",
+      "finding_type": {
+       "value": "other",
+       "proposed": "editing effort"
+      },
+      "measure_kind": {
+       "value": null,
+       "proposed": null
+      },
+      "direction": "neutral",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": true,
+      "source": "Figure 5, panel Left",
+      "outcome": "O1",
+      "estimate": "E1_supp",
+      "estimand_id": "E1",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "supporting; mapped from Figure 5"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": 225,
+      "n_obs": null,
+      "mean": 245.09,
+      "sd": 306.5,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": "mean_difference",
+       "proposed": null
+      },
+      "effect_units": "characters",
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": 0.0293,
+      "p_reported": null,
+      "is_main": false,
+      "_cell_as_printed": "p = 0.0293",
+      "_se_cell_as_printed": null,
+      "result_notes": "supporting: Welch unequal-variance test (raw difference)",
+      "stats_quote": "the Welch unequal-variance test indicates a statistically reliable reduction in edits for AI abstracts (p = 0.0293). | Authors make substantially larger edits when they were not told that the abstract was human-written (𝑀 = 309.98, 𝑆𝐷 = 353.40, 𝑁 = 225). ... Edits were moderately higher (𝑝 = .176) in the no-information condition (𝑀 = 245.09, 𝑆𝐷 = 306.50, 𝑁 = 225)",
+      "stats_page": 9,
+      "effect_quote": "the Welch unequal-variance test indicates a statistically reliable reduction in edits for AI abstracts (p = 0.0293). | Authors make substantially larger edits when they were not told that the abstract was human-written (𝑀 = 309.98, 𝑆𝐷 = 353.40, 𝑁 = 225). ... Edits were moderately higher (𝑝 = .176) in the no-information condition (𝑀 = 245.09, 𝑆𝐷 = 306.50, 𝑁 = 225)",
+      "effect_page": 9,
+      "estimate_id": "E1_supp",
+      "role": "supporting",
+      "_quote_parts": [
+       [
+        "the Welch unequal-variance test indicates a statistically reliable reduction in edits for AI abstracts (p = 0.0293).",
+        9
+       ],
+       [
+        "Authors make substantially larger edits when they were not told that the abstract was human-written (𝑀 = 309.98, 𝑆𝐷 = 353.40, 𝑁 = 225). ... Edits were moderately higher (𝑝 = .176) in the no-information condition (𝑀 = 245.09, 𝑆𝐷 = 306.50, 𝑁 = 225)",
+        10
+       ]
+      ],
+      "_runs": {
+       "found": 2,
+       "of": 2,
+       "alt": {}
+      }
+     },
+     {
+      "measure": "Edit distance",
+      "measure_unit": "characters",
+      "outcome_class": "behaviour",
+      "finding_type": {
+       "value": "other",
+       "proposed": "editing effort"
+      },
+      "measure_kind": {
+       "value": null,
+       "proposed": null
+      },
+      "direction": "neutral",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "text",
+      "outcome": "O1",
+      "estimate": "E1_robust",
+      "estimand_id": "E1",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "robustness; mapped from text"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "63",
+      "effect_value": 63,
+      "effect_type": {
+       "value": "mean_difference",
+       "proposed": null
+      },
+      "effect_units": "characters",
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": false,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
+      "result_notes": "robustness: OLS regression with heteroskedasticity-consistent standard errors",
+      "stats_quote": "We use ordinary least squares (OLS) regression with heteroskedasticity-consistent standard errors to estimate that the authors made significantly smaller edits to AI-generated abstracts compared to human-written ones, on average, about 63 characters fewer",
+      "stats_page": 9,
+      "effect_quote": "We use ordinary least squares (OLS) regression with heteroskedasticity-consistent standard errors to estimate that the authors made significantly smaller edits to AI-generated abstracts compared to human-written ones, on average, about 63 characters fewer",
+      "effect_page": 9,
+      "estimate_id": "E1_robust",
+      "role": "robustness",
+      "_quote_parts": [
+       [
+        "We use ordinary least squares (OLS) regression with heteroskedasticity-consistent standard errors to estimate that the authors made significantly smaller edits to AI-generated abstracts compared to human-written ones, on average, about 63 characters fewer",
+        9
+       ]
+      ],
+      "_runs": {
+       "found": 2,
+       "of": 2,
+       "alt": {}
+      }
+     },
+     {
+      "measure": "Edit distance",
+      "measure_unit": "characters",
+      "outcome_class": "behaviour",
+      "finding_type": {
+       "value": "other",
+       "proposed": "editing effort"
+      },
+      "measure_kind": {
+       "value": null,
+       "proposed": null
+      },
+      "direction": "neutral",
+      "subgroup": "doctorate vs undergrad/masters",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "text",
+      "outcome": "O1",
+      "estimate": "E2_main",
+      "estimand_id": "E2",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from text"
+       }
+      },
+      "arm": "C",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm; no reference statistics printed",
+      "stats_quote": "Authors in Human-noInfo treatment edit the original abstracts from the selected published research paper",
+      "stats_page": 9,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "E2_main",
+      "role": "reference",
+      "_quote_parts": []
+     },
+     {
+      "measure": "Edit distance",
+      "measure_unit": "characters",
+      "outcome_class": "behaviour",
+      "finding_type": {
+       "value": "other",
+       "proposed": "editing effort"
+      },
+      "measure_kind": {
+       "value": null,
+       "proposed": null
+      },
+      "direction": "neutral",
+      "subgroup": "doctorate vs undergrad/masters",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "text",
+      "outcome": "O1",
+      "estimate": "E2_main",
+      "estimand_id": "E2",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from text"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "interaction",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": "interaction",
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": 0.012,
+      "p_reported": null,
+      "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
+      "result_notes": "main: Joint Wald test for subgroup difference — Sole estimate for this subgroup interaction.",
+      "stats_quote": "Authors with doctoral degrees made substantially more edits to AI-generated abstracts (𝑝 = 0.012; joint Wald test), reversing the average effect.",
+      "stats_page": 9,
+      "effect_quote": "Authors with doctoral degrees made substantially more edits to AI-generated abstracts (𝑝 = 0.012; joint Wald test), reversing the average effect.",
+      "effect_page": 9,
+      "estimate_id": "E2_main",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "Authors with doctoral degrees made substantially more edits to AI-generated abstracts (𝑝 = 0.012; joint Wald test), reversing the average effect.",
+        9
+       ]
+      ],
+      "_runs": {
+       "found": 2,
+       "of": 2,
+       "alt": {}
+      }
+     },
+     {
+      "measure": "Confidence change",
+      "measure_unit": "0-50 scale",
+      "outcome_class": "subjective",
+      "finding_type": {
+       "value": "secondary_outcome",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": null,
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "text",
+      "outcome": "O4",
+      "estimate": "E4_main",
+      "estimand_id": "E4",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from text"
+       }
+      },
+      "arm": "C",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm; no reference statistics printed",
+      "stats_quote": "Authors in Human-noInfo treatment edit the original abstracts from the selected published research paper",
+      "stats_page": 9,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "E4_main",
+      "role": "reference",
+      "_quote_parts": []
+     },
+     {
+      "measure": "Confidence change",
+      "measure_unit": "0-50 scale",
+      "outcome_class": "subjective",
+      "finding_type": {
+       "value": "secondary_outcome",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": null,
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "text",
+      "outcome": "O4",
+      "estimate": "E4_main",
+      "estimand_id": "E4",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from text"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "2.34",
+      "effect_value": 2.34,
+      "effect_type": {
+       "value": "regression_coefficient",
+       "proposed": null
+      },
+      "effect_units": "points",
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": 0.011,
+      "p_reported": null,
+      "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
+      "result_notes": "main: OLS regression — Sole estimate for this outcome.",
+      "stats_quote": "Authors express consistently higher confidence in their edits on AI-generated abstracts (𝛽 = 2.34, 𝑝 = 0.011 from an OLS) compared to human-generated ones when they remain unaware of the source of the text.",
+      "stats_page": 10,
+      "effect_quote": "Authors express consistently higher confidence in their edits on AI-generated abstracts (𝛽 = 2.34, 𝑝 = 0.011 from an OLS) compared to human-generated ones when they remain unaware of the source of the text.",
+      "effect_page": 10,
+      "estimate_id": "E4_main",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "Authors express consistently higher confidence in their edits on AI-generated abstracts (𝛽 = 2.34, 𝑝 = 0.011 from an OLS) compared to human-generated ones when they remain unaware of the source of the text.",
+        10
+       ]
+      ],
+      "_runs": {
+       "found": 2,
+       "of": 2,
+       "alt": {}
+      }
+     },
+     {
+      "measure": "Perceived readability",
+      "measure_unit": "0-100 scale",
+      "outcome_class": "subjective",
+      "finding_type": {
+       "value": "secondary_outcome",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": null,
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "text",
+      "outcome": "O2",
+      "estimate": "E5_main",
+      "estimand_id": "E5",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from text"
+       }
+      },
+      "arm": "C",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": 67.94,
+      "sd": 22.8,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm",
+      "stats_quote": "Authors rate AI-generated abstracts as more readable on average (𝑀 = 73.01, 𝑆𝐷 = 19.91) than those written by humans (𝑀 = 67.94, 𝑆𝐷 = 22.80)",
+      "stats_page": 10,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "E5_main",
+      "role": "reference",
+      "_quote_parts": [
+       [
+        "Authors rate AI-generated abstracts as more readable on average (𝑀 = 73.01, 𝑆𝐷 = 19.91) than those written by humans (𝑀 = 67.94, 𝑆𝐷 = 22.80)",
+        10
+       ]
+      ]
+     },
+     {
+      "measure": "Perceived readability",
+      "measure_unit": "0-100 scale",
+      "outcome_class": "subjective",
+      "finding_type": {
+       "value": "secondary_outcome",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": null,
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "text",
+      "outcome": "O2",
+      "estimate": "E5_main",
+      "estimand_id": "E5",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from text"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": null,
+      "mean": 73.01,
+      "sd": 19.91,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": "mean_difference",
+       "proposed": null
+      },
+      "effect_units": "points",
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
+      "result_notes": "main: Raw difference in means — Sole estimate for this outcome.",
+      "stats_quote": "Authors rate AI-generated abstracts as more readable on average (𝑀 = 73.01, 𝑆𝐷 = 19.91) than those written by humans (𝑀 = 67.94, 𝑆𝐷 = 22.80)",
+      "stats_page": 10,
+      "effect_quote": "Authors rate AI-generated abstracts as more readable on average (𝑀 = 73.01, 𝑆𝐷 = 19.91) than those written by humans (𝑀 = 67.94, 𝑆𝐷 = 22.80)",
+      "effect_page": 10,
+      "estimate_id": "E5_main",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "Authors rate AI-generated abstracts as more readable on average (𝑀 = 73.01, 𝑆𝐷 = 19.91) than those written by humans (𝑀 = 67.94, 𝑆𝐷 = 22.80)",
+        10
+       ]
+      ],
+      "_runs": {
+       "found": 2,
+       "of": 2,
+       "alt": {}
+      }
+     },
+     {
+      "measure": "Acceptance rate",
+      "measure_unit": "probability",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "pass_rate",
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "text",
+      "outcome": "O5",
+      "estimate": "E6_main",
+      "estimand_id": "E6",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from text"
+       }
+      },
+      "arm": "C",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm; no reference statistics printed",
+      "stats_quote": "Authors in Human-noInfo treatment edit the original abstracts from the selected published research paper",
+      "stats_page": 9,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "E6_main",
+      "role": "reference",
+      "_quote_parts": []
+     },
+     {
+      "measure": "Acceptance rate",
+      "measure_unit": "probability",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "pass_rate",
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "text",
+      "outcome": "O5",
+      "estimate": "E6_main",
+      "estimand_id": "E6",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from text"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "-0.198",
+      "effect_value": -0.198,
+      "effect_type": {
+       "value": "regression_coefficient",
+       "proposed": null
+      },
+      "effect_units": "probability",
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": 0.346,
+      "p_reported": null,
+      "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
+      "result_notes": "main: Regression — Authors present the regression coefficient as their main test.",
+      "stats_quote": "We find no difference in acceptance probability (AI: 𝛽 = −0.198, 𝑝 = 0.346)",
+      "stats_page": 10,
+      "effect_quote": "We find no difference in acceptance probability (AI: 𝛽 = −0.198, 𝑝 = 0.346)",
+      "effect_page": 10,
+      "estimate_id": "E6_main",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "We find no difference in acceptance probability (AI: 𝛽 = −0.198, 𝑝 = 0.346)",
+        10
+       ]
+      ],
+      "_runs": {
+       "found": 2,
+       "of": 2,
+       "alt": {}
+      }
+     },
+     {
+      "measure": "Acceptance rate",
+      "measure_unit": "probability",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "pass_rate",
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "text",
+      "outcome": "O5",
+      "estimate": "E6_supp",
+      "estimand_id": "E6",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "supporting; mapped from text"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": null,
+      "mean": 0.706,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": "mean_difference",
+       "proposed": null
+      },
+      "effect_units": "probability",
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": false,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
+      "result_notes": "supporting: Raw rates",
+      "stats_quote": "0.730 in Human-noInfo ... For edited abstracts from AI treatments, acceptance rates are 0.706 in AI-noInfo",
+      "stats_page": 12,
+      "effect_quote": "0.730 in Human-noInfo ... For edited abstracts from AI treatments, acceptance rates are 0.706 in AI-noInfo",
+      "effect_page": 12,
+      "estimate_id": "E6_supp",
+      "role": "supporting",
+      "_quote_parts": [
+       [
+        "0.730 in Human-noInfo ... For edited abstracts from AI treatments, acceptance rates are 0.706 in AI-noInfo",
+        12
+       ]
+      ],
+      "_runs": {
+       "found": 2,
+       "of": 2,
+       "alt": {}
+      }
+     },
+     {
+      "measure": "Topic-Continuity Index",
+      "measure_unit": "index",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "other",
+       "proposed": "style metric"
+      },
+      "direction": "up",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "text",
+      "outcome": "O6",
+      "estimate": "E7_main",
+      "estimand_id": "E7",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from text"
+       }
+      },
+      "arm": "C",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm; no reference statistics printed",
+      "stats_quote": "Authors in Human-noInfo treatment edit the original abstracts from the selected published research paper",
+      "stats_page": 9,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "E7_main",
+      "role": "reference",
+      "_quote_parts": []
+     },
+     {
+      "measure": "Topic-Continuity Index",
+      "measure_unit": "index",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "other",
+       "proposed": "style metric"
+      },
+      "direction": "up",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "text",
+      "outcome": "O6",
+      "estimate": "E7_main",
+      "estimand_id": "E7",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from text"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "+ 0.051",
+      "effect_value": 0.051,
+      "effect_type": {
+       "value": "difference_in_differences",
+       "proposed": null
+      },
+      "effect_units": "index",
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": 0.0002,
+      "p_reported": null,
+      "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
+      "result_notes": "main: Difference in changes — Sole estimate for this outcome.",
+      "stats_quote": "When editing AI-generated versus Human-generated abstracts without disclosure (Human-noInfo vs. AI-noInfo), authors produced lower TopicContinuity Index (ΔAI −Δ Human =+ 0.051; 𝑝= 0.0002)",
+      "stats_page": 12,
+      "effect_quote": "When editing AI-generated versus Human-generated abstracts without disclosure (Human-noInfo vs. AI-noInfo), authors produced lower TopicContinuity Index (ΔAI −Δ Human =+ 0.051; 𝑝= 0.0002)",
+      "effect_page": 12,
+      "estimate_id": "E7_main",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "When editing AI-generated versus Human-generated abstracts without disclosure (Human-noInfo vs. AI-noInfo), authors produced lower TopicContinuity Index (ΔAI −Δ Human =+ 0.051; 𝑝= 0.0002)",
+        12
+       ]
+      ],
+      "_runs": {
+       "found": 2,
+       "of": 2,
+       "alt": {}
+      }
+     },
+     {
+      "measure": "Nominalization Density",
+      "measure_unit": "density",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "other",
+       "proposed": "style metric"
+      },
+      "direction": "down",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "text",
+      "outcome": "O7",
+      "estimate": "E8_main",
+      "estimand_id": "E8",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from text"
+       }
+      },
+      "arm": "C",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm; no reference statistics printed",
+      "stats_quote": "Authors in Human-noInfo treatment edit the original abstracts from the selected published research paper",
+      "stats_page": 9,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "E8_main",
+      "role": "reference",
+      "_quote_parts": []
+     },
+     {
+      "measure": "Nominalization Density",
+      "measure_unit": "density",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "other",
+       "proposed": "style metric"
+      },
+      "direction": "down",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "text",
+      "outcome": "O7",
+      "estimate": "E8_main",
+      "estimand_id": "E8",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from text"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "- 0.0036",
+      "effect_value": -0.0036,
+      "effect_type": {
+       "value": "difference_in_differences",
+       "proposed": null
+      },
+      "effect_units": "density",
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": 0.0007,
+      "p_reported": null,
+      "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
+      "result_notes": "main: Difference in changes — Sole estimate for this outcome.",
+      "stats_quote": "Cyprus Nominalization Density ( ΔAI −Δ Human =− 0.0036; 𝑝= 0.0007",
+      "stats_page": 13,
+      "effect_quote": "Cyprus Nominalization Density ( ΔAI −Δ Human =− 0.0036; 𝑝= 0.0007",
+      "effect_page": 13,
+      "estimate_id": "E8_main",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "Cyprus Nominalization Density ( ΔAI −Δ Human =− 0.0036; 𝑝= 0.0007",
+        13
+       ]
+      ],
+      "_runs": {
+       "found": 2,
+       "of": 2,
+       "alt": {}
+      }
+     },
+     {
+      "measure": "Edit distance",
+      "measure_unit": "characters",
+      "outcome_class": "behaviour",
+      "finding_type": {
+       "value": "other",
+       "proposed": "editing effort"
+      },
+      "measure_kind": {
+       "value": null,
+       "proposed": null
+      },
+      "direction": "neutral",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": true,
+      "source": "Figure 6, panel Left",
+      "outcome": "O1",
+      "estimate": "E9_main",
+      "estimand_id": "E9",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Figure 6"
+       }
+      },
+      "arm": "C2",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": "disclosure_effect_on_human_text"
+      },
+      "estimand_type": "itt",
+      "n": 219,
+      "n_obs": null,
+      "mean": 247.87,
+      "sd": 294.86,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": "mean_difference",
+       "proposed": null
+      },
+      "effect_units": "characters",
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": 0.045,
+      "p_reported": null,
+      "is_main": true,
+      "_cell_as_printed": "𝑝 = .045",
+      "_se_cell_as_printed": null,
+      "result_notes": "main: T-test (raw difference) — Sole estimate for this comparison.",
+      "stats_quote": "Disclosing human authorship (Human-withInfo) significantly reduced edits relative to the no-disclosure baseline (Human-noInfo; 𝑝 = .045) | Authors make substantially larger edits when they were not told that the abstract was human-written (𝑀 = 309.98, 𝑆𝐷 = 353.40, 𝑁 = 225). In contrast, than when source information is disclosed (𝑀 = 247.87, 𝑆𝐷 = 294.86, 𝑁 = 219), there emerges a statistically significant difference, 𝑡(431.96) = 2.01, 𝑝 = .045 (see Figure 6, Left).",
+      "stats_page": 10,
+      "effect_quote": "Disclosing human authorship (Human-withInfo) significantly reduced edits relative to the no-disclosure baseline (Human-noInfo; 𝑝 = .045) | Authors make substantially larger edits when they were not told that the abstract was human-written (𝑀 = 309.98, 𝑆𝐷 = 353.40, 𝑁 = 225). In contrast, than when source information is disclosed (𝑀 = 247.87, 𝑆𝐷 = 294.86, 𝑁 = 219), there emerges a statistically significant difference, 𝑡(431.96) = 2.01, 𝑝 = .045 (see Figure 6, Left).",
+      "effect_page": 10,
+      "estimate_id": "E9_main",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "Disclosing human authorship (Human-withInfo) significantly reduced edits relative to the no-disclosure baseline (Human-noInfo; 𝑝 = .045)",
+        11
+       ],
+       [
+        "Authors make substantially larger edits when they were not told that the abstract was human-written (𝑀 = 309.98, 𝑆𝐷 = 353.40, 𝑁 = 225). In contrast, than when source information is disclosed (𝑀 = 247.87, 𝑆𝐷 = 294.86, 𝑁 = 219), there emerges a statistically significant difference, 𝑡(431.96) = 2.01, 𝑝 = .045 (see Figure 6, Left).",
+        10
+       ]
+      ],
+      "_runs": {
+       "found": 2,
+       "of": 2,
+       "alt": {}
+      }
+     },
+     {
+      "measure": "Original confidence",
+      "measure_unit": "0-50 scale",
+      "outcome_class": "subjective",
+      "finding_type": {
+       "value": "secondary_outcome",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": null,
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "text",
+      "outcome": "O3",
+      "estimate": "E10_main",
+      "estimand_id": "E10",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from text"
+       }
+      },
+      "arm": "C",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm; no reference statistics printed",
+      "stats_quote": "Authors in Human-noInfo treatment edit the original abstracts from the selected published research paper",
+      "stats_page": 9,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "E10_main",
+      "role": "reference",
+      "_quote_parts": []
+     },
+     {
+      "measure": "Original confidence",
+      "measure_unit": "0-50 scale",
+      "outcome_class": "subjective",
+      "finding_type": {
+       "value": "secondary_outcome",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": null,
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "text",
+      "outcome": "O3",
+      "estimate": "E10_main",
+      "estimand_id": "E10",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from text"
+       }
+      },
+      "arm": "C2",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": "disclosure_effect_on_human_text"
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": "mean_difference",
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": "> .10",
+      "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
+      "result_notes": "main: Test for difference — Sole estimate for this outcome.",
+      "stats_quote": "Authors' confidence does not differ significantly between the Human-noInfo and Human-withInfo conditions. Mean original confidence and post-edit confidence were statistically indistinguishable (p > .10)...",
+      "stats_page": 11,
+      "effect_quote": "Authors' confidence does not differ significantly between the Human-noInfo and Human-withInfo conditions. Mean original confidence and post-edit confidence were statistically indistinguishable (p > .10)...",
+      "effect_page": 11,
+      "estimate_id": "E10_main",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "Authors' confidence does not differ significantly between the Human-noInfo and Human-withInfo conditions. Mean original confidence and post-edit confidence were statistically indistinguishable (p > .10)...",
+        11
+       ]
+      ],
+      "_runs": {
+       "found": 2,
+       "of": 2,
+       "alt": {}
+      }
+     },
+     {
+      "measure": "Confidence change",
+      "measure_unit": "0-50 scale",
+      "outcome_class": "subjective",
+      "finding_type": {
+       "value": "secondary_outcome",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": null,
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "text",
+      "outcome": "O4",
+      "estimate": "E11_main",
+      "estimand_id": "E11",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from text"
+       }
+      },
+      "arm": "C2",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": "disclosure_effect_on_human_text"
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": "mean_difference",
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": "> .10",
+      "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
+      "result_notes": "main: Test for difference — Sole estimate for this outcome.",
+      "stats_quote": "Authors' confidence does not differ significantly between the Human-noInfo and Human-withInfo conditions. Mean original confidence and post-edit confidence were statistically indistinguishable (p > .10)...",
+      "stats_page": 11,
+      "effect_quote": "Authors' confidence does not differ significantly between the Human-noInfo and Human-withInfo conditions. Mean original confidence and post-edit confidence were statistically indistinguishable (p > .10)...",
+      "effect_page": 11,
+      "estimate_id": "E11_main",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "Authors' confidence does not differ significantly between the Human-noInfo and Human-withInfo conditions. Mean original confidence and post-edit confidence were statistically indistinguishable (p > .10)...",
+        11
+       ]
+      ],
+      "_runs": {
+       "found": 2,
+       "of": 2,
+       "alt": {}
+      }
+     },
+     {
+      "measure": "Acceptance rate",
+      "measure_unit": "probability",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "pass_rate",
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "text",
+      "outcome": "O5",
+      "estimate": "E12_main",
+      "estimand_id": "E12",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from text"
+       }
+      },
+      "arm": "C2",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": "disclosure_effect_on_human_text"
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": null,
+      "mean": 0.736,
+      "sd": null,
+      "effect_reported": "-.006",
+      "effect_value": -0.006,
+      "effect_type": {
+       "value": "mean_difference",
+       "proposed": null
+      },
+      "effect_units": "probability",
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
+      "result_notes": "main: Difference in proportions — Sole estimate for this outcome.",
+      "stats_quote": "The acceptance rates remain nearly identical, with no statistical significance, across edited abstracts from human treatments: 0.730 in Human-noInfo versus 0.736 in Human-withInfo (Δ = −.006).",
+      "stats_page": 12,
+      "effect_quote": "The acceptance rates remain nearly identical, with no statistical significance, across edited abstracts from human treatments: 0.730 in Human-noInfo versus 0.736 in Human-withInfo (Δ = −.006).",
+      "effect_page": 12,
+      "estimate_id": "E12_main",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "The acceptance rates remain nearly identical, with no statistical significance, across edited abstracts from human treatments: 0.730 in Human-noInfo versus 0.736 in Human-withInfo (Δ = −.006).",
+        12
+       ]
+      ],
+      "_runs": {
+       "found": 2,
+       "of": 2,
+       "alt": {}
+      }
+     },
+     {
+      "measure": "Edit distance",
+      "measure_unit": "characters",
+      "outcome_class": "behaviour",
+      "finding_type": {
+       "value": "other",
+       "proposed": "editing effort"
+      },
+      "measure_kind": {
+       "value": null,
+       "proposed": null
+      },
+      "direction": "neutral",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "text",
+      "outcome": "O1",
+      "estimate": "E13_main",
+      "estimand_id": "E13",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from text"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": 225,
+      "n_obs": null,
+      "mean": 245.09,
+      "sd": 306.5,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm",
+      "stats_quote": "Edits were moderately higher (𝑝 = .176) in the no-information condition (𝑀 = 245.09, 𝑆𝐷 = 306.50, 𝑁 = 225) than when AI origin was disclosed (𝑀 = 210.50, 𝑆𝐷 = 228.27, 𝑁 = 222).",
+      "stats_page": 10,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "E13_main",
+      "role": "reference",
+      "_quote_parts": [
+       [
+        "Edits were moderately higher (𝑝 = .176) in the no-information condition (𝑀 = 245.09, 𝑆𝐷 = 306.50, 𝑁 = 225) than when AI origin was disclosed (𝑀 = 210.50, 𝑆𝐷 = 228.27, 𝑁 = 222).",
+        10
+       ]
+      ]
+     },
+     {
+      "measure": "Edit distance",
+      "measure_unit": "characters",
+      "outcome_class": "behaviour",
+      "finding_type": {
+       "value": "other",
+       "proposed": "editing effort"
+      },
+      "measure_kind": {
+       "value": null,
+       "proposed": null
+      },
+      "direction": "neutral",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "text",
+      "outcome": "O1",
+      "estimate": "E13_main",
+      "estimand_id": "E13",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from text"
+       }
+      },
+      "arm": "T2",
+      "vs_arm": "T1",
+      "contrast_type": {
+       "value": "ai_variant",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": 222,
+      "n_obs": null,
+      "mean": 210.5,
+      "sd": 228.27,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": "mean_difference",
+       "proposed": null
+      },
+      "effect_units": "characters",
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": 0.176,
+      "p_reported": null,
+      "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
+      "result_notes": "main: Test for difference — Sole estimate for this comparison.",
+      "stats_quote": "Edits were moderately higher (𝑝 = .176) in the no-information condition (𝑀 = 245.09, 𝑆𝐷 = 306.50, 𝑁 = 225) than when AI origin was disclosed (𝑀 = 210.50, 𝑆𝐷 = 228.27, 𝑁 = 222).",
+      "stats_page": 10,
+      "effect_quote": "Edits were moderately higher (𝑝 = .176) in the no-information condition (𝑀 = 245.09, 𝑆𝐷 = 306.50, 𝑁 = 225) than when AI origin was disclosed (𝑀 = 210.50, 𝑆𝐷 = 228.27, 𝑁 = 222).",
+      "effect_page": 10,
+      "estimate_id": "E13_main",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "Edits were moderately higher (𝑝 = .176) in the no-information condition (𝑀 = 245.09, 𝑆𝐷 = 306.50, 𝑁 = 225) than when AI origin was disclosed (𝑀 = 210.50, 𝑆𝐷 = 228.27, 𝑁 = 222).",
+        10
+       ]
+      ],
+      "_runs": {
+       "found": 2,
+       "of": 2,
+       "alt": {}
+      }
+     },
+     {
+      "measure": "Edit distance",
+      "measure_unit": "characters",
+      "outcome_class": "behaviour",
+      "finding_type": {
+       "value": "other",
+       "proposed": "editing effort"
+      },
+      "measure_kind": {
+       "value": null,
+       "proposed": null
+      },
+      "direction": "neutral",
+      "subgroup": "willingness to use AI",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Figure 6, panel Middle",
+      "outcome": "O1",
+      "estimate": "E14_main",
+      "estimand_id": "E14",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Figure 6"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm; no reference statistics printed",
+      "stats_quote": "authors in the AI-noInfo treatment edit the pre-populated AI-generated abstracts of the selected published research paper.",
+      "stats_page": 9,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "E14_main",
+      "role": "reference",
+      "_quote_parts": []
+     },
+     {
+      "measure": "Edit distance",
+      "measure_unit": "characters",
+      "outcome_class": "behaviour",
+      "finding_type": {
+       "value": "other",
+       "proposed": "editing effort"
+      },
+      "measure_kind": {
+       "value": null,
+       "proposed": null
+      },
+      "direction": "neutral",
+      "subgroup": "willingness to use AI",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": true,
+      "source": "Figure 6, panel Middle",
+      "outcome": "O1",
+      "estimate": "E14_main",
+      "estimand_id": "E14",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Figure 6"
+       }
+      },
+      "arm": "T2",
+      "vs_arm": "T1",
+      "contrast_type": {
+       "value": "interaction",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": "interaction",
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": 0.03,
+      "p_reported": null,
+      "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
+      "result_notes": "main: Interaction test — Sole estimate for this subgroup.",
+      "stats_quote": "Specifically, participants who reported they would use AI to edit/generate exhibited a lower editing tendency (𝑝 = 0.030) compared when authors who would not (see Figure 6, Middle).",
+      "stats_page": 11,
+      "effect_quote": "Specifically, participants who reported they would use AI to edit/generate exhibited a lower editing tendency (𝑝 = 0.030) compared when authors who would not (see Figure 6, Middle).",
+      "effect_page": 11,
+      "estimate_id": "E14_main",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "Specifically, participants who reported they would use AI to edit/generate exhibited a lower editing tendency (𝑝 = 0.030) compared when authors who would not (see Figure 6, Middle).",
+        11
+       ]
+      ],
+      "_runs": {
+       "found": 2,
+       "of": 2,
+       "alt": {}
+      }
+     },
+     {
+      "measure": "Original confidence",
+      "measure_unit": "0-50 scale",
+      "outcome_class": "subjective",
+      "finding_type": {
+       "value": "secondary_outcome",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": null,
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "text",
+      "outcome": "O3",
+      "estimate": "E15_main",
+      "estimand_id": "E15",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from text"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm; no reference statistics printed",
+      "stats_quote": "authors in the AI-noInfo treatment edit the pre-populated AI-generated abstracts of the selected published research paper.",
+      "stats_page": 9,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "E15_main",
+      "role": "reference",
+      "_quote_parts": []
+     },
+     {
+      "measure": "Original confidence",
+      "measure_unit": "0-50 scale",
+      "outcome_class": "subjective",
+      "finding_type": {
+       "value": "secondary_outcome",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": null,
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "text",
+      "outcome": "O3",
+      "estimate": "E15_main",
+      "estimand_id": "E15",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from text"
+       }
+      },
+      "arm": "T2",
+      "vs_arm": "T1",
+      "contrast_type": {
+       "value": "ai_variant",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "-0.15",
+      "effect_value": -0.15,
+      "effect_type": {
+       "value": "regression_coefficient",
+       "proposed": null
+      },
+      "effect_units": "points",
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": 0.08,
+      "p_reported": null,
+      "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
+      "result_notes": "main: Regression — Sole estimate for this outcome.",
+      "stats_quote": "Authors show slightly higher original confidence when AI authorship remains undisclosed (𝛽 ≈ −0.15, 𝑝 = .08)",
+      "stats_page": 11,
+      "effect_quote": "Authors show slightly higher original confidence when AI authorship remains undisclosed (𝛽 ≈ −0.15, 𝑝 = .08)",
+      "effect_page": 11,
+      "estimate_id": "E15_main",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "Authors show slightly higher original confidence when AI authorship remains undisclosed (𝛽 ≈ −0.15, 𝑝 = .08)",
+        11
+       ]
+      ],
+      "_runs": {
+       "found": 2,
+       "of": 2,
+       "alt": {}
+      }
+     },
+     {
+      "measure": "Perceived readability",
+      "measure_unit": "0-100 scale",
+      "outcome_class": "subjective",
+      "finding_type": {
+       "value": "secondary_outcome",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": null,
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "text",
+      "outcome": "O2",
+      "estimate": "E17_main",
+      "estimand_id": "E17",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from text"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm; no reference statistics printed",
+      "stats_quote": "authors in the AI-noInfo treatment edit the pre-populated AI-generated abstracts of the selected published research paper.",
+      "stats_page": 9,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "E17_main",
+      "role": "reference",
+      "_quote_parts": []
+     },
+     {
+      "measure": "Perceived readability",
+      "measure_unit": "0-100 scale",
+      "outcome_class": "subjective",
+      "finding_type": {
+       "value": "secondary_outcome",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": null,
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "text",
+      "outcome": "O2",
+      "estimate": "E17_main",
+      "estimand_id": "E17",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from text"
+       }
+      },
+      "arm": "T2",
+      "vs_arm": "T1",
+      "contrast_type": {
+       "value": "ai_variant",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": "mean_difference",
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": 0.06,
+      "p_reported": null,
+      "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
+      "result_notes": "main: Test for difference — Sole estimate for this outcome.",
+      "stats_quote": "We find disclosure of AI authorship slightly reduces perceived readability (𝑝 = .06)",
+      "stats_page": 11,
+      "effect_quote": "We find disclosure of AI authorship slightly reduces perceived readability (𝑝 = .06)",
+      "effect_page": 11,
+      "estimate_id": "E17_main",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "We find disclosure of AI authorship slightly reduces perceived readability (𝑝 = .06)",
+        11
+       ]
+      ],
+      "_runs": {
+       "found": 2,
+       "of": 2,
+       "alt": {}
+      }
+     },
+     {
+      "measure": "Acceptance rate",
+      "measure_unit": "probability",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "pass_rate",
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "text",
+      "outcome": "O5",
+      "estimate": "E18_main",
+      "estimand_id": "E18",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from text"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": 0.706,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm",
+      "stats_quote": "For edited abstracts from AI treatments, acceptance rates are 0.706 in AI-noInfo versus 0.773 in AI-withInfo, indicating a modest increase under disclosure (Δ = −.068, 𝑝 = 0.081).",
+      "stats_page": 12,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "E18_main",
+      "role": "reference",
+      "_quote_parts": [
+       [
+        "For edited abstracts from AI treatments, acceptance rates are 0.706 in AI-noInfo versus 0.773 in AI-withInfo, indicating a modest increase under disclosure (Δ = −.068, 𝑝 = 0.081).",
+        12
+       ]
+      ]
+     },
+     {
+      "measure": "Acceptance rate",
+      "measure_unit": "probability",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "pass_rate",
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "text",
+      "outcome": "O5",
+      "estimate": "E18_main",
+      "estimand_id": "E18",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from text"
+       }
+      },
+      "arm": "T2",
+      "vs_arm": "T1",
+      "contrast_type": {
+       "value": "ai_variant",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": null,
+      "mean": 0.773,
+      "sd": null,
+      "effect_reported": "-.068",
+      "effect_value": -0.068,
+      "effect_type": {
+       "value": "mean_difference",
+       "proposed": null
+      },
+      "effect_units": "probability",
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": 0.081,
+      "p_reported": null,
+      "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
+      "result_notes": "main: Difference in proportions — Sole estimate for this outcome.",
+      "stats_quote": "For edited abstracts from AI treatments, acceptance rates are 0.706 in AI-noInfo versus 0.773 in AI-withInfo, indicating a modest increase under disclosure (Δ = −.068, 𝑝 = 0.081).",
+      "stats_page": 12,
+      "effect_quote": "For edited abstracts from AI treatments, acceptance rates are 0.706 in AI-noInfo versus 0.773 in AI-withInfo, indicating a modest increase under disclosure (Δ = −.068, 𝑝 = 0.081).",
+      "effect_page": 12,
+      "estimate_id": "E18_main",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "For edited abstracts from AI treatments, acceptance rates are 0.706 in AI-noInfo versus 0.773 in AI-withInfo, indicating a modest increase under disclosure (Δ = −.068, 𝑝 = 0.081).",
+        12
+       ]
+      ],
+      "_runs": {
+       "found": 2,
+       "of": 2,
+       "alt": {}
+      }
+     },
+     {
+      "measure": "Human-like classification rate",
+      "measure_unit": "probability",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "pass_rate",
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "text",
+      "outcome": "O13",
+      "estimate": "E19_main",
+      "estimand_id": "E19",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from text"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": 225,
+      "n_obs": null,
+      "mean": 0.18,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm",
+      "stats_quote": "Authors edited abstracts in the disclosure condition (AI-withInfo) to make the abstract more human-like (23% cases, 𝑁 = 225), i.e., can no longer be classified as AI-generated, as compared to no-disclosure condition (AI-noInfo; 18% cases, 𝑁 = 225)",
+      "stats_page": 13,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "E19_main",
+      "role": "reference",
+      "_quote_parts": [
+       [
+        "Authors edited abstracts in the disclosure condition (AI-withInfo) to make the abstract more human-like (23% cases, 𝑁 = 225), i.e., can no longer be classified as AI-generated, as compared to no-disclosure condition (AI-noInfo; 18% cases, 𝑁 = 225)",
+        13
+       ]
+      ]
+     },
+     {
+      "measure": "Human-like classification rate",
+      "measure_unit": "probability",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "pass_rate",
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "text",
+      "outcome": "O13",
+      "estimate": "E19_main",
+      "estimand_id": "E19",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from text"
+       }
+      },
+      "arm": "T2",
+      "vs_arm": "T1",
+      "contrast_type": {
+       "value": "ai_variant",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": 225,
+      "n_obs": null,
+      "mean": 0.23,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": "mean_difference",
+       "proposed": null
+      },
+      "effect_units": "probability",
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
+      "result_notes": "main: Test for difference — Sole estimate for this outcome.",
+      "stats_quote": "Authors edited abstracts in the disclosure condition (AI-withInfo) to make the abstract more human-like (23% cases, 𝑁 = 225), i.e., can no longer be classified as AI-generated, as compared to no-disclosure condition (AI-noInfo; 18% cases, 𝑁 = 225)",
+      "stats_page": 13,
+      "effect_quote": "Authors edited abstracts in the disclosure condition (AI-withInfo) to make the abstract more human-like (23% cases, 𝑁 = 225), i.e., can no longer be classified as AI-generated, as compared to no-disclosure condition (AI-noInfo; 18% cases, 𝑁 = 225)",
+      "effect_page": 13,
+      "estimate_id": "E19_main",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "Authors edited abstracts in the disclosure condition (AI-withInfo) to make the abstract more human-like (23% cases, 𝑁 = 225), i.e., can no longer be classified as AI-generated, as compared to no-disclosure condition (AI-noInfo; 18% cases, 𝑁 = 225)",
+        13
+       ]
+      ],
+      "_runs": {
+       "found": 2,
+       "of": 2,
+       "alt": {}
+      }
+     },
+     {
+      "measure": "Edit distance",
+      "measure_unit": "characters",
+      "outcome_class": "behaviour",
+      "finding_type": {
+       "value": "other",
+       "proposed": "editing effort"
+      },
+      "measure_kind": {
+       "value": null,
+       "proposed": null
+      },
+      "direction": "neutral",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "text",
+      "outcome": "O1",
+      "estimate": "E20_main",
+      "estimand_id": "E20",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from text"
+       }
+      },
+      "arm": "C2",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": 247.87,
+      "sd": 294.86,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm",
+      "stats_quote": "Comparing the two conditions where the source information was disclosed always, authors tend to make larger edits to human-authored original abstracts (𝑀 = 247.87, 𝑆𝐷 = 294.86) than to AI-authored ones (𝑀 = 210.50, 𝑆𝐷 = 228.27). This difference was, however, not significant, 𝑡(410.46) = 1.49, 𝑝 = .138.",
+      "stats_page": 11,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "E20_main",
+      "role": "reference",
+      "_quote_parts": [
+       [
+        "Comparing the two conditions where the source information was disclosed always, authors tend to make larger edits to human-authored original abstracts (𝑀 = 247.87, 𝑆𝐷 = 294.86) than to AI-authored ones (𝑀 = 210.50, 𝑆𝐷 = 228.27). This difference was, however, not significant, 𝑡(410.46) = 1.49, 𝑝 = .138.",
+        11
+       ]
+      ]
+     },
+     {
+      "measure": "Edit distance",
+      "measure_unit": "characters",
+      "outcome_class": "behaviour",
+      "finding_type": {
+       "value": "other",
+       "proposed": "editing effort"
+      },
+      "measure_kind": {
+       "value": null,
+       "proposed": null
+      },
+      "direction": "neutral",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "text",
+      "outcome": "O1",
+      "estimate": "E20_main",
+      "estimand_id": "E20",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from text"
+       }
+      },
+      "arm": "T2",
+      "vs_arm": "C2",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": null,
+      "mean": 210.5,
+      "sd": 228.27,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": "mean_difference",
+       "proposed": null
+      },
+      "effect_units": "characters",
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": 0.138,
+      "p_reported": null,
+      "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
+      "result_notes": "main: T-test (raw difference) — Sole estimate for this comparison.",
+      "stats_quote": "Comparing the two conditions where the source information was disclosed always, authors tend to make larger edits to human-authored original abstracts (𝑀 = 247.87, 𝑆𝐷 = 294.86) than to AI-authored ones (𝑀 = 210.50, 𝑆𝐷 = 228.27). This difference was, however, not significant, 𝑡(410.46) = 1.49, 𝑝 = .138.",
+      "stats_page": 11,
+      "effect_quote": "Comparing the two conditions where the source information was disclosed always, authors tend to make larger edits to human-authored original abstracts (𝑀 = 247.87, 𝑆𝐷 = 294.86) than to AI-authored ones (𝑀 = 210.50, 𝑆𝐷 = 228.27). This difference was, however, not significant, 𝑡(410.46) = 1.49, 𝑝 = .138.",
+      "effect_page": 11,
+      "estimate_id": "E20_main",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "Comparing the two conditions where the source information was disclosed always, authors tend to make larger edits to human-authored original abstracts (𝑀 = 247.87, 𝑆𝐷 = 294.86) than to AI-authored ones (𝑀 = 210.50, 𝑆𝐷 = 228.27). This difference was, however, not significant, 𝑡(410.46) = 1.49, 𝑝 = .138.",
+        11
+       ]
+      ],
+      "_runs": {
+       "found": 2,
+       "of": 2,
+       "alt": {}
+      }
+     },
+     {
+      "measure": "Edit distance",
+      "measure_unit": "characters",
+      "outcome_class": "behaviour",
+      "finding_type": {
+       "value": "other",
+       "proposed": "editing effort"
+      },
+      "measure_kind": {
+       "value": null,
+       "proposed": null
+      },
+      "direction": "neutral",
+      "subgroup": "believe others use GPT",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "text",
+      "outcome": "O1",
+      "estimate": "E21_main",
+      "estimand_id": "E21",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from text"
+       }
+      },
+      "arm": "C2",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm; no reference statistics printed",
+      "stats_quote": "In both treatment conditions, we inform authors of the source of the provided abstract.",
+      "stats_page": 10,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "E21_main",
+      "role": "reference",
+      "_quote_parts": []
+     },
+     {
+      "measure": "Edit distance",
+      "measure_unit": "characters",
+      "outcome_class": "behaviour",
+      "finding_type": {
+       "value": "other",
+       "proposed": "editing effort"
+      },
+      "measure_kind": {
+       "value": null,
+       "proposed": null
+      },
+      "direction": "neutral",
+      "subgroup": "believe others use GPT",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "text",
+      "outcome": "O1",
+      "estimate": "E21_main",
+      "estimand_id": "E21",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from text"
+       }
+      },
+      "arm": "T2",
+      "vs_arm": "C2",
+      "contrast_type": {
+       "value": "interaction",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "+193.86",
+      "effect_value": 193.86,
+      "effect_type": {
+       "value": "interaction",
+       "proposed": null
+      },
+      "effect_units": "characters",
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": 0.005,
+      "p_reported": null,
+      "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
+      "result_notes": "main: Regression — Sole estimate for this subgroup interaction.",
+      "stats_quote": "First, authors who believe others would use GPT show a larger human-versus-AI difference 𝛽 = +193.86, 𝑝 = 0.005.",
+      "stats_page": 11,
+      "effect_quote": "First, authors who believe others would use GPT show a larger human-versus-AI difference 𝛽 = +193.86, 𝑝 = 0.005.",
+      "effect_page": 11,
+      "estimate_id": "E21_main",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "First, authors who believe others would use GPT show a larger human-versus-AI difference 𝛽 = +193.86, 𝑝 = 0.005.",
+        11
+       ]
+      ],
+      "_runs": {
+       "found": 2,
+       "of": 2,
+       "alt": {}
+      }
+     },
+     {
+      "measure": "Edit distance",
+      "measure_unit": "characters",
+      "outcome_class": "behaviour",
+      "finding_type": {
+       "value": "other",
+       "proposed": "editing effort"
+      },
+      "measure_kind": {
+       "value": null,
+       "proposed": null
+      },
+      "direction": "neutral",
+      "subgroup": "would not use GPT",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "text",
+      "outcome": "O1",
+      "estimate": "E22_main",
+      "estimand_id": "E22",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from text"
+       }
+      },
+      "arm": "C2",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm; no reference statistics printed",
+      "stats_quote": "In both treatment conditions, we inform authors of the source of the provided abstract.",
+      "stats_page": 10,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "E22_main",
+      "role": "reference",
+      "_quote_parts": []
+     },
+     {
+      "measure": "Edit distance",
+      "measure_unit": "characters",
+      "outcome_class": "behaviour",
+      "finding_type": {
+       "value": "other",
+       "proposed": "editing effort"
+      },
+      "measure_kind": {
+       "value": null,
+       "proposed": null
+      },
+      "direction": "neutral",
+      "subgroup": "would not use GPT",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "text",
+      "outcome": "O1",
+      "estimate": "E22_main",
+      "estimand_id": "E22",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from text"
+       }
+      },
+      "arm": "T2",
+      "vs_arm": "C2",
+      "contrast_type": {
+       "value": "interaction",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "-189.80",
+      "effect_value": -189.8,
+      "effect_type": {
+       "value": "interaction",
+       "proposed": null
+      },
+      "effect_units": "characters",
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": 0.028,
+      "p_reported": null,
+      "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
+      "result_notes": "main: Regression — Sole estimate for this subgroup interaction.",
+      "stats_quote": "Second, authors who reported they would not use GPT exhibit a smaller human-versus-AI difference 𝛽 = −189.80, 𝑝 = 0.028.",
+      "stats_page": 11,
+      "effect_quote": "Second, authors who reported they would not use GPT exhibit a smaller human-versus-AI difference 𝛽 = −189.80, 𝑝 = 0.028.",
+      "effect_page": 11,
+      "estimate_id": "E22_main",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "Second, authors who reported they would not use GPT exhibit a smaller human-versus-AI difference 𝛽 = −189.80, 𝑝 = 0.028.",
+        11
+       ]
+      ],
+      "_runs": {
+       "found": 2,
+       "of": 2,
+       "alt": {}
+      }
+     },
+     {
+      "measure": "Original confidence",
+      "measure_unit": "0-50 scale",
+      "outcome_class": "subjective",
+      "finding_type": {
+       "value": "secondary_outcome",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": null,
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "text",
+      "outcome": "O3",
+      "estimate": "E23_main",
+      "estimand_id": "E23",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from text"
+       }
+      },
+      "arm": "C2",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm; no reference statistics printed",
+      "stats_quote": "In both treatment conditions, we inform authors of the source of the provided abstract.",
+      "stats_page": 10,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "E23_main",
+      "role": "reference",
+      "_quote_parts": []
+     },
+     {
+      "measure": "Original confidence",
+      "measure_unit": "0-50 scale",
+      "outcome_class": "subjective",
+      "finding_type": {
+       "value": "secondary_outcome",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": null,
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "text",
+      "outcome": "O3",
+      "estimate": "E23_main",
+      "estimand_id": "E23",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from text"
+       }
+      },
+      "arm": "T2",
+      "vs_arm": "C2",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": "mean_difference",
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": "> .10",
+      "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
+      "result_notes": "main: Test for difference — Sole estimate for this outcome.",
+      "stats_quote": "With disclosure (Human-withInfo vs. AI-withInfo), neither original confidence nor confidence change differed significantly (p > .10)",
+      "stats_page": 11,
+      "effect_quote": "With disclosure (Human-withInfo vs. AI-withInfo), neither original confidence nor confidence change differed significantly (p > .10)",
+      "effect_page": 11,
+      "estimate_id": "E23_main",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "With disclosure (Human-withInfo vs. AI-withInfo), neither original confidence nor confidence change differed significantly (p > .10)",
+        11
+       ]
+      ],
+      "_runs": {
+       "found": 2,
+       "of": 2,
+       "alt": {}
+      }
+     },
+     {
+      "measure": "Confidence change",
+      "measure_unit": "0-50 scale",
+      "outcome_class": "subjective",
+      "finding_type": {
+       "value": "secondary_outcome",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": null,
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "text",
+      "outcome": "O4",
+      "estimate": "E24_main",
+      "estimand_id": "E24",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from text"
+       }
+      },
+      "arm": "C2",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm; no reference statistics printed",
+      "stats_quote": "In both treatment conditions, we inform authors of the source of the provided abstract.",
+      "stats_page": 10,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "E24_main",
+      "role": "reference",
+      "_quote_parts": []
+     },
+     {
+      "measure": "Confidence change",
+      "measure_unit": "0-50 scale",
+      "outcome_class": "subjective",
+      "finding_type": {
+       "value": "secondary_outcome",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": null,
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "text",
+      "outcome": "O4",
+      "estimate": "E24_main",
+      "estimand_id": "E24",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from text"
+       }
+      },
+      "arm": "T2",
+      "vs_arm": "C2",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": "mean_difference",
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": "> .10",
+      "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
+      "result_notes": "main: Test for difference — Sole estimate for this outcome.",
+      "stats_quote": "With disclosure (Human-withInfo vs. AI-withInfo), neither original confidence nor confidence change differed significantly (p > .10)",
+      "stats_page": 11,
+      "effect_quote": "With disclosure (Human-withInfo vs. AI-withInfo), neither original confidence nor confidence change differed significantly (p > .10)",
+      "effect_page": 11,
+      "estimate_id": "E24_main",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "With disclosure (Human-withInfo vs. AI-withInfo), neither original confidence nor confidence change differed significantly (p > .10)",
+        11
+       ]
+      ],
+      "_runs": {
+       "found": 2,
+       "of": 2,
+       "alt": {}
+      }
+     },
+     {
+      "measure": "Acceptance rate",
+      "measure_unit": "probability",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "pass_rate",
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "text",
+      "outcome": "O5",
+      "estimate": "E25_main",
+      "estimand_id": "E25",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from text"
+       }
+      },
+      "arm": "C2",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": 0.736,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm",
+      "stats_quote": "Keeping disclosure effect constant, comparing acceptance of edited abstracts from Human-withInfo (0.736) versus AI-withInfo (0.773) yields no significant difference.",
+      "stats_page": 12,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "E25_main",
+      "role": "reference",
+      "_quote_parts": [
+       [
+        "Keeping disclosure effect constant, comparing acceptance of edited abstracts from Human-withInfo (0.736) versus AI-withInfo (0.773) yields no significant difference.",
+        12
+       ]
+      ]
+     },
+     {
+      "measure": "Acceptance rate",
+      "measure_unit": "probability",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "pass_rate",
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "text",
+      "outcome": "O5",
+      "estimate": "E25_main",
+      "estimand_id": "E25",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from text"
+       }
+      },
+      "arm": "T2",
+      "vs_arm": "C2",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": null,
+      "mean": 0.773,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": "mean_difference",
+       "proposed": null
+      },
+      "effect_units": "probability",
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
+      "result_notes": "main: Test for difference — Sole estimate for this outcome.",
+      "stats_quote": "Keeping disclosure effect constant, comparing acceptance of edited abstracts from Human-withInfo (0.736) versus AI-withInfo (0.773) yields no significant difference.",
+      "stats_page": 12,
+      "effect_quote": "Keeping disclosure effect constant, comparing acceptance of edited abstracts from Human-withInfo (0.736) versus AI-withInfo (0.773) yields no significant difference.",
+      "effect_page": 12,
+      "estimate_id": "E25_main",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "Keeping disclosure effect constant, comparing acceptance of edited abstracts from Human-withInfo (0.736) versus AI-withInfo (0.773) yields no significant difference.",
+        12
+       ]
+      ],
+      "_runs": {
+       "found": 2,
+       "of": 2,
+       "alt": {}
+      }
+     },
+     {
+      "measure": "Topic-Continuity Index",
+      "measure_unit": "index",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "other",
+       "proposed": "style metric"
+      },
+      "direction": "up",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "text",
+      "outcome": "O6",
+      "estimate": "E26_main",
+      "estimand_id": "E26",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from text"
+       }
+      },
+      "arm": "C2",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm; no reference statistics printed",
+      "stats_quote": "In both treatment conditions, we inform authors of the source of the provided abstract.",
+      "stats_page": 10,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "E26_main",
+      "role": "reference",
+      "_quote_parts": []
+     },
+     {
+      "measure": "Topic-Continuity Index",
+      "measure_unit": "index",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "other",
+       "proposed": "style metric"
+      },
+      "direction": "up",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "text",
+      "outcome": "O6",
+      "estimate": "E26_main",
+      "estimand_id": "E26",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from text"
+       }
+      },
+      "arm": "T2",
+      "vs_arm": "C2",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": "mean_difference",
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": 0.0032,
+      "p_reported": null,
+      "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
+      "result_notes": "main: Test for stylistic change difference — Sole number provided for this comparison.",
+      "stats_quote": "Topic-Continuity Index (𝑝 = 0.0032)",
+      "stats_page": 13,
+      "effect_quote": "Topic-Continuity Index (𝑝 = 0.0032)",
+      "effect_page": 13,
+      "estimate_id": "E26_main",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "Topic-Continuity Index (𝑝 = 0.0032)",
+        13
+       ]
+      ],
+      "_runs": {
+       "found": 2,
+       "of": 2,
+       "alt": {}
+      }
+     },
+     {
+      "measure": "New-at-End Score",
+      "measure_unit": "score",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "other",
+       "proposed": "style metric"
+      },
+      "direction": "up",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "text",
+      "outcome": "O8",
+      "estimate": "E27_main",
+      "estimand_id": "E27",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from text"
+       }
+      },
+      "arm": "C2",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm; no reference statistics printed",
+      "stats_quote": "In both treatment conditions, we inform authors of the source of the provided abstract.",
+      "stats_page": 10,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "E27_main",
+      "role": "reference",
+      "_quote_parts": []
+     },
+     {
+      "measure": "New-at-End Score",
+      "measure_unit": "score",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "other",
+       "proposed": "style metric"
+      },
+      "direction": "up",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "text",
+      "outcome": "O8",
+      "estimate": "E27_main",
+      "estimand_id": "E27",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from text"
+       }
+      },
+      "arm": "T2",
+      "vs_arm": "C2",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": "mean_difference",
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": 0.0032,
+      "p_reported": null,
+      "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
+      "result_notes": "main: Test for stylistic change difference — Sole number provided for this comparison.",
+      "stats_quote": "New-at-End-Score (𝑝 = 0.0032)",
+      "stats_page": 13,
+      "effect_quote": "New-at-End-Score (𝑝 = 0.0032)",
+      "effect_page": 13,
+      "estimate_id": "E27_main",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "New-at-End-Score (𝑝 = 0.0032)",
+        13
+       ]
+      ],
+      "_runs": {
+       "found": 2,
+       "of": 2,
+       "alt": {}
+      }
+     },
+     {
+      "measure": "Passive-Voice Share",
+      "measure_unit": "share",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "other",
+       "proposed": "style metric"
+      },
+      "direction": "down",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "text",
+      "outcome": "O9",
+      "estimate": "E28_main",
+      "estimand_id": "E28",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from text"
+       }
+      },
+      "arm": "C2",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm; no reference statistics printed",
+      "stats_quote": "In both treatment conditions, we inform authors of the source of the provided abstract.",
+      "stats_page": 10,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "E28_main",
+      "role": "reference",
+      "_quote_parts": []
+     },
+     {
+      "measure": "Passive-Voice Share",
+      "measure_unit": "share",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "other",
+       "proposed": "style metric"
+      },
+      "direction": "down",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "text",
+      "outcome": "O9",
+      "estimate": "E28_main",
+      "estimand_id": "E28",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from text"
+       }
+      },
+      "arm": "T2",
+      "vs_arm": "C2",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": "mean_difference",
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": 0.021,
+      "p_reported": null,
+      "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
+      "result_notes": "main: Test for stylistic change difference — Sole number provided for this comparison.",
+      "stats_quote": "Passive-Voice Share (𝑝 = 0.021)",
+      "stats_page": 13,
+      "effect_quote": "Passive-Voice Share (𝑝 = 0.021)",
+      "effect_page": 13,
+      "estimate_id": "E28_main",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "Passive-Voice Share (𝑝 = 0.021)",
+        13
+       ]
+      ],
+      "_runs": {
+       "found": 2,
+       "of": 2,
+       "alt": {}
+      }
+     },
+     {
+      "measure": "Initial-Momentum",
+      "measure_unit": "score",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "other",
+       "proposed": "style metric"
+      },
+      "direction": "down",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "text",
+      "outcome": "O10",
+      "estimate": "E29_main",
+      "estimand_id": "E29",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from text"
+       }
+      },
+      "arm": "C2",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm; no reference statistics printed",
+      "stats_quote": "In both treatment conditions, we inform authors of the source of the provided abstract.",
+      "stats_page": 10,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "E29_main",
+      "role": "reference",
+      "_quote_parts": []
+     },
+     {
+      "measure": "Initial-Momentum",
+      "measure_unit": "score",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "other",
+       "proposed": "style metric"
+      },
+      "direction": "down",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "text",
+      "outcome": "O10",
+      "estimate": "E29_main",
+      "estimand_id": "E29",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from text"
+       }
+      },
+      "arm": "T2",
+      "vs_arm": "C2",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": "mean_difference",
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": 0.024,
+      "p_reported": null,
+      "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
+      "result_notes": "main: Test for stylistic change difference — Sole number provided for this comparison.",
+      "stats_quote": "Initial-Momentum (𝑝 = 0.024)",
+      "stats_page": 13,
+      "effect_quote": "Initial-Momentum (𝑝 = 0.024)",
+      "effect_page": 13,
+      "estimate_id": "E29_main",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "Initial-Momentum (𝑝 = 0.024)",
+        13
+       ]
+      ],
+      "_runs": {
+       "found": 2,
+       "of": 2,
+       "alt": {}
+      }
+     },
+     {
+      "measure": "Subject-Onset Distance",
+      "measure_unit": "distance",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "other",
+       "proposed": "style metric"
+      },
+      "direction": "down",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "text",
+      "outcome": "O11",
+      "estimate": "E30_main",
+      "estimand_id": "E30",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from text"
+       }
+      },
+      "arm": "C2",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm; no reference statistics printed",
+      "stats_quote": "In both treatment conditions, we inform authors of the source of the provided abstract.",
+      "stats_page": 10,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "E30_main",
+      "role": "reference",
+      "_quote_parts": []
+     },
+     {
+      "measure": "Subject-Onset Distance",
+      "measure_unit": "distance",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "other",
+       "proposed": "style metric"
+      },
+      "direction": "down",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "text",
+      "outcome": "O11",
+      "estimate": "E30_main",
+      "estimand_id": "E30",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from text"
+       }
+      },
+      "arm": "T2",
+      "vs_arm": "C2",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": "mean_difference",
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": 0.036,
+      "p_reported": null,
+      "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
+      "result_notes": "main: Test for stylistic change difference — Sole number provided for this comparison.",
+      "stats_quote": "Subject-Onset Distance (𝑝 = 0.036)",
+      "stats_page": 13,
+      "effect_quote": "Subject-Onset Distance (𝑝 = 0.036)",
+      "effect_page": 13,
+      "estimate_id": "E30_main",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "Subject-Onset Distance (𝑝 = 0.036)",
+        13
+       ]
+      ],
+      "_runs": {
+       "found": 2,
+       "of": 2,
+       "alt": {}
+      }
+     },
+     {
+      "measure": "Pre-Main-Clause Length",
+      "measure_unit": "length",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "other",
+       "proposed": "style metric"
+      },
+      "direction": "down",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "text",
+      "outcome": "O12",
+      "estimate": "E31_main",
+      "estimand_id": "E31",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from text"
+       }
+      },
+      "arm": "C2",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm; no reference statistics printed",
+      "stats_quote": "In both treatment conditions, we inform authors of the source of the provided abstract.",
+      "stats_page": 10,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "E31_main",
+      "role": "reference",
+      "_quote_parts": []
+     },
+     {
+      "measure": "Pre-Main-Clause Length",
+      "measure_unit": "length",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "other",
+       "proposed": "style metric"
+      },
+      "direction": "down",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "text",
+      "outcome": "O12",
+      "estimate": "E31_main",
+      "estimand_id": "E31",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from text"
+       }
+      },
+      "arm": "T2",
+      "vs_arm": "C2",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": "mean_difference",
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": 0.044,
+      "p_reported": null,
+      "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
+      "result_notes": "main: Test for stylistic change difference — Sole number provided for this comparison.",
+      "stats_quote": "Pre-Main-Clause Length (𝑝 = 0.044)",
+      "stats_page": 13,
+      "effect_quote": "Pre-Main-Clause Length (𝑝 = 0.044)",
+      "effect_page": 13,
+      "estimate_id": "E31_main",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "Pre-Main-Clause Length (𝑝 = 0.044)",
+        13
+       ]
+      ],
+      "_runs": {
+       "found": 2,
+       "of": 2,
+       "alt": {}
+      }
+     }
+    ],
+    "_runs": {
+     "found": 3,
+     "of": 3,
+     "alt": {}
+    }
+   }
+  ],
+  "_runs": {
+   "found": 2,
+   "of": 2,
+   "alt": {
+    "focus_topic": [
+     [
+      "other",
+      1
+     ]
+    ]
+   }
+  }
+ },
+ "quotes": [
+  {
+   "path": "study.scale",
+   "quote": "We simulate an abstract editing and reviewing process mimicking the process of scientific publication in a laboratory setting",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "study.research_design",
+   "quote": "Authors from a shared pool were randomly assigned to one of four treatments varying abstract source (AI-generated vs. human-written) and information disclosure",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "study.identification_strategy",
+   "quote": "Authors from a shared pool were randomly assigned to one of four treatments",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "study.experimental_design",
+   "quote": "In a between-subject experiment, we compare two treatments",
+   "page": 9,
+   "check": "page"
+  },
+  {
+   "path": "study.unit_of_analysis",
+   "quote": "We use ordinary least squares (OLS) regression with heteroskedasticity-consistent standard errors to estimate that the authors made significantly smaller edits",
+   "page": 9,
+   "check": "page"
+  },
+  {
+   "path": "study.data_source",
+   "quote": "We simulate an abstract editing and reviewing process mimicking the process of scientific publication in a laboratory setting using the methodology of incentivized behavioral experiments",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "study.sample_size",
+   "quote": "For our analysis, we exclude 3 authors owing to malformed responses, resulting in 297 authors.",
+   "page": 7,
+   "check": "page"
+  },
+  {
+   "path": "study.preregistered",
+   "quote": "We also pre-registered for our trial at AEA RCT Registry",
+   "page": 7,
+   "check": "page"
+  },
+  {
+   "path": "study.incentivized",
+   "quote": "we additionally incentivize the participants to receive a bonus pay of $15 if a randomly selected abstract out of the three edited abstracts receives at least two Accept decisions",
+   "page": 6,
+   "check": "page"
+  },
+  {
+   "path": "study.focus_topic",
+   "quote": "Towards understanding scientific writing capabilities, we seek to answer the following research question in this work: maintaining the standard for scientific writing quality, to what extent do researchers rely on model-generated content for academic publishing?",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "study.focus_dimension",
+   "quote": "we simulate a realistic writing environment where authors (domain experts), the intended users of an AI assistant, use and edit model-generated text",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].task_label",
+   "quote": "The main task of the authors is to make edits to the provided abstracts.",
+   "page": 6,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].soc_major_group",
+   "quote": "For the scope of this study, we focus on the computer science (CS) domain",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].task_structure",
+   "quote": "The main goal of the authors is to receive at least two Accept decisions by the reviewers on their edited abstracts.",
+   "page": 6,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].task_embodiment",
+   "quote": "We recruit 300 authors via the online crowd-sourcing platform Prolific.",
+   "page": 7,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].knowledge_education",
+   "quote": "To optimize for authors to have some experience with formal writing in CS, we also filter authors by their Highest education level completed.",
+   "page": 7,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].goal_path_specification",
+   "quote": "The main goal of the authors is to receive at least two Accept decisions by the reviewers on their edited abstracts.",
+   "page": 6,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].interdependence",
+   "quote": "Every author is presented with three independent research excerpts and their respective provided abstracts.",
+   "page": 6,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].resources_context",
+   "quote": "Every author is presented with three independent research excerpts and their respective provided abstracts... Authors are instructed to first review the excerpts in the left panel",
+   "page": 6,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].arms[0].control_type",
+   "quote": "Authors in Human-noInfo treatment edit the original abstracts from the selected published research paper",
+   "page": 9,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[0].sample_population",
+   "quote": "Authors in Human-noInfo treatment edit the original abstracts from the selected published research paper",
+   "page": 9,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[0].sample_population_type",
+   "quote": "We recruit 300 authors via the online crowd-sourcing platform Prolific.",
+   "page": 7,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[0].sample_expertise",
+   "quote": "80.00% of authors are currently maintaining their student status",
+   "page": 7,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[0].sample_representativeness",
+   "quote": "We recruit 300 authors via the online crowd-sourcing platform Prolific.",
+   "page": 7,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[0].countries",
+   "quote": "We recruit 300 authors via the online crowd-sourcing platform Prolific.",
+   "page": 7,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[0].n_arm",
+   "quote": "when they were not told that the abstract was human-written (M = 309.98, SD = 353.40, N = 225).",
+   "page": 10,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[0].arm_description",
+   "quote": "Authors in Human-noInfo treatment edit the original abstracts from the selected published research paper",
+   "page": 9,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[0].ai_role",
+   "quote": "Authors in Human-noInfo treatment edit the original abstracts from the selected published research paper",
+   "page": 9,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[1].control_type",
+   "quote": "In both treatment conditions, we inform authors of the source of the provided abstract.",
+   "page": 10,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[1].sample_population",
+   "quote": "inform authors of the source of the provided abstract... provided abstract could either be the original abstract",
+   "page": 10,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].arms[1].sample_population_type",
+   "quote": "We recruit 300 authors via the online crowd-sourcing platform Prolific.",
+   "page": 7,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[1].sample_expertise",
+   "quote": "80.00% of authors are currently maintaining their student status",
+   "page": 7,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[1].sample_representativeness",
+   "quote": "We recruit 300 authors via the online crowd-sourcing platform Prolific.",
+   "page": 7,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[1].countries",
+   "quote": "We recruit 300 authors via the online crowd-sourcing platform Prolific.",
+   "page": 7,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[1].n_arm",
+   "quote": "than when source information is disclosed (M = 247.87, SD = 294.86, N = 219)",
+   "page": 10,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[1].arm_description",
+   "quote": "In both treatment conditions, we inform authors of the source of the provided abstract.",
+   "page": 10,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[1].ai_role",
+   "quote": "inform authors of the source of the provided abstract... provided abstract could either be the original abstract",
+   "page": 10,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].arms[2].control_type",
+   "quote": "authors in the AI-noInfo treatment edit the pre-populated AI-generated abstracts of the selected published research paper.",
+   "page": 9,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[2].sample_population",
+   "quote": "authors in the AI-noInfo treatment edit the pre-populated AI-generated abstracts",
+   "page": 9,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[2].sample_population_type",
+   "quote": "We recruit 300 authors via the online crowd-sourcing platform Prolific.",
+   "page": 7,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[2].sample_expertise",
+   "quote": "80.00% of authors are currently maintaining their student status",
+   "page": 7,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[2].sample_representativeness",
+   "quote": "We recruit 300 authors via the online crowd-sourcing platform Prolific.",
+   "page": 7,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[2].countries",
+   "quote": "We recruit 300 authors via the online crowd-sourcing platform Prolific.",
+   "page": 7,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[2].n_arm",
+   "quote": "in the no-information condition (M = 245.09, SD = 306.50, N = 225)",
+   "page": 10,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[2].arm_description",
+   "quote": "authors in the AI-noInfo treatment edit the pre-populated AI-generated abstracts of the selected published research paper.",
+   "page": 9,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[2].ai_model",
+   "quote": "We also generate versions of AI-generated abstracts... also using GPT-4o.",
+   "page": 5,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].arms[2].ai_role",
+   "quote": "authors in the AI-noInfo treatment edit the pre-populated AI-generated abstracts",
+   "page": 9,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[2].is_agentic",
+   "quote": "authors in the AI-noInfo treatment edit the pre-populated AI-generated abstracts",
+   "page": 9,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[2].ai_measure",
+   "quote": "authors in the AI-noInfo treatment edit the pre-populated AI-generated abstracts",
+   "page": 9,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[3].control_type",
+   "quote": "In both treatment conditions, we inform authors of the source of the provided abstract.",
+   "page": 10,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[3].sample_population",
+   "quote": "inform authors of the source of the provided abstract... the AI-generated abstract.",
+   "page": 10,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].arms[3].sample_population_type",
+   "quote": "We recruit 300 authors via the online crowd-sourcing platform Prolific.",
+   "page": 7,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[3].sample_expertise",
+   "quote": "80.00% of authors are currently maintaining their student status",
+   "page": 7,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[3].sample_representativeness",
+   "quote": "We recruit 300 authors via the online crowd-sourcing platform Prolific.",
+   "page": 7,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[3].countries",
+   "quote": "We recruit 300 authors via the online crowd-sourcing platform Prolific.",
+   "page": 7,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[3].n_arm",
+   "quote": "when AI origin was disclosed (M = 210.50, SD = 228.27, N = 222)",
+   "page": 10,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[3].arm_description",
+   "quote": "In both treatment conditions, we inform authors of the source of the provided abstract.",
+   "page": 10,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[3].ai_model",
+   "quote": "We also generate versions of AI-generated abstracts... also using GPT-4o.",
+   "page": 5,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].arms[3].ai_role",
+   "quote": "inform authors of the source of the provided abstract... provided abstract could either be... the AI-generated abstract.",
+   "page": 10,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].arms[3].is_agentic",
+   "quote": "inform authors of the source of the provided abstract... provided abstract could either be... the AI-generated abstract.",
+   "page": 10,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].arms[3].ai_measure",
+   "quote": "inform authors of the source of the provided abstract... provided abstract could either be... the AI-generated abstract.",
+   "page": 10,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].results[0].stats",
+   "quote": "Authors in Human-noInfo treatment edit the original abstracts from the selected published research paper",
+   "page": 9,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[1].stats",
+   "quote": "The main treatment effect remains robust and negative (𝛽 = −64.9, 𝑝 = 0.038).",
+   "page": 10,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[1].effect",
+   "quote": "The main treatment effect remains robust and negative (𝛽 = −64.9, 𝑝 = 0.038).",
+   "page": 10,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[2].stats",
+   "quote": "the Welch unequal-variance test indicates a statistically reliable reduction in edits for AI abstracts (p = 0.0293). | Authors make substantially larger edits when they were not told that the abstract was human-written (𝑀 = 309.98, 𝑆𝐷 = 353.40, 𝑁 = 225). ... Edits were moderately higher (𝑝 = .176) in the no-information condition (𝑀 = 245.09, 𝑆𝐷 = 306.50, 𝑁 = 225)",
+   "page": 9,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].results[2].effect",
+   "quote": "the Welch unequal-variance test indicates a statistically reliable reduction in edits for AI abstracts (p = 0.0293). | Authors make substantially larger edits when they were not told that the abstract was human-written (𝑀 = 309.98, 𝑆𝐷 = 353.40, 𝑁 = 225). ... Edits were moderately higher (𝑝 = .176) in the no-information condition (𝑀 = 245.09, 𝑆𝐷 = 306.50, 𝑁 = 225)",
+   "page": 9,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].results[3].stats",
+   "quote": "We use ordinary least squares (OLS) regression with heteroskedasticity-consistent standard errors to estimate that the authors made significantly smaller edits to AI-generated abstracts compared to human-written ones, on average, about 63 characters fewer",
+   "page": 9,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[3].effect",
+   "quote": "We use ordinary least squares (OLS) regression with heteroskedasticity-consistent standard errors to estimate that the authors made significantly smaller edits to AI-generated abstracts compared to human-written ones, on average, about 63 characters fewer",
+   "page": 9,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[4].stats",
+   "quote": "Authors in Human-noInfo treatment edit the original abstracts from the selected published research paper",
+   "page": 9,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[5].stats",
+   "quote": "Authors with doctoral degrees made substantially more edits to AI-generated abstracts (𝑝 = 0.012; joint Wald test), reversing the average effect.",
+   "page": 9,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[5].effect",
+   "quote": "Authors with doctoral degrees made substantially more edits to AI-generated abstracts (𝑝 = 0.012; joint Wald test), reversing the average effect.",
+   "page": 9,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[6].stats",
+   "quote": "Authors in Human-noInfo treatment edit the original abstracts from the selected published research paper",
+   "page": 9,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[7].stats",
+   "quote": "Authors express consistently higher confidence in their edits on AI-generated abstracts (𝛽 = 2.34, 𝑝 = 0.011 from an OLS) compared to human-generated ones when they remain unaware of the source of the text.",
+   "page": 10,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[7].effect",
+   "quote": "Authors express consistently higher confidence in their edits on AI-generated abstracts (𝛽 = 2.34, 𝑝 = 0.011 from an OLS) compared to human-generated ones when they remain unaware of the source of the text.",
+   "page": 10,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[8].stats",
+   "quote": "Authors rate AI-generated abstracts as more readable on average (𝑀 = 73.01, 𝑆𝐷 = 19.91) than those written by humans (𝑀 = 67.94, 𝑆𝐷 = 22.80)",
+   "page": 10,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[9].stats",
+   "quote": "Authors rate AI-generated abstracts as more readable on average (𝑀 = 73.01, 𝑆𝐷 = 19.91) than those written by humans (𝑀 = 67.94, 𝑆𝐷 = 22.80)",
+   "page": 10,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[9].effect",
+   "quote": "Authors rate AI-generated abstracts as more readable on average (𝑀 = 73.01, 𝑆𝐷 = 19.91) than those written by humans (𝑀 = 67.94, 𝑆𝐷 = 22.80)",
+   "page": 10,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[10].stats",
+   "quote": "Authors in Human-noInfo treatment edit the original abstracts from the selected published research paper",
+   "page": 9,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[11].stats",
+   "quote": "We find no difference in acceptance probability (AI: 𝛽 = −0.198, 𝑝 = 0.346)",
+   "page": 10,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[11].effect",
+   "quote": "We find no difference in acceptance probability (AI: 𝛽 = −0.198, 𝑝 = 0.346)",
+   "page": 10,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[12].stats",
+   "quote": "0.730 in Human-noInfo ... For edited abstracts from AI treatments, acceptance rates are 0.706 in AI-noInfo",
+   "page": 12,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].results[12].effect",
+   "quote": "0.730 in Human-noInfo ... For edited abstracts from AI treatments, acceptance rates are 0.706 in AI-noInfo",
+   "page": 12,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].results[13].stats",
+   "quote": "Authors in Human-noInfo treatment edit the original abstracts from the selected published research paper",
+   "page": 9,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[14].stats",
+   "quote": "When editing AI-generated versus Human-generated abstracts without disclosure (Human-noInfo vs. AI-noInfo), authors produced lower TopicContinuity Index (ΔAI −Δ Human =+ 0.051; 𝑝= 0.0002)",
+   "page": 12,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[14].effect",
+   "quote": "When editing AI-generated versus Human-generated abstracts without disclosure (Human-noInfo vs. AI-noInfo), authors produced lower TopicContinuity Index (ΔAI −Δ Human =+ 0.051; 𝑝= 0.0002)",
+   "page": 12,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[15].stats",
+   "quote": "Authors in Human-noInfo treatment edit the original abstracts from the selected published research paper",
+   "page": 9,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[16].stats",
+   "quote": "Cyprus Nominalization Density ( ΔAI −Δ Human =− 0.0036; 𝑝= 0.0007",
+   "page": 13,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[16].effect",
+   "quote": "Cyprus Nominalization Density ( ΔAI −Δ Human =− 0.0036; 𝑝= 0.0007",
+   "page": 13,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[17].stats",
+   "quote": "Disclosing human authorship (Human-withInfo) significantly reduced edits relative to the no-disclosure baseline (Human-noInfo; 𝑝 = .045) | Authors make substantially larger edits when they were not told that the abstract was human-written (𝑀 = 309.98, 𝑆𝐷 = 353.40, 𝑁 = 225). In contrast, than when source information is disclosed (𝑀 = 247.87, 𝑆𝐷 = 294.86, 𝑁 = 219), there emerges a statistically significant difference, 𝑡(431.96) = 2.01, 𝑝 = .045 (see Figure 6, Left).",
+   "page": 10,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].results[17].effect",
+   "quote": "Disclosing human authorship (Human-withInfo) significantly reduced edits relative to the no-disclosure baseline (Human-noInfo; 𝑝 = .045) | Authors make substantially larger edits when they were not told that the abstract was human-written (𝑀 = 309.98, 𝑆𝐷 = 353.40, 𝑁 = 225). In contrast, than when source information is disclosed (𝑀 = 247.87, 𝑆𝐷 = 294.86, 𝑁 = 219), there emerges a statistically significant difference, 𝑡(431.96) = 2.01, 𝑝 = .045 (see Figure 6, Left).",
+   "page": 10,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].results[18].stats",
+   "quote": "Authors in Human-noInfo treatment edit the original abstracts from the selected published research paper",
+   "page": 9,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[19].stats",
+   "quote": "Authors' confidence does not differ significantly between the Human-noInfo and Human-withInfo conditions. Mean original confidence and post-edit confidence were statistically indistinguishable (p > .10)...",
+   "page": 11,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[19].effect",
+   "quote": "Authors' confidence does not differ significantly between the Human-noInfo and Human-withInfo conditions. Mean original confidence and post-edit confidence were statistically indistinguishable (p > .10)...",
+   "page": 11,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[20].stats",
+   "quote": "Authors' confidence does not differ significantly between the Human-noInfo and Human-withInfo conditions. Mean original confidence and post-edit confidence were statistically indistinguishable (p > .10)...",
+   "page": 11,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[20].effect",
+   "quote": "Authors' confidence does not differ significantly between the Human-noInfo and Human-withInfo conditions. Mean original confidence and post-edit confidence were statistically indistinguishable (p > .10)...",
+   "page": 11,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[21].stats",
+   "quote": "The acceptance rates remain nearly identical, with no statistical significance, across edited abstracts from human treatments: 0.730 in Human-noInfo versus 0.736 in Human-withInfo (Δ = −.006).",
+   "page": 12,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[21].effect",
+   "quote": "The acceptance rates remain nearly identical, with no statistical significance, across edited abstracts from human treatments: 0.730 in Human-noInfo versus 0.736 in Human-withInfo (Δ = −.006).",
+   "page": 12,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[22].stats",
+   "quote": "Edits were moderately higher (𝑝 = .176) in the no-information condition (𝑀 = 245.09, 𝑆𝐷 = 306.50, 𝑁 = 225) than when AI origin was disclosed (𝑀 = 210.50, 𝑆𝐷 = 228.27, 𝑁 = 222).",
+   "page": 10,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[23].stats",
+   "quote": "Edits were moderately higher (𝑝 = .176) in the no-information condition (𝑀 = 245.09, 𝑆𝐷 = 306.50, 𝑁 = 225) than when AI origin was disclosed (𝑀 = 210.50, 𝑆𝐷 = 228.27, 𝑁 = 222).",
+   "page": 10,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[23].effect",
+   "quote": "Edits were moderately higher (𝑝 = .176) in the no-information condition (𝑀 = 245.09, 𝑆𝐷 = 306.50, 𝑁 = 225) than when AI origin was disclosed (𝑀 = 210.50, 𝑆𝐷 = 228.27, 𝑁 = 222).",
+   "page": 10,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[24].stats",
+   "quote": "authors in the AI-noInfo treatment edit the pre-populated AI-generated abstracts of the selected published research paper.",
+   "page": 9,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[25].stats",
+   "quote": "Specifically, participants who reported they would use AI to edit/generate exhibited a lower editing tendency (𝑝 = 0.030) compared when authors who would not (see Figure 6, Middle).",
+   "page": 11,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[25].effect",
+   "quote": "Specifically, participants who reported they would use AI to edit/generate exhibited a lower editing tendency (𝑝 = 0.030) compared when authors who would not (see Figure 6, Middle).",
+   "page": 11,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[26].stats",
+   "quote": "authors in the AI-noInfo treatment edit the pre-populated AI-generated abstracts of the selected published research paper.",
+   "page": 9,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[27].stats",
+   "quote": "Authors show slightly higher original confidence when AI authorship remains undisclosed (𝛽 ≈ −0.15, 𝑝 = .08)",
+   "page": 11,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[27].effect",
+   "quote": "Authors show slightly higher original confidence when AI authorship remains undisclosed (𝛽 ≈ −0.15, 𝑝 = .08)",
+   "page": 11,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[28].stats",
+   "quote": "authors in the AI-noInfo treatment edit the pre-populated AI-generated abstracts of the selected published research paper.",
+   "page": 9,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[29].stats",
+   "quote": "We find disclosure of AI authorship slightly reduces perceived readability (𝑝 = .06)",
+   "page": 11,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[29].effect",
+   "quote": "We find disclosure of AI authorship slightly reduces perceived readability (𝑝 = .06)",
+   "page": 11,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[30].stats",
+   "quote": "For edited abstracts from AI treatments, acceptance rates are 0.706 in AI-noInfo versus 0.773 in AI-withInfo, indicating a modest increase under disclosure (Δ = −.068, 𝑝 = 0.081).",
+   "page": 12,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[31].stats",
+   "quote": "For edited abstracts from AI treatments, acceptance rates are 0.706 in AI-noInfo versus 0.773 in AI-withInfo, indicating a modest increase under disclosure (Δ = −.068, 𝑝 = 0.081).",
+   "page": 12,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[31].effect",
+   "quote": "For edited abstracts from AI treatments, acceptance rates are 0.706 in AI-noInfo versus 0.773 in AI-withInfo, indicating a modest increase under disclosure (Δ = −.068, 𝑝 = 0.081).",
+   "page": 12,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[32].stats",
+   "quote": "Authors edited abstracts in the disclosure condition (AI-withInfo) to make the abstract more human-like (23% cases, 𝑁 = 225), i.e., can no longer be classified as AI-generated, as compared to no-disclosure condition (AI-noInfo; 18% cases, 𝑁 = 225)",
+   "page": 13,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[33].stats",
+   "quote": "Authors edited abstracts in the disclosure condition (AI-withInfo) to make the abstract more human-like (23% cases, 𝑁 = 225), i.e., can no longer be classified as AI-generated, as compared to no-disclosure condition (AI-noInfo; 18% cases, 𝑁 = 225)",
+   "page": 13,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[33].effect",
+   "quote": "Authors edited abstracts in the disclosure condition (AI-withInfo) to make the abstract more human-like (23% cases, 𝑁 = 225), i.e., can no longer be classified as AI-generated, as compared to no-disclosure condition (AI-noInfo; 18% cases, 𝑁 = 225)",
+   "page": 13,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[34].stats",
+   "quote": "Comparing the two conditions where the source information was disclosed always, authors tend to make larger edits to human-authored original abstracts (𝑀 = 247.87, 𝑆𝐷 = 294.86) than to AI-authored ones (𝑀 = 210.50, 𝑆𝐷 = 228.27). This difference was, however, not significant, 𝑡(410.46) = 1.49, 𝑝 = .138.",
+   "page": 11,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[35].stats",
+   "quote": "Comparing the two conditions where the source information was disclosed always, authors tend to make larger edits to human-authored original abstracts (𝑀 = 247.87, 𝑆𝐷 = 294.86) than to AI-authored ones (𝑀 = 210.50, 𝑆𝐷 = 228.27). This difference was, however, not significant, 𝑡(410.46) = 1.49, 𝑝 = .138.",
+   "page": 11,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[35].effect",
+   "quote": "Comparing the two conditions where the source information was disclosed always, authors tend to make larger edits to human-authored original abstracts (𝑀 = 247.87, 𝑆𝐷 = 294.86) than to AI-authored ones (𝑀 = 210.50, 𝑆𝐷 = 228.27). This difference was, however, not significant, 𝑡(410.46) = 1.49, 𝑝 = .138.",
+   "page": 11,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[36].stats",
+   "quote": "In both treatment conditions, we inform authors of the source of the provided abstract.",
+   "page": 10,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[37].stats",
+   "quote": "First, authors who believe others would use GPT show a larger human-versus-AI difference 𝛽 = +193.86, 𝑝 = 0.005.",
+   "page": 11,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[37].effect",
+   "quote": "First, authors who believe others would use GPT show a larger human-versus-AI difference 𝛽 = +193.86, 𝑝 = 0.005.",
+   "page": 11,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[38].stats",
+   "quote": "In both treatment conditions, we inform authors of the source of the provided abstract.",
+   "page": 10,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[39].stats",
+   "quote": "Second, authors who reported they would not use GPT exhibit a smaller human-versus-AI difference 𝛽 = −189.80, 𝑝 = 0.028.",
+   "page": 11,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[39].effect",
+   "quote": "Second, authors who reported they would not use GPT exhibit a smaller human-versus-AI difference 𝛽 = −189.80, 𝑝 = 0.028.",
+   "page": 11,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[40].stats",
+   "quote": "In both treatment conditions, we inform authors of the source of the provided abstract.",
+   "page": 10,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[41].stats",
+   "quote": "With disclosure (Human-withInfo vs. AI-withInfo), neither original confidence nor confidence change differed significantly (p > .10)",
+   "page": 11,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[41].effect",
+   "quote": "With disclosure (Human-withInfo vs. AI-withInfo), neither original confidence nor confidence change differed significantly (p > .10)",
+   "page": 11,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[42].stats",
+   "quote": "In both treatment conditions, we inform authors of the source of the provided abstract.",
+   "page": 10,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[43].stats",
+   "quote": "With disclosure (Human-withInfo vs. AI-withInfo), neither original confidence nor confidence change differed significantly (p > .10)",
+   "page": 11,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[43].effect",
+   "quote": "With disclosure (Human-withInfo vs. AI-withInfo), neither original confidence nor confidence change differed significantly (p > .10)",
+   "page": 11,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[44].stats",
+   "quote": "Keeping disclosure effect constant, comparing acceptance of edited abstracts from Human-withInfo (0.736) versus AI-withInfo (0.773) yields no significant difference.",
+   "page": 12,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[45].stats",
+   "quote": "Keeping disclosure effect constant, comparing acceptance of edited abstracts from Human-withInfo (0.736) versus AI-withInfo (0.773) yields no significant difference.",
+   "page": 12,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[45].effect",
+   "quote": "Keeping disclosure effect constant, comparing acceptance of edited abstracts from Human-withInfo (0.736) versus AI-withInfo (0.773) yields no significant difference.",
+   "page": 12,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[46].stats",
+   "quote": "In both treatment conditions, we inform authors of the source of the provided abstract.",
+   "page": 10,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[47].stats",
+   "quote": "Topic-Continuity Index (𝑝 = 0.0032)",
+   "page": 13,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[47].effect",
+   "quote": "Topic-Continuity Index (𝑝 = 0.0032)",
+   "page": 13,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[48].stats",
+   "quote": "In both treatment conditions, we inform authors of the source of the provided abstract.",
+   "page": 10,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[49].stats",
+   "quote": "New-at-End-Score (𝑝 = 0.0032)",
+   "page": 13,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[49].effect",
+   "quote": "New-at-End-Score (𝑝 = 0.0032)",
+   "page": 13,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[50].stats",
+   "quote": "In both treatment conditions, we inform authors of the source of the provided abstract.",
+   "page": 10,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[51].stats",
+   "quote": "Passive-Voice Share (𝑝 = 0.021)",
+   "page": 13,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[51].effect",
+   "quote": "Passive-Voice Share (𝑝 = 0.021)",
+   "page": 13,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[52].stats",
+   "quote": "In both treatment conditions, we inform authors of the source of the provided abstract.",
+   "page": 10,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[53].stats",
+   "quote": "Initial-Momentum (𝑝 = 0.024)",
+   "page": 13,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[53].effect",
+   "quote": "Initial-Momentum (𝑝 = 0.024)",
+   "page": 13,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[54].stats",
+   "quote": "In both treatment conditions, we inform authors of the source of the provided abstract.",
+   "page": 10,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[55].stats",
+   "quote": "Subject-Onset Distance (𝑝 = 0.036)",
+   "page": 13,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[55].effect",
+   "quote": "Subject-Onset Distance (𝑝 = 0.036)",
+   "page": 13,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[56].stats",
+   "quote": "In both treatment conditions, we inform authors of the source of the provided abstract.",
+   "page": 10,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[57].stats",
+   "quote": "Pre-Main-Clause Length (𝑝 = 0.044)",
+   "page": 13,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[57].effect",
+   "quote": "Pre-Main-Clause Length (𝑝 = 0.044)",
+   "page": 13,
+   "check": "page"
+  }
+ ],
+ "issues": [
+  {
+   "path": "tasks[0].arms",
+   "code": "several_baselines",
+   "severity": "warn",
+   "message": "2 reference arms and rows compared with a non-reference arm: ['T1']"
+  },
+  {
+   "path": "tasks[0].arms",
+   "code": "n_arm_exceeds_sample",
+   "severity": "fail",
+   "message": "sum of n_arm 891 exceeds sample_size 297"
+  },
+  {
+   "path": "tasks[0].results[31]",
+   "code": "sign_disagrees",
+   "severity": "fail",
+   "message": "effect_value -0.068 has the opposite sign of mean difference 0.067"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T1 vs C on O10"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T1 vs C on O9"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T1 vs C on O3"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T1 vs C on O11"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T1 vs C on O12"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T1 vs C on O13"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T1 vs C on O8"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T1 vs C2 on O10"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T1 vs C2 on O1"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T1 vs C2 on O7"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T1 vs C2 on O9"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T1 vs C2 on O4"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T1 vs C2 on O2"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T1 vs C2 on O3"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T1 vs C2 on O11"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T1 vs C2 on O6"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T1 vs C2 on O12"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T1 vs C2 on O5"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T1 vs C2 on O13"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T1 vs C2 on O8"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T2 vs C on O10"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T2 vs C on O1"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T2 vs C on O7"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T2 vs C on O9"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T2 vs C on O4"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T2 vs C on O2"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T2 vs C on O3"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T2 vs C on O11"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T2 vs C on O6"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T2 vs C on O12"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T2 vs C on O5"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T2 vs C on O13"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T2 vs C on O8"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T2 vs C2 on O7"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T2 vs C2 on O2"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T2 vs C2 on O13"
+  },
+  {
+   "severity": "info",
+   "path": "study.focus_topic",
+   "code": "runs_settled",
+   "message": "'other' by 2 of 3 readings; also substitute_complement (1)"
+  },
+  {
+   "severity": "info",
+   "path": "tasks[0].arms[0].sample_population_type",
+   "code": "runs_settled",
+   "message": "'crowdworkers_online_panel' by 2 of 3 readings; also students (1)"
+  },
+  {
+   "severity": "info",
+   "path": "tasks[0].arms[1].sample_population_type",
+   "code": "runs_settled",
+   "message": "'crowdworkers_online_panel' by 2 of 3 readings; also students (1)"
+  },
+  {
+   "severity": "info",
+   "path": "tasks[0].arms[2].sample_population_type",
+   "code": "runs_settled",
+   "message": "'crowdworkers_online_panel' by 2 of 3 readings; also students (1)"
+  },
+  {
+   "severity": "info",
+   "path": "tasks[0].arms[3].sample_population_type",
+   "code": "runs_settled",
+   "message": "'crowdworkers_online_panel' by 2 of 3 readings; also students (1)"
+  }
+ ],
+ "stability": {
+  "run": "r2",
+  "tasks_primary": 1,
+  "tasks_run": 1,
+  "tasks_matched": 1,
+  "arms_primary": 4,
+  "arms_matched": 4,
+  "outcomes_primary": 13,
+  "outcomes_matched": 13,
+  "estimands_both": 30,
+  "estimands_only_primary": 0,
+  "estimands_only_run": 0,
+  "estimates_primary": 32,
+  "estimates_stable": 32,
+  "estimates_differ": 0,
+  "estimates_missing": 0,
+  "estimates_extra_in_run": 0,
+  "estimates_other_estimand": 0,
+  "share_unstable_estimates": 0.0,
+  "design_agreement": {
+   "study": [
+    13,
+    14
+   ],
+   "tasks": [
+    4,
+    4
+   ],
+   "arms": [
+    28,
+    32
+   ]
+  },
+  "design_majority": {
+   "runs": [
+    "r2",
+    "r3"
+   ],
+   "agree": 45,
+   "settled": 5
+  }
+ }
+}

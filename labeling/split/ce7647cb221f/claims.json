@@ -1,0 +1,477 @@
+{
+ "record_id": "ce7647cb221f",
+ "title": "Beyond Black Boxes: Designing and Testing Agentic AI Systems for Strategy",
+ "status": "done",
+ "at": "2026-11-17 13:10",
+ "model": "gemini-3.1-pro-preview",
+ "hash": "de773e57b5",
+ "usage": {
+  "input_tokens": 16233,
+  "output_tokens": 698,
+  "thinking_tokens": 8083
+ },
+ "cost": 0.137838,
+ "abstract": {
+  "source": "pdf",
+  "how": "anchored",
+  "page": 2,
+  "lines": [
+   56,
+   82
+  ],
+  "text": "Existing work on AI and strategy examines the effects of general-purpose models, implicitly assuming that strategists will use whatever tools are available and that human-AI  interaction is largely a matter of prompting, complacency, or aversion. Inspired by Herbert  Simon’s work on system architecture, we instead adopt a design view in which purposeful  AI system design and use—not mere access to generic models—can itself be a dynamic capa bility and a source of competitive advantage. Building on this perspective, we develop Aris totle, an agentic multiagent AI system for theory-based strategic decision making, and study  how it shapes strategists’ reasoning, beliefs, and strategies compared with general AI assis tance or no AI assistance. We document the design journey of Aristotle, highlighting design  choice trade-offs in strategy framework, human-AI integration, and cost, and then implement  a streamlined three-agent version suitable for experimental testing. In a randomized experi ment with 976 managers comparing this agentic AI system, general AI (GPT-4o), and a  human-only condition, we find that experienced managers achieve quality improvements  without confidence inflation, whereas highly educated managers exhibit confidence gains  without corresponding quality improvements. We establish user-system-problem fit as a core  design dimension requiring alignment between architectural complexity and practitioner  expertise. We abductively derive a five-dimensional taxonomy that maps the design space  for agentic AI systems and a methodological roadmap that enable researchers and practi tioners to experiment with, evaluate, and iteratively improve their AI system design choices. History: Accepted for the Special Issue: Can AI Do Strategy?  Open Access Statement: This work is licensed under a Creative Commons Attribution 4.0 International  License. You are free to copy, distribute, transmit and adapt this work, but you must attribute this work  as “Strategy Science. Copyright © 2026 The Author(s). https:/ /doi.org/10.1287/stsc.2025.0432, used  under a Creative Commons Attribution License: https:/ /creativecommons.org/licenses/by/4.0/.”  Funding: A. Camuffo and A. Gambardella acknowledge support from the European Research Council (ERC)  under the European Union’s Horizon 2020 Research and Innovation Programme [Grant 101021061].  Supplemental Material: The online appendix is available at https:/ /doi.org/10.1287/stsc.2025.0432. "
+ },
+ "intro": {
+  "lines": [
+   83,
+   219
+  ],
+  "pages": [
+   2,
+   3
+  ],
+  "how": "heading: 2. AI and Strategy: Literature Review",
+  "chars": 7281
+ },
+ "sentences": [
+  {
+   "id": "A1",
+   "page": 2,
+   "text": "Existing work on AI and strategy examines the effects of general-purpose models, implicitly assuming that strategists will use whatever tools are available and that human-AI interaction is largely a matter of prompting, complacency, or aversion.",
+   "kind": "background",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A2",
+   "page": 2,
+   "text": "Inspired by Herbert Simon’s work on system architecture, we instead adopt a design view in which purposeful AI system design and use—not mere access to generic models—can itself be a dynamic capa bility and a source of competitive advantage.",
+   "kind": "background",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A3",
+   "page": 2,
+   "text": "Building on this perspective, we develop Aris totle, an agentic multiagent AI system for theory-based strategic decision making, and study how it shapes strategists’ reasoning, beliefs, and strategies compared with general AI assis tance or no AI assistance.",
+   "kind": "method",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A4",
+   "page": 2,
+   "text": "We document the design journey of Aristotle, highlighting design choice trade-offs in strategy framework, human-AI integration, and cost, and then implement a streamlined three-agent version suitable for experimental testing.",
+   "kind": "method",
+   "numbers": [
+    "three-agent"
+   ],
+   "has_number": true,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A5",
+   "page": 2,
+   "text": "In a randomized experi ment with 976 managers comparing this agentic AI system, general AI (GPT-4o), and a human-only condition, we find that experienced managers achieve quality improvements without confidence inflation, whereas highly educated managers exhibit confidence gains without corresponding quality improvements.",
+   "kind": "result",
+   "numbers": [],
+   "has_number": false,
+   "intro": [
+    {
+     "id": "I26",
+     "page": 3,
+     "text": "Agentic AI does not raise expert- rated quality on average but selectively improves qual ity for experienced managers, who benefit from its theory-based scaffolding without inflation of confi dence."
+    },
+    {
+     "id": "I27",
+     "page": 3,
+     "text": "Highly educated participants (e.g., PhDs), by contrast, show larger belief updates—especially under agentic AI—without corresponding quality gains, sug gesting a potential “expertise trap” in which sophisti cated users become more confident without developing better solutions."
+    }
+   ],
+   "intro_has_number": false,
+   "note": "The number 976 is the size of the sample and is thus excluded from the numbers array per the instructions.",
+   "estimate_ids": [
+    "EST1",
+    "EST6",
+    "EST38",
+    "EST42",
+    "EST54",
+    "EST58"
+   ],
+   "coverage": "exact",
+   "why": "The claim's sample size of 976 managers is exactly matched in the number of observations (e.g., EST1). The estimates support the stated directions: agentic AI yields no average quality gain (EST6) but improves expert quality for experienced managers (EST58) with smaller/marginal confidence increases (EST54), while PhDs show large confidence gains (EST38) without significant expert quality improvements (EST42).",
+   "number_checks": [],
+   "unknown_estimate_ids": [],
+   "from_estimands": [],
+   "numbers_found": null,
+   "flag": null
+  },
+  {
+   "id": "A6",
+   "page": 2,
+   "text": "We establish user-system-problem fit as a core design dimension requiring alignment between architectural complexity and practitioner expertise.",
+   "kind": "result",
+   "numbers": [],
+   "has_number": false,
+   "intro": [
+    {
+     "id": "I22",
+     "page": 3,
+     "text": "The results reveal user-system-problem fit as a central design dimension for multiagent AI systems for strat egy."
+    },
+    {
+     "id": "I29",
+     "page": 3,
+     "text": "First, we establish user-system-problem fit as a fundamental design dimension: the architectural properties of an AI system for strategy must be matched to the strate gic challenges and to the practical domain expertise and behavioral traits of the users to avoid overconfi dence, miscalibrated reliance, and potential misuse."
+    }
+   ],
+   "intro_has_number": false,
+   "note": "Classified as a result because it is an interpretation derived from the findings, explicitly introduced as 'The results reveal...' in I22.",
+   "estimate_ids": [],
+   "coverage": "none",
+   "why": "The claim states a conceptual and qualitative conclusion ('user-system-problem fit' as a design dimension) that synthesizes the paper's broad findings, rather than a specific quantitative comparison or effect estimated in the record.",
+   "number_checks": [],
+   "unknown_estimate_ids": [],
+   "from_estimands": [],
+   "numbers_found": null,
+   "flag": null
+  },
+  {
+   "id": "A7",
+   "page": 2,
+   "text": "We abductively derive a five-dimensional taxonomy that maps the design space for agentic AI systems and a methodological roadmap that enable researchers and practi tioners to experiment with, evaluate, and iteratively improve their AI system design choices.",
+   "kind": "other",
+   "numbers": [
+    "five-dimensional"
+   ],
+   "has_number": true,
+   "intro": [],
+   "intro_has_number": false,
+   "note": "States the paper's overarching contributions (a taxonomy and methodological roadmap).",
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  }
+ ],
+ "intro_sentences": [
+  {
+   "id": "I1",
+   "page": 2,
+   "text": "Keywords: strategic decision making • artificial intelligence • agentic AI • multiagent AI systems • uncertainty • human-AI interaction 1."
+  },
+  {
+   "id": "I2",
+   "page": 2,
+   "text": "Introduction Organizations are rapidly adopting artificial intelli gence (AI) for strategic decision making."
+  },
+  {
+   "id": "I3",
+   "page": 2,
+   "text": "We lack sys tematic guidance—not only on how AI should be used but also on whether it should be purposely designed and customized."
+  },
+  {
+   "id": "I4",
+   "page": 2,
+   "text": "Most of the work in strat egy and entrepreneurship examines general-purpose models and treats human-AI interaction mainly as a problem of prompting, aversion, or complacency."
+  },
+  {
+   "id": "I5",
+   "page": 2,
+   "text": "In this sense, AI is a black-box predictor or a generic con versational assistant."
+  },
+  {
+   "id": "I6",
+   "page": 2,
+   "text": "We take a different perspective."
+  },
+  {
+   "id": "I7",
+   "page": 2,
+   "text": "We argue that the purposeful design and use of AI sys tems, rather than mere access to generic models, can potentially be a dynamic capability and a source of competitive advantage."
+  },
+  {
+   "id": "I8",
+   "page": 2,
+   "text": "In strategic decision making, what matters is not only whether AI is used but which AI system is deployed and how it scaffolds and helps human reasoning in the development of a strategy."
+  },
+  {
+   "id": "I9",
+   "page": 2,
+   "text": "Thus, the choice between general-purpose large lan guage models (LLMs) and purposely designed agentic AI systems is itself a strategic decision that shapes how managers decide under uncertainty."
+  },
+  {
+   "id": "I10",
+   "page": 2,
+   "text": "The architecture of complexity (Simon 1962 ) offers a foundation for designing AI systems (Dehghani and Levin 2024 , Miehling et al. 2025 )."
+  },
+  {
+   "id": "I11",
+   "page": 2,
+   "text": "Effective AI systems for strategy should be hierarchical and nearly decom posable, built around stable intermediate artifacts, and constructed so that both internal evolution and 137 STRATEGY SCIENCE Vol. 11, No. 1, March 2026, pp.  137–156 ISSN 2333-2050 (print), ISSN 2333-2077 (online) https://pubsonline.informs.org/journal/stsc"
+  },
+  {
+   "id": "I12",
+   "page": 3,
+   "text": "external explanations and representations remain tractable for boundedly rational decision makers (Ethiraj and Levinthal 2004 , Csaszar et al. 2024b , Gurzick et al. 2026 )."
+  },
+  {
+   "id": "I13",
+   "page": 3,
+   "text": "Consistent with the emerging conceptualization of organizations as artificial intelli gences that encode specific choices about representa tions, search, and aggregation (Csaszar and Steinberger 2022 ), we take this design perspective seriously and ask: how should AI systems for strategy be designed, and how do different AI architectures affect strategic theorizing?"
+  },
+  {
+   "id": "I14",
+   "page": 3,
+   "text": "Keeping general AI—broadly capable LLMs accessed through standard chat interfaces—as the counterfactual, we focus on designing and testing agentic AI—multiagent systems that structure strategic thinking through specialized roles, coordination mecha nisms, and explicit cognitive frameworks."
+  },
+  {
+   "id": "I15",
+   "page": 3,
+   "text": "To investigate these questions, we develop Aristotle, a multiagent AI system for strategic decision making."
+  },
+  {
+   "id": "I16",
+   "page": 3,
+   "text": "We document its design journey around three foundational choices: first, the selection of a strategy framework: Aris totle embodies a theory-based framework (Camuffo et al. 2024 ), rather than, for example, a resource-based frame work, that structures how users formulate, test, and refine causal theories of value; second, the positioning of the system on the automation-augmentation spectrum: Aristotle is designed to augment strategists rather than replace them and therefore operates in “copilot” mode rather than “tool-only” or “autopilot” mode; third, resource constraints: Aristotle takes into account effi ciency considerations."
+  },
+  {
+   "id": "I17",
+   "page": 3,
+   "text": "Together, these choices lead to a specific agentic AI system for strategy."
+  },
+  {
+   "id": "I18",
+   "page": 3,
+   "text": "To understand whether Aristotle works and how it works relative to general AI, we conducted a random ized controlled trial (RCT) that compares its effects on the beliefs, quality of the theory, and confidence and ori entation of decision makers toward AI with those of general AI assistance and no AI assistance."
+  },
+  {
+   "id": "I19",
+   "page": 3,
+   "text": "To make the test both rigorous and potentially revelatory, we design a “biased” “high-bar” experiment (Gans 2023 ) using a “minimum viable” version of Aristotle—a stripped- down system with only three of the original 10 agents."
+  },
+  {
+   "id": "I20",
+   "page": 3,
+   "text": "We recruit 976 managers on Prolific to solve a strategic challenge and randomly assign them to one of three con ditions: (1) human only (no AI assistance), (2) general AI assistance (GPT-4o accessed via a standard chat inter face), or (3) theory-based agentic AI assistance (the three-assistant version of Aristotle)."
+  },
+  {
+   "id": "I21",
+   "page": 3,
+   "text": "All participants first learn a common theory-based decision framework and then develop and revise a theory of value."
+  },
+  {
+   "id": "I22",
+   "page": 3,
+   "text": "The results reveal user-system-problem fit as a central design dimension for multiagent AI systems for strat egy."
+  },
+  {
+   "id": "I23",
+   "page": 3,
+   "text": "Relative to the human-only condition, both AI conditions strengthen beliefs: participants revise their theories upward in expected success and report higher confidence."
+  },
+  {
+   "id": "I24",
+   "page": 3,
+   "text": "However, improvements in theory quality are heterogeneous."
+  },
+  {
+   "id": "I25",
+   "page": 3,
+   "text": "General AI produces modest but reliable gains in expert-rated quality and probability of success on average."
+  },
+  {
+   "id": "I26",
+   "page": 3,
+   "text": "Agentic AI does not raise expert- rated quality on average but selectively improves qual ity for experienced managers, who benefit from its theory-based scaffolding without inflation of confi dence."
+  },
+  {
+   "id": "I27",
+   "page": 3,
+   "text": "Highly educated participants (e.g., PhDs), by contrast, show larger belief updates—especially under agentic AI—without corresponding quality gains, sug gesting a potential “expertise trap” in which sophisti cated users become more confident without developing better solutions."
+  },
+  {
+   "id": "I28",
+   "page": 3,
+   "text": "Building on this design journey and experimental evidence, we make three contributions."
+  },
+  {
+   "id": "I29",
+   "page": 3,
+   "text": "First, we establish user-system-problem fit as a fundamental design dimension: the architectural properties of an AI system for strategy must be matched to the strate gic challenges and to the practical domain expertise and behavioral traits of the users to avoid overconfi dence, miscalibrated reliance, and potential misuse."
+  },
+  {
+   "id": "I30",
+   "page": 3,
+   "text": "Second, we develop a five-dimensional taxonomy— spanning orchestration paradigm, agent architecture, task decomposition, human integration mode, and evaluation mechanisms—that maps the design space for such systems."
+  },
+  {
+   "id": "I31",
+   "page": 3,
+   "text": "Third, we provide a methodological roadmap that records design decisions, constraints, and evaluation strategies, allowing researchers and practitioners to move beyond one-shot comparisons with general AI toward systematic experimentation and iterative improvement in AI systems for strategy."
+  },
+  {
+   "id": "I32",
+   "page": 3,
+   "text": "The paper proceeds as follows."
+  },
+  {
+   "id": "I33",
+   "page": 3,
+   "text": "Section 2 reviews research on AI and strategy, highlights the predominant focus on general-purpose models, and motivates our design-centric perspective."
+  },
+  {
+   "id": "I34",
+   "page": 3,
+   "text": "Section 3 develops our frame work for designing AI systems for strategy and clarifies the distinction between general and theory-based agentic AI."
+  },
+  {
+   "id": "I35",
+   "page": 3,
+   "text": "Section 4 presents Aristotle and its streamlined experi mental implementation."
+  },
+  {
+   "id": "I36",
+   "page": 3,
+   "text": "Section 5 describes the random ized experiment and measurement strategy."
+  },
+  {
+   "id": "I37",
+   "page": 3,
+   "text": "Section 6 reports the main experimental findings, including hetero geneous effects across user types."
+  },
+  {
+   "id": "I38",
+   "page": 3,
+   "text": "Section 7 discusses the findings and their implications, formalizes our design insights into a five-dimensional taxonomy, summarizes contributions and limitations, outlines a future research agenda, and concludes."
+  }
+ ],
+ "estimates_claimed": {
+  "EST1": [
+   "A5"
+  ],
+  "EST6": [
+   "A5"
+  ],
+  "EST38": [
+   "A5"
+  ],
+  "EST42": [
+   "A5"
+  ],
+  "EST54": [
+   "A5"
+  ],
+  "EST58": [
+   "A5"
+  ]
+ },
+ "main_unclaimed": [
+  "EST2",
+  "EST3",
+  "EST4",
+  "EST5",
+  "EST7",
+  "EST8",
+  "EST9",
+  "EST10",
+  "EST11",
+  "EST12",
+  "EST13",
+  "EST14",
+  "EST15",
+  "EST16",
+  "EST17",
+  "EST18",
+  "EST19",
+  "EST20",
+  "EST21",
+  "EST22",
+  "EST23",
+  "EST24",
+  "EST25",
+  "EST26",
+  "EST27",
+  "EST28",
+  "EST29",
+  "EST30",
+  "EST31",
+  "EST32",
+  "EST33",
+  "EST34",
+  "EST35",
+  "EST36",
+  "EST37",
+  "EST39",
+  "EST40",
+  "EST41",
+  "EST43",
+  "EST44",
+  "EST45",
+  "EST46",
+  "EST47",
+  "EST48",
+  "EST49",
+  "EST50",
+  "EST51",
+  "EST52",
+  "EST53",
+  "EST55",
+  "EST56",
+  "EST57",
+  "EST59",
+  "EST60",
+  "EST61",
+  "EST62",
+  "EST63",
+  "EST64",
+  "EST65",
+  "EST66",
+  "EST67",
+  "EST68",
+  "EST69",
+  "EST70",
+  "EST71"
+ ],
+ "counts": {
+  "sentences": 7,
+  "results": 2,
+  "with_number": 0,
+  "without_number": 2,
+  "intro_gives_number": 0,
+  "restated": 2,
+  "exact": 1,
+  "consistent": 0,
+  "partial": 0,
+  "none": 1,
+  "numbers_stated": 0,
+  "numbers_found": 0
+ }
+}

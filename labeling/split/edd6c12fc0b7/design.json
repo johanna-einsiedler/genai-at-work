@@ -1,0 +1,2110 @@
+{
+ "study": {
+  "scale": {
+   "value": "micro",
+   "quote": "we examine individual-level behavioral variation by identifying distinct contributor profiles.",
+   "page": 70,
+   "_check": "page"
+  },
+  "research_design": {
+   "value": "online_rct",
+   "quote": "Participants were recruited through Prolific... Randomization and task flow were implemented using the Empirica experimental platform",
+   "page": 46,
+   "proposed": null,
+   "_check": "fragments"
+  },
+  "identification_strategy": {
+   "value": "random_assignment",
+   "quote": "The order of these conditions was randomized and counterbalanced across participants",
+   "page": 47,
+   "proposed": null,
+   "_check": "page"
+  },
+  "experimental_design": {
+   "value": "within_person",
+   "quote": "Participants completed all three human-involved conditions (within-subject), and were randomly assigned to one of the three models (between-subjects).",
+   "page": 41,
+   "_check": "page"
+  },
+  "unit_of_analysis": {
+   "value": "individual",
+   "quote": "To account for repeated measures and individual-level heterogeneity arising from multiple observations per participant, all models included a random intercept for participants.",
+   "page": 50,
+   "proposed": null,
+   "_check": "page"
+  },
+  "data_source": {
+   "value": [
+    "experimental_data",
+    "online_platform_data"
+   ],
+   "quote": "Participants were recruited through Prolific... We used the public Stack Exchange API v2.3 to collect user and activity data.",
+   "page": 46,
+   "proposed": null,
+   "_check": "fragments"
+  },
+  "period_start_year": {
+   "value": 2020,
+   "quote": "between September 1, 2020 and November 30, 2022",
+   "page": 76,
+   "_check": "page"
+  },
+  "period_start_month": 9,
+  "period_end_year": {
+   "value": 2022,
+   "quote": "between September 1, 2020 and November 30, 2022",
+   "page": 76,
+   "_check": "page"
+  },
+  "period_end_month": 11,
+  "sample_size": {
+   "value": 367,
+   "quote": "This resulted in a final sample of 367 valid participants.",
+   "page": 55,
+   "_check": "page"
+  },
+  "preregistered": {
+   "value": "yes",
+   "quote": "The experimental design and analysis plan were pre-registered at AsPredicted #237080.",
+   "page": 47,
+   "_check": "page"
+  },
+  "incentivized": {
+   "value": "yes",
+   "quote": "In addition, participants could earn a bonus payment of up to $6 based on how quickly they completed each task, conditional on producing a good story",
+   "page": 48,
+   "_check": "page"
+  },
+  "focus_topic": {
+   "value": "substitute_complement",
+   "quote": "how does the value of human–AI collaboration change as these systems become more capable?",
+   "page": 42,
+   "proposed": null,
+   "_check": "page"
+  },
+  "focus_topic_secondary": {
+   "value": [
+    "productivity"
+   ],
+   "quote": "demonstrates the value of human–AI synergy: a collaborative approach outperforms humans alone, with the Selection condition matching human-only writing quality while substantially improving efficiency",
+   "page": 42,
+   "proposed": null,
+   "model_quote": "demonstrate the value of human–AI synergy: a collaborative approach outperforms humans alone, with the Selection condition matching human-only writing quality while substantially improving efficiency.",
+   "_check": "snapped"
+  },
+  "focus_dimension": {
+   "value": [
+    "supply"
+   ],
+   "quote": "we examine individual-level behavioral variation by identifying distinct contributor profiles.",
+   "page": 70,
+   "_check": "page"
+  },
+  "study_notes": "The paper comprises three separate essays: an AI-only forecasting evaluation, an online RCT comparing humans/AI for creative writing, and an observational DiD study on Stack Overflow users post-ChatGPT. Variables for the study's overall design reflect the online RCT (Essay 2), which evaluates humans using AI for a work outcome.",
+  "confidence": {
+   "design": {
+    "level": "high",
+    "notes": "Study designs are clearly described in separate chapters."
+   }
+  }
+ },
+ "tasks": [
+  {
+   "task_id": "T1",
+   "task_name": "Forecasting the outcome of prediction markets",
+   "task_label": {
+    "value": "forecasting",
+    "quote": "evaluate the forecasting abilities of LLMs",
+    "page": 18,
+    "proposed": null,
+    "_check": "page"
+   },
+   "soc_major_group": {
+    "value": "not_applicable",
+    "quote": "collection of 534 forecasting events retrieved from Kalshi",
+    "page": 23,
+    "_check": "page"
+   },
+   "task_structure": {
+    "value": "closed",
+    "quote": "All events in the collection consist of binary questions, with responses limited to “Yes” or “No.”",
+    "page": 23,
+    "_check": "page"
+   },
+   "task_embodiment": {
+    "value": "remote",
+    "quote": "evaluate models whose knowledge cutoff precedes the forecasting event",
+    "page": 16,
+    "_check": "page"
+   },
+   "knowledge_education": {
+    "value": "General knowledge to forecast future real-world events based on provided summarized context search snapshots.",
+    "quote": "make the best possible prediction for whether each of these markets will resolve to Yes",
+    "page": 38,
+    "_check": "page"
+   },
+   "goal_path_specification": {
+    "value": "The model has to output a probability prediction of whether the event will occur.",
+    "quote": "Format your prediction as a JSON object... a probability between 0 and 1, inclusive.",
+    "page": 39,
+    "_check": "fragments"
+   },
+   "interdependence": {
+    "value": "Each forecasting question is assessed independently based on the prompt without interactive human feedback.",
+    "quote": "To generate a forecast, a model can be prompted to make a prediction about a single option",
+    "page": 16,
+    "_check": "page"
+   },
+   "resources_context": {
+    "value": "Static context snapshots from contemporaneous web search results provided alongside the question.",
+    "quote": "providing models access to event-relevant information without temporal contamination",
+    "page": 16,
+    "model_quote": "provide models access to event-relevant information without temporal contamination.",
+    "_check": "snapped"
+   },
+   "task_notes": "AI-only forecasting task comparing prompt strategies and models.",
+   "arms": [
+    {
+     "arm_id": "C",
+     "arm_label": "GPT-4o",
+     "is_baseline": true,
+     "control_type": {
+      "value": "other_ai",
+      "quote": "we used the gpt-5-2025-08-07 and gpt-4o-2024-08-06 snapshots",
+      "page": 29,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "questions corresponding to 407 unique events",
+      "quote": "draws on 1,126 questions corresponding to 407 unique events",
+      "page": 29,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "other",
+      "quote": "collection of 534 forecasting events retrieved from Kalshi, along with corresponding context",
+      "page": 23,
+      "proposed": "prediction market questions",
+      "model_quote": "collection of 534 forecasting events retrieved from Kalshi, a leading prediction market",
+      "_check": "snapped"
+     },
+     "sample_expertise": {
+      "value": "not_applicable",
+      "quote": "events sourced from Kalshi, a leading prediction market",
+      "page": 23,
+      "model_quote": "events retrieved from Kalshi, a leading prediction market",
+      "_check": "snapped"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "subset of 454 events in our collection",
+      "page": 31,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "online, unspecified"
+      ],
+      "quote": "events sourced from Kalshi, a leading prediction market",
+      "page": 23,
+      "model_quote": "retrieved from Kalshi, a leading prediction market",
+      "_check": "snapped"
+     },
+     "n_arm": {
+      "value": 1126,
+      "quote": "1,126 questions corresponding to 407 unique events",
+      "page": 29
+     },
+     "arm_description": {
+      "value": "Prediction using the GPT-4o model.",
+      "quote": "we used the gpt-5-2025-08-07 and gpt-4o-2024-08-06 snapshots.",
+      "page": 29
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "GPT-4o",
+      "quote": "we used thegpt-5-2025-08-07 and gpt-4o-2024-08-06 snapshots",
+      "page": 29,
+      "model_quote": "specifically the gpt-5-2025-08-07 and gpt-4o-2024-08-06 snapshots",
+      "_check": "snapped"
+     },
+     "ai_role": {
+      "value": "ai_only",
+      "quote": "evaluate models whose knowledge cutoff precedes the forecasting event",
+      "page": 16,
+      "proposed": null,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "without tool calling",
+      "page": 35,
+      "_check": "not_found"
+     },
+     "ai_measure": {
+      "value": "experimental_access",
+      "quote": "we used the gpt-5-2025-08-07 and gpt-4o-2024-08-06 snapshots.",
+      "page": 29,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Clearly described as automated inference."
+      }
+     }
+    },
+    {
+     "arm_id": "T1",
+     "arm_label": "GPT-5",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "",
+      "page": 29,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "questions corresponding to 407 unique events",
+      "quote": "draws on 1,126 questions corresponding to 407 unique events",
+      "page": 29,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "other",
+      "quote": "collection of 534 forecasting events retrieved from Kalshi, along with corresponding context",
+      "page": 23,
+      "proposed": "prediction market questions",
+      "model_quote": "collection of 534 forecasting events retrieved from Kalshi, a leading prediction market",
+      "_check": "snapped"
+     },
+     "sample_expertise": {
+      "value": "not_applicable",
+      "quote": "events retrieved from Kalshi",
+      "page": 23,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "subset of 454 events",
+      "page": 31,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "online, unspecified"
+      ],
+      "quote": "retrieved from Kalshi",
+      "page": 23,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": 1126,
+      "quote": "1,126 questions corresponding to 407 unique events",
+      "page": 29
+     },
+     "arm_description": {
+      "value": "Prediction using the GPT-5 model.",
+      "quote": "we used the gpt-5-2025-08-07",
+      "page": 29
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "GPT-5",
+      "quote": "gpt-5-2025-08-07",
+      "page": 29,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "ai_only",
+      "quote": "evaluate models whose knowledge cutoff precedes the forecasting event",
+      "page": 16,
+      "proposed": null,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "without tool calling",
+      "page": 35,
+      "_check": "not_found"
+     },
+     "ai_measure": {
+      "value": "experimental_access",
+      "quote": "we used the gpt-5-2025-08-07",
+      "page": 29,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Clearly described as AI-only prediction."
+      }
+     }
+    },
+    {
+     "arm_id": "C2",
+     "arm_label": "Event-level prompting",
+     "is_baseline": true,
+     "control_type": {
+      "value": "other_ai",
+      "quote": "we compare the impact of event-level prompting... versus market-level prompting",
+      "page": 28,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "questions corresponding to 407 unique events",
+      "quote": "draws on 1,126 questions corresponding to 407 unique events",
+      "page": 29,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "other",
+      "quote": "forecasting events retrieved from Kalshi",
+      "page": 23,
+      "proposed": "prediction market questions",
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "not_applicable",
+      "quote": "forecasting events retrieved from Kalshi",
+      "page": 23,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "subset of 454 events in our collection",
+      "page": 31,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "online, unspecified"
+      ],
+      "quote": "retrieved from Kalshi",
+      "page": 23,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": 1126,
+      "quote": "1,126 questions",
+      "page": 29
+     },
+     "arm_description": {
+      "value": "Providing models with context covering all options in a market.",
+      "quote": "event-level prompting incorporates the broader context of the entire event, including the event title... and the metadata for all associated markets",
+      "page": 29
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "GPT-4o and GPT-5",
+      "quote": "we used the gpt-5-2025-08-07 and gpt-4o-2024-08-06 snapshots.",
+      "page": 29,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "ai_only",
+      "quote": "evaluate models whose knowledge cutoff precedes the forecasting event",
+      "page": 16,
+      "proposed": null,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "without tool calling",
+      "page": 35,
+      "_check": "not_found"
+     },
+     "ai_measure": {
+      "value": "experimental_access",
+      "quote": "event-level prompting incorporates the broader context",
+      "page": 29,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Prompting strategy baseline."
+      }
+     }
+    },
+    {
+     "arm_id": "T2",
+     "arm_label": "Market-level prompting",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "",
+      "page": 29,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "questions corresponding to 407 unique events",
+      "quote": "draws on 1,126 questions",
+      "page": 29,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "other",
+      "quote": "forecasting events retrieved from Kalshi",
+      "page": 23,
+      "proposed": "prediction market questions",
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "not_applicable",
+      "quote": "forecasting events retrieved from Kalshi",
+      "page": 23,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "subset of 454 events in our collection",
+      "page": 31,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "online, unspecified"
+      ],
+      "quote": "retrieved from Kalshi",
+      "page": 23,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": 1126,
+      "quote": "1,126 questions",
+      "page": 29
+     },
+     "arm_description": {
+      "value": "Providing models with context for only one market option.",
+      "quote": "Market-level prompting includes only the metadata for a single market, such as the specific market question",
+      "page": 29
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "GPT-4o and GPT-5",
+      "quote": "we used the gpt-5-2025-08-07 and gpt-4o-2024-08-06 snapshots.",
+      "page": 29,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "ai_only",
+      "quote": "evaluate models whose knowledge cutoff precedes the forecasting event",
+      "page": 16,
+      "proposed": null,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "without tool calling",
+      "page": 35,
+      "_check": "not_found"
+     },
+     "ai_measure": {
+      "value": "experimental_access",
+      "quote": "Market-level prompting includes only the metadata for a single market",
+      "page": 29,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Prompting strategy."
+      }
+     }
+    },
+    {
+     "arm_id": "C3",
+     "arm_label": "With context snapshots",
+     "is_baseline": true,
+     "control_type": {
+      "value": "other_ai",
+      "quote": "with and without the inclusion of context snapshots",
+      "page": 29,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "questions corresponding to 407 unique events",
+      "quote": "1,126 questions corresponding to 407 unique events",
+      "page": 29,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "other",
+      "quote": "forecasting events retrieved from Kalshi",
+      "page": 23,
+      "proposed": "prediction market questions",
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "not_applicable",
+      "quote": "forecasting events retrieved from Kalshi",
+      "page": 23,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "subset of 454 events in our collection",
+      "page": 31,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "online, unspecified"
+      ],
+      "quote": "retrieved from Kalshi",
+      "page": 23,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": 1126,
+      "quote": "1,126 questions",
+      "page": 29
+     },
+     "arm_description": {
+      "value": "Predicting with the inclusion of context snapshots.",
+      "quote": "with and without the inclusion of context snapshots",
+      "page": 29
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "GPT-4o and GPT-5",
+      "quote": "we used the gpt-5-2025-08-07 and gpt-4o-2024-08-06 snapshots.",
+      "page": 29,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "ai_only",
+      "quote": "evaluate models whose knowledge cutoff precedes the forecasting event",
+      "page": 16,
+      "proposed": null,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "without tool calling",
+      "page": 35,
+      "_check": "not_found"
+     },
+     "ai_measure": {
+      "value": "experimental_access",
+      "quote": "with and without the inclusion of context snapshots",
+      "page": 29,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Context strategy baseline."
+      }
+     }
+    },
+    {
+     "arm_id": "T3",
+     "arm_label": "Without context snapshots",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "",
+      "page": 29,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "questions corresponding to 407 unique events",
+      "quote": "1,126 questions corresponding to 407 unique events",
+      "page": 29,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "other",
+      "quote": "forecasting events retrieved from Kalshi",
+      "page": 23,
+      "proposed": "prediction market questions",
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "not_applicable",
+      "quote": "forecasting events retrieved from Kalshi",
+      "page": 23,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "subset of 454 events in our collection",
+      "page": 31,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "online, unspecified"
+      ],
+      "quote": "retrieved from Kalshi",
+      "page": 23,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": 1126,
+      "quote": "1,126 questions",
+      "page": 29
+     },
+     "arm_description": {
+      "value": "Predicting without the inclusion of context snapshots.",
+      "quote": "The version without context snapshots is identical, except that the research report content is omitted.",
+      "page": 38
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "GPT-4o and GPT-5",
+      "quote": "we used the gpt-5-2025-08-07 and gpt-4o-2024-08-06 snapshots.",
+      "page": 29,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "ai_only",
+      "quote": "evaluate models whose knowledge cutoff precedes the forecasting event",
+      "page": 16,
+      "proposed": null,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "without tool calling",
+      "page": 35,
+      "_check": "not_found"
+     },
+     "ai_measure": {
+      "value": "experimental_access",
+      "quote": "without the inclusion of context snapshots",
+      "page": 29,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Context strategy."
+      }
+     }
+    }
+   ],
+   "confidence": {
+    "task": {
+     "level": "high",
+     "notes": "Clearly described AI-only task."
+    },
+    "complexity": {
+     "level": "high",
+     "notes": "Inference task using closed LLM questions."
+    }
+   }
+  },
+  {
+   "task_id": "T2",
+   "task_name": "Forecasting with single vs ensemble context snapshots",
+   "task_label": {
+    "value": "forecasting",
+    "quote": "explore this direction by examining how ensembling summarized context... may affect the forecasting performance of language models",
+    "page": 30,
+    "proposed": null,
+    "_check": "fragments"
+   },
+   "soc_major_group": {
+    "value": "not_applicable",
+    "quote": "sample of 1,082 questions associated with 395 distinct events",
+    "page": 31,
+    "_check": "page"
+   },
+   "task_structure": {
+    "value": "closed",
+    "quote": "Since our forecasting questions are binary, we evaluate performance using the Brier score",
+    "page": 28,
+    "_check": "page"
+   },
+   "task_embodiment": {
+    "value": "remote",
+    "quote": "evaluate models whose knowledge cutoff precedes the forecasting event",
+    "page": 16,
+    "_check": "page"
+   },
+   "knowledge_education": {
+    "value": "General knowledge to forecast future real-world events based on single or ensembled web search snapshots.",
+    "quote": "make the best possible prediction for whether each of these markets will resolve to Yes",
+    "page": 38,
+    "_check": "page"
+   },
+   "goal_path_specification": {
+    "value": "The model has to output a probability prediction of whether the event will occur.",
+    "quote": "Format your predictions as a JSON array of objects... a probability between 0 and 1, inclusive.",
+    "page": 40,
+    "_check": "fragments"
+   },
+   "interdependence": {
+    "value": "Each forecasting question is assessed independently based on the prompt.",
+    "quote": "compare LLM forecasting performance when the model is conditioned on a single snapshot versus multiple snapshots",
+    "page": 30,
+    "model_quote": "comparing LLM forecasting performance when the model is conditioned on a single snapshot versus multiple snapshots",
+    "_check": "snapped"
+   },
+   "resources_context": {
+    "value": "Static context snapshots from contemporaneous web search results provided alongside the question.",
+    "quote": "compare LLM forecasting performance when the model is conditioned on a single snapshot versus multiple snapshots",
+    "page": 30,
+    "_check": "page"
+   },
+   "task_notes": "AI-only context ensembling effect.",
+   "arms": [
+    {
+     "arm_id": "C4",
+     "arm_label": "Single context snapshot",
+     "is_baseline": true,
+     "control_type": {
+      "value": "other_ai",
+      "quote": "“No ensemble”, where only one context snapshot is provided.",
+      "page": 30,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "questions associated with 395 distinct events",
+      "quote": "sample of 1,082 questions associated with 395 distinct events",
+      "page": 31,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "other",
+      "quote": "forecasting events retrieved from Kalshi",
+      "page": 23,
+      "proposed": "prediction market questions",
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "not_applicable",
+      "quote": "forecasting events retrieved from Kalshi",
+      "page": 23,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "subset of 454 events in our collection that have at least three context snapshots.",
+      "page": 31,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "online, unspecified"
+      ],
+      "quote": "retrieved from Kalshi",
+      "page": 23,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": 1082,
+      "quote": "sample of 1,082 questions",
+      "page": 31
+     },
+     "arm_description": {
+      "value": "Prompting with a single context snapshot.",
+      "quote": "“No ensemble”, where only one context snapshot is provided.",
+      "page": 30
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "GPT-5",
+      "quote": "gpt-5-2025-08-07 snapshot.",
+      "page": 30,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "ai_only",
+      "quote": "evaluate models whose knowledge cutoff precedes the forecasting event",
+      "page": 16,
+      "proposed": null,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "without tool calling",
+      "page": 35,
+      "_check": "not_found"
+     },
+     "ai_measure": {
+      "value": "experimental_access",
+      "quote": "only one context snapshot is provided.",
+      "page": 30,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Context ensembling baseline."
+      }
+     }
+    },
+    {
+     "arm_id": "T4",
+     "arm_label": "Ensemble of context snapshots",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "",
+      "page": 30,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "questions associated with 395 distinct events",
+      "quote": "sample of 1,082 questions",
+      "page": 31,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "other",
+      "quote": "forecasting events retrieved from Kalshi",
+      "page": 23,
+      "proposed": "prediction market questions",
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "not_applicable",
+      "quote": "forecasting events retrieved from Kalshi",
+      "page": 23,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "subset of 454 events in our collection that have at least three context snapshots.",
+      "page": 31,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "online, unspecified"
+      ],
+      "quote": "retrieved from Kalshi",
+      "page": 23,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": 1082,
+      "quote": "sample of 1,082 questions",
+      "page": 31
+     },
+     "arm_description": {
+      "value": "Prompting with an ensemble of exactly three context snapshots.",
+      "quote": "“Ensemble”, where the LLM receives an ensemble of exactly three context snapshots",
+      "page": 30
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "GPT-5",
+      "quote": "gpt-5-2025-08-07 snapshot.",
+      "page": 30,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "ai_only",
+      "quote": "evaluate models whose knowledge cutoff precedes the forecasting event",
+      "page": 16,
+      "proposed": null,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "without tool calling",
+      "page": 35,
+      "_check": "not_found"
+     },
+     "ai_measure": {
+      "value": "experimental_access",
+      "quote": "LLM receives an ensemble of exactly three context snapshots",
+      "page": 30,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Context ensembling condition."
+      }
+     }
+    }
+   ],
+   "confidence": {
+    "task": {
+     "level": "high",
+     "notes": "Clearly described AI-only task."
+    },
+    "complexity": {
+     "level": "high",
+     "notes": "Inference task using closed LLM questions."
+    }
+   }
+  },
+  {
+   "task_id": "T3",
+   "task_name": "Writing a short romance story",
+   "task_label": {
+    "value": "writing",
+    "quote": "we provide an empirical instantiation through the case of short story writing... We focus on romance stories",
+    "page": 42,
+    "proposed": null,
+    "_check": "fragments"
+   },
+   "soc_major_group": {
+    "value": "27",
+    "quote": "a creative task that demands both efficiency and quality",
+    "page": 42,
+    "_check": "page"
+   },
+   "task_structure": {
+    "value": "open_ended",
+    "quote": "Story quality was evaluated using an LLM-as-a-judge... Stories were assigned scalar scores on a 0–100 scale",
+    "page": 49,
+    "_check": "fragments"
+   },
+   "task_embodiment": {
+    "value": "remote",
+    "quote": "Participants were recruited through Prolific.",
+    "page": 46,
+    "_check": "page"
+   },
+   "knowledge_education": {
+    "value": "Participants needed basic literacy and familiarity with fiction/romance writing conventions to produce a 150-250 word story.",
+    "quote": "assessing their general writing capability, fiction writing capability, experience with writing in general, and experience with fiction writing",
+    "page": 47,
+    "_check": "page"
+   },
+   "goal_path_specification": {
+    "value": "Write, revise, or select a short romance story that meets specific quality criteria.",
+    "quote": "A story can be considered good when it satisfies the following four conditions... story elements... romance story... coherent... readers would generally like this story",
+    "page": 65,
+    "_check": "not_found"
+   },
+   "interdependence": {
+    "value": "Writing a short story is a single continuous task with no external feedback during the process.",
+    "quote": "Participants wrote a short romance story entirely from scratch.",
+    "page": 47,
+    "_check": "page"
+   },
+   "resources_context": {
+    "value": "No external resources were provided other than the task instructions and quality criteria.",
+    "quote": "The criteria then remained available throughout the experiment in all conditions, so participants could refer back to them at any time.",
+    "page": 51,
+    "_check": "page"
+   },
+   "task_notes": "Participants completed 3 conditions within-subject and were assigned 1 of 3 AI models between-subject.",
+   "arms": [
+    {
+     "arm_id": "C5",
+     "arm_label": "Writing",
+     "is_baseline": true,
+     "control_type": {
+      "value": "no_ai_concurrent",
+      "quote": "Writing condition: Participants wrote a short romance story entirely from scratch.",
+      "page": 47,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "Participants recruited through Prolific",
+      "quote": "Participants were recruited through Prolific.",
+      "page": 46,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "crowdworkers_online_panel",
+      "quote": "Participants were recruited through Prolific.",
+      "page": 46,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "novice",
+      "quote": "Participants were recruited through Prolific. Eligible participants were between 18 and 50 years old",
+      "page": 46,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "final sample of 367 valid participants.",
+      "page": 55,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "United States",
+       "United Kingdom"
+      ],
+      "quote": "resided in the United States or the United Kingdom",
+      "page": 46,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": 367,
+      "quote": "final sample of 367 valid participants.",
+      "page": 55
+     },
+     "arm_description": {
+      "value": "Writing a short romance story from scratch.",
+      "quote": "Writing condition: Participants wrote a short romance story entirely from scratch.",
+      "page": 47
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": null,
+      "quote": "",
+      "page": 47
+     },
+     "ai_role": {
+      "value": "none",
+      "quote": "Participants wrote a short romance story entirely from scratch.",
+      "page": 47,
+      "proposed": null,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": null,
+      "quote": "",
+      "page": 47
+     },
+     "ai_measure": {
+      "value": null,
+      "quote": "",
+      "page": 47
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "No AI concurrent baseline clearly described."
+      }
+     }
+    },
+    {
+     "arm_id": "T5",
+     "arm_label": "Revision (GPT-2)",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "",
+      "page": 47,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "Participants recruited through Prolific",
+      "quote": "Participants were recruited through Prolific.",
+      "page": 46,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "crowdworkers_online_panel",
+      "quote": "Participants were recruited through Prolific.",
+      "page": 46,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "novice",
+      "quote": "Participants were recruited through Prolific.",
+      "page": 46,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "final sample of 367 valid participants.",
+      "page": 55,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "United States",
+       "United Kingdom"
+      ],
+      "quote": "resided in the United States or the United Kingdom",
+      "page": 46,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": 125,
+      "quote": "N(obs / subjects) ... 125",
+      "page": 57
+     },
+     "arm_description": {
+      "value": "Revising a GPT-2 generated story draft.",
+      "quote": "They selected one draft and revised it to complete the story.",
+      "page": 47
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "GPT-2",
+      "quote": "GPT-2, GPT-3, and GPT-4—were used to generate stories",
+      "page": 48,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "human_review",
+      "quote": "They selected one draft and revised it to complete the story.",
+      "page": 47,
+      "proposed": null,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "generate a new story in the same style",
+      "page": 48,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "experimental_access",
+      "quote": "Participants were shown 10 short romance story drafts generated by an AI system.",
+      "page": 47,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Experimental condition details clearly outlined."
+      }
+     }
+    },
+    {
+     "arm_id": "T6",
+     "arm_label": "Selection (GPT-2)",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "",
+      "page": 47,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "Participants recruited through Prolific",
+      "quote": "Participants were recruited through Prolific.",
+      "page": 46,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "crowdworkers_online_panel",
+      "quote": "Participants were recruited through Prolific.",
+      "page": 46,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "novice",
+      "quote": "Participants were recruited through Prolific.",
+      "page": 46,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "final sample of 367 valid participants.",
+      "page": 55,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "United States",
+       "United Kingdom"
+      ],
+      "quote": "resided in the United States or the United Kingdom",
+      "page": 46,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": 125,
+      "quote": "N(obs / subjects) ... 125",
+      "page": 57
+     },
+     "arm_description": {
+      "value": "Selecting a GPT-2 generated story draft without making any revisions.",
+      "quote": "asked to select one that they judged to be of sufficiently high quality, without making any revisions.",
+      "page": 47
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "GPT-2",
+      "quote": "GPT-2, GPT-3, and GPT-4—were used to generate stories",
+      "page": 48,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "human_review",
+      "quote": "asked to select one that they judged to be of sufficiently high quality",
+      "page": 47,
+      "proposed": null,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "generate a new story in the same style",
+      "page": 48,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "experimental_access",
+      "quote": "Participants were shown 10 AI-generated short romance story drafts and were asked to select one",
+      "page": 47,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Experimental condition details clearly outlined."
+      }
+     }
+    },
+    {
+     "arm_id": "T7",
+     "arm_label": "Computer (GPT-2)",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "",
+      "page": 47,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "GPT-2 model runs",
+      "quote": "Computer condition consisted of 60 stories, with 20 stories generated by each of the three models.",
+      "page": 48,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "not_applicable",
+      "quote": "Computer condition, which were not associated with a human participant",
+      "page": 50,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "not_applicable",
+      "quote": "Computer condition, which were not associated with a human participant",
+      "page": 50,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "20 stories generated by each of the three models",
+      "page": 48,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "online, unspecified"
+      ],
+      "quote": "Computer condition was included, in which the AI system generated short romance stories independently",
+      "page": 47,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": 20,
+      "quote": "Computer condition consisted of 60 stories, with 20 stories generated by each of the three models.",
+      "page": 48
+     },
+     "arm_description": {
+      "value": "GPT-2 generating stories independently.",
+      "quote": "Computer condition was included, in which the AI system generated short romance stories independently, without any human intervention.",
+      "page": 47
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "GPT-2",
+      "quote": "Computer condition consisted of 60 stories, with 20 stories generated by each of the three models.",
+      "page": 48,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "ai_only",
+      "quote": "AI system generated short romance stories independently, without any human intervention.",
+      "page": 47,
+      "proposed": null,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "generate a new story in the same style",
+      "page": 48,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "experimental_access",
+      "quote": "generated short romance stories independently, without any human intervention.",
+      "page": 47,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "AI only baseline."
+      }
+     }
+    },
+    {
+     "arm_id": "T8",
+     "arm_label": "Revision (GPT-3)",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "",
+      "page": 47,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "Participants recruited through Prolific",
+      "quote": "Participants were recruited through Prolific.",
+      "page": 46,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "crowdworkers_online_panel",
+      "quote": "Participants were recruited through Prolific.",
+      "page": 46,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "novice",
+      "quote": "Participants were recruited through Prolific.",
+      "page": 46,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "final sample of 367 valid participants.",
+      "page": 55,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "United States",
+       "United Kingdom"
+      ],
+      "quote": "resided in the United States or the United Kingdom",
+      "page": 46,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": 126,
+      "quote": "N(obs / subjects) ... 126",
+      "page": 57
+     },
+     "arm_description": {
+      "value": "Revising a GPT-3 generated story draft.",
+      "quote": "They selected one draft and revised it to complete the story.",
+      "page": 47
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "GPT-3",
+      "quote": "GPT-2, GPT-3, and GPT-4—were used to generate stories",
+      "page": 48,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "human_review",
+      "quote": "They selected one draft and revised it to complete the story.",
+      "page": 47,
+      "proposed": null,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "generate a new story in the same style",
+      "page": 48,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "experimental_access",
+      "quote": "Participants were shown 10 short romance story drafts generated by an AI system.",
+      "page": 47,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Experimental condition details clearly outlined."
+      }
+     }
+    },
+    {
+     "arm_id": "T9",
+     "arm_label": "Selection (GPT-3)",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "",
+      "page": 47,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "Participants recruited through Prolific",
+      "quote": "Participants were recruited through Prolific.",
+      "page": 46,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "crowdworkers_online_panel",
+      "quote": "Participants were recruited through Prolific.",
+      "page": 46,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "novice",
+      "quote": "Participants were recruited through Prolific.",
+      "page": 46,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "final sample of 367 valid participants.",
+      "page": 55,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "United States",
+       "United Kingdom"
+      ],
+      "quote": "resided in the United States or the United Kingdom",
+      "page": 46,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": 126,
+      "quote": "N(obs / subjects) ... 126",
+      "page": 57
+     },
+     "arm_description": {
+      "value": "Selecting a GPT-3 generated story draft.",
+      "quote": "asked to select one that they judged to be of sufficiently high quality, without making any revisions.",
+      "page": 47
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "GPT-3",
+      "quote": "GPT-2, GPT-3, and GPT-4—were used to generate stories",
+      "page": 48,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "human_review",
+      "quote": "asked to select one that they judged to be of sufficiently high quality",
+      "page": 47,
+      "proposed": null,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "generate a new story in the same style",
+      "page": 48,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "experimental_access",
+      "quote": "Participants were shown 10 AI-generated short romance story drafts and were asked to select one",
+      "page": 47,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Experimental condition details clearly outlined."
+      }
+     }
+    },
+    {
+     "arm_id": "T10",
+     "arm_label": "Computer (GPT-3)",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "",
+      "page": 47,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "GPT-3 model runs",
+      "quote": "Computer condition consisted of 60 stories, with 20 stories generated by each of the three models.",
+      "page": 48,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "not_applicable",
+      "quote": "Computer condition, which were not associated with a human participant",
+      "page": 50,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "not_applicable",
+      "quote": "Computer condition, which were not associated with a human participant",
+      "page": 50,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "20 stories generated by each of the three models",
+      "page": 48,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "online, unspecified"
+      ],
+      "quote": "Computer condition was included, in which the AI system generated short romance stories independently",
+      "page": 47,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": 20,
+      "quote": "Computer condition consisted of 60 stories, with 20 stories generated by each of the three models.",
+      "page": 48
+     },
+     "arm_description": {
+      "value": "GPT-3 generating stories independently.",
+      "quote": "Computer condition was included, in which the AI system generated short romance stories independently, without any human intervention.",
+      "page": 47
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "GPT-3",
+      "quote": "GPT-2, GPT-3, and GPT-4—were used to generate stories",
+      "page": 48,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "ai_only",
+      "quote": "AI system generated short romance stories independently, without any human intervention.",
+      "page": 47,
+      "proposed": null,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "generate a new story in the same style",
+      "page": 48,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "experimental_access",
+      "quote": "generated short romance stories independently, without any human intervention.",
+      "page": 47,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "AI only baseline."
+      }
+     }
+    },
+    {
+     "arm_id": "T11",
+     "arm_label": "Revision (GPT-4)",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "",
+      "page": 47,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "Participants recruited through Prolific",
+      "quote": "Participants were recruited through Prolific.",
+      "page": 46,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "crowdworkers_online_panel",
+      "quote": "Participants were recruited through Prolific.",
+      "page": 46,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "novice",
+      "quote": "Participants were recruited through Prolific.",
+      "page": 46,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "final sample of 367 valid participants.",
+      "page": 55,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "United States",
+       "United Kingdom"
+      ],
+      "quote": "resided in the United States or the United Kingdom",
+      "page": 46,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": 116,
+      "quote": "N(obs / subjects) ... 116",
+      "page": 57
+     },
+     "arm_description": {
+      "value": "Revising a GPT-4 generated story draft.",
+      "quote": "They selected one draft and revised it to complete the story.",
+      "page": 47
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "GPT-4",
+      "quote": "GPT-2, GPT-3, and GPT-4—were used to generate stories",
+      "page": 48,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "human_review",
+      "quote": "They selected one draft and revised it to complete the story.",
+      "page": 47,
+      "proposed": null,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "generate a new story in the same style",
+      "page": 48,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "experimental_access",
+      "quote": "Participants were shown 10 short romance story drafts generated by an AI system.",
+      "page": 47,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Experimental condition details clearly outlined."
+      }
+     }
+    },
+    {
+     "arm_id": "T12",
+     "arm_label": "Selection (GPT-4)",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "",
+      "page": 47,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "Participants recruited through Prolific",
+      "quote": "Participants were recruited through Prolific.",
+      "page": 46,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "crowdworkers_online_panel",
+      "quote": "Participants were recruited through Prolific.",
+      "page": 46,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "novice",
+      "quote": "Participants were recruited through Prolific.",
+      "page": 46,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "final sample of 367 valid participants.",
+      "page": 55,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "United States",
+       "United Kingdom"
+      ],
+      "quote": "resided in the United States or the United Kingdom",
+      "page": 46,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": 116,
+      "quote": "N(obs / subjects) ... 116",
+      "page": 57
+     },
+     "arm_description": {
+      "value": "Selecting a GPT-4 generated story draft.",
+      "quote": "asked to select one that they judged to be of sufficiently high quality, without making any revisions.",
+      "page": 47
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "GPT-4",
+      "quote": "GPT-2, GPT-3, and GPT-4—were used to generate stories",
+      "page": 48,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "human_review",
+      "quote": "asked to select one that they judged to be of sufficiently high quality",
+      "page": 47,
+      "proposed": null,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "generate a new story in the same style",
+      "page": 48,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "experimental_access",
+      "quote": "Participants were shown 10 AI-generated short romance story drafts and were asked to select one",
+      "page": 47,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Experimental condition details clearly outlined."
+      }
+     }
+    },
+    {
+     "arm_id": "T13",
+     "arm_label": "Computer (GPT-4)",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "",
+      "page": 47,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "GPT-4 model runs",
+      "quote": "Computer condition consisted of 60 stories, with 20 stories generated by each of the three models.",
+      "page": 48,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "not_applicable",
+      "quote": "Computer condition, which were not associated with a human participant",
+      "page": 50,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "not_applicable",
+      "quote": "Computer condition, which were not associated with a human participant",
+      "page": 50,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "20 stories generated by each of the three models",
+      "page": 48,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "online, unspecified"
+      ],
+      "quote": "Computer condition was included, in which the AI system generated short romance stories independently",
+      "page": 47,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": 20,
+      "quote": "Computer condition consisted of 60 stories, with 20 stories generated by each of the three models.",
+      "page": 48
+     },
+     "arm_description": {
+      "value": "GPT-4 generating stories independently.",
+      "quote": "Computer condition was included, in which the AI system generated short romance stories independently, without any human intervention.",
+      "page": 47
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "GPT-4",
+      "quote": "GPT-2, GPT-3, and GPT-4—were used to generate stories",
+      "page": 48,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "ai_only",
+      "quote": "AI system generated short romance stories independently, without any human intervention.",
+      "page": 47,
+      "proposed": null,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "generate a new story in the same style",
+      "page": 48,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "experimental_access",
+      "quote": "generated short romance stories independently, without any human intervention.",
+      "page": 47,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "AI only baseline."
+      }
+     }
+    }
+   ],
+   "confidence": {
+    "task": {
+     "level": "high",
+     "notes": "Clearly described writing task with 3 AI models and 3 collaboration modes."
+    },
+    "complexity": {
+     "level": "high",
+     "notes": "Open-ended writing task where the LLM rates the outputs."
+    }
+   }
+  },
+  {
+   "task_id": "T4",
+   "task_name": "Stack Overflow Participation",
+   "task_label": {
+    "value": "programming",
+    "quote": "Stack Overflow, one of the largest and most influential knowledge-sharing platforms where users contribute by asking questions, providing answers",
+    "page": 69,
+    "proposed": null,
+    "_check": "page"
+   },
+   "soc_major_group": {
+    "value": "15",
+    "quote": "Stack Overflow, one of the largest and most influential knowledge-sharing platforms where users contribute by asking questions, providing answers",
+    "page": 69,
+    "_check": "page"
+   },
+   "task_structure": {
+    "value": "open_ended",
+    "quote": "asking questions, providing answers, and engaging with the community through activities",
+    "page": 69,
+    "model_quote": "asking questions, providing answers, and engaging with the community through activities like voting and editing",
+    "_check": "snapped"
+   },
+   "task_embodiment": {
+    "value": "remote",
+    "quote": "Stack Overflow, one of the largest and most influential knowledge-sharing platforms",
+    "page": 69,
+    "_check": "page"
+   },
+   "knowledge_education": {
+    "value": "Participants needed programming knowledge to ask and answer technical questions on Stack Overflow.",
+    "quote": "users contribute by asking questions, providing answers, and engaging with the community",
+    "page": 69,
+    "_check": "page"
+   },
+   "goal_path_specification": {
+    "value": "Contribute to the platform by asking well-formulated questions or providing correct answers to others' queries.",
+    "quote": "contribute by asking questions, providing answers, and engaging with the community through activities",
+    "page": 69,
+    "model_quote": "contribute by asking questions, providing answers, and engaging with the community through activities like voting and editing",
+    "_check": "snapped"
+   },
+   "interdependence": {
+    "value": "Questions and answers are standalone contributions, though they interact within the platform's social and feedback systems.",
+    "quote": "users contribute by asking questions, providing answers, and engaging with the community through activities",
+    "page": 69,
+    "model_quote": "users contribute by asking questions, providing answers, and engaging with the community through activities like voting",
+    "_check": "snapped"
+   },
+   "resources_context": {
+    "value": "Users had access to their own programming knowledge, codebases, and standard web resources.",
+    "quote": "Stack Overflow, one of the largest and most influential knowledge-sharing platforms where users contribute",
+    "page": 69,
+    "_check": "page"
+   },
+   "task_notes": "Observational study of Stack Overflow engagement before and after ChatGPT release.",
+   "arms": [
+    {
+     "arm_id": "C6",
+     "arm_label": "Pre-ChatGPT",
+     "is_baseline": true,
+     "control_type": {
+      "value": "no_ai_prior",
+      "quote": "comparing their behavioral change before and after the release of ChatGPT",
+      "page": 81,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "question askers and answer contributors",
+      "quote": "a subset of these users — 268,940 question askers and 259,397 answer contributors",
+      "page": 70,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "other",
+      "quote": "a subset of these users — 268,940 question askers and 259,397 answer contributors",
+      "page": 70,
+      "proposed": "Stack Overflow contributors",
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "mixed",
+      "quote": "Stack Overflow operates as a collection of overlapping expert-driven subcommunities with varying motivations, skill levels",
+      "page": 72,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "We focused our analysis on a subset of these users — 268,940 question askers and 259,397 answer contributors",
+      "page": 70,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "online, unspecified"
+      ],
+      "quote": "Stack Overflow, one of the largest and most influential knowledge-sharing platforms",
+      "page": 69,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": 394295,
+      "quote": "After filtering, the final dataset comprised 394,295 users.",
+      "page": 76
+     },
+     "arm_description": {
+      "value": "Pre-ChatGPT baseline.",
+      "quote": "comparing their behavioral change before and after the release of ChatGPT",
+      "page": 81
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": null,
+      "quote": "",
+      "page": 81
+     },
+     "ai_role": {
+      "value": "none",
+      "quote": "compared their behavioral change before and after the release of ChatGPT",
+      "page": 81,
+      "proposed": null,
+      "model_quote": "comparing their behavioral change before and after the release of ChatGPT",
+      "_check": "snapped"
+     },
+     "is_agentic": {
+      "value": null,
+      "quote": "",
+      "page": 81
+     },
+     "ai_measure": {
+      "value": null,
+      "quote": "",
+      "page": 81
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Pre-AI baseline."
+      }
+     }
+    },
+    {
+     "arm_id": "T14",
+     "arm_label": "Post-ChatGPT",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "",
+      "page": 81,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "question askers and answer contributors",
+      "quote": "a subset of these users — 268,940 question askers and 259,397 answer contributors",
+      "page": 70,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "other",
+      "quote": "a subset of these users — 268,940 question askers and 259,397 answer contributors",
+      "page": 70,
+      "proposed": "Stack Overflow contributors",
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "mixed",
+      "quote": "Stack Overflow operates as a collection of overlapping expert-driven subcommunities with varying motivations, skill levels",
+      "page": 72,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "We focused our analysis on a subset of these users — 268,940 question askers and 259,397 answer contributors",
+      "page": 70,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "online, unspecified"
+      ],
+      "quote": "Stack Overflow, one of the largest and most influential knowledge-sharing platforms",
+      "page": 69,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": 394295,
+      "quote": "After filtering, the final dataset comprised 394,295 users.",
+      "page": 76
+     },
+     "arm_description": {
+      "value": "Post-ChatGPT period.",
+      "quote": "comparing their behavioral change before and after the release of ChatGPT",
+      "page": 81
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "ChatGPT",
+      "quote": "compared their behavioral change before and after the release of ChatGPT",
+      "page": 81,
+      "model_quote": "comparing their behavioral change before and after the release of ChatGPT",
+      "_check": "snapped"
+     },
+     "ai_role": {
+      "value": "open_ended_assistance",
+      "quote": "tools like ChatGPT offer a compelling value proposition: instant feedback without the delay, uncertainty, or social friction",
+      "page": 92,
+      "proposed": null,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "tools like ChatGPT offer a compelling value proposition: instant feedback",
+      "page": 92,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "adoption",
+      "quote": "The public release of ChatGPT constituted a platform-wide shock affecting all users.",
+      "page": 81,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Observational AI adoption setup clearly laid out."
+      }
+     }
+    }
+   ],
+   "confidence": {
+    "task": {
+     "level": "high",
+     "notes": "Clear descriptions for Stack Overflow data."
+    },
+    "complexity": {
+     "level": "high",
+     "notes": "Stack overflow users write answers and ask questions."
+    }
+   }
+  }
+ ]
+}

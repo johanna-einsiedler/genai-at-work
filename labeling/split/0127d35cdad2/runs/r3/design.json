@@ -1,0 +1,1044 @@
+{
+ "study": {
+  "scale": {
+   "value": "micro",
+   "quote": "We then track each user’s engagement by counting the number of posts from the same influencer that the user comments on each day",
+   "page": 3,
+   "_check": "page"
+  },
+  "research_design": {
+   "value": "natural_experiment",
+   "quote": "We leverage the July 2024 rollout of a social AI agent feature on Weibo... we obtain plausibly exogenous variation in who receives an AI reply.",
+   "page": 3,
+   "proposed": null,
+   "_check": "fragments"
+  },
+  "identification_strategy": {
+   "value": "difference_in_differences",
+   "quote": "we employ a staggered difference-in-differences (DID) design",
+   "page": 3,
+   "proposed": null,
+   "_check": "page"
+  },
+  "experimental_design": {
+   "value": "within_person",
+   "quote": "we employ a staggered difference-in-differences (DID) design that includes three sets of fixed effects: user-level fixed effects to control for time-invariant user heterogeneity",
+   "page": 3,
+   "_check": "page"
+  },
+  "unit_of_analysis": {
+   "value": "individual",
+   "quote": "We then track each user’s engagement by counting the number of posts from the same influencer that the user comments on each day, yielding a user-day panel for our analysis.",
+   "page": 3,
+   "proposed": null,
+   "_check": "page"
+  },
+  "data_source": {
+   "value": [
+    "online_platform_data"
+   ],
+   "quote": "Our data come from Weibo, one of the most popular social media platforms in China",
+   "page": 7,
+   "proposed": null,
+   "_check": "page"
+  },
+  "period_start_year": {
+   "value": 2024,
+   "quote": "We then construct a user-day panel spanning July 1 to August 31, 2024",
+   "page": 9,
+   "_check": "page"
+  },
+  "period_start_month": 7,
+  "period_end_year": {
+   "value": 2024,
+   "quote": "We then construct a user-day panel spanning July 1 to August 31, 2024",
+   "page": 9,
+   "_check": "page"
+  },
+  "period_end_month": 8,
+  "sample_size": {
+   "value": 22645,
+   "quote": "1,238 treated users, and 21,407 control users",
+   "page": 9,
+   "_check": "page"
+  },
+  "preregistered": {
+   "value": null,
+   "quote": "",
+   "page": 1
+  },
+  "incentivized": {
+   "value": null,
+   "quote": "",
+   "page": 1
+  },
+  "focus_topic": {
+   "value": "other",
+   "quote": "How does receiving a reply from an influencer’s social AI agent impact user engagement?",
+   "page": 3,
+   "proposed": "user engagement",
+   "_check": "page"
+  },
+  "focus_topic_secondary": {
+   "value": [],
+   "quote": "",
+   "page": 1,
+   "proposed": null
+  },
+  "focus_dimension": {
+   "value": [
+    "supply"
+   ],
+   "quote": "We then track each user’s engagement by counting the number of posts from the same influencer that the user comments on each day",
+   "page": 3,
+   "_check": "page"
+  },
+  "study_notes": "The paper uses observational data from Weibo's staggered rollout of a social AI agent feature.",
+  "confidence": {
+   "design": {
+    "level": "high",
+    "notes": "Study design and panel dates are clearly stated."
+   }
+  }
+ },
+ "tasks": [
+  {
+   "task_id": "T1",
+   "task_name": "User Commenting Behavior Tracking",
+   "task_label": {
+    "value": "writing",
+    "quote": "daily count of posts from the same influencer that each user commented on.",
+    "page": 9,
+    "proposed": null,
+    "_check": "page"
+   },
+   "soc_major_group": {
+    "value": "not_applicable",
+    "quote": "daily count of posts from the same influencer that each user commented on.",
+    "page": 9,
+    "_check": "page"
+   },
+   "task_structure": {
+    "value": "open_ended",
+    "quote": "users’ subsequent engagement and social relationships",
+    "page": 2,
+    "_check": "page"
+   },
+   "task_embodiment": {
+    "value": "remote",
+    "quote": "Weibo, one of the most popular social media platforms in China",
+    "page": 7,
+    "_check": "page"
+   },
+   "knowledge_education": {
+    "value": "Everyday social media usage.",
+    "quote": "Users who commented on such first-day posts",
+    "page": 8,
+    "model_quote": "users who commented on the first-day post",
+    "_check": "snapped"
+   },
+   "goal_path_specification": {
+    "value": "Users freely choose to comment on posts.",
+    "quote": "We then track each user’s engagement by counting the number of posts from the same influencer that the user comments on each day",
+    "page": 3,
+    "_check": "page"
+   },
+   "interdependence": {
+    "value": "Independent comments on posts.",
+    "quote": "We then track each user’s engagement by counting the number of posts",
+    "page": 3,
+    "_check": "page"
+   },
+   "resources_context": {
+    "value": "Access to the Weibo platform and influencer posts.",
+    "quote": "users whose comments on a given influencer’s post",
+    "page": 3,
+    "_check": "page"
+   },
+   "task_notes": "Users interact with the influencer by writing comments.",
+   "arms": [
+    {
+     "arm_id": "C",
+     "arm_label": "Control users",
+     "is_baseline": true,
+     "control_type": {
+      "value": "no_ai_concurrent",
+      "quote": "users who commented on the same post but did not receive a reply.",
+      "page": 3,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "Users who commented on the same post but never received an AI reply",
+      "quote": "those who commented on the same post but never received an AI reply throughout the observation period serve as the control group.",
+      "page": 9,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "general_population",
+      "quote": "those who commented on the same post",
+      "page": 9,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "novice",
+      "quote": "those who commented on the same post",
+      "page": 9,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "those who commented on the same post",
+      "page": 9,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "China"
+      ],
+      "quote": "Weibo, one of the most popular social media platforms in China",
+      "page": 7,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": 21407,
+      "quote": "21,407 control users.",
+      "page": 9
+     },
+     "arm_description": {
+      "value": "Users who commented on a first-day post but did not receive an AI reply.",
+      "quote": "users who commented on the same post but did not receive a reply.",
+      "page": 3
+     },
+     "arm_notes": "The control group serves as the counterfactual baseline.",
+     "ai_model": {
+      "value": null,
+      "quote": "",
+      "page": 3
+     },
+     "ai_role": {
+      "value": "none",
+      "quote": "",
+      "page": 3,
+      "proposed": null
+     },
+     "is_agentic": {
+      "value": null,
+      "quote": "",
+      "page": 3
+     },
+     "ai_measure": {
+      "value": null,
+      "quote": "",
+      "page": 3
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Arm clearly identified."
+      }
+     }
+    },
+    {
+     "arm_id": "T1",
+     "arm_label": "Treated users",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "",
+      "page": 3,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "Users who commented on the first-day post and received an AI reply",
+      "quote": "Users who commented on such first-day posts and received an AI reply constitute the Figure 2. (Color online",
+      "page": 8,
+      "model_quote": "Users who commented on such first-day posts and received an AI reply constitute the treatment group",
+      "_check": "snapped"
+     },
+     "sample_population_type": {
+      "value": "general_population",
+      "quote": "Users who commented on such first-day posts",
+      "page": 8,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "novice",
+      "quote": "Users who commented on such first-day posts",
+      "page": 8,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "Users who commented on such first-day posts",
+      "page": 8,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "China"
+      ],
+      "quote": "Weibo, one of the most popular social media platforms in China",
+      "page": 7,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": 1238,
+      "quote": "1,238 treated users",
+      "page": 9
+     },
+     "arm_description": {
+      "value": "Users who received an AI reply from an influencer's social AI agent.",
+      "quote": "users whose comments on a given influencer’s post received an AI reply",
+      "page": 3
+     },
+     "arm_notes": "Treatment group received replies from AI.",
+     "ai_model": {
+      "value": "social AI agent feature on Weibo",
+      "quote": "social AI agent feature on Weibo",
+      "page": 7,
+      "_check": "elsewhere"
+     },
+     "ai_role": {
+      "value": "other",
+      "quote": "acting as human delegates.",
+      "page": 1,
+      "proposed": "interaction counterpart",
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": true,
+      "quote": "the social AI agent, trained on the influencer’s prior content, automatically reviews all comments under the post and selects some to reply to.",
+      "page": 8,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "adoption",
+      "quote": "influencers who activated the AI agent feature during this period",
+      "page": 8,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Treated group clearly described."
+      }
+     }
+    }
+   ],
+   "confidence": {
+    "task": {
+     "level": "high",
+     "notes": "Task and metrics plainly described."
+    },
+    "complexity": {
+     "level": "high",
+     "notes": "Social media commenting complexity is low."
+    }
+   }
+  },
+  {
+   "task_id": "T2",
+   "task_name": "Influencer Content Creation Tracking",
+   "task_label": {
+    "value": "writing",
+    "quote": "content creation patterns between adopting influencers and a matched set of nonadopters, in terms of (a) original posts, (b) video posts, and (c) promotional posts they produced.",
+    "page": 14,
+    "proposed": null,
+    "_check": "page"
+   },
+   "soc_major_group": {
+    "value": "27",
+    "quote": "top influencers across various domains, including fashion, beauty, sports, and others.",
+    "page": 8,
+    "_check": "page"
+   },
+   "task_structure": {
+    "value": "open_ended",
+    "quote": "content creation patterns",
+    "page": 14,
+    "_check": "page"
+   },
+   "task_embodiment": {
+    "value": "remote",
+    "quote": "influencers publish an average of 10 posts per day.",
+    "page": 7,
+    "_check": "page"
+   },
+   "knowledge_education": {
+    "value": "Content creation skills, social media management.",
+    "quote": "influencers across various domains, including fashion, beauty, sports, and others.",
+    "page": 8,
+    "_check": "page"
+   },
+   "goal_path_specification": {
+    "value": "Create engaging content.",
+    "quote": "content creation patterns between adopting influencers and a matched set of nonadopters",
+    "page": 14,
+    "_check": "page"
+   },
+   "interdependence": {
+    "value": "Each post is largely independent.",
+    "quote": "publish an average of 10 posts per day.",
+    "page": 7,
+    "_check": "page"
+   },
+   "resources_context": {
+    "value": "Weibo platform, personal brand, content material.",
+    "quote": "publish a new post",
+    "page": 8,
+    "_check": "not_found"
+   },
+   "task_notes": "Tracking influencers' output volume and format.",
+   "arms": [
+    {
+     "arm_id": "C2",
+     "arm_label": "Non-adopting influencers",
+     "is_baseline": true,
+     "control_type": {
+      "value": "no_ai_concurrent",
+      "quote": "matched set of nonadopters",
+      "page": 14,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "Matched set of nonadopting influencers",
+      "quote": "matched set of nonadopters",
+      "page": 14,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "influencers across various domains",
+      "page": 8,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "top influencers across various domains",
+      "page": 8,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "matched set of nonadopters",
+      "page": 14,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "China"
+      ],
+      "quote": "Weibo, one of the most popular social media platforms in China",
+      "page": 7,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "",
+      "page": 14
+     },
+     "arm_description": {
+      "value": "Matched set of nonadopters.",
+      "quote": "matched set of nonadopters",
+      "page": 14
+     },
+     "arm_notes": "Control group of matched non-adopting influencers.",
+     "ai_model": {
+      "value": null,
+      "quote": "",
+      "page": 14
+     },
+     "ai_role": {
+      "value": "none",
+      "quote": "",
+      "page": 14,
+      "proposed": null
+     },
+     "is_agentic": {
+      "value": null,
+      "quote": "",
+      "page": 14
+     },
+     "ai_measure": {
+      "value": null,
+      "quote": "",
+      "page": 14
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Matched non-adopters explicitly stated."
+      }
+     }
+    },
+    {
+     "arm_id": "T2",
+     "arm_label": "Adopting influencers",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "",
+      "page": 14,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "Influencers who adopted the AI agent",
+      "quote": "adopting influencers",
+      "page": 14,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "influencers across various domains",
+      "page": 8,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "top influencers across various domains",
+      "page": 8,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "adopting influencers",
+      "page": 14,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "China"
+      ],
+      "quote": "Weibo, one of the most popular social media platforms in China",
+      "page": 7,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": 225,
+      "quote": "225 influencers whose feature activation date falls within our observation window.",
+      "page": 8
+     },
+     "arm_description": {
+      "value": "Influencers who adopted the AI agent.",
+      "quote": "adopting influencers",
+      "page": 14
+     },
+     "arm_notes": "These are the influencers whose content output is measured.",
+     "ai_model": {
+      "value": "social AI agent feature on Weibo",
+      "quote": "social AI agent feature on Weibo",
+      "page": 7,
+      "_check": "elsewhere"
+     },
+     "ai_role": {
+      "value": "other",
+      "quote": "acting as human delegates.",
+      "page": 1,
+      "proposed": "Delegated AI for audience interaction",
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": true,
+      "quote": "the social AI agent, trained on the influencer’s prior content, automatically reviews all comments under the post and selects some to reply to.",
+      "page": 8,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "adoption",
+      "quote": "adopting the AI agent",
+      "page": 15,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "medium",
+       "notes": "Sample size applies to the treated influencers."
+      }
+     }
+    }
+   ],
+   "confidence": {
+    "task": {
+     "level": "high",
+     "notes": "Task correctly identifies content creation."
+    },
+    "complexity": {
+     "level": "high",
+     "notes": "Writing content."
+    }
+   }
+  },
+  {
+   "task_id": "T3",
+   "task_name": "User Commenting Behavior Tracking (Later-adopting cohort)",
+   "task_label": {
+    "value": "writing",
+    "quote": "subsequent engagement",
+    "page": 11,
+    "proposed": null,
+    "_check": "page"
+   },
+   "soc_major_group": {
+    "value": "not_applicable",
+    "quote": "subsequent engagement",
+    "page": 11,
+    "_check": "page"
+   },
+   "task_structure": {
+    "value": "open_ended",
+    "quote": "subsequent engagement",
+    "page": 11,
+    "_check": "page"
+   },
+   "task_embodiment": {
+    "value": "remote",
+    "quote": "subsequent engagement",
+    "page": 11,
+    "_check": "page"
+   },
+   "knowledge_education": {
+    "value": "Everyday social media usage.",
+    "quote": "subsequent engagement",
+    "page": 11,
+    "_check": "page"
+   },
+   "goal_path_specification": {
+    "value": "Users freely choose to comment.",
+    "quote": "subsequent engagement",
+    "page": 11,
+    "_check": "page"
+   },
+   "interdependence": {
+    "value": "Independent comments.",
+    "quote": "subsequent engagement",
+    "page": 11,
+    "_check": "page"
+   },
+   "resources_context": {
+    "value": "Access to Weibo.",
+    "quote": "subsequent engagement",
+    "page": 11,
+    "_check": "page"
+   },
+   "task_notes": "Robustness check with a later cohort.",
+   "arms": [
+    {
+     "arm_id": "C3",
+     "arm_label": "Control users (later cohort)",
+     "is_baseline": true,
+     "control_type": {
+      "value": "no_ai_concurrent",
+      "quote": "later-adopting cohort.",
+      "page": 11,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "Users commenting on later-adopting influencers' first-day posts without AI reply",
+      "quote": "later-adopting cohort.",
+      "page": 11,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "general_population",
+      "quote": "later-adopting cohort.",
+      "page": 11,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "novice",
+      "quote": "later-adopting cohort.",
+      "page": 11,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "later-adopting cohort.",
+      "page": 11,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "China"
+      ],
+      "quote": "later-adopting cohort.",
+      "page": 11,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "",
+      "page": 11
+     },
+     "arm_description": {
+      "value": "Control users for the later adopting cohort.",
+      "quote": "later-adopting cohort.",
+      "page": 11
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": null,
+      "quote": "",
+      "page": 11
+     },
+     "ai_role": {
+      "value": "none",
+      "quote": "",
+      "page": 11,
+      "proposed": null
+     },
+     "is_agentic": {
+      "value": null,
+      "quote": "",
+      "page": 11
+     },
+     "ai_measure": {
+      "value": null,
+      "quote": "",
+      "page": 11
+     },
+     "confidence": {
+      "arm": {
+       "level": "medium",
+       "notes": "Exact arm n not given."
+      }
+     }
+    },
+    {
+     "arm_id": "T3",
+     "arm_label": "Treated users (later cohort)",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "",
+      "page": 11,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "Users receiving AI replies from the later adopting cohort",
+      "quote": "later-adopting cohort.",
+      "page": 11,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "general_population",
+      "quote": "later-adopting cohort.",
+      "page": 11,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "novice",
+      "quote": "later-adopting cohort.",
+      "page": 11,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "later-adopting cohort.",
+      "page": 11,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "China"
+      ],
+      "quote": "later-adopting cohort.",
+      "page": 11,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "",
+      "page": 11
+     },
+     "arm_description": {
+      "value": "Treated users from the later-adopting cohort.",
+      "quote": "later-adopting cohort.",
+      "page": 11
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "social AI agent feature on Weibo",
+      "quote": "social AI agent feature on Weibo",
+      "page": 7,
+      "_check": "elsewhere"
+     },
+     "ai_role": {
+      "value": "other",
+      "quote": "acting as human delegates.",
+      "page": 1,
+      "proposed": "interaction counterpart",
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": true,
+      "quote": "the social AI agent, trained on the influencer’s prior content, automatically reviews all comments under the post and selects some to reply to.",
+      "page": 8,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "adoption",
+      "quote": "later-adopting cohort.",
+      "page": 11,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "medium",
+       "notes": "Exact arm n not given."
+      }
+     }
+    }
+   ],
+   "confidence": {
+    "task": {
+     "level": "high",
+     "notes": "Task similar to main task."
+    },
+    "complexity": {
+     "level": "high",
+     "notes": "Task similar to main task."
+    }
+   }
+  },
+  {
+   "task_id": "T4",
+   "task_name": "User Commenting Behavior Tracking (Several months later)",
+   "task_label": {
+    "value": "writing",
+    "quote": "commenting frequency",
+    "page": 13,
+    "proposed": null,
+    "_check": "page"
+   },
+   "soc_major_group": {
+    "value": "not_applicable",
+    "quote": "commenting frequency",
+    "page": 13,
+    "_check": "page"
+   },
+   "task_structure": {
+    "value": "open_ended",
+    "quote": "commenting frequency",
+    "page": 13,
+    "_check": "page"
+   },
+   "task_embodiment": {
+    "value": "remote",
+    "quote": "commenting frequency",
+    "page": 13,
+    "_check": "page"
+   },
+   "knowledge_education": {
+    "value": "Everyday social media usage.",
+    "quote": "commenting frequency",
+    "page": 13,
+    "_check": "page"
+   },
+   "goal_path_specification": {
+    "value": "Users freely choose to comment.",
+    "quote": "commenting frequency",
+    "page": 13,
+    "_check": "page"
+   },
+   "interdependence": {
+    "value": "Independent comments.",
+    "quote": "commenting frequency",
+    "page": 13,
+    "_check": "page"
+   },
+   "resources_context": {
+    "value": "Access to Weibo.",
+    "quote": "commenting frequency",
+    "page": 13,
+    "_check": "page"
+   },
+   "task_notes": "Robustness check with later posts.",
+   "arms": [
+    {
+     "arm_id": "C4",
+     "arm_label": "Control users (later posts)",
+     "is_baseline": true,
+     "control_type": {
+      "value": "no_ai_concurrent",
+      "quote": "posts published by the same influencers several months later",
+      "page": 13,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "Users commenting on later posts without AI reply",
+      "quote": "posts published by the same influencers several months later",
+      "page": 13,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "general_population",
+      "quote": "posts published by the same influencers several months later",
+      "page": 13,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "novice",
+      "quote": "posts published by the same influencers several months later",
+      "page": 13,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "posts published by the same influencers several months later",
+      "page": 13,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "China"
+      ],
+      "quote": "posts published by the same influencers several months later",
+      "page": 13,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "",
+      "page": 13
+     },
+     "arm_description": {
+      "value": "Control users for later posts.",
+      "quote": "posts published by the same influencers several months later",
+      "page": 13
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": null,
+      "quote": "",
+      "page": 13
+     },
+     "ai_role": {
+      "value": "none",
+      "quote": "",
+      "page": 13,
+      "proposed": null
+     },
+     "is_agentic": {
+      "value": null,
+      "quote": "",
+      "page": 13
+     },
+     "ai_measure": {
+      "value": null,
+      "quote": "",
+      "page": 13
+     },
+     "confidence": {
+      "arm": {
+       "level": "medium",
+       "notes": "Exact arm n not given."
+      }
+     }
+    },
+    {
+     "arm_id": "T4",
+     "arm_label": "Treated users (later posts)",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "",
+      "page": 13,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "Users receiving AI replies on later posts",
+      "quote": "users who received AI replies on these later posts",
+      "page": 13,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "general_population",
+      "quote": "users who received AI replies on these later posts",
+      "page": 13,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "novice",
+      "quote": "users who received AI replies on these later posts",
+      "page": 13,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "users who received AI replies on these later posts",
+      "page": 13,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "China"
+      ],
+      "quote": "users who received AI replies on these later posts",
+      "page": 13,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "",
+      "page": 13
+     },
+     "arm_description": {
+      "value": "Treated users from later posts.",
+      "quote": "users who received AI replies on these later posts",
+      "page": 13
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "social AI agent feature on Weibo",
+      "quote": "social AI agent feature on Weibo",
+      "page": 7,
+      "_check": "elsewhere"
+     },
+     "ai_role": {
+      "value": "other",
+      "quote": "acting as human delegates.",
+      "page": 1,
+      "proposed": "interaction counterpart",
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": true,
+      "quote": "the social AI agent, trained on the influencer’s prior content, automatically reviews all comments under the post and selects some to reply to.",
+      "page": 8,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "adoption",
+      "quote": "users who received AI replies on these later posts",
+      "page": 13,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "medium",
+       "notes": "Exact arm n not given."
+      }
+     }
+    }
+   ],
+   "confidence": {
+    "task": {
+     "level": "high",
+     "notes": "Task similar to main task."
+    },
+    "complexity": {
+     "level": "high",
+     "notes": "Task similar to main task."
+    }
+   }
+  }
+ ]
+}

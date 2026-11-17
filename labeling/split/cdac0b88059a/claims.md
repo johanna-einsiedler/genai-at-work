@@ -1,6 +1,6 @@
 # The abstract's claims — Generative AI at Work (cdac0b88059a)
 
-Two calls run 2026-11-17 07:01 with gemini-3.1-pro-preview, prompt version de773e57b5; 15,272 input and 5,883 output tokens, about $0.10. The abstract as printed in the PDF (p. 2, head); the introduction pp. 2–10 (23,920 characters, ending at heading: 2 Our Setting: LLMs for Customer Support), 128 sentences.
+Two calls run 2026-11-17 13:09 with gemini-3.1-pro-preview, prompt version de773e57b5; 15,272 input and 5,883 output tokens, about $0.10. The abstract as printed in the PDF (p. 2, head); the introduction pp. 2–10 (23,920 characters, ending at heading: 2 Our Setting: LLMs for Customer Support), 128 sentences.
 
 6 sentences, 3 results: 1 with a number, 2 without (1 given one by the introduction); 3 restated in the introduction. Against the record: 0 exact, 0 consistent, 2 partial, 1 none; 5/7 stated numbers printed in the mapped estimates.
 
