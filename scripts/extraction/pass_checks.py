@@ -78,8 +78,37 @@ def exhibit_of(ex, name):
     return None, None
 
 
-def resolve_source(ex, src):
-    """{kind, table, panel_i, row_i, col_i, cell, how, codes}: where an estimate's source points in the exhibits."""
+def first_number(*vals):
+    """The first value that is a number, or the first number printed in the first non-empty string (an effect cell "0.28*")."""
+    for v in vals:
+        if isinstance(v, (int, float)) and not isinstance(v, bool):
+            return float(v)
+    for v in vals:
+        if isinstance(v, str) and v.strip():
+            m = NUM_RE.search(v.replace("−", "-").replace("–", "-"))
+            if m:
+                try:
+                    return float(m.group(0).replace(",", "."))
+                except ValueError:
+                    return None
+            return None
+    return None
+
+
+def continuation_rows(rows, ri):
+    """The row ri and the rows under it whose first cell is empty: one row label spanning several arms or sub-rows."""
+    out = [ri]
+    for j in range(ri + 1, len(rows)):
+        r = rows[j]
+        if not r or str(r[0]).strip() or not any(str(c).strip() for c in r[1:]):
+            break
+        out.append(j)
+    return out
+
+
+def resolve_source(ex, src, value=None):
+    """{kind, table, panel_i, row_i, col_i, cell, how, codes}: where an estimate's source points in the exhibits. `value` (the effect
+    as printed) picks the row when the cited row label spans several continuation rows, or when the label is in a later cell."""
     out = {"kind": None, "table": None, "panel_i": None, "row_i": None, "col_i": None, "cell": None, "codes": []}
     if not isinstance(src, dict) or not src.get("exhibit"):
         return out
@@ -120,8 +149,19 @@ def resolve_source(ex, src):
         if ci is None:
             out["codes"].append("source_column_unresolved")
         out["col_i"] = ci
-    if out["row_i"] is not None and out["col_i"] is not None and out["col_i"] < len(rows[out["row_i"]]):
-        out["cell"] = rows[out["row_i"]][out["col_i"]]
+    if out["row_i"] is not None and out["col_i"] is not None:
+        cands = continuation_rows(rows, out["row_i"])
+        if len(cands) > 1 and value not in (None, ""):
+            hit = [j for j in cands if out["col_i"] < len(rows[j]) and C.number_in_quote(value, str(rows[j][out["col_i"]]))]
+            if hit:
+                out["row_i"] = hit[0]; out["codes"].append("source_row_continuation")
+            else:
+                lab = norm(src.get("row") or "")
+                named = [j for j in cands if any(norm(c) and norm(c) in lab for c in rows[j][1:] if not NUM_RE.search(str(c)))]
+                if named:
+                    out["row_i"] = named[0]; out["codes"].append("source_row_continuation")
+        if out["col_i"] < len(rows[out["row_i"]]):
+            out["cell"] = rows[out["row_i"]][out["col_i"]]
     tp = t.get("page")
     if src.get("page") and tp and abs(int(src["page"]) - int(tp)) > 1:
         out["codes"].append("source_page_off")
@@ -137,19 +177,25 @@ def check_sources(ex, em):
     issues, resolved = [], {}
     for e in em.get("estimates") or []:
         eid, src = e.get("estimate_id"), e.get("source") or {}
-        r = resolve_source(ex, src); resolved[eid] = r
+        r = resolve_source(ex, src, first_number(e.get("effect_value"), e.get("cell_as_printed"), e.get("effect_reported"))); resolved[eid] = r
         path = f"estimates[{eid}]"
         for code in r["codes"]:
+            if code == "source_row_continuation":
+                continue                                           # resolved to the continuation row; not an issue
             issues.append(issue("fail" if code == "source_exhibit_unknown" else "warn", path, code, f"{code.replace('_', ' ')}: {src}"))
         if r["kind"] != "tables" or r["row_i"] is None:
             continue
         rows = r["table"]["panels"][r["panel_i"]]["rows"]
         row = rows[r["row_i"]]
         sib = rows[r["row_i"] + 1] if r["row_i"] + 1 < len(rows) and (norm(rows[r["row_i"] + 1][0]).endswith("(se)") or norm(rows[r["row_i"] + 1][0]) == norm(row[0]) + " (se)") else None
+        lab_i = r["row_i"]
+        while lab_i > 0 and rows[lab_i] and not str(rows[lab_i][0]).strip():
+            lab_i -= 1                                             # the labelled row of a continuation group
+        group = [rows[j] for j in continuation_rows(rows, lab_i) if j != r["row_i"]]
         ev = e.get("effect_value")
         if r["cell"] is not None and ev not in (None, "") and not C.number_in_quote(ev, str(r["cell"])):
             issues.append(issue("fail", path, "source_cell_mismatch", f"effect {ev} is not printed in the cited cell “{r['cell']}” ({src.get('exhibit')}, row “{row[0]}”, column “{src.get('column')}”)"))
-        hay = row_numbers(row) + " " + (row_numbers(sib) if sib else "")
+        hay = " ".join([row_numbers(row)] + [row_numbers(g) for g in group] + ([row_numbers(sib)] if sib else []))
         for k in ("se", "ci_low", "ci_high", "p_value", "mean_ref", "mean_treat", "sd_ref", "sd_treat"):   # the counts live in their own rows
             v = e.get(k)
             if v in (None, ""):

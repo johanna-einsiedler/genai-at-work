@@ -720,6 +720,19 @@ def figure_quote(ex, src, est):
     return None, None
 
 
+def derive_roles(em):
+    """An estimand's only estimate is the one the authors lead with: role main, the model's answer kept as role_model (idempotent)."""
+    by = {}
+    for e in em.get("estimates") or []:
+        by.setdefault(e.get("estimand_id"), []).append(e)
+    n = 0
+    for eid, ests in by.items():
+        if len(ests) == 1 and ests[0].get("role") in ("supporting", "robustness"):
+            e = ests[0]
+            e.setdefault("role_model", e["role"]); e["role"] = "main"; n += 1
+    return n
+
+
 def assemble(es, em, de, ex=None):
     """The usual record from the passes: the study from d; each task of a with its fields from
     d and its arms (a's label, reference flag, control type, n and what it got over d's sample
@@ -778,7 +791,7 @@ def assemble(es, em, de, ex=None):
             has_ref = any(est.get(k) is not None for k in ("n_ref", "mean_ref", "sd_ref"))
             fq, fpg = figure_quote(ex or {}, est.get("source"), est)   # a figure's numbers as the quote of what was read off it
             exq, expg = (fq, fpg or est.get("page")) if fq else (est.get("quote"), est.get("page"))
-            parts = [(exq, expg)] + ([(est["text_quote"], est.get("text_page"))] if est.get("text_quote") else [])
+            parts = [(exq, expg)] + group_quotes(ex or {}, est) + ([(est["text_quote"], est.get("text_page"))] if est.get("text_quote") else [])
             est = dict(est, quote=" | ".join(q for q, _ in parts if q), page=expg, _parts=parts)
             if key not in ref_done and (role == "main" or has_ref):
                 ref_done.add(key)
@@ -947,6 +960,31 @@ def review_md(rid, title, ex, es, em, de, rec, quotes, issues, meta):
 
 # ------------------------------------------------------------------ the run
 
+def group_quotes(ex, est):
+    """The other rows of a continuation group (one row label spanning several arms or sub-rows, e.g. the SD printed on the
+    line below the mean): their printed cells as further quote parts, so the numbers of the whole group are sourced."""
+    src = est.get("source") or {}
+    r = PC.resolve_source(ex, src, PC.first_number(est.get("effect_value"), est.get("cell_as_printed"), est.get("effect_reported")))
+    if r.get("kind") != "tables" or r.get("row_i") is None:
+        return []
+    rows = r["table"]["panels"][r["panel_i"]]["rows"]
+    lab = r["row_i"]
+    while lab > 0 and rows[lab] and not str(rows[lab][0]).strip():
+        lab -= 1
+    idx = PC.continuation_rows(rows, lab)
+    if len(idx) < 2:
+        return []
+    pg = r["table"].get("page") or src.get("page")
+    out = []
+    for j in idx:
+        if j == r["row_i"]:
+            continue
+        txt = " ".join(str(c).strip() for c in rows[j] if str(c).strip())
+        if txt:
+            out.append((txt, pg))
+    return out
+
+
 def cell_checks(ex, em):
     """The cell the model says it copied (cell_as_printed) against the transcribed cell its source resolves to."""
     out = []
@@ -954,7 +992,7 @@ def cell_checks(ex, em):
         cp = est.get("cell_as_printed")
         if not cp:
             continue
-        r = PC.resolve_source(ex, est.get("source"))
+        r = PC.resolve_source(ex, est.get("source"), PC.first_number(est.get("effect_value"), cp, est.get("effect_reported")))
         if r.get("cell") is not None and PC.norm(str(r["cell"])) != PC.norm(str(cp)):
             out.append({"path": f"estimates[{i}]", "code": "cell_text_mismatch", "severity": "warn",
                         "message": f"cell_as_printed {str(cp)[:30]!r} differs from the transcribed cell {str(r['cell'])[:30]!r}"})
@@ -967,7 +1005,7 @@ def finish(rid, title, ex, es, em, de, out, *, h, model=MODEL, run_tag=None, rer
     pass files without a model call."""
     _, pages = load_text(rid)
     _, rpages = raw_pages(rid)
-    derive_findings(es); derive_contrast(es)                 # idempotent on a file that was derived already
+    derive_findings(es); derive_contrast(es); derive_roles(em)   # idempotent on files that were derived already
     canon_ids(es, em, de)
     rec = assemble(es, em, de, ex)
     quotes = C.verify_quotes(rec, pages, rpages)
