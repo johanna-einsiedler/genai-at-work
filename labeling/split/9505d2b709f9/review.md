@@ -1,6 +1,6 @@
 # Split extraction, a trial — Scaling Laws for Economic Productivity: Experimental Evidence in LLM-Assisted Consulting, Data Analyst, and Management Tasks (9505d2b709f9)
 
-Four passes run 2026-11-17 23:42 with gemini-3.1-pro-preview, prompt version 810861b1ac+afbb8492d2; 139,020 input and 132,206 output tokens, about $1.86. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-18 00:44 with gemini-3.1-pro-preview, prompt version 810861b1ac+afbb8492d2; 139,020 input and 132,206 output tokens, about $1.86. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 

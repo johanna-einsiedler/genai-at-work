@@ -1,6 +1,6 @@
 # Split extraction, a trial — AIDev: Studying AI Coding Agents on GitHub (0e925a5517f8)
 
-Four passes run 2026-11-17 23:39 with gemini-3.1-pro-preview, prompt version 810861b1ac+afbb8492d2; 67,289 input and 89,989 output tokens, about $1.21. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-18 00:41 with gemini-3.1-pro-preview, prompt version 810861b1ac+afbb8492d2; 67,289 input and 89,989 output tokens, about $1.21. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -709,17 +709,17 @@ Distribution plots illustrating review behavior metrics differences before and a
 - **warn** `estimands[est_9_1]` no_main: 2 estimates, none marked main
 - **warn** `estimands[est_10_1]` no_main: 2 estimates, none marked main
 - **warn** `estimands[est_11_1]` no_main: 2 estimates, none marked main
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on out_5
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on out_10
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on out_2
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on out_6
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on out_8
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on out_9
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on out_11
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on out_7
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on out_4
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on out_3
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on out_1
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on out_4
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on out_7
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on out_10
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on out_5
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on out_8
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on out_3
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on out_11
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on out_6
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on out_9
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on out_2
 - **warn** `estimates[est_4_1_tbl2]` duplicate_numbers_across_estimands: the same numbers (effect_value = 121.5, p_value = 0.001) under estimands est_4_1, est_4_3: est_4_1_tbl2, est_4_3_tbl2
 - **warn** `estimates[est_5_3_tbl3]` duplicate_numbers_across_estimands: the same numbers (effect_value = 0, p_value = 0.001) under estimands est_10_1, est_5_3, est_6_3: est_5_3_tbl3, est_6_3_tbl3, est_10_1_tbl4
 

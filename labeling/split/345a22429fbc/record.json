@@ -7,7 +7,7 @@
  "prompt_hash": "810861b1ac",
  "run": null,
  "schema_hash": "b5ed1ca67c",
- "extracted_at": "2026-11-17 23:40",
+ "extracted_at": "2026-11-18 00:50",
  "rescored": true,
  "abstract_withheld": true,
  "n_tasks": 1,
@@ -15,8 +15,8 @@
  "n_results": 28,
  "quotes_total": 86,
  "quotes_failed": 0,
- "issues_fail": 7,
- "issues_warn": 44,
+ "issues_fail": 6,
+ "issues_warn": 43,
  "exhibit_coverage": {
   "coefficient_rows_in_use": 9,
   "referenced": 5,
@@ -1956,7 +1956,7 @@
       "measured_on": "worker",
       "statistic": null,
       "cluster_level": null,
-      "estimated": false,
+      "estimated": true,
       "source": "Table 5, col Mean (±SD), row Preparation time (h)",
       "outcome": "O5",
       "estimate": "est_E5_main",
@@ -1979,7 +1979,7 @@
       "mean": 1.5,
       "sd": null,
       "effect_reported": "≈60% reduction",
-      "effect_value": 60,
+      "effect_value": -60,
       "effect_type": {
        "value": "percent_change",
        "proposed": null
@@ -1993,7 +1993,7 @@
       "is_main": true,
       "_cell_as_printed": "≈60% reduction (p < 0.05)",
       "_se_cell_as_printed": null,
-      "result_notes": "main: Comparison of mean preparation time — Main table reporting preparation time reduction.",
+      "result_notes": "main: Comparison of mean preparation time — Main table reporting preparation time reduction. — sign corrected: printed +60, the means go from 3.9 to 1.5 (-61.5%)",
       "stats_quote": "Preparation time (h) | Comparison between conventional vs. IF-assisted workshops | Baseline = 3.9 h → IF = 1.5 h | ≈60% reduction (p < 0.05) | Process efficiency: teams reported an average 58–62% reduction in preparation time for innovation workshops compared with manual facilitation (baseline = 3.9 h; IF = 1.5 h; p < 0.05).",
       "stats_page": 19,
       "effect_quote": "Preparation time (h) | Comparison between conventional vs. IF-assisted workshops | Baseline = 3.9 h → IF = 1.5 h | ≈60% reduction (p < 0.05) | Process efficiency: teams reported an average 58–62% reduction in preparation time for innovation workshops compared with manual facilitation (baseline = 3.9 h; IF = 1.5 h; p < 0.05).",
@@ -3185,9 +3185,9 @@
   },
   {
    "path": "tasks[0].results[19].effect_value",
-   "code": "sign_disagrees",
-   "severity": "fail",
-   "message": "a percent change of +60 but the means go from 3.9 to 1.5 (-61.5%): a reduction printed as a positive number"
+   "code": "sign_corrected",
+   "severity": "info",
+   "message": "the sign of the percent change was corrected from the two arms' means (see result_notes)"
   },
   {
    "severity": "warn",
@@ -3314,12 +3314,6 @@
    "path": "exhibits[Table 5].panels[0].header[3]",
    "code": "exhibit_column_unreferenced",
    "message": "column “Result/Impact” of Table 5 is never cited although the panel is in use"
-  },
-  {
-   "severity": "warn",
-   "path": "estimates[est_E5_main]",
-   "code": "sign_vs_text",
-   "message": "effect 60 but the sentence says it went down: “Process efficiency: teams reported an average 58–62% reduction in preparation time for innovation wo”"
   },
   {
    "path": "estimates[14]",

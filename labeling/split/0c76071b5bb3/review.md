@@ -1,6 +1,6 @@
 # Split extraction, a trial — Generative AI at Work (0c76071b5bb3)
 
-Four passes run 2026-11-17 23:39 with gemini-3.1-pro-preview, prompt version 810861b1ac+afbb8492d2; 158,102 input and 94,859 output tokens, about $1.45. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-18 00:41 with gemini-3.1-pro-preview, prompt version 810861b1ac+afbb8492d2; 158,102 input and 94,859 output tokens, about $1.45. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -892,12 +892,12 @@ Impact of AI on customer requests for manager assistance by skill and tenure
 - **warn** `exhibits[Table A.1].panels[0].header[3]` exhibit_column_unreferenced: column “Lower Bound 95% Confidence Interval” of Table A.1 is never cited although the panel is in use
 - **warn** `exhibits[Table A.1].panels[0].header[4]` exhibit_column_unreferenced: column “Upper Bound 95% Confidence Interval” of Table A.1 is never cited although the panel is in use
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O10
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O2
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O6
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O7
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O4
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O11
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O6
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O12
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O3
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O5
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O9
 - …
 
 ## Stability across runs (primary vs r2)

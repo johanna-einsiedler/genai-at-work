@@ -1,6 +1,6 @@
 # Split extraction, a trial — Generative AI as a Global Productivity Equalizer: Evidence from Cross-Country Experiments (97ec52b42321)
 
-Four passes run 2026-11-17 23:42 with gemini-3.1-pro-preview, prompt version 810861b1ac+afbb8492d2; 62,391 input and 86,003 output tokens, about $1.16. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-18 00:44 with gemini-3.1-pro-preview, prompt version 810861b1ac+afbb8492d2; 62,391 input and 86,003 output tokens, about $1.16. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -826,9 +826,9 @@ Self-reported confidence and perceived difficulty
 | T2 | C2 |  | Administrative task – Correct | Interaction (Country) |  | reference | ✓ |  |  |  |  |  |  | Table 5, col p-value, row Interaction (Country × Treatment) |
 | T2 | T2 | C2 | Administrative task – Correct | Interaction (Country) |  | main | ✓ |  |  |  |  |  | 0.31 | Table 5, col p-value, row Interaction (Country × Treatment) |
 
-### Checks: 1 failing, 45 warnings
+### Checks: 0 failing, 46 warnings
 
-- **fail** `tasks[0].results[10].effect_value` sign_disagrees: a percent change of +40.5 but the means go from 13.1 to 7.8 (-40.5%): a reduction printed as a positive number
+- **info** `tasks[0].results[10].effect_value` sign_corrected: the sign of the percent change was corrected from the two arms' means (see result_notes)
 - **warn** `estimates[est_E8_main]` number_not_in_source_row: ci_low = 8.4 is not in the cited row “Composite score” nor its SE row
 - **warn** `estimates[est_E8_main]` number_not_in_source_row: ci_high = 15.4 is not in the cited row “Composite score” nor its SE row
 - **warn** `estimates[est_E8_main]` number_not_in_source_row: mean_treat = 84.4 is not in the cited row “Composite score” nor its SE row

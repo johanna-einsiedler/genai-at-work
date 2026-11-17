@@ -1,6 +1,6 @@
 # Split extraction, a trial — Human + AI in Accounting: Early Evidence from the Field (ab2ef3ef932a)
 
-Four passes run 2026-11-17 23:44 with gemini-3.1-pro-preview, prompt version 810861b1ac+afbb8492d2; 182,088 input and 128,026 output tokens, about $1.90. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-18 00:46 with gemini-3.1-pro-preview, prompt version 810861b1ac+afbb8492d2; 182,088 input and 128,026 output tokens, about $1.90. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 

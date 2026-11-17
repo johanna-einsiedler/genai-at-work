@@ -436,6 +436,8 @@ def plausibility(rec):
                 if p > 0.05 and not covers and lo != null and hi != null:
                     hint = " (it covers 1: a ratio coded as a difference?)" if et != "ratio" and lo < 1 < hi else ""
                     add("warn", f"{rat}.p_value", "p_ci_inconsistent", f"p = {p} but the interval [{lo}, {hi}] excludes {null:g}{hint}")
+            if "sign corrected:" in str(value_of(r.get("result_notes")) or ""):
+                add("info", f"{rat}.effect_value", "sign_corrected", "the sign of the percent change was corrected from the two arms' means (see result_notes)")
             vs = value_of(r.get("vs_arm"))
             if vs is None:
                 # GRIM on the reference arm's own mean

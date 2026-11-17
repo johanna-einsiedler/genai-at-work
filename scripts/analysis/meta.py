@@ -51,11 +51,15 @@ def rows_of(folder):
     key = lambda r, arm: (r["rec"], r["get"]("task_id"), arm, r["get"]("outcome"), r["get"]("subgroup") or "", r["get"]("horizon") or "")
     refs = {key(r, r["get"]("arm")): r for r in results if role_of(r) == "reference"}
     out = []
+    skipped = 0
     for r in results:
         role = role_of(r)
         if role == "reference":
             continue
         g = r["get"]
+        if "sign unverified" in str(g("result_notes") or ""):     # the sentence contradicts the sign and no means decide: not pooled until verified
+            skipped += 1
+            continue
         ref = refs.get(key(r, g("vs_arm")))
         et, ev = code(g("effect_type")), num(g("effect_value"))
         mean, sd, n = num(g("mean")), num(g("sd")), num(g("n"))
@@ -96,6 +100,8 @@ def rows_of(folder):
         out.append({"i": r["i"], "study": str(g("_title") or r["rec"]), "label": str(g("_study") or ""), "rec": r["rec"], "task": g("task_id"), "task_label": code(g("task_label")) or "other",
                     "outcome": code(g("finding_type")) or "other", "direction": "down" if s < 0 else "up", "full": bool(FULL.match(str(g("subgroup") or ""))),
                     "role": role, "y": s * y, "var": var, "how": how, "horizon": str(g("horizon") or ""), "arm": str(g("arm") or ""), "outcome_id": str(g("outcome") or ""), "estimate": str(g("estimate") or "")})
+    if skipped:
+        print(f"{skipped} rows left out of the pooling: sign unverified")
     return out
 
 

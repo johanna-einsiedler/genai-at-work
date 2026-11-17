@@ -1,6 +1,6 @@
 # Split extraction, a trial — Less stress, better scores, same learning: The dissociation of performance and learning in AI-supported programming education (363e8f38029b)
 
-Four passes run 2026-11-17 23:40 with gemini-3.1-pro-preview, prompt version 810861b1ac+afbb8492d2; 177,065 input and 86,264 output tokens, about $1.39. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-18 00:42 with gemini-3.1-pro-preview, prompt version 810861b1ac+afbb8492d2; 177,065 input and 86,264 output tokens, about $1.39. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -787,10 +787,10 @@ Boxplots without specific printed text numbers estimating values in the figure.
 - **warn** `exhibits[Table 9].panels[0].header[3]` exhibit_column_unreferenced: column “𝑝-value” of Table 9 is never cited although the panel is in use
 - **warn** `exhibits[Table 9].panels[0].header[4]` exhibit_column_unreferenced: column “ChatGPT (n = 88)” of Table 9 is never cited although the panel is in use
 - **warn** `exhibits[Table 9].panels[0].header[5]` exhibit_column_unreferenced: column “Iris (n = 91)” of Table 9 is never cited although the panel is in use
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O_AI_EXP
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O_AI_RESOLVE
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O_AI_CONCEPT
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O_AI_EASE
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O_AI_GENHELP
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O_AI_QUERY
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O_AI_TRAD
 - …
 
 ## Stability across runs (primary vs r2)

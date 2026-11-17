@@ -7,7 +7,7 @@
  "prompt_hash": "810861b1ac",
  "run": null,
  "schema_hash": "b5ed1ca67c",
- "extracted_at": "2026-11-17 23:42",
+ "extracted_at": "2026-11-18 00:44",
  "rescored": true,
  "abstract_withheld": true,
  "n_tasks": 2,
@@ -15,7 +15,7 @@
  "n_results": 159,
  "quotes_total": 460,
  "quotes_failed": 0,
- "issues_fail": 41,
+ "issues_fail": 39,
  "issues_warn": 52,
  "exhibit_coverage": {
   "coefficient_rows_in_use": 26,
@@ -2500,7 +2500,7 @@
       "measured_on": "worker",
       "statistic": null,
       "cluster_level": null,
-      "estimated": false,
+      "estimated": true,
       "source": "text",
       "outcome": "O_Time",
       "estimate": "est_10",
@@ -2523,7 +2523,7 @@
       "mean": 41.4,
       "sd": null,
       "effect_reported": "58",
-      "effect_value": 58,
+      "effect_value": -58,
       "effect_type": {
        "value": "percent_change",
        "proposed": null
@@ -2537,7 +2537,7 @@
       "is_main": true,
       "_cell_as_printed": null,
       "_se_cell_as_printed": null,
-      "result_notes": "main: Percent change — Reported in text as primary prediction.",
+      "result_notes": "main: Percent change — Reported in text as primary prediction. — sign corrected: printed +58, the means go from 97.1 to 41.4 (-57.4%)",
       "stats_quote": "On average, participants predicted AI assistance to reduce completion time by 58%, from 97.1 seconds to 41.4 seconds (p <0.001).",
       "stats_page": 6,
       "effect_quote": "On average, participants predicted AI assistance to reduce completion time by 58%, from 97.1 seconds to 41.4 seconds (p <0.001).",
@@ -2777,7 +2777,7 @@
       "measured_on": "worker",
       "statistic": null,
       "cluster_level": null,
-      "estimated": false,
+      "estimated": true,
       "source": "text",
       "outcome": "O_Effort",
       "estimate": "est_12",
@@ -2800,7 +2800,7 @@
       "mean": 1.71,
       "sd": null,
       "effect_reported": "35",
-      "effect_value": 35,
+      "effect_value": -35,
       "effect_type": {
        "value": "percent_change",
        "proposed": null
@@ -2814,7 +2814,7 @@
       "is_main": true,
       "_cell_as_printed": null,
       "_se_cell_as_printed": null,
-      "result_notes": "main: Percent change — Primary comparison stated in text for mental effort.",
+      "result_notes": "main: Percent change — Primary comparison stated in text for mental effort. — sign corrected: printed +35, the means go from 2.61 to 1.71 (-34.5%)",
       "stats_quote": "Similarly, they predicted AI assistance to reduce mental effort by 35%, from 2.61 to 1.71 on the 7-point NASA-TLX scale (p <0.001)",
       "stats_page": 6,
       "effect_quote": "Similarly, they predicted AI assistance to reduce mental effort by 35%, from 2.61 to 1.71 on the 7-point NASA-TLX scale (p <0.001)",
@@ -16102,15 +16102,15 @@
   },
   {
    "path": "tasks[0].results[18].effect_value",
-   "code": "sign_disagrees",
-   "severity": "fail",
-   "message": "a percent change of +58 but the means go from 97.1 to 41.4 (-57.4%): a reduction printed as a positive number"
+   "code": "sign_corrected",
+   "severity": "info",
+   "message": "the sign of the percent change was corrected from the two arms' means (see result_notes)"
   },
   {
    "path": "tasks[0].results[22].effect_value",
-   "code": "sign_disagrees",
-   "severity": "fail",
-   "message": "a percent change of +35 but the means go from 2.61 to 1.71 (-34.5%): a reduction printed as a positive number"
+   "code": "sign_corrected",
+   "severity": "info",
+   "message": "the sign of the percent change was corrected from the two arms' means (see result_notes)"
   },
   {
    "path": "tasks[0].arms[0].control_type",
@@ -16398,7 +16398,19 @@
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T1 vs C on O_Eff_Suc"
+   "message": "task T1: no estimand for T1 vs C on O_Eff_HW"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T1 vs C on O_Eff_MD"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T1 vs C on O_Time"
   },
   {
    "severity": "info",
@@ -16422,55 +16434,7 @@
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T1 vs C on O_Time"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T1]",
-   "code": "grid_gap",
-   "message": "task T1: no estimand for T1 vs C on O_Eff_HW"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T1]",
-   "code": "grid_gap",
-   "message": "task T1: no estimand for T1 vs C on O_Eff_MD"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T1]",
-   "code": "grid_gap",
-   "message": "task T1: no estimand for T1 vs C2 on O_Eff_Suc"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T1]",
-   "code": "grid_gap",
-   "message": "task T1: no estimand for T1 vs C2 on O_Eff_Hur"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T1]",
-   "code": "grid_gap",
-   "message": "task T1: no estimand for T1 vs C2 on O_Eff_Ins"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T1]",
-   "code": "grid_gap",
-   "message": "task T1: no estimand for T1 vs C2 on O_Effort"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T1]",
-   "code": "grid_gap",
-   "message": "task T1: no estimand for T1 vs C2 on O_Rate"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T1]",
-   "code": "grid_gap",
-   "message": "task T1: no estimand for T1 vs C2 on O_Time"
+   "message": "task T1: no estimand for T1 vs C on O_Eff_Suc"
   },
   {
    "severity": "info",
@@ -16488,37 +16452,37 @@
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T1 vs C3 on O_Eff_Suc"
+   "message": "task T1: no estimand for T1 vs C2 on O_Time"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T1 vs C3 on O_Eff_Hur"
+   "message": "task T1: no estimand for T1 vs C2 on O_Eff_Hur"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T1 vs C3 on O_Eff_Ins"
+   "message": "task T1: no estimand for T1 vs C2 on O_Eff_Ins"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T1 vs C3 on O_Effort"
+   "message": "task T1: no estimand for T1 vs C2 on O_Rate"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T1 vs C3 on O_Rate"
+   "message": "task T1: no estimand for T1 vs C2 on O_Effort"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T1 vs C3 on O_Time"
+   "message": "task T1: no estimand for T1 vs C2 on O_Eff_Suc"
   },
   {
    "severity": "info",
@@ -16536,37 +16500,37 @@
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T1 vs C4 on O_Eff_Suc"
+   "message": "task T1: no estimand for T1 vs C3 on O_Time"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T1 vs C4 on O_Eff_Hur"
+   "message": "task T1: no estimand for T1 vs C3 on O_Eff_Hur"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T1 vs C4 on O_Eff_Ins"
+   "message": "task T1: no estimand for T1 vs C3 on O_Eff_Ins"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T1 vs C4 on O_Effort"
+   "message": "task T1: no estimand for T1 vs C3 on O_Rate"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T1 vs C4 on O_Rate"
+   "message": "task T1: no estimand for T1 vs C3 on O_Effort"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T1 vs C4 on O_Time"
+   "message": "task T1: no estimand for T1 vs C3 on O_Eff_Suc"
   },
   {
    "severity": "info",
@@ -16584,37 +16548,37 @@
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T1 vs C5 on O_Eff_Suc"
+   "message": "task T1: no estimand for T1 vs C4 on O_Time"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T1 vs C5 on O_Eff_Hur"
+   "message": "task T1: no estimand for T1 vs C4 on O_Eff_Hur"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T1 vs C5 on O_Eff_Ins"
+   "message": "task T1: no estimand for T1 vs C4 on O_Eff_Ins"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T1 vs C5 on O_Effort"
+   "message": "task T1: no estimand for T1 vs C4 on O_Rate"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T1 vs C5 on O_Rate"
+   "message": "task T1: no estimand for T1 vs C4 on O_Effort"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T1 vs C5 on O_Time"
+   "message": "task T1: no estimand for T1 vs C4 on O_Eff_Suc"
   },
   {
    "severity": "info",
@@ -16632,37 +16596,37 @@
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T2 vs C on O_Eff_Suc"
+   "message": "task T1: no estimand for T1 vs C5 on O_Time"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T2 vs C on O_Eff_Hur"
+   "message": "task T1: no estimand for T1 vs C5 on O_Eff_Hur"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T2 vs C on O_Eff_Ins"
+   "message": "task T1: no estimand for T1 vs C5 on O_Eff_Ins"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T2 vs C on O_Effort"
+   "message": "task T1: no estimand for T1 vs C5 on O_Rate"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T2 vs C on O_Rate"
+   "message": "task T1: no estimand for T1 vs C5 on O_Effort"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T2 vs C on O_Time"
+   "message": "task T1: no estimand for T1 vs C5 on O_Eff_Suc"
   },
   {
    "severity": "info",
@@ -16680,37 +16644,37 @@
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T2 vs C2 on O_Eff_Suc"
+   "message": "task T1: no estimand for T2 vs C on O_Time"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T2 vs C2 on O_Eff_Hur"
+   "message": "task T1: no estimand for T2 vs C on O_Eff_Hur"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T2 vs C2 on O_Eff_Ins"
+   "message": "task T1: no estimand for T2 vs C on O_Eff_Ins"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T2 vs C2 on O_Effort"
+   "message": "task T1: no estimand for T2 vs C on O_Rate"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T2 vs C2 on O_Rate"
+   "message": "task T1: no estimand for T2 vs C on O_Effort"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T2 vs C2 on O_Time"
+   "message": "task T1: no estimand for T2 vs C on O_Eff_Suc"
   },
   {
    "severity": "info",
@@ -16728,37 +16692,37 @@
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T2 vs C3 on O_Eff_Suc"
+   "message": "task T1: no estimand for T2 vs C2 on O_Time"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T2 vs C3 on O_Eff_Hur"
+   "message": "task T1: no estimand for T2 vs C2 on O_Eff_Hur"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T2 vs C3 on O_Eff_Ins"
+   "message": "task T1: no estimand for T2 vs C2 on O_Eff_Ins"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T2 vs C3 on O_Effort"
+   "message": "task T1: no estimand for T2 vs C2 on O_Rate"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T2 vs C3 on O_Rate"
+   "message": "task T1: no estimand for T2 vs C2 on O_Effort"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T2 vs C3 on O_Time"
+   "message": "task T1: no estimand for T2 vs C2 on O_Eff_Suc"
   },
   {
    "severity": "info",
@@ -16776,7 +16740,49 @@
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T2 vs C4 on O_Eff_Suc"
+   "message": "task T1: no estimand for T2 vs C3 on O_Time"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T2 vs C3 on O_Eff_Hur"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T2 vs C3 on O_Eff_Ins"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T2 vs C3 on O_Rate"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T2 vs C3 on O_Effort"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T2 vs C3 on O_Eff_Suc"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T2 vs C4 on O_Eff_HW"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T2 vs C4 on O_Eff_MD"
   },
   {
    "severity": "info",
@@ -16800,49 +16806,7 @@
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T2 vs C4 on O_Eff_HW"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T1]",
-   "code": "grid_gap",
-   "message": "task T1: no estimand for T2 vs C4 on O_Eff_MD"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T1]",
-   "code": "grid_gap",
-   "message": "task T1: no estimand for T2 vs C5 on O_Eff_Suc"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T1]",
-   "code": "grid_gap",
-   "message": "task T1: no estimand for T2 vs C5 on O_Eff_Hur"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T1]",
-   "code": "grid_gap",
-   "message": "task T1: no estimand for T2 vs C5 on O_Eff_Ins"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T1]",
-   "code": "grid_gap",
-   "message": "task T1: no estimand for T2 vs C5 on O_Effort"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T1]",
-   "code": "grid_gap",
-   "message": "task T1: no estimand for T2 vs C5 on O_Rate"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T1]",
-   "code": "grid_gap",
-   "message": "task T1: no estimand for T2 vs C5 on O_Time"
+   "message": "task T1: no estimand for T2 vs C4 on O_Eff_Suc"
   },
   {
    "severity": "info",
@@ -16860,37 +16824,37 @@
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T3 vs C on O_Eff_Suc"
+   "message": "task T1: no estimand for T2 vs C5 on O_Time"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T3 vs C on O_Eff_Hur"
+   "message": "task T1: no estimand for T2 vs C5 on O_Eff_Hur"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T3 vs C on O_Eff_Ins"
+   "message": "task T1: no estimand for T2 vs C5 on O_Eff_Ins"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T3 vs C on O_Effort"
+   "message": "task T1: no estimand for T2 vs C5 on O_Rate"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T3 vs C on O_Rate"
+   "message": "task T1: no estimand for T2 vs C5 on O_Effort"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T3 vs C on O_Time"
+   "message": "task T1: no estimand for T2 vs C5 on O_Eff_Suc"
   },
   {
    "severity": "info",
@@ -16908,13 +16872,55 @@
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
+   "message": "task T1: no estimand for T3 vs C on O_Time"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T3 vs C on O_Eff_Hur"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T3 vs C on O_Eff_Ins"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T3 vs C on O_Rate"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T3 vs C on O_Effort"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T3 vs C on O_Eff_Suc"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
    "message": "task T1: no estimand for T3 vs C2 on O_Rate"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T3 vs C3 on O_Eff_Suc"
+   "message": "task T1: no estimand for T3 vs C3 on O_Eff_HW"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T3 vs C3 on O_Eff_MD"
   },
   {
    "severity": "info",
@@ -16938,49 +16944,7 @@
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T3 vs C3 on O_Eff_HW"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T1]",
-   "code": "grid_gap",
-   "message": "task T1: no estimand for T3 vs C3 on O_Eff_MD"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T1]",
-   "code": "grid_gap",
-   "message": "task T1: no estimand for T3 vs C4 on O_Eff_Suc"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T1]",
-   "code": "grid_gap",
-   "message": "task T1: no estimand for T3 vs C4 on O_Eff_Hur"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T1]",
-   "code": "grid_gap",
-   "message": "task T1: no estimand for T3 vs C4 on O_Eff_Ins"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T1]",
-   "code": "grid_gap",
-   "message": "task T1: no estimand for T3 vs C4 on O_Effort"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T1]",
-   "code": "grid_gap",
-   "message": "task T1: no estimand for T3 vs C4 on O_Rate"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T1]",
-   "code": "grid_gap",
-   "message": "task T1: no estimand for T3 vs C4 on O_Time"
+   "message": "task T1: no estimand for T3 vs C3 on O_Eff_Suc"
   },
   {
    "severity": "info",
@@ -16998,37 +16962,37 @@
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T3 vs C5 on O_Eff_Suc"
+   "message": "task T1: no estimand for T3 vs C4 on O_Time"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T3 vs C5 on O_Eff_Hur"
+   "message": "task T1: no estimand for T3 vs C4 on O_Eff_Hur"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T3 vs C5 on O_Eff_Ins"
+   "message": "task T1: no estimand for T3 vs C4 on O_Eff_Ins"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T3 vs C5 on O_Effort"
+   "message": "task T1: no estimand for T3 vs C4 on O_Rate"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T3 vs C5 on O_Rate"
+   "message": "task T1: no estimand for T3 vs C4 on O_Effort"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T3 vs C5 on O_Time"
+   "message": "task T1: no estimand for T3 vs C4 on O_Eff_Suc"
   },
   {
    "severity": "info",
@@ -17046,37 +17010,37 @@
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T4 vs C on O_Eff_Suc"
+   "message": "task T1: no estimand for T3 vs C5 on O_Time"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T4 vs C on O_Eff_Hur"
+   "message": "task T1: no estimand for T3 vs C5 on O_Eff_Hur"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T4 vs C on O_Eff_Ins"
+   "message": "task T1: no estimand for T3 vs C5 on O_Eff_Ins"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T4 vs C on O_Effort"
+   "message": "task T1: no estimand for T3 vs C5 on O_Rate"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T4 vs C on O_Rate"
+   "message": "task T1: no estimand for T3 vs C5 on O_Effort"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T4 vs C on O_Time"
+   "message": "task T1: no estimand for T3 vs C5 on O_Eff_Suc"
   },
   {
    "severity": "info",
@@ -17094,37 +17058,37 @@
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T4 vs C2 on O_Eff_Suc"
+   "message": "task T1: no estimand for T4 vs C on O_Time"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T4 vs C2 on O_Eff_Hur"
+   "message": "task T1: no estimand for T4 vs C on O_Eff_Hur"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T4 vs C2 on O_Eff_Ins"
+   "message": "task T1: no estimand for T4 vs C on O_Eff_Ins"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T4 vs C2 on O_Effort"
+   "message": "task T1: no estimand for T4 vs C on O_Rate"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T4 vs C2 on O_Rate"
+   "message": "task T1: no estimand for T4 vs C on O_Effort"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T4 vs C2 on O_Time"
+   "message": "task T1: no estimand for T4 vs C on O_Eff_Suc"
   },
   {
    "severity": "info",
@@ -17142,43 +17106,43 @@
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
+   "message": "task T1: no estimand for T4 vs C2 on O_Time"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T4 vs C2 on O_Eff_Hur"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T4 vs C2 on O_Eff_Ins"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T4 vs C2 on O_Rate"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T4 vs C2 on O_Effort"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T4 vs C2 on O_Eff_Suc"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
    "message": "task T1: no estimand for T4 vs C3 on O_Rate"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T1]",
-   "code": "grid_gap",
-   "message": "task T1: no estimand for T4 vs C4 on O_Eff_Suc"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T1]",
-   "code": "grid_gap",
-   "message": "task T1: no estimand for T4 vs C4 on O_Eff_Hur"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T1]",
-   "code": "grid_gap",
-   "message": "task T1: no estimand for T4 vs C4 on O_Eff_Ins"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T1]",
-   "code": "grid_gap",
-   "message": "task T1: no estimand for T4 vs C4 on O_Effort"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T1]",
-   "code": "grid_gap",
-   "message": "task T1: no estimand for T4 vs C4 on O_Rate"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T1]",
-   "code": "grid_gap",
-   "message": "task T1: no estimand for T4 vs C4 on O_Time"
   },
   {
    "severity": "info",
@@ -17196,6 +17160,42 @@
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
+   "message": "task T1: no estimand for T4 vs C4 on O_Time"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T4 vs C4 on O_Eff_Hur"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T4 vs C4 on O_Eff_Ins"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T4 vs C4 on O_Rate"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T4 vs C4 on O_Effort"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T4 vs C4 on O_Eff_Suc"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
    "message": "task T1: no estimand for T4 vs C5 on O_Rate"
   },
   {
@@ -17203,18 +17203,6 @@
    "path": "estimands[T2]",
    "code": "grid_gap",
    "message": "task T2: no estimand for T5 vs C6 on O_S3_Conf"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T2]",
-   "code": "grid_gap",
-   "message": "task T2: no estimand for T5 vs C6 on O_S3_EffortBelief"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T2]",
-   "code": "grid_gap",
-   "message": "task T2: no estimand for T5 vs C6 on O_Effort"
   },
   {
    "severity": "info",
@@ -17232,25 +17220,25 @@
    "severity": "info",
    "path": "estimands[T2]",
    "code": "grid_gap",
+   "message": "task T2: no estimand for T5 vs C6 on O_S3_EffortBelief"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T2]",
+   "code": "grid_gap",
+   "message": "task T2: no estimand for T5 vs C6 on O_Effort"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T2]",
+   "code": "grid_gap",
    "message": "task T2: no estimand for T5 vs C7 on O_S3_Conf"
   },
   {
    "severity": "info",
    "path": "estimands[T2]",
    "code": "grid_gap",
-   "message": "task T2: no estimand for T5 vs C7 on O_S3_EffortBelief"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T2]",
-   "code": "grid_gap",
    "message": "task T2: no estimand for T5 vs C7 on O_S3_SpeedupBelief"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T2]",
-   "code": "grid_gap",
-   "message": "task T2: no estimand for T5 vs C7 on O_Effort"
   },
   {
    "severity": "info",
@@ -17268,25 +17256,25 @@
    "severity": "info",
    "path": "estimands[T2]",
    "code": "grid_gap",
+   "message": "task T2: no estimand for T5 vs C7 on O_S3_EffortBelief"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T2]",
+   "code": "grid_gap",
+   "message": "task T2: no estimand for T5 vs C7 on O_Effort"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T2]",
+   "code": "grid_gap",
    "message": "task T2: no estimand for T5 vs C8 on O_S3_Conf"
   },
   {
    "severity": "info",
    "path": "estimands[T2]",
    "code": "grid_gap",
-   "message": "task T2: no estimand for T5 vs C8 on O_S3_EffortBelief"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T2]",
-   "code": "grid_gap",
    "message": "task T2: no estimand for T5 vs C8 on O_S3_SpeedupBelief"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T2]",
-   "code": "grid_gap",
-   "message": "task T2: no estimand for T5 vs C8 on O_Effort"
   },
   {
    "severity": "info",
@@ -17304,25 +17292,25 @@
    "severity": "info",
    "path": "estimands[T2]",
    "code": "grid_gap",
+   "message": "task T2: no estimand for T5 vs C8 on O_S3_EffortBelief"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T2]",
+   "code": "grid_gap",
+   "message": "task T2: no estimand for T5 vs C8 on O_Effort"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T2]",
+   "code": "grid_gap",
    "message": "task T2: no estimand for T5 vs C9 on O_S3_Conf"
   },
   {
    "severity": "info",
    "path": "estimands[T2]",
    "code": "grid_gap",
-   "message": "task T2: no estimand for T5 vs C9 on O_S3_EffortBelief"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T2]",
-   "code": "grid_gap",
    "message": "task T2: no estimand for T5 vs C9 on O_S3_SpeedupBelief"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T2]",
-   "code": "grid_gap",
-   "message": "task T2: no estimand for T5 vs C9 on O_Effort"
   },
   {
    "severity": "info",
@@ -17340,31 +17328,25 @@
    "severity": "info",
    "path": "estimands[T2]",
    "code": "grid_gap",
+   "message": "task T2: no estimand for T5 vs C9 on O_S3_EffortBelief"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T2]",
+   "code": "grid_gap",
+   "message": "task T2: no estimand for T5 vs C9 on O_Effort"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T2]",
+   "code": "grid_gap",
    "message": "task T2: no estimand for T5 vs C10 on O_S3_Conf"
   },
   {
    "severity": "info",
    "path": "estimands[T2]",
    "code": "grid_gap",
-   "message": "task T2: no estimand for T5 vs C10 on O_S3_EffortBelief"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T2]",
-   "code": "grid_gap",
    "message": "task T2: no estimand for T5 vs C10 on O_S3_SpeedupBelief"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T2]",
-   "code": "grid_gap",
-   "message": "task T2: no estimand for T5 vs C10 on O_Effort"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T2]",
-   "code": "grid_gap",
-   "message": "task T2: no estimand for T5 vs C10 on O_Rate"
   },
   {
    "severity": "info",
@@ -17382,31 +17364,31 @@
    "severity": "info",
    "path": "estimands[T2]",
    "code": "grid_gap",
+   "message": "task T2: no estimand for T5 vs C10 on O_S3_EffortBelief"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T2]",
+   "code": "grid_gap",
+   "message": "task T2: no estimand for T5 vs C10 on O_Rate"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T2]",
+   "code": "grid_gap",
+   "message": "task T2: no estimand for T5 vs C10 on O_Effort"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T2]",
+   "code": "grid_gap",
    "message": "task T2: no estimand for T5 vs C11 on O_S3_Conf"
   },
   {
    "severity": "info",
    "path": "estimands[T2]",
    "code": "grid_gap",
-   "message": "task T2: no estimand for T5 vs C11 on O_S3_EffortBelief"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T2]",
-   "code": "grid_gap",
    "message": "task T2: no estimand for T5 vs C11 on O_S3_SpeedupBelief"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T2]",
-   "code": "grid_gap",
-   "message": "task T2: no estimand for T5 vs C11 on O_Effort"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T2]",
-   "code": "grid_gap",
-   "message": "task T2: no estimand for T5 vs C11 on O_Rate"
   },
   {
    "severity": "info",
@@ -17424,31 +17406,31 @@
    "severity": "info",
    "path": "estimands[T2]",
    "code": "grid_gap",
+   "message": "task T2: no estimand for T5 vs C11 on O_S3_EffortBelief"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T2]",
+   "code": "grid_gap",
+   "message": "task T2: no estimand for T5 vs C11 on O_Rate"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T2]",
+   "code": "grid_gap",
+   "message": "task T2: no estimand for T5 vs C11 on O_Effort"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T2]",
+   "code": "grid_gap",
    "message": "task T2: no estimand for T6 vs C6 on O_S3_Conf"
   },
   {
    "severity": "info",
    "path": "estimands[T2]",
    "code": "grid_gap",
-   "message": "task T2: no estimand for T6 vs C6 on O_S3_EffortBelief"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T2]",
-   "code": "grid_gap",
    "message": "task T2: no estimand for T6 vs C6 on O_S3_SpeedupBelief"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T2]",
-   "code": "grid_gap",
-   "message": "task T2: no estimand for T6 vs C6 on O_Effort"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T2]",
-   "code": "grid_gap",
-   "message": "task T2: no estimand for T6 vs C6 on O_Rate"
   },
   {
    "severity": "info",
@@ -17466,31 +17448,31 @@
    "severity": "info",
    "path": "estimands[T2]",
    "code": "grid_gap",
+   "message": "task T2: no estimand for T6 vs C6 on O_S3_EffortBelief"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T2]",
+   "code": "grid_gap",
+   "message": "task T2: no estimand for T6 vs C6 on O_Rate"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T2]",
+   "code": "grid_gap",
+   "message": "task T2: no estimand for T6 vs C6 on O_Effort"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T2]",
+   "code": "grid_gap",
    "message": "task T2: no estimand for T6 vs C7 on O_S3_Conf"
   },
   {
    "severity": "info",
    "path": "estimands[T2]",
    "code": "grid_gap",
-   "message": "task T2: no estimand for T6 vs C7 on O_S3_EffortBelief"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T2]",
-   "code": "grid_gap",
    "message": "task T2: no estimand for T6 vs C7 on O_S3_SpeedupBelief"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T2]",
-   "code": "grid_gap",
-   "message": "task T2: no estimand for T6 vs C7 on O_Effort"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T2]",
-   "code": "grid_gap",
-   "message": "task T2: no estimand for T6 vs C7 on O_Rate"
   },
   {
    "severity": "info",
@@ -17508,31 +17490,31 @@
    "severity": "info",
    "path": "estimands[T2]",
    "code": "grid_gap",
+   "message": "task T2: no estimand for T6 vs C7 on O_S3_EffortBelief"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T2]",
+   "code": "grid_gap",
+   "message": "task T2: no estimand for T6 vs C7 on O_Rate"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T2]",
+   "code": "grid_gap",
+   "message": "task T2: no estimand for T6 vs C7 on O_Effort"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T2]",
+   "code": "grid_gap",
    "message": "task T2: no estimand for T6 vs C8 on O_S3_Conf"
   },
   {
    "severity": "info",
    "path": "estimands[T2]",
    "code": "grid_gap",
-   "message": "task T2: no estimand for T6 vs C8 on O_S3_EffortBelief"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T2]",
-   "code": "grid_gap",
    "message": "task T2: no estimand for T6 vs C8 on O_S3_SpeedupBelief"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T2]",
-   "code": "grid_gap",
-   "message": "task T2: no estimand for T6 vs C8 on O_Effort"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T2]",
-   "code": "grid_gap",
-   "message": "task T2: no estimand for T6 vs C8 on O_Rate"
   },
   {
    "severity": "info",
@@ -17550,31 +17532,31 @@
    "severity": "info",
    "path": "estimands[T2]",
    "code": "grid_gap",
+   "message": "task T2: no estimand for T6 vs C8 on O_S3_EffortBelief"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T2]",
+   "code": "grid_gap",
+   "message": "task T2: no estimand for T6 vs C8 on O_Rate"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T2]",
+   "code": "grid_gap",
+   "message": "task T2: no estimand for T6 vs C8 on O_Effort"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T2]",
+   "code": "grid_gap",
    "message": "task T2: no estimand for T6 vs C9 on O_S3_Conf"
   },
   {
    "severity": "info",
    "path": "estimands[T2]",
    "code": "grid_gap",
-   "message": "task T2: no estimand for T6 vs C9 on O_S3_EffortBelief"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T2]",
-   "code": "grid_gap",
    "message": "task T2: no estimand for T6 vs C9 on O_S3_SpeedupBelief"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T2]",
-   "code": "grid_gap",
-   "message": "task T2: no estimand for T6 vs C9 on O_Effort"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T2]",
-   "code": "grid_gap",
-   "message": "task T2: no estimand for T6 vs C9 on O_Rate"
   },
   {
    "severity": "info",
@@ -17592,13 +17574,25 @@
    "severity": "info",
    "path": "estimands[T2]",
    "code": "grid_gap",
-   "message": "task T2: no estimand for T6 vs C10 on O_S3_Conf"
+   "message": "task T2: no estimand for T6 vs C9 on O_S3_EffortBelief"
   },
   {
    "severity": "info",
    "path": "estimands[T2]",
    "code": "grid_gap",
-   "message": "task T2: no estimand for T6 vs C10 on O_Effort"
+   "message": "task T2: no estimand for T6 vs C9 on O_Rate"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T2]",
+   "code": "grid_gap",
+   "message": "task T2: no estimand for T6 vs C9 on O_Effort"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T2]",
+   "code": "grid_gap",
+   "message": "task T2: no estimand for T6 vs C10 on O_S3_Conf"
   },
   {
    "severity": "info",
@@ -17616,31 +17610,19 @@
    "severity": "info",
    "path": "estimands[T2]",
    "code": "grid_gap",
+   "message": "task T2: no estimand for T6 vs C10 on O_Effort"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T2]",
+   "code": "grid_gap",
    "message": "task T2: no estimand for T6 vs C11 on O_S3_Conf"
   },
   {
    "severity": "info",
    "path": "estimands[T2]",
    "code": "grid_gap",
-   "message": "task T2: no estimand for T6 vs C11 on O_S3_EffortBelief"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T2]",
-   "code": "grid_gap",
    "message": "task T2: no estimand for T6 vs C11 on O_S3_SpeedupBelief"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T2]",
-   "code": "grid_gap",
-   "message": "task T2: no estimand for T6 vs C11 on O_Effort"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T2]",
-   "code": "grid_gap",
-   "message": "task T2: no estimand for T6 vs C11 on O_Rate"
   },
   {
    "severity": "info",
@@ -17658,31 +17640,31 @@
    "severity": "info",
    "path": "estimands[T2]",
    "code": "grid_gap",
+   "message": "task T2: no estimand for T6 vs C11 on O_S3_EffortBelief"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T2]",
+   "code": "grid_gap",
+   "message": "task T2: no estimand for T6 vs C11 on O_Rate"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T2]",
+   "code": "grid_gap",
+   "message": "task T2: no estimand for T6 vs C11 on O_Effort"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T2]",
+   "code": "grid_gap",
    "message": "task T2: no estimand for T7 vs C6 on O_S3_Conf"
   },
   {
    "severity": "info",
    "path": "estimands[T2]",
    "code": "grid_gap",
-   "message": "task T2: no estimand for T7 vs C6 on O_S3_EffortBelief"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T2]",
-   "code": "grid_gap",
    "message": "task T2: no estimand for T7 vs C6 on O_S3_SpeedupBelief"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T2]",
-   "code": "grid_gap",
-   "message": "task T2: no estimand for T7 vs C6 on O_Effort"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T2]",
-   "code": "grid_gap",
-   "message": "task T2: no estimand for T7 vs C6 on O_Rate"
   },
   {
    "severity": "info",
@@ -17700,31 +17682,31 @@
    "severity": "info",
    "path": "estimands[T2]",
    "code": "grid_gap",
+   "message": "task T2: no estimand for T7 vs C6 on O_S3_EffortBelief"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T2]",
+   "code": "grid_gap",
+   "message": "task T2: no estimand for T7 vs C6 on O_Rate"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T2]",
+   "code": "grid_gap",
+   "message": "task T2: no estimand for T7 vs C6 on O_Effort"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T2]",
+   "code": "grid_gap",
    "message": "task T2: no estimand for T7 vs C7 on O_S3_Conf"
   },
   {
    "severity": "info",
    "path": "estimands[T2]",
    "code": "grid_gap",
-   "message": "task T2: no estimand for T7 vs C7 on O_S3_EffortBelief"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T2]",
-   "code": "grid_gap",
    "message": "task T2: no estimand for T7 vs C7 on O_S3_SpeedupBelief"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T2]",
-   "code": "grid_gap",
-   "message": "task T2: no estimand for T7 vs C7 on O_Effort"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T2]",
-   "code": "grid_gap",
-   "message": "task T2: no estimand for T7 vs C7 on O_Rate"
   },
   {
    "severity": "info",
@@ -17742,31 +17724,31 @@
    "severity": "info",
    "path": "estimands[T2]",
    "code": "grid_gap",
+   "message": "task T2: no estimand for T7 vs C7 on O_S3_EffortBelief"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T2]",
+   "code": "grid_gap",
+   "message": "task T2: no estimand for T7 vs C7 on O_Rate"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T2]",
+   "code": "grid_gap",
+   "message": "task T2: no estimand for T7 vs C7 on O_Effort"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T2]",
+   "code": "grid_gap",
    "message": "task T2: no estimand for T7 vs C8 on O_S3_Conf"
   },
   {
    "severity": "info",
    "path": "estimands[T2]",
    "code": "grid_gap",
-   "message": "task T2: no estimand for T7 vs C8 on O_S3_EffortBelief"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T2]",
-   "code": "grid_gap",
    "message": "task T2: no estimand for T7 vs C8 on O_S3_SpeedupBelief"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T2]",
-   "code": "grid_gap",
-   "message": "task T2: no estimand for T7 vs C8 on O_Effort"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T2]",
-   "code": "grid_gap",
-   "message": "task T2: no estimand for T7 vs C8 on O_Rate"
   },
   {
    "severity": "info",
@@ -17784,31 +17766,31 @@
    "severity": "info",
    "path": "estimands[T2]",
    "code": "grid_gap",
+   "message": "task T2: no estimand for T7 vs C8 on O_S3_EffortBelief"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T2]",
+   "code": "grid_gap",
+   "message": "task T2: no estimand for T7 vs C8 on O_Rate"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T2]",
+   "code": "grid_gap",
+   "message": "task T2: no estimand for T7 vs C8 on O_Effort"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T2]",
+   "code": "grid_gap",
    "message": "task T2: no estimand for T7 vs C9 on O_S3_Conf"
   },
   {
    "severity": "info",
    "path": "estimands[T2]",
    "code": "grid_gap",
-   "message": "task T2: no estimand for T7 vs C9 on O_S3_EffortBelief"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T2]",
-   "code": "grid_gap",
    "message": "task T2: no estimand for T7 vs C9 on O_S3_SpeedupBelief"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T2]",
-   "code": "grid_gap",
-   "message": "task T2: no estimand for T7 vs C9 on O_Effort"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T2]",
-   "code": "grid_gap",
-   "message": "task T2: no estimand for T7 vs C9 on O_Rate"
   },
   {
    "severity": "info",
@@ -17826,31 +17808,31 @@
    "severity": "info",
    "path": "estimands[T2]",
    "code": "grid_gap",
+   "message": "task T2: no estimand for T7 vs C9 on O_S3_EffortBelief"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T2]",
+   "code": "grid_gap",
+   "message": "task T2: no estimand for T7 vs C9 on O_Rate"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T2]",
+   "code": "grid_gap",
+   "message": "task T2: no estimand for T7 vs C9 on O_Effort"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T2]",
+   "code": "grid_gap",
    "message": "task T2: no estimand for T7 vs C10 on O_S3_Conf"
   },
   {
    "severity": "info",
    "path": "estimands[T2]",
    "code": "grid_gap",
-   "message": "task T2: no estimand for T7 vs C10 on O_S3_EffortBelief"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T2]",
-   "code": "grid_gap",
    "message": "task T2: no estimand for T7 vs C10 on O_S3_SpeedupBelief"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T2]",
-   "code": "grid_gap",
-   "message": "task T2: no estimand for T7 vs C10 on O_Effort"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T2]",
-   "code": "grid_gap",
-   "message": "task T2: no estimand for T7 vs C10 on O_Rate"
   },
   {
    "severity": "info",
@@ -17863,6 +17845,24 @@
    "path": "estimands[T2]",
    "code": "grid_gap",
    "message": "task T2: no estimand for T7 vs C10 on O_Time"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T2]",
+   "code": "grid_gap",
+   "message": "task T2: no estimand for T7 vs C10 on O_S3_EffortBelief"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T2]",
+   "code": "grid_gap",
+   "message": "task T2: no estimand for T7 vs C10 on O_Rate"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T2]",
+   "code": "grid_gap",
+   "message": "task T2: no estimand for T7 vs C10 on O_Effort"
   },
   {
    "severity": "info",

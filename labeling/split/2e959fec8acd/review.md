@@ -1,6 +1,6 @@
 # Split extraction, a trial — Optimizing academic engagement and mental health through AI: an experimental study on LLM integration in higher education (2e959fec8acd)
 
-Four passes run 2026-11-17 23:40 with gemini-3.1-pro-preview, prompt version 810861b1ac+afbb8492d2; 123,630 input and 74,558 output tokens, about $1.14. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-18 00:42 with gemini-3.1-pro-preview, prompt version 810861b1ac+afbb8492d2; 123,630 input and 74,558 output tokens, about $1.14. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 

@@ -1,6 +1,6 @@
 # Split extraction, a trial — Beyond Performance: Replacing a Human Coworker with AI Enhances Motivation (8f275deb6b1c)
 
-Four passes run 2026-11-17 23:42 with gemini-3.1-pro-preview, prompt version 810861b1ac+afbb8492d2; 168,411 input and 105,986 output tokens, about $1.61. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-18 00:44 with gemini-3.1-pro-preview, prompt version 810861b1ac+afbb8492d2; 168,411 input and 105,986 output tokens, about $1.61. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 

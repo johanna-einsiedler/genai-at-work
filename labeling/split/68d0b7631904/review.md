@@ -1,6 +1,6 @@
 # Split extraction, a trial — Accepted with Minor Revisions: Value of AI-Assisted Scientific Writing (68d0b7631904)
 
-Four passes run 2026-11-17 23:41 with gemini-3.1-pro-preview, prompt version 810861b1ac+afbb8492d2; 152,495 input and 92,596 output tokens, about $1.42. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-18 00:43 with gemini-3.1-pro-preview, prompt version 810861b1ac+afbb8492d2; 152,495 input and 92,596 output tokens, about $1.42. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -746,38 +746,38 @@ Screenshot of human-written abstract.
 - **fail** `tasks[0].arms` n_arm_exceeds_sample: sum of n_arm 891 exceeds sample_size 297
 - **fail** `tasks[0].results[31]` sign_disagrees: effect_value -0.068 has the opposite sign of mean difference 0.067
 - **warn** `tasks[0].arms` several_baselines: 2 reference arms and rows compared with a non-reference arm: ['T1']
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O11
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O13
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O10
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O8
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O12
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O3
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O9
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O12
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O2
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O6
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O7
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O8
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O13
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O11
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O10
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O4
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O11
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O5
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O13
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O10
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O8
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O3
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O9
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O6
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O12
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O3
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O5
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O9
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O8
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O2
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O7
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O13
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O11
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O10
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O1
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on O2
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on O6
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on O7
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on O4
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on O11
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on O5
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on O13
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on O10
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on O8
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on O3
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on O9
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on O6
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on O12
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on O3
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on O5
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on O9
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on O8
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on O2
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on O7
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on O13
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on O11
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on O10
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on O1
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C2 on O2
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C2 on O7

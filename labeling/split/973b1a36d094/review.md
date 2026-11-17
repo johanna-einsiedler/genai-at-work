@@ -1,6 +1,6 @@
 # Split extraction, a trial — The Cost of Generative AI Collaboration Strategies to the Psychological Experience of Work (973b1a36d094)
 
-Four passes run 2026-11-17 23:42 with gemini-3.1-pro-preview, prompt version 810861b1ac+afbb8492d2; 184,813 input and 117,194 output tokens, about $1.78. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-18 00:44 with gemini-3.1-pro-preview, prompt version 810861b1ac+afbb8492d2; 184,813 input and 117,194 output tokens, about $1.78. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 

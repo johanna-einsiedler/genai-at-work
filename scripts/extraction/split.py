@@ -823,7 +823,17 @@ def assemble(es, em, de, ex=None):
                 ev = -ev if ev is not None else None
                 lo, hi = (-hi if hi is not None else None), (-lo if lo is not None else None)
                 notes += " — sign reversed: the paper reports the effect of removal"
-            estimated = reversed_sign or ((est.get("source") or {}).get("exhibit") or "").strip().lower() in fig_ids
+            corrected = False
+            if not reversed_sign and est.get("effect_type") == "percent_change" and ev is not None \
+                    and isinstance(est.get("mean_treat"), (int, float)) and isinstance(est.get("mean_ref"), (int, float)) and est["mean_ref"] != 0:
+                implied = (est["mean_treat"] - est["mean_ref"]) / abs(est["mean_ref"]) * 100     # the two arms' means decide the sign (18 Nov 2026)
+                tol = max(2.0, 0.25 * abs(implied))
+                if abs(abs(implied) - abs(ev)) <= tol and implied * ev < 0 and abs(ev) > tol / 2:
+                    ev = -ev
+                    lo, hi = (-hi if hi is not None else None), (-lo if lo is not None else None)
+                    notes += f" — sign corrected: printed {est['effect_value']:+g}, the means go from {est['mean_ref']:g} to {est['mean_treat']:g} ({implied:+.1f}%)"
+                    corrected = True
+            estimated = reversed_sign or corrected or ((est.get("source") or {}).get("exhibit") or "").strip().lower() in fig_ids
             row = dict(base)
             row.update({"arm": e.get("arm_id"), "vs_arm": e.get("vs_arm_id"), "contrast_type": cell("result", "contrast_type", ct, proposed=e.get("contrast_type_proposed")),
                         "estimand_type": etype, "n": est.get("n_treat"), "n_obs": est.get("n_obs"), "mean": est.get("mean_treat"),
@@ -1026,6 +1036,14 @@ def finish(rid, title, ex, es, em, de, out, *, h, model=MODEL, run_tag=None, rer
     issues = C.run_all(rec, quotes, pages)
     pass_issues, pass_summary = PC.run_all(ex, es, em)          # the deterministic checks over the pass files (pass_checks.py)
     issues += pass_issues + cell_checks(ex, em)
+    corrected = {r.get("estimate_id") for t in rec["tasks"] for r in t["results"] if "sign corrected:" in (r.get("result_notes") or "")}
+    issues = [i for i in issues if not (i["code"] == "sign_vs_text" and (re.match(r"estimates\[([^\]]+)\]", i["path"]) or [None])
+              and re.match(r"estimates\[([^\]]+)\]", i["path"]).group(1) in corrected)]   # the means decided: the text check saw the printed sign
+    unverified = {m.group(1) for i in issues if i["code"] == "sign_vs_text" for m in [re.match(r"estimates\[([^\]]+)\]", i["path"])] if m}
+    for t in rec["tasks"]:                                         # a sign the sentence contradicts and no means to decide: out of the pooled panels until a coder looks
+        for r in t["results"]:
+            if r.get("estimate_id") in unverified and r.get("role") != "reference" and "sign unverified" not in (r.get("result_notes") or ""):
+                r["result_notes"] = (r.get("result_notes") or "") + " — sign unverified: the sentence that states it says the opposite"
     usage = usage or {}
     meta = {"at": time.strftime("%Y-%m-%d %H:%M"), "model": model, "hash": f"{h}+{design_hash()}", "usage": usage, "run": run_tag,
             "rerun": "".join(rerun) if run_tag else None, "rescored": rescored,

@@ -1,6 +1,6 @@
 # Split extraction, a trial — Impact of LLM assistance on physician decision-making: a multi-country randomized controlled trial (1637600cacb0)
 
-Four passes run 2026-11-17 23:39 with gemini-3.1-pro-preview, prompt version 810861b1ac+afbb8492d2; 99,560 input and 106,377 output tokens, about $1.48. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-18 00:41 with gemini-3.1-pro-preview, prompt version 810861b1ac+afbb8492d2; 99,560 input and 106,377 output tokens, about $1.48. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -1101,10 +1101,10 @@ Boxplots and CDFs of average physician scores for high and low LLM usage.
 - **warn** `exhibits[Table 2].panels[0].header[1]` exhibit_column_unreferenced: column “Without Access” of Table 2 Panel A-Within Country Effects is never cited although the panel is in use
 - **warn** `exhibits[Table 2].panels[0].header[2]` exhibit_column_unreferenced: column “With Access” of Table 2 Panel A-Within Country Effects is never cited although the panel is in use
 - **warn** `exhibits[Table 2].panels[1].rows[5]` exhibit_row_unreferenced: row “Kolmogorov-Smirnov” of Table 2 Panel B - Cross-National Effects carries coefficients but no estimate cites it
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O2
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O4
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O5
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O3
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O5
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O2
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O1
 - …
 

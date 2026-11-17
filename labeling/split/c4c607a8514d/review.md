@@ -1,6 +1,6 @@
 # Split extraction, a trial — Voice AI in Firms: A Natural Field Experiment on Automated Job Interviews (c4c607a8514d)
 
-Four passes run 2026-11-17 23:45 with gemini-3.1-pro-preview, prompt version 810861b1ac+afbb8492d2; 323,578 input and 156,943 output tokens, about $2.53. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-18 00:47 with gemini-3.1-pro-preview, prompt version 810861b1ac+afbb8492d2; 323,578 input and 156,943 output tokens, about $2.53. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 

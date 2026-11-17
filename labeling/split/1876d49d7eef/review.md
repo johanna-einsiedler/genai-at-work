@@ -1,6 +1,6 @@
 # Split extraction, a trial — Exploring artificial intelligence literacy and the use of ChatGPT and copilot in instruction on nursing academic report writing (1876d49d7eef)
 
-Four passes run 2026-11-17 23:39 with gemini-3.1-pro-preview, prompt version 810861b1ac+afbb8492d2; 75,861 input and 72,602 output tokens, about $1.02. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-18 00:41 with gemini-3.1-pro-preview, prompt version 810861b1ac+afbb8492d2; 75,861 input and 72,602 output tokens, about $1.02. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 

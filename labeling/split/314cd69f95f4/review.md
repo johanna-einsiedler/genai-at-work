@@ -1,6 +1,6 @@
 # Split extraction, a trial — AI-generated Summaries in Prediction Markets (314cd69f95f4)
 
-Four passes run 2026-11-17 23:40 with gemini-3.1-pro-preview, prompt version 810861b1ac+afbb8492d2; 133,447 input and 90,951 output tokens, about $1.36. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-18 00:42 with gemini-3.1-pro-preview, prompt version 810861b1ac+afbb8492d2; 133,447 input and 90,951 output tokens, about $1.36. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 

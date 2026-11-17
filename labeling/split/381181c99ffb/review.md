@@ -1,6 +1,6 @@
 # Split extraction, a trial — AI-Powered Lawyering: AI Reasoning Models, Retrieval Augmented Generation, and the Future of Legal Practice (381181c99ffb)
 
-Four passes run 2026-11-17 23:40 with gemini-3.1-pro-preview, prompt version 810861b1ac+afbb8492d2; 175,963 input and 160,211 output tokens, about $2.27. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-18 00:43 with gemini-3.1-pro-preview, prompt version 810861b1ac+afbb8492d2; 175,963 input and 160,211 output tokens, about $2.27. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -2459,16 +2459,16 @@ Bar chart reporting mean participant ratings of the perceived helpfulness of o1-
 - **info** `estimands[T5]` grid_gap: task T5: no estimand for T2 vs C on O19
 - **info** `estimands[T6]` grid_gap: task T6: no estimand for T1 vs C on O19
 - **info** `estimands[T6]` grid_gap: task T6: no estimand for T2 vs C on O19
-- **info** `estimands[T8]` grid_gap: task T8: no estimand for T1 vs C on O17
-- **info** `estimands[T8]` grid_gap: task T8: no estimand for T1 vs C on O15
-- **info** `estimands[T8]` grid_gap: task T8: no estimand for T1 vs C on O14
-- **info** `estimands[T8]` grid_gap: task T8: no estimand for T1 vs C on O18
 - **info** `estimands[T8]` grid_gap: task T8: no estimand for T1 vs C on O16
-- **info** `estimands[T8]` grid_gap: task T8: no estimand for T2 vs C on O17
-- **info** `estimands[T8]` grid_gap: task T8: no estimand for T2 vs C on O15
-- **info** `estimands[T8]` grid_gap: task T8: no estimand for T2 vs C on O14
-- **info** `estimands[T8]` grid_gap: task T8: no estimand for T2 vs C on O18
+- **info** `estimands[T8]` grid_gap: task T8: no estimand for T1 vs C on O15
+- **info** `estimands[T8]` grid_gap: task T8: no estimand for T1 vs C on O18
+- **info** `estimands[T8]` grid_gap: task T8: no estimand for T1 vs C on O14
+- **info** `estimands[T8]` grid_gap: task T8: no estimand for T1 vs C on O17
 - **info** `estimands[T8]` grid_gap: task T8: no estimand for T2 vs C on O16
+- **info** `estimands[T8]` grid_gap: task T8: no estimand for T2 vs C on O15
+- **info** `estimands[T8]` grid_gap: task T8: no estimand for T2 vs C on O18
+- **info** `estimands[T8]` grid_gap: task T8: no estimand for T2 vs C on O14
+- **info** `estimands[T8]` grid_gap: task T8: no estimand for T2 vs C on O17
 - **warn** `estimates[est_34]` duplicate_numbers_across_estimands: the same numbers (effect_value = 0.16, se = 0.33, mean_ref = 3.42) under estimands E34, E58: est_34, est_58
 
 ## Stability across runs (primary vs r2)

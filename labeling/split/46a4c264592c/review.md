@@ -1,6 +1,6 @@
 # Split extraction, a trial — Conversing with a disagreeing LLM improves people’s inaccurate predictions (46a4c264592c)
 
-Four passes run 2026-11-17 23:41 with gemini-3.1-pro-preview, prompt version 810861b1ac+afbb8492d2; 90,769 input and 51,257 output tokens, about $0.80. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-18 00:43 with gemini-3.1-pro-preview, prompt version 810861b1ac+afbb8492d2; 90,769 input and 51,257 output tokens, about $0.80. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 

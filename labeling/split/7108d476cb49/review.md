@@ -1,6 +1,6 @@
 # Split extraction, a trial — Effectiveness of DeepSeek-Integrated Case-Based Collaborative Learning in Oncology Clerkship: A Mixed-Methods, Nonrandomized Quasi-Experimental Study (Preprint) (7108d476cb49)
 
-Four passes run 2026-11-17 23:41 with gemini-3.1-pro-preview, prompt version 810861b1ac+afbb8492d2; 92,598 input and 69,443 output tokens, about $1.02. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-18 00:44 with gemini-3.1-pro-preview, prompt version 810861b1ac+afbb8492d2; 92,598 input and 69,443 output tokens, about $1.02. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 

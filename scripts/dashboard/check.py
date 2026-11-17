@@ -80,15 +80,16 @@ def main() -> int:
         unit, measure = str(r["get"]("measure_unit") or ""), str(r["get"]("measure") or "")
         ratio_scale = rm is not None and rm > 0 and not NOT_RATIO.search(unit) and not NOT_RATIO.search(measure)
         pct = g = None
-        if et == "percent_change" and evl is not None:
+        sign_ok = "sign unverified" not in str(r["get"]("result_notes") or "")       # as derive.js: the printed value waits for a coder
+        if et == "percent_change" and evl is not None and sign_ok:
             pct = "reported as a percent change"
-        elif et == "mean_difference" and evl is not None and ratio_scale:
+        elif et == "mean_difference" and evl is not None and ratio_scale and sign_ok:
             pct = "mean difference ÷ the reference arm's mean"
-        elif et == "ratio" and evl is not None:
+        elif et == "ratio" and evl is not None and sign_ok:
             pct = "ratio − 1"
         elif mean is not None and ratio_scale and et in ("", "mean_difference"):
             pct = "the two arms' means"
-        if et == "standardized_difference" and evl is not None:
+        if et == "standardized_difference" and evl is not None and sign_ok:
             g = "reported as a standardised difference"
         elif ref and hedges_g(mean, rm, sd, num(ref["get"]("sd")), n, num(ref["get"]("n"))):
             g = "Hedges' g from the two arms' mean, SD and n"

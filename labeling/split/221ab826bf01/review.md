@@ -1,6 +1,6 @@
 # Split extraction, a trial — Human-AI Interaction in Creative Tasks: an Experimental Investigation (221ab826bf01)
 
-Four passes run 2026-11-17 23:39 with gemini-3.1-pro-preview, prompt version 810861b1ac+afbb8492d2; 206,170 input and 147,434 output tokens, about $2.18. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-18 00:42 with gemini-3.1-pro-preview, prompt version 810861b1ac+afbb8492d2; 206,170 input and 147,434 output tokens, about $2.18. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 

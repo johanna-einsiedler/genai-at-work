@@ -1,6 +1,6 @@
 # Split extraction, a trial — How AI assistance enhances work adaptability in the public sector: A mixed-methods study from Southwest China (499174a73572)
 
-Four passes run 2026-11-17 23:41 with gemini-3.1-pro-preview, prompt version 810861b1ac+afbb8492d2; 144,406 input and 82,836 output tokens, about $1.28. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-18 00:50 with gemini-3.1-pro-preview, prompt version 810861b1ac+afbb8492d2; 144,406 input and 82,836 output tokens, about $1.28. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 

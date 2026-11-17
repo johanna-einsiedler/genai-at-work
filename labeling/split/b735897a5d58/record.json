@@ -7,7 +7,7 @@
  "prompt_hash": "810861b1ac",
  "run": null,
  "schema_hash": "b5ed1ca67c",
- "extracted_at": "2026-11-17 23:44",
+ "extracted_at": "2026-11-18 00:46",
  "rescored": true,
  "abstract_withheld": true,
  "n_tasks": 2,
@@ -15,7 +15,7 @@
  "n_results": 40,
  "quotes_total": 155,
  "quotes_failed": 0,
- "issues_fail": 10,
+ "issues_fail": 8,
  "issues_warn": 17,
  "exhibit_coverage": {
   "coefficient_rows_in_use": 0,
@@ -1223,7 +1223,7 @@
       "measured_on": "worker",
       "statistic": null,
       "cluster_level": null,
-      "estimated": false,
+      "estimated": true,
       "source": "text",
       "outcome": "O_correction_efficiency",
       "estimate": "est_E3",
@@ -1246,7 +1246,7 @@
       "mean": 4.0,
       "sd": null,
       "effect_reported": "68%",
-      "effect_value": 68,
+      "effect_value": -68,
       "effect_type": {
        "value": "percent_change",
        "proposed": null
@@ -1260,7 +1260,7 @@
       "is_main": true,
       "_cell_as_printed": null,
       "_se_cell_as_printed": null,
-      "result_notes": "main: Comparison of individual correction time — Main result for correction efficiency improvement",
+      "result_notes": "main: Comparison of individual correction time — Main result for correction efficiency improvement — sign corrected: printed +68, the means go from 12.5 to 4 (-68.0%)",
       "stats_quote": "the experimental group reduced individual correction time from 12.5 minutes in the control group to 4.0 minutes, achieving a 68% time-saving",
       "stats_page": 5,
       "effect_quote": "the experimental group reduced individual correction time from 12.5 minutes in the control group to 4.0 minutes, achieving a 68% time-saving",
@@ -2494,7 +2494,7 @@
       "measured_on": "worker",
       "statistic": null,
       "cluster_level": null,
-      "estimated": false,
+      "estimated": true,
       "source": "text",
       "outcome": "O_decision_efficiency",
       "estimate": "est_E15",
@@ -2517,7 +2517,7 @@
       "mean": 3.4,
       "sd": null,
       "effect_reported": "72%",
-      "effect_value": 72,
+      "effect_value": -72,
       "effect_type": {
        "value": "percent_change",
        "proposed": null
@@ -2531,7 +2531,7 @@
       "is_main": true,
       "_cell_as_printed": null,
       "_se_cell_as_printed": null,
-      "result_notes": "main: Comparison of manual decision-making efficiency — Teaching efficiency outcome",
+      "result_notes": "main: Comparison of manual decision-making efficiency — Teaching efficiency outcome — sign corrected: printed +72, the means go from 12 to 3.4 (-71.7%)",
       "stats_quote": "boosting manual decision-making efficiency for error-strategy matching by 72% (from 12 minutes per essay to 3.4 minutes per essay).",
       "stats_page": 6,
       "effect_quote": "boosting manual decision-making efficiency for error-strategy matching by 72% (from 12 minutes per essay to 3.4 minutes per essay).",
@@ -5041,15 +5041,15 @@
   },
   {
    "path": "tasks[0].results[5].effect_value",
-   "code": "sign_disagrees",
-   "severity": "fail",
-   "message": "a percent change of +68 but the means go from 12.5 to 4.0 (-68.0%): a reduction printed as a positive number"
+   "code": "sign_corrected",
+   "severity": "info",
+   "message": "the sign of the percent change was corrected from the two arms' means (see result_notes)"
   },
   {
    "path": "tasks[0].results[23].effect_value",
-   "code": "sign_disagrees",
-   "severity": "fail",
-   "message": "a percent change of +72 but the means go from 12 to 3.4 (-71.7%): a reduction printed as a positive number"
+   "code": "sign_corrected",
+   "severity": "info",
+   "message": "the sign of the percent change was corrected from the two arms' means (see result_notes)"
   },
   {
    "severity": "info",
@@ -5067,7 +5067,19 @@
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
+   "message": "task T1: no estimand for T1 vs C on O_logic_error"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
    "message": "task T1: no estimand for T1 vs C on O_cultural_error"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T1 vs C on O_term_error"
   },
   {
    "severity": "info",
@@ -5085,18 +5097,6 @@
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T1 vs C on O_term_error"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T1]",
-   "code": "grid_gap",
-   "message": "task T1: no estimand for T1 vs C on O_logic_error"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T1]",
-   "code": "grid_gap",
    "message": "task T1: no estimand for T1 vs C on O_format_compliance"
   },
   {
@@ -5104,18 +5104,6 @@
    "path": "estimands[T1]",
    "code": "grid_gap",
    "message": "task T1: no estimand for T1 vs C on O_grammar_error"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T1]",
-   "code": "grid_gap",
-   "message": "task T1: no estimand for T1 vs C2 on O_overall_teaching_eff"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T1]",
-   "code": "grid_gap",
-   "message": "task T1: no estimand for T1 vs C2 on O_decision_efficiency"
   },
   {
    "severity": "info",
@@ -5133,73 +5121,13 @@
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T1 vs C3 on O_format_error"
+   "message": "task T1: no estimand for T1 vs C2 on O_overall_teaching_eff"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T1 vs C3 on O_term_usage"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T1]",
-   "code": "grid_gap",
-   "message": "task T1: no estimand for T1 vs C3 on O_overall_teaching_eff"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T1]",
-   "code": "grid_gap",
-   "message": "task T1: no estimand for T1 vs C3 on O_decision_efficiency"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T1]",
-   "code": "grid_gap",
-   "message": "task T1: no estimand for T1 vs C3 on O_vocab_misuse"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T1]",
-   "code": "grid_gap",
-   "message": "task T1: no estimand for T1 vs C3 on O_cultural_error"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T1]",
-   "code": "grid_gap",
-   "message": "task T1: no estimand for T1 vs C3 on O_confidence_errors"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T1]",
-   "code": "grid_gap",
-   "message": "task T1: no estimand for T1 vs C3 on O_self_efficacy"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T1]",
-   "code": "grid_gap",
-   "message": "task T1: no estimand for T1 vs C3 on O_accuracy"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T1]",
-   "code": "grid_gap",
-   "message": "task T1: no estimand for T1 vs C3 on O_term_error"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T1]",
-   "code": "grid_gap",
-   "message": "task T1: no estimand for T1 vs C3 on O_logic_error"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T1]",
-   "code": "grid_gap",
-   "message": "task T1: no estimand for T1 vs C3 on O_format_compliance"
+   "message": "task T1: no estimand for T1 vs C2 on O_decision_efficiency"
   },
   {
    "severity": "info",
@@ -5217,67 +5145,79 @@
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
+   "message": "task T1: no estimand for T1 vs C3 on O_format_error"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T1 vs C3 on O_overall_teaching_eff"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T1 vs C3 on O_vocab_misuse"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T1 vs C3 on O_logic_error"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T1 vs C3 on O_accuracy"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T1 vs C3 on O_cultural_error"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T1 vs C3 on O_term_error"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T1 vs C3 on O_confidence_errors"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T1 vs C3 on O_term_usage"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T1 vs C3 on O_self_efficacy"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T1 vs C3 on O_decision_efficiency"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T1 vs C3 on O_format_compliance"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
    "message": "task T1: no estimand for T1 vs C3 on O_grammar_error"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T1]",
-   "code": "grid_gap",
-   "message": "task T1: no estimand for T1 vs C4 on O_format_error"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T1]",
-   "code": "grid_gap",
-   "message": "task T1: no estimand for T1 vs C4 on O_term_usage"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T1]",
-   "code": "grid_gap",
-   "message": "task T1: no estimand for T1 vs C4 on O_overall_teaching_eff"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T1]",
-   "code": "grid_gap",
-   "message": "task T1: no estimand for T1 vs C4 on O_decision_efficiency"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T1]",
-   "code": "grid_gap",
-   "message": "task T1: no estimand for T1 vs C4 on O_vocab_misuse"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T1]",
-   "code": "grid_gap",
-   "message": "task T1: no estimand for T1 vs C4 on O_confidence_errors"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T1]",
-   "code": "grid_gap",
-   "message": "task T1: no estimand for T1 vs C4 on O_self_efficacy"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T1]",
-   "code": "grid_gap",
-   "message": "task T1: no estimand for T1 vs C4 on O_accuracy"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T1]",
-   "code": "grid_gap",
-   "message": "task T1: no estimand for T1 vs C4 on O_logic_error"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T1]",
-   "code": "grid_gap",
-   "message": "task T1: no estimand for T1 vs C4 on O_format_compliance"
   },
   {
    "severity": "info",
@@ -5290,6 +5230,66 @@
    "path": "estimands[T1]",
    "code": "grid_gap",
    "message": "task T1: no estimand for T1 vs C4 on O_correction_efficiency"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T1 vs C4 on O_format_error"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T1 vs C4 on O_overall_teaching_eff"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T1 vs C4 on O_vocab_misuse"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T1 vs C4 on O_logic_error"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T1 vs C4 on O_accuracy"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T1 vs C4 on O_confidence_errors"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T1 vs C4 on O_term_usage"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T1 vs C4 on O_self_efficacy"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T1 vs C4 on O_decision_efficiency"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T1 vs C4 on O_format_compliance"
   },
   {
    "severity": "info",

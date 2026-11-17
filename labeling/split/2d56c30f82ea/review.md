@@ -1,6 +1,6 @@
 # Split extraction, a trial — Identifying a Level-up Pathway for AI-assisted Counterspeech through Elaboration (2d56c30f82ea)
 
-Four passes run 2026-11-17 23:40 with gemini-3.1-pro-preview, prompt version 810861b1ac+afbb8492d2; 136,985 input and 102,461 output tokens, about $1.50. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-18 00:42 with gemini-3.1-pro-preview, prompt version 810861b1ac+afbb8492d2; 136,985 input and 102,461 output tokens, about $1.50. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 

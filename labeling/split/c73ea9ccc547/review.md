@@ -1,6 +1,6 @@
 # Split extraction, a trial — News (c73ea9ccc547)
 
-Four passes run 2026-11-17 23:45 with gemini-3.1-pro-preview, prompt version 810861b1ac+afbb8492d2; 30,670 input and 29,224 output tokens, about $0.41. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-18 00:47 with gemini-3.1-pro-preview, prompt version 810861b1ac+afbb8492d2; 30,670 input and 29,224 output tokens, about $0.41. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 

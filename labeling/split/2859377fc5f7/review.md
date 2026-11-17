@@ -1,6 +1,6 @@
 # Split extraction, a trial — Leading the Crowd: The Impact of Transformational Leadership and Emotional Capabilities in Conversational Crowdsourcing (2859377fc5f7)
 
-Four passes run 2026-11-17 23:40 with gemini-3.1-pro-preview, prompt version 810861b1ac+afbb8492d2; 159,988 input and 69,542 output tokens, about $1.15. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-18 00:42 with gemini-3.1-pro-preview, prompt version 810861b1ac+afbb8492d2; 159,988 input and 69,542 output tokens, about $1.15. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -703,8 +703,8 @@ Numbers found on the page: 20/20.
 - **warn** `exhibits[Table 1].panels[0].header[1]` exhibit_column_unreferenced: column “Baseline characteristics” of Table 1 is never cited although the panel is in use
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O_Empathy
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on O_LeadershipEffectiveness
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T3 vs C on O_Empathy
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T3 vs C on O_LeadershipEffectiveness
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T3 vs C on O_Empathy
 
 ## Stability across runs (primary vs r2)
 

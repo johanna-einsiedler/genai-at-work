@@ -1,6 +1,6 @@
 # Split extraction, a trial — Adoption of Generative AI in the Workplace: Increasing and Shifting the Balance of Productivity and Communication Activity (86a666357ac1)
 
-Four passes run 2026-11-17 23:42 with gemini-3.1-pro-preview, prompt version 810861b1ac+afbb8492d2; 145,571 input and 105,476 output tokens, about $1.56. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-18 00:44 with gemini-3.1-pro-preview, prompt version 810861b1ac+afbb8492d2; 145,571 input and 105,476 output tokens, about $1.56. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 

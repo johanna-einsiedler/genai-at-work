@@ -1,6 +1,6 @@
 # Split extraction, a trial — Innovation Flow: A Human–AI Collaborative Framework for Managing Innovation with Generative Artificial Intelligence (345a22429fbc)
 
-Four passes run 2026-11-17 23:40 with gemini-3.1-pro-preview, prompt version 810861b1ac+afbb8492d2; 96,295 input and 52,211 output tokens, about $0.82. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-18 00:50 with gemini-3.1-pro-preview, prompt version 810861b1ac+afbb8492d2; 96,295 input and 52,211 output tokens, about $0.82. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -371,19 +371,19 @@ A diagram describing the collaboration process between humans and GenAI in sprin
 | T1 | C |  | Inclusivity of discussions | full sample |  | reference | ✓ |  |  |  |  |  |  | text |
 | T1 | T1 | C | Inclusivity of discussions | full sample |  | main | ✓ |  | 82 |  |  |  |  | text |
 
-### Checks: 7 failing, 26 warnings
+### Checks: 6 failing, 26 warnings
 
 - **fail** `tasks[0].results[0].stats:mean` number_not_in_quote: mean = 24 does not appear in its quote
 - **fail** `tasks[0].results[4].stats:mean` number_not_in_quote: mean = 25 does not appear in its quote
 - **fail** `tasks[0].results[8].stats:mean` number_not_in_quote: mean = 5 does not appear in its quote
 - **fail** `tasks[0].results[14].stats:mean` number_not_in_quote: mean = 2 does not appear in its quote
 - **fail** `tasks[0].arms` n_arm_exceeds_sample: sum of n_arm 729 exceeds sample_size 250
-- **fail** `tasks[0].results[19].effect_value` sign_disagrees: a percent change of +60 but the means go from 3.9 to 1.5 (-61.5%): a reduction printed as a positive number
 - **fail** `estimates[est_E5_main]` source_cell_mismatch: effect 60 is not printed in the cited cell “Baseline = 3.9 h → IF = 1.5 h” (Table 5, row “Preparation time (h)”, column “Mean (±SD)”)
 - **warn** `tasks[0].results[0].stats:n` number_on_page_not_in_quote: n = 317 is on the cited page but not in the quote
 - **warn** `tasks[0].results[4].stats:n` number_on_page_not_in_quote: n = 317 is on the cited page but not in the quote
 - **warn** `tasks[0].results[8].stats:n` number_on_page_not_in_quote: n = 317 is on the cited page but not in the quote
 - **warn** `tasks[0].results[14].stats:n` n_not_in_quote: n = 317 is not in the quote (counts are often stated elsewhere)
+- **info** `tasks[0].results[19].effect_value` sign_corrected: the sign of the percent change was corrected from the two arms' means (see result_notes)
 - **warn** `estimates[est_E1_main]` number_not_in_source_row: mean_ref = 24 is not in the cited row “Personalised” nor its SE row
 - **warn** `estimates[est_E1_supp1]` number_not_in_source_row: mean_ref = 47 is not in the cited row “Personalised” nor its SE row
 - **warn** `estimates[est_E1_supp2]` number_not_in_source_row: mean_ref = 29 is not in the cited row “Personalised” nor its SE row
@@ -404,7 +404,6 @@ A diagram describing the collaboration process between humans and GenAI in sprin
 - **warn** `exhibits[Table 4].panels[0].rows[0]` exhibit_row_unreferenced: row “Non-Personalised” of Table 4 carries coefficients but no estimate cites it
 - **warn** `exhibits[Table 5].panels[0].header[1]` exhibit_column_unreferenced: column “Description/Measurement Basis” of Table 5 is never cited although the panel is in use
 - **warn** `exhibits[Table 5].panels[0].header[3]` exhibit_column_unreferenced: column “Result/Impact” of Table 5 is never cited although the panel is in use
-- **warn** `estimates[est_E5_main]` sign_vs_text: effect 60 but the sentence says it went down: “Process efficiency: teams reported an average 58–62% reduction in preparation time for innovation wo”
 - **warn** `estimates[14]` cell_text_mismatch: cell_as_printed '≈60% reduction (p < 0.05)' differs from the transcribed cell 'Baseline = 3.9 h → IF = 1.5 h'
 
 ## Stability across runs (primary vs r2)

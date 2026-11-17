@@ -1,6 +1,6 @@
 # Split extraction, a trial — Who Needs What Explanation? How User Traits Affect Explanation Effectiveness in AI-Assisted Decision-Making (3357dbbc74ac)
 
-Four passes run 2026-11-17 23:40 with gemini-3.1-pro-preview, prompt version 810861b1ac+afbb8492d2; 132,867 input and 101,485 output tokens, about $1.48. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-18 00:42 with gemini-3.1-pro-preview, prompt version 810861b1ac+afbb8492d2; 132,867 input and 101,485 output tokens, about $1.48. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -1316,11 +1316,11 @@ Bar chart showing reliance grouped by NFC.
 - **warn** `exhibits[Table 14].panels[0].header[3]` exhibit_column_unreferenced: column “LL” of Table 14 is never cited although the panel is in use
 - **warn** `exhibits[Table 14].panels[0].header[4]` exhibit_column_unreferenced: column “UL” of Table 14 is never cited although the panel is in use
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O_Acc1
-- **info** `estimands[T2]` grid_gap: task T2: no estimand for T3 vs C3 on O_Trust
 - **info** `estimands[T2]` grid_gap: task T2: no estimand for T3 vs C3 on O_Reliance
+- **info** `estimands[T2]` grid_gap: task T2: no estimand for T3 vs C3 on O_Trust
 - **info** `estimands[T2]` grid_gap: task T2: no estimand for T3 vs C4 on O_Acc2
-- **info** `estimands[T2]` grid_gap: task T2: no estimand for T3 vs C6 on O_Trust
 - **info** `estimands[T2]` grid_gap: task T2: no estimand for T3 vs C6 on O_Reliance
+- **info** `estimands[T2]` grid_gap: task T2: no estimand for T3 vs C6 on O_Trust
 
 ## Stability across runs (primary vs r2)
 

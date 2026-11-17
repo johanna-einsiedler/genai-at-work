@@ -1,6 +1,6 @@
 # Split extraction, a trial — Construction and application of an intelligent tutoring system for resident physicians’ medical record writing based on large language models (e71a3b81e5de)
 
-Four passes run 2026-11-17 23:46 with gemini-3.1-pro-preview, prompt version 810861b1ac+afbb8492d2; 55,401 input and 88,582 output tokens, about $1.17. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-18 00:48 with gemini-3.1-pro-preview, prompt version 810861b1ac+afbb8492d2; 55,401 input and 88,582 output tokens, about $1.17. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -761,23 +761,23 @@ Flowchart showing system architecture without explicit data points estimating an
 - **warn** `exhibits[Table 7].panels[0].rows[4]` exhibit_row_unreferenced: row “Educational level (Master’s vs. Bachelor’s)” of Table 7 carries coefficients but no estimate cites it
 - **warn** `exhibits[Table 7].panels[0].rows[5]` exhibit_row_unreferenced: row “Educational level (Doctoral vs. Bachelor’s)” of Table 7 carries coefficients but no estimate cites it
 - **warn** `exhibits[Table 7].panels[0].header[2]` exhibit_column_unreferenced: column “Standardized coefficient” of Table 7 is never cited although the panel is in use
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O12
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O11
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O13
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O12
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O12
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O3
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O11
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O13
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O3
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O12
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O1
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C3 on O2
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C3 on O6
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C3 on O7
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C3 on O4
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C3 on O5
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C3 on O10
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C3 on O8
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C3 on O6
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C3 on O3
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C3 on O5
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C3 on O9
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C3 on O8
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C3 on O2
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C3 on O7
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C3 on O10
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C3 on O1
 - **warn** `estimates[E4_1]` pm_unlabelled: a ± value with no SD or SE label in the table: check which it is before it enters a standardised difference
 - **warn** `estimates[E5_1]` pm_unlabelled: a ± value with no SD or SE label in the table: check which it is before it enters a standardised difference

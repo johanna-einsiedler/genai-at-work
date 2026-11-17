@@ -1,6 +1,6 @@
 # Split extraction, a trial — Beyond Code: The Multidimensional Impacts of Large Language Models in Software Development (51a593bef68f)
 
-Four passes run 2026-11-17 23:41 with gemini-3.1-pro-preview, prompt version 810861b1ac+afbb8492d2; 185,096 input and 135,788 output tokens, about $2.00. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-18 00:43 with gemini-3.1-pro-preview, prompt version 810861b1ac+afbb8492d2; 185,096 input and 135,788 output tokens, about $2.00. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 

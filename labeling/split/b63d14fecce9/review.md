@@ -1,6 +1,6 @@
 # Split extraction, a trial — The value of generative AI in creative teams depends on when it enters collective search (b63d14fecce9)
 
-Four passes run 2026-11-17 23:44 with gemini-3.1-pro-preview, prompt version 810861b1ac+afbb8492d2; 275,016 input and 142,664 output tokens, about $2.26. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-18 00:46 with gemini-3.1-pro-preview, prompt version 810861b1ac+afbb8492d2; 275,016 input and 142,664 output tokens, about $2.26. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 

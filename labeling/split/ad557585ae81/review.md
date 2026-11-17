@@ -1,6 +1,6 @@
 # Split extraction, a trial — Cognitive offloading and the speedup illusion in human-AI interaction (ad557585ae81)
 
-Four passes run 2026-11-17 23:44 with gemini-3.1-pro-preview, prompt version 810861b1ac+afbb8492d2; 67,127 input and 51,167 output tokens, about $0.75. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-18 00:46 with gemini-3.1-pro-preview, prompt version 810861b1ac+afbb8492d2; 67,127 input and 51,167 output tokens, about $0.75. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 

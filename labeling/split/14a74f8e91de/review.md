@@ -1,6 +1,6 @@
 # Split extraction, a trial — The Impact of Generative AI on Freelancer Job Preferences and Bidding Behaviors: Evidence from a Randomized Field Experiment (14a74f8e91de)
 
-Four passes run 2026-11-17 23:39 with gemini-3.1-pro-preview, prompt version 810861b1ac+afbb8492d2; 277,386 input and 185,372 output tokens, about $2.78. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-18 00:41 with gemini-3.1-pro-preview, prompt version 810861b1ac+afbb8492d2; 277,386 input and 185,372 output tokens, about $2.78. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 

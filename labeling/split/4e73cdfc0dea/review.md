@@ -1,6 +1,6 @@
 # Split extraction, a trial — The Impact of a GenAI Integration on First-Year Engineering Students' Programming Outcomes (4e73cdfc0dea)
 
-Four passes run 2026-11-17 23:41 with gemini-3.1-pro-preview, prompt version 810861b1ac+afbb8492d2; 64,263 input and 39,585 output tokens, about $0.60. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-18 00:43 with gemini-3.1-pro-preview, prompt version 810861b1ac+afbb8492d2; 64,263 input and 39,585 output tokens, about $0.60. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 

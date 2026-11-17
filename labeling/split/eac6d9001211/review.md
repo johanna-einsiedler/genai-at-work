@@ -1,6 +1,6 @@
 # Split extraction, a trial — Not Faster, but Better: Generative AI and Teacher Skill in Peru (eac6d9001211)
 
-Four passes run 2026-11-17 23:46 with gemini-3.1-pro-preview, prompt version 810861b1ac+afbb8492d2; 354,422 input and 286,143 output tokens, about $4.14. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-18 00:48 with gemini-3.1-pro-preview, prompt version 810861b1ac+afbb8492d2; 354,422 input and 286,143 output tokens, about $4.14. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 

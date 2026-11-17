@@ -1,6 +1,6 @@
 # Split extraction, a trial — How Generative AI Impacts Content Engagement: Evidence from an Online Learning Platform (dcc8d850190c)
 
-Four passes run 2026-11-17 23:46 with gemini-3.1-pro-preview, prompt version 810861b1ac+afbb8492d2; 194,981 input and 159,195 output tokens, about $2.30. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-18 00:48 with gemini-3.1-pro-preview, prompt version 810861b1ac+afbb8492d2; 194,981 input and 159,195 output tokens, about $2.30. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 

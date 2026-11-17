@@ -1,6 +1,6 @@
 # Split extraction, a trial — Utilizing AI-Generated Plain Language Summaries to Enhance Interdisciplinary Understanding of Ophthalmology Notes: A Randomized Trial (46a3e819c691)
 
-Four passes run 2026-11-17 23:41 with gemini-3.1-pro-preview, prompt version 810861b1ac+afbb8492d2; 91,927 input and 102,139 output tokens, about $1.41. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-18 00:43 with gemini-3.1-pro-preview, prompt version 810861b1ac+afbb8492d2; 91,927 input and 102,139 output tokens, about $1.41. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -1159,21 +1159,21 @@ Figure contains no printed numbers in the parsed text layer.
 - **warn** `estimates[est_E24_1]` number_not_in_source_row: mean_treat = 90.6 is not in the cited row “A great deal” nor its SE row
 - **warn** `estimates[est_E32_1]` number_not_in_source_row: mean_treat = 4.0 is not in the cited row “Yes” nor its SE row
 - **warn** `estimates[est_E35_1]` source_page_off: source page off: {'exhibit': 'Table 2', 'panel': None, 'column': 'p-value', 'row': 'How much of an additional burden if any was the reading and/or editing of the Plain Language Ophthalmology Summary?', 'page': 21}
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O11_pref_overall
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O2_understanding_diagnosis
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O4_reduce_contact
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O6_satisfaction_conciseness
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O2_understanding_diagnosis
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O8_confidence_answer
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O10_pref_guidance
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O11_pref_overall
 - **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O7_clarity_explanation
-- **info** `estimands[T3]` grid_gap: task T3: no estimand for T3 vs C2 on O29_fre
-- **info** `estimands[T3]` grid_gap: task T3: no estimand for T3 vs C2 on O30_fkgl
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O10_pref_guidance
+- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O8_confidence_answer
 - **info** `estimands[T3]` grid_gap: task T3: no estimand for T3 vs C2 on O31_smog
+- **info** `estimands[T3]` grid_gap: task T3: no estimand for T3 vs C2 on O29_fre
 - **info** `estimands[T3]` grid_gap: task T3: no estimand for T3 vs C2 on O33_word_count
-- **info** `estimands[T3]` grid_gap: task T3: no estimand for T3 vs C3 on O28_rouge
+- **info** `estimands[T3]` grid_gap: task T3: no estimand for T3 vs C2 on O30_fkgl
 - **info** `estimands[T3]` grid_gap: task T3: no estimand for T3 vs C3 on O25_bert_score
-- **info** `estimands[T3]` grid_gap: task T3: no estimand for T3 vs C3 on O26_sbert
 - **info** `estimands[T3]` grid_gap: task T3: no estimand for T3 vs C3 on O27_bleu
+- **info** `estimands[T3]` grid_gap: task T3: no estimand for T3 vs C3 on O26_sbert
+- **info** `estimands[T3]` grid_gap: task T3: no estimand for T3 vs C3 on O28_rouge
 - **warn** `estimates[8]` cell_text_mismatch: cell_as_printed '0.062' differs from the transcribed cell '0.001'
 - **warn** `estimates[10]` cell_text_mismatch: cell_as_printed '0.07' differs from the transcribed cell '<0.001'
 - **warn** `estimates[11]` cell_text_mismatch: cell_as_printed '0.002' differs from the transcribed cell '<0.001'

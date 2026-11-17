@@ -7,7 +7,7 @@
  "prompt_hash": "810861b1ac",
  "run": null,
  "schema_hash": "b5ed1ca67c",
- "extracted_at": "2026-11-17 23:42",
+ "extracted_at": "2026-11-18 00:44",
  "rescored": true,
  "abstract_withheld": true,
  "n_tasks": 2,
@@ -15,7 +15,7 @@
  "n_results": 91,
  "quotes_total": 208,
  "quotes_failed": 0,
- "issues_fail": 1,
+ "issues_fail": 0,
  "issues_warn": 44,
  "exhibit_coverage": {
   "coefficient_rows_in_use": 24,
@@ -1285,7 +1285,7 @@
       "measured_on": "worker",
       "statistic": null,
       "cluster_level": null,
-      "estimated": false,
+      "estimated": true,
       "source": "text",
       "outcome": "O5",
       "estimate": "est_E5_supporting",
@@ -1308,7 +1308,7 @@
       "mean": 7.8,
       "sd": null,
       "effect_reported": "40.5%",
-      "effect_value": 40.5,
+      "effect_value": -40.5,
       "effect_type": {
        "value": "percent_change",
        "proposed": null
@@ -1322,7 +1322,7 @@
       "is_main": false,
       "_cell_as_printed": null,
       "_se_cell_as_printed": null,
-      "result_notes": "supporting: Percentage change",
+      "result_notes": "supporting: Percentage change — sign corrected: printed +40.5, the means go from 13.1 to 7.8 (-40.5%)",
       "stats_quote": "Beyond quality improvements, GenAI substantially reduced task completion time, from 13.1 minutes in the control condition to 7.8 minutes with GenAI assistance, a 40.5% reduction (p < 0.001).",
       "stats_page": 11,
       "effect_quote": "Beyond quality improvements, GenAI substantially reduced task completion time, from 13.1 minutes in the control condition to 7.8 minutes with GenAI assistance, a 40.5% reduction (p < 0.001).",
@@ -8513,9 +8513,9 @@
  "issues": [
   {
    "path": "tasks[0].results[10].effect_value",
-   "code": "sign_disagrees",
-   "severity": "fail",
-   "message": "a percent change of +40.5 but the means go from 13.1 to 7.8 (-40.5%): a reduction printed as a positive number"
+   "code": "sign_corrected",
+   "severity": "info",
+   "message": "the sign of the percent change was corrected from the two arms' means (see result_notes)"
   },
   {
    "severity": "warn",

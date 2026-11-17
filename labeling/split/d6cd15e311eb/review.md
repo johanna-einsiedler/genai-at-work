@@ -1,6 +1,6 @@
 # Split extraction, a trial — The Cybernetic Teammate: A Field Experiment on Generative AI and Teamwork (d6cd15e311eb)
 
-Four passes run 2026-11-17 23:46 with gemini-3.1-pro-preview, prompt version 810861b1ac+afbb8492d2; 179,754 input and 99,690 output tokens, about $1.56. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-18 00:48 with gemini-3.1-pro-preview, prompt version 810861b1ac+afbb8492d2; 179,754 input and 99,690 output tokens, about $1.56. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 

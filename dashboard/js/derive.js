@@ -88,18 +88,20 @@ export function buildModel(release, tables, studies) {
       // % change vs the reference arm. A derived % needs a ratio scale: counts, times, rates and
       // shares, not scores, scales, coefficients or logs — a reported percent change is always taken.
       const ratioScale = refMean != null && refMean > 0 && !NOT_RATIO.test(d.unit) && !NOT_RATIO.test(d.measure);
-      if (effType === "percent_change" && ev != null) {
+      // a sign the stating sentence contradicts, with no means to decide it: the printed value stays out of both panels until a coder looks
+      const signOk = !/sign unverified/i.test(str(r.get("result_notes")));
+      if (effType === "percent_change" && ev != null && signOk) {
         d.pct = { v: ev, lo, hi, how: "reported as a percent change", cols: ["effect_value", "ci_low", "ci_high"] };
-      } else if (effType === "mean_difference" && ev != null && ratioScale) {
+      } else if (effType === "mean_difference" && ev != null && ratioScale && signOk) {
         const f = 100 / refMean;
         d.pct = { v: ev * f, lo: lo == null ? null : lo * f, hi: hi == null ? null : hi * f, how: "mean difference ÷ the reference arm's mean", cols: ["effect_value", "ci_low", "ci_high"], refCols: ["mean"] };
-      } else if (effType === "ratio" && ev != null) {
+      } else if (effType === "ratio" && ev != null && signOk) {
         d.pct = { v: (ev - 1) * 100, lo: lo == null ? null : (lo - 1) * 100, hi: hi == null ? null : (hi - 1) * 100, how: "ratio − 1", cols: ["effect_value", "ci_low", "ci_high"] };
       } else if (mean != null && ratioScale && (effType === "" || effType === "mean_difference")) {
         d.pct = { v: (mean - refMean) / refMean * 100, lo: null, hi: null, how: "the two arms' means", cols: ["mean"], refCols: ["mean"] };
       }
       // standardised
-      if (effType === "standardized_difference" && ev != null) {
+      if (effType === "standardized_difference" && ev != null && signOk) {
         d.g = { v: ev, lo, hi, how: "reported as a standardised difference", cols: ["effect_value", "ci_low", "ci_high"] };
       } else {
         const hg = hedgesG(mean, refMean, sd, refSd, n, refN);
