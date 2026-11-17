@@ -320,6 +320,74 @@ def draw_set3(a):
     return 0
 
 
+SET3_LABELS = SS / "n_sample_set3_anon.json"            # the reader's set-3 export (anonymised)
+ROLE_OF = {("1", None): "pilot", ("2", "excluded"): "audit_strict", ("2", "passed"): "pass_check",
+           ("3", "audit_rule"): "audit_extension", ("3", "decoy_pass"): "pass_check", ("3", "settle"): "decision"}
+
+
+def consolidate(a):
+    """Every paper a human read for the gate, one row per read across the three sets -> n_sample/gate_human_labels.csv
+    (set, role, the rule's group and verdict, the reader's answers, the outcome), and the summary: the stratified audit of the
+    automatic exclusions (a "cannot tell" after the full text is an exclusion as unclear, in every set), the pass check, the
+    coder's decisions on the routed papers, the pilot's agreement with the rule, and the papers read twice."""
+    from scipy.stats import beta
+    from .n_first import load_v2
+    up = lambda k, n: 1.0 if k >= n else float(beta.ppf(0.95, k + 1, n - k))
+    v2 = load_v2()
+    def human(s):
+        h = (s.get("over_200") or "").strip().lower()
+        return "" if not h else "cannot tell" if h.startswith("cannot") else "over" if h.startswith("yes") else "not over"
+    sets = [("1", {r["record_id"]: r for r in csv.DictReader((SS / "n_sample_key.csv").open())}, json.load(open(OUT / "labels_pilot.json")).get("labels", {})),
+            ("2", {r["record_id"]: r for r in csv.DictReader((SS / "n_sample_excluded_key.csv").open())}, json.load(open(OUT / "labels_set2.json")).get("labels", {})),
+            ("3", {r["record_id"]: r for r in csv.DictReader((SS / "n_sample_set3_key.csv").open())}, json.load(open(SET3_LABELS)).get("labels", {}) if SET3_LABELS.exists() else {})]
+    dec3 = {r["record_id"]: r["decision"] for r in csv.DictReader((OUT / "set3_decisions.csv").open())} if (OUT / "set3_decisions.csv").exists() else {}
+    rows = []
+    for no, key, lab in sets:
+        for rid, k in key.items():
+            s = lab.get(rid) or {}; h = human(s)
+            role = ROLE_OF[(no, None if no == "1" else (k.get("gate") if no == "2" else k.get("stratum")))]
+            g = v2.get(rid, {}); verdict = g.get("verdict_v2", "")
+            if role == "pilot":
+                outcome = ("not labelled" if not h else "routed by the rule" if verdict == "route" else "unclear" if h == "cannot tell"
+                           else "agrees with the rule" if (h == "over") == (verdict == "pass") else "differs from the rule")
+            elif role.startswith("audit"):
+                outcome = {"over": "wrong exclusion", "not over": "exclusion confirmed", "cannot tell": "exclusion stands (unclear)", "": "not labelled"}[h]
+            elif role == "pass_check":
+                outcome = {"over": "pass confirmed", "not over": "wrong pass", "cannot tell": "unclear", "": "not labelled"}[h]
+            else:
+                outcome = dec3.get(rid) or {"over": "pass", "not over": "exclude", "cannot tell": "exclude (unclear)", "": "not decided"}[h]
+            rows.append({"record_id": rid, "set": no, "role": role, "rule_group": g.get("group", ""), "rule_verdict": verdict,
+                         "human_over_200": h, "human_sizes": s.get("sizes", ""), "human_unit": s.get("unit", ""), "human_certainty": s.get("certainty", ""),
+                         "from_snippets": s.get("from_snippets", ""), "outcome": outcome, "read_at": (s.get("ts") or "")[:10], "title": k.get("title", "")})
+    out = OUT / "gate_human_labels.csv"
+    with out.open("w", newline="") as fh:
+        w = csv.DictWriter(fh, fieldnames=list(rows[0].keys())); w.writeheader(); w.writerows(rows)
+    by_role = Counter(r["role"] for r in rows); labelled = {r["record_id"] for r in rows if r["human_over_200"]}
+    print(f"{len(rows)} reads of {len({r['record_id'] for r in rows})} papers ({len(labelled)} labelled) -> {out}; reads by role {dict(by_role)}")
+    N = Counter(g["group"] for g in v2.values()); N1 = N["certain_exclude"]; N2 = N["A"] + N["B"] + N["C"]
+    aud = {}
+    for role, Nk in (("audit_strict", N1), ("audit_extension", N2)):
+        rr = [r for r in rows if r["role"] == role and r["human_over_200"]]
+        n, k = len(rr), sum(1 for r in rr if r["outcome"] == "wrong exclusion"); u = sum(1 for r in rr if r["human_over_200"] == "cannot tell")
+        ns = n - u; aud[role] = (Nk, n, k, u)
+        print(f"{role}: {Nk} exclusions, {n} read, {k} wrong, {u} unclear (excluded as unclear); bound {up(k, n):.3f} (unclear dropped instead: {ns} settled, bound {up(k, ns) if ns else float('nan'):.3f})")
+    (n1, k1, u1), (n2, k2, u2) = aud["audit_strict"][1:], aud["audit_extension"][1:]
+    b = (N1 * up(k1, n1) + N2 * up(k2, n2)) / (N1 + N2); b_drop = (N1 * up(k1, n1 - u1) + N2 * up(k2, n2 - u2)) / (N1 + N2)
+    print(f"stratified audit of the {N1 + N2} automatic exclusions: {n1 + n2} read, {k1 + k2} wrong; one-sided 95% bound {b:.3f} (at most {b * (N1 + N2):.0f}); unclear dropped instead: {b_drop:.3f}")
+    pc = [r for r in rows if r["role"] == "pass_check"]
+    print(f"pass check: {len(pc)} passes shown, {sum(1 for r in pc if r['human_over_200'])} labelled, outcomes {dict(Counter(r['outcome'] for r in pc))}")
+    print(f"decisions on the routed papers: {dict(Counter(r['outcome'] for r in rows if r['role'] == 'decision'))}")
+    print(f"pilot: {dict(Counter(r['outcome'] for r in rows if r['role'] == 'pilot'))}")
+    seen = {}
+    for r in rows:
+        if r["human_over_200"]:
+            seen.setdefault(r["record_id"], []).append((r["set"], r["human_over_200"]))
+    twice = {rid: v for rid, v in seen.items() if len(v) > 1}
+    print(f"read twice: {len(twice)}; same verdict {sum(1 for v in twice.values() if len({h for _, h in v}) == 1)}; changed: " +
+          "; ".join(f"{rid} {' -> '.join(h for _, h in v)}" for rid, v in twice.items() if len({h for _, h in v}) > 1))
+    return 0
+
+
 def score_set3(a):
     """The reader's export of the third set: the audit stratum (rules A-C) with its bound, pooled with the second set's audit of the
     first rule's exclusions into one bound over every automatic exclusion of the gate; the rule-D passes the reader puts at 200
@@ -355,7 +423,7 @@ def score_set3(a):
     if f2.exists() and key2.exists():
         lab2 = json.load(open(f2)).get("labels", {}); gate2 = {r["record_id"]: r["gate"] for r in csv.DictReader(key2.open())}
         for rid, s in lab2.items():
-            if gate2.get(rid) == "excluded" and human(s) in ("over", "not over", "not per unit"):
+            if gate2.get(rid) == "excluded" and human(s):                    # a "cannot tell" is an exclusion as unclear here too
                 n1 += 1; k1 += human(s) == "over"
     n2 = sum(v for h, v in strata["audit_rule"].items() if h != "unlabelled"); k2 = len(wrong)
     print(f"audit of rules A-C: {n2} read, {dict(strata['audit_rule'])}; wrong exclusions {k2} -> share {k2 / n2 if n2 else float('nan'):.3f}, one-sided 95% bound {up(k2, n2) if n2 else float('nan'):.3f}")
@@ -400,9 +468,12 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--draw", action="store_true"); ap.add_argument("--draw-excluded", action="store_true"); ap.add_argument("--n", type=int, default=60); ap.add_argument("--decoys", type=int, default=15)
     ap.add_argument("--seed", type=int, default=20261103); ap.add_argument("--score", metavar="LABELS_JSON"); ap.add_argument("--cutoff", type=int, default=200)
+    ap.add_argument("--consolidate", action="store_true", help="every human read of the gate in one file (n_sample/gate_human_labels.csv) with the stratified audit, the pass check, the decisions")
     ap.add_argument("--set3", action="store_true", help="the third set: a random audit of the gate's rule A-C exclusions, rule-D passes mixed in, and the routed papers to settle")
     ap.add_argument("--n-audit", type=int, default=30); ap.add_argument("--score-set3", metavar="LABELS_JSON", help="the reader's export of the third set")
     a = ap.parse_args()
+    if a.consolidate:
+        return consolidate(a)
     if a.set3:
         return draw_set3(a)
     if a.score_set3:

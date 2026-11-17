@@ -251,6 +251,7 @@ def build_src():
     copy(SS / "n_sample_excluded_key.csv", H / "set2_excluded_key.csv"); copy(SS / "n_sample" / "labels_set2.json", H / "set2_excluded_labels.json"); copy(SS / "n_sample" / "excluded.html", H / "set2_excluded_page.html")
     copy(SS / "n_sample_set3_key.csv", H / "set3_key.csv"); copy(SS / "n_sample_set3_anon.json", H / "set3_labels.json"); copy(SS / "n_sample" / "set3_decisions.csv", H / "set3_decisions.csv")
     copy(SS / "n_sample" / "set3.html", H / "set3_page.html")
+    copy(SS / "n_sample" / "gate_human_labels.csv", H / "gate_human_labels.csv")
     readme(G / "README.md", "Full-text screening, pass 1: the sample-size gate",
            "Two runs of one prompt per paper (`prompt.md`, `n_first.py`) list every study with an AI-versus-no-AI comparison and its analysed people, counted at the work unit. "
            "The decision rule (`n_first.routing_v2`, results/n_first_routing_v2.csv): a paper both runs put over 200 people passes (group D when a run was unsure or the sample is teams or firms), "
@@ -259,9 +260,10 @@ def build_src():
            "The texts come from `../retrieval/`. Three blind reading sets (`n_sample.py`; pages that show the sentences carrying a number, nothing of the model) validate the gate: "
            "set 1, a pilot of 30 scored papers; set 2, a random 60 of the strict exclusions with passes mixed in (0 of 58 settled were over 200); set 3, a random 30 of the extension's "
            "exclusions with 15 group-D passes mixed in (0 of 30 over 200, 17 unclear and excluded; all 15 passes over 200) and the 38 routed papers that pass the other criteria, "
-           "which the coder decided (5 kept, 21 under, 12 unclear and excluded). The first-pass judge's sample-size follow-ups (n_unit, n_check, apply_n_rule) were superseded by the gate and are not copied here.",
+           "which the coder decided (5 kept, 21 under, 12 unclear and excluded). `human_labels/gate_human_labels.csv` holds every read in one table; the two audits form one stratified random audit of 90 of the 388 automatic exclusions (0 wrong, 19 unclear and excluded; one-sided 95% bound 0.059). The first-pass judge's sample-size follow-ups (n_unit, n_check, apply_n_rule) were superseded by the gate and are not copied here.",
            [("prompt.md", "the gate's system instruction and answer schema, with its hash", ""),
-            ("n_first.py", "the two runs, the quote check and the decision rule", ""), ("n_sample.py", "the reading sets, their pages and scoring", ""),
+            ("n_first.py", "the two runs, the quote check and the decision rule", ""), ("n_sample.py", "the reading sets, their pages, scoring and the consolidated file", ""),
+            ("human_labels/gate_human_labels.csv", "every human read of the gate in one table (188 reads of 176 papers): set, role (pilot / audit_strict / audit_extension / pass_check / decision), the rule's group and verdict, the reader's answers, the outcome", "record_id, set, role, rule_group, rule_verdict, human_over_200, human_sizes, outcome"),
             ("results/n_first.csv", "one row per paper and run", "record_id, run, n_studies, n_max, over, certainty, units, basis, quote, page"),
             ("results/n_first_routing_v2.csv", "one row per paper under the rule: group (certain_pass / certain_exclude / A-E), verdict_v2 (pass / exclude / route), the route reason", "record_id, group, verdict_v2, route_reason"),
             ("results/n_first_routing_v1.csv", "the rule's first form, for the record", "record_id, over_r1, over_r2, disagree, uncertain, not_individual, unknown, route, verdict"),
