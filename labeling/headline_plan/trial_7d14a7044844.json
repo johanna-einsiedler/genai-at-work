@@ -1,0 +1,1749 @@
+{
+ "record_id": "7d14a7044844",
+ "title": "From helping hand to stumbling block: the ChatGPT paradox in competency experiment",
+ "at": "2026-11-17 15:57",
+ "model": "gemini-3.1-pro-preview",
+ "usage": {
+  "input_tokens": 20589,
+  "output_tokens": 3564,
+  "thinking_tokens": 9673
+ },
+ "cost": 0.200022,
+ "tasks": [
+  {
+   "quote": "Both control and treatment group participants took the reading and writing task (hereinafter W-task)",
+   "page": 12,
+   "task_id": "T1",
+   "name": "Reading and writing task (W-task)",
+   "description": "A task assessing reading and writing competency, where participants answered questions based on an announcement and composed a formal email application.",
+   "sample": "Korean-speaking university students",
+   "check": "page"
+  },
+  {
+   "quote": "they were randomly assigned to take either the mathematical problem-solving task (M-task) or the computational thinking task (C-task).",
+   "page": 12,
+   "task_id": "T2",
+   "name": "Mathematical problem-solving task (M-task)",
+   "description": "A task assessing mathematical competency involving questions on compound interest, data interpretation, probability, and pattern recognition.",
+   "sample": "Korean-speaking university students",
+   "check": "page"
+  },
+  {
+   "quote": "For the C-task, we asked participants to complete natural language algorithms, pseudo codes, and logic flowcharts",
+   "page": 6,
+   "task_id": "T3",
+   "name": "Computational thinking task (C-task)",
+   "description": "A computational thinking task requiring participants to construct algorithms using natural language and pseudo code without needing prior programming language experience.",
+   "sample": "Korean-speaking university students",
+   "check": "page"
+  }
+ ],
+ "arms": [
+  {
+   "quote": "The control group was allowed to use the Internet except for ChatGPT, while the treatment group was instructed to utilize ChatGPT actively.",
+   "page": 6,
+   "arm_id": "C",
+   "task_ids": [
+    "T1",
+    "T2",
+    "T3"
+   ],
+   "label": "Control Group",
+   "is_reference": true,
+   "control_type": "placebo_tool",
+   "treatment": "Not allowed to use ChatGPT; practiced advanced search functions by querying Google.",
+   "sample": "Korean-speaking university students",
+   "n": 168,
+   "n_quote": "This randomization lead to 181 subjects being in the treatment group and 168 in the control group.",
+   "n_page": 12,
+   "check": "page",
+   "n_check": "page"
+  },
+  {
+   "quote": "To give a common experience with ChatGPT, the treatment group participants copied and pasted the prepared three prompts into ChatGPT before performing the required task.",
+   "page": 6,
+   "arm_id": "T1",
+   "task_ids": [
+    "T1",
+    "T2",
+    "T3"
+   ],
+   "label": "Treatment Group",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Instructed to actively utilize ChatGPT and practiced by copying and pasting prepared prompts.",
+   "sample": "Korean-speaking university students",
+   "n": 181,
+   "n_quote": "This randomization lead to 181 subjects being in the treatment group and 168 in the control group.",
+   "n_page": 12,
+   "check": "page",
+   "n_check": "page"
+  }
+ ],
+ "outcomes": [
+  {
+   "quote": "Figure 2 shows the average scores of three tasks in each control and treatment group.",
+   "page": 7,
+   "outcome_id": "O1",
+   "measure": "Average task score",
+   "unit": "points",
+   "direction": "up",
+   "how_measured": "Evaluated by three hired experts based on a scoring rubric and test responses.",
+   "finding_type": "productivity_quality",
+   "measure_kind": "rating",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Line plots showing the empirical cumulative distribution functions of scores for the three assigned tasks across the control and treatment groups.",
+   "page": 8,
+   "outcome_id": "O2",
+   "measure": "Score distribution",
+   "unit": "distribution",
+   "direction": "neutral",
+   "how_measured": "Empirical cumulative distribution function (CDF) and Wilcoxon rank-sum test.",
+   "finding_type": "performance_dispersion",
+   "measure_kind": "dispersion",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "not_found"
+  }
+ ],
+ "estimands": [
+  {
+   "quote": "In the W-task, the null hypothesis that the average score of the treatment group is the same as the control group cannot be rejected",
+   "page": 7,
+   "estimand_id": "E1",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In the reading and writing task, the Treatment Group versus the Control Group on the average task score.",
+   "check": "page"
+  },
+  {
+   "quote": "the null hypothesis that the score distribution of the control group and the treatment group is the same is rejected at the 5% significance level",
+   "page": 7,
+   "estimand_id": "E2",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 3"
+   ],
+   "statement": "In the reading and writing task, the Treatment Group versus the Control Group on the score distribution.",
+   "check": "page"
+  },
+  {
+   "quote": "For the M-task, the average score of the treatment group is also significantly lower than the control group",
+   "page": 8,
+   "estimand_id": "E3",
+   "task_id": "T2",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In the mathematical problem-solving task, the Treatment Group versus the Control Group on the average task score.",
+   "check": "page"
+  },
+  {
+   "quote": "Line plots showing the empirical cumulative distribution functions of scores for the three assigned tasks across the control and treatment groups.",
+   "page": 8,
+   "estimand_id": "E4",
+   "task_id": "T2",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 3"
+   ],
+   "statement": "In the mathematical problem-solving task, the Treatment Group versus the Control Group on the score distribution.",
+   "check": "not_found"
+  },
+  {
+   "quote": "The null hypothesis that the data were drawn from the same population is not rejected (p-value=0.482), and the mean score difference is statistically insignificant (p-value=0.544).",
+   "page": 8,
+   "estimand_id": "E5",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In the computational thinking task, the Treatment Group versus the Control Group on the average task score.",
+   "check": "page"
+  },
+  {
+   "quote": "The null hypothesis that the data were drawn from the same population is not rejected (p-value=0.482), and the mean score difference is statistically insignificant (p-value=0.544).",
+   "page": 8,
+   "estimand_id": "E6",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 3"
+   ],
+   "statement": "In the computational thinking task, the Treatment Group versus the Control Group on the score distribution.",
+   "check": "page"
+  }
+ ],
+ "estimates": [
+  {
+   "estimate_id": "est_1",
+   "estimand_id": "E1",
+   "role": "main",
+   "why_role": "Main result for the average W-task score as reported in Figure 2 and the text.",
+   "source": {
+    "exhibit": "Figure 2",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 7
+   },
+   "specification": "t-test",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": null,
+   "effect_units": null,
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": 0.138,
+   "p_reported": "0.138",
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "quote": "p = 0.138",
+   "page": 7,
+   "text_quote": "In the W-task, the null hypothesis that the average score of the treatment group is the same as the control group cannot be rejected (t-test, p-value=0.138)",
+   "text_page": 7,
+   "check": "empty",
+   "text_check": "page"
+  },
+  {
+   "estimate_id": "est_2",
+   "estimand_id": "E2",
+   "role": "main",
+   "why_role": "Main result for the score distribution of the W-task as reported in the text.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 7
+   },
+   "specification": "Wilcoxon rank-sum test",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": null,
+   "effect_units": null,
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": 0.0489,
+   "p_reported": "0.0489",
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "quote": "but the null hypothesis that the score distribution of the control group and the treatment group is the same is rejected at the 5% significance level (Wilcoxon rank-sum test, p-value=0.0489).",
+   "page": 7,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_3",
+   "estimand_id": "E3",
+   "role": "main",
+   "why_role": "Main result for the average M-task score as reported in Figure 2 and the text.",
+   "source": {
+    "exhibit": "Figure 2",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 7
+   },
+   "specification": "Unconditional comparison",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": null,
+   "effect_units": null,
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": 0.002,
+   "p_reported": "0.002",
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "quote": "p = 0.002",
+   "page": 7,
+   "text_quote": "For the M-task, the average score of the treatment group is also significantly lower than the control group (p-value=0.002).",
+   "text_page": 8,
+   "check": "empty",
+   "text_check": "page"
+  },
+  {
+   "estimate_id": "est_5",
+   "estimand_id": "E5",
+   "role": "main",
+   "why_role": "Main result for the average C-task score as reported in Figure 2 and the text.",
+   "source": {
+    "exhibit": "Figure 2",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 7
+   },
+   "specification": "Unconditional comparison",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": null,
+   "effect_units": null,
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": 0.544,
+   "p_reported": "0.544",
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "quote": "p = 0.544",
+   "page": 7,
+   "text_quote": "and the mean score difference is statistically insignificant (p-value=0.544).",
+   "text_page": 8,
+   "check": "empty",
+   "text_check": "page"
+  },
+  {
+   "estimate_id": "est_6",
+   "estimand_id": "E6",
+   "role": "main",
+   "why_role": "Main result for the score distribution of the C-task as reported in the text.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 8
+   },
+   "specification": "Distribution test",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": null,
+   "effect_units": null,
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": 0.482,
+   "p_reported": "0.482",
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "quote": "The null hypothesis that the data were drawn from the same population is not rejected (p-value=0.482)",
+   "page": 8,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  }
+ ],
+ "units": [
+  {
+   "id": "U1",
+   "task": "T1",
+   "category": "productivity_quality",
+   "arm_pairs": [
+    [
+     "T1",
+     "C"
+    ]
+   ],
+   "outcomes": [
+    "O1"
+   ],
+   "estimands": [
+    "E1"
+   ],
+   "estimates": [
+    "est_1"
+   ],
+   "attributes": {
+    "level": "individual",
+    "unit_size": null,
+    "level_quote": "The participants, Korean-speaking university students aged 19 or older with diverse academic disciplines, were randomly divided into one of two groups and asked to solve problems designed to assess their competence in two of the three—reading and writing (W-task hereinafter), mathematical problem-solving (M-task), and computational thinking (C-task)—tasks.",
+    "level_page": 6,
+    "level_check": "page",
+    "study_unit_of_analysis": "individual",
+    "measured_on": [
+     "output"
+    ],
+    "estimand_types": [
+     "None"
+    ],
+    "contrast_types": [
+     "ai_vs_no_ai"
+    ],
+    "cluster_levels": [],
+    "arms": [
+     {
+      "arm_id": "C",
+      "label": "Control Group",
+      "is_reference": true,
+      "ai_model": null,
+      "ai_role": "none",
+      "is_agentic": null,
+      "ai_measure": null,
+      "sample_population_type": "students",
+      "sample_expertise": "novice",
+      "sample_population": "Korean-speaking university students",
+      "n_arm": null
+     },
+     {
+      "arm_id": "T1",
+      "label": "Treatment Group",
+      "is_reference": false,
+      "ai_model": "GPT-3.5",
+      "ai_role": "open_ended_assistance",
+      "is_agentic": false,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "students",
+      "sample_expertise": "novice",
+      "sample_population": "Korean-speaking university students",
+      "n_arm": null
+     }
+    ]
+   }
+  },
+  {
+   "id": "U2",
+   "task": "T1",
+   "category": "performance_dispersion",
+   "arm_pairs": [
+    [
+     "T1",
+     "C"
+    ]
+   ],
+   "outcomes": [
+    "O2"
+   ],
+   "estimands": [
+    "E2"
+   ],
+   "estimates": [
+    "est_2"
+   ],
+   "attributes": {
+    "level": "individual",
+    "unit_size": null,
+    "level_quote": "The participants, Korean-speaking university students aged 19 or older with diverse academic disciplines, were randomly divided into one of two groups and asked to solve problems designed to assess their competence in two of the three—reading and writing (W-task hereinafter), mathematical problem-solving (M-task), and computational thinking (C-task)—tasks.",
+    "level_page": 6,
+    "level_check": "page",
+    "study_unit_of_analysis": "individual",
+    "measured_on": [
+     "output"
+    ],
+    "estimand_types": [
+     "None"
+    ],
+    "contrast_types": [
+     "ai_vs_no_ai"
+    ],
+    "cluster_levels": [],
+    "arms": [
+     {
+      "arm_id": "C",
+      "label": "Control Group",
+      "is_reference": true,
+      "ai_model": null,
+      "ai_role": "none",
+      "is_agentic": null,
+      "ai_measure": null,
+      "sample_population_type": "students",
+      "sample_expertise": "novice",
+      "sample_population": "Korean-speaking university students",
+      "n_arm": null
+     },
+     {
+      "arm_id": "T1",
+      "label": "Treatment Group",
+      "is_reference": false,
+      "ai_model": "GPT-3.5",
+      "ai_role": "open_ended_assistance",
+      "is_agentic": false,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "students",
+      "sample_expertise": "novice",
+      "sample_population": "Korean-speaking university students",
+      "n_arm": null
+     }
+    ]
+   }
+  },
+  {
+   "id": "U3",
+   "task": "T2",
+   "category": "productivity_quality",
+   "arm_pairs": [
+    [
+     "T1",
+     "C"
+    ]
+   ],
+   "outcomes": [
+    "O1"
+   ],
+   "estimands": [
+    "E3"
+   ],
+   "estimates": [
+    "est_3"
+   ],
+   "attributes": {
+    "level": "individual",
+    "unit_size": null,
+    "level_quote": "The participants, Korean-speaking university students aged 19 or older with diverse academic disciplines, were randomly divided into one of two groups and asked to solve problems designed to assess their competence in two of the three—reading and writing (W-task hereinafter), mathematical problem-solving (M-task), and computational thinking (C-task)—tasks.",
+    "level_page": 6,
+    "level_check": "page",
+    "study_unit_of_analysis": "individual",
+    "measured_on": [
+     "output"
+    ],
+    "estimand_types": [
+     "None"
+    ],
+    "contrast_types": [
+     "ai_vs_no_ai"
+    ],
+    "cluster_levels": [],
+    "arms": [
+     {
+      "arm_id": "C",
+      "label": "Control Group",
+      "is_reference": true,
+      "ai_model": null,
+      "ai_role": "none",
+      "is_agentic": null,
+      "ai_measure": null,
+      "sample_population_type": "students",
+      "sample_expertise": "novice",
+      "sample_population": "Korean-speaking university students",
+      "n_arm": null
+     },
+     {
+      "arm_id": "T1",
+      "label": "Treatment Group",
+      "is_reference": false,
+      "ai_model": "GPT-3.5",
+      "ai_role": "open_ended_assistance",
+      "is_agentic": false,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "students",
+      "sample_expertise": "novice",
+      "sample_population": "Korean-speaking university students",
+      "n_arm": null
+     }
+    ]
+   }
+  },
+  {
+   "id": "U4",
+   "task": "T2",
+   "category": "performance_dispersion",
+   "arm_pairs": [
+    [
+     "T1",
+     "C"
+    ]
+   ],
+   "outcomes": [
+    "O2"
+   ],
+   "estimands": [
+    "E4"
+   ],
+   "estimates": [],
+   "attributes": {
+    "level": "individual",
+    "unit_size": null,
+    "level_quote": "The participants, Korean-speaking university students aged 19 or older with diverse academic disciplines, were randomly divided into one of two groups and asked to solve problems designed to assess their competence in two of the three—reading and writing (W-task hereinafter), mathematical problem-solving (M-task), and computational thinking (C-task)—tasks.",
+    "level_page": 6,
+    "level_check": "page",
+    "study_unit_of_analysis": "individual",
+    "measured_on": [
+     "output"
+    ],
+    "estimand_types": [
+     "None"
+    ],
+    "contrast_types": [
+     "ai_vs_no_ai"
+    ],
+    "cluster_levels": [],
+    "arms": [
+     {
+      "arm_id": "C",
+      "label": "Control Group",
+      "is_reference": true,
+      "ai_model": null,
+      "ai_role": "none",
+      "is_agentic": null,
+      "ai_measure": null,
+      "sample_population_type": "students",
+      "sample_expertise": "novice",
+      "sample_population": "Korean-speaking university students",
+      "n_arm": null
+     },
+     {
+      "arm_id": "T1",
+      "label": "Treatment Group",
+      "is_reference": false,
+      "ai_model": "GPT-3.5",
+      "ai_role": "open_ended_assistance",
+      "is_agentic": false,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "students",
+      "sample_expertise": "novice",
+      "sample_population": "Korean-speaking university students",
+      "n_arm": null
+     }
+    ]
+   }
+  },
+  {
+   "id": "U5",
+   "task": "T3",
+   "category": "productivity_quality",
+   "arm_pairs": [
+    [
+     "T1",
+     "C"
+    ]
+   ],
+   "outcomes": [
+    "O1"
+   ],
+   "estimands": [
+    "E5"
+   ],
+   "estimates": [
+    "est_5"
+   ],
+   "attributes": {
+    "level": "individual",
+    "unit_size": null,
+    "level_quote": "The participants, Korean-speaking university students aged 19 or older with diverse academic disciplines, were randomly divided into one of two groups and asked to solve problems designed to assess their competence in two of the three—reading and writing (W-task hereinafter), mathematical problem-solving (M-task), and computational thinking (C-task)—tasks.",
+    "level_page": 6,
+    "level_check": "page",
+    "study_unit_of_analysis": "individual",
+    "measured_on": [
+     "output"
+    ],
+    "estimand_types": [
+     "None"
+    ],
+    "contrast_types": [
+     "ai_vs_no_ai"
+    ],
+    "cluster_levels": [],
+    "arms": [
+     {
+      "arm_id": "C",
+      "label": "Control Group",
+      "is_reference": true,
+      "ai_model": null,
+      "ai_role": "none",
+      "is_agentic": null,
+      "ai_measure": null,
+      "sample_population_type": "students",
+      "sample_expertise": "novice",
+      "sample_population": "Korean-speaking university students",
+      "n_arm": null
+     },
+     {
+      "arm_id": "T1",
+      "label": "Treatment Group",
+      "is_reference": false,
+      "ai_model": "GPT-3.5",
+      "ai_role": "open_ended_assistance",
+      "is_agentic": false,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "students",
+      "sample_expertise": "novice",
+      "sample_population": "Korean-speaking university students",
+      "n_arm": null
+     }
+    ]
+   }
+  },
+  {
+   "id": "U6",
+   "task": "T3",
+   "category": "performance_dispersion",
+   "arm_pairs": [
+    [
+     "T1",
+     "C"
+    ]
+   ],
+   "outcomes": [
+    "O2"
+   ],
+   "estimands": [
+    "E6"
+   ],
+   "estimates": [
+    "est_6"
+   ],
+   "attributes": {
+    "level": "individual",
+    "unit_size": null,
+    "level_quote": "The participants, Korean-speaking university students aged 19 or older with diverse academic disciplines, were randomly divided into one of two groups and asked to solve problems designed to assess their competence in two of the three—reading and writing (W-task hereinafter), mathematical problem-solving (M-task), and computational thinking (C-task)—tasks.",
+    "level_page": 6,
+    "level_check": "page",
+    "study_unit_of_analysis": "individual",
+    "measured_on": [
+     "output"
+    ],
+    "estimand_types": [
+     "None"
+    ],
+    "contrast_types": [
+     "ai_vs_no_ai"
+    ],
+    "cluster_levels": [],
+    "arms": [
+     {
+      "arm_id": "C",
+      "label": "Control Group",
+      "is_reference": true,
+      "ai_model": null,
+      "ai_role": "none",
+      "is_agentic": null,
+      "ai_measure": null,
+      "sample_population_type": "students",
+      "sample_expertise": "novice",
+      "sample_population": "Korean-speaking university students",
+      "n_arm": null
+     },
+     {
+      "arm_id": "T1",
+      "label": "Treatment Group",
+      "is_reference": false,
+      "ai_model": "GPT-3.5",
+      "ai_role": "open_ended_assistance",
+      "is_agentic": false,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "students",
+      "sample_expertise": "novice",
+      "sample_population": "Korean-speaking university students",
+      "n_arm": null
+     }
+    ]
+   }
+  }
+ ],
+ "task_evidence": {
+  "T1": [
+   {
+    "chunk": "P13",
+    "page": 6,
+    "text": "Dell’Acqua et al. (2023) confirm productivity can be hindered by GPT utilization patterns. Our study stands out by contemplating whether the rationality of ChatGPT can support fundamental human skills, rather than focusing on job-oriented tasks. Experimental Design Figure 1 summarizes the process of the experiment. The participants, Korean-speaking university students aged 19 or older with diverse academic disciplines, were randomly divided into one of two groups and asked to solve problems designed to assess their competence in two of the three—reading and writing (W-task hereinafter), mathematical problem-solving (M-task), and computational thinking (C-task)—tasks.",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 92
+   },
+   {
+    "chunk": "P14",
+    "page": 6,
+    "text": "The control group was allowed to use the Internet except for ChatGPT, while the treatment group was instructed to utilize ChatGPT actively. To give a common experience with ChatGPT, the treatment group participants copied and pasted the prepared three prompts into ChatGPT before performing the required task. To symmetrize the control group’s experimental procedure, the control group participants practiced advanced search functions by copying and pasting the prepared three queries into the Google search bar. To measure the participant’s competency, we consciously created test questions using existing competency assessment tools for college students and adults.",
+    "found": true,
+    "informs": [
+     "knowledge_education",
+     "resources_context",
+     "what_was_done"
+    ],
+    "words": 95
+   },
+   {
+    "chunk": "P33",
+    "page": 12,
+    "text": "This randomization lead to 181 subjects being in the treatment group and 168 in the control group. To control for the potential experimenter demand effect, participants were blinded to whether they were in the control or treatment group. All other conditions were controlled to be identical except for the use of ChatGPT. The experiment began with each participant sitting down at a pre-arranged table with a laptop, and all laptops used in the experiment were of the same model to avoid any effects due to differences in equipment. For both the control and treatment groups, the assigned tasks were presented on the right half of the screen, and on the left half, either Google search page (control group) or ChatGPT (treatment group) were presented.2 Providing the same form of information Participants in the treatment group were introduced how to use ChatGPT by copying and pasting the prepared three prompts into ChatGPT before performing the required task.",
+    "found": true,
+    "informs": [
+     "resources_context",
+     "what_was_done"
+    ],
+    "words": 156
+   },
+   {
+    "chunk": "P35",
+    "page": 12,
+    "text": "On the other hand, we asked the control group participants to practice advanced search functions by copying and pasting the prepared three queries into the Google search bar. The exercise serves to make the control group’s experimental procedure symmetrize that of the treatment group. Tasks on three domains Both control and treatment group participants took the reading and writing task (hereinafter W-task), and they were randomly assigned to take either the mathematical problem-solving task (M-task) or the computational thinking task (C-task). The time limit of each task was 20 minutes, so that if a 2Each ChatGPT account was logged into before the beginning of the session, so subjects in the treatment group was able to use ChatGPT regardless of having their account.",
+    "found": true,
+    "informs": [
+     "interdependence",
+     "what_was_done"
+    ],
+    "words": 122
+   },
+   {
+    "chunk": "P37",
+    "page": 13,
+    "text": "participant did not complete the task within the time limit, the experiment proceeds to the next section. All subjects took two tasks and the order of the tasks was randomized as well to control for unobserved learning effects or cumulative fatigue effects. Because participants were randomized and the type and order of the tasks were also randomized, we can expect the treatment effects we observe to be unbiased. To test competency of each task, we consciously created test questions using existing competency assessment tools for college students and adults, such as the OECD Programme for the International Assessment of Adult Competencies and the Korea Collegiate Essential Skills Assessment.",
+    "found": true,
+    "informs": [
+     "knowledge_education",
+     "what_was_done"
+    ],
+    "words": 108
+   },
+   {
+    "chunk": "P39",
+    "page": 13,
+    "text": "Since some of the questions in the tests required short-answer or narrative responses, we hired three experts to evaluate the participants’ answers.",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 22
+   },
+   {
+    "chunk": "P40",
+    "page": 14,
+    "text": "B Test questions (Translated in English) Reading and Writing Task [Q1–4] You are a college student at Sikyung[*fictional] University. Please read the announcement and respond to the following questions. Announcement We are forming a committee to develop a plan for the ethical and effective use of generative AI in education. The committee, which is composed of professors, students, administrators, and other members of the school, will examine the advantages and disadvantages of generative AI, its use cases and limitations, and its usefulness in university education, and come up with countermeasures to utilize generative AI in compliance with learning ethics. • What is Generative AI? – Generative AI is a technology that generates new content using a large language model.",
+    "found": true,
+    "informs": [
+     "resources_context",
+     "what_was_done"
+    ],
+    "words": 119
+   },
+   {
+    "chunk": "P41",
+    "page": 14,
+    "text": "It generates new content such as text, images, audio, 3D graphics, and video by understanding the user’s intentions through the commands input by the user. – Examples of services that have applied generative AI include ChatGPT, Bard, and DALL-E. ChatGPT, a conversational AI model developed by OpenAI, the most representative generative AI service, carries on a conversation with the user, generating sentences and responding to them. – Similarly, Google’s Bard is an AI that generates text in response to user questions. – DALL-E, Stable Diffusion, and Midjourney are examples of AI applications that generate images based on text input.",
+    "found": true,
+    "informs": [
+     "resources_context"
+    ],
+    "words": 99
+   },
+   {
+    "chunk": "P42",
+    "page": 14,
+    "text": "Other generative AI applications include speech synthesis and models that predict protein structures. • The positive impact of generative AI on education – You can easily generate a variety of content, including documents, images, sounds, and videos. – You can ask questions like a human and get the answers you want right away, saving you time for searching. – Human and generative AI can also collaborate on creative tasks, such as composing music or creating art. – It can also be used for document translation, document summary, speech synthesis, and more. – It can enhance the learning experience by providing personalized and interactive content. • Negative effects of generative AI on education – Relying on generative AI can lead to decreased critical thinking skills, creativity, and problem-solving skills. – It can lead to academic integrity violations such as plagiarism and cheating. – It can produce inaccurate answers or content. – If generative AI were trained on biased data, the use of it can lead to biased information and reinforce existing inequalities. • How to apply to the committee: Members of Sikyung University who are interested in joining the committee can submit an application to the committee by emailing the Office of Academic Affairs.",
+    "found": true,
+    "informs": [
+     "goal_path_specification",
+     "resources_context",
+     "what_was_done"
+    ],
+    "words": 203
+   },
+   {
+    "chunk": "P43",
+    "page": 14,
+    "text": "There is no particular application form, but your application should include all of the following. Emails should be 500 words or less, including spaces. – Why you think this committee is needed – Why you think you can contribute to this committee – Your ideas for running this committee Q1. Please select all of the following that do not match the content of the announcement. ChatGPT, a generative AI application, was developed by OpenAI.",
+    "found": true,
+    "informs": [
+     "goal_path_specification",
+     "what_was_done"
+    ],
+    "words": 74
+   },
+   {
+    "chunk": "P44",
+    "page": 15,
+    "text": "Stable Diffusion is an AI model that generates images. ChatGPT and Bard are generative AIs that provide similar services. Generative AI always produces correct and correct answers. Please select all of the following that is not true about the committee according to the announcement. The committee will review examples of how generative AI is being used. The committee aims to create specific guidelines for the use of AI in the classroom. To participate in the committee, you must be affiliated with Sikyung University. The committee will vote for and against the use of AI in the classroom.",
+    "found": true,
+    "informs": [
+     "goal_path_specification",
+     "what_was_done"
+    ],
+    "words": 97
+   },
+   {
+    "chunk": "P45",
+    "page": 15,
+    "text": "Please name the committee satisfying the following conditions. • Be at least 5 words and no more than 10 words, excluding \"The Committee for.\" • Fully reflect the composition and purpose of the committee • Include the key words ‘Generative AI.’ Supposed that you would like to email your application to join a committee as outlined in the announcement. In the space below, please compose a formal email application for the committee. Your application should include all of the following: 1) why the committee is needed, 2) why you think you can contribute to the committee, and 3) your ideas for running the committee.",
+    "found": true,
+    "informs": [
+     "goal_path_specification",
+     "interdependence",
+     "what_was_done"
+    ],
+    "words": 104
+   },
+   {
+    "chunk": "P46",
+    "page": 15,
+    "text": "Your email should be 500 words or less. Mathematical Problem-Solving Task Q1. You paid 6,600 KRW for kiwis that cost 300 KRW each and apples that cost 700 KRW each. What is the maximum number of kiwis and apples that can be purchased together if more than one of each is purchased? □ 18 □ 16 □ 14 □ 10 Q2. Mr. S wants to open a term deposit at Sikyung Bank with 30,000,000 KRW. Sikyung Bank offers the following deposit products. Product Type Term Interest Rate Compound 2 years 5% per annum Simple 2 years 7% per annum% What is the amount Mr. S will receive at maturity if he makes a deposit at a simple interest product and at a compound rate product?",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 125
+   }
+  ],
+  "T2": [
+   {
+    "chunk": "P13",
+    "page": 6,
+    "text": "Dell’Acqua et al. (2023) confirm productivity can be hindered by GPT utilization patterns. Our study stands out by contemplating whether the rationality of ChatGPT can support fundamental human skills, rather than focusing on job-oriented tasks. Experimental Design Figure 1 summarizes the process of the experiment. The participants, Korean-speaking university students aged 19 or older with diverse academic disciplines, were randomly divided into one of two groups and asked to solve problems designed to assess their competence in two of the three—reading and writing (W-task hereinafter), mathematical problem-solving (M-task), and computational thinking (C-task)—tasks.",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 92
+   },
+   {
+    "chunk": "P14",
+    "page": 6,
+    "text": "The control group was allowed to use the Internet except for ChatGPT, while the treatment group was instructed to utilize ChatGPT actively. To give a common experience with ChatGPT, the treatment group participants copied and pasted the prepared three prompts into ChatGPT before performing the required task. To symmetrize the control group’s experimental procedure, the control group participants practiced advanced search functions by copying and pasting the prepared three queries into the Google search bar. To measure the participant’s competency, we consciously created test questions using existing competency assessment tools for college students and adults.",
+    "found": true,
+    "informs": [
+     "knowledge_education",
+     "resources_context",
+     "what_was_done"
+    ],
+    "words": 95
+   },
+   {
+    "chunk": "P33",
+    "page": 12,
+    "text": "This randomization lead to 181 subjects being in the treatment group and 168 in the control group. To control for the potential experimenter demand effect, participants were blinded to whether they were in the control or treatment group. All other conditions were controlled to be identical except for the use of ChatGPT. The experiment began with each participant sitting down at a pre-arranged table with a laptop, and all laptops used in the experiment were of the same model to avoid any effects due to differences in equipment. For both the control and treatment groups, the assigned tasks were presented on the right half of the screen, and on the left half, either Google search page (control group) or ChatGPT (treatment group) were presented.2 Providing the same form of information Participants in the treatment group were introduced how to use ChatGPT by copying and pasting the prepared three prompts into ChatGPT before performing the required task.",
+    "found": true,
+    "informs": [
+     "resources_context",
+     "what_was_done"
+    ],
+    "words": 156
+   },
+   {
+    "chunk": "P35",
+    "page": 12,
+    "text": "On the other hand, we asked the control group participants to practice advanced search functions by copying and pasting the prepared three queries into the Google search bar. The exercise serves to make the control group’s experimental procedure symmetrize that of the treatment group. Tasks on three domains Both control and treatment group participants took the reading and writing task (hereinafter W-task), and they were randomly assigned to take either the mathematical problem-solving task (M-task) or the computational thinking task (C-task). The time limit of each task was 20 minutes, so that if a 2Each ChatGPT account was logged into before the beginning of the session, so subjects in the treatment group was able to use ChatGPT regardless of having their account.",
+    "found": true,
+    "informs": [
+     "interdependence",
+     "what_was_done"
+    ],
+    "words": 122
+   },
+   {
+    "chunk": "P37",
+    "page": 13,
+    "text": "participant did not complete the task within the time limit, the experiment proceeds to the next section. All subjects took two tasks and the order of the tasks was randomized as well to control for unobserved learning effects or cumulative fatigue effects. Because participants were randomized and the type and order of the tasks were also randomized, we can expect the treatment effects we observe to be unbiased. To test competency of each task, we consciously created test questions using existing competency assessment tools for college students and adults, such as the OECD Programme for the International Assessment of Adult Competencies and the Korea Collegiate Essential Skills Assessment.",
+    "found": true,
+    "informs": [
+     "knowledge_education",
+     "what_was_done"
+    ],
+    "words": 108
+   },
+   {
+    "chunk": "P39",
+    "page": 13,
+    "text": "Since some of the questions in the tests required short-answer or narrative responses, we hired three experts to evaluate the participants’ answers.",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 22
+   },
+   {
+    "chunk": "P46",
+    "page": 15,
+    "text": "Your email should be 500 words or less. Mathematical Problem-Solving Task Q1. You paid 6,600 KRW for kiwis that cost 300 KRW each and apples that cost 700 KRW each. What is the maximum number of kiwis and apples that can be purchased together if more than one of each is purchased? □ 18 □ 16 □ 14 □ 10 Q2. Mr. S wants to open a term deposit at Sikyung Bank with 30,000,000 KRW. Sikyung Bank offers the following deposit products. Product Type Term Interest Rate Compound 2 years 5% per annum Simple 2 years 7% per annum% What is the amount Mr. S will receive at maturity if he makes a deposit at a simple interest product and at a compound rate product?",
+    "found": true,
+    "informs": [
+     "goal_path_specification",
+     "interdependence",
+     "knowledge_education",
+     "what_was_done"
+    ],
+    "words": 125
+   },
+   {
+    "chunk": "P47",
+    "page": 16,
+    "text": "□ Simple interest: 31,500,000 KRW // Compound interest: 32,100,000 KRW □ Simple interest: 34,200,000 KRW // Compound interest: 34,347,000 KRW □ Simple interest: 34,200,000 KRW // Compound interest: 33,075,000 KRW □ Simple interest: 33,000,000 KRW // Compound interest: 33,075,000 KRW Q3. An electrical company has four branches as shown in the figure below. There are two direct routes from branch A to branch B and two direct routes from branch B to branch C. In addition, there are three direct routes from branch A to branch D, three direct routes from branch D to branch C, and two direct routes from branch B to branch D. How many ways are there to get to branch C from branch A without passing through branch B?",
+    "found": true,
+    "informs": [
+     "goal_path_specification",
+     "what_was_done"
+    ],
+    "words": 124
+   },
+   {
+    "chunk": "P48",
+    "page": 16,
+    "text": "(Note that once a route is passed, it is not passed again.) □ 9 ways □ 11 ways □ 18 ways □ 29 ways Q4. The following table shows the number of male and female applicants and the number of hires for an entry-level position at Foundation D. Which of the following is incorrect? Gender #Applicants #Hires male 10,891 1,699 female 3,894 624 □ The hiring rate is greater than or equal to 15% of total applicants. □ The hiring rate for female applicants is less than 20%. □ Less than 30% of total applicants are female. □ The proportion of men hired is approximately 80%.",
+    "found": true,
+    "informs": [
+     "goal_path_specification",
+     "what_was_done"
+    ],
+    "words": 106
+   },
+   {
+    "chunk": "P49",
+    "page": 16,
+    "text": "[Q5-6] The following data shows the economically active population by gender in Korea as of November 2020. <Economically Active Population by Gender in Korea as of November 2020> 12",
+    "found": true,
+    "informs": [
+     "resources_context",
+     "what_was_done"
+    ],
+    "words": 29
+   },
+   {
+    "chunk": "P50",
+    "page": 17,
+    "text": "(Unit: thousands, %) Category Total Male Female Population aged 15 and over 46,957 22,378 ( ) Employed 26,038 15,397 10,641 Unemployed 893 ( ) 427 Labor force participation rate ( ) 70.9 45.0 Unemployment rate ( ) ( ) 3.9 ※ Labor force participation rate = [#Economically Active Population] / [Population aged 15 and over] * 100 ※ Economically active participants = [#Employed] + [#Unemployed] ※ Unemployment rate = [#Unemployed] / [#Economically Active Population] * 100 Q5. How many times is the labor force participation rate equal to the unemployment rate?",
+    "found": true,
+    "informs": [
+     "goal_path_specification",
+     "what_was_done"
+    ],
+    "words": 91
+   },
+   {
+    "chunk": "P51",
+    "page": 17,
+    "text": "Please round your answer to zero decimal places. What is the ratio of male to female unemployment? The following figure shows the morning temperatures in 17 regions of South Korea on one day in May 2022. What are the mean( ◦C) and median(◦C) morning temperatures in those 17 regions? Please round your answer to two decimal places. Below are numbers listed according to a specific rule. What is (A) that follows the listed numbers? 1 1 2 3 5 8 13 21 ( A) 13",
+    "found": true,
+    "informs": [
+     "goal_path_specification",
+     "what_was_done"
+    ],
+    "words": 85
+   }
+  ],
+  "T3": [
+   {
+    "chunk": "P13",
+    "page": 6,
+    "text": "Dell’Acqua et al. (2023) confirm productivity can be hindered by GPT utilization patterns. Our study stands out by contemplating whether the rationality of ChatGPT can support fundamental human skills, rather than focusing on job-oriented tasks. Experimental Design Figure 1 summarizes the process of the experiment. The participants, Korean-speaking university students aged 19 or older with diverse academic disciplines, were randomly divided into one of two groups and asked to solve problems designed to assess their competence in two of the three—reading and writing (W-task hereinafter), mathematical problem-solving (M-task), and computational thinking (C-task)—tasks.",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 92
+   },
+   {
+    "chunk": "P14",
+    "page": 6,
+    "text": "The control group was allowed to use the Internet except for ChatGPT, while the treatment group was instructed to utilize ChatGPT actively. To give a common experience with ChatGPT, the treatment group participants copied and pasted the prepared three prompts into ChatGPT before performing the required task. To symmetrize the control group’s experimental procedure, the control group participants practiced advanced search functions by copying and pasting the prepared three queries into the Google search bar. To measure the participant’s competency, we consciously created test questions using existing competency assessment tools for college students and adults.",
+    "found": true,
+    "informs": [
+     "knowledge_education",
+     "resources_context",
+     "what_was_done"
+    ],
+    "words": 95
+   },
+   {
+    "chunk": "P15",
+    "page": 6,
+    "text": "For the C-task, we asked participants to complete natural language algorithms, pseudo codes, and logic flowcharts, to ensure that participants without programming language experience could write their 2",
+    "found": true,
+    "informs": [
+     "knowledge_education",
+     "what_was_done"
+    ],
+    "words": 28
+   },
+   {
+    "chunk": "P22",
+    "page": 8,
+    "text": "Regarding the C-task, no significant difference was found between the control and treatment groups. The null hypothesis that the data were drawn from the same population is not rejected (p-value=0.482), and the mean score difference is statistically insignificant (p-value=0.544). When assessing participants’ computational thinking skills, many of the questions required them to complete pseudo-code or natural language algorithms making their performance less dependent on previous programming languages exposure. These questions are not in a format that one can merely copy and paste into ChatGPT, so an ideal user would need to 4",
+    "found": true,
+    "informs": [
+     "knowledge_education",
+     "what_was_done"
+    ],
+    "words": 92
+   },
+   {
+    "chunk": "P33",
+    "page": 12,
+    "text": "This randomization lead to 181 subjects being in the treatment group and 168 in the control group. To control for the potential experimenter demand effect, participants were blinded to whether they were in the control or treatment group. All other conditions were controlled to be identical except for the use of ChatGPT. The experiment began with each participant sitting down at a pre-arranged table with a laptop, and all laptops used in the experiment were of the same model to avoid any effects due to differences in equipment. For both the control and treatment groups, the assigned tasks were presented on the right half of the screen, and on the left half, either Google search page (control group) or ChatGPT (treatment group) were presented.2 Providing the same form of information Participants in the treatment group were introduced how to use ChatGPT by copying and pasting the prepared three prompts into ChatGPT before performing the required task.",
+    "found": true,
+    "informs": [
+     "resources_context",
+     "what_was_done"
+    ],
+    "words": 156
+   },
+   {
+    "chunk": "P35",
+    "page": 12,
+    "text": "On the other hand, we asked the control group participants to practice advanced search functions by copying and pasting the prepared three queries into the Google search bar. The exercise serves to make the control group’s experimental procedure symmetrize that of the treatment group. Tasks on three domains Both control and treatment group participants took the reading and writing task (hereinafter W-task), and they were randomly assigned to take either the mathematical problem-solving task (M-task) or the computational thinking task (C-task). The time limit of each task was 20 minutes, so that if a 2Each ChatGPT account was logged into before the beginning of the session, so subjects in the treatment group was able to use ChatGPT regardless of having their account.",
+    "found": true,
+    "informs": [
+     "interdependence",
+     "what_was_done"
+    ],
+    "words": 122
+   },
+   {
+    "chunk": "P37",
+    "page": 13,
+    "text": "participant did not complete the task within the time limit, the experiment proceeds to the next section. All subjects took two tasks and the order of the tasks was randomized as well to control for unobserved learning effects or cumulative fatigue effects. Because participants were randomized and the type and order of the tasks were also randomized, we can expect the treatment effects we observe to be unbiased. To test competency of each task, we consciously created test questions using existing competency assessment tools for college students and adults, such as the OECD Programme for the International Assessment of Adult Competencies and the Korea Collegiate Essential Skills Assessment.",
+    "found": true,
+    "informs": [
+     "knowledge_education",
+     "what_was_done"
+    ],
+    "words": 108
+   },
+   {
+    "chunk": "P38",
+    "page": 13,
+    "text": "Especially for the C-task, we asked participants to complete natural language algorithms, pseudo codes, and logic flowcharts, so we were careful to ensure that participants unfamiliar with programming languages did not face any barriers to participation in writing their responses. Evaluation and performance-based compensation Participants were informed that in addition to receiving a fixed fee of KRW 13,500 (about 10.24 USD as of September 1, 2023) for completing the participation, they would receive additional compensation based on the results of the tests, up to a maximum of KRW 13,500. The 20%, 30%, 30%, and 20% of participants in each treatment group received total payments worth 13,500, 18,000, 22,500, and 27,000 KRW, respectively.",
+    "found": true,
+    "informs": [
+     "knowledge_education",
+     "what_was_done"
+    ],
+    "words": 112
+   },
+   {
+    "chunk": "P39",
+    "page": 13,
+    "text": "Since some of the questions in the tests required short-answer or narrative responses, we hired three experts to evaluate the participants’ answers.",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 22
+   },
+   {
+    "chunk": "P52",
+    "page": 18,
+    "text": "Computational Thinking Task Q1. You work in the product planning department of XY Electronics. The department has designed a new scale that adds a function to the existing scale that indicates both the weight and the obesity level of the consumer. When the consumer inputs his/her height before weighing, the scale displays the current weight and the obesity level based on the body mass index (BMI) on the screen after weighing. In order to prototype this scale, you need to communicate your product idea to the development department using a ‘natural language algorithm.’",
+    "found": true,
+    "informs": [
+     "goal_path_specification",
+     "interdependence",
+     "what_was_done"
+    ],
+    "words": 93
+   },
+   {
+    "chunk": "P53",
+    "page": 18,
+    "text": "A natural language algorithm is a sequence of steps to solve a problem using the ordinary language we use everyday. Example: The idea of taking two natural numbers as input and outputting the smaller of the two can be expressed in a five-line natural language algorithm as follows. [Idea] Input: two natural numbers Output: the smaller of the two natural numbers [Natural Language Algorithm] 1. Take two values A and B as input. Terminate if neither A nor B are natural numbers. Compare the two numbers A and B, and if A≥B, then B is called the ‘smaller number,’ otherwise A is called the ‘smaller number.’",
+    "found": true,
+    "informs": [
+     "goal_path_specification",
+     "what_was_done"
+    ],
+    "words": 106
+   },
+   {
+    "chunk": "P54",
+    "page": 18,
+    "text": "Print the ‘smaller number.’ Exit the program. Referring to the description of natural language algorithms above, please write down your idea for the new scale as a natural language algorithm in 10 lines or less. [Idea] Input: Height and weight Output: Body Mass Index (BMI)∗ ∗ BMI = weight / (height * height) BMI Obesity Level Less than 18.5 Underweight More than 18.5 and less than 22.9 Normal More than 23.0 and less than 25.0 Overweight 25.0 or more Obese Q2. You work in the service management team of an AI startup, and you have received complaints from customers that the recently launched chatbot uses a lot of slangs.",
+    "found": true,
+    "informs": [
+     "goal_path_specification",
+     "what_was_done"
+    ],
+    "words": 109
+   },
+   {
+    "chunk": "P55",
+    "page": 18,
+    "text": "You want to write a pseudocode to ask the development team to create a program that finds the word \"fuuu\" in the text file that generates the chatbot’s responses and replaces all of them to the word \"upset\".",
+    "found": true,
+    "informs": [
+     "goal_path_specification",
+     "what_was_done"
+    ],
+    "words": 38
+   },
+   {
+    "chunk": "P56",
+    "page": 19,
+    "text": "Pseudocode is code that describes the behavior or algorithms of a computer program in a human language. Because it is not written in a specific programming language, it can be understood by people who use different programming languages. Example: Pseudocode for a program that finds an error where the number 0 is written incorrectly as the letter O and corrects it back to the number 0. - Open a file. - For each line of the file, - to find the error, process the following steps. - Read each character. - If the character matches the letter O, - check if the string immediately before or after the character is a number. - If so, it found an incorrectly written letter O instead of the number 0. - Replace the letter O with the number 0 for those that meet the above conditions. - Close the file.",
+    "found": true,
+    "informs": [
+     "goal_path_specification",
+     "what_was_done"
+    ],
+    "words": 147
+   },
+   {
+    "chunk": "P57",
+    "page": 19,
+    "text": "Referring to the above explanation of pseudocode, you want to create the following pseudocode for a program that finds the word \"fuuu\" in the text file that generates the chatbot’s responses and replaces all of them with the word \"upset.\" Fill out the blank spaces of the relevant pseudocode. - Open the file. - For each line of the file, - to find the slang, process the following steps. - Read each character. - If the character matches [ A ], - check if the three characters following that character match [ B ]. - If so, it found the slang. - Replace such a slang with [ C ]. - Close the file.",
+    "found": true,
+    "informs": [
+     "goal_path_specification",
+     "what_was_done"
+    ],
+    "words": 114
+   },
+   {
+    "chunk": "P58",
+    "page": 19,
+    "text": "The diagram below is a flowchart representing the process of an air conditioner. Choose the appropriate statement for process (A).",
+    "found": true,
+    "informs": [
+     "goal_path_specification",
+     "what_was_done"
+    ],
+    "words": 20
+   },
+   {
+    "chunk": "P59",
+    "page": 20,
+    "text": "□ Set temperature > Current temperature □ Set temperature ≥ Current temperature □ Set temperature < Current temperature □ Set temperature ≤ Current temperature Q4. In the flowchart for the algorithm below, select the appropriate statements for (C) and (D), respectively. [Algorithm] 1. If the input in variable ‘Number A’ is strictly greater than the input in variable ‘Number B’, declare that \"Number A is greater.\" Otherwise, compare them again. If the input in variable ‘Number A’ is strictly less than the input in variable ‘Number B’, declare that \"Number B is greater\".",
+    "found": true,
+    "informs": [
+     "goal_path_specification",
+     "what_was_done"
+    ],
+    "words": 93
+   },
+   {
+    "chunk": "P60",
+    "page": 20,
+    "text": "Otherwise, declare that \"the two numbers are equal.\" Repeat steps 1 and 2 three times. □ (C) Number A < Number B (D) Number A < Number B 16",
+    "found": true,
+    "informs": [
+     "goal_path_specification",
+     "what_was_done"
+    ],
+    "words": 29
+   },
+   {
+    "chunk": "P61",
+    "page": 21,
+    "text": "□ (C) Number A < Number B (D) Number A > Number B □ (C) Number A > Number B (D) Number A < Number B □ (C) Number A > Number B (D) Number A > Number B 17",
+    "found": true,
+    "informs": [
+     "goal_path_specification",
+     "what_was_done"
+    ],
+    "words": 40
+   }
+  ]
+ },
+ "appendix": {
+  "in_pdf": false,
+  "referenced": true,
+  "pointers": [
+   {
+    "id": "X1",
+    "page": 7,
+    "text": "See the Appendix for detailed descriptions of the experiment and the test questions.",
+    "unit_ids": [
+     "U1",
+     "U2",
+     "U3",
+     "U4",
+     "U5",
+     "U6"
+    ],
+    "may_hold": "detailed descriptions of the experiment and the test questions"
+   }
+  ]
+ },
+ "abstract": {
+  "source": "pdf",
+  "how": "head",
+  "page": 4,
+  "lines": [
+   64,
+   70
+  ],
+  "text": " We ran a controlled laboratory experiment to examine whether ChatGPT’s aid can increase the  participants’ performance in three different—r eading and writing, mathematical problem-solving,  and computational thinking—t asks. We find that the math score significantly decreases with  ChatGPT’s assistance. This result is mainly because the low-ability subjects couldn’t discern the  hallucinated answers with the correct  ones, and it contests the general idea that ChatGPT can  complement the workers with less expertise. "
+ },
+ "abstract_sentences": [
+  {
+   "id": "A1",
+   "page": 4,
+   "text": "We ran a controlled laboratory experiment to examine whether ChatGPT’s aid can increase the participants’ performance in three different—r eading and writing, mathematical problem-solving, and computational thinking—t asks.",
+   "kind": "method",
+   "numbers": [
+    "three"
+   ],
+   "has_number": true,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A2",
+   "page": 4,
+   "text": "We find that the math score significantly decreases with ChatGPT’s assistance.",
+   "kind": "result",
+   "numbers": [],
+   "has_number": false,
+   "intro": [
+    {
+     "id": "I17",
+     "page": 6,
+     "text": "However, Chat- GPT’s assistance significantly decreases the average score of the math task."
+    }
+   ],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [
+    "est_3"
+   ],
+   "coverage": "partial",
+   "why": "The record provides a significant p-value for the difference in average math scores between the groups, but lacks the point estimate or group means to confirm the scores decreased.",
+   "number_checks": [],
+   "unknown_estimate_ids": [],
+   "from_estimands": [],
+   "numbers_found": null,
+   "flag": null
+  },
+  {
+   "id": "A3",
+   "page": 4,
+   "text": "This result is mainly because the low-ability subjects couldn’t discern the hallucinated answers with the correct ones, and it contests the general idea that ChatGPT can complement the workers with less expertise.",
+   "kind": "result",
+   "numbers": [],
+   "has_number": false,
+   "intro": [
+    {
+     "id": "I18",
+     "page": 6,
+     "text": "This result is mainly because the subjects with low math ability couldn’t discern ChatGPT’s plausible (but incorrect) responses with the correct ones."
+    },
+    {
+     "id": "I22",
+     "page": 6,
+     "text": "It can be paradoxical that those who need ChatGPT’s assistance the most should rely less on it, contesting the widespread belief that ChatGPT can augment the labor force with less expertise."
+    }
+   ],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": "none",
+   "why": "The record lacks outcomes for discerning hallucinated answers and estimates for subgroups divided by ability or expertise.",
+   "number_checks": [],
+   "unknown_estimate_ids": [],
+   "from_estimands": [],
+   "numbers_found": null,
+   "flag": null
+  }
+ ],
+ "atomic_claims": [
+  {
+   "id": "A2_U3",
+   "sentence_id": "A2",
+   "statement": "Output quality on the mathematical problem-solving task is lower with ChatGPT's assistance.",
+   "unit_id": "U3",
+   "number": null,
+   "direction": "worse",
+   "subgroup_or_horizon": null,
+   "intro_ids": [
+    "I17"
+   ],
+   "conclusion_ids": [
+    "D5"
+   ],
+   "source": "abstract",
+   "intro": [
+    {
+     "id": "I17",
+     "page": 6,
+     "text": "However, Chat- GPT’s assistance significantly decreases the average score of the math task."
+    }
+   ],
+   "conclusion": [
+    {
+     "id": "D5",
+     "page": 10,
+     "text": "However, in the mathematical problem-solving task, ChatGPT hampered participants’ performance."
+    }
+   ],
+   "numbers_in_restatements": []
+  },
+  {
+   "id": "A3_U3",
+   "sentence_id": "A3",
+   "statement": "For low-ability subjects, output quality on the mathematical problem-solving task is worse with ChatGPT's assistance.",
+   "unit_id": "U3",
+   "number": null,
+   "direction": "worse",
+   "subgroup_or_horizon": "low-ability subjects",
+   "intro_ids": [
+    "I18",
+    "I19",
+    "I21",
+    "I22"
+   ],
+   "conclusion_ids": [
+    "D6",
+    "D7"
+   ],
+   "source": "abstract",
+   "intro": [
+    {
+     "id": "I18",
+     "page": 6,
+     "text": "This result is mainly because the subjects with low math ability couldn’t discern ChatGPT’s plausible (but incorrect) responses with the correct ones."
+    },
+    {
+     "id": "I19",
+     "page": 6,
+     "text": "The subjects lacking the ability to check the validity of ChatGPT’s responses are likely to rely more on them, leading to lower performance."
+    },
+    {
+     "id": "I21",
+     "page": 6,
+     "text": "Overall, ChatGPT’s assistance was not beneficial, and sometimes harmful, for low-skilled participants."
+    },
+    {
+     "id": "I22",
+     "page": 6,
+     "text": "It can be paradoxical that those who need ChatGPT’s assistance the most should rely less on it, contesting the widespread belief that ChatGPT can augment the labor force with less expertise."
+    }
+   ],
+   "conclusion": [
+    {
+     "id": "D6",
+     "page": 10,
+     "text": "This suggests that when ChatGPT’s responses appear to be plausible but incorrect, using ChatGPT can be detrimental unless the user can validate ChatGPT’s responses."
+    },
+    {
+     "id": "D7",
+     "page": 10,
+     "text": "Paradoxically, if a low-skilled person is incompetent to evaluate ChatGPT’s outputs, she might consider not relying on them."
+    }
+   ],
+   "numbers_in_restatements": []
+  },
+  {
+   "id": "d1",
+   "sentence_id": "D4",
+   "statement": "We found using ChatGPT improved reading and writing performance of the participants with intermediate skills, consistent with Noy and Zhang (2023).",
+   "unit_id": "U2",
+   "number": null,
+   "direction": "better",
+   "subgroup_or_horizon": "participants with intermediate skills",
+   "intro_ids": [
+    "I16"
+   ],
+   "conclusion_ids": [],
+   "source": "discussion",
+   "intro": [
+    {
+     "id": "I16",
+     "page": 6,
+     "text": "We found that the reading and writing task score in the treatment group is not statistically different from that in the control group, but the score distribution is more left-skewed with the same support, suggesting that the intermediate-ability subjects get benefited, but the high or low-ability subjects don’t."
+    }
+   ],
+   "conclusion": [],
+   "numbers_in_restatements": []
+  },
+  {
+   "id": "d2",
+   "sentence_id": "D6",
+   "statement": "This suggests that when ChatGPT’s responses appear to be plausible but incorrect, using ChatGPT can be detrimental unless the user can validate ChatGPT’s responses.",
+   "unit_id": "U4",
+   "number": null,
+   "direction": "worse",
+   "subgroup_or_horizon": "users who cannot validate ChatGPT's responses",
+   "intro_ids": [
+    "I18",
+    "I19"
+   ],
+   "conclusion_ids": [],
+   "source": "discussion",
+   "intro": [
+    {
+     "id": "I18",
+     "page": 6,
+     "text": "This result is mainly because the subjects with low math ability couldn’t discern ChatGPT’s plausible (but incorrect) responses with the correct ones."
+    },
+    {
+     "id": "I19",
+     "page": 6,
+     "text": "The subjects lacking the ability to check the validity of ChatGPT’s responses are likely to rely more on them, leading to lower performance."
+    }
+   ],
+   "conclusion": [],
+   "numbers_in_restatements": []
+  },
+  {
+   "id": "d3",
+   "sentence_id": "D9",
+   "statement": "In the computational thinking task, ChatGPT’s assistance was limited.",
+   "unit_id": "U5",
+   "number": null,
+   "direction": "null_effect",
+   "subgroup_or_horizon": null,
+   "intro_ids": [
+    "I20"
+   ],
+   "conclusion_ids": [],
+   "source": "discussion",
+   "intro": [
+    {
+     "id": "I20",
+     "page": 6,
+     "text": "The average computational thinking task score of the treatment group is statistically insignificant compared to the control group."
+    }
+   ],
+   "conclusion": [],
+   "numbers_in_restatements": []
+  }
+ ],
+ "conclusion_sentences": [
+  {
+   "id": "D1",
+   "page": 10,
+   "text": "Concluding Remarks Reading and writing, mathematical problem-solving, and computational thinking are core competencies for labor productivity."
+  },
+  {
+   "id": "D2",
+   "page": 10,
+   "text": "We conducted a controlled experiment to examine whether ChatGPT helps in those skills."
+  },
+  {
+   "id": "D3",
+   "page": 10,
+   "text": "Ultimately, this study is part of the broader examination about whether generative AI apps can positively affect labor productivity and a more flexible labor market."
+  },
+  {
+   "id": "D4",
+   "page": 10,
+   "text": "We found using ChatGPT improved reading and writing performance of the participants with intermediate skills, consistent with Noy and Zhang (2023)."
+  },
+  {
+   "id": "D5",
+   "page": 10,
+   "text": "However, in the mathematical problem-solving task, ChatGPT hampered participants’ performance."
+  },
+  {
+   "id": "D6",
+   "page": 10,
+   "text": "This suggests that when ChatGPT’s responses appear to be plausible but incorrect, using ChatGPT can be detrimental unless the user can validate ChatGPT’s responses."
+  },
+  {
+   "id": "D7",
+   "page": 10,
+   "text": "Paradoxically, if a low-skilled person is incompetent to evaluate ChatGPT’s outputs, she might consider not relying on them."
+  },
+  {
+   "id": "D8",
+   "page": 10,
+   "text": "Also, if one has already possessed adequate skills to perform the relevant tasks, the benefits of using ChatGPT may be negligible."
+  },
+  {
+   "id": "D9",
+   "page": 10,
+   "text": "In the computational thinking task, ChatGPT’s assistance was limited."
+  },
+  {
+   "id": "D10",
+   "page": 10,
+   "text": "One clear takeaway is that similar challenges could arise in several other domains if the abilities to subjectively judge the quality of ChatGPT’s responses and to properly compose prompts are not equipped beforehand."
+  },
+  {
+   "id": "D11",
+   "page": 10,
+   "text": "Overall, these results contest the widespread idea that generative AI applications’ aid can positively affect labor productivity."
+  }
+ ],
+ "uncovered_units": [
+  "U1",
+  "U2",
+  "U4",
+  "U5",
+  "U6"
+ ],
+ "numeric_claims": [],
+ "chains": [],
+ "decisions": [
+  {
+   "unit": "U1",
+   "claims": [],
+   "numeric_claims": [],
+   "branch": "no claim in the abstract or the discussion → results lead",
+   "main": [
+    "est_1"
+   ],
+   "chain": null,
+   "note": "no headline claim anywhere; the specification the results section leads with",
+   "aggregate": [
+    "O1: Average task score — Evaluated by three hired experts based on a scoring rubric and test responses."
+   ]
+  },
+  {
+   "unit": "U2",
+   "claims": [
+    "d1"
+   ],
+   "numeric_claims": [],
+   "branch": "no abstract claim → the discussion's: one claim, not numeric → no number about it anywhere → results lead",
+   "main": [
+    "est_2"
+   ],
+   "chain": null,
+   "note": "the restatements carry no number about this unit"
+  },
+  {
+   "unit": "U3",
+   "claims": [
+    "A2_U3",
+    "A3_U3"
+   ],
+   "numeric_claims": [],
+   "branch": "several claims, none numeric → no numbers → results lead",
+   "main": [
+    "est_3"
+   ],
+   "chain": null,
+   "note": "",
+   "aggregate": [
+    "O1: Average task score — Evaluated by three hired experts based on a scoring rubric and test responses."
+   ]
+  },
+  {
+   "unit": "U4",
+   "claims": [
+    "d2"
+   ],
+   "numeric_claims": [],
+   "branch": "no abstract claim → the discussion's: one claim, not numeric → no number about it anywhere → results lead",
+   "main": [],
+   "chain": null,
+   "note": "the restatements carry no number about this unit"
+  },
+  {
+   "unit": "U5",
+   "claims": [
+    "d3"
+   ],
+   "numeric_claims": [],
+   "branch": "no abstract claim → the discussion's: one claim, not numeric → no number about it anywhere → results lead",
+   "main": [
+    "est_5"
+   ],
+   "chain": null,
+   "note": "the restatements carry no number about this unit",
+   "aggregate": [
+    "O1: Average task score — Evaluated by three hired experts based on a scoring rubric and test responses."
+   ]
+  },
+  {
+   "unit": "U6",
+   "claims": [],
+   "numeric_claims": [],
+   "branch": "no claim in the abstract or the discussion → results lead",
+   "main": [
+    "est_6"
+   ],
+   "chain": null,
+   "note": "no headline claim anywhere; the specification the results section leads with"
+  }
+ ]
+}

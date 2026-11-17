@@ -5,7 +5,7 @@ and the O*NET pass: the study's design facts, its tasks with their work activiti
 claimed number was calculated from it, each unit's level of analysis and arms, the abstract's
 claims with their number chains, the study's design facts and its results as reported by task.
 
-    python3 -m scripts.dashboard.paper_pages            # every labeling/headline_plan/trial_<rid>.json
+    python3 -m scripts.dashboard.paper_pages [--ids FILE]   # every labeling/headline_plan/trial_<rid>.json, or the ids listed
 
 Writes dashboard/papers/<rid>.html, dashboard/papers/pages.json ({rid: "papers/<rid>.html"}, read by
 papers.html to link each study card) and dashboard/img/main_estimate_tree.png (copied once).
@@ -435,12 +435,19 @@ class Page:
 
 
 def main() -> int:
+    import argparse
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--ids", help="record ids, one per line: only these papers get a page (default: every trial); pages of other papers are removed")
+    a = ap.parse_args()
+    keep = set(Path(a.ids).read_text().split()) if a.ids else None
     PAGES.mkdir(parents=True, exist_ok=True)
     pool = load_pool()
     pages = {}
     for f in sorted(PLAN.glob("trial_*.json")):
         d = json.loads(f.read_text(encoding="utf-8"))
         rid = d["record_id"]
+        if keep is not None and rid not in keep:
+            continue
         rec = json.loads((SPLIT / rid / "record.json").read_text(encoding="utf-8"))
         rec = rec.get("record", rec)
         op = SPLIT / rid / "onet.json"
@@ -449,6 +456,9 @@ def main() -> int:
         (PAGES / f"{rid}.html").write_text(page, encoding="utf-8")
         pages[rid] = f"papers/{rid}.html"
         print(f"  {rid} {d['title'][:60]} ({len(page) // 1024} KB)")
+    for stale in PAGES.glob("*.html"):                          # a paper no longer on the dashboard loses its page
+        if stale.stem not in pages:
+            stale.unlink(); print(f"  {stale.name} removed")
     (PAGES / "pages.json").write_text(json.dumps(pages, indent=1), encoding="utf-8")
     print(f"{len(pages)} pages -> {PAGES.relative_to(ROOT)}/ and pages.json")
     return 0

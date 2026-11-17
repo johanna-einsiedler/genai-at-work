@@ -1,0 +1,1922 @@
+{
+ "record_id": "c73ea9ccc547",
+ "title": "News",
+ "at": "2026-11-17 16:16",
+ "model": "gemini-3.1-pro-preview",
+ "usage": {
+  "input_tokens": 7201,
+  "output_tokens": 2341,
+  "thinking_tokens": 7395
+ },
+ "cost": 0.131234,
+ "tasks": [
+  {
+   "quote": "The findings showed that consultants assisted by ChatGPT for creative tasks, including brainstorming and writing persuasively, produced work",
+   "page": 1,
+   "task_id": "T1",
+   "name": "Creative tasks",
+   "description": "Creative tasks, including brainstorming and writing persuasively.",
+   "sample": "Consultants at Boston Consulting Group",
+   "check": "page"
+  },
+  {
+   "quote": "However, when tasks required evidence-based reasoning such as interpreting data from spreadsheets, AI was more of a hindrance than a help.",
+   "page": 1,
+   "task_id": "T2",
+   "name": "Analytical tasks",
+   "description": "Tasks requiring evidence-based reasoning such as interpreting data from spreadsheets.",
+   "sample": "Consultants at Boston Consulting Group",
+   "check": "page"
+  }
+ ],
+ "arms": [
+  {
+   "quote": "A total of 758 consultants were randomly assigned to carry out typical work-related tasks with either no AI access, GPT-4 AI access",
+   "page": 1,
+   "arm_id": "C",
+   "task_ids": [
+    "T1",
+    "T2"
+   ],
+   "label": "No AI access",
+   "is_reference": true,
+   "control_type": "no_ai_concurrent",
+   "treatment": "No AI access",
+   "sample": "Consultants at Boston Consulting Group",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "A total of 758 consultants were randomly assigned to carry out typical work-related tasks with either no AI access, GPT-4 AI access (i.e. ChatGPT)",
+   "page": 1,
+   "arm_id": "T1",
+   "task_ids": [
+    "T1",
+    "T2"
+   ],
+   "label": "GPT-4 AI access",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "GPT-4 AI access (i.e. ChatGPT)",
+   "sample": "Consultants at Boston Consulting Group",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "A total of 758 consultants were randomly assigned to carry out typical work-related tasks with either no AI access, GPT-4 AI access (i.e. ChatGPT), or GPT-4 AI access after 30 minutes of training.",
+   "page": 1,
+   "arm_id": "T2",
+   "task_ids": [
+    "T1",
+    "T2"
+   ],
+   "label": "GPT-4 AI access after 30 minutes of training",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "GPT-4 AI access after 30 minutes of training",
+   "sample": "Consultants at Boston Consulting Group",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  }
+ ],
+ "outcomes": [
+  {
+   "quote": "produced work that independent human evaluators rated about 40% better on average – and that they did so over 20% faster.",
+   "page": 1,
+   "outcome_id": "O1",
+   "measure": "Quality",
+   "unit": "Percentage better",
+   "direction": "up",
+   "how_measured": "Rated by independent human evaluators",
+   "finding_type": "productivity_quality",
+   "measure_kind": "rating",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "produced work that independent human evaluators rated about 40% better on average – and that they did so over 20% faster.",
+   "page": 1,
+   "outcome_id": "O2",
+   "measure": "Time taken",
+   "unit": "Percentage faster",
+   "direction": "down",
+   "how_measured": "Measured by time to complete tasks",
+   "finding_type": "productivity_time",
+   "measure_kind": "duration",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Consultants not using ChatGPT were correct about 84.5% of the time, compared to 70% of those using the bot, and 60% of those using the bot after training.",
+   "page": 1,
+   "outcome_id": "O3",
+   "measure": "Correctness",
+   "unit": "Percentage of time correct",
+   "direction": "up",
+   "how_measured": "Correct rate on analytical tasks",
+   "finding_type": "productivity_quality",
+   "measure_kind": "pass_rate",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  }
+ ],
+ "estimands": [
+  {
+   "quote": "The findings showed that consultants assisted by ChatGPT for creative tasks, including brainstorming and writing persuasively, produced work that independent human evaluators rated about 40% better on average",
+   "page": 1,
+   "estimand_id": "E1",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Creative tasks, GPT-4 AI access versus No AI access on Quality, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "produced work that independent human evaluators rated about 40% better on average – and that they did so over 20% faster.",
+   "page": 1,
+   "estimand_id": "E2",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Creative tasks, GPT-4 AI access versus No AI access on Time taken, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "Consultants not using ChatGPT were correct about 84.5% of the time, compared to 70% of those using the bot",
+   "page": 1,
+   "estimand_id": "E3",
+   "task_id": "T2",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Analytical tasks, GPT-4 AI access versus No AI access on Correctness, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "Consultants not using ChatGPT were correct about 84.5% of the time, compared to 70% of those using the bot, and 60% of those using the bot after training.",
+   "page": 1,
+   "estimand_id": "E4",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Analytical tasks, GPT-4 AI access after 30 minutes of training versus No AI access on Correctness, for full sample",
+   "check": "page"
+  }
+ ],
+ "estimates": [
+  {
+   "estimate_id": "est_1",
+   "estimand_id": "E1",
+   "role": "main",
+   "why_role": "Reported in the text as the primary finding for this estimand.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 1
+   },
+   "specification": "Raw comparison",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "40%",
+   "effect_value": 40,
+   "effect_type": "percent_change",
+   "effect_units": "percent",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": "effect_of_ai",
+   "quote": "The findings showed that consultants assisted by ChatGPT for creative tasks, including brainstorming and writing persuasively, produced work that independent human evaluators rated about 40% better on average – and that they did so over 20% faster.",
+   "page": 1,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_2",
+   "estimand_id": "E2",
+   "role": "main",
+   "why_role": "Reported in the text as the primary finding for this estimand.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 1
+   },
+   "specification": "Raw comparison",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "20%",
+   "effect_value": -20,
+   "effect_type": "percent_change",
+   "effect_units": "percent",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": "effect_of_ai",
+   "quote": "The findings showed that consultants assisted by ChatGPT for creative tasks, including brainstorming and writing persuasively, produced work that independent human evaluators rated about 40% better on average – and that they did so over 20% faster.",
+   "page": 1,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_3",
+   "estimand_id": "E3",
+   "role": "main",
+   "why_role": "Reported in the text as the primary finding for this estimand.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 1
+   },
+   "specification": "Raw rates per arm",
+   "n_ref": null,
+   "mean_ref": 84.5,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": 70,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": null,
+   "effect_units": null,
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "quote": "Consultants not using ChatGPT were correct about 84.5% of the time, compared to 70% of those using the bot, and 60% of those using the bot after training.",
+   "page": 1,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_4",
+   "estimand_id": "E4",
+   "role": "main",
+   "why_role": "Reported in the text as the primary finding for this estimand.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 1
+   },
+   "specification": "Raw rates per arm",
+   "n_ref": null,
+   "mean_ref": 84.5,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": 60,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": null,
+   "effect_units": null,
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "quote": "Consultants not using ChatGPT were correct about 84.5% of the time, compared to 70% of those using the bot, and 60% of those using the bot after training.",
+   "page": 1,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  }
+ ],
+ "units": [
+  {
+   "id": "U1",
+   "task": "T1",
+   "category": "productivity_quality",
+   "arm_pairs": [
+    [
+     "T1",
+     "C"
+    ]
+   ],
+   "outcomes": [
+    "O1"
+   ],
+   "estimands": [
+    "E1"
+   ],
+   "estimates": [
+    "est_1"
+   ],
+   "attributes": {
+    "level": "individual",
+    "unit_size": null,
+    "level_quote": "A total of 758 consultants were randomly assigned to carry out typical work-related tasks with either no AI access, GPT-4 AI access (i.e. ChatGPT), or GPT-4 AI access after 30 minutes of training.",
+    "level_page": 1,
+    "level_check": "page",
+    "study_unit_of_analysis": "individual",
+    "measured_on": [
+     "output"
+    ],
+    "estimand_types": [
+     "None"
+    ],
+    "contrast_types": [
+     "ai_vs_no_ai"
+    ],
+    "cluster_levels": [],
+    "arms": [
+     {
+      "arm_id": "C",
+      "label": "No AI access",
+      "is_reference": true,
+      "ai_model": null,
+      "ai_role": "none",
+      "is_agentic": null,
+      "ai_measure": null,
+      "sample_population_type": "professionals_in_domain",
+      "sample_expertise": "expert",
+      "sample_population": "consultants at Boston Consulting Group",
+      "n_arm": null
+     },
+     {
+      "arm_id": "T1",
+      "label": "GPT-4 AI access",
+      "is_reference": false,
+      "ai_model": "GPT-4 AI access (i.e. ChatGPT)",
+      "ai_role": "open_ended_assistance",
+      "is_agentic": false,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "professionals_in_domain",
+      "sample_expertise": "expert",
+      "sample_population": "consultants at Boston Consulting Group",
+      "n_arm": null
+     }
+    ]
+   }
+  },
+  {
+   "id": "U2",
+   "task": "T1",
+   "category": "productivity_time",
+   "arm_pairs": [
+    [
+     "T1",
+     "C"
+    ]
+   ],
+   "outcomes": [
+    "O2"
+   ],
+   "estimands": [
+    "E2"
+   ],
+   "estimates": [
+    "est_2"
+   ],
+   "attributes": {
+    "level": "individual",
+    "unit_size": null,
+    "level_quote": "A total of 758 consultants were randomly assigned to carry out typical work-related tasks with either no AI access, GPT-4 AI access (i.e. ChatGPT), or GPT-4 AI access after 30 minutes of training.",
+    "level_page": 1,
+    "level_check": "page",
+    "study_unit_of_analysis": "individual",
+    "measured_on": [
+     "worker"
+    ],
+    "estimand_types": [
+     "None"
+    ],
+    "contrast_types": [
+     "ai_vs_no_ai"
+    ],
+    "cluster_levels": [],
+    "arms": [
+     {
+      "arm_id": "C",
+      "label": "No AI access",
+      "is_reference": true,
+      "ai_model": null,
+      "ai_role": "none",
+      "is_agentic": null,
+      "ai_measure": null,
+      "sample_population_type": "professionals_in_domain",
+      "sample_expertise": "expert",
+      "sample_population": "consultants at Boston Consulting Group",
+      "n_arm": null
+     },
+     {
+      "arm_id": "T1",
+      "label": "GPT-4 AI access",
+      "is_reference": false,
+      "ai_model": "GPT-4 AI access (i.e. ChatGPT)",
+      "ai_role": "open_ended_assistance",
+      "is_agentic": false,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "professionals_in_domain",
+      "sample_expertise": "expert",
+      "sample_population": "consultants at Boston Consulting Group",
+      "n_arm": null
+     }
+    ]
+   }
+  },
+  {
+   "id": "U3",
+   "task": "T2",
+   "category": "productivity_quality",
+   "arm_pairs": [
+    [
+     "T1",
+     "C"
+    ],
+    [
+     "T2",
+     "C"
+    ]
+   ],
+   "outcomes": [
+    "O3"
+   ],
+   "estimands": [
+    "E3",
+    "E4"
+   ],
+   "estimates": [
+    "est_3",
+    "est_4"
+   ],
+   "attributes": {
+    "level": "individual",
+    "unit_size": null,
+    "level_quote": "A total of 758 consultants were randomly assigned to carry out typical work-related tasks with either no AI access, GPT-4 AI access (i.e. ChatGPT), or GPT-4 AI access after 30 minutes of training.",
+    "level_page": 1,
+    "level_check": "page",
+    "study_unit_of_analysis": "individual",
+    "measured_on": [
+     "output"
+    ],
+    "estimand_types": [
+     "None"
+    ],
+    "contrast_types": [
+     "ai_vs_no_ai"
+    ],
+    "cluster_levels": [],
+    "arms": [
+     {
+      "arm_id": "C",
+      "label": "No AI access",
+      "is_reference": true,
+      "ai_model": null,
+      "ai_role": "none",
+      "is_agentic": null,
+      "ai_measure": null,
+      "sample_population_type": "professionals_in_domain",
+      "sample_expertise": "expert",
+      "sample_population": "consultants at Boston Consulting Group",
+      "n_arm": null
+     },
+     {
+      "arm_id": "T1",
+      "label": "GPT-4 AI access",
+      "is_reference": false,
+      "ai_model": "GPT-4 AI access (i.e. ChatGPT)",
+      "ai_role": "open_ended_assistance",
+      "is_agentic": false,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "professionals_in_domain",
+      "sample_expertise": "expert",
+      "sample_population": "consultants at Boston Consulting Group",
+      "n_arm": null
+     },
+     {
+      "arm_id": "T2",
+      "label": "GPT-4 AI access after 30 minutes of training",
+      "is_reference": false,
+      "ai_model": "GPT-4 AI access",
+      "ai_role": "open_ended_assistance",
+      "is_agentic": false,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "professionals_in_domain",
+      "sample_expertise": "expert",
+      "sample_population": "consultants at Boston Consulting Group",
+      "n_arm": null
+     }
+    ]
+   }
+  }
+ ],
+ "task_evidence": {
+  "T1": [
+   {
+    "chunk": "P5",
+    "page": 1,
+    "text": "ChatGPT gets a work appraisal The first systematic study of how ChatGPT might affect the white-collar workplace has found that AI may be more useful for creative tasks than analytical ones. Currently under review at a scientific journal, the study (tinyurl.com/yc25bkbs) examines the performance implications of AI on “realistic, complex, and knowledgeintensive” professional tasks at Boston Consulting Group, one of the world’s largest management-consulting firms, which had previously banned its consultants from using AI bots in their work. A total of 758 consultants were randomly assigned to carry out typical work-related tasks with either no AI access, GPT-4 AI access (i.e. ChatGPT), or GPT-4 AI access after 30 minutes of training.",
+    "found": true,
+    "informs": [
+     "knowledge_education",
+     "resources_context",
+     "what_was_done"
+    ],
+    "words": 111
+   },
+   {
+    "chunk": "P6",
+    "page": 1,
+    "text": "The findings showed that consultants assisted by ChatGPT for creative tasks, including brainstorming and writing persuasively, produced work that independent human evaluators rated about 40% better on average – and that they did so over 20% faster. However, when tasks required evidence-based reasoning such as interpreting data from spreadsheets, AI was more of a hindrance than a help. Consultants not using ChatGPT were correct about 84.5% of the time, compared to 70% of those using the bot, and 60% of those using the bot after training. Authors said their findings “bring in a nuanced response to the ongoing debate on whether organizations should adopt AI for high-end knowledge work. ” New stats hub for US Department of Homeland Security World Travel and Tourism Council/flickr.com News SIGNIFICANCE 02 March 2024 © 2024 The Royal Statistical Society NOTEBOOK",
+    "found": true,
+    "informs": [
+     "goal_path_specification",
+     "interdependence",
+     "what_was_done"
+    ],
+    "words": 136
+   }
+  ],
+  "T2": [
+   {
+    "chunk": "P5",
+    "page": 1,
+    "text": "ChatGPT gets a work appraisal The first systematic study of how ChatGPT might affect the white-collar workplace has found that AI may be more useful for creative tasks than analytical ones. Currently under review at a scientific journal, the study (tinyurl.com/yc25bkbs) examines the performance implications of AI on “realistic, complex, and knowledgeintensive” professional tasks at Boston Consulting Group, one of the world’s largest management-consulting firms, which had previously banned its consultants from using AI bots in their work. A total of 758 consultants were randomly assigned to carry out typical work-related tasks with either no AI access, GPT-4 AI access (i.e. ChatGPT), or GPT-4 AI access after 30 minutes of training.",
+    "found": true,
+    "informs": [
+     "knowledge_education",
+     "resources_context",
+     "what_was_done"
+    ],
+    "words": 111
+   },
+   {
+    "chunk": "P6",
+    "page": 1,
+    "text": "The findings showed that consultants assisted by ChatGPT for creative tasks, including brainstorming and writing persuasively, produced work that independent human evaluators rated about 40% better on average – and that they did so over 20% faster. However, when tasks required evidence-based reasoning such as interpreting data from spreadsheets, AI was more of a hindrance than a help. Consultants not using ChatGPT were correct about 84.5% of the time, compared to 70% of those using the bot, and 60% of those using the bot after training. Authors said their findings “bring in a nuanced response to the ongoing debate on whether organizations should adopt AI for high-end knowledge work. ” New stats hub for US Department of Homeland Security World Travel and Tourism Council/flickr.com News SIGNIFICANCE 02 March 2024 © 2024 The Royal Statistical Society NOTEBOOK",
+    "found": true,
+    "informs": [
+     "goal_path_specification",
+     "interdependence",
+     "resources_context",
+     "what_was_done"
+    ],
+    "words": 136
+   }
+  ]
+ },
+ "appendix": {
+  "in_pdf": false,
+  "referenced": false,
+  "pointers": []
+ },
+ "abstract": {
+  "source": "pool",
+  "how": "pdf abstract not found",
+  "page": null,
+  "lines": null,
+  "text": "The US Department of Homeland Security (DHS) has expanded its statistical activities by creating a centralised statistics office, the Office of Homeland Security Statistics (OHSS). The OHSS (dhs.gov/ohss) replaces the Office of Immigration Statistics (OIS) – which, as its name suggests, collected only immigration statistics – and is responsible for gathering and reporting data from more than a dozen agencies within its scope, including on cybersecurity, emergency management, infrastructure protection, maritime safety, screening, terrorism and targeted violence, and chemical, biological, radiological, and nuclear security. The new office has pledged to release more detailed data regularly and with greater transparency, and support “evidence-based” policies, programmes, and decision-making. For the current fiscal year, it plans to release data on law enforcement, international trade, cybersecurity, airport screening, emergency response to federal disasters, and maritime response operations. It will also oversee the development of department-wide data standards and help bring the DHS – formed in 2003 in response to the September 11 attacks two years earlier – in line with the 2018 Evidence Act, which requires agencies to make their data accessible and support their policy-making with statistical evidence. The OHSS is led by former OIS director Marc Rosenblum, who joined the DHS in 2016 and has a background in immigration policy. Launching the new office at DHS headquarters last November, Rosenblum said demand for immigration data governance, processing, modelling and reporting had “exploded in the last few years,” adding that “DHS does incredibly important work, and the OHSS team is 100 percent committed to our piece of the mission, which is to foster transparency and data-driven homeland security decision-making by analyzing and disseminating timely, objective DHS data and statistics. “OHSS differs a bit from most existing statistical agencies because our reporting is mainly on DHS activities, rather than external data, and because a major part of our work is to support leadership decision-making. “In establishing this new office, we'll begin releasing data more quickly, with greater granularity and covering a broader scope of DHS activities. “Simply growing the reporting and data governance that accompanies that will be a big undertaking. “This is a big step forward for an office that until recently published data annually, a few years late, so we're really upping our game.” Secretary of Homeland Security Alejandro Mayorkas (pictured) said: “Data-driven decision-making is an integral part of everything we do … Our increased transparency will inform the American people as we work to fulfil our security and safety mission, while safeguarding privacy, civil rights, and civil liberties.” The first systematic study of how ChatGPT might affect the white-collar workplace has found that AI may be more useful for creative tasks than analytical ones. Currently under review at a scientific journal, the study (tinyurl.com/yc25bkbs) examines the performance implications of AI on “realistic, complex, and knowledge-intensive” professional tasks at Boston Consulting Group, one of the world's largest management-consulting firms, which had previously banned its consultants from using AI bots in their work. A total of 758 consultants were randomly assigned to carry out typical work-related tasks with either no AI access, GPT-4 AI access (i.e. ChatGPT), or GPT-4 AI access after 30 minutes of training. The findings showed that consultants assisted by ChatGPT for creative tasks, including brainstorming and writing persuasively, produced work that independent human evaluators rated about 40% better on average – and that they did so over 20% faster. However, when tasks required evidence-based reasoning such as interpreting data from spreadsheets, AI was more of a hindrance than a help. Consultants not using ChatGPT were correct about 84.5% of the time, compared to 70% of those using the bot, and 60% of those using the bot after training. Authors said their findings “bring in a nuanced response to the ongoing debate on whether organizations should adopt AI for high-end knowledge work.” The Office for National Statistics (ONS) has begun quarterly publication of the Household Cost Indices (HCIs), after over a decade of campaigning from the Royal Statistical Society (tinyurl.com/ynyu4dvm). Before the introduction of HCIs, the ONS published only the Consumer Prices Index (CPI), the Consumer Prices Index including owner occupiers’ housing costs (CPIH), and the soon-to-be-discontinued Retail Price Index (RPI), which measure changes in the cost of goods and services. The RSS has promoted the case for HCIs, an additional and alternative measure of household inflation devised by two RSS Fellows, Jill Leyland and John Astin, since around 2012. The HCIs are an attempt to reflect more accurately the true rises in the cost of living for different UK households, and include interest payments such as mortgages and student loans. They also weight households equally, whereas the CPI gives greater weight to higher-spend (usually higher-income) households. The first release estimates that, in the year to September 2023, the cost of living for the average UK family rose by 8.2%, which is higher than the 6.7% recorded by the CPI. “The data shows exactly why we've been pushing for development of the HCIs,” Jill Leyland told the BBC. “CPI is fine for broader economic purposes but over the past two years, it has not reflected the true extent of the cost of living crisis.” In response to the latest figures, RSS chief executive Sarah Cumbers encouraged policy-makers to “take into account the Household Cost Indices, now published quarterly by ONS, as the best way to understand people's experiences of inflation, particularly those on lower incomes.” Former Stanford University president Marc Tessier-Lavigne has retracted a contested paper on Alzheimer's research after a decade of criticism. The authors have acknowledged the study contained image anomalies and biostatistical errors, but deny it includes falsified data. Data from the National Center for Education Statistics has shown large increases in the numbers of undergraduate and master's degrees awarded in the recently introduced categories for data analytics and data science. The number of bachelor's degrees in statistics also grew but there was a 15% drop in the number of master's degrees in statistics (tinyurl.com/yp4wb3u2). Former RSS executive director Hetan Shah, now chief executive of the British Academy, has warned the UK government it faces losing statisticians at a time they are most needed. “Everyone – every company in the country – wants to hire a data scientist, and most statisticians are rebadging themselves as data scientists,” Shah told the Public Administration and Constitutional Affairs Committee. “How will the government hold onto talented people?” Streaming giant Netflix has announced it will now release audience statistics every 6 months (tinyurl.com/3xzzxjyd). “What We Watched: A Netflix Engagement Report” will report hours viewed for every title – original and licensed – that has been watched for over 50,000 hours, over a period of 6 months. Top of the list in the first data drop was thriller The Night Agent, which viewers spent 812 million hours watching. Among the most interesting findings of the first 6-monthly report is that non-English stories received 30% of all viewing. “This is a big step forward for Netflix and our industry,” said the company. “We believe the viewing information in this report – combined with our weekly Top 10 and Most Popular lists – will give creators and our industry deeper insights into our audiences, and what resonates with them.” Netflix added: “Success on Netflix comes in all shapes and sizes, and is not determined by hours viewed alone.” Got a view on any of this issue's news stories? Let us know at [email protected] and we might publish it on our Letters page."
+ },
+ "abstract_sentences": [
+  {
+   "id": "A1",
+   "page": null,
+   "text": "The US Department of Homeland Security (DHS) has expanded its statistical activities by creating a centralised statistics office, the Office of Homeland Security Statistics (OHSS).",
+   "kind": "other",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A2",
+   "page": null,
+   "text": "The OHSS (dhs.gov/ohss) replaces the Office of Immigration Statistics (OIS) – which, as its name suggests, collected only immigration statistics – and is responsible for gathering and reporting data from more than a dozen agencies within its scope, including on cybersecurity, emergency management, infrastructure protection, maritime safety, screening, terrorism and targeted violence, and chemical, biological, radiological, and nuclear security.",
+   "kind": "other",
+   "numbers": [
+    "dozen"
+   ],
+   "has_number": true,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A3",
+   "page": null,
+   "text": "The new office has pledged to release more detailed data regularly and with greater transparency, and support “evidence-based” policies, programmes, and decision-making.",
+   "kind": "other",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A4",
+   "page": null,
+   "text": "For the current fiscal year, it plans to release data on law enforcement, international trade, cybersecurity, airport screening, emergency response to federal disasters, and maritime response operations.",
+   "kind": "other",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A5",
+   "page": null,
+   "text": "It will also oversee the development of department-wide data standards and help bring the DHS – formed in 2003 in response to the September 11 attacks two years earlier – in line with the 2018 Evidence Act, which requires agencies to make their data accessible and support their policy-making with statistical evidence.",
+   "kind": "other",
+   "numbers": [
+    "2003",
+    "11",
+    "two",
+    "2018"
+   ],
+   "has_number": true,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A6",
+   "page": null,
+   "text": "The OHSS is led by former OIS director Marc Rosenblum, who joined the DHS in 2016 and has a background in immigration policy.",
+   "kind": "other",
+   "numbers": [
+    "2016"
+   ],
+   "has_number": true,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A7",
+   "page": null,
+   "text": "Launching the new office at DHS headquarters last November, Rosenblum said demand for immigration data governance, processing, modelling and reporting had “exploded in the last few years,” adding that “DHS does incredibly important work, and the OHSS team is 100 percent committed to our piece of the mission, which is to foster transparency and data-driven homeland security decision-making by analyzing and disseminating timely, objective DHS data and statistics.",
+   "kind": "other",
+   "numbers": [
+    "100 percent"
+   ],
+   "has_number": true,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A8",
+   "page": null,
+   "text": "“OHSS differs a bit from most existing statistical agencies because our reporting is mainly on DHS activities, rather than external data, and because a major part of our work is to support leadership decision-making.",
+   "kind": "other",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A9",
+   "page": null,
+   "text": "“In establishing this new office, we'll begin releasing data more quickly, with greater granularity and covering a broader scope of DHS activities.",
+   "kind": "other",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A10",
+   "page": null,
+   "text": "“Simply growing the reporting and data governance that accompanies that will be a big undertaking.",
+   "kind": "other",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A11",
+   "page": null,
+   "text": "“This is a big step forward for an office that until recently published data annually, a few years late, so we're really upping our game.”",
+   "kind": "other",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A12",
+   "page": null,
+   "text": "Secretary of Homeland Security Alejandro Mayorkas (pictured) said: “Data-driven decision-making is an integral part of everything we do … Our increased transparency will inform the American people as we work to fulfil our security and safety mission, while safeguarding privacy, civil rights, and civil liberties.”",
+   "kind": "other",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A13",
+   "page": null,
+   "text": "The first systematic study of how ChatGPT might affect the white-collar workplace has found that AI may be more useful for creative tasks than analytical ones.",
+   "kind": "result",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [
+    "est_1",
+    "est_2",
+    "est_3",
+    "est_4"
+   ],
+   "coverage": "consistent",
+   "why": null,
+   "number_checks": [],
+   "unknown_estimate_ids": [],
+   "from_estimands": [],
+   "numbers_found": null,
+   "flag": null
+  },
+  {
+   "id": "A14",
+   "page": null,
+   "text": "Currently under review at a scientific journal, the study (tinyurl.com/yc25bkbs) examines the performance implications of AI on “realistic, complex, and knowledge-intensive” professional tasks at Boston Consulting Group, one of the world's largest management-consulting firms, which had previously banned its consultants from using AI bots in their work.",
+   "kind": "method",
+   "numbers": [
+    "one"
+   ],
+   "has_number": true,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A15",
+   "page": null,
+   "text": "A total of 758 consultants were randomly assigned to carry out typical work-related tasks with either no AI access, GPT-4 AI access (i.e. ChatGPT), or GPT-4 AI access after 30 minutes of training.",
+   "kind": "method",
+   "numbers": [
+    "758",
+    "4",
+    "4",
+    "30"
+   ],
+   "has_number": true,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A16",
+   "page": null,
+   "text": "The findings showed that consultants assisted by ChatGPT for creative tasks, including brainstorming and writing persuasively, produced work that independent human evaluators rated about 40% better on average – and that they did so over 20% faster.",
+   "kind": "result",
+   "numbers": [
+    "40%",
+    "20%"
+   ],
+   "has_number": true,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [
+    "est_1",
+    "est_2"
+   ],
+   "coverage": "exact",
+   "why": "40% in est_1, 20% in est_2",
+   "number_checks": [
+    {
+     "number": "40%",
+     "value": 40.0,
+     "from": "abstract",
+     "found": "exact",
+     "in": "est_1",
+     "field": "effect_reported"
+    },
+    {
+     "number": "20%",
+     "value": 20.0,
+     "from": "abstract",
+     "found": "exact",
+     "in": "est_1",
+     "field": "quote"
+    }
+   ],
+   "unknown_estimate_ids": [],
+   "from_estimands": [],
+   "numbers_found": "2/2",
+   "flag": null
+  },
+  {
+   "id": "A17",
+   "page": null,
+   "text": "However, when tasks required evidence-based reasoning such as interpreting data from spreadsheets, AI was more of a hindrance than a help.",
+   "kind": "result",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [
+    "est_3",
+    "est_4"
+   ],
+   "coverage": "consistent",
+   "why": null,
+   "number_checks": [],
+   "unknown_estimate_ids": [],
+   "from_estimands": [],
+   "numbers_found": null,
+   "flag": null
+  },
+  {
+   "id": "A18",
+   "page": null,
+   "text": "Consultants not using ChatGPT were correct about 84.5% of the time, compared to 70% of those using the bot, and 60% of those using the bot after training.",
+   "kind": "result",
+   "numbers": [
+    "84.5%",
+    "70%",
+    "60%"
+   ],
+   "has_number": true,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [
+    "est_3",
+    "est_4"
+   ],
+   "coverage": "exact",
+   "why": "84.5% and 70% in est_3, 60% in est_4",
+   "number_checks": [
+    {
+     "number": "84.5%",
+     "value": 84.5,
+     "from": "abstract",
+     "found": "exact",
+     "in": "est_3",
+     "field": "mean_ref"
+    },
+    {
+     "number": "70%",
+     "value": 70.0,
+     "from": "abstract",
+     "found": "exact",
+     "in": "est_3",
+     "field": "mean_treat"
+    },
+    {
+     "number": "60%",
+     "value": 60.0,
+     "from": "abstract",
+     "found": "exact",
+     "in": "est_3",
+     "field": "quote"
+    }
+   ],
+   "unknown_estimate_ids": [],
+   "from_estimands": [],
+   "numbers_found": "3/3",
+   "flag": null
+  },
+  {
+   "id": "A19",
+   "page": null,
+   "text": "Authors said their findings “bring in a nuanced response to the ongoing debate on whether organizations should adopt AI for high-end knowledge work.”",
+   "kind": "implication",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A20",
+   "page": null,
+   "text": "The Office for National Statistics (ONS) has begun quarterly publication of the Household Cost Indices (HCIs), after over a decade of campaigning from the Royal Statistical Society (tinyurl.com/ynyu4dvm).",
+   "kind": "other",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": "Matches I1, but is an event announcement rather than a study result.",
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A21",
+   "page": null,
+   "text": "Before the introduction of HCIs, the ONS published only the Consumer Prices Index (CPI), the Consumer Prices Index including owner occupiers’ housing costs (CPIH), and the soon-to-be-discontinued Retail Price Index (RPI), which measure changes in the cost of goods and services.",
+   "kind": "background",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A22",
+   "page": null,
+   "text": "The RSS has promoted the case for HCIs, an additional and alternative measure of household inflation devised by two RSS Fellows, Jill Leyland and John Astin, since around 2012.",
+   "kind": "background",
+   "numbers": [
+    "two",
+    "2012"
+   ],
+   "has_number": true,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A23",
+   "page": null,
+   "text": "The HCIs are an attempt to reflect more accurately the true rises in the cost of living for different UK households, and include interest payments such as mortgages and student loans.",
+   "kind": "background",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A24",
+   "page": null,
+   "text": "They also weight households equally, whereas the CPI gives greater weight to higher-spend (usually higher-income) households.",
+   "kind": "background",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A25",
+   "page": null,
+   "text": "The first release estimates that, in the year to September 2023, the cost of living for the average UK family rose by 8.2%, which is higher than the 6.7% recorded by the CPI.",
+   "kind": "result",
+   "numbers": [
+    "8.2%",
+    "6.7%"
+   ],
+   "has_number": true,
+   "intro": [],
+   "intro_has_number": false,
+   "note": "Year 2023 excluded as a time period size.",
+   "estimate_ids": [],
+   "coverage": "none",
+   "why": "The record lacks any estimates about the cost of living or the CPI.",
+   "number_checks": [
+    {
+     "number": "8.2%",
+     "value": 8.2,
+     "from": "abstract",
+     "found": null,
+     "in": null,
+     "field": null
+    },
+    {
+     "number": "6.7%",
+     "value": 6.7,
+     "from": "abstract",
+     "found": null,
+     "in": null,
+     "field": null
+    }
+   ],
+   "unknown_estimate_ids": [],
+   "from_estimands": [],
+   "numbers_found": "0/2",
+   "flag": null
+  },
+  {
+   "id": "A26",
+   "page": null,
+   "text": "“The data shows exactly why we've been pushing for development of the HCIs,” Jill Leyland told the BBC.",
+   "kind": "other",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A27",
+   "page": null,
+   "text": "“CPI is fine for broader economic purposes but over the past two years, it has not reflected the true extent of the cost of living crisis.”",
+   "kind": "implication",
+   "numbers": [
+    "two"
+   ],
+   "has_number": true,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A28",
+   "page": null,
+   "text": "In response to the latest figures, RSS chief executive Sarah Cumbers encouraged policy-makers to “take into account the Household Cost Indices, now published quarterly by ONS, as the best way to understand people's experiences of inflation, particularly those on lower incomes.”",
+   "kind": "implication",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A29",
+   "page": null,
+   "text": "Former Stanford University president Marc Tessier-Lavigne has retracted a contested paper on Alzheimer's research after a decade of criticism.",
+   "kind": "other",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A30",
+   "page": null,
+   "text": "The authors have acknowledged the study contained image anomalies and biostatistical errors, but deny it includes falsified data.",
+   "kind": "other",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A31",
+   "page": null,
+   "text": "Data from the National Center for Education Statistics has shown large increases in the numbers of undergraduate and master's degrees awarded in the recently introduced categories for data analytics and data science.",
+   "kind": "result",
+   "numbers": [],
+   "has_number": false,
+   "intro": [
+    {
+     "id": "I6",
+     "page": 2,
+     "text": "Data degrees on rise in the US Data from the National Center for Education Statistics has shown large increases in the numbers of undergraduate and master’s degrees awarded in the recently introduced categories for data analytics and data science."
+    }
+   ],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": "none",
+   "why": "The record lacks any estimates about university degrees.",
+   "number_checks": [],
+   "unknown_estimate_ids": [],
+   "from_estimands": [],
+   "numbers_found": null,
+   "flag": null
+  },
+  {
+   "id": "A32",
+   "page": null,
+   "text": "The number of bachelor's degrees in statistics also grew but there was a 15% drop in the number of master's degrees in statistics (tinyurl.com/yp4wb3u2).",
+   "kind": "result",
+   "numbers": [
+    "15%"
+   ],
+   "has_number": true,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": "none",
+   "why": "The record lacks any estimates about university degrees.",
+   "number_checks": [
+    {
+     "number": "15%",
+     "value": 15.0,
+     "from": "abstract",
+     "found": null,
+     "in": null,
+     "field": null
+    }
+   ],
+   "unknown_estimate_ids": [],
+   "from_estimands": [],
+   "numbers_found": "0/1",
+   "flag": null
+  },
+  {
+   "id": "A33",
+   "page": null,
+   "text": "Former RSS executive director Hetan Shah, now chief executive of the British Academy, has warned the UK government it faces losing statisticians at a time they are most needed.",
+   "kind": "implication",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A34",
+   "page": null,
+   "text": "“Everyone – every company in the country – wants to hire a data scientist, and most statisticians are rebadging themselves as data scientists,” Shah told the Public Administration and Constitutional Affairs Committee.",
+   "kind": "other",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A35",
+   "page": null,
+   "text": "“How will the government hold onto talented people?”",
+   "kind": "other",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A36",
+   "page": null,
+   "text": "Streaming giant Netflix has announced it will now release audience statistics every 6 months (tinyurl.com/3xzzxjyd).",
+   "kind": "other",
+   "numbers": [
+    "6"
+   ],
+   "has_number": true,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A37",
+   "page": null,
+   "text": "“What We Watched: A Netflix Engagement Report” will report hours viewed for every title – original and licensed – that has been watched for over 50,000 hours, over a period of 6 months.",
+   "kind": "other",
+   "numbers": [
+    "50,000",
+    "6"
+   ],
+   "has_number": true,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A38",
+   "page": null,
+   "text": "Top of the list in the first data drop was thriller The Night Agent, which viewers spent 812 million hours watching.",
+   "kind": "result",
+   "numbers": [
+    "812 million"
+   ],
+   "has_number": true,
+   "intro": [
+    {
+     "id": "I3",
+     "page": 2,
+     "text": "Top of the list in the first data drop was thriller The Night Agent, owner occupiers’ housing costs (CPIH), and the soon-to-bediscontinued Retail Price Index (RPI), which measure changes in the cost of goods and services."
+    },
+    {
+     "id": "I4",
+     "page": 2,
+     "text": "In response to the latest figures, RSS chief executive Sarah Cumbers encouraged policy-makers to “take into account the Household Cost Indices, now published quarterly by ONS, as the best way to understand people’s experiences of inflation, particularly those on lower incomes.” which viewers spent 812 million hours watching."
+    }
+   ],
+   "intro_has_number": true,
+   "note": "Text in I3 and I4 is visibly jumbled due to PDF extraction artifacts but together state the same finding.",
+   "estimate_ids": [],
+   "coverage": "none",
+   "why": "The record lacks any estimates about television shows or viewing hours.",
+   "number_checks": [
+    {
+     "number": "812",
+     "value": 812.0,
+     "from": "abstract",
+     "found": null,
+     "in": null,
+     "field": null
+    },
+    {
+     "number": "812",
+     "value": 812.0,
+     "from": "I4",
+     "found": null,
+     "in": null,
+     "field": null
+    }
+   ],
+   "unknown_estimate_ids": [],
+   "from_estimands": [],
+   "numbers_found": "0/2",
+   "flag": null
+  },
+  {
+   "id": "A39",
+   "page": null,
+   "text": "Among the most interesting findings of the first 6-monthly report is that non-English stories received 30% of all viewing.",
+   "kind": "result",
+   "numbers": [
+    "30%"
+   ],
+   "has_number": true,
+   "intro": [],
+   "intro_has_number": false,
+   "note": "Excluded '6' from 6-monthly as a horizon duration.",
+   "estimate_ids": [],
+   "coverage": "none",
+   "why": "The record lacks any estimates about television shows or viewing percentages.",
+   "number_checks": [
+    {
+     "number": "30%",
+     "value": 30.0,
+     "from": "abstract",
+     "found": null,
+     "in": null,
+     "field": null
+    }
+   ],
+   "unknown_estimate_ids": [],
+   "from_estimands": [],
+   "numbers_found": "0/1",
+   "flag": null
+  },
+  {
+   "id": "A40",
+   "page": null,
+   "text": "“This is a big step forward for Netflix and our industry,” said the company.",
+   "kind": "other",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A41",
+   "page": null,
+   "text": "“We believe the viewing information in this report – combined with our weekly Top 10 and Most Popular lists – will give creators and our industry deeper insights into our audiences, and what resonates with them.”",
+   "kind": "implication",
+   "numbers": [
+    "10"
+   ],
+   "has_number": true,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A42",
+   "page": null,
+   "text": "Netflix added: “Success on Netflix comes in all shapes and sizes, and is not determined by hours viewed alone.”",
+   "kind": "other",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A43",
+   "page": null,
+   "text": "Got a view on any of this issue's news stories?",
+   "kind": "other",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A44",
+   "page": null,
+   "text": "Let us know at [email protected] and we might publish it on our Letters page.",
+   "kind": "other",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  }
+ ],
+ "atomic_claims": [
+  {
+   "id": "C1",
+   "sentence_id": "A13",
+   "statement": "AI was found to be generally useful for creative tasks, improving performance.",
+   "unit_id": "U1",
+   "number": null,
+   "direction": "better",
+   "subgroup_or_horizon": null,
+   "intro_ids": [],
+   "conclusion_ids": [],
+   "source": "abstract",
+   "intro": [],
+   "conclusion": [],
+   "numbers_in_restatements": []
+  },
+  {
+   "id": "C2",
+   "sentence_id": "A13",
+   "statement": "AI was found to be less useful for analytical tasks compared to creative ones.",
+   "unit_id": "U3",
+   "number": null,
+   "direction": "worse",
+   "subgroup_or_horizon": null,
+   "intro_ids": [],
+   "conclusion_ids": [],
+   "source": "abstract",
+   "intro": [],
+   "conclusion": [],
+   "numbers_in_restatements": []
+  },
+  {
+   "id": "C3",
+   "sentence_id": "A16",
+   "statement": "For creative tasks, the output quality of consultants assisted by ChatGPT was rated higher by evaluators on average.",
+   "unit_id": "U1",
+   "number": "40%",
+   "direction": "better",
+   "subgroup_or_horizon": null,
+   "intro_ids": [],
+   "conclusion_ids": [],
+   "source": "abstract",
+   "intro": [],
+   "conclusion": [],
+   "numbers_in_restatements": []
+  },
+  {
+   "id": "C4",
+   "sentence_id": "A16",
+   "statement": "Consultants completed creative tasks faster when assisted by ChatGPT.",
+   "unit_id": "U2",
+   "number": "20%",
+   "direction": "better",
+   "subgroup_or_horizon": null,
+   "intro_ids": [],
+   "conclusion_ids": [],
+   "source": "abstract",
+   "intro": [],
+   "conclusion": [],
+   "numbers_in_restatements": []
+  },
+  {
+   "id": "C5",
+   "sentence_id": "A17",
+   "statement": "For analytical tasks involving evidence-based reasoning, AI assistance negatively impacted output quality.",
+   "unit_id": "U3",
+   "number": null,
+   "direction": "worse",
+   "subgroup_or_horizon": null,
+   "intro_ids": [],
+   "conclusion_ids": [],
+   "source": "abstract",
+   "intro": [],
+   "conclusion": [],
+   "numbers_in_restatements": []
+  },
+  {
+   "id": "C6",
+   "sentence_id": "A18",
+   "statement": "Correctness on analytical tasks was lower for consultants using ChatGPT, and even lower for those using it after training, compared to those not using AI.",
+   "unit_id": "U3",
+   "number": "84.5%, 70%, 60%",
+   "direction": "worse",
+   "subgroup_or_horizon": null,
+   "intro_ids": [],
+   "conclusion_ids": [],
+   "source": "abstract",
+   "intro": [],
+   "conclusion": [],
+   "numbers_in_restatements": []
+  },
+  {
+   "id": "C7",
+   "sentence_id": "A25",
+   "statement": "The cost of living for the average UK family rose at a rate higher than that recorded by the CPI.",
+   "unit_id": null,
+   "number": "8.2%, 6.7%",
+   "direction": "unclear",
+   "subgroup_or_horizon": null,
+   "intro_ids": [],
+   "conclusion_ids": [],
+   "source": "abstract",
+   "intro": [],
+   "conclusion": [],
+   "numbers_in_restatements": []
+  },
+  {
+   "id": "C8",
+   "sentence_id": "A31",
+   "statement": "There were large increases in the numbers of undergraduate and master's degrees awarded in data analytics and data science.",
+   "unit_id": null,
+   "number": null,
+   "direction": "unclear",
+   "subgroup_or_horizon": null,
+   "intro_ids": [
+    "I6"
+   ],
+   "conclusion_ids": [],
+   "source": "abstract",
+   "intro": [
+    {
+     "id": "I6",
+     "page": 2,
+     "text": "Data degrees on rise in the US Data from the National Center for Education Statistics has shown large increases in the numbers of undergraduate and master’s degrees awarded in the recently introduced categories for data analytics and data science."
+    }
+   ],
+   "conclusion": [],
+   "numbers_in_restatements": []
+  },
+  {
+   "id": "C9",
+   "sentence_id": "A32",
+   "statement": "The number of bachelor's degrees in statistics grew, but there was a drop in master's degrees in the same field.",
+   "unit_id": null,
+   "number": "15%",
+   "direction": "unclear",
+   "subgroup_or_horizon": null,
+   "intro_ids": [],
+   "conclusion_ids": [],
+   "source": "abstract",
+   "intro": [],
+   "conclusion": [],
+   "numbers_in_restatements": []
+  },
+  {
+   "id": "C10",
+   "sentence_id": "A38",
+   "statement": "The thriller The Night Agent was the most watched title in the first data drop, accumulating hundreds of millions of viewing hours.",
+   "unit_id": null,
+   "number": "812 million",
+   "direction": "unclear",
+   "subgroup_or_horizon": null,
+   "intro_ids": [
+    "I3",
+    "I4"
+   ],
+   "conclusion_ids": [],
+   "source": "abstract",
+   "intro": [
+    {
+     "id": "I3",
+     "page": 2,
+     "text": "Top of the list in the first data drop was thriller The Night Agent, owner occupiers’ housing costs (CPIH), and the soon-to-bediscontinued Retail Price Index (RPI), which measure changes in the cost of goods and services."
+    },
+    {
+     "id": "I4",
+     "page": 2,
+     "text": "In response to the latest figures, RSS chief executive Sarah Cumbers encouraged policy-makers to “take into account the Household Cost Indices, now published quarterly by ONS, as the best way to understand people’s experiences of inflation, particularly those on lower incomes.” which viewers spent 812 million hours watching."
+    }
+   ],
+   "conclusion": [],
+   "numbers_in_restatements": [
+    "812"
+   ]
+  },
+  {
+   "id": "C11",
+   "sentence_id": "A39",
+   "statement": "Non-English stories received a significant proportion of all viewing based on the 6-monthly report.",
+   "unit_id": null,
+   "number": "30%",
+   "direction": "unclear",
+   "subgroup_or_horizon": null,
+   "intro_ids": [],
+   "conclusion_ids": [],
+   "source": "abstract",
+   "intro": [],
+   "conclusion": [],
+   "numbers_in_restatements": []
+  }
+ ],
+ "conclusion_sentences": [],
+ "uncovered_units": [],
+ "numeric_claims": [
+  {
+   "claim_id": "C3",
+   "number": "40%",
+   "unit_id": "U1",
+   "from": "abstract",
+   "statement": "For creative tasks, the output quality of consultants assisted by ChatGPT was rated higher by evaluators on average."
+  },
+  {
+   "claim_id": "C4",
+   "number": "20%",
+   "unit_id": "U2",
+   "from": "abstract",
+   "statement": "Consultants completed creative tasks faster when assisted by ChatGPT."
+  },
+  {
+   "claim_id": "C6",
+   "number": "84.5%, 70%, 60%",
+   "unit_id": "U3",
+   "from": "abstract",
+   "statement": "Correctness on analytical tasks was lower for consultants using ChatGPT, and even lower for those using it after training, compared to those not using AI."
+  }
+ ],
+ "chains": [
+  {
+   "claim_id": "C3",
+   "number": "40%",
+   "estimate_ids": [
+    "est_1"
+   ],
+   "printed_in": "est_1.effect_reported",
+   "formula": null,
+   "inputs": [],
+   "why": "The 40% increase in output quality is printed directly as the reported effect for the ChatGPT group.",
+   "unit_id": "U1",
+   "claimed_value": 40.0,
+   "verified": false,
+   "computed": null,
+   "cells": [
+    {
+     "name": "effect_reported",
+     "estimate_id": "est_1",
+     "field": "effect_reported",
+     "value": "40%",
+     "source": "text",
+     "page": 1
+    }
+   ]
+  },
+  {
+   "claim_id": "C4",
+   "number": "20%",
+   "estimate_ids": [
+    "est_2"
+   ],
+   "printed_in": "est_2.effect_reported",
+   "formula": null,
+   "inputs": [],
+   "why": "The 20% reduction in time taken is printed directly as the reported effect for the ChatGPT group.",
+   "unit_id": "U2",
+   "claimed_value": 20.0,
+   "verified": false,
+   "computed": null,
+   "cells": [
+    {
+     "name": "effect_reported",
+     "estimate_id": "est_2",
+     "field": "effect_reported",
+     "value": "20%",
+     "source": "text",
+     "page": 1
+    }
+   ]
+  },
+  {
+   "claim_id": "C6",
+   "number": "84.5%",
+   "estimate_ids": [
+    "est_3"
+   ],
+   "printed_in": "est_3.mean_ref",
+   "formula": null,
+   "inputs": [],
+   "why": "The 84.5% correctness for those not using AI is printed directly as the reference mean.",
+   "unit_id": "U3",
+   "claimed_value": 84.5,
+   "verified": true,
+   "computed": 84.5,
+   "cells": [
+    {
+     "name": "mean_ref",
+     "estimate_id": "est_3",
+     "field": "mean_ref",
+     "value": 84.5,
+     "source": "text",
+     "page": 1
+    }
+   ]
+  },
+  {
+   "claim_id": "C6",
+   "number": "70%",
+   "estimate_ids": [
+    "est_3"
+   ],
+   "printed_in": "est_3.mean_treat",
+   "formula": null,
+   "inputs": [],
+   "why": "The 70% correctness for consultants using ChatGPT is printed directly as the treatment mean.",
+   "unit_id": "U3",
+   "claimed_value": 70.0,
+   "verified": true,
+   "computed": 70.0,
+   "cells": [
+    {
+     "name": "mean_treat",
+     "estimate_id": "est_3",
+     "field": "mean_treat",
+     "value": 70,
+     "source": "text",
+     "page": 1
+    }
+   ]
+  },
+  {
+   "claim_id": "C6",
+   "number": "60%",
+   "estimate_ids": [
+    "est_4"
+   ],
+   "printed_in": "est_4.mean_treat",
+   "formula": null,
+   "inputs": [],
+   "why": "The 60% correctness for consultants using ChatGPT after training is printed directly as the treatment mean.",
+   "unit_id": "U3",
+   "claimed_value": 60.0,
+   "verified": true,
+   "computed": 60.0,
+   "cells": [
+    {
+     "name": "mean_treat",
+     "estimate_id": "est_4",
+     "field": "mean_treat",
+     "value": 60,
+     "source": "text",
+     "page": 1
+    }
+   ]
+  }
+ ],
+ "decisions": [
+  {
+   "unit": "U1",
+   "claims": [
+    "C1",
+    "C3"
+   ],
+   "numeric_claims": [
+    "C3"
+   ],
+   "branch": "several claims, one numeric → prefer it → printed",
+   "main": [
+    "est_1"
+   ],
+   "chain": "C3",
+   "note": ""
+  },
+  {
+   "unit": "U2",
+   "claims": [
+    "C4"
+   ],
+   "numeric_claims": [
+    "C4"
+   ],
+   "branch": "one claim, numeric → printed",
+   "main": [
+    "est_2"
+   ],
+   "chain": "C4",
+   "note": ""
+  },
+  {
+   "unit": "U3",
+   "claims": [
+    "C2",
+    "C5",
+    "C6"
+   ],
+   "numeric_claims": [
+    "C6"
+   ],
+   "branch": "several claims, one numeric → prefer it → printed",
+   "main": [
+    "est_3"
+   ],
+   "chain": "C6",
+   "note": ""
+  }
+ ]
+}

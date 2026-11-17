@@ -1,0 +1,5139 @@
+{
+ "record_id": "314cd69f95f4",
+ "title": "AI-generated Summaries in Prediction Markets",
+ "at": "2026-11-17 15:39",
+ "model": "gemini-3.1-pro-preview",
+ "usage": {
+  "input_tokens": 54912,
+  "output_tokens": 3814,
+  "thinking_tokens": 17987
+ },
+ "cost": 0.371436,
+ "tasks": [
+  {
+   "quote": "The final sample consists of 6,967 users. For each user, our dataset records a unique user ID and the user’s full trading history.",
+   "page": 13,
+   "task_id": "T1",
+   "name": "User participation and trading behavior on Polymarket",
+   "description": "An observational study of existing users on Polymarket examining the impact of the platform-wide introduction of AI-generated summaries on their trading activity, participation breadth, directional trading, and prediction accuracy using a regression discontinuity in time design.",
+   "sample": "6,967 users on Polymarket",
+   "check": "other_page"
+  },
+  {
+   "quote": "We recruit 120 students (55 females, Mage = 21.82, SDage = 2.12) from a large university to participate in the laboratory experiment.",
+   "page": 24,
+   "task_id": "T2",
+   "name": "Laboratory experiment on prediction tasks",
+   "description": "A controlled laboratory experiment where participants complete prediction tasks based on real-world events, randomly assigned to receive either an AI-generated summary alongside news articles or news articles alone.",
+   "sample": "120 university students",
+   "check": "other_page"
+  },
+  {
+   "quote": "The final sample consists of 2,992 markets, with 1,076 treated markets and 1,916 control markets.",
+   "page": 30,
+   "task_id": "T3",
+   "name": "Market-level prediction accuracy and efficiency",
+   "description": "A market-level difference-in-differences analysis comparing prediction markets on Polymarket (treated with AI-generated summaries) against comparable markets on Kalshi (control platform without the AI feature) to evaluate information aggregation.",
+   "sample": "2,992 prediction markets across Polymarket and Kalshi",
+   "check": "other_page"
+  }
+ ],
+ "arms": [
+  {
+   "quote": "Our analyses cover an observation period from June 10 to October 20, 2024, 9 weeks before and 9 weeks after the introduction of AIGS.",
+   "page": 12,
+   "arm_id": "C",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Pre-AIGS",
+   "is_reference": true,
+   "control_type": "no_ai_prior",
+   "treatment": "No AI summaries available on the trading interface",
+   "sample": "6,967 users with at least one trade during the observation period",
+   "n": 6967,
+   "n_quote": "The final sample consists of 6,967 users.",
+   "n_page": 13,
+   "check": "other_page",
+   "n_check": "other_page"
+  },
+  {
+   "quote": "On August 12, 2024, Polymarket began integrating AI-generated news summaries directly into the trading interface as shown in Figure 1",
+   "page": 11,
+   "arm_id": "T1",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Post-AIGS",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "AI-generated summaries of market-relevant news and information directly on the trading interface",
+   "sample": "6,967 users with at least one trade during the observation period",
+   "n": 6967,
+   "n_quote": "The final sample consists of 6,967 users.",
+   "n_page": 13,
+   "check": "other_page",
+   "n_check": "other_page"
+  },
+  {
+   "quote": "Participants in the control condition view the identical news articles without AIGS.",
+   "page": 25,
+   "arm_id": "C2",
+   "task_ids": [
+    "T2"
+   ],
+   "label": "Control condition",
+   "is_reference": true,
+   "control_type": "no_ai_concurrent",
+   "treatment": "Identical news articles without AIGS",
+   "sample": "Students randomly assigned to the control condition",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "other_page"
+  },
+  {
+   "quote": "In the treatment condition, participants are additionally presented with an AI -generated summary positioned above the news articles .",
+   "page": 25,
+   "arm_id": "T2",
+   "task_ids": [
+    "T2"
+   ],
+   "label": "Treatment condition",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "An AI-generated summary positioned above the news articles",
+   "sample": "Students randomly assigned to the treatment condition",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "other_page"
+  },
+  {
+   "quote": "Kalshi operates comparable markets across similar categories but did not introduce a similar AIGS feature during our observation window.",
+   "page": 6,
+   "arm_id": "C3",
+   "task_ids": [
+    "T3"
+   ],
+   "label": "Control platform (Kalshi)",
+   "is_reference": true,
+   "control_type": "no_ai_concurrent",
+   "treatment": "No AIGS feature introduced",
+   "sample": "Prediction markets on Kalshi",
+   "n": 1916,
+   "n_quote": "The final sample consists of 2,992 markets, with 1,076 treated markets and 1,916 control markets.",
+   "n_page": 30,
+   "check": "elsewhere",
+   "n_check": "other_page"
+  },
+  {
+   "quote": "On August 12, 2024, Polymarket introduced AIGS, whereas Kalshi did not introduce a similar feature during our observation period.",
+   "page": 29,
+   "arm_id": "T3",
+   "task_ids": [
+    "T3"
+   ],
+   "label": "Treated platform (Polymarket)",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "AIGS feature introduced on the platform",
+   "sample": "Prediction markets on Polymarket",
+   "n": 1076,
+   "n_quote": "The final sample consists of 2,992 markets, with 1,076 treated markets and 1,916 control markets.",
+   "n_page": 30,
+   "check": "other_page",
+   "n_check": "other_page"
+  }
+ ],
+ "outcomes": [
+  {
+   "quote": "Log(TradeNum)ut denotes the log -transformed number of trades executed by user u in week t, which captures the trading frequency",
+   "page": 13,
+   "outcome_id": "O1",
+   "measure": "Log(TradeNum)",
+   "unit": "log-transformed count",
+   "direction": "up",
+   "how_measured": "system logs",
+   "finding_type": "other",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "finding_type_proposed": "trading participation",
+   "measure_kind_proposed": null,
+   "check": "other_page"
+  },
+  {
+   "quote": "Log(TradeAmount)ut denotes the log -transformed total trading amount (USD) of user u in week t, which captures the intensity of trading activity",
+   "page": 13,
+   "outcome_id": "O2",
+   "measure": "Log(TradeAmount)",
+   "unit": "log-transformed USD",
+   "direction": "up",
+   "how_measured": "system logs",
+   "finding_type": "other",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "finding_type_proposed": "trading participation",
+   "measure_kind_proposed": null,
+   "check": "other_page"
+  },
+  {
+   "quote": "Log(MarketNum)ut denotes the log-transformed number of unique markets in which user u participates during week t, capturing the breadth of market participation.",
+   "page": 13,
+   "outcome_id": "O3",
+   "measure": "Log(MarketNum)",
+   "unit": "log-transformed count",
+   "direction": "up",
+   "how_measured": "system logs",
+   "finding_type": "other",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "finding_type_proposed": "participation breadth",
+   "measure_kind_proposed": null,
+   "check": "other_page"
+  },
+  {
+   "quote": "We then calculate the ratios of pro-market and counter-market trades for each user-week observation. We first classify trades using thresholds of 0.7/0.3",
+   "page": 21,
+   "outcome_id": "O4",
+   "measure": "ProMktRatio (0.7/0.3)",
+   "unit": "ratio",
+   "direction": "neutral",
+   "how_measured": "system logs",
+   "finding_type": "other",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "finding_type_proposed": "directional trading",
+   "measure_kind_proposed": null,
+   "check": "other_page"
+  },
+  {
+   "quote": "We then calculate the ratios of pro-market and counter-market trades for each user-week observation. We first classify trades using thresholds of 0.7/0.3",
+   "page": 21,
+   "outcome_id": "O5",
+   "measure": "CounterMktRatio (0.7/0.3)",
+   "unit": "ratio",
+   "direction": "neutral",
+   "how_measured": "system logs",
+   "finding_type": "other",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "finding_type_proposed": "directional trading",
+   "measure_kind_proposed": null,
+   "check": "other_page"
+  },
+  {
+   "quote": "We first classify trades using thresholds of 0.7/0.3 (i.e., the upper threshold of price is 0.7 while the lower threshold of price is 0.3) and then examine the thresholds of 0.8/0.2 and 0.9/0.1",
+   "page": 21,
+   "outcome_id": "O6",
+   "measure": "ProMktRatio (0.8/0.2)",
+   "unit": "ratio",
+   "direction": "neutral",
+   "how_measured": "system logs",
+   "finding_type": "other",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "finding_type_proposed": "directional trading",
+   "measure_kind_proposed": null,
+   "check": "other_page"
+  },
+  {
+   "quote": "We first classify trades using thresholds of 0.7/0.3 (i.e., the upper threshold of price is 0.7 while the lower threshold of price is 0.3) and then examine the thresholds of 0.8/0.2 and 0.9/0.1",
+   "page": 21,
+   "outcome_id": "O7",
+   "measure": "CounterMktRatio (0.8/0.2)",
+   "unit": "ratio",
+   "direction": "neutral",
+   "how_measured": "system logs",
+   "finding_type": "other",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "finding_type_proposed": "directional trading",
+   "measure_kind_proposed": null,
+   "check": "other_page"
+  },
+  {
+   "quote": "We first classify trades using thresholds of 0.7/0.3 (i.e., the upper threshold of price is 0.7 while the lower threshold of price is 0.3) and then examine the thresholds of 0.8/0.2 and 0.9/0.1",
+   "page": 21,
+   "outcome_id": "O8",
+   "measure": "ProMktRatio (0.9/0.1)",
+   "unit": "ratio",
+   "direction": "neutral",
+   "how_measured": "system logs",
+   "finding_type": "other",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "finding_type_proposed": "directional trading",
+   "measure_kind_proposed": null,
+   "check": "other_page"
+  },
+  {
+   "quote": "We first classify trades using thresholds of 0.7/0.3 (i.e., the upper threshold of price is 0.7 while the lower threshold of price is 0.3) and then examine the thresholds of 0.8/0.2 and 0.9/0.1",
+   "page": 21,
+   "outcome_id": "O9",
+   "measure": "CounterMktRatio (0.9/0.1)",
+   "unit": "ratio",
+   "direction": "neutral",
+   "how_measured": "system logs",
+   "finding_type": "other",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "finding_type_proposed": "directional trading",
+   "measure_kind_proposed": null,
+   "check": "other_page"
+  },
+  {
+   "quote": "Specifically, we measure prediction accuracy using AccurateRatio, defined as the proportion of a user’s transactions that correctly predict the eventual market outcome during a given week.",
+   "page": 41,
+   "outcome_id": "O10",
+   "measure": "AccurateRatio",
+   "unit": "proportion",
+   "direction": "up",
+   "how_measured": "system logs and eventual outcomes",
+   "finding_type": "productivity_quality",
+   "measure_kind": "pass_rate",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "other_page"
+  },
+  {
+   "quote": "We measure trading profit using TotalProfit, defined as the total profit or loss generated from a user’s transactions during a given week, which can take either positive or negative values.",
+   "page": 41,
+   "outcome_id": "O11",
+   "measure": "TotalProfit",
+   "unit": "USD",
+   "direction": "up",
+   "how_measured": "system logs",
+   "finding_type": "other",
+   "measure_kind": "other",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": "financial performance",
+   "measure_kind_proposed": "profit",
+   "check": "other_page"
+  },
+  {
+   "quote": "We measure market participation using two dependent variables: a binary indicator equal to one if participants choose either “Buy YES” or “Buy NO” and zero otherwise, and the amount participants invest in each prediction round.",
+   "page": 26,
+   "outcome_id": "O12",
+   "measure": "Likelihood of trading",
+   "unit": "binary indicator",
+   "direction": "up",
+   "how_measured": "experimental system",
+   "finding_type": "other",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "finding_type_proposed": "trading participation",
+   "measure_kind_proposed": null,
+   "check": "other_page"
+  },
+  {
+   "quote": "We measure market participation using two dependent variables: a binary indicator equal to one if participants choose either “Buy YES” or “Buy NO” and zero otherwise, and the amount participants invest in each prediction round.",
+   "page": 26,
+   "outcome_id": "O13",
+   "measure": "Trading amount",
+   "unit": "USD",
+   "direction": "up",
+   "how_measured": "experimental system",
+   "finding_type": "other",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "finding_type_proposed": "trading participation",
+   "measure_kind_proposed": null,
+   "check": "other_page"
+  },
+  {
+   "quote": "The amount of time each participant spends reviewing the news information is automatically recorded by the experimental system and serves as a behavioral measure for participants’ information acquisition and processing costs",
+   "page": 26,
+   "outcome_id": "O14",
+   "measure": "Information acquisition time",
+   "unit": "log-transformed seconds",
+   "direction": "down",
+   "how_measured": "experimental system",
+   "finding_type": "productivity_time",
+   "measure_kind": "duration",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "other_page"
+  },
+  {
+   "quote": "We then calculate each participant’s belief update (i.e., the difference between the second and the first reported beliefs) by retaining its original sign when the AIGS supports the YES outcome",
+   "page": 27,
+   "outcome_id": "O15",
+   "measure": "Belief update",
+   "unit": "difference in probability estimates",
+   "direction": "up",
+   "how_measured": "self-report",
+   "finding_type": "other",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "finding_type_proposed": "belief update",
+   "measure_kind_proposed": null,
+   "check": "other_page"
+  },
+  {
+   "quote": "Specifically, BrierScoreit is defined as the a verage squared error between the market-predicted probability and the realized outcome across trades in market i during week t",
+   "page": 31,
+   "outcome_id": "O16",
+   "measure": "BrierScore",
+   "unit": "average squared error",
+   "direction": "down",
+   "how_measured": "system logs",
+   "finding_type": "productivity_quality",
+   "measure_kind": "other",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": "squared error",
+   "check": "other_page"
+  },
+  {
+   "quote": "we define market inefficiency as the absolute deviation of the variance ratio from one: MarketInefficiencyit = |VRit − 1| . A larger value indicates lower informational efficiency",
+   "page": 32,
+   "outcome_id": "O17",
+   "measure": "MarketInefficiency",
+   "unit": "absolute deviation",
+   "direction": "down",
+   "how_measured": "system logs",
+   "finding_type": "productivity_quality",
+   "measure_kind": "other",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": "efficiency deviation",
+   "check": "other_page"
+  },
+  {
+   "quote": "As a supplementary analysis, we also examine market-level trading activity to assess whether the increase in user participation documented in Section 3 translates into aggregate market activity, and find results consistent with our user-level findings",
+   "page": 31,
+   "outcome_id": "O18",
+   "measure": "Log(TradeNum)",
+   "unit": "log-transformed count",
+   "direction": "up",
+   "how_measured": "system logs",
+   "finding_type": "other",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "output",
+   "finding_type_proposed": "market participation",
+   "measure_kind_proposed": null,
+   "check": "other_page"
+  },
+  {
+   "quote": "As a supplementary analysis, we also examine market-level trading activity to assess whether the increase in user participation documented in Section 3 translates into aggregate market activity, and find results consistent with our user-level findings",
+   "page": 31,
+   "outcome_id": "O19",
+   "measure": "Log(TradeVolume)",
+   "unit": "log-transformed volume",
+   "direction": "up",
+   "how_measured": "system logs",
+   "finding_type": "other",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "output",
+   "finding_type_proposed": "market participation",
+   "measure_kind_proposed": null,
+   "check": "other_page"
+  }
+ ],
+ "estimands": [
+  {
+   "quote": "The RDiT regression results are reported in Table 2. We find that the coefficients of AfterAIGS are positive and statistically significant across all three participation measures",
+   "page": 17,
+   "estimand_id": "E1",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2",
+    "Table 3",
+    "Table 4",
+    "Table A.1",
+    "Table C.1",
+    "Figure 2"
+   ],
+   "statement": "In User participation and trading behavior on Polymarket, Post-AIGS versus Pre-AIGS on Log(TradeNum), for full sample",
+   "check": "other_page"
+  },
+  {
+   "quote": "The RDiT regression results are reported in Table 2. We find that the coefficients of AfterAIGS are positive and statistically significant across all three participation measures",
+   "page": 17,
+   "estimand_id": "E2",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2",
+    "Table 3",
+    "Table 4",
+    "Table A.1",
+    "Table C.1",
+    "Figure 2"
+   ],
+   "statement": "In User participation and trading behavior on Polymarket, Post-AIGS versus Pre-AIGS on Log(TradeAmount), for full sample",
+   "check": "other_page"
+  },
+  {
+   "quote": "The RDiT regression results are reported in Table 2. We find that the coefficients of AfterAIGS are positive and statistically significant across all three participation measures",
+   "page": 17,
+   "estimand_id": "E3",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2",
+    "Table 3",
+    "Table 4",
+    "Table A.1",
+    "Table C.1",
+    "Figure 2"
+   ],
+   "statement": "In User participation and trading behavior on Polymarket, Post-AIGS versus Pre-AIGS on Log(MarketNum), for full sample",
+   "check": "other_page"
+  },
+  {
+   "quote": "To address this concern, we re -estimate our main analysis after excluding all user trading activities associated with election -related events.",
+   "page": 20,
+   "estimand_id": "E4",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "without election-related events",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "In User participation and trading behavior on Polymarket, Post-AIGS versus Pre-AIGS on Log(TradeNum), for without election-related events",
+   "check": "other_page"
+  },
+  {
+   "quote": "To address this concern, we re -estimate our main analysis after excluding all user trading activities associated with election -related events.",
+   "page": 20,
+   "estimand_id": "E5",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "without election-related events",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "In User participation and trading behavior on Polymarket, Post-AIGS versus Pre-AIGS on Log(TradeAmount), for without election-related events",
+   "check": "other_page"
+  },
+  {
+   "quote": "To address this concern, we re -estimate our main analysis after excluding all user trading activities associated with election -related events.",
+   "page": 20,
+   "estimand_id": "E6",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "without election-related events",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "In User participation and trading behavior on Polymarket, Post-AIGS versus Pre-AIGS on Log(MarketNum), for without election-related events",
+   "check": "other_page"
+  },
+  {
+   "quote": "We then separately examine the effects of AIGS on participation in experienced and new categories by replacing the dependent variables in Equation (1) with the participatio n measures for the two category types.",
+   "page": 40,
+   "estimand_id": "E7",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "experienced categories",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table B.1"
+   ],
+   "statement": "In User participation and trading behavior on Polymarket, Post-AIGS versus Pre-AIGS on Log(TradeNum), for experienced categories",
+   "check": "other_page"
+  },
+  {
+   "quote": "We then separately examine the effects of AIGS on participation in experienced and new categories by replacing the dependent variables in Equation (1) with the participatio n measures for the two category types.",
+   "page": 40,
+   "estimand_id": "E8",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "experienced categories",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table B.1"
+   ],
+   "statement": "In User participation and trading behavior on Polymarket, Post-AIGS versus Pre-AIGS on Log(TradeAmount), for experienced categories",
+   "check": "other_page"
+  },
+  {
+   "quote": "We then separately examine the effects of AIGS on participation in experienced and new categories by replacing the dependent variables in Equation (1) with the participatio n measures for the two category types.",
+   "page": 40,
+   "estimand_id": "E9",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "experienced categories",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table B.1"
+   ],
+   "statement": "In User participation and trading behavior on Polymarket, Post-AIGS versus Pre-AIGS on Log(MarketNum), for experienced categories",
+   "check": "other_page"
+  },
+  {
+   "quote": "We then separately examine the effects of AIGS on participation in experienced and new categories by replacing the dependent variables in Equation (1) with the participatio n measures for the two category types.",
+   "page": 40,
+   "estimand_id": "E10",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "new categories",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table B.1"
+   ],
+   "statement": "In User participation and trading behavior on Polymarket, Post-AIGS versus Pre-AIGS on Log(TradeNum), for new categories",
+   "check": "other_page"
+  },
+  {
+   "quote": "We then separately examine the effects of AIGS on participation in experienced and new categories by replacing the dependent variables in Equation (1) with the participatio n measures for the two category types.",
+   "page": 40,
+   "estimand_id": "E11",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "new categories",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table B.1"
+   ],
+   "statement": "In User participation and trading behavior on Polymarket, Post-AIGS versus Pre-AIGS on Log(TradeAmount), for new categories",
+   "check": "other_page"
+  },
+  {
+   "quote": "We then separately examine the effects of AIGS on participation in experienced and new categories by replacing the dependent variables in Equation (1) with the participatio n measures for the two category types.",
+   "page": 40,
+   "estimand_id": "E12",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "new categories",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table B.1"
+   ],
+   "statement": "In User participation and trading behavior on Polymarket, Post-AIGS versus Pre-AIGS on Log(MarketNum), for new categories",
+   "check": "other_page"
+  },
+  {
+   "quote": "We replace the dependent variables in Equation (1) with the ratio of pro -market trades (ProMktRatio) and counter-market trades (CounterMktRatio) and re-estimate the model.",
+   "page": 21,
+   "estimand_id": "E13",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 6"
+   ],
+   "statement": "In User participation and trading behavior on Polymarket, Post-AIGS versus Pre-AIGS on ProMktRatio (0.7/0.3), for full sample",
+   "check": "other_page"
+  },
+  {
+   "quote": "We replace the dependent variables in Equation (1) with the ratio of pro -market trades (ProMktRatio) and counter-market trades (CounterMktRatio) and re-estimate the model.",
+   "page": 21,
+   "estimand_id": "E14",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O5",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 6"
+   ],
+   "statement": "In User participation and trading behavior on Polymarket, Post-AIGS versus Pre-AIGS on CounterMktRatio (0.7/0.3), for full sample",
+   "check": "other_page"
+  },
+  {
+   "quote": "We replace the dependent variables in Equation (1) with the ratio of pro -market trades (ProMktRatio) and counter-market trades (CounterMktRatio) and re-estimate the model.",
+   "page": 21,
+   "estimand_id": "E15",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O6",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 6"
+   ],
+   "statement": "In User participation and trading behavior on Polymarket, Post-AIGS versus Pre-AIGS on ProMktRatio (0.8/0.2), for full sample",
+   "check": "other_page"
+  },
+  {
+   "quote": "We replace the dependent variables in Equation (1) with the ratio of pro -market trades (ProMktRatio) and counter-market trades (CounterMktRatio) and re-estimate the model.",
+   "page": 21,
+   "estimand_id": "E16",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O7",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 6"
+   ],
+   "statement": "In User participation and trading behavior on Polymarket, Post-AIGS versus Pre-AIGS on CounterMktRatio (0.8/0.2), for full sample",
+   "check": "other_page"
+  },
+  {
+   "quote": "We replace the dependent variables in Equation (1) with the ratio of pro -market trades (ProMktRatio) and counter-market trades (CounterMktRatio) and re-estimate the model.",
+   "page": 21,
+   "estimand_id": "E17",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O8",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 6"
+   ],
+   "statement": "In User participation and trading behavior on Polymarket, Post-AIGS versus Pre-AIGS on ProMktRatio (0.9/0.1), for full sample",
+   "check": "other_page"
+  },
+  {
+   "quote": "We replace the dependent variables in Equation (1) with the ratio of pro -market trades (ProMktRatio) and counter-market trades (CounterMktRatio) and re-estimate the model.",
+   "page": 21,
+   "estimand_id": "E18",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O9",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 6"
+   ],
+   "statement": "In User participation and trading behavior on Polymarket, Post-AIGS versus Pre-AIGS on CounterMktRatio (0.9/0.1), for full sample",
+   "check": "other_page"
+  },
+  {
+   "quote": "The results show that the introduction of AIGS significantly improves users’ prediction accuracy but has no significant effect on their trading profits, with details reported in Online Appendix D.",
+   "page": 22,
+   "estimand_id": "E19",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O10",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table D.1"
+   ],
+   "statement": "In User participation and trading behavior on Polymarket, Post-AIGS versus Pre-AIGS on AccurateRatio, for full sample",
+   "check": "other_page"
+  },
+  {
+   "quote": "The results show that the introduction of AIGS significantly improves users’ prediction accuracy but has no significant effect on their trading profits, with details reported in Online Appendix D.",
+   "page": 22,
+   "estimand_id": "E20",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O11",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table D.1"
+   ],
+   "statement": "In User participation and trading behavior on Polymarket, Post-AIGS versus Pre-AIGS on TotalProfit, for full sample",
+   "check": "other_page"
+  },
+  {
+   "quote": "reveal that participants exposed to AIGS are significantly more likely to trade ( β = 0.077, SE = 0.037, t = 2.062, p = 0.041) and invest larger amounts",
+   "page": 28,
+   "estimand_id": "E21",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O12",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Laboratory experiment on prediction tasks, Treatment condition versus Control condition on Likelihood of trading, for full sample",
+   "model_quote": "The results reveal that participants exposed to AIGS are significantly more likely to trade ( β = 0.077, SE = 0.037, t = 2.062, p = 0.041) and invest larger amounts",
+   "check": "snapped"
+  },
+  {
+   "quote": "reveal that participants exposed to AIGS are significantly more likely to trade ( β = 0.077, SE = 0.037, t = 2.062, p = 0.041) and invest larger amounts",
+   "page": 28,
+   "estimand_id": "E22",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O13",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Laboratory experiment on prediction tasks, Treatment condition versus Control condition on Trading amount, for full sample",
+   "model_quote": "The results reveal that participants exposed to AIGS are significantly more likely to trade ( β = 0.077, SE = 0.037, t = 2.062, p = 0.041) and invest larger amounts",
+   "check": "snapped"
+  },
+  {
+   "quote": "The results reveal a significant negative effect on information acquisition and processing costs (β = −0.850, SE = 0.155, t = −5.498, p < .001).",
+   "page": 27,
+   "estimand_id": "E23",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O14",
+   "subgroup": "traders",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Laboratory experiment on prediction tasks, Treatment condition versus Control condition on Information acquisition time, for traders",
+   "check": "other_page"
+  },
+  {
+   "quote": "The results indicate that p articipants exposed to AIGS update their beliefs significantly more toward the direction conveyed by the AIGS than participants in the control condition",
+   "page": 28,
+   "estimand_id": "E24",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O15",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 4"
+   ],
+   "statement": "In Laboratory experiment on prediction tasks, Treatment condition versus Control condition on Belief update, for full sample",
+   "check": "other_page"
+  },
+  {
+   "quote": "The market -level analysis results are reported in Table 8. Column (1) presents the results for prediction accuracy measured by the Brier score",
+   "page": 33,
+   "estimand_id": "E25",
+   "task_id": "T3",
+   "arm_id": "T3",
+   "vs_arm_id": "C3",
+   "outcome_id": "O16",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 8",
+    "Figure F.1"
+   ],
+   "statement": "In Market-level prediction accuracy and efficiency, Treated platform (Polymarket) versus Control platform (Kalshi) on BrierScore, for full sample",
+   "check": "other_page"
+  },
+  {
+   "quote": "The market -level analysis results are reported in Table 8. Column (1) presents the results for prediction accuracy measured by the Brier score",
+   "page": 33,
+   "estimand_id": "E26",
+   "task_id": "T3",
+   "arm_id": "T3",
+   "vs_arm_id": "C3",
+   "outcome_id": "O17",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 8",
+    "Figure F.1"
+   ],
+   "statement": "In Market-level prediction accuracy and efficiency, Treated platform (Polymarket) versus Control platform (Kalshi) on MarketInefficiency, for full sample",
+   "check": "other_page"
+  },
+  {
+   "quote": "As a supplementary analysis, we also examine market-level trading activity to assess whether the increase in user participation documented in Section 3 translates into aggregate market activity",
+   "page": 31,
+   "estimand_id": "E27",
+   "task_id": "T3",
+   "arm_id": "T3",
+   "vs_arm_id": "C3",
+   "outcome_id": "O18",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table E.1"
+   ],
+   "statement": "In Market-level prediction accuracy and efficiency, Treated platform (Polymarket) versus Control platform (Kalshi) on Log(TradeNum), for full sample",
+   "check": "other_page"
+  },
+  {
+   "quote": "As a supplementary analysis, we also examine market-level trading activity to assess whether the increase in user participation documented in Section 3 translates into aggregate market activity",
+   "page": 31,
+   "estimand_id": "E28",
+   "task_id": "T3",
+   "arm_id": "T3",
+   "vs_arm_id": "C3",
+   "outcome_id": "O19",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table E.1"
+   ],
+   "statement": "In Market-level prediction accuracy and efficiency, Treated platform (Polymarket) versus Control platform (Kalshi) on Log(TradeVolume), for full sample",
+   "check": "other_page"
+  },
+  {
+   "quote": "We then re -estimate our difference -in-differences model using this matched sample. The results are reported in Table G.1.",
+   "page": 43,
+   "estimand_id": "E29",
+   "task_id": "T3",
+   "arm_id": "T3",
+   "vs_arm_id": "C3",
+   "outcome_id": "O16",
+   "subgroup": "matched sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table G.1"
+   ],
+   "statement": "In Market-level prediction accuracy and efficiency, Treated platform (Polymarket) versus Control platform (Kalshi) on BrierScore, for matched sample",
+   "check": "other_page"
+  },
+  {
+   "quote": "We then re -estimate our difference -in-differences model using this matched sample. The results are reported in Table G.1.",
+   "page": 43,
+   "estimand_id": "E30",
+   "task_id": "T3",
+   "arm_id": "T3",
+   "vs_arm_id": "C3",
+   "outcome_id": "O17",
+   "subgroup": "matched sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table G.1"
+   ],
+   "statement": "In Market-level prediction accuracy and efficiency, Treated platform (Polymarket) versus Control platform (Kalshi) on MarketInefficiency, for matched sample",
+   "check": "other_page"
+  }
+ ],
+ "estimates": [
+  {
+   "estimate_id": "est_E1_main",
+   "estimand_id": "E1",
+   "role": "main",
+   "why_role": "First column of the main text table presenting the baseline RDiT specification.",
+   "source": {
+    "exhibit": "Table 2",
+    "panel": null,
+    "column": "(1)",
+    "row": "AfterAIGS",
+    "page": 18
+   },
+   "specification": "Baseline RDiT with controls",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 132373,
+   "effect_reported": "0.065***",
+   "effect_value": 0.065,
+   "effect_type": "regression_coefficient",
+   "effect_units": null,
+   "se": 0.006,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "< 0.01",
+   "statistic": null,
+   "cluster_level": "user level",
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.065***",
+   "se_cell_as_printed": "(0.006)",
+   "sign_as_printed": "effect_of_ai",
+   "quote": "AfterAIGS | 0.065*** | 0.177*** | 0.057***",
+   "page": 18,
+   "text_quote": null,
+   "text_page": null,
+   "check": "other_page"
+  },
+  {
+   "estimate_id": "est_E1_donut",
+   "estimand_id": "E1",
+   "role": "robustness",
+   "why_role": "Robustness check using a donut RDiT specification.",
+   "source": {
+    "exhibit": "Table 3",
+    "panel": null,
+    "column": "(1)",
+    "row": "AfterAIGS",
+    "page": 19
+   },
+   "specification": "Donut RDiT excluding one week around the cutoff",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 118439,
+   "effect_reported": "0.064***",
+   "effect_value": 0.064,
+   "effect_type": "regression_coefficient",
+   "effect_units": null,
+   "se": 0.008,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "< 0.01",
+   "statistic": null,
+   "cluster_level": "user level",
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.064***",
+   "se_cell_as_printed": "(0.008)",
+   "sign_as_printed": "effect_of_ai",
+   "quote": "AfterAIGS | 0.064*** | 0.153*** | 0.062***",
+   "page": 19,
+   "text_quote": null,
+   "text_page": null,
+   "check": "other_page"
+  },
+  {
+   "estimate_id": "est_E1_aug",
+   "estimand_id": "E1",
+   "role": "robustness",
+   "why_role": "Robustness check using an augmented local linear approach.",
+   "source": {
+    "exhibit": "Table 4",
+    "panel": null,
+    "column": "(1)",
+    "row": "AfterAIGS",
+    "page": 19
+   },
+   "specification": "Augmented Local Linear Approach",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 90571,
+   "effect_reported": "0.099***",
+   "effect_value": 0.099,
+   "effect_type": "regression_coefficient",
+   "effect_units": null,
+   "se": 0.007,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "< 0.01",
+   "statistic": null,
+   "cluster_level": "user level",
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.099***",
+   "se_cell_as_printed": "(0.007)",
+   "sign_as_printed": "effect_of_ai",
+   "quote": "AfterAIGS | 0.099*** | 0.329*** | 0.076***",
+   "page": 19,
+   "text_quote": null,
+   "text_page": null,
+   "check": "elsewhere"
+  },
+  {
+   "estimate_id": "est_E1_poly2",
+   "estimand_id": "E1",
+   "role": "robustness",
+   "why_role": "Robustness check in appendix with polynomial order 2.",
+   "source": {
+    "exhibit": "Table A.1",
+    "panel": null,
+    "column": "(1)",
+    "row": "AfterAIGS",
+    "page": 40
+   },
+   "specification": "Quadratic Polynomial Specification",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 132373,
+   "effect_reported": "0.092***",
+   "effect_value": 0.092,
+   "effect_type": "regression_coefficient",
+   "effect_units": null,
+   "se": 0.009,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "< 0.01",
+   "statistic": null,
+   "cluster_level": "user level",
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.092***",
+   "se_cell_as_printed": "(0.009)",
+   "sign_as_printed": "effect_of_ai",
+   "quote": "AfterAIGS | 0.092*** | 0.071*** | 0.334*** | 0.335*** | 0.073*** | 0.045***",
+   "page": 41,
+   "text_quote": null,
+   "text_page": null,
+   "check": "table_cells"
+  },
+  {
+   "estimate_id": "est_E1_poly3",
+   "estimand_id": "E1",
+   "role": "robustness",
+   "why_role": "Robustness check in appendix with polynomial order 3.",
+   "source": {
+    "exhibit": "Table A.1",
+    "panel": null,
+    "column": "(2)",
+    "row": "AfterAIGS",
+    "page": 40
+   },
+   "specification": "Cubic Polynomial Specification",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 132373,
+   "effect_reported": "0.071***",
+   "effect_value": 0.071,
+   "effect_type": "regression_coefficient",
+   "effect_units": null,
+   "se": 0.015,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "< 0.01",
+   "statistic": null,
+   "cluster_level": "user level",
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.071***",
+   "se_cell_as_printed": "(0.015)",
+   "sign_as_printed": "effect_of_ai",
+   "quote": "AfterAIGS | 0.092*** | 0.071*** | 0.334*** | 0.335*** | 0.073*** | 0.045***",
+   "page": 41,
+   "text_quote": null,
+   "text_page": null,
+   "check": "table_cells"
+  },
+  {
+   "estimate_id": "est_E1_bw",
+   "estimand_id": "E1",
+   "role": "robustness",
+   "why_role": "Robustness check in appendix using alternative bandwidth.",
+   "source": {
+    "exhibit": "Table C.1",
+    "panel": null,
+    "column": "(1)",
+    "row": "AfterAIGS",
+    "page": 41
+   },
+   "specification": "Alternative Bandwidth (6 weeks)",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 90571,
+   "effect_reported": "0.092***",
+   "effect_value": 0.092,
+   "effect_type": "regression_coefficient",
+   "effect_units": null,
+   "se": 0.007,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "< 0.01",
+   "statistic": null,
+   "cluster_level": "user level",
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.092***",
+   "se_cell_as_printed": "(0.007)",
+   "sign_as_printed": "effect_of_ai",
+   "quote": "AfterAIGS | 0.092*** | 0.305*** | 0.072***",
+   "page": 41,
+   "text_quote": null,
+   "text_page": null,
+   "check": "other_page"
+  },
+  {
+   "estimate_id": "est_E2_main",
+   "estimand_id": "E2",
+   "role": "main",
+   "why_role": "Main specification reporting Log(TradeAmount) outcome.",
+   "source": {
+    "exhibit": "Table 2",
+    "panel": null,
+    "column": "(2)",
+    "row": "AfterAIGS",
+    "page": 18
+   },
+   "specification": "Baseline RDiT with controls",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 132373,
+   "effect_reported": "0.177***",
+   "effect_value": 0.177,
+   "effect_type": "regression_coefficient",
+   "effect_units": null,
+   "se": 0.017,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "< 0.01",
+   "statistic": null,
+   "cluster_level": "user level",
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.177***",
+   "se_cell_as_printed": "(0.017)",
+   "sign_as_printed": "effect_of_ai",
+   "quote": "AfterAIGS | 0.065*** | 0.177*** | 0.057***",
+   "page": 18,
+   "text_quote": null,
+   "text_page": null,
+   "check": "other_page"
+  },
+  {
+   "estimate_id": "est_E2_donut",
+   "estimand_id": "E2",
+   "role": "robustness",
+   "why_role": "Robustness check using donut RDiT.",
+   "source": {
+    "exhibit": "Table 3",
+    "panel": null,
+    "column": "(2)",
+    "row": "AfterAIGS",
+    "page": 19
+   },
+   "specification": "Donut RDiT excluding one week around the cutoff",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 118439,
+   "effect_reported": "0.153***",
+   "effect_value": 0.153,
+   "effect_type": "regression_coefficient",
+   "effect_units": null,
+   "se": 0.023,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "< 0.01",
+   "statistic": null,
+   "cluster_level": "user level",
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.153***",
+   "se_cell_as_printed": "(0.023)",
+   "sign_as_printed": "effect_of_ai",
+   "quote": "AfterAIGS | 0.064*** | 0.153*** | 0.062***",
+   "page": 19,
+   "text_quote": null,
+   "text_page": null,
+   "check": "other_page"
+  },
+  {
+   "estimate_id": "est_E2_aug",
+   "estimand_id": "E2",
+   "role": "robustness",
+   "why_role": "Robustness check using augmented local linear approach.",
+   "source": {
+    "exhibit": "Table 4",
+    "panel": null,
+    "column": "(2)",
+    "row": "AfterAIGS",
+    "page": 19
+   },
+   "specification": "Augmented Local Linear Approach",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 90571,
+   "effect_reported": "0.329***",
+   "effect_value": 0.329,
+   "effect_type": "regression_coefficient",
+   "effect_units": null,
+   "se": 0.02,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "< 0.01",
+   "statistic": null,
+   "cluster_level": "user level",
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.329***",
+   "se_cell_as_printed": "(0.020)",
+   "sign_as_printed": "effect_of_ai",
+   "quote": "AfterAIGS | 0.099*** | 0.329*** | 0.076***",
+   "page": 19,
+   "text_quote": null,
+   "text_page": null,
+   "check": "elsewhere"
+  },
+  {
+   "estimate_id": "est_E2_poly2",
+   "estimand_id": "E2",
+   "role": "robustness",
+   "why_role": "Robustness check with polynomial order 2.",
+   "source": {
+    "exhibit": "Table A.1",
+    "panel": null,
+    "column": "(3)",
+    "row": "AfterAIGS",
+    "page": 40
+   },
+   "specification": "Quadratic Polynomial Specification",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 132373,
+   "effect_reported": "0.334***",
+   "effect_value": 0.334,
+   "effect_type": "regression_coefficient",
+   "effect_units": null,
+   "se": 0.026,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "< 0.01",
+   "statistic": null,
+   "cluster_level": "user level",
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.334***",
+   "se_cell_as_printed": "(0.026)",
+   "sign_as_printed": "effect_of_ai",
+   "quote": "AfterAIGS | 0.092*** | 0.071*** | 0.334*** | 0.335*** | 0.073*** | 0.045***",
+   "page": 41,
+   "text_quote": null,
+   "text_page": null,
+   "check": "table_cells"
+  },
+  {
+   "estimate_id": "est_E2_poly3",
+   "estimand_id": "E2",
+   "role": "robustness",
+   "why_role": "Robustness check with polynomial order 3.",
+   "source": {
+    "exhibit": "Table A.1",
+    "panel": null,
+    "column": "(4)",
+    "row": "AfterAIGS",
+    "page": 40
+   },
+   "specification": "Cubic Polynomial Specification",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 132373,
+   "effect_reported": "0.335***",
+   "effect_value": 0.335,
+   "effect_type": "regression_coefficient",
+   "effect_units": null,
+   "se": 0.04,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "< 0.01",
+   "statistic": null,
+   "cluster_level": "user level",
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.335***",
+   "se_cell_as_printed": "(0.040)",
+   "sign_as_printed": "effect_of_ai",
+   "quote": "AfterAIGS | 0.092*** | 0.071*** | 0.334*** | 0.335*** | 0.073*** | 0.045***",
+   "page": 41,
+   "text_quote": null,
+   "text_page": null,
+   "check": "table_cells"
+  },
+  {
+   "estimate_id": "est_E2_bw",
+   "estimand_id": "E2",
+   "role": "robustness",
+   "why_role": "Robustness check with alternative bandwidth.",
+   "source": {
+    "exhibit": "Table C.1",
+    "panel": null,
+    "column": "(2)",
+    "row": "AfterAIGS",
+    "page": 41
+   },
+   "specification": "Alternative Bandwidth (6 weeks)",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 90571,
+   "effect_reported": "0.305***",
+   "effect_value": 0.305,
+   "effect_type": "regression_coefficient",
+   "effect_units": null,
+   "se": 0.02,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "< 0.01",
+   "statistic": null,
+   "cluster_level": "user level",
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.305***",
+   "se_cell_as_printed": "(0.020)",
+   "sign_as_printed": "effect_of_ai",
+   "quote": "AfterAIGS | 0.092*** | 0.305*** | 0.072***",
+   "page": 41,
+   "text_quote": null,
+   "text_page": null,
+   "check": "other_page"
+  },
+  {
+   "estimate_id": "est_E3_main",
+   "estimand_id": "E3",
+   "role": "main",
+   "why_role": "Main specification reporting Log(MarketNum) outcome.",
+   "source": {
+    "exhibit": "Table 2",
+    "panel": null,
+    "column": "(3)",
+    "row": "AfterAIGS",
+    "page": 18
+   },
+   "specification": "Baseline RDiT with controls",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 132373,
+   "effect_reported": "0.057***",
+   "effect_value": 0.057,
+   "effect_type": "regression_coefficient",
+   "effect_units": null,
+   "se": 0.005,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "< 0.01",
+   "statistic": null,
+   "cluster_level": "user level",
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.057***",
+   "se_cell_as_printed": "(0.005)",
+   "sign_as_printed": "effect_of_ai",
+   "quote": "AfterAIGS | 0.065*** | 0.177*** | 0.057***",
+   "page": 18,
+   "text_quote": null,
+   "text_page": null,
+   "check": "other_page"
+  },
+  {
+   "estimate_id": "est_E3_donut",
+   "estimand_id": "E3",
+   "role": "robustness",
+   "why_role": "Robustness check using donut RDiT.",
+   "source": {
+    "exhibit": "Table 3",
+    "panel": null,
+    "column": "(3)",
+    "row": "AfterAIGS",
+    "page": 19
+   },
+   "specification": "Donut RDiT excluding one week around the cutoff",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 118439,
+   "effect_reported": "0.062***",
+   "effect_value": 0.062,
+   "effect_type": "regression_coefficient",
+   "effect_units": null,
+   "se": 0.007,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "< 0.01",
+   "statistic": null,
+   "cluster_level": "user level",
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.062***",
+   "se_cell_as_printed": "(0.007)",
+   "sign_as_printed": "effect_of_ai",
+   "quote": "AfterAIGS | 0.064*** | 0.153*** | 0.062***",
+   "page": 19,
+   "text_quote": null,
+   "text_page": null,
+   "check": "other_page"
+  },
+  {
+   "estimate_id": "est_E3_aug",
+   "estimand_id": "E3",
+   "role": "robustness",
+   "why_role": "Robustness check using augmented local linear approach.",
+   "source": {
+    "exhibit": "Table 4",
+    "panel": null,
+    "column": "(3)",
+    "row": "AfterAIGS",
+    "page": 19
+   },
+   "specification": "Augmented Local Linear Approach",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 90571,
+   "effect_reported": "0.076***",
+   "effect_value": 0.076,
+   "effect_type": "regression_coefficient",
+   "effect_units": null,
+   "se": 0.006,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "< 0.01",
+   "statistic": null,
+   "cluster_level": "user level",
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.076***",
+   "se_cell_as_printed": "(0.006)",
+   "sign_as_printed": "effect_of_ai",
+   "quote": "AfterAIGS | 0.099*** | 0.329*** | 0.076***",
+   "page": 19,
+   "text_quote": null,
+   "text_page": null,
+   "check": "elsewhere"
+  },
+  {
+   "estimate_id": "est_E3_poly2",
+   "estimand_id": "E3",
+   "role": "robustness",
+   "why_role": "Robustness check with polynomial order 2.",
+   "source": {
+    "exhibit": "Table A.1",
+    "panel": null,
+    "column": "(5)",
+    "row": "AfterAIGS",
+    "page": 40
+   },
+   "specification": "Quadratic Polynomial Specification",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 132373,
+   "effect_reported": "0.073***",
+   "effect_value": 0.073,
+   "effect_type": "regression_coefficient",
+   "effect_units": null,
+   "se": 0.008,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "< 0.01",
+   "statistic": null,
+   "cluster_level": "user level",
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.073***",
+   "se_cell_as_printed": "(0.008)",
+   "sign_as_printed": "effect_of_ai",
+   "quote": "AfterAIGS | 0.092*** | 0.071*** | 0.334*** | 0.335*** | 0.073*** | 0.045***",
+   "page": 41,
+   "text_quote": null,
+   "text_page": null,
+   "check": "table_cells"
+  },
+  {
+   "estimate_id": "est_E3_poly3",
+   "estimand_id": "E3",
+   "role": "robustness",
+   "why_role": "Robustness check with polynomial order 3.",
+   "source": {
+    "exhibit": "Table A.1",
+    "panel": null,
+    "column": "(6)",
+    "row": "AfterAIGS",
+    "page": 40
+   },
+   "specification": "Cubic Polynomial Specification",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 132373,
+   "effect_reported": "0.045***",
+   "effect_value": 0.045,
+   "effect_type": "regression_coefficient",
+   "effect_units": null,
+   "se": 0.012,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "< 0.01",
+   "statistic": null,
+   "cluster_level": "user level",
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.045***",
+   "se_cell_as_printed": "(0.012)",
+   "sign_as_printed": "effect_of_ai",
+   "quote": "AfterAIGS | 0.092*** | 0.071*** | 0.334*** | 0.335*** | 0.073*** | 0.045***",
+   "page": 41,
+   "text_quote": null,
+   "text_page": null,
+   "check": "table_cells"
+  },
+  {
+   "estimate_id": "est_E3_bw",
+   "estimand_id": "E3",
+   "role": "robustness",
+   "why_role": "Robustness check with alternative bandwidth.",
+   "source": {
+    "exhibit": "Table C.1",
+    "panel": null,
+    "column": "(3)",
+    "row": "AfterAIGS",
+    "page": 41
+   },
+   "specification": "Alternative Bandwidth (6 weeks)",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 90571,
+   "effect_reported": "0.072***",
+   "effect_value": 0.072,
+   "effect_type": "regression_coefficient",
+   "effect_units": null,
+   "se": 0.006,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "< 0.01",
+   "statistic": null,
+   "cluster_level": "user level",
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.072***",
+   "se_cell_as_printed": "(0.006)",
+   "sign_as_printed": "effect_of_ai",
+   "quote": "AfterAIGS | 0.092*** | 0.305*** | 0.072***",
+   "page": 41,
+   "text_quote": null,
+   "text_page": null,
+   "check": "other_page"
+  },
+  {
+   "estimate_id": "est_E4",
+   "estimand_id": "E4",
+   "role": "main",
+   "why_role": "Robustness check excluding election-related events.",
+   "source": {
+    "exhibit": "Table 5",
+    "panel": null,
+    "column": "(1)",
+    "row": "AfterAIGS",
+    "page": 20
+   },
+   "specification": "RDiT without election-related events",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 132373,
+   "effect_reported": "0.104***",
+   "effect_value": 0.104,
+   "effect_type": "regression_coefficient",
+   "effect_units": null,
+   "se": 0.005,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "< 0.01",
+   "statistic": null,
+   "cluster_level": "user level",
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.104***",
+   "se_cell_as_printed": "(0.005)",
+   "sign_as_printed": "effect_of_ai",
+   "quote": "AfterAIGS | 0.104*** | 0.296*** | 0.091***",
+   "page": 20,
+   "text_quote": null,
+   "text_page": null,
+   "check": "other_page",
+   "role_model": "robustness"
+  },
+  {
+   "estimate_id": "est_E5",
+   "estimand_id": "E5",
+   "role": "main",
+   "why_role": "Robustness check excluding election-related events.",
+   "source": {
+    "exhibit": "Table 5",
+    "panel": null,
+    "column": "(2)",
+    "row": "AfterAIGS",
+    "page": 20
+   },
+   "specification": "RDiT without election-related events",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 132373,
+   "effect_reported": "0.296***",
+   "effect_value": 0.296,
+   "effect_type": "regression_coefficient",
+   "effect_units": null,
+   "se": 0.014,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "< 0.01",
+   "statistic": null,
+   "cluster_level": "user level",
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.296***",
+   "se_cell_as_printed": "(0.014)",
+   "sign_as_printed": "effect_of_ai",
+   "quote": "AfterAIGS | 0.104*** | 0.296*** | 0.091***",
+   "page": 20,
+   "text_quote": null,
+   "text_page": null,
+   "check": "other_page",
+   "role_model": "robustness"
+  },
+  {
+   "estimate_id": "est_E6",
+   "estimand_id": "E6",
+   "role": "main",
+   "why_role": "Robustness check excluding election-related events.",
+   "source": {
+    "exhibit": "Table 5",
+    "panel": null,
+    "column": "(3)",
+    "row": "AfterAIGS",
+    "page": 20
+   },
+   "specification": "RDiT without election-related events",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 132373,
+   "effect_reported": "0.091***",
+   "effect_value": 0.091,
+   "effect_type": "regression_coefficient",
+   "effect_units": null,
+   "se": 0.004,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "< 0.01",
+   "statistic": null,
+   "cluster_level": "user level",
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.091***",
+   "se_cell_as_printed": "(0.004)",
+   "sign_as_printed": "effect_of_ai",
+   "quote": "AfterAIGS | 0.104*** | 0.296*** | 0.091***",
+   "page": 20,
+   "text_quote": null,
+   "text_page": null,
+   "check": "other_page",
+   "role_model": "robustness"
+  },
+  {
+   "estimate_id": "est_E7",
+   "estimand_id": "E7",
+   "role": "main",
+   "why_role": "Subgroup analysis in appendix for experienced categories.",
+   "source": {
+    "exhibit": "Table B.1",
+    "panel": null,
+    "column": "(1)",
+    "row": "AfterAIGS",
+    "page": 41
+   },
+   "specification": "RDiT for experienced categories",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 132373,
+   "effect_reported": "0.047***",
+   "effect_value": 0.047,
+   "effect_type": "regression_coefficient",
+   "effect_units": null,
+   "se": 0.006,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "< 0.01",
+   "statistic": null,
+   "cluster_level": "user level",
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.047***",
+   "se_cell_as_printed": "(0.006)",
+   "sign_as_printed": "effect_of_ai",
+   "quote": "AfterAIGS | 0.047*** | 0.139*** | 0.042*** | 0.031*** | 0.085*** | 0.026***",
+   "page": 41,
+   "text_quote": null,
+   "text_page": null,
+   "check": "other_page",
+   "role_model": "robustness"
+  },
+  {
+   "estimate_id": "est_E8",
+   "estimand_id": "E8",
+   "role": "main",
+   "why_role": "Subgroup analysis in appendix for experienced categories.",
+   "source": {
+    "exhibit": "Table B.1",
+    "panel": null,
+    "column": "(2)",
+    "row": "AfterAIGS",
+    "page": 41
+   },
+   "specification": "RDiT for experienced categories",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 132373,
+   "effect_reported": "0.139***",
+   "effect_value": 0.139,
+   "effect_type": "regression_coefficient",
+   "effect_units": null,
+   "se": 0.015,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "< 0.01",
+   "statistic": null,
+   "cluster_level": "user level",
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.139***",
+   "se_cell_as_printed": "(0.015)",
+   "sign_as_printed": "effect_of_ai",
+   "quote": "AfterAIGS | 0.047*** | 0.139*** | 0.042*** | 0.031*** | 0.085*** | 0.026***",
+   "page": 41,
+   "text_quote": null,
+   "text_page": null,
+   "check": "other_page",
+   "role_model": "robustness"
+  },
+  {
+   "estimate_id": "est_E9",
+   "estimand_id": "E9",
+   "role": "main",
+   "why_role": "Subgroup analysis in appendix for experienced categories.",
+   "source": {
+    "exhibit": "Table B.1",
+    "panel": null,
+    "column": "(3)",
+    "row": "AfterAIGS",
+    "page": 41
+   },
+   "specification": "RDiT for experienced categories",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 132373,
+   "effect_reported": "0.042***",
+   "effect_value": 0.042,
+   "effect_type": "regression_coefficient",
+   "effect_units": null,
+   "se": 0.004,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "< 0.01",
+   "statistic": null,
+   "cluster_level": "user level",
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.042***",
+   "se_cell_as_printed": "(0.004)",
+   "sign_as_printed": "effect_of_ai",
+   "quote": "AfterAIGS | 0.047*** | 0.139*** | 0.042*** | 0.031*** | 0.085*** | 0.026***",
+   "page": 41,
+   "text_quote": null,
+   "text_page": null,
+   "check": "other_page",
+   "role_model": "robustness"
+  },
+  {
+   "estimate_id": "est_E10",
+   "estimand_id": "E10",
+   "role": "main",
+   "why_role": "Subgroup analysis in appendix for new categories.",
+   "source": {
+    "exhibit": "Table B.1",
+    "panel": null,
+    "column": "(4)",
+    "row": "AfterAIGS",
+    "page": 41
+   },
+   "specification": "RDiT for new categories",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 132373,
+   "effect_reported": "0.031***",
+   "effect_value": 0.031,
+   "effect_type": "regression_coefficient",
+   "effect_units": null,
+   "se": 0.004,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "< 0.01",
+   "statistic": null,
+   "cluster_level": "user level",
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.031***",
+   "se_cell_as_printed": "(0.004)",
+   "sign_as_printed": "effect_of_ai",
+   "quote": "AfterAIGS | 0.047*** | 0.139*** | 0.042*** | 0.031*** | 0.085*** | 0.026***",
+   "page": 41,
+   "text_quote": null,
+   "text_page": null,
+   "check": "other_page",
+   "role_model": "robustness"
+  },
+  {
+   "estimate_id": "est_E11",
+   "estimand_id": "E11",
+   "role": "main",
+   "why_role": "Subgroup analysis in appendix for new categories.",
+   "source": {
+    "exhibit": "Table B.1",
+    "panel": null,
+    "column": "(5)",
+    "row": "AfterAIGS",
+    "page": 41
+   },
+   "specification": "RDiT for new categories",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 132373,
+   "effect_reported": "0.085***",
+   "effect_value": 0.085,
+   "effect_type": "regression_coefficient",
+   "effect_units": null,
+   "se": 0.012,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "< 0.01",
+   "statistic": null,
+   "cluster_level": "user level",
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.085***",
+   "se_cell_as_printed": "(0.012)",
+   "sign_as_printed": "effect_of_ai",
+   "quote": "AfterAIGS | 0.047*** | 0.139*** | 0.042*** | 0.031*** | 0.085*** | 0.026***",
+   "page": 41,
+   "text_quote": null,
+   "text_page": null,
+   "check": "other_page",
+   "role_model": "robustness"
+  },
+  {
+   "estimate_id": "est_E12",
+   "estimand_id": "E12",
+   "role": "main",
+   "why_role": "Subgroup analysis in appendix for new categories.",
+   "source": {
+    "exhibit": "Table B.1",
+    "panel": null,
+    "column": "(6)",
+    "row": "AfterAIGS",
+    "page": 41
+   },
+   "specification": "RDiT for new categories",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 132373,
+   "effect_reported": "0.026***",
+   "effect_value": 0.026,
+   "effect_type": "regression_coefficient",
+   "effect_units": null,
+   "se": 0.003,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "< 0.01",
+   "statistic": null,
+   "cluster_level": "user level",
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.026***",
+   "se_cell_as_printed": "(0.003)",
+   "sign_as_printed": "effect_of_ai",
+   "quote": "AfterAIGS | 0.047*** | 0.139*** | 0.042*** | 0.031*** | 0.085*** | 0.026***",
+   "page": 41,
+   "text_quote": null,
+   "text_page": null,
+   "check": "other_page",
+   "role_model": "robustness"
+  },
+  {
+   "estimate_id": "est_E13",
+   "estimand_id": "E13",
+   "role": "main",
+   "why_role": "Main specification in the text to report directional herding on ProMktRatio.",
+   "source": {
+    "exhibit": "Table 6",
+    "panel": null,
+    "column": "(1)",
+    "row": "AfterAIGS",
+    "page": 21
+   },
+   "specification": "RDiT for directional herding using threshold 0.7/0.3",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 31900,
+   "effect_reported": "0.056***",
+   "effect_value": 0.056,
+   "effect_type": "regression_coefficient",
+   "effect_units": null,
+   "se": 0.008,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "< 0.01",
+   "statistic": null,
+   "cluster_level": "user level",
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.056***",
+   "se_cell_as_printed": "(0.008)",
+   "sign_as_printed": "effect_of_ai",
+   "quote": "AfterAIGS | 0.056*** | 0.043*** | 0.033*** | -0.031*** | -0.046*** | -0.046***",
+   "page": 21,
+   "text_quote": null,
+   "text_page": null,
+   "check": "other_page"
+  },
+  {
+   "estimate_id": "est_E14",
+   "estimand_id": "E14",
+   "role": "main",
+   "why_role": "Main specification in the text to report directional herding on CounterMktRatio.",
+   "source": {
+    "exhibit": "Table 6",
+    "panel": null,
+    "column": "(4)",
+    "row": "AfterAIGS",
+    "page": 21
+   },
+   "specification": "RDiT for directional herding using threshold 0.7/0.3",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 31900,
+   "effect_reported": "-0.031***",
+   "effect_value": -0.031,
+   "effect_type": "regression_coefficient",
+   "effect_units": null,
+   "se": 0.009,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "< 0.01",
+   "statistic": null,
+   "cluster_level": "user level",
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "-0.031***",
+   "se_cell_as_printed": "(0.009)",
+   "sign_as_printed": "effect_of_ai",
+   "quote": "AfterAIGS | 0.056*** | 0.043*** | 0.033*** | -0.031*** | -0.046*** | -0.046***",
+   "page": 21,
+   "text_quote": null,
+   "text_page": null,
+   "check": "other_page"
+  },
+  {
+   "estimate_id": "est_E15",
+   "estimand_id": "E15",
+   "role": "main",
+   "why_role": "Alternative threshold for directional herding presented alongside the main specification.",
+   "source": {
+    "exhibit": "Table 6",
+    "panel": null,
+    "column": "(2)",
+    "row": "AfterAIGS",
+    "page": 21
+   },
+   "specification": "RDiT for directional herding using threshold 0.8/0.2",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 31900,
+   "effect_reported": "0.043***",
+   "effect_value": 0.043,
+   "effect_type": "regression_coefficient",
+   "effect_units": null,
+   "se": 0.007,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "< 0.01",
+   "statistic": null,
+   "cluster_level": "user level",
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.043***",
+   "se_cell_as_printed": "(0.007)",
+   "sign_as_printed": "effect_of_ai",
+   "quote": "AfterAIGS | 0.056*** | 0.043*** | 0.033*** | -0.031*** | -0.046*** | -0.046***",
+   "page": 21,
+   "text_quote": null,
+   "text_page": null,
+   "check": "other_page",
+   "role_model": "supporting"
+  },
+  {
+   "estimate_id": "est_E16",
+   "estimand_id": "E16",
+   "role": "main",
+   "why_role": "Alternative threshold for directional herding presented alongside the main specification.",
+   "source": {
+    "exhibit": "Table 6",
+    "panel": null,
+    "column": "(5)",
+    "row": "AfterAIGS",
+    "page": 21
+   },
+   "specification": "RDiT for directional herding using threshold 0.8/0.2",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 31900,
+   "effect_reported": "-0.046***",
+   "effect_value": -0.046,
+   "effect_type": "regression_coefficient",
+   "effect_units": null,
+   "se": 0.009,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "< 0.01",
+   "statistic": null,
+   "cluster_level": "user level",
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "-0.046***",
+   "se_cell_as_printed": "(0.009)",
+   "sign_as_printed": "effect_of_ai",
+   "quote": "AfterAIGS | 0.056*** | 0.043*** | 0.033*** | -0.031*** | -0.046*** | -0.046***",
+   "page": 21,
+   "text_quote": null,
+   "text_page": null,
+   "check": "other_page",
+   "role_model": "supporting"
+  },
+  {
+   "estimate_id": "est_E17",
+   "estimand_id": "E17",
+   "role": "main",
+   "why_role": "Alternative threshold for directional herding presented alongside the main specification.",
+   "source": {
+    "exhibit": "Table 6",
+    "panel": null,
+    "column": "(3)",
+    "row": "AfterAIGS",
+    "page": 21
+   },
+   "specification": "RDiT for directional herding using threshold 0.9/0.1",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 31900,
+   "effect_reported": "0.033***",
+   "effect_value": 0.033,
+   "effect_type": "regression_coefficient",
+   "effect_units": null,
+   "se": 0.005,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "< 0.01",
+   "statistic": null,
+   "cluster_level": "user level",
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.033***",
+   "se_cell_as_printed": "(0.005)",
+   "sign_as_printed": "effect_of_ai",
+   "quote": "AfterAIGS | 0.056*** | 0.043*** | 0.033*** | -0.031*** | -0.046*** | -0.046***",
+   "page": 21,
+   "text_quote": null,
+   "text_page": null,
+   "check": "other_page",
+   "role_model": "supporting"
+  },
+  {
+   "estimate_id": "est_E18",
+   "estimand_id": "E18",
+   "role": "main",
+   "why_role": "Alternative threshold for directional herding presented alongside the main specification.",
+   "source": {
+    "exhibit": "Table 6",
+    "panel": null,
+    "column": "(6)",
+    "row": "AfterAIGS",
+    "page": 21
+   },
+   "specification": "RDiT for directional herding using threshold 0.9/0.1",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 31900,
+   "effect_reported": "-0.046***",
+   "effect_value": -0.046,
+   "effect_type": "regression_coefficient",
+   "effect_units": null,
+   "se": 0.008,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "< 0.01",
+   "statistic": null,
+   "cluster_level": "user level",
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "-0.046***",
+   "se_cell_as_printed": "(0.008)",
+   "sign_as_printed": "effect_of_ai",
+   "quote": "AfterAIGS | 0.056*** | 0.043*** | 0.033*** | -0.031*** | -0.046*** | -0.046***",
+   "page": 21,
+   "text_quote": null,
+   "text_page": null,
+   "check": "other_page",
+   "role_model": "supporting"
+  },
+  {
+   "estimate_id": "est_E19",
+   "estimand_id": "E19",
+   "role": "main",
+   "why_role": "Additional analysis in appendix addressing user trading performance.",
+   "source": {
+    "exhibit": "Table D.1",
+    "panel": null,
+    "column": "(1)",
+    "row": "AfterAIGS",
+    "page": 42
+   },
+   "specification": "RDiT on user prediction accuracy",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 31900,
+   "effect_reported": "0.049***",
+   "effect_value": 0.049,
+   "effect_type": "regression_coefficient",
+   "effect_units": null,
+   "se": 0.009,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "< 0.01",
+   "statistic": null,
+   "cluster_level": "user level",
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.049***",
+   "se_cell_as_printed": "(0.009)",
+   "sign_as_printed": "effect_of_ai",
+   "quote": "AfterAIGS | 0.049*** | -27.51",
+   "page": 42,
+   "text_quote": null,
+   "text_page": null,
+   "check": "other_page",
+   "role_model": "robustness"
+  },
+  {
+   "estimate_id": "est_E20",
+   "estimand_id": "E20",
+   "role": "main",
+   "why_role": "Additional analysis in appendix addressing user trading performance.",
+   "source": {
+    "exhibit": "Table D.1",
+    "panel": null,
+    "column": "(2)",
+    "row": "AfterAIGS",
+    "page": 42
+   },
+   "specification": "RDiT on user total profit",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 132373,
+   "effect_reported": "-27.51",
+   "effect_value": -27.51,
+   "effect_type": "regression_coefficient",
+   "effect_units": null,
+   "se": 26.0,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": "user level",
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "-27.51",
+   "se_cell_as_printed": "(26.00)",
+   "sign_as_printed": "effect_of_ai",
+   "quote": "AfterAIGS | 0.049*** | -27.51",
+   "page": 42,
+   "text_quote": null,
+   "text_page": null,
+   "check": "other_page",
+   "role_model": "robustness"
+  },
+  {
+   "estimate_id": "est_E21",
+   "estimand_id": "E21",
+   "role": "main",
+   "why_role": "Main finding from the laboratory experiment on participation likelihood.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 28
+   },
+   "specification": "Experimental OLS controlling for round fixed effects",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "0.077",
+   "effect_value": 0.077,
+   "effect_type": "regression_coefficient",
+   "effect_units": null,
+   "se": 0.037,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": 0.041,
+   "p_reported": null,
+   "statistic": "t = 2.062",
+   "cluster_level": "participant level",
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": "effect_of_ai",
+   "quote": "reveal that participants exposed to AIGS are significantly more likely to trade ( β = 0.077, SE = 0.037, t = 2.062, p = 0.041)",
+   "page": 28,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_E22",
+   "estimand_id": "E22",
+   "role": "main",
+   "why_role": "Main finding from the laboratory experiment on trading amount.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 28
+   },
+   "specification": "Experimental OLS controlling for round fixed effects",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "0.100",
+   "effect_value": 0.1,
+   "effect_type": "regression_coefficient",
+   "effect_units": null,
+   "se": 0.04,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": 0.015,
+   "p_reported": null,
+   "statistic": "t = 2.471",
+   "cluster_level": "participant level",
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": "effect_of_ai",
+   "quote": "and invest larger amounts (β = 0.100, SE = 0.040, t = 2.471, p = 0.015) than those in the control condition",
+   "page": 28,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_E23",
+   "estimand_id": "E23",
+   "role": "main",
+   "why_role": "Main finding from the laboratory experiment on information processing costs.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 27
+   },
+   "specification": "Experimental OLS controlling for round fixed effects",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "-0.850",
+   "effect_value": -0.85,
+   "effect_type": "regression_coefficient",
+   "effect_units": null,
+   "se": 0.155,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "< .001",
+   "statistic": "t = -5.498",
+   "cluster_level": "participant level",
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": "effect_of_ai",
+   "quote": "The results reveal a significant negative effect on information acquisition and processing costs (β = −0.850, SE = 0.155, t = −5.498, p < .001).",
+   "page": 27,
+   "text_quote": null,
+   "text_page": null,
+   "check": "other_page"
+  },
+  {
+   "estimate_id": "est_E24",
+   "estimand_id": "E24",
+   "role": "main",
+   "why_role": "Main finding from the laboratory experiment on belief updating.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 28
+   },
+   "specification": "Experimental OLS controlling for round fixed effects",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "5.288",
+   "effect_value": 5.288,
+   "effect_type": "regression_coefficient",
+   "effect_units": null,
+   "se": 2.089,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": 0.013,
+   "p_reported": null,
+   "statistic": "t = 2.531",
+   "cluster_level": "participant level",
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": "effect_of_ai",
+   "quote": "The results indicate that p articipants exposed to AIGS update their beliefs significantly more toward the direction conveyed by the AIGS than participants in the control condition (β = 5.288, SE = 2.089, t = 2.531, p = 0.013).",
+   "page": 28,
+   "text_quote": null,
+   "text_page": null,
+   "check": "other_page"
+  },
+  {
+   "estimate_id": "est_E25",
+   "estimand_id": "E25",
+   "role": "main",
+   "why_role": "First column of the main text table for market-level DiD analysis.",
+   "source": {
+    "exhibit": "Table 8",
+    "panel": null,
+    "column": "(1)",
+    "row": "AfterAIGS×Treat",
+    "page": 33
+   },
+   "specification": "Difference-in-differences with controls and fixed effects",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 25515,
+   "effect_reported": "0.026***",
+   "effect_value": 0.026,
+   "effect_type": "regression_coefficient",
+   "effect_units": null,
+   "se": 0.006,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "< 0.01",
+   "statistic": null,
+   "cluster_level": "market level",
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.026***",
+   "se_cell_as_printed": "(0.006)",
+   "sign_as_printed": "effect_of_ai",
+   "quote": "AfterAIGS×Treat | 0.026*** | 0.078***",
+   "page": 33,
+   "text_quote": null,
+   "text_page": null,
+   "check": "other_page"
+  },
+  {
+   "estimate_id": "est_E26",
+   "estimand_id": "E26",
+   "role": "main",
+   "why_role": "Second column of the main text table for market-level DiD analysis.",
+   "source": {
+    "exhibit": "Table 8",
+    "panel": null,
+    "column": "(2)",
+    "row": "AfterAIGS×Treat",
+    "page": 33
+   },
+   "specification": "Difference-in-differences with controls and fixed effects",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 25515,
+   "effect_reported": "0.078***",
+   "effect_value": 0.078,
+   "effect_type": "regression_coefficient",
+   "effect_units": null,
+   "se": 0.009,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "< 0.01",
+   "statistic": null,
+   "cluster_level": "market level",
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.078***",
+   "se_cell_as_printed": "(0.009)",
+   "sign_as_printed": "effect_of_ai",
+   "quote": "AfterAIGS×Treat | 0.026*** | 0.078***",
+   "page": 33,
+   "text_quote": null,
+   "text_page": null,
+   "check": "other_page"
+  },
+  {
+   "estimate_id": "est_E27",
+   "estimand_id": "E27",
+   "role": "main",
+   "why_role": "Appendix table assessing market-level participation.",
+   "source": {
+    "exhibit": "Table E.1",
+    "panel": null,
+    "column": "(1)",
+    "row": "AfterAIGS×Treat",
+    "page": 42
+   },
+   "specification": "Difference-in-differences on market trading number",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 35427,
+   "effect_reported": "0.408***",
+   "effect_value": 0.408,
+   "effect_type": "regression_coefficient",
+   "effect_units": null,
+   "se": 0.056,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "< 0.01",
+   "statistic": null,
+   "cluster_level": "market level",
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.408***",
+   "se_cell_as_printed": "(0.056)",
+   "sign_as_printed": "effect_of_ai",
+   "quote": "AfterAIGS×Treat | 0.408*** | 0.495***",
+   "page": 42,
+   "text_quote": null,
+   "text_page": null,
+   "check": "other_page",
+   "role_model": "robustness"
+  },
+  {
+   "estimate_id": "est_E28",
+   "estimand_id": "E28",
+   "role": "main",
+   "why_role": "Appendix table assessing market-level participation.",
+   "source": {
+    "exhibit": "Table E.1",
+    "panel": null,
+    "column": "(2)",
+    "row": "AfterAIGS×Treat",
+    "page": 42
+   },
+   "specification": "Difference-in-differences on market trading volume",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 35427,
+   "effect_reported": "0.495***",
+   "effect_value": 0.495,
+   "effect_type": "regression_coefficient",
+   "effect_units": null,
+   "se": 0.125,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "< 0.01",
+   "statistic": null,
+   "cluster_level": "market level",
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.495***",
+   "se_cell_as_printed": "(0.125)",
+   "sign_as_printed": "effect_of_ai",
+   "quote": "AfterAIGS×Treat | 0.408*** | 0.495***",
+   "page": 42,
+   "text_quote": null,
+   "text_page": null,
+   "check": "other_page",
+   "role_model": "robustness"
+  },
+  {
+   "estimate_id": "est_E29",
+   "estimand_id": "E29",
+   "role": "main",
+   "why_role": "Appendix table assessing market performance using a matched sample.",
+   "source": {
+    "exhibit": "Table G.1",
+    "panel": null,
+    "column": "(1)",
+    "row": "AfterAIGS×Treat",
+    "page": 43
+   },
+   "specification": "Difference-in-differences on matched sample",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 2761,
+   "effect_reported": "0.056**",
+   "effect_value": 0.056,
+   "effect_type": "regression_coefficient",
+   "effect_units": null,
+   "se": 0.023,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "< 0.05",
+   "statistic": null,
+   "cluster_level": "market level",
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.056**",
+   "se_cell_as_printed": "(0.023)",
+   "sign_as_printed": "effect_of_ai",
+   "quote": "AfterAIGS×Treat | 0.056** | 0.075***",
+   "page": 43,
+   "text_quote": null,
+   "text_page": null,
+   "check": "other_page",
+   "role_model": "robustness"
+  },
+  {
+   "estimate_id": "est_E30",
+   "estimand_id": "E30",
+   "role": "main",
+   "why_role": "Appendix table assessing market performance using a matched sample.",
+   "source": {
+    "exhibit": "Table G.1",
+    "panel": null,
+    "column": "(2)",
+    "row": "AfterAIGS×Treat",
+    "page": 43
+   },
+   "specification": "Difference-in-differences on matched sample",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 2761,
+   "effect_reported": "0.075***",
+   "effect_value": 0.075,
+   "effect_type": "regression_coefficient",
+   "effect_units": null,
+   "se": 0.027,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "< 0.01",
+   "statistic": null,
+   "cluster_level": "market level",
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.075***",
+   "se_cell_as_printed": "(0.027)",
+   "sign_as_printed": "effect_of_ai",
+   "quote": "AfterAIGS×Treat | 0.056** | 0.075***",
+   "page": 43,
+   "text_quote": null,
+   "text_page": null,
+   "check": "other_page",
+   "role_model": "robustness"
+  }
+ ],
+ "units": [
+  {
+   "id": "U1",
+   "task": "T1",
+   "category": "other",
+   "arm_pairs": [
+    [
+     "T1",
+     "C"
+    ]
+   ],
+   "outcomes": [
+    "O1",
+    "O2",
+    "O3",
+    "O4",
+    "O5",
+    "O6",
+    "O7",
+    "O8",
+    "O9",
+    "O11"
+   ],
+   "estimands": [
+    "E1",
+    "E2",
+    "E3",
+    "E4",
+    "E5",
+    "E6",
+    "E7",
+    "E8",
+    "E9",
+    "E10",
+    "E11",
+    "E12",
+    "E13",
+    "E14",
+    "E15",
+    "E16",
+    "E17",
+    "E18",
+    "E20"
+   ],
+   "estimates": [
+    "est_E1_main",
+    "est_E1_donut",
+    "est_E1_aug",
+    "est_E1_poly2",
+    "est_E1_poly3",
+    "est_E1_bw",
+    "est_E2_main",
+    "est_E2_donut",
+    "est_E2_aug",
+    "est_E2_poly2",
+    "est_E2_poly3",
+    "est_E2_bw",
+    "est_E3_main",
+    "est_E3_donut",
+    "est_E3_aug",
+    "est_E3_poly2",
+    "est_E3_poly3",
+    "est_E3_bw",
+    "est_E4",
+    "est_E5",
+    "est_E6",
+    "est_E7",
+    "est_E8",
+    "est_E9",
+    "est_E10",
+    "est_E11",
+    "est_E12",
+    "est_E13",
+    "est_E14",
+    "est_E15",
+    "est_E16",
+    "est_E17",
+    "est_E18",
+    "est_E20"
+   ],
+   "attributes": {
+    "level": "individual",
+    "unit_size": null,
+    "level_quote": "For each user, our dataset records a unique user ID and the user’s full trading history.",
+    "level_page": 14,
+    "level_check": "page",
+    "study_unit_of_analysis": "individual",
+    "measured_on": [
+     "worker"
+    ],
+    "estimand_types": [
+     "None"
+    ],
+    "contrast_types": [
+     "pre_vs_post"
+    ],
+    "cluster_levels": [
+     "user level"
+    ],
+    "arms": [
+     {
+      "arm_id": "C",
+      "label": "Pre-AIGS",
+      "is_reference": true,
+      "ai_model": null,
+      "ai_role": "none",
+      "is_agentic": null,
+      "ai_measure": null,
+      "sample_population_type": "general_population",
+      "sample_expertise": "novice",
+      "sample_population": "existing users who had joined the platform prior to the beginning of the observation period",
+      "n_arm": 6967
+     },
+     {
+      "arm_id": "T1",
+      "label": "Post-AIGS",
+      "is_reference": false,
+      "ai_model": "Perplexity",
+      "ai_role": "other",
+      "is_agentic": false,
+      "ai_measure": "adoption",
+      "sample_population_type": "general_population",
+      "sample_expertise": "novice",
+      "sample_population": "existing users who had joined the platform prior to the beginning of the observation period",
+      "n_arm": 6967
+     }
+    ]
+   }
+  },
+  {
+   "id": "U2",
+   "task": "T1",
+   "category": "productivity_quality",
+   "arm_pairs": [
+    [
+     "T1",
+     "C"
+    ]
+   ],
+   "outcomes": [
+    "O10"
+   ],
+   "estimands": [
+    "E19"
+   ],
+   "estimates": [
+    "est_E19"
+   ],
+   "attributes": {
+    "level": "individual",
+    "unit_size": null,
+    "level_quote": "For each user, our dataset records a unique user ID and the user’s full trading history.",
+    "level_page": 14,
+    "level_check": "page",
+    "study_unit_of_analysis": "individual",
+    "measured_on": [
+     "worker"
+    ],
+    "estimand_types": [
+     "None"
+    ],
+    "contrast_types": [
+     "pre_vs_post"
+    ],
+    "cluster_levels": [
+     "user level"
+    ],
+    "arms": [
+     {
+      "arm_id": "C",
+      "label": "Pre-AIGS",
+      "is_reference": true,
+      "ai_model": null,
+      "ai_role": "none",
+      "is_agentic": null,
+      "ai_measure": null,
+      "sample_population_type": "general_population",
+      "sample_expertise": "novice",
+      "sample_population": "existing users who had joined the platform prior to the beginning of the observation period",
+      "n_arm": 6967
+     },
+     {
+      "arm_id": "T1",
+      "label": "Post-AIGS",
+      "is_reference": false,
+      "ai_model": "Perplexity",
+      "ai_role": "other",
+      "is_agentic": false,
+      "ai_measure": "adoption",
+      "sample_population_type": "general_population",
+      "sample_expertise": "novice",
+      "sample_population": "existing users who had joined the platform prior to the beginning of the observation period",
+      "n_arm": 6967
+     }
+    ]
+   }
+  },
+  {
+   "id": "U3",
+   "task": "T2",
+   "category": "other",
+   "arm_pairs": [
+    [
+     "T2",
+     "C2"
+    ]
+   ],
+   "outcomes": [
+    "O12",
+    "O13",
+    "O15"
+   ],
+   "estimands": [
+    "E21",
+    "E22",
+    "E24"
+   ],
+   "estimates": [
+    "est_E21",
+    "est_E22",
+    "est_E24"
+   ],
+   "attributes": {
+    "level": "individual",
+    "unit_size": null,
+    "level_quote": "We recruit 120 students (55 females, Mage = 21.82, SDage = 2.12) from a large university to participate in the laboratory experiment.",
+    "level_page": 25,
+    "level_check": "page",
+    "study_unit_of_analysis": "individual",
+    "measured_on": [
+     "worker"
+    ],
+    "estimand_types": [
+     "None"
+    ],
+    "contrast_types": [
+     "ai_vs_no_ai"
+    ],
+    "cluster_levels": [
+     "participant level"
+    ],
+    "arms": [
+     {
+      "arm_id": "C2",
+      "label": "Control condition",
+      "is_reference": true,
+      "ai_model": null,
+      "ai_role": "none",
+      "is_agentic": null,
+      "ai_measure": null,
+      "sample_population_type": "students",
+      "sample_expertise": "novice",
+      "sample_population": "students",
+      "n_arm": null
+     },
+     {
+      "arm_id": "T2",
+      "label": "Treatment condition",
+      "is_reference": false,
+      "ai_model": "Perplexity",
+      "ai_role": "other",
+      "is_agentic": false,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "students",
+      "sample_expertise": "novice",
+      "sample_population": "students",
+      "n_arm": null
+     }
+    ]
+   }
+  },
+  {
+   "id": "U4",
+   "task": "T2",
+   "category": "productivity_time",
+   "arm_pairs": [
+    [
+     "T2",
+     "C2"
+    ]
+   ],
+   "outcomes": [
+    "O14"
+   ],
+   "estimands": [
+    "E23"
+   ],
+   "estimates": [
+    "est_E23"
+   ],
+   "attributes": {
+    "level": "individual",
+    "unit_size": null,
+    "level_quote": "The amount of time each participant spends reviewing the news information is automatically recorded by the experimental system and serves as a behavioral measure for participants’ information acquisition and processing costs (Seiler & Pinna, 2017).",
+    "level_page": 27,
+    "level_check": "page",
+    "study_unit_of_analysis": "individual",
+    "measured_on": [
+     "worker"
+    ],
+    "estimand_types": [
+     "None"
+    ],
+    "contrast_types": [
+     "ai_vs_no_ai"
+    ],
+    "cluster_levels": [
+     "participant level"
+    ],
+    "arms": [
+     {
+      "arm_id": "C2",
+      "label": "Control condition",
+      "is_reference": true,
+      "ai_model": null,
+      "ai_role": "none",
+      "is_agentic": null,
+      "ai_measure": null,
+      "sample_population_type": "students",
+      "sample_expertise": "novice",
+      "sample_population": "students",
+      "n_arm": null
+     },
+     {
+      "arm_id": "T2",
+      "label": "Treatment condition",
+      "is_reference": false,
+      "ai_model": "Perplexity",
+      "ai_role": "other",
+      "is_agentic": false,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "students",
+      "sample_expertise": "novice",
+      "sample_population": "students",
+      "n_arm": null
+     }
+    ]
+   }
+  },
+  {
+   "id": "U5",
+   "task": "T3",
+   "category": "productivity_quality",
+   "arm_pairs": [
+    [
+     "T3",
+     "C3"
+    ]
+   ],
+   "outcomes": [
+    "O16",
+    "O17"
+   ],
+   "estimands": [
+    "E25",
+    "E26",
+    "E29",
+    "E30"
+   ],
+   "estimates": [
+    "est_E25",
+    "est_E26",
+    "est_E29",
+    "est_E30"
+   ],
+   "attributes": {
+    "level": "other",
+    "unit_size": null,
+    "level_quote": "In this section, we conduct a market -level analysis to examine how the introduction of AIGS affects the market efficiency and prediction accuracy of prediction markets.",
+    "level_page": 30,
+    "level_check": "page",
+    "study_unit_of_analysis": "individual",
+    "measured_on": [
+     "output"
+    ],
+    "estimand_types": [
+     "None"
+    ],
+    "contrast_types": [
+     "ai_vs_no_ai"
+    ],
+    "cluster_levels": [
+     "market level"
+    ],
+    "arms": [
+     {
+      "arm_id": "C3",
+      "label": "Control platform (Kalshi)",
+      "is_reference": true,
+      "ai_model": null,
+      "ai_role": "none",
+      "is_agentic": null,
+      "ai_measure": null,
+      "sample_population_type": "general_population",
+      "sample_expertise": "novice",
+      "sample_population": "traders",
+      "n_arm": null
+     },
+     {
+      "arm_id": "T3",
+      "label": "Treated platform (Polymarket)",
+      "is_reference": false,
+      "ai_model": "Perplexity",
+      "ai_role": "other",
+      "is_agentic": false,
+      "ai_measure": "adoption",
+      "sample_population_type": "general_population",
+      "sample_expertise": "novice",
+      "sample_population": "traders",
+      "n_arm": null
+     }
+    ]
+   }
+  },
+  {
+   "id": "U6",
+   "task": "T3",
+   "category": "other",
+   "arm_pairs": [
+    [
+     "T3",
+     "C3"
+    ]
+   ],
+   "outcomes": [
+    "O18",
+    "O19"
+   ],
+   "estimands": [
+    "E27",
+    "E28"
+   ],
+   "estimates": [
+    "est_E27",
+    "est_E28"
+   ],
+   "attributes": {
+    "level": "other",
+    "unit_size": null,
+    "level_quote": "In this section, we conduct a market -level analysis to examine how the introduction of AIGS affects the market efficiency and prediction accuracy of prediction markets.",
+    "level_page": 30,
+    "level_check": "page",
+    "study_unit_of_analysis": "individual",
+    "measured_on": [
+     "output"
+    ],
+    "estimand_types": [
+     "None"
+    ],
+    "contrast_types": [
+     "ai_vs_no_ai"
+    ],
+    "cluster_levels": [
+     "market level"
+    ],
+    "arms": [
+     {
+      "arm_id": "C3",
+      "label": "Control platform (Kalshi)",
+      "is_reference": true,
+      "ai_model": null,
+      "ai_role": "none",
+      "is_agentic": null,
+      "ai_measure": null,
+      "sample_population_type": "general_population",
+      "sample_expertise": "novice",
+      "sample_population": "traders",
+      "n_arm": null
+     },
+     {
+      "arm_id": "T3",
+      "label": "Treated platform (Polymarket)",
+      "is_reference": false,
+      "ai_model": "Perplexity",
+      "ai_role": "other",
+      "is_agentic": false,
+      "ai_measure": "adoption",
+      "sample_population_type": "general_population",
+      "sample_expertise": "novice",
+      "sample_population": "traders",
+      "n_arm": null
+     }
+    ]
+   }
+  }
+ ],
+ "task_evidence": {
+  "T1": [
+   {
+    "chunk": "P5",
+    "page": 3,
+    "text": "1.1 Motivations Participating in prediction markets can be cognitively demanding. Users often need to monitor rapidly evolving events, process large volumes of dispersed information, evaluate uncertain signals, and translate those signals into trading decisions under uncertainty (Jian & Sami, 2012 ). These informational frictions can limit participation and constrain the diversity of information incorporated into market prices (Sockin & Xiong, 2015 ). In an effort to enhance usability and broaden participation, leading prediction market platforms have recently begun integrating AI-generated summaries (AIGS), i.e., automated digests powered by large language models that synthesize relevant news and contextual information (Mehta, 2024).",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "goal_path_specification",
+     "resources_context"
+    ],
+    "words": 99
+   },
+   {
+    "chunk": "P9",
+    "page": 4,
+    "text": "Accordingly, our first research question is: What is the impact of AIGS on user participation in prediction markets? To answer this question, we leverage Polymarket’s introduction of an AI summarization feature in partnership with Perplexity AI in August 2024 (Mehta, 2024) . This feature provides users with AI generated summaries of market -relevant news and information directly on the trading interface,",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 61
+   },
+   {
+    "chunk": "P33",
+    "page": 10,
+    "text": "These sources are informative but dispersed and costly to process. For example, news outlets and social media provide timely and diverse signals but are fragmented across outlets (Chen et al., 2014; Tetlock, 2007). Financial dashboards provide structured data but require domain knowledge to interpret, while analyst reports offer expert interpretation but are limited in coverage. These burdens matter as p rior research has long noted that information acquisition is costly and that lower information acquisition costs can shape user participation and their decisions (Bakos, 1997; Stigler, 1961).",
+    "found": true,
+    "informs": [
+     "resources_context",
+     "knowledge_education"
+    ],
+    "words": 87
+   },
+   {
+    "chunk": "P38",
+    "page": 12,
+    "text": "Main Analysis 3.1 Research Context and Data Our empirical analysis leverages data from Polymarket, the largest prediction marketplace in the world. Launched in 2020, Polymarket offers a platform where users can trade contracts tied to the outcomes of real-world future events. Each market (i.e., each event) is framed as a binary question. Figure 1 shows the trading interface of an example market. Participants can take either the Yes or No position by submitting buy and sell orders at specified prices, recorded as bids and asks in the order book. A trade is executed when the highest bid matches or exceeds the lowest ask.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "goal_path_specification"
+    ],
+    "words": 103
+   },
+   {
+    "chunk": "P39",
+    "page": 12,
+    "text": "Outcome shares are traded at prices between 0 and 1, and each share pays $1 if the specified outcome is realized and $0 otherwise. Given this binary payoff structure, market prices per share can be interpreted as implied probabilities. For example, if a Yes share is trading at $0.61, the market price implies a 61% likelihood of the event occurring. Participants who believe the probability is higher than market -implied 61% have incentives to buy Yes shares, whereas those who believe it is lower can profit by taking the opposite position (e.g., buying No shares or selling existing Yes shares).",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 100
+   },
+   {
+    "chunk": "P40",
+    "page": 12,
+    "text": "Participants are free to buy or sell shares at any time before the event concludes. Because participants may hold heterogeneous beliefs and continuously revise their positions based on new information or updated beliefs, this continuous double auction process aggregates dispersed information from participants (Jian & Sami, 2012). Trading prices therefore reflect the market’s current collective belief about the likelihood of the event occurring. The trading interface also provides users with the historical evolution of market prices (i.e., the probability trajectory over time), allowing them to track how the market’s collective belief updates over time.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "interdependence"
+    ],
+    "words": 94
+   },
+   {
+    "chunk": "P41",
+    "page": 12,
+    "text": "Once the event outcome becomes publicly verifiable according to the predefined resolution criteria, the market closes, and contracts are settled based on the realized result. On August 12, 2024, Polymarket began integrating AI-generated news summaries directly into the trading interface as shown in Figure 1 (Mehta, 2024). These summaries are generated through a partnership with Perplexity (Mehta, 2024), an AI -powered search engine that synthesizes information from the web and produces summaries with citations to verifiable sources. Through Perplexity ’s API, Polymarket",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 82
+   },
+   {
+    "chunk": "P42",
+    "page": 13,
+    "text": "12 displays event -specific summaries that summarize recent news and articles related to the focal event, providing traders with an overview of publicly available information within the trading page. The AI summaries were introduced platform-wide on the same date and visible to all users across all markets. Trading Interface of a Prediction Market on Polymarket1 Our analyses cover an observation period from June 10 to October 20, 2024, 9 weeks before and 9 weeks after the introduction of AIGS. To understand the impact of AIGS on user participation, w e focus on existing users who had joined the platform prior to the beginning of the observation p eriod, which 1 This screenshot was taken on Feb 24, 2025.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "resources_context"
+    ],
+    "words": 118
+   },
+   {
+    "chunk": "P44",
+    "page": 14,
+    "text": "13 enables us to track changes in participation among the same users over time and minimizes potential confounding effects from changes in the platform’s user composition . We began by randomly sampling 10,000 existing users from the platform and collected their complete trading histories . We then restricted the sample to users who executed at least one trade during the observation period. The final sample consists of 6,967 users. For each user, our dataset records a unique user ID and the user’s full trading history. At the trade level, the dataset records the trade timestamp, order direction (i.e., buy or sell of Yes/No contracts), trade price per share, and trade volume (unit: share).",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 113
+   }
+  ],
+  "T2": [
+   {
+    "chunk": "P85",
+    "page": 25,
+    "text": "24 Figure 3. Conceptual Framework 4.1 Experimental Design and Materials We recruit 120 students (55 females, Mage = 21.82, SDage = 2.12) from a large university to participate in the laboratory experiment. The experiment employs a two-cell between-subjects design, with participants randomly assigned to either the treatment or the control condition. Each participant is asked to complete six prediction rounds based on six real-world prediction markets from Polymarket, with the first round serving as a practice round and the remaining five rounds serving as formal rounds. Each formal round provides participants with a separate trading budget of $1 .",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "knowledge_education"
+    ],
+    "words": 99
+   },
+   {
+    "chunk": "P86",
+    "page": 25,
+    "text": "The selected markets cover a diverse range of event categories, including politics, technology, entertainment, sports, and macroeconomics. We use ongoing markets for formal rounds with resolution dates several weeks after the experiment, ensuring that participants cannot know the outcomes of the events in advance when making their predictions and trading decisions. All participants complete the same set of prediction markets in the same order (Tsai et al., 2011). The only difference between treatment and control conditions is the availability of the AIGS. Participants receive a fixed show -up fee for participating in the experiment and additional performance -based compensation based on their decisions in the five formal rounds.",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 108
+   },
+   {
+    "chunk": "P87",
+    "page": 25,
+    "text": "In each round, participants are asked to review market information, form probability judgments, and make trading decisions. 4.2 Manipulation The experimental manipulation is implemented during the information acquisition stage of each prediction round. At this stage, participants are presented with ten news articles related to the event. The news articles were collected by searching the event title on Google and using the first ten relevant news articles returned",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "goal_path_specification",
+     "resources_context"
+    ],
+    "words": 68
+   },
+   {
+    "chunk": "P88",
+    "page": 26,
+    "text": "25 by Google Search at the time the experimental materials were constructed (Aslett et al., 2024) . These articles serve as the only external information available during the information acquisition stage. Participants in both conditions receive the same event description, resolution criteria, and news articles. In the treatment condition, participants are additionally presented with an AI -generated summary positioned above the news articles . The summary is generated using Perplexity to resemble the AIGS displayed on Polymarket during our observation window. Similar to the AIGS on Polymarket, it synthesizes key information from multiple news sources into a concise overview.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "resources_context"
+    ],
+    "words": 99
+   },
+   {
+    "chunk": "P89",
+    "page": 26,
+    "text": "Participants in the control condition view the identical news articles without AIGS. Aside from the availability of AIGS, all other elements of the interface, including the event information, news content, presentation order, and trading interface, remain identical across the two conditions. 4.3 Procedure Upon arrival at the laboratory, participants first complete a brief questionnaire regarding their familiarity with prediction markets and their prior experience using prediction market platforms. They then receive detailed instructions explaining the prediction task, trading rules, compensation scheme, and experimental procedures. Participants are instructed to complete the experiment using only the information provided within the experimental interface.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "knowledge_education"
+    ],
+    "words": 100
+   },
+   {
+    "chunk": "P90",
+    "page": 26,
+    "text": "Specifically, they are asked not to use any external AI tools (e.g., ChatGPT or Gemini) or other external information sources and to remain on the experimental interface throughout the session. Participants first complete one practice round to familiarize themselves with the experimental interface and trading procedures. The practice round follows the same sequence as the formal rounds but does not affect participants’ compensation. Participants then complete five formal rounds based on five ongoing Polymarket events. Each round is independent and provides participants with a separate trading budget of $1. At the beginning of each round, participants are presented with the event description and the corresponding market resolution criteria.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "interdependence"
+    ],
+    "words": 108
+   },
+   {
+    "chunk": "P91",
+    "page": 26,
+    "text": "They also report their familiarity with the event before making any predictions. Before reviewing any external information, participants report their prior belief regarding the probability that the event will occur using a continuous probability scale ranging from 0 to 100",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 40
+   },
+   {
+    "chunk": "P92",
+    "page": 27,
+    "text": "26 (Atanasov et al., 2017). Participants then proceed to the information acquisition stage, where they can review up to ten news articles related to the event. Depending on the assigned condition, participants either view the news articles together with an AIGS (treatment condition) or the same news articles without AIGS (control condition) (Wang et al., 2026). They are free to browse the news articles in any order and stop at any time. The amount of time each participant spends reviewing the news information is automatically recorded by the experimental system and serves as a behavioral measure for participants’ information acquisition and processing costs (Seiler & Pinna, 2017).",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "resources_context"
+    ],
+    "words": 107
+   },
+   {
+    "chunk": "P93",
+    "page": 27,
+    "text": "After the information acquisition stage, participants again report their subjective probability that the event will occur. The difference between their probability estimates before and after reviewing the news articles captures belief updating following information acquisition. Participants are subsequently presented with the current market probability and historical price chart, together with detailed trading instructions. They then decide whether to “Buy YES”, “Buy NO”, or “Do not trade”, and specify the amount to invest if they choose to trade. The “Buy YES” and “Buy NO” options mirror the trading interface on Polymarket shown in Figure 1.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "goal_path_specification"
+    ],
+    "words": 94
+   }
+  ],
+  "T3": [
+   {
+    "chunk": "P5",
+    "page": 3,
+    "text": "1.1 Motivations Participating in prediction markets can be cognitively demanding. Users often need to monitor rapidly evolving events, process large volumes of dispersed information, evaluate uncertain signals, and translate those signals into trading decisions under uncertainty (Jian & Sami, 2012 ). These informational frictions can limit participation and constrain the diversity of information incorporated into market prices (Sockin & Xiong, 2015 ). In an effort to enhance usability and broaden participation, leading prediction market platforms have recently begun integrating AI-generated summaries (AIGS), i.e., automated digests powered by large language models that synthesize relevant news and contextual information (Mehta, 2024).",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "goal_path_specification",
+     "resources_context"
+    ],
+    "words": 99
+   },
+   {
+    "chunk": "P18",
+    "page": 7,
+    "text": "6 remains unclear. Accordingly, o ur third research question is: How do es AIGS affect information aggregation and forecasting performance in prediction markets? To answer this, we leverage the introduction of AIGS on Polymarket as a natural experiment and employ a difference-in-differences (DID) design to conduct a market-level analysis. We construct a dataset that includes prediction markets on Polymarket (i.e., the treated platform) and those on Kalshi (i.e., the control platform ), which operates comparable markets across similar categories but did not introduce a similar AIGS feature during our observation window.",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 91
+   },
+   {
+    "chunk": "P33",
+    "page": 10,
+    "text": "These sources are informative but dispersed and costly to process. For example, news outlets and social media provide timely and diverse signals but are fragmented across outlets (Chen et al., 2014; Tetlock, 2007). Financial dashboards provide structured data but require domain knowledge to interpret, while analyst reports offer expert interpretation but are limited in coverage. These burdens matter as p rior research has long noted that information acquisition is costly and that lower information acquisition costs can shape user participation and their decisions (Bakos, 1997; Stigler, 1961).",
+    "found": true,
+    "informs": [
+     "resources_context",
+     "knowledge_education"
+    ],
+    "words": 87
+   },
+   {
+    "chunk": "P38",
+    "page": 12,
+    "text": "Main Analysis 3.1 Research Context and Data Our empirical analysis leverages data from Polymarket, the largest prediction marketplace in the world. Launched in 2020, Polymarket offers a platform where users can trade contracts tied to the outcomes of real-world future events. Each market (i.e., each event) is framed as a binary question. Figure 1 shows the trading interface of an example market. Participants can take either the Yes or No position by submitting buy and sell orders at specified prices, recorded as bids and asks in the order book. A trade is executed when the highest bid matches or exceeds the lowest ask.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "goal_path_specification"
+    ],
+    "words": 103
+   },
+   {
+    "chunk": "P39",
+    "page": 12,
+    "text": "Outcome shares are traded at prices between 0 and 1, and each share pays $1 if the specified outcome is realized and $0 otherwise. Given this binary payoff structure, market prices per share can be interpreted as implied probabilities. For example, if a Yes share is trading at $0.61, the market price implies a 61% likelihood of the event occurring. Participants who believe the probability is higher than market -implied 61% have incentives to buy Yes shares, whereas those who believe it is lower can profit by taking the opposite position (e.g., buying No shares or selling existing Yes shares).",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 100
+   },
+   {
+    "chunk": "P40",
+    "page": 12,
+    "text": "Participants are free to buy or sell shares at any time before the event concludes. Because participants may hold heterogeneous beliefs and continuously revise their positions based on new information or updated beliefs, this continuous double auction process aggregates dispersed information from participants (Jian & Sami, 2012). Trading prices therefore reflect the market’s current collective belief about the likelihood of the event occurring. The trading interface also provides users with the historical evolution of market prices (i.e., the probability trajectory over time), allowing them to track how the market’s collective belief updates over time.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "interdependence"
+    ],
+    "words": 94
+   },
+   {
+    "chunk": "P41",
+    "page": 12,
+    "text": "Once the event outcome becomes publicly verifiable according to the predefined resolution criteria, the market closes, and contracts are settled based on the realized result. On August 12, 2024, Polymarket began integrating AI-generated news summaries directly into the trading interface as shown in Figure 1 (Mehta, 2024). These summaries are generated through a partnership with Perplexity (Mehta, 2024), an AI -powered search engine that synthesizes information from the web and produces summaries with citations to verifiable sources. Through Perplexity ’s API, Polymarket",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 82
+   },
+   {
+    "chunk": "P42",
+    "page": 13,
+    "text": "12 displays event -specific summaries that summarize recent news and articles related to the focal event, providing traders with an overview of publicly available information within the trading page. The AI summaries were introduced platform-wide on the same date and visible to all users across all markets. Trading Interface of a Prediction Market on Polymarket1 Our analyses cover an observation period from June 10 to October 20, 2024, 9 weeks before and 9 weeks after the introduction of AIGS. To understand the impact of AIGS on user participation, w e focus on existing users who had joined the platform prior to the beginning of the observation p eriod, which 1 This screenshot was taken on Feb 24, 2025.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "resources_context"
+    ],
+    "words": 118
+   },
+   {
+    "chunk": "P104",
+    "page": 30,
+    "text": "In this section, we conduct a market -level analysis to examine how the introduction of AIGS affects the market efficiency and prediction accuracy of prediction markets. 5.1 Market-Level Data We collected data from two leading prediction market platforms: Polymarket and Kalshi. Kalshi operates prediction markets that are highly comparable to those on Polymarket in several key aspects. Both platforms host markets tied to real-world events across domains such as politics, economics, and technology, allowing traders to speculate on the likelihood of future event outcomes. Traders on both platforms commit real monetary stakes, facing similar financial incentives and risk exposure.",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 99
+   },
+   {
+    "chunk": "P105",
+    "page": 30,
+    "text": "As shown in Figures 1 and 5, the two platforms feature highly similar interface layouts and trading mechanisms. Detailed descriptions of the trading mechanism and how market prices aggregate participants’ beliefs are provided in Section 3. Building on this high degree of comparability, our identification strategy exploits a key difference between the two platforms. On August 12, 2024, Polymarket introduced AIGS, whereas Kalshi did not introduce a similar feature during our observation period. This setting allows us to leverage Kalshi as a control group to capture the effect of AIGS on prediction market performance.",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 94
+   },
+   {
+    "chunk": "P107",
+    "page": 31,
+    "text": "30 we collected all trade records within each market. For each trade, our dataset records the trade timestamp, order direction (i.e., buy or sell of Yes/No contracts), trade price per share, trading volume (measured in shares), and the trader ID. Note that trades on Kalshi are anonymous, so the trader ID is only observable on Polymarket. We first exclude sporting event markets from the analysis because they typically resolve within a short time horizon and often exhibit rapid and substantial price movements driven by real -time game developments. To ensure comparability, we then restrict the sample to markets that were active at the time of the introduction of AIGS.",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 109
+   },
+   {
+    "chunk": "P108",
+    "page": 31,
+    "text": "Specifically, we consider markets whose start date preceded the introduction of AIGS and whose end date followed the introduction date, such that they were ongoing when AIGS was introduced. Finally, we exclude markets that recorded no trades during our observation window. Consistent with the user -level analysis, the observation window spans 9 weeks before and after the introduction of AIGS (i.e., June 10 to October 20, 2024) . The final sample consists of 2,992 markets, with 1 ,076 treated markets and 1,916 control markets. Trading Interface of a Prediction Market on Kalshi To evaluate the impact of AIGS on market-level performance, we focus on two core dimensions of prediction markets that directly reflect their information aggregation function: prediction accuracy and market efficiency.",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 122
+   }
+  ]
+ },
+ "appendix": {
+  "in_pdf": false,
+  "referenced": true,
+  "pointers": [
+   {
+    "id": "X1",
+    "page": 16,
+    "text": "Our results also remain robust to other functional forms such as quadratic and cubic specifications, with details provided in Online Appendix A .",
+    "unit_ids": [
+     "U1"
+    ],
+    "may_hold": "alternative functional forms"
+   },
+   {
+    "id": "X2",
+    "page": 19,
+    "text": "We find that AIGS significantly increases participation not only in experienced categories but also in new categories, w here users have limited prior trading experience and are likely to be less familiar with the relevant market topics (see Online Appendix B).",
+    "unit_ids": [
+     "U1"
+    ],
+    "may_hold": "participation in experienced and new categories"
+   },
+   {
+    "id": "X3",
+    "page": 20,
+    "text": "In addition, we directly re-estimate the baseline RDiT specification using the same six-week bandwidth, and the results remain consistent (see Online Appendix C).",
+    "unit_ids": [
+     "U1"
+    ],
+    "may_hold": "results with alternative bandwidth"
+   },
+   {
+    "id": "X4",
+    "page": 23,
+    "text": "The results show that the introduction of AIGS significantly improves users’ prediction accuracy but has no significant effect on their trading profits, with details reported in Online Appendix D. Note that this individual-level prediction accuracy captures whether users correctly predict the realized outcome, which is conceptually distinct from the market -level accuracy of probabilistic forecasts examined in Section 5.",
+    "unit_ids": [
+     "U1",
+     "U2"
+    ],
+    "may_hold": "users' prediction accuracy and trading profits"
+   },
+   {
+    "id": "X5",
+    "page": 32,
+    "text": "As a supplementary analysis, we also examine market-level trading activity to assess whether the increase in user participation documented in Section 3 translates into aggregate market activity, and find results consistent with our user-level findings (see Online Appendix E).",
+    "unit_ids": [
+     "U6"
+    ],
+    "may_hold": "market-level trading activity"
+   },
+   {
+    "id": "X6",
+    "page": 34,
+    "text": "The corresponding figure is reported in Online Appendix F. Second, considering that Polymarket and Kalshi may differ in market composition, we re-estimate our DID model using a matched sample of comparable markets across the two platforms.",
+    "unit_ids": [
+     "U5",
+     "U6"
+    ],
+    "may_hold": "relative time model figure"
+   },
+   {
+    "id": "X7",
+    "page": 35,
+    "text": "34 results remain consistent with our findings, with details provided in Online Appendix G. These results address our third research question.",
+    "unit_ids": [
+     "U5",
+     "U6"
+    ],
+    "may_hold": "market-level analysis on matched sample"
+   },
+   {
+    "id": "X8",
+    "page": 41,
+    "text": "40 Online Appendices for “AI-generated Summaries in Prediction Markets” Online Appendix A. Impact of AIGS on User Participation Using Alternative Specifications Table A.1.",
+    "unit_ids": [
+     "U1"
+    ],
+    "may_hold": "impact of AIGS on user participation using alternative specifications"
+   },
+   {
+    "id": "X9",
+    "page": 41,
+    "text": "Online Appendix B. Impact of AIGS on User Participation in Experienced and New Categories To better understand how AIGS affects user participation, we distinguish between participation in categories in which a user has prior trading experience and participation in new categories.",
+    "unit_ids": [
+     "U1"
+    ],
+    "may_hold": "impact of AIGS on user participation in experienced and new categories"
+   },
+   {
+    "id": "X10",
+    "page": 42,
+    "text": "Online Appendix C. Impact of AIGS on User Participation Using Alternative Bandwidth Table C.1.",
+    "unit_ids": [
+     "U1"
+    ],
+    "may_hold": "impact of AIGS on user participation using alternative bandwidth"
+   },
+   {
+    "id": "X11",
+    "page": 42,
+    "text": "Impact of AIGS on User Participation Using Alternative Bandwidth Dependent Variables (1) (2) (3) Online Appendix D. Impact of AIGS on User Prediction Accuracy and Profit To further understand the impact of AIGS on users’ trading performance, we examine changes in their prediction accuracy and trading profit.",
+    "unit_ids": [
+     "U1",
+     "U2"
+    ],
+    "may_hold": "impact of AIGS on user prediction accuracy and profit"
+   },
+   {
+    "id": "X12",
+    "page": 43,
+    "text": "Impact of AIGS on User Prediction Accuracy and Profit Dependent Variables (1) (2) AccurateRatio TotalProfit AfterAIGS 0.049*** -27.51 User fixed effects Yes Yes Online Appendix E. Impact of AIGS on Market-level Participation Table E.1.",
+    "unit_ids": [
+     "U6"
+    ],
+    "may_hold": "impact of AIGS on market-level participation"
+   },
+   {
+    "id": "X13",
+    "page": 43,
+    "text": "Market-level: Impact of AIGS on Trading Number and Volume Dependent variables (1) (2) Log(TradeNum) Log(TradeVolume) AfterAIGS×Treat 0.408*** 0.495*** Online Appendix F. Market-level Analysis: Relative Time Model Figure F.1.",
+    "unit_ids": [
+     "U5",
+     "U6"
+    ],
+    "may_hold": "market-level analysis: relative time model"
+   },
+   {
+    "id": "X14",
+    "page": 44,
+    "text": "43 Online Appendix G. Market-level Analysis on Matched Sample One potential concern is that differences in market characteristics between Polymarket and Kalshi may affect the estimated treatment effects.",
+    "unit_ids": [
+     "U5",
+     "U6"
+    ],
+    "may_hold": "market-level analysis on matched sample"
+   }
+  ]
+ },
+ "abstract": {
+  "source": "pdf",
+  "how": "anchored",
+  "page": 2,
+  "lines": [
+   32,
+   53
+  ],
+  "text": " Prediction markets rely on diverse participants’ informational inputs to aggregate dispersed information  into accurate collective forecasts. To reduce barriers to market participation, leading prediction market  platforms have recently begun integrating AI -generated summaries (AIGS) that synthesize contextual  information and market-relevant news. Because information is critical to the functioning of prediction  markets, the emergence of AIGS as a new channel for delivering market-relevant information may reshape  both how users access  and process information and how markets aggregate dispersed information. Yet,  despite the growing adoption of AIGS, little is known about its broader implications for prediction markets.  To address this gap , we leverage Polymarket’s introduction of AIGS to examine its impact on individual  trading behavior and market forecasting performance. We find that AIGS significantly increases individual  participation and makes users more likely to trade in the direction suggested by AIGS . These behavioral  changes characterize what we refer to as the  AI herding effect : exposure to AI -generated summaries  increases individuals’ tendency to rely on them when forming judgments and making decisions. Our  laboratory experiment provides further evidence for this effect and sheds light on its underlying mechanism,  showing that AIGS increases trading participation by reducing information acquisition and processing costs  while shifting participants’ beliefs toward the direction conveyed by the AIGS. At the market level, we find  that AIGS reduces prediction accuracy and market efficiency . Taken together, these findings suggest that  the introduction of AIGS presents a double-edged sword: while it makes prediction markets more accessible,  it may unexpectedly harm the core function of prediction markets by undermining collective information  aggregation. These findings contribute to the emerging literature on generative AI and collective  intelligence by revealing how AI -generated information can affect  information aggregation on digital  platforms.   "
+ },
+ "abstract_sentences": [
+  {
+   "id": "A1",
+   "page": 2,
+   "text": "Prediction markets rely on diverse participants’ informational inputs to aggregate dispersed information into accurate collective forecasts.",
+   "kind": "background",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A2",
+   "page": 2,
+   "text": "To reduce barriers to market participation, leading prediction market platforms have recently begun integrating AI -generated summaries (AIGS) that synthesize contextual information and market-relevant news.",
+   "kind": "background",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A3",
+   "page": 2,
+   "text": "Because information is critical to the functioning of prediction markets, the emergence of AIGS as a new channel for delivering market-relevant information may reshape both how users access and process information and how markets aggregate dispersed information.",
+   "kind": "background",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A4",
+   "page": 2,
+   "text": "Yet, despite the growing adoption of AIGS, little is known about its broader implications for prediction markets.",
+   "kind": "background",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A5",
+   "page": 2,
+   "text": "To address this gap , we leverage Polymarket’s introduction of AIGS to examine its impact on individual trading behavior and market forecasting performance.",
+   "kind": "method",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A6",
+   "page": 2,
+   "text": "We find that AIGS significantly increases individual participation and makes users more likely to trade in the direction suggested by AIGS .",
+   "kind": "result",
+   "numbers": [],
+   "has_number": false,
+   "intro": [
+    {
+     "id": "I31",
+     "page": 5,
+     "text": "Our results show that the introduction of AIGS significantly increases user participation across all three dimensions, including trade frequency, total trading amount, and the breadth of markets in which users participate."
+    },
+    {
+     "id": "I36",
+     "page": 5,
+     "text": "Specifically, we examine whether AIGS influences the direction of users’ trades and find that , after the introduction of AIGS, users become more likely to trade in the direction indicated by AIGS and less likely to trade against it."
+    }
+   ],
+   "intro_has_number": true,
+   "note": null,
+   "estimate_ids": [
+    "est_E1_main",
+    "est_E2_main",
+    "est_E3_main",
+    "est_E13",
+    "est_E14",
+    "est_E15",
+    "est_E16",
+    "est_E17",
+    "est_E18"
+   ],
+   "coverage": "consistent",
+   "why": null,
+   "number_checks": [
+    {
+     "number": "three",
+     "value": 3.0,
+     "from": "I31",
+     "found": null,
+     "in": null,
+     "field": null
+    }
+   ],
+   "unknown_estimate_ids": [],
+   "from_estimands": [],
+   "numbers_found": "0/1",
+   "flag": null
+  },
+  {
+   "id": "A7",
+   "page": 2,
+   "text": "These behavioral changes characterize what we refer to as the AI herding effect : exposure to AI -generated summaries increases individuals’ tendency to rely on them when forming judgments and making decisions.",
+   "kind": "result",
+   "numbers": [],
+   "has_number": false,
+   "intro": [
+    {
+     "id": "I38",
+     "page": 5,
+     "text": "To account for both the increase in participation and the observed directional trading behavior, we propose the AI herding effect, whereby exposure to AI -generated summaries increases individual s’ tendency to rely on them when forming judgments and making decisions, rather than relying on their own independent assessments ."
+    }
+   ],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": "none",
+   "why": "a qualitative statement defining a concept (the AI herding effect) based on the behavioral changes",
+   "number_checks": [],
+   "unknown_estimate_ids": [],
+   "from_estimands": [],
+   "numbers_found": null,
+   "flag": null
+  },
+  {
+   "id": "A8",
+   "page": 2,
+   "text": "Our laboratory experiment provides further evidence for this effect and sheds light on its underlying mechanism, showing that AIGS increases trading participation by reducing information acquisition and processing costs while shifting participants’ beliefs toward the direction conveyed by the AIGS.",
+   "kind": "result",
+   "numbers": [],
+   "has_number": false,
+   "intro": [
+    {
+     "id": "I44",
+     "page": 6,
+     "text": "The experimental results show that the presence of AIGS increases both participants’ likelihood of trading and the amount they invest , consistent with our main findings ."
+    },
+    {
+     "id": "I45",
+     "page": 6,
+     "text": "We then directly measur e participants’ information acquisition and processing costs using the time they spend reviewing market-relevant news and find that they mediate the impact of AIGS on trading participation."
+    },
+    {
+     "id": "I46",
+     "page": 6,
+     "text": "In addition, we find that the presence of AIGS leads participants to update their beliefs toward the direction conveyed by the AIGS."
+    },
+    {
+     "id": "I47",
+     "page": 6,
+     "text": "These findings suggest that AIGS not only increases participation by reducing information acquisition and processing costs but also shapes individual beliefs toward AI-provided information, providing further support for the proposed AI herding effect."
+    }
+   ],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [
+    "est_E21",
+    "est_E22",
+    "est_E23",
+    "est_E24"
+   ],
+   "coverage": "partial",
+   "why": "the record contains the estimates for the individual effects, but lacks the estimate for the mediation of trading participation by information acquisition and processing costs",
+   "number_checks": [],
+   "unknown_estimate_ids": [],
+   "from_estimands": [],
+   "numbers_found": null,
+   "flag": null
+  },
+  {
+   "id": "A9",
+   "page": 2,
+   "text": "At the market level, we find that AIGS reduces prediction accuracy and market efficiency .",
+   "kind": "result",
+   "numbers": [],
+   "has_number": false,
+   "intro": [
+    {
+     "id": "I64",
+     "page": 7,
+     "text": "Our results show that AIGS significantly reduces both prediction accuracy and market efficiency, suggesting that after the introduction of AIGS, market prices become less accurate in forecasting realized outcomes and deviate further from efficient price dynamics ."
+    }
+   ],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [
+    "est_E25",
+    "est_E26"
+   ],
+   "coverage": "consistent",
+   "why": null,
+   "number_checks": [],
+   "unknown_estimate_ids": [],
+   "from_estimands": [],
+   "numbers_found": null,
+   "flag": null
+  },
+  {
+   "id": "A10",
+   "page": 2,
+   "text": "Taken together, these findings suggest that the introduction of AIGS presents a double-edged sword: while it makes prediction markets more accessible, it may unexpectedly harm the core function of prediction markets by undermining collective information aggregation.",
+   "kind": "implication",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A11",
+   "page": 2,
+   "text": "These findings contribute to the emerging literature on generative AI and collective intelligence by revealing how AI -generated information can affect information aggregation on digital platforms.",
+   "kind": "other",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  }
+ ],
+ "atomic_claims": [
+  {
+   "id": "c1",
+   "sentence_id": "A6",
+   "statement": "The AI-generated summaries led to higher individual participation and an increased likelihood of users trading in the direction suggested by the AI.",
+   "unit_id": "U1",
+   "number": null,
+   "direction": "better",
+   "subgroup_or_horizon": null,
+   "intro_ids": [
+    "I31",
+    "I36"
+   ],
+   "conclusion_ids": [
+    "D82",
+    "D83"
+   ],
+   "source": "abstract",
+   "intro": [
+    {
+     "id": "I31",
+     "page": 5,
+     "text": "Our results show that the introduction of AIGS significantly increases user participation across all three dimensions, including trade frequency, total trading amount, and the breadth of markets in which users participate."
+    },
+    {
+     "id": "I36",
+     "page": 5,
+     "text": "Specifically, we examine whether AIGS influences the direction of users’ trades and find that , after the introduction of AIGS, users become more likely to trade in the direction indicated by AIGS and less likely to trade against it."
+    }
+   ],
+   "conclusion": [
+    {
+     "id": "D82",
+     "page": 35,
+     "text": "Regarding our first research question, we find that the introduction of AIGS significantly increases user participation, leading users to execute more trades, invest larger amounts, and participate in a greater number of markets."
+    },
+    {
+     "id": "D83",
+     "page": 35,
+     "text": "Turning to our second research question, we find that, b eyond increased participation , AIGS also affects users’ trading behavior by making them more likely to trade in the directions suggested by the AIGS."
+    }
+   ],
+   "numbers_in_restatements": [
+    "three"
+   ]
+  },
+  {
+   "id": "c2",
+   "sentence_id": "A7",
+   "statement": "The behavioral changes of increased reliance on AI-generated summaries when forming judgments are conceptually defined as the AI herding effect.",
+   "unit_id": null,
+   "number": null,
+   "direction": "better",
+   "subgroup_or_horizon": null,
+   "intro_ids": [
+    "I38"
+   ],
+   "conclusion_ids": [
+    "D84"
+   ],
+   "source": "abstract",
+   "intro": [
+    {
+     "id": "I38",
+     "page": 5,
+     "text": "To account for both the increase in participation and the observed directional trading behavior, we propose the AI herding effect, whereby exposure to AI -generated summaries increases individual s’ tendency to rely on them when forming judgments and making decisions, rather than relying on their own independent assessments ."
+    }
+   ],
+   "conclusion": [
+    {
+     "id": "D84",
+     "page": 35,
+     "text": "Taken together, these findings characterize what we refer to as the AI herding effect : exposure to AI -generated summaries increases individuals’ tendency to rely on them when forming judgments and making decisions."
+    }
+   ],
+   "numbers_in_restatements": []
+  },
+  {
+   "id": "c3",
+   "sentence_id": "A8",
+   "statement": "In the laboratory experiment, the AI-generated summaries led to higher trading participation and shifted participants' beliefs toward the AI's conveyed direction.",
+   "unit_id": "U3",
+   "number": null,
+   "direction": "better",
+   "subgroup_or_horizon": null,
+   "intro_ids": [
+    "I44",
+    "I46"
+   ],
+   "conclusion_ids": [
+    "D86"
+   ],
+   "source": "abstract",
+   "intro": [
+    {
+     "id": "I44",
+     "page": 6,
+     "text": "The experimental results show that the presence of AIGS increases both participants’ likelihood of trading and the amount they invest , consistent with our main findings ."
+    },
+    {
+     "id": "I46",
+     "page": 6,
+     "text": "In addition, we find that the presence of AIGS leads participants to update their beliefs toward the direction conveyed by the AIGS."
+    }
+   ],
+   "conclusion": [
+    {
+     "id": "D86",
+     "page": 36,
+     "text": "Our laboratory experiment provides further support for these two behavioral dimensions by showing that AIGS increases individual participation through reducing information acquisition costs while shifting users’ beliefs toward the directions conveyed by AI -generated summaries."
+    }
+   ],
+   "numbers_in_restatements": [
+    "two"
+   ]
+  },
+  {
+   "id": "c4",
+   "sentence_id": "A8",
+   "statement": "In the laboratory experiment, the AI-generated summaries reduced information acquisition and processing costs, resulting in less time taken.",
+   "unit_id": "U4",
+   "number": null,
+   "direction": "better",
+   "subgroup_or_horizon": null,
+   "intro_ids": [
+    "I45"
+   ],
+   "conclusion_ids": [
+    "D86"
+   ],
+   "source": "abstract",
+   "intro": [
+    {
+     "id": "I45",
+     "page": 6,
+     "text": "We then directly measur e participants’ information acquisition and processing costs using the time they spend reviewing market-relevant news and find that they mediate the impact of AIGS on trading participation."
+    }
+   ],
+   "conclusion": [
+    {
+     "id": "D86",
+     "page": 36,
+     "text": "Our laboratory experiment provides further support for these two behavioral dimensions by showing that AIGS increases individual participation through reducing information acquisition costs while shifting users’ beliefs toward the directions conveyed by AI -generated summaries."
+    }
+   ],
+   "numbers_in_restatements": [
+    "two"
+   ]
+  },
+  {
+   "id": "c5",
+   "sentence_id": "A9",
+   "statement": "At the market level, the presence of AI-generated summaries resulted in lower prediction accuracy and reduced market efficiency.",
+   "unit_id": "U5",
+   "number": null,
+   "direction": "worse",
+   "subgroup_or_horizon": null,
+   "intro_ids": [
+    "I64"
+   ],
+   "conclusion_ids": [
+    "D87"
+   ],
+   "source": "abstract",
+   "intro": [
+    {
+     "id": "I64",
+     "page": 7,
+     "text": "Our results show that AIGS significantly reduces both prediction accuracy and market efficiency, suggesting that after the introduction of AIGS, market prices become less accurate in forecasting realized outcomes and deviate further from efficient price dynamics ."
+    }
+   ],
+   "conclusion": [
+    {
+     "id": "D87",
+     "page": 36,
+     "text": "Finally, regarding our third research question, we find that , despite increased user participation, AIGS reduces both prediction accuracy and market efficiency for prediction markets."
+    }
+   ],
+   "numbers_in_restatements": []
+  },
+  {
+   "id": "d1",
+   "sentence_id": "D35",
+   "statement": "As a supplementary analysis, we also examine market-level trading activity to assess whether the increase in user participation documented in Section 3 translates into aggregate market activity, and find results consistent with our user-level findings (see Online Appendix E).",
+   "unit_id": "U6",
+   "number": null,
+   "direction": "better",
+   "subgroup_or_horizon": null,
+   "intro_ids": [
+    "I68"
+   ],
+   "conclusion_ids": [
+    "D79"
+   ],
+   "source": "discussion",
+   "intro": [
+    {
+     "id": "I68",
+     "page": 7,
+     "text": "Instead, prediction markets become “larger but not wiser” after the introduction of AIGS: market participation increases, yet prediction accuracy and efficiency decline."
+    }
+   ],
+   "conclusion": [
+    {
+     "id": "D79",
+     "page": 35,
+     "text": "Consequently, the increase in market participation comes at the expense of prediction accuracy and informational efficiency."
+    }
+   ],
+   "numbers_in_restatements": []
+  }
+ ],
+ "conclusion_sentences": [
+  {
+   "id": "D1",
+   "page": 29,
+   "text": "4.5 Discussion The experimental results provide evidence on the behavioral pathways underlying the observed AI herding effect."
+  },
+  {
+   "id": "D2",
+   "page": 29,
+   "text": "First, exposure to AIGS reduces participants’ information acquisition and processing costs, which in turn increases their market participation."
+  },
+  {
+   "id": "D3",
+   "page": 29,
+   "text": "This finding clarifies how AIGS can encourage greater participation by making relevant information easier to acquire and process."
+  },
+  {
+   "id": "D4",
+   "page": 29,
+   "text": "Second, exposure to AIGS shifts participants’ belief updates toward the direction conveyed by AIGS."
+  },
+  {
+   "id": "D5",
+   "page": 29,
+   "text": "This result shows how a common AIsummarized informational input can shape users’ belief formation and make their subsequent decisions more likely to align in the same direction ."
+  },
+  {
+   "id": "D6",
+   "page": 29,
+   "text": "Collectively, the experimental findings and the findings from Section 3.5 address our second research question by providing evidence on how AIGS affects individual trading behavior and the mechanism s underlying these effects ."
+  },
+  {
+   "id": "D7",
+   "page": 29,
+   "text": "In addition, the randomized controlled"
+  },
+  {
+   "id": "D8",
+   "page": 30,
+   "text": "29 design strengthens the causal identification of our findings by ensuring exogenous treatment assignment and preventing cross-condition contamination."
+  },
+  {
+   "id": "D9",
+   "page": 30,
+   "text": "The experimental results are consistent with those obtained from empirical analyses in Section 3, reinforcing the robustness of our main findings."
+  },
+  {
+   "id": "D10",
+   "page": 30,
+   "text": "Market-level Analysis We have so far documented the AI herding effect at the individual level , i.e., introducing AIGS increases user participation while making users’ beliefs and trading decisions more likely to align with a common AI-summarized informational input."
+  },
+  {
+   "id": "D11",
+   "page": 30,
+   "text": "While these findings highlight the behavioral effects of AIGS at the individual level, they also raise an important question regarding the collective functioning of prediction markets."
+  },
+  {
+   "id": "D12",
+   "page": 30,
+   "text": "In this section, we conduct a market -level analysis to examine how the introduction of AIGS affects the market efficiency and prediction accuracy of prediction markets."
+  },
+  {
+   "id": "D13",
+   "page": 30,
+   "text": "5.1 Market-Level Data We collected data from two leading prediction market platforms: Polymarket and Kalshi."
+  },
+  {
+   "id": "D14",
+   "page": 30,
+   "text": "Kalshi operates prediction markets that are highly comparable to those on Polymarket in several key aspects."
+  },
+  {
+   "id": "D15",
+   "page": 30,
+   "text": "Both platforms host markets tied to real-world events across domains such as politics, economics, and technology, allowing traders to speculate on the likelihood of future event outcomes."
+  },
+  {
+   "id": "D16",
+   "page": 30,
+   "text": "Traders on both platforms commit real monetary stakes, facing similar financial incentives and risk exposure."
+  },
+  {
+   "id": "D17",
+   "page": 30,
+   "text": "As shown in Figures 1 and 5, the two platforms feature highly similar interface layouts and trading mechanisms."
+  },
+  {
+   "id": "D18",
+   "page": 30,
+   "text": "Detailed descriptions of the trading mechanism and how market prices aggregate participants’ beliefs are provided in Section 3."
+  },
+  {
+   "id": "D19",
+   "page": 30,
+   "text": "Building on this high degree of comparability, our identification strategy exploits a key difference between the two platforms."
+  },
+  {
+   "id": "D20",
+   "page": 30,
+   "text": "On August 12, 2024, Polymarket introduced AIGS, whereas Kalshi did not introduce a similar feature during our observation period."
+  },
+  {
+   "id": "D21",
+   "page": 30,
+   "text": "This setting allows us to leverage Kalshi as a control group to capture the effect of AIGS on prediction market performance."
+  },
+  {
+   "id": "D22",
+   "page": 30,
+   "text": "Accordingly, we employ a difference-in-differences (DID) design to estimate the impact of AIGS on prediction market performance."
+  },
+  {
+   "id": "D23",
+   "page": 30,
+   "text": "The market-level dataset contains detailed information for markets on both platforms, including the market title, market category, start and end times, resolution rules, and the realized outcome."
+  },
+  {
+   "id": "D24",
+   "page": 31,
+   "text": "30 we collected all trade records within each market."
+  },
+  {
+   "id": "D25",
+   "page": 31,
+   "text": "For each trade, our dataset records the trade timestamp, order direction (i.e., buy or sell of Yes/No contracts), trade price per share, trading volume (measured in shares), and the trader ID."
+  },
+  {
+   "id": "D26",
+   "page": 31,
+   "text": "Note that trades on Kalshi are anonymous, so the trader ID is only observable on Polymarket."
+  },
+  {
+   "id": "D27",
+   "page": 31,
+   "text": "We first exclude sporting event markets from the analysis because they typically resolve within a short time horizon and often exhibit rapid and substantial price movements driven by real -time game developments."
+  },
+  {
+   "id": "D28",
+   "page": 31,
+   "text": "To ensure comparability, we then restrict the sample to markets that were active at the time of the introduction of AIGS."
+  },
+  {
+   "id": "D29",
+   "page": 31,
+   "text": "Specifically, we consider markets whose start date preceded the introduction of AIGS and whose end date followed the introduction date, such that they were ongoing when AIGS was introduced."
+  },
+  {
+   "id": "D30",
+   "page": 31,
+   "text": "Finally, we exclude markets that recorded no trades during our observation window."
+  },
+  {
+   "id": "D31",
+   "page": 31,
+   "text": "Consistent with the user -level analysis, the observation window spans 9 weeks before and after the introduction of AIGS (i.e., June 10 to October 20, 2024) ."
+  },
+  {
+   "id": "D32",
+   "page": 31,
+   "text": "The final sample consists of 2,992 markets, with 1 ,076 treated markets and 1,916 control markets."
+  },
+  {
+   "id": "D33",
+   "page": 31,
+   "text": "Trading Interface of a Prediction Market on Kalshi To evaluate the impact of AIGS on market-level performance, we focus on two core dimensions of prediction markets that directly reflect their information aggregation function: prediction accuracy and market efficiency."
+  },
+  {
+   "id": "D34",
+   "page": 31,
+   "text": "Prediction accuracy captures how well market prices aggregate dispersed information to forecast realized outcomes, while market efficiency reflects how effectively market prices incorporate new"
+  },
+  {
+   "id": "D35",
+   "page": 32,
+   "text": "As a supplementary analysis, we also examine market-level trading activity to assess whether the increase in user participation documented in Section 3 translates into aggregate market activity, and find results consistent with our user-level findings (see Online Appendix E)."
+  },
+  {
+   "id": "D36",
+   "page": 32,
+   "text": "We first measure the market -level prediction accuracy using the Brier score (Brier, 1950) , a commonly used metric for evaluating forecast performance in prior literature (Atanasov et al., 2017)."
+  },
+  {
+   "id": "D37",
+   "page": 32,
+   "text": "The Brier score is also adopted by Polymarket itself in assessing the accuracy of predictions .2 Specifically, BrierScoreit is defined as the a verage squared error between the market-predicted probability and the realized outcome across trades in market i during week t, capturing how close predicted probabilities are to the final realized outcomes."
+  },
+  {
+   "id": "D38",
+   "page": 32,
+   "text": "Formally, 𝐵𝑟𝑖𝑒𝑟𝑆𝑐𝑜𝑟𝑒𝑖𝑡 = 1 𝑛 ∑ (𝑝𝑗 − 𝑦𝑖) 2𝑛 𝑗=1 , where n is the number of trades in market i during week t. pj is the transaction price of trade j, which represents the market -predicted probability of the event occurring at the time trade j takes place. yi is the realized outcome of the event associated with market i, where yi = 1 if the event occurs and yi = 0 otherwise."
+  },
+  {
+   "id": "D39",
+   "page": 32,
+   "text": "Brier score ranges between 0 and 1, with lower values indicating higher prediction accuracy."
+  },
+  {
+   "id": "D40",
+   "page": 32,
+   "text": "We next measure market efficiency using the variance ratio (VR)-based approach, which evaluates the predictability of asset returns (Lo & MacKinlay, 1988) ."
+  },
+  {
+   "id": "D41",
+   "page": 32,
+   "text": "Let 𝑃𝑖,𝑡 denote the price of market i (i.e., contract price) at time t."
+  },
+  {
+   "id": "D42",
+   "page": 32,
+   "text": "We define the continuously compounded return as 𝑟𝑖,𝑡 = 𝑙𝑜𝑔(𝑃𝑖,𝑡) − 𝑙𝑜𝑔(𝑃𝑖,𝑡−1)."
+  },
+  {
+   "id": "D43",
+   "page": 32,
+   "text": "Under the Efficient Market Hypothesis (Fama, 1970), asset prices fully and immediately reflect all available information, implying that future price changes are driven only by new information and are therefore unpredictable."
+  },
+  {
+   "id": "D44",
+   "page": 32,
+   "text": "As a result, returns should follow a random walk process, exhibiting no serial correlation across time."
+  },
+  {
+   "id": "D45",
+   "page": 32,
+   "text": "The intuition of the variance ratio test is as follows."
+  },
+  {
+   "id": "D46",
+   "page": 32,
+   "text": "If returns follow a random walk, the variance of multi-period returns should scale linearly with the time horizon."
+  },
+  {
+   "id": "D47",
+   "page": 32,
+   "text": "Specifically, the variance of a q-period return should equal q times the variance of one-period returns."
+  },
+  {
+   "id": "D48",
+   "page": 32,
+   "text": "Accordingly, the variance ratio is defined as: 2 https://polymarket.com/accuracy"
+  },
+  {
+   "id": "D49",
+   "page": 33,
+   "text": "32 𝑉𝑅𝑖𝑡 = 𝑉𝑎𝑟(𝑟𝑖,𝑡 (𝑞)) 𝑞∙𝑉𝑎𝑟(𝑟𝑖,𝑡 (1)) , (2) where 𝑟𝑖,𝑡 (𝑞) = 𝑙𝑜𝑔(𝑃𝑖,𝑡) − 𝑙𝑜𝑔(𝑃𝑖,𝑡−𝑞) denotes the q-period return, and 𝑞 = 7. 𝑟𝑖,𝑡 (1) is the one-period return."
+  },
+  {
+   "id": "D50",
+   "page": 33,
+   "text": "In an efficient market, returns are not predictable, and thus VRit = 1."
+  },
+  {
+   "id": "D51",
+   "page": 33,
+   "text": "Deviations from one indicate violations of the random walk hypothesis and the pr esence of serial correlation in returns, indicating that past price movements contain information about future returns."
+  },
+  {
+   "id": "D52",
+   "page": 33,
+   "text": "Following prior literature (Lo & MacKinlay, 1988; Nimalendran et al., 2025), we define market inefficiency as the absolute deviation of the variance ratio from one: 𝑀𝑎𝑟𝑘𝑒𝑡𝐼𝑛𝑒𝑓𝑓𝑖𝑐𝑖𝑒𝑛𝑐𝑦𝑖𝑡 = |𝑉𝑅𝑖𝑡 − 1| ."
+  },
+  {
+   "id": "D53",
+   "page": 33,
+   "text": "A larger value indicates lower informational efficiency, whereas values closer to zero suggest that prices more closely follow a random walk and the market is more efficient."
+  },
+  {
+   "id": "D54",
+   "page": 33,
+   "text": "Table 7 summarizes the variables used in market-level analysis."
+  },
+  {
+   "id": "D55",
+   "page": 33,
+   "text": "Market-level Variable Definitions and Summary Statistics Variables Definition Mean St.d."
+  },
+  {
+   "id": "D56",
+   "page": 33,
+   "text": "AfterAIGSt is a dummy variable that equals one if week t is after Polymarket ’s introduction of AIGS and zero otherwise."
+  },
+  {
+   "id": "D57",
+   "page": 33,
+   "text": "Treati is a dummy variable that indicates the treatment group (i.e., Polymarket)."
+  },
+  {
+   "id": "D58",
+   "page": 33,
+   "text": "We also control for the time-varying variable, Xit, including the tenure of market i at week t (MarketTenureit). 𝜏𝑡 and 𝛿𝑖 denote week and market fixed effects, respectively."
+  },
+  {
+   "id": "D59",
+   "page": 34,
+   "text": "33 The market -level analysis results are reported in Table 8."
+  },
+  {
+   "id": "D60",
+   "page": 34,
+   "text": "Column (1) presents the results for prediction accuracy measured by the Brier score, while Column (2) reports the results for market inefficiency through the variance ratio test."
+  },
+  {
+   "id": "D61",
+   "page": 34,
+   "text": "In Column (1), we find that the coefficient on AfterAIGS×Treat is significantly positive, indicating that markets on Polymarket exhibit a higher Brier score after the introduction of AIGS relative to the control markets on Kalshi."
+  },
+  {
+   "id": "D62",
+   "page": 34,
+   "text": "Because a higher Brier score reflects a larger deviation between market -implied probabilities and the realized outcomes, this result suggests that the introduction of AIGS reduces the prediction accuracy of market prices."
+  },
+  {
+   "id": "D63",
+   "page": 34,
+   "text": "In other words, after the introduction of AIGS, market prices become less effective at aggregating dispersed information and forecasting the outcomes of events."
+  },
+  {
+   "id": "D64",
+   "page": 34,
+   "text": "Column (2) presents the results for market inefficiency."
+  },
+  {
+   "id": "D65",
+   "page": 34,
+   "text": "We find that the coefficient on AfterAIGS×Treat is positive and statistically significant, indicating an increase in market inefficiency following the introduction of AIGS."
+  },
+  {
+   "id": "D66",
+   "page": 34,
+   "text": "Since market inefficiency is measured as the absolute deviation of the variance ratio from one, a larger value implies stronger serial correlation in returns and greater predictability of future price changes based on past price movements."
+  },
+  {
+   "id": "D67",
+   "page": 34,
+   "text": "This finding suggests that market prices incorporate information less efficiently after the introduction of AIGS."
+  },
+  {
+   "id": "D68",
+   "page": 34,
+   "text": "Impact of AIGS on Prediction Accuracy and Market Efficiency Dependent variables (1) (2) BrierScore MarketInefficiency AfterAIGS×Treat 0.026*** 0.078*** (0.006) (0.009) Control variable Yes Yes Market fixed effects Yes Yes Week fixed effects Yes Yes Observations 25,515 25,515 Notes: ***p < 0.01, **p < 0.05, *p < 0.1."
+  },
+  {
+   "id": "D69",
+   "page": 34,
+   "text": "Robust standard errors clustered at the market level are shown in parentheses."
+  },
+  {
+   "id": "D70",
+   "page": 34,
+   "text": "Our findings are robust to several additional analyses."
+  },
+  {
+   "id": "D71",
+   "page": 34,
+   "text": "First, because the validity of the DID design relies on the parallel trend assumption , we estimate a relative time model to examine whether this assumption holds (Autor, 2003)."
+  },
+  {
+   "id": "D72",
+   "page": 34,
+   "text": "The results show that the estimated lead coefficients are all statistically insignificant, suggesting that the parallel trend assumption holds."
+  },
+  {
+   "id": "D73",
+   "page": 34,
+   "text": "The corresponding figure is reported in Online Appendix F. Second, considering that Polymarket and Kalshi may differ in market composition, we re-estimate our DID model using a matched sample of comparable markets across the two platforms."
+  },
+  {
+   "id": "D74",
+   "page": 35,
+   "text": "34 results remain consistent with our findings, with details provided in Online Appendix G. These results address our third research question."
+  },
+  {
+   "id": "D75",
+   "page": 35,
+   "text": "Taken together with changes in individual behaviors, these findings reveal an inherent tension in the integration of AIGS."
+  },
+  {
+   "id": "D76",
+   "page": 35,
+   "text": "Although AIGS increases user participation, the AI herding effect appears to manifest at the market level as lower prediction accuracy and informational efficiency."
+  },
+  {
+   "id": "D77",
+   "page": 35,
+   "text": "As users increasingly align their beliefs and trading decisions with a common AI-summarized informational input rather than forming them independently, their trades may reflect less diverse and independent information ."
+  },
+  {
+   "id": "D78",
+   "page": 35,
+   "text": "This reduced heterogeneity can weaken the market’s ability to aggregate dispersed information effectively."
+  },
+  {
+   "id": "D79",
+   "page": 35,
+   "text": "Consequently, the increase in market participation comes at the expense of prediction accuracy and informational efficiency."
+  },
+  {
+   "id": "D80",
+   "page": 35,
+   "text": "Discussion and Conclusions Although effective information support is critical for decision-making in prediction markets and generative AI has been increasingly integrated into digital platforms (Grossman et al., 2026; Qiu et al., 2014a; Wang et al., 2026), little is known about how AI-generated summaries influence individual decision-making and collective information aggregation in prediction markets."
+  },
+  {
+   "id": "D81",
+   "page": 35,
+   "text": "Leveraging the introduction of AI -generated summaries (AIGS) on Polymarket, the world’s largest prediction market, o ur study empirically examines how the introduction of AIGS affects both individual trading behavior and market performance."
+  },
+  {
+   "id": "D82",
+   "page": 35,
+   "text": "Regarding our first research question, we find that the introduction of AIGS significantly increases user participation, leading users to execute more trades, invest larger amounts, and participate in a greater number of markets."
+  },
+  {
+   "id": "D83",
+   "page": 35,
+   "text": "Turning to our second research question, we find that, b eyond increased participation , AIGS also affects users’ trading behavior by making them more likely to trade in the directions suggested by the AIGS."
+  },
+  {
+   "id": "D84",
+   "page": 35,
+   "text": "Taken together, these findings characterize what we refer to as the AI herding effect : exposure to AI -generated summaries increases individuals’ tendency to rely on them when forming judgments and making decisions."
+  },
+  {
+   "id": "D85",
+   "page": 35,
+   "text": "In prediction markets, this tendency is reflected in two related behavioral dimensions : AIGS reduce s information acquisition and processing costs, encouraging broader participation, while also shifting users’ beliefs toward the information they provide, making users more likely to trade in the direction suggested"
+  },
+  {
+   "id": "D86",
+   "page": 36,
+   "text": "Our laboratory experiment provides further support for these two behavioral dimensions by showing that AIGS increases individual participation through reducing information acquisition costs while shifting users’ beliefs toward the directions conveyed by AI -generated summaries."
+  },
+  {
+   "id": "D87",
+   "page": 36,
+   "text": "Finally, regarding our third research question, we find that , despite increased user participation, AIGS reduces both prediction accuracy and market efficiency for prediction markets."
+  },
+  {
+   "id": "D88",
+   "page": 36,
+   "text": "Overall, our study suggests that the introduction of AIGS is a double-edged sword for prediction markets: while AIGS broadens participation, it may also harm the core function of prediction markets by impairing their ability to aggregate dispersed information into accurate forecasts."
+  },
+  {
+   "id": "D89",
+   "page": 36,
+   "text": "Our study can demonstrate broad generalizability beyond the context of prediction markets."
+  },
+  {
+   "id": "D90",
+   "page": 36,
+   "text": "While our empirical analyses are conducted using data from Polymarket, the AI herding effect we identify may arise whenever AI -generated summaries become a shared source of decision support."
+  },
+  {
+   "id": "D91",
+   "page": 36,
+   "text": "Consequently, our findings may extend to other information -intensive financial environments, such as equity and cryptocurrency markets, where investors increasingly rely on AI -generated news summaries and recommendation systems."
+  },
+  {
+   "id": "D92",
+   "page": 36,
+   "text": "More broadly, our findings are relevant to a wide range of digital platforms that embed AI -generated information into users’ decision -making processes."
+  },
+  {
+   "id": "D93",
+   "page": 36,
+   "text": "As AI -generated summaries become an increasingly common interface for information cons umption, platform designers face a similar trade-off between reducing information acquisition costs and preserving the diversity of independently formed judgments that supports effective collective intelligence."
+  },
+  {
+   "id": "D94",
+   "page": 36,
+   "text": "A unique advantage of our empirical setting is the transparency of blockchain -based prediction markets, which enables us to directly observe individual trading behavior and market outcomes at a level of granularity that is rarely available in other digital decision -making contexts."
+  },
+  {
+   "id": "D95",
+   "page": 36,
+   "text": "Our findings ther efore provide valuable insights into settings where similar behavioral mechanisms are likely to operate but are substantially more difficult to identify empirically."
+  },
+  {
+   "id": "D96",
+   "page": 36,
+   "text": "6.1 Theoretical and Managerial Implications Our study offers several theoretical contributions."
+  },
+  {
+   "id": "D97",
+   "page": 36,
+   "text": "First, we contribute to the prediction market literature by identifying AIGS as a new information intermediary that reshapes how users acquire information, form"
+  },
+  {
+   "id": "D98",
+   "page": 37,
+   "text": "36 beliefs, and make decisions in prediction markets."
+  },
+  {
+   "id": "D99",
+   "page": 37,
+   "text": "Unlike traditional information sources, AIGS not only reduces information acquisition and processing costs, but also provides users with a common informational input."
+  },
+  {
+   "id": "D100",
+   "page": 37,
+   "text": "To the best of our knowledge, our study provides the first empirical evidence on the impact of introducing AIGS into prediction markets at both the individual and market level s."
+  },
+  {
+   "id": "D101",
+   "page": 37,
+   "text": "We introduce the AI herding effect to capture the dual behavioral pattern through which AIGS increases user participation while making users’ beliefs and trading decisions more likely to align with a common AI -summarized informational input."
+  },
+  {
+   "id": "D102",
+   "page": 37,
+   "text": "Our laboratory experiment further identifies two underlying behavioral pathways: reduced information acquisition and processing costs and belief updating toward the direction conveyed by AIGS."
+  },
+  {
+   "id": "D103",
+   "page": 37,
+   "text": "Second, our study contributes to the emerging literature on AIGS, which has largely focused on its effects on individual-level behaviors (Li et al., 2025; Wang et al., 2026 )."
+  },
+  {
+   "id": "D104",
+   "page": 37,
+   "text": "We extend this literature by examining how AIGS affect s collective information aggregation in prediction markets."
+  },
+  {
+   "id": "D105",
+   "page": 37,
+   "text": "Our findings highlight an important distinction between enlarging the crowd and improving the wisdom of the crowd."
+  },
+  {
+   "id": "D106",
+   "page": 37,
+   "text": "More participation does not necessarily lead to better collective outcomes when users’ informational inputs and decisions become less diverse and independent."
+  },
+  {
+   "id": "D107",
+   "page": 37,
+   "text": "Our findings also provide valuable managerial implications."
+  },
+  {
+   "id": "D108",
+   "page": 37,
+   "text": "For platform operators, our results suggest that the use of AI informational tools should be evaluated not only by increases in user engagement, but also by their impact on the quality of collective forecasts."
+  },
+  {
+   "id": "D109",
+   "page": 37,
+   "text": "As AIGS becomes an integral part of prediction market interfaces, platform designers should consider AI features that encourage independent information acquisition and expose users to diverse perspectives, rather than presenting a single synthesized interpretation of available information."
+  },
+  {
+   "id": "D110",
+   "page": 37,
+   "text": "For individual participants, our findings suggest that AIGS is best viewed as a starting point and a complement to, rather than a substitute for, independent information search and evaluation."
+  },
+  {
+   "id": "D111",
+   "page": 37,
+   "text": "While AIGS can reduce the effort required to process large amounts of information, users should remain aware that it represents only one synthesized interpretation of available information."
+  },
+  {
+   "id": "D112",
+   "page": 37,
+   "text": "Combining AI-generated information with independent evaluation may help users make more informed decisions under uncertainty."
+  },
+  {
+   "id": "D113",
+   "page": 37,
+   "text": "Finally, our findings provide implications for organizations and policymakers that rely on prediction markets to forecast political, economic, and business events."
+  },
+  {
+   "id": "D114",
+   "page": 38,
+   "text": "37 information may broaden market participation, it may also influence the reliability of market forecasts."
+  },
+  {
+   "id": "D115",
+   "page": 38,
+   "text": "Decision makers should therefore consider not only the level of market activity, but also how AI-enabled information environments affect the informational quality of market prices."
+  },
+  {
+   "id": "D116",
+   "page": 38,
+   "text": "6.2 Limitations and Future Research Directions Our study has several limitations."
+  },
+  {
+   "id": "D117",
+   "page": 38,
+   "text": "First, our empirical analysis is based on data from a single prediction market platform."
+  },
+  {
+   "id": "D118",
+   "page": 38,
+   "text": "Nevertheless, Polymarket is the world’s largest prediction market and provides a unique setting for examining the effects of AIGS."
+  },
+  {
+   "id": "D119",
+   "page": 38,
+   "text": "Future research could investigate whether our findings generalize to other prediction markets or other decision environments with similar AI features."
+  },
+  {
+   "id": "D120",
+   "page": 38,
+   "text": "Second, although our empirical analysis and laboratory experiment jointly provide evidence that AIGS reduce s information acquisition costs and shape s users’ belief formation, we cannot directly observe how users cognitively process AIGS during real-world trading."
+  },
+  {
+   "id": "D121",
+   "page": 38,
+   "text": "Future research could leverage process -tracing methods, such as eye tracking or clickstream data, to better understand how users allocate attention between AI-summarized information and original information sources and how these processes contribute to AI herding."
+  }
+ ],
+ "uncovered_units": [
+  "U2",
+  "U6"
+ ],
+ "numeric_claims": [
+  {
+   "claim_id": "c1/I31",
+   "number": "three",
+   "unit_id": "U1",
+   "from": "I31",
+   "statement": "Our results show that the introduction of AIGS significantly increases user participation across all three dimensions, including trade frequency, total trading amount, and the breadth of markets in which users participate."
+  },
+  {
+   "claim_id": "c3/D86",
+   "number": "two",
+   "unit_id": "U3",
+   "from": "D86",
+   "statement": "Our laboratory experiment provides further support for these two behavioral dimensions by showing that AIGS increases individual participation through reducing information acquisition costs while shifting users’ beliefs toward the directions conveyed by AI -generated summaries."
+  },
+  {
+   "claim_id": "c4/D86",
+   "number": "two",
+   "unit_id": "U4",
+   "from": "D86",
+   "statement": "Our laboratory experiment provides further support for these two behavioral dimensions by showing that AIGS increases individual participation through reducing information acquisition costs while shifting users’ beliefs toward the directions conveyed by AI -generated summaries."
+  }
+ ],
+ "chains": [
+  {
+   "claim_id": "c1/I31",
+   "number": "three",
+   "estimate_ids": [
+    "est_E1_main",
+    "est_E2_main",
+    "est_E3_main"
+   ],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "The number three is a count of the dimensions of user participation (trade frequency, total trading amount, and breadth of markets) and does not come from a printed estimate value.",
+   "unit_id": "U1",
+   "claimed_value": 3.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "c3/D86",
+   "number": "two",
+   "estimate_ids": [
+    "est_E21",
+    "est_E22",
+    "est_E24"
+   ],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "The number two is a count of the behavioral dimensions mentioned in the text and is not derived from printed experimental results.",
+   "unit_id": "U3",
+   "claimed_value": 2.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "c4/D86",
+   "number": "two",
+   "estimate_ids": [
+    "est_E23"
+   ],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "The number two simply counts the behavioral dimensions supported by the experiment and is not derived from the printed estimate for information acquisition time.",
+   "unit_id": "U4",
+   "claimed_value": 2.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  }
+ ],
+ "decisions": [
+  {
+   "unit": "U1",
+   "claims": [
+    "c1"
+   ],
+   "numeric_claims": [],
+   "branch": "one claim, not numeric → no number about it anywhere → results lead",
+   "main": [
+    "est_E1_main",
+    "est_E2_main",
+    "est_E3_main",
+    "est_E4",
+    "est_E5",
+    "est_E6",
+    "est_E7",
+    "est_E8",
+    "est_E9",
+    "est_E10",
+    "est_E11",
+    "est_E12",
+    "est_E13",
+    "est_E14",
+    "est_E15",
+    "est_E16",
+    "est_E17",
+    "est_E18",
+    "est_E20"
+   ],
+   "chain": null,
+   "note": "the restatements carry no number about this unit"
+  },
+  {
+   "unit": "U2",
+   "claims": [],
+   "numeric_claims": [],
+   "branch": "no claim in the abstract or the discussion → results lead",
+   "main": [
+    "est_E19"
+   ],
+   "chain": null,
+   "note": "no headline claim anywhere; the specification the results section leads with"
+  },
+  {
+   "unit": "U3",
+   "claims": [
+    "c3"
+   ],
+   "numeric_claims": [],
+   "branch": "one claim, not numeric → no number about it anywhere → results lead",
+   "main": [
+    "est_E21",
+    "est_E22",
+    "est_E24"
+   ],
+   "chain": null,
+   "note": "the restatements carry no number about this unit"
+  },
+  {
+   "unit": "U4",
+   "claims": [
+    "c4"
+   ],
+   "numeric_claims": [],
+   "branch": "one claim, not numeric → no number about it anywhere → results lead",
+   "main": [
+    "est_E23"
+   ],
+   "chain": null,
+   "note": "the restatements carry no number about this unit"
+  },
+  {
+   "unit": "U5",
+   "claims": [
+    "c5"
+   ],
+   "numeric_claims": [],
+   "branch": "one claim, not numeric → no number about it anywhere → results lead",
+   "main": [
+    "est_E25",
+    "est_E26",
+    "est_E29",
+    "est_E30"
+   ],
+   "chain": null,
+   "note": "the restatements carry no number about this unit"
+  },
+  {
+   "unit": "U6",
+   "claims": [
+    "d1"
+   ],
+   "numeric_claims": [],
+   "branch": "no abstract claim → the discussion's: one claim, not numeric → no number about it anywhere → results lead",
+   "main": [
+    "est_E27",
+    "est_E28"
+   ],
+   "chain": null,
+   "note": "the restatements carry no number about this unit"
+  }
+ ]
+}

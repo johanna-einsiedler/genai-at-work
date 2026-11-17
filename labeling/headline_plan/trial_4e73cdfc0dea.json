@@ -1,0 +1,1101 @@
+{
+ "record_id": "4e73cdfc0dea",
+ "title": "The Impact of a GenAI Integration on First-Year Engineering Students' Programming Outcomes",
+ "at": "2026-11-17 15:47",
+ "model": "gemini-3.1-pro-preview",
+ "usage": {
+  "input_tokens": 21991,
+  "output_tokens": 1776,
+  "thinking_tokens": 9309
+ },
+ "cost": 0.177002,
+ "tasks": [
+  {
+   "quote": "In both 2022 and 2023, the final project was about vectors, and one phase of the project was to develop a Python program that could perform various distance calculations.",
+   "page": 3,
+   "task_id": "T1",
+   "name": "Vector Project",
+   "description": "A final team programming project where students developed a Python program with a menu loop to perform geographic coordinate conversion and vector distance calculations.",
+   "sample": "Teams of first-year engineering students enrolled in an introductory course in Fall 2022 and Fall 2023",
+   "check": "page"
+  }
+ ],
+ "arms": [
+  {
+   "quote": "In 2022, students completed the vector project without GenAI support.",
+   "page": 3,
+   "arm_id": "C",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "2022 cohort (Without GenAI)",
+   "is_reference": true,
+   "control_type": "other",
+   "treatment": "Completed the final programming project without any GenAI support.",
+   "sample": "Teams of first-year engineering students in Fall 2022",
+   "n": 107,
+   "n_quote": "Participants were assigned to teams of 3–5 people, and there was a total of N = 107 teams in Fall 2022 and N = 110 teams in Fall 2023.",
+   "n_page": 2,
+   "check": "page",
+   "n_check": "page"
+  },
+  {
+   "quote": "In 2023, the same project was assigned, but students were instructed to use GenAI, with guidance.",
+   "page": 3,
+   "arm_id": "T1",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "2023 cohort (With GenAI)",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Completed the final programming project instructed to use GenAI (ChatGPT) with guided instructions on planning, prompting, and testing.",
+   "sample": "Teams of first-year engineering students in Fall 2023",
+   "n": 110,
+   "n_quote": "Participants were assigned to teams of 3–5 people, and there was a total of N = 107 teams in Fall 2022 and N = 110 teams in Fall 2023.",
+   "n_page": 2,
+   "check": "page",
+   "n_check": "page"
+  }
+ ],
+ "outcomes": [
+  {
+   "quote": "Functionality (4 items, Cronbach’s α = 0.83) measured whether the code successfully executed the required loop, branching, and functions.",
+   "page": 4,
+   "outcome_id": "O1",
+   "measure": "Functionality score",
+   "unit": "scale score (0 to 1)",
+   "direction": "up",
+   "how_measured": "Calculated by averaging individual binary item scores measuring successful execution of code functions.",
+   "finding_type": "productivity_quality",
+   "measure_kind": "pass_rate",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Communication (4 items, Cronbach’s α = 0.75) measured the clarity and correctness of the input and output messages.",
+   "page": 4,
+   "outcome_id": "O2",
+   "measure": "Communication score",
+   "unit": "scale score (0 to 1)",
+   "direction": "up",
+   "how_measured": "Calculated by averaging individual binary item scores measuring clear input instructions and accurate output units.",
+   "finding_type": "productivity_quality",
+   "measure_kind": "pass_rate",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Accuracy (4 items, Cronbach’s α = 0.79) was the correctness of a program’s computational results based on predefined test cases",
+   "page": 4,
+   "outcome_id": "O3",
+   "measure": "Accuracy score",
+   "unit": "scale score (0 to 1)",
+   "direction": "up",
+   "how_measured": "Calculated by averaging individual binary item scores for correctness of calculations under test cases.",
+   "finding_type": "productivity_quality",
+   "measure_kind": "pass_rate",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "The mixed-factorial ANOVA revealed a significant main effect of year... with overall student performance significantly higher in 2023",
+   "page": 5,
+   "outcome_id": "O4",
+   "measure": "Overall programming performance",
+   "unit": "scale score (0 to 1)",
+   "direction": "up",
+   "how_measured": "The combined mean of functionality, communication, and accuracy scores analyzed as a main effect.",
+   "finding_type": "productivity_quality",
+   "measure_kind": "pass_rate",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "fragments"
+  }
+ ],
+ "estimands": [
+  {
+   "quote": "Mean differences in Functionality were not significant (p = 0.449).",
+   "page": 5,
+   "estimand_id": "E1",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 1",
+    "Fig. 2"
+   ],
+   "statement": "In the Vector Project, the 2023 cohort (With GenAI) versus the 2022 cohort (Without GenAI) on Functionality score.",
+   "check": "page"
+  },
+  {
+   "quote": "Accuracy significantly improved from 2022 (M = 0.67, SD = 0.39) to 2023 (M = 0.79, SD = 0.30; p = 0.016), as did Communication (2022: M = 0.78, SD = 0.33; 2023: M = 0.90, SD = 0.20; p = 0.011).",
+   "page": 5,
+   "estimand_id": "E2",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 1",
+    "Fig. 2"
+   ],
+   "statement": "In the Vector Project, the 2023 cohort (With GenAI) versus the 2022 cohort (Without GenAI) on Communication score.",
+   "check": "page"
+  },
+  {
+   "quote": "Accuracy significantly improved from 2022 (M = 0.67, SD = 0.39) to 2023 (M = 0.79, SD = 0.30; p = 0.016)",
+   "page": 5,
+   "estimand_id": "E3",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 1",
+    "Fig. 2"
+   ],
+   "statement": "In the Vector Project, the 2023 cohort (With GenAI) versus the 2022 cohort (Without GenAI) on Accuracy score.",
+   "check": "page"
+  },
+  {
+   "quote": "The mixed-factorial ANOVA revealed a significant main effect of year, F(1, 215) = 10.50, p = 0.001, η²ₚ = 0.047, with overall student performance significantly higher in 2023",
+   "page": 5,
+   "estimand_id": "E4",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In the Vector Project, the 2023 cohort (With GenAI) versus the 2022 cohort (Without GenAI) on overall programming performance.",
+   "check": "page"
+  }
+ ],
+ "estimates": [
+  {
+   "estimate_id": "est_E1",
+   "estimand_id": "E1",
+   "role": "main",
+   "why_role": "The text presents the mean comparison for this outcome, addressing the primary research question.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 5
+   },
+   "specification": "Mean comparison",
+   "n_ref": 107,
+   "mean_ref": 0.91,
+   "sd_ref": null,
+   "n_treat": 110,
+   "mean_treat": 0.97,
+   "sd_treat": null,
+   "n_obs": 217,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": null,
+   "effect_units": null,
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": 0.449,
+   "p_reported": "0.449",
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": "effect_of_ai",
+   "quote": "impacted by the GenAI integration was Functionality. We found that even without GenAI, most teams could satisfy the basic functional requirements like getting the code to run, using loops and functions properly, resulting in a mean Functionality score of 0.91 in 2022. In 2023, almost all teams achieved full marks on functionality (M = 0.97",
+   "page": 5,
+   "text_quote": null,
+   "text_page": null,
+   "model_quote": "Mean differences in Functionality were not significant (p = 0.449). We found that even without GenAI, most teams could satisfy the basic functional requirements like getting the code to run, using loops and functions properly, resulting in a mean Functionality score of 0.91 in 2022. In 2023, almost all teams achieved full marks on functionality (M = 0.97).",
+   "check": "snapped"
+  },
+  {
+   "estimate_id": "est_E2",
+   "estimand_id": "E2",
+   "role": "main",
+   "why_role": "The text states this is a planned post-hoc comparison directly addressing the primary research question.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 5
+   },
+   "specification": "Post-hoc comparison",
+   "n_ref": 107,
+   "mean_ref": 0.78,
+   "sd_ref": 0.33,
+   "n_treat": 110,
+   "mean_treat": 0.9,
+   "sd_treat": 0.2,
+   "n_obs": 217,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": null,
+   "effect_units": null,
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": 0.011,
+   "p_reported": "0.011",
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": "effect_of_ai",
+   "quote": "Accuracy significantly improved from 2022 (M = 0.67, SD = 0.39) to 2023 (M = 0.79, SD = 0.30; p = 0.016), as did Communication (2022: M = 0.78, SD = 0.33; 2023: M = 0.90, SD = 0.20; p = 0.011).",
+   "page": 5,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_E3",
+   "estimand_id": "E3",
+   "role": "main",
+   "why_role": "The text states this is a planned post-hoc comparison directly addressing the primary research question.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 5
+   },
+   "specification": "Post-hoc comparison",
+   "n_ref": 107,
+   "mean_ref": 0.67,
+   "sd_ref": 0.39,
+   "n_treat": 110,
+   "mean_treat": 0.79,
+   "sd_treat": 0.3,
+   "n_obs": 217,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": null,
+   "effect_units": null,
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": 0.016,
+   "p_reported": "0.016",
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": "effect_of_ai",
+   "quote": "Accuracy significantly improved from 2022 (M = 0.67, SD = 0.39) to 2023 (M = 0.79, SD = 0.30; p = 0.016), as did Communication (2022: M = 0.78, SD = 0.33; 2023: M = 0.90, SD = 0.20; p = 0.011).",
+   "page": 5,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_E4",
+   "estimand_id": "E4",
+   "role": "main",
+   "why_role": "The text states this is the main effect of year from the mixed-factorial ANOVA.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 5
+   },
+   "specification": "Mixed-factorial ANOVA main effect",
+   "n_ref": 107,
+   "mean_ref": 0.79,
+   "sd_ref": 0.28,
+   "n_treat": 110,
+   "mean_treat": 0.89,
+   "sd_treat": 0.16,
+   "n_obs": 217,
+   "effect_reported": "0.047",
+   "effect_value": 0.047,
+   "effect_type": "other",
+   "effect_units": null,
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": 0.001,
+   "p_reported": "0.001",
+   "statistic": "F(1, 215) = 10.50",
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": "η²ₚ",
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": "effect_of_ai",
+   "quote": "The mixed-factorial ANOVA revealed a significant main effect of year, F(1, 215) = 10.50, p = 0.001, η²ₚ = 0.047, with overall student performance significantly higher in 2023 (M = 0.89, SD = 0.16) than in 2022 ( M = 0.79, SD = 0.28).",
+   "page": 5,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  }
+ ],
+ "units": [
+  {
+   "id": "U1",
+   "task": "T1",
+   "category": "productivity_quality",
+   "arm_pairs": [
+    [
+     "T1",
+     "C"
+    ]
+   ],
+   "outcomes": [
+    "O1",
+    "O2",
+    "O3",
+    "O4"
+   ],
+   "estimands": [
+    "E1",
+    "E2",
+    "E3",
+    "E4"
+   ],
+   "estimates": [
+    "est_E1",
+    "est_E2",
+    "est_E3",
+    "est_E4"
+   ],
+   "attributes": {
+    "level": "team",
+    "unit_size": "3-5",
+    "level_quote": "Participants were assigned to teams of 3–5 people, and there was a total of N = 107 teams in Fall 2022 and N = 110 teams in Fall 2023.",
+    "level_page": 2,
+    "level_check": "page",
+    "study_unit_of_analysis": "team",
+    "measured_on": [
+     "output"
+    ],
+    "estimand_types": [
+     "None"
+    ],
+    "contrast_types": [
+     "ai_vs_no_ai"
+    ],
+    "cluster_levels": [],
+    "arms": [
+     {
+      "arm_id": "C",
+      "label": "2022 cohort (Without GenAI)",
+      "is_reference": true,
+      "ai_model": null,
+      "ai_role": "none",
+      "is_agentic": null,
+      "ai_measure": null,
+      "sample_population_type": "students",
+      "sample_expertise": "intermediate",
+      "sample_population": "students enrolled in the first-semester introductory engineering course",
+      "n_arm": 471
+     },
+     {
+      "arm_id": "T1",
+      "label": "2023 cohort (With GenAI)",
+      "is_reference": false,
+      "ai_model": "ChatGPT-3.5",
+      "ai_role": "open_ended_assistance",
+      "is_agentic": false,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "students",
+      "sample_expertise": "intermediate",
+      "sample_population": "students enrolled in the first-semester introductory engineering course",
+      "n_arm": 481
+     }
+    ]
+   }
+  }
+ ],
+ "task_evidence": {
+  "T1": [
+   {
+    "chunk": "P2",
+    "page": 1,
+    "text": "Using a quasi-experimental design, we compared student performance on a final programming project from two consecutive years: one without GenAI support (2022) and one with a guided GenAI integration (2023). The assignment was such that GenAI tools were not likely to complete it correctly solely from the written instructions, and thus student s were required to think critically about both programming and GenAI to develop a successful program. Student-submitted programs were evaluated in terms of program accuracy, communication, and functionality using a scoring rubric. It was anticipated that GenAI would improve program functionality, but unknown whether it would have the same positive impact on accuracy and communication based on its limitations.",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 111
+   },
+   {
+    "chunk": "P16",
+    "page": 2,
+    "text": "Lastly, given GenAI’s strength at generating syntactically-correct code, we predicted the 2023 group would achieve higher Functionality scores than the 2022 group. M ETHODOLOGY This study was approved by the Institutional Review Board at the University of Louisville. A. Participants: Participants included all students enrolled in the firstsemester introductory engineering course Engineering Methods, Tools, and Practice I at the University of Louisville’s J. B. Speed School of Engineering in Fall 2022 (N = 471) and Fall 2023 (N = 481). Participants were assigned to teams of 3–5 people, and there was a total of N = 107 teams in Fall 2022 and N = 110 teams in Fall 2023.",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 109
+   },
+   {
+    "chunk": "P17",
+    "page": 3,
+    "text": "B. Course Context and Assignment The first-year engineering course introduces students to foundational engineering topics like graphical drawing, programming, spreadsheets, critical thinking, engineering ethics, and teamwork. The programming unit runs for 6 weeks in the middle of the semester. In this unit, students are introduced to basic Python syntax as well as foundational programming concepts such as input/output, operators, branching, loops, and functions. At the end of the semester, students work on a multi-week team project, applying the skills they learned throughout the semester. In both 2022 and 2023, the final project was about vectors, and one phase of the project was to develop a Python program that could perform various distance calculations.",
+    "found": true,
+    "informs": [
+     "knowledge_education",
+     "interdependence",
+     "what_was_done"
+    ],
+    "words": 113
+   },
+   {
+    "chunk": "P18",
+    "page": 3,
+    "text": "In the Vector Project, s tudents were asked to develop a Python program that creates a menu loop allowing the user to select one of the following options: 1. Geographic Coordinate Conversion 2. Vector Distance Calculation 3. Exit the program Students were instructed to have the menu reappear after a selected function was executed until the exit option was selected. Details on the functions follow. Geographic Coordinate Conversion: This function 1 (F1) converted a Degrees-Minutes-Seconds (DMS) unit of latitude or longitude (for example, 38°35’45’’) into Decimal degrees (°) with the following formula: 𝑑𝑑𝑑𝑑𝑑𝑑𝑑𝑑𝑑𝑑𝑑𝑑𝑑𝑑 𝑑𝑑𝑑𝑑𝑑𝑑𝑑𝑑𝑑𝑑𝑑𝑑𝑑𝑑= 𝑑𝑑𝑑𝑑𝑑𝑑𝑑𝑑𝑑𝑑𝑑𝑑+ 𝑑𝑑𝑑𝑑𝑑𝑑𝑚𝑚𝑚𝑚𝑚𝑚 60 + 𝑑𝑑𝑑𝑑𝑑𝑑𝑠𝑠𝑑𝑑𝑠𝑠 3600 2.",
+    "found": true,
+    "informs": [
+     "goal_path_specification",
+     "interdependence",
+     "what_was_done"
+    ],
+    "words": 101
+   },
+   {
+    "chunk": "P19",
+    "page": 3,
+    "text": "Vector Distance Calculation: Function 2 (F2) calculated the distance between two geographic locations us ing a simple vector estimation for distance based on a rough estimate of the circumference of the Earth (C = 40,000 km). This function accept ed two sets of geographic coordinates (latitude & longitude for each point) in decimal degrees as input and output s the distance between the two points and the standard angle of the vector. The formulas 𝑥𝑥= deg𝑙𝑙𝑙𝑙𝑚𝑚𝑑𝑑� 𝐶𝐶 360�; 𝑦𝑦= deg𝑙𝑙𝑙𝑙𝑙𝑙� 𝐶𝐶 360� 𝑥𝑥𝑣𝑣𝑑𝑑𝑠𝑠𝑙𝑙𝑙𝑙𝑣𝑣= 𝑥𝑥2 − 𝑥𝑥1; 𝑦𝑦𝑣𝑣𝑑𝑑𝑠𝑠𝑙𝑙𝑙𝑙𝑣𝑣= 𝑦𝑦2 − 𝑦𝑦1 𝑅𝑅= �𝑥𝑥𝑣𝑣𝑑𝑑𝑠𝑠𝑙𝑙𝑙𝑙𝑣𝑣 2 + 𝑦𝑦𝑣𝑣𝑑𝑑𝑠𝑠𝑙𝑙𝑙𝑙𝑣𝑣 2 3.",
+    "found": true,
+    "informs": [
+     "goal_path_specification",
+     "interdependence",
+     "what_was_done"
+    ],
+    "words": 97
+   },
+   {
+    "chunk": "P20",
+    "page": 3,
+    "text": "Exit the program: This option terminates the program. The menu was supposed to loop until this function was selected. In 2022, students completed the vector project without GenAI support. In 2023, the same project was assigned, but students were instructed to use GenAI, with guidance . Guidance included instructions to: (a) plan the code before prompting, (b) iterate on prompts, and (c) test code outputs. These instructions were in worksheet form, requiring teams to fill out information about each step. The worksheet included questions such as “ What code did ChatGPT write that was different than what you would have written?”",
+    "found": true,
+    "informs": [
+     "goal_path_specification",
+     "what_was_done"
+    ],
+    "words": 101
+   },
+   {
+    "chunk": "P21",
+    "page": 3,
+    "text": "All teams submitted their final Python code, and the 2023 teams also submitted the worksheet as a “code documentation file.” There were a few additional difference between 2022 and 2023 not related to GenAI. In 2022, students were asked to include an additional function, the Haversine function, to calculate distance. The vector angle calculation was extra credit. In 2023, the angle calculation was mandatory, but the Haversine function was removed. C. GenAI Context The GenAI tool ChatGPT became accessible to students in late 2022, and was rapidly adopted by 100 million users [12].",
+    "found": true,
+    "informs": [
+     "goal_path_specification",
+     "what_was_done"
+    ],
+    "words": 93
+   },
+   {
+    "chunk": "P22",
+    "page": 3,
+    "text": "In Fall 2023, at the time of the study, ChatGPT-3.5 was the most advanced, freely accessible GenAI tool. ChatGPT- 3.5 could solve programming tasks with basic concepts like loops, branching, and menu design. However, the tool was not multimodal, and at that time it would struggle to read and interpret images. In the assignment in this study, the instructions were in PDF form, and the equations were images. Thus, based on instructor testing, ChatGPT -3.5 was likely to return code with incorrect formulas if g iven the instructions file and asked to write a Python code.",
+    "found": true,
+    "informs": [
+     "resources_context",
+     "what_was_done"
+    ],
+    "words": 96
+   },
+   {
+    "chunk": "P23",
+    "page": 3,
+    "text": "When asked to write code to calculate vector distances, ChatGPT was more likely to write code with the Haversine formula, which is a common equation used to calculate distances from latitude and longitude points. D. Data collection and scoring After the completion of the course, relevant project data was gathered from both years for analysis. The primary data consisted of the teams’ source code file submissions. Submissions were scored on a set of binary questions (Yes/No) evaluating programming outcomes. All Table 1. Binary Scoring Items Dimension Description Functionality Does the code run?",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 92
+   },
+   {
+    "chunk": "P24",
+    "page": 3,
+    "text": "Does the menu loop? Does the program exit with the exit choice? Does the program run different functions based on user input? Does Function 1 execute? Does Function 2 execute? Communication Are input type/format/ units of Function 1 clear? Are output type/format/ units of Function 1 clear? Are input type/format/ units of Function 2 clear? Are output type/format/ units of Function 2 clear? Accuracy F1_Test Case 1: DMS to Decimal Degrees conversion accurate? F1_Test Case 2: DMS to Decimal Degrees conversion accurate? F2_Test Case 1: Accurate Distance? F2_Test Case 2: Accurate Distance?",
+    "found": true,
+    "informs": [
+     "goal_path_specification",
+     "what_was_done"
+    ],
+    "words": 92
+   },
+   {
+    "chunk": "P25",
+    "page": 4,
+    "text": "programming outcomes are listed in Table 1, and fell into three categories: functionality, communication, and accuracy. Functionality (4 items, Cronbach’s α = 0.83) measured whether the code successfully executed the required loop, branching, and functions . There were originally 6 functionality scores (as listed in Table 1); however, two items (the menu loop and exit option execution) were at ceiling with minimal variance and were removed. This improved Cronbach’s alpha value, indicating improved reliability Communication (4 items, Cronbach’s α = 0.75) measured the clarity and correctness of the input and output messages .",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 93
+   }
+  ]
+ },
+ "appendix": {
+  "in_pdf": false,
+  "referenced": false,
+  "pointers": []
+ },
+ "abstract": {
+  "source": "pdf",
+  "how": "head",
+  "page": 1,
+  "lines": [
+   67,
+   72
+  ],
+  "text": "—This full -length research study compares firstyear engineering student performance on a summative  programming assignment before and after integrating  Generative AI (GenAI) into the assignment. The code-writing  capabilities of GenAI technology can potentially help  introductory engineering students  with programming. "
+ },
+ "abstract_sentences": [
+  {
+   "id": "A1",
+   "page": 1,
+   "text": "—This full -length research study compares firstyear engineering student performance on a summative programming assignment before and after integrating Generative AI (GenAI) into the assignment.",
+   "kind": "method",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A2",
+   "page": 1,
+   "text": "The code-writing capabilities of GenAI technology can potentially help introductory engineering students with programming.",
+   "kind": "background",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  }
+ ],
+ "atomic_claims": [
+  {
+   "id": "d1",
+   "sentence_id": "D3",
+   "statement": "Our results showed that student performance with the GenAI integration was equal or better than programming outcomes of the year before when GenAI was not available.",
+   "unit_id": "U1",
+   "number": null,
+   "direction": "better",
+   "subgroup_or_horizon": null,
+   "intro_ids": [
+    "I6"
+   ],
+   "conclusion_ids": [
+    "D7",
+    "D35"
+   ],
+   "source": "discussion",
+   "intro": [
+    {
+     "id": "I6",
+     "page": 1,
+     "text": "Results revealed a significant overall improvement in programming outcomes from 2022 to 2023, with significantly higher scores for accuracy and communication observed for the with-GenAI group than the without -GenAI group."
+    }
+   ],
+   "conclusion": [
+    {
+     "id": "D7",
+     "page": 5,
+     "text": "Our results indicate that GenAI had a positive impact on the summative programming assignment for novice programming participants."
+    },
+    {
+     "id": "D35",
+     "page": 6,
+     "text": "CONCLUSIONS & FUTURE WORK This work shows that an integration of GenAI in a first year programming assignment significantly improved student programming outcomes."
+    }
+   ],
+   "numbers_in_restatements": []
+  },
+  {
+   "id": "d2",
+   "sentence_id": "D4",
+   "statement": "In 2023 , teams demonstrated significantly higher accuracy from their code calculations as well as significantly better communication of inputs and outputs compared to teams in 2022.",
+   "unit_id": "U1",
+   "number": null,
+   "direction": "better",
+   "subgroup_or_horizon": null,
+   "intro_ids": [
+    "I6"
+   ],
+   "conclusion_ids": [],
+   "source": "discussion",
+   "intro": [
+    {
+     "id": "I6",
+     "page": 1,
+     "text": "Results revealed a significant overall improvement in programming outcomes from 2022 to 2023, with significantly higher scores for accuracy and communication observed for the with-GenAI group than the without -GenAI group."
+    }
+   ],
+   "conclusion": [],
+   "numbers_in_restatements": []
+  },
+  {
+   "id": "d3",
+   "sentence_id": "D11",
+   "statement": "The programming outcome that was least impacted by the GenAI integration was Functionality.",
+   "unit_id": "U1",
+   "number": null,
+   "direction": "null_effect",
+   "subgroup_or_horizon": null,
+   "intro_ids": [
+    "I7"
+   ],
+   "conclusion_ids": [
+    "D14",
+    "D16"
+   ],
+   "source": "discussion",
+   "intro": [
+    {
+     "id": "I7",
+     "page": 1,
+     "text": "Functionality scores remained consistently high (at ceiling)."
+    }
+   ],
+   "conclusion": [
+    {
+     "id": "D14",
+     "page": 5,
+     "text": "The two means are “at ceiling”— close to 100%, meaning that t he measurement instrument could fail to differentiate between groups if there was in fact, a difference between years."
+    },
+    {
+     "id": "D16",
+     "page": 5,
+     "text": "Program functionality (menu execution, looping, and exiting) for this particular assignment appears to be achievable for nearly all first-year engineering student teams."
+    }
+   ],
+   "numbers_in_restatements": [
+    "100%",
+    "two"
+   ]
+  },
+  {
+   "id": "d4",
+   "sentence_id": "D12",
+   "statement": "We found that even without GenAI, most teams could satisfy the basic functional requirements like getting the code to run, using loops and functions properly, resulting in a mean Functionality score of 0.91 in 2022.",
+   "unit_id": "U1",
+   "number": "0.91",
+   "direction": "null_effect",
+   "subgroup_or_horizon": "without GenAI",
+   "intro_ids": [
+    "I7"
+   ],
+   "conclusion_ids": [],
+   "source": "discussion",
+   "intro": [
+    {
+     "id": "I7",
+     "page": 1,
+     "text": "Functionality scores remained consistently high (at ceiling)."
+    }
+   ],
+   "conclusion": [],
+   "numbers_in_restatements": []
+  },
+  {
+   "id": "d5",
+   "sentence_id": "D13",
+   "statement": "In 2023, almost all teams achieved full marks on functionality (M = 0.97).",
+   "unit_id": "U1",
+   "number": "0.97",
+   "direction": "null_effect",
+   "subgroup_or_horizon": "with GenAI",
+   "intro_ids": [
+    "I7"
+   ],
+   "conclusion_ids": [],
+   "source": "discussion",
+   "intro": [
+    {
+     "id": "I7",
+     "page": 1,
+     "text": "Functionality scores remained consistently high (at ceiling)."
+    }
+   ],
+   "conclusion": [],
+   "numbers_in_restatements": []
+  }
+ ],
+ "conclusion_sentences": [
+  {
+   "id": "D1",
+   "page": 5,
+   "text": "V. DISCUSSION This study investigated the impact of a GenAI integration on first-year engineering student performance on a final programming assignment."
+  },
+  {
+   "id": "D2",
+   "page": 5,
+   "text": "Due to the capabilities and limitations of GenAI at the time of this study (Fall 2023) and the limited programming expertise of the student population, it was unclear whether GenAI would support or hinder student performance in a complex programming assignment."
+  },
+  {
+   "id": "D3",
+   "page": 5,
+   "text": "Our results showed that student performance with the GenAI integration was equal or better than programming outcomes of the year before when GenAI was not available."
+  },
+  {
+   "id": "D4",
+   "page": 5,
+   "text": "In 2023 , teams demonstrated significantly higher accuracy from their code calculations as well as significantly better communication of inputs and outputs compared to teams in 2022."
+  },
+  {
+   "id": "D5",
+   "page": 5,
+   "text": "These findings are consistent with some prior observations of GenAI enhancing student work quality [25], [26]."
+  },
+  {
+   "id": "D6",
+   "page": 5,
+   "text": "The current study was important to determine the impact of GenAI in the specific context of programming outcomes for first-year engineering students."
+  },
+  {
+   "id": "D7",
+   "page": 5,
+   "text": "Our results indicate that GenAI had a positive impact on the summative programming assignment for novice programming participants."
+  },
+  {
+   "id": "D8",
+   "page": 5,
+   "text": "Originally, w e hypothesized that a GenAI integration might lower program accuracy and communication due to its limitations."
+  },
+  {
+   "id": "D9",
+   "page": 5,
+   "text": "Our results therefore have a secondary meaning: they indicate that students were able to verify and correct AIgenerated code outputs."
+  },
+  {
+   "id": "D10",
+   "page": 5,
+   "text": "E valuation of GenAI output is a critical component of GenAI literacy (e.g., [19]), and successful programming outcomes indicate learning gains in this area."
+  },
+  {
+   "id": "D11",
+   "page": 5,
+   "text": "The programming outcome that was least impacted by the GenAI integration was Functionality."
+  },
+  {
+   "id": "D12",
+   "page": 5,
+   "text": "We found that even without GenAI, most teams could satisfy the basic functional requirements like getting the code to run, using loops and functions properly, resulting in a mean Functionality score of 0.91 in 2022."
+  },
+  {
+   "id": "D13",
+   "page": 5,
+   "text": "In 2023, almost all teams achieved full marks on functionality (M = 0.97)."
+  },
+  {
+   "id": "D14",
+   "page": 5,
+   "text": "The two means are “at ceiling”— close to 100%, meaning that t he measurement instrument could fail to differentiate between groups if there was in fact, a difference between years."
+  },
+  {
+   "id": "D15",
+   "page": 5,
+   "text": "It is possible that GenAI would improve Functionality scores for a more difficult task with a greater range of student performance requirements."
+  },
+  {
+   "id": "D16",
+   "page": 5,
+   "text": "Program functionality (menu execution, looping, and exiting) for this particular assignment appears to be achievable for nearly all first-year engineering student teams."
+  },
+  {
+   "id": "D17",
+   "page": 5,
+   "text": "The evidence presented here suggests that GenAI can be a good tool to support novice programmers."
+  },
+  {
+   "id": "D18",
+   "page": 5,
+   "text": "The benefits of a GenAI integration, however, come with new considerations."
+  },
+  {
+   "id": "D19",
+   "page": 5,
+   "text": "If GenAI is doing the heavy-lifting for certain tasks, we must ensure students still engage with the underlying logic and problem-solving process so that the original programming learning objectives are fully met."
+  },
+  {
+   "id": "D20",
+   "page": 5,
+   "text": "Proactive integration is necessary to guide students to use GenAI appropriately and ethically, and educational research is necessary to understand the impact of GenAI integrations on student learning."
+  },
+  {
+   "id": "D21",
+   "page": 5,
+   "text": "A. Limitations The quasi-experimental research design is inherently limited."
+  },
+  {
+   "id": "D22",
+   "page": 5,
+   "text": "It is possible that the findings were caused by something other than the GenAI intervention, such as differences in the student populations and other curriculum changes between the two years."
+  },
+  {
+   "id": "D23",
+   "page": 5,
+   "text": "For example, there were some additional differences in the assignment."
+  },
+  {
+   "id": "D24",
+   "page": 5,
+   "text": "Although we excluded dissimilar items from our analysis, their inclusion in the assignment may have affected students’ performance."
+  },
+  {
+   "id": "D25",
+   "page": 5,
+   "text": "In addition, the cutting-edge GenAI tool at the time of this study was quite different than the versions that followed and that exist now."
+  },
+  {
+   "id": "D26",
+   "page": 5,
+   "text": "Each GenAI tool has its own capabilities and limitations, and it is likely that first-year engineering students will need different instructions to match the technology available at the given time."
+  },
+  {
+   "id": "D27",
+   "page": 5,
+   "text": "A second, related limitation of this study is that it was conducted in one course at one university, with a single programming assignment and GenAI integration ."
+  },
+  {
+   "id": "D28",
+   "page": 5,
+   "text": "The wide diversity of contexts, even within other first-year engineering courses, makes the generalizability of the results unclear."
+  },
+  {
+   "id": "D29",
+   "page": 5,
+   "text": "This type of study would benefit from replication in other years or a stronger controlled methodology ( randomly assigned groups) to support the findings."
+  },
+  {
+   "id": "D30",
+   "page": 5,
+   "text": "Lastly, although the assignment programming outcomes improved from 2022 to 2023, we did not assess learning with an individual, timed learning assessment ."
+  },
+  {
+   "id": "D31",
+   "page": 5,
+   "text": "Students who created an accurate, functional, and communicative code with GenAI may not understand programing well."
+  },
+  {
+   "id": "D32",
+   "page": 5,
+   "text": "Additional studies are needed to determine the impact of a GenAI integration on programming knowledge."
+  },
+  {
+   "id": "D33",
+   "page": 5,
+   "text": "Authorized licensed use limited to: University of Basel."
+  },
+  {
+   "id": "D34",
+   "page": 5,
+   "text": "Downloaded on October 18,2026 at 03:52:06 UTC from IEEE Xplore."
+  },
+  {
+   "id": "D35",
+   "page": 6,
+   "text": "CONCLUSIONS & FUTURE WORK This work shows that an integration of GenAI in a first year programming assignment significantly improved student programming outcomes."
+  },
+  {
+   "id": "D36",
+   "page": 6,
+   "text": "This is one of several recent publications demonstrating the potential effectiveness of GenAI in programming education."
+  },
+  {
+   "id": "D37",
+   "page": 6,
+   "text": "Future work should investigate whether students are using GenAI appropriately, ethically and what else students are learning in terms of GenAI literacy through integrated assignments."
+  }
+ ],
+ "uncovered_units": [
+  "U1"
+ ],
+ "numeric_claims": [
+  {
+   "claim_id": "d3/D14",
+   "number": "100%",
+   "unit_id": "U1",
+   "from": "D14",
+   "statement": "The two means are “at ceiling”— close to 100%, meaning that t he measurement instrument could fail to differentiate between groups if there was in fact, a difference between years."
+  },
+  {
+   "claim_id": "d3/D14",
+   "number": "two",
+   "unit_id": "U1",
+   "from": "D14",
+   "statement": "The two means are “at ceiling”— close to 100%, meaning that t he measurement instrument could fail to differentiate between groups if there was in fact, a difference between years."
+  },
+  {
+   "claim_id": "d4",
+   "number": "0.91",
+   "unit_id": "U1",
+   "from": "discussion",
+   "statement": "We found that even without GenAI, most teams could satisfy the basic functional requirements like getting the code to run, using loops and functions properly, resulting in a mean Functionality score of 0.91 in 2022."
+  },
+  {
+   "claim_id": "d5",
+   "number": "0.97",
+   "unit_id": "U1",
+   "from": "discussion",
+   "statement": "In 2023, almost all teams achieved full marks on functionality (M = 0.97)."
+  }
+ ],
+ "chains": [
+  {
+   "claim_id": "d3/D14",
+   "number": "100%",
+   "estimate_ids": [
+    "est_E1"
+   ],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "The number 100% represents the theoretical maximum score (ceiling) for the measurement instrument and is not calculated from the printed estimate values.",
+   "unit_id": "U1",
+   "claimed_value": 100.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "d3/D14",
+   "number": "two",
+   "estimate_ids": [
+    "est_E1"
+   ],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "The number two simply counts the reference and treatment means being compared and does not come from a mathematical formula over the estimates.",
+   "unit_id": "U1",
+   "claimed_value": 2.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "d4",
+   "number": "0.91",
+   "estimate_ids": [
+    "est_E1"
+   ],
+   "printed_in": "est_E1.mean_ref",
+   "formula": null,
+   "inputs": [],
+   "why": "The number 0.91 is printed exactly as the reference group's mean functionality score in the estimate.",
+   "unit_id": "U1",
+   "claimed_value": 0.91,
+   "verified": true,
+   "computed": 0.91,
+   "cells": [
+    {
+     "name": "mean_ref",
+     "estimate_id": "est_E1",
+     "field": "mean_ref",
+     "value": 0.91,
+     "source": "text",
+     "page": 5
+    }
+   ]
+  },
+  {
+   "claim_id": "d5",
+   "number": "0.97",
+   "estimate_ids": [
+    "est_E1"
+   ],
+   "printed_in": "est_E1.mean_treat",
+   "formula": null,
+   "inputs": [],
+   "why": "The number 0.97 is printed exactly as the treatment group's mean functionality score in the estimate.",
+   "unit_id": "U1",
+   "claimed_value": 0.97,
+   "verified": true,
+   "computed": 0.97,
+   "cells": [
+    {
+     "name": "mean_treat",
+     "estimate_id": "est_E1",
+     "field": "mean_treat",
+     "value": 0.97,
+     "source": "text",
+     "page": 5
+    }
+   ]
+  }
+ ],
+ "decisions": [
+  {
+   "unit": "U1",
+   "claims": [
+    "d1",
+    "d2",
+    "d3",
+    "d4",
+    "d5"
+   ],
+   "numeric_claims": [
+    "d4",
+    "d5"
+   ],
+   "branch": "no abstract claim → the discussion's: several numeric claims → most mentioned",
+   "main": [
+    "est_E1"
+   ],
+   "chain": null,
+   "note": "mentions: est_E1 ×4",
+   "aggregate": [
+    "O1: Functionality score — Calculated by averaging individual binary item scores measuring successful execution of code functions.",
+    "O2: Communication score — Calculated by averaging individual binary item scores measuring clear input instructions and accurate output units.",
+    "O3: Accuracy score — Calculated by averaging individual binary item scores for correctness of calculations under test cases.",
+    "O4: Overall programming performance — The combined mean of functionality, communication, and accuracy scores analyzed as a main effect."
+   ]
+  }
+ ]
+}

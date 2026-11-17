@@ -1,0 +1,3852 @@
+{
+ "record_id": "529b03f6941d",
+ "title": "Cross-lingual effects of AI-generated content on human work",
+ "at": "2026-11-17 15:51",
+ "model": "gemini-3.1-pro-preview",
+ "usage": {
+  "input_tokens": 40004,
+  "output_tokens": 2599,
+  "thinking_tokens": 12953
+ },
+ "cost": 0.266632,
+ "tasks": [
+  {
+   "quote": "ChatGPT-4 was used to generate 600 responses to 200 typical business issues (three responses per language) in Study 1.",
+   "page": 2,
+   "task_id": "T1",
+   "name": "Content evaluation study (Study 1)",
+   "description": "Evaluation of AI-generated responses to business issues across English, Arabic, and Chinese.",
+   "sample": "ChatGPT-4",
+   "check": "page"
+  },
+  {
+   "quote": "In Study 2, 240 participants were shown an AI-generated response in one of three languages to help them write the business email",
+   "page": 2,
+   "task_id": "T2",
+   "name": "Email evaluation study (Study 2)",
+   "description": "Human participants writing emails to address business issues with and without the help of AI-generated responses.",
+   "sample": "480 human participants proficient in English, Arabic, or Chinese",
+   "check": "page"
+  }
+ ],
+ "arms": [
+  {
+   "quote": "Compared to English responses (the constant terms represent the ratings), Arabic responses are rated",
+   "page": 3,
+   "arm_id": "C",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "English AI responses",
+   "is_reference": true,
+   "control_type": "other_ai",
+   "treatment": "AI-generated responses to prompts in English",
+   "sample": "ChatGPT-4",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "model_quote": "Compared to English responses (the constant terms represent the ratings), Arabic responses are rated... lower",
+   "check": "snapped"
+  },
+  {
+   "quote": "Arabic responses are rated 1.44, 0.36, 0.74, and 1.67 standard deviations lower in Completeness, Relevance, Actionability, and Creativity, respectively.",
+   "page": 3,
+   "arm_id": "T1",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Arabic AI responses",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "AI-generated responses to prompts in Arabic",
+   "sample": "ChatGPT-4",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "Similarly, Chinese responses are rated 1.20, 1.74, 1.69, and 1.36 standard deviations lower than English responses along those four dimensions.",
+   "page": 3,
+   "arm_id": "T2",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Chinese AI responses",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "AI-generated responses to prompts in Chinese",
+   "sample": "ChatGPT-4",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "a control group, wherein they were instructed to write the email like they would in a typical work setting and without using any AI-generated content for assistance.",
+   "page": 2,
+   "arm_id": "C2",
+   "task_ids": [
+    "T2"
+   ],
+   "label": "Control (No AI)",
+   "is_reference": true,
+   "control_type": "no_ai_concurrent",
+   "treatment": "Writing an email without AI assistance",
+   "sample": "Human participants",
+   "n": 240,
+   "n_quote": "while 240 other participants were not shown any AI-generated response for the task.",
+   "n_page": 2,
+   "check": "page",
+   "n_check": "page"
+  },
+  {
+   "quote": "a treatment group, wherein they were provided with AI-generated content to assist their writing of an email to address a hypothetical business issue",
+   "page": 2,
+   "arm_id": "T3",
+   "task_ids": [
+    "T2"
+   ],
+   "label": "AI Treatment",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Writing an email with the help of AI-generated content",
+   "sample": "Human participants",
+   "n": 240,
+   "n_quote": "In Study 2, 240 participants were shown an AI-generated response in one of three languages to help them write the business email",
+   "n_page": 2,
+   "check": "page",
+   "n_check": "page"
+  }
+ ],
+ "outcomes": [
+  {
+   "quote": "a complete email offers a large amount of information and the underlying rationales for its recommendations",
+   "page": 3,
+   "outcome_id": "O1",
+   "measure": "Completeness",
+   "unit": "standard deviations",
+   "direction": "up",
+   "how_measured": "human evaluators' ratings",
+   "finding_type": "productivity_quality",
+   "measure_kind": "rating",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "a relevant email is highly topical and relates to the most critical aspects of a business issue",
+   "page": 3,
+   "outcome_id": "O2",
+   "measure": "Relevance",
+   "unit": "standard deviations",
+   "direction": "up",
+   "how_measured": "human evaluators' ratings",
+   "finding_type": "productivity_quality",
+   "measure_kind": "rating",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "an actionable email offers clear solutions toward resolving a business issue and gives examples as action steps",
+   "page": 3,
+   "outcome_id": "O3",
+   "measure": "Actionability",
+   "unit": "standard deviations",
+   "direction": "up",
+   "how_measured": "human evaluators' ratings",
+   "finding_type": "productivity_quality",
+   "measure_kind": "rating",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "a creative email contains multiple suggestions that lie outside the creative repertoire of the average manager.",
+   "page": 3,
+   "outcome_id": "O4",
+   "measure": "Creativity",
+   "unit": "standard deviations",
+   "direction": "up",
+   "how_measured": "human evaluators' ratings",
+   "finding_type": "productivity_quality",
+   "measure_kind": "rating",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "email length (measured by the number of normalized characters)",
+   "page": 6,
+   "outcome_id": "O5",
+   "measure": "Email length",
+   "unit": "normalized characters",
+   "direction": "up",
+   "how_measured": "number of normalized characters",
+   "finding_type": "productivity_time",
+   "measure_kind": "other",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": "email_length",
+   "check": "page"
+  },
+  {
+   "quote": "time to write the emails.",
+   "page": 6,
+   "outcome_id": "O6",
+   "measure": "Time taken",
+   "unit": "seconds",
+   "direction": "down",
+   "how_measured": "time to write the emails",
+   "finding_type": "productivity_time",
+   "measure_kind": "duration",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "participants’ self-reported confidence about their output quality",
+   "page": 6,
+   "outcome_id": "O7",
+   "measure": "Confidence",
+   "unit": "standard deviations",
+   "direction": "up",
+   "how_measured": "self-reported",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "perceived difficulty of the email-writing task.",
+   "page": 6,
+   "outcome_id": "O8",
+   "measure": "Perceived difficulty",
+   "unit": "standard deviations",
+   "direction": "down",
+   "how_measured": "self-reported",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  }
+ ],
+ "estimands": [
+  {
+   "quote": "Arabic responses are rated 1.44, 0.36, 0.74, and 1.67 standard deviations lower in Completeness, Relevance, Actionability, and Creativity, respectively.",
+   "page": 3,
+   "estimand_id": "E1",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Content evaluation study (Study 1), Arabic AI responses versus English AI responses on Completeness, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "Arabic responses are rated 1.44, 0.36, 0.74, and 1.67 standard deviations lower in Completeness, Relevance, Actionability, and Creativity, respectively.",
+   "page": 3,
+   "estimand_id": "E2",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Content evaluation study (Study 1), Arabic AI responses versus English AI responses on Relevance, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "Arabic responses are rated 1.44, 0.36, 0.74, and 1.67 standard deviations lower in Completeness, Relevance, Actionability, and Creativity, respectively.",
+   "page": 3,
+   "estimand_id": "E3",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Content evaluation study (Study 1), Arabic AI responses versus English AI responses on Actionability, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "Arabic responses are rated 1.44, 0.36, 0.74, and 1.67 standard deviations lower in Completeness, Relevance, Actionability, and Creativity, respectively.",
+   "page": 3,
+   "estimand_id": "E4",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Content evaluation study (Study 1), Arabic AI responses versus English AI responses on Creativity, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "Specifically, the gaps between Arabic and English in Completeness (p = 0.005), Actionability (p = 0.000), and Creativity (p = 0.001) are larger for R&D than for the baseline task type (marketing).",
+   "page": 3,
+   "estimand_id": "E5",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "R&D vs. marketing",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Content evaluation study (Study 1), Arabic AI responses versus English AI responses on Completeness, for R&D vs. marketing.",
+   "check": "page"
+  },
+  {
+   "quote": "Specifically, the gaps between Arabic and English in Completeness (p = 0.005), Actionability (p = 0.000), and Creativity (p = 0.001) are larger for R&D than for the baseline task type (marketing).",
+   "page": 3,
+   "estimand_id": "E6",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "R&D vs. marketing",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Content evaluation study (Study 1), Arabic AI responses versus English AI responses on Actionability, for R&D vs. marketing.",
+   "check": "page"
+  },
+  {
+   "quote": "Specifically, the gaps between Arabic and English in Completeness (p = 0.005), Actionability (p = 0.000), and Creativity (p = 0.001) are larger for R&D than for the baseline task type (marketing).",
+   "page": 3,
+   "estimand_id": "E7",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "R&D vs. marketing",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Content evaluation study (Study 1), Arabic AI responses versus English AI responses on Creativity, for R&D vs. marketing.",
+   "check": "page"
+  },
+  {
+   "quote": "Similarly, Chinese responses are rated 1.20, 1.74, 1.69, and 1.36 standard deviations lower than English responses along those four dimensions.",
+   "page": 3,
+   "estimand_id": "E8",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Content evaluation study (Study 1), Chinese AI responses versus English AI responses on Completeness, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "Similarly, Chinese responses are rated 1.20, 1.74, 1.69, and 1.36 standard deviations lower than English responses along those four dimensions.",
+   "page": 3,
+   "estimand_id": "E9",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Content evaluation study (Study 1), Chinese AI responses versus English AI responses on Relevance, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "Similarly, Chinese responses are rated 1.20, 1.74, 1.69, and 1.36 standard deviations lower than English responses along those four dimensions.",
+   "page": 3,
+   "estimand_id": "E10",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Content evaluation study (Study 1), Chinese AI responses versus English AI responses on Actionability, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "Similarly, Chinese responses are rated 1.20, 1.74, 1.69, and 1.36 standard deviations lower than English responses along those four dimensions.",
+   "page": 3,
+   "estimand_id": "E11",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Content evaluation study (Study 1), Chinese AI responses versus English AI responses on Creativity, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "Figure 1 and SI Table S5 show that AI treatment led to similar levels of improvement in the Completeness and Relevance of the emails across languages.",
+   "page": 3,
+   "estimand_id": "E12",
+   "task_id": "T2",
+   "arm_id": "T3",
+   "vs_arm_id": "C2",
+   "outcome_id": "O1",
+   "subgroup": "English",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 1"
+   ],
+   "statement": "In Email evaluation study (Study 2), AI Treatment versus Control (No AI) on Completeness, for English.",
+   "check": "page"
+  },
+  {
+   "quote": "Figure 1 and SI Table S5 show that AI treatment led to similar levels of improvement in the Completeness and Relevance of the emails across languages.",
+   "page": 3,
+   "estimand_id": "E13",
+   "task_id": "T2",
+   "arm_id": "T3",
+   "vs_arm_id": "C2",
+   "outcome_id": "O1",
+   "subgroup": "Arabic",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 1"
+   ],
+   "statement": "In Email evaluation study (Study 2), AI Treatment versus Control (No AI) on Completeness, for Arabic.",
+   "check": "page"
+  },
+  {
+   "quote": "Figure 1 and SI Table S5 show that AI treatment led to similar levels of improvement in the Completeness and Relevance of the emails across languages.",
+   "page": 3,
+   "estimand_id": "E14",
+   "task_id": "T2",
+   "arm_id": "T3",
+   "vs_arm_id": "C2",
+   "outcome_id": "O1",
+   "subgroup": "Chinese",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 1"
+   ],
+   "statement": "In Email evaluation study (Study 2), AI Treatment versus Control (No AI) on Completeness, for Chinese.",
+   "check": "page"
+  },
+  {
+   "quote": "Figure 1 and SI Table S5 show that AI treatment led to similar levels of improvement in the Completeness and Relevance of the emails across languages.",
+   "page": 3,
+   "estimand_id": "E15",
+   "task_id": "T2",
+   "arm_id": "T3",
+   "vs_arm_id": "C2",
+   "outcome_id": "O2",
+   "subgroup": "English",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 1"
+   ],
+   "statement": "In Email evaluation study (Study 2), AI Treatment versus Control (No AI) on Relevance, for English.",
+   "check": "page"
+  },
+  {
+   "quote": "Figure 1 and SI Table S5 show that AI treatment led to similar levels of improvement in the Completeness and Relevance of the emails across languages.",
+   "page": 3,
+   "estimand_id": "E16",
+   "task_id": "T2",
+   "arm_id": "T3",
+   "vs_arm_id": "C2",
+   "outcome_id": "O2",
+   "subgroup": "Arabic",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 1"
+   ],
+   "statement": "In Email evaluation study (Study 2), AI Treatment versus Control (No AI) on Relevance, for Arabic.",
+   "check": "page"
+  },
+  {
+   "quote": "Figure 1 and SI Table S5 show that AI treatment led to similar levels of improvement in the Completeness and Relevance of the emails across languages.",
+   "page": 3,
+   "estimand_id": "E17",
+   "task_id": "T2",
+   "arm_id": "T3",
+   "vs_arm_id": "C2",
+   "outcome_id": "O2",
+   "subgroup": "Chinese",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 1"
+   ],
+   "statement": "In Email evaluation study (Study 2), AI Treatment versus Control (No AI) on Relevance, for Chinese.",
+   "check": "page"
+  },
+  {
+   "quote": "However, AI treatment is associated with 0.59 standard deviations less improvement in Actionability (p = 0.015) in Arabic than in English.",
+   "page": 3,
+   "estimand_id": "E18",
+   "task_id": "T2",
+   "arm_id": "T3",
+   "vs_arm_id": "C2",
+   "outcome_id": "O3",
+   "subgroup": "English",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 1"
+   ],
+   "statement": "In Email evaluation study (Study 2), AI Treatment versus Control (No AI) on Actionability, for English.",
+   "check": "page"
+  },
+  {
+   "quote": "However, AI treatment is associated with 0.59 standard deviations less improvement in Actionability (p = 0.015) in Arabic than in English.",
+   "page": 3,
+   "estimand_id": "E19",
+   "task_id": "T2",
+   "arm_id": "T3",
+   "vs_arm_id": "C2",
+   "outcome_id": "O3",
+   "subgroup": "Arabic",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 1"
+   ],
+   "statement": "In Email evaluation study (Study 2), AI Treatment versus Control (No AI) on Actionability, for Arabic.",
+   "check": "page"
+  },
+  {
+   "quote": "It is also associated with 0.47 standard deviations less improvement in Actionability (p = 0.022) and 0.49 standard deviations less Creativity ( p = 0.016) in Chinese than in English.",
+   "page": 3,
+   "estimand_id": "E20",
+   "task_id": "T2",
+   "arm_id": "T3",
+   "vs_arm_id": "C2",
+   "outcome_id": "O3",
+   "subgroup": "Chinese",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 1"
+   ],
+   "statement": "In Email evaluation study (Study 2), AI Treatment versus Control (No AI) on Actionability, for Chinese.",
+   "check": "page"
+  },
+  {
+   "quote": "However, AI treatment is associated with 0.59 standard deviations less improvement in Actionability (p = 0.015) in Arabic than in English.",
+   "page": 3,
+   "estimand_id": "E21",
+   "task_id": "T2",
+   "arm_id": "T3",
+   "vs_arm_id": "C2",
+   "outcome_id": "O3",
+   "subgroup": "Arabic vs. English",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Email evaluation study (Study 2), AI Treatment versus Control (No AI) on Actionability, for Arabic vs. English.",
+   "check": "page"
+  },
+  {
+   "quote": "It is also associated with 0.47 standard deviations less improvement in Actionability (p = 0.022) and 0.49 standard deviations less Creativity ( p = 0.016) in Chinese than in English.",
+   "page": 3,
+   "estimand_id": "E22",
+   "task_id": "T2",
+   "arm_id": "T3",
+   "vs_arm_id": "C2",
+   "outcome_id": "O3",
+   "subgroup": "Chinese vs. English",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Email evaluation study (Study 2), AI Treatment versus Control (No AI) on Actionability, for Chinese vs. English.",
+   "check": "page"
+  },
+  {
+   "quote": "Figures 2 and 3 separately display the language effects for R&D versus other task types.",
+   "page": 6,
+   "estimand_id": "E23",
+   "task_id": "T2",
+   "arm_id": "T3",
+   "vs_arm_id": "C2",
+   "outcome_id": "O3",
+   "subgroup": "R&D vs. marketing in Arabic",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Email evaluation study (Study 2), AI Treatment versus Control (No AI) on Actionability, for R&D vs. marketing in Arabic.",
+   "check": "page"
+  },
+  {
+   "quote": "This figure shows the Actionability of the emails across languages, divided into R&D and non-R&D tasks.",
+   "page": 7,
+   "estimand_id": "E24",
+   "task_id": "T2",
+   "arm_id": "T3",
+   "vs_arm_id": "C2",
+   "outcome_id": "O3",
+   "subgroup": "R&D in English",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 2"
+   ],
+   "statement": "In Email evaluation study (Study 2), AI Treatment versus Control (No AI) on Actionability, for R&D in English.",
+   "check": "page"
+  },
+  {
+   "quote": "This figure shows the Actionability of the emails across languages, divided into R&D and non-R&D tasks.",
+   "page": 7,
+   "estimand_id": "E25",
+   "task_id": "T2",
+   "arm_id": "T3",
+   "vs_arm_id": "C2",
+   "outcome_id": "O3",
+   "subgroup": "non-R&D in English",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 2"
+   ],
+   "statement": "In Email evaluation study (Study 2), AI Treatment versus Control (No AI) on Actionability, for non-R&D in English.",
+   "check": "page"
+  },
+  {
+   "quote": "This figure shows the Actionability of the emails across languages, divided into R&D and non-R&D tasks.",
+   "page": 7,
+   "estimand_id": "E26",
+   "task_id": "T2",
+   "arm_id": "T3",
+   "vs_arm_id": "C2",
+   "outcome_id": "O3",
+   "subgroup": "R&D in Arabic",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 2"
+   ],
+   "statement": "In Email evaluation study (Study 2), AI Treatment versus Control (No AI) on Actionability, for R&D in Arabic.",
+   "check": "page"
+  },
+  {
+   "quote": "This figure shows the Actionability of the emails across languages, divided into R&D and non-R&D tasks.",
+   "page": 7,
+   "estimand_id": "E27",
+   "task_id": "T2",
+   "arm_id": "T3",
+   "vs_arm_id": "C2",
+   "outcome_id": "O3",
+   "subgroup": "non-R&D in Arabic",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 2"
+   ],
+   "statement": "In Email evaluation study (Study 2), AI Treatment versus Control (No AI) on Actionability, for non-R&D in Arabic.",
+   "check": "page"
+  },
+  {
+   "quote": "This figure shows the Actionability of the emails across languages, divided into R&D and non-R&D tasks.",
+   "page": 7,
+   "estimand_id": "E28",
+   "task_id": "T2",
+   "arm_id": "T3",
+   "vs_arm_id": "C2",
+   "outcome_id": "O3",
+   "subgroup": "R&D in Chinese",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 2"
+   ],
+   "statement": "In Email evaluation study (Study 2), AI Treatment versus Control (No AI) on Actionability, for R&D in Chinese.",
+   "check": "page"
+  },
+  {
+   "quote": "This figure shows the Actionability of the emails across languages, divided into R&D and non-R&D tasks.",
+   "page": 7,
+   "estimand_id": "E29",
+   "task_id": "T2",
+   "arm_id": "T3",
+   "vs_arm_id": "C2",
+   "outcome_id": "O3",
+   "subgroup": "non-R&D in Chinese",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 2"
+   ],
+   "statement": "In Email evaluation study (Study 2), AI Treatment versus Control (No AI) on Actionability, for non-R&D in Chinese.",
+   "check": "page"
+  },
+  {
+   "quote": "It is also associated with 0.47 standard deviations less improvement in Actionability (p = 0.022) and 0.49 standard deviations less Creativity ( p = 0.016) in Chinese than in English.",
+   "page": 3,
+   "estimand_id": "E30",
+   "task_id": "T2",
+   "arm_id": "T3",
+   "vs_arm_id": "C2",
+   "outcome_id": "O4",
+   "subgroup": "English",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 1"
+   ],
+   "statement": "In Email evaluation study (Study 2), AI Treatment versus Control (No AI) on Creativity, for English.",
+   "check": "page"
+  },
+  {
+   "quote": "Boxplots showing treatment effects of using AI-generated content on email quality by language group.",
+   "page": 4,
+   "estimand_id": "E31",
+   "task_id": "T2",
+   "arm_id": "T3",
+   "vs_arm_id": "C2",
+   "outcome_id": "O4",
+   "subgroup": "Arabic",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 1"
+   ],
+   "statement": "In Email evaluation study (Study 2), AI Treatment versus Control (No AI) on Creativity, for Arabic.",
+   "check": "not_found"
+  },
+  {
+   "quote": "It is also associated with 0.47 standard deviations less improvement in Actionability (p = 0.022) and 0.49 standard deviations less Creativity ( p = 0.016) in Chinese than in English.",
+   "page": 3,
+   "estimand_id": "E32",
+   "task_id": "T2",
+   "arm_id": "T3",
+   "vs_arm_id": "C2",
+   "outcome_id": "O4",
+   "subgroup": "Chinese",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 1"
+   ],
+   "statement": "In Email evaluation study (Study 2), AI Treatment versus Control (No AI) on Creativity, for Chinese.",
+   "check": "page"
+  },
+  {
+   "quote": "It is also associated with 0.47 standard deviations less improvement in Actionability (p = 0.022) and 0.49 standard deviations less Creativity ( p = 0.016) in Chinese than in English.",
+   "page": 3,
+   "estimand_id": "E33",
+   "task_id": "T2",
+   "arm_id": "T3",
+   "vs_arm_id": "C2",
+   "outcome_id": "O4",
+   "subgroup": "Chinese vs. English",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Email evaluation study (Study 2), AI Treatment versus Control (No AI) on Creativity, for Chinese vs. English.",
+   "check": "page"
+  },
+  {
+   "quote": "Figures 2 and 3 separately display the language effects for R&D versus other task types.",
+   "page": 6,
+   "estimand_id": "E34",
+   "task_id": "T2",
+   "arm_id": "T3",
+   "vs_arm_id": "C2",
+   "outcome_id": "O4",
+   "subgroup": "R&D vs. marketing in Chinese",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Email evaluation study (Study 2), AI Treatment versus Control (No AI) on Creativity, for R&D vs. marketing in Chinese.",
+   "check": "page"
+  },
+  {
+   "quote": "This figure shows the Creativity of the emails across languages, divided into R&D and non-R&D tasks.",
+   "page": 8,
+   "estimand_id": "E35",
+   "task_id": "T2",
+   "arm_id": "T3",
+   "vs_arm_id": "C2",
+   "outcome_id": "O4",
+   "subgroup": "R&D in English",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 3"
+   ],
+   "statement": "In Email evaluation study (Study 2), AI Treatment versus Control (No AI) on Creativity, for R&D in English.",
+   "check": "page"
+  },
+  {
+   "quote": "This figure shows the Creativity of the emails across languages, divided into R&D and non-R&D tasks.",
+   "page": 8,
+   "estimand_id": "E36",
+   "task_id": "T2",
+   "arm_id": "T3",
+   "vs_arm_id": "C2",
+   "outcome_id": "O4",
+   "subgroup": "non-R&D in English",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 3"
+   ],
+   "statement": "In Email evaluation study (Study 2), AI Treatment versus Control (No AI) on Creativity, for non-R&D in English.",
+   "check": "page"
+  },
+  {
+   "quote": "This figure shows the Creativity of the emails across languages, divided into R&D and non-R&D tasks.",
+   "page": 8,
+   "estimand_id": "E37",
+   "task_id": "T2",
+   "arm_id": "T3",
+   "vs_arm_id": "C2",
+   "outcome_id": "O4",
+   "subgroup": "R&D in Arabic",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 3"
+   ],
+   "statement": "In Email evaluation study (Study 2), AI Treatment versus Control (No AI) on Creativity, for R&D in Arabic.",
+   "check": "page"
+  },
+  {
+   "quote": "This figure shows the Creativity of the emails across languages, divided into R&D and non-R&D tasks.",
+   "page": 8,
+   "estimand_id": "E38",
+   "task_id": "T2",
+   "arm_id": "T3",
+   "vs_arm_id": "C2",
+   "outcome_id": "O4",
+   "subgroup": "non-R&D in Arabic",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 3"
+   ],
+   "statement": "In Email evaluation study (Study 2), AI Treatment versus Control (No AI) on Creativity, for non-R&D in Arabic.",
+   "check": "page"
+  },
+  {
+   "quote": "This figure shows the Creativity of the emails across languages, divided into R&D and non-R&D tasks.",
+   "page": 8,
+   "estimand_id": "E39",
+   "task_id": "T2",
+   "arm_id": "T3",
+   "vs_arm_id": "C2",
+   "outcome_id": "O4",
+   "subgroup": "R&D in Chinese",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 3"
+   ],
+   "statement": "In Email evaluation study (Study 2), AI Treatment versus Control (No AI) on Creativity, for R&D in Chinese.",
+   "check": "page"
+  },
+  {
+   "quote": "This figure shows the Creativity of the emails across languages, divided into R&D and non-R&D tasks.",
+   "page": 8,
+   "estimand_id": "E40",
+   "task_id": "T2",
+   "arm_id": "T3",
+   "vs_arm_id": "C2",
+   "outcome_id": "O4",
+   "subgroup": "non-R&D in Chinese",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 3"
+   ],
+   "statement": "In Email evaluation study (Study 2), AI Treatment versus Control (No AI) on Creativity, for non-R&D in Chinese.",
+   "check": "page"
+  },
+  {
+   "quote": "In English, AI treatment is associated with a 49% increase in email length (631 normalized characters; p = 0.000).",
+   "page": 6,
+   "estimand_id": "E41",
+   "task_id": "T2",
+   "arm_id": "T3",
+   "vs_arm_id": "C2",
+   "outcome_id": "O5",
+   "subgroup": "English",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Email evaluation study (Study 2), AI Treatment versus Control (No AI) on Email length, for English.",
+   "check": "page"
+  },
+  {
+   "quote": "In Arabic and Chinese, it is associated with increases of 25% (283 normalized characters; p = 0.010) and 46% (532 normalized characters; p = 0.000) in email length, respectively.",
+   "page": 6,
+   "estimand_id": "E42",
+   "task_id": "T2",
+   "arm_id": "T3",
+   "vs_arm_id": "C2",
+   "outcome_id": "O5",
+   "subgroup": "Arabic",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Email evaluation study (Study 2), AI Treatment versus Control (No AI) on Email length, for Arabic.",
+   "check": "page"
+  },
+  {
+   "quote": "In Arabic and Chinese, it is associated with increases of 25% (283 normalized characters; p = 0.010) and 46% (532 normalized characters; p = 0.000) in email length, respectively.",
+   "page": 6,
+   "estimand_id": "E43",
+   "task_id": "T2",
+   "arm_id": "T3",
+   "vs_arm_id": "C2",
+   "outcome_id": "O5",
+   "subgroup": "Chinese",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Email evaluation study (Study 2), AI Treatment versus Control (No AI) on Email length, for Chinese.",
+   "check": "page"
+  },
+  {
+   "quote": "The increase in email length in English is significantly greater than in Arabic (p = 0.034).",
+   "page": 6,
+   "estimand_id": "E44",
+   "task_id": "T2",
+   "arm_id": "T3",
+   "vs_arm_id": "C2",
+   "outcome_id": "O5",
+   "subgroup": "Arabic vs. English",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Email evaluation study (Study 2), AI Treatment versus Control (No AI) on Email length, for Arabic vs. English.",
+   "check": "page"
+  },
+  {
+   "quote": "Figures 2 and 3 separately display the language effects for R&D versus other task types.",
+   "page": 6,
+   "estimand_id": "E45",
+   "task_id": "T2",
+   "arm_id": "T3",
+   "vs_arm_id": "C2",
+   "outcome_id": "O5",
+   "subgroup": "R&D vs. marketing in Arabic",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Email evaluation study (Study 2), AI Treatment versus Control (No AI) on Email length, for R&D vs. marketing in Arabic.",
+   "check": "page"
+  },
+  {
+   "quote": "Figures 2 and 3 separately display the language effects for R&D versus other task types.",
+   "page": 6,
+   "estimand_id": "E46",
+   "task_id": "T2",
+   "arm_id": "T3",
+   "vs_arm_id": "C2",
+   "outcome_id": "O5",
+   "subgroup": "R&D vs. marketing in Chinese",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Email evaluation study (Study 2), AI Treatment versus Control (No AI) on Email length, for R&D vs. marketing in Chinese.",
+   "check": "page"
+  },
+  {
+   "quote": "AI treatment is associated with a 17% increase in the time taken to write emails in English (233 s; p = 0.006).",
+   "page": 6,
+   "estimand_id": "E47",
+   "task_id": "T2",
+   "arm_id": "T3",
+   "vs_arm_id": "C2",
+   "outcome_id": "O6",
+   "subgroup": "English",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Email evaluation study (Study 2), AI Treatment versus Control (No AI) on Time taken, for English.",
+   "check": "page"
+  },
+  {
+   "quote": "However, it did not lead to significant differences in the time taken to write emails in Arabic or Chinese.",
+   "page": 6,
+   "estimand_id": "E48",
+   "task_id": "T2",
+   "arm_id": "T3",
+   "vs_arm_id": "C2",
+   "outcome_id": "O6",
+   "subgroup": "Arabic",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Email evaluation study (Study 2), AI Treatment versus Control (No AI) on Time taken, for Arabic.",
+   "check": "page"
+  },
+  {
+   "quote": "However, it did not lead to significant differences in the time taken to write emails in Arabic or Chinese.",
+   "page": 6,
+   "estimand_id": "E49",
+   "task_id": "T2",
+   "arm_id": "T3",
+   "vs_arm_id": "C2",
+   "outcome_id": "O6",
+   "subgroup": "Chinese",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Email evaluation study (Study 2), AI Treatment versus Control (No AI) on Time taken, for Chinese.",
+   "check": "page"
+  },
+  {
+   "quote": "The increase in time taken due to AI treatment in English is significantly greater than in Arabic or Chinese.",
+   "page": 6,
+   "estimand_id": "E50",
+   "task_id": "T2",
+   "arm_id": "T3",
+   "vs_arm_id": "C2",
+   "outcome_id": "O6",
+   "subgroup": "Arabic vs. English",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Email evaluation study (Study 2), AI Treatment versus Control (No AI) on Time taken, for Arabic vs. English.",
+   "check": "page"
+  },
+  {
+   "quote": "The increase in time taken due to AI treatment in English is significantly greater than in Arabic or Chinese.",
+   "page": 6,
+   "estimand_id": "E51",
+   "task_id": "T2",
+   "arm_id": "T3",
+   "vs_arm_id": "C2",
+   "outcome_id": "O6",
+   "subgroup": "Chinese vs. English",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Email evaluation study (Study 2), AI Treatment versus Control (No AI) on Time taken, for Chinese vs. English.",
+   "check": "page"
+  },
+  {
+   "quote": "AI treatment did not affect participants’ confidence in English, but is associated with 0.33 standard deviations less confidence in Arabic (p = 0.031) and 0.37 standard deviations more confidence in Chinese (p = 0.019).",
+   "page": 6,
+   "estimand_id": "E52",
+   "task_id": "T2",
+   "arm_id": "T3",
+   "vs_arm_id": "C2",
+   "outcome_id": "O7",
+   "subgroup": "English",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Email evaluation study (Study 2), AI Treatment versus Control (No AI) on Confidence, for English.",
+   "check": "page"
+  },
+  {
+   "quote": "AI treatment did not affect participants’ confidence in English, but is associated with 0.33 standard deviations less confidence in Arabic (p = 0.031) and 0.37 standard deviations more confidence in Chinese (p = 0.019).",
+   "page": 6,
+   "estimand_id": "E53",
+   "task_id": "T2",
+   "arm_id": "T3",
+   "vs_arm_id": "C2",
+   "outcome_id": "O7",
+   "subgroup": "Arabic",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Email evaluation study (Study 2), AI Treatment versus Control (No AI) on Confidence, for Arabic.",
+   "check": "page"
+  },
+  {
+   "quote": "AI treatment did not affect participants’ confidence in English, but is associated with 0.33 standard deviations less confidence in Arabic (p = 0.031) and 0.37 standard deviations more confidence in Chinese (p = 0.019).",
+   "page": 6,
+   "estimand_id": "E54",
+   "task_id": "T2",
+   "arm_id": "T3",
+   "vs_arm_id": "C2",
+   "outcome_id": "O7",
+   "subgroup": "Chinese",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Email evaluation study (Study 2), AI Treatment versus Control (No AI) on Confidence, for Chinese.",
+   "check": "page"
+  },
+  {
+   "quote": "AI assistance did not affect participants’ perceived difficulty of the task in English or Arabic but is associated with 0.48 standard deviations less perceived difficulty in Chinese (p = 0.004).",
+   "page": 6,
+   "estimand_id": "E55",
+   "task_id": "T2",
+   "arm_id": "T3",
+   "vs_arm_id": "C2",
+   "outcome_id": "O8",
+   "subgroup": "English",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Email evaluation study (Study 2), AI Treatment versus Control (No AI) on Perceived difficulty, for English.",
+   "check": "page"
+  },
+  {
+   "quote": "AI assistance did not affect participants’ perceived difficulty of the task in English or Arabic but is associated with 0.48 standard deviations less perceived difficulty in Chinese (p = 0.004).",
+   "page": 6,
+   "estimand_id": "E56",
+   "task_id": "T2",
+   "arm_id": "T3",
+   "vs_arm_id": "C2",
+   "outcome_id": "O8",
+   "subgroup": "Arabic",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Email evaluation study (Study 2), AI Treatment versus Control (No AI) on Perceived difficulty, for Arabic.",
+   "check": "page"
+  },
+  {
+   "quote": "AI assistance did not affect participants’ perceived difficulty of the task in English or Arabic but is associated with 0.48 standard deviations less perceived difficulty in Chinese (p = 0.004).",
+   "page": 6,
+   "estimand_id": "E57",
+   "task_id": "T2",
+   "arm_id": "T3",
+   "vs_arm_id": "C2",
+   "outcome_id": "O8",
+   "subgroup": "Chinese",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Email evaluation study (Study 2), AI Treatment versus Control (No AI) on Perceived difficulty, for Chinese.",
+   "check": "page"
+  }
+ ],
+ "estimates": [
+  {
+   "estimate_id": "est_1",
+   "estimand_id": "E1",
+   "role": "main",
+   "why_role": "Reported as the main finding in the text.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 3
+   },
+   "specification": "Main text difference",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "-1.44",
+   "effect_value": -1.44,
+   "effect_type": "regression_coefficient",
+   "effect_units": "standard deviations",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "not_applicable",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "quote": "Compared to English responses (the constant terms represent the ratings), Arabic responses are rated 1.44, 0.36, 0.74, and 1.67 standard deviations lower in Completeness, Relevance, Actionability, and Creativity, respectively.",
+   "page": 3,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_2",
+   "estimand_id": "E2",
+   "role": "main",
+   "why_role": "Reported as the main finding in the text.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 3
+   },
+   "specification": "Main text difference",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "-0.36",
+   "effect_value": -0.36,
+   "effect_type": "regression_coefficient",
+   "effect_units": "standard deviations",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "not_applicable",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "quote": "Compared to English responses (the constant terms represent the ratings), Arabic responses are rated 1.44, 0.36, 0.74, and 1.67 standard deviations lower in Completeness, Relevance, Actionability, and Creativity, respectively.",
+   "page": 3,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_3",
+   "estimand_id": "E3",
+   "role": "main",
+   "why_role": "Reported as the main finding in the text.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 3
+   },
+   "specification": "Main text difference",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "-0.74",
+   "effect_value": -0.74,
+   "effect_type": "regression_coefficient",
+   "effect_units": "standard deviations",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "not_applicable",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "quote": "Compared to English responses (the constant terms represent the ratings), Arabic responses are rated 1.44, 0.36, 0.74, and 1.67 standard deviations lower in Completeness, Relevance, Actionability, and Creativity, respectively.",
+   "page": 3,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_4",
+   "estimand_id": "E4",
+   "role": "main",
+   "why_role": "Reported as the main finding in the text.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 3
+   },
+   "specification": "Main text difference",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "-1.67",
+   "effect_value": -1.67,
+   "effect_type": "regression_coefficient",
+   "effect_units": "standard deviations",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "not_applicable",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "quote": "Compared to English responses (the constant terms represent the ratings), Arabic responses are rated 1.44, 0.36, 0.74, and 1.67 standard deviations lower in Completeness, Relevance, Actionability, and Creativity, respectively.",
+   "page": 3,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_5",
+   "estimand_id": "E5",
+   "role": "main",
+   "why_role": "Reported as the main finding in the text.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 3
+   },
+   "specification": "Main text difference",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": null,
+   "effect_units": null,
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": 0.005,
+   "p_reported": "0.005",
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "not_applicable",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "quote": "Specifically, the gaps between Arabic and English in Completeness (p = 0.005), Actionability (p = 0.000), and Creativity (p = 0.001) are larger for R&D than for the baseline task type (marketing).",
+   "page": 3,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_6",
+   "estimand_id": "E6",
+   "role": "main",
+   "why_role": "Reported as the main finding in the text.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 3
+   },
+   "specification": "Main text difference",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": null,
+   "effect_units": null,
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": 0.0,
+   "p_reported": "0.000",
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "not_applicable",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "quote": "Specifically, the gaps between Arabic and English in Completeness (p = 0.005), Actionability (p = 0.000), and Creativity (p = 0.001) are larger for R&D than for the baseline task type (marketing).",
+   "page": 3,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_7",
+   "estimand_id": "E7",
+   "role": "main",
+   "why_role": "Reported as the main finding in the text.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 3
+   },
+   "specification": "Main text difference",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": null,
+   "effect_units": null,
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": 0.001,
+   "p_reported": "0.001",
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "not_applicable",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "quote": "Specifically, the gaps between Arabic and English in Completeness (p = 0.005), Actionability (p = 0.000), and Creativity (p = 0.001) are larger for R&D than for the baseline task type (marketing).",
+   "page": 3,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_8",
+   "estimand_id": "E8",
+   "role": "main",
+   "why_role": "Reported as the main finding in the text.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 3
+   },
+   "specification": "Main text difference",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "-1.20",
+   "effect_value": -1.2,
+   "effect_type": "regression_coefficient",
+   "effect_units": "standard deviations",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "not_applicable",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "quote": "Similarly, Chinese responses are rated 1.20, 1.74, 1.69, and 1.36 standard deviations lower than English responses along those four dimensions.",
+   "page": 3,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_9",
+   "estimand_id": "E9",
+   "role": "main",
+   "why_role": "Reported as the main finding in the text.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 3
+   },
+   "specification": "Main text difference",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "-1.74",
+   "effect_value": -1.74,
+   "effect_type": "regression_coefficient",
+   "effect_units": "standard deviations",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "not_applicable",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "quote": "Similarly, Chinese responses are rated 1.20, 1.74, 1.69, and 1.36 standard deviations lower than English responses along those four dimensions.",
+   "page": 3,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_10",
+   "estimand_id": "E10",
+   "role": "main",
+   "why_role": "Reported as the main finding in the text.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 3
+   },
+   "specification": "Main text difference",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "-1.69",
+   "effect_value": -1.69,
+   "effect_type": "regression_coefficient",
+   "effect_units": "standard deviations",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "not_applicable",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "quote": "Similarly, Chinese responses are rated 1.20, 1.74, 1.69, and 1.36 standard deviations lower than English responses along those four dimensions.",
+   "page": 3,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_11",
+   "estimand_id": "E11",
+   "role": "main",
+   "why_role": "Reported as the main finding in the text.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 3
+   },
+   "specification": "Main text difference",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "-1.36",
+   "effect_value": -1.36,
+   "effect_type": "regression_coefficient",
+   "effect_units": "standard deviations",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "not_applicable",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "quote": "Similarly, Chinese responses are rated 1.20, 1.74, 1.69, and 1.36 standard deviations lower than English responses along those four dimensions.",
+   "page": 3,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_21",
+   "estimand_id": "E21",
+   "role": "main",
+   "why_role": "Reported as the main finding in the text.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 3
+   },
+   "specification": "Main text difference",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "-0.59",
+   "effect_value": -0.59,
+   "effect_type": "interaction",
+   "effect_units": "standard deviations",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": 0.015,
+   "p_reported": "0.015",
+   "statistic": null,
+   "cluster_level": "participant level",
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": "effect_of_ai",
+   "quote": "However, AI treatment is associated with 0.59 standard deviations less improvement in Actionability (p = 0.015) in Arabic than in English.",
+   "page": 3,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_22",
+   "estimand_id": "E22",
+   "role": "main",
+   "why_role": "Reported as the main finding in the text.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 3
+   },
+   "specification": "Main text difference",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "-0.47",
+   "effect_value": -0.47,
+   "effect_type": "interaction",
+   "effect_units": "standard deviations",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": 0.022,
+   "p_reported": "0.022",
+   "statistic": null,
+   "cluster_level": "participant level",
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": "effect_of_ai",
+   "quote": "It is also associated with 0.47 standard deviations less improvement in Actionability (p = 0.022) and 0.49 standard deviations less Creativity ( p = 0.016) in Chinese than in English.",
+   "page": 3,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_23",
+   "estimand_id": "E23",
+   "role": "main",
+   "why_role": "Reported as the main finding in the text.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 6
+   },
+   "specification": "Main text difference",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": null,
+   "effect_units": null,
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": 0.053,
+   "p_reported": "0.053",
+   "statistic": null,
+   "cluster_level": "participant level",
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "quote": "SI Table S13 shows that, compared to participants in the baseline task type (marketing), participants who were asked to write an R&D-related email were especially likely to produce emails that were less actionable in Arabic ( p = 0.053), less creative in Chinese ( p = 0.025), and shorter in both languages ( p = 0.037 and 0.020).",
+   "page": 6,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_33",
+   "estimand_id": "E33",
+   "role": "main",
+   "why_role": "Reported as the main finding in the text.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 3
+   },
+   "specification": "Main text difference",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "-0.49",
+   "effect_value": -0.49,
+   "effect_type": "interaction",
+   "effect_units": "standard deviations",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": 0.016,
+   "p_reported": "0.016",
+   "statistic": null,
+   "cluster_level": "participant level",
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": "effect_of_ai",
+   "quote": "It is also associated with 0.47 standard deviations less improvement in Actionability (p = 0.022) and 0.49 standard deviations less Creativity ( p = 0.016) in Chinese than in English.",
+   "page": 3,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_34",
+   "estimand_id": "E34",
+   "role": "main",
+   "why_role": "Reported as the main finding in the text.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 6
+   },
+   "specification": "Main text difference",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": null,
+   "effect_units": null,
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": 0.025,
+   "p_reported": "0.025",
+   "statistic": null,
+   "cluster_level": "participant level",
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "quote": "SI Table S13 shows that, compared to participants in the baseline task type (marketing), participants who were asked to write an R&D-related email were especially likely to produce emails that were less actionable in Arabic ( p = 0.053), less creative in Chinese ( p = 0.025), and shorter in both languages ( p = 0.037 and 0.020).",
+   "page": 6,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_41",
+   "estimand_id": "E41",
+   "role": "main",
+   "why_role": "Reported as the main finding in the text.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 6
+   },
+   "specification": "Main text difference",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "49",
+   "effect_value": 49.0,
+   "effect_type": "percent_change",
+   "effect_units": "percent",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": 0.0,
+   "p_reported": "0.000",
+   "statistic": null,
+   "cluster_level": "participant level",
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": "effect_of_ai",
+   "quote": "In English, AI treatment is associated with a 49% increase in email length (631 normalized characters; p = 0.000).",
+   "page": 6,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_42",
+   "estimand_id": "E42",
+   "role": "main",
+   "why_role": "Reported as the main finding in the text.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 6
+   },
+   "specification": "Main text difference",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "25",
+   "effect_value": 25.0,
+   "effect_type": "percent_change",
+   "effect_units": "percent",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": 0.01,
+   "p_reported": "0.010",
+   "statistic": null,
+   "cluster_level": "participant level",
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": "effect_of_ai",
+   "quote": "In Arabic and Chinese, it is associated with increases of 25% (283 normalized characters; p = 0.010) and 46% (532 normalized characters; p = 0.000) in email length, respectively.",
+   "page": 6,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_43",
+   "estimand_id": "E43",
+   "role": "main",
+   "why_role": "Reported as the main finding in the text.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 6
+   },
+   "specification": "Main text difference",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "46",
+   "effect_value": 46.0,
+   "effect_type": "percent_change",
+   "effect_units": "percent",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": 0.0,
+   "p_reported": "0.000",
+   "statistic": null,
+   "cluster_level": "participant level",
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": "effect_of_ai",
+   "quote": "In Arabic and Chinese, it is associated with increases of 25% (283 normalized characters; p = 0.010) and 46% (532 normalized characters; p = 0.000) in email length, respectively.",
+   "page": 6,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_44",
+   "estimand_id": "E44",
+   "role": "main",
+   "why_role": "Reported as the main finding in the text.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 6
+   },
+   "specification": "Main text difference",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": null,
+   "effect_units": null,
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": 0.034,
+   "p_reported": "0.034",
+   "statistic": null,
+   "cluster_level": "participant level",
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "quote": "The increase in email length in English is significantly greater than in Arabic (p = 0.034).",
+   "page": 6,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_45",
+   "estimand_id": "E45",
+   "role": "main",
+   "why_role": "Reported as the main finding in the text.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 6
+   },
+   "specification": "Main text difference",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": null,
+   "effect_units": null,
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": 0.037,
+   "p_reported": "0.037",
+   "statistic": null,
+   "cluster_level": "participant level",
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "quote": "SI Table S13 shows that, compared to participants in the baseline task type (marketing), participants who were asked to write an R&D-related email were especially likely to produce emails that were less actionable in Arabic ( p = 0.053), less creative in Chinese ( p = 0.025), and shorter in both languages ( p = 0.037 and 0.020).",
+   "page": 6,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_46",
+   "estimand_id": "E46",
+   "role": "main",
+   "why_role": "Reported as the main finding in the text.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 6
+   },
+   "specification": "Main text difference",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": null,
+   "effect_units": null,
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": 0.02,
+   "p_reported": "0.020",
+   "statistic": null,
+   "cluster_level": "participant level",
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "quote": "SI Table S13 shows that, compared to participants in the baseline task type (marketing), participants who were asked to write an R&D-related email were especially likely to produce emails that were less actionable in Arabic ( p = 0.053), less creative in Chinese ( p = 0.025), and shorter in both languages ( p = 0.037 and 0.020).",
+   "page": 6,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_47",
+   "estimand_id": "E47",
+   "role": "main",
+   "why_role": "Reported as the main finding in the text.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 6
+   },
+   "specification": "Main text difference",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "17",
+   "effect_value": 17.0,
+   "effect_type": "percent_change",
+   "effect_units": "percent",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": 0.006,
+   "p_reported": "0.006",
+   "statistic": null,
+   "cluster_level": "participant level",
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": "effect_of_ai",
+   "quote": "SI Fig. S5 and Table S10 show that AI treatment is associated with a 17% increase in the time taken to write emails in English (233 s; p = 0.006).",
+   "page": 6,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_53",
+   "estimand_id": "E53",
+   "role": "main",
+   "why_role": "Reported as the main finding in the text.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 6
+   },
+   "specification": "Main text difference",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "-0.33",
+   "effect_value": -0.33,
+   "effect_type": "regression_coefficient",
+   "effect_units": "standard deviations",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": 0.031,
+   "p_reported": "0.031",
+   "statistic": null,
+   "cluster_level": "participant level",
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": "effect_of_ai",
+   "quote": "AI treatment did not affect participants’ confidence in English, but is associated with 0.33 standard deviations less confidence in Arabic (p = 0.031) and 0.37 standard deviations more confidence in Chinese (p = 0.019).",
+   "page": 6,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_54",
+   "estimand_id": "E54",
+   "role": "main",
+   "why_role": "Reported as the main finding in the text.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 6
+   },
+   "specification": "Main text difference",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "0.37",
+   "effect_value": 0.37,
+   "effect_type": "regression_coefficient",
+   "effect_units": "standard deviations",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": 0.019,
+   "p_reported": "0.019",
+   "statistic": null,
+   "cluster_level": "participant level",
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": "effect_of_ai",
+   "quote": "AI treatment did not affect participants’ confidence in English, but is associated with 0.33 standard deviations less confidence in Arabic (p = 0.031) and 0.37 standard deviations more confidence in Chinese (p = 0.019).",
+   "page": 6,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_57",
+   "estimand_id": "E57",
+   "role": "main",
+   "why_role": "Reported as the main finding in the text.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 6
+   },
+   "specification": "Main text difference",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "-0.48",
+   "effect_value": -0.48,
+   "effect_type": "regression_coefficient",
+   "effect_units": "standard deviations",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": 0.004,
+   "p_reported": "0.004",
+   "statistic": null,
+   "cluster_level": "participant level",
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": "effect_of_ai",
+   "quote": "SI Fig. S7 and Table S12 show that AI assistance did not affect participants’ perceived difficulty of the task in English or Arabic but is associated with 0.48 standard deviations less perceived difficulty in Chinese (p = 0.004).",
+   "page": 6,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  }
+ ],
+ "units": [
+  {
+   "id": "U1",
+   "task": "T1",
+   "category": "productivity_quality",
+   "arm_pairs": [
+    [
+     "T1",
+     "C"
+    ],
+    [
+     "T2",
+     "C"
+    ]
+   ],
+   "outcomes": [
+    "O1",
+    "O2",
+    "O3",
+    "O4"
+   ],
+   "estimands": [
+    "E1",
+    "E2",
+    "E3",
+    "E4",
+    "E5",
+    "E6",
+    "E7",
+    "E8",
+    "E9",
+    "E10",
+    "E11"
+   ],
+   "estimates": [
+    "est_1",
+    "est_2",
+    "est_3",
+    "est_4",
+    "est_5",
+    "est_6",
+    "est_7",
+    "est_8",
+    "est_9",
+    "est_10",
+    "est_11"
+   ],
+   "attributes": {
+    "level": "other",
+    "unit_size": null,
+    "level_quote": "ChatGPT-4 was then used to generate responses to each prompt in all three languages, resulting in 600 AI-generated responses (200 prompts × 3 languages).",
+    "level_page": 2,
+    "level_check": "page",
+    "study_unit_of_analysis": "individual",
+    "measured_on": [
+     "output"
+    ],
+    "estimand_types": [
+     "None"
+    ],
+    "contrast_types": [
+     "ai_variant",
+     "interaction"
+    ],
+    "cluster_levels": [],
+    "arms": [
+     {
+      "arm_id": "C",
+      "label": "English AI responses",
+      "is_reference": true,
+      "ai_model": "ChatGPT-4",
+      "ai_role": "ai_only",
+      "is_agentic": false,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "other",
+      "sample_expertise": "not_applicable",
+      "sample_population": "ChatGPT-4",
+      "n_arm": null
+     },
+     {
+      "arm_id": "T1",
+      "label": "Arabic AI responses",
+      "is_reference": false,
+      "ai_model": "ChatGPT-4",
+      "ai_role": "ai_only",
+      "is_agentic": false,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "other",
+      "sample_expertise": "not_applicable",
+      "sample_population": "ChatGPT-4",
+      "n_arm": null
+     },
+     {
+      "arm_id": "T2",
+      "label": "Chinese AI responses",
+      "is_reference": false,
+      "ai_model": "ChatGPT-4",
+      "ai_role": "ai_only",
+      "is_agentic": false,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "other",
+      "sample_expertise": "not_applicable",
+      "sample_population": "ChatGPT-4",
+      "n_arm": null
+     }
+    ]
+   }
+  },
+  {
+   "id": "U2",
+   "task": "T2",
+   "category": "productivity_quality",
+   "arm_pairs": [
+    [
+     "T3",
+     "C2"
+    ]
+   ],
+   "outcomes": [
+    "O1",
+    "O2",
+    "O3",
+    "O4"
+   ],
+   "estimands": [
+    "E12",
+    "E13",
+    "E14",
+    "E15",
+    "E16",
+    "E17",
+    "E18",
+    "E19",
+    "E20",
+    "E21",
+    "E22",
+    "E23",
+    "E24",
+    "E25",
+    "E26",
+    "E27",
+    "E28",
+    "E29",
+    "E30",
+    "E31",
+    "E32",
+    "E33",
+    "E34",
+    "E35",
+    "E36",
+    "E37",
+    "E38",
+    "E39",
+    "E40"
+   ],
+   "estimates": [
+    "est_21",
+    "est_22",
+    "est_23",
+    "est_33",
+    "est_34"
+   ],
+   "attributes": {
+    "level": "individual",
+    "unit_size": null,
+    "level_quote": "Specifically, a preregistered experiment was implemented, which involved 480 human participants (160 per language) proficient in English, Arabic, or Chinese.",
+    "level_page": 2,
+    "level_check": "page",
+    "study_unit_of_analysis": "individual",
+    "measured_on": [
+     "output"
+    ],
+    "estimand_types": [
+     "None"
+    ],
+    "contrast_types": [
+     "ai_vs_no_ai",
+     "interaction"
+    ],
+    "cluster_levels": [
+     "participant level"
+    ],
+    "arms": [
+     {
+      "arm_id": "C2",
+      "label": "Control (No AI)",
+      "is_reference": true,
+      "ai_model": null,
+      "ai_role": "none",
+      "is_agentic": null,
+      "ai_measure": null,
+      "sample_population_type": "general_population",
+      "sample_expertise": "not_stated",
+      "sample_population": "human participants proficient in English, Arabic, or Chinese",
+      "n_arm": 240
+     },
+     {
+      "arm_id": "T3",
+      "label": "AI Treatment",
+      "is_reference": false,
+      "ai_model": "ChatGPT-4",
+      "ai_role": "other",
+      "is_agentic": false,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "general_population",
+      "sample_expertise": "not_stated",
+      "sample_population": "human participants proficient in English, Arabic, or Chinese",
+      "n_arm": 240
+     }
+    ]
+   }
+  },
+  {
+   "id": "U3",
+   "task": "T2",
+   "category": "productivity_time",
+   "arm_pairs": [
+    [
+     "T3",
+     "C2"
+    ]
+   ],
+   "outcomes": [
+    "O5",
+    "O6"
+   ],
+   "estimands": [
+    "E41",
+    "E42",
+    "E43",
+    "E44",
+    "E45",
+    "E46",
+    "E47",
+    "E48",
+    "E49",
+    "E50",
+    "E51"
+   ],
+   "estimates": [
+    "est_41",
+    "est_42",
+    "est_43",
+    "est_44",
+    "est_45",
+    "est_46",
+    "est_47"
+   ],
+   "attributes": {
+    "level": "individual",
+    "unit_size": null,
+    "level_quote": "The effects of the AI treatment on participants’ productivity (measured by email length and time taken), perceptions (confidence and perceived difficulty of their task), and email quality were compared across the three language groups.",
+    "level_page": 2,
+    "level_check": "page",
+    "study_unit_of_analysis": "individual",
+    "measured_on": [
+     "output",
+     "worker"
+    ],
+    "estimand_types": [
+     "None"
+    ],
+    "contrast_types": [
+     "ai_vs_no_ai",
+     "interaction"
+    ],
+    "cluster_levels": [
+     "participant level"
+    ],
+    "arms": [
+     {
+      "arm_id": "C2",
+      "label": "Control (No AI)",
+      "is_reference": true,
+      "ai_model": null,
+      "ai_role": "none",
+      "is_agentic": null,
+      "ai_measure": null,
+      "sample_population_type": "general_population",
+      "sample_expertise": "not_stated",
+      "sample_population": "human participants proficient in English, Arabic, or Chinese",
+      "n_arm": 240
+     },
+     {
+      "arm_id": "T3",
+      "label": "AI Treatment",
+      "is_reference": false,
+      "ai_model": "ChatGPT-4",
+      "ai_role": "other",
+      "is_agentic": false,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "general_population",
+      "sample_expertise": "not_stated",
+      "sample_population": "human participants proficient in English, Arabic, or Chinese",
+      "n_arm": 240
+     }
+    ]
+   }
+  },
+  {
+   "id": "U4",
+   "task": "T2",
+   "category": "secondary_outcome",
+   "arm_pairs": [
+    [
+     "T3",
+     "C2"
+    ]
+   ],
+   "outcomes": [
+    "O7",
+    "O8"
+   ],
+   "estimands": [
+    "E52",
+    "E53",
+    "E54",
+    "E55",
+    "E56",
+    "E57"
+   ],
+   "estimates": [
+    "est_53",
+    "est_54",
+    "est_57"
+   ],
+   "attributes": {
+    "level": "individual",
+    "unit_size": null,
+    "level_quote": "The effects of the AI treatment on participants’ productivity (measured by email length and time taken), perceptions (confidence and perceived difficulty of their task), and email quality were compared across the three language groups.",
+    "level_page": 2,
+    "level_check": "page",
+    "study_unit_of_analysis": "individual",
+    "measured_on": [
+     "worker"
+    ],
+    "estimand_types": [
+     "None"
+    ],
+    "contrast_types": [
+     "ai_vs_no_ai"
+    ],
+    "cluster_levels": [
+     "participant level"
+    ],
+    "arms": [
+     {
+      "arm_id": "C2",
+      "label": "Control (No AI)",
+      "is_reference": true,
+      "ai_model": null,
+      "ai_role": "none",
+      "is_agentic": null,
+      "ai_measure": null,
+      "sample_population_type": "general_population",
+      "sample_expertise": "not_stated",
+      "sample_population": "human participants proficient in English, Arabic, or Chinese",
+      "n_arm": 240
+     },
+     {
+      "arm_id": "T3",
+      "label": "AI Treatment",
+      "is_reference": false,
+      "ai_model": "ChatGPT-4",
+      "ai_role": "other",
+      "is_agentic": false,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "general_population",
+      "sample_expertise": "not_stated",
+      "sample_population": "human participants proficient in English, Arabic, or Chinese",
+      "n_arm": 240
+     }
+    ]
+   }
+  }
+ ],
+ "task_evidence": {
+  "T1": [
+   {
+    "chunk": "P8",
+    "page": 2,
+    "text": "It hypothesizes that human workers might benefit less (in terms of work quality and productivity) from AI-generated output in non-English settings than in English settings. In turn, workers in non-English settings may feel less confident about their work output and about AI usage than those in English settings due to a comparative lack of quality in the AI-generated input and a lack of perceived quality in work output. To answer this question, which is of global importance, this paper conducts two studies. Study 1 (the content evaluation study) evaluates the quality of AI-generated responses to common business issues in English, Arabic, and Chinese.",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 103
+   },
+   {
+    "chunk": "P9",
+    "page": 2,
+    "text": "Study 2 (the email evaluation study) is an experiment involving three groups of human participants (English-speaking, Arabic-speaking, and Chinese-speaking) writing emails to address business issues. In Study 2, the participants write the emails with and without the help of AI-generated responses derived from Study 1. ChatGPT-4 was used to generate 600 responses to 200 typical business issues (three responses per language) in Study 1. In Study 2, 240 participants were shown an AI-generated response in one of three languages to help them write the business email, while 240 other participants were not shown any AI-generated response for the task.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "resources_context"
+    ],
+    "words": 99
+   },
+   {
+    "chunk": "P11",
+    "page": 2,
+    "text": "First, Study 1 evaluates AI-generated content. Specifically, ChatGPT-4 was used to generated responses to a diverse set of 200 prompts related to common business issues in marketing, customer service, human resources, and R&D. These prompts were carefully designed to cover a wide range of real-world scenarios and were translated into English, Arabic, and Chinese. ChatGPT-4 was then used to generate responses to each prompt in all three languages, resulting in 600 AI-generated responses (200 prompts × 3 languages). To evaluate the quality of these responses, a team of six native speakers (two for each language) with prior experience in the relevant business domains were recruited.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "knowledge_education",
+     "resources_context"
+    ],
+    "words": 105
+   },
+   {
+    "chunk": "P12",
+    "page": 2,
+    "text": "The evaluators underwent a rigorous two-week training program to consistently understand the evaluation criteria, which included four dimensions: Completeness, Relevance, Actionability, and Creativity. Each evaluator assessed the 200 responses in their native language, providing ratings for the four dimensions. Second, Study 2 evaluates human-written emails based on the AI-generated content (JHU Homewood IRB: #HIRB00018667). Specifically, a preregistered experiment was implemented, which involved 480 human participants (160 per language) proficient in English, Arabic, or Chinese. The research was performed in accordance with IRB guidelines, and informed consent was obtained from all participants.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "knowledge_education",
+     "goal_path_specification",
+     "interdependence"
+    ],
+    "words": 91
+   },
+   {
+    "chunk": "P15",
+    "page": 3,
+    "text": "the content instead of on culture- or language-specific elements such as email formats or level of politeness. SI Section B3.2 provides detailed information on the dimensions. Simply put, a complete email offers a large amount of information and the underlying rationales for its recommendations; a relevant email is highly topical and relates to the most critical aspects of a business issue; an actionable email offers clear solutions toward resolving a business issue and gives examples as action steps; and a creative email contains multiple suggestions that lie outside the creative repertoire of the average manager.",
+    "found": true,
+    "informs": [
+     "goal_path_specification"
+    ],
+    "words": 95
+   }
+  ],
+  "T2": [
+   {
+    "chunk": "P9",
+    "page": 2,
+    "text": "Study 2 (the email evaluation study) is an experiment involving three groups of human participants (English-speaking, Arabic-speaking, and Chinese-speaking) writing emails to address business issues. In Study 2, the participants write the emails with and without the help of AI-generated responses derived from Study 1. ChatGPT-4 was used to generate 600 responses to 200 typical business issues (three responses per language) in Study 1. In Study 2, 240 participants were shown an AI-generated response in one of three languages to help them write the business email, while 240 other participants were not shown any AI-generated response for the task.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "resources_context"
+    ],
+    "words": 99
+   },
+   {
+    "chunk": "P10",
+    "page": 2,
+    "text": "For the treated participants, the AI-generated responses were presented as text directly under the task instruction. SI (Supplementary Information) B1.3 provides some examples. The Methods section at the end of the paper and the SI Section A describe the methodology in detail. SI Fig. S1 presents the experimental design in a diagram. SI B3.1 and B4.1 document the demographics of the evaluators in the two studies. SI Tables S3 and S4 document the demographics of the human participants in the email-writing tasks in Study 2. Methods The methodology consists of two parts.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "resources_context"
+    ],
+    "words": 92
+   },
+   {
+    "chunk": "P12",
+    "page": 2,
+    "text": "The evaluators underwent a rigorous two-week training program to consistently understand the evaluation criteria, which included four dimensions: Completeness, Relevance, Actionability, and Creativity. Each evaluator assessed the 200 responses in their native language, providing ratings for the four dimensions. Second, Study 2 evaluates human-written emails based on the AI-generated content (JHU Homewood IRB: #HIRB00018667). Specifically, a preregistered experiment was implemented, which involved 480 human participants (160 per language) proficient in English, Arabic, or Chinese. The research was performed in accordance with IRB guidelines, and informed consent was obtained from all participants.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "knowledge_education"
+    ],
+    "words": 91
+   },
+   {
+    "chunk": "P13",
+    "page": 2,
+    "text": "The participants were randomly assigned to either a treatment group, wherein they were provided with AI-generated content to assist their writing of an email to address a hypothetical business issue; or a control group, wherein they were instructed to write the email like they would in a typical work setting and without using any AI-generated content for assistance. For an effect size of 0.3 on a 5-point Likert scale with a standard deviation of 0.7, obtaining a type-I error rate of 0.05 with a power of 0.8 would require 68 participants in a treatment or control group.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "resources_context"
+    ],
+    "words": 97
+   },
+   {
+    "chunk": "P14",
+    "page": 2,
+    "text": "The business issues belonged to four task types: marketing, customer service, human resources, and R&D. The effects of the AI treatment on participants’ productivity (measured by email length and time taken), perceptions (confidence and perceived difficulty of their task), and email quality were compared across the three language groups. To evaluate email quality, six evaluators were trained to rate the quality of the emails along the same four dimensions as in Study 1 (i.e., Completeness, Relevance, Actionability, Creativity). They were trained to focus on",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "knowledge_education",
+     "goal_path_specification"
+    ],
+    "words": 84
+   },
+   {
+    "chunk": "P15",
+    "page": 3,
+    "text": "the content instead of on culture- or language-specific elements such as email formats or level of politeness. SI Section B3.2 provides detailed information on the dimensions. Simply put, a complete email offers a large amount of information and the underlying rationales for its recommendations; a relevant email is highly topical and relates to the most critical aspects of a business issue; an actionable email offers clear solutions toward resolving a business issue and gives examples as action steps; and a creative email contains multiple suggestions that lie outside the creative repertoire of the average manager.",
+    "found": true,
+    "informs": [
+     "goal_path_specification"
+    ],
+    "words": 95
+   },
+   {
+    "chunk": "P16",
+    "page": 3,
+    "text": "The sample includes all responses that passed the attention check and in which participants took more than the 15-minute suggested time. SI Section A describes the research design and materials in greater detail. The experimental protocol was exempted and approved by the Johns Hopkins University Homewood Internal Review Board and pre-registered on Open Science Framework at: https://osf.io/u7s2g. The experiment was performed in accordance with relevant guidelines and regulations. Statistical analysis Study 2 seeks to experimentally examine (1) AI treatment effects on outcome variables across languages and (2) the interaction effects of relevant variables (e.g., task type, AI experience).",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "resources_context"
+    ],
+    "words": 98
+   },
+   {
+    "chunk": "P30",
+    "page": 6,
+    "text": "I explore this further in the discussion section. Task types (Study 2) This research studies how cross-lingual AI treatment effects vary across tasks. It focuses on four tasks: marketing, customer service, human resources, and R&D. The first three tasks pertain to common tasks in most business settings. The last task type (R&D) asks participants to resolve issues related to the research and development of new technologies and products—topics that are likely less known to the participants and require more AI assistance. SI Table S13 shows that, compared to participants in the baseline task type (marketing), participants who were asked to write an R&D-related email were especially likely to produce emails that were less actionable in Arabic ( p = 0.053), less creative in Chinese ( p = 0.025), and shorter in both languages ( p = 0.037 and 0.020).",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "knowledge_education",
+     "goal_path_specification"
+    ],
+    "words": 139
+   }
+  ]
+ },
+ "appendix": {
+  "in_pdf": false,
+  "referenced": true,
+  "pointers": [
+   {
+    "id": "X1",
+    "page": 2,
+    "text": "SI (Supplementary Information) B1.3 provides some examples.",
+    "unit_ids": [
+     "U2",
+     "U3",
+     "U4"
+    ],
+    "may_hold": "examples of task instructions and AI-generated responses"
+   },
+   {
+    "id": "X2",
+    "page": 10,
+    "text": "Additional information Supplementary Information The online version contains supplementary material available at h t t p s : / / d o i . o r g / 1 0 .",
+    "unit_ids": [
+     "U1",
+     "U2",
+     "U3",
+     "U4"
+    ],
+    "may_hold": "supplementary material"
+   }
+  ]
+ },
+ "abstract": {
+  "source": "pdf",
+  "how": "head",
+  "page": 1,
+  "lines": [
+   5,
+   19
+  ],
+  "text": "Artificial intelligence (AI) technologies, especially large language models (LLMs), have permeated human work around the globe, but how effective is workers’ usage and application of AI-generated  content across language settings? This research examines the quality of (1) AI-generated business  recommendations in English, Arabic, and Chinese and (2) business emails written by human  participants in those languages. In Study 1, trained evaluators rated the quality of AI-generated  content. Study 2 is a randomized experiment in which 480 human participants (160 in each language  setting) wrote emails to address business issues, with or without the help of AI-generated content.  Trained evaluators then rated the quality of those emails. This research finds that the AI-generated  responses were of lower quality in Arabic and Chinese than in English. Importantly, human participants’  usage of AI-generated contentin email-writing was associated with less actionable and less creative  work output in Arabic and Chinese than in English. Non-English participants were particularly  disadvantaged when dealing with more technical work tasks (e.g., tasks related to scientific discovery  or product design). These findings underscore the need for more language-inclusive LLMs to support  workers worldwide, as current technologies may inadvertently widen the productivity gap between  English and non-English speakers, particularly in more technical domains."
+ },
+ "abstract_sentences": [
+  {
+   "id": "A1",
+   "page": 1,
+   "text": "Artificial intelligence (AI) technologies, especially large language models (LLMs), have permeated human work around the globe, but how effective is workers’ usage and application of AI-generated content across language settings?",
+   "kind": "background",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A2",
+   "page": 1,
+   "text": "This research examines the quality of (1) AI-generated business recommendations in English, Arabic, and Chinese and (2) business emails written by human participants in those languages.",
+   "kind": "method",
+   "numbers": [
+    "1",
+    "2"
+   ],
+   "has_number": true,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A3",
+   "page": 1,
+   "text": "In Study 1, trained evaluators rated the quality of AI-generated content.",
+   "kind": "method",
+   "numbers": [
+    "1"
+   ],
+   "has_number": true,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A4",
+   "page": 1,
+   "text": "Study 2 is a randomized experiment in which 480 human participants (160 in each language setting) wrote emails to address business issues, with or without the help of AI-generated content.",
+   "kind": "method",
+   "numbers": [
+    "2",
+    "480",
+    "160"
+   ],
+   "has_number": true,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A5",
+   "page": 1,
+   "text": "Trained evaluators then rated the quality of those emails.",
+   "kind": "method",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A6",
+   "page": 1,
+   "text": "This research finds that the AI-generated responses were of lower quality in Arabic and Chinese than in English.",
+   "kind": "result",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [
+    "est_1",
+    "est_2",
+    "est_3",
+    "est_4",
+    "est_8",
+    "est_9",
+    "est_10",
+    "est_11"
+   ],
+   "coverage": "consistent",
+   "why": null,
+   "number_checks": [],
+   "unknown_estimate_ids": [],
+   "from_estimands": [],
+   "numbers_found": null,
+   "flag": null
+  },
+  {
+   "id": "A7",
+   "page": 1,
+   "text": "Importantly, human participants’ usage of AI-generated contentin email-writing was associated with less actionable and less creative work output in Arabic and Chinese than in English.",
+   "kind": "result",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [
+    "est_21",
+    "est_22",
+    "est_33"
+   ],
+   "coverage": "partial",
+   "why": "the record lacks an estimate for the difference in the effect of AI on creativity between Arabic and English participants",
+   "number_checks": [],
+   "unknown_estimate_ids": [],
+   "from_estimands": [],
+   "numbers_found": null,
+   "flag": null
+  },
+  {
+   "id": "A8",
+   "page": 1,
+   "text": "Non-English participants were particularly disadvantaged when dealing with more technical work tasks (e.g., tasks related to scientific discovery or product design).",
+   "kind": "result",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [
+    "est_23",
+    "est_34",
+    "est_45",
+    "est_46"
+   ],
+   "coverage": "partial",
+   "why": "the supporting estimates for the differences between technical (R&D) and non-technical (marketing) tasks only report p-values, lacking the direction and size of the effect to confirm the disadvantage",
+   "number_checks": [],
+   "unknown_estimate_ids": [],
+   "from_estimands": [],
+   "numbers_found": null,
+   "flag": null
+  },
+  {
+   "id": "A9",
+   "page": 1,
+   "text": "These findings underscore the need for more language-inclusive LLMs to support workers worldwide, as current technologies may inadvertently widen the productivity gap between English and non-English speakers, particularly in more technical domains.",
+   "kind": "implication",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  }
+ ],
+ "atomic_claims": [
+  {
+   "id": "c1",
+   "sentence_id": "A6",
+   "statement": "The output quality of AI-generated responses in the content evaluation task was lower in Arabic and Chinese than in English.",
+   "unit_id": "U1",
+   "number": null,
+   "direction": "worse",
+   "subgroup_or_horizon": null,
+   "intro_ids": [
+    "I9",
+    "I15",
+    "I27"
+   ],
+   "conclusion_ids": [
+    "D6"
+   ],
+   "source": "abstract",
+   "intro": [
+    {
+     "id": "I9",
+     "page": 1,
+     "text": "This disparity could result in richer, more useful, and more nuanced LLM output in English than in other languages, keeping the input/requests equal."
+    },
+    {
+     "id": "I15",
+     "page": 2,
+     "text": "If there are no popular, Arabic-focused models, Arabic speakers likely have to use English-focused models that produce lower-quality output in Arabic."
+    },
+    {
+     "id": "I27",
+     "page": 2,
+     "text": "It hypothesizes that human workers might benefit less (in terms of work quality and productivity) from AI-generated output in non-English settings than in English settings."
+    }
+   ],
+   "conclusion": [
+    {
+     "id": "D6",
+     "page": 6,
+     "text": "First, AI-generated content in Arabic and Chinese was rated as less complete, relevant, actionable, and creative than English content."
+    }
+   ],
+   "numbers_in_restatements": []
+  },
+  {
+   "id": "c2",
+   "sentence_id": "A7",
+   "statement": "The effect of using AI-generated content on the actionability and creativity of work output in the email evaluation task was worse for Arabic and Chinese participants compared to English participants.",
+   "unit_id": "U2",
+   "number": null,
+   "direction": "worse",
+   "subgroup_or_horizon": null,
+   "intro_ids": [
+    "I27"
+   ],
+   "conclusion_ids": [
+    "D7",
+    "D14",
+    "D48",
+    "D49"
+   ],
+   "source": "abstract",
+   "intro": [
+    {
+     "id": "I27",
+     "page": 2,
+     "text": "It hypothesizes that human workers might benefit less (in terms of work quality and productivity) from AI-generated output in non-English settings than in English settings."
+    }
+   ],
+   "conclusion": [
+    {
+     "id": "D7",
+     "page": 6,
+     "text": "Second, relative to English, providing AI-generated content to human participants in Arabic and Chinese was associated with less actionable and less creative work output (i.e., emails they wrote to address work-related issues)."
+    },
+    {
+     "id": "D14",
+     "page": 6,
+     "text": "When AI-generated content is less actionable or creative in non-English languages, it may hinder non-English speakers’ ability to fully capture AI’s productivity benefits compared to English speakers."
+    },
+    {
+     "id": "D48",
+     "page": 9,
+     "text": "Through two studies evaluating AI-generated responses (Study 1) and their impact on human work output (Study 2), this research demonstrates that non-English speakers experience diminished productivity gains: AI assistance in Arabic and Chinese led to less actionable and creative emails, with those disadvantages becoming especially pronounced in technical tasks like R&D. These findings underscore two key contributions."
+    },
+    {
+     "id": "D49",
+     "page": 9,
+     "text": "First, while many around the world are championing the potential of AI to level the playing field for less advantaged worker populations, this research exposes how crosslingual differences in AI utilization may exacerbate productivity gaps between human work, especially in terms of the actionability and creativity in work tasks."
+    }
+   ],
+   "numbers_in_restatements": [
+    "1",
+    "2",
+    "two"
+   ]
+  },
+  {
+   "id": "c3",
+   "sentence_id": "A8",
+   "statement": "The disadvantage for non-English participants regarding the quality of their AI-assisted work output was particularly pronounced for more technical work tasks.",
+   "unit_id": "U2",
+   "number": null,
+   "direction": "worse",
+   "subgroup_or_horizon": "more technical work tasks",
+   "intro_ids": [
+    "I24",
+    "I25"
+   ],
+   "conclusion_ids": [
+    "D10",
+    "D21",
+    "D48",
+    "D50"
+   ],
+   "source": "abstract",
+   "intro": [
+    {
+     "id": "I24",
+     "page": 2,
+     "text": "Additionally, it is unclear where (e.g., for what types of work tasks) AI-generated content create the biggest differences across languages."
+    },
+    {
+     "id": "I25",
+     "page": 2,
+     "text": "For instance, using the same AI-generated content in English might generate better work output than using it in Vietnamese when the task involves creating marketing materials, but not when it involves resolving customer disputes."
+    }
+   ],
+   "conclusion": [
+    {
+     "id": "D10",
+     "page": 6,
+     "text": "Fourth, the evaluations of both AI-generated content and human-written emails show that ChatGPT-4 fared especially poorly in Arabic and Chinese relative to English when it involved R&D tasks (e.g., development of better product technologies)."
+    },
+    {
+     "id": "D21",
+     "page": 6,
+     "text": "Additionally, it is notable that R&D-related emails were rated particularly low with AI treatment regarding its Actionability and Creativity."
+    },
+    {
+     "id": "D48",
+     "page": 9,
+     "text": "Through two studies evaluating AI-generated responses (Study 1) and their impact on human work output (Study 2), this research demonstrates that non-English speakers experience diminished productivity gains: AI assistance in Arabic and Chinese led to less actionable and creative emails, with those disadvantages becoming especially pronounced in technical tasks like R&D. These findings underscore two key contributions."
+    },
+    {
+     "id": "D50",
+     "page": 9,
+     "text": "Second, it calls for linguistically inclusive AI models to enhance the distribution of AI-driven benefits in workplaces around the globe, especially related to more technical work tasks."
+    }
+   ],
+   "numbers_in_restatements": [
+    "1",
+    "2",
+    "4",
+    "two"
+   ]
+  },
+  {
+   "id": "d1",
+   "sentence_id": "D9",
+   "statement": "Chinese speakers were substantially more confident about their AI-assisted work than English or Arabic speakers.",
+   "unit_id": "U4",
+   "number": null,
+   "direction": "better",
+   "subgroup_or_horizon": "Chinese speakers",
+   "intro_ids": [
+    "I28"
+   ],
+   "conclusion_ids": [
+    "D8",
+    "D16",
+    "D17",
+    "D18",
+    "D19"
+   ],
+   "source": "discussion",
+   "intro": [
+    {
+     "id": "I28",
+     "page": 2,
+     "text": "In turn, workers in non-English settings may feel less confident about their work output and about AI usage than those in English settings due to a comparative lack of quality in the AI-generated input and a lack of perceived quality in work output."
+    }
+   ],
+   "conclusion": [
+    {
+     "id": "D8",
+     "page": 6,
+     "text": "Third, there was significant cross-lingual variation in how participants perceived and trusted AI."
+    },
+    {
+     "id": "D16",
+     "page": 6,
+     "text": "The finding on the cross-lingual variation in AI perceptions and confidence is also noteworthy."
+    },
+    {
+     "id": "D17",
+     "page": 6,
+     "text": "It points to potential cultural differences in the acceptance and embrace of LLM, with Chinese individuals displaying more positive attitudes."
+    },
+    {
+     "id": "D18",
+     "page": 6,
+     "text": "This observation aligns with recent surveys highlighting that people in eastern countries are, on average, more optimistic and confident about AI usage27."
+    },
+    {
+     "id": "D19",
+     "page": 6,
+     "text": "However, in light of the finding that AI treatment was associated with lower-quality emails in Chinese than in English, I caution that more confidence in AI does not necessarily lead to better work with AI-generated content."
+    }
+   ],
+   "numbers_in_restatements": []
+  }
+ ],
+ "conclusion_sentences": [
+  {
+   "id": "D1",
+   "page": 6,
+   "text": "Discussion More than 80% of the world does not speak English, but the most popular LLMs are primarily trained on data in the English language."
+  },
+  {
+   "id": "D2",
+   "page": 6,
+   "text": "Computer scientists and AI engineers regularly benchmark LLMs to show differential performance metrics across languages17,20,21,23."
+  },
+  {
+   "id": "D3",
+   "page": 6,
+   "text": "Still, we do not have a good understanding of the cross-lingual effectiveness of LLMs in human work and productivity13."
+  },
+  {
+   "id": "D4",
+   "page": 6,
+   "text": "This research evaluates both AI-generated responses and human-written emails across English, Arabic, and Chinese."
+  },
+  {
+   "id": "D5",
+   "page": 6,
+   "text": "This research documents four noteworthy findings."
+  },
+  {
+   "id": "D6",
+   "page": 6,
+   "text": "First, AI-generated content in Arabic and Chinese was rated as less complete, relevant, actionable, and creative than English content."
+  },
+  {
+   "id": "D7",
+   "page": 6,
+   "text": "Second, relative to English, providing AI-generated content to human participants in Arabic and Chinese was associated with less actionable and less creative work output (i.e., emails they wrote to address work-related issues)."
+  },
+  {
+   "id": "D8",
+   "page": 6,
+   "text": "Third, there was significant cross-lingual variation in how participants perceived and trusted AI."
+  },
+  {
+   "id": "D9",
+   "page": 6,
+   "text": "Chinese speakers were substantially more confident about their AI-assisted work than English or Arabic speakers."
+  },
+  {
+   "id": "D10",
+   "page": 6,
+   "text": "Fourth, the evaluations of both AI-generated content and human-written emails show that ChatGPT-4 fared especially poorly in Arabic and Chinese relative to English when it involved R&D tasks (e.g., development of better product technologies)."
+  },
+  {
+   "id": "D11",
+   "page": 6,
+   "text": "Collectively, these findings suggest that, during one-off interactions between users and AI, using AI-generated content may lead to significantly different levels of output quality and productivity across languages."
+  },
+  {
+   "id": "D12",
+   "page": 6,
+   "text": "Although companies in non-English-speaking countries have developed their own LLMs (e.g., Qwen in China and Jais in the UAE), most non-English speakers tend to use English-based products, including ChatGPT, Claude, and Midjourney, even for tasks in their languages."
+  },
+  {
+   "id": "D13",
+   "page": 6,
+   "text": "For instance, a great majority of Arabic-speaking LLM users choose to use ChatGPT over Arabic-focused products 23,24."
+  },
+  {
+   "id": "D14",
+   "page": 6,
+   "text": "When AI-generated content is less actionable or creative in non-English languages, it may hinder non-English speakers’ ability to fully capture AI’s productivity benefits compared to English speakers."
+  },
+  {
+   "id": "D15",
+   "page": 6,
+   "text": "While AI is touted to have the potential to elevate workers in less advantaged positions (e.g., low-skilled workers) 25,26, this research shows that it could reinforce the dominant position of advantaged populations."
+  },
+  {
+   "id": "D16",
+   "page": 6,
+   "text": "The finding on the cross-lingual variation in AI perceptions and confidence is also noteworthy."
+  },
+  {
+   "id": "D17",
+   "page": 6,
+   "text": "It points to potential cultural differences in the acceptance and embrace of LLM, with Chinese individuals displaying more positive attitudes."
+  },
+  {
+   "id": "D18",
+   "page": 6,
+   "text": "This observation aligns with recent surveys highlighting that people in eastern countries are, on average, more optimistic and confident about AI usage27."
+  },
+  {
+   "id": "D19",
+   "page": 6,
+   "text": "However, in light of the finding that AI treatment was associated with lower-quality emails in Chinese than in English, I caution that more confidence in AI does not necessarily lead to better work with AI-generated content."
+  },
+  {
+   "id": "D20",
+   "page": 6,
+   "text": "This result implies that there might be a stronger drive to use LLMs among Chinese speakers, leading to more but potentially worse AI-assisted work output than among speakers of other languages."
+  },
+  {
+   "id": "D21",
+   "page": 6,
+   "text": "Additionally, it is notable that R&D-related emails were rated particularly low with AI treatment regarding its Actionability and Creativity."
+  },
+  {
+   "id": "D22",
+   "page": 6,
+   "text": "This result corresponds to the evaluation of AI-generated content, which shows that Scientific Reports | (2025) 15:30949 6| https://doi.org/10.1038/s41598-025-16650-w www.nature.com/scientificreports/"
+  },
+  {
+   "id": "D23",
+   "page": 7,
+   "text": "R&D-related content was particularly low-quality in non-English languages."
+  },
+  {
+   "id": "D24",
+   "page": 7,
+   "text": "Prior work in computer science indicates that a lack of training data on more technical and esoteric topics in non-English languages may have led to this result17,19."
+  },
+  {
+   "id": "D25",
+   "page": 7,
+   "text": "The practical implication of the R&D result is that the usage and deployment of LLMs must consider the specific requirements of different work contexts across languages, with particular attention devoted to technical work tasks in non-English languages."
+  },
+  {
+   "id": "D26",
+   "page": 7,
+   "text": "The attention to technical work tasks is crucial because those tasks, which underlie scientific discovery and product development, are key determinants of economic growth and advancement in businesses, communities, and countries."
+  },
+  {
+   "id": "D27",
+   "page": 7,
+   "text": "This study contributes to understanding the cross-lingual effectiveness of AI-generated content in human work."
+  },
+  {
+   "id": "D28",
+   "page": 7,
+   "text": "By highlighting the disparities in AI performance and its impact on human productivity and perceptions across English, Arabic, and Chinese, this study underscores the need for more inclusive and equitable AI Fig. 2."
+  },
+  {
+   "id": "D29",
+   "page": 7,
+   "text": "Email Actionability by Task Type (R&D vs. non-R&D)."
+  },
+  {
+   "id": "D30",
+   "page": 7,
+   "text": "This figure shows the Actionability of the emails across languages, divided into R&D and non-R&D tasks."
+  },
+  {
+   "id": "D31",
+   "page": 7,
+   "text": "The subheading under Fig. 1 explains how to interpret boxplots."
+  },
+  {
+   "id": "D32",
+   "page": 7,
+   "text": "Scientific Reports | (2025) 15:30949 7| https://doi.org/10.1038/s41598-025-16650-w www.nature.com/scientificreports/"
+  },
+  {
+   "id": "D33",
+   "page": 8,
+   "text": "solutions that cater to the diverse needs of global workforces."
+  },
+  {
+   "id": "D34",
+   "page": 8,
+   "text": "As LLMs continue to transform the nature of work, it is crucial—for workers, AI companies, and society—to be keenly aware of the cross-lingual limitations of these technologies."
+  },
+  {
+   "id": "D35",
+   "page": 8,
+   "text": "As AI translation becomes increasingly seamless 28, one may argue that English AI output can simply be automatically translated into workers’ respective languages."
+  },
+  {
+   "id": "D36",
+   "page": 8,
+   "text": "However, AI output generated from training on English content might not apply to other language contexts, variation of which is highly correlated with variation in business standards, culture, and guidelines of social interaction."
+  },
+  {
+   "id": "D37",
+   "page": 8,
+   "text": "Therefore, AI developers should consider expending more effort in training and fine-tuning their models for low- and medium-resource languages."
+  },
+  {
+   "id": "D38",
+   "page": 8,
+   "text": "For example, developers may create tools that utilize targeted prompt engineering and retrieval augmented generation (RAG) to account for linguistic and contextual heterogeneity29."
+  },
+  {
+   "id": "D39",
+   "page": 8,
+   "text": "Developers may also consider using Fig. 3."
+  },
+  {
+   "id": "D40",
+   "page": 8,
+   "text": "Email Creativity by Task Type (R&D vs. non-R&D)."
+  },
+  {
+   "id": "D41",
+   "page": 8,
+   "text": "This figure shows the Creativity of the emails across languages, divided into R&D and non-R&D tasks."
+  },
+  {
+   "id": "D42",
+   "page": 8,
+   "text": "The subheading under Fig. 1 explains how to interpret boxplots."
+  },
+  {
+   "id": "D43",
+   "page": 8,
+   "text": "Scientific Reports | (2025) 15:30949 8| https://doi.org/10.1038/s41598-025-16650-w www.nature.com/scientificreports/"
+  },
+  {
+   "id": "D44",
+   "page": 9,
+   "text": "scaling laws to optimize data allocation in low-resource language settings 30."
+  },
+  {
+   "id": "D45",
+   "page": 9,
+   "text": "It might be necessary to create certain types of content (e.g., scientific materials, historically significant documents) in low-resource languages for training and finetuning."
+  },
+  {
+   "id": "D46",
+   "page": 9,
+   "text": "In addition to these techniques, however, a human-centric examination of the trained models, which could involve human participants’ usage of AI technologies in both experimental (such as Study 2 in this research) and real-world settings, would be an essential building block toward improving AI effectiveness across languages."
+  },
+  {
+   "id": "D47",
+   "page": 9,
+   "text": "Conclusion This research takes a human-centric approach and reveals critical disparities in the cross-lingual effectiveness of applying AI-generated content to human work tasks."
+  },
+  {
+   "id": "D48",
+   "page": 9,
+   "text": "Through two studies evaluating AI-generated responses (Study 1) and their impact on human work output (Study 2), this research demonstrates that non-English speakers experience diminished productivity gains: AI assistance in Arabic and Chinese led to less actionable and creative emails, with those disadvantages becoming especially pronounced in technical tasks like R&D. These findings underscore two key contributions."
+  },
+  {
+   "id": "D49",
+   "page": 9,
+   "text": "First, while many around the world are championing the potential of AI to level the playing field for less advantaged worker populations, this research exposes how crosslingual differences in AI utilization may exacerbate productivity gaps between human work, especially in terms of the actionability and creativity in work tasks."
+  },
+  {
+   "id": "D50",
+   "page": 9,
+   "text": "Second, it calls for linguistically inclusive AI models to enhance the distribution of AI-driven benefits in workplaces around the globe, especially related to more technical work tasks."
+  },
+  {
+   "id": "D51",
+   "page": 9,
+   "text": "These contributions contain practical implications for workers, employers, policymakers, model engineers and designers, and the digital companies and platforms in charge of distributing the technology."
+  },
+  {
+   "id": "D52",
+   "page": 9,
+   "text": "Limitations This study is limited in several ways."
+  },
+  {
+   "id": "D53",
+   "page": 9,
+   "text": "First, since the participants were spread across the world and may not have access to the same LLMs, treated participants in Study 2 were presented pre-generated LLM responses instead of interacting with an LLM in repeated and more elaborate fashions (e.g., prompt-engineering, building custom agents)."
+  },
+  {
+   "id": "D54",
+   "page": 9,
+   "text": "Thus, the experimental results should be interpreted as the effects of providing AI-generated content on work output in single, interactions."
+  },
+  {
+   "id": "D55",
+   "page": 9,
+   "text": "Second, this study relied on content generated from one LLM (GPT-4)."
+  },
+  {
+   "id": "D56",
+   "page": 9,
+   "text": "Rapid advancements in LLMs and AI agents, coupled with their increased integration into work routines, may generate cross-lingual comparisons that are different from that uncovered in this study."
+  },
+  {
+   "id": "D57",
+   "page": 9,
+   "text": "Third, despite the randomization and balance tests using control variables, this paper cannot rule out the possibility that the observed differences are driven by inherent differences in AI-specific capabilities or characteristics across the English-, Arabic-, and Chinese-speaking populations (e.g., trust in AI)."
+  },
+  {
+   "id": "D58",
+   "page": 9,
+   "text": "Even though the calibration training tried to ensure that the evaluators would produce similar ratings for similar-quality outputs in different languages, variation in evaluators’ industry backgrounds and education might still unintentionally affect their rating standards."
+  },
+  {
+   "id": "D59",
+   "page": 9,
+   "text": "Fourth, whereas the training asked evaluators to think about cultural appropriateness in the Actionability dimension, cultural differences across language settings can also impact other dimensions like Creativity."
+  },
+  {
+   "id": "D60",
+   "page": 9,
+   "text": "Future work may experimentally manipulate the cultural environment in which users use AI to tease apart the effects of sociocultural and more technical factors."
+  },
+  {
+   "id": "D61",
+   "page": 9,
+   "text": "Evaluations of those dimensions did not account for cultural differences."
+  },
+  {
+   "id": "D62",
+   "page": 9,
+   "text": "Finally, the sample of human participants in Study 2 may lack representativeness, as they are younger (average age of 31) and likely more tech-savvy than the general population."
+  },
+  {
+   "id": "D63",
+   "page": 9,
+   "text": "These characteristics may generate estimates that are different from the population-wide effects."
+  }
+ ],
+ "uncovered_units": [
+  "U3",
+  "U4"
+ ],
+ "numeric_claims": [
+  {
+   "claim_id": "c2/D48",
+   "number": "1",
+   "unit_id": "U2",
+   "from": "D48",
+   "statement": "Through two studies evaluating AI-generated responses (Study 1) and their impact on human work output (Study 2), this research demonstrates that non-English speakers experience diminished productivity gains: AI assistance in Arabic and Chinese led to less actionable and creative emails, with those disadvantages becoming especially pronounced in technical tasks like R&D. These findings underscore two key contributions."
+  },
+  {
+   "claim_id": "c2/D48",
+   "number": "2",
+   "unit_id": "U2",
+   "from": "D48",
+   "statement": "Through two studies evaluating AI-generated responses (Study 1) and their impact on human work output (Study 2), this research demonstrates that non-English speakers experience diminished productivity gains: AI assistance in Arabic and Chinese led to less actionable and creative emails, with those disadvantages becoming especially pronounced in technical tasks like R&D. These findings underscore two key contributions."
+  },
+  {
+   "claim_id": "c2/D48",
+   "number": "two",
+   "unit_id": "U2",
+   "from": "D48",
+   "statement": "Through two studies evaluating AI-generated responses (Study 1) and their impact on human work output (Study 2), this research demonstrates that non-English speakers experience diminished productivity gains: AI assistance in Arabic and Chinese led to less actionable and creative emails, with those disadvantages becoming especially pronounced in technical tasks like R&D. These findings underscore two key contributions."
+  },
+  {
+   "claim_id": "c2/D48",
+   "number": "two",
+   "unit_id": "U2",
+   "from": "D48",
+   "statement": "Through two studies evaluating AI-generated responses (Study 1) and their impact on human work output (Study 2), this research demonstrates that non-English speakers experience diminished productivity gains: AI assistance in Arabic and Chinese led to less actionable and creative emails, with those disadvantages becoming especially pronounced in technical tasks like R&D. These findings underscore two key contributions."
+  },
+  {
+   "claim_id": "c3/D10",
+   "number": "4",
+   "unit_id": "U2",
+   "from": "D10",
+   "statement": "Fourth, the evaluations of both AI-generated content and human-written emails show that ChatGPT-4 fared especially poorly in Arabic and Chinese relative to English when it involved R&D tasks (e.g., development of better product technologies)."
+  },
+  {
+   "claim_id": "c3/D48",
+   "number": "1",
+   "unit_id": "U2",
+   "from": "D48",
+   "statement": "Through two studies evaluating AI-generated responses (Study 1) and their impact on human work output (Study 2), this research demonstrates that non-English speakers experience diminished productivity gains: AI assistance in Arabic and Chinese led to less actionable and creative emails, with those disadvantages becoming especially pronounced in technical tasks like R&D. These findings underscore two key contributions."
+  },
+  {
+   "claim_id": "c3/D48",
+   "number": "2",
+   "unit_id": "U2",
+   "from": "D48",
+   "statement": "Through two studies evaluating AI-generated responses (Study 1) and their impact on human work output (Study 2), this research demonstrates that non-English speakers experience diminished productivity gains: AI assistance in Arabic and Chinese led to less actionable and creative emails, with those disadvantages becoming especially pronounced in technical tasks like R&D. These findings underscore two key contributions."
+  },
+  {
+   "claim_id": "c3/D48",
+   "number": "two",
+   "unit_id": "U2",
+   "from": "D48",
+   "statement": "Through two studies evaluating AI-generated responses (Study 1) and their impact on human work output (Study 2), this research demonstrates that non-English speakers experience diminished productivity gains: AI assistance in Arabic and Chinese led to less actionable and creative emails, with those disadvantages becoming especially pronounced in technical tasks like R&D. These findings underscore two key contributions."
+  },
+  {
+   "claim_id": "c3/D48",
+   "number": "two",
+   "unit_id": "U2",
+   "from": "D48",
+   "statement": "Through two studies evaluating AI-generated responses (Study 1) and their impact on human work output (Study 2), this research demonstrates that non-English speakers experience diminished productivity gains: AI assistance in Arabic and Chinese led to less actionable and creative emails, with those disadvantages becoming especially pronounced in technical tasks like R&D. These findings underscore two key contributions."
+  }
+ ],
+ "chains": [
+  {
+   "claim_id": "c2/D48",
+   "number": "1",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "The number 1 is part of the identifier 'Study 1' and does not represent an estimated quantity from the findings.",
+   "unit_id": "U2",
+   "claimed_value": 1.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "c2/D48",
+   "number": "2",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "The number 2 is part of the identifier 'Study 2' and does not represent an estimated quantity from the findings.",
+   "unit_id": "U2",
+   "claimed_value": 2.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "c2/D48",
+   "number": "two",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "The word 'two' counts the number of studies conducted and is not an estimated quantity from the findings.",
+   "unit_id": "U2",
+   "claimed_value": 2.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "c2/D48",
+   "number": "two",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "The word 'two' counts the number of key contributions and is not an estimated quantity from the findings.",
+   "unit_id": "U2",
+   "claimed_value": 2.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "c3/D10",
+   "number": "4",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "The number 4 refers to either the model version 'ChatGPT-4' or the ordering word 'Fourth', neither of which is an estimated quantity.",
+   "unit_id": "U2",
+   "claimed_value": 4.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "c3/D48",
+   "number": "1",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "The number 1 is part of the identifier 'Study 1' and does not represent an estimated quantity from the findings.",
+   "unit_id": "U2",
+   "claimed_value": 1.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "c3/D48",
+   "number": "2",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "The number 2 is part of the identifier 'Study 2' and does not represent an estimated quantity from the findings.",
+   "unit_id": "U2",
+   "claimed_value": 2.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "c3/D48",
+   "number": "two",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "The word 'two' counts the number of studies conducted and is not an estimated quantity from the findings.",
+   "unit_id": "U2",
+   "claimed_value": 2.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "c3/D48",
+   "number": "two",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "The word 'two' counts the number of key contributions and is not an estimated quantity from the findings.",
+   "unit_id": "U2",
+   "claimed_value": 2.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  }
+ ],
+ "decisions": [
+  {
+   "unit": "U1",
+   "claims": [
+    "c1"
+   ],
+   "numeric_claims": [],
+   "branch": "one claim, not numeric → no number about it anywhere → results lead",
+   "main": [
+    "est_1",
+    "est_2",
+    "est_3",
+    "est_4",
+    "est_5",
+    "est_6",
+    "est_7",
+    "est_8",
+    "est_9",
+    "est_10",
+    "est_11"
+   ],
+   "chain": null,
+   "note": "the restatements carry no number about this unit"
+  },
+  {
+   "unit": "U2",
+   "claims": [
+    "c2",
+    "c3"
+   ],
+   "numeric_claims": [],
+   "branch": "several claims, none numeric → no numbers → results lead",
+   "main": [
+    "est_21",
+    "est_22",
+    "est_23",
+    "est_33",
+    "est_34"
+   ],
+   "chain": null,
+   "note": ""
+  },
+  {
+   "unit": "U3",
+   "claims": [],
+   "numeric_claims": [],
+   "branch": "no claim in the abstract or the discussion → results lead",
+   "main": [
+    "est_41",
+    "est_42",
+    "est_43",
+    "est_44",
+    "est_45",
+    "est_46",
+    "est_47"
+   ],
+   "chain": null,
+   "note": "no headline claim anywhere; the specification the results section leads with"
+  },
+  {
+   "unit": "U4",
+   "claims": [
+    "d1"
+   ],
+   "numeric_claims": [],
+   "branch": "no abstract claim → the discussion's: one claim, not numeric → no number about it anywhere → results lead",
+   "main": [
+    "est_53",
+    "est_54",
+    "est_57"
+   ],
+   "chain": null,
+   "note": "the restatements carry no number about this unit"
+  }
+ ]
+}

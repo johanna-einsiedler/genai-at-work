@@ -1,0 +1,2198 @@
+{
+ "record_id": "fe4646de830c",
+ "title": "Generative AI and Idea Implementation: An Attention-Based View",
+ "at": "2026-11-17 16:24",
+ "model": "gemini-3.1-pro-preview",
+ "usage": {
+  "input_tokens": 38617,
+  "output_tokens": 2141,
+  "thinking_tokens": 9493
+ },
+ "cost": 0.216842,
+ "tasks": [
+  {
+   "quote": "The data for this study were collected through a field experiment with a longitudinal survey design at a US-based IT service company",
+   "page": 14,
+   "task_id": "T1",
+   "name": "Idea implementation and communication at an IT service company",
+   "description": "Employees generated and implemented innovation ideas over a 5-month period, interacting with colleagues and being evaluated on their innovation implementation and generation performance.",
+   "sample": "262 knowledge workers at a US-based IT service company",
+   "check": "other_page"
+  }
+ ],
+ "arms": [
+  {
+   "quote": "140 were randomly assigned to the treatment group and granted access to ChatGPT Enterprise, while the remaining 147 employees formed the control group.",
+   "page": 16,
+   "arm_id": "C",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Control group",
+   "is_reference": true,
+   "control_type": "no_ai_concurrent",
+   "treatment": "Did not use ChatGPT Enterprise",
+   "sample": "Knowledge workers in the control group",
+   "n": 127,
+   "n_quote": "obtained responses from 135 treatment-group members (of 138) and 127 control-group members (of 136).",
+   "n_page": 17,
+   "check": "other_page",
+   "n_check": "other_page"
+  },
+  {
+   "quote": "140 were randomly assigned to the treatment group and granted access to ChatGPT Enterprise, while the remaining 147 employees formed the control group.",
+   "page": 16,
+   "arm_id": "T1",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Treatment group",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Access to and use of ChatGPT Enterprise for communication purposes",
+   "sample": "Knowledge workers in the treatment group",
+   "n": 135,
+   "n_quote": "obtained responses from 135 treatment-group members (of 138) and 127 control-group members (of 136).",
+   "n_page": 17,
+   "check": "other_page",
+   "n_check": "other_page"
+  },
+  {
+   "quote": "The first wave yielded responses from 138 treatment-group members and 136 control-group members, corresponding to response rates of 98.6% and 92.5%.",
+   "page": 17,
+   "arm_id": "C2",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Control group in the pre-treatment period",
+   "is_reference": true,
+   "control_type": "no_ai_prior",
+   "treatment": "Baseline period with no ChatGPT Enterprise",
+   "sample": "Knowledge workers in the control group",
+   "n": 127,
+   "n_quote": "For the control group (left panel), there was no significant change in attention between the pre- and treatment periods (t = 0.114, df = 126, p = 0.907).",
+   "n_page": 29,
+   "check": "other_page",
+   "n_check": "other_page"
+  },
+  {
+   "quote": "The first wave yielded responses from 138 treatment-group members and 136 control-group members, corresponding to response rates of 98.6% and 92.5%.",
+   "page": 17,
+   "arm_id": "C3",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Treatment group in the pre-treatment period",
+   "is_reference": true,
+   "control_type": "no_ai_prior",
+   "treatment": "Baseline period with no ChatGPT Enterprise",
+   "sample": "Knowledge workers in the treatment group",
+   "n": 135,
+   "n_quote": "the treatment group (right panel) exhibited a significant increase in attention received following adoption of ChatGPT Enterprise (t = 2.328, df = 134, p = 0.008).",
+   "n_page": 29,
+   "check": "other_page",
+   "n_check": "other_page"
+  }
+ ],
+ "outcomes": [
+  {
+   "quote": "we operationalized the dependent variable as the change in each employee’s idea implementation performance score, calculated as the mean score for innovations implemented during the treatment period",
+   "page": 26,
+   "outcome_id": "O1",
+   "measure": "Change in Idea Implementation Performance",
+   "unit": "10-point scale",
+   "direction": "up",
+   "how_measured": "Evaluated by a review committee based on direct observations and documentation",
+   "finding_type": "productivity_quality",
+   "measure_kind": "rating",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "other_page"
+  },
+  {
+   "quote": "To test H2, we operationalized the mediator as the change in AFCi between the first and second survey waves.",
+   "page": 26,
+   "outcome_id": "O2",
+   "measure": "Change in Attention from Colleagues (AFC)",
+   "unit": "Normalized 7-point scale score",
+   "direction": "up",
+   "how_measured": "Average of the attention ratings the employee received from their communication partners",
+   "finding_type": "other",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "recipient",
+   "finding_type_proposed": "attention received",
+   "measure_kind_proposed": null,
+   "check": "other_page"
+  },
+  {
+   "quote": "the orange bars represent the average AFC score from the second survey (capturing attention received during the five-month treatment period).",
+   "page": 29,
+   "outcome_id": "O3",
+   "measure": "Attention from Colleagues (AFC)",
+   "unit": "Normalized 7-point scale score",
+   "direction": "up",
+   "how_measured": "Average of the attention ratings the employee received from their communication partners",
+   "finding_type": "other",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "recipient",
+   "finding_type_proposed": "attention received",
+   "measure_kind_proposed": null,
+   "check": "other_page"
+  },
+  {
+   "quote": "We used a difference-in-differences regression model, with the dependent variable as the change in the score of POR from the first to the second survey.",
+   "page": 35,
+   "outcome_id": "O4",
+   "measure": "Change in Perception of Relevance (POR)",
+   "unit": "7-point scale score",
+   "direction": "up",
+   "how_measured": "Average of the perceived relevance ratings each partner assigned to the employee's information",
+   "finding_type": "other",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "recipient",
+   "finding_type_proposed": "perceived relevance",
+   "measure_kind_proposed": null,
+   "check": "other_page"
+  },
+  {
+   "quote": "As reported in Model 5 of Table 7, where the dependent variable is the change in each employee’s idea performance score, the coefficient on the treatment indicator is not statistically significant.",
+   "page": 38,
+   "outcome_id": "O5",
+   "measure": "Change in Idea Performance",
+   "unit": "10-point scale",
+   "direction": "up",
+   "how_measured": "Evaluated by a review committee as an independent measure of idea performance",
+   "finding_type": "productivity_quality",
+   "measure_kind": "rating",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "other_page"
+  }
+ ],
+ "estimands": [
+  {
+   "quote": "This result indicates that employees who used ChatGPT Enterprise were evaluated as making greater contributions to idea implementation than those in the control group.",
+   "page": 28,
+   "estimand_id": "E1",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 5",
+    "Figure 1"
+   ],
+   "statement": "In T1, T1 versus C on Change in Idea Implementation Performance, for full sample.",
+   "check": "other_page"
+  },
+  {
+   "quote": "using ChatGPT Enterprise is stronger as focal employees function as a network broker (i.e., as their network constraint score decreases",
+   "page": 32,
+   "estimand_id": "E2",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "by network constraint",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 5",
+    "Figure 3"
+   ],
+   "statement": "In T1, T1 versus C on Change in Idea Implementation Performance, by network constraint.",
+   "model_quote": "This result suggests that the benefit of using ChatGPT Enterprise is stronger as focal employees function as a network broker (i.e., as their network constraint score decreases).",
+   "check": "snapped"
+  },
+  {
+   "quote": "Specifically, holding constant all other covariates, the use of ChatGPT Enterprise is associated with a 0.092 increase in AFC scores compared to the control group.",
+   "page": 30,
+   "estimand_id": "E3",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 5",
+    "Figure 1",
+    "Table 7"
+   ],
+   "statement": "In T1, T1 versus C on Change in Attention from Colleagues (AFC), for full sample.",
+   "check": "other_page"
+  },
+  {
+   "quote": "In contrast, the treatment group (right panel) exhibited a significant increase in attention received following adoption of ChatGPT Enterprise (t = 2.328, df = 134, p = 0.008).",
+   "page": 29,
+   "estimand_id": "E4",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C3",
+   "outcome_id": "O3",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In T1, T1 versus T1_pre on Attention from Colleagues (AFC), for full sample.",
+   "check": "other_page"
+  },
+  {
+   "quote": "For the control group (left panel), there was no significant change in attention between the pre- and treatment periods (t = 0.114, df = 126, p = 0.907).",
+   "page": 29,
+   "estimand_id": "E5",
+   "task_id": "T1",
+   "arm_id": "C",
+   "vs_arm_id": "C2",
+   "outcome_id": "O3",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In T1, C versus C_pre on Attention from Colleagues (AFC), for full sample.",
+   "check": "other_page"
+  },
+  {
+   "quote": "This result indicates that employees using ChatGPT Enterprise experienced a significantly greater increase in the perceived relevance of their communications, as evaluated by their colleagues, than employees in the control group.",
+   "page": 35,
+   "estimand_id": "E6",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 7"
+   ],
+   "statement": "In T1, T1 versus C on Change in Perception of Relevance (POR), for full sample.",
+   "check": "other_page"
+  },
+  {
+   "quote": "These results indicate that employees who used the tool more frequently experienced greater improvements in the perceived relevance of their communications and attracted more attention from colleagues than those who used it less often.",
+   "page": 36,
+   "estimand_id": "E7",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "more versus less frequent users",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 7"
+   ],
+   "statement": "In T1, T1 versus C on Change in Perception of Relevance (POR), for more versus less frequent users.",
+   "check": "other_page",
+   "contrast_type_model": "dose"
+  },
+  {
+   "quote": "These results indicate that employees who used the tool more frequently experienced greater improvements in the perceived relevance of their communications and attracted more attention from colleagues than those who used it less often.",
+   "page": 36,
+   "estimand_id": "E8",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "more versus less frequent users",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 7"
+   ],
+   "statement": "In T1, T1 versus C on Change in Attention from Colleagues (AFC), for more versus less frequent users.",
+   "check": "other_page",
+   "contrast_type_model": "dose"
+  },
+  {
+   "quote": "As reported in Model 5 of Table 7, where the dependent variable is the change in each employee’s idea performance score, the coefficient on the treatment indicator is not statistically significant.",
+   "page": 38,
+   "estimand_id": "E9",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O5",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 7"
+   ],
+   "statement": "In T1, T1 versus C on Change in Idea Performance, for full sample.",
+   "check": "other_page"
+  },
+  {
+   "quote": "As reported in Model 4 of Table 7, the coefficient on this variable is not statistically significant, indicating that the use of additional AI tools does not explain variation in employees’ ability to attract colleagues’ attention.",
+   "page": 37,
+   "estimand_id": "E10",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "other AI tool users versus non-users",
+   "horizon": null,
+   "contrast_type": "association",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 7"
+   ],
+   "statement": "In T1, T1 versus C on Change in Attention from Colleagues (AFC), for other AI tool users versus non-users.",
+   "check": "other_page"
+  }
+ ],
+ "estimates": [
+  {
+   "estimate_id": "E1_T5_M2",
+   "estimand_id": "E1",
+   "role": "main",
+   "why_role": "Main diff-in-diff specification testing H1.",
+   "source": {
+    "exhibit": "Table 5",
+    "panel": null,
+    "column": "Model 2",
+    "row": "Treatment Group (1 = GenAI Adoption; 0 = No GenAI)",
+    "page": 52
+   },
+   "specification": "Difference-in-differences with controls.",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 262,
+   "effect_reported": "0.841*",
+   "effect_value": 0.841,
+   "effect_type": "regression_coefficient",
+   "effect_units": null,
+   "se": 0.415,
+   "ci_low": 0.028,
+   "ci_high": 1.654,
+   "p_value": 0.043,
+   "p_reported": "*",
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.841*",
+   "se_cell_as_printed": "(0.415)",
+   "sign_as_printed": "effect_of_ai",
+   "quote": "Treatment Group (1 = GenAI Adoption; 0 = No GenAI) | | 0.841* | 0.328* | | 0.092*** | 0.518*",
+   "page": 52,
+   "text_quote": "coefficient on Treatment Group is positive and statistically significant (b = 0.841; SE = 0.415; pvalue = 0.043; CI95[0.028, 1.654",
+   "text_page": 29,
+   "check": "page",
+   "text_check": "page"
+  },
+  {
+   "estimate_id": "E1_T5_M3",
+   "estimand_id": "E1",
+   "role": "supporting",
+   "why_role": "Model including mediator to test H2.",
+   "source": {
+    "exhibit": "Table 5",
+    "panel": null,
+    "column": "Model 3",
+    "row": "Treatment Group (1 = GenAI Adoption; 0 = No GenAI)",
+    "page": 52
+   },
+   "specification": "Difference-in-differences with controls and mediator.",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 262,
+   "effect_reported": "0.328*",
+   "effect_value": 0.328,
+   "effect_type": "regression_coefficient",
+   "effect_units": null,
+   "se": 0.152,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "*",
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.328*",
+   "se_cell_as_printed": "(0.152)",
+   "sign_as_printed": "effect_of_ai",
+   "quote": "Treatment Group (1 = GenAI Adoption; 0 = No GenAI) | | 0.841* | 0.328* | | 0.092*** | 0.518*",
+   "page": 52,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "E1_F1_Direct",
+   "estimand_id": "E1",
+   "role": "robustness",
+   "why_role": "Bootstrapping analysis for direct effect.",
+   "source": {
+    "exhibit": "Figure 1",
+    "panel": null,
+    "column": null,
+    "row": "Direct Effect (X -> Y)",
+    "page": 55
+   },
+   "specification": "Bootstrapping analysis direct effect.",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "0.198*",
+   "effect_value": 0.198,
+   "effect_type": "regression_coefficient",
+   "effect_units": null,
+   "se": 0.079,
+   "ci_low": 0.043,
+   "ci_high": 0.353,
+   "p_value": 0.012,
+   "p_reported": "*",
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.198*",
+   "se_cell_as_printed": null,
+   "sign_as_printed": "effect_of_ai",
+   "quote": "Direct Effect (X -> Y): 0.198*",
+   "page": 29,
+   "text_quote": "The direct effect of Treatment Group on the change (Δ) in idea implementation performance remained positive and significant (β = 0.198, SE = 0.079, p = 0.012, 95% CI[0.043, 0.353]).",
+   "text_page": 29,
+   "check": "table_cells",
+   "text_check": "page"
+  },
+  {
+   "estimate_id": "E2_T5_M6",
+   "estimand_id": "E2",
+   "role": "main",
+   "why_role": "Main test of H3 interaction.",
+   "source": {
+    "exhibit": "Table 5",
+    "panel": null,
+    "column": "Model 6",
+    "row": "Treatment Group × Network Constraint",
+    "page": 52
+   },
+   "specification": "Difference-in-differences with interaction term.",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 262,
+   "effect_reported": "-1.135**",
+   "effect_value": -1.135,
+   "effect_type": "interaction",
+   "effect_units": null,
+   "se": 0.496,
+   "ci_low": -2.107,
+   "ci_high": -0.163,
+   "p_value": 0.022,
+   "p_reported": "**",
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "-1.135**",
+   "se_cell_as_printed": "(0.496)",
+   "sign_as_printed": "effect_of_ai",
+   "quote": "Treatment Group × Network Constraint | | | | | | -1.135**",
+   "page": 52,
+   "text_quote": "The coefficient for this interaction term is negative and significant (b = –1.135; SE = 0.496; p-value = 0.022; CI95[–2.107, –0.163]).",
+   "text_page": 31,
+   "check": "page",
+   "text_check": "page"
+  },
+  {
+   "estimate_id": "E3_T5_M5",
+   "estimand_id": "E3",
+   "role": "main",
+   "why_role": "Main test of the first stage of mediation.",
+   "source": {
+    "exhibit": "Table 5",
+    "panel": null,
+    "column": "Model 5",
+    "row": "Treatment Group (1 = GenAI Adoption; 0 = No GenAI)",
+    "page": 52
+   },
+   "specification": "Difference-in-differences with controls.",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 262,
+   "effect_reported": "0.092***",
+   "effect_value": 0.092,
+   "effect_type": "regression_coefficient",
+   "effect_units": null,
+   "se": 0.021,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "***",
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.092***",
+   "se_cell_as_printed": "(0.021)",
+   "sign_as_printed": "effect_of_ai",
+   "quote": "Treatment Group (1 = GenAI Adoption; 0 = No GenAI) | | 0.841* | 0.328* | | 0.092*** | 0.518*",
+   "page": 52,
+   "text_quote": "Specifically, holding constant all other covariates, the use of ChatGPT Enterprise is associated with a 0.092 increase in AFC scores compared to the control group.",
+   "text_page": 31,
+   "check": "page",
+   "text_check": "page"
+  },
+  {
+   "estimate_id": "E3_F1_Indirect",
+   "estimand_id": "E3",
+   "role": "robustness",
+   "why_role": "Bootstrapping analysis path.",
+   "source": {
+    "exhibit": "Figure 1",
+    "panel": null,
+    "column": null,
+    "row": "Indirect Effect (X -> M)",
+    "page": 55
+   },
+   "specification": "Bootstrapping analysis.",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "0.097**",
+   "effect_value": 0.097,
+   "effect_type": "regression_coefficient",
+   "effect_units": null,
+   "se": 0.035,
+   "ci_low": 0.028,
+   "ci_high": 0.166,
+   "p_value": 0.006,
+   "p_reported": "**",
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.097**",
+   "se_cell_as_printed": null,
+   "sign_as_printed": "effect_of_ai",
+   "quote": "indirect effect was 0.068 (= 0.097",
+   "page": 29,
+   "text_quote": "assignment to the treatment group was positively associated with change (Δ) in AFC (β = 0.097, SE = 0.035, p = 0.006, 95% CI[0.028, 0.166])",
+   "text_page": 29,
+   "model_quote": "Indirect Effect (X -> M): 0.097**",
+   "check": "snapped",
+   "text_check": "page"
+  },
+  {
+   "estimate_id": "E3_T7_M4",
+   "estimand_id": "E3",
+   "role": "robustness",
+   "why_role": "Robustness check controlling for other AI tools.",
+   "source": {
+    "exhibit": "Table 7",
+    "panel": null,
+    "column": "Model 4",
+    "row": "Treatment Group (1 = GenAI Adoption; 0 = No GenAI)",
+    "page": 54
+   },
+   "specification": "Difference-in-differences controlling for other AI tools.",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 262,
+   "effect_reported": "0.090***",
+   "effect_value": 0.09,
+   "effect_type": "regression_coefficient",
+   "effect_units": null,
+   "se": 0.024,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "***",
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.090***",
+   "se_cell_as_printed": "(0.024)",
+   "sign_as_printed": "effect_of_ai",
+   "quote": "Treatment Group (1 = GenAI Adoption; 0 = No GenAI) | 0.043*** | | | 0.090*** | 0.097",
+   "page": 54,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "E4_text",
+   "estimand_id": "E4",
+   "role": "main",
+   "why_role": "T-test of pre-post difference in treatment group.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 30
+   },
+   "specification": "Paired t-test.",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 135,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": "mean_difference",
+   "effect_units": null,
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": 0.008,
+   "p_reported": null,
+   "statistic": "t = 2.328",
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "quote": "In contrast, the treatment group (right panel) exhibited a significant increase in attention received following adoption of ChatGPT Enterprise (t = 2.328, df = 134, p = 0.008).",
+   "page": 30,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "E5_text",
+   "estimand_id": "E5",
+   "role": "main",
+   "why_role": "T-test of pre-post difference in control group.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 30
+   },
+   "specification": "Paired t-test.",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 127,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": "mean_difference",
+   "effect_units": null,
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": 0.907,
+   "p_reported": null,
+   "statistic": "t = 0.114",
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "quote": "For the control group (left panel), there was no significant change in attention between the pre- and treatment periods (t = 0.114, df = 126, p = 0.907).",
+   "page": 30,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "E6_T7_M1",
+   "estimand_id": "E6",
+   "role": "main",
+   "why_role": "Main test of treatment effect on perceived relevance.",
+   "source": {
+    "exhibit": "Table 7",
+    "panel": null,
+    "column": "Model 1",
+    "row": "Treatment Group (1 = GenAI Adoption; 0 = No GenAI)",
+    "page": 54
+   },
+   "specification": "Difference-in-differences with controls.",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 262,
+   "effect_reported": "0.043***",
+   "effect_value": 0.043,
+   "effect_type": "regression_coefficient",
+   "effect_units": null,
+   "se": 0.011,
+   "ci_low": 0.021,
+   "ci_high": 0.065,
+   "p_value": null,
+   "p_reported": "***",
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.043***",
+   "se_cell_as_printed": "(0.011)",
+   "sign_as_printed": "effect_of_ai",
+   "quote": "Treatment Group (1 = GenAI Adoption; 0 = No GenAI) | 0.043*** | | | 0.090*** | 0.097",
+   "page": 54,
+   "text_quote": "As reported in Model 1 of Table 7, the coefficient for Treatment Group is positive and highly significant (b = 0.043; SE = 0.011; p < 0.001; 95% CI [0.021, 0.065]).",
+   "text_page": 36,
+   "check": "page",
+   "text_check": "page"
+  },
+  {
+   "estimate_id": "E7_T7_M2",
+   "estimand_id": "E7",
+   "role": "main",
+   "why_role": "Test of frequency of use on relevance.",
+   "source": {
+    "exhibit": "Table 7",
+    "panel": null,
+    "column": "Model 2",
+    "row": "Frequency of Generative AI Use for Communication",
+    "page": 54
+   },
+   "specification": "Regression within treatment group.",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 135,
+   "effect_reported": "0.133**",
+   "effect_value": 0.133,
+   "effect_type": "regression_coefficient",
+   "effect_units": null,
+   "se": 0.051,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "**",
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "per_protocol",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.133**",
+   "se_cell_as_printed": "(0.051)",
+   "sign_as_printed": "effect_of_ai",
+   "quote": "Frequency of Generative AI Use for Communication | | 0.133** | 0.126* | |",
+   "page": 54,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "E8_T7_M3",
+   "estimand_id": "E8",
+   "role": "main",
+   "why_role": "Test of frequency of use on attention.",
+   "source": {
+    "exhibit": "Table 7",
+    "panel": null,
+    "column": "Model 3",
+    "row": "Frequency of Generative AI Use for Communication",
+    "page": 54
+   },
+   "specification": "Regression within treatment group.",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 135,
+   "effect_reported": "0.126*",
+   "effect_value": 0.126,
+   "effect_type": "regression_coefficient",
+   "effect_units": null,
+   "se": 0.057,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "*",
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "per_protocol",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.126*",
+   "se_cell_as_printed": "(0.057)",
+   "sign_as_printed": "effect_of_ai",
+   "quote": "Frequency of Generative AI Use for Communication | | 0.133** | 0.126* | |",
+   "page": 54,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "E9_T7_M5",
+   "estimand_id": "E9",
+   "role": "main",
+   "why_role": "Falsification test on idea generation.",
+   "source": {
+    "exhibit": "Table 7",
+    "panel": null,
+    "column": "Model 5",
+    "row": "Treatment Group (1 = GenAI Adoption; 0 = No GenAI)",
+    "page": 54
+   },
+   "specification": "Difference-in-differences with controls.",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 262,
+   "effect_reported": "0.097",
+   "effect_value": 0.097,
+   "effect_type": "regression_coefficient",
+   "effect_units": null,
+   "se": 0.101,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.097",
+   "se_cell_as_printed": "(0.101)",
+   "sign_as_printed": "effect_of_ai",
+   "quote": "Treatment Group (1 = GenAI Adoption; 0 = No GenAI) | 0.043*** | | | 0.090*** | 0.097",
+   "page": 54,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "E10_T7_M4",
+   "estimand_id": "E10",
+   "role": "main",
+   "why_role": "Control check for other AI tools.",
+   "source": {
+    "exhibit": "Table 7",
+    "panel": null,
+    "column": "Model 4",
+    "row": "Other AI Tool Use",
+    "page": 54
+   },
+   "specification": "Difference-in-differences controlling for other AI tools.",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 262,
+   "effect_reported": "0.006",
+   "effect_value": 0.006,
+   "effect_type": "regression_coefficient",
+   "effect_units": null,
+   "se": 0.008,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "not_applicable",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.006",
+   "se_cell_as_printed": "(0.008)",
+   "sign_as_printed": null,
+   "quote": "Other AI Tool Use | | | | 0.006 |",
+   "page": 54,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  }
+ ],
+ "units": [
+  {
+   "id": "U1",
+   "task": "T1",
+   "category": "productivity_quality",
+   "arm_pairs": [
+    [
+     "T1",
+     "C"
+    ]
+   ],
+   "outcomes": [
+    "O1",
+    "O5"
+   ],
+   "estimands": [
+    "E1",
+    "E2",
+    "E9"
+   ],
+   "estimates": [
+    "E1_T5_M2",
+    "E1_T5_M3",
+    "E1_F1_Direct",
+    "E2_T5_M6",
+    "E9_T7_M5"
+   ],
+   "attributes": {
+    "level": "individual",
+    "unit_size": null,
+    "level_quote": "The final sample therefore consists of 262 individuals observed across both waves.",
+    "level_page": 18,
+    "level_check": "page",
+    "study_unit_of_analysis": "individual",
+    "measured_on": [
+     "worker"
+    ],
+    "estimand_types": [
+     "None"
+    ],
+    "contrast_types": [
+     "ai_vs_no_ai",
+     "interaction"
+    ],
+    "cluster_levels": [],
+    "arms": [
+     {
+      "arm_id": "C",
+      "label": "Control group",
+      "is_reference": true,
+      "ai_model": null,
+      "ai_role": "none",
+      "is_agentic": null,
+      "ai_measure": null,
+      "sample_population_type": "professionals_in_domain",
+      "sample_expertise": "expert",
+      "sample_population": "knowledge workers",
+      "n_arm": 127
+     },
+     {
+      "arm_id": "T1",
+      "label": "Treatment group",
+      "is_reference": false,
+      "ai_model": "ChatGPT Enterprise",
+      "ai_role": "open_ended_assistance",
+      "is_agentic": false,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "professionals_in_domain",
+      "sample_expertise": "expert",
+      "sample_population": "knowledge workers",
+      "n_arm": 135
+     }
+    ]
+   }
+  },
+  {
+   "id": "U2",
+   "task": "T1",
+   "category": "other",
+   "arm_pairs": [
+    [
+     "T1",
+     "C"
+    ],
+    [
+     "T1",
+     "C3"
+    ],
+    [
+     "C",
+     "C2"
+    ]
+   ],
+   "outcomes": [
+    "O2",
+    "O3",
+    "O4"
+   ],
+   "estimands": [
+    "E3",
+    "E4",
+    "E5",
+    "E6",
+    "E7",
+    "E8",
+    "E10"
+   ],
+   "estimates": [
+    "E3_T5_M5",
+    "E3_F1_Indirect",
+    "E3_T7_M4",
+    "E4_text",
+    "E5_text",
+    "E6_T7_M1",
+    "E7_T7_M2",
+    "E8_T7_M3",
+    "E10_T7_M4"
+   ],
+   "attributes": {
+    "level": "individual",
+    "unit_size": null,
+    "level_quote": "The final sample therefore consists of 262 individuals observed across both waves.",
+    "level_page": 18,
+    "level_check": "page",
+    "study_unit_of_analysis": "individual",
+    "measured_on": [
+     "recipient"
+    ],
+    "estimand_types": [
+     "None"
+    ],
+    "contrast_types": [
+     "ai_vs_no_ai",
+     "association",
+     "pre_vs_post"
+    ],
+    "cluster_levels": [],
+    "arms": [
+     {
+      "arm_id": "C",
+      "label": "Control group",
+      "is_reference": true,
+      "ai_model": null,
+      "ai_role": "none",
+      "is_agentic": null,
+      "ai_measure": null,
+      "sample_population_type": "professionals_in_domain",
+      "sample_expertise": "expert",
+      "sample_population": "knowledge workers",
+      "n_arm": 127
+     },
+     {
+      "arm_id": "C2",
+      "label": "Control group in the pre-treatment period",
+      "is_reference": true,
+      "ai_model": null,
+      "ai_role": "none",
+      "is_agentic": null,
+      "ai_measure": null,
+      "sample_population_type": "professionals_in_domain",
+      "sample_expertise": "expert",
+      "sample_population": "knowledge workers",
+      "n_arm": 127
+     },
+     {
+      "arm_id": "C3",
+      "label": "Treatment group in the pre-treatment period",
+      "is_reference": true,
+      "ai_model": null,
+      "ai_role": "none",
+      "is_agentic": null,
+      "ai_measure": null,
+      "sample_population_type": "professionals_in_domain",
+      "sample_expertise": "expert",
+      "sample_population": "knowledge workers",
+      "n_arm": 135
+     },
+     {
+      "arm_id": "T1",
+      "label": "Treatment group",
+      "is_reference": false,
+      "ai_model": "ChatGPT Enterprise",
+      "ai_role": "open_ended_assistance",
+      "is_agentic": false,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "professionals_in_domain",
+      "sample_expertise": "expert",
+      "sample_population": "knowledge workers",
+      "n_arm": 135
+     }
+    ]
+   }
+  }
+ ],
+ "task_evidence": {
+  "T1": [
+   {
+    "chunk": "P9",
+    "page": 4,
+    "text": "We test this expectation using a longitudinal field experiment conducted at a midsized US-based software company piloting ChatGPT Enterprise, a business version of ChatGPT designed to meet organizational data privacy requirements. Of 287 knowledge workers, 140 were randomly assigned access to ChatGPT Enterprise, while 147 served as a control group. We collected two waves of survey and performance data, before adoption and five months after adoption, and combined these data with organizational records. Using a difference-in-differences design, we examine whether access to generative AI improves employees’ ability to implement ideas into products, services, or processes.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "resources_context"
+    ],
+    "words": 95
+   },
+   {
+    "chunk": "P46",
+    "page": 15,
+    "text": "The company focuses on system integration and IT consulting services tailored to business clients and also develops software applications that complement the products of major software vendors, such as customer relationship management (CRM), business intelligence (BI), and cybersecurity solutions, to",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "knowledge_education",
+     "interdependence",
+     "resources_context"
+    ],
+    "words": 40
+   },
+   {
+    "chunk": "P47",
+    "page": 16,
+    "text": "15 address the specific needs of customers using these products. Because of the breadth of its services, employees are encouraged to maintain a holistic perspective that integrates understanding of customer needs, technological capabilities, and commercial objectives. Accordingly, employees regularly collaborate to provide integrated and innovative solutions to clients. In April 2024, the company launched a pilot study to introduce ChatGPT Enterprise to its employees. ChatGPT Enterprise, released by OpenAI in August 2023, is a business version of ChatGPT designed for organizational use. A major barrier to corporate adoption of generative AI tools like ChatGPT has been a concern over data privacy and security, particularly the risk that proprietary information could be exposed or that employees might inadvertently include confidential data in their prompts.",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 123
+   },
+   {
+    "chunk": "P51",
+    "page": 17,
+    "text": "We instead adopted a longitudinal survey design. Survey data were collected immediately before the pilot began and again after its conclusion, with a five-month interval between waves, allowing us to identify employees’ communication partners and assess attention-related outcomes over time. The study followed an experimental design. Of the 287 eligible employees (all employees who were eligible and motivated to participate in producing innovations, except those in accounting, legal, administrative support, and the top management team), 140 were randomly assigned to the treatment group and granted access to ChatGPT Enterprise, while the remaining 147 employees formed the control group.",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 98
+   },
+   {
+    "chunk": "P52",
+    "page": 17,
+    "text": "Because our goal was to examine the effect of generative AI on idea implementation and because implementation is inherently communicative, we designed the study to isolate the effect of generative AI use in the context of communication. Accordingly, the company explicitly instructed treatment group employees to use ChatGPT Enterprise to support and improve their communication across multiple contexts, including emails, presentations, documents, and conversations. Employees were encouraged to use the tool to refine both written and verbal messages to enhance clarity and comprehension for their colleagues. Although the company did",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "goal_path_specification"
+    ],
+    "words": 90
+   },
+   {
+    "chunk": "P53",
+    "page": 18,
+    "text": "17 not mandate specific prompts, it provided OpenAI’s usage guidelines, which included example prompts to support effective use in communication. Longitudinal Survey Data In the first survey wave, administered immediately prior to the start of the pilot, we distributed questionnaires to all 287 eligible employees to collect baseline information about their communication patterns. To encourage candid participation, we described the survey as an effort to improve communication practices and collaborative culture within the organization, without disclosing our specific objective of evaluating the effects of ChatGPT Enterprise on idea implementation performance.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "goal_path_specification",
+     "resources_context"
+    ],
+    "words": 90
+   },
+   {
+    "chunk": "P54",
+    "page": 18,
+    "text": "Based on responses to this initial survey, we randomly assigned 140 employees to the treatment group and 147 to the control group. The first wave yielded responses from 138 treatment-group members and 136 control-group members, corresponding to response rates of 98.6% and 92.5%. The second survey wave was administered five months after the treatment group began using ChatGPT Enterprise. We recontacted all participants who had completed the first survey and obtained responses from 135 treatment-group members (of 138) and 127 control-group members (of 136). The final sample therefore consists of 262 individuals observed across both waves.",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 96
+   },
+   {
+    "chunk": "P57",
+    "page": 19,
+    "text": "18 Burt, 2004; Sasovova et al., 2010; Tortoriello, 2015; Rhee and Leonardi, 2018, 2024; Tasselli, Zappa, and Lomi, 2020). Specifically, respondents were asked to list colleagues with whom they had interacted regarding innovation-related work that they were involved in during the preceding five months. As will be discussed in greater detail in the dependent variable section, the organization encouraged employees to produce innovation across multiple domains, including R&D, business models, strategy formulation, customer relations, and internal process improvement. Accordingly, our survey focused on communication and collaboration related to these innovation outputs.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "knowledge_education"
+    ],
+    "words": 91
+   },
+   {
+    "chunk": "P58",
+    "page": 19,
+    "text": "The five-month recall window was applied consistently across both survey waves to ensure comparability before and after the intervention, corresponding to the duration of the treatment period, five months. Because the second survey was administered five months after the first, we presented each participant with the list of communication partners they had reported in the initial survey during the second wave. Participants were then asked to update this list by adding new contacts, removing former contacts, or retaining existing ones. This procedure was used to strengthen the validity of our longitudinal design by promoting consistency in the measurement of communication networks over time.",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 103
+   },
+   {
+    "chunk": "P67",
+    "page": 22,
+    "text": "Second, we conducted a dyad-level factor analysis, which revealed that attention and tie strength loaded on two distinct latent factors, providing empirical evidence that they capture separable constructs. Variables Dependent Variable. To test H1, we measured Idea Implementation Performance, which captures the extent to which focal employees mobilized support from their communication partners and translated collective effort into tangible outcomes. The company operated a formal incentive system to promote innovation-related behavior: employees who proposed innovation ideas and/or successfully carried them through to completion were eligible for financial bonuses of up to 15% of their annual salary, based on evaluations of their individual contributions.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "goal_path_specification"
+    ],
+    "words": 103
+   },
+   {
+    "chunk": "P68",
+    "page": 22,
+    "text": "This means that all our survey participants were motivated to involve in innovation activities. We used the firm’s internal performance evaluation system to operationalize this construct. Employees were evaluated along two distinct dimensions: idea generation and idea implementation. Idea generation performance assessed the extent to which an employee produced feasible ideas for problem solving and contributed to upstream ideation and decision formulation. In contrast, idea implementation performance assessed the extent to which an employee mobilized",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "goal_path_specification",
+     "interdependence"
+    ],
+    "words": 75
+   },
+   {
+    "chunk": "P69",
+    "page": 23,
+    "text": "22 support from others and coordinated collective action to convert ideas – whether their own or others’ – into concrete innovation outcomes. Ratings on both dimensions were determined annually by a review committee, which evaluated each employee’s contribution based on direct observations and documentation provided by innovation project leaders and team members. Regarding idea implementation, the committee considered three questions to evaluate each employee, in terms of 1) whether the employee secured buy-in from colleagues who were initially uninvolved or skeptical, 2) whether the employee resolved bottlenecks or conflicts that arose during execution, and 3) whether this person coordinated effort across functions or teams to advance the innovation.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "goal_path_specification",
+     "interdependence"
+    ],
+    "words": 108
+   },
+   {
+    "chunk": "P70",
+    "page": 23,
+    "text": "During the treatment period, the company identified 22 innovations as significant changes to current products or processes, as well as launches of new products or adoption of new processes (for the list of innovations, see Table 2). To ensure that our performance measure captured the effect of generative AI use, we included only innovations that began in March (one month prior to the start of the treatment period) and concluded no later than one month after the end of the treatment. According to company executives, this one-month pre- and post-treatment window primarily reflected pre-implementation and wrap-up phases, during which substantive idea implementation activities were minimal.",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 105
+   },
+   {
+    "chunk": "P71",
+    "page": 23,
+    "text": "This inclusion criterion ensured close temporal alignment between employees’ use of generative AI and the innovation activities under evaluation. Across these 22 innovations, the average time from idea inception to final outcome was approximately 6.6 months. Our dependent variable is the mean of each employee’s idea implementation performance scores across all innovations in which they participated during the treatment period. Scores were measured on a 10-point scale and provided an indicator of an individual’s ability to mobilize collaborative support and translate effort into tangible outcomes.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "interdependence"
+    ],
+    "words": 85
+   },
+   {
+    "chunk": "P83",
+    "page": 27,
+    "text": "26 were defined based on the company’s organizational chart, which consisted of seven departments: strategic planning, finance, R&D, consulting services, system maintenance, human resources, and sales and marketing. Using the colleagues identified by each employee in the second survey, we coded each colleague’s department as their functional affiliation. We then computed a Herfindahl index to capture the degree of functional heterogeneity among a focal employee’s communication partners. Formally, this variable was calculated as follows: Functional Diversity i = 1 - ∑ 𝑒𝑒𝑖𝑖𝑖𝑖 27 𝑖𝑖 where eik denotes the proportion of employee i’s colleagues who belong to functional category k.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "knowledge_education"
+    ],
+    "words": 99
+   },
+   {
+    "chunk": "P103",
+    "page": 33,
+    "text": "32 communicating with work colleagues during the implementation of innovations you were involved in across various communication contexts, including emails, presentations, documents, and conversations?” Each interview lasted roughly 45 minutes, and the transcribed responses yielded scripts averaging 850 words in length. We coded interview scripts and identified each interviewee’s AI usage patterns. Overall, we found four primary ways of using this tool in the context of communication: clarifying, polishing, paraphrasing, and framing. Clarifying entails structuring information for simplicity, such as using bullet points or summarizing content without losing core ideas.",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 90
+   },
+   {
+    "chunk": "P104",
+    "page": 33,
+    "text": "Polishing refines and streamlines content through copyediting, ensuring that messages are clear and readable to recipients. Paraphrasing involves translating domain language into more accessible vocabulary and expressions. Framing emphasizes positioning information to align with the priorities and decisionmaking frameworks of recipients. The first two operate on the form of a message; the latter two, which correspond to the capacities our theory identifies, adapt a message to its recipients. Notably, these usage patterns varied across groups. Our interviews reveal that clarifying and polishing were the most common tactics discovered across all three score groups while paraphrasing and framing were used exclusively by the high- and medium-score groups.",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 106
+   },
+   {
+    "chunk": "P119",
+    "page": 37,
+    "text": "Consistent with this broader trend, the focal company prohibited the use of generative AI tools for work-related purposes. Employees accessing the company intranet were explicitly blocked from platforms such as OpenAI, Claude, and Gemini during the treatment period, thereby limiting opportunities for external AI use in work contexts. Our survey data further corroborates compliance with this policy. Among the treatmentgroup employees, 116 respondents (85.9%) reported that they did not use any generative AI tools other than ChatGPT Enterprise for work during the treatment period. Likewise, 103 employees in",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "resources_context"
+    ],
+    "words": 88
+   },
+   {
+    "chunk": "P159",
+    "page": 48,
+    "text": "4.97 1.46 1 7 The content of my communications with this person was relevant to my task domain. 5.09 1.55 1 7 Frequency of Generative AI Use for Communication Purposes (4 Items) How often did you use ChatGPT Enterprise to assist with email communication with work colleagues in the past five months? 5.42 1.61 4 7 How often did you use ChatGPT Enterprise to help prepare slides for presentations to work colleagues in the past five months? 4.87 1.83 3 7 How often did you use ChatGPT Enterprise to help draft or refine documents shared with work colleagues in the past five months?",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 103
+   },
+   {
+    "chunk": "P160",
+    "page": 48,
+    "text": "5.13 1.59 4 7 How often did you use ChatGPT Enterprise to assist with informal or workplace chat conversations with colleagues in the past five months? 4.69 1.87 3 7 The Attention and Perceived Relevance items were measured using a 7-point Likert scale, ranging from 1 (strongly disagree) to 7 (strongly agree). The Frequency of GenAI Use for Communication items were measured on a 7point scale with the following categories: Never (1 – e.g., 0 times during the period), Rarely (2 – e.g., once per month or less), Occasionally (3 – e.g., a few times per month), Sometimes (4 – e.g., once per week), Frequently (5 – e.g., several times per week), Very Frequently (6 – e.g., every day), and Almost Always (7 – e.g., every hour).",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 127
+   },
+   {
+    "chunk": "P161",
+    "page": 49,
+    "text": "Innovations Implemented During the Treatment Period # Innovation Implementation Outcome 1 AI-assisted workflow drafting (beta) Feature released internally and piloted with clients 2 Real-time process monitoring dashboard Dashboard deployed to production and used by teams 3 Pre-built workflow template library Templates added to product and used in deployments 4 Role-based UI for project managers New UI rolled out to all internal users 5 API integration with ServiceNow Integration used in at least one client project 6 Improved permissions/access module Compliance-related feature implemented for client 7 Mobile usability improvements Updates released to clients 8 Automated regression testing tool Adopted by QA for new releases 9 Redesign of client onboarding workflow New onboarding adopted across projects 10 Cross-functional project kickoff protocol Used by sales, consulting, engineering 11 Structured post-project review process Formal reviews conducted for completed projects 12 Internal AI-use governance workflow Organization-wide policy and approval process adopted 13 Shared internal knowledge base Knowledge repository launched and actively used 14 Standardized proposal scoping workflow New workflow adopted by sales and delivery 15 Redesign of support escalation process New escalation procedure documented and used 16 Product backlog prioritization workflow Adopted by product leadership 17 AI-enhanced process redesign service (pilot) Delivered to 1–2 paying clients 18 Packaged offering for small-business clients Sold to first clients 19 Rapid-deployment implementation package Used in multiple new engagements 20 Client-facing analytics reporting service Adopted by existing clients 21 Organization-wide OKR adoption Used in goal-setting and evaluations 22 Structured client feedback integration Feedback systematically incorporated into decisions",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "knowledge_education",
+     "resources_context"
+    ],
+    "words": 248
+   },
+   {
+    "chunk": "P169",
+    "page": 53,
+    "text": "An Illustration of Generative AI Tactics for Enhancing Idea Implementation Interview Transcripts Communication Channel Idea Implementation Score Group (a) Clarifying I used ChatGPT to condense our weekly development progress into shorter emails for the product team, a task that typically took me at least an hour. This tool tremendously improved efficiency by saving significant time. Email Low-Score I used ChatGPT to summarize a market trend report into concise bullet points for my presentation, which proved highly beneficial in preparing for the summary pitch. Presentation Low-Score For client reports, I used ChatGPT to summarize technical logs into shorter updates.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "knowledge_education"
+    ],
+    "words": 98
+   },
+   {
+    "chunk": "P170",
+    "page": 53,
+    "text": "However, I did not significantly simplify the technical language or explicitly connect the summaries to their business impact for the client. Document Medium-Score (b) Polishing I used ChatGPT to streamline troubleshooting steps before discussing them with customer teams. They liked the easy-to-read handout, and the tool was particularly useful in that regard. Conversation Medium-Score (c) Paraphrasing I used ChatGPT to paraphrase our feature specs so the marketing team could understand them without all the technical jargon. I didn’t really change how I presented the importance of the features, though. Email Medium-Score For a presentation to leadership, I had to make our product roadmap less technical than usual.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "knowledge_education"
+    ],
+    "words": 107
+   },
+   {
+    "chunk": "P171",
+    "page": 53,
+    "text": "ChatGPT in that regard was obviously helpful in simplifying the content. Presentation Medium-Score I simplified error reports for the client’s IT department, translating the technical details into a more understandable format. Cross-domain communication is always challenging, and this tool helped streamline the translation part. Document High-Score When explaining new updates to the marketing teams, changing technical terms into simpler explanations is always a tedious but essential task. While I didn’t connect those updates to their impact on client business outcomes, ChatGPT was pretty effective in helping me avoid domain-specific jargon.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "knowledge_education"
+    ],
+    "words": 90
+   },
+   {
+    "chunk": "P172",
+    "page": 53,
+    "text": "Conversation High-Score (d) Framing When coordinating with our UX team, I used ChatGPT to simplify highly technical specs from our developers into more user-centric language, as well as highlighting how these changes would improve user engagement metrics. I previously found the latter part challenging, but ChatGPT’s real strength lies in this capability, in my opinion. Email High-Score For a presentation to the executive team, I used ChatGPT to brainstorm how my market research related to ROI projections and competitive positioning, as these were key areas of interest for leadership. Presentation Medium-Score In a report for the marketing team, I used ChatGPT to replace backend system issues with plain English.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "knowledge_education"
+    ],
+    "words": 109
+   },
+   {
+    "chunk": "P173",
+    "page": 53,
+    "text": "But more importantly, I refined the report to better align with their priorities, by using ChatGPT-generated insights to connect the updates to minimizing downtime and safeguarding client data. Document High-Score For client meetings, I used ChatGPT to create hypothetical use case scenarios, demonstrating how our technical solutions could address the client’s pain points, like reducing processing time or improving system reliability. Conversation High-Score",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "knowledge_education"
+    ],
+    "words": 63
+   }
+  ]
+ },
+ "appendix": {
+  "in_pdf": true,
+  "referenced": true,
+  "pointers": [
+   {
+    "id": "X1",
+    "page": 20,
+    "text": "We collected survey data on the perceived relevance of information to provide additional support for our theorized mechanism in supplementary analyses.",
+    "unit_ids": [
+     "U2"
+    ],
+    "may_hold": "supplementary analyses on perceived relevance"
+   }
+  ]
+ },
+ "abstract": {
+  "source": "pdf",
+  "how": "anchored",
+  "page": 1,
+  "lines": [
+   10,
+   25
+  ],
+  "text": " Research on innovation has emphasized that generating ideas is insufficient for creating value;  ideas must be implemented through collective effort. Although recent scholarship highlights  generative artificial intelligence (AI) as a tool for ideation, little theory and evidence explain  whether and how it affects idea implementation. We theorize generative AI as a communication  technology that facilitates implementation through the attention it helps ideas attract.  Implementation depends on whether colleagues notice and engage with an idea, and generative AI  lets users express it in terms more accessible and relevant to each audience, drawing greater  attention and support. We test this in a longitudinal field experiment at a software company  piloting ChatGPT Enterprise. Of 287 workers, 140 were randomly assigned access and 147 served  as controls. Combining two survey waves with the firm’s performance evaluations in a differencein-differences design, we find that employees with access contributed significantly more to  advancing ideas into products, services, and processes. They attracted 23.5% more attention from  colleagues, and mediation analyses indicate this attention partially explains the effect, especially  for employees in brokerage positions. By theorizing generative AI as a technology that aids  implementation, this study reframes it as an enabler of a critical, overlooked stage of innovation. "
+ },
+ "abstract_sentences": [
+  {
+   "id": "A1",
+   "page": 1,
+   "text": "Research on innovation has emphasized that generating ideas is insufficient for creating value; ideas must be implemented through collective effort.",
+   "kind": "background",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A2",
+   "page": 1,
+   "text": "Although recent scholarship highlights generative artificial intelligence (AI) as a tool for ideation, little theory and evidence explain whether and how it affects idea implementation.",
+   "kind": "background",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A3",
+   "page": 1,
+   "text": "We theorize generative AI as a communication technology that facilitates implementation through the attention it helps ideas attract.",
+   "kind": "other",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A4",
+   "page": 1,
+   "text": "Implementation depends on whether colleagues notice and engage with an idea, and generative AI lets users express it in terms more accessible and relevant to each audience, drawing greater attention and support.",
+   "kind": "background",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A5",
+   "page": 1,
+   "text": "We test this in a longitudinal field experiment at a software company piloting ChatGPT Enterprise.",
+   "kind": "method",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A6",
+   "page": 1,
+   "text": "Of 287 workers, 140 were randomly assigned access and 147 served as controls.",
+   "kind": "method",
+   "numbers": [
+    "287",
+    "140",
+    "147"
+   ],
+   "has_number": true,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A7",
+   "page": 1,
+   "text": "Combining two survey waves with the firm’s performance evaluations in a differencein-differences design, we find that employees with access contributed significantly more to advancing ideas into products, services, and processes.",
+   "kind": "result",
+   "numbers": [],
+   "has_number": false,
+   "intro": [
+    {
+     "id": "I35",
+     "page": 4,
+     "text": "Our results show that during the treatment period, employees with access to ChatGPT Enterprise were evaluated as making greater contributions to advancing ideas into organizational outcomes than employees in the control group, whereas the control group showed no comparable change."
+    }
+   ],
+   "intro_has_number": false,
+   "note": "Restatement in introduction differs slightly in wording",
+   "estimate_ids": [
+    "E1_T5_M2"
+   ],
+   "coverage": "consistent",
+   "why": null,
+   "number_checks": [],
+   "unknown_estimate_ids": [],
+   "from_estimands": [],
+   "numbers_found": null,
+   "flag": null
+  },
+  {
+   "id": "A8",
+   "page": 1,
+   "text": "They attracted 23.5% more attention from colleagues, and mediation analyses indicate this attention partially explains the effect, especially for employees in brokerage positions.",
+   "kind": "result",
+   "numbers": [
+    "23.5%"
+   ],
+   "has_number": true,
+   "intro": [
+    {
+     "id": "I36",
+     "page": 4,
+     "text": "We also find evidence consistent with the proposed attention mechanism: employees using generative AI attracted approximately 23.5% more attention from colleagues for their communications."
+    },
+    {
+     "id": "I37",
+     "page": 4,
+     "text": "Our mediation analysis indicates that increased attention partially explains the"
+    },
+    {
+     "id": "I38",
+     "page": 5,
+     "text": "4 relationship between generative AI use and enhanced idea implementation."
+    },
+    {
+     "id": "I39",
+     "page": 5,
+     "text": "This benefit, moreover, was not evenly distributed: it was more pronounced for employees occupying brokerage positions, who span otherwise disconnected groups and for whom mobilizing support has traditionally been most difficult, than for those embedded in more constrained networks."
+    }
+   ],
+   "intro_has_number": true,
+   "note": "Sentence states multiple findings",
+   "estimate_ids": [
+    "E3_T5_M5",
+    "E1_T5_M3",
+    "E2_T5_M6"
+   ],
+   "coverage": "partial",
+   "why": "The record does not contain the 23.5% figure (which is likely a computed percentage), but it supports the increase in attention, the partial mediation, and the interaction with network constraint (brokerage).",
+   "number_checks": [
+    {
+     "number": "23.5%",
+     "value": 23.5,
+     "from": "abstract",
+     "found": null,
+     "in": null,
+     "field": null
+    },
+    {
+     "number": "23.5%",
+     "value": 23.5,
+     "from": "I36",
+     "found": null,
+     "in": null,
+     "field": null
+    },
+    {
+     "number": "4",
+     "value": 4.0,
+     "from": "I38",
+     "found": null,
+     "in": null,
+     "field": null
+    }
+   ],
+   "unknown_estimate_ids": [],
+   "from_estimands": [],
+   "numbers_found": "0/3",
+   "flag": null
+  },
+  {
+   "id": "A9",
+   "page": 1,
+   "text": "By theorizing generative AI as a technology that aids implementation, this study reframes it as an enabler of a critical, overlooked stage of innovation.",
+   "kind": "other",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  }
+ ],
+ "atomic_claims": [
+  {
+   "id": "A7-U1",
+   "sentence_id": "A7",
+   "statement": "Employees with access to the AI had significantly higher performance in advancing ideas into products, services, and processes.",
+   "unit_id": "U1",
+   "number": null,
+   "direction": "better",
+   "subgroup_or_horizon": null,
+   "intro_ids": [
+    "I30",
+    "I34",
+    "I35"
+   ],
+   "conclusion_ids": [
+    "D1",
+    "D52"
+   ],
+   "source": "abstract",
+   "intro": [
+    {
+     "id": "I30",
+     "page": 4,
+     "text": "Based on this reasoning, we expect that individuals who use generative AI will be more effective at implementing ideas – whether their own or others’ – than individuals who do not use generative AI, and that this positive effect is mediated by increased attention to those ideas from the colleagues with whom they communicate."
+    },
+    {
+     "id": "I34",
+     "page": 4,
+     "text": "Using a difference-in-differences design, we examine whether access to generative AI improves employees’ ability to implement ideas into products, services, or processes."
+    },
+    {
+     "id": "I35",
+     "page": 4,
+     "text": "Our results show that during the treatment period, employees with access to ChatGPT Enterprise were evaluated as making greater contributions to advancing ideas into organizational outcomes than employees in the control group, whereas the control group showed no comparable change."
+    }
+   ],
+   "conclusion": [
+    {
+     "id": "D1",
+     "page": 39,
+     "text": "DISCUSSION AND CONCLUSION This study highlights the pivotal role of generative AI in enhancing individuals’ contributions to idea implementation by increasing the attention they receive from coworkers."
+    },
+    {
+     "id": "D52",
+     "page": 43,
+     "text": "In conclusion, this study demonstrates the substantive effect of generative AI on idea implementation in innovation and, by doing so, addresses one of the core challenges posed by bounded rationality in organizations: attention (March and Simon, 1958; Cyert and March, 1963; Simon, 1976)."
+    }
+   ],
+   "numbers_in_restatements": [
+    "one"
+   ]
+  },
+  {
+   "id": "A8-U2",
+   "sentence_id": "A8",
+   "statement": "Employees using the AI attracted more attention from their colleagues, which partially mediated the main effect.",
+   "unit_id": "U2",
+   "number": "23.5%",
+   "direction": "better",
+   "subgroup_or_horizon": null,
+   "intro_ids": [
+    "I36",
+    "I37"
+   ],
+   "conclusion_ids": [
+    "D1",
+    "D3"
+   ],
+   "source": "abstract",
+   "intro": [
+    {
+     "id": "I36",
+     "page": 4,
+     "text": "We also find evidence consistent with the proposed attention mechanism: employees using generative AI attracted approximately 23.5% more attention from colleagues for their communications."
+    },
+    {
+     "id": "I37",
+     "page": 4,
+     "text": "Our mediation analysis indicates that increased attention partially explains the"
+    }
+   ],
+   "conclusion": [
+    {
+     "id": "D1",
+     "page": 39,
+     "text": "DISCUSSION AND CONCLUSION This study highlights the pivotal role of generative AI in enhancing individuals’ contributions to idea implementation by increasing the attention they receive from coworkers."
+    },
+    {
+     "id": "D3",
+     "page": 39,
+     "text": "Specifically, we show that the positive effect of generative AI on idea implementation is partially mediated by heightened attention from communication partners."
+    }
+   ],
+   "numbers_in_restatements": [
+    "23.5%"
+   ]
+  },
+  {
+   "id": "A8-U1",
+   "sentence_id": "A8",
+   "statement": "The improvement in idea implementation performance was partially explained by attention and was especially pronounced for employees in brokerage positions.",
+   "unit_id": "U1",
+   "number": null,
+   "direction": "better",
+   "subgroup_or_horizon": "employees in brokerage positions",
+   "intro_ids": [
+    "I39"
+   ],
+   "conclusion_ids": [
+    "D5"
+   ],
+   "source": "abstract",
+   "intro": [
+    {
+     "id": "I39",
+     "page": 5,
+     "text": "This benefit, moreover, was not evenly distributed: it was more pronounced for employees occupying brokerage positions, who span otherwise disconnected groups and for whom mobilizing support has traditionally been most difficult, than for those embedded in more constrained networks."
+    }
+   ],
+   "conclusion": [
+    {
+     "id": "D5",
+     "page": 39,
+     "text": "Moreover, this effect is especially pronounced for employees whose idea implementation capacity is limited, such as network brokers, rather than for those who already excel at mobilizing support and coordinating collective action."
+    }
+   ],
+   "numbers_in_restatements": []
+  }
+ ],
+ "conclusion_sentences": [
+  {
+   "id": "D1",
+   "page": 39,
+   "text": "DISCUSSION AND CONCLUSION This study highlights the pivotal role of generative AI in enhancing individuals’ contributions to idea implementation by increasing the attention they receive from coworkers."
+  },
+  {
+   "id": "D2",
+   "page": 39,
+   "text": "Drawing on a field experiment with a longitudinal survey design, we provide empirical evidence in support of this claim."
+  },
+  {
+   "id": "D3",
+   "page": 39,
+   "text": "Specifically, we show that the positive effect of generative AI on idea implementation is partially mediated by heightened attention from communication partners."
+  },
+  {
+   "id": "D4",
+   "page": 39,
+   "text": "Our findings indicate that the value of generative AI lies in its capacity to generate context-aware content that improves the perceived relevance of information to colleagues."
+  },
+  {
+   "id": "D5",
+   "page": 39,
+   "text": "Moreover, this effect is especially pronounced for employees whose idea implementation capacity is limited, such as network brokers, rather than for those who already excel at mobilizing support and coordinating collective action."
+  },
+  {
+   "id": "D6",
+   "page": 39,
+   "text": "In the sections that follow, we discuss the implications of these results for research on generative AI in organizations."
+  },
+  {
+   "id": "D7",
+   "page": 39,
+   "text": "This study contributes to the growing literature on generative AI in organizations by offering a new perspective on its role in the innovation process."
+  },
+  {
+   "id": "D8",
+   "page": 39,
+   "text": "Innovation is commonly understood as encompassing both the generation of good ideas and the subsequent implementation of those ideas (Van de Ven, 1986; Perry-Smith and Mannucci, 2017)."
+  },
+  {
+   "id": "D9",
+   "page": 39,
+   "text": "Within organizations, individuals often differ in their strengths: some specialize in creative ideation and problem solving,"
+  },
+  {
+   "id": "D10",
+   "page": 40,
+   "text": "39 whereas others are more effective at mobilizing support and translating ideas – whether their own or others’ – into concrete outcomes (Coleman, 1990; Burt, 2004; Obstfeld, 2005; Rhee and Leonardi, 2024)."
+  },
+  {
+   "id": "D11",
+   "page": 40,
+   "text": "Both roles are essential for firm innovation, even though few individuals excel equally at both."
+  },
+  {
+   "id": "D12",
+   "page": 40,
+   "text": "Although generative AI has the potential to support both ideation and implementation, existing research has primarily focused on its benefits for idea generation across domains such as decision-making (Csaszar et al., 2024), entrepreneurship (Girotra et al., 2023), and crowdsourcing (Boussioux et al., 2024)."
+  },
+  {
+   "id": "D13",
+   "page": 40,
+   "text": "Because these studies do not directly examine idea implementation, however, whether and how generative AI facilitates implementation remains largely unexplored."
+  },
+  {
+   "id": "D14",
+   "page": 40,
+   "text": "Importantly, ideas create organizational value only when they are successfully implemented; absent implementation, even highly novel ideas have limited impact."
+  },
+  {
+   "id": "D15",
+   "page": 40,
+   "text": "Consequently, the literature that concentrates on ideation provides an incomplete account of the organizational consequences of generative AI for innovation."
+  },
+  {
+   "id": "D16",
+   "page": 40,
+   "text": "Addressing this question requires close attention to a defining characteristic of generative AI: its foundation in large-scale probabilistic models that generate the most statistically likely sequences of content (Felin and Holweg, 2024; Leonardi, 2025)."
+  },
+  {
+   "id": "D17",
+   "page": 40,
+   "text": "Although this probabilistic architecture underpins the technology’s remarkable generative capacity, recent work has also highlighted concerns about AI-induced homogenization among AI users (Doshi and Hauser, 2024; Meincke et al, 2024), whereby convergence toward average outputs may reduce the diversity of ideas essential for organizational innovation."
+  },
+  {
+   "id": "D18",
+   "page": 40,
+   "text": "In other words, when employees rely on generative AI for similar tasks, their outputs may gravitate toward standardized, undifferentiated content that offers limited distinctiveness."
+  },
+  {
+   "id": "D19",
+   "page": 40,
+   "text": "Paradoxically, the same statistical regularities that may amplify a single individual’s idea generation capacity but may constrain diversity across multiple individuals are precisely what"
+  },
+  {
+   "id": "D20",
+   "page": 41,
+   "text": "40 make generative AI effective as an attention-enhancing technology for implementation."
+  },
+  {
+   "id": "D21",
+   "page": 41,
+   "text": "By producing language and framing that align with patterns most familiar to recipients, generative AI can translate domain-specific content into expressions that are more accessible and relevant across different audiences."
+  },
+  {
+   "id": "D22",
+   "page": 41,
+   "text": "As a result, regardless of an idea’s intrinsic novelty or quality, employees can use generative AI to enhance comprehension and relevance, which helps them mobilize support from colleagues."
+  },
+  {
+   "id": "D23",
+   "page": 41,
+   "text": "In this respect, our study highlights an underappreciated function of generative AI: supporting idea implementation by fostering attentional alignment with communication partners."
+  },
+  {
+   "id": "D24",
+   "page": 41,
+   "text": "Beyond serving as an ideation aid, generative AI operates as a linguistic and conceptual bridge, enabling employees to craft messages that resonate with diverse audiences."
+  },
+  {
+   "id": "D25",
+   "page": 41,
+   "text": "Through this mechanism, generative AI’s probabilistic design becomes a feature rather than a limitation, enabling more effective idea implementation."
+  },
+  {
+   "id": "D26",
+   "page": 41,
+   "text": "The findings also speak to a practical concern that has grown more pressing as generative AI diffuses through organizations: whether the resources devoted to it are justified by what it returns."
+  },
+  {
+   "id": "D27",
+   "page": 41,
+   "text": "As firms expend ever larger volumes of tokens with often indiscriminate enthusiasm, both scholars and practitioners have begun to question the return on that investment and to ask where, precisely, generative AI earns its keep."
+  },
+  {
+   "id": "D28",
+   "page": 41,
+   "text": "A recent MIT report finds that the large majority of enterprise generative AI initiatives deliver no measurable return, and attributes this failure not to the models themselves but to how organizations deploy them (MIT NANDA, 2025)."
+  },
+  {
+   "id": "D29",
+   "page": 41,
+   "text": "Industry analyses reach a similar conclusion: rising AI expenditure has yet to translate into commensurate organizational returns, and the gap turns on where and how the technology is applied rather than on the technology's raw capability (Deloitte, 2025)."
+  },
+  {
+   "id": "D30",
+   "page": 41,
+   "text": "We suggest that this question is poorly answered at the level of the prompt."
+  },
+  {
+   "id": "D31",
+   "page": 41,
+   "text": "The value of generative AI is not a fixed property of the technology or of any particular way of querying it; it is"
+  },
+  {
+   "id": "D32",
+   "page": 42,
+   "text": "41 realized, or squandered, in the organizational context into which the technology is placed."
+  },
+  {
+   "id": "D33",
+   "page": 42,
+   "text": "Identifying where AI pays off therefore means identifying the organizational settings in which its capabilities align with a consequential task, and the processes through which that alignment is converted into improved outcomes."
+  },
+  {
+   "id": "D34",
+   "page": 42,
+   "text": "Our study offers one such case."
+  },
+  {
+   "id": "D35",
+   "page": 42,
+   "text": "By locating a specific organizational function for generative AI, aiding the communicative work through which ideas attract attention and advance toward implementation, it moves beyond the prevailing tendency to test the technology's capabilities, particularly in the context of idea generation."
+  },
+  {
+   "id": "D36",
+   "page": 42,
+   "text": "In doing so, it not only points research toward the downstream, implementation side of innovation that this literature has neglected, but also gives organizations a concrete account of where generative AI can be deployed to consequential effect and which outcomes it stands to improve."
+  },
+  {
+   "id": "D37",
+   "page": 42,
+   "text": "This study has several limitations, which in turn present opportunities for future research."
+  },
+  {
+   "id": "D38",
+   "page": 42,
+   "text": "First, there is room for improvement in the research design."
+  },
+  {
+   "id": "D39",
+   "page": 42,
+   "text": "For instance, we did not separately test the effects of micro-level mechanisms, such as paraphrasing and framing, on enhancing idea implementation."
+  },
+  {
+   "id": "D40",
+   "page": 42,
+   "text": "While our survey data did not capture these nuanced behaviors, we provided qualitative evidence through interviews."
+  },
+  {
+   "id": "D41",
+   "page": 42,
+   "text": "Future studies, using either quantitative or qualitative methods, could explore when and how these specific mechanisms are particularly effective in idea implementation and attention capturing through generative AI."
+  },
+  {
+   "id": "D42",
+   "page": 42,
+   "text": "Another area for improvement concerns the timeframe of the study."
+  },
+  {
+   "id": "D43",
+   "page": 42,
+   "text": "We used a five-month window to assess the effect of generative AI, but this timeframe may have been a sweet spot, potentially amplifying the observed effects."
+  },
+  {
+   "id": "D44",
+   "page": 42,
+   "text": "The role of generative AI could be weaker outside this window."
+  },
+  {
+   "id": "D45",
+   "page": 42,
+   "text": "Therefore, it is important to replicate the findings of this study using both narrower and broader time frames to assess the robustness of the results."
+  },
+  {
+   "id": "D46",
+   "page": 42,
+   "text": "Furthermore, the validity of our attention variable could have been strengthened by incorporating other types of data, such as email communication."
+  },
+  {
+   "id": "D47",
+   "page": 43,
+   "text": "42 were unable to analyze email data due to the company’s confidentiality restrictions, future research could leverage such data to develop alternative measures of attention, such as the speed of responses to focal emails and the content specificity in reply emails (cf., Yoon, Lee and Rhee, 2025)."
+  },
+  {
+   "id": "D48",
+   "page": 43,
+   "text": "Another limitation lies in the generalizability of the findings."
+  },
+  {
+   "id": "D49",
+   "page": 43,
+   "text": "Our research was conducted in an IT service company where employees are already familiar with software tools like ChatGPT."
+  },
+  {
+   "id": "D50",
+   "page": 43,
+   "text": "The same effects may not be as pronounced in non-IT firms, where employees may not be as adept with technical tools and commands."
+  },
+  {
+   "id": "D51",
+   "page": 43,
+   "text": "Therefore, future research should explore the role of generative AI among employees in different industries, particularly those who are less familiar with such technologies."
+  },
+  {
+   "id": "D52",
+   "page": 43,
+   "text": "In conclusion, this study demonstrates the substantive effect of generative AI on idea implementation in innovation and, by doing so, addresses one of the core challenges posed by bounded rationality in organizations: attention (March and Simon, 1958; Cyert and March, 1963; Simon, 1976)."
+  },
+  {
+   "id": "D53",
+   "page": 43,
+   "text": "Given that attention is a fundamental mechanism underpinning various aspects of organizational behavior (Ocasio, 1997; Gavetti et al, 2007), this research paves the way for scholars to investigate the broader implications of generative AI in organizational contexts."
+  },
+  {
+   "id": "D54",
+   "page": 43,
+   "text": "The insights gained from this research offer a theoretical lens for scholars to explore how generative AI benefits or constrains organizational outcomes through the attention-based pathway."
+  }
+ ],
+ "uncovered_units": [],
+ "numeric_claims": [
+  {
+   "claim_id": "A7-U1/D52",
+   "number": "one",
+   "unit_id": "U1",
+   "from": "D52",
+   "statement": "In conclusion, this study demonstrates the substantive effect of generative AI on idea implementation in innovation and, by doing so, addresses one of the core challenges posed by bounded rationality in organizations: attention (March and Simon, 1958; Cyert and March, 1963; Simon, 1976)."
+  },
+  {
+   "claim_id": "A8-U2",
+   "number": "23.5%",
+   "unit_id": "U2",
+   "from": "abstract",
+   "statement": "Employees using the AI attracted more attention from their colleagues, which partially mediated the main effect."
+  }
+ ],
+ "chains": [
+  {
+   "claim_id": "A7-U1/D52",
+   "number": "one",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "The number 'one' is a count of challenges mentioned in the text and does not represent a measured quantity from the estimates.",
+   "unit_id": "U1",
+   "claimed_value": 1.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "A8-U2",
+   "number": "23.5%",
+   "estimate_ids": [
+    "E1_F1_Direct",
+    "E1_T5_M2"
+   ],
+   "printed_in": null,
+   "formula": "direct_effect / total_effect",
+   "inputs": [
+    {
+     "name": "direct_effect",
+     "estimate_id": "E1_F1_Direct",
+     "field": "effect_value"
+    },
+    {
+     "name": "total_effect",
+     "estimate_id": "E1_T5_M2",
+     "field": "effect_value"
+    }
+   ],
+   "why": "The 23.5% represents the ratio of the direct effect obtained from the bootstrapping analysis to the total effect from the main difference-in-differences specification.",
+   "unit_id": "U2",
+   "claimed_value": 23.5,
+   "verified": true,
+   "computed": 0.23543400713436388,
+   "cells": [
+    {
+     "name": "direct_effect",
+     "estimate_id": "E1_F1_Direct",
+     "field": "effect_value",
+     "value": 0.198,
+     "source": "Figure 1, row Direct Effect (X -> Y)",
+     "page": 55
+    },
+    {
+     "name": "total_effect",
+     "estimate_id": "E1_T5_M2",
+     "field": "effect_value",
+     "value": 0.841,
+     "source": "Table 5, col Model 2, row Treatment Group (1 = GenAI Adoption; 0 = No GenAI)",
+     "page": 52
+    }
+   ]
+  }
+ ],
+ "decisions": [
+  {
+   "unit": "U1",
+   "claims": [
+    "A7-U1",
+    "A8-U1"
+   ],
+   "numeric_claims": [],
+   "branch": "several claims, none numeric → no numbers → results lead",
+   "main": [
+    "E1_T5_M2",
+    "E2_T5_M6",
+    "E9_T7_M5"
+   ],
+   "chain": null,
+   "note": ""
+  },
+  {
+   "unit": "U2",
+   "claims": [
+    "A8-U2"
+   ],
+   "numeric_claims": [
+    "A8-U2"
+   ],
+   "branch": "one claim, numeric → derived by formula",
+   "main": [
+    "E1_F1_Direct",
+    "E1_T5_M2"
+   ],
+   "chain": "A8-U2",
+   "note": "",
+   "aggregate": [
+    "O2: Change in Attention from Colleagues (AFC) — Average of the attention ratings the employee received from their communication partners",
+    "O3: Attention from Colleagues (AFC) — Average of the attention ratings the employee received from their communication partners",
+    "O4: Change in Perception of Relevance (POR) — Average of the perceived relevance ratings each partner assigned to the employee's information"
+   ]
+  }
+ ]
+}

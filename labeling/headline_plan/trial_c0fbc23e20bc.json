@@ -1,0 +1,5922 @@
+{
+ "record_id": "c0fbc23e20bc",
+ "title": "Generating creativity through ChatGPT: an empirical investigation in open innovation platforms",
+ "at": "2026-11-17 16:17",
+ "model": "gemini-3.1-pro-preview",
+ "usage": {
+  "input_tokens": 52695,
+  "output_tokens": 3129,
+  "thinking_tokens": 16557
+ },
+ "cost": 0.341622,
+ "tasks": [
+  {
+   "quote": "we utilize an API to acquire data related to user-generated works and discussions from the “show” module of the Hacker News.",
+   "page": 2,
+   "task_id": "T1",
+   "name": "Posting works and interactions on Hacker News",
+   "description": "Users freely publish and engage in discussions regarding original IT creations on the Hacker News platform.",
+   "sample": "Users of Hacker News “show” module",
+   "check": "page"
+  }
+ ],
+ "arms": [
+  {
+   "quote": "we use data from the same period in the previous year (June 1, 2021– May 30, 2022) as the control group.",
+   "page": 6,
+   "arm_id": "C",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Control group",
+   "is_reference": true,
+   "control_type": "no_ai_prior",
+   "treatment": "No ChatGPT access (historical period)",
+   "sample": "Users who published works during the control period",
+   "n": 5892,
+   "n_quote": "The control group consists of 5,892 users who published works during this period,",
+   "n_page": 6,
+   "check": "page",
+   "n_check": "page"
+  },
+  {
+   "quote": "while the treatment group comprises 8,143 users who published works between June 1, 2022, and May 30",
+   "page": 6,
+   "arm_id": "T1",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Treatment group",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Access to ChatGPT after its release on November 30, 2022",
+   "sample": "Users who published works during the treatment period",
+   "n": 8143,
+   "n_quote": "while the treatment group comprises 8,143 users who published works between June 1, 2022, and May 30",
+   "n_page": 6,
+   "model_quote": "while the treatment group comprises 8,143 users who published works between June 1, 2022, and May 30, 2023.",
+   "check": "snapped",
+   "model_n_quote": "while the treatment group comprises 8,143 users who published works between June 1, 2022, and May 30, 2023.",
+   "n_check": "snapped"
+  }
+ ],
+ "outcomes": [
+  {
+   "quote": "we measure the dimension of quantity, reflecting users’ willingness to innovate, by examining the number of works they publish each week.",
+   "page": 7,
+   "outcome_id": "O1",
+   "measure": "Number of works published per week",
+   "unit": "count",
+   "direction": "up",
+   "how_measured": "Logarithm of 1 + weekly output of published works",
+   "finding_type": "productivity_time",
+   "measure_kind": "output_count",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "We calculate the average SMOG score of all work descriptions for the user per week by taking into account the number of words with multiple syllables.",
+   "page": 7,
+   "outcome_id": "O2",
+   "measure": "Average SMOG score (readability)",
+   "unit": "score",
+   "direction": "up",
+   "how_measured": "Calculated based on word and syntactic complexity",
+   "finding_type": "productivity_quality",
+   "measure_kind": "other",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": "readability score",
+   "check": "page"
+  },
+  {
+   "quote": "we measure innovation quality by calculating the average length of titles and descriptions.",
+   "page": 7,
+   "outcome_id": "O3",
+   "measure": "Average length of titles and descriptions",
+   "unit": "words",
+   "direction": "up",
+   "how_measured": "Average length of text",
+   "finding_type": "productivity_quality",
+   "measure_kind": "other",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": "text length",
+   "check": "page"
+  },
+  {
+   "quote": "The former represents the average number of upvotes received by a user each week",
+   "page": 7,
+   "outcome_id": "O4",
+   "measure": "Average number of upvotes received",
+   "unit": "votes",
+   "direction": "up",
+   "how_measured": "Upvotes on the platform",
+   "finding_type": "productivity_quality",
+   "measure_kind": "rating",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "When a comment contains more “creative” words, it is labeled as 1. Conversely, if it contains more “lack of creativity” words, it is labeled as -1... aggregated at the user-week level.",
+   "page": 8,
+   "outcome_id": "O5",
+   "measure": "Novelty score based on comments",
+   "unit": "score",
+   "direction": "up",
+   "how_measured": "Logarithmic difference between creative and uncreative comments",
+   "finding_type": "productivity_quality",
+   "measure_kind": "rating",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "fragments"
+  },
+  {
+   "quote": "The former two variables are used to measure the number of types to which users’ weekly created works belong",
+   "page": 11,
+   "outcome_id": "O6",
+   "measure": "Number of types to which weekly created works belong",
+   "unit": "count",
+   "direction": "up",
+   "how_measured": "Count of different types/tiers of works",
+   "finding_type": "output_diversity",
+   "measure_kind": "other",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": "type count",
+   "check": "page"
+  },
+  {
+   "quote": "If a user’s published work in a certain week belongs to a tier higher than the most frequently published tier in the past, increaseit is recorded as 1.",
+   "page": 11,
+   "outcome_id": "O7",
+   "measure": "Shift from developing low-tier to high-tier works",
+   "unit": "indicator",
+   "direction": "up",
+   "how_measured": "Binary indicator",
+   "finding_type": "task_shift",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Additionally, the latter one is a binary indicator signifying whether the user is new and posting on the platform for the first time.",
+   "page": 11,
+   "outcome_id": "O8",
+   "measure": "First time posting on the platform",
+   "unit": "indicator",
+   "direction": "up",
+   "how_measured": "Binary indicator of new user registration",
+   "finding_type": "other",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "finding_type_proposed": "platform adoption",
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "the average number of comments received per week on works can to some extent reveal the quantity of feedback collected by the user.",
+   "page": 12,
+   "outcome_id": "O9",
+   "measure": "Average number of comments received per week",
+   "unit": "count",
+   "direction": "up",
+   "how_measured": "Average number of comments",
+   "finding_type": "other",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "output",
+   "finding_type_proposed": "interaction performance",
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "These two variables indicate the average number of comments users make on their own works",
+   "page": 12,
+   "outcome_id": "O10",
+   "measure": "Average number of comments users make on their own works",
+   "unit": "count",
+   "direction": "up",
+   "how_measured": "Average count",
+   "finding_type": "other",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "finding_type_proposed": "interaction performance",
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "and the average length of these comments respectively.",
+   "page": 12,
+   "outcome_id": "O11",
+   "measure": "Average length of comments users make on their own works",
+   "unit": "words",
+   "direction": "up",
+   "how_measured": "Average text length",
+   "finding_type": "other",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "finding_type_proposed": "interaction performance",
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "we introduce a new metric Similarityit based on the content itself [11] and quantified the similarity between works",
+   "page": 13,
+   "outcome_id": "O12",
+   "measure": "Similarity between works",
+   "unit": "score",
+   "direction": "down",
+   "how_measured": "Quantified similarity score based on content",
+   "finding_type": "output_diversity",
+   "measure_kind": "other",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": "similarity score",
+   "model_quote": "we introduce a new metric Similarityit based on the content itself and quantified the similarity between works.",
+   "check": "snapped"
+  }
+ ],
+ "estimands": [
+  {
+   "quote": "The effects of the release of ChatGPT on innovation performance are presented in Table 2.",
+   "page": 9,
+   "estimand_id": "E1",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "difference-in-differences",
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In T1, T1 versus C on O1, for full sample",
+   "check": "page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "The effects of the release of ChatGPT on innovation performance are presented in Table 2.",
+   "page": 9,
+   "estimand_id": "E2",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "difference-in-differences",
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In T1, T1 versus C on O2, for full sample",
+   "check": "page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "The effects of the release of ChatGPT on innovation performance are presented in Table 2.",
+   "page": 9,
+   "estimand_id": "E3",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "difference-in-differences",
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In T1, T1 versus C on O3, for full sample",
+   "check": "page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "The effects of the release of ChatGPT on innovation performance are presented in Table 2.",
+   "page": 9,
+   "estimand_id": "E4",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "difference-in-differences",
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In T1, T1 versus C on O4, for full sample",
+   "check": "page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "The effects of the release of ChatGPT on innovation performance are presented in Table 2.",
+   "page": 9,
+   "estimand_id": "E5",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O5",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "difference-in-differences",
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In T1, T1 versus C on O5, for full sample",
+   "check": "page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "As shown in Table 3, we find all of the coefficients of the pretreatment dummies, to be statistically insignificant.",
+   "page": 9,
+   "estimand_id": "E6",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": "Pre (-7)",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "difference-in-differences",
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In T1, T1 versus C on O1, for full sample, at Pre (-7)",
+   "check": "page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "As shown in Table 3, we find all of the coefficients of the pretreatment dummies, to be statistically insignificant.",
+   "page": 9,
+   "estimand_id": "E7",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": "Pre (-7)",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "difference-in-differences",
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In T1, T1 versus C on O2, for full sample, at Pre (-7)",
+   "check": "page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "As shown in Table 3, we find all of the coefficients of the pretreatment dummies, to be statistically insignificant.",
+   "page": 9,
+   "estimand_id": "E8",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "full sample",
+   "horizon": "Pre (-7)",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "difference-in-differences",
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In T1, T1 versus C on O3, for full sample, at Pre (-7)",
+   "check": "page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "As shown in Table 3, we find all of the coefficients of the pretreatment dummies, to be statistically insignificant.",
+   "page": 9,
+   "estimand_id": "E9",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "full sample",
+   "horizon": "Pre (-7)",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "difference-in-differences",
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In T1, T1 versus C on O4, for full sample, at Pre (-7)",
+   "check": "page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "As shown in Table 3, we find all of the coefficients of the pretreatment dummies, to be statistically insignificant.",
+   "page": 9,
+   "estimand_id": "E10",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O5",
+   "subgroup": "full sample",
+   "horizon": "Pre (-7)",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "difference-in-differences",
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In T1, T1 versus C on O5, for full sample, at Pre (-7)",
+   "check": "page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "As shown in Table 3, we find all of the coefficients of the pretreatment dummies, to be statistically insignificant.",
+   "page": 9,
+   "estimand_id": "E11",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": "Pre (-6)",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "difference-in-differences",
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In T1, T1 versus C on O1, for full sample, at Pre (-6)",
+   "check": "page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "As shown in Table 3, we find all of the coefficients of the pretreatment dummies, to be statistically insignificant.",
+   "page": 9,
+   "estimand_id": "E12",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": "Pre (-6)",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "difference-in-differences",
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In T1, T1 versus C on O2, for full sample, at Pre (-6)",
+   "check": "page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "As shown in Table 3, we find all of the coefficients of the pretreatment dummies, to be statistically insignificant.",
+   "page": 9,
+   "estimand_id": "E13",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "full sample",
+   "horizon": "Pre (-6)",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "difference-in-differences",
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In T1, T1 versus C on O3, for full sample, at Pre (-6)",
+   "check": "page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "As shown in Table 3, we find all of the coefficients of the pretreatment dummies, to be statistically insignificant.",
+   "page": 9,
+   "estimand_id": "E14",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "full sample",
+   "horizon": "Pre (-6)",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "difference-in-differences",
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In T1, T1 versus C on O4, for full sample, at Pre (-6)",
+   "check": "page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "As shown in Table 3, we find all of the coefficients of the pretreatment dummies, to be statistically insignificant.",
+   "page": 9,
+   "estimand_id": "E15",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O5",
+   "subgroup": "full sample",
+   "horizon": "Pre (-6)",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "difference-in-differences",
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In T1, T1 versus C on O5, for full sample, at Pre (-6)",
+   "check": "page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "As shown in Table 3, we find all of the coefficients of the pretreatment dummies, to be statistically insignificant.",
+   "page": 9,
+   "estimand_id": "E16",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": "Pre (-5)",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "difference-in-differences",
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In T1, T1 versus C on O1, for full sample, at Pre (-5)",
+   "check": "page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "As shown in Table 3, we find all of the coefficients of the pretreatment dummies, to be statistically insignificant.",
+   "page": 9,
+   "estimand_id": "E17",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": "Pre (-5)",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "difference-in-differences",
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In T1, T1 versus C on O2, for full sample, at Pre (-5)",
+   "check": "page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "As shown in Table 3, we find all of the coefficients of the pretreatment dummies, to be statistically insignificant.",
+   "page": 9,
+   "estimand_id": "E18",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "full sample",
+   "horizon": "Pre (-5)",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "difference-in-differences",
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In T1, T1 versus C on O3, for full sample, at Pre (-5)",
+   "check": "page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "As shown in Table 3, we find all of the coefficients of the pretreatment dummies, to be statistically insignificant.",
+   "page": 9,
+   "estimand_id": "E19",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "full sample",
+   "horizon": "Pre (-5)",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "difference-in-differences",
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In T1, T1 versus C on O4, for full sample, at Pre (-5)",
+   "check": "page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "As shown in Table 3, we find all of the coefficients of the pretreatment dummies, to be statistically insignificant.",
+   "page": 9,
+   "estimand_id": "E20",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O5",
+   "subgroup": "full sample",
+   "horizon": "Pre (-5)",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "difference-in-differences",
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In T1, T1 versus C on O5, for full sample, at Pre (-5)",
+   "check": "page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "As shown in Table 3, we find all of the coefficients of the pretreatment dummies, to be statistically insignificant.",
+   "page": 9,
+   "estimand_id": "E21",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": "Pre (-4)",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "difference-in-differences",
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In T1, T1 versus C on O1, for full sample, at Pre (-4)",
+   "check": "page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "As shown in Table 3, we find all of the coefficients of the pretreatment dummies, to be statistically insignificant.",
+   "page": 9,
+   "estimand_id": "E22",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": "Pre (-4)",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "difference-in-differences",
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In T1, T1 versus C on O2, for full sample, at Pre (-4)",
+   "check": "page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "As shown in Table 3, we find all of the coefficients of the pretreatment dummies, to be statistically insignificant.",
+   "page": 9,
+   "estimand_id": "E23",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "full sample",
+   "horizon": "Pre (-4)",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "difference-in-differences",
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In T1, T1 versus C on O3, for full sample, at Pre (-4)",
+   "check": "page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "As shown in Table 3, we find all of the coefficients of the pretreatment dummies, to be statistically insignificant.",
+   "page": 9,
+   "estimand_id": "E24",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "full sample",
+   "horizon": "Pre (-4)",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "difference-in-differences",
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In T1, T1 versus C on O4, for full sample, at Pre (-4)",
+   "check": "page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "As shown in Table 3, we find all of the coefficients of the pretreatment dummies, to be statistically insignificant.",
+   "page": 9,
+   "estimand_id": "E25",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O5",
+   "subgroup": "full sample",
+   "horizon": "Pre (-4)",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "difference-in-differences",
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In T1, T1 versus C on O5, for full sample, at Pre (-4)",
+   "check": "page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "As shown in Table 3, we find all of the coefficients of the pretreatment dummies, to be statistically insignificant.",
+   "page": 9,
+   "estimand_id": "E26",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": "Pre (-3)",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "difference-in-differences",
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In T1, T1 versus C on O1, for full sample, at Pre (-3)",
+   "check": "page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "As shown in Table 3, we find all of the coefficients of the pretreatment dummies, to be statistically insignificant.",
+   "page": 9,
+   "estimand_id": "E27",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": "Pre (-3)",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "difference-in-differences",
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In T1, T1 versus C on O2, for full sample, at Pre (-3)",
+   "check": "page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "As shown in Table 3, we find all of the coefficients of the pretreatment dummies, to be statistically insignificant.",
+   "page": 9,
+   "estimand_id": "E28",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "full sample",
+   "horizon": "Pre (-3)",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "difference-in-differences",
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In T1, T1 versus C on O3, for full sample, at Pre (-3)",
+   "check": "page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "As shown in Table 3, we find all of the coefficients of the pretreatment dummies, to be statistically insignificant.",
+   "page": 9,
+   "estimand_id": "E29",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "full sample",
+   "horizon": "Pre (-3)",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "difference-in-differences",
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In T1, T1 versus C on O4, for full sample, at Pre (-3)",
+   "check": "page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "As shown in Table 3, we find all of the coefficients of the pretreatment dummies, to be statistically insignificant.",
+   "page": 9,
+   "estimand_id": "E30",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O5",
+   "subgroup": "full sample",
+   "horizon": "Pre (-3)",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "difference-in-differences",
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In T1, T1 versus C on O5, for full sample, at Pre (-3)",
+   "check": "page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "As shown in Table 3, we find all of the coefficients of the pretreatment dummies, to be statistically insignificant.",
+   "page": 9,
+   "estimand_id": "E31",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": "Pre (-2)",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "difference-in-differences",
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In T1, T1 versus C on O1, for full sample, at Pre (-2)",
+   "check": "page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "As shown in Table 3, we find all of the coefficients of the pretreatment dummies, to be statistically insignificant.",
+   "page": 9,
+   "estimand_id": "E32",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": "Pre (-2)",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "difference-in-differences",
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In T1, T1 versus C on O2, for full sample, at Pre (-2)",
+   "check": "page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "As shown in Table 3, we find all of the coefficients of the pretreatment dummies, to be statistically insignificant.",
+   "page": 9,
+   "estimand_id": "E33",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "full sample",
+   "horizon": "Pre (-2)",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "difference-in-differences",
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In T1, T1 versus C on O3, for full sample, at Pre (-2)",
+   "check": "page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "As shown in Table 3, we find all of the coefficients of the pretreatment dummies, to be statistically insignificant.",
+   "page": 9,
+   "estimand_id": "E34",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "full sample",
+   "horizon": "Pre (-2)",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "difference-in-differences",
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In T1, T1 versus C on O4, for full sample, at Pre (-2)",
+   "check": "page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "As shown in Table 3, we find all of the coefficients of the pretreatment dummies, to be statistically insignificant.",
+   "page": 9,
+   "estimand_id": "E35",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O5",
+   "subgroup": "full sample",
+   "horizon": "Pre (-2)",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "difference-in-differences",
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In T1, T1 versus C on O5, for full sample, at Pre (-2)",
+   "check": "page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "The innovation performance for different types of works is presented in Table 4.",
+   "page": 10,
+   "estimand_id": "E36",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Basic",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "difference-in-differences",
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In T1, T1 versus C on O1, for Basic",
+   "check": "page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "The innovation performance for different types of works is presented in Table 4.",
+   "page": 10,
+   "estimand_id": "E37",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "Basic",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "difference-in-differences",
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In T1, T1 versus C on O2, for Basic",
+   "check": "page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "The innovation performance for different types of works is presented in Table 4.",
+   "page": 10,
+   "estimand_id": "E38",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "Basic",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "difference-in-differences",
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In T1, T1 versus C on O3, for Basic",
+   "check": "page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "The innovation performance for different types of works is presented in Table 4.",
+   "page": 10,
+   "estimand_id": "E39",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "Basic",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "difference-in-differences",
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In T1, T1 versus C on O4, for Basic",
+   "check": "page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "The innovation performance for different types of works is presented in Table 4.",
+   "page": 10,
+   "estimand_id": "E40",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O5",
+   "subgroup": "Basic",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "difference-in-differences",
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In T1, T1 versus C on O5, for Basic",
+   "check": "page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "The innovation performance for different types of works is presented in Table 4.",
+   "page": 10,
+   "estimand_id": "E41",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Entertainment",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "difference-in-differences",
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In T1, T1 versus C on O1, for Entertainment",
+   "check": "page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "The innovation performance for different types of works is presented in Table 4.",
+   "page": 10,
+   "estimand_id": "E42",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "Entertainment",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "difference-in-differences",
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In T1, T1 versus C on O2, for Entertainment",
+   "check": "page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "The innovation performance for different types of works is presented in Table 4.",
+   "page": 10,
+   "estimand_id": "E43",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "Entertainment",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "difference-in-differences",
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In T1, T1 versus C on O3, for Entertainment",
+   "check": "page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "The innovation performance for different types of works is presented in Table 4.",
+   "page": 10,
+   "estimand_id": "E44",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "Entertainment",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "difference-in-differences",
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In T1, T1 versus C on O4, for Entertainment",
+   "check": "page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "The innovation performance for different types of works is presented in Table 4.",
+   "page": 10,
+   "estimand_id": "E45",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O5",
+   "subgroup": "Entertainment",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "difference-in-differences",
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In T1, T1 versus C on O5, for Entertainment",
+   "check": "page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "The innovation performance for different types of works is presented in Table 4.",
+   "page": 10,
+   "estimand_id": "E46",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Professional",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "difference-in-differences",
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In T1, T1 versus C on O1, for Professional",
+   "check": "page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "The innovation performance for different types of works is presented in Table 4.",
+   "page": 10,
+   "estimand_id": "E47",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "Professional",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "difference-in-differences",
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In T1, T1 versus C on O2, for Professional",
+   "check": "page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "The innovation performance for different types of works is presented in Table 4.",
+   "page": 10,
+   "estimand_id": "E48",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "Professional",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "difference-in-differences",
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In T1, T1 versus C on O3, for Professional",
+   "check": "page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "The innovation performance for different types of works is presented in Table 4.",
+   "page": 10,
+   "estimand_id": "E49",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "Professional",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "difference-in-differences",
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In T1, T1 versus C on O4, for Professional",
+   "check": "page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "The innovation performance for different types of works is presented in Table 4.",
+   "page": 10,
+   "estimand_id": "E50",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O5",
+   "subgroup": "Professional",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "difference-in-differences",
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In T1, T1 versus C on O5, for Professional",
+   "check": "page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "The innovation performance of experienced users shows a less significant improvement after the release of ChatGPT.",
+   "page": 12,
+   "estimand_id": "E51",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "experienced vs inexperienced users",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "In T1, T1 versus C on O1, for experienced vs inexperienced users",
+   "check": "other_page"
+  },
+  {
+   "quote": "The innovation performance of experienced users shows a less significant improvement after the release of ChatGPT.",
+   "page": 12,
+   "estimand_id": "E52",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "experienced vs inexperienced users",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "In T1, T1 versus C on O2, for experienced vs inexperienced users",
+   "check": "other_page"
+  },
+  {
+   "quote": "The innovation performance of experienced users shows a less significant improvement after the release of ChatGPT.",
+   "page": 12,
+   "estimand_id": "E53",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "experienced vs inexperienced users",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "In T1, T1 versus C on O3, for experienced vs inexperienced users",
+   "check": "other_page"
+  },
+  {
+   "quote": "The innovation performance of experienced users shows a less significant improvement after the release of ChatGPT.",
+   "page": 12,
+   "estimand_id": "E54",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "experienced vs inexperienced users",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "In T1, T1 versus C on O4, for experienced vs inexperienced users",
+   "check": "other_page"
+  },
+  {
+   "quote": "The innovation performance of experienced users shows a less significant improvement after the release of ChatGPT.",
+   "page": 12,
+   "estimand_id": "E55",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O5",
+   "subgroup": "experienced vs inexperienced users",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "In T1, T1 versus C on O5, for experienced vs inexperienced users",
+   "check": "other_page"
+  },
+  {
+   "quote": "We observe an increase in the number of users engaging in cross-tier innovation after the release of ChatGPT from Table 6.",
+   "page": 12,
+   "estimand_id": "E56",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O6",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "difference-in-differences",
+   "exhibits": [
+    "Table 6"
+   ],
+   "statement": "In T1, T1 versus C on O6, for full sample",
+   "check": "other_page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "We observe an increase in the number of users engaging in cross-tier innovation after the release of ChatGPT from Table 6.",
+   "page": 12,
+   "estimand_id": "E57",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O7",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "difference-in-differences",
+   "exhibits": [
+    "Table 6"
+   ],
+   "statement": "In T1, T1 versus C on O7, for full sample",
+   "check": "other_page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "We observe an increase in the number of users engaging in cross-tier innovation after the release of ChatGPT from Table 6.",
+   "page": 12,
+   "estimand_id": "E58",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O8",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "difference-in-differences",
+   "exhibits": [
+    "Table 6"
+   ],
+   "statement": "In T1, T1 versus C on O8, for full sample",
+   "check": "other_page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "From both the authors’ and readers’ perspectives, the release of ChatGPT has a facilitating effect on user interaction performance within OIPs, as shown in Table 7.",
+   "page": 13,
+   "estimand_id": "E59",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O9",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "difference-in-differences",
+   "exhibits": [
+    "Table 7"
+   ],
+   "statement": "In T1, T1 versus C on O9, for full sample",
+   "check": "other_page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "From both the authors’ and readers’ perspectives, the release of ChatGPT has a facilitating effect on user interaction performance within OIPs, as shown in Table 7.",
+   "page": 13,
+   "estimand_id": "E60",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O10",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "difference-in-differences",
+   "exhibits": [
+    "Table 7"
+   ],
+   "statement": "In T1, T1 versus C on O10, for full sample",
+   "check": "other_page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "From both the authors’ and readers’ perspectives, the release of ChatGPT has a facilitating effect on user interaction performance within OIPs, as shown in Table 7.",
+   "page": 13,
+   "estimand_id": "E61",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O11",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "difference-in-differences",
+   "exhibits": [
+    "Table 7"
+   ],
+   "statement": "In T1, T1 versus C on O11, for full sample",
+   "check": "other_page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "The results are consistent with the main analysis: following the release of ChatGPT, the similarity of user-generated content decreases",
+   "page": 14,
+   "estimand_id": "E62",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O12",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "difference-in-differences",
+   "exhibits": [],
+   "statement": "In T1, T1 versus C on O12, for full sample",
+   "check": "other_page",
+   "contrast_type_model": "other"
+  }
+ ],
+ "estimates": [
+  {
+   "estimate_id": "est_E1_T2",
+   "estimand_id": "E1",
+   "role": "main",
+   "why_role": "Sole estimate for this estimand",
+   "source": {
+    "exhibit": "Table 2",
+    "panel": null,
+    "column": "Ln(1+#Works)",
+    "row": "T reat × P ost",
+    "page": 9
+   },
+   "specification": "Difference-in-differences with individual and date fixed effects",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 574496,
+   "effect_reported": "0.008***",
+   "effect_value": 0.008,
+   "effect_type": "difference_in_differences",
+   "effect_units": null,
+   "se": 0.001,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "***",
+   "statistic": null,
+   "cluster_level": "Individual",
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.008***",
+   "se_cell_as_printed": "(0.001)",
+   "sign_as_printed": "effect_of_ai",
+   "quote": "T reat × P ost | 0.008*** | 0.353*** | 0.439*** | 0.127* | 0.015***",
+   "page": 9,
+   "text_quote": "Firstly, we observe a user’s weekly output of published works increases by 0.8% after the release of ChatGPT suggesting a significant increase in the number of works published by users.",
+   "text_page": 9,
+   "check": "page",
+   "text_check": "page"
+  },
+  {
+   "estimate_id": "est_E2_T2",
+   "estimand_id": "E2",
+   "role": "main",
+   "why_role": "Sole estimate for this estimand",
+   "source": {
+    "exhibit": "Table 2",
+    "panel": null,
+    "column": "Ln(1 + Smog)",
+    "row": "T reat × P ost",
+    "page": 9
+   },
+   "specification": "Difference-in-differences with individual and date fixed effects",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 24610,
+   "effect_reported": "0.353***",
+   "effect_value": 0.353,
+   "effect_type": "difference_in_differences",
+   "effect_units": null,
+   "se": 0.03,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "***",
+   "statistic": null,
+   "cluster_level": "Individual",
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.353***",
+   "se_cell_as_printed": "(0.030)",
+   "sign_as_printed": "effect_of_ai",
+   "quote": "T reat × P ost | 0.008*** | 0.353*** | 0.439*** | 0.127* | 0.015***",
+   "page": 9,
+   "text_quote": "Additionally, the readability of the works decreases by around 35%.",
+   "text_page": 9,
+   "check": "page",
+   "text_check": "page"
+  },
+  {
+   "estimate_id": "est_E3_T2",
+   "estimand_id": "E3",
+   "role": "main",
+   "why_role": "Sole estimate for this estimand",
+   "source": {
+    "exhibit": "Table 2",
+    "panel": null,
+    "column": "Ln(1 + Length)",
+    "row": "T reat × P ost",
+    "page": 9
+   },
+   "specification": "Difference-in-differences with individual and date fixed effects",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 24610,
+   "effect_reported": "0.439***",
+   "effect_value": 0.439,
+   "effect_type": "difference_in_differences",
+   "effect_units": null,
+   "se": 0.033,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "***",
+   "statistic": null,
+   "cluster_level": "Individual",
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.439***",
+   "se_cell_as_printed": "(0.033)",
+   "sign_as_printed": "effect_of_ai",
+   "quote": "T reat × P ost | 0.008*** | 0.353*** | 0.439*** | 0.127* | 0.015***",
+   "page": 9,
+   "text_quote": "From the perspective of authors, users who receive the ChatGPT intervention have titles and descriptions of their published works that are approximately 44% longer compared to those who don’t receive the intervention.",
+   "text_page": 9,
+   "check": "page",
+   "text_check": "page"
+  },
+  {
+   "estimate_id": "est_E4_T2",
+   "estimand_id": "E4",
+   "role": "main",
+   "why_role": "Sole estimate for this estimand",
+   "source": {
+    "exhibit": "Table 2",
+    "panel": null,
+    "column": "Ln(1 + Points)",
+    "row": "T reat × P ost",
+    "page": 9
+   },
+   "specification": "Difference-in-differences with individual and date fixed effects",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 574496,
+   "effect_reported": "0.015***",
+   "effect_value": 0.015,
+   "effect_type": "difference_in_differences",
+   "effect_units": null,
+   "se": 0.002,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "***",
+   "statistic": null,
+   "cluster_level": "Individual",
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.015***",
+   "se_cell_as_printed": "(0.002)",
+   "sign_as_printed": "effect_of_ai",
+   "quote": "T reat × P ost | 0.008*** | 0.353*** | 0.439*** | 0.127* | 0.015***",
+   "page": 9,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_E5_T2",
+   "estimand_id": "E5",
+   "role": "main",
+   "why_role": "Sole estimate for this estimand",
+   "source": {
+    "exhibit": "Table 2",
+    "panel": null,
+    "column": "Novelty",
+    "row": "T reat × P ost",
+    "page": 9
+   },
+   "specification": "Difference-in-differences with individual and date fixed effects",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 17716,
+   "effect_reported": "0.127*",
+   "effect_value": 0.127,
+   "effect_type": "difference_in_differences",
+   "effect_units": null,
+   "se": 0.06,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "*",
+   "statistic": null,
+   "cluster_level": "Individual",
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.127*",
+   "se_cell_as_printed": "(0.060)",
+   "sign_as_printed": "effect_of_ai",
+   "quote": "T reat × P ost | 0.008*** | 0.353*** | 0.439*** | 0.127* | 0.015***",
+   "page": 9,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_E6_T3",
+   "estimand_id": "E6",
+   "role": "main",
+   "why_role": "Sole estimate for this estimand",
+   "source": {
+    "exhibit": "Table 3",
+    "panel": null,
+    "column": "Ln(1+#Works)",
+    "row": "Pre (-7)",
+    "page": 10
+   },
+   "specification": "Event study model (relative time model) with individual and date fixed effects",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 574496,
+   "effect_reported": "-0.003",
+   "effect_value": -0.003,
+   "effect_type": "difference_in_differences",
+   "effect_units": null,
+   "se": 0.002,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": "Individual",
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "-0.003",
+   "se_cell_as_printed": "(0.002)",
+   "sign_as_printed": "effect_of_ai",
+   "quote": "Pre (-7) | -0.003 | -0.326 | -0.455 | -0.040 | -0.006",
+   "page": 10,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_E7_T3",
+   "estimand_id": "E7",
+   "role": "main",
+   "why_role": "Sole estimate for this estimand",
+   "source": {
+    "exhibit": "Table 3",
+    "panel": null,
+    "column": "Ln(1 + Smog)",
+    "row": "Pre (-7)",
+    "page": 10
+   },
+   "specification": "Event study model (relative time model) with individual and date fixed effects",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 24610,
+   "effect_reported": "-0.326",
+   "effect_value": -0.326,
+   "effect_type": "difference_in_differences",
+   "effect_units": null,
+   "se": 0.179,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": "Individual",
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "-0.326",
+   "se_cell_as_printed": "(0.179)",
+   "sign_as_printed": "effect_of_ai",
+   "quote": "Pre (-7) | -0.003 | -0.326 | -0.455 | -0.040 | -0.006",
+   "page": 10,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_E8_T3",
+   "estimand_id": "E8",
+   "role": "main",
+   "why_role": "Sole estimate for this estimand",
+   "source": {
+    "exhibit": "Table 3",
+    "panel": null,
+    "column": "Ln(1 + Length)",
+    "row": "Pre (-7)",
+    "page": 10
+   },
+   "specification": "Event study model (relative time model) with individual and date fixed effects",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 24610,
+   "effect_reported": "-0.455",
+   "effect_value": -0.455,
+   "effect_type": "difference_in_differences",
+   "effect_units": null,
+   "se": 0.237,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": "Individual",
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "-0.455",
+   "se_cell_as_printed": "(0.237)",
+   "sign_as_printed": "effect_of_ai",
+   "quote": "Pre (-7) | -0.003 | -0.326 | -0.455 | -0.040 | -0.006",
+   "page": 10,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_E9_T3",
+   "estimand_id": "E9",
+   "role": "main",
+   "why_role": "Sole estimate for this estimand",
+   "source": {
+    "exhibit": "Table 3",
+    "panel": null,
+    "column": "Ln(1 + Points)",
+    "row": "Pre (-7)",
+    "page": 10
+   },
+   "specification": "Event study model (relative time model) with individual and date fixed effects",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 574496,
+   "effect_reported": "-0.006",
+   "effect_value": -0.006,
+   "effect_type": "difference_in_differences",
+   "effect_units": null,
+   "se": 0.005,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": "Individual",
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "-0.006",
+   "se_cell_as_printed": "(0.005)",
+   "sign_as_printed": "effect_of_ai",
+   "quote": "Pre (-7) | -0.003 | -0.326 | -0.455 | -0.040 | -0.006",
+   "page": 10,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_E10_T3",
+   "estimand_id": "E10",
+   "role": "main",
+   "why_role": "Sole estimate for this estimand",
+   "source": {
+    "exhibit": "Table 3",
+    "panel": null,
+    "column": "Novelty",
+    "row": "Pre (-7)",
+    "page": 10
+   },
+   "specification": "Event study model (relative time model) with individual and date fixed effects",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 17716,
+   "effect_reported": "-0.040",
+   "effect_value": -0.04,
+   "effect_type": "difference_in_differences",
+   "effect_units": null,
+   "se": 0.137,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": "Individual",
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "-0.040",
+   "se_cell_as_printed": "(0.137)",
+   "sign_as_printed": "effect_of_ai",
+   "quote": "Pre (-7) | -0.003 | -0.326 | -0.455 | -0.040 | -0.006",
+   "page": 10,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_E11_T3",
+   "estimand_id": "E11",
+   "role": "main",
+   "why_role": "Sole estimate for this estimand",
+   "source": {
+    "exhibit": "Table 3",
+    "panel": null,
+    "column": "Ln(1+#Works)",
+    "row": "Pre (-6)",
+    "page": 10
+   },
+   "specification": "Event study model (relative time model) with individual and date fixed effects",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 574496,
+   "effect_reported": "-0.001",
+   "effect_value": -0.001,
+   "effect_type": "difference_in_differences",
+   "effect_units": null,
+   "se": 0.002,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": "Individual",
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "-0.001",
+   "se_cell_as_printed": "(0.002)",
+   "sign_as_printed": "effect_of_ai",
+   "quote": "Pre (-6) | -0.001 | -0.030 | 0.013 | 0.240 | -0.006",
+   "page": 10,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_E12_T3",
+   "estimand_id": "E12",
+   "role": "main",
+   "why_role": "Sole estimate for this estimand",
+   "source": {
+    "exhibit": "Table 3",
+    "panel": null,
+    "column": "Ln(1 + Smog)",
+    "row": "Pre (-6)",
+    "page": 10
+   },
+   "specification": "Event study model (relative time model) with individual and date fixed effects",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 24610,
+   "effect_reported": "-0.030",
+   "effect_value": -0.03,
+   "effect_type": "difference_in_differences",
+   "effect_units": null,
+   "se": 0.189,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": "Individual",
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "-0.030",
+   "se_cell_as_printed": "(0.189)",
+   "sign_as_printed": "effect_of_ai",
+   "quote": "Pre (-6) | -0.001 | -0.030 | 0.013 | 0.240 | -0.006",
+   "page": 10,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_E13_T3",
+   "estimand_id": "E13",
+   "role": "main",
+   "why_role": "Sole estimate for this estimand",
+   "source": {
+    "exhibit": "Table 3",
+    "panel": null,
+    "column": "Ln(1 + Length)",
+    "row": "Pre (-6)",
+    "page": 10
+   },
+   "specification": "Event study model (relative time model) with individual and date fixed effects",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 24610,
+   "effect_reported": "0.013",
+   "effect_value": 0.013,
+   "effect_type": "difference_in_differences",
+   "effect_units": null,
+   "se": 0.202,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": "Individual",
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.013",
+   "se_cell_as_printed": "(0.202)",
+   "sign_as_printed": "effect_of_ai",
+   "quote": "Pre (-6) | -0.001 | -0.030 | 0.013 | 0.240 | -0.006",
+   "page": 10,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_E14_T3",
+   "estimand_id": "E14",
+   "role": "main",
+   "why_role": "Sole estimate for this estimand",
+   "source": {
+    "exhibit": "Table 3",
+    "panel": null,
+    "column": "Ln(1 + Points)",
+    "row": "Pre (-6)",
+    "page": 10
+   },
+   "specification": "Event study model (relative time model) with individual and date fixed effects",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 574496,
+   "effect_reported": "-0.006",
+   "effect_value": -0.006,
+   "effect_type": "difference_in_differences",
+   "effect_units": null,
+   "se": 0.008,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": "Individual",
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "-0.006",
+   "se_cell_as_printed": "(0.008)",
+   "sign_as_printed": "effect_of_ai",
+   "quote": "Pre (-6) | -0.001 | -0.030 | 0.013 | 0.240 | -0.006",
+   "page": 10,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_E15_T3",
+   "estimand_id": "E15",
+   "role": "main",
+   "why_role": "Sole estimate for this estimand",
+   "source": {
+    "exhibit": "Table 3",
+    "panel": null,
+    "column": "Novelty",
+    "row": "Pre (-6)",
+    "page": 10
+   },
+   "specification": "Event study model (relative time model) with individual and date fixed effects",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 17716,
+   "effect_reported": "0.240",
+   "effect_value": 0.24,
+   "effect_type": "difference_in_differences",
+   "effect_units": null,
+   "se": 0.188,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": "Individual",
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.240",
+   "se_cell_as_printed": "(0.188)",
+   "sign_as_printed": "effect_of_ai",
+   "quote": "Pre (-6) | -0.001 | -0.030 | 0.013 | 0.240 | -0.006",
+   "page": 10,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_E16_T3",
+   "estimand_id": "E16",
+   "role": "main",
+   "why_role": "Sole estimate for this estimand",
+   "source": {
+    "exhibit": "Table 3",
+    "panel": null,
+    "column": "Ln(1+#Works)",
+    "row": "Pre (-5)",
+    "page": 10
+   },
+   "specification": "Event study model (relative time model) with individual and date fixed effects",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 574496,
+   "effect_reported": "0.001",
+   "effect_value": 0.001,
+   "effect_type": "difference_in_differences",
+   "effect_units": null,
+   "se": 0.003,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": "Individual",
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.001",
+   "se_cell_as_printed": "(0.003)",
+   "sign_as_printed": "effect_of_ai",
+   "quote": "Pre (-5) | 0.001 | 0.420 | 0.431 | -0.145 | 0.009",
+   "page": 10,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_E17_T3",
+   "estimand_id": "E17",
+   "role": "main",
+   "why_role": "Sole estimate for this estimand",
+   "source": {
+    "exhibit": "Table 3",
+    "panel": null,
+    "column": "Ln(1 + Smog)",
+    "row": "Pre (-5)",
+    "page": 10
+   },
+   "specification": "Event study model (relative time model) with individual and date fixed effects",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 24610,
+   "effect_reported": "0.420",
+   "effect_value": 0.42,
+   "effect_type": "difference_in_differences",
+   "effect_units": null,
+   "se": 0.283,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": "Individual",
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.420",
+   "se_cell_as_printed": "(0.283)",
+   "sign_as_printed": "effect_of_ai",
+   "quote": "Pre (-5) | 0.001 | 0.420 | 0.431 | -0.145 | 0.009",
+   "page": 10,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_E18_T3",
+   "estimand_id": "E18",
+   "role": "main",
+   "why_role": "Sole estimate for this estimand",
+   "source": {
+    "exhibit": "Table 3",
+    "panel": null,
+    "column": "Ln(1 + Length)",
+    "row": "Pre (-5)",
+    "page": 10
+   },
+   "specification": "Event study model (relative time model) with individual and date fixed effects",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 24610,
+   "effect_reported": "0.431",
+   "effect_value": 0.431,
+   "effect_type": "difference_in_differences",
+   "effect_units": null,
+   "se": 0.233,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": "Individual",
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.431",
+   "se_cell_as_printed": "(0.233)",
+   "sign_as_printed": "effect_of_ai",
+   "quote": "Pre (-5) | 0.001 | 0.420 | 0.431 | -0.145 | 0.009",
+   "page": 10,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_E19_T3",
+   "estimand_id": "E19",
+   "role": "main",
+   "why_role": "Sole estimate for this estimand",
+   "source": {
+    "exhibit": "Table 3",
+    "panel": null,
+    "column": "Ln(1 + Points)",
+    "row": "Pre (-5)",
+    "page": 10
+   },
+   "specification": "Event study model (relative time model) with individual and date fixed effects",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 574496,
+   "effect_reported": "0.009",
+   "effect_value": 0.009,
+   "effect_type": "difference_in_differences",
+   "effect_units": null,
+   "se": 0.008,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": "Individual",
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.009",
+   "se_cell_as_printed": "(0.008)",
+   "sign_as_printed": "effect_of_ai",
+   "quote": "Pre (-5) | 0.001 | 0.420 | 0.431 | -0.145 | 0.009",
+   "page": 10,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_E20_T3",
+   "estimand_id": "E20",
+   "role": "main",
+   "why_role": "Sole estimate for this estimand",
+   "source": {
+    "exhibit": "Table 3",
+    "panel": null,
+    "column": "Novelty",
+    "row": "Pre (-5)",
+    "page": 10
+   },
+   "specification": "Event study model (relative time model) with individual and date fixed effects",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 17716,
+   "effect_reported": "-0.145",
+   "effect_value": -0.145,
+   "effect_type": "difference_in_differences",
+   "effect_units": null,
+   "se": 0.189,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": "Individual",
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "-0.145",
+   "se_cell_as_printed": "(0.189)",
+   "sign_as_printed": "effect_of_ai",
+   "quote": "Pre (-5) | 0.001 | 0.420 | 0.431 | -0.145 | 0.009",
+   "page": 10,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_E21_T3",
+   "estimand_id": "E21",
+   "role": "main",
+   "why_role": "Sole estimate for this estimand",
+   "source": {
+    "exhibit": "Table 3",
+    "panel": null,
+    "column": "Ln(1+#Works)",
+    "row": "Pre (-4)",
+    "page": 10
+   },
+   "specification": "Event study model (relative time model) with individual and date fixed effects",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 574496,
+   "effect_reported": "0.002",
+   "effect_value": 0.002,
+   "effect_type": "difference_in_differences",
+   "effect_units": null,
+   "se": 0.002,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": "Individual",
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.002",
+   "se_cell_as_printed": "(0.002)",
+   "sign_as_printed": "effect_of_ai",
+   "quote": "Pre (-4) | 0.002 | -0.119 | -0.192 | 0.161 | 0.002",
+   "page": 10,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_E22_T3",
+   "estimand_id": "E22",
+   "role": "main",
+   "why_role": "Sole estimate for this estimand",
+   "source": {
+    "exhibit": "Table 3",
+    "panel": null,
+    "column": "Ln(1 + Smog)",
+    "row": "Pre (-4)",
+    "page": 10
+   },
+   "specification": "Event study model (relative time model) with individual and date fixed effects",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 24610,
+   "effect_reported": "-0.119",
+   "effect_value": -0.119,
+   "effect_type": "difference_in_differences",
+   "effect_units": null,
+   "se": 0.193,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": "Individual",
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "-0.119",
+   "se_cell_as_printed": "(0.193)",
+   "sign_as_printed": "effect_of_ai",
+   "quote": "Pre (-4) | 0.002 | -0.119 | -0.192 | 0.161 | 0.002",
+   "page": 10,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_E23_T3",
+   "estimand_id": "E23",
+   "role": "main",
+   "why_role": "Sole estimate for this estimand",
+   "source": {
+    "exhibit": "Table 3",
+    "panel": null,
+    "column": "Ln(1 + Length)",
+    "row": "Pre (-4)",
+    "page": 10
+   },
+   "specification": "Event study model (relative time model) with individual and date fixed effects",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 24610,
+   "effect_reported": "-0.192",
+   "effect_value": -0.192,
+   "effect_type": "difference_in_differences",
+   "effect_units": null,
+   "se": 0.211,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": "Individual",
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "-0.192",
+   "se_cell_as_printed": "(0.211)",
+   "sign_as_printed": "effect_of_ai",
+   "quote": "Pre (-4) | 0.002 | -0.119 | -0.192 | 0.161 | 0.002",
+   "page": 10,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_E24_T3",
+   "estimand_id": "E24",
+   "role": "main",
+   "why_role": "Sole estimate for this estimand",
+   "source": {
+    "exhibit": "Table 3",
+    "panel": null,
+    "column": "Ln(1 + Points)",
+    "row": "Pre (-4)",
+    "page": 10
+   },
+   "specification": "Event study model (relative time model) with individual and date fixed effects",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 574496,
+   "effect_reported": "0.002",
+   "effect_value": 0.002,
+   "effect_type": "difference_in_differences",
+   "effect_units": null,
+   "se": 0.008,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": "Individual",
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.002",
+   "se_cell_as_printed": "(0.008)",
+   "sign_as_printed": "effect_of_ai",
+   "quote": "Pre (-4) | 0.002 | -0.119 | -0.192 | 0.161 | 0.002",
+   "page": 10,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_E25_T3",
+   "estimand_id": "E25",
+   "role": "main",
+   "why_role": "Sole estimate for this estimand",
+   "source": {
+    "exhibit": "Table 3",
+    "panel": null,
+    "column": "Novelty",
+    "row": "Pre (-4)",
+    "page": 10
+   },
+   "specification": "Event study model (relative time model) with individual and date fixed effects",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 17716,
+   "effect_reported": "0.161",
+   "effect_value": 0.161,
+   "effect_type": "difference_in_differences",
+   "effect_units": null,
+   "se": 0.195,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": "Individual",
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.161",
+   "se_cell_as_printed": "(0.195)",
+   "sign_as_printed": "effect_of_ai",
+   "quote": "Pre (-4) | 0.002 | -0.119 | -0.192 | 0.161 | 0.002",
+   "page": 10,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_E26_T3",
+   "estimand_id": "E26",
+   "role": "main",
+   "why_role": "Sole estimate for this estimand",
+   "source": {
+    "exhibit": "Table 3",
+    "panel": null,
+    "column": "Ln(1+#Works)",
+    "row": "Pre (-3)",
+    "page": 10
+   },
+   "specification": "Event study model (relative time model) with individual and date fixed effects",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 574496,
+   "effect_reported": "-0.002",
+   "effect_value": -0.002,
+   "effect_type": "difference_in_differences",
+   "effect_units": null,
+   "se": 0.003,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": "Individual",
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "-0.002",
+   "se_cell_as_printed": "(0.003)",
+   "sign_as_printed": "effect_of_ai",
+   "quote": "Pre (-3) | -0.002 | 0.045 | -0.105 | 0.016 | -0.009",
+   "page": 10,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_E27_T3",
+   "estimand_id": "E27",
+   "role": "main",
+   "why_role": "Sole estimate for this estimand",
+   "source": {
+    "exhibit": "Table 3",
+    "panel": null,
+    "column": "Ln(1 + Smog)",
+    "row": "Pre (-3)",
+    "page": 10
+   },
+   "specification": "Event study model (relative time model) with individual and date fixed effects",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 24610,
+   "effect_reported": "0.045",
+   "effect_value": 0.045,
+   "effect_type": "difference_in_differences",
+   "effect_units": null,
+   "se": 0.175,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": "Individual",
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.045",
+   "se_cell_as_printed": "(0.175)",
+   "sign_as_printed": "effect_of_ai",
+   "quote": "Pre (-3) | -0.002 | 0.045 | -0.105 | 0.016 | -0.009",
+   "page": 10,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_E28_T3",
+   "estimand_id": "E28",
+   "role": "main",
+   "why_role": "Sole estimate for this estimand",
+   "source": {
+    "exhibit": "Table 3",
+    "panel": null,
+    "column": "Ln(1 + Length)",
+    "row": "Pre (-3)",
+    "page": 10
+   },
+   "specification": "Event study model (relative time model) with individual and date fixed effects",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 24610,
+   "effect_reported": "-0.105",
+   "effect_value": -0.105,
+   "effect_type": "difference_in_differences",
+   "effect_units": null,
+   "se": 0.192,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": "Individual",
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "-0.105",
+   "se_cell_as_printed": "(0.192)",
+   "sign_as_printed": "effect_of_ai",
+   "quote": "Pre (-3) | -0.002 | 0.045 | -0.105 | 0.016 | -0.009",
+   "page": 10,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_E29_T3",
+   "estimand_id": "E29",
+   "role": "main",
+   "why_role": "Sole estimate for this estimand",
+   "source": {
+    "exhibit": "Table 3",
+    "panel": null,
+    "column": "Ln(1 + Points)",
+    "row": "Pre (-3)",
+    "page": 10
+   },
+   "specification": "Event study model (relative time model) with individual and date fixed effects",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 574496,
+   "effect_reported": "-0.009",
+   "effect_value": -0.009,
+   "effect_type": "difference_in_differences",
+   "effect_units": null,
+   "se": 0.009,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": "Individual",
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "-0.009",
+   "se_cell_as_printed": "(0.009)",
+   "sign_as_printed": "effect_of_ai",
+   "quote": "Pre (-3) | -0.002 | 0.045 | -0.105 | 0.016 | -0.009",
+   "page": 10,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_E30_T3",
+   "estimand_id": "E30",
+   "role": "main",
+   "why_role": "Sole estimate for this estimand",
+   "source": {
+    "exhibit": "Table 3",
+    "panel": null,
+    "column": "Novelty",
+    "row": "Pre (-3)",
+    "page": 10
+   },
+   "specification": "Event study model (relative time model) with individual and date fixed effects",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 17716,
+   "effect_reported": "0.016",
+   "effect_value": 0.016,
+   "effect_type": "difference_in_differences",
+   "effect_units": null,
+   "se": 0.191,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": "Individual",
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.016",
+   "se_cell_as_printed": "(0.191)",
+   "sign_as_printed": "effect_of_ai",
+   "quote": "Pre (-3) | -0.002 | 0.045 | -0.105 | 0.016 | -0.009",
+   "page": 10,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_E31_T3",
+   "estimand_id": "E31",
+   "role": "main",
+   "why_role": "Sole estimate for this estimand",
+   "source": {
+    "exhibit": "Table 3",
+    "panel": null,
+    "column": "Ln(1+#Works)",
+    "row": "Pre (-2)",
+    "page": 10
+   },
+   "specification": "Event study model (relative time model) with individual and date fixed effects",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 574496,
+   "effect_reported": "0.003",
+   "effect_value": 0.003,
+   "effect_type": "difference_in_differences",
+   "effect_units": null,
+   "se": 0.003,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": "Individual",
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.003",
+   "se_cell_as_printed": "(0.003)",
+   "sign_as_printed": "effect_of_ai",
+   "quote": "Pre (-2) | 0.003 | 0.105 | -0.115 | -0.168 | 0.010",
+   "page": 10,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_E32_T3",
+   "estimand_id": "E32",
+   "role": "main",
+   "why_role": "Sole estimate for this estimand",
+   "source": {
+    "exhibit": "Table 3",
+    "panel": null,
+    "column": "Ln(1 + Smog)",
+    "row": "Pre (-2)",
+    "page": 10
+   },
+   "specification": "Event study model (relative time model) with individual and date fixed effects",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 24610,
+   "effect_reported": "0.105",
+   "effect_value": 0.105,
+   "effect_type": "difference_in_differences",
+   "effect_units": null,
+   "se": 0.182,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": "Individual",
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.105",
+   "se_cell_as_printed": "(0.182)",
+   "sign_as_printed": "effect_of_ai",
+   "quote": "Pre (-2) | 0.003 | 0.105 | -0.115 | -0.168 | 0.010",
+   "page": 10,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_E33_T3",
+   "estimand_id": "E33",
+   "role": "main",
+   "why_role": "Sole estimate for this estimand",
+   "source": {
+    "exhibit": "Table 3",
+    "panel": null,
+    "column": "Ln(1 + Length)",
+    "row": "Pre (-2)",
+    "page": 10
+   },
+   "specification": "Event study model (relative time model) with individual and date fixed effects",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 24610,
+   "effect_reported": "-0.115",
+   "effect_value": -0.115,
+   "effect_type": "difference_in_differences",
+   "effect_units": null,
+   "se": 0.203,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": "Individual",
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "-0.115",
+   "se_cell_as_printed": "(0.203)",
+   "sign_as_printed": "effect_of_ai",
+   "quote": "Pre (-2) | 0.003 | 0.105 | -0.115 | -0.168 | 0.010",
+   "page": 10,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_E34_T3",
+   "estimand_id": "E34",
+   "role": "main",
+   "why_role": "Sole estimate for this estimand",
+   "source": {
+    "exhibit": "Table 3",
+    "panel": null,
+    "column": "Ln(1 + Points)",
+    "row": "Pre (-2)",
+    "page": 10
+   },
+   "specification": "Event study model (relative time model) with individual and date fixed effects",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 574496,
+   "effect_reported": "0.010",
+   "effect_value": 0.01,
+   "effect_type": "difference_in_differences",
+   "effect_units": null,
+   "se": 0.008,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": "Individual",
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.010",
+   "se_cell_as_printed": "(0.008)",
+   "sign_as_printed": "effect_of_ai",
+   "quote": "Pre (-2) | 0.003 | 0.105 | -0.115 | -0.168 | 0.010",
+   "page": 10,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_E35_T3",
+   "estimand_id": "E35",
+   "role": "main",
+   "why_role": "Sole estimate for this estimand",
+   "source": {
+    "exhibit": "Table 3",
+    "panel": null,
+    "column": "Novelty",
+    "row": "Pre (-2)",
+    "page": 10
+   },
+   "specification": "Event study model (relative time model) with individual and date fixed effects",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 17716,
+   "effect_reported": "-0.168",
+   "effect_value": -0.168,
+   "effect_type": "difference_in_differences",
+   "effect_units": null,
+   "se": 0.18,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": "Individual",
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "-0.168",
+   "se_cell_as_printed": "(0.180)",
+   "sign_as_printed": "effect_of_ai",
+   "quote": "Pre (-2) | 0.003 | 0.105 | -0.115 | -0.168 | 0.010",
+   "page": 10,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_E36_T4",
+   "estimand_id": "E36",
+   "role": "main",
+   "why_role": "Sole estimate for this estimand",
+   "source": {
+    "exhibit": "Table 4",
+    "panel": null,
+    "column": "Basic",
+    "row": "Ln(1+# Works)",
+    "page": 10
+   },
+   "specification": "Difference-in-differences for Basic subgroup",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 211796,
+   "effect_reported": "0.004***",
+   "effect_value": 0.004,
+   "effect_type": "difference_in_differences",
+   "effect_units": null,
+   "se": 0.001,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "***",
+   "statistic": null,
+   "cluster_level": "Individual",
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.004***",
+   "se_cell_as_printed": "(0.001)",
+   "sign_as_printed": "effect_of_ai",
+   "quote": "Ln(1+# Works) | 0.004*** | 0.008*** | 0.010***",
+   "page": 10,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_E37_T4",
+   "estimand_id": "E37",
+   "role": "main",
+   "why_role": "Sole estimate for this estimand",
+   "source": {
+    "exhibit": "Table 4",
+    "panel": null,
+    "column": "Basic",
+    "row": "Ln(1 + Smog)",
+    "page": 10
+   },
+   "specification": "Difference-in-differences for Basic subgroup",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 211796,
+   "effect_reported": "0.284***",
+   "effect_value": 0.284,
+   "effect_type": "difference_in_differences",
+   "effect_units": null,
+   "se": 0.044,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "***",
+   "statistic": null,
+   "cluster_level": "Individual",
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.284***",
+   "se_cell_as_printed": "(0.044)",
+   "sign_as_printed": "effect_of_ai",
+   "quote": "Ln(1 + Smog) | 0.284*** | 0.398*** | 0.402***",
+   "page": 10,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_E38_T4",
+   "estimand_id": "E38",
+   "role": "main",
+   "why_role": "Sole estimate for this estimand",
+   "source": {
+    "exhibit": "Table 4",
+    "panel": null,
+    "column": "Basic",
+    "row": "Ln(1 + Length)",
+    "page": 10
+   },
+   "specification": "Difference-in-differences for Basic subgroup",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 211796,
+   "effect_reported": "0.357***",
+   "effect_value": 0.357,
+   "effect_type": "difference_in_differences",
+   "effect_units": null,
+   "se": 0.048,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "***",
+   "statistic": null,
+   "cluster_level": "Individual",
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.357***",
+   "se_cell_as_printed": "(0.048)",
+   "sign_as_printed": "effect_of_ai",
+   "quote": "Ln(1 + Length) | 0.357*** | 0.480*** | 0.492***",
+   "page": 10,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_E39_T4",
+   "estimand_id": "E39",
+   "role": "main",
+   "why_role": "Sole estimate for this estimand",
+   "source": {
+    "exhibit": "Table 4",
+    "panel": null,
+    "column": "Basic",
+    "row": "Ln(1 + Points)",
+    "page": 10
+   },
+   "specification": "Difference-in-differences for Basic subgroup",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 211796,
+   "effect_reported": "0.007*",
+   "effect_value": 0.007,
+   "effect_type": "difference_in_differences",
+   "effect_units": null,
+   "se": 0.003,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "*",
+   "statistic": null,
+   "cluster_level": "Individual",
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.007*",
+   "se_cell_as_printed": "(0.003)",
+   "sign_as_printed": "effect_of_ai",
+   "quote": "Ln(1 + Points) | 0.007* | 0.018*** | 0.017***",
+   "page": 10,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_E40_T4",
+   "estimand_id": "E40",
+   "role": "main",
+   "why_role": "Sole estimate for this estimand",
+   "source": {
+    "exhibit": "Table 4",
+    "panel": null,
+    "column": "Basic",
+    "row": "Novelty",
+    "page": 10
+   },
+   "specification": "Difference-in-differences for Basic subgroup",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 211796,
+   "effect_reported": "0.092",
+   "effect_value": 0.092,
+   "effect_type": "difference_in_differences",
+   "effect_units": null,
+   "se": 0.096,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": "Individual",
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.092",
+   "se_cell_as_printed": "(0.096)",
+   "sign_as_printed": "effect_of_ai",
+   "quote": "Novelty | 0.092 | 0.093 | 0.223*",
+   "page": 10,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_E41_T4",
+   "estimand_id": "E41",
+   "role": "main",
+   "why_role": "Sole estimate for this estimand",
+   "source": {
+    "exhibit": "Table 4",
+    "panel": null,
+    "column": "Entertainment",
+    "row": "Ln(1+# Works)",
+    "page": 10
+   },
+   "specification": "Difference-in-differences for Entertainment subgroup",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 282256,
+   "effect_reported": "0.008***",
+   "effect_value": 0.008,
+   "effect_type": "difference_in_differences",
+   "effect_units": null,
+   "se": 0.001,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "***",
+   "statistic": null,
+   "cluster_level": "Individual",
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.008***",
+   "se_cell_as_printed": "(0.001)",
+   "sign_as_printed": "effect_of_ai",
+   "quote": "Ln(1+# Works) | 0.004*** | 0.008*** | 0.010***",
+   "page": 10,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_E42_T4",
+   "estimand_id": "E42",
+   "role": "main",
+   "why_role": "Sole estimate for this estimand",
+   "source": {
+    "exhibit": "Table 4",
+    "panel": null,
+    "column": "Entertainment",
+    "row": "Ln(1 + Smog)",
+    "page": 10
+   },
+   "specification": "Difference-in-differences for Entertainment subgroup",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 282256,
+   "effect_reported": "0.398***",
+   "effect_value": 0.398,
+   "effect_type": "difference_in_differences",
+   "effect_units": null,
+   "se": 0.05,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "***",
+   "statistic": null,
+   "cluster_level": "Individual",
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.398***",
+   "se_cell_as_printed": "(0.050)",
+   "sign_as_printed": "effect_of_ai",
+   "quote": "Ln(1 + Smog) | 0.284*** | 0.398*** | 0.402***",
+   "page": 10,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_E43_T4",
+   "estimand_id": "E43",
+   "role": "main",
+   "why_role": "Sole estimate for this estimand",
+   "source": {
+    "exhibit": "Table 4",
+    "panel": null,
+    "column": "Entertainment",
+    "row": "Ln(1 + Length)",
+    "page": 10
+   },
+   "specification": "Difference-in-differences for Entertainment subgroup",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 282256,
+   "effect_reported": "0.480***",
+   "effect_value": 0.48,
+   "effect_type": "difference_in_differences",
+   "effect_units": null,
+   "se": 0.057,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "***",
+   "statistic": null,
+   "cluster_level": "Individual",
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.480***",
+   "se_cell_as_printed": "(0.057)",
+   "sign_as_printed": "effect_of_ai",
+   "quote": "Ln(1 + Length) | 0.357*** | 0.480*** | 0.492***",
+   "page": 10,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_E44_T4",
+   "estimand_id": "E44",
+   "role": "main",
+   "why_role": "Sole estimate for this estimand",
+   "source": {
+    "exhibit": "Table 4",
+    "panel": null,
+    "column": "Entertainment",
+    "row": "Ln(1 + Points)",
+    "page": 10
+   },
+   "specification": "Difference-in-differences for Entertainment subgroup",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 282256,
+   "effect_reported": "0.018***",
+   "effect_value": 0.018,
+   "effect_type": "difference_in_differences",
+   "effect_units": null,
+   "se": 0.003,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "***",
+   "statistic": null,
+   "cluster_level": "Individual",
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.018***",
+   "se_cell_as_printed": "(0.003)",
+   "sign_as_printed": "effect_of_ai",
+   "quote": "Ln(1 + Points) | 0.007* | 0.018*** | 0.017***",
+   "page": 10,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_E45_T4",
+   "estimand_id": "E45",
+   "role": "main",
+   "why_role": "Sole estimate for this estimand",
+   "source": {
+    "exhibit": "Table 4",
+    "panel": null,
+    "column": "Entertainment",
+    "row": "Novelty",
+    "page": 10
+   },
+   "specification": "Difference-in-differences for Entertainment subgroup",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 282256,
+   "effect_reported": "0.093",
+   "effect_value": 0.093,
+   "effect_type": "difference_in_differences",
+   "effect_units": null,
+   "se": 0.107,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": "Individual",
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.093",
+   "se_cell_as_printed": "(0.107)",
+   "sign_as_printed": "effect_of_ai",
+   "quote": "Novelty | 0.092 | 0.093 | 0.223*",
+   "page": 10,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_E46_T4",
+   "estimand_id": "E46",
+   "role": "main",
+   "why_role": "Sole estimate for this estimand",
+   "source": {
+    "exhibit": "Table 4",
+    "panel": null,
+    "column": "Professional",
+    "row": "Ln(1+# Works)",
+    "page": 10
+   },
+   "specification": "Difference-in-differences for Professional subgroup",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 134888,
+   "effect_reported": "0.010***",
+   "effect_value": 0.01,
+   "effect_type": "difference_in_differences",
+   "effect_units": null,
+   "se": 0.001,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "***",
+   "statistic": null,
+   "cluster_level": "Individual",
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.010***",
+   "se_cell_as_printed": "(0.001)",
+   "sign_as_printed": "effect_of_ai",
+   "quote": "Ln(1+# Works) | 0.004*** | 0.008*** | 0.010***",
+   "page": 10,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_E47_T4",
+   "estimand_id": "E47",
+   "role": "main",
+   "why_role": "Sole estimate for this estimand",
+   "source": {
+    "exhibit": "Table 4",
+    "panel": null,
+    "column": "Professional",
+    "row": "Ln(1 + Smog)",
+    "page": 10
+   },
+   "specification": "Difference-in-differences for Professional subgroup",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 134888,
+   "effect_reported": "0.402***",
+   "effect_value": 0.402,
+   "effect_type": "difference_in_differences",
+   "effect_units": null,
+   "se": 0.066,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "***",
+   "statistic": null,
+   "cluster_level": "Individual",
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.402***",
+   "se_cell_as_printed": "(0.066)",
+   "sign_as_printed": "effect_of_ai",
+   "quote": "Ln(1 + Smog) | 0.284*** | 0.398*** | 0.402***",
+   "page": 10,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_E48_T4",
+   "estimand_id": "E48",
+   "role": "main",
+   "why_role": "Sole estimate for this estimand",
+   "source": {
+    "exhibit": "Table 4",
+    "panel": null,
+    "column": "Professional",
+    "row": "Ln(1 + Length)",
+    "page": 10
+   },
+   "specification": "Difference-in-differences for Professional subgroup",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 134888,
+   "effect_reported": "0.492***",
+   "effect_value": 0.492,
+   "effect_type": "difference_in_differences",
+   "effect_units": null,
+   "se": 0.073,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "***",
+   "statistic": null,
+   "cluster_level": "Individual",
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.492***",
+   "se_cell_as_printed": "(0.073)",
+   "sign_as_printed": "effect_of_ai",
+   "quote": "Ln(1 + Length) | 0.357*** | 0.480*** | 0.492***",
+   "page": 10,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_E49_T4",
+   "estimand_id": "E49",
+   "role": "main",
+   "why_role": "Sole estimate for this estimand",
+   "source": {
+    "exhibit": "Table 4",
+    "panel": null,
+    "column": "Professional",
+    "row": "Ln(1 + Points)",
+    "page": 10
+   },
+   "specification": "Difference-in-differences for Professional subgroup",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 134888,
+   "effect_reported": "0.017***",
+   "effect_value": 0.017,
+   "effect_type": "difference_in_differences",
+   "effect_units": null,
+   "se": 0.003,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "***",
+   "statistic": null,
+   "cluster_level": "Individual",
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.017***",
+   "se_cell_as_printed": "(0.003)",
+   "sign_as_printed": "effect_of_ai",
+   "quote": "Ln(1 + Points) | 0.007* | 0.018*** | 0.017***",
+   "page": 10,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_E50_T4",
+   "estimand_id": "E50",
+   "role": "main",
+   "why_role": "Sole estimate for this estimand",
+   "source": {
+    "exhibit": "Table 4",
+    "panel": null,
+    "column": "Professional",
+    "row": "Novelty",
+    "page": 10
+   },
+   "specification": "Difference-in-differences for Professional subgroup",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 134888,
+   "effect_reported": "0.223*",
+   "effect_value": 0.223,
+   "effect_type": "difference_in_differences",
+   "effect_units": null,
+   "se": 0.101,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "*",
+   "statistic": null,
+   "cluster_level": "Individual",
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.223*",
+   "se_cell_as_printed": "(0.101)",
+   "sign_as_printed": "effect_of_ai",
+   "quote": "Novelty | 0.092 | 0.093 | 0.223*",
+   "page": 10,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_E51_T5",
+   "estimand_id": "E51",
+   "role": "main",
+   "why_role": "Sole estimate for this estimand",
+   "source": {
+    "exhibit": "Table 5",
+    "panel": null,
+    "column": "Ln(1+#Works)",
+    "row": "Treat×post×group",
+    "page": 11
+   },
+   "specification": "Difference-in-differences-in-differences (DDD) model with individual and date fixed effects",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 574496,
+   "effect_reported": "-0.722***",
+   "effect_value": -0.722,
+   "effect_type": "interaction",
+   "effect_units": null,
+   "se": 0.007,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "***",
+   "statistic": null,
+   "cluster_level": "Individual",
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "-0.722***",
+   "se_cell_as_printed": "(0.007)",
+   "sign_as_printed": null,
+   "quote": "Treat×post×group | -0.722*** | -0.248*** | -0.353*** | -0.569*** | -1.976***",
+   "page": 11,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_E52_T5",
+   "estimand_id": "E52",
+   "role": "main",
+   "why_role": "Sole estimate for this estimand",
+   "source": {
+    "exhibit": "Table 5",
+    "panel": null,
+    "column": "Ln(1 + Smog)",
+    "row": "Treat×post×group",
+    "page": 11
+   },
+   "specification": "Difference-in-differences-in-differences (DDD) model with individual and date fixed effects",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 24610,
+   "effect_reported": "-0.248***",
+   "effect_value": -0.248,
+   "effect_type": "interaction",
+   "effect_units": null,
+   "se": 0.074,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "***",
+   "statistic": null,
+   "cluster_level": "Individual",
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "-0.248***",
+   "se_cell_as_printed": "(0.074)",
+   "sign_as_printed": null,
+   "quote": "Treat×post×group | -0.722*** | -0.248*** | -0.353*** | -0.569*** | -1.976***",
+   "page": 11,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_E53_T5",
+   "estimand_id": "E53",
+   "role": "main",
+   "why_role": "Sole estimate for this estimand",
+   "source": {
+    "exhibit": "Table 5",
+    "panel": null,
+    "column": "Ln(1 + Length)",
+    "row": "Treat×post×group",
+    "page": 11
+   },
+   "specification": "Difference-in-differences-in-differences (DDD) model with individual and date fixed effects",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 24610,
+   "effect_reported": "-0.353***",
+   "effect_value": -0.353,
+   "effect_type": "interaction",
+   "effect_units": null,
+   "se": 0.084,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "***",
+   "statistic": null,
+   "cluster_level": "Individual",
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "-0.353***",
+   "se_cell_as_printed": "(0.084)",
+   "sign_as_printed": null,
+   "quote": "Treat×post×group | -0.722*** | -0.248*** | -0.353*** | -0.569*** | -1.976***",
+   "page": 11,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_E54_T5",
+   "estimand_id": "E54",
+   "role": "main",
+   "why_role": "Sole estimate for this estimand",
+   "source": {
+    "exhibit": "Table 5",
+    "panel": null,
+    "column": "Ln(1 + Points)",
+    "row": "Treat×post×group",
+    "page": 11
+   },
+   "specification": "Difference-in-differences-in-differences (DDD) model with individual and date fixed effects",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 574496,
+   "effect_reported": "-1.976***",
+   "effect_value": -1.976,
+   "effect_type": "interaction",
+   "effect_units": null,
+   "se": 0.062,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "***",
+   "statistic": null,
+   "cluster_level": "Individual",
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "-1.976***",
+   "se_cell_as_printed": "(0.062)",
+   "sign_as_printed": null,
+   "quote": "Treat×post×group | -0.722*** | -0.248*** | -0.353*** | -0.569*** | -1.976***",
+   "page": 11,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_E55_T5",
+   "estimand_id": "E55",
+   "role": "main",
+   "why_role": "Sole estimate for this estimand",
+   "source": {
+    "exhibit": "Table 5",
+    "panel": null,
+    "column": "Novelty",
+    "row": "Treat×post×group",
+    "page": 11
+   },
+   "specification": "Difference-in-differences-in-differences (DDD) model with individual and date fixed effects",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 17716,
+   "effect_reported": "-0.569***",
+   "effect_value": -0.569,
+   "effect_type": "interaction",
+   "effect_units": null,
+   "se": 0.086,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "***",
+   "statistic": null,
+   "cluster_level": "Individual",
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "-0.569***",
+   "se_cell_as_printed": "(0.086)",
+   "sign_as_printed": null,
+   "quote": "Treat×post×group | -0.722*** | -0.248*** | -0.353*** | -0.569*** | -1.976***",
+   "page": 11,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_E56_T6",
+   "estimand_id": "E56",
+   "role": "main",
+   "why_role": "Sole estimate for this estimand",
+   "source": {
+    "exhibit": "Table 6",
+    "panel": null,
+    "column": "Diversity",
+    "row": "T reat × P ost",
+    "page": 11
+   },
+   "specification": "Difference-in-differences with individual and date fixed effects",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 574496,
+   "effect_reported": "0.011***",
+   "effect_value": 0.011,
+   "effect_type": "difference_in_differences",
+   "effect_units": null,
+   "se": 0.001,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "***",
+   "statistic": null,
+   "cluster_level": "Individual",
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.011***",
+   "se_cell_as_printed": "(0.001)",
+   "sign_as_printed": "effect_of_ai",
+   "quote": "T reat × P ost | 0.011*** | 0.008*** | 0.001***",
+   "page": 11,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_E57_T6",
+   "estimand_id": "E57",
+   "role": "main",
+   "why_role": "Sole estimate for this estimand",
+   "source": {
+    "exhibit": "Table 6",
+    "panel": null,
+    "column": "Increase",
+    "row": "T reat × P ost",
+    "page": 11
+   },
+   "specification": "Difference-in-differences with individual and date fixed effects",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 574496,
+   "effect_reported": "0.008***",
+   "effect_value": 0.008,
+   "effect_type": "difference_in_differences",
+   "effect_units": null,
+   "se": 0.001,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "***",
+   "statistic": null,
+   "cluster_level": "Individual",
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.008***",
+   "se_cell_as_printed": "(0.001)",
+   "sign_as_printed": "effect_of_ai",
+   "quote": "T reat × P ost | 0.011*** | 0.008*** | 0.001***",
+   "page": 11,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_E58_T6",
+   "estimand_id": "E58",
+   "role": "main",
+   "why_role": "Sole estimate for this estimand",
+   "source": {
+    "exhibit": "Table 6",
+    "panel": null,
+    "column": "FirstTimer",
+    "row": "T reat × P ost",
+    "page": 11
+   },
+   "specification": "Difference-in-differences with individual and date fixed effects",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 574496,
+   "effect_reported": "0.001***",
+   "effect_value": 0.001,
+   "effect_type": "difference_in_differences",
+   "effect_units": null,
+   "se": 0.0,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "***",
+   "statistic": null,
+   "cluster_level": "Individual",
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.001***",
+   "se_cell_as_printed": "(0.000)",
+   "sign_as_printed": "effect_of_ai",
+   "quote": "T reat × P ost | 0.011*** | 0.008*** | 0.001***",
+   "page": 11,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_E59_T7",
+   "estimand_id": "E59",
+   "role": "main",
+   "why_role": "Sole estimate for this estimand",
+   "source": {
+    "exhibit": "Table 7",
+    "panel": null,
+    "column": "Ln(1+#Comments)",
+    "row": "Treat×post",
+    "page": 12
+   },
+   "specification": "Difference-in-differences with individual and date fixed effects",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 574496,
+   "effect_reported": "0.005***",
+   "effect_value": 0.005,
+   "effect_type": "difference_in_differences",
+   "effect_units": null,
+   "se": 0.001,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "***",
+   "statistic": null,
+   "cluster_level": "Individual",
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.005***",
+   "se_cell_as_printed": "(0.001)",
+   "sign_as_printed": "effect_of_ai",
+   "quote": "Treat×post | 0.005*** | 0.004*** | 0.468**",
+   "page": 12,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_E60_T7",
+   "estimand_id": "E60",
+   "role": "main",
+   "why_role": "Sole estimate for this estimand",
+   "source": {
+    "exhibit": "Table 7",
+    "panel": null,
+    "column": "Ln(1+#AuthComm)",
+    "row": "Treat×post",
+    "page": 12
+   },
+   "specification": "Difference-in-differences with individual and date fixed effects",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 574496,
+   "effect_reported": "0.004***",
+   "effect_value": 0.004,
+   "effect_type": "difference_in_differences",
+   "effect_units": null,
+   "se": 0.001,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "***",
+   "statistic": null,
+   "cluster_level": "Individual",
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.004***",
+   "se_cell_as_printed": "(0.001)",
+   "sign_as_printed": "effect_of_ai",
+   "quote": "Treat×post | 0.005*** | 0.004*** | 0.468**",
+   "page": 12,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_E61_T7",
+   "estimand_id": "E61",
+   "role": "main",
+   "why_role": "Sole estimate for this estimand",
+   "source": {
+    "exhibit": "Table 7",
+    "panel": null,
+    "column": "Ln(1 + Auth-CommLen)",
+    "row": "Treat×post",
+    "page": 12
+   },
+   "specification": "Difference-in-differences with individual and date fixed effects",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 16899,
+   "effect_reported": "0.468**",
+   "effect_value": 0.468,
+   "effect_type": "difference_in_differences",
+   "effect_units": null,
+   "se": 0.153,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "**",
+   "statistic": null,
+   "cluster_level": "Individual",
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.468**",
+   "se_cell_as_printed": "(0.153)",
+   "sign_as_printed": "effect_of_ai",
+   "quote": "Treat×post | 0.005*** | 0.004*** | 0.468**",
+   "page": 12,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  }
+ ],
+ "units": [
+  {
+   "id": "U1",
+   "task": "T1",
+   "category": "productivity_time",
+   "arm_pairs": [
+    [
+     "T1",
+     "C"
+    ]
+   ],
+   "outcomes": [
+    "O1"
+   ],
+   "estimands": [
+    "E1",
+    "E6",
+    "E11",
+    "E16",
+    "E21",
+    "E26",
+    "E31",
+    "E36",
+    "E41",
+    "E46",
+    "E51"
+   ],
+   "estimates": [
+    "est_E1_T2",
+    "est_E6_T3",
+    "est_E11_T3",
+    "est_E16_T3",
+    "est_E21_T3",
+    "est_E26_T3",
+    "est_E31_T3",
+    "est_E36_T4",
+    "est_E41_T4",
+    "est_E46_T4",
+    "est_E51_T5"
+   ],
+   "attributes": {
+    "level": "individual",
+    "unit_size": null,
+    "level_quote": "Employing a quasi-experimental research design, we use NLP methods to examine the textual content of works and comments, quantifying the impact of ChatGPT’s release on user behavior, including innovation quantity (i.e., number of works published), innovation quality (i.e., length and read ability of the work description, points and novelty measured by readers).",
+    "level_page": 2,
+    "level_check": "page",
+    "study_unit_of_analysis": "individual",
+    "measured_on": [
+     "worker"
+    ],
+    "estimand_types": [
+     "None"
+    ],
+    "contrast_types": [
+     "ai_vs_no_ai",
+     "interaction"
+    ],
+    "cluster_levels": [
+     "Individual"
+    ],
+    "arms": [
+     {
+      "arm_id": "C",
+      "label": "Control group",
+      "is_reference": true,
+      "ai_model": null,
+      "ai_role": "none",
+      "is_agentic": null,
+      "ai_measure": null,
+      "sample_population_type": "professionals_in_domain",
+      "sample_expertise": "expert",
+      "sample_population": "users who published works during this period",
+      "n_arm": 5892
+     },
+     {
+      "arm_id": "T1",
+      "label": "Treatment group",
+      "is_reference": false,
+      "ai_model": "ChatGPT",
+      "ai_role": "open_ended_assistance",
+      "is_agentic": false,
+      "ai_measure": "other",
+      "sample_population_type": "professionals_in_domain",
+      "sample_expertise": "expert",
+      "sample_population": "users who published works between June 1, 2022, and May 30, 2023",
+      "n_arm": 8143
+     }
+    ]
+   }
+  },
+  {
+   "id": "U2",
+   "task": "T1",
+   "category": "productivity_quality",
+   "arm_pairs": [
+    [
+     "T1",
+     "C"
+    ]
+   ],
+   "outcomes": [
+    "O2",
+    "O3",
+    "O4",
+    "O5"
+   ],
+   "estimands": [
+    "E2",
+    "E3",
+    "E4",
+    "E5",
+    "E7",
+    "E8",
+    "E9",
+    "E10",
+    "E12",
+    "E13",
+    "E14",
+    "E15",
+    "E17",
+    "E18",
+    "E19",
+    "E20",
+    "E22",
+    "E23",
+    "E24",
+    "E25",
+    "E27",
+    "E28",
+    "E29",
+    "E30",
+    "E32",
+    "E33",
+    "E34",
+    "E35",
+    "E37",
+    "E38",
+    "E39",
+    "E40",
+    "E42",
+    "E43",
+    "E44",
+    "E45",
+    "E47",
+    "E48",
+    "E49",
+    "E50",
+    "E52",
+    "E53",
+    "E54",
+    "E55"
+   ],
+   "estimates": [
+    "est_E2_T2",
+    "est_E3_T2",
+    "est_E4_T2",
+    "est_E5_T2",
+    "est_E7_T3",
+    "est_E8_T3",
+    "est_E9_T3",
+    "est_E10_T3",
+    "est_E12_T3",
+    "est_E13_T3",
+    "est_E14_T3",
+    "est_E15_T3",
+    "est_E17_T3",
+    "est_E18_T3",
+    "est_E19_T3",
+    "est_E20_T3",
+    "est_E22_T3",
+    "est_E23_T3",
+    "est_E24_T3",
+    "est_E25_T3",
+    "est_E27_T3",
+    "est_E28_T3",
+    "est_E29_T3",
+    "est_E30_T3",
+    "est_E32_T3",
+    "est_E33_T3",
+    "est_E34_T3",
+    "est_E35_T3",
+    "est_E37_T4",
+    "est_E38_T4",
+    "est_E39_T4",
+    "est_E40_T4",
+    "est_E42_T4",
+    "est_E43_T4",
+    "est_E44_T4",
+    "est_E45_T4",
+    "est_E47_T4",
+    "est_E48_T4",
+    "est_E49_T4",
+    "est_E50_T4",
+    "est_E52_T5",
+    "est_E53_T5",
+    "est_E54_T5",
+    "est_E55_T5"
+   ],
+   "attributes": {
+    "level": "individual",
+    "unit_size": null,
+    "level_quote": "Employing a quasi-experimental research design, we use NLP methods to examine the textual content of works and comments, quantifying the impact of ChatGPT’s release on user behavior, including innovation quantity (i.e., number of works published), innovation quality (i.e., length and read ability of the work description, points and novelty measured by readers).",
+    "level_page": 2,
+    "level_check": "page",
+    "study_unit_of_analysis": "individual",
+    "measured_on": [
+     "output"
+    ],
+    "estimand_types": [
+     "None"
+    ],
+    "contrast_types": [
+     "ai_vs_no_ai",
+     "interaction"
+    ],
+    "cluster_levels": [
+     "Individual"
+    ],
+    "arms": [
+     {
+      "arm_id": "C",
+      "label": "Control group",
+      "is_reference": true,
+      "ai_model": null,
+      "ai_role": "none",
+      "is_agentic": null,
+      "ai_measure": null,
+      "sample_population_type": "professionals_in_domain",
+      "sample_expertise": "expert",
+      "sample_population": "users who published works during this period",
+      "n_arm": 5892
+     },
+     {
+      "arm_id": "T1",
+      "label": "Treatment group",
+      "is_reference": false,
+      "ai_model": "ChatGPT",
+      "ai_role": "open_ended_assistance",
+      "is_agentic": false,
+      "ai_measure": "other",
+      "sample_population_type": "professionals_in_domain",
+      "sample_expertise": "expert",
+      "sample_population": "users who published works between June 1, 2022, and May 30, 2023",
+      "n_arm": 8143
+     }
+    ]
+   }
+  },
+  {
+   "id": "U3",
+   "task": "T1",
+   "category": "output_diversity",
+   "arm_pairs": [
+    [
+     "T1",
+     "C"
+    ]
+   ],
+   "outcomes": [
+    "O6",
+    "O12"
+   ],
+   "estimands": [
+    "E56",
+    "E62"
+   ],
+   "estimates": [
+    "est_E56_T6"
+   ],
+   "attributes": {
+    "level": "individual",
+    "unit_size": null,
+    "level_quote": "Employing a quasi-experimental research design, we use NLP methods to examine the textual content of works and comments, quantifying the impact of ChatGPT’s release on user behavior, including innovation quantity (i.e., number of works published), innovation quality (i.e., length and read ability of the work description, points and novelty measured by readers).",
+    "level_page": 2,
+    "level_check": "page",
+    "study_unit_of_analysis": "individual",
+    "measured_on": [
+     "output",
+     "worker"
+    ],
+    "estimand_types": [
+     "None"
+    ],
+    "contrast_types": [
+     "ai_vs_no_ai"
+    ],
+    "cluster_levels": [
+     "Individual"
+    ],
+    "arms": [
+     {
+      "arm_id": "C",
+      "label": "Control group",
+      "is_reference": true,
+      "ai_model": null,
+      "ai_role": "none",
+      "is_agentic": null,
+      "ai_measure": null,
+      "sample_population_type": "professionals_in_domain",
+      "sample_expertise": "expert",
+      "sample_population": "users who published works during this period",
+      "n_arm": 5892
+     },
+     {
+      "arm_id": "T1",
+      "label": "Treatment group",
+      "is_reference": false,
+      "ai_model": "ChatGPT",
+      "ai_role": "open_ended_assistance",
+      "is_agentic": false,
+      "ai_measure": "other",
+      "sample_population_type": "professionals_in_domain",
+      "sample_expertise": "expert",
+      "sample_population": "users who published works between June 1, 2022, and May 30, 2023",
+      "n_arm": 8143
+     }
+    ]
+   }
+  },
+  {
+   "id": "U4",
+   "task": "T1",
+   "category": "task_shift",
+   "arm_pairs": [
+    [
+     "T1",
+     "C"
+    ]
+   ],
+   "outcomes": [
+    "O7"
+   ],
+   "estimands": [
+    "E57"
+   ],
+   "estimates": [
+    "est_E57_T6"
+   ],
+   "attributes": {
+    "level": "individual",
+    "unit_size": null,
+    "level_quote": "Employing a quasi-experimental research design, we use NLP methods to examine the textual content of works and comments, quantifying the impact of ChatGPT’s release on user behavior, including innovation quantity (i.e., number of works published), innovation quality (i.e., length and read ability of the work description, points and novelty measured by readers).",
+    "level_page": 2,
+    "level_check": "page",
+    "study_unit_of_analysis": "individual",
+    "measured_on": [
+     "worker"
+    ],
+    "estimand_types": [
+     "None"
+    ],
+    "contrast_types": [
+     "ai_vs_no_ai"
+    ],
+    "cluster_levels": [
+     "Individual"
+    ],
+    "arms": [
+     {
+      "arm_id": "C",
+      "label": "Control group",
+      "is_reference": true,
+      "ai_model": null,
+      "ai_role": "none",
+      "is_agentic": null,
+      "ai_measure": null,
+      "sample_population_type": "professionals_in_domain",
+      "sample_expertise": "expert",
+      "sample_population": "users who published works during this period",
+      "n_arm": 5892
+     },
+     {
+      "arm_id": "T1",
+      "label": "Treatment group",
+      "is_reference": false,
+      "ai_model": "ChatGPT",
+      "ai_role": "open_ended_assistance",
+      "is_agentic": false,
+      "ai_measure": "other",
+      "sample_population_type": "professionals_in_domain",
+      "sample_expertise": "expert",
+      "sample_population": "users who published works between June 1, 2022, and May 30, 2023",
+      "n_arm": 8143
+     }
+    ]
+   }
+  },
+  {
+   "id": "U5",
+   "task": "T1",
+   "category": "other",
+   "arm_pairs": [
+    [
+     "T1",
+     "C"
+    ]
+   ],
+   "outcomes": [
+    "O8",
+    "O9",
+    "O10",
+    "O11"
+   ],
+   "estimands": [
+    "E58",
+    "E59",
+    "E60",
+    "E61"
+   ],
+   "estimates": [
+    "est_E58_T6",
+    "est_E59_T7",
+    "est_E60_T7",
+    "est_E61_T7"
+   ],
+   "attributes": {
+    "level": "individual",
+    "unit_size": null,
+    "level_quote": "Employing a quasi-experimental research design, we use NLP methods to examine the textual content of works and comments, quantifying the impact of ChatGPT’s release on user behavior, including innovation quantity (i.e., number of works published), innovation quality (i.e., length and read ability of the work description, points and novelty measured by readers).",
+    "level_page": 2,
+    "level_check": "page",
+    "study_unit_of_analysis": "individual",
+    "measured_on": [
+     "output",
+     "worker"
+    ],
+    "estimand_types": [
+     "None"
+    ],
+    "contrast_types": [
+     "ai_vs_no_ai"
+    ],
+    "cluster_levels": [
+     "Individual"
+    ],
+    "arms": [
+     {
+      "arm_id": "C",
+      "label": "Control group",
+      "is_reference": true,
+      "ai_model": null,
+      "ai_role": "none",
+      "is_agentic": null,
+      "ai_measure": null,
+      "sample_population_type": "professionals_in_domain",
+      "sample_expertise": "expert",
+      "sample_population": "users who published works during this period",
+      "n_arm": 5892
+     },
+     {
+      "arm_id": "T1",
+      "label": "Treatment group",
+      "is_reference": false,
+      "ai_model": "ChatGPT",
+      "ai_role": "open_ended_assistance",
+      "is_agentic": false,
+      "ai_measure": "other",
+      "sample_population_type": "professionals_in_domain",
+      "sample_expertise": "expert",
+      "sample_population": "users who published works between June 1, 2022, and May 30, 2023",
+      "n_arm": 8143
+     }
+    ]
+   }
+  }
+ ],
+ "task_evidence": {
+  "T1": [
+   {
+    "chunk": "P7",
+    "page": 2,
+    "text": "To execute our research agenda, we utilize an API to acquire data related to user-generated works and discussions from the “show” module of the Hacker News. This platform, established by the renowned entrepreneurial incubator YC (Y Combinator), allows IT entrepreneurs to freely publish and engage in discussions regarding original IT creations. Employing a quasi-experimental research design, we use NLP methods to examine the textual content of works and comments, quantifying the impact of ChatGPT’s release on user behavior, including innovation quantity (i.e., number of works published), innovation quality (i.e., length and read ability of the work description, points and novelty measured by readers).",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "knowledge_education",
+     "goal_path_specification"
+    ],
+    "words": 103
+   },
+   {
+    "chunk": "P35",
+    "page": 6,
+    "text": "Therefore, it has a sufficiently large user base. Secondly, the platform does not impose restrictions on the publica tion of works, attracting both newcomers to the industry and experienced developers. And this platform encourages the release of new technologies and innovative works, as well as objective and effective interactions. Moreover, the platform strictly limits vote solicitation behaviors, ensur ing that the competition for exposure on the homepage is equal for everyone. Overall, it is a highly recognized pro fessional OIP, which can reduce innovation costs, enhance innovation efficiency [18, 63], and assist enterprises in more efficiently acquiring resources and achieving technological breakthroughs [ 23], with a particular emphasis on users’ innovation performance.",
+    "found": true,
+    "informs": [
+     "knowledge_education",
+     "goal_path_specification"
+    ],
+    "words": 112
+   },
+   {
+    "chunk": "P36",
+    "page": 6,
+    "text": "Therefore, the characteristics of this platform can reflect our research questions and validate our research hypothesis. In the “show” module of Hacker News, users submit links to their creations, and all other users can vote and comment on them. Based on the voting system, works that meet certain criteria can be ranked on the front page of the web site, while those that don’t make the cut are quickly replaced by others. By clicking on the title of a work, users can directly navigate to the page showcasing the creation.",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 90
+   },
+   {
+    "chunk": "P42",
+    "page": 6,
+    "text": "This platform allows IT entrepreneurs and founders to freely share their creations, such as websites, apps, plugins, and receive feedback and opinions from other users. Some startups choose to show case their works on this platform, benefiting from valuable feedback for further refinement, as well as gaining initial traction and potential investment opportunities. YC lever ages this platform to scout for more high-tech talents and potential projects. Therefore, Hacker News can be regarded as an OIP tailored for IT entrepreneurs. This platform has over ten million visits per month, and the number of new users, new works, and comments is growing daily.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "knowledge_education",
+     "goal_path_specification",
+     "interdependence",
+     "resources_context"
+    ],
+    "words": 102
+   }
+  ]
+ },
+ "appendix": {
+  "in_pdf": false,
+  "referenced": true,
+  "pointers": [
+   {
+    "id": "X1",
+    "page": 4,
+    "text": "This finding may supplement or even challenge existing conclusions regarding the heterogeneous impact of AI and LLMs on innovation performance.",
+    "unit_ids": [],
+    "may_hold": "nothing as this is not an appendix pointer"
+   },
+   {
+    "id": "X2",
+    "page": 7,
+    "text": "Fig.A1 in the appendix provides a visual explanation of our research design.",
+    "unit_ids": [],
+    "may_hold": "visual explanation of the research design"
+   },
+   {
+    "id": "X3",
+    "page": 10,
+    "text": "The specific classification methods and results can be found in the appendix B. The innovation performance for different types of works is presented in Table 4.",
+    "unit_ids": [
+     "U3",
+     "U4"
+    ],
+    "may_hold": "specific classification methods and results"
+   },
+   {
+    "id": "X4",
+    "page": 12,
+    "text": "The changes in interaction performance are consistent with the changes in innovation performance within OIP, that’s to say, users who engage in interaction more actively will create more works and improve innovation perfor mance, which are validated by parallel trend assumption, as shown in Table C1 in the online appendix.",
+    "unit_ids": [
+     "U1",
+     "U5"
+    ],
+    "may_hold": "parallel trend assumption tests"
+   },
+   {
+    "id": "X5",
+    "page": 12,
+    "text": "In addition, the presence of LLMs has a more pro nounced positive impact on the interactive enthusiasm and quality of users producing works at higher tiers, as shown in Table C2 in the online appendix.",
+    "unit_ids": [
+     "U2",
+     "U4",
+     "U5"
+    ],
+    "may_hold": "impact on interaction and quality for higher tiers"
+   },
+   {
+    "id": "X6",
+    "page": 12,
+    "text": "Furthermore, as table C3 in the online appendix, inex perienced users show a more pronounced improvement in interaction performance compared to experienced users, which is similar to innovation performance.",
+    "unit_ids": [
+     "U5"
+    ],
+    "may_hold": "interaction performance for inexperienced users"
+   },
+   {
+    "id": "X7",
+    "page": 13,
+    "text": "The specific details and results of these checks can be found in the online appendix D. First, we use a DDD model to investigate whether speculative behavior influences innovation performance.",
+    "unit_ids": [
+     "U1",
+     "U2",
+     "U3",
+     "U4",
+     "U5"
+    ],
+    "may_hold": "details and results of robustness checks"
+   }
+  ]
+ },
+ "abstract": {
+  "source": "pool",
+  "how": "pdf abstract cut short at line 58 (2002 of 1833 characters)",
+  "page": 1,
+  "lines": [
+   40,
+   58
+  ],
+  "text": "Since the release of ChatGPT, the remarkable content comprehension and generation abilities of large language models (LLMs) have spurred knowledge democratization, however, on the one hand, they can lower the barriers to individual innovation, potentially facilitating the enhancement of personal innovative capabilities. On the other hand, their exceptional capabilities and popularity may lead to resistance and speculation, hindering demand for innovation. This work aims to examine whether they can assist people in creative tasks. This study utilizes an extensive dataset from an Open Innovation Platform (OIP), known for fostering creativity through external ideas. Leveraging ChatGPT’s release as a natural experiment, it employs the Difference-in-Difference (DID) technique to examine how LLMs impact people’s creative participation. The results indicate that the launching enhances peoples’ willingness to engage in creative tasks, reflected in increased works. And this enhancement is not necessarily a threat to the quality of innovation, as the works have increased in length by 44%, complexity by 35%, and votes by 1.5% on average. Additionally, heterogeneity analysis shows these effects are more pronounced in higher-tier innovation works and among less experienced users. Further mechanism analysis suggests that the improvement in innovation performance in OIPs stems from the lowering of the innovation threshold enabled by ChatGPT. Moreover, LLMs can increase interaction feedback to stimulate external creativity, thereby improving innovation performance. This study’s conclusions contribute to understanding the impact of the new technology, LLMs, on innovation activities across diverse populations. © The Author(s), under exclusive licence to Springer Science+Business Media, LLC, part of Springer Nature 2025."
+ },
+ "abstract_sentences": [
+  {
+   "id": "A1",
+   "page": 1,
+   "text": "Since the release of ChatGPT, the remarkable content comprehension and generation abilities of large language models (LLMs) have spurred knowledge democratization, however, on the one hand, they can lower the barriers to individual innovation, potentially facilitating the enhancement of personal innovative capabilities.",
+   "kind": "background",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A2",
+   "page": 1,
+   "text": "On the other hand, their exceptional capabilities and popularity may lead to resistance and speculation, hindering demand for innovation.",
+   "kind": "background",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A3",
+   "page": 1,
+   "text": "This work aims to examine whether they can assist people in creative tasks.",
+   "kind": "background",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A4",
+   "page": 1,
+   "text": "This study utilizes an extensive dataset from an Open Innovation Platform (OIP), known for fostering creativity through external ideas.",
+   "kind": "method",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A5",
+   "page": 1,
+   "text": "Leveraging ChatGPT’s release as a natural experiment, it employs the Difference-in-Difference (DID) technique to examine how LLMs impact people’s creative participation.",
+   "kind": "method",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A6",
+   "page": 1,
+   "text": "The results indicate that the launching enhances peoples’ willingness to engage in creative tasks, reflected in increased works.",
+   "kind": "result",
+   "numbers": [],
+   "has_number": false,
+   "intro": [
+    {
+     "id": "I25",
+     "page": 2,
+     "text": "Firstly, the release of ChatGPT increases the quantity and enhances the quality of user-generated works on the platform."
+    }
+   ],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [
+    "est_E1_T2"
+   ],
+   "coverage": "consistent",
+   "why": null,
+   "number_checks": [],
+   "unknown_estimate_ids": [],
+   "from_estimands": [],
+   "numbers_found": null,
+   "flag": null
+  },
+  {
+   "id": "A7",
+   "page": 1,
+   "text": "And this enhancement is not necessarily a threat to the quality of innovation, as the works have increased in length by 44%, complexity by 35%, and votes by 1.5% on average.",
+   "kind": "result",
+   "numbers": [
+    "44%",
+    "35%",
+    "1.5%"
+   ],
+   "has_number": true,
+   "intro": [
+    {
+     "id": "I25",
+     "page": 2,
+     "text": "Firstly, the release of ChatGPT increases the quantity and enhances the quality of user-generated works on the platform."
+    }
+   ],
+   "intro_has_number": false,
+   "note": "The introduction restates the quality finding but does not give the exact numbers.",
+   "estimate_ids": [
+    "est_E2_T2",
+    "est_E3_T2",
+    "est_E4_T2"
+   ],
+   "coverage": "exact",
+   "why": "0.439 in est_E3_T2 for length, 0.353 in est_E2_T2 for complexity, and 0.015 in est_E4_T2 for votes",
+   "number_checks": [
+    {
+     "number": "44%",
+     "value": 44.0,
+     "from": "abstract",
+     "found": "exact",
+     "in": "est_E3_T2",
+     "field": "text_quote"
+    },
+    {
+     "number": "35%",
+     "value": 35.0,
+     "from": "abstract",
+     "found": "exact",
+     "in": "est_E2_T2",
+     "field": "text_quote"
+    },
+    {
+     "number": "1.5%",
+     "value": 1.5,
+     "from": "abstract",
+     "found": null,
+     "in": null,
+     "field": null
+    }
+   ],
+   "unknown_estimate_ids": [],
+   "from_estimands": [],
+   "numbers_found": "2/3",
+   "flag": null
+  },
+  {
+   "id": "A8",
+   "page": 1,
+   "text": "Additionally, heterogeneity analysis shows these effects are more pronounced in higher-tier innovation works and among less experienced users.",
+   "kind": "result",
+   "numbers": [],
+   "has_number": false,
+   "intro": [
+    {
+     "id": "I26",
+     "page": 2,
+     "text": "More over, the impact of the release of ChatGPT is more pro nounced on high-tier innovative works."
+    },
+    {
+     "id": "I27",
+     "page": 2,
+     "text": "Additionally, after the release of the ChatGPT, experienced users show a modest improvement in their innovation performance."
+    },
+    {
+     "id": "I71",
+     "page": 4,
+     "text": "provide greater assistance to low-experience users and play a more significant role in the development of hightier works."
+    }
+   ],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [
+    "est_E36_T4",
+    "est_E37_T4",
+    "est_E38_T4",
+    "est_E39_T4",
+    "est_E40_T4",
+    "est_E41_T4",
+    "est_E42_T4",
+    "est_E43_T4",
+    "est_E44_T4",
+    "est_E45_T4",
+    "est_E46_T4",
+    "est_E47_T4",
+    "est_E48_T4",
+    "est_E49_T4",
+    "est_E50_T4",
+    "est_E51_T5",
+    "est_E52_T5",
+    "est_E53_T5",
+    "est_E54_T5",
+    "est_E55_T5"
+   ],
+   "coverage": "consistent",
+   "why": null,
+   "number_checks": [],
+   "unknown_estimate_ids": [],
+   "from_estimands": [],
+   "numbers_found": null,
+   "flag": null
+  },
+  {
+   "id": "A9",
+   "page": 1,
+   "text": "Further mechanism analysis suggests that the improvement in innovation performance in OIPs stems from the lowering of the innovation threshold enabled by ChatGPT.",
+   "kind": "result",
+   "numbers": [],
+   "has_number": false,
+   "intro": [
+    {
+     "id": "I28",
+     "page": 2,
+     "text": "Mecha nism analysis quantitatively indicates that LLMs can lower the innovation threshold and enhance user innovation abil ity, as more new users have been attracted and more users tend to innovate across tiers, especially moving from lowertier works to higher-tier works."
+    },
+    {
+     "id": "I77",
+     "page": 4,
+     "text": "Our findings suggest that LLMs can enhance innovation performance through two main avenues: lower ing the innovation threshold and increasing interaction feedback."
+    }
+   ],
+   "intro_has_number": true,
+   "note": null,
+   "estimate_ids": [
+    "est_E56_T6",
+    "est_E57_T6",
+    "est_E58_T6"
+   ],
+   "coverage": "consistent",
+   "why": null,
+   "number_checks": [
+    {
+     "number": "two",
+     "value": 2.0,
+     "from": "I77",
+     "found": null,
+     "in": null,
+     "field": null
+    }
+   ],
+   "unknown_estimate_ids": [],
+   "from_estimands": [],
+   "numbers_found": "0/1",
+   "flag": null
+  },
+  {
+   "id": "A10",
+   "page": 1,
+   "text": "Moreover, LLMs can increase interaction feedback to stimulate external creativity, thereby improving innovation performance.",
+   "kind": "result",
+   "numbers": [],
+   "has_number": false,
+   "intro": [
+    {
+     "id": "I29",
+     "page": 2,
+     "text": "Additionally, LLMs can accelerate the occurrence and enhancement of innovation by facilitating user interaction performance, promoting the acquisition of external creativity, and expanding the market."
+    },
+    {
+     "id": "I77",
+     "page": 4,
+     "text": "Our findings suggest that LLMs can enhance innovation performance through two main avenues: lower ing the innovation threshold and increasing interaction feedback."
+    }
+   ],
+   "intro_has_number": true,
+   "note": null,
+   "estimate_ids": [
+    "est_E59_T7",
+    "est_E60_T7",
+    "est_E61_T7"
+   ],
+   "coverage": "consistent",
+   "why": null,
+   "number_checks": [
+    {
+     "number": "two",
+     "value": 2.0,
+     "from": "I77",
+     "found": null,
+     "in": null,
+     "field": null
+    }
+   ],
+   "unknown_estimate_ids": [],
+   "from_estimands": [],
+   "numbers_found": "0/1",
+   "flag": null
+  },
+  {
+   "id": "A11",
+   "page": 1,
+   "text": "This study’s conclusions contribute to understanding the impact of the new technology, LLMs, on innovation activities across diverse populations. © The Author(s), under exclusive licence to Springer Science+Business Media, LLC, part of Springer Nature 2025.",
+   "kind": "other",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  }
+ ],
+ "atomic_claims": [
+  {
+   "id": "A6_U1",
+   "sentence_id": "A6",
+   "statement": "The launch of ChatGPT increases users' willingness to engage in creative tasks, leading to a higher number of works published per week.",
+   "unit_id": "U1",
+   "number": null,
+   "direction": "better",
+   "subgroup_or_horizon": null,
+   "intro_ids": [
+    "I22",
+    "I25"
+   ],
+   "conclusion_ids": [
+    "D9",
+    "D24"
+   ],
+   "source": "abstract",
+   "intro": [
+    {
+     "id": "I22",
+     "page": 2,
+     "text": "Employing a quasi-experimental research design, we use NLP methods to examine the textual content of works and comments, quantifying the impact of ChatGPT’s release on user behavior, including innovation quantity (i.e., number of works published), innovation quality (i.e., length and read ability of the work description, points and novelty measured by readers)."
+    },
+    {
+     "id": "I25",
+     "page": 2,
+     "text": "Firstly, the release of ChatGPT increases the quantity and enhances the quality of user-generated works on the platform."
+    }
+   ],
+   "conclusion": [
+    {
+     "id": "D9",
+     "page": 13,
+     "text": "Our analysis revealed that ChatGPT signifi cantly boosts both the quantity and quality of user-generated works, particularly benefiting higher-tier innovative contributions and less experienced users."
+    },
+    {
+     "id": "D24",
+     "page": 13,
+     "text": "This result indi cates that LLMs encourage more frequent and profound user engagement and creativity, thereby enriching the innovation ecosystem."
+    }
+   ],
+   "numbers_in_restatements": []
+  },
+  {
+   "id": "A7_U2",
+   "sentence_id": "A7",
+   "statement": "The quality of innovation increased, as works saw increases in length, complexity, and the number of upvotes received.",
+   "unit_id": "U2",
+   "number": "length by 44%, complexity by 35%, and votes by 1.5%",
+   "direction": "better",
+   "subgroup_or_horizon": null,
+   "intro_ids": [
+    "I22",
+    "I25"
+   ],
+   "conclusion_ids": [
+    "D9"
+   ],
+   "source": "abstract",
+   "intro": [
+    {
+     "id": "I22",
+     "page": 2,
+     "text": "Employing a quasi-experimental research design, we use NLP methods to examine the textual content of works and comments, quantifying the impact of ChatGPT’s release on user behavior, including innovation quantity (i.e., number of works published), innovation quality (i.e., length and read ability of the work description, points and novelty measured by readers)."
+    },
+    {
+     "id": "I25",
+     "page": 2,
+     "text": "Firstly, the release of ChatGPT increases the quantity and enhances the quality of user-generated works on the platform."
+    }
+   ],
+   "conclusion": [
+    {
+     "id": "D9",
+     "page": 13,
+     "text": "Our analysis revealed that ChatGPT signifi cantly boosts both the quantity and quality of user-generated works, particularly benefiting higher-tier innovative contributions and less experienced users."
+    }
+   ],
+   "numbers_in_restatements": []
+  },
+  {
+   "id": "A8_U1",
+   "sentence_id": "A8",
+   "statement": "The increase in the quantity of works published per week is more pronounced for higher-tier innovation works and among users with less experience.",
+   "unit_id": "U1",
+   "number": null,
+   "direction": "better",
+   "subgroup_or_horizon": "higher-tier innovation works and less experienced users",
+   "intro_ids": [
+    "I26",
+    "I27",
+    "I71"
+   ],
+   "conclusion_ids": [
+    "D5",
+    "D9",
+    "D25",
+    "D26"
+   ],
+   "source": "abstract",
+   "intro": [
+    {
+     "id": "I26",
+     "page": 2,
+     "text": "More over, the impact of the release of ChatGPT is more pro nounced on high-tier innovative works."
+    },
+    {
+     "id": "I27",
+     "page": 2,
+     "text": "Additionally, after the release of the ChatGPT, experienced users show a modest improvement in their innovation performance."
+    },
+    {
+     "id": "I71",
+     "page": 4,
+     "text": "provide greater assistance to low-experience users and play a more significant role in the development of hightier works."
+    }
+   ],
+   "conclusion": [
+    {
+     "id": "D5",
+     "page": 13,
+     "text": "Given ChatGPT’s more substantial impact on higher-tier innovative works and less experienced users, managers should consider incorporating metrics such as the level of innovation and cross-tier innovation into their ranking algorithms, thereby providing greater exposure for these works."
+    },
+    {
+     "id": "D9",
+     "page": 13,
+     "text": "Our analysis revealed that ChatGPT signifi cantly boosts both the quantity and quality of user-generated works, particularly benefiting higher-tier innovative contributions and less experienced users."
+    },
+    {
+     "id": "D25",
+     "page": 13,
+     "text": "This effect is particularly pronounced for users engaged in higher-tier works."
+    },
+    {
+     "id": "D26",
+     "page": 13,
+     "text": "In addition, less experienced users exhibit greater improvement compared to their expe rienced counterparts."
+    }
+   ],
+   "numbers_in_restatements": []
+  },
+  {
+   "id": "A8_U2",
+   "sentence_id": "A8",
+   "statement": "The improvement in innovation quality, including work length, complexity, and upvotes, is more pronounced in higher-tier works and for users with less experience.",
+   "unit_id": "U2",
+   "number": null,
+   "direction": "better",
+   "subgroup_or_horizon": "higher-tier innovation works and less experienced users",
+   "intro_ids": [
+    "I26",
+    "I27",
+    "I71"
+   ],
+   "conclusion_ids": [
+    "D5",
+    "D9",
+    "D25",
+    "D26"
+   ],
+   "source": "abstract",
+   "intro": [
+    {
+     "id": "I26",
+     "page": 2,
+     "text": "More over, the impact of the release of ChatGPT is more pro nounced on high-tier innovative works."
+    },
+    {
+     "id": "I27",
+     "page": 2,
+     "text": "Additionally, after the release of the ChatGPT, experienced users show a modest improvement in their innovation performance."
+    },
+    {
+     "id": "I71",
+     "page": 4,
+     "text": "provide greater assistance to low-experience users and play a more significant role in the development of hightier works."
+    }
+   ],
+   "conclusion": [
+    {
+     "id": "D5",
+     "page": 13,
+     "text": "Given ChatGPT’s more substantial impact on higher-tier innovative works and less experienced users, managers should consider incorporating metrics such as the level of innovation and cross-tier innovation into their ranking algorithms, thereby providing greater exposure for these works."
+    },
+    {
+     "id": "D9",
+     "page": 13,
+     "text": "Our analysis revealed that ChatGPT signifi cantly boosts both the quantity and quality of user-generated works, particularly benefiting higher-tier innovative contributions and less experienced users."
+    },
+    {
+     "id": "D25",
+     "page": 13,
+     "text": "This effect is particularly pronounced for users engaged in higher-tier works."
+    },
+    {
+     "id": "D26",
+     "page": 13,
+     "text": "In addition, less experienced users exhibit greater improvement compared to their expe rienced counterparts."
+    }
+   ],
+   "numbers_in_restatements": []
+  },
+  {
+   "id": "A9_U4",
+   "sentence_id": "A9",
+   "statement": "ChatGPT improves innovation performance by lowering the innovation threshold, which is associated with a shift of users moving from developing low-tier to high-tier works.",
+   "unit_id": "U4",
+   "number": null,
+   "direction": "better",
+   "subgroup_or_horizon": null,
+   "intro_ids": [
+    "I19",
+    "I28",
+    "I33"
+   ],
+   "conclusion_ids": [
+    "D28"
+   ],
+   "source": "abstract",
+   "intro": [
+    {
+     "id": "I19",
+     "page": 2,
+     "text": "(3) What are the underlying mechanisms driving LLMs’ impact: lowering the innovation threshold, or increas ing interaction feedback?"
+    },
+    {
+     "id": "I28",
+     "page": 2,
+     "text": "Mecha nism analysis quantitatively indicates that LLMs can lower the innovation threshold and enhance user innovation abil ity, as more new users have been attracted and more users tend to innovate across tiers, especially moving from lowertier works to higher-tier works."
+    },
+    {
+     "id": "I33",
+     "page": 2,
+     "text": "Thirdly, our research offers new perspectives on the pathways and mechanisms through which AI and LLMs enhance innovation performance by identifying how ChatGPT lowers the innovation threshold and improves interaction."
+    }
+   ],
+   "conclusion": [
+    {
+     "id": "D28",
+     "page": 13,
+     "text": "ChatGPT’s release boosts innovation performance by reducing barriers and enhancing capabilities."
+    }
+   ],
+   "numbers_in_restatements": [
+    "3"
+   ]
+  },
+  {
+   "id": "A10_U5",
+   "sentence_id": "A10",
+   "statement": "LLMs increase interaction feedback, reflecting greater commenting behavior, which stimulates external creativity and improves innovation performance.",
+   "unit_id": "U5",
+   "number": null,
+   "direction": "better",
+   "subgroup_or_horizon": null,
+   "intro_ids": [
+    "I19",
+    "I29",
+    "I33"
+   ],
+   "conclusion_ids": [
+    "D7",
+    "D29"
+   ],
+   "source": "abstract",
+   "intro": [
+    {
+     "id": "I19",
+     "page": 2,
+     "text": "(3) What are the underlying mechanisms driving LLMs’ impact: lowering the innovation threshold, or increas ing interaction feedback?"
+    },
+    {
+     "id": "I29",
+     "page": 2,
+     "text": "Additionally, LLMs can accelerate the occurrence and enhancement of innovation by facilitating user interaction performance, promoting the acquisition of external creativity, and expanding the market."
+    },
+    {
+     "id": "I33",
+     "page": 2,
+     "text": "Thirdly, our research offers new perspectives on the pathways and mechanisms through which AI and LLMs enhance innovation performance by identifying how ChatGPT lowers the innovation threshold and improves interaction."
+    }
+   ],
+   "conclusion": [
+    {
+     "id": "D7",
+     "page": 13,
+     "text": "Additionally, considering the mecha nisms through which ChatGPT boosts innovation, it would be beneficial for managers to incorporate both the quantity and quality of interactions in their ranking criteria to further stimulate engagement and innovation [68]."
+    },
+    {
+     "id": "D29",
+     "page": 13,
+     "text": "Improved interactions also lead to better external knowledge acquisition, further enhancing innovation outcomes."
+    }
+   ],
+   "numbers_in_restatements": [
+    "3",
+    "68"
+   ]
+  },
+  {
+   "id": "dlaim-1",
+   "sentence_id": "D17",
+   "statement": "following the release of ChatGPT, the similarity of usergenerated content decreases, indicating an improvement in innovation quality.",
+   "unit_id": "U3",
+   "number": null,
+   "direction": "better",
+   "subgroup_or_horizon": null,
+   "intro_ids": [
+    "I25"
+   ],
+   "conclusion_ids": [],
+   "source": "discussion",
+   "intro": [
+    {
+     "id": "I25",
+     "page": 2,
+     "text": "Firstly, the release of ChatGPT increases the quantity and enhances the quality of user-generated works on the platform."
+    }
+   ],
+   "conclusion": [],
+   "numbers_in_restatements": []
+  }
+ ],
+ "conclusion_sentences": [
+  {
+   "id": "D1",
+   "page": 13,
+   "text": "7.2 Implications From a practical perspective, this study offers valuable guidance for platform managers and individuals."
+  },
+  {
+   "id": "D2",
+   "page": 13,
+   "text": "Firstly, for administrators of the platform, our findings suggest that ChatGPT can significantly enhance users’ innovation performance."
+  },
+  {
+   "id": "D3",
+   "page": 13,
+   "text": "Therefore, it is recommended that platform managers leverage LLM’s capabilities to attract a broader and more diverse user base, fostering a dynamic innovation ecosystem."
+  },
+  {
+   "id": "D4",
+   "page": 13,
+   "text": "This approach not only accelerates the pace of innovation but also improves resource efficiency by auto mating repetitive tasks and facilitating efficient knowledge transfer."
+  },
+  {
+   "id": "D5",
+   "page": 13,
+   "text": "Given ChatGPT’s more substantial impact on higher-tier innovative works and less experienced users, managers should consider incorporating metrics such as the level of innovation and cross-tier innovation into their ranking algorithms, thereby providing greater exposure for these works."
+  },
+  {
+   "id": "D6",
+   "page": 13,
+   "text": "While ensuring the quality of new users’ contribu tions, managers could also moderately relax restrictions to foster new talent."
+  },
+  {
+   "id": "D7",
+   "page": 13,
+   "text": "Additionally, considering the mecha nisms through which ChatGPT boosts innovation, it would be beneficial for managers to incorporate both the quantity and quality of interactions in their ranking criteria to further stimulate engagement and innovation [68]."
+  },
+  {
+   "id": "D8",
+   "page": 13,
+   "text": "And for individuals, based on our research findings, individuals can take specific steps to maximize the benefits of using ChatGPT within OIPs and enhance their innovation performance."
+  },
+  {
+   "id": "D9",
+   "page": 13,
+   "text": "Our analysis revealed that ChatGPT signifi cantly boosts both the quantity and quality of user-generated works, particularly benefiting higher-tier innovative contributions and less experienced users."
+  },
+  {
+   "id": "D10",
+   "page": 13,
+   "text": "Therefore, individuals should leverage ChatGPT for idea generation and brain storming, enabling them to explore a wide range of suggestions and perspectives that enhance creativity."
+  },
+  {
+   "id": "D11",
+   "page": 13,
+   "text": "First, to fully leverage this advantage, users should harness ChatGPT’s powerful capabilities to push beyond their limitations and focus on higher-tier innovative contributions."
+  },
+  {
+   "id": "D12",
+   "page": 13,
+   "text": "Second, experienced users, in particular, should actively embrace new technologies to enhance their innovation efficiency."
+  },
+  {
+   "id": "D13",
+   "page": 13,
+   "text": "Addi tionally, engaging with the community through collabora tion and feedback is crucial, as it refines ideas and integrates 6 Robustness check To further validate our results, we conducted several robustness checks."
+  },
+  {
+   "id": "D14",
+   "page": 13,
+   "text": "The specific details and results of these checks can be found in the online appendix D. First, we use a DDD model to investigate whether speculative behavior influences innovation performance."
+  },
+  {
+   "id": "D15",
+   "page": 13,
+   "text": "Results indicate that speculative works show significantly smaller improvements in innovation performance compared to nonspeculative works, suggesting that speculative behavior is not the primary driver of changes in innovation perfor mance."
+  },
+  {
+   "id": "D16",
+   "page": 13,
+   "text": "Second, to more accurately measure the novelty of works, we introduce a new metric Similarityit based on the content itself [11] and quantified the similarity between works."
+  },
+  {
+   "id": "D17",
+   "page": 13,
+   "text": "The results are consistent with the main analysis: following the release of ChatGPT, the similarity of usergenerated content decreases, indicating an improvement in innovation quality."
+  },
+  {
+   "id": "D18",
+   "page": 13,
+   "text": "Third, to control for potential confounding factors that might influence innovation performance, we introduce several control variables, llmit, created_days it , and comment_sum it, points_sumit [17]."
+  },
+  {
+   "id": "D19",
+   "page": 13,
+   "text": "The results show that, even after accounting for these factors, the release of ChatGPT still significantly enhance innovation performance."
+  },
+  {
+   "id": "D20",
+   "page": 13,
+   "text": "Lastly, we perform an endogeneity test using Google search trends as an instrumental variable."
+  },
+  {
+   "id": "D21",
+   "page": 13,
+   "text": "The results show that the estimated changes in innovation performance are consistent with the main model, further validating the robustness of our findings."
+  },
+  {
+   "id": "D22",
+   "page": 13,
+   "text": "Through these checks, we confirm that ChatGPT indeed improves innovation performance on the platform."
+  },
+  {
+   "id": "D23",
+   "page": 13,
+   "text": "7 Discussions 7.1 Conclusions Through quasi-experimental design, we have uncovered empirical evidence of a significant impact from LLMs on user innovation performance within OIPs."
+  },
+  {
+   "id": "D24",
+   "page": 13,
+   "text": "This result indi cates that LLMs encourage more frequent and profound user engagement and creativity, thereby enriching the innovation ecosystem."
+  },
+  {
+   "id": "D25",
+   "page": 13,
+   "text": "This effect is particularly pronounced for users engaged in higher-tier works."
+  },
+  {
+   "id": "D26",
+   "page": 13,
+   "text": "In addition, less experienced users exhibit greater improvement compared to their expe rienced counterparts."
+  },
+  {
+   "id": "D27",
+   "page": 13,
+   "text": "Thus, LLMs help reduce inequalities in innovation performance, providing cognitive support that enables users to tackle more complex projects."
+  },
+  {
+   "id": "D28",
+   "page": 13,
+   "text": "ChatGPT’s release boosts innovation performance by reducing barriers and enhancing capabilities."
+  },
+  {
+   "id": "D29",
+   "page": 13,
+   "text": "Improved interactions also lead to better external knowledge acquisition, further enhancing innovation outcomes."
+  },
+  {
+   "id": "D30",
+   "page": 14,
+   "text": "Information Technology and Management (2026) 27:383–398 4."
+  },
+  {
+   "id": "D31",
+   "page": 14,
+   "text": "Autor DH (2015) Why are there still so many jobs??"
+  },
+  {
+   "id": "D32",
+   "page": 14,
+   "text": "The his tory and future of workplace automation."
+  },
+  {
+   "id": "D33",
+   "page": 14,
+   "text": "J Economic Perspect 29(3):3–30. h t t p s : / / d o i . o r g / 1 0 ."
+  },
+  {
+   "id": "D34",
+   "page": 14,
+   "text": "Bauer K, Gill A (2023) Mirror, mirror on the wall: algorithmic assessments, transparency, and Self-Fulfilling prophecies."
+  },
+  {
+   "id": "D35",
+   "page": 14,
+   "text": "Inform Syst Res. h t t p s : / / d o i . o r g / 1 0 ."
+  },
+  {
+   "id": "D36",
+   "page": 14,
+   "text": "Bell JJ, Pescher C, Tellis GJ, Füller J (2023) Can AI help in ide ation??"
+  },
+  {
+   "id": "D37",
+   "page": 14,
+   "text": "A Theory-Based model for Idea screening in crowdsourcing contests."
+  },
+  {
+   "id": "D38",
+   "page": 14,
+   "text": "Mark Sci. h t t p s : / / d o i . o r g / 1 0 ."
+  },
+  {
+   "id": "D39",
+   "page": 14,
+   "text": "Berg JM (2014) The primal mark: how the beginning shapes the end in the development of creative ideas."
+  },
+  {
+   "id": "D40",
+   "page": 14,
+   "text": "Organ Behav Hum Decis Process 125(1):1–17. h t t p s : / / d o i . o r g / 1 0 ."
+  },
+  {
+   "id": "D41",
+   "page": 14,
+   "text": "1 0 1 6 / j . o b h d p ."
+  },
+  {
+   "id": "D42",
+   "page": 14,
+   "text": "Boussioux L, Lane N, Zhang J, Jacimovic M, V ., Lakhani KR (2023) The Crowdless Future?"
+  },
+  {
+   "id": "D43",
+   "page": 14,
+   "text": "How Generative AI Is Shaping the Future of Human Crowdsourcing."
+  },
+  {
+   "id": "D44",
+   "page": 14,
+   "text": "Harvard Business School Technology & Operations Mgt."
+  },
+  {
+   "id": "D45",
+   "page": 14,
+   "text": "Unit Working Paper No. 24– 005. h t t p s : / / d o i . o r g / 1 0 ."
+  },
+  {
+   "id": "D46",
+   "page": 14,
+   "text": "Brynjolfsson E, McAfee A (2014) The Second Machine Age: Work, Progress, and Prosperity in a Time of Brilliant Technolo gies."
+  },
+  {
+   "id": "D47",
+   "page": 14,
+   "text": "Technology and the future (Chap."
+  },
+  {
+   "id": "D48",
+   "page": 14,
+   "text": "Bubeck S, Chandrasekaran V et al (2023) Sparks of Artificial General Intelligence: Early experiments with GPT-4. h t t p s : / / d o i . o r g / 1 0 ."
+  },
+  {
+   "id": "D49",
+   "page": 14,
+   "text": "Burtch G, He Q, Hong Y , Lee D (2022) How do peer awards motivate creative content??"
+  },
+  {
+   "id": "D50",
+   "page": 14,
+   "text": "Experimental evidence from Reddit."
+  },
+  {
+   "id": "D51",
+   "page": 14,
+   "text": "Manage Sci 68(5):3488–3506. h t t p s : / / d o i . o r g / 1 0 ."
+  },
+  {
+   "id": "D52",
+   "page": 14,
+   "text": "Burtch G, Lee D, Chen Z (2024) The consequences of generative AI for online knowledge communities."
+  },
+  {
+   "id": "D53",
+   "page": 14,
+   "text": "Sci Rep 14(1):10413. h t t p s : / / d o i . o r g / 1 0 ."
+  },
+  {
+   "id": "D54",
+   "page": 14,
+   "text": "1 0 3 8 / s 4 1 5 9 8 - 0 2 4 - 6 1 2 2 1 - 0 13."
+  },
+  {
+   "id": "D55",
+   "page": 14,
+   "text": "Cao Z, Zhu Y , Li G, Qiu L (2023) Consequences of information feed integration on user engagement and contribution: A natural experiment in an online Knowledge-Sharing community. h t t p s : / / d o i . o r g / 1 0 ."
+  },
+  {
+   "id": "D56",
+   "page": 14,
+   "text": "Information Systems Research, isre.2022.0043 14."
+  },
+  {
+   "id": "D57",
+   "page": 14,
+   "text": "Chen Z, Chan J (2023) Large Language model in creative work: the role of collaboration modality and user expertise. h t t p s : / / d o i . o r g / 1 0 ."
+  },
+  {
+   "id": "D58",
+   "page": 14,
+   "text": "Cheng Z, Lee D, Tambe P (2022) InnoV AE: generative AI for mapping patents and firm innovation. h t t p s : / / d o i . o r g / 1 0 ."
+  },
+  {
+   "id": "D59",
+   "page": 14,
+   "text": "Choi J, Schwarcz H (2023) D B AI assistance in legal analysis: an empirical study."
+  },
+  {
+   "id": "D60",
+   "page": 14,
+   "text": "Minn Legal Stud Res Paper 23– 22 h t t p s : / / d o i . o r g / 1 0 ."
+  },
+  {
+   "id": "D61",
+   "page": 14,
+   "text": "Choi G, Nam C, Kim S (2019) The impacts of technology plat form openness on application developers’ intention to continu ously use a platform: from an ecosystem perspective."
+  },
+  {
+   "id": "D62",
+   "page": 14,
+   "text": "Telecomm Policy 43(2):140–153. h t t p s : / / d o i . o r g / 1 0 ."
+  },
+  {
+   "id": "D63",
+   "page": 14,
+   "text": "1 0 1 6 / j . t e l p o l ."
+  },
+  {
+   "id": "D64",
+   "page": 14,
+   "text": "De Esposito S, Renzi A, Orlando B, Cucari N (2017) Open col laborative innovation and digital platforms."
+  },
+  {
+   "id": "D65",
+   "page": 14,
+   "text": "Prod Plann Control 28(16):1344–1353. h t t p s : / / d o i . o r g / 1 0 ."
+  },
+  {
+   "id": "D66",
+   "page": 14,
+   "text": "1 0 8 0 / 0 9 5 3 7 2 8 7 ."
+  },
+  {
+   "id": "D67",
+   "page": 14,
+   "text": "Dell’Acqua F, McFowland E et al (2023) Navigating the Jagged technological frontier: field experimental evidence of the effects of AI on knowledge worker productivity and quality."
+  },
+  {
+   "id": "D68",
+   "page": 14,
+   "text": "Harv Bus School Technol Oper Mgt Unit Working Paper 24– 013. h t t p s : / / d o i . o r g / 1 0 ."
+  },
+  {
+   "id": "D69",
+   "page": 14,
+   "text": "Deng Y , Zheng J, Khern-am-nuai W, Kannan K (2022) More than the quantity: the value of editorial reviews for a User-Generated content platform."
+  },
+  {
+   "id": "D70",
+   "page": 14,
+   "text": "Manage Sci 68(9):6865–6888. h t t p s : / / d o i . o r g / 1 0 ."
+  },
+  {
+   "id": "D71",
+   "page": 14,
+   "text": "Dwivedi YK, Kshetri N et al (2023) Opinion paper: so what if ChatGPT wrote it?"
+  },
+  {
+   "id": "D72",
+   "page": 14,
+   "text": "Multidisciplinary perspectives on opportuni ties, challenges and implications of generative conversational AI diverse viewpoints, thereby improving the quality of work."
+  },
+  {
+   "id": "D73",
+   "page": 14,
+   "text": "However, it is important to balance the use of ChatGPT as an assistant rather than a crutch, ensuring continuous personal skill and creativity development to maintain the originality and quality of contributions."
+  },
+  {
+   "id": "D74",
+   "page": 14,
+   "text": "Validating information gener ated by ChatGPT is essential to avoid biases and inaccu racies, ensuring reliable and high-quality output."
+  },
+  {
+   "id": "D75",
+   "page": 14,
+   "text": "Engaging in cross-tier innovation by using ChatGPT to tackle more complex projects can push users’ boundaries and enhance their innovation capabilities."
+  },
+  {
+   "id": "D76",
+   "page": 14,
+   "text": "Staying updated with the latest best practices and advancements in LLM technology will further help users utilize ChatGPT effectively and remain competitive."
+  },
+  {
+   "id": "D77",
+   "page": 14,
+   "text": "7.3 Limitations and future research As one of the early studies examining the impact of LLMs on user innovation performance in the new AI era, our work has its limitations."
+  },
+  {
+   "id": "D78",
+   "page": 14,
+   "text": "Firstly, this research takes the release of ChatGPT as an intervention, but it cannot microscopi cally measure whether users utilize LLMs to aid in product development."
+  },
+  {
+   "id": "D79",
+   "page": 14,
+   "text": "This could involve tracking user interactions with LLMs, analyzing the content created with LLM assis tance, and assessing the direct contributions of LLMs to innovation processes."
+  },
+  {
+   "id": "D80",
+   "page": 14,
+   "text": "Secondly, this study focuses on the OIP for IT entrepreneurs, and whether LLMs have a con sistent impact on human creativity in other contexts such as education, design, or academy requires further investigation."
+  },
+  {
+   "id": "D81",
+   "page": 14,
+   "text": "Comparative studies across different fields can reveal the versatility and limitations of LLMs in fostering creativ ity and innovation."
+  },
+  {
+   "id": "D82",
+   "page": 14,
+   "text": "In addition, we also can conduct lon gitudinal studies to examine the long-term effects of LLM integration on innovation dynamics within OIPs or explore how LLMs influence collaborative innovation efforts, par ticularly in team-based projects."
+  },
+  {
+   "id": "D83",
+   "page": 14,
+   "text": "Acknowledgements Funded by National Natural Science Foundation of China No.72301259 & Anhui Postdoctoral Scientific Research Program Foundation No.2022B579."
+  }
+ ],
+ "uncovered_units": [
+  "U3"
+ ],
+ "numeric_claims": [
+  {
+   "claim_id": "A7_U2",
+   "number": "length by 44%, complexity by 35%, and votes by 1.5%",
+   "unit_id": "U2",
+   "from": "abstract",
+   "statement": "The quality of innovation increased, as works saw increases in length, complexity, and the number of upvotes received."
+  },
+  {
+   "claim_id": "A9_U4/I19",
+   "number": "3",
+   "unit_id": "U4",
+   "from": "I19",
+   "statement": "(3) What are the underlying mechanisms driving LLMs’ impact: lowering the innovation threshold, or increas ing interaction feedback?"
+  },
+  {
+   "claim_id": "A10_U5/I19",
+   "number": "3",
+   "unit_id": "U5",
+   "from": "I19",
+   "statement": "(3) What are the underlying mechanisms driving LLMs’ impact: lowering the innovation threshold, or increas ing interaction feedback?"
+  },
+  {
+   "claim_id": "A10_U5/D7",
+   "number": "68",
+   "unit_id": "U5",
+   "from": "D7",
+   "statement": "Additionally, considering the mecha nisms through which ChatGPT boosts innovation, it would be beneficial for managers to incorporate both the quantity and quality of interactions in their ranking criteria to further stimulate engagement and innovation [68]."
+  }
+ ],
+ "chains": [
+  {
+   "claim_id": "A7_U2",
+   "number": "44",
+   "estimate_ids": [
+    "est_E3_T2"
+   ],
+   "printed_in": null,
+   "formula": "effect_length * 100",
+   "inputs": [
+    {
+     "name": "effect_length",
+     "estimate_id": "est_E3_T2",
+     "field": "effect_value"
+    }
+   ],
+   "why": "The 44% increase in length is derived by multiplying the difference-in-differences coefficient on Ln(1 + Length) by 100 and rounding.",
+   "unit_id": "U2",
+   "claimed_value": 44.0,
+   "verified": true,
+   "computed": 43.9,
+   "cells": [
+    {
+     "name": "effect_length",
+     "estimate_id": "est_E3_T2",
+     "field": "effect_value",
+     "value": 0.439,
+     "source": "Table 2, col Ln(1 + Length), row T reat × P ost",
+     "page": 9
+    }
+   ]
+  },
+  {
+   "claim_id": "A7_U2",
+   "number": "35",
+   "estimate_ids": [
+    "est_E2_T2"
+   ],
+   "printed_in": null,
+   "formula": "effect_smog * 100",
+   "inputs": [
+    {
+     "name": "effect_smog",
+     "estimate_id": "est_E2_T2",
+     "field": "effect_value"
+    }
+   ],
+   "why": "The 35% increase in complexity is derived by multiplying the difference-in-differences coefficient on Ln(1 + Smog) by 100 and rounding.",
+   "unit_id": "U2",
+   "claimed_value": 35.0,
+   "verified": true,
+   "computed": 35.3,
+   "cells": [
+    {
+     "name": "effect_smog",
+     "estimate_id": "est_E2_T2",
+     "field": "effect_value",
+     "value": 0.353,
+     "source": "Table 2, col Ln(1 + Smog), row T reat × P ost",
+     "page": 9
+    }
+   ]
+  },
+  {
+   "claim_id": "A7_U2",
+   "number": "1.5",
+   "estimate_ids": [
+    "est_E4_T2"
+   ],
+   "printed_in": null,
+   "formula": "effect_points * 100",
+   "inputs": [
+    {
+     "name": "effect_points",
+     "estimate_id": "est_E4_T2",
+     "field": "effect_value"
+    }
+   ],
+   "why": "The 1.5% increase in votes is derived by multiplying the difference-in-differences coefficient on Ln(1 + Points) by 100.",
+   "unit_id": "U2",
+   "claimed_value": 1.5,
+   "verified": true,
+   "computed": 1.5,
+   "cells": [
+    {
+     "name": "effect_points",
+     "estimate_id": "est_E4_T2",
+     "field": "effect_value",
+     "value": 0.015,
+     "source": "Table 2, col Ln(1 + Points), row T reat × P ost",
+     "page": 9
+    }
+   ]
+  },
+  {
+   "claim_id": "A9_U4/I19",
+   "number": "3",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "The number 3 denotes a list item index for a research question in the text and is not derived from any printed estimate.",
+   "unit_id": "U4",
+   "claimed_value": 3.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "A10_U5/I19",
+   "number": "3",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "The number 3 is a list item index for a research question and is not a quantity derived from the empirical estimates.",
+   "unit_id": "U5",
+   "claimed_value": 3.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "A10_U5/D7",
+   "number": "68",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "The number 68 is a reference citation number in brackets and is not derived from any printed estimate.",
+   "unit_id": "U5",
+   "claimed_value": 68.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  }
+ ],
+ "decisions": [
+  {
+   "unit": "U1",
+   "claims": [
+    "A6_U1",
+    "A8_U1"
+   ],
+   "numeric_claims": [],
+   "branch": "several claims, none numeric → no numbers → results lead",
+   "main": [
+    "est_E1_T2",
+    "est_E6_T3",
+    "est_E11_T3",
+    "est_E16_T3",
+    "est_E21_T3",
+    "est_E26_T3",
+    "est_E31_T3",
+    "est_E36_T4",
+    "est_E41_T4",
+    "est_E46_T4",
+    "est_E51_T5"
+   ],
+   "chain": null,
+   "note": ""
+  },
+  {
+   "unit": "U2",
+   "claims": [
+    "A7_U2",
+    "A8_U2"
+   ],
+   "numeric_claims": [
+    "A7_U2"
+   ],
+   "branch": "several claims, one numeric → prefer it → derived",
+   "main": [
+    "est_E3_T2"
+   ],
+   "chain": "A7_U2",
+   "note": "",
+   "aggregate": [
+    "O2: Average SMOG score (readability) — Calculated based on word and syntactic complexity",
+    "O3: Average length of titles and descriptions — Average length of text",
+    "O4: Average number of upvotes received — Upvotes on the platform"
+   ]
+  },
+  {
+   "unit": "U3",
+   "claims": [
+    "dlaim-1"
+   ],
+   "numeric_claims": [],
+   "branch": "no abstract claim → the discussion's: one claim, not numeric → no number about it anywhere → results lead",
+   "main": [
+    "est_E56_T6"
+   ],
+   "chain": null,
+   "note": "the restatements carry no number about this unit"
+  },
+  {
+   "unit": "U4",
+   "claims": [
+    "A9_U4"
+   ],
+   "numeric_claims": [],
+   "branch": "one claim, not numeric → no number about it anywhere → results lead",
+   "main": [
+    "est_E57_T6"
+   ],
+   "chain": null,
+   "note": "the restatements carry no number about this unit"
+  },
+  {
+   "unit": "U5",
+   "claims": [
+    "A10_U5"
+   ],
+   "numeric_claims": [],
+   "branch": "one claim, not numeric → no number about it anywhere → results lead",
+   "main": [
+    "est_E58_T6",
+    "est_E59_T7",
+    "est_E60_T7",
+    "est_E61_T7"
+   ],
+   "chain": null,
+   "note": "the restatements carry no number about this unit",
+   "aggregate": [
+    "O9: Average number of comments received per week — Average number of comments",
+    "O10: Average number of comments users make on their own works — Average count",
+    "O11: Average length of comments users make on their own works — Average text length"
+   ]
+  }
+ ]
+}

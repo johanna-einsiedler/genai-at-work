@@ -1,0 +1,4123 @@
+{
+ "record_id": "0bac22a3ad1e",
+ "title": "Who Thrives in Collaboration with AI? Dispositional and Cognitive Predictors of Human-AI Augmentation",
+ "at": "2026-11-17 15:32",
+ "model": "gemini-3.1-pro-preview",
+ "usage": {
+  "input_tokens": 44169,
+  "output_tokens": 3866,
+  "thinking_tokens": 10836
+ },
+ "cost": 0.264762,
+ "tasks": [
+  {
+   "quote": "The analytical task required participants to write a short report analyzing the causes of declining local traditional markets and proposing solutions to revitalize them",
+   "page": 5,
+   "task_id": "T1",
+   "name": "Analytical tasks",
+   "description": "Participants wrote a short report analyzing the causes of declining local traditional markets and proposing solutions. They completed the original task without AI, repeated it with AI, and also completed a novel analytical task with AI.",
+   "sample": "219 university students in South Korea",
+   "check": "page"
+  },
+  {
+   "quote": "The creative task asked participants to develop a brief promotional proposal and an advertising tagline for a local-market festival",
+   "page": 5,
+   "task_id": "T2",
+   "name": "Creative task",
+   "description": "Participants developed a brief promotional proposal and an advertising tagline for a local-market festival, first without AI and then with AI.",
+   "sample": "219 university students in South Korea",
+   "check": "page"
+  }
+ ],
+ "arms": [
+  {
+   "quote": "In the first phase (Phase 1), participants completed two tasks independently (without access to gen AI tools): one analytical and one creative.",
+   "page": 5,
+   "arm_id": "C",
+   "task_ids": [
+    "T1",
+    "T2"
+   ],
+   "label": "Phase 1 (without AI)",
+   "is_reference": true,
+   "control_type": "no_ai_prior",
+   "treatment": "No AI support",
+   "sample": "University students",
+   "n": 219,
+   "n_quote": "A total of 219 university students (51% male; all Koreans) participated in this laboratory experiment",
+   "n_page": 3,
+   "check": "page",
+   "n_check": "table_cells"
+  },
+  {
+   "quote": "In the second phase (Phase 2), participants performed the same tasks while granted unrestricted access to chats with gen AI through the web browser.",
+   "page": 5,
+   "arm_id": "T1",
+   "task_ids": [
+    "T1",
+    "T2"
+   ],
+   "label": "Phase 2 (with AI, repeated tasks)",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Unrestricted access to chats with gen AI through the web browser on the original tasks",
+   "sample": "University students",
+   "n": 219,
+   "n_quote": "A total of 219 university students (51% male; all Koreans) participated in this laboratory experiment",
+   "n_page": 3,
+   "check": "page",
+   "n_check": "table_cells"
+  },
+  {
+   "quote": "To disentangle genuine augmentation from mere practice, we introduced a novel analytical-reasoning task (Task 3) that participants encountered only in the AI-assisted phase",
+   "page": 11,
+   "arm_id": "T2",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Phase 2 (with AI, novel task)",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Unrestricted access to chats with gen AI on a novel analytical-reasoning task",
+   "sample": "University students",
+   "n": 162,
+   "n_quote": "One hundred and sixty-two participants completed this extended protocol.",
+   "n_page": 11,
+   "check": "page",
+   "n_check": "page"
+  }
+ ],
+ "outcomes": [
+  {
+   "quote": "task efficiency was measured by the total completion time (in minutes) automatically recorded by the online platform for each task instance.",
+   "page": 6,
+   "outcome_id": "O1",
+   "measure": "Task efficiency (completion time)",
+   "unit": "minutes",
+   "direction": "down",
+   "how_measured": "automatically recorded by the online platform",
+   "finding_type": "productivity_time",
+   "measure_kind": "duration",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "the average rubric score from three human assessors was utilized along with the score assessed by the AI agent",
+   "page": 7,
+   "outcome_id": "O2",
+   "measure": "Task quality (Hybrid score)",
+   "unit": "points",
+   "direction": "up",
+   "how_measured": "average rubric score from human assessors and AI agents",
+   "finding_type": "productivity_quality",
+   "measure_kind": "rating",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "we correlated each trait with three augmentation indicators derived from the analytical task: the Human score, the AI score, and the Human + AI score.",
+   "page": 8,
+   "outcome_id": "O3",
+   "measure": "Task quality (Human score)",
+   "unit": "points",
+   "direction": "up",
+   "how_measured": "average rubric score from three human assessors",
+   "finding_type": "productivity_quality",
+   "measure_kind": "rating",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "we correlated each trait with three augmentation indicators derived from the analytical task: the Human score, the AI score, and the Human + AI score.",
+   "page": 8,
+   "outcome_id": "O4",
+   "measure": "Task quality (AI score)",
+   "unit": "points",
+   "direction": "up",
+   "how_measured": "rubric score assessed by the AI agent",
+   "finding_type": "productivity_quality",
+   "measure_kind": "rating",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  }
+ ],
+ "estimands": [
+  {
+   "quote": "Mean completion time fell from 28.8 minutes in the baseline phase to 26.9 minutes when participants were allowed to consult the agent",
+   "page": 8,
+   "estimand_id": "E1",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Analytical tasks, Phase 2 (with AI, repeated tasks) versus Phase 1 (without AI) on Task efficiency (completion time), for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "Concomitantly, analytic performance improved from an average rubric score of 3.74 to 4.92",
+   "page": 8,
+   "estimand_id": "E2",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Analytical tasks, Phase 2 (with AI, repeated tasks) versus Phase 1 (without AI) on Task quality (Hybrid score), for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "Average execution time declined from 19.2 minutes to 18.5 minutes",
+   "page": 8,
+   "estimand_id": "E3",
+   "task_id": "T2",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Creative task, Phase 2 (with AI, repeated tasks) versus Phase 1 (without AI) on Task efficiency (completion time), for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "while the creativity score rose sharply from 2.95 to 4.50, a gain of 1.55 points",
+   "page": 8,
+   "estimand_id": "E4",
+   "task_id": "T2",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Creative task, Phase 2 (with AI, repeated tasks) versus Phase 1 (without AI) on Task quality (Hybrid score), for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "When Task 3 was tackled with AI assistance, mean completion time fell to 26.8 minutes, 1.87 minutes faster than the no-AI baseline of 28.7 minutes",
+   "page": 11,
+   "estimand_id": "E5",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Analytical tasks, Phase 2 (with AI, novel task) versus Phase 1 (without AI) on Task efficiency (completion time), for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "Quality scores rose from 3.85 to 4.82, a gain of 0.97 points",
+   "page": 11,
+   "estimand_id": "E6",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Analytical tasks, Phase 2 (with AI, novel task) versus Phase 1 (without AI) on Task quality (Hybrid score), for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "Thus, no significant differences were observed in either completion time or output quality.",
+   "page": 12,
+   "estimand_id": "E7",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "T1",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "other",
+   "contrast_type_proposed": "novel vs repeated task",
+   "exhibits": [],
+   "statement": "In Analytical tasks, Phase 2 (with AI, novel task) versus Phase 2 (with AI, repeated tasks) on Task efficiency (completion time), for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "Thus, no significant differences were observed in either completion time or output quality.",
+   "page": 12,
+   "estimand_id": "E8",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "T1",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "other",
+   "contrast_type_proposed": "novel vs repeated task",
+   "exhibits": [],
+   "statement": "In Analytical tasks, Phase 2 (with AI, novel task) versus Phase 2 (with AI, repeated tasks) on Task quality (Hybrid score), for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "Seven traits exceeded the preregistered effect-size threshold in at least two of the three metrics and were therefore retained as correlates of AIAC.",
+   "page": 9,
+   "estimand_id": "E9",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "by Action Orientation",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Analytical tasks, Phase 2 (with AI, repeated tasks) versus Phase 1 (without AI) on Task quality (Human score), for by Action Orientation",
+   "check": "page"
+  },
+  {
+   "quote": "Seven traits exceeded the preregistered effect-size threshold in at least two of the three metrics and were therefore retained as correlates of AIAC.",
+   "page": 9,
+   "estimand_id": "E10",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "by Action Orientation",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Analytical tasks, Phase 2 (with AI, repeated tasks) versus Phase 1 (without AI) on Task quality (AI score), for by Action Orientation",
+   "check": "page"
+  },
+  {
+   "quote": "Seven traits exceeded the preregistered effect-size threshold in at least two of the three metrics and were therefore retained as correlates of AIAC.",
+   "page": 9,
+   "estimand_id": "E11",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "by Action Orientation",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Analytical tasks, Phase 2 (with AI, repeated tasks) versus Phase 1 (without AI) on Task quality (Hybrid score), for by Action Orientation",
+   "check": "page"
+  },
+  {
+   "quote": "Seven traits exceeded the preregistered effect-size threshold in at least two of the three metrics and were therefore retained as correlates of AIAC.",
+   "page": 9,
+   "estimand_id": "E12",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "by Leadership",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Analytical tasks, Phase 2 (with AI, repeated tasks) versus Phase 1 (without AI) on Task quality (Human score), for by Leadership",
+   "check": "page"
+  },
+  {
+   "quote": "Seven traits exceeded the preregistered effect-size threshold in at least two of the three metrics and were therefore retained as correlates of AIAC.",
+   "page": 9,
+   "estimand_id": "E13",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "by Leadership",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Analytical tasks, Phase 2 (with AI, repeated tasks) versus Phase 1 (without AI) on Task quality (AI score), for by Leadership",
+   "check": "page"
+  },
+  {
+   "quote": "Seven traits exceeded the preregistered effect-size threshold in at least two of the three metrics and were therefore retained as correlates of AIAC.",
+   "page": 9,
+   "estimand_id": "E14",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "by Leadership",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Analytical tasks, Phase 2 (with AI, repeated tasks) versus Phase 1 (without AI) on Task quality (Hybrid score), for by Leadership",
+   "check": "page"
+  },
+  {
+   "quote": "Seven traits exceeded the preregistered effect-size threshold in at least two of the three metrics and were therefore retained as correlates of AIAC.",
+   "page": 9,
+   "estimand_id": "E15",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "by Understanding Others' Behavior",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Analytical tasks, Phase 2 (with AI, repeated tasks) versus Phase 1 (without AI) on Task quality (Human score), for by Understanding Others' Behavior",
+   "check": "page"
+  },
+  {
+   "quote": "Seven traits exceeded the preregistered effect-size threshold in at least two of the three metrics and were therefore retained as correlates of AIAC.",
+   "page": 9,
+   "estimand_id": "E16",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "by Understanding Others' Behavior",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Analytical tasks, Phase 2 (with AI, repeated tasks) versus Phase 1 (without AI) on Task quality (AI score), for by Understanding Others' Behavior",
+   "check": "page"
+  },
+  {
+   "quote": "Seven traits exceeded the preregistered effect-size threshold in at least two of the three metrics and were therefore retained as correlates of AIAC.",
+   "page": 9,
+   "estimand_id": "E17",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "by Understanding Others' Behavior",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Analytical tasks, Phase 2 (with AI, repeated tasks) versus Phase 1 (without AI) on Task quality (Hybrid score), for by Understanding Others' Behavior",
+   "check": "page"
+  },
+  {
+   "quote": "Seven traits exceeded the preregistered effect-size threshold in at least two of the three metrics and were therefore retained as correlates of AIAC.",
+   "page": 9,
+   "estimand_id": "E18",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "by Perseverance",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Analytical tasks, Phase 2 (with AI, repeated tasks) versus Phase 1 (without AI) on Task quality (Human score), for by Perseverance",
+   "check": "page"
+  },
+  {
+   "quote": "Seven traits exceeded the preregistered effect-size threshold in at least two of the three metrics and were therefore retained as correlates of AIAC.",
+   "page": 9,
+   "estimand_id": "E19",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "by Perseverance",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Analytical tasks, Phase 2 (with AI, repeated tasks) versus Phase 1 (without AI) on Task quality (AI score), for by Perseverance",
+   "check": "page"
+  },
+  {
+   "quote": "Seven traits exceeded the preregistered effect-size threshold in at least two of the three metrics and were therefore retained as correlates of AIAC.",
+   "page": 9,
+   "estimand_id": "E20",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "by Perseverance",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Analytical tasks, Phase 2 (with AI, repeated tasks) versus Phase 1 (without AI) on Task quality (Hybrid score), for by Perseverance",
+   "check": "page"
+  },
+  {
+   "quote": "Seven traits exceeded the preregistered effect-size threshold in at least two of the three metrics and were therefore retained as correlates of AIAC.",
+   "page": 9,
+   "estimand_id": "E21",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "by Humility",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Analytical tasks, Phase 2 (with AI, repeated tasks) versus Phase 1 (without AI) on Task quality (Human score), for by Humility",
+   "check": "page"
+  },
+  {
+   "quote": "Seven traits exceeded the preregistered effect-size threshold in at least two of the three metrics and were therefore retained as correlates of AIAC.",
+   "page": 9,
+   "estimand_id": "E22",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "by Humility",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Analytical tasks, Phase 2 (with AI, repeated tasks) versus Phase 1 (without AI) on Task quality (AI score), for by Humility",
+   "check": "page"
+  },
+  {
+   "quote": "Seven traits exceeded the preregistered effect-size threshold in at least two of the three metrics and were therefore retained as correlates of AIAC.",
+   "page": 9,
+   "estimand_id": "E23",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "by Humility",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Analytical tasks, Phase 2 (with AI, repeated tasks) versus Phase 1 (without AI) on Task quality (Hybrid score), for by Humility",
+   "check": "page"
+  },
+  {
+   "quote": "Seven traits exceeded the preregistered effect-size threshold in at least two of the three metrics and were therefore retained as correlates of AIAC.",
+   "page": 9,
+   "estimand_id": "E24",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "by Social Boldness",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Analytical tasks, Phase 2 (with AI, repeated tasks) versus Phase 1 (without AI) on Task quality (Human score), for by Social Boldness",
+   "check": "page"
+  },
+  {
+   "quote": "Seven traits exceeded the preregistered effect-size threshold in at least two of the three metrics and were therefore retained as correlates of AIAC.",
+   "page": 9,
+   "estimand_id": "E25",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "by Social Boldness",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Analytical tasks, Phase 2 (with AI, repeated tasks) versus Phase 1 (without AI) on Task quality (AI score), for by Social Boldness",
+   "check": "page"
+  },
+  {
+   "quote": "Seven traits exceeded the preregistered effect-size threshold in at least two of the three metrics and were therefore retained as correlates of AIAC.",
+   "page": 9,
+   "estimand_id": "E26",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "by Social Boldness",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Analytical tasks, Phase 2 (with AI, repeated tasks) versus Phase 1 (without AI) on Task quality (Hybrid score), for by Social Boldness",
+   "check": "page"
+  },
+  {
+   "quote": "One negative correlate was identified: Internal Locus of Control (r = -.216, p = .001; r = -.119, p = .078; r = -.181, p = .007), which showed inverse associations across the metrics.",
+   "page": 9,
+   "estimand_id": "E27",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "by Internal Locus of Control",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Analytical tasks, Phase 2 (with AI, repeated tasks) versus Phase 1 (without AI) on Task quality (Human score), for by Internal Locus of Control",
+   "check": "page"
+  },
+  {
+   "quote": "One negative correlate was identified: Internal Locus of Control (r = -.216, p = .001; r = -.119, p = .078; r = -.181, p = .007), which showed inverse associations across the metrics.",
+   "page": 9,
+   "estimand_id": "E28",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "by Internal Locus of Control",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Analytical tasks, Phase 2 (with AI, repeated tasks) versus Phase 1 (without AI) on Task quality (AI score), for by Internal Locus of Control",
+   "check": "page"
+  },
+  {
+   "quote": "One negative correlate was identified: Internal Locus of Control (r = -.216, p = .001; r = -.119, p = .078; r = -.181, p = .007), which showed inverse associations across the metrics.",
+   "page": 9,
+   "estimand_id": "E29",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "by Internal Locus of Control",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Analytical tasks, Phase 2 (with AI, repeated tasks) versus Phase 1 (without AI) on Task quality (Hybrid score), for by Internal Locus of Control",
+   "check": "page"
+  },
+  {
+   "quote": "Linguistic Comprehension, defined as grasping explicit and latent meanings in written text and integrating cooperative communication cues, correlated r = .177 (p = .009) with the Human score, .133 (p = .049) with AI score, and .168 (p = .013) with the Human + AI score.",
+   "page": 10,
+   "estimand_id": "E30",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "by Linguistic Comprehension",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Analytical tasks, Phase 2 (with AI, repeated tasks) versus Phase 1 (without AI) on Task quality (Human score), for by Linguistic Comprehension",
+   "check": "page"
+  },
+  {
+   "quote": "Linguistic Comprehension, defined as grasping explicit and latent meanings in written text and integrating cooperative communication cues, correlated r = .177 (p = .009) with the Human score, .133 (p = .049) with AI score, and .168 (p = .013) with the Human + AI score.",
+   "page": 10,
+   "estimand_id": "E31",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "by Linguistic Comprehension",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Analytical tasks, Phase 2 (with AI, repeated tasks) versus Phase 1 (without AI) on Task quality (AI score), for by Linguistic Comprehension",
+   "check": "page"
+  },
+  {
+   "quote": "Linguistic Comprehension, defined as grasping explicit and latent meanings in written text and integrating cooperative communication cues, correlated r = .177 (p = .009) with the Human score, .133 (p = .049) with AI score, and .168 (p = .013) with the Human + AI score.",
+   "page": 10,
+   "estimand_id": "E32",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "by Linguistic Comprehension",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Analytical tasks, Phase 2 (with AI, repeated tasks) versus Phase 1 (without AI) on Task quality (Hybrid score), for by Linguistic Comprehension",
+   "check": "page"
+  },
+  {
+   "quote": "Linguistic Reasoning, the ability to integrate textual information and engage in deductive reasoning to make optimal choices, showed correlation of .144 (p = .033), .130 (p = .054), and .148 (p = .029), respectively.",
+   "page": 10,
+   "estimand_id": "E33",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "by Linguistic Reasoning",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Analytical tasks, Phase 2 (with AI, repeated tasks) versus Phase 1 (without AI) on Task quality (Human score), for by Linguistic Reasoning",
+   "check": "page"
+  },
+  {
+   "quote": "Linguistic Reasoning, the ability to integrate textual information and engage in deductive reasoning to make optimal choices, showed correlation of .144 (p = .033), .130 (p = .054), and .148 (p = .029), respectively.",
+   "page": 10,
+   "estimand_id": "E34",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "by Linguistic Reasoning",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Analytical tasks, Phase 2 (with AI, repeated tasks) versus Phase 1 (without AI) on Task quality (AI score), for by Linguistic Reasoning",
+   "check": "page"
+  },
+  {
+   "quote": "Linguistic Reasoning, the ability to integrate textual information and engage in deductive reasoning to make optimal choices, showed correlation of .144 (p = .033), .130 (p = .054), and .148 (p = .029), respectively.",
+   "page": 10,
+   "estimand_id": "E35",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "by Linguistic Reasoning",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Analytical tasks, Phase 2 (with AI, repeated tasks) versus Phase 1 (without AI) on Task quality (Hybrid score), for by Linguistic Reasoning",
+   "check": "page"
+  },
+  {
+   "quote": "Data Interpretation, involving the ability to comprehend and analyze the meaning of numerical reports or information based on statistical knowledge, produced correlations of .186 (p = .006), .107 (p = .115), and .158 (p = .019).",
+   "page": 10,
+   "estimand_id": "E36",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "by Data Interpretation",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Analytical tasks, Phase 2 (with AI, repeated tasks) versus Phase 1 (without AI) on Task quality (Human score), for by Data Interpretation",
+   "check": "page"
+  },
+  {
+   "quote": "Data Interpretation, involving the ability to comprehend and analyze the meaning of numerical reports or information based on statistical knowledge, produced correlations of .186 (p = .006), .107 (p = .115), and .158 (p = .019).",
+   "page": 10,
+   "estimand_id": "E37",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "by Data Interpretation",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Analytical tasks, Phase 2 (with AI, repeated tasks) versus Phase 1 (without AI) on Task quality (AI score), for by Data Interpretation",
+   "check": "page"
+  },
+  {
+   "quote": "Data Interpretation, involving the ability to comprehend and analyze the meaning of numerical reports or information based on statistical knowledge, produced correlations of .186 (p = .006), .107 (p = .115), and .158 (p = .019).",
+   "page": 10,
+   "estimand_id": "E38",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "by Data Interpretation",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Analytical tasks, Phase 2 (with AI, repeated tasks) versus Phase 1 (without AI) on Task quality (Hybrid score), for by Data Interpretation",
+   "check": "page"
+  },
+  {
+   "quote": "Mathematical Creativity, the structure and solve creative problems by utilizing mathematical principals or formula, yielded values of .138 (p = .042), .072 (p = .287), and .114 (p = .094).",
+   "page": 10,
+   "estimand_id": "E39",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "by Mathematical Creativity",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Analytical tasks, Phase 2 (with AI, repeated tasks) versus Phase 1 (without AI) on Task quality (Human score), for by Mathematical Creativity",
+   "check": "page"
+  },
+  {
+   "quote": "Mathematical Creativity, the structure and solve creative problems by utilizing mathematical principals or formula, yielded values of .138 (p = .042), .072 (p = .287), and .114 (p = .094).",
+   "page": 10,
+   "estimand_id": "E40",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "by Mathematical Creativity",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Analytical tasks, Phase 2 (with AI, repeated tasks) versus Phase 1 (without AI) on Task quality (AI score), for by Mathematical Creativity",
+   "check": "page"
+  },
+  {
+   "quote": "Mathematical Creativity, the structure and solve creative problems by utilizing mathematical principals or formula, yielded values of .138 (p = .042), .072 (p = .287), and .114 (p = .094).",
+   "page": 10,
+   "estimand_id": "E41",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "by Mathematical Creativity",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Analytical tasks, Phase 2 (with AI, repeated tasks) versus Phase 1 (without AI) on Task quality (Hybrid score), for by Mathematical Creativity",
+   "check": "page"
+  },
+  {
+   "quote": "Four traits exceeded the threshold in at least two of the three metrics and were identified as correlates of AI-augmented creative thinking.",
+   "page": 9,
+   "estimand_id": "E42",
+   "task_id": "T2",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "by Action Orientation",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Creative task, Phase 2 (with AI, repeated tasks) versus Phase 1 (without AI) on Task quality (Human score), for by Action Orientation",
+   "check": "page"
+  },
+  {
+   "quote": "Four traits exceeded the threshold in at least two of the three metrics and were identified as correlates of AI-augmented creative thinking.",
+   "page": 9,
+   "estimand_id": "E43",
+   "task_id": "T2",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "by Action Orientation",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Creative task, Phase 2 (with AI, repeated tasks) versus Phase 1 (without AI) on Task quality (AI score), for by Action Orientation",
+   "check": "page"
+  },
+  {
+   "quote": "Four traits exceeded the threshold in at least two of the three metrics and were identified as correlates of AI-augmented creative thinking.",
+   "page": 9,
+   "estimand_id": "E44",
+   "task_id": "T2",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "by Action Orientation",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Creative task, Phase 2 (with AI, repeated tasks) versus Phase 1 (without AI) on Task quality (Hybrid score), for by Action Orientation",
+   "check": "page"
+  },
+  {
+   "quote": "Four traits exceeded the threshold in at least two of the three metrics and were identified as correlates of AI-augmented creative thinking.",
+   "page": 9,
+   "estimand_id": "E45",
+   "task_id": "T2",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "by Cooperativeness",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Creative task, Phase 2 (with AI, repeated tasks) versus Phase 1 (without AI) on Task quality (Human score), for by Cooperativeness",
+   "check": "page"
+  },
+  {
+   "quote": "Four traits exceeded the threshold in at least two of the three metrics and were identified as correlates of AI-augmented creative thinking.",
+   "page": 9,
+   "estimand_id": "E46",
+   "task_id": "T2",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "by Cooperativeness",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Creative task, Phase 2 (with AI, repeated tasks) versus Phase 1 (without AI) on Task quality (AI score), for by Cooperativeness",
+   "check": "page"
+  },
+  {
+   "quote": "Four traits exceeded the threshold in at least two of the three metrics and were identified as correlates of AI-augmented creative thinking.",
+   "page": 9,
+   "estimand_id": "E47",
+   "task_id": "T2",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "by Cooperativeness",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Creative task, Phase 2 (with AI, repeated tasks) versus Phase 1 (without AI) on Task quality (Hybrid score), for by Cooperativeness",
+   "check": "page"
+  },
+  {
+   "quote": "Four traits exceeded the threshold in at least two of the three metrics and were identified as correlates of AI-augmented creative thinking.",
+   "page": 9,
+   "estimand_id": "E48",
+   "task_id": "T2",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "by Learning Agility",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Creative task, Phase 2 (with AI, repeated tasks) versus Phase 1 (without AI) on Task quality (Human score), for by Learning Agility",
+   "check": "page"
+  },
+  {
+   "quote": "Four traits exceeded the threshold in at least two of the three metrics and were identified as correlates of AI-augmented creative thinking.",
+   "page": 9,
+   "estimand_id": "E49",
+   "task_id": "T2",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "by Learning Agility",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Creative task, Phase 2 (with AI, repeated tasks) versus Phase 1 (without AI) on Task quality (AI score), for by Learning Agility",
+   "check": "page"
+  },
+  {
+   "quote": "Four traits exceeded the threshold in at least two of the three metrics and were identified as correlates of AI-augmented creative thinking.",
+   "page": 9,
+   "estimand_id": "E50",
+   "task_id": "T2",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "by Learning Agility",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Creative task, Phase 2 (with AI, repeated tasks) versus Phase 1 (without AI) on Task quality (Hybrid score), for by Learning Agility",
+   "check": "page"
+  },
+  {
+   "quote": "One negative correlate was identified: Trustingness (r = -.198, p = .003; r = -.056, p = .408; r = -.147, p = .029), which demonstrated inverse associations, particularly pronounced in the Human evaluation metric.",
+   "page": 10,
+   "estimand_id": "E51",
+   "task_id": "T2",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "by Trustingness",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Creative task, Phase 2 (with AI, repeated tasks) versus Phase 1 (without AI) on Task quality (Human score), for by Trustingness",
+   "check": "page"
+  },
+  {
+   "quote": "One negative correlate was identified: Trustingness (r = -.198, p = .003; r = -.056, p = .408; r = -.147, p = .029), which demonstrated inverse associations, particularly pronounced in the Human evaluation metric.",
+   "page": 10,
+   "estimand_id": "E52",
+   "task_id": "T2",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "by Trustingness",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Creative task, Phase 2 (with AI, repeated tasks) versus Phase 1 (without AI) on Task quality (AI score), for by Trustingness",
+   "check": "page"
+  },
+  {
+   "quote": "One negative correlate was identified: Trustingness (r = -.198, p = .003; r = -.056, p = .408; r = -.147, p = .029), which demonstrated inverse associations, particularly pronounced in the Human evaluation metric.",
+   "page": 10,
+   "estimand_id": "E53",
+   "task_id": "T2",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "by Trustingness",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Creative task, Phase 2 (with AI, repeated tasks) versus Phase 1 (without AI) on Task quality (Hybrid score), for by Trustingness",
+   "check": "page"
+  }
+ ],
+ "estimates": [
+  {
+   "estimate_id": "E1_main",
+   "estimand_id": "E1",
+   "role": "main",
+   "why_role": "Main estimate presented in the text reporting the raw difference in completion time.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 8
+   },
+   "specification": "Raw difference",
+   "n_ref": null,
+   "mean_ref": 28.8,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": 26.9,
+   "sd_treat": null,
+   "n_obs": 219,
+   "effect_reported": "1.9",
+   "effect_value": 1.9,
+   "effect_type": "mean_difference",
+   "effect_units": "minutes",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "< .001",
+   "statistic": "t(218)=-5.939",
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": "effect_of_ai",
+   "quote": "Mean completion time fell from 28.8 minutes in the baseline phase to 26.9 minutes when participants were allowed to consult the agent, a reduction of 1.9 minutes (t(218)=-5.939, p < .001).",
+   "page": 8,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "E1_supp",
+   "estimand_id": "E1",
+   "role": "supporting",
+   "why_role": "Alternative effect size metric (percentage change) reported alongside the raw difference.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 12
+   },
+   "specification": "Percentage change",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 219,
+   "effect_reported": "6.6%",
+   "effect_value": 6.6,
+   "effect_type": "percent_change",
+   "effect_units": "percent",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": "effect_of_ai",
+   "quote": "In our experiment with 219 university students, AI support resulted in 31.7% performance improvement in analytical thinking tasks and 52.4% improvement in creative thinking tasks, while reducing completion times by 6.6% and 3.7%, respectively.",
+   "page": 12,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "E2_main",
+   "estimand_id": "E2",
+   "role": "main",
+   "why_role": "Main estimate presented in the text reporting the raw difference in quality score.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 8
+   },
+   "specification": "Raw difference",
+   "n_ref": null,
+   "mean_ref": 3.74,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": 4.92,
+   "sd_treat": null,
+   "n_obs": 219,
+   "effect_reported": "1.18",
+   "effect_value": 1.18,
+   "effect_type": "mean_difference",
+   "effect_units": "points",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "< .001",
+   "statistic": "t(218)=15.001",
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": "effect_of_ai",
+   "quote": "Concomitantly, analytic performance improved from an average rubric score of 3.74 to 4.92, yielding a mean increment of 1.18 points (t(218)=15.001, p < .001).",
+   "page": 8,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "E2_supp",
+   "estimand_id": "E2",
+   "role": "supporting",
+   "why_role": "Alternative effect size metric (percentage change) reported alongside the raw difference.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 12
+   },
+   "specification": "Percentage change",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 219,
+   "effect_reported": "31.7%",
+   "effect_value": 31.7,
+   "effect_type": "percent_change",
+   "effect_units": "percent",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": "effect_of_ai",
+   "quote": "In our experiment with 219 university students, AI support resulted in 31.7% performance improvement in analytical thinking tasks and 52.4% improvement in creative thinking tasks, while reducing completion times by 6.6% and 3.7%, respectively.",
+   "page": 12,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "E3_main",
+   "estimand_id": "E3",
+   "role": "main",
+   "why_role": "Main estimate presented in the text reporting the raw difference in completion time.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 8
+   },
+   "specification": "Raw difference",
+   "n_ref": null,
+   "mean_ref": 19.2,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": 18.5,
+   "sd_treat": null,
+   "n_obs": 219,
+   "effect_reported": "-0.72",
+   "effect_value": -0.72,
+   "effect_type": "mean_difference",
+   "effect_units": "minutes",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "< .001",
+   "statistic": "t(218)=-4.727",
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": "effect_of_ai",
+   "quote": "Average execution time declined from 19.2 minutes to 18.5 minutes (-0.72 minutes, t(218)=-4.727, p < .001), while the creativity score rose sharply from 2.95 to 4.50, a gain of 1.55 points (t(218)=22.063, p < .001).",
+   "page": 8,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "E3_supp",
+   "estimand_id": "E3",
+   "role": "supporting",
+   "why_role": "Alternative effect size metric (percentage change) reported alongside the raw difference.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 12
+   },
+   "specification": "Percentage change",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 219,
+   "effect_reported": "3.7%",
+   "effect_value": 3.7,
+   "effect_type": "percent_change",
+   "effect_units": "percent",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": "effect_of_ai",
+   "quote": "In our experiment with 219 university students, AI support resulted in 31.7% performance improvement in analytical thinking tasks and 52.4% improvement in creative thinking tasks, while reducing completion times by 6.6% and 3.7%, respectively.",
+   "page": 12,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "E4_main",
+   "estimand_id": "E4",
+   "role": "main",
+   "why_role": "Main estimate presented in the text reporting the raw difference in creativity score.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 8
+   },
+   "specification": "Raw difference",
+   "n_ref": null,
+   "mean_ref": 2.95,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": 4.5,
+   "sd_treat": null,
+   "n_obs": 219,
+   "effect_reported": "1.55",
+   "effect_value": 1.55,
+   "effect_type": "mean_difference",
+   "effect_units": "points",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "< .001",
+   "statistic": "t(218)=22.063",
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": "effect_of_ai",
+   "quote": "Average execution time declined from 19.2 minutes to 18.5 minutes (-0.72 minutes, t(218)=-4.727, p < .001), while the creativity score rose sharply from 2.95 to 4.50, a gain of 1.55 points (t(218)=22.063, p < .001).",
+   "page": 8,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "E4_supp",
+   "estimand_id": "E4",
+   "role": "supporting",
+   "why_role": "Alternative effect size metric (percentage change) reported alongside the raw difference.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 12
+   },
+   "specification": "Percentage change",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 219,
+   "effect_reported": "52.4%",
+   "effect_value": 52.4,
+   "effect_type": "percent_change",
+   "effect_units": "percent",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": "effect_of_ai",
+   "quote": "In our experiment with 219 university students, AI support resulted in 31.7% performance improvement in analytical thinking tasks and 52.4% improvement in creative thinking tasks, while reducing completion times by 6.6% and 3.7%, respectively.",
+   "page": 12,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "E5_main",
+   "estimand_id": "E5",
+   "role": "main",
+   "why_role": "Main estimate presented in the text reporting the raw difference in completion time for the novel task.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 11
+   },
+   "specification": "Raw difference",
+   "n_ref": null,
+   "mean_ref": 28.7,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": 26.8,
+   "sd_treat": null,
+   "n_obs": 162,
+   "effect_reported": "1.87",
+   "effect_value": 1.87,
+   "effect_type": "mean_difference",
+   "effect_units": "minutes",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "< .001",
+   "statistic": "t(161)=-5.265",
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": "effect_of_ai",
+   "quote": "When Task 3 was tackled with AI assistance, mean completion time fell to 26.8 minutes, 1.87 minutes faster than the no-AI baseline of 28.7 minutes (t(161)=-5.265, p < .001).",
+   "page": 11,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "E6_main",
+   "estimand_id": "E6",
+   "role": "main",
+   "why_role": "Main estimate presented in the text reporting the raw difference in quality score for the novel task.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 11
+   },
+   "specification": "Raw difference",
+   "n_ref": null,
+   "mean_ref": 3.85,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": 4.82,
+   "sd_treat": null,
+   "n_obs": 162,
+   "effect_reported": "0.97",
+   "effect_value": 0.97,
+   "effect_type": "mean_difference",
+   "effect_units": "points",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "< .001",
+   "statistic": "t(161)=9.649",
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": "effect_of_ai",
+   "quote": "Quality scores rose from 3.85 to 4.82, a gain of 0.97 points (t(161)=9.649, p < .001).",
+   "page": 11,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "E7_main",
+   "estimand_id": "E7",
+   "role": "main",
+   "why_role": "Main estimate presented in the text reporting the raw difference in completion time comparing novel and repeated AI tasks.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 12
+   },
+   "specification": "Raw difference",
+   "n_ref": null,
+   "mean_ref": 27.4,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 162,
+   "effect_reported": "0.59",
+   "effect_value": 0.59,
+   "effect_type": "mean_difference",
+   "effect_units": "minutes",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": 0.127,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "quote": "Relative to the repeated AI-supported attempt on the original task (mean = 27.4 minutes; score = 4.91), the novel Task 2 was completed slightly 0.59 minutes faster ( −2.2%, p = .127) but this difference was not statistically significant.",
+   "page": 12,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "E7_supp",
+   "estimand_id": "E7",
+   "role": "supporting",
+   "why_role": "Percentage change reported alongside the raw difference in completion time.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 12
+   },
+   "specification": "Percentage change",
+   "n_ref": null,
+   "mean_ref": 27.4,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 162,
+   "effect_reported": "-2.2%",
+   "effect_value": -2.2,
+   "effect_type": "percent_change",
+   "effect_units": "percent",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": 0.127,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "quote": "Relative to the repeated AI-supported attempt on the original task (mean = 27.4 minutes; score = 4.91), the novel Task 2 was completed slightly 0.59 minutes faster ( −2.2%, p = .127) but this difference was not statistically significant.",
+   "page": 12,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "E8_main",
+   "estimand_id": "E8",
+   "role": "main",
+   "why_role": "Main estimate presented in the text reporting the raw difference in quality score comparing novel and repeated AI tasks.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 12
+   },
+   "specification": "Raw difference",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 162,
+   "effect_reported": "-0.09",
+   "effect_value": -0.09,
+   "effect_type": "mean_difference",
+   "effect_units": "points",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": 0.236,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "quote": "Similarly, the quality difference was negligible (−0.09 points, −1.8%, p = .236).",
+   "page": 12,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "E8_supp",
+   "estimand_id": "E8",
+   "role": "supporting",
+   "why_role": "Percentage change reported alongside the raw difference in quality score.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 12
+   },
+   "specification": "Percentage change",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 162,
+   "effect_reported": "-1.8%",
+   "effect_value": -1.8,
+   "effect_type": "percent_change",
+   "effect_units": "percent",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": 0.236,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "quote": "Similarly, the quality difference was negligible (−0.09 points, −1.8%, p = .236).",
+   "page": 12,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "E27_main",
+   "estimand_id": "E27",
+   "role": "main",
+   "why_role": "Main estimate of the correlation reported in the text.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 9
+   },
+   "specification": "Correlation",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 219,
+   "effect_reported": "-.216",
+   "effect_value": -0.216,
+   "effect_type": "other",
+   "effect_units": null,
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": 0.001,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": "correlation",
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "quote": "One negative correlate was identified: Internal Locus of Control (r = -.216, p = .001; r = -.119, p = .078; r = -.181, p = .007), which showed inverse associations across the metrics.",
+   "page": 9,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "E28_main",
+   "estimand_id": "E28",
+   "role": "main",
+   "why_role": "Main estimate of the correlation reported in the text.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 9
+   },
+   "specification": "Correlation",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 219,
+   "effect_reported": "-.119",
+   "effect_value": -0.119,
+   "effect_type": "other",
+   "effect_units": null,
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": 0.078,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": "correlation",
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "quote": "One negative correlate was identified: Internal Locus of Control (r = -.216, p = .001; r = -.119, p = .078; r = -.181, p = .007), which showed inverse associations across the metrics.",
+   "page": 9,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "E29_main",
+   "estimand_id": "E29",
+   "role": "main",
+   "why_role": "Main estimate of the correlation reported in the text.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 9
+   },
+   "specification": "Correlation",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 219,
+   "effect_reported": "-.181",
+   "effect_value": -0.181,
+   "effect_type": "other",
+   "effect_units": null,
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": 0.007,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": "correlation",
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "quote": "One negative correlate was identified: Internal Locus of Control (r = -.216, p = .001; r = -.119, p = .078; r = -.181, p = .007), which showed inverse associations across the metrics.",
+   "page": 9,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "E30_main",
+   "estimand_id": "E30",
+   "role": "main",
+   "why_role": "Main estimate of the correlation reported in the text.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 10
+   },
+   "specification": "Correlation",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 219,
+   "effect_reported": ".177",
+   "effect_value": 0.177,
+   "effect_type": "other",
+   "effect_units": null,
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": 0.009,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": "correlation",
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "quote": "Linguistic Comprehension, defined as grasping explicit and latent meanings in written text and integrating cooperative communication cues, correlated r = .177 (p = .009) with the Human score, .133 (p = .049) with AI score, and .168 (p = .013) with the Human + AI score.",
+   "page": 10,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "E31_main",
+   "estimand_id": "E31",
+   "role": "main",
+   "why_role": "Main estimate of the correlation reported in the text.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 10
+   },
+   "specification": "Correlation",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 219,
+   "effect_reported": ".133",
+   "effect_value": 0.133,
+   "effect_type": "other",
+   "effect_units": null,
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": 0.049,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": "correlation",
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "quote": "Linguistic Comprehension, defined as grasping explicit and latent meanings in written text and integrating cooperative communication cues, correlated r = .177 (p = .009) with the Human score, .133 (p = .049) with AI score, and .168 (p = .013) with the Human + AI score.",
+   "page": 10,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "E32_main",
+   "estimand_id": "E32",
+   "role": "main",
+   "why_role": "Main estimate of the correlation reported in the text.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 10
+   },
+   "specification": "Correlation",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 219,
+   "effect_reported": ".168",
+   "effect_value": 0.168,
+   "effect_type": "other",
+   "effect_units": null,
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": 0.013,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": "correlation",
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "quote": "Linguistic Comprehension, defined as grasping explicit and latent meanings in written text and integrating cooperative communication cues, correlated r = .177 (p = .009) with the Human score, .133 (p = .049) with AI score, and .168 (p = .013) with the Human + AI score.",
+   "page": 10,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "E33_main",
+   "estimand_id": "E33",
+   "role": "main",
+   "why_role": "Main estimate of the correlation reported in the text.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 10
+   },
+   "specification": "Correlation",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 219,
+   "effect_reported": ".144",
+   "effect_value": 0.144,
+   "effect_type": "other",
+   "effect_units": null,
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": 0.033,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": "correlation",
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "quote": "Linguistic Reasoning, the ability to integrate textual information and engage in deductive reasoning to make optimal choices, showed correlation of .144 (p = .033), .130 (p = .054), and .148 (p = .029), respectively.",
+   "page": 10,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "E34_main",
+   "estimand_id": "E34",
+   "role": "main",
+   "why_role": "Main estimate of the correlation reported in the text.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 10
+   },
+   "specification": "Correlation",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 219,
+   "effect_reported": ".130",
+   "effect_value": 0.13,
+   "effect_type": "other",
+   "effect_units": null,
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": 0.054,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": "correlation",
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "quote": "Linguistic Reasoning, the ability to integrate textual information and engage in deductive reasoning to make optimal choices, showed correlation of .144 (p = .033), .130 (p = .054), and .148 (p = .029), respectively.",
+   "page": 10,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "E35_main",
+   "estimand_id": "E35",
+   "role": "main",
+   "why_role": "Main estimate of the correlation reported in the text.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 10
+   },
+   "specification": "Correlation",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 219,
+   "effect_reported": ".148",
+   "effect_value": 0.148,
+   "effect_type": "other",
+   "effect_units": null,
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": 0.029,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": "correlation",
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "quote": "Linguistic Reasoning, the ability to integrate textual information and engage in deductive reasoning to make optimal choices, showed correlation of .144 (p = .033), .130 (p = .054), and .148 (p = .029), respectively.",
+   "page": 10,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "E36_main",
+   "estimand_id": "E36",
+   "role": "main",
+   "why_role": "Main estimate of the correlation reported in the text.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 10
+   },
+   "specification": "Correlation",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 219,
+   "effect_reported": ".186",
+   "effect_value": 0.186,
+   "effect_type": "other",
+   "effect_units": null,
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": 0.006,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": "correlation",
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "quote": "Data Interpretation, involving the ability to comprehend and analyze the meaning of numerical reports or information based on statistical knowledge, produced correlations of .186 (p = .006), .107 (p = .115), and .158 (p = .019).",
+   "page": 10,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "E37_main",
+   "estimand_id": "E37",
+   "role": "main",
+   "why_role": "Main estimate of the correlation reported in the text.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 10
+   },
+   "specification": "Correlation",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 219,
+   "effect_reported": ".107",
+   "effect_value": 0.107,
+   "effect_type": "other",
+   "effect_units": null,
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": 0.115,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": "correlation",
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "quote": "Data Interpretation, involving the ability to comprehend and analyze the meaning of numerical reports or information based on statistical knowledge, produced correlations of .186 (p = .006), .107 (p = .115), and .158 (p = .019).",
+   "page": 10,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "E38_main",
+   "estimand_id": "E38",
+   "role": "main",
+   "why_role": "Main estimate of the correlation reported in the text.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 10
+   },
+   "specification": "Correlation",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 219,
+   "effect_reported": ".158",
+   "effect_value": 0.158,
+   "effect_type": "other",
+   "effect_units": null,
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": 0.019,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": "correlation",
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "quote": "Data Interpretation, involving the ability to comprehend and analyze the meaning of numerical reports or information based on statistical knowledge, produced correlations of .186 (p = .006), .107 (p = .115), and .158 (p = .019).",
+   "page": 10,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "E39_main",
+   "estimand_id": "E39",
+   "role": "main",
+   "why_role": "Main estimate of the correlation reported in the text.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 10
+   },
+   "specification": "Correlation",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 219,
+   "effect_reported": ".138",
+   "effect_value": 0.138,
+   "effect_type": "other",
+   "effect_units": null,
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": 0.042,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": "correlation",
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "quote": "Mathematical Creativity, the structure and solve creative problems by utilizing mathematical principals or formula, yielded values of .138 (p = .042), .072 (p = .287), and .114 (p = .094).",
+   "page": 10,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "E40_main",
+   "estimand_id": "E40",
+   "role": "main",
+   "why_role": "Main estimate of the correlation reported in the text.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 10
+   },
+   "specification": "Correlation",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 219,
+   "effect_reported": ".072",
+   "effect_value": 0.072,
+   "effect_type": "other",
+   "effect_units": null,
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": 0.287,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": "correlation",
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "quote": "Mathematical Creativity, the structure and solve creative problems by utilizing mathematical principals or formula, yielded values of .138 (p = .042), .072 (p = .287), and .114 (p = .094).",
+   "page": 10,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "E41_main",
+   "estimand_id": "E41",
+   "role": "main",
+   "why_role": "Main estimate of the correlation reported in the text.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 10
+   },
+   "specification": "Correlation",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 219,
+   "effect_reported": ".114",
+   "effect_value": 0.114,
+   "effect_type": "other",
+   "effect_units": null,
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": 0.094,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": "correlation",
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "quote": "Mathematical Creativity, the structure and solve creative problems by utilizing mathematical principals or formula, yielded values of .138 (p = .042), .072 (p = .287), and .114 (p = .094).",
+   "page": 10,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "E51_main",
+   "estimand_id": "E51",
+   "role": "main",
+   "why_role": "Main estimate of the correlation reported in the text.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 10
+   },
+   "specification": "Correlation",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 219,
+   "effect_reported": "-.198",
+   "effect_value": -0.198,
+   "effect_type": "other",
+   "effect_units": null,
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": 0.003,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": "correlation",
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "quote": "One negative correlate was identified: Trustingness (r = -.198, p = .003; r = -.056, p = .408; r = -.147, p = .029), which demonstrated inverse associations, particularly pronounced in the Human evaluation metric.",
+   "page": 10,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "E52_main",
+   "estimand_id": "E52",
+   "role": "main",
+   "why_role": "Main estimate of the correlation reported in the text.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 10
+   },
+   "specification": "Correlation",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 219,
+   "effect_reported": "-.056",
+   "effect_value": -0.056,
+   "effect_type": "other",
+   "effect_units": null,
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": 0.408,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": "correlation",
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "quote": "One negative correlate was identified: Trustingness (r = -.198, p = .003; r = -.056, p = .408; r = -.147, p = .029), which demonstrated inverse associations, particularly pronounced in the Human evaluation metric.",
+   "page": 10,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "E53_main",
+   "estimand_id": "E53",
+   "role": "main",
+   "why_role": "Main estimate of the correlation reported in the text.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 10
+   },
+   "specification": "Correlation",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 219,
+   "effect_reported": "-.147",
+   "effect_value": -0.147,
+   "effect_type": "other",
+   "effect_units": null,
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": 0.029,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": "correlation",
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "quote": "One negative correlate was identified: Trustingness (r = -.198, p = .003; r = -.056, p = .408; r = -.147, p = .029), which demonstrated inverse associations, particularly pronounced in the Human evaluation metric.",
+   "page": 10,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  }
+ ],
+ "units": [
+  {
+   "id": "U1",
+   "task": "T1",
+   "category": "productivity_time",
+   "arm_pairs": [
+    [
+     "T1",
+     "C"
+    ],
+    [
+     "T2",
+     "C"
+    ],
+    [
+     "T2",
+     "T1"
+    ]
+   ],
+   "outcomes": [
+    "O1"
+   ],
+   "estimands": [
+    "E1",
+    "E5",
+    "E7"
+   ],
+   "estimates": [
+    "E1_main",
+    "E1_supp",
+    "E5_main",
+    "E7_main",
+    "E7_supp"
+   ],
+   "attributes": {
+    "level": "individual",
+    "unit_size": null,
+    "level_quote": "To examine individual differences in AI-assisted performance (compared to performance without the support of gen AI tools), our study used a within-subjects design (see ABC for a similar approach), in which participants completed both analytical and creative tasks twice: first without AI support and later in collaboration with gen AI tools.",
+    "level_page": 3,
+    "level_check": "page",
+    "study_unit_of_analysis": "individual",
+    "measured_on": [
+     "worker"
+    ],
+    "estimand_types": [
+     "None"
+    ],
+    "contrast_types": [
+     "other",
+     "pre_vs_post"
+    ],
+    "cluster_levels": [],
+    "arms": [
+     {
+      "arm_id": "C",
+      "label": "Phase 1 (without AI)",
+      "is_reference": true,
+      "ai_model": null,
+      "ai_role": "none",
+      "is_agentic": null,
+      "ai_measure": null,
+      "sample_population_type": "students",
+      "sample_expertise": "novice",
+      "sample_population": "university students",
+      "n_arm": 219
+     },
+     {
+      "arm_id": "T1",
+      "label": "Phase 2 (with AI, repeated tasks)",
+      "is_reference": false,
+      "ai_model": "ChatGPT",
+      "ai_role": "open_ended_assistance",
+      "is_agentic": false,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "students",
+      "sample_expertise": "novice",
+      "sample_population": "university students",
+      "n_arm": 219
+     },
+     {
+      "arm_id": "T2",
+      "label": "Phase 2 (with AI, novel task)",
+      "is_reference": false,
+      "ai_model": "ChatGPT",
+      "ai_role": "open_ended_assistance",
+      "is_agentic": false,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "students",
+      "sample_expertise": "novice",
+      "sample_population": "university students",
+      "n_arm": 162
+     }
+    ]
+   }
+  },
+  {
+   "id": "U2",
+   "task": "T1",
+   "category": "productivity_quality",
+   "arm_pairs": [
+    [
+     "T1",
+     "C"
+    ],
+    [
+     "T2",
+     "C"
+    ],
+    [
+     "T2",
+     "T1"
+    ]
+   ],
+   "outcomes": [
+    "O2",
+    "O3",
+    "O4"
+   ],
+   "estimands": [
+    "E2",
+    "E6",
+    "E8",
+    "E9",
+    "E10",
+    "E11",
+    "E12",
+    "E13",
+    "E14",
+    "E15",
+    "E16",
+    "E17",
+    "E18",
+    "E19",
+    "E20",
+    "E21",
+    "E22",
+    "E23",
+    "E24",
+    "E25",
+    "E26",
+    "E27",
+    "E28",
+    "E29",
+    "E30",
+    "E31",
+    "E32",
+    "E33",
+    "E34",
+    "E35",
+    "E36",
+    "E37",
+    "E38",
+    "E39",
+    "E40",
+    "E41"
+   ],
+   "estimates": [
+    "E2_main",
+    "E2_supp",
+    "E6_main",
+    "E8_main",
+    "E8_supp",
+    "E27_main",
+    "E28_main",
+    "E29_main",
+    "E30_main",
+    "E31_main",
+    "E32_main",
+    "E33_main",
+    "E34_main",
+    "E35_main",
+    "E36_main",
+    "E37_main",
+    "E38_main",
+    "E39_main",
+    "E40_main",
+    "E41_main"
+   ],
+   "attributes": {
+    "level": "individual",
+    "unit_size": null,
+    "level_quote": "To examine individual differences in AI-assisted performance (compared to performance without the support of gen AI tools), our study used a within-subjects design (see ABC for a similar approach), in which participants completed both analytical and creative tasks twice: first without AI support and later in collaboration with gen AI tools.",
+    "level_page": 3,
+    "level_check": "page",
+    "study_unit_of_analysis": "individual",
+    "measured_on": [
+     "output"
+    ],
+    "estimand_types": [
+     "None"
+    ],
+    "contrast_types": [
+     "interaction",
+     "other",
+     "pre_vs_post"
+    ],
+    "cluster_levels": [],
+    "arms": [
+     {
+      "arm_id": "C",
+      "label": "Phase 1 (without AI)",
+      "is_reference": true,
+      "ai_model": null,
+      "ai_role": "none",
+      "is_agentic": null,
+      "ai_measure": null,
+      "sample_population_type": "students",
+      "sample_expertise": "novice",
+      "sample_population": "university students",
+      "n_arm": 219
+     },
+     {
+      "arm_id": "T1",
+      "label": "Phase 2 (with AI, repeated tasks)",
+      "is_reference": false,
+      "ai_model": "ChatGPT",
+      "ai_role": "open_ended_assistance",
+      "is_agentic": false,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "students",
+      "sample_expertise": "novice",
+      "sample_population": "university students",
+      "n_arm": 219
+     },
+     {
+      "arm_id": "T2",
+      "label": "Phase 2 (with AI, novel task)",
+      "is_reference": false,
+      "ai_model": "ChatGPT",
+      "ai_role": "open_ended_assistance",
+      "is_agentic": false,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "students",
+      "sample_expertise": "novice",
+      "sample_population": "university students",
+      "n_arm": 162
+     }
+    ]
+   }
+  },
+  {
+   "id": "U3",
+   "task": "T2",
+   "category": "productivity_time",
+   "arm_pairs": [
+    [
+     "T1",
+     "C"
+    ]
+   ],
+   "outcomes": [
+    "O1"
+   ],
+   "estimands": [
+    "E3"
+   ],
+   "estimates": [
+    "E3_main",
+    "E3_supp"
+   ],
+   "attributes": {
+    "level": "individual",
+    "unit_size": null,
+    "level_quote": "To examine individual differences in AI-assisted performance (compared to performance without the support of gen AI tools), our study used a within-subjects design (see ABC for a similar approach), in which participants completed both analytical and creative tasks twice: first without AI support and later in collaboration with gen AI tools.",
+    "level_page": 3,
+    "level_check": "page",
+    "study_unit_of_analysis": "individual",
+    "measured_on": [
+     "worker"
+    ],
+    "estimand_types": [
+     "None"
+    ],
+    "contrast_types": [
+     "pre_vs_post"
+    ],
+    "cluster_levels": [],
+    "arms": [
+     {
+      "arm_id": "C",
+      "label": "Phase 1 (without AI)",
+      "is_reference": true,
+      "ai_model": null,
+      "ai_role": "none",
+      "is_agentic": null,
+      "ai_measure": null,
+      "sample_population_type": "students",
+      "sample_expertise": "novice",
+      "sample_population": "university students",
+      "n_arm": 219
+     },
+     {
+      "arm_id": "T1",
+      "label": "Phase 2 (with AI, repeated tasks)",
+      "is_reference": false,
+      "ai_model": "ChatGPT",
+      "ai_role": "open_ended_assistance",
+      "is_agentic": false,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "students",
+      "sample_expertise": "novice",
+      "sample_population": "university students",
+      "n_arm": 219
+     }
+    ]
+   }
+  },
+  {
+   "id": "U4",
+   "task": "T2",
+   "category": "productivity_quality",
+   "arm_pairs": [
+    [
+     "T1",
+     "C"
+    ]
+   ],
+   "outcomes": [
+    "O2",
+    "O3",
+    "O4"
+   ],
+   "estimands": [
+    "E4",
+    "E42",
+    "E43",
+    "E44",
+    "E45",
+    "E46",
+    "E47",
+    "E48",
+    "E49",
+    "E50",
+    "E51",
+    "E52",
+    "E53"
+   ],
+   "estimates": [
+    "E4_main",
+    "E4_supp",
+    "E51_main",
+    "E52_main",
+    "E53_main"
+   ],
+   "attributes": {
+    "level": "individual",
+    "unit_size": null,
+    "level_quote": "To examine individual differences in AI-assisted performance (compared to performance without the support of gen AI tools), our study used a within-subjects design (see ABC for a similar approach), in which participants completed both analytical and creative tasks twice: first without AI support and later in collaboration with gen AI tools.",
+    "level_page": 3,
+    "level_check": "page",
+    "study_unit_of_analysis": "individual",
+    "measured_on": [
+     "output"
+    ],
+    "estimand_types": [
+     "None"
+    ],
+    "contrast_types": [
+     "interaction",
+     "pre_vs_post"
+    ],
+    "cluster_levels": [],
+    "arms": [
+     {
+      "arm_id": "C",
+      "label": "Phase 1 (without AI)",
+      "is_reference": true,
+      "ai_model": null,
+      "ai_role": "none",
+      "is_agentic": null,
+      "ai_measure": null,
+      "sample_population_type": "students",
+      "sample_expertise": "novice",
+      "sample_population": "university students",
+      "n_arm": 219
+     },
+     {
+      "arm_id": "T1",
+      "label": "Phase 2 (with AI, repeated tasks)",
+      "is_reference": false,
+      "ai_model": "ChatGPT",
+      "ai_role": "open_ended_assistance",
+      "is_agentic": false,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "students",
+      "sample_expertise": "novice",
+      "sample_population": "university students",
+      "n_arm": 219
+     }
+    ]
+   }
+  }
+ ],
+ "task_evidence": {
+  "T1": [
+   {
+    "chunk": "P6",
+    "page": 3,
+    "text": "We introduce a behavioral index of AI-Augmented Capability (AIAC), operationalized as the performance gain, both in efficiency and quality, that individuals realize when completing tasks with a gen AI assistant. The Present Study 2.1. Participants and design To examine individual differences in AI-assisted performance (compared to performance without the support of gen AI tools), our study used a within-subjects design (see ABC for a similar approach), in which participants completed both analytical and creative tasks twice: first without AI support and later in collaboration with gen AI tools. This design enabled direct comparison of each participant’s performance across conditions, isolating the effects of AI collaboration and identifying dispositional and cognitive factors linked to greater performance improvement.",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 116
+   },
+   {
+    "chunk": "P8",
+    "page": 4,
+    "text": "participated in this laboratory experiment for an exchange of TBD. Participants majored in science or engineering (51%), humanities or social sciences (47%), and arts (2%).3 Seventy-nine percent are in their third or fourth years, and 21% in the first and second years. To recruit participants, the partnering company distributed a screening survey (see Measures for details) to major universities in Seoul, South Korea to identify eligible students. To qualify, participants were required to be currently enrolled at a university in South Korea, fluent in Korean, and have prior experience using gen AI tools.",
+    "found": true,
+    "informs": [
+     "knowledge_education"
+    ],
+    "words": 93
+   },
+   {
+    "chunk": "P9",
+    "page": 4,
+    "text": "A total of 219 participants signed up and all of them showed up in laboratory sessions. The main study was conducted through face-to-face sessions at a laboratory located within the company premises. The experimenter (who was blind to the study hypotheses) facilitated and monitored each session in person, typically overseeing groups of approximately 20 students at a time. The experimenter strictly followed the experimental protocol and administered all sessions consistently, using identical timing, instructions, and procedures across all conditions. Method 2.2.1. Procedure In both phases, participants worked through a proprietary, browser-based platform (see Figure 1).",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "resources_context"
+    ],
+    "words": 95
+   },
+   {
+    "chunk": "P10",
+    "page": 4,
+    "text": "In the first phase, the AI chat function was disabled, allowing participants to complete the two tasks independently within the same digital environment. In the second phase, the ChatGPT interface was fully activated, enabling real-time AI 3 Fifty-five percent were enrolled at Seoul National University, Yonsei University, or Korea University; 23% at Sogang, Kyung Hee, Chung-Ang, Hankuk University of Foreign Studies, or the University of Seoul; 7% at Konkuk or Dongguk University; and 15% at other institutions .",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "resources_context"
+    ],
+    "words": 78
+   },
+   {
+    "chunk": "P11",
+    "page": 5,
+    "text": "interaction while preserving identical task layout, instructions, and time limits across conditions. Across the phase, log data, response transcripts, and completion times were recorded for every task instance. In the first phase (Phase 1), participants completed two tasks independently (without access to gen AI tools): one analytical and one creative. The analytical task required participants to write a short report analyzing the causes of declining local traditional markets and proposing solutions to revitalize them, comparable to the analytical tasks used in prior research (Noy & Zhang, 2023). The creative task asked participants to develop a brief promotional proposal and an advertising tagline for a localmarket festival, comparable to the creative tasks used in prior research (Rosengren et al., 2020; Shen et al., 2023). ---Insert Figure 1 about here--- In the second phase (Phase 2), participants performed the same tasks while granted unrestricted access to chats with gen AI through the web browser.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "knowledge_education",
+     "goal_path_specification",
+     "interdependence",
+     "resources_context"
+    ],
+    "words": 152
+   },
+   {
+    "chunk": "P12",
+    "page": 5,
+    "text": "In addition, they completed an additional analytical task. Using identical tasks across phases allows a clean within-participant comparison, attributing performance differences more directly to AI assistance than to task difficulty. However, to distinguish true augmentation gains from practice or repetition effects (Calamia et al., 2012), we added a new analytical task in the second phase. Between the phases, participants completed a short filler activity. This step aimed to mitigate potential carryover effects that could artificially inflate performance in Phase 2.",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 80
+   },
+   {
+    "chunk": "P14",
+    "page": 6,
+    "text": "Next, we rated task quality on both analytical and creative tasks using a 7-point Likert scale (analytical tasks: 1 = not at all analytical to 7 = highly analytical; creative tasks: 1 = not at all creative to 7 = highly creative). Evaluators were instructed to rate each submission with reference to specific criteria: for the analytical tasks (Noy & Zhang, 2023), they considered problem comprehension, logical coherence, and reasoning; for the creative tasks (Amabile, 1988), they considered novelty, originality, contextual appropriateness, and usefulness. For submissions generated in the AI-assisted phase, each prompting transcript was additionally evaluated on six binary criteria—explicit role assignment to the AI, statement of goals and constraints, provision of situational context, inclusion of clarifying examples, solicitation of critical feedback or refinements, and evidence of iterative extension beyond the AI’s initial answer—yielding a discrete prompt-quality score (0–6).",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "goal_path_specification"
+    ],
+    "words": 140
+   },
+   {
+    "chunk": "P19",
+    "page": 8,
+    "text": "reported below reflects consensus judgement across both human experts and largelanguage-model raters, thereby providing a rigorous estimate of true augmentation. A within-participant comparison between the non-augmented and AI-augmented conditions revealed statistically reliable efficiency gains on the analytical-reasoning task. Mean completion time fell from 28.8 minutes in the baseline phase to 26.9 minutes when participants were allowed to consult the agent, a reduction of 1.9 minutes (t(218)=-5.939, p < .001). Concomitantly, analytic performance improved from an average rubric score of 3.74 to 4.92, yielding a mean increment of 1.18 points (t(218)=15.001, p < .001).",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 93
+   },
+   {
+    "chunk": "P29",
+    "page": 11,
+    "text": "One hundred and sixty-two participants completed this extended protocol. AI versus no-AI baseline. When Task 3 was tackled with AI assistance, mean completion time fell to 26.8 minutes, 1.87 minutes faster than the no-AI baseline of 28.7 minutes (t(161)=-5.265, p < .001). Quality scores rose from 3.85 to 4.82, a gain of 0.97 points (t(161)=9.649, p < .001). Thus, even without prior exposure, collaborating with the agent markedly improved both efficiency and effectiveness. AI new task versus AI repeated task. supported attempt on the original task (mean = 26.8 minutes; score = 4.82), the novel Task 2 was completed 0.59 minutes faster (-2.2 %, p = .01) but yielded only a marginal, non-significant increase in quality (-0.09 points, -1.8 %, p = .236).",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 123
+   }
+  ],
+  "T2": [
+   {
+    "chunk": "P6",
+    "page": 3,
+    "text": "We introduce a behavioral index of AI-Augmented Capability (AIAC), operationalized as the performance gain, both in efficiency and quality, that individuals realize when completing tasks with a gen AI assistant. The Present Study 2.1. Participants and design To examine individual differences in AI-assisted performance (compared to performance without the support of gen AI tools), our study used a within-subjects design (see ABC for a similar approach), in which participants completed both analytical and creative tasks twice: first without AI support and later in collaboration with gen AI tools. This design enabled direct comparison of each participant’s performance across conditions, isolating the effects of AI collaboration and identifying dispositional and cognitive factors linked to greater performance improvement.",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 116
+   },
+   {
+    "chunk": "P8",
+    "page": 4,
+    "text": "participated in this laboratory experiment for an exchange of TBD. Participants majored in science or engineering (51%), humanities or social sciences (47%), and arts (2%).3 Seventy-nine percent are in their third or fourth years, and 21% in the first and second years. To recruit participants, the partnering company distributed a screening survey (see Measures for details) to major universities in Seoul, South Korea to identify eligible students. To qualify, participants were required to be currently enrolled at a university in South Korea, fluent in Korean, and have prior experience using gen AI tools.",
+    "found": true,
+    "informs": [
+     "knowledge_education"
+    ],
+    "words": 93
+   },
+   {
+    "chunk": "P9",
+    "page": 4,
+    "text": "A total of 219 participants signed up and all of them showed up in laboratory sessions. The main study was conducted through face-to-face sessions at a laboratory located within the company premises. The experimenter (who was blind to the study hypotheses) facilitated and monitored each session in person, typically overseeing groups of approximately 20 students at a time. The experimenter strictly followed the experimental protocol and administered all sessions consistently, using identical timing, instructions, and procedures across all conditions. Method 2.2.1. Procedure In both phases, participants worked through a proprietary, browser-based platform (see Figure 1).",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "resources_context"
+    ],
+    "words": 95
+   },
+   {
+    "chunk": "P10",
+    "page": 4,
+    "text": "In the first phase, the AI chat function was disabled, allowing participants to complete the two tasks independently within the same digital environment. In the second phase, the ChatGPT interface was fully activated, enabling real-time AI 3 Fifty-five percent were enrolled at Seoul National University, Yonsei University, or Korea University; 23% at Sogang, Kyung Hee, Chung-Ang, Hankuk University of Foreign Studies, or the University of Seoul; 7% at Konkuk or Dongguk University; and 15% at other institutions .",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "resources_context"
+    ],
+    "words": 78
+   },
+   {
+    "chunk": "P11",
+    "page": 5,
+    "text": "interaction while preserving identical task layout, instructions, and time limits across conditions. Across the phase, log data, response transcripts, and completion times were recorded for every task instance. In the first phase (Phase 1), participants completed two tasks independently (without access to gen AI tools): one analytical and one creative. The analytical task required participants to write a short report analyzing the causes of declining local traditional markets and proposing solutions to revitalize them, comparable to the analytical tasks used in prior research (Noy & Zhang, 2023). The creative task asked participants to develop a brief promotional proposal and an advertising tagline for a localmarket festival, comparable to the creative tasks used in prior research (Rosengren et al., 2020; Shen et al., 2023). ---Insert Figure 1 about here--- In the second phase (Phase 2), participants performed the same tasks while granted unrestricted access to chats with gen AI through the web browser.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "knowledge_education",
+     "goal_path_specification",
+     "interdependence",
+     "resources_context"
+    ],
+    "words": 152
+   },
+   {
+    "chunk": "P14",
+    "page": 6,
+    "text": "Next, we rated task quality on both analytical and creative tasks using a 7-point Likert scale (analytical tasks: 1 = not at all analytical to 7 = highly analytical; creative tasks: 1 = not at all creative to 7 = highly creative). Evaluators were instructed to rate each submission with reference to specific criteria: for the analytical tasks (Noy & Zhang, 2023), they considered problem comprehension, logical coherence, and reasoning; for the creative tasks (Amabile, 1988), they considered novelty, originality, contextual appropriateness, and usefulness. For submissions generated in the AI-assisted phase, each prompting transcript was additionally evaluated on six binary criteria—explicit role assignment to the AI, statement of goals and constraints, provision of situational context, inclusion of clarifying examples, solicitation of critical feedback or refinements, and evidence of iterative extension beyond the AI’s initial answer—yielding a discrete prompt-quality score (0–6).",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "goal_path_specification"
+    ],
+    "words": 140
+   },
+   {
+    "chunk": "P20",
+    "page": 8,
+    "text": "Pairedsamples t-tests thus indicate that access to the AI both shortened the time needed to solve the problem and elevated the quality of the resulting analysis. The creative-thinking task exhibited a similar, and even more pronounced, augmentation pattern. Average execution time declined from 19.2 minutes to 18.5 minutes (-0.72 minutes, t(218)=-4.727, p < .001), while the creativity score rose sharply from 2.95 to 4.50, a gain of 1.55 points (t(218)=22.063, p < .001). Together, these findings demonstrate that collaboration with the AI assistant not only expedites task completion but also yields markedly richer and more imaginative outputs, supporting the construct validity of the AIAC metric introduced in the study.",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 109
+   }
+  ]
+ },
+ "appendix": {
+  "in_pdf": false,
+  "referenced": false,
+  "pointers": []
+ },
+ "abstract": {
+  "source": "pool",
+  "how": "pdf abstract not found",
+  "page": null,
+  "lines": null,
+  "text": "Generative AI is increasingly used as a collaborator in knowledge work, yet individuals could vary substantially in how much they benefit from collaboration with AI. This study examines the dispositional and cognitive predictors of human-AI augmentation. In a laboratory experiment with 219 university students in South Korea, participants completed analytical and creative tasks first without generative AI and then with access to an AI assistant. Results show that AI collaboration improved both analytical and creative task performance both in terms of quality and reduced time. Individual differences also predicted these gains: action orientation, leadership, perseverance, and linguistic comprehension were positively associated with stronger performance gains in analytical tasks, while internal locus of control showed a negative association. For creative tasks, cooperativeness and learning agility emerged as positive predictors for performance gains, whereas trustingness showed a negative association. These findings indicate that the benefits of generative AI depend to an extent on individuals’ psychological and cognitive profiles. The study contributes to research on human-AI collaboration by identifying who is most likely to thrive when working with AI, and offers practical implications for AI training, talent development, and organizational selection."
+ },
+ "abstract_sentences": [
+  {
+   "id": "A1",
+   "page": null,
+   "text": "Generative AI is increasingly used as a collaborator in knowledge work, yet individuals could vary substantially in how much they benefit from collaboration with AI.",
+   "kind": "background",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A2",
+   "page": null,
+   "text": "This study examines the dispositional and cognitive predictors of human-AI augmentation.",
+   "kind": "background",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A3",
+   "page": null,
+   "text": "In a laboratory experiment with 219 university students in South Korea, participants completed analytical and creative tasks first without generative AI and then with access to an AI assistant.",
+   "kind": "method",
+   "numbers": [
+    "219"
+   ],
+   "has_number": true,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A4",
+   "page": null,
+   "text": "Results show that AI collaboration improved both analytical and creative task performance both in terms of quality and reduced time.",
+   "kind": "result",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [
+    "E1_main",
+    "E2_main",
+    "E3_main",
+    "E4_main",
+    "E5_main",
+    "E6_main"
+   ],
+   "coverage": "consistent",
+   "why": null,
+   "number_checks": [],
+   "unknown_estimate_ids": [],
+   "from_estimands": [],
+   "numbers_found": null,
+   "flag": null
+  },
+  {
+   "id": "A5",
+   "page": null,
+   "text": "Individual differences also predicted these gains: action orientation, leadership, perseverance, and linguistic comprehension were positively associated with stronger performance gains in analytical tasks, while internal locus of control showed a negative association.",
+   "kind": "result",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [
+    "E27_main",
+    "E28_main",
+    "E29_main",
+    "E30_main",
+    "E31_main",
+    "E32_main"
+   ],
+   "coverage": "partial",
+   "why": "The record lacks estimates for the positive association of action orientation, leadership, and perseverance with performance gains.",
+   "number_checks": [],
+   "unknown_estimate_ids": [],
+   "from_estimands": [],
+   "numbers_found": null,
+   "flag": null
+  },
+  {
+   "id": "A6",
+   "page": null,
+   "text": "For creative tasks, cooperativeness and learning agility emerged as positive predictors for performance gains, whereas trustingness showed a negative association.",
+   "kind": "result",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [
+    "E51_main",
+    "E52_main",
+    "E53_main"
+   ],
+   "coverage": "partial",
+   "why": "The record lacks estimates for the positive association of cooperativeness and learning agility with performance gains.",
+   "number_checks": [],
+   "unknown_estimate_ids": [],
+   "from_estimands": [],
+   "numbers_found": null,
+   "flag": null
+  },
+  {
+   "id": "A7",
+   "page": null,
+   "text": "These findings indicate that the benefits of generative AI depend to an extent on individuals’ psychological and cognitive profiles.",
+   "kind": "implication",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A8",
+   "page": null,
+   "text": "The study contributes to research on human-AI collaboration by identifying who is most likely to thrive when working with AI, and offers practical implications for AI training, talent development, and organizational selection.",
+   "kind": "other",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  }
+ ],
+ "atomic_claims": [
+  {
+   "id": "C1",
+   "sentence_id": "A4",
+   "statement": "Time taken on analytical tasks was lower with AI collaboration.",
+   "unit_id": "U1",
+   "number": null,
+   "direction": "better",
+   "subgroup_or_horizon": null,
+   "intro_ids": [
+    "I3"
+   ],
+   "conclusion_ids": [
+    "D2"
+   ],
+   "source": "abstract",
+   "intro": [
+    {
+     "id": "I3",
+     "page": 2,
+     "text": "Gen AI tools, such as ChatGPT, Gemini, and Claude, have been shown to produce substantial performance gains in areas once thought to lie squarely within the domain of human expertise, from low-level cognitive tasks (Gilardi et al., 2023: e.g., text annotation tasks), analytical problem-solving (Noy & Zhang, 2023: e.g., business writing) to creative tasks (Doshi & Hauser, 2024: e.g., creative writing)."
+    }
+   ],
+   "conclusion": [
+    {
+     "id": "D2",
+     "page": 12,
+     "text": "In our experiment with 219 university students, AI support resulted in 31.7% performance improvement in analytical thinking tasks and 52.4% improvement in creative thinking tasks, while reducing completion times by 6.6% and 3.7%, respectively."
+    }
+   ],
+   "numbers_in_restatements": [
+    "219",
+    "3.7%",
+    "31.7%",
+    "52.4%",
+    "6.6%"
+   ]
+  },
+  {
+   "id": "C2",
+   "sentence_id": "A4",
+   "statement": "Output quality on analytical tasks was higher with AI collaboration.",
+   "unit_id": "U2",
+   "number": null,
+   "direction": "better",
+   "subgroup_or_horizon": null,
+   "intro_ids": [
+    "I3"
+   ],
+   "conclusion_ids": [
+    "D2",
+    "D7"
+   ],
+   "source": "abstract",
+   "intro": [
+    {
+     "id": "I3",
+     "page": 2,
+     "text": "Gen AI tools, such as ChatGPT, Gemini, and Claude, have been shown to produce substantial performance gains in areas once thought to lie squarely within the domain of human expertise, from low-level cognitive tasks (Gilardi et al., 2023: e.g., text annotation tasks), analytical problem-solving (Noy & Zhang, 2023: e.g., business writing) to creative tasks (Doshi & Hauser, 2024: e.g., creative writing)."
+    }
+   ],
+   "conclusion": [
+    {
+     "id": "D2",
+     "page": 12,
+     "text": "In our experiment with 219 university students, AI support resulted in 31.7% performance improvement in analytical thinking tasks and 52.4% improvement in creative thinking tasks, while reducing completion times by 6.6% and 3.7%, respectively."
+    },
+    {
+     "id": "D7",
+     "page": 13,
+     "text": "Theoretical Implications Consistent with Dell’Acqua et al.’s (2023) finding that AI use improved consultants’ productivity and enhanced work quality, our study confirms the substantial benefits of AI collaboration."
+    }
+   ],
+   "numbers_in_restatements": [
+    "219",
+    "3.7%",
+    "31.7%",
+    "52.4%",
+    "6.6%"
+   ]
+  },
+  {
+   "id": "C3",
+   "sentence_id": "A4",
+   "statement": "Time taken on creative tasks was lower with AI collaboration.",
+   "unit_id": "U3",
+   "number": null,
+   "direction": "better",
+   "subgroup_or_horizon": null,
+   "intro_ids": [
+    "I3"
+   ],
+   "conclusion_ids": [
+    "D2"
+   ],
+   "source": "abstract",
+   "intro": [
+    {
+     "id": "I3",
+     "page": 2,
+     "text": "Gen AI tools, such as ChatGPT, Gemini, and Claude, have been shown to produce substantial performance gains in areas once thought to lie squarely within the domain of human expertise, from low-level cognitive tasks (Gilardi et al., 2023: e.g., text annotation tasks), analytical problem-solving (Noy & Zhang, 2023: e.g., business writing) to creative tasks (Doshi & Hauser, 2024: e.g., creative writing)."
+    }
+   ],
+   "conclusion": [
+    {
+     "id": "D2",
+     "page": 12,
+     "text": "In our experiment with 219 university students, AI support resulted in 31.7% performance improvement in analytical thinking tasks and 52.4% improvement in creative thinking tasks, while reducing completion times by 6.6% and 3.7%, respectively."
+    }
+   ],
+   "numbers_in_restatements": [
+    "219",
+    "3.7%",
+    "31.7%",
+    "52.4%",
+    "6.6%"
+   ]
+  },
+  {
+   "id": "C4",
+   "sentence_id": "A4",
+   "statement": "Output quality on creative tasks was higher with AI collaboration.",
+   "unit_id": "U4",
+   "number": null,
+   "direction": "better",
+   "subgroup_or_horizon": null,
+   "intro_ids": [
+    "I3"
+   ],
+   "conclusion_ids": [
+    "D2",
+    "D7"
+   ],
+   "source": "abstract",
+   "intro": [
+    {
+     "id": "I3",
+     "page": 2,
+     "text": "Gen AI tools, such as ChatGPT, Gemini, and Claude, have been shown to produce substantial performance gains in areas once thought to lie squarely within the domain of human expertise, from low-level cognitive tasks (Gilardi et al., 2023: e.g., text annotation tasks), analytical problem-solving (Noy & Zhang, 2023: e.g., business writing) to creative tasks (Doshi & Hauser, 2024: e.g., creative writing)."
+    }
+   ],
+   "conclusion": [
+    {
+     "id": "D2",
+     "page": 12,
+     "text": "In our experiment with 219 university students, AI support resulted in 31.7% performance improvement in analytical thinking tasks and 52.4% improvement in creative thinking tasks, while reducing completion times by 6.6% and 3.7%, respectively."
+    },
+    {
+     "id": "D7",
+     "page": 13,
+     "text": "Theoretical Implications Consistent with Dell’Acqua et al.’s (2023) finding that AI use improved consultants’ productivity and enhanced work quality, our study confirms the substantial benefits of AI collaboration."
+    }
+   ],
+   "numbers_in_restatements": [
+    "219",
+    "3.7%",
+    "31.7%",
+    "52.4%",
+    "6.6%"
+   ]
+  },
+  {
+   "id": "C5",
+   "sentence_id": "A5",
+   "statement": "Performance gains (combined efficiency and quality) on analytical tasks were positively associated with action orientation, leadership, perseverance, and linguistic comprehension, and negatively associated with an internal locus of control.",
+   "unit_id": null,
+   "number": null,
+   "direction": "mixed",
+   "subgroup_or_horizon": null,
+   "intro_ids": [
+    "I4",
+    "I6",
+    "I11",
+    "I13"
+   ],
+   "conclusion_ids": [
+    "D3",
+    "D4",
+    "D11",
+    "D13"
+   ],
+   "source": "abstract",
+   "intro": [
+    {
+     "id": "I4",
+     "page": 2,
+     "text": "While it is now well established that gen AI tools can enhance individual performance, much less is known about the specific individual traits that facilitate effective collaboration with AI."
+    },
+    {
+     "id": "I6",
+     "page": 2,
+     "text": "They leave open fundamental questions about the individual differences— dispositional, cognitive, and behavioral—that shape the degree to which workers can engage with, adapt to, and ultimately co-create with AI systems."
+    },
+    {
+     "id": "I11",
+     "page": 3,
+     "text": "Our study extends this line of research by addressing the following questions: Which dispositional traits and cognitive abilities help an individual to translate AIgenerated input into superior performance?"
+    },
+    {
+     "id": "I13",
+     "page": 3,
+     "text": "We introduce a behavioral index of AI-Augmented Capability (AIAC), operationalized as the performance gain, both in efficiency and quality, that individuals realize when completing tasks with a gen AI assistant."
+    }
+   ],
+   "conclusion": [
+    {
+     "id": "D3",
+     "page": 12,
+     "text": "Notably, personality traits such as Action Orientation, Leadership, and Perseverance showed positive correlations with AI augmentation capability in analytic tasks, whereas Internal Locus of Control demonstrated a negative correlation."
+    },
+    {
+     "id": "D4",
+     "page": 12,
+     "text": "This capability was also positively related to cognitive factors such as Linguistic Comprehension, Linguistic Reasoning, and Data Interpretation in analytical tasks."
+    },
+    {
+     "id": "D11",
+     "page": 13,
+     "text": "Kovbasiuk et al.’s (2025) finding that individuals low in agreeableness performed better with AI support, attributed to their preference for independence and autonomy aligning with AI’s objectivity and efficiency, resonates with our negative correlation finding for sense of internal control."
+    },
+    {
+     "id": "D13",
+     "page": 13,
+     "text": "Weng et al.’s (2024) finding that openness, extraversion, and agreeableness significantly predicted all three stages of self-regulated learning, while conscientiousness predicted the forethought and self-reflection stages, aligns with our finding that perseverance and action orientation, facets conceptually associated with conscientiousness, showed positive correlations with AI augmentation."
+    }
+   ],
+   "numbers_in_restatements": [
+    "three"
+   ]
+  },
+  {
+   "id": "C6",
+   "sentence_id": "A6",
+   "statement": "Performance gains (combined efficiency and quality) on creative tasks were positively predicted by cooperativeness and learning agility, and negatively associated with trustingness.",
+   "unit_id": null,
+   "number": null,
+   "direction": "mixed",
+   "subgroup_or_horizon": null,
+   "intro_ids": [
+    "I4",
+    "I6",
+    "I11",
+    "I13"
+   ],
+   "conclusion_ids": [
+    "D5",
+    "D6"
+   ],
+   "source": "abstract",
+   "intro": [
+    {
+     "id": "I4",
+     "page": 2,
+     "text": "While it is now well established that gen AI tools can enhance individual performance, much less is known about the specific individual traits that facilitate effective collaboration with AI."
+    },
+    {
+     "id": "I6",
+     "page": 2,
+     "text": "They leave open fundamental questions about the individual differences— dispositional, cognitive, and behavioral—that shape the degree to which workers can engage with, adapt to, and ultimately co-create with AI systems."
+    },
+    {
+     "id": "I11",
+     "page": 3,
+     "text": "Our study extends this line of research by addressing the following questions: Which dispositional traits and cognitive abilities help an individual to translate AIgenerated input into superior performance?"
+    },
+    {
+     "id": "I13",
+     "page": 3,
+     "text": "We introduce a behavioral index of AI-Augmented Capability (AIAC), operationalized as the performance gain, both in efficiency and quality, that individuals realize when completing tasks with a gen AI assistant."
+    }
+   ],
+   "conclusion": [
+    {
+     "id": "D5",
+     "page": 12,
+     "text": "On the other hand, in creative thinking tasks, other traits such as Action Orientation, Cooperativeness, and Learning Agility were positively"
+    },
+    {
+     "id": "D6",
+     "page": 13,
+     "text": "Who Thrives in Collaboration with AI 12 related to AI augmentation capability, while there was a negative relationship between Trustingness and the same capability."
+    }
+   ],
+   "numbers_in_restatements": [
+    "12"
+   ]
+  }
+ ],
+ "conclusion_sentences": [
+  {
+   "id": "D1",
+   "page": 12,
+   "text": "Discussion This study systematically identified personality traits and cognitive abilities that predict individual performance augmentation in human-AI collaboration."
+  },
+  {
+   "id": "D2",
+   "page": 12,
+   "text": "In our experiment with 219 university students, AI support resulted in 31.7% performance improvement in analytical thinking tasks and 52.4% improvement in creative thinking tasks, while reducing completion times by 6.6% and 3.7%, respectively."
+  },
+  {
+   "id": "D3",
+   "page": 12,
+   "text": "Notably, personality traits such as Action Orientation, Leadership, and Perseverance showed positive correlations with AI augmentation capability in analytic tasks, whereas Internal Locus of Control demonstrated a negative correlation."
+  },
+  {
+   "id": "D4",
+   "page": 12,
+   "text": "This capability was also positively related to cognitive factors such as Linguistic Comprehension, Linguistic Reasoning, and Data Interpretation in analytical tasks."
+  },
+  {
+   "id": "D5",
+   "page": 12,
+   "text": "On the other hand, in creative thinking tasks, other traits such as Action Orientation, Cooperativeness, and Learning Agility were positively"
+  },
+  {
+   "id": "D6",
+   "page": 13,
+   "text": "Who Thrives in Collaboration with AI 12 related to AI augmentation capability, while there was a negative relationship between Trustingness and the same capability."
+  },
+  {
+   "id": "D7",
+   "page": 13,
+   "text": "Theoretical Implications Consistent with Dell’Acqua et al.’s (2023) finding that AI use improved consultants’ productivity and enhanced work quality, our study confirms the substantial benefits of AI collaboration."
+  },
+  {
+   "id": "D8",
+   "page": 13,
+   "text": "However, our research further emphasizes the critical role of individual differences."
+  },
+  {
+   "id": "D9",
+   "page": 13,
+   "text": "The “jagged technological frontier” of AI, where some tasks are readily accomplished by AI while others of seemingly similar difficulty remain outside current AI capabilities, extends beyond technical boundaries to encompass psychological boundaries."
+  },
+  {
+   "id": "D10",
+   "page": 13,
+   "text": "This suggests that users’ psychological characteristics are equally important determinants of AI collaboration outcomes."
+  },
+  {
+   "id": "D11",
+   "page": 13,
+   "text": "Kovbasiuk et al.’s (2025) finding that individuals low in agreeableness performed better with AI support, attributed to their preference for independence and autonomy aligning with AI’s objectivity and efficiency, resonates with our negative correlation finding for sense of internal control."
+  },
+  {
+   "id": "D12",
+   "page": 13,
+   "text": "This suggests the importance of embracing AI as a collaborative partner rather than merely a tool."
+  },
+  {
+   "id": "D13",
+   "page": 13,
+   "text": "Weng et al.’s (2024) finding that openness, extraversion, and agreeableness significantly predicted all three stages of self-regulated learning, while conscientiousness predicted the forethought and self-reflection stages, aligns with our finding that perseverance and action orientation, facets conceptually associated with conscientiousness, showed positive correlations with AI augmentation."
+  },
+  {
+   "id": "D14",
+   "page": 13,
+   "text": "This underscores the importance of systematic and goal-oriented approaches in AI tool use."
+  },
+  {
+   "id": "D15",
+   "page": 14,
+   "text": "Who Thrives in Collaboration with AI 13 Considering Workday’s (2025) prediction that organizations will leverage AI agents in 2025 to transform entire job functions such as talent acquisition, enabling recruiters to focus on relationship building and strategic impact enhancement, our findings suggest organizations should develop tailored AI training programs that account for employees' personality traits."
+  },
+  {
+   "id": "D16",
+   "page": 14,
+   "text": "Particularly for employees with strong internal control preferences, change management strategies are needed to help them perceive AI as an augmentation tool rather than a threat."
+  },
+  {
+   "id": "D17",
+   "page": 14,
+   "text": "Furthermore, as the frequency of AI utilization in actual work settings continues to increase, job candidates' AIAC may become one of the important considerations in recruitment and selection processes."
+  },
+  {
+   "id": "D18",
+   "page": 14,
+   "text": "Our research identifies individual personality factors related to AIAC, suggesting the possibility of forming a comprehensive indicator for AIAC, thereby presenting a framework for considering this as a selection criterion in talent acquisition processes."
+  },
+  {
+   "id": "D19",
+   "page": 14,
+   "text": "Conclusion Our findings reveal that successful human-AI collaboration depends not only on technological capabilities but fundamentally on the psychological profiles of users."
+  },
+  {
+   "id": "D20",
+   "page": 14,
+   "text": "Additionally, our research considered both cognitive characteristics and personality factors in the process of developing psychological profiles for human-AI collaboration."
+  },
+  {
+   "id": "D21",
+   "page": 14,
+   "text": "This research design extends the dimension of studies on AI-related personal characteristics that had previously been discussed at a fragmentary level."
+  },
+  {
+   "id": "D22",
+   "page": 14,
+   "text": "As we navigate the expanding yet uneven frontier of AI capabilities, understanding how individual differences shape AI augmentation becomes critical for realizing the technology's full potential."
+  },
+  {
+   "id": "D23",
+   "page": 14,
+   "text": "This study enabled empirical-level discussion by"
+  },
+  {
+   "id": "D24",
+   "page": 15,
+   "text": "Who Thrives in Collaboration with AI 14 utilizing personality assessments used in corporate recruitment settings, incorporating 54 detailed personality measurement factors in addition to the basic Big Five."
+  },
+  {
+   "id": "D25",
+   "page": 15,
+   "text": "Furthermore, we expect that the diverse talent competencies needed in the AI era, which are being discussed within organizations, can be utilized in talent selection and development processes through indirect measurement methods using personality assessments."
+  },
+  {
+   "id": "D26",
+   "page": 15,
+   "text": "Finally, by setting the research sample as university students, who represent the group closest to actual corporate new hire candidates, we enhanced the practical applicability of our research findings."
+  },
+  {
+   "id": "D27",
+   "page": 15,
+   "text": "This demonstrates that our study possesses both academic significance and practical validity simultaneously."
+  },
+  {
+   "id": "D28",
+   "page": 15,
+   "text": "Organizations must move beyond one-size-fits-all approaches to AI implementation, instead developing personalized strategies that leverage employees' unique personality profiles to maximize the benefits of human-AI collaboration."
+  },
+  {
+   "id": "D29",
+   "page": 16,
+   "text": "Who Thrives in Collaboration with AI 15"
+  }
+ ],
+ "uncovered_units": [],
+ "numeric_claims": [
+  {
+   "claim_id": "C1/D2",
+   "number": "219",
+   "unit_id": "U1",
+   "from": "D2",
+   "statement": "In our experiment with 219 university students, AI support resulted in 31.7% performance improvement in analytical thinking tasks and 52.4% improvement in creative thinking tasks, while reducing completion times by 6.6% and 3.7%, respectively."
+  },
+  {
+   "claim_id": "C1/D2",
+   "number": "31.7%",
+   "unit_id": "U1",
+   "from": "D2",
+   "statement": "In our experiment with 219 university students, AI support resulted in 31.7% performance improvement in analytical thinking tasks and 52.4% improvement in creative thinking tasks, while reducing completion times by 6.6% and 3.7%, respectively."
+  },
+  {
+   "claim_id": "C1/D2",
+   "number": "52.4%",
+   "unit_id": "U1",
+   "from": "D2",
+   "statement": "In our experiment with 219 university students, AI support resulted in 31.7% performance improvement in analytical thinking tasks and 52.4% improvement in creative thinking tasks, while reducing completion times by 6.6% and 3.7%, respectively."
+  },
+  {
+   "claim_id": "C1/D2",
+   "number": "6.6%",
+   "unit_id": "U1",
+   "from": "D2",
+   "statement": "In our experiment with 219 university students, AI support resulted in 31.7% performance improvement in analytical thinking tasks and 52.4% improvement in creative thinking tasks, while reducing completion times by 6.6% and 3.7%, respectively."
+  },
+  {
+   "claim_id": "C1/D2",
+   "number": "3.7%",
+   "unit_id": "U1",
+   "from": "D2",
+   "statement": "In our experiment with 219 university students, AI support resulted in 31.7% performance improvement in analytical thinking tasks and 52.4% improvement in creative thinking tasks, while reducing completion times by 6.6% and 3.7%, respectively."
+  },
+  {
+   "claim_id": "C2/D2",
+   "number": "219",
+   "unit_id": "U2",
+   "from": "D2",
+   "statement": "In our experiment with 219 university students, AI support resulted in 31.7% performance improvement in analytical thinking tasks and 52.4% improvement in creative thinking tasks, while reducing completion times by 6.6% and 3.7%, respectively."
+  },
+  {
+   "claim_id": "C2/D2",
+   "number": "31.7%",
+   "unit_id": "U2",
+   "from": "D2",
+   "statement": "In our experiment with 219 university students, AI support resulted in 31.7% performance improvement in analytical thinking tasks and 52.4% improvement in creative thinking tasks, while reducing completion times by 6.6% and 3.7%, respectively."
+  },
+  {
+   "claim_id": "C2/D2",
+   "number": "52.4%",
+   "unit_id": "U2",
+   "from": "D2",
+   "statement": "In our experiment with 219 university students, AI support resulted in 31.7% performance improvement in analytical thinking tasks and 52.4% improvement in creative thinking tasks, while reducing completion times by 6.6% and 3.7%, respectively."
+  },
+  {
+   "claim_id": "C2/D2",
+   "number": "6.6%",
+   "unit_id": "U2",
+   "from": "D2",
+   "statement": "In our experiment with 219 university students, AI support resulted in 31.7% performance improvement in analytical thinking tasks and 52.4% improvement in creative thinking tasks, while reducing completion times by 6.6% and 3.7%, respectively."
+  },
+  {
+   "claim_id": "C2/D2",
+   "number": "3.7%",
+   "unit_id": "U2",
+   "from": "D2",
+   "statement": "In our experiment with 219 university students, AI support resulted in 31.7% performance improvement in analytical thinking tasks and 52.4% improvement in creative thinking tasks, while reducing completion times by 6.6% and 3.7%, respectively."
+  },
+  {
+   "claim_id": "C3/D2",
+   "number": "219",
+   "unit_id": "U3",
+   "from": "D2",
+   "statement": "In our experiment with 219 university students, AI support resulted in 31.7% performance improvement in analytical thinking tasks and 52.4% improvement in creative thinking tasks, while reducing completion times by 6.6% and 3.7%, respectively."
+  },
+  {
+   "claim_id": "C3/D2",
+   "number": "31.7%",
+   "unit_id": "U3",
+   "from": "D2",
+   "statement": "In our experiment with 219 university students, AI support resulted in 31.7% performance improvement in analytical thinking tasks and 52.4% improvement in creative thinking tasks, while reducing completion times by 6.6% and 3.7%, respectively."
+  },
+  {
+   "claim_id": "C3/D2",
+   "number": "52.4%",
+   "unit_id": "U3",
+   "from": "D2",
+   "statement": "In our experiment with 219 university students, AI support resulted in 31.7% performance improvement in analytical thinking tasks and 52.4% improvement in creative thinking tasks, while reducing completion times by 6.6% and 3.7%, respectively."
+  },
+  {
+   "claim_id": "C3/D2",
+   "number": "6.6%",
+   "unit_id": "U3",
+   "from": "D2",
+   "statement": "In our experiment with 219 university students, AI support resulted in 31.7% performance improvement in analytical thinking tasks and 52.4% improvement in creative thinking tasks, while reducing completion times by 6.6% and 3.7%, respectively."
+  },
+  {
+   "claim_id": "C3/D2",
+   "number": "3.7%",
+   "unit_id": "U3",
+   "from": "D2",
+   "statement": "In our experiment with 219 university students, AI support resulted in 31.7% performance improvement in analytical thinking tasks and 52.4% improvement in creative thinking tasks, while reducing completion times by 6.6% and 3.7%, respectively."
+  },
+  {
+   "claim_id": "C4/D2",
+   "number": "219",
+   "unit_id": "U4",
+   "from": "D2",
+   "statement": "In our experiment with 219 university students, AI support resulted in 31.7% performance improvement in analytical thinking tasks and 52.4% improvement in creative thinking tasks, while reducing completion times by 6.6% and 3.7%, respectively."
+  },
+  {
+   "claim_id": "C4/D2",
+   "number": "31.7%",
+   "unit_id": "U4",
+   "from": "D2",
+   "statement": "In our experiment with 219 university students, AI support resulted in 31.7% performance improvement in analytical thinking tasks and 52.4% improvement in creative thinking tasks, while reducing completion times by 6.6% and 3.7%, respectively."
+  },
+  {
+   "claim_id": "C4/D2",
+   "number": "52.4%",
+   "unit_id": "U4",
+   "from": "D2",
+   "statement": "In our experiment with 219 university students, AI support resulted in 31.7% performance improvement in analytical thinking tasks and 52.4% improvement in creative thinking tasks, while reducing completion times by 6.6% and 3.7%, respectively."
+  },
+  {
+   "claim_id": "C4/D2",
+   "number": "6.6%",
+   "unit_id": "U4",
+   "from": "D2",
+   "statement": "In our experiment with 219 university students, AI support resulted in 31.7% performance improvement in analytical thinking tasks and 52.4% improvement in creative thinking tasks, while reducing completion times by 6.6% and 3.7%, respectively."
+  },
+  {
+   "claim_id": "C4/D2",
+   "number": "3.7%",
+   "unit_id": "U4",
+   "from": "D2",
+   "statement": "In our experiment with 219 university students, AI support resulted in 31.7% performance improvement in analytical thinking tasks and 52.4% improvement in creative thinking tasks, while reducing completion times by 6.6% and 3.7%, respectively."
+  }
+ ],
+ "chains": [
+  {
+   "claim_id": "C1/D2",
+   "number": "219",
+   "estimate_ids": [
+    "E1_main"
+   ],
+   "printed_in": "E1_main.n_obs",
+   "formula": null,
+   "inputs": [],
+   "why": "The total number of students in the experiment is printed as the number of observations for the analytical tasks efficiency estimate.",
+   "unit_id": "U1",
+   "claimed_value": 219.0,
+   "verified": true,
+   "computed": 219.0,
+   "cells": [
+    {
+     "name": "n_obs",
+     "estimate_id": "E1_main",
+     "field": "n_obs",
+     "value": 219,
+     "source": "text",
+     "page": 8
+    }
+   ]
+  },
+  {
+   "claim_id": "C1/D2",
+   "number": "31.7%",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "This number refers to performance improvement (output quality), which is a different unit than time taken.",
+   "unit_id": "U1",
+   "claimed_value": 31.7,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "C1/D2",
+   "number": "52.4%",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "This number refers to performance improvement for creative tasks, which concerns another unit.",
+   "unit_id": "U1",
+   "claimed_value": 52.4,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "C1/D2",
+   "number": "6.6%",
+   "estimate_ids": [
+    "E1_supp"
+   ],
+   "printed_in": "E1_supp.effect_value",
+   "formula": null,
+   "inputs": [],
+   "why": "The percentage reduction in completion time for analytical tasks is printed directly as the effect value in the supporting estimate.",
+   "unit_id": "U1",
+   "claimed_value": 6.6,
+   "verified": true,
+   "computed": 6.6,
+   "cells": [
+    {
+     "name": "effect_value",
+     "estimate_id": "E1_supp",
+     "field": "effect_value",
+     "value": 6.6,
+     "source": "text",
+     "page": 12
+    }
+   ]
+  },
+  {
+   "claim_id": "C1/D2",
+   "number": "3.7%",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "This number refers to completion time for creative tasks, which concerns another unit.",
+   "unit_id": "U1",
+   "claimed_value": 3.7,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "C2/D2",
+   "number": "219",
+   "estimate_ids": [
+    "E2_main"
+   ],
+   "printed_in": "E2_main.n_obs",
+   "formula": null,
+   "inputs": [],
+   "why": "The total number of students is printed as the number of observations for the analytical tasks quality estimate.",
+   "unit_id": "U2",
+   "claimed_value": 219.0,
+   "verified": true,
+   "computed": 219.0,
+   "cells": [
+    {
+     "name": "n_obs",
+     "estimate_id": "E2_main",
+     "field": "n_obs",
+     "value": 219,
+     "source": "text",
+     "page": 8
+    }
+   ]
+  },
+  {
+   "claim_id": "C2/D2",
+   "number": "31.7%",
+   "estimate_ids": [
+    "E2_supp"
+   ],
+   "printed_in": "E2_supp.effect_value",
+   "formula": null,
+   "inputs": [],
+   "why": "The performance improvement in analytical tasks is printed directly as the percentage change effect value.",
+   "unit_id": "U2",
+   "claimed_value": 31.7,
+   "verified": true,
+   "computed": 31.7,
+   "cells": [
+    {
+     "name": "effect_value",
+     "estimate_id": "E2_supp",
+     "field": "effect_value",
+     "value": 31.7,
+     "source": "text",
+     "page": 12
+    }
+   ]
+  },
+  {
+   "claim_id": "C2/D2",
+   "number": "52.4%",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "This number refers to performance improvement in creative tasks, which concerns another unit.",
+   "unit_id": "U2",
+   "claimed_value": 52.4,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "C2/D2",
+   "number": "6.6%",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "This number refers to the reduction in completion time, which is a different unit than output quality.",
+   "unit_id": "U2",
+   "claimed_value": 6.6,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "C2/D2",
+   "number": "3.7%",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "This number refers to completion time for creative tasks, which concerns another unit.",
+   "unit_id": "U2",
+   "claimed_value": 3.7,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "C3/D2",
+   "number": "219",
+   "estimate_ids": [
+    "E3_main"
+   ],
+   "printed_in": "E3_main.n_obs",
+   "formula": null,
+   "inputs": [],
+   "why": "The total number of students in the experiment is printed as the number of observations for the creative tasks efficiency estimate.",
+   "unit_id": "U3",
+   "claimed_value": 219.0,
+   "verified": true,
+   "computed": 219.0,
+   "cells": [
+    {
+     "name": "n_obs",
+     "estimate_id": "E3_main",
+     "field": "n_obs",
+     "value": 219,
+     "source": "text",
+     "page": 8
+    }
+   ]
+  },
+  {
+   "claim_id": "C3/D2",
+   "number": "31.7%",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "This number refers to performance improvement in analytical tasks, which concerns another unit.",
+   "unit_id": "U3",
+   "claimed_value": 31.7,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "C3/D2",
+   "number": "52.4%",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "This number refers to performance improvement in creative tasks, which is a different unit than time taken.",
+   "unit_id": "U3",
+   "claimed_value": 52.4,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "C3/D2",
+   "number": "6.6%",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "This number refers to the reduction in completion time for analytical tasks, which concerns another unit.",
+   "unit_id": "U3",
+   "claimed_value": 6.6,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "C3/D2",
+   "number": "3.7%",
+   "estimate_ids": [
+    "E3_supp"
+   ],
+   "printed_in": "E3_supp.effect_value",
+   "formula": null,
+   "inputs": [],
+   "why": "The percentage reduction in completion time for creative tasks is printed directly as the effect value.",
+   "unit_id": "U3",
+   "claimed_value": 3.7,
+   "verified": true,
+   "computed": 3.7,
+   "cells": [
+    {
+     "name": "effect_value",
+     "estimate_id": "E3_supp",
+     "field": "effect_value",
+     "value": 3.7,
+     "source": "text",
+     "page": 12
+    }
+   ]
+  },
+  {
+   "claim_id": "C4/D2",
+   "number": "219",
+   "estimate_ids": [
+    "E4_main"
+   ],
+   "printed_in": "E4_main.n_obs",
+   "formula": null,
+   "inputs": [],
+   "why": "The total number of students is printed as the number of observations for the creative tasks quality estimate.",
+   "unit_id": "U4",
+   "claimed_value": 219.0,
+   "verified": true,
+   "computed": 219.0,
+   "cells": [
+    {
+     "name": "n_obs",
+     "estimate_id": "E4_main",
+     "field": "n_obs",
+     "value": 219,
+     "source": "text",
+     "page": 8
+    }
+   ]
+  },
+  {
+   "claim_id": "C4/D2",
+   "number": "31.7%",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "This number refers to performance improvement in analytical tasks, which concerns another unit.",
+   "unit_id": "U4",
+   "claimed_value": 31.7,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "C4/D2",
+   "number": "52.4%",
+   "estimate_ids": [
+    "E4_supp"
+   ],
+   "printed_in": "E4_supp.effect_value",
+   "formula": null,
+   "inputs": [],
+   "why": "The performance improvement in creative tasks is printed directly as the percentage change effect value.",
+   "unit_id": "U4",
+   "claimed_value": 52.4,
+   "verified": true,
+   "computed": 52.4,
+   "cells": [
+    {
+     "name": "effect_value",
+     "estimate_id": "E4_supp",
+     "field": "effect_value",
+     "value": 52.4,
+     "source": "text",
+     "page": 12
+    }
+   ]
+  },
+  {
+   "claim_id": "C4/D2",
+   "number": "6.6%",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "This number refers to the reduction in completion time for analytical tasks, which concerns another unit.",
+   "unit_id": "U4",
+   "claimed_value": 6.6,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "C4/D2",
+   "number": "3.7%",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "This number refers to the reduction in completion time, which is a different unit than output quality.",
+   "unit_id": "U4",
+   "claimed_value": 3.7,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  }
+ ],
+ "decisions": [
+  {
+   "unit": "U1",
+   "claims": [
+    "C1"
+   ],
+   "numeric_claims": [],
+   "branch": "one claim, not numeric → several numbers in the restatements → results lead",
+   "main": [
+    "E1_main",
+    "E5_main",
+    "E7_main"
+   ],
+   "chain": null,
+   "note": "numbers: 219, 6.6%"
+  },
+  {
+   "unit": "U2",
+   "claims": [
+    "C2"
+   ],
+   "numeric_claims": [],
+   "branch": "one claim, not numeric → several numbers in the restatements → results lead",
+   "main": [
+    "E2_main",
+    "E6_main",
+    "E8_main",
+    "E27_main",
+    "E28_main",
+    "E29_main",
+    "E30_main",
+    "E31_main",
+    "E32_main",
+    "E33_main",
+    "E34_main",
+    "E35_main",
+    "E36_main",
+    "E37_main",
+    "E38_main",
+    "E39_main",
+    "E40_main",
+    "E41_main"
+   ],
+   "chain": null,
+   "note": "numbers: 219, 31.7%",
+   "aggregate": [
+    "O2: Task quality (Hybrid score) — average rubric score from human assessors and AI agents",
+    "O3: Task quality (Human score) — average rubric score from three human assessors"
+   ]
+  },
+  {
+   "unit": "U3",
+   "claims": [
+    "C3"
+   ],
+   "numeric_claims": [],
+   "branch": "one claim, not numeric → several numbers in the restatements → results lead",
+   "main": [
+    "E3_main"
+   ],
+   "chain": null,
+   "note": "numbers: 219, 3.7%"
+  },
+  {
+   "unit": "U4",
+   "claims": [
+    "C4"
+   ],
+   "numeric_claims": [],
+   "branch": "one claim, not numeric → several numbers in the restatements → results lead",
+   "main": [
+    "E4_main",
+    "E51_main",
+    "E52_main",
+    "E53_main"
+   ],
+   "chain": null,
+   "note": "numbers: 219, 52.4%",
+   "aggregate": [
+    "O2: Task quality (Hybrid score) — average rubric score from human assessors and AI agents",
+    "O3: Task quality (Human score) — average rubric score from three human assessors"
+   ]
+  }
+ ]
+}

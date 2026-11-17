@@ -1,0 +1,3448 @@
+{
+ "record_id": "2e9dc89ab492",
+ "title": "Human-AI Skill Drift: Do AI Copilots Enhance Expertise Or Create Cognitive Dependency?",
+ "at": "2026-11-17 15:37",
+ "model": "gemini-3.1-pro-preview",
+ "usage": {
+  "input_tokens": 25824,
+  "output_tokens": 2772,
+  "thinking_tokens": 13337
+ },
+ "cost": 0.244956,
+ "tasks": [
+  {
+   "quote": "Two hundred twenty-five knowledge workers from 18 organizations across three sectors were enrolled: 75 management consultants from four professional services firms; 75 software developers from seven technology companies; and 75 academic researchers",
+   "page": 5,
+   "task_id": "T1",
+   "name": "Knowledge work tasks",
+   "description": "Participants performed core professional tasks in their respective domains (consulting analysis, software development, academic writing) over six months using instrumented environments. Post-tests and unassisted measures included Independent Task Performance (ITP) via no-AI probe tasks, Learning Retention Score (LRS) via diagnostic assessments, and a composite Skill Drift Index (SDI) which are not listed as outcomes here since they were conducted without AI.",
+   "sample": "225 knowledge workers from 18 organizations (75 management consultants, 75 software developers, 75 academic researchers)",
+   "check": "table_cells"
+  }
+ ],
+ "arms": [
+  {
+   "quote": "C0 = Control (no AI); C1 = Minimal; C2 = Balanced; C3 = Full; C4 = Adaptive.",
+   "page": 7,
+   "arm_id": "C",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Control",
+   "is_reference": true,
+   "control_type": "no_ai_concurrent",
+   "treatment": "No AI tools available",
+   "sample": "Knowledge workers assigned to control",
+   "n": 45,
+   "n_quote": "N per condition per context = 15 (total N per condition = 45; total sample N = 225).",
+   "n_page": 5,
+   "check": "page",
+   "n_check": "page"
+  },
+  {
+   "quote": "The study employs a longitudinal randomized field experiment with five between-subjects conditions (C0–C4) and three measurement waves (Baseline, Month 3, Month 6).",
+   "page": 4,
+   "arm_id": "C2",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Baseline (All Participants)",
+   "is_reference": true,
+   "control_type": "no_ai_prior",
+   "treatment": "Baseline human-only performance before experimental intervention",
+   "sample": "Full sample of knowledge workers",
+   "n": 225,
+   "n_quote": "Table 2. Descriptive Statistics and Six-Month Longitudinal Change for All Study Measures (N = 225)",
+   "n_page": 6,
+   "check": "page",
+   "n_check": "page"
+  },
+  {
+   "quote": "C0 = Control (no AI); C1 = Minimal; C2 = Balanced; C3 = Full; C4 = Adaptive.",
+   "page": 7,
+   "arm_id": "T1",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Minimal Support (C1)",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Autocomplete suggestions only; no generative output",
+   "sample": "Knowledge workers assigned to minimal support",
+   "n": 45,
+   "n_quote": "N per condition per context = 15 (total N per condition = 45; total sample N = 225).",
+   "n_page": 5,
+   "check": "page",
+   "n_check": "page"
+  },
+  {
+   "quote": "C0 = Control (no AI); C1 = Minimal; C2 = Balanced; C3 = Full; C4 = Adaptive.",
+   "page": 7,
+   "arm_id": "T2",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Balanced Support (C2)",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "AI drafts; human reviews, edits, and approves",
+   "sample": "Knowledge workers assigned to balanced support",
+   "n": 45,
+   "n_quote": "N per condition per context = 15 (total N per condition = 45; total sample N = 225).",
+   "n_page": 5,
+   "check": "page",
+   "n_check": "page"
+  },
+  {
+   "quote": "Condition C3 (Full AI) achieves the highest productivity (M = 9.04) and output quality (M = 8.14) scores but the lowest independent task performance",
+   "page": 7,
+   "arm_id": "T3",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Full Support (C3)",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "AI generates; human reviews output with minimal editing",
+   "sample": "Knowledge workers assigned to full support",
+   "n": 45,
+   "n_quote": "N per condition per context = 15 (total N per condition = 45; total sample N = 225).",
+   "n_page": 5,
+   "check": "page",
+   "n_check": "page"
+  },
+  {
+   "quote": "Condition C4 employs a dynamic assistance algorithm that adjusts AI support intensity in real time based on performance signals, error patterns, and metacognitive indicators",
+   "page": 5,
+   "arm_id": "T4",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Adaptive Support (C4)",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "AI adjusts assistance based on real-time skill signals",
+   "sample": "Knowledge workers assigned to adaptive support",
+   "n": 45,
+   "n_quote": "N per condition per context = 15 (total N per condition = 45; total sample N = 225).",
+   "n_page": 5,
+   "check": "page",
+   "n_check": "page"
+  },
+  {
+   "quote": "Table 2 presents descriptive statistics and longitudinal change scores for all study measures across the full sample.",
+   "page": 6,
+   "arm_id": "T5",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "All participants (Month 6)",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Completed 6 months of the study (across all conditions)",
+   "sample": "Full sample of knowledge workers",
+   "n": 225,
+   "n_quote": "Table 2. Descriptive Statistics and Six-Month Longitudinal Change for All Study Measures (N = 225)",
+   "n_page": 6,
+   "check": "page",
+   "n_check": "page"
+  }
+ ],
+ "outcomes": [
+  {
+   "quote": "Productivity was operationalized as task completion rate (number of standardized tasks completed per hour) assessed through instrumented task environments that logged all work activities.",
+   "page": 5,
+   "outcome_id": "O_prod",
+   "measure": "Productivity Score",
+   "unit": "tasks/hr",
+   "direction": "up",
+   "how_measured": "instrumented task environments that logged all work activities",
+   "finding_type": "productivity_time",
+   "measure_kind": "throughput",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Output Quality was assessed by domain-expert blind raters on standardized rubrics (interrater reliability ICC = 0.84).",
+   "page": 5,
+   "outcome_id": "O_qual",
+   "measure": "Output Quality Rating",
+   "unit": "0-10",
+   "direction": "up",
+   "how_measured": "domain-expert blind raters on standardized rubrics",
+   "finding_type": "productivity_quality",
+   "measure_kind": "rating",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Error Detection Rate measured accuracy on AI-generated outputs deliberately seeded with domain-specific errors at three severity levels.",
+   "page": 5,
+   "outcome_id": "O_err",
+   "measure": "Error Detection Rate",
+   "unit": "%",
+   "direction": "up",
+   "how_measured": "accuracy on AI-generated outputs deliberately seeded with domain-specific errors",
+   "finding_type": "productivity_quality",
+   "measure_kind": "pass_rate",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Mediation analyses tested cognitive load and metacognitive accuracy as mechanisms linking AI assistance intensity to skill drift outcomes.",
+   "page": 6,
+   "outcome_id": "O_cog",
+   "measure": "Cognitive Load Index",
+   "unit": "0-10",
+   "direction": "down",
+   "how_measured": "Index from 0 to 10",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "AI Over-reliance Index (AOI) measured the proportion of task decisions directly adopted from AI recommendations without modification, assessed through behavioral logging.",
+   "page": 5,
+   "outcome_id": "O_aoi",
+   "measure": "AI Over-reliance Index",
+   "unit": "index",
+   "direction": "down",
+   "how_measured": "proportion of task decisions directly adopted from AI recommendations without modification, assessed through behavioral logging",
+   "finding_type": "adoption_usage",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Mediation analyses tested cognitive load and metacognitive accuracy as mechanisms linking AI assistance intensity to skill drift outcomes.",
+   "page": 6,
+   "outcome_id": "O_meta",
+   "measure": "Metacognitive Accuracy",
+   "unit": "0-1",
+   "direction": "up",
+   "how_measured": "Index from 0 to 1",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 presents descriptive statistics and longitudinal change scores for all study measures across the full sample.",
+   "page": 6,
+   "outcome_id": "O_eff",
+   "measure": "Self-Efficacy Scale",
+   "unit": "1-7",
+   "direction": "up",
+   "how_measured": "Self-reported scale",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  }
+ ],
+ "estimands": [
+  {
+   "quote": "Table 2 presents descriptive statistics and longitudinal change scores for all study measures across the full sample.",
+   "page": 6,
+   "estimand_id": "E_t2_prod",
+   "task_id": "T1",
+   "arm_id": "T5",
+   "vs_arm_id": "C2",
+   "outcome_id": "O_prod",
+   "subgroup": "full sample",
+   "horizon": "Month 6",
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Knowledge work tasks, All participants (Month 6) versus Baseline (All Participants) on Productivity Score, for full sample, at Month 6.",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 presents descriptive statistics and longitudinal change scores for all study measures across the full sample.",
+   "page": 6,
+   "estimand_id": "E_t2_qual",
+   "task_id": "T1",
+   "arm_id": "T5",
+   "vs_arm_id": "C2",
+   "outcome_id": "O_qual",
+   "subgroup": "full sample",
+   "horizon": "Month 6",
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Knowledge work tasks, All participants (Month 6) versus Baseline (All Participants) on Output Quality Rating, for full sample, at Month 6.",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 presents descriptive statistics and longitudinal change scores for all study measures across the full sample.",
+   "page": 6,
+   "estimand_id": "E_t2_err",
+   "task_id": "T1",
+   "arm_id": "T5",
+   "vs_arm_id": "C2",
+   "outcome_id": "O_err",
+   "subgroup": "full sample",
+   "horizon": "Month 6",
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Knowledge work tasks, All participants (Month 6) versus Baseline (All Participants) on Error Detection Rate, for full sample, at Month 6.",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 presents descriptive statistics and longitudinal change scores for all study measures across the full sample.",
+   "page": 6,
+   "estimand_id": "E_t2_cog",
+   "task_id": "T1",
+   "arm_id": "T5",
+   "vs_arm_id": "C2",
+   "outcome_id": "O_cog",
+   "subgroup": "full sample",
+   "horizon": "Month 6",
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Knowledge work tasks, All participants (Month 6) versus Baseline (All Participants) on Cognitive Load Index, for full sample, at Month 6.",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 presents descriptive statistics and longitudinal change scores for all study measures across the full sample.",
+   "page": 6,
+   "estimand_id": "E_t2_aoi",
+   "task_id": "T1",
+   "arm_id": "T5",
+   "vs_arm_id": "C2",
+   "outcome_id": "O_aoi",
+   "subgroup": "full sample",
+   "horizon": "Month 6",
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Knowledge work tasks, All participants (Month 6) versus Baseline (All Participants) on AI Over-reliance Index, for full sample, at Month 6.",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 presents descriptive statistics and longitudinal change scores for all study measures across the full sample.",
+   "page": 6,
+   "estimand_id": "E_t2_meta",
+   "task_id": "T1",
+   "arm_id": "T5",
+   "vs_arm_id": "C2",
+   "outcome_id": "O_meta",
+   "subgroup": "full sample",
+   "horizon": "Month 6",
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Knowledge work tasks, All participants (Month 6) versus Baseline (All Participants) on Metacognitive Accuracy, for full sample, at Month 6.",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 presents descriptive statistics and longitudinal change scores for all study measures across the full sample.",
+   "page": 6,
+   "estimand_id": "E_t2_eff",
+   "task_id": "T1",
+   "arm_id": "T5",
+   "vs_arm_id": "C2",
+   "outcome_id": "O_eff",
+   "subgroup": "full sample",
+   "horizon": "Month 6",
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Knowledge work tasks, All participants (Month 6) versus Baseline (All Participants) on Self-Efficacy Scale, for full sample, at Month 6.",
+   "check": "page"
+  },
+  {
+   "quote": "Table 3 presents ANCOVA results comparing all five conditions on each outcome variable at Month 6, controlling for baseline performance, context, and expertise level.",
+   "page": 7,
+   "estimand_id": "E_t3_c1_prod",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_prod",
+   "subgroup": "full sample",
+   "horizon": "Month 6",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In Knowledge work tasks, Minimal Support (C1) versus Control on Productivity Score, for full sample, at Month 6.",
+   "check": "page"
+  },
+  {
+   "quote": "Table 3 presents ANCOVA results comparing all five conditions on each outcome variable at Month 6, controlling for baseline performance, context, and expertise level.",
+   "page": 7,
+   "estimand_id": "E_t3_c1_qual",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_qual",
+   "subgroup": "full sample",
+   "horizon": "Month 6",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In Knowledge work tasks, Minimal Support (C1) versus Control on Output Quality Rating, for full sample, at Month 6.",
+   "check": "page"
+  },
+  {
+   "quote": "Table 3 presents ANCOVA results comparing all five conditions on each outcome variable at Month 6, controlling for baseline performance, context, and expertise level.",
+   "page": 7,
+   "estimand_id": "E_t3_c1_err",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_err",
+   "subgroup": "full sample",
+   "horizon": "Month 6",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In Knowledge work tasks, Minimal Support (C1) versus Control on Error Detection Rate, for full sample, at Month 6.",
+   "check": "page"
+  },
+  {
+   "quote": "Table 3 presents ANCOVA results comparing all five conditions on each outcome variable at Month 6, controlling for baseline performance, context, and expertise level.",
+   "page": 7,
+   "estimand_id": "E_t3_c1_aoi",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_aoi",
+   "subgroup": "full sample",
+   "horizon": "Month 6",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In Knowledge work tasks, Minimal Support (C1) versus Control on AI Over-reliance Index, for full sample, at Month 6.",
+   "check": "page"
+  },
+  {
+   "quote": "Table 3 presents ANCOVA results comparing all five conditions on each outcome variable at Month 6, controlling for baseline performance, context, and expertise level.",
+   "page": 7,
+   "estimand_id": "E_t3_c2_prod",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O_prod",
+   "subgroup": "full sample",
+   "horizon": "Month 6",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In Knowledge work tasks, Balanced Support (C2) versus Control on Productivity Score, for full sample, at Month 6.",
+   "check": "page"
+  },
+  {
+   "quote": "Table 3 presents ANCOVA results comparing all five conditions on each outcome variable at Month 6, controlling for baseline performance, context, and expertise level.",
+   "page": 7,
+   "estimand_id": "E_t3_c2_qual",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O_qual",
+   "subgroup": "full sample",
+   "horizon": "Month 6",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In Knowledge work tasks, Balanced Support (C2) versus Control on Output Quality Rating, for full sample, at Month 6.",
+   "check": "page"
+  },
+  {
+   "quote": "Table 3 presents ANCOVA results comparing all five conditions on each outcome variable at Month 6, controlling for baseline performance, context, and expertise level.",
+   "page": 7,
+   "estimand_id": "E_t3_c2_err",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O_err",
+   "subgroup": "full sample",
+   "horizon": "Month 6",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In Knowledge work tasks, Balanced Support (C2) versus Control on Error Detection Rate, for full sample, at Month 6.",
+   "check": "page"
+  },
+  {
+   "quote": "Table 3 presents ANCOVA results comparing all five conditions on each outcome variable at Month 6, controlling for baseline performance, context, and expertise level.",
+   "page": 7,
+   "estimand_id": "E_t3_c2_aoi",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O_aoi",
+   "subgroup": "full sample",
+   "horizon": "Month 6",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In Knowledge work tasks, Balanced Support (C2) versus Control on AI Over-reliance Index, for full sample, at Month 6.",
+   "check": "page"
+  },
+  {
+   "quote": "Table 3 presents ANCOVA results comparing all five conditions on each outcome variable at Month 6, controlling for baseline performance, context, and expertise level.",
+   "page": 7,
+   "estimand_id": "E_t3_c3_prod",
+   "task_id": "T1",
+   "arm_id": "T3",
+   "vs_arm_id": "C",
+   "outcome_id": "O_prod",
+   "subgroup": "full sample",
+   "horizon": "Month 6",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In Knowledge work tasks, Full Support (C3) versus Control on Productivity Score, for full sample, at Month 6.",
+   "check": "page"
+  },
+  {
+   "quote": "Table 3 presents ANCOVA results comparing all five conditions on each outcome variable at Month 6, controlling for baseline performance, context, and expertise level.",
+   "page": 7,
+   "estimand_id": "E_t3_c3_qual",
+   "task_id": "T1",
+   "arm_id": "T3",
+   "vs_arm_id": "C",
+   "outcome_id": "O_qual",
+   "subgroup": "full sample",
+   "horizon": "Month 6",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In Knowledge work tasks, Full Support (C3) versus Control on Output Quality Rating, for full sample, at Month 6.",
+   "check": "page"
+  },
+  {
+   "quote": "Table 3 presents ANCOVA results comparing all five conditions on each outcome variable at Month 6, controlling for baseline performance, context, and expertise level.",
+   "page": 7,
+   "estimand_id": "E_t3_c3_err",
+   "task_id": "T1",
+   "arm_id": "T3",
+   "vs_arm_id": "C",
+   "outcome_id": "O_err",
+   "subgroup": "full sample",
+   "horizon": "Month 6",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In Knowledge work tasks, Full Support (C3) versus Control on Error Detection Rate, for full sample, at Month 6.",
+   "check": "page"
+  },
+  {
+   "quote": "Table 3 presents ANCOVA results comparing all five conditions on each outcome variable at Month 6, controlling for baseline performance, context, and expertise level.",
+   "page": 7,
+   "estimand_id": "E_t3_c3_aoi",
+   "task_id": "T1",
+   "arm_id": "T3",
+   "vs_arm_id": "C",
+   "outcome_id": "O_aoi",
+   "subgroup": "full sample",
+   "horizon": "Month 6",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In Knowledge work tasks, Full Support (C3) versus Control on AI Over-reliance Index, for full sample, at Month 6.",
+   "check": "page"
+  },
+  {
+   "quote": "Table 3 presents ANCOVA results comparing all five conditions on each outcome variable at Month 6, controlling for baseline performance, context, and expertise level.",
+   "page": 7,
+   "estimand_id": "E_t3_c4_prod",
+   "task_id": "T1",
+   "arm_id": "T4",
+   "vs_arm_id": "C",
+   "outcome_id": "O_prod",
+   "subgroup": "full sample",
+   "horizon": "Month 6",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In Knowledge work tasks, Adaptive Support (C4) versus Control on Productivity Score, for full sample, at Month 6.",
+   "check": "page"
+  },
+  {
+   "quote": "Table 3 presents ANCOVA results comparing all five conditions on each outcome variable at Month 6, controlling for baseline performance, context, and expertise level.",
+   "page": 7,
+   "estimand_id": "E_t3_c4_qual",
+   "task_id": "T1",
+   "arm_id": "T4",
+   "vs_arm_id": "C",
+   "outcome_id": "O_qual",
+   "subgroup": "full sample",
+   "horizon": "Month 6",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In Knowledge work tasks, Adaptive Support (C4) versus Control on Output Quality Rating, for full sample, at Month 6.",
+   "check": "page"
+  },
+  {
+   "quote": "Table 3 presents ANCOVA results comparing all five conditions on each outcome variable at Month 6, controlling for baseline performance, context, and expertise level.",
+   "page": 7,
+   "estimand_id": "E_t3_c4_err",
+   "task_id": "T1",
+   "arm_id": "T4",
+   "vs_arm_id": "C",
+   "outcome_id": "O_err",
+   "subgroup": "full sample",
+   "horizon": "Month 6",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In Knowledge work tasks, Adaptive Support (C4) versus Control on Error Detection Rate, for full sample, at Month 6.",
+   "check": "page"
+  },
+  {
+   "quote": "Table 3 presents ANCOVA results comparing all five conditions on each outcome variable at Month 6, controlling for baseline performance, context, and expertise level.",
+   "page": 7,
+   "estimand_id": "E_t3_c4_aoi",
+   "task_id": "T1",
+   "arm_id": "T4",
+   "vs_arm_id": "C",
+   "outcome_id": "O_aoi",
+   "subgroup": "full sample",
+   "horizon": "Month 6",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In Knowledge work tasks, Adaptive Support (C4) versus Control on AI Over-reliance Index, for full sample, at Month 6.",
+   "check": "page"
+  },
+  {
+   "quote": "The Adaptive condition (C4) emerges as the most strategically significant finding: it achieves near-equivalent productivity (M = 8.89) and quality (M = 8.44) outcomes to the Full AI condition",
+   "page": 7,
+   "estimand_id": "E_c4_c3_prod",
+   "task_id": "T1",
+   "arm_id": "T4",
+   "vs_arm_id": "T3",
+   "outcome_id": "O_prod",
+   "subgroup": "full sample",
+   "horizon": "Month 6",
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Knowledge work tasks, Adaptive Support (C4) versus Full Support (C3) on Productivity Score, for full sample, at Month 6.",
+   "check": "page"
+  },
+  {
+   "quote": "The Adaptive condition (C4) emerges as the most strategically significant finding: it achieves near-equivalent productivity (M = 8.89) and quality (M = 8.44) outcomes to the Full AI condition",
+   "page": 7,
+   "estimand_id": "E_c4_c3_qual",
+   "task_id": "T1",
+   "arm_id": "T4",
+   "vs_arm_id": "T3",
+   "outcome_id": "O_qual",
+   "subgroup": "full sample",
+   "horizon": "Month 6",
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Knowledge work tasks, Adaptive Support (C4) versus Full Support (C3) on Output Quality Rating, for full sample, at Month 6.",
+   "check": "page"
+  }
+ ],
+ "estimates": [
+  {
+   "estimate_id": "est_t2_prod",
+   "estimand_id": "E_t2_prod",
+   "role": "main",
+   "why_role": "Primary descriptive finding for the full sample on productivity",
+   "source": {
+    "exhibit": "Table 2",
+    "panel": null,
+    "column": "Δ (0→6)",
+    "row": "Productivity Score (tasks/hr)",
+    "page": 6
+   },
+   "specification": "Paired t-test",
+   "n_ref": null,
+   "mean_ref": 6.41,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": 8.21,
+   "sd_treat": null,
+   "n_obs": 225,
+   "effect_reported": "+1.80*",
+   "effect_value": 1.8,
+   "effect_type": "mean_difference",
+   "effect_units": "tasks/hr",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "*",
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "+1.80*",
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "quote": "Productivity Score (tasks/hr) | 225 | 6.41 | 7.83 | 8.21 | +1.80* | 1.34 | 0.71",
+   "page": 6,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_t2_qual",
+   "estimand_id": "E_t2_qual",
+   "role": "main",
+   "why_role": "Primary descriptive finding for the full sample on output quality",
+   "source": {
+    "exhibit": "Table 2",
+    "panel": null,
+    "column": "Δ (0→6)",
+    "row": "Output Quality Rating (0–10)",
+    "page": 6
+   },
+   "specification": "Paired t-test",
+   "n_ref": null,
+   "mean_ref": 6.88,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": 7.94,
+   "sd_treat": null,
+   "n_obs": 225,
+   "effect_reported": "+1.06*",
+   "effect_value": 1.06,
+   "effect_type": "mean_difference",
+   "effect_units": "points",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "*",
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "+1.06*",
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "quote": "Output Quality Rating (0–10) | 225 | 6.88 | 7.61 | 7.94 | +1.06* | 1.12 | 0.68",
+   "page": 6,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_t2_err",
+   "estimand_id": "E_t2_err",
+   "role": "main",
+   "why_role": "Primary descriptive finding for the full sample on error detection",
+   "source": {
+    "exhibit": "Table 2",
+    "panel": null,
+    "column": "Δ (0→6)",
+    "row": "Error Detection Rate (%)",
+    "page": 6
+   },
+   "specification": "Paired t-test",
+   "n_ref": null,
+   "mean_ref": 71.4,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": 63.8,
+   "sd_treat": null,
+   "n_obs": 218,
+   "effect_reported": "–7.6%**",
+   "effect_value": -7.6,
+   "effect_type": "mean_difference",
+   "effect_units": "percent",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "**",
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "–7.6%**",
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "quote": "Error Detection Rate (%) | 218 | 71.4 | 67.3 | 63.8 | –7.6%** | 11.2 | 0.66",
+   "page": 6,
+   "text_quote": "Notably, the significant negative trajectories observed in Error Detection Rate (–7.6%, p < .01) and Metacognitive Accuracy (Δ = –0.11, p < .001)",
+   "text_page": 6,
+   "check": "page",
+   "text_check": "page"
+  },
+  {
+   "estimate_id": "est_t2_cog",
+   "estimand_id": "E_t2_cog",
+   "role": "main",
+   "why_role": "Primary descriptive finding for the full sample on cognitive load",
+   "source": {
+    "exhibit": "Table 2",
+    "panel": null,
+    "column": "Δ (0→6)",
+    "row": "Cognitive Load Index (0–10)",
+    "page": 6
+   },
+   "specification": "Paired t-test",
+   "n_ref": null,
+   "mean_ref": 5.21,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": 3.94,
+   "sd_treat": null,
+   "n_obs": 221,
+   "effect_reported": "–1.27**",
+   "effect_value": -1.27,
+   "effect_type": "mean_difference",
+   "effect_units": "points",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "**",
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "–1.27**",
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "quote": "Cognitive Load Index (0–10) | 221 | 5.21 | 4.18 | 3.94 | –1.27** | 1.63 | 0.62",
+   "page": 6,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_t2_aoi",
+   "estimand_id": "E_t2_aoi",
+   "role": "main",
+   "why_role": "Primary descriptive finding for the full sample on AI over-reliance",
+   "source": {
+    "exhibit": "Table 2",
+    "panel": null,
+    "column": "Δ (0→6)",
+    "row": "AI Over-reliance Index (AOI)",
+    "page": 6
+   },
+   "specification": "Paired t-test",
+   "n_ref": null,
+   "mean_ref": 1.44,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": 3.61,
+   "sd_treat": null,
+   "n_obs": 225,
+   "effect_reported": "+2.17***",
+   "effect_value": 2.17,
+   "effect_type": "mean_difference",
+   "effect_units": "points",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "***",
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "+2.17***",
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "quote": "AI Over-reliance Index (AOI) | 225 | 1.44 | 2.87 | 3.61 | +2.17*** | 1.08 | 0.77",
+   "page": 6,
+   "text_quote": "The AI Over-reliance Index increased substantially across the full study period (M = 1.44 to M = 3.61, Δ = +2.17, p < .001)",
+   "text_page": 6,
+   "check": "page",
+   "text_check": "page"
+  },
+  {
+   "estimate_id": "est_t2_meta",
+   "estimand_id": "E_t2_meta",
+   "role": "main",
+   "why_role": "Primary descriptive finding for the full sample on metacognitive accuracy",
+   "source": {
+    "exhibit": "Table 2",
+    "panel": null,
+    "column": "Δ (0→6)",
+    "row": "Metacognitive Accuracy (0–1)",
+    "page": 6
+   },
+   "specification": "Paired t-test",
+   "n_ref": null,
+   "mean_ref": 0.74,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": 0.63,
+   "sd_treat": null,
+   "n_obs": 219,
+   "effect_reported": "–0.11***",
+   "effect_value": -0.11,
+   "effect_type": "mean_difference",
+   "effect_units": "points",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "***",
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "–0.11***",
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "quote": "Metacognitive Accuracy (0–1) | 219 | 0.74 | 0.69 | 0.63 | –0.11*** | 0.12 | 0.73",
+   "page": 6,
+   "text_quote": "Notably, the significant negative trajectories observed in Error Detection Rate (–7.6%, p < .01) and Metacognitive Accuracy (Δ = –0.11, p < .001)",
+   "text_page": 6,
+   "check": "page",
+   "text_check": "page"
+  },
+  {
+   "estimate_id": "est_t2_eff",
+   "estimand_id": "E_t2_eff",
+   "role": "main",
+   "why_role": "Primary descriptive finding for the full sample on self-efficacy",
+   "source": {
+    "exhibit": "Table 2",
+    "panel": null,
+    "column": "Δ (0→6)",
+    "row": "Self-Efficacy Scale (1–7)",
+    "page": 6
+   },
+   "specification": "Paired t-test",
+   "n_ref": null,
+   "mean_ref": 5.12,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": 4.71,
+   "sd_treat": null,
+   "n_obs": 225,
+   "effect_reported": "–0.41*",
+   "effect_value": -0.41,
+   "effect_type": "mean_difference",
+   "effect_units": "points",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "*",
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "–0.41*",
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "quote": "Self-Efficacy Scale (1–7) | 225 | 5.12 | 5.04 | 4.71 | –0.41* | 1.19 | 0.69",
+   "page": 6,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_t3_c1_prod",
+   "estimand_id": "E_t3_c1_prod",
+   "role": "main",
+   "why_role": "Primary comparison of C1 to control",
+   "source": {
+    "exhibit": "Table 3",
+    "panel": null,
+    "column": "C1 (Minimal)",
+    "row": "Productivity (M6)",
+    "page": 7
+   },
+   "specification": "ANCOVA",
+   "n_ref": null,
+   "mean_ref": 6.44,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": 7.12,
+   "sd_treat": null,
+   "n_obs": 225,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": null,
+   "effect_units": null,
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "7.12",
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "quote": "Productivity (M6) | 6.44 | 7.12 | 8.31** | 9.04*** | 8.89***",
+   "page": 7,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_t3_c2_prod",
+   "estimand_id": "E_t3_c2_prod",
+   "role": "main",
+   "why_role": "Primary comparison of C2 to control",
+   "source": {
+    "exhibit": "Table 3",
+    "panel": null,
+    "column": "C2 (Balanced)",
+    "row": "Productivity (M6)",
+    "page": 7
+   },
+   "specification": "ANCOVA",
+   "n_ref": null,
+   "mean_ref": 6.44,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": 8.31,
+   "sd_treat": null,
+   "n_obs": 225,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": null,
+   "effect_units": null,
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "**",
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "8.31**",
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "quote": "Productivity (M6) | 6.44 | 7.12 | 8.31** | 9.04*** | 8.89***",
+   "page": 7,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_t3_c3_prod",
+   "estimand_id": "E_t3_c3_prod",
+   "role": "main",
+   "why_role": "Primary comparison of C3 to control",
+   "source": {
+    "exhibit": "Table 3",
+    "panel": null,
+    "column": "C3 (Full)",
+    "row": "Productivity (M6)",
+    "page": 7
+   },
+   "specification": "ANCOVA",
+   "n_ref": null,
+   "mean_ref": 6.44,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": 9.04,
+   "sd_treat": null,
+   "n_obs": 225,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": null,
+   "effect_units": null,
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "***",
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "9.04***",
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "quote": "Productivity (M6) | 6.44 | 7.12 | 8.31** | 9.04*** | 8.89***",
+   "page": 7,
+   "text_quote": "Condition C3 (Full AI) achieves the highest productivity (M = 9.04)",
+   "text_page": 7,
+   "check": "page",
+   "text_check": "page"
+  },
+  {
+   "estimate_id": "est_t3_c4_prod",
+   "estimand_id": "E_t3_c4_prod",
+   "role": "main",
+   "why_role": "Primary comparison of C4 to control",
+   "source": {
+    "exhibit": "Table 3",
+    "panel": null,
+    "column": "C4 (Adaptive)",
+    "row": "Productivity (M6)",
+    "page": 7
+   },
+   "specification": "ANCOVA",
+   "n_ref": null,
+   "mean_ref": 6.44,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": 8.89,
+   "sd_treat": null,
+   "n_obs": 225,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": null,
+   "effect_units": null,
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "***",
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "8.89***",
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "quote": "Productivity (M6) | 6.44 | 7.12 | 8.31** | 9.04*** | 8.89***",
+   "page": 7,
+   "text_quote": "The Adaptive condition (C4) emerges as the most strategically significant finding: it achieves near-equivalent productivity (M = 8.89)",
+   "text_page": 7,
+   "check": "page",
+   "text_check": "page"
+  },
+  {
+   "estimate_id": "est_t3_c1_qual",
+   "estimand_id": "E_t3_c1_qual",
+   "role": "main",
+   "why_role": "Primary comparison of C1 to control",
+   "source": {
+    "exhibit": "Table 3",
+    "panel": null,
+    "column": "C1 (Minimal)",
+    "row": "Output Quality (M6)",
+    "page": 7
+   },
+   "specification": "ANCOVA",
+   "n_ref": null,
+   "mean_ref": 6.91,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": 7.38,
+   "sd_treat": null,
+   "n_obs": 225,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": null,
+   "effect_units": null,
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "7.38",
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "quote": "Output Quality (M6) | 6.91 | 7.38 | 7.89** | 8.14*** | 8.44***",
+   "page": 7,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_t3_c2_qual",
+   "estimand_id": "E_t3_c2_qual",
+   "role": "main",
+   "why_role": "Primary comparison of C2 to control",
+   "source": {
+    "exhibit": "Table 3",
+    "panel": null,
+    "column": "C2 (Balanced)",
+    "row": "Output Quality (M6)",
+    "page": 7
+   },
+   "specification": "ANCOVA",
+   "n_ref": null,
+   "mean_ref": 6.91,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": 7.89,
+   "sd_treat": null,
+   "n_obs": 225,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": null,
+   "effect_units": null,
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "**",
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "7.89**",
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "quote": "Output Quality (M6) | 6.91 | 7.38 | 7.89** | 8.14*** | 8.44***",
+   "page": 7,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_t3_c3_qual",
+   "estimand_id": "E_t3_c3_qual",
+   "role": "main",
+   "why_role": "Primary comparison of C3 to control",
+   "source": {
+    "exhibit": "Table 3",
+    "panel": null,
+    "column": "C3 (Full)",
+    "row": "Output Quality (M6)",
+    "page": 7
+   },
+   "specification": "ANCOVA",
+   "n_ref": null,
+   "mean_ref": 6.91,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": 8.14,
+   "sd_treat": null,
+   "n_obs": 225,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": null,
+   "effect_units": null,
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "***",
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "8.14***",
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "quote": "Output Quality (M6) | 6.91 | 7.38 | 7.89** | 8.14*** | 8.44***",
+   "page": 7,
+   "text_quote": "and output quality (M = 8.14) scores",
+   "text_page": 7,
+   "check": "page",
+   "text_check": "page"
+  },
+  {
+   "estimate_id": "est_t3_c4_qual",
+   "estimand_id": "E_t3_c4_qual",
+   "role": "main",
+   "why_role": "Primary comparison of C4 to control",
+   "source": {
+    "exhibit": "Table 3",
+    "panel": null,
+    "column": "C4 (Adaptive)",
+    "row": "Output Quality (M6)",
+    "page": 7
+   },
+   "specification": "ANCOVA",
+   "n_ref": null,
+   "mean_ref": 6.91,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": 8.44,
+   "sd_treat": null,
+   "n_obs": 225,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": null,
+   "effect_units": null,
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "***",
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "8.44***",
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "quote": "Output Quality (M6) | 6.91 | 7.38 | 7.89** | 8.14*** | 8.44***",
+   "page": 7,
+   "text_quote": "and quality (M = 8.44) outcomes",
+   "text_page": 7,
+   "check": "page",
+   "text_check": "page"
+  },
+  {
+   "estimate_id": "est_t3_c1_err",
+   "estimand_id": "E_t3_c1_err",
+   "role": "main",
+   "why_role": "Primary comparison of C1 to control",
+   "source": {
+    "exhibit": "Table 3",
+    "panel": null,
+    "column": "C1 (Minimal)",
+    "row": "Error Detection Rate (%)",
+    "page": 7
+   },
+   "specification": "ANCOVA",
+   "n_ref": null,
+   "mean_ref": 72.1,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": 70.4,
+   "sd_treat": null,
+   "n_obs": 225,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": null,
+   "effect_units": null,
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "70.4",
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "quote": "Error Detection Rate (%) | 72.1 | 70.4 | 66.8* | 58.3*** | 69.7",
+   "page": 7,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_t3_c2_err",
+   "estimand_id": "E_t3_c2_err",
+   "role": "main",
+   "why_role": "Primary comparison of C2 to control",
+   "source": {
+    "exhibit": "Table 3",
+    "panel": null,
+    "column": "C2 (Balanced)",
+    "row": "Error Detection Rate (%)",
+    "page": 7
+   },
+   "specification": "ANCOVA",
+   "n_ref": null,
+   "mean_ref": 72.1,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": 66.8,
+   "sd_treat": null,
+   "n_obs": 225,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": null,
+   "effect_units": null,
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "*",
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "66.8*",
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "quote": "Error Detection Rate (%) | 72.1 | 70.4 | 66.8* | 58.3*** | 69.7",
+   "page": 7,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_t3_c3_err",
+   "estimand_id": "E_t3_c3_err",
+   "role": "main",
+   "why_role": "Primary comparison of C3 to control",
+   "source": {
+    "exhibit": "Table 3",
+    "panel": null,
+    "column": "C3 (Full)",
+    "row": "Error Detection Rate (%)",
+    "page": 7
+   },
+   "specification": "ANCOVA",
+   "n_ref": null,
+   "mean_ref": 72.1,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": 58.3,
+   "sd_treat": null,
+   "n_obs": 225,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": null,
+   "effect_units": null,
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "***",
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "58.3***",
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "quote": "Error Detection Rate (%) | 72.1 | 70.4 | 66.8* | 58.3*** | 69.7",
+   "page": 7,
+   "text_quote": "error detection rate (58.3%)",
+   "text_page": 7,
+   "check": "page",
+   "text_check": "page"
+  },
+  {
+   "estimate_id": "est_t3_c4_err",
+   "estimand_id": "E_t3_c4_err",
+   "role": "main",
+   "why_role": "Primary comparison of C4 to control",
+   "source": {
+    "exhibit": "Table 3",
+    "panel": null,
+    "column": "C4 (Adaptive)",
+    "row": "Error Detection Rate (%)",
+    "page": 7
+   },
+   "specification": "ANCOVA",
+   "n_ref": null,
+   "mean_ref": 72.1,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": 69.7,
+   "sd_treat": null,
+   "n_obs": 225,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": null,
+   "effect_units": null,
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "69.7",
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "quote": "Error Detection Rate (%) | 72.1 | 70.4 | 66.8* | 58.3*** | 69.7",
+   "page": 7,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_t3_c1_aoi",
+   "estimand_id": "E_t3_c1_aoi",
+   "role": "main",
+   "why_role": "Primary comparison of C1 to control",
+   "source": {
+    "exhibit": "Table 3",
+    "panel": null,
+    "column": "C1 (Minimal)",
+    "row": "AI Over-reliance Index",
+    "page": 7
+   },
+   "specification": "ANCOVA",
+   "n_ref": null,
+   "mean_ref": 1.48,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": 1.91,
+   "sd_treat": null,
+   "n_obs": 225,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": null,
+   "effect_units": null,
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "1.91",
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "quote": "AI Over-reliance Index | 1.48 | 1.91 | 3.14** | 4.87*** | 2.31*",
+   "page": 7,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_t3_c2_aoi",
+   "estimand_id": "E_t3_c2_aoi",
+   "role": "main",
+   "why_role": "Primary comparison of C2 to control",
+   "source": {
+    "exhibit": "Table 3",
+    "panel": null,
+    "column": "C2 (Balanced)",
+    "row": "AI Over-reliance Index",
+    "page": 7
+   },
+   "specification": "ANCOVA",
+   "n_ref": null,
+   "mean_ref": 1.48,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": 3.14,
+   "sd_treat": null,
+   "n_obs": 225,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": null,
+   "effect_units": null,
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "**",
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "3.14**",
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "quote": "AI Over-reliance Index | 1.48 | 1.91 | 3.14** | 4.87*** | 2.31*",
+   "page": 7,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_t3_c3_aoi",
+   "estimand_id": "E_t3_c3_aoi",
+   "role": "main",
+   "why_role": "Primary comparison of C3 to control",
+   "source": {
+    "exhibit": "Table 3",
+    "panel": null,
+    "column": "C3 (Full)",
+    "row": "AI Over-reliance Index",
+    "page": 7
+   },
+   "specification": "ANCOVA",
+   "n_ref": null,
+   "mean_ref": 1.48,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": 4.87,
+   "sd_treat": null,
+   "n_obs": 225,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": null,
+   "effect_units": null,
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "***",
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "4.87***",
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "quote": "AI Over-reliance Index | 1.48 | 1.91 | 3.14** | 4.87*** | 2.31*",
+   "page": 7,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_t3_c4_aoi",
+   "estimand_id": "E_t3_c4_aoi",
+   "role": "main",
+   "why_role": "Primary comparison of C4 to control",
+   "source": {
+    "exhibit": "Table 3",
+    "panel": null,
+    "column": "C4 (Adaptive)",
+    "row": "AI Over-reliance Index",
+    "page": 7
+   },
+   "specification": "ANCOVA",
+   "n_ref": null,
+   "mean_ref": 1.48,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": 2.31,
+   "sd_treat": null,
+   "n_obs": 225,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": null,
+   "effect_units": null,
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "*",
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "2.31*",
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "quote": "AI Over-reliance Index | 1.48 | 1.91 | 3.14** | 4.87*** | 2.31*",
+   "page": 7,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_c4_c3_prod",
+   "estimand_id": "E_c4_c3_prod",
+   "role": "main",
+   "why_role": "Direct comparison between C4 and C3 based on adjusted means",
+   "source": {
+    "exhibit": "Table 3",
+    "panel": null,
+    "column": "C4 (Adaptive)",
+    "row": "Productivity (M6)",
+    "page": 7
+   },
+   "specification": "ANCOVA",
+   "n_ref": null,
+   "mean_ref": 9.04,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": 8.89,
+   "sd_treat": null,
+   "n_obs": 225,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": null,
+   "effect_units": null,
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "8.89***",
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "quote": "Productivity (M6) | 6.44 | 7.12 | 8.31** | 9.04*** | 8.89***",
+   "page": 7,
+   "text_quote": "The Adaptive condition (C4) emerges as the most strategically significant finding: it achieves near-equivalent productivity (M = 8.89) and quality (M = 8.44) outcomes to the Full AI condition",
+   "text_page": 7,
+   "check": "page",
+   "text_check": "page"
+  },
+  {
+   "estimate_id": "est_c4_c3_qual",
+   "estimand_id": "E_c4_c3_qual",
+   "role": "main",
+   "why_role": "Direct comparison between C4 and C3 based on adjusted means",
+   "source": {
+    "exhibit": "Table 3",
+    "panel": null,
+    "column": "C4 (Adaptive)",
+    "row": "Output Quality (M6)",
+    "page": 7
+   },
+   "specification": "ANCOVA",
+   "n_ref": null,
+   "mean_ref": 8.14,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": 8.44,
+   "sd_treat": null,
+   "n_obs": 225,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": null,
+   "effect_units": null,
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "8.44***",
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "quote": "Output Quality (M6) | 6.91 | 7.38 | 7.89** | 8.14*** | 8.44***",
+   "page": 7,
+   "text_quote": "and quality (M = 8.44) outcomes",
+   "text_page": 7,
+   "check": "page",
+   "text_check": "page"
+  }
+ ],
+ "units": [
+  {
+   "id": "U1",
+   "task": "T1",
+   "category": "productivity_time",
+   "arm_pairs": [
+    [
+     "T5",
+     "C2"
+    ],
+    [
+     "T1",
+     "C"
+    ],
+    [
+     "T2",
+     "C"
+    ],
+    [
+     "T3",
+     "C"
+    ],
+    [
+     "T4",
+     "C"
+    ],
+    [
+     "T4",
+     "T3"
+    ]
+   ],
+   "outcomes": [
+    "O_prod"
+   ],
+   "estimands": [
+    "E_t2_prod",
+    "E_t3_c1_prod",
+    "E_t3_c2_prod",
+    "E_t3_c3_prod",
+    "E_t3_c4_prod",
+    "E_c4_c3_prod"
+   ],
+   "estimates": [
+    "est_t2_prod",
+    "est_t3_c1_prod",
+    "est_t3_c2_prod",
+    "est_t3_c3_prod",
+    "est_t3_c4_prod",
+    "est_c4_c3_prod"
+   ],
+   "attributes": {
+    "level": "individual",
+    "unit_size": null,
+    "level_quote": "Two hundred twenty -five knowledge workers from 18 organizations across three sectors were enrolled: 75 manageme nt consultants (junior analysts and senior consultants) from four professional services firms; 75 software developers (junior and mid -level) from seven technology companies; and 75 academic researchers (doctoral students and early -career postdoctoral resea rchers) from seven universities.",
+    "level_page": 5,
+    "level_check": "page",
+    "study_unit_of_analysis": "individual",
+    "measured_on": [
+     "worker"
+    ],
+    "estimand_types": [
+     "None"
+    ],
+    "contrast_types": [
+     "ai_vs_ai",
+     "ai_vs_no_ai",
+     "pre_vs_post"
+    ],
+    "cluster_levels": [],
+    "arms": [
+     {
+      "arm_id": "C",
+      "label": "Control",
+      "is_reference": true,
+      "ai_model": null,
+      "ai_role": "none",
+      "is_agentic": null,
+      "ai_measure": null,
+      "sample_population_type": "professionals_in_domain",
+      "sample_expertise": "expert",
+      "sample_population": "knowledge workers",
+      "n_arm": 45
+     },
+     {
+      "arm_id": "C2",
+      "label": "Baseline (All Participants)",
+      "is_reference": true,
+      "ai_model": null,
+      "ai_role": "none",
+      "is_agentic": null,
+      "ai_measure": null,
+      "sample_population_type": "professionals_in_domain",
+      "sample_expertise": "expert",
+      "sample_population": "knowledge workers",
+      "n_arm": 225
+     },
+     {
+      "arm_id": "T1",
+      "label": "Minimal Support (C1)",
+      "is_reference": false,
+      "ai_model": null,
+      "ai_role": "other",
+      "is_agentic": false,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "professionals_in_domain",
+      "sample_expertise": "expert",
+      "sample_population": "knowledge workers",
+      "n_arm": 45
+     },
+     {
+      "arm_id": "T2",
+      "label": "Balanced Support (C2)",
+      "is_reference": false,
+      "ai_model": null,
+      "ai_role": "human_review",
+      "is_agentic": false,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "professionals_in_domain",
+      "sample_expertise": "expert",
+      "sample_population": "knowledge workers",
+      "n_arm": 45
+     },
+     {
+      "arm_id": "T3",
+      "label": "Full Support (C3)",
+      "is_reference": false,
+      "ai_model": null,
+      "ai_role": "human_review",
+      "is_agentic": false,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "professionals_in_domain",
+      "sample_expertise": "expert",
+      "sample_population": "knowledge workers",
+      "n_arm": 45
+     },
+     {
+      "arm_id": "T4",
+      "label": "Adaptive Support (C4)",
+      "is_reference": false,
+      "ai_model": null,
+      "ai_role": "other",
+      "is_agentic": false,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "professionals_in_domain",
+      "sample_expertise": "expert",
+      "sample_population": "knowledge workers",
+      "n_arm": 45
+     },
+     {
+      "arm_id": "T5",
+      "label": "All participants (Month 6)",
+      "is_reference": false,
+      "ai_model": null,
+      "ai_role": "other",
+      "is_agentic": false,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "professionals_in_domain",
+      "sample_expertise": "expert",
+      "sample_population": "knowledge workers",
+      "n_arm": 225
+     }
+    ]
+   }
+  },
+  {
+   "id": "U2",
+   "task": "T1",
+   "category": "productivity_quality",
+   "arm_pairs": [
+    [
+     "T5",
+     "C2"
+    ],
+    [
+     "T1",
+     "C"
+    ],
+    [
+     "T2",
+     "C"
+    ],
+    [
+     "T3",
+     "C"
+    ],
+    [
+     "T4",
+     "C"
+    ],
+    [
+     "T4",
+     "T3"
+    ]
+   ],
+   "outcomes": [
+    "O_qual",
+    "O_err"
+   ],
+   "estimands": [
+    "E_t2_qual",
+    "E_t2_err",
+    "E_t3_c1_qual",
+    "E_t3_c1_err",
+    "E_t3_c2_qual",
+    "E_t3_c2_err",
+    "E_t3_c3_qual",
+    "E_t3_c3_err",
+    "E_t3_c4_qual",
+    "E_t3_c4_err",
+    "E_c4_c3_qual"
+   ],
+   "estimates": [
+    "est_t2_qual",
+    "est_t2_err",
+    "est_t3_c1_qual",
+    "est_t3_c1_err",
+    "est_t3_c2_qual",
+    "est_t3_c2_err",
+    "est_t3_c3_qual",
+    "est_t3_c3_err",
+    "est_t3_c4_qual",
+    "est_t3_c4_err",
+    "est_c4_c3_qual"
+   ],
+   "attributes": {
+    "level": "individual",
+    "unit_size": null,
+    "level_quote": "Two hundred twenty -five knowledge workers from 18 organizations across three sectors were enrolled: 75 manageme nt consultants (junior analysts and senior consultants) from four professional services firms; 75 software developers (junior and mid -level) from seven technology companies; and 75 academic researchers (doctoral students and early -career postdoctoral resea rchers) from seven universities.",
+    "level_page": 5,
+    "level_check": "page",
+    "study_unit_of_analysis": "individual",
+    "measured_on": [
+     "output",
+     "worker"
+    ],
+    "estimand_types": [
+     "None"
+    ],
+    "contrast_types": [
+     "ai_vs_ai",
+     "ai_vs_no_ai",
+     "pre_vs_post"
+    ],
+    "cluster_levels": [],
+    "arms": [
+     {
+      "arm_id": "C",
+      "label": "Control",
+      "is_reference": true,
+      "ai_model": null,
+      "ai_role": "none",
+      "is_agentic": null,
+      "ai_measure": null,
+      "sample_population_type": "professionals_in_domain",
+      "sample_expertise": "expert",
+      "sample_population": "knowledge workers",
+      "n_arm": 45
+     },
+     {
+      "arm_id": "C2",
+      "label": "Baseline (All Participants)",
+      "is_reference": true,
+      "ai_model": null,
+      "ai_role": "none",
+      "is_agentic": null,
+      "ai_measure": null,
+      "sample_population_type": "professionals_in_domain",
+      "sample_expertise": "expert",
+      "sample_population": "knowledge workers",
+      "n_arm": 225
+     },
+     {
+      "arm_id": "T1",
+      "label": "Minimal Support (C1)",
+      "is_reference": false,
+      "ai_model": null,
+      "ai_role": "other",
+      "is_agentic": false,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "professionals_in_domain",
+      "sample_expertise": "expert",
+      "sample_population": "knowledge workers",
+      "n_arm": 45
+     },
+     {
+      "arm_id": "T2",
+      "label": "Balanced Support (C2)",
+      "is_reference": false,
+      "ai_model": null,
+      "ai_role": "human_review",
+      "is_agentic": false,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "professionals_in_domain",
+      "sample_expertise": "expert",
+      "sample_population": "knowledge workers",
+      "n_arm": 45
+     },
+     {
+      "arm_id": "T3",
+      "label": "Full Support (C3)",
+      "is_reference": false,
+      "ai_model": null,
+      "ai_role": "human_review",
+      "is_agentic": false,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "professionals_in_domain",
+      "sample_expertise": "expert",
+      "sample_population": "knowledge workers",
+      "n_arm": 45
+     },
+     {
+      "arm_id": "T4",
+      "label": "Adaptive Support (C4)",
+      "is_reference": false,
+      "ai_model": null,
+      "ai_role": "other",
+      "is_agentic": false,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "professionals_in_domain",
+      "sample_expertise": "expert",
+      "sample_population": "knowledge workers",
+      "n_arm": 45
+     },
+     {
+      "arm_id": "T5",
+      "label": "All participants (Month 6)",
+      "is_reference": false,
+      "ai_model": null,
+      "ai_role": "other",
+      "is_agentic": false,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "professionals_in_domain",
+      "sample_expertise": "expert",
+      "sample_population": "knowledge workers",
+      "n_arm": 225
+     }
+    ]
+   }
+  },
+  {
+   "id": "U3",
+   "task": "T1",
+   "category": "secondary_outcome",
+   "arm_pairs": [
+    [
+     "T5",
+     "C2"
+    ]
+   ],
+   "outcomes": [
+    "O_cog",
+    "O_meta",
+    "O_eff"
+   ],
+   "estimands": [
+    "E_t2_cog",
+    "E_t2_meta",
+    "E_t2_eff"
+   ],
+   "estimates": [
+    "est_t2_cog",
+    "est_t2_meta",
+    "est_t2_eff"
+   ],
+   "attributes": {
+    "level": "individual",
+    "unit_size": null,
+    "level_quote": "Two hundred twenty -five knowledge workers from 18 organizations across three sectors were enrolled: 75 manageme nt consultants (junior analysts and senior consultants) from four professional services firms; 75 software developers (junior and mid -level) from seven technology companies; and 75 academic researchers (doctoral students and early -career postdoctoral resea rchers) from seven universities.",
+    "level_page": 5,
+    "level_check": "page",
+    "study_unit_of_analysis": "individual",
+    "measured_on": [
+     "worker"
+    ],
+    "estimand_types": [
+     "None"
+    ],
+    "contrast_types": [
+     "pre_vs_post"
+    ],
+    "cluster_levels": [],
+    "arms": [
+     {
+      "arm_id": "C2",
+      "label": "Baseline (All Participants)",
+      "is_reference": true,
+      "ai_model": null,
+      "ai_role": "none",
+      "is_agentic": null,
+      "ai_measure": null,
+      "sample_population_type": "professionals_in_domain",
+      "sample_expertise": "expert",
+      "sample_population": "knowledge workers",
+      "n_arm": 225
+     },
+     {
+      "arm_id": "T5",
+      "label": "All participants (Month 6)",
+      "is_reference": false,
+      "ai_model": null,
+      "ai_role": "other",
+      "is_agentic": false,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "professionals_in_domain",
+      "sample_expertise": "expert",
+      "sample_population": "knowledge workers",
+      "n_arm": 225
+     }
+    ]
+   }
+  },
+  {
+   "id": "U4",
+   "task": "T1",
+   "category": "adoption_usage",
+   "arm_pairs": [
+    [
+     "T5",
+     "C2"
+    ],
+    [
+     "T1",
+     "C"
+    ],
+    [
+     "T2",
+     "C"
+    ],
+    [
+     "T3",
+     "C"
+    ],
+    [
+     "T4",
+     "C"
+    ]
+   ],
+   "outcomes": [
+    "O_aoi"
+   ],
+   "estimands": [
+    "E_t2_aoi",
+    "E_t3_c1_aoi",
+    "E_t3_c2_aoi",
+    "E_t3_c3_aoi",
+    "E_t3_c4_aoi"
+   ],
+   "estimates": [
+    "est_t2_aoi",
+    "est_t3_c1_aoi",
+    "est_t3_c2_aoi",
+    "est_t3_c3_aoi",
+    "est_t3_c4_aoi"
+   ],
+   "attributes": {
+    "level": "individual",
+    "unit_size": null,
+    "level_quote": "Two hundred twenty -five knowledge workers from 18 organizations across three sectors were enrolled: 75 manageme nt consultants (junior analysts and senior consultants) from four professional services firms; 75 software developers (junior and mid -level) from seven technology companies; and 75 academic researchers (doctoral students and early -career postdoctoral resea rchers) from seven universities.",
+    "level_page": 5,
+    "level_check": "page",
+    "study_unit_of_analysis": "individual",
+    "measured_on": [
+     "worker"
+    ],
+    "estimand_types": [
+     "None"
+    ],
+    "contrast_types": [
+     "ai_vs_no_ai",
+     "pre_vs_post"
+    ],
+    "cluster_levels": [],
+    "arms": [
+     {
+      "arm_id": "C",
+      "label": "Control",
+      "is_reference": true,
+      "ai_model": null,
+      "ai_role": "none",
+      "is_agentic": null,
+      "ai_measure": null,
+      "sample_population_type": "professionals_in_domain",
+      "sample_expertise": "expert",
+      "sample_population": "knowledge workers",
+      "n_arm": 45
+     },
+     {
+      "arm_id": "C2",
+      "label": "Baseline (All Participants)",
+      "is_reference": true,
+      "ai_model": null,
+      "ai_role": "none",
+      "is_agentic": null,
+      "ai_measure": null,
+      "sample_population_type": "professionals_in_domain",
+      "sample_expertise": "expert",
+      "sample_population": "knowledge workers",
+      "n_arm": 225
+     },
+     {
+      "arm_id": "T1",
+      "label": "Minimal Support (C1)",
+      "is_reference": false,
+      "ai_model": null,
+      "ai_role": "other",
+      "is_agentic": false,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "professionals_in_domain",
+      "sample_expertise": "expert",
+      "sample_population": "knowledge workers",
+      "n_arm": 45
+     },
+     {
+      "arm_id": "T2",
+      "label": "Balanced Support (C2)",
+      "is_reference": false,
+      "ai_model": null,
+      "ai_role": "human_review",
+      "is_agentic": false,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "professionals_in_domain",
+      "sample_expertise": "expert",
+      "sample_population": "knowledge workers",
+      "n_arm": 45
+     },
+     {
+      "arm_id": "T3",
+      "label": "Full Support (C3)",
+      "is_reference": false,
+      "ai_model": null,
+      "ai_role": "human_review",
+      "is_agentic": false,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "professionals_in_domain",
+      "sample_expertise": "expert",
+      "sample_population": "knowledge workers",
+      "n_arm": 45
+     },
+     {
+      "arm_id": "T4",
+      "label": "Adaptive Support (C4)",
+      "is_reference": false,
+      "ai_model": null,
+      "ai_role": "other",
+      "is_agentic": false,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "professionals_in_domain",
+      "sample_expertise": "expert",
+      "sample_population": "knowledge workers",
+      "n_arm": 45
+     },
+     {
+      "arm_id": "T5",
+      "label": "All participants (Month 6)",
+      "is_reference": false,
+      "ai_model": null,
+      "ai_role": "other",
+      "is_agentic": false,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "professionals_in_domain",
+      "sample_expertise": "expert",
+      "sample_population": "knowledge workers",
+      "n_arm": 225
+     }
+    ]
+   }
+  }
+ ],
+ "task_evidence": {
+  "T1": [
+   {
+    "chunk": "P2",
+    "page": 1,
+    "text": "From GitHub Copilot g enerating code completions in real time to AI writing assistants drafting professional communications, from analytical AI suggesting consulting frameworks to clinical AI providing diagnostic recommendations, knowledge workers across sectors are increasingl y performing their core professional tasks in continuous collaboration with AI systems that supply a substantial proportion of the cognitive output previously generated independently. The productivity implications of this transformation have attracted significant research attention (Brynjolfsson et al., 2023; Noy & Zhang, 2023), with consistent evidence of short -term performance improvements across diverse task categories.",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 90
+   },
+   {
+    "chunk": "P19",
+    "page": 4,
+    "text": "SDI = Skill Drift Index. The model proposes bidirectional pathways: high -intensity AI assistance with low adaptiveness is predicted to activate the dependency path ; low -to-moderate intensity or adaptive assistance is predicted to activate the upskilling path. Moderating conditions operate at both the individual level (prior expertise, growth mindset) and the organizational level (deliberate practice policy, skill assessment infrastructure). RESEARCH METHODOLOGY Experimental Design The study employs a longitudinal randomized field experiment with five between -subjects conditions (C0–C4) and three measurement waves (Baseline, Month 3, Month 6). The experiment al design is summarized in Table 1.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "resources_context"
+    ],
+    "words": 96
+   },
+   {
+    "chunk": "P20",
+    "page": 4,
+    "text": "Participants were randomly assigned to conditions stratified by knowledge work context (consulting analysis, software development, academic writing) and prior expertise level (junior: < 3 years experience; senior: ≥ 3 ye ars experience) to ensure balanced distribution of key covariates across conditions. The five conditions systematically vary AI assistance intensity and adaptiveness, enabling estimation of dose -response relationships between AI support level and skill drift magnitude, and direct comparison of static vers us adaptive assistance designs. Table 1 Table 1. Experimental Design: Conditions, AI Assistance Levels, and Primary Outcomes Condition Copilot Level AI Assistance Scope n per Context Key Manipulation Primary Outcome Control None (C0) No AI tools available 45 Baseline human only performance Unaided skill benchmark",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "knowledge_education"
+    ],
+    "words": 116
+   },
+   {
+    "chunk": "P21",
+    "page": 5,
+    "text": "2026, 14:3 5 Condition Copilot Level AI Assistance Scope n per Context Key Manipulation Primary Outcome Low Support Minimal (C1) Autocomplete suggestions only; no generative output 45 Passive AI hints; human decides fully Skill retention with light AI Moderate Support Balanced (C2) AI drafts; human reviews, edits, and approves 45 Human-in-theloop with editorial control Collaborative augmentation High Support Full (C3) AI generates; human reviews output with minimal editing 45 AI as primary producer; human as validator Dependency formation risk Adaptive Support Dynamic (C4) AI adjusts assistance based on real-time skill signals 45 Responsive scaffolding; withdraws as skill grows Optimal upskilling trajectory Note.",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 102
+   },
+   {
+    "chunk": "P22",
+    "page": 5,
+    "text": "N per condition per context = 15 (tota l N per condition = 45; total sample N = 225). Conditions C0–C3 maintain static assistance levels throughout the six-month study period. Condition C4 employs a dynamic assistance algorithm that adjusts AI support intensity in real time based on performanc e signals, error patterns, and metacognitive indicators collected continuously via instrumented task environments. Participants and Settings Two hundred twenty -five knowledge workers from 18 organizations across three sectors were enrolled: 75 manageme nt consultants (junior analysts and senior consultants) from four professional services firms; 75 software developers (junior and mid -level) from seven technology companies; and 75 academic researchers (doctoral students and early -career postdoctoral resea rchers) from seven universities.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "knowledge_education"
+    ],
+    "words": 118
+   },
+   {
+    "chunk": "P23",
+    "page": 5,
+    "text": "Participants were required to have a minimum of six months' tenure in their current role and to perform a minimum of 50% of their working time on AI amenable knowledge tasks. Informed consent was obtained under IRB-approved protocols; participants were informed they would use AI tools but were not informed of the specific experimental condition assignment. Participants received research honoraria of $150 USD for six-month study completion. Measures Productivity was operationalized as task completion rate (number of standardized tasks completed per hour) assessed through instrumented task environments that logged all work activities.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "goal_path_specification",
+     "interdependence",
+     "resources_context"
+    ],
+    "words": 92
+   },
+   {
+    "chunk": "P24",
+    "page": 5,
+    "text": "Output Quality was assessed by domain -expert blind raters on standardized rubrics (interra ter reliability ICC = 0.84). Independent Task Performance (ITP) was assessed through monthly unannounced no -AI probe tasks in which participants completed domain-relevant tasks without any AI assistance; performance was assessed by expert raters blind to condition assignment. Error Detection Rate measured accuracy on AI -generated outputs deliberately seeded with domain -specific errors at three severity levels. Learning Retention Score assessed retention of domain knowledge and procedural skills via monthly diagnostic assessments. The Skill Drift Index (SDI) was computed as the standardized composite of ITP, Error Detection Rate, and Learning Retention Score, with signs oriented so that negative values indicate skill degradation.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "goal_path_specification"
+    ],
+    "words": 115
+   },
+   {
+    "chunk": "P25",
+    "page": 5,
+    "text": "AI Over-reliance Index (AOI) measured the proportion of task decisions directly adopted from AI recommendations without modification, assessed through behavioral logging.",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 21
+   }
+  ]
+ },
+ "appendix": {
+  "in_pdf": false,
+  "referenced": false,
+  "pointers": []
+ },
+ "abstract": {
+  "source": "pdf",
+  "how": "anchored",
+  "page": 1,
+  "lines": [
+   53,
+   71
+  ],
+  "text": "- AI copilots are increasingly embedded in knowledge-intensive work environments, yet their long-term consequences for human expertise development remain inadequately theorized and empirically underexplored.  This study introduces the concept of human -AI skill drift — defined as the gradual, often imperceptible change  in worker cognitive capability and domain expertise resulting from sustained reliance on AI -assisted task  performance. Drawing on a six -month longitudinal field experiment spanning 225 participan ts across three  knowledge work contexts (consulting analysis, software development, and academic writing), employees were  randomly assigned to five levels of AI copilot support: no assistance (control), minimal, balanced, full, and  adaptive. The study meas ures productivity, output quality, independent task performance, error detection,  learning retention, metacognitive accuracy, and AI over -reliance across three measurement waves. Analysis of  covariance reveals that full AI support conditions produce the la rgest short-term productivity and quality gains  (η²p = 0.46 and 0.41, respectively) but simultaneously generate the most severe skill drift (SDI = –0.61, p < .001)  and the sharpest decline in independent task performance, error detection, and learning retention. Critically, the  adaptive AI condition — in which AI assistance intensity is dynamically calibrated to real -time skill signals —  achieves near -equivalent productivity and quality outcomes while preserving independent skill profiles  comparable to minimal-assistance conditions. Qualitative analysis of 36 participant interviews yields five themes  illuminating the experiential mechanisms of skill drift, including invisible skill erosion, calibration failure, and  accountability diffusion. The study contributes a validated Skill Drift Index (SDI), an AI-mediated learning theory,  and a Responsible Augmentation Design Framework to the human -computer interaction and future -of-work  literatures. "
+ },
+ "abstract_sentences": [
+  {
+   "id": "A1",
+   "page": 1,
+   "text": "- AI copilots are increasingly embedded in knowledge-intensive work environments, yet their long-term consequences for human expertise development remain inadequately theorized and empirically underexplored.",
+   "kind": "background",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A2",
+   "page": 1,
+   "text": "This study introduces the concept of human -AI skill drift — defined as the gradual, often imperceptible change in worker cognitive capability and domain expertise resulting from sustained reliance on AI -assisted task performance.",
+   "kind": "other",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A3",
+   "page": 1,
+   "text": "Drawing on a six -month longitudinal field experiment spanning 225 participan ts across three knowledge work contexts (consulting analysis, software development, and academic writing), employees were randomly assigned to five levels of AI copilot support: no assistance (control), minimal, balanced, full, and adaptive.",
+   "kind": "method",
+   "numbers": [
+    "six",
+    "225",
+    "three",
+    "five"
+   ],
+   "has_number": true,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A4",
+   "page": 1,
+   "text": "The study meas ures productivity, output quality, independent task performance, error detection, learning retention, metacognitive accuracy, and AI over -reliance across three measurement waves.",
+   "kind": "method",
+   "numbers": [
+    "three"
+   ],
+   "has_number": true,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A5",
+   "page": 1,
+   "text": "Analysis of covariance reveals that full AI support conditions produce the la rgest short-term productivity and quality gains (η²p = 0.46 and 0.41, respectively) but simultaneously generate the most severe skill drift (SDI = –0.61, p < .001) and the sharpest decline in independent task performance, error detection, and learning retention.",
+   "kind": "result",
+   "numbers": [
+    "0.46",
+    "0.41",
+    "–0.61",
+    ".001"
+   ],
+   "has_number": true,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [
+    "est_t3_c3_prod",
+    "est_t3_c3_qual",
+    "est_t3_c3_err"
+   ],
+   "coverage": "partial",
+   "why": "The record shows that the full AI support condition produced productivity and quality gains and a decline in error detection, but it lacks the stated effect sizes (0.46, 0.41), the exact p-value (.001), and the measures for Skill Drift Index (SDI = -0.61), independent task performance, and learning retention.",
+   "number_checks": [
+    {
+     "number": "0.46",
+     "value": 0.46,
+     "from": "abstract",
+     "found": null,
+     "in": null,
+     "field": null
+    },
+    {
+     "number": "0.41",
+     "value": 0.41,
+     "from": "abstract",
+     "found": null,
+     "in": null,
+     "field": null
+    },
+    {
+     "number": "–0.61",
+     "value": 0.61,
+     "from": "abstract",
+     "found": null,
+     "in": null,
+     "field": null
+    }
+   ],
+   "unknown_estimate_ids": [],
+   "from_estimands": [],
+   "numbers_found": "0/3",
+   "flag": null
+  },
+  {
+   "id": "A6",
+   "page": 1,
+   "text": "Critically, the adaptive AI condition — in which AI assistance intensity is dynamically calibrated to real -time skill signals — achieves near -equivalent productivity and quality outcomes while preserving independent skill profiles comparable to minimal-assistance conditions.",
+   "kind": "result",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [
+    "est_c4_c3_prod",
+    "est_c4_c3_qual"
+   ],
+   "coverage": "partial",
+   "why": "The record confirms that the adaptive AI condition achieves near-equivalent productivity and quality outcomes when compared to full support, but it lacks the independent skill profile measures required to verify they are comparable to minimal-assistance conditions.",
+   "number_checks": [],
+   "unknown_estimate_ids": [],
+   "from_estimands": [],
+   "numbers_found": null,
+   "flag": null
+  },
+  {
+   "id": "A7",
+   "page": 1,
+   "text": "Qualitative analysis of 36 participant interviews yields five themes illuminating the experiential mechanisms of skill drift, including invisible skill erosion, calibration failure, and accountability diffusion.",
+   "kind": "result",
+   "numbers": [
+    "five"
+   ],
+   "has_number": true,
+   "intro": [],
+   "intro_has_number": false,
+   "note": "Excluded 36 as it represents sample size.",
+   "estimate_ids": [],
+   "coverage": "none",
+   "why": "The record contains quantitative experimental outcomes and lacks any qualitative analysis, interview data, or themes.",
+   "number_checks": [
+    {
+     "number": "five",
+     "value": 5.0,
+     "from": "abstract",
+     "found": null,
+     "in": null,
+     "field": null
+    }
+   ],
+   "unknown_estimate_ids": [],
+   "from_estimands": [],
+   "numbers_found": "0/1",
+   "flag": null
+  },
+  {
+   "id": "A8",
+   "page": 1,
+   "text": "The study contributes a validated Skill Drift Index (SDI), an AI-mediated learning theory, and a Responsible Augmentation Design Framework to the human -computer interaction and future -of-work literatures.",
+   "kind": "other",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  }
+ ],
+ "atomic_claims": [
+  {
+   "id": "C1",
+   "sentence_id": "A5",
+   "statement": "Productivity on knowledge work tasks: higher, with the largest short-term gains produced under full AI support conditions.",
+   "unit_id": "U1",
+   "number": "η²p = 0.46",
+   "direction": "better",
+   "subgroup_or_horizon": "short-term",
+   "intro_ids": [
+    "I2",
+    "I3"
+   ],
+   "conclusion_ids": [
+    "D5",
+    "D30"
+   ],
+   "source": "abstract",
+   "intro": [
+    {
+     "id": "I2",
+     "page": 2,
+     "text": "2026, 14:3 2 simultaneously degrading the independent cognitive capabilities of the workers they assist, the short-term performance gains documented in current research may mask longer -term organizational and societal risks of considerable magnitude."
+    },
+    {
+     "id": "I3",
+     "page": 2,
+     "text": "A workforce that becomes progressively more capable when AI-assisted — and progressively less capable when not — is structurally fragile in ways that performance metrics measuring output quality at a single time point cannot reveal."
+    }
+   ],
+   "conclusion": [
+    {
+     "id": "D5",
+     "page": 9,
+     "text": "The dose -response pattern observed across C0 –C3 conditions — with skill drift magnitude increasing monotonically with assistance intensity for static copilot designs — provides the first experimen tal confirmation of the theoretical mechanism proposed by Bainbridge (1983) in the contemporary knowledge work context."
+    },
+    {
+     "id": "D30",
+     "page": 11,
+     "text": "Static high -intensity AI assistance generates the productivity improvements that dominate current AI research while simultaneously producing skill drift that those productivity metrics are structurally incapable of detecting."
+    }
+   ],
+   "numbers_in_restatements": [
+    "14",
+    "2",
+    "3"
+   ]
+  },
+  {
+   "id": "C2",
+   "sentence_id": "A5",
+   "statement": "Output quality and error detection on knowledge work tasks: highest short-term quality gains but simultaneously the sharpest decline in error detection under full AI support conditions.",
+   "unit_id": "U2",
+   "number": "η²p = 0.41",
+   "direction": "mixed",
+   "subgroup_or_horizon": "short-term",
+   "intro_ids": [
+    "I2",
+    "I3",
+    "I5"
+   ],
+   "conclusion_ids": [
+    "D30",
+    "D34"
+   ],
+   "source": "abstract",
+   "intro": [
+    {
+     "id": "I2",
+     "page": 2,
+     "text": "2026, 14:3 2 simultaneously degrading the independent cognitive capabilities of the workers they assist, the short-term performance gains documented in current research may mask longer -term organizational and societal risks of considerable magnitude."
+    },
+    {
+     "id": "I3",
+     "page": 2,
+     "text": "A workforce that becomes progressively more capable when AI-assisted — and progressively less capable when not — is structurally fragile in ways that performance metrics measuring output quality at a single time point cannot reveal."
+    },
+    {
+     "id": "I5",
+     "page": 2,
+     "text": "Contemporary AI copilot deployment creates an analogous dynamic in knowledge work: workers who routinely offload cognitive tasks to AI systems may be degrading the very capabilities required to govern, audit, and correct those systems when AI outputs are erroneous, biased, or contextually inappropriate."
+    }
+   ],
+   "conclusion": [
+    {
+     "id": "D30",
+     "page": 11,
+     "text": "Static high -intensity AI assistance generates the productivity improvements that dominate current AI research while simultaneously producing skill drift that those productivity metrics are structurally incapable of detecting."
+    },
+    {
+     "id": "D34",
+     "page": 11,
+     "text": "The workforce that produces higher -quality, fas ter outputs today — because AI is generating most of the cognitive content — may be a less capable workforce in two years, one that is faster and more productive when AI-assisted but more fragile, less accurate, and less reliable when AI is unavailable, de graded, or incorrect."
+    }
+   ],
+   "numbers_in_restatements": [
+    "14",
+    "2",
+    "3",
+    "one",
+    "two"
+   ]
+  },
+  {
+   "id": "C3",
+   "sentence_id": "A5",
+   "statement": "Skill drift, independent task performance, and learning retention: most severe skill drift and sharpest decline in independent performance and retention under full AI support conditions.",
+   "unit_id": null,
+   "number": "SDI = –0.61",
+   "direction": "worse",
+   "subgroup_or_horizon": null,
+   "intro_ids": [
+    "I2",
+    "I7",
+    "I8",
+    "I9",
+    "I14"
+   ],
+   "conclusion_ids": [
+    "D2",
+    "D5",
+    "D8",
+    "D30",
+    "D34"
+   ],
+   "source": "abstract",
+   "intro": [
+    {
+     "id": "I2",
+     "page": 2,
+     "text": "2026, 14:3 2 simultaneously degrading the independent cognitive capabilities of the workers they assist, the short-term performance gains documented in current research may mask longer -term organizational and societal risks of considerable magnitude."
+    },
+    {
+     "id": "I7",
+     "page": 2,
+     "text": "This study introduces the concept of human -AI skill drift — the gradual, often imperceptible change in worker cognitive capability resulting fr om sustained reliance on AI -assisted task execution — and investigates its magnitude, mechanisms, and moderating conditions through a six -month longitudinal field experiment."
+    },
+    {
+     "id": "I8",
+     "page": 2,
+     "text": "The study addresses four research questions: (RQ1) Does sustained AI copilot use produce measurable skill drift in independent task performance?"
+    },
+    {
+     "id": "I9",
+     "page": 2,
+     "text": "(RQ2) Does the magnitude of skill drift vary systematically with AI assistance intensity?"
+    },
+    {
+     "id": "I14",
+     "page": 2,
+     "text": "First, it provides the first rigorous longitudinal experimental evidence on skill drift as a consequence of AI copilot adoption in naturalistic knowledge work settings."
+    }
+   ],
+   "conclusion": [
+    {
+     "id": "D2",
+     "page": 9,
+     "text": "First, the concept of human -AI skill drift provides a theoretically grounded and empirically operationalized construct for analyzing the long term human capability consequences of AI augmentation — a dimension that prevailing AI productivity research has systematically neglected."
+    },
+    {
+     "id": "D5",
+     "page": 9,
+     "text": "The dose -response pattern observed across C0 –C3 conditions — with skill drift magnitude increasing monotonically with assistance intensity for static copilot designs — provides the first experimen tal confirmation of the theoretical mechanism proposed by Bainbridge (1983) in the contemporary knowledge work context."
+    },
+    {
+     "id": "D8",
+     "page": 10,
+     "text": "Sustained AI assistance creates a novel form of calibration failure — not the incompetence -based overconfidenc e documented by Kruger and Dunning (1999), but an expertise-atrophy-based overconfidence in which genuinely skilled workers develop accurate confidence in their AI -assisted performance that becomes progressively miscalibrated with respect to their degradin g independent capabilities."
+    },
+    {
+     "id": "D30",
+     "page": 11,
+     "text": "Static high -intensity AI assistance generates the productivity improvements that dominate current AI research while simultaneously producing skill drift that those productivity metrics are structurally incapable of detecting."
+    },
+    {
+     "id": "D34",
+     "page": 11,
+     "text": "The workforce that produces higher -quality, fas ter outputs today — because AI is generating most of the cognitive content — may be a less capable workforce in two years, one that is faster and more productive when AI-assisted but more fragile, less accurate, and less reliable when AI is unavailable, de graded, or incorrect."
+    }
+   ],
+   "numbers_in_restatements": [
+    "14",
+    "2",
+    "3",
+    "four",
+    "one",
+    "six",
+    "two"
+   ]
+  },
+  {
+   "id": "C4",
+   "sentence_id": "A6",
+   "statement": "Productivity on knowledge work tasks: near-equivalent outcomes achieved with the adaptive AI condition compared to full support.",
+   "unit_id": "U1",
+   "number": null,
+   "direction": "null_effect",
+   "subgroup_or_horizon": null,
+   "intro_ids": [
+    "I10"
+   ],
+   "conclusion_ids": [
+    "D6",
+    "D31"
+   ],
+   "source": "abstract",
+   "intro": [
+    {
+     "id": "I10",
+     "page": 2,
+     "text": "(RQ3) Does adaptive AI assistance — calibrated dynamically to individual skill trajectories — mitigate skill drift while preserving productivity benefits?"
+    }
+   ],
+   "conclusion": [
+    {
+     "id": "D6",
+     "page": 9,
+     "text": "The finding that adaptive AI assistance (C4) disrupts this dose -response pattern — achieving near -equivalent productivity outcomes with dramatically lower skill drift — advances theory by specifying adaptive calibration as the mechanism through which AI augmentation can generate sustained human capability development rather than transient output improvement."
+    },
+    {
+     "id": "D31",
+     "page": 11,
+     "text": "Adaptive AI assistance, by contrast, largely dissolves this trade off — delivering comparable productivity benefits while preserving the independent skill profiles that constitute long-term human capital."
+    }
+   ],
+   "numbers_in_restatements": []
+  },
+  {
+   "id": "C5",
+   "sentence_id": "A6",
+   "statement": "Output quality on knowledge work tasks: near-equivalent outcomes achieved with the adaptive AI condition compared to full support.",
+   "unit_id": "U2",
+   "number": null,
+   "direction": "null_effect",
+   "subgroup_or_horizon": null,
+   "intro_ids": [
+    "I10"
+   ],
+   "conclusion_ids": [
+    "D6",
+    "D31"
+   ],
+   "source": "abstract",
+   "intro": [
+    {
+     "id": "I10",
+     "page": 2,
+     "text": "(RQ3) Does adaptive AI assistance — calibrated dynamically to individual skill trajectories — mitigate skill drift while preserving productivity benefits?"
+    }
+   ],
+   "conclusion": [
+    {
+     "id": "D6",
+     "page": 9,
+     "text": "The finding that adaptive AI assistance (C4) disrupts this dose -response pattern — achieving near -equivalent productivity outcomes with dramatically lower skill drift — advances theory by specifying adaptive calibration as the mechanism through which AI augmentation can generate sustained human capability development rather than transient output improvement."
+    },
+    {
+     "id": "D31",
+     "page": 11,
+     "text": "Adaptive AI assistance, by contrast, largely dissolves this trade off — delivering comparable productivity benefits while preserving the independent skill profiles that constitute long-term human capital."
+    }
+   ],
+   "numbers_in_restatements": []
+  },
+  {
+   "id": "C6",
+   "sentence_id": "A6",
+   "statement": "Independent skill profiles: preserved by the adaptive AI condition, remaining comparable to minimal-assistance conditions.",
+   "unit_id": null,
+   "number": null,
+   "direction": "better",
+   "subgroup_or_horizon": null,
+   "intro_ids": [
+    "I10"
+   ],
+   "conclusion_ids": [
+    "D6",
+    "D31"
+   ],
+   "source": "abstract",
+   "intro": [
+    {
+     "id": "I10",
+     "page": 2,
+     "text": "(RQ3) Does adaptive AI assistance — calibrated dynamically to individual skill trajectories — mitigate skill drift while preserving productivity benefits?"
+    }
+   ],
+   "conclusion": [
+    {
+     "id": "D6",
+     "page": 9,
+     "text": "The finding that adaptive AI assistance (C4) disrupts this dose -response pattern — achieving near -equivalent productivity outcomes with dramatically lower skill drift — advances theory by specifying adaptive calibration as the mechanism through which AI augmentation can generate sustained human capability development rather than transient output improvement."
+    },
+    {
+     "id": "D31",
+     "page": 11,
+     "text": "Adaptive AI assistance, by contrast, largely dissolves this trade off — delivering comparable productivity benefits while preserving the independent skill profiles that constitute long-term human capital."
+    }
+   ],
+   "numbers_in_restatements": []
+  },
+  {
+   "id": "C7",
+   "sentence_id": "A7",
+   "statement": "Experiential mechanisms of skill drift include invisible skill erosion, calibration failure, and accountability diffusion.",
+   "unit_id": null,
+   "number": null,
+   "direction": "unclear",
+   "subgroup_or_horizon": null,
+   "intro_ids": [
+    "I11"
+   ],
+   "conclusion_ids": [
+    "D7",
+    "D8",
+    "D10",
+    "D11",
+    "D18"
+   ],
+   "source": "abstract",
+   "intro": [
+    {
+     "id": "I11",
+     "page": 2,
+     "text": "(RQ4) What cognitive and behavioral mechanisms mediate the relationship between AI copilot use and skill drift outcomes?"
+    }
+   ],
+   "conclusion": [
+    {
+     "id": "D7",
+     "page": 10,
+     "text": "Rakesh Dondapati, International Journal of Science, Engineering and Technology, 2026, 14:3 10 Third, the Calibration Failure theme and associated quantitative findings on metacognitive accuracy extend the Dunning -Kruger literature to the AI mediated performance context."
+    },
+    {
+     "id": "D8",
+     "page": 10,
+     "text": "Sustained AI assistance creates a novel form of calibration failure — not the incompetence -based overconfidenc e documented by Kruger and Dunning (1999), but an expertise-atrophy-based overconfidence in which genuinely skilled workers develop accurate confidence in their AI -assisted performance that becomes progressively miscalibrated with respect to their degradin g independent capabilities."
+    },
+    {
+     "id": "D10",
+     "page": 10,
+     "text": "Fourth, the Accountability Diffusion theme contributes to the growing literature on moral agency in human -AI systems (Reisman et al., 2018)."
+    },
+    {
+     "id": "D11",
+     "page": 10,
+     "text": "The finding that high -assistance conditio n participants reported systematically reduced felt responsibility for AI -assisted outputs — despite being formally accountable for them — has significant implications for AI governance design: the behavioral and psychological distance between human decisi on-makers and AI -generated outputs may require explicit organizational countermeasures (mandatory review processes, error detection requirements, independent verification norms) to maintain the human accountability standards that professional and regulator y contexts require."
+    },
+    {
+     "id": "D18",
+     "page": 10,
+     "text": "Third, the Metacognitive Transparency Principle: AI copilot systems should provide users with explicit, regular feedback on the trajectory of their independent capabilities — not merely their AI assisted performance — to counter the invisible skill erosion and calibration failure dynamics documented in this study."
+    }
+   ],
+   "numbers_in_restatements": [
+    "10",
+    "14",
+    "3"
+   ]
+  },
+  {
+   "id": "d1",
+   "sentence_id": "D8",
+   "statement": "Sustained AI assistance creates a novel form of calibration failure — not the incompetence -based overconfidenc e documented by Kruger and Dunning (1999), but an expertise-atrophy-based overconfidence in which genuinely skilled workers develop accurate confidence in their AI -assisted performance that becomes progressively miscalibrated with respect to their degradin g independent capabilities.",
+   "unit_id": "U3",
+   "number": null,
+   "direction": "worse",
+   "subgroup_or_horizon": null,
+   "intro_ids": [],
+   "conclusion_ids": [
+    "D7",
+    "D9",
+    "D18"
+   ],
+   "source": "discussion",
+   "intro": [],
+   "conclusion": [
+    {
+     "id": "D7",
+     "page": 10,
+     "text": "Rakesh Dondapati, International Journal of Science, Engineering and Technology, 2026, 14:3 10 Third, the Calibration Failure theme and associated quantitative findings on metacognitive accuracy extend the Dunning -Kruger literature to the AI mediated performance context."
+    },
+    {
+     "id": "D9",
+     "page": 10,
+     "text": "This distinction is theoretically important: the intervention required to address AI -mediated calibration failure is not skill development (as in classic Dunning -Kruger cases) but regular independent performance practice that ma intains the experiential feedback through which calibration is sustained."
+    },
+    {
+     "id": "D18",
+     "page": 10,
+     "text": "Third, the Metacognitive Transparency Principle: AI copilot systems should provide users with explicit, regular feedback on the trajectory of their independent capabilities — not merely their AI assisted performance — to counter the invisible skill erosion and calibration failure dynamics documented in this study."
+    }
+   ],
+   "numbers_in_restatements": [
+    "10",
+    "14",
+    "3"
+   ]
+  }
+ ],
+ "conclusion_sentences": [
+  {
+   "id": "D1",
+   "page": 9,
+   "text": "V. DISCUSSION Theoretical Contributions This study makes four theoretical contributions to the human-computer interaction and future-of-work literatures."
+  },
+  {
+   "id": "D2",
+   "page": 9,
+   "text": "First, the concept of human -AI skill drift provides a theoretically grounded and empirically operationalized construct for analyzing the long term human capability consequences of AI augmentation — a dimension that prevailing AI productivity research has systematically neglected."
+  },
+  {
+   "id": "D3",
+   "page": 9,
+   "text": "The SDI, validated across three knowledge work contexts and two expertise leve ls, provides a standardized measurement instrument that enables cumulative empirical research on skill drift phenomena across diverse AI tool and task environments."
+  },
+  {
+   "id": "D4",
+   "page": 9,
+   "text": "Second, the study advances AI -mediated learning theory by specifying the conditions under w hich AI assistance amplifies versus erodes human expertise."
+  },
+  {
+   "id": "D5",
+   "page": 9,
+   "text": "The dose -response pattern observed across C0 –C3 conditions — with skill drift magnitude increasing monotonically with assistance intensity for static copilot designs — provides the first experimen tal confirmation of the theoretical mechanism proposed by Bainbridge (1983) in the contemporary knowledge work context."
+  },
+  {
+   "id": "D6",
+   "page": 9,
+   "text": "The finding that adaptive AI assistance (C4) disrupts this dose -response pattern — achieving near -equivalent productivity outcomes with dramatically lower skill drift — advances theory by specifying adaptive calibration as the mechanism through which AI augmentation can generate sustained human capability development rather than transient output improvement."
+  },
+  {
+   "id": "D7",
+   "page": 10,
+   "text": "Rakesh Dondapati, International Journal of Science, Engineering and Technology, 2026, 14:3 10 Third, the Calibration Failure theme and associated quantitative findings on metacognitive accuracy extend the Dunning -Kruger literature to the AI mediated performance context."
+  },
+  {
+   "id": "D8",
+   "page": 10,
+   "text": "Sustained AI assistance creates a novel form of calibration failure — not the incompetence -based overconfidenc e documented by Kruger and Dunning (1999), but an expertise-atrophy-based overconfidence in which genuinely skilled workers develop accurate confidence in their AI -assisted performance that becomes progressively miscalibrated with respect to their degradin g independent capabilities."
+  },
+  {
+   "id": "D9",
+   "page": 10,
+   "text": "This distinction is theoretically important: the intervention required to address AI -mediated calibration failure is not skill development (as in classic Dunning -Kruger cases) but regular independent performance practice that ma intains the experiential feedback through which calibration is sustained."
+  },
+  {
+   "id": "D10",
+   "page": 10,
+   "text": "Fourth, the Accountability Diffusion theme contributes to the growing literature on moral agency in human -AI systems (Reisman et al., 2018)."
+  },
+  {
+   "id": "D11",
+   "page": 10,
+   "text": "The finding that high -assistance conditio n participants reported systematically reduced felt responsibility for AI -assisted outputs — despite being formally accountable for them — has significant implications for AI governance design: the behavioral and psychological distance between human decisi on-makers and AI -generated outputs may require explicit organizational countermeasures (mandatory review processes, error detection requirements, independent verification norms) to maintain the human accountability standards that professional and regulator y contexts require."
+  },
+  {
+   "id": "D12",
+   "page": 10,
+   "text": "Blockchain-based audit -trail frameworks offer one technical architecture for preserving verifiable records of human decision involvement in AI assisted workflows, complementing organizational governance mechanisms with tamper -evident provenance (Sammangi, Jagatha, & Liu, 2025c)."
+  },
+  {
+   "id": "D13",
+   "page": 10,
+   "text": "The Responsible Augmentation Framework The study's findings collectively support a Responsible Augmentation Design Framework comprising four principles for AI copilot design and deployment."
+  },
+  {
+   "id": "D14",
+   "page": 10,
+   "text": "First, the Deliber ate Practice Preservation Principle: AI copilot systems should be designed to preserve regular deliberate practice engagement by periodically withdrawing AI assistance for components of tasks that are constitutive of core professional expertise."
+  },
+  {
+   "id": "D15",
+   "page": 10,
+   "text": "This may include scheduled 'no -AI' task periods, capability maintenance exercises, or dynamic assistance withdrawal triggered by skill monitoring signals."
+  },
+  {
+   "id": "D16",
+   "page": 10,
+   "text": "Second, the Adaptive Calibration Principle: AI assistance intensity should be dynamically calibrated to individual skill trajectories rather than fixed at a static level, providing maximum support where genuine skill gaps exist while progressively withdrawing support as skills develop."
+  },
+  {
+   "id": "D17",
+   "page": 10,
+   "text": "The C4 condition results provide empirical proof of concept for this principle's feasibility and efficacy."
+  },
+  {
+   "id": "D18",
+   "page": 10,
+   "text": "Third, the Metacognitive Transparency Principle: AI copilot systems should provide users with explicit, regular feedback on the trajectory of their independent capabilities — not merely their AI assisted performance — to counter the invisible skill erosion and calibration failure dynamics documented in this study."
+  },
+  {
+   "id": "D19",
+   "page": 10,
+   "text": "Dashboard -style skill trajectory visualizations, periodic independent capability assessments, and explicit communication of AI contribution proportions in completed work are candidate implementations of this principle."
+  },
+  {
+   "id": "D20",
+   "page": 10,
+   "text": "Fourth, the Accountability Architecture Principle: organizational deployment of AI copilots should include explicit governance mechanisms — mandatory error-checking protocols, human review requirements, per iodic independent -performance assessments — that maintain human accountability behaviors and prevent the accountability diffusion that high-assistance conditions produce."
+  },
+  {
+   "id": "D21",
+   "page": 10,
+   "text": "Limitations and Future Directions Several limitations merit acknowledgment."
+  },
+  {
+   "id": "D22",
+   "page": 10,
+   "text": "The s ixmonth study duration, while substantially longer than most AI augmentation research, may not capture the full trajectory of skill drift: some theoretical mechanisms — particularly procedural memory atrophy — may produce their most consequential effects over multi -year timeframes."
+  },
+  {
+   "id": "D23",
+   "page": 10,
+   "text": "Future research employing 12 -to-24-month longitudinal designs is strongly warranted."
+  },
+  {
+   "id": "D24",
+   "page": 10,
+   "text": "The sample, while spanning three knowledge work contexts, is limited to relatively junior workers (< 5"
+  },
+  {
+   "id": "D25",
+   "page": 11,
+   "text": "Rakesh Dondapati, International Journal of Science, Engineering and Technology, 2026, 14:3 11 years mean experience); the skill drift implications of AI copilot use for mid -career and senior experts — whose expertise is both more deeply consolidated and potentially more resilient to atrophy — require dedicated investigation."
+  },
+  {
+   "id": "D26",
+   "page": 11,
+   "text": "The study also does not examine skill drift recovery: whether a nd how quickly independent capabilities can be rehabilitated following skill drift through deliberate practice reintroduction is a theoretically important and practically urgent question that future experimental research should address."
+  },
+  {
+   "id": "D27",
+   "page": 11,
+   "text": "Finally, the adaptive AI condition (C4), while demonstrating superior outcomes, was implemented through a purpose-built research intervention; whether commercial AI copilot systems can be designed to achieve equivalent adaptiveness at scale is an engineering and product desi gn challenge that requires substantial future development and evaluation."
+  },
+  {
+   "id": "D28",
+   "page": 11,
+   "text": "CONCLUSION The question at the heart of this study — do AI copilots enhance expertise or create cognitive dependency? — resists a simple answer, and that complexity is itself th e study's most important finding."
+  },
+  {
+   "id": "D29",
+   "page": 11,
+   "text": "AI copilots are not inherently upskilling or dependency-creating; they are designed interventions whose long -term human capability consequences depend critically on the intensity, adaptiveness, and governance context of th eir deployment."
+  },
+  {
+   "id": "D30",
+   "page": 11,
+   "text": "Static high -intensity AI assistance generates the productivity improvements that dominate current AI research while simultaneously producing skill drift that those productivity metrics are structurally incapable of detecting."
+  },
+  {
+   "id": "D31",
+   "page": 11,
+   "text": "Adaptive AI assistance, by contrast, largely dissolves this trade off — delivering comparable productivity benefits while preserving the independent skill profiles that constitute long-term human capital."
+  },
+  {
+   "id": "D32",
+   "page": 11,
+   "text": "The practical stakes of these findings are considerable."
+  },
+  {
+   "id": "D33",
+   "page": 11,
+   "text": "Organizations that deploy AI copilots at maximum intensity to maximize short -term productivity metrics are, this study suggests, making a long -term human capital investment decision of which they are largely unaware."
+  },
+  {
+   "id": "D34",
+   "page": 11,
+   "text": "The workforce that produces higher -quality, fas ter outputs today — because AI is generating most of the cognitive content — may be a less capable workforce in two years, one that is faster and more productive when AI-assisted but more fragile, less accurate, and less reliable when AI is unavailable, de graded, or incorrect."
+  },
+  {
+   "id": "D35",
+   "page": 11,
+   "text": "In a world of increasingly capable but imperfect AI, the ability to evaluate, verify, and override AI outputs is a critical organizational capability."
+  },
+  {
+   "id": "D36",
+   "page": 11,
+   "text": "Building that capability — rather than inadvertently eroding it — should be a central design criterion for responsible AI copilot deployment."
+  },
+  {
+   "id": "D37",
+   "page": 11,
+   "text": "The path forward is not to restrict AI copilot use but to design it with long -term human capability as an explicit optimization target alongside productivity and quality."
+  },
+  {
+   "id": "D38",
+   "page": 11,
+   "text": "The Responsible Augmentati on Framework proposed in this study provides a starting conceptual architecture for that design challenge."
+  },
+  {
+   "id": "D39",
+   "page": 11,
+   "text": "The future of human -AI collaboration is not one in which humans defer entirely to AI or maintain AI-free independence; it is one in which AI systems are designed to make humans genuinely more capable — not merely more productive — over time."
+  },
+  {
+   "id": "D40",
+   "page": 11,
+   "text": "That future requires both theoretical clarity about the mechanisms of skill drift and practical commitment to the governance and design choices through which respo nsible augmentation can be achieved."
+  }
+ ],
+ "uncovered_units": [
+  "U3",
+  "U4"
+ ],
+ "numeric_claims": [
+  {
+   "claim_id": "C1",
+   "number": "η²p = 0.46",
+   "unit_id": "U1",
+   "from": "abstract",
+   "statement": "Productivity on knowledge work tasks: higher, with the largest short-term gains produced under full AI support conditions."
+  },
+  {
+   "claim_id": "C2",
+   "number": "η²p = 0.41",
+   "unit_id": "U2",
+   "from": "abstract",
+   "statement": "Output quality and error detection on knowledge work tasks: highest short-term quality gains but simultaneously the sharpest decline in error detection under full AI support conditions."
+  },
+  {
+   "claim_id": "d1/D7",
+   "number": "14",
+   "unit_id": "U3",
+   "from": "D7",
+   "statement": "Rakesh Dondapati, International Journal of Science, Engineering and Technology, 2026, 14:3 10 Third, the Calibration Failure theme and associated quantitative findings on metacognitive accuracy extend the Dunning -Kruger literature to the AI mediated performance context."
+  },
+  {
+   "claim_id": "d1/D7",
+   "number": "3",
+   "unit_id": "U3",
+   "from": "D7",
+   "statement": "Rakesh Dondapati, International Journal of Science, Engineering and Technology, 2026, 14:3 10 Third, the Calibration Failure theme and associated quantitative findings on metacognitive accuracy extend the Dunning -Kruger literature to the AI mediated performance context."
+  },
+  {
+   "claim_id": "d1/D7",
+   "number": "10",
+   "unit_id": "U3",
+   "from": "D7",
+   "statement": "Rakesh Dondapati, International Journal of Science, Engineering and Technology, 2026, 14:3 10 Third, the Calibration Failure theme and associated quantitative findings on metacognitive accuracy extend the Dunning -Kruger literature to the AI mediated performance context."
+  }
+ ],
+ "chains": [
+  {
+   "claim_id": "C1",
+   "number": "0.46",
+   "estimate_ids": [
+    "est_t3_c1_prod",
+    "est_t3_c2_prod",
+    "est_t3_c3_prod",
+    "est_t3_c4_prod"
+   ],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "The partial eta squared cannot be computed from the provided fields without sums of squares, standard deviations, or F-statistics.",
+   "unit_id": "U1",
+   "claimed_value": 0.46,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "C2",
+   "number": "0.41",
+   "estimate_ids": [
+    "est_t3_c1_qual",
+    "est_t3_c2_qual",
+    "est_t3_c3_qual",
+    "est_t3_c4_qual",
+    "est_t3_c1_err",
+    "est_t3_c2_err",
+    "est_t3_c3_err",
+    "est_t3_c4_err"
+   ],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "The partial eta squared cannot be computed from the provided fields without sums of squares, standard deviations, or F-statistics.",
+   "unit_id": "U2",
+   "claimed_value": 0.41,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "d1/D7",
+   "number": "14",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "The number refers to a journal volume in a citation and is not derived from the estimates.",
+   "unit_id": "U3",
+   "claimed_value": 14.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "d1/D7",
+   "number": "3",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "The number refers to a journal issue in a citation and is not derived from the estimates.",
+   "unit_id": "U3",
+   "claimed_value": 3.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "d1/D7",
+   "number": "10",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "The number refers to a journal page number in a citation and is not derived from the estimates.",
+   "unit_id": "U3",
+   "claimed_value": 10.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  }
+ ],
+ "decisions": [
+  {
+   "unit": "U1",
+   "claims": [
+    "C1",
+    "C4"
+   ],
+   "numeric_claims": [
+    "C1"
+   ],
+   "branch": "several claims, one numeric → prefer it → no chain",
+   "main": [
+    "est_t3_c1_prod",
+    "est_t3_c2_prod",
+    "est_t3_c3_prod",
+    "est_t3_c4_prod"
+   ],
+   "chain": "C1",
+   "note": ""
+  },
+  {
+   "unit": "U2",
+   "claims": [
+    "C2",
+    "C5"
+   ],
+   "numeric_claims": [
+    "C2"
+   ],
+   "branch": "several claims, one numeric → prefer it → no chain",
+   "main": [
+    "est_t3_c1_qual",
+    "est_t3_c2_qual",
+    "est_t3_c3_qual",
+    "est_t3_c4_qual",
+    "est_t3_c1_err",
+    "est_t3_c2_err",
+    "est_t3_c3_err",
+    "est_t3_c4_err"
+   ],
+   "chain": "C2",
+   "note": ""
+  },
+  {
+   "unit": "U3",
+   "claims": [
+    "d1"
+   ],
+   "numeric_claims": [],
+   "branch": "no abstract claim → the discussion's: one claim, not numeric → no number about it anywhere → results lead",
+   "main": [
+    "est_t2_cog",
+    "est_t2_meta",
+    "est_t2_eff"
+   ],
+   "chain": null,
+   "note": "the restatements carry no number about this unit",
+   "aggregate": [
+    "O_cog: Cognitive Load Index — Index from 0 to 10",
+    "O_meta: Metacognitive Accuracy — Index from 0 to 1"
+   ]
+  },
+  {
+   "unit": "U4",
+   "claims": [],
+   "numeric_claims": [],
+   "branch": "no claim in the abstract or the discussion → results lead",
+   "main": [
+    "est_t2_aoi",
+    "est_t3_c1_aoi",
+    "est_t3_c2_aoi",
+    "est_t3_c3_aoi",
+    "est_t3_c4_aoi"
+   ],
+   "chain": null,
+   "note": "no headline claim anywhere; the specification the results section leads with",
+   "aggregate": [
+    "O_aoi: AI Over-reliance Index — proportion of task decisions directly adopted from AI recommendations without modification, assessed through behavioral logging"
+   ]
+  }
+ ]
+}

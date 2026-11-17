@@ -376,8 +376,17 @@ if numeric_claims:
         parts.append(f"## claim {q['claim_id']} — number {q['number']} — unit {u['id']} ({FT_LABEL.get(u['category'], u['category'])}, task {u['task']})\n{q['statement']}\n"
                      + "\n".join(f"### estimand {eid}: {by_est[eid]['statement']} (subgroup {by_est[eid].get('subgroup')}; horizon {by_est[eid].get('horizon')})\n"
                                  + "\n".join(est_text(ests[x]) for x in u["estimates"] if ests[x]["estimand_id"] == eid) for eid in u["estimands"]))
-    user3 = f"Title: {title}\n\n" + "\n\n".join(parts)
-    chains = call(f"chain:{h8(CHAIN_PROMPT + user3)}", CHAIN_PROMPT, user3, CHAIN_SCHEMA, max_tokens=48000)["chains"]  # the chains of a paper with many claims and estimates overran the default
+    # one call, or several when the claims with their units' estimates would exceed the model's input (each claim is
+    # judged on its own unit, so a batch of claims is the same request in parts; 566 estimates overran the 1M-token input)
+    batches, batch, size = [], [], 0
+    for part in parts:
+        if batch and size + len(part) > 1_500_000:
+            batches.append(batch); batch, size = [], 0
+        batch.append(part); size += len(part)
+    batches.append(batch)
+    for b in batches:
+        user3 = f"Title: {title}\n\n" + "\n\n".join(b)
+        chains += call(f"chain:{h8(CHAIN_PROMPT + user3)}", CHAIN_PROMPT, user3, CHAIN_SCHEMA, max_tokens=48000)["chains"]  # a paper with many claims and estimates overran the default output
 
 OPS = {ast.Add: operator.add, ast.Sub: operator.sub, ast.Mult: operator.mul, ast.Div: operator.truediv, ast.Pow: operator.pow, ast.USub: operator.neg}
 import math

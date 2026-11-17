@@ -845,7 +845,10 @@ def write_imports(ids=None, blind=False, force=False, out_dir=None, evidence_onl
             issues_total += len(problems)
             if problems:
                 print(f"   {rid}: {len(problems)} validator issues, e.g. {problems[0]}")
-        (out_dir / f"{rid}.json").write_text(json.dumps(obj, indent=1, ensure_ascii=False), encoding="utf-8")
+        text = json.dumps(obj, indent=1, ensure_ascii=False).replace("\\u0000", "")   # a NUL in the PDF text (a minus sign, as a rule) is refused by the engine's database
+        if len(text.encode("utf-8")) > 1_000_000:                                      # the engine takes a form part of at most 1 MB
+            text = json.dumps(obj, ensure_ascii=False, separators=(",", ":")).replace("\\u0000", "")
+        (out_dir / f"{rid}.json").write_text(text, encoding="utf-8")
         src = PDF / f"{rid}.pdf"
         if src.exists():
             shutil.copyfile(src, out_dir / f"{rid}.pdf")

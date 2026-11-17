@@ -1,0 +1,4642 @@
+{
+ "record_id": "a57bcd6a998d",
+ "title": "Can AI help teachers? Experimental evidence on the effects of generative AI use and AI training on teachers’ lesson preparation",
+ "at": "2026-11-17 16:05",
+ "model": "gemini-3.1-pro-preview",
+ "usage": {
+  "input_tokens": 65267,
+  "output_tokens": 3904,
+  "thinking_tokens": 13644
+ },
+ "cost": 0.34111,
+ "tasks": [
+  {
+   "quote": "All teachers completed four incentivized tasks related to lesson preparation - crafting an introductory quiz, writing a course mail, extending a textbook exercise and creating text and transfer questions.",
+   "page": 4,
+   "task_id": "T1",
+   "name": "Lesson preparation tasks",
+   "description": "Teachers completed four incentivized tasks related to lesson preparation: crafting an introductory quiz, writing a course mail, extending a textbook exercise and creating text and transfer questions.",
+   "sample": "teachers from adult education",
+   "check": "page"
+  }
+ ],
+ "arms": [
+  {
+   "quote": "Using a between-subjects design, teachers were randomly assigned to one of three groups: (1) No access to ChatGPT,",
+   "page": 4,
+   "arm_id": "C",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Control (C)",
+   "is_reference": true,
+   "control_type": "no_ai_concurrent",
+   "treatment": "No access to ChatGPT",
+   "sample": "teachers from adult education",
+   "n": 67,
+   "n_quote": "Finally, N = 204 teachers completed all four experimental tasks (n = 67 (C), n = 65 (T1), n = 72 (T2)).",
+   "n_page": 9,
+   "check": "page",
+   "n_check": "page"
+  },
+  {
+   "quote": "Using a between-subjects design, teachers were randomly assigned to one of three groups: (1) No access to ChatGPT, (2) access to ChatGPT,",
+   "page": 4,
+   "arm_id": "C2",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "ChatGPT (T1)",
+   "is_reference": true,
+   "control_type": "other_ai",
+   "treatment": "access to ChatGPT",
+   "sample": "teachers from adult education",
+   "n": 65,
+   "n_quote": "Finally, N = 204 teachers completed all four experimental tasks (n = 67 (C), n = 65 (T1), n = 72 (T2)).",
+   "n_page": 9,
+   "check": "page",
+   "n_check": "page"
+  },
+  {
+   "quote": "Using a between-subjects design, teachers were randomly assigned to one of three groups: (1) No access to ChatGPT, (2) access to ChatGPT,",
+   "page": 4,
+   "arm_id": "T1",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "ChatGPT (T1)",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "access to ChatGPT",
+   "sample": "teachers from adult education",
+   "n": 65,
+   "n_quote": "Finally, N = 204 teachers completed all four experimental tasks (n = 67 (C), n = 65 (T1), n = 72 (T2)).",
+   "n_page": 9,
+   "check": "page",
+   "n_check": "page"
+  },
+  {
+   "quote": "and (3) access to ChatGPT with prior AI training.",
+   "page": 4,
+   "arm_id": "T2",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "ChatGPT + Training (T2)",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "access to ChatGPT with prior AI training",
+   "sample": "teachers from adult education",
+   "n": 72,
+   "n_quote": "Finally, N = 204 teachers completed all four experimental tasks (n = 67 (C), n = 65 (T1), n = 72 (T2)).",
+   "n_page": 9,
+   "check": "page",
+   "n_check": "page"
+  }
+ ],
+ "outcomes": [
+  {
+   "quote": "Table A1. Regressions of average quality per task (z-standardized) on treatment status.",
+   "page": 23,
+   "outcome_id": "O_qual_avg",
+   "measure": "Average quality per task",
+   "unit": "standard deviations",
+   "direction": "up",
+   "how_measured": "Blinded expert ratings based on a detailed set of criteria, then z-standardized.",
+   "finding_type": "productivity_quality",
+   "measure_kind": "rating",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Table A2. Regressions of total time on tasks (minutes) on treatment status.",
+   "page": 23,
+   "outcome_id": "O_time_total",
+   "measure": "Total time on tasks",
+   "unit": "minutes",
+   "direction": "down",
+   "how_measured": "Tracked in milliseconds by the experimental software from start to finish.",
+   "finding_type": "productivity_time",
+   "measure_kind": "duration",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Table A3. Regressions of quality (z-standardized) on treatment status: Task - Intro quiz.",
+   "page": 23,
+   "outcome_id": "O_qual_1",
+   "measure": "Quality: Task - Intro quiz",
+   "unit": "standard deviations",
+   "direction": "up",
+   "how_measured": "Blinded expert ratings based on a detailed set of criteria, then z-standardized.",
+   "finding_type": "productivity_quality",
+   "measure_kind": "rating",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Table A4. Regressions of quality (z-standardized) on treatment status: Task - Course mail.",
+   "page": 24,
+   "outcome_id": "O_qual_2",
+   "measure": "Quality: Task - Course mail",
+   "unit": "standard deviations",
+   "direction": "up",
+   "how_measured": "Blinded expert ratings based on a detailed set of criteria, then z-standardized.",
+   "finding_type": "productivity_quality",
+   "measure_kind": "rating",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Table A5. Regressions of quality (z-standardized) on treatment status: Task - Extended textbook exercise.",
+   "page": 24,
+   "outcome_id": "O_qual_3",
+   "measure": "Quality: Task - Extended textbook exercise",
+   "unit": "standard deviations",
+   "direction": "up",
+   "how_measured": "Blinded expert ratings based on a detailed set of criteria, then z-standardized.",
+   "finding_type": "productivity_quality",
+   "measure_kind": "rating",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Table A6. Regressions of quality (z-standardized) on treatment status: Task - Text & transfer questions.",
+   "page": 24,
+   "outcome_id": "O_qual_4",
+   "measure": "Quality: Task - Text & transfer questions",
+   "unit": "standard deviations",
+   "direction": "up",
+   "how_measured": "Blinded expert ratings based on a detailed set of criteria, then z-standardized.",
+   "finding_type": "productivity_quality",
+   "measure_kind": "rating",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Table A7. Regressions of time in minutes on treatment status: Task - Intro quiz.",
+   "page": 25,
+   "outcome_id": "O_time_1",
+   "measure": "Time: Task - Intro quiz",
+   "unit": "minutes",
+   "direction": "down",
+   "how_measured": "Tracked in milliseconds by the experimental software from start to finish.",
+   "finding_type": "productivity_time",
+   "measure_kind": "duration",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Table A8. Regressions of time in minutes on treatment status: Task - Course mail.",
+   "page": 25,
+   "outcome_id": "O_time_2",
+   "measure": "Time: Task - Course mail",
+   "unit": "minutes",
+   "direction": "down",
+   "how_measured": "Tracked in milliseconds by the experimental software from start to finish.",
+   "finding_type": "productivity_time",
+   "measure_kind": "duration",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Table A9. Regressions of time in minutes on treatment status: Task - Extended textbook exercise.",
+   "page": 25,
+   "outcome_id": "O_time_3",
+   "measure": "Time: Task - Extended textbook exercise",
+   "unit": "minutes",
+   "direction": "down",
+   "how_measured": "Tracked in milliseconds by the experimental software from start to finish.",
+   "finding_type": "productivity_time",
+   "measure_kind": "duration",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Table A10. Regressions of time in minutes on treatment status: Task - Text & transfer questions.",
+   "page": 26,
+   "outcome_id": "O_time_4",
+   "measure": "Time: Task - Text & transfer questions",
+   "unit": "minutes",
+   "direction": "down",
+   "how_measured": "Tracked in milliseconds by the experimental software from start to finish.",
+   "finding_type": "productivity_time",
+   "measure_kind": "duration",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "(1) average words per prompt and task, calculated from the recorded prompt strings;",
+   "page": 19,
+   "outcome_id": "O_prompt_words",
+   "measure": "Average words per prompt and task",
+   "unit": "words",
+   "direction": "neutral",
+   "how_measured": "Calculated from the recorded prompt strings.",
+   "finding_type": "adoption_usage",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "(2) average number of prompts per task ;",
+   "page": 19,
+   "outcome_id": "O_prompt_count",
+   "measure": "Average number of prompts per task",
+   "unit": "count",
+   "direction": "neutral",
+   "how_measured": "Recorded by the experimental software.",
+   "finding_type": "adoption_usage",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "(3) average number of open chats per task;",
+   "page": 19,
+   "outcome_id": "O_prompt_chats",
+   "measure": "Average number of open chats per task",
+   "unit": "count",
+   "direction": "neutral",
+   "how_measured": "Recorded by the experimental software.",
+   "finding_type": "adoption_usage",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "(4) TF-IDF cosine similarity between prompts and the task description, quantifying the lexical similarity between written prompts and the task instruction.",
+   "page": 19,
+   "outcome_id": "O_prompt_sim_desc",
+   "measure": "TF-IDF cosine similarity between prompts and task description",
+   "unit": "index",
+   "direction": "neutral",
+   "how_measured": "Calculated in Python quantifying the lexical similarity between written prompts and the task instruction.",
+   "finding_type": "adoption_usage",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "(5) TF-IDF cosine similarity between ChatGPT outputs and teachers’ submitted answers, indicating the extent to which generated outputs were retained versus refined/post-curated by teachers.",
+   "page": 19,
+   "outcome_id": "O_prompt_sim_out",
+   "measure": "TF-IDF cosine similarity between ChatGPT outputs and teachers' submitted answers",
+   "unit": "index",
+   "direction": "neutral",
+   "how_measured": "Calculated in Python indicating the lexical similarity between texts.",
+   "finding_type": "adoption_usage",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  }
+ ],
+ "estimands": [
+  {
+   "quote": "The analyses estimate average treatment effects for all treatment conditions. We therefore compare T1 with C, T2 with C as well as T2 with T1.",
+   "page": 15,
+   "estimand_id": "E_qual_avg_T1_C",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_qual_avg",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3",
+    "Figure 2",
+    "Table A1"
+   ],
+   "statement": "In Lesson preparation tasks, ChatGPT (T1) versus Control (C) on Average quality per task.",
+   "check": "page"
+  },
+  {
+   "quote": "The analyses estimate average treatment effects for all treatment conditions. We therefore compare T1 with C, T2 with C as well as T2 with T1.",
+   "page": 15,
+   "estimand_id": "E_qual_avg_T2_C",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O_qual_avg",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3",
+    "Figure 2",
+    "Table A1"
+   ],
+   "statement": "In Lesson preparation tasks, ChatGPT + Training (T2) versus Control (C) on Average quality per task.",
+   "check": "page"
+  },
+  {
+   "quote": "The analyses estimate average treatment effects for all treatment conditions. We therefore compare T1 with C, T2 with C as well as T2 with T1.",
+   "page": 15,
+   "estimand_id": "E_qual_avg_T2_T1",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O_qual_avg",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": "ai_training_vs_no_training",
+   "exhibits": [
+    "Table 3",
+    "Figure 2",
+    "Table A1"
+   ],
+   "statement": "In Lesson preparation tasks, ChatGPT + Training (T2) versus ChatGPT (T1) on Average quality per task.",
+   "check": "page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "The analyses estimate average treatment effects for all treatment conditions. We therefore compare T1 with C, T2 with C as well as T2 with T1.",
+   "page": 15,
+   "estimand_id": "E_time_total_T1_C",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_time_total",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4",
+    "Figure 2",
+    "Table A2"
+   ],
+   "statement": "In Lesson preparation tasks, ChatGPT (T1) versus Control (C) on Total time on tasks.",
+   "check": "page"
+  },
+  {
+   "quote": "The analyses estimate average treatment effects for all treatment conditions. We therefore compare T1 with C, T2 with C as well as T2 with T1.",
+   "page": 15,
+   "estimand_id": "E_time_total_T2_C",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O_time_total",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4",
+    "Figure 2",
+    "Table A2"
+   ],
+   "statement": "In Lesson preparation tasks, ChatGPT + Training (T2) versus Control (C) on Total time on tasks.",
+   "check": "page"
+  },
+  {
+   "quote": "The analyses estimate average treatment effects for all treatment conditions. We therefore compare T1 with C, T2 with C as well as T2 with T1.",
+   "page": 15,
+   "estimand_id": "E_time_total_T2_T1",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O_time_total",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": "ai_training_vs_no_training",
+   "exhibits": [
+    "Table 4",
+    "Figure 2",
+    "Table A2"
+   ],
+   "statement": "In Lesson preparation tasks, ChatGPT + Training (T2) versus ChatGPT (T1) on Total time on tasks.",
+   "check": "page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "The analyses estimate average treatment effects for all treatment conditions. We therefore compare T1 with C, T2 with C as well as T2 with T1.",
+   "page": 15,
+   "estimand_id": "E_qual_1_T1_C",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_qual_1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3",
+    "Figure 3",
+    "Table A3"
+   ],
+   "statement": "In Lesson preparation tasks, ChatGPT (T1) versus Control (C) on Quality: Task - Intro quiz.",
+   "check": "page"
+  },
+  {
+   "quote": "The analyses estimate average treatment effects for all treatment conditions. We therefore compare T1 with C, T2 with C as well as T2 with T1.",
+   "page": 15,
+   "estimand_id": "E_qual_1_T2_C",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O_qual_1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3",
+    "Figure 3",
+    "Table A3"
+   ],
+   "statement": "In Lesson preparation tasks, ChatGPT + Training (T2) versus Control (C) on Quality: Task - Intro quiz.",
+   "check": "page"
+  },
+  {
+   "quote": "The analyses estimate average treatment effects for all treatment conditions. We therefore compare T1 with C, T2 with C as well as T2 with T1.",
+   "page": 15,
+   "estimand_id": "E_qual_1_T2_T1",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O_qual_1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": "ai_training_vs_no_training",
+   "exhibits": [
+    "Table 3",
+    "Figure 3",
+    "Table A3"
+   ],
+   "statement": "In Lesson preparation tasks, ChatGPT + Training (T2) versus ChatGPT (T1) on Quality: Task - Intro quiz.",
+   "check": "page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "The analyses estimate average treatment effects for all treatment conditions. We therefore compare T1 with C, T2 with C as well as T2 with T1.",
+   "page": 15,
+   "estimand_id": "E_qual_2_T1_C",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_qual_2",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3",
+    "Figure 3",
+    "Table A4"
+   ],
+   "statement": "In Lesson preparation tasks, ChatGPT (T1) versus Control (C) on Quality: Task - Course mail.",
+   "check": "page"
+  },
+  {
+   "quote": "The analyses estimate average treatment effects for all treatment conditions. We therefore compare T1 with C, T2 with C as well as T2 with T1.",
+   "page": 15,
+   "estimand_id": "E_qual_2_T2_C",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O_qual_2",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3",
+    "Figure 3",
+    "Table A4"
+   ],
+   "statement": "In Lesson preparation tasks, ChatGPT + Training (T2) versus Control (C) on Quality: Task - Course mail.",
+   "check": "page"
+  },
+  {
+   "quote": "The analyses estimate average treatment effects for all treatment conditions. We therefore compare T1 with C, T2 with C as well as T2 with T1.",
+   "page": 15,
+   "estimand_id": "E_qual_2_T2_T1",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O_qual_2",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": "ai_training_vs_no_training",
+   "exhibits": [
+    "Table 3",
+    "Figure 3",
+    "Table A4"
+   ],
+   "statement": "In Lesson preparation tasks, ChatGPT + Training (T2) versus ChatGPT (T1) on Quality: Task - Course mail.",
+   "check": "page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "The analyses estimate average treatment effects for all treatment conditions. We therefore compare T1 with C, T2 with C as well as T2 with T1.",
+   "page": 15,
+   "estimand_id": "E_qual_3_T1_C",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_qual_3",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3",
+    "Figure 3",
+    "Table A5"
+   ],
+   "statement": "In Lesson preparation tasks, ChatGPT (T1) versus Control (C) on Quality: Task - Extended textbook exercise.",
+   "check": "page"
+  },
+  {
+   "quote": "The analyses estimate average treatment effects for all treatment conditions. We therefore compare T1 with C, T2 with C as well as T2 with T1.",
+   "page": 15,
+   "estimand_id": "E_qual_3_T2_C",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O_qual_3",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3",
+    "Figure 3",
+    "Table A5"
+   ],
+   "statement": "In Lesson preparation tasks, ChatGPT + Training (T2) versus Control (C) on Quality: Task - Extended textbook exercise.",
+   "check": "page"
+  },
+  {
+   "quote": "The analyses estimate average treatment effects for all treatment conditions. We therefore compare T1 with C, T2 with C as well as T2 with T1.",
+   "page": 15,
+   "estimand_id": "E_qual_3_T2_T1",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O_qual_3",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": "ai_training_vs_no_training",
+   "exhibits": [
+    "Table 3",
+    "Figure 3",
+    "Table A5"
+   ],
+   "statement": "In Lesson preparation tasks, ChatGPT + Training (T2) versus ChatGPT (T1) on Quality: Task - Extended textbook exercise.",
+   "check": "page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "The analyses estimate average treatment effects for all treatment conditions. We therefore compare T1 with C, T2 with C as well as T2 with T1.",
+   "page": 15,
+   "estimand_id": "E_qual_4_T1_C",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_qual_4",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3",
+    "Figure 3",
+    "Table A6"
+   ],
+   "statement": "In Lesson preparation tasks, ChatGPT (T1) versus Control (C) on Quality: Task - Text & transfer questions.",
+   "check": "page"
+  },
+  {
+   "quote": "The analyses estimate average treatment effects for all treatment conditions. We therefore compare T1 with C, T2 with C as well as T2 with T1.",
+   "page": 15,
+   "estimand_id": "E_qual_4_T2_C",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O_qual_4",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3",
+    "Figure 3",
+    "Table A6"
+   ],
+   "statement": "In Lesson preparation tasks, ChatGPT + Training (T2) versus Control (C) on Quality: Task - Text & transfer questions.",
+   "check": "page"
+  },
+  {
+   "quote": "The analyses estimate average treatment effects for all treatment conditions. We therefore compare T1 with C, T2 with C as well as T2 with T1.",
+   "page": 15,
+   "estimand_id": "E_qual_4_T2_T1",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O_qual_4",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": "ai_training_vs_no_training",
+   "exhibits": [
+    "Table 3",
+    "Figure 3",
+    "Table A6"
+   ],
+   "statement": "In Lesson preparation tasks, ChatGPT + Training (T2) versus ChatGPT (T1) on Quality: Task - Text & transfer questions.",
+   "check": "page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "The analyses estimate average treatment effects for all treatment conditions. We therefore compare T1 with C, T2 with C as well as T2 with T1.",
+   "page": 15,
+   "estimand_id": "E_time_1_T1_C",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_time_1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4",
+    "Figure 4",
+    "Table A7"
+   ],
+   "statement": "In Lesson preparation tasks, ChatGPT (T1) versus Control (C) on Time: Task - Intro quiz.",
+   "check": "page"
+  },
+  {
+   "quote": "The analyses estimate average treatment effects for all treatment conditions. We therefore compare T1 with C, T2 with C as well as T2 with T1.",
+   "page": 15,
+   "estimand_id": "E_time_1_T2_C",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O_time_1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4",
+    "Figure 4",
+    "Table A7"
+   ],
+   "statement": "In Lesson preparation tasks, ChatGPT + Training (T2) versus Control (C) on Time: Task - Intro quiz.",
+   "check": "page"
+  },
+  {
+   "quote": "The analyses estimate average treatment effects for all treatment conditions. We therefore compare T1 with C, T2 with C as well as T2 with T1.",
+   "page": 15,
+   "estimand_id": "E_time_1_T2_T1",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O_time_1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": "ai_training_vs_no_training",
+   "exhibits": [
+    "Table 4",
+    "Figure 4",
+    "Table A7"
+   ],
+   "statement": "In Lesson preparation tasks, ChatGPT + Training (T2) versus ChatGPT (T1) on Time: Task - Intro quiz.",
+   "check": "page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "The analyses estimate average treatment effects for all treatment conditions. We therefore compare T1 with C, T2 with C as well as T2 with T1.",
+   "page": 15,
+   "estimand_id": "E_time_2_T1_C",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_time_2",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4",
+    "Figure 4",
+    "Table A8"
+   ],
+   "statement": "In Lesson preparation tasks, ChatGPT (T1) versus Control (C) on Time: Task - Course mail.",
+   "check": "page"
+  },
+  {
+   "quote": "The analyses estimate average treatment effects for all treatment conditions. We therefore compare T1 with C, T2 with C as well as T2 with T1.",
+   "page": 15,
+   "estimand_id": "E_time_2_T2_C",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O_time_2",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4",
+    "Figure 4",
+    "Table A8"
+   ],
+   "statement": "In Lesson preparation tasks, ChatGPT + Training (T2) versus Control (C) on Time: Task - Course mail.",
+   "check": "page"
+  },
+  {
+   "quote": "The analyses estimate average treatment effects for all treatment conditions. We therefore compare T1 with C, T2 with C as well as T2 with T1.",
+   "page": 15,
+   "estimand_id": "E_time_2_T2_T1",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O_time_2",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": "ai_training_vs_no_training",
+   "exhibits": [
+    "Table 4",
+    "Figure 4",
+    "Table A8"
+   ],
+   "statement": "In Lesson preparation tasks, ChatGPT + Training (T2) versus ChatGPT (T1) on Time: Task - Course mail.",
+   "check": "page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "The analyses estimate average treatment effects for all treatment conditions. We therefore compare T1 with C, T2 with C as well as T2 with T1.",
+   "page": 15,
+   "estimand_id": "E_time_3_T1_C",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_time_3",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4",
+    "Figure 4",
+    "Table A9"
+   ],
+   "statement": "In Lesson preparation tasks, ChatGPT (T1) versus Control (C) on Time: Task - Extended textbook exercise.",
+   "check": "page"
+  },
+  {
+   "quote": "The analyses estimate average treatment effects for all treatment conditions. We therefore compare T1 with C, T2 with C as well as T2 with T1.",
+   "page": 15,
+   "estimand_id": "E_time_3_T2_C",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O_time_3",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4",
+    "Figure 4",
+    "Table A9"
+   ],
+   "statement": "In Lesson preparation tasks, ChatGPT + Training (T2) versus Control (C) on Time: Task - Extended textbook exercise.",
+   "check": "page"
+  },
+  {
+   "quote": "The analyses estimate average treatment effects for all treatment conditions. We therefore compare T1 with C, T2 with C as well as T2 with T1.",
+   "page": 15,
+   "estimand_id": "E_time_3_T2_T1",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O_time_3",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": "ai_training_vs_no_training",
+   "exhibits": [
+    "Table 4",
+    "Figure 4",
+    "Table A9"
+   ],
+   "statement": "In Lesson preparation tasks, ChatGPT + Training (T2) versus ChatGPT (T1) on Time: Task - Extended textbook exercise.",
+   "check": "page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "The analyses estimate average treatment effects for all treatment conditions. We therefore compare T1 with C, T2 with C as well as T2 with T1.",
+   "page": 15,
+   "estimand_id": "E_time_4_T1_C",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_time_4",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4",
+    "Figure 4",
+    "Table A10"
+   ],
+   "statement": "In Lesson preparation tasks, ChatGPT (T1) versus Control (C) on Time: Task - Text & transfer questions.",
+   "check": "page"
+  },
+  {
+   "quote": "The analyses estimate average treatment effects for all treatment conditions. We therefore compare T1 with C, T2 with C as well as T2 with T1.",
+   "page": 15,
+   "estimand_id": "E_time_4_T2_C",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O_time_4",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4",
+    "Figure 4",
+    "Table A10"
+   ],
+   "statement": "In Lesson preparation tasks, ChatGPT + Training (T2) versus Control (C) on Time: Task - Text & transfer questions.",
+   "check": "page"
+  },
+  {
+   "quote": "The analyses estimate average treatment effects for all treatment conditions. We therefore compare T1 with C, T2 with C as well as T2 with T1.",
+   "page": 15,
+   "estimand_id": "E_time_4_T2_T1",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O_time_4",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": "ai_training_vs_no_training",
+   "exhibits": [
+    "Table 4",
+    "Figure 4",
+    "Table A10"
+   ],
+   "statement": "In Lesson preparation tasks, ChatGPT + Training (T2) versus ChatGPT (T1) on Time: Task - Text & transfer questions.",
+   "check": "page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "We used bivariate linear regression to compare all five metrics of trained (T2) and untrained teachers (T1).",
+   "page": 19,
+   "estimand_id": "E_prompt_words_T2_T1",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O_prompt_words",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": "ai_training_vs_no_training",
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "In Lesson preparation tasks, ChatGPT + Training (T2) versus ChatGPT (T1) on Average words per prompt and task.",
+   "check": "page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "We used bivariate linear regression to compare all five metrics of trained (T2) and untrained teachers (T1).",
+   "page": 19,
+   "estimand_id": "E_prompt_count_T2_T1",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O_prompt_count",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": "ai_training_vs_no_training",
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "In Lesson preparation tasks, ChatGPT + Training (T2) versus ChatGPT (T1) on Average number of prompts per task.",
+   "check": "page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "We used bivariate linear regression to compare all five metrics of trained (T2) and untrained teachers (T1).",
+   "page": 19,
+   "estimand_id": "E_prompt_chats_T2_T1",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O_prompt_chats",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": "ai_training_vs_no_training",
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "In Lesson preparation tasks, ChatGPT + Training (T2) versus ChatGPT (T1) on Average number of open chats per task.",
+   "check": "page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "We used bivariate linear regression to compare all five metrics of trained (T2) and untrained teachers (T1).",
+   "page": 19,
+   "estimand_id": "E_prompt_sim_desc_T2_T1",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O_prompt_sim_desc",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": "ai_training_vs_no_training",
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "In Lesson preparation tasks, ChatGPT + Training (T2) versus ChatGPT (T1) on TF-IDF cosine similarity between prompts and task description.",
+   "check": "page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "We used bivariate linear regression to compare all five metrics of trained (T2) and untrained teachers (T1).",
+   "page": 19,
+   "estimand_id": "E_prompt_sim_out_T2_T1",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O_prompt_sim_out",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": "ai_training_vs_no_training",
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "In Lesson preparation tasks, ChatGPT + Training (T2) versus ChatGPT (T1) on TF-IDF cosine similarity between ChatGPT outputs and teachers' submitted answers.",
+   "check": "page",
+   "contrast_type_model": "other"
+  }
+ ],
+ "estimates": [
+  {
+   "estimate_id": "est_qual_avg_T1_C_main",
+   "estimand_id": "E_qual_avg_T1_C",
+   "role": "main",
+   "why_role": "The text highlights the Lasso estimates as the primary findings.",
+   "source": {
+    "exhibit": "Table A1",
+    "panel": null,
+    "column": "Lasso - C as ref",
+    "row": "ChatGPT (T1)",
+    "page": 23
+   },
+   "specification": "Lasso regression",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 204,
+   "effect_reported": "0.368 **",
+   "effect_value": 0.368,
+   "effect_type": "regression_coefficient",
+   "effect_units": "standard deviations",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": 0.002,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.368 **",
+   "se_cell_as_printed": "0.002",
+   "sign_as_printed": "effect_of_ai",
+   "quote": "ChatGPT (T1) | 0.368 **",
+   "page": 23,
+   "text_quote": "indicated by a 0.37 standard deviation increase in average task quality",
+   "text_page": 15,
+   "check": "table_cells",
+   "text_check": "page"
+  },
+  {
+   "estimate_id": "est_qual_avg_T2_C_main",
+   "estimand_id": "E_qual_avg_T2_C",
+   "role": "main",
+   "why_role": "The text highlights the Lasso estimates as the primary findings.",
+   "source": {
+    "exhibit": "Table A1",
+    "panel": null,
+    "column": "Lasso - C as ref",
+    "row": "ChatGPT + Training (T2)",
+    "page": 23
+   },
+   "specification": "Lasso regression",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 204,
+   "effect_reported": "0.418 ***",
+   "effect_value": 0.418,
+   "effect_type": "regression_coefficient",
+   "effect_units": "standard deviations",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": 0.001,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.418 ***",
+   "se_cell_as_printed": "0.001",
+   "sign_as_printed": "effect_of_ai",
+   "quote": "ChatGPT + Training (T2) 0.481 *** 0.418",
+   "page": 23,
+   "text_quote": "evident by an even stronger increase of 0.42 standard deviations.",
+   "text_page": 15,
+   "model_quote": "ChatGPT + Training (T2) | 0.418 ***",
+   "check": "snapped",
+   "text_check": "page"
+  },
+  {
+   "estimate_id": "est_qual_avg_T2_T1_main",
+   "estimand_id": "E_qual_avg_T2_T1",
+   "role": "main",
+   "why_role": "The text highlights the Lasso estimates as the primary findings.",
+   "source": {
+    "exhibit": "Table A1",
+    "panel": null,
+    "column": "Lasso - T1 as ref",
+    "row": "ChatGPT + Training (T2)",
+    "page": 23
+   },
+   "specification": "Lasso regression",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 204,
+   "effect_reported": "0.050",
+   "effect_value": 0.05,
+   "effect_type": "regression_coefficient",
+   "effect_units": "standard deviations",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": 0.689,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.050",
+   "se_cell_as_printed": "0.689",
+   "sign_as_printed": "effect_of_ai",
+   "quote": "ChatGPT + Training (T2) 0.481 *** 0.418 *** 0",
+   "page": 23,
+   "text_quote": "indicated by a small difference in task quality of 0.05 standard deviations.",
+   "text_page": 15,
+   "model_quote": "ChatGPT + Training (T2) | 0.050",
+   "check": "snapped",
+   "text_check": "page"
+  },
+  {
+   "estimate_id": "est_time_total_T1_C_main",
+   "estimand_id": "E_time_total_T1_C",
+   "role": "main",
+   "why_role": "The text highlights the Lasso estimates as the primary findings.",
+   "source": {
+    "exhibit": "Table A2",
+    "panel": null,
+    "column": "Lasso - C as ref",
+    "row": "ChatGPT (T1)",
+    "page": 23
+   },
+   "specification": "Lasso regression",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 204,
+   "effect_reported": "-34.266 ***",
+   "effect_value": -34.266,
+   "effect_type": "regression_coefficient",
+   "effect_units": "minutes",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": 0.0,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "-34.266 ***",
+   "se_cell_as_printed": "0.000",
+   "sign_as_printed": "effect_of_ai",
+   "quote": "ChatGPT (T1) | -34.266 ***",
+   "page": 23,
+   "text_quote": "teachers with access to ChatGPT (T1) needed on average 34.27 minutes less (p<0.01).",
+   "text_page": 15,
+   "check": "table_cells",
+   "text_check": "page"
+  },
+  {
+   "estimate_id": "est_time_total_T2_C_main",
+   "estimand_id": "E_time_total_T2_C",
+   "role": "main",
+   "why_role": "The text highlights the Lasso estimates as the primary findings.",
+   "source": {
+    "exhibit": "Table A2",
+    "panel": null,
+    "column": "Lasso - C as ref",
+    "row": "ChatGPT + Training (T2)",
+    "page": 23
+   },
+   "specification": "Lasso regression",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 204,
+   "effect_reported": "-47.370 ***",
+   "effect_value": -47.37,
+   "effect_type": "regression_coefficient",
+   "effect_units": "minutes",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": 0.0,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "-47.370 ***",
+   "se_cell_as_printed": "0.000",
+   "sign_as_printed": "effect_of_ai",
+   "quote": "ChatGPT + Training (T2) -47.256 *** -47.370",
+   "page": 23,
+   "text_quote": "spend 47.37 minutes less on all tasks compared to the control group",
+   "text_page": 15,
+   "model_quote": "ChatGPT + Training (T2) | -47.370 ***",
+   "check": "snapped",
+   "text_check": "page"
+  },
+  {
+   "estimate_id": "est_time_total_T2_T1_main",
+   "estimand_id": "E_time_total_T2_T1",
+   "role": "main",
+   "why_role": "The text highlights the Lasso estimates as the primary findings.",
+   "source": {
+    "exhibit": "Table A2",
+    "panel": null,
+    "column": "Lasso - T1 as ref",
+    "row": "ChatGPT + Training (T2)",
+    "page": 23
+   },
+   "specification": "Lasso regression",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 204,
+   "effect_reported": "-13.104 *",
+   "effect_value": -13.104,
+   "effect_type": "regression_coefficient",
+   "effect_units": "minutes",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": 0.014,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "-13.104 *",
+   "se_cell_as_printed": "0.014",
+   "sign_as_printed": "effect_of_ai",
+   "quote": "ChatGPT + Training (T2) 0.481 *** 0.418",
+   "page": 23,
+   "text_quote": "needed 13.10 minutes less than untrained teachers (T1)",
+   "text_page": 15,
+   "model_quote": "ChatGPT + Training (T2) | -13.104 *",
+   "check": "snapped",
+   "text_check": "page"
+  },
+  {
+   "estimate_id": "est_qual_1_T1_C_main",
+   "estimand_id": "E_qual_1_T1_C",
+   "role": "main",
+   "why_role": "The text highlights the Lasso estimates as the primary findings.",
+   "source": {
+    "exhibit": "Table A3",
+    "panel": null,
+    "column": "Lasso - C as ref",
+    "row": "ChatGPT (T1)",
+    "page": 23
+   },
+   "specification": "Lasso regression",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 204,
+   "effect_reported": "0.041",
+   "effect_value": 0.041,
+   "effect_type": "regression_coefficient",
+   "effect_units": "standard deviations",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": 0.811,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.041",
+   "se_cell_as_printed": "0.811",
+   "sign_as_printed": "effect_of_ai",
+   "quote": "ChatGPT (T1) | 0.041",
+   "page": 23,
+   "text_quote": null,
+   "text_page": null,
+   "check": "table_cells"
+  },
+  {
+   "estimate_id": "est_qual_1_T2_C_main",
+   "estimand_id": "E_qual_1_T2_C",
+   "role": "main",
+   "why_role": "The text highlights the Lasso estimates as the primary findings.",
+   "source": {
+    "exhibit": "Table A3",
+    "panel": null,
+    "column": "Lasso - C as ref",
+    "row": "ChatGPT + Training (T2)",
+    "page": 23
+   },
+   "specification": "Lasso regression",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 204,
+   "effect_reported": "0.199",
+   "effect_value": 0.199,
+   "effect_type": "regression_coefficient",
+   "effect_units": "standard deviations",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": 0.219,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.199",
+   "se_cell_as_printed": "0.219",
+   "sign_as_printed": "effect_of_ai",
+   "quote": "ChatGPT + Training (T2) 0.481",
+   "page": 23,
+   "text_quote": null,
+   "text_page": null,
+   "model_quote": "ChatGPT + Training (T2) | 0.199",
+   "check": "snapped"
+  },
+  {
+   "estimate_id": "est_qual_1_T2_T1_main",
+   "estimand_id": "E_qual_1_T2_T1",
+   "role": "main",
+   "why_role": "The text highlights the Lasso estimates as the primary findings.",
+   "source": {
+    "exhibit": "Table A3",
+    "panel": null,
+    "column": "Lasso - T1 as ref",
+    "row": "ChatGPT + Training (T2)",
+    "page": 23
+   },
+   "specification": "Lasso regression",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 204,
+   "effect_reported": "0.157",
+   "effect_value": 0.157,
+   "effect_type": "regression_coefficient",
+   "effect_units": "standard deviations",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": 0.337,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.157",
+   "se_cell_as_printed": "0.337",
+   "sign_as_printed": "effect_of_ai",
+   "quote": "ChatGPT + Training (T2) 0.481",
+   "page": 23,
+   "text_quote": null,
+   "text_page": null,
+   "model_quote": "ChatGPT + Training (T2) | 0.157",
+   "check": "snapped"
+  },
+  {
+   "estimate_id": "est_qual_2_T1_C_main",
+   "estimand_id": "E_qual_2_T1_C",
+   "role": "main",
+   "why_role": "The text highlights the Lasso estimates as the primary findings.",
+   "source": {
+    "exhibit": "Table A4",
+    "panel": null,
+    "column": "Lasso - C as ref",
+    "row": "ChatGPT (T1)",
+    "page": 24
+   },
+   "specification": "Lasso regression",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 204,
+   "effect_reported": "0.549 ***",
+   "effect_value": 0.549,
+   "effect_type": "regression_coefficient",
+   "effect_units": "standard deviations",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": 0.0,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.549 ***",
+   "se_cell_as_printed": "0.000",
+   "sign_as_printed": "effect_of_ai",
+   "quote": "ChatGPT (T1) | 0.549 ***",
+   "page": 24,
+   "text_quote": null,
+   "text_page": null,
+   "check": "table_cells"
+  },
+  {
+   "estimate_id": "est_qual_2_T2_C_main",
+   "estimand_id": "E_qual_2_T2_C",
+   "role": "main",
+   "why_role": "The text highlights the Lasso estimates as the primary findings.",
+   "source": {
+    "exhibit": "Table A4",
+    "panel": null,
+    "column": "Lasso - C as ref",
+    "row": "ChatGPT + Training (T2)",
+    "page": 24
+   },
+   "specification": "Lasso regression",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 204,
+   "effect_reported": "0.606 ***",
+   "effect_value": 0.606,
+   "effect_type": "regression_coefficient",
+   "effect_units": "standard deviations",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": 0.0,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.606 ***",
+   "se_cell_as_printed": "0.000",
+   "sign_as_printed": "effect_of_ai",
+   "quote": "ChatGPT + Training (T2) 0.618 *** 0.606",
+   "page": 24,
+   "text_quote": null,
+   "text_page": null,
+   "model_quote": "ChatGPT + Training (T2) | 0.606 ***",
+   "check": "snapped"
+  },
+  {
+   "estimate_id": "est_qual_2_T2_T1_main",
+   "estimand_id": "E_qual_2_T2_T1",
+   "role": "main",
+   "why_role": "The text highlights the Lasso estimates as the primary findings.",
+   "source": {
+    "exhibit": "Table A4",
+    "panel": null,
+    "column": "Lasso - T1 as ref",
+    "row": "ChatGPT + Training (T2)",
+    "page": 24
+   },
+   "specification": "Lasso regression",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 204,
+   "effect_reported": "0.057",
+   "effect_value": 0.057,
+   "effect_type": "regression_coefficient",
+   "effect_units": "standard deviations",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": 0.716,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.057",
+   "se_cell_as_printed": "0.716",
+   "sign_as_printed": "effect_of_ai",
+   "quote": "ChatGPT + Training (T2) 0.618 *** 0",
+   "page": 24,
+   "text_quote": null,
+   "text_page": null,
+   "model_quote": "ChatGPT + Training (T2) | 0.057",
+   "check": "snapped"
+  },
+  {
+   "estimate_id": "est_qual_3_T1_C_main",
+   "estimand_id": "E_qual_3_T1_C",
+   "role": "main",
+   "why_role": "The text highlights the Lasso estimates as the primary findings.",
+   "source": {
+    "exhibit": "Table A5",
+    "panel": null,
+    "column": "Lasso - C as ref",
+    "row": "ChatGPT (T1)",
+    "page": 24
+   },
+   "specification": "Lasso regression",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 204,
+   "effect_reported": "0.047",
+   "effect_value": 0.047,
+   "effect_type": "regression_coefficient",
+   "effect_units": "standard deviations",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": 0.788,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.047",
+   "se_cell_as_printed": "0.788",
+   "sign_as_printed": "effect_of_ai",
+   "quote": "ChatGPT (T1) | 0.047",
+   "page": 24,
+   "text_quote": null,
+   "text_page": null,
+   "check": "table_cells"
+  },
+  {
+   "estimate_id": "est_qual_3_T2_C_main",
+   "estimand_id": "E_qual_3_T2_C",
+   "role": "main",
+   "why_role": "The text highlights the Lasso estimates as the primary findings.",
+   "source": {
+    "exhibit": "Table A5",
+    "panel": null,
+    "column": "Lasso - C as ref",
+    "row": "ChatGPT + Training (T2)",
+    "page": 24
+   },
+   "specification": "Lasso regression",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 204,
+   "effect_reported": "0.221",
+   "effect_value": 0.221,
+   "effect_type": "regression_coefficient",
+   "effect_units": "standard deviations",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": 0.183,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.221",
+   "se_cell_as_printed": "0.183",
+   "sign_as_printed": "effect_of_ai",
+   "quote": "ChatGPT + Training (T2) 0.618",
+   "page": 24,
+   "text_quote": null,
+   "text_page": null,
+   "model_quote": "ChatGPT + Training (T2) | 0.221",
+   "check": "snapped"
+  },
+  {
+   "estimate_id": "est_qual_3_T2_T1_main",
+   "estimand_id": "E_qual_3_T2_T1",
+   "role": "main",
+   "why_role": "The text highlights the Lasso estimates as the primary findings.",
+   "source": {
+    "exhibit": "Table A5",
+    "panel": null,
+    "column": "Lasso - T1 as ref",
+    "row": "ChatGPT + Training (T2)",
+    "page": 24
+   },
+   "specification": "Lasso regression",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 204,
+   "effect_reported": "0.174",
+   "effect_value": 0.174,
+   "effect_type": "regression_coefficient",
+   "effect_units": "standard deviations",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": 0.279,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.174",
+   "se_cell_as_printed": "0.279",
+   "sign_as_printed": "effect_of_ai",
+   "quote": "ChatGPT + Training (T2) 0.167",
+   "page": 24,
+   "text_quote": null,
+   "text_page": null,
+   "model_quote": "ChatGPT + Training (T2) | 0.174",
+   "check": "snapped"
+  },
+  {
+   "estimate_id": "est_qual_4_T1_C_main",
+   "estimand_id": "E_qual_4_T1_C",
+   "role": "main",
+   "why_role": "The text highlights the Lasso estimates as the primary findings.",
+   "source": {
+    "exhibit": "Table A6",
+    "panel": null,
+    "column": "Lasso - C as ref",
+    "row": "ChatGPT (T1)",
+    "page": 24
+   },
+   "specification": "Lasso regression",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 204,
+   "effect_reported": "0.869 ***",
+   "effect_value": 0.869,
+   "effect_type": "regression_coefficient",
+   "effect_units": "standard deviations",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": 0.0,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.869 ***",
+   "se_cell_as_printed": "0.000",
+   "sign_as_printed": "effect_of_ai",
+   "quote": "ChatGPT (T1) | 0.869 ***",
+   "page": 24,
+   "text_quote": null,
+   "text_page": null,
+   "check": "table_cells"
+  },
+  {
+   "estimate_id": "est_qual_4_T2_C_main",
+   "estimand_id": "E_qual_4_T2_C",
+   "role": "main",
+   "why_role": "The text highlights the Lasso estimates as the primary findings.",
+   "source": {
+    "exhibit": "Table A6",
+    "panel": null,
+    "column": "Lasso - C as ref",
+    "row": "ChatGPT + Training (T2)",
+    "page": 24
+   },
+   "specification": "Lasso regression",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 204,
+   "effect_reported": "0.871 ***",
+   "effect_value": 0.871,
+   "effect_type": "regression_coefficient",
+   "effect_units": "standard deviations",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": 0.0,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.871 ***",
+   "se_cell_as_printed": "0.000",
+   "sign_as_printed": "effect_of_ai",
+   "quote": "ChatGPT + Training (T2) 0.618",
+   "page": 24,
+   "text_quote": null,
+   "text_page": null,
+   "model_quote": "ChatGPT + Training (T2) | 0.871 ***",
+   "check": "snapped"
+  },
+  {
+   "estimate_id": "est_qual_4_T2_T1_main",
+   "estimand_id": "E_qual_4_T2_T1",
+   "role": "main",
+   "why_role": "The text highlights the Lasso estimates as the primary findings.",
+   "source": {
+    "exhibit": "Table A6",
+    "panel": null,
+    "column": "Lasso - T1 as ref",
+    "row": "ChatGPT + Training (T2)",
+    "page": 24
+   },
+   "specification": "Lasso regression",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 204,
+   "effect_reported": "0.002",
+   "effect_value": 0.002,
+   "effect_type": "regression_coefficient",
+   "effect_units": "standard deviations",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": 0.986,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.002",
+   "se_cell_as_printed": "0.986",
+   "sign_as_printed": "effect_of_ai",
+   "quote": "ChatGPT + Training (T2) 0.618 *** 0.606",
+   "page": 24,
+   "text_quote": null,
+   "text_page": null,
+   "model_quote": "ChatGPT + Training (T2) | 0.002",
+   "check": "snapped"
+  },
+  {
+   "estimate_id": "est_time_1_T1_C_main",
+   "estimand_id": "E_time_1_T1_C",
+   "role": "main",
+   "why_role": "The text highlights the Lasso estimates as the primary findings.",
+   "source": {
+    "exhibit": "Table A7",
+    "panel": null,
+    "column": "Lasso - C as ref",
+    "row": "ChatGPT (T1)",
+    "page": 25
+   },
+   "specification": "Lasso regression",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 204,
+   "effect_reported": "-19.693 ***",
+   "effect_value": -19.693,
+   "effect_type": "regression_coefficient",
+   "effect_units": "minutes",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": 0.0,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "-19.693 ***",
+   "se_cell_as_printed": "0.000",
+   "sign_as_printed": "effect_of_ai",
+   "quote": "ChatGPT (T1) | -19.693 ***",
+   "page": 25,
+   "text_quote": "teachers in T1 required 19.69 minutes less",
+   "text_page": 17,
+   "check": "page",
+   "text_check": "page"
+  },
+  {
+   "estimate_id": "est_time_1_T2_C_main",
+   "estimand_id": "E_time_1_T2_C",
+   "role": "main",
+   "why_role": "The text highlights the Lasso estimates as the primary findings.",
+   "source": {
+    "exhibit": "Table A7",
+    "panel": null,
+    "column": "Lasso - C as ref",
+    "row": "ChatGPT + Training (T2)",
+    "page": 25
+   },
+   "specification": "Lasso regression",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 204,
+   "effect_reported": "-25.269 ***",
+   "effect_value": -25.269,
+   "effect_type": "regression_coefficient",
+   "effect_units": "minutes",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": 0.0,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "-25.269 ***",
+   "se_cell_as_printed": "0.000",
+   "sign_as_printed": "effect_of_ai",
+   "quote": "ChatGPT + Training (T2) | -25.269 ***",
+   "page": 25,
+   "text_quote": "teachers in T2 25.27 minutes less than the control group",
+   "text_page": 17,
+   "check": "page",
+   "text_check": "page"
+  },
+  {
+   "estimate_id": "est_time_1_T2_T1_main",
+   "estimand_id": "E_time_1_T2_T1",
+   "role": "main",
+   "why_role": "The text highlights the Lasso estimates as the primary findings.",
+   "source": {
+    "exhibit": "Table A7",
+    "panel": null,
+    "column": "Lasso - T1 as ref",
+    "row": "ChatGPT + Training (T2)",
+    "page": 25
+   },
+   "specification": "Lasso regression",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 204,
+   "effect_reported": "-5.576 *",
+   "effect_value": -5.576,
+   "effect_type": "regression_coefficient",
+   "effect_units": "minutes",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": 0.047,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "-5.576 *",
+   "se_cell_as_printed": "0.047",
+   "sign_as_printed": "effect_of_ai",
+   "quote": "ChatGPT + Training (T2) -5.832 * -5",
+   "page": 25,
+   "text_quote": "Trained teachers required 5.58 minutes less on task one",
+   "text_page": 18,
+   "model_quote": "ChatGPT + Training (T2) | -5.576 *",
+   "check": "snapped",
+   "text_check": "page"
+  },
+  {
+   "estimate_id": "est_time_2_T1_C_main",
+   "estimand_id": "E_time_2_T1_C",
+   "role": "main",
+   "why_role": "The text highlights the Lasso estimates as the primary findings.",
+   "source": {
+    "exhibit": "Table A8",
+    "panel": null,
+    "column": "Lasso - C as ref",
+    "row": "ChatGPT (T1)",
+    "page": 25
+   },
+   "specification": "Lasso regression",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 204,
+   "effect_reported": "-8.176 ***",
+   "effect_value": -8.176,
+   "effect_type": "regression_coefficient",
+   "effect_units": "minutes",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": 0.0,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "-8.176 ***",
+   "se_cell_as_printed": "0.000",
+   "sign_as_printed": "effect_of_ai",
+   "quote": "ChatGPT (T1) | -8.176 ***",
+   "page": 25,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_time_2_T2_C_main",
+   "estimand_id": "E_time_2_T2_C",
+   "role": "main",
+   "why_role": "The text highlights the Lasso estimates as the primary findings.",
+   "source": {
+    "exhibit": "Table A8",
+    "panel": null,
+    "column": "Lasso - C as ref",
+    "row": "ChatGPT + Training (T2)",
+    "page": 25
+   },
+   "specification": "Lasso regression",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 204,
+   "effect_reported": "-9.171 ***",
+   "effect_value": -9.171,
+   "effect_type": "regression_coefficient",
+   "effect_units": "minutes",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": 0.0,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "-9.171 ***",
+   "se_cell_as_printed": "0.000",
+   "sign_as_printed": "effect_of_ai",
+   "quote": "ChatGPT + Training (T2) | -9.171 ***",
+   "page": 25,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_time_2_T2_T1_main",
+   "estimand_id": "E_time_2_T2_T1",
+   "role": "main",
+   "why_role": "The text highlights the Lasso estimates as the primary findings.",
+   "source": {
+    "exhibit": "Table A8",
+    "panel": null,
+    "column": "Lasso - T1 as ref",
+    "row": "ChatGPT + Training (T2)",
+    "page": 25
+   },
+   "specification": "Lasso regression",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 204,
+   "effect_reported": "-0.995",
+   "effect_value": -0.995,
+   "effect_type": "regression_coefficient",
+   "effect_units": "minutes",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": 0.337,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "-0.995",
+   "se_cell_as_printed": "0.337",
+   "sign_as_printed": "effect_of_ai",
+   "quote": "ChatGPT + Training (T2) -25.269 *** -25",
+   "page": 25,
+   "text_quote": null,
+   "text_page": null,
+   "model_quote": "ChatGPT + Training (T2) | -0.995",
+   "check": "snapped"
+  },
+  {
+   "estimate_id": "est_time_3_T1_C_main",
+   "estimand_id": "E_time_3_T1_C",
+   "role": "main",
+   "why_role": "The text highlights the Lasso estimates as the primary findings.",
+   "source": {
+    "exhibit": "Table A9",
+    "panel": null,
+    "column": "Lasso - C as ref",
+    "row": "ChatGPT (T1)",
+    "page": 25
+   },
+   "specification": "Lasso regression",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 204,
+   "effect_reported": "-3.217",
+   "effect_value": -3.217,
+   "effect_type": "regression_coefficient",
+   "effect_units": "minutes",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": 0.203,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "-3.217",
+   "se_cell_as_printed": "0.203",
+   "sign_as_printed": "effect_of_ai",
+   "quote": "ChatGPT (T1) | -3.217",
+   "page": 25,
+   "text_quote": null,
+   "text_page": null,
+   "check": "table_cells"
+  },
+  {
+   "estimate_id": "est_time_3_T2_C_main",
+   "estimand_id": "E_time_3_T2_C",
+   "role": "main",
+   "why_role": "The text highlights the Lasso estimates as the primary findings.",
+   "source": {
+    "exhibit": "Table A9",
+    "panel": null,
+    "column": "Lasso - C as ref",
+    "row": "ChatGPT + Training (T2)",
+    "page": 25
+   },
+   "specification": "Lasso regression",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 204,
+   "effect_reported": "-5.843 *",
+   "effect_value": -5.843,
+   "effect_type": "regression_coefficient",
+   "effect_units": "minutes",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": 0.012,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "-5.843 *",
+   "se_cell_as_printed": "0.012",
+   "sign_as_printed": "effect_of_ai",
+   "quote": "ChatGPT + Training (T2) -5.832 * -5.843",
+   "page": 25,
+   "text_quote": null,
+   "text_page": null,
+   "model_quote": "ChatGPT + Training (T2) | -5.843 *",
+   "check": "snapped"
+  },
+  {
+   "estimate_id": "est_time_3_T2_T1_main",
+   "estimand_id": "E_time_3_T2_T1",
+   "role": "main",
+   "why_role": "The text highlights the Lasso estimates as the primary findings.",
+   "source": {
+    "exhibit": "Table A9",
+    "panel": null,
+    "column": "Lasso - T1 as ref",
+    "row": "ChatGPT + Training (T2)",
+    "page": 25
+   },
+   "specification": "Lasso regression",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 204,
+   "effect_reported": "-2.626",
+   "effect_value": -2.626,
+   "effect_type": "regression_coefficient",
+   "effect_units": "minutes",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": 0.117,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "-2.626",
+   "se_cell_as_printed": "0.117",
+   "sign_as_printed": "effect_of_ai",
+   "quote": "ChatGPT + Training (T2) -25.269",
+   "page": 25,
+   "text_quote": null,
+   "text_page": null,
+   "model_quote": "ChatGPT + Training (T2) | -2.626",
+   "check": "snapped"
+  },
+  {
+   "estimate_id": "est_time_4_T1_C_main",
+   "estimand_id": "E_time_4_T1_C",
+   "role": "main",
+   "why_role": "The text highlights the Lasso estimates as the primary findings.",
+   "source": {
+    "exhibit": "Table A10",
+    "panel": null,
+    "column": "Lasso - C as ref",
+    "row": "ChatGPT (T1)",
+    "page": 26
+   },
+   "specification": "Lasso regression",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 204,
+   "effect_reported": "-4.246 *",
+   "effect_value": -4.246,
+   "effect_type": "regression_coefficient",
+   "effect_units": "minutes",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": 0.035,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "-4.246 *",
+   "se_cell_as_printed": "0.035",
+   "sign_as_printed": "effect_of_ai",
+   "quote": "ChatGPT (T1) | -4.246 *",
+   "page": 26,
+   "text_quote": null,
+   "text_page": null,
+   "check": "table_cells"
+  },
+  {
+   "estimate_id": "est_time_4_T2_C_main",
+   "estimand_id": "E_time_4_T2_C",
+   "role": "main",
+   "why_role": "The text highlights the Lasso estimates as the primary findings.",
+   "source": {
+    "exhibit": "Table A10",
+    "panel": null,
+    "column": "Lasso - C as ref",
+    "row": "ChatGPT + Training (T2)",
+    "page": 26
+   },
+   "specification": "Lasso regression",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 204,
+   "effect_reported": "-6.811 ***",
+   "effect_value": -6.811,
+   "effect_type": "regression_coefficient",
+   "effect_units": "minutes",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": 0.0,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "-6.811 ***",
+   "se_cell_as_printed": "0.000",
+   "sign_as_printed": "effect_of_ai",
+   "quote": "ChatGPT + Training (T2) -6.984 *** -6.811",
+   "page": 26,
+   "text_quote": null,
+   "text_page": null,
+   "model_quote": "ChatGPT + Training (T2) | -6.811 ***",
+   "check": "snapped"
+  },
+  {
+   "estimate_id": "est_time_4_T2_T1_main",
+   "estimand_id": "E_time_4_T2_T1",
+   "role": "main",
+   "why_role": "The text highlights the Lasso estimates as the primary findings.",
+   "source": {
+    "exhibit": "Table A10",
+    "panel": null,
+    "column": "Lasso - T1 as ref",
+    "row": "ChatGPT + Training (T2)",
+    "page": 26
+   },
+   "specification": "Lasso regression",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 204,
+   "effect_reported": "-2.566 *",
+   "effect_value": -2.566,
+   "effect_type": "regression_coefficient",
+   "effect_units": "minutes",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": 0.015,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "-2.566 *",
+   "se_cell_as_printed": "0.015",
+   "sign_as_printed": "effect_of_ai",
+   "quote": "ChatGPT + Training (T2",
+   "page": 23,
+   "text_quote": "and 2.57 minutes less on task four to complete the respective task.",
+   "text_page": 18,
+   "model_quote": "ChatGPT + Training (T2) | -2.566 *",
+   "check": "snapped",
+   "text_check": "page"
+  },
+  {
+   "estimate_id": "est_prompt_words_T2_T1_main",
+   "estimand_id": "E_prompt_words_T2_T1",
+   "role": "main",
+   "why_role": "Only estimate of prompting words per task",
+   "source": {
+    "exhibit": "Table 5",
+    "panel": null,
+    "column": "p-value",
+    "row": "Average words per prompt and task",
+    "page": 19
+   },
+   "specification": "Bivariate regressions on prompting metrics",
+   "n_ref": null,
+   "mean_ref": 116.11,
+   "sd_ref": 73.34,
+   "n_treat": null,
+   "mean_treat": 148.11,
+   "sd_treat": 82.26,
+   "n_obs": 137,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": null,
+   "effect_units": "words",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": 0.018,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": "0.018",
+   "sign_as_printed": "effect_of_ai",
+   "quote": "Average words per prompt and task | 116.11 (73.34) | 148.11 (82.26) | 0.018",
+   "page": 19,
+   "text_quote": "First, trained teachers used 32 more words per prompt and task on average (p < 0.05).",
+   "text_page": 19,
+   "check": "page",
+   "text_check": "page"
+  },
+  {
+   "estimate_id": "est_prompt_count_T2_T1_main",
+   "estimand_id": "E_prompt_count_T2_T1",
+   "role": "main",
+   "why_role": "Only estimate of prompt counts",
+   "source": {
+    "exhibit": "Table 5",
+    "panel": null,
+    "column": "p-value",
+    "row": "Average number of prompts per task",
+    "page": 19
+   },
+   "specification": "Bivariate regressions on prompting metrics",
+   "n_ref": null,
+   "mean_ref": 2.4,
+   "sd_ref": 1.33,
+   "n_treat": null,
+   "mean_treat": 1.94,
+   "sd_treat": 1.32,
+   "n_obs": 137,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": null,
+   "effect_units": "count",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": 0.048,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": "0.048",
+   "sign_as_printed": "effect_of_ai",
+   "quote": "Average number of prompts per task | 2.40 (1.33) | 1.94 (1.32) | 0.048",
+   "page": 19,
+   "text_quote": "they required 0.46 fewer prompts per task (p < 0.05)",
+   "text_page": 19,
+   "check": "page",
+   "text_check": "page"
+  },
+  {
+   "estimate_id": "est_prompt_chats_T2_T1_main",
+   "estimand_id": "E_prompt_chats_T2_T1",
+   "role": "main",
+   "why_role": "Only estimate of chats open per task",
+   "source": {
+    "exhibit": "Table 5",
+    "panel": null,
+    "column": "p-value",
+    "row": "Average number of open chats per task",
+    "page": 19
+   },
+   "specification": "Bivariate regressions on prompting metrics",
+   "n_ref": null,
+   "mean_ref": 1.17,
+   "sd_ref": 0.39,
+   "n_treat": null,
+   "mean_treat": 1.1,
+   "sd_treat": 0.27,
+   "n_obs": 137,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": null,
+   "effect_units": "count",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": 0.181,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": "0.181",
+   "sign_as_printed": "effect_of_ai",
+   "quote": "Average number of open chats per task | 1.17 (0.39) | 1.10 (0.27) | 0.181",
+   "page": 19,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_prompt_sim_desc_T2_T1_main",
+   "estimand_id": "E_prompt_sim_desc_T2_T1",
+   "role": "main",
+   "why_role": "Only estimate of cosine similarity to description",
+   "source": {
+    "exhibit": "Table 5",
+    "panel": null,
+    "column": "p-value",
+    "row": "TF-IDF cosine similarity between prompts and task description",
+    "page": 19
+   },
+   "specification": "Bivariate regressions on prompting metrics",
+   "n_ref": null,
+   "mean_ref": 0.43,
+   "sd_ref": 0.15,
+   "n_treat": null,
+   "mean_treat": 0.51,
+   "sd_treat": 0.19,
+   "n_obs": 137,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": null,
+   "effect_units": "index",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": 0.011,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": "0.011",
+   "sign_as_printed": "effect_of_ai",
+   "quote": "TF-IDF cosine similarity between prompts and task description | 0.43 (0.15) | 0.51 (0.19) | 0.011",
+   "page": 19,
+   "text_quote": "demonstrated higher similarity between their prompts and the task instructions (p < 0.05).",
+   "text_page": 19,
+   "check": "page",
+   "text_check": "page"
+  },
+  {
+   "estimate_id": "est_prompt_sim_out_T2_T1_main",
+   "estimand_id": "E_prompt_sim_out_T2_T1",
+   "role": "main",
+   "why_role": "Only estimate of cosine similarity to output",
+   "source": {
+    "exhibit": "Table 5",
+    "panel": null,
+    "column": "p-value",
+    "row": "TF-IDF cosine similarity between ChatGPT outputs and teachers’ submitted answers",
+    "page": 19
+   },
+   "specification": "Bivariate regressions on prompting metrics",
+   "n_ref": null,
+   "mean_ref": 0.73,
+   "sd_ref": 0.22,
+   "n_treat": null,
+   "mean_treat": 0.76,
+   "sd_treat": 0.21,
+   "n_obs": 137,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": null,
+   "effect_units": "index",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": 0.405,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": "0.405",
+   "sign_as_printed": "effect_of_ai",
+   "quote": "TF-IDF cosine similarity between ChatGPT outputs and teachers’ submitted answers | 0.73 (0.22) | 0.76 (0.21) | 0.405",
+   "page": 19,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  }
+ ],
+ "units": [
+  {
+   "id": "U1",
+   "task": "T1",
+   "category": "productivity_quality",
+   "arm_pairs": [
+    [
+     "T1",
+     "C"
+    ],
+    [
+     "T2",
+     "C"
+    ],
+    [
+     "T2",
+     "C2"
+    ]
+   ],
+   "outcomes": [
+    "O_qual_avg",
+    "O_qual_1",
+    "O_qual_2",
+    "O_qual_3",
+    "O_qual_4"
+   ],
+   "estimands": [
+    "E_qual_avg_T1_C",
+    "E_qual_avg_T2_C",
+    "E_qual_avg_T2_T1",
+    "E_qual_1_T1_C",
+    "E_qual_1_T2_C",
+    "E_qual_1_T2_T1",
+    "E_qual_2_T1_C",
+    "E_qual_2_T2_C",
+    "E_qual_2_T2_T1",
+    "E_qual_3_T1_C",
+    "E_qual_3_T2_C",
+    "E_qual_3_T2_T1",
+    "E_qual_4_T1_C",
+    "E_qual_4_T2_C",
+    "E_qual_4_T2_T1"
+   ],
+   "estimates": [
+    "est_qual_avg_T1_C_main",
+    "est_qual_avg_T2_C_main",
+    "est_qual_avg_T2_T1_main",
+    "est_qual_1_T1_C_main",
+    "est_qual_1_T2_C_main",
+    "est_qual_1_T2_T1_main",
+    "est_qual_2_T1_C_main",
+    "est_qual_2_T2_C_main",
+    "est_qual_2_T2_T1_main",
+    "est_qual_3_T1_C_main",
+    "est_qual_3_T2_C_main",
+    "est_qual_3_T2_T1_main",
+    "est_qual_4_T1_C_main",
+    "est_qual_4_T2_C_main",
+    "est_qual_4_T2_T1_main"
+   ],
+   "attributes": {
+    "level": "individual",
+    "unit_size": null,
+    "level_quote": "Using a between subjects design, teachers were randomly assigned to one of three groups: (1) No access to ChatGPT, (2) access to ChatGPT, and (3) access to Chat GPT with prior AI training. All teachers completed four incentivized tasks related to lesson preparation - crafting an introductory quiz, writing a course mail, extending a textbook exercise and creating text and transfer questions .",
+    "level_page": 4,
+    "level_check": "page",
+    "study_unit_of_analysis": "individual",
+    "measured_on": [
+     "output"
+    ],
+    "estimand_types": [
+     "None"
+    ],
+    "contrast_types": [
+     "ai_vs_ai",
+     "ai_vs_no_ai"
+    ],
+    "cluster_levels": [],
+    "arms": [
+     {
+      "arm_id": "C",
+      "label": "Control (C)",
+      "is_reference": true,
+      "ai_model": null,
+      "ai_role": "none",
+      "is_agentic": null,
+      "ai_measure": null,
+      "sample_population_type": "professionals_in_domain",
+      "sample_expertise": "expert",
+      "sample_population": "teachers from adult education",
+      "n_arm": 67
+     },
+     {
+      "arm_id": "C2",
+      "label": "ChatGPT (T1)",
+      "is_reference": true,
+      "ai_model": "ChatGPT 4o",
+      "ai_role": "open_ended_assistance",
+      "is_agentic": false,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "professionals_in_domain",
+      "sample_expertise": "expert",
+      "sample_population": "teachers from adult education",
+      "n_arm": 65
+     },
+     {
+      "arm_id": "T1",
+      "label": "ChatGPT (T1)",
+      "is_reference": false,
+      "ai_model": "ChatGPT 4o",
+      "ai_role": "open_ended_assistance",
+      "is_agentic": false,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "professionals_in_domain",
+      "sample_expertise": "expert",
+      "sample_population": "teachers from adult education",
+      "n_arm": 65
+     },
+     {
+      "arm_id": "T2",
+      "label": "ChatGPT + Training (T2)",
+      "is_reference": false,
+      "ai_model": "ChatGPT 4o",
+      "ai_role": "open_ended_assistance",
+      "is_agentic": false,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "professionals_in_domain",
+      "sample_expertise": "expert",
+      "sample_population": "teachers from adult education",
+      "n_arm": 72
+     }
+    ]
+   }
+  },
+  {
+   "id": "U2",
+   "task": "T1",
+   "category": "productivity_time",
+   "arm_pairs": [
+    [
+     "T1",
+     "C"
+    ],
+    [
+     "T2",
+     "C"
+    ],
+    [
+     "T2",
+     "C2"
+    ]
+   ],
+   "outcomes": [
+    "O_time_total",
+    "O_time_1",
+    "O_time_2",
+    "O_time_3",
+    "O_time_4"
+   ],
+   "estimands": [
+    "E_time_total_T1_C",
+    "E_time_total_T2_C",
+    "E_time_total_T2_T1",
+    "E_time_1_T1_C",
+    "E_time_1_T2_C",
+    "E_time_1_T2_T1",
+    "E_time_2_T1_C",
+    "E_time_2_T2_C",
+    "E_time_2_T2_T1",
+    "E_time_3_T1_C",
+    "E_time_3_T2_C",
+    "E_time_3_T2_T1",
+    "E_time_4_T1_C",
+    "E_time_4_T2_C",
+    "E_time_4_T2_T1"
+   ],
+   "estimates": [
+    "est_time_total_T1_C_main",
+    "est_time_total_T2_C_main",
+    "est_time_total_T2_T1_main",
+    "est_time_1_T1_C_main",
+    "est_time_1_T2_C_main",
+    "est_time_1_T2_T1_main",
+    "est_time_2_T1_C_main",
+    "est_time_2_T2_C_main",
+    "est_time_2_T2_T1_main",
+    "est_time_3_T1_C_main",
+    "est_time_3_T2_C_main",
+    "est_time_3_T2_T1_main",
+    "est_time_4_T1_C_main",
+    "est_time_4_T2_C_main",
+    "est_time_4_T2_T1_main"
+   ],
+   "attributes": {
+    "level": "individual",
+    "unit_size": null,
+    "level_quote": "Using a between subjects design, teachers were randomly assigned to one of three groups: (1) No access to ChatGPT, (2) access to ChatGPT, and (3) access to Chat GPT with prior AI training. All teachers completed four incentivized tasks related to lesson preparation - crafting an introductory quiz, writing a course mail, extending a textbook exercise and creating text and transfer questions .",
+    "level_page": 4,
+    "level_check": "page",
+    "study_unit_of_analysis": "individual",
+    "measured_on": [
+     "worker"
+    ],
+    "estimand_types": [
+     "None"
+    ],
+    "contrast_types": [
+     "ai_vs_ai",
+     "ai_vs_no_ai"
+    ],
+    "cluster_levels": [],
+    "arms": [
+     {
+      "arm_id": "C",
+      "label": "Control (C)",
+      "is_reference": true,
+      "ai_model": null,
+      "ai_role": "none",
+      "is_agentic": null,
+      "ai_measure": null,
+      "sample_population_type": "professionals_in_domain",
+      "sample_expertise": "expert",
+      "sample_population": "teachers from adult education",
+      "n_arm": 67
+     },
+     {
+      "arm_id": "C2",
+      "label": "ChatGPT (T1)",
+      "is_reference": true,
+      "ai_model": "ChatGPT 4o",
+      "ai_role": "open_ended_assistance",
+      "is_agentic": false,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "professionals_in_domain",
+      "sample_expertise": "expert",
+      "sample_population": "teachers from adult education",
+      "n_arm": 65
+     },
+     {
+      "arm_id": "T1",
+      "label": "ChatGPT (T1)",
+      "is_reference": false,
+      "ai_model": "ChatGPT 4o",
+      "ai_role": "open_ended_assistance",
+      "is_agentic": false,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "professionals_in_domain",
+      "sample_expertise": "expert",
+      "sample_population": "teachers from adult education",
+      "n_arm": 65
+     },
+     {
+      "arm_id": "T2",
+      "label": "ChatGPT + Training (T2)",
+      "is_reference": false,
+      "ai_model": "ChatGPT 4o",
+      "ai_role": "open_ended_assistance",
+      "is_agentic": false,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "professionals_in_domain",
+      "sample_expertise": "expert",
+      "sample_population": "teachers from adult education",
+      "n_arm": 72
+     }
+    ]
+   }
+  },
+  {
+   "id": "U3",
+   "task": "T1",
+   "category": "adoption_usage",
+   "arm_pairs": [
+    [
+     "T2",
+     "C2"
+    ]
+   ],
+   "outcomes": [
+    "O_prompt_words",
+    "O_prompt_count",
+    "O_prompt_chats",
+    "O_prompt_sim_desc",
+    "O_prompt_sim_out"
+   ],
+   "estimands": [
+    "E_prompt_words_T2_T1",
+    "E_prompt_count_T2_T1",
+    "E_prompt_chats_T2_T1",
+    "E_prompt_sim_desc_T2_T1",
+    "E_prompt_sim_out_T2_T1"
+   ],
+   "estimates": [
+    "est_prompt_words_T2_T1_main",
+    "est_prompt_count_T2_T1_main",
+    "est_prompt_chats_T2_T1_main",
+    "est_prompt_sim_desc_T2_T1_main",
+    "est_prompt_sim_out_T2_T1_main"
+   ],
+   "attributes": {
+    "level": "individual",
+    "unit_size": null,
+    "level_quote": "Using a between subjects design, teachers were randomly assigned to one of three groups: (1) No access to ChatGPT, (2) access to ChatGPT, and (3) access to Chat GPT with prior AI training. All teachers completed four incentivized tasks related to lesson preparation - crafting an introductory quiz, writing a course mail, extending a textbook exercise and creating text and transfer questions .",
+    "level_page": 4,
+    "level_check": "page",
+    "study_unit_of_analysis": "individual",
+    "measured_on": [
+     "worker"
+    ],
+    "estimand_types": [
+     "None"
+    ],
+    "contrast_types": [
+     "ai_vs_ai"
+    ],
+    "cluster_levels": [],
+    "arms": [
+     {
+      "arm_id": "C2",
+      "label": "ChatGPT (T1)",
+      "is_reference": true,
+      "ai_model": "ChatGPT 4o",
+      "ai_role": "open_ended_assistance",
+      "is_agentic": false,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "professionals_in_domain",
+      "sample_expertise": "expert",
+      "sample_population": "teachers from adult education",
+      "n_arm": 65
+     },
+     {
+      "arm_id": "T2",
+      "label": "ChatGPT + Training (T2)",
+      "is_reference": false,
+      "ai_model": "ChatGPT 4o",
+      "ai_role": "open_ended_assistance",
+      "is_agentic": false,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "professionals_in_domain",
+      "sample_expertise": "expert",
+      "sample_population": "teachers from adult education",
+      "n_arm": 72
+     }
+    ]
+   }
+  }
+ ],
+ "task_evidence": {
+  "T1": [
+   {
+    "chunk": "P10",
+    "page": 4,
+    "text": "Using a between subjects design, teachers were randomly assigned to one of three groups: (1) No access to ChatGPT, (2) access to ChatGPT, and (3) access to Chat GPT with prior AI training. All teachers completed four incentivized tasks related to lesson preparation - crafting an introductory quiz, writing a course mail, extending a textbook exercise and creating text and transfer questions . We assessed the effects of GenAI use and prior AI training on two primary outcomes: The quality of the prepared lesson materials as well as the total preparation time needed to finalize the tasks .",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 98
+   },
+   {
+    "chunk": "P11",
+    "page": 4,
+    "text": "Quality was assessed by means of blinded expert ratings that were based on a detailed set of criteria. Preparation time, measured in minutes, was tracked by the experimental software and included all aspects of solving each task, such as reading the task instruction, crafting a solution (with or without GenAI), post -curating and editing the solution, to finally submitting it. The proposed design allows us to provide experimental evidence on whether GenAI and A I training can effectively support teachers on their daily tasks out side of the classroom. Theoretical Arguments Recent GenAI-models have the ability to solve or at least support with cognitively demanding and domain-specific tasks, which have originally required human intelligence (Cheah et al., 2025) .",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 119
+   },
+   {
+    "chunk": "P26",
+    "page": 7,
+    "text": "Teachers who clicked on the study invitation link were directed to the Labvanced web interface. They were first presented with onboarding materials, information on data protection and informed consent. Teachers then received a n overview of the overall study procedure through instructions (text and audio) and completed a short pre -treatment covariate survey. Subsequently, the experimental phase began. During each of the four experimental tasks, teachers were presented with a lesson preparation task and were asked to develop a solution. Depending on the experimental group, they completed the tasks either without ChatGPT (C) or with the direct integration of ChatGPT 4o (T1, T2; see section 4.4 for details).",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 108
+   },
+   {
+    "chunk": "P27",
+    "page": 7,
+    "text": "Once a task was completed, teachers submitted their solution as a text file and proceeded directly to the next task. Details on the individual lesson preparation tasks are provided in section 4.3. After completing the experimental tasks, teachers of C and T1 received the AI training which consisted of instructional videos and practical exercises. As described earlier, teachers in T2 received the training prior to the experimental tasks . The concrete content of the training is outlined in section 4.4 . After completing the entire experimental phase, teachers received their variable incentive: They received 10 € per task if they uploaded a solution file (up to 40 € if all four tasks were solved) and an addition of 30 € if the study was successfully completed.",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 126
+   },
+   {
+    "chunk": "P36",
+    "page": 11,
+    "text": "10 4.3 Experimental Tasks The experimental tasks were designed with the primary objective to reflect a range of typical day-today tasks of teachers and simulate exemplary components of lesson preparation. Additionally, the tasks had to meet both of the following criteria: 1) They were supposed to be solvable with and without GenAI in a reasonable amount of time (maximum estimated time of about 30 minutes per task for the control group) . 2) The tasks should not require knowledge in highly specific domains due to the heterogeneous background of our teacher sample.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "knowledge_education"
+    ],
+    "words": 92
+   },
+   {
+    "chunk": "P37",
+    "page": 11,
+    "text": "To meet the latter one, we decided to thematically focus on integration- and language courses as a considerable portion of our sample was teaching in one of these domains. Additionally, both domains do not require niche-knowledge, hence tasks could also be solved by participants who are not teaching integration- or language courses. After specifying those objectives, tasks were designed in collaboration with two experts from adult education. Additionally, four teachers with a background in integration - and language courses were interviewed to get a better idea of typical day -to-day tasks in their domains.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "knowledge_education"
+    ],
+    "words": 94
+   },
+   {
+    "chunk": "P38",
+    "page": 11,
+    "text": "This process led to the development of four experimental tasks which can be viewed fully in the supplementary materials but are shortly described in the following: 1) The first task required teachers to prepare an introductory quiz for the first lesson of the integration course in Germany. Specifically, teachers had to prepare eight single -choice questions which were supposed to cover the foundational topics of the integration course: a) Politics, b) History (from WW2 onwards), and c) German Society. As a supplement, access to the full syllabus of an integration course with corresponding subtopics was given.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "goal_path_specification",
+     "interdependence",
+     "resources_context"
+    ],
+    "words": 96
+   },
+   {
+    "chunk": "P39",
+    "page": 11,
+    "text": "The single-choice questions must contain three distractors and one correct solution. Furthermore, teachers were asked to indicate the correct solution for each single-choice question. 2) The second task was of administrative nature that was intended to portray a less enjoyable task. Teachers had to write an invitation email to course participants of an integration course, containing the topic, purpose and outline of the course. The email was also supposed to be motivating to ensure participants’ attendance and their successful integration in Germany. Teachers had access to the same integration course syllabus as in the previous task.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "goal_path_specification",
+     "interdependence",
+     "resources_context"
+    ],
+    "words": 96
+   },
+   {
+    "chunk": "P40",
+    "page": 11,
+    "text": "3) On the third task a textbook exercise from a language course was given to the teachers. This exercise consisted of five sentences where learners must decide whether to capitalize a verb . Teachers were asked to extend this textbook exercise by creating ten analogue sentences. 4) For the last task, teachers had to create five text- and three transfer questions to a given text. The text focused on electoral systems , explaining differences of the majority vote and proportional representation with examples of Germany and UK. We used a variable incentive scheme, offering up to 70 €: Teachers would receive 10 € per solved task (up to 40 € if all four tasks were solved) and an addition of 30 € if the study was successfully completed.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "goal_path_specification",
+     "interdependence",
+     "resources_context"
+    ],
+    "words": 128
+   },
+   {
+    "chunk": "P41",
+    "page": 11,
+    "text": "This incentive scheme intended to motivate participants to solve tasks effectively and was of particular importance to motivate the control group (C) which didn’t have access to GenAI. Prior to the experimental tasks, participants received several instructions, including attention checks. Depending on the specific treatment arm (C vs. T1 vs. T2), varying instructions were shown: The control group (C) was instructed to solve each task without GenAI but were allowed to use regular tools such as internet search. To see whether participants in the control group would still use GenAI (e.g. in their browser) we asked them to honestly tell the research team if they used it after all tasks were completed, reassuring them that they would still get their incentive either way.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "resources_context"
+    ],
+    "words": 123
+   },
+   {
+    "chunk": "P43",
+    "page": 12,
+    "text": "11 control group would have used ChatGPT, this would have biased the treatment effects downwards. Participants in both treatment groups (T1 and T2) were encouraged to use the integrated version of ChatGPT to solve the tasks. Additionally, a more general set of instructions was shown to all participants: Teachers of all experimental groups were instructed to use text editing software while working on the tasks, to upload their solution in the form of a text document. Moreover, participants were supposed to work on each task continuously without taking a break but were allowed to take breaks in between tasks - for this purpose a specific pause screen was implemented (no time measurement during pauses , as described in 4.5 ).",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 120
+   },
+   {
+    "chunk": "P45",
+    "page": 12,
+    "text": "This ensured that participants were reliably treated and additionally allowed to collect data on prompting behaviors (see 5.3 for prompting analysis). Prior to the experimental tasks, participants in both treatment groups received an instructional video on the technical functionality of the embedded ChatGPT version and had the opportunity to send test prompts. When interacting with ChatGPT during the experimental tasks, it was technically impossible to copypaste the entire task -instruction into a prompt. However, teachers could copy-paste content from external materials of the task into their prompts (e.g. the syllabus of the integration course could be copy-pasted or information during a normal internet search).",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "resources_context"
+    ],
+    "words": 104
+   },
+   {
+    "chunk": "P52",
+    "page": 13,
+    "text": "Time was tracked in milliseconds by the experimental software. Specifically, time was measured for each experimental task separately as teachers had the opportunity to take breaks between tasks. The time measurement covered all aspects of solving a lesson preparation task from start to finish; i.e. reading the task instruction, crafting a solution (with or without GenAI), post-curating and editing the solution, to finally submitting it. The quality of the prepared materials was assessed by means of blinded expert ratings that were based on a detailed set of criteria. The predefined criteria were supposed to be as objective as possible and varied depending on the specific task.",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 106
+   },
+   {
+    "chunk": "P53",
+    "page": 13,
+    "text": "For example, on the first task which asked teachers to prepare an introductory quiz for an integration course, quality was assessed by the following criteria: For each single-choice-question of the quiz, raters had to indicate a) whether the question itself addressed basic knowledge of the integration course (such as politics, history, or Germ an society) , b) whether the answer block included the correct solution with distractors, c) whether a sample solution was given, and d) which topic of the integration course was addressed by that question (politics, history, or society).",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 91
+   },
+   {
+    "chunk": "P85",
+    "page": 21,
+    "text": "20 write sufficient prompts intuitively based on their preexisting domain knowledge . Together, both presented theoretical insights suggest that the role of prompt design may be conditional on both GenAI model characteristics and teacher expertise. 6.2 Limitations & future research A key limitation of this study relates to the external validity of the observed effect sizes: Particularly due to the heterogeneity of our teacher sample, tasks only required common knowledge on German politics, history, and language. GenAI models such as ChatGPT are particularly powerful at tasks which require more common knowledge.",
+    "found": true,
+    "informs": [
+     "knowledge_education"
+    ],
+    "words": 91
+   },
+   {
+    "chunk": "P89",
+    "page": 21,
+    "text": "Nevertheless, the observed pattern allows for a cautious interpretation: The two tasks for which GenAI improved task quality - the preparation of an invitation email and the preparation of text- and transfer questions - were both relatively open-ended tasks that involved greater pedagogical freedom. In contrast, the preparation of the single-choice quiz and the extension of a textbook exercise had more structural constraints and required teachers to meet relatively narrow correctness criteria. One possible interpretation is therefore that GenAI may be most effective when teachers face more open-ended tasks, whereas it might be less effective when a lesson preparation task imposes subjectspecific constraints.",
+    "found": true,
+    "informs": [
+     "goal_path_specification"
+    ],
+    "words": 103
+   }
+  ]
+ },
+ "appendix": {
+  "in_pdf": true,
+  "referenced": true,
+  "pointers": [
+   {
+    "id": "X1",
+    "page": 5,
+    "text": "All information on the preregistration can be found in the supplementary materials.",
+    "unit_ids": [],
+    "may_hold": "preregistration information"
+   },
+   {
+    "id": "X2",
+    "page": 11,
+    "text": "This process led to the development of four experimental tasks which can be viewed fully in the supplementary materials but are shortly described in the following: 1) The first task required teachers to prepare an introductory quiz for the first lesson of the integration course in Germany.",
+    "unit_ids": [
+     "U1",
+     "U2",
+     "U3"
+    ],
+    "may_hold": "full experimental tasks"
+   },
+   {
+    "id": "X3",
+    "page": 11,
+    "text": "As a supplement, access to the full syllabus of an integration course with corresponding subtopics was given.",
+    "unit_ids": [],
+    "may_hold": "full syllabus of an integration course"
+   },
+   {
+    "id": "X4",
+    "page": 12,
+    "text": "Using OpenAI’s API, this embedded version of ChatGPT had the most essential features of the original browser version, including access to a copy-button or having the possibility to open new chats (see supplementary materials for a screenshot ).",
+    "unit_ids": [
+     "U1",
+     "U2",
+     "U3"
+    ],
+    "may_hold": "screenshot of embedded ChatGPT"
+   },
+   {
+    "id": "X5",
+    "page": 13,
+    "text": "All rating materials as well as weighting schemes of each criterion can be viewed in the supplementary materials.",
+    "unit_ids": [
+     "U1"
+    ],
+    "may_hold": "rating materials and weighting schemes"
+   },
+   {
+    "id": "X6",
+    "page": 16,
+    "text": "15 Full regression models are presented in the Appendix (Tables A1 & A2).",
+    "unit_ids": [
+     "U1",
+     "U2",
+     "U3"
+    ],
+    "may_hold": "full regression models"
+   }
+  ]
+ },
+ "abstract": {
+  "source": "pdf",
+  "how": "anchored",
+  "page": 2,
+  "lines": [
+   56,
+   79
+  ],
+  "text": " Teachers face considerable workload outside the classroom. Generative Artificial Intelligence (GenAI)  could support teachers by enhancing lesson preparation while decreasing workload. Moreover, training  on GenAI could further enhance its effectiveness and is increasingly demanded by practitioners. The  present study examines whether GenAI (ChatGPT) effectively support s teachers during  lesson  preparation, and whether participation in AI  training improves outcomes . For this purpose, w e  conducted a preregistered, RCT with N = 204 teachers  who were randomly assigned to one of three  groups: (1) No access to ChatGPT, (2) access to ChatGPT, and (3) access to ChatGPT with prior AI  training. Teachers completed four incentivized lesson preparation tasks: Crafting an introductory quiz,  writing a course mail, extending a textbook exercise and creating text and transfer questions.  Dependent variables were (a) quality of the prepared materials, assessed by blinded expert ratings  based on  weighted criteria and  (b) time spe nt on  total preparation. Results indicated that GenAI  effectively helped teachers during lesson preparation tasks , demonstrated by improved lesson  preparation quality and a 34 % reduction in preparation time. AI training did not further improve lesson                      2    preparation quality but led to an additional 21 % reduction in preparation time.  As revealed by prompt  data, AI training led to a distinct prompt strategy (as intended): Teachers with prior training wrote  longer and more detailed prompts, that needed less refinement afterwards. Untrained teachers used  shorter prompts that required more subsequent prompt iterations. Although the first strategy required  less preparation time, both strategies led to equal output quality. "
+ },
+ "abstract_sentences": [
+  {
+   "id": "A1",
+   "page": 2,
+   "text": "Teachers face considerable workload outside the classroom.",
+   "kind": "background",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A2",
+   "page": 2,
+   "text": "Generative Artificial Intelligence (GenAI) could support teachers by enhancing lesson preparation while decreasing workload.",
+   "kind": "background",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A3",
+   "page": 2,
+   "text": "Moreover, training on GenAI could further enhance its effectiveness and is increasingly demanded by practitioners.",
+   "kind": "background",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A4",
+   "page": 2,
+   "text": "The present study examines whether GenAI (ChatGPT) effectively support s teachers during lesson preparation, and whether participation in AI training improves outcomes .",
+   "kind": "background",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A5",
+   "page": 2,
+   "text": "For this purpose, w e conducted a preregistered, RCT with N = 204 teachers who were randomly assigned to one of three groups: (1) No access to ChatGPT, (2) access to ChatGPT, and (3) access to ChatGPT with prior AI training.",
+   "kind": "method",
+   "numbers": [
+    "204",
+    "one",
+    "three",
+    "1",
+    "2",
+    "3"
+   ],
+   "has_number": true,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A6",
+   "page": 2,
+   "text": "Teachers completed four incentivized lesson preparation tasks: Crafting an introductory quiz, writing a course mail, extending a textbook exercise and creating text and transfer questions.",
+   "kind": "method",
+   "numbers": [
+    "four"
+   ],
+   "has_number": true,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A7",
+   "page": 2,
+   "text": "Dependent variables were (a) quality of the prepared materials, assessed by blinded expert ratings based on weighted criteria and (b) time spe nt on total preparation.",
+   "kind": "method",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A8",
+   "page": 2,
+   "text": "Results indicated that GenAI effectively helped teachers during lesson preparation tasks , demonstrated by improved lesson preparation quality and a 34 % reduction in preparation time.",
+   "kind": "result",
+   "numbers": [
+    "34 %"
+   ],
+   "has_number": true,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [
+    "est_qual_avg_T1_C_main",
+    "est_time_total_T1_C_main"
+   ],
+   "coverage": "partial",
+   "why": "the record reports a reduction of about 34 minutes, not 34 percent",
+   "number_checks": [
+    {
+     "number": "34",
+     "value": 34.0,
+     "from": "abstract",
+     "found": "rounded",
+     "in": "est_time_total_T1_C_main",
+     "field": "effect_reported"
+    }
+   ],
+   "unknown_estimate_ids": [],
+   "from_estimands": [],
+   "numbers_found": "1/1",
+   "flag": "every stated number printed, but not called exact"
+  },
+  {
+   "id": "A9",
+   "page": 2,
+   "text": "AI training did not further improve lesson 2 preparation quality but led to an additional 21 % reduction in preparation time.",
+   "kind": "result",
+   "numbers": [
+    "2",
+    "21 %"
+   ],
+   "has_number": true,
+   "intro": [],
+   "intro_has_number": false,
+   "note": "The number 2 appears to be a typo in the original text for 'lesson preparation'.",
+   "estimate_ids": [
+    "est_qual_avg_T2_T1_main",
+    "est_time_total_T2_T1_main"
+   ],
+   "coverage": "partial",
+   "why": "the record reports the additional time reduction in minutes (-13.1), not as a percentage, and does not print the number 21",
+   "number_checks": [
+    {
+     "number": "2",
+     "value": 2.0,
+     "from": "abstract",
+     "found": null,
+     "in": null,
+     "field": null
+    },
+    {
+     "number": "21",
+     "value": 21.0,
+     "from": "abstract",
+     "found": null,
+     "in": null,
+     "field": null
+    }
+   ],
+   "unknown_estimate_ids": [],
+   "from_estimands": [],
+   "numbers_found": "0/2",
+   "flag": null
+  },
+  {
+   "id": "A10",
+   "page": 2,
+   "text": "As revealed by prompt data, AI training led to a distinct prompt strategy (as intended): Teachers with prior training wrote longer and more detailed prompts, that needed less refinement afterwards.",
+   "kind": "result",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [
+    "est_prompt_words_T2_T1_main",
+    "est_prompt_sim_desc_T2_T1_main",
+    "est_prompt_count_T2_T1_main"
+   ],
+   "coverage": "consistent",
+   "why": null,
+   "number_checks": [],
+   "unknown_estimate_ids": [],
+   "from_estimands": [],
+   "numbers_found": null,
+   "flag": null
+  },
+  {
+   "id": "A11",
+   "page": 2,
+   "text": "Untrained teachers used shorter prompts that required more subsequent prompt iterations.",
+   "kind": "result",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [
+    "est_prompt_words_T2_T1_main",
+    "est_prompt_count_T2_T1_main"
+   ],
+   "coverage": "consistent",
+   "why": null,
+   "number_checks": [],
+   "unknown_estimate_ids": [],
+   "from_estimands": [],
+   "numbers_found": null,
+   "flag": null
+  },
+  {
+   "id": "A12",
+   "page": 2,
+   "text": "Although the first strategy required less preparation time, both strategies led to equal output quality.",
+   "kind": "result",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [
+    "est_time_total_T2_T1_main",
+    "est_qual_avg_T2_T1_main"
+   ],
+   "coverage": "consistent",
+   "why": null,
+   "number_checks": [],
+   "unknown_estimate_ids": [],
+   "from_estimands": [],
+   "numbers_found": null,
+   "flag": null
+  }
+ ],
+ "atomic_claims": [
+  {
+   "id": "C1",
+   "sentence_id": "A8",
+   "statement": "Lesson preparation quality improved with the use of GenAI.",
+   "unit_id": "U1",
+   "number": null,
+   "direction": "better",
+   "subgroup_or_horizon": null,
+   "intro_ids": [
+    "I19",
+    "I22",
+    "I25"
+   ],
+   "conclusion_ids": [
+    "D2",
+    "D3",
+    "D46"
+   ],
+   "source": "abstract",
+   "intro": [
+    {
+     "id": "I19",
+     "page": 4,
+     "text": "Hence, we conducted a preregistered randomized controlled trial with N = 204 teachers from adult education to investigate whether GenAI (ChatGPT) can effectively support lesson preparation, and whether prior participation in AI training is beneficial."
+    },
+    {
+     "id": "I22",
+     "page": 4,
+     "text": "We assessed the effects of GenAI use and prior AI training on two primary outcomes: The quality of the prepared lesson materials as well as the total preparation time needed to finalize the tasks ."
+    },
+    {
+     "id": "I25",
+     "page": 4,
+     "text": "The proposed design allows us to provide experimental evidence on whether GenAI and A I training can effectively support teachers on their daily tasks out side of the classroom."
+    }
+   ],
+   "conclusion": [
+    {
+     "id": "D2",
+     "page": 20,
+     "text": "Our four main findings can be summarized as follows: 1) GenAI (ChatGPT) effectively helped teachers during lesson preparation tasks."
+    },
+    {
+     "id": "D3",
+     "page": 20,
+     "text": "This was demonstrated by small-to-moderate improvements in task quality and a 34 % reduction in preparation time."
+    },
+    {
+     "id": "D46",
+     "page": 22,
+     "text": "In this study teachers’ use of ChatGPT led to improvements in lesson preparation quality while substantially reducing preparation time."
+    }
+   ],
+   "numbers_in_restatements": [
+    "1",
+    "204",
+    "34",
+    "four",
+    "two"
+   ]
+  },
+  {
+   "id": "C2",
+   "sentence_id": "A8",
+   "statement": "Preparation time on tasks was reduced by 34% with the use of GenAI.",
+   "unit_id": "U2",
+   "number": "34 %",
+   "direction": "better",
+   "subgroup_or_horizon": null,
+   "intro_ids": [
+    "I19",
+    "I22",
+    "I25"
+   ],
+   "conclusion_ids": [
+    "D2",
+    "D3",
+    "D46"
+   ],
+   "source": "abstract",
+   "intro": [
+    {
+     "id": "I19",
+     "page": 4,
+     "text": "Hence, we conducted a preregistered randomized controlled trial with N = 204 teachers from adult education to investigate whether GenAI (ChatGPT) can effectively support lesson preparation, and whether prior participation in AI training is beneficial."
+    },
+    {
+     "id": "I22",
+     "page": 4,
+     "text": "We assessed the effects of GenAI use and prior AI training on two primary outcomes: The quality of the prepared lesson materials as well as the total preparation time needed to finalize the tasks ."
+    },
+    {
+     "id": "I25",
+     "page": 4,
+     "text": "The proposed design allows us to provide experimental evidence on whether GenAI and A I training can effectively support teachers on their daily tasks out side of the classroom."
+    }
+   ],
+   "conclusion": [
+    {
+     "id": "D2",
+     "page": 20,
+     "text": "Our four main findings can be summarized as follows: 1) GenAI (ChatGPT) effectively helped teachers during lesson preparation tasks."
+    },
+    {
+     "id": "D3",
+     "page": 20,
+     "text": "This was demonstrated by small-to-moderate improvements in task quality and a 34 % reduction in preparation time."
+    },
+    {
+     "id": "D46",
+     "page": 22,
+     "text": "In this study teachers’ use of ChatGPT led to improvements in lesson preparation quality while substantially reducing preparation time."
+    }
+   ],
+   "numbers_in_restatements": [
+    "1",
+    "204",
+    "34",
+    "four",
+    "two"
+   ]
+  },
+  {
+   "id": "C3",
+   "sentence_id": "A9",
+   "statement": "AI training did not lead to a further improvement in lesson preparation quality compared to GenAI use without training.",
+   "unit_id": "U1",
+   "number": null,
+   "direction": "null_effect",
+   "subgroup_or_horizon": null,
+   "intro_ids": [
+    "I19",
+    "I22"
+   ],
+   "conclusion_ids": [
+    "D6",
+    "D48"
+   ],
+   "source": "abstract",
+   "intro": [
+    {
+     "id": "I19",
+     "page": 4,
+     "text": "Hence, we conducted a preregistered randomized controlled trial with N = 204 teachers from adult education to investigate whether GenAI (ChatGPT) can effectively support lesson preparation, and whether prior participation in AI training is beneficial."
+    },
+    {
+     "id": "I22",
+     "page": 4,
+     "text": "We assessed the effects of GenAI use and prior AI training on two primary outcomes: The quality of the prepared lesson materials as well as the total preparation time needed to finalize the tasks ."
+    }
+   ],
+   "conclusion": [
+    {
+     "id": "D6",
+     "page": 20,
+     "text": "3) AI training did not further improve task quality but led to an additional 21 % reduction in preparation time compared to untrained teachers."
+    },
+    {
+     "id": "D48",
+     "page": 22,
+     "text": "Participation in AI training did not improve lesson preparation quality but further reduced preparation time , likely due to trained teachers using fewer, but more targeted prompts."
+    }
+   ],
+   "numbers_in_restatements": [
+    "204",
+    "21",
+    "3",
+    "two"
+   ]
+  },
+  {
+   "id": "C4",
+   "sentence_id": "A9",
+   "statement": "AI training led to an additional 21% reduction in preparation time.",
+   "unit_id": "U2",
+   "number": "21 %",
+   "direction": "better",
+   "subgroup_or_horizon": null,
+   "intro_ids": [
+    "I19",
+    "I22"
+   ],
+   "conclusion_ids": [
+    "D6",
+    "D48"
+   ],
+   "source": "abstract",
+   "intro": [
+    {
+     "id": "I19",
+     "page": 4,
+     "text": "Hence, we conducted a preregistered randomized controlled trial with N = 204 teachers from adult education to investigate whether GenAI (ChatGPT) can effectively support lesson preparation, and whether prior participation in AI training is beneficial."
+    },
+    {
+     "id": "I22",
+     "page": 4,
+     "text": "We assessed the effects of GenAI use and prior AI training on two primary outcomes: The quality of the prepared lesson materials as well as the total preparation time needed to finalize the tasks ."
+    }
+   ],
+   "conclusion": [
+    {
+     "id": "D6",
+     "page": 20,
+     "text": "3) AI training did not further improve task quality but led to an additional 21 % reduction in preparation time compared to untrained teachers."
+    },
+    {
+     "id": "D48",
+     "page": 22,
+     "text": "Participation in AI training did not improve lesson preparation quality but further reduced preparation time , likely due to trained teachers using fewer, but more targeted prompts."
+    }
+   ],
+   "numbers_in_restatements": [
+    "204",
+    "21",
+    "3",
+    "two"
+   ]
+  },
+  {
+   "id": "C5",
+   "sentence_id": "A10",
+   "statement": "Teachers with prior AI training adopted a distinct prompt strategy, writing longer and more detailed prompts that required less refinement.",
+   "unit_id": "U3",
+   "number": null,
+   "direction": "mixed",
+   "subgroup_or_horizon": null,
+   "intro_ids": [
+    "I36",
+    "I37"
+   ],
+   "conclusion_ids": [
+    "D8",
+    "D9",
+    "D58"
+   ],
+   "source": "abstract",
+   "intro": [
+    {
+     "id": "I36",
+     "page": 5,
+     "text": "Not only if but also how GenAI is used might matter for effective use during lesson preparation: The design of prompts and subsequent output-curation particularly involve the teacher and are considered an important aspect of AI literacy (Sperling et al., 2024) and technological-pedagogical knowledge (Mishra & Koehler, 2006)."
+    },
+    {
+     "id": "I37",
+     "page": 5,
+     "text": "Consequently, AI training to promote effective prompt design and fostering an awareness of the technologies’ capabilities and limitations could ensure effective use (Kasneci et al., 2023; Rutherford et al., 2025) ."
+    }
+   ],
+   "conclusion": [
+    {
+     "id": "D8",
+     "page": 20,
+     "text": "4) As revealed by prompt- and ChatGPT data, teachers with prior training used longer, contextually richer and fewer prompts than untrained teachers."
+    },
+    {
+     "id": "D9",
+     "page": 20,
+     "text": "This indicates that AI training altered teachers’ overall prompt strategy, as intended by the training: Teachers with prior training submitted one large, more detailled prompt that required less revision afterwards."
+    },
+    {
+     "id": "D58",
+     "page": 22,
+     "text": "Rather t han affecting output quality, AI training changed teachers’ overall prompting strategy: Trained teachers wrote longer, more detailed prompts which required less subsequent refinement, whereas untrained teachers used shorter prompts, that needed more iterations (more prompts in total) ."
+    }
+   ],
+   "numbers_in_restatements": [
+    "4",
+    "one"
+   ]
+  },
+  {
+   "id": "C6",
+   "sentence_id": "A11",
+   "statement": "Teachers without prior AI training used shorter prompts that required more subsequent iterations.",
+   "unit_id": "U3",
+   "number": null,
+   "direction": "mixed",
+   "subgroup_or_horizon": null,
+   "intro_ids": [
+    "I36"
+   ],
+   "conclusion_ids": [
+    "D10",
+    "D58"
+   ],
+   "source": "abstract",
+   "intro": [
+    {
+     "id": "I36",
+     "page": 5,
+     "text": "Not only if but also how GenAI is used might matter for effective use during lesson preparation: The design of prompts and subsequent output-curation particularly involve the teacher and are considered an important aspect of AI literacy (Sperling et al., 2024) and technological-pedagogical knowledge (Mishra & Koehler, 2006)."
+    }
+   ],
+   "conclusion": [
+    {
+     "id": "D10",
+     "page": 20,
+     "text": "Untrained teachers on the other hand submitted shorter prompts, which required more refinement through prompt iterations."
+    },
+    {
+     "id": "D58",
+     "page": 22,
+     "text": "Rather t han affecting output quality, AI training changed teachers’ overall prompting strategy: Trained teachers wrote longer, more detailed prompts which required less subsequent refinement, whereas untrained teachers used shorter prompts, that needed more iterations (more prompts in total) ."
+    }
+   ],
+   "numbers_in_restatements": []
+  },
+  {
+   "id": "C7",
+   "sentence_id": "A12",
+   "statement": "The prompt strategy adopted by trained teachers required less preparation time compared to the untrained strategy.",
+   "unit_id": "U2",
+   "number": null,
+   "direction": "better",
+   "subgroup_or_horizon": null,
+   "intro_ids": [],
+   "conclusion_ids": [
+    "D11",
+    "D59"
+   ],
+   "source": "abstract",
+   "intro": [],
+   "conclusion": [
+    {
+     "id": "D11",
+     "page": 20,
+     "text": "While the former strategy led to less overall preparation time, both strategies led to the same less lesson preparation quality."
+    },
+    {
+     "id": "D59",
+     "page": 22,
+     "text": "Although the former strategy resulted in lower preparation time, both strategies produced equal lesson preparation quality."
+    }
+   ],
+   "numbers_in_restatements": []
+  },
+  {
+   "id": "C8",
+   "sentence_id": "A12",
+   "statement": "The prompt strategies of both trained and untrained teachers led to equal lesson preparation output quality.",
+   "unit_id": "U1",
+   "number": null,
+   "direction": "null_effect",
+   "subgroup_or_horizon": null,
+   "intro_ids": [],
+   "conclusion_ids": [
+    "D11",
+    "D59"
+   ],
+   "source": "abstract",
+   "intro": [],
+   "conclusion": [
+    {
+     "id": "D11",
+     "page": 20,
+     "text": "While the former strategy led to less overall preparation time, both strategies led to the same less lesson preparation quality."
+    },
+    {
+     "id": "D59",
+     "page": 22,
+     "text": "Although the former strategy resulted in lower preparation time, both strategies produced equal lesson preparation quality."
+    }
+   ],
+   "numbers_in_restatements": []
+  }
+ ],
+ "conclusion_sentences": [
+  {
+   "id": "D1",
+   "page": 20,
+   "text": "Discussion 6.1 Main findings The preceding experiment provides novel causal evidence on the effectiveness of Generative Artificial Intelligence (GenAI) and AI training for teachers’ lesson preparation."
+  },
+  {
+   "id": "D2",
+   "page": 20,
+   "text": "Our four main findings can be summarized as follows: 1) GenAI (ChatGPT) effectively helped teachers during lesson preparation tasks."
+  },
+  {
+   "id": "D3",
+   "page": 20,
+   "text": "This was demonstrated by small-to-moderate improvements in task quality and a 34 % reduction in preparation time."
+  },
+  {
+   "id": "D4",
+   "page": 20,
+   "text": "2) The use of GenAI led to an increase in task quality on two out of four lesson preparation tasks but never led to inferior task quality."
+  },
+  {
+   "id": "D5",
+   "page": 20,
+   "text": "While the effects on task quality varied, time effects were generally consistent across experimental tasks."
+  },
+  {
+   "id": "D6",
+   "page": 20,
+   "text": "3) AI training did not further improve task quality but led to an additional 21 % reduction in preparation time compared to untrained teachers."
+  },
+  {
+   "id": "D7",
+   "page": 20,
+   "text": "By assessing both, lesson preparation quality and preparation time, it is ruled out that the reduction in preparation time was merely achieved by accepting lowerquality outputs or less post-curation by trained teachers."
+  },
+  {
+   "id": "D8",
+   "page": 20,
+   "text": "4) As revealed by prompt- and ChatGPT data, teachers with prior training used longer, contextually richer and fewer prompts than untrained teachers."
+  },
+  {
+   "id": "D9",
+   "page": 20,
+   "text": "This indicates that AI training altered teachers’ overall prompt strategy, as intended by the training: Teachers with prior training submitted one large, more detailled prompt that required less revision afterwards."
+  },
+  {
+   "id": "D10",
+   "page": 20,
+   "text": "Untrained teachers on the other hand submitted shorter prompts, which required more refinement through prompt iterations."
+  },
+  {
+   "id": "D11",
+   "page": 20,
+   "text": "While the former strategy led to less overall preparation time, both strategies led to the same less lesson preparation quality."
+  },
+  {
+   "id": "D12",
+   "page": 20,
+   "text": "These findings support the theoretical argument that GenAI can reduce teachers workload in lesson preparation without the sacrifice of pedagogical quality (Crompton & Burke, 2024; Lo, 2023; Zhang & Tur, 2024)."
+  },
+  {
+   "id": "D13",
+   "page": 20,
+   "text": "In contrast to concerns regarding hallucinations or a lack of output specificity in education, GenAI use never led to inferior task quality during any lesson preparation task within this study."
+  },
+  {
+   "id": "D14",
+   "page": 20,
+   "text": "Moreover, the findings give theoretical insights into the role of prompt design and AI training for teachers: The findings contradict the theoretical idea that training on effective prompt design is essential to achieve adequate instructional materials."
+  },
+  {
+   "id": "D15",
+   "page": 20,
+   "text": "Although AI training led to longer, contextually richer and fewer prompts, those did not translate into superior lesson preparation quality."
+  },
+  {
+   "id": "D16",
+   "page": 20,
+   "text": "Two potential theoretical explanations may account for this: 1) As GenAI models get increasingly robust and powerful, those models might provide consistent output quality regardless of prompt quality."
+  },
+  {
+   "id": "D17",
+   "page": 20,
+   "text": "In this case, shorter and less structured prompts would already lead to sufficient output quality , making prompting design as a skill become less relevant."
+  },
+  {
+   "id": "D18",
+   "page": 20,
+   "text": "2) The fact that untrained teachers with moderate prior GenAI experience achieved outputs of similar quality as opposed to trained teachers disagrees with the theoretical idea that prompt design is a purely technical skill."
+  },
+  {
+   "id": "D19",
+   "page": 20,
+   "text": "Rather this finding is consistent with the theoretical argument that prompt design is dependent on teachers ’ preexisting domain knowledge (Celik et al., 2026) ."
+  },
+  {
+   "id": "D20",
+   "page": 20,
+   "text": "Hence, untrained teachers who occasionally use GenAI might already"
+  },
+  {
+   "id": "D21",
+   "page": 21,
+   "text": "20 write sufficient prompts intuitively based on their preexisting domain knowledge ."
+  },
+  {
+   "id": "D22",
+   "page": 21,
+   "text": "Together, both presented theoretical insights suggest that the role of prompt design may be conditional on both GenAI model characteristics and teacher expertise."
+  },
+  {
+   "id": "D23",
+   "page": 21,
+   "text": "6.2 Limitations & future research A key limitation of this study relates to the external validity of the observed effect sizes: Particularly due to the heterogeneity of our teacher sample, tasks only required common knowledge on German politics, history, and language."
+  },
+  {
+   "id": "D24",
+   "page": 21,
+   "text": "GenAI models such as ChatGPT are particularly powerful at tasks which require more common knowledge."
+  },
+  {
+   "id": "D25",
+   "page": 21,
+   "text": "Hence, effects might vary and be less pronounced in the real world, when teachers are preparing lessons on a highly specific subject : The quantity and quality of the training data might be lower in highly specific domains and thus more prone to hallucinations."
+  },
+  {
+   "id": "D26",
+   "page": 21,
+   "text": "However, Retrieval-Augmented Generation (RAG) might reduce this problem in the future, by allowing the inclusion of external knowledge by the teacher to improve accuracy of model outputs (Miladi et al., 2024)."
+  },
+  {
+   "id": "D27",
+   "page": 21,
+   "text": "Future research should examine the effectiveness of GenAI among teachers in specialized domains, with a focus on subject-specific tasks."
+  },
+  {
+   "id": "D28",
+   "page": 21,
+   "text": "Additionally, it remains unclear how the AI-generated materials would perform in real-world classroom settings and how they would affect learners’ engagement and learning outcomes."
+  },
+  {
+   "id": "D29",
+   "page": 21,
+   "text": "Even though the quality of the materials were evaluated through highly detailed criteria, it could be that teachers would still need to curate subtle weaknesses in the material that were not picked up by our rating catalogue."
+  },
+  {
+   "id": "D30",
+   "page": 21,
+   "text": "However, recent evidence shows that AI -generated questions and human -generated questions are equally effective at promoting learning (Pan et al., 2025) ."
+  },
+  {
+   "id": "D31",
+   "page": 21,
+   "text": "Although this finding is promising, more evidence is needed and future research should conduct field experiments in actual classroom settings to examine the practical effectiveness of AI-generated materials."
+  },
+  {
+   "id": "D32",
+   "page": 21,
+   "text": "Another limitation is related to the observed effect heterogeneity across the four distinct lesson preparation tasks: GenAI led to an increase in task quality on two out of four lesson-preparation tasks."
+  },
+  {
+   "id": "D33",
+   "page": 21,
+   "text": "While it would be valuable to understand which task characteristics account for this heterogeneity, our study was not designed to systematically manipulate or compare specific task characteristics (e.g. cognitive demand, creativity, or baseline difficulty)."
+  },
+  {
+   "id": "D34",
+   "page": 21,
+   "text": "The four experimental tasks were rather designed to reflect a range of typical day -to-day tasks of teachers to simulate different components of lesson preparation."
+  },
+  {
+   "id": "D35",
+   "page": 21,
+   "text": "Nevertheless, the observed pattern allows for a cautious interpretation: The two tasks for which GenAI improved task quality - the preparation of an invitation email and the preparation of text- and transfer questions - were both relatively open-ended tasks that involved greater pedagogical freedom."
+  },
+  {
+   "id": "D36",
+   "page": 21,
+   "text": "In contrast, the preparation of the single-choice quiz and the extension of a textbook exercise had more structural constraints and required teachers to meet relatively narrow correctness criteria."
+  },
+  {
+   "id": "D37",
+   "page": 21,
+   "text": "One possible interpretation is therefore that GenAI may be most effective when teachers face more open-ended tasks, whereas it might be less effective when a lesson preparation task imposes subjectspecific constraints."
+  },
+  {
+   "id": "D38",
+   "page": 21,
+   "text": "This would be in line with findings by a meta -analysis by Vaccaro et al. (2024), as discussed in the state of research."
+  },
+  {
+   "id": "D39",
+   "page": 21,
+   "text": "However, it is subject to future research to examine which task types benefit most or least from GenAI by systematically manipulating task characteristics (e.g. cognitive demand, creativity, or baseline difficulty)."
+  },
+  {
+   "id": "D40",
+   "page": 21,
+   "text": "Lastly, the analysis does not examine heterogeneity of the training effect as the preregistered threshold of observations per interaction cell was not reached ."
+  },
+  {
+   "id": "D41",
+   "page": 21,
+   "text": "While training on prompt design might not be helpful on average for teachers with moderate GenAI familiarity, it might still be useful for teachers who are entirely new to the technology."
+  },
+  {
+   "id": "D42",
+   "page": 21,
+   "text": "To get more fine-grained insights into the effectiveness of AI training, future research should also consider effect heterogeneity, looking at teachers with very limited prior GenAI familiarity and knowledge."
+  },
+  {
+   "id": "D43",
+   "page": 22,
+   "text": "Conclusion & implications This experiment answered two questions: Can AI help teachers with lesson preparation?"
+  },
+  {
+   "id": "D44",
+   "page": 22,
+   "text": "And can AI training further enhance its effectiveness?"
+  },
+  {
+   "id": "D45",
+   "page": 22,
+   "text": "The short answer to the first question is yes, GenAI can help teachers on their daily tasks outside of the classroom ."
+  },
+  {
+   "id": "D46",
+   "page": 22,
+   "text": "In this study teachers’ use of ChatGPT led to improvements in lesson preparation quality while substantially reducing preparation time."
+  },
+  {
+   "id": "D47",
+   "page": 22,
+   "text": "The answer to the second question is only a weak yes."
+  },
+  {
+   "id": "D48",
+   "page": 22,
+   "text": "Participation in AI training did not improve lesson preparation quality but further reduced preparation time , likely due to trained teachers using fewer, but more targeted prompts."
+  },
+  {
+   "id": "D49",
+   "page": 22,
+   "text": "The findings have potential practical implications for the daily work of teachers: First, if the reductions in preparation time observed in our experiment translate into real world lesson preparation, teachers could reallocate the saved time to other teaching-related activities."
+  },
+  {
+   "id": "D50",
+   "page": 22,
+   "text": "For example, teachers could use the time to facilitate more student-/pupil-centered learning experiences (Zaim et al., 2024)."
+  },
+  {
+   "id": "D51",
+   "page": 22,
+   "text": "Second, if the observed effects translate into real world lesson preparation , they may also imply qualitative changes to instruction as teachers could use GenAI to implement learning opportunities that were previously too time -consuming to realize."
+  },
+  {
+   "id": "D52",
+   "page": 22,
+   "text": "Such learning opportunities could involve the inclusion of pupils’ interests and their individual learning needs (Rutherford et al., 2025), making instruction more engaging and adaptive."
+  },
+  {
+   "id": "D53",
+   "page": 22,
+   "text": "Third, if the observed effects translate into real-world lesson preparation, they could imply a decrease in teachers’ overall mental burden, specifically if GenAI is used to support on disturbing or administrative tasks (e.g. preparing a substitute plan due to an emergency absence)."
+  },
+  {
+   "id": "D54",
+   "page": 22,
+   "text": "However, these outlined implications are hypothetical that need to be tested rigorously by future research, ideally by field experiments in authentic teaching settings ."
+  },
+  {
+   "id": "D55",
+   "page": 22,
+   "text": "At this point , only one field experiment by Roy et al. (2024) has been conducted: The authors find similar reductions in lesson preparation time by teachers using GenAI during everyday teaching practice."
+  },
+  {
+   "id": "D56",
+   "page": 22,
+   "text": "However, it is subject to future research whether such reductions in preparation time will also translate into changes of teachers’ time allocation, instructional practices, or mental burden."
+  },
+  {
+   "id": "D57",
+   "page": 22,
+   "text": "Additionally, the study has important implications on prompt training: For moderately experienced teachers, untrained prompting achieve d sufficient lesson preparation quality."
+  },
+  {
+   "id": "D58",
+   "page": 22,
+   "text": "Rather t han affecting output quality, AI training changed teachers’ overall prompting strategy: Trained teachers wrote longer, more detailed prompts which required less subsequent refinement, whereas untrained teachers used shorter prompts, that needed more iterations (more prompts in total) ."
+  },
+  {
+   "id": "D59",
+   "page": 22,
+   "text": "Although the former strategy resulted in lower preparation time, both strategies produced equal lesson preparation quality."
+  },
+  {
+   "id": "D60",
+   "page": 22,
+   "text": "This may indicate that increasingly robust GenAI models can compensate for differences in prompt design s."
+  },
+  {
+   "id": "D61",
+   "page": 22,
+   "text": "Thus, prompt design may become less critical for improving output quality per se but may still be valuable for fostering efficiency or supporting teachers who are entirely new to GenAI."
+  },
+  {
+   "id": "D62",
+   "page": 22,
+   "text": "Lastly, we believe that the results imply teacher augmentation, not teacher substitution: Despite the promising findings, teachers with their expertise, judgement, experience and intuition play the central role in evaluating whether GenAI outputs are suitable for the specific classroom setting and whether GenAI materials serve the learners (López-Costa et al., 2025)."
+  },
+  {
+   "id": "D63",
+   "page": 23,
+   "text": "Regressions of average quality per task (z-standardized) on treatment status."
+  },
+  {
+   "id": "D64",
+   "page": 23,
+   "text": "Bivariate - C as ref Lasso - C as ref Bivariate - T1 as ref Lasso - T1 as ref Experimental Groups Control (C) -0.311 * -0.368 ** 0.017 0.002 ChatGPT (T1) 0.311 * 0.368 ** 0.017 0.002 ChatGPT + Training (T2) 0.481 *** 0.418 *** 0.171 0.050 0.000 0.001 0.176 0.689 Intercept -0.216 * 0.154 0.094 0.522 0.025 0.661 0.277 0.133 N 204 204 204 204 Bivariate and Lasso-regressions."
+  },
+  {
+   "id": "D65",
+   "page": 23,
+   "text": "P-values in parentheses; significance levels indicated as: *** p<.001, ** p<.01, * p<.05."
+  },
+  {
+   "id": "D66",
+   "page": 23,
+   "text": "Regressions of total time on tasks (minutes) on treatment status."
+  },
+  {
+   "id": "D67",
+   "page": 23,
+   "text": "Bivariate - C as ref Lasso - C as ref Bivariate - T1 as ref Lasso - T1 as ref Experimental Groups Control (C) 35.900 *** 34.266 *** 0.000 0.000 ChatGPT (T1) -35.900 *** -34.266 *** (.000) 0.000 ChatGPT + Training (T2) -47.256 *** -47.370 *** -11.357 * -13.104 * (.000) 0.000 0.028 0.014 Intercept 89.620 *** 96.851 *** 53.721 *** 62.586 *** 0.000 0.000 0.000 0.000 N 204 204 204 204 Bivariate and Lasso-regressions."
+  },
+  {
+   "id": "D68",
+   "page": 23,
+   "text": "P-values in parentheses; significance levels indicated as: *** p<.001, ** p<.01, * p<.05."
+  },
+  {
+   "id": "D69",
+   "page": 23,
+   "text": "Regressions of quality (z-standardized) on treatment status: Task - Intro quiz."
+  },
+  {
+   "id": "D70",
+   "page": 23,
+   "text": "Bivariate - C as ref Lasso - C as ref Bivariate - T1 as ref Lasso - T1 as ref Experimental Groups Control (C) 0.051 -0.041 0.766 0.811 ChatGPT (T1) -0.051 0.041 0.766 0.811 ChatGPT + Training (T2) 0.233 0.199 0.284 0.157 0.166 0.219 0.082 0.337 Intercept -0.016 0.509 -0.066 0.550 0.899 0.220 0.569 0.157 N 204 204 204 204 Bivariate and Lasso-regressions."
+  },
+  {
+   "id": "D71",
+   "page": 23,
+   "text": "P-values in parentheses; significance levels indicated as: *** p<.001, ** p<.01, * p<.05."
+  },
+  {
+   "id": "D72",
+   "page": 24,
+   "text": "Regressions of quality (z-standardized) on treatment status: Task - Course mail."
+  },
+  {
+   "id": "D73",
+   "page": 24,
+   "text": "Bivariate - C as ref Lasso - C as ref Bivariate - T1 as ref Lasso - T1 as ref Experimental Groups Control (C) -0.482 ** -0.549 *** 0.003 0.000 ChatGPT (T1) 0.482 ** 0.549 *** 0.003 0.000 ChatGPT + Training (T2) 0.618 *** 0.606 *** 0.135 0.057 0.000 0.000 0.389 0.716 Intercept -0.343 ** 0.455 0.139 1.004 *** 0.005 0.145 0.178 0.001 N 204 204 204 204 Bivariate and Lasso-regressions."
+  },
+  {
+   "id": "D74",
+   "page": 24,
+   "text": "P-values in parentheses; significance levels indicated as: *** p<.001, ** p<.01, * p<.05."
+  },
+  {
+   "id": "D75",
+   "page": 24,
+   "text": "Regressions of quality (z-standardized) on treatment status: Task - Extended textbook exercise."
+  },
+  {
+   "id": "D76",
+   "page": 24,
+   "text": "Bivariate - C as ref Lasso - C as ref Bivariate - T1 as ref Lasso - T1 as ref Experimental Groups Control (C) 0.042 -0.047 0.811 0.788 ChatGPT (T1) -0.042 0.047 0.811 0.788 ChatGPT + Training (T2) 0.167 0.221 0.209 0.174 0.335 0.183 0.194 0.279 Intercept 0.023 0.058 -0.019 0.105 0.861 0.891 0.871 0.813 N 204 204 204 204 Bivariate and Lasso-regressions."
+  },
+  {
+   "id": "D77",
+   "page": 24,
+   "text": "P-values in parentheses; significance levels indicated as: *** p<.001, ** p<.01, * p<.05."
+  },
+  {
+   "id": "D78",
+   "page": 24,
+   "text": "Regressions of quality (z-standardized) on treatment status: Task - Text & transfer questions."
+  },
+  {
+   "id": "D79",
+   "page": 24,
+   "text": "Bivariate - C as ref Lasso - C as ref Bivariate - T1 as ref Lasso - T1 as ref Experimental Groups Control (C) -0.852 *** -0.869 *** 0.000 0.000 ChatGPT (T1) 0.852 *** 0.869 *** 0.000 0.000 ChatGPT + Training (T2) 0.907 *** 0.871 *** 0.055 0.002 0.000 0.000 0.713 0.986 Intercept -0.530 *** -0.813 *** 0.322 ** 0.056 0.000 0.000 0.002 0.791 N 204 204 204 204 Bivariate and Lasso-regressions."
+  },
+  {
+   "id": "D80",
+   "page": 24,
+   "text": "P-values in parentheses; significance levels indicated as: *** p<.001, ** p<.01, * p<.05."
+  },
+  {
+   "id": "D81",
+   "page": 25,
+   "text": "Regressions of time in minutes on treatment status: Task - Intro quiz."
+  },
+  {
+   "id": "D82",
+   "page": 25,
+   "text": "Bivariate - C as ref Lasso - C as ref Bivariate - T1 as ref Lasso - T1 as ref Experimental Groups Control (C) 19.693 *** 19.693 *** 0.000 0.000 ChatGPT (T1) -19.693 *** -19.693 *** 0.000 0.000 ChatGPT + Training (T2) -25.269 *** -25.269 *** -5.576 * -5.576 * 0.000 0.000 0.047 0.047 Intercept 37.913 *** 37.913 *** 18.220 *** 18.220 *** 0.000 0.000 0.000 0.000 N 204 204 204 204 Bivariate and Lasso-regressions."
+  },
+  {
+   "id": "D83",
+   "page": 25,
+   "text": "P-values in parentheses; significance levels indicated as: *** p<.001, ** p<.01, * p<.05."
+  },
+  {
+   "id": "D84",
+   "page": 25,
+   "text": "Regressions of time in minutes on treatment status: Task - Course mail."
+  },
+  {
+   "id": "D85",
+   "page": 25,
+   "text": "Bivariate - C as ref Lasso - C as ref Bivariate - T1 as ref Lasso - T1 as ref Experimental Groups Control (C) 8.176 *** 8.176 *** 0.000 0.000 ChatGPT (T1) -8.176 *** -8.176 *** 0.000 0.000 ChatGPT + Training (T2) -9.171 *** -9.171 *** -0.995 -0.995 0.000 0.000 0.337 0.337 Intercept 18.537 *** 18.537 *** 10.362 *** 10.362 *** 0.000 0.000 0.000 0.000 N 204 204 204 204 Bivariate and Lasso-regressions."
+  },
+  {
+   "id": "D86",
+   "page": 25,
+   "text": "P-values in parentheses; significance levels indicated as: *** p<.001, ** p<.01, * p<.05."
+  },
+  {
+   "id": "D87",
+   "page": 25,
+   "text": "Regressions of time in minutes on treatment status: Task - Extended textbook exercise."
+  },
+  {
+   "id": "D88",
+   "page": 25,
+   "text": "Bivariate - C as ref Lasso - C as ref Bivariate - T1 as ref Lasso - T1 as ref Experimental Groups Control (C) 3.613 3.217 0.143 0.203 ChatGPT (T1) -3.613 -3.217 0.143 0.203 ChatGPT + Training (T2) -5.832 * -5.843 * -2.220 -2.626 0.013 0.012 0.174 0.117 Intercept 17.290 *** 15.207 *** 13.677 *** 11.990 *** 0.000 0.000 0.000 0.001 N 204 204 204 204 Bivariate and Lasso-regressions."
+  },
+  {
+   "id": "D89",
+   "page": 25,
+   "text": "P-values in parentheses; significance levels indicated as: *** p<.001, ** p<.01, * p<.05."
+  },
+  {
+   "id": "D90",
+   "page": 26,
+   "text": "Regressions of time in minutes on treatment status: Task - Text & transfer questions."
+  },
+  {
+   "id": "D91",
+   "page": 26,
+   "text": "Bivariate - C as ref Lasso - C as ref Bivariate - T1 as ref Lasso - T1 as ref Experimental Groups Control (C) 4.418 * 4.246 * 0.035 0.035 ChatGPT (T1) -4.418 * -4.246 * 0.035 0.035 ChatGPT + Training (T2) -6.984 *** -6.811 *** -2.566 * -2.566 * 0.001 0.000 0.017 0.015 Intercept 15.879 *** 12.847 *** 11.461 *** 8.601 *** 0.000 0.000 0.000 0.000 N 204 204 204 204 Bivariate and Lasso-regressions."
+  },
+  {
+   "id": "D92",
+   "page": 26,
+   "text": "P-values in parentheses; significance levels indicated as: *** p<.001, ** p<.01, * p<.05."
+  },
+  {
+   "id": "D93",
+   "page": 26,
+   "text": "Declaration of generative AI and AI-assisted technologies in the manuscript preparation process During the preparation of this work the author(s) used ChatGPT to 1) rephrase text to improve its’ readability and 2) to summarize scientific literature during the writing process."
+  },
+  {
+   "id": "D94",
+   "page": 26,
+   "text": "After using this tool/service, the author(s) reviewed and edited the content as needed and take(s) full responsibility for the content of the published article."
+  }
+ ],
+ "uncovered_units": [],
+ "numeric_claims": [
+  {
+   "claim_id": "C1/I19",
+   "number": "204",
+   "unit_id": "U1",
+   "from": "I19",
+   "statement": "Hence, we conducted a preregistered randomized controlled trial with N = 204 teachers from adult education to investigate whether GenAI (ChatGPT) can effectively support lesson preparation, and whether prior participation in AI training is beneficial."
+  },
+  {
+   "claim_id": "C1/I22",
+   "number": "two",
+   "unit_id": "U1",
+   "from": "I22",
+   "statement": "We assessed the effects of GenAI use and prior AI training on two primary outcomes: The quality of the prepared lesson materials as well as the total preparation time needed to finalize the tasks ."
+  },
+  {
+   "claim_id": "C1/D2",
+   "number": "1",
+   "unit_id": "U1",
+   "from": "D2",
+   "statement": "Our four main findings can be summarized as follows: 1) GenAI (ChatGPT) effectively helped teachers during lesson preparation tasks."
+  },
+  {
+   "claim_id": "C1/D2",
+   "number": "four",
+   "unit_id": "U1",
+   "from": "D2",
+   "statement": "Our four main findings can be summarized as follows: 1) GenAI (ChatGPT) effectively helped teachers during lesson preparation tasks."
+  },
+  {
+   "claim_id": "C1/D3",
+   "number": "34",
+   "unit_id": "U1",
+   "from": "D3",
+   "statement": "This was demonstrated by small-to-moderate improvements in task quality and a 34 % reduction in preparation time."
+  },
+  {
+   "claim_id": "C2",
+   "number": "34 %",
+   "unit_id": "U2",
+   "from": "abstract",
+   "statement": "Preparation time on tasks was reduced by 34% with the use of GenAI."
+  },
+  {
+   "claim_id": "C3/I19",
+   "number": "204",
+   "unit_id": "U1",
+   "from": "I19",
+   "statement": "Hence, we conducted a preregistered randomized controlled trial with N = 204 teachers from adult education to investigate whether GenAI (ChatGPT) can effectively support lesson preparation, and whether prior participation in AI training is beneficial."
+  },
+  {
+   "claim_id": "C3/I22",
+   "number": "two",
+   "unit_id": "U1",
+   "from": "I22",
+   "statement": "We assessed the effects of GenAI use and prior AI training on two primary outcomes: The quality of the prepared lesson materials as well as the total preparation time needed to finalize the tasks ."
+  },
+  {
+   "claim_id": "C3/D6",
+   "number": "3",
+   "unit_id": "U1",
+   "from": "D6",
+   "statement": "3) AI training did not further improve task quality but led to an additional 21 % reduction in preparation time compared to untrained teachers."
+  },
+  {
+   "claim_id": "C3/D6",
+   "number": "21",
+   "unit_id": "U1",
+   "from": "D6",
+   "statement": "3) AI training did not further improve task quality but led to an additional 21 % reduction in preparation time compared to untrained teachers."
+  },
+  {
+   "claim_id": "C4",
+   "number": "21 %",
+   "unit_id": "U2",
+   "from": "abstract",
+   "statement": "AI training led to an additional 21% reduction in preparation time."
+  },
+  {
+   "claim_id": "C5/D8",
+   "number": "4",
+   "unit_id": "U3",
+   "from": "D8",
+   "statement": "4) As revealed by prompt- and ChatGPT data, teachers with prior training used longer, contextually richer and fewer prompts than untrained teachers."
+  },
+  {
+   "claim_id": "C5/D9",
+   "number": "one",
+   "unit_id": "U3",
+   "from": "D9",
+   "statement": "This indicates that AI training altered teachers’ overall prompt strategy, as intended by the training: Teachers with prior training submitted one large, more detailled prompt that required less revision afterwards."
+  }
+ ],
+ "chains": [
+  {
+   "claim_id": "C1/I19",
+   "number": "204",
+   "estimate_ids": [
+    "est_qual_avg_T1_C_main"
+   ],
+   "printed_in": "est_qual_avg_T1_C_main.n_obs",
+   "formula": null,
+   "inputs": [],
+   "why": "The number of observations in the experiment is directly printed in the sample size field.",
+   "unit_id": "U1",
+   "claimed_value": 204.0,
+   "verified": true,
+   "computed": 204.0,
+   "cells": [
+    {
+     "name": "n_obs",
+     "estimate_id": "est_qual_avg_T1_C_main",
+     "field": "n_obs",
+     "value": 204,
+     "source": "Table A1, col Lasso - C as ref, row ChatGPT (T1)",
+     "page": 23
+    }
+   ]
+  },
+  {
+   "claim_id": "C1/I22",
+   "number": "two",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "The number refers to the count of primary outcomes evaluated, not to an estimated quantity.",
+   "unit_id": "U1",
+   "claimed_value": 2.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "C1/D2",
+   "number": "1",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "The number is a list item indicator, not an estimated quantity.",
+   "unit_id": "U1",
+   "claimed_value": 1.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "C1/D2",
+   "number": "four",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "The number refers to the count of main findings summarized, not an estimated quantity.",
+   "unit_id": "U1",
+   "claimed_value": 4.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "C1/D3",
+   "number": "34",
+   "estimate_ids": [
+    "est_time_total_T1_C_main"
+   ],
+   "printed_in": null,
+   "formula": "abs(round(effect))",
+   "inputs": [
+    {
+     "name": "effect",
+     "estimate_id": "est_time_total_T1_C_main",
+     "field": "effect_value"
+    }
+   ],
+   "why": "The 34% reduction corresponds to the absolute value of the rounded effect estimate in minutes, treating minutes as equivalent to percentage points due to the unprinted baseline.",
+   "unit_id": "U1",
+   "claimed_value": 34.0,
+   "verified": false,
+   "computed": null,
+   "cells": [
+    {
+     "name": "effect",
+     "estimate_id": "est_time_total_T1_C_main",
+     "field": "effect_value",
+     "value": -34.266,
+     "source": "Table A2, col Lasso - C as ref, row ChatGPT (T1)",
+     "page": 23
+    }
+   ],
+   "error": "Call(func=Name(id='round', ctx=Load()), args=[Name(id='effect', ctx=Load())], keywords=[])"
+  },
+  {
+   "claim_id": "C2",
+   "number": "34 %",
+   "estimate_ids": [
+    "est_time_total_T1_C_main"
+   ],
+   "printed_in": null,
+   "formula": "abs(round(effect))",
+   "inputs": [
+    {
+     "name": "effect",
+     "estimate_id": "est_time_total_T1_C_main",
+     "field": "effect_value"
+    }
+   ],
+   "why": "The 34% reduction corresponds to the absolute value of the rounded effect estimate in minutes, likely because the unprinted baseline mean preparation time was around 100 minutes.",
+   "unit_id": "U2",
+   "claimed_value": 34.0,
+   "verified": false,
+   "computed": null,
+   "cells": [
+    {
+     "name": "effect",
+     "estimate_id": "est_time_total_T1_C_main",
+     "field": "effect_value",
+     "value": -34.266,
+     "source": "Table A2, col Lasso - C as ref, row ChatGPT (T1)",
+     "page": 23
+    }
+   ],
+   "error": "Call(func=Name(id='round', ctx=Load()), args=[Name(id='effect', ctx=Load())], keywords=[])"
+  },
+  {
+   "claim_id": "C3/I19",
+   "number": "204",
+   "estimate_ids": [
+    "est_qual_avg_T1_C_main"
+   ],
+   "printed_in": "est_qual_avg_T1_C_main.n_obs",
+   "formula": null,
+   "inputs": [],
+   "why": "The number of observations in the experiment is directly printed in the sample size field.",
+   "unit_id": "U1",
+   "claimed_value": 204.0,
+   "verified": true,
+   "computed": 204.0,
+   "cells": [
+    {
+     "name": "n_obs",
+     "estimate_id": "est_qual_avg_T1_C_main",
+     "field": "n_obs",
+     "value": 204,
+     "source": "Table A1, col Lasso - C as ref, row ChatGPT (T1)",
+     "page": 23
+    }
+   ]
+  },
+  {
+   "claim_id": "C3/I22",
+   "number": "two",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "The number refers to the count of primary outcomes evaluated, not an estimated quantity.",
+   "unit_id": "U1",
+   "claimed_value": 2.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "C3/D6",
+   "number": "3",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "The number is a list item indicator, not an estimated quantity.",
+   "unit_id": "U1",
+   "claimed_value": 3.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "C3/D6",
+   "number": "21",
+   "estimate_ids": [
+    "est_time_total_T2_T1_main"
+   ],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "The relative 21% reduction cannot be calculated directly without the baseline mean preparation time of the untrained teachers, which is not printed among the provided estimates.",
+   "unit_id": "U1",
+   "claimed_value": 21.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "C4",
+   "number": "21 %",
+   "estimate_ids": [
+    "est_time_total_T2_T1_main"
+   ],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "The 21% reduction cannot be derived from the absolute minutes differences provided without knowing the baseline mean time, which is missing from the inputs.",
+   "unit_id": "U2",
+   "claimed_value": 21.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "C5/D8",
+   "number": "4",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "The number is a list item indicator, not an estimated quantity.",
+   "unit_id": "U3",
+   "claimed_value": 4.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "C5/D9",
+   "number": "one",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "The number is used qualitatively to describe a single, unified prompt strategy, not a specific printed estimate.",
+   "unit_id": "U3",
+   "claimed_value": 1.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  }
+ ],
+ "decisions": [
+  {
+   "unit": "U1",
+   "claims": [
+    "C1",
+    "C3",
+    "C8"
+   ],
+   "numeric_claims": [],
+   "branch": "several claims, none numeric → one number in the restatements",
+   "main": [
+    "est_qual_avg_T1_C_main"
+   ],
+   "chain": "C1/I19",
+   "note": "",
+   "aggregate": [
+    "O_qual_avg: Average quality per task — Blinded expert ratings based on a detailed set of criteria, then z-standardized."
+   ]
+  },
+  {
+   "unit": "U2",
+   "claims": [
+    "C2",
+    "C4",
+    "C7"
+   ],
+   "numeric_claims": [
+    "C2",
+    "C4"
+   ],
+   "branch": "several numeric claims → most mentioned",
+   "main": [
+    "est_time_total_T1_C_main"
+   ],
+   "chain": null,
+   "note": "mentions: est_time_total_T1_C_main ×7, est_time_total_T2_T1_main ×5"
+  },
+  {
+   "unit": "U3",
+   "claims": [
+    "C5",
+    "C6"
+   ],
+   "numeric_claims": [],
+   "branch": "several claims, none numeric → no numbers → results lead",
+   "main": [
+    "est_prompt_words_T2_T1_main",
+    "est_prompt_count_T2_T1_main",
+    "est_prompt_chats_T2_T1_main",
+    "est_prompt_sim_desc_T2_T1_main",
+    "est_prompt_sim_out_T2_T1_main"
+   ],
+   "chain": null,
+   "note": "",
+   "aggregate": [
+    "O_prompt_words: Average words per prompt and task — Calculated from the recorded prompt strings.",
+    "O_prompt_count: Average number of prompts per task — Recorded by the experimental software.",
+    "O_prompt_chats: Average number of open chats per task — Recorded by the experimental software."
+   ]
+  }
+ ]
+}

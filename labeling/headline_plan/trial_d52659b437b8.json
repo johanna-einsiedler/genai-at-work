@@ -1,0 +1,2396 @@
+{
+ "record_id": "d52659b437b8",
+ "title": "Scaling Laws for Economic Productivity: Experimental Evidence in LLM-Assisted Translation",
+ "at": "2026-11-17 16:17",
+ "model": "gemini-3.1-pro-preview",
+ "usage": {
+  "input_tokens": 23049,
+  "output_tokens": 2071,
+  "thinking_tokens": 8535
+ },
+ "cost": 0.17337,
+ "tasks": [
+  {
+   "quote": "The participants then completed five more tasks during the experiment. The tasks were all short, taking almost exactly ten minutes to complete each on average.",
+   "page": 5,
+   "task_id": "T1",
+   "name": "Five translation tasks",
+   "description": "Five short translation tasks covering a range of materials including business, academic, and literary texts. Participants also completed a baseline task without AI to assess baseline skill.",
+   "sample": "300 professional translators",
+   "check": "page"
+  }
+ ],
+ "arms": [
+  {
+   "quote": "or to a control group where they completed tasks without any AI assistance.",
+   "page": 2,
+   "arm_id": "C",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Control (No AI)",
+   "is_reference": true,
+   "control_type": "no_ai_concurrent",
+   "treatment": "Completed tasks without any AI assistance.",
+   "sample": "Professional translators",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "assigned to either treatment groups where they could utilize one of thirteen LLMs of differing model training compute to help them complete their task",
+   "page": 2,
+   "arm_id": "T1",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Treatment (Any AI)",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Access to one of thirteen LLMs of differing model training compute.",
+   "sample": "Professional translators",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "how translator’s time taken, quality of tasks completed, and earnings per minute (inclusive of bonuses) varied by model training compute.",
+   "page": 2,
+   "arm_id": "C2",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Lower Compute AI",
+   "is_reference": true,
+   "control_type": "other_ai",
+   "treatment": "An LLM with a given baseline amount of model training compute.",
+   "sample": "Professional translators",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "When participants were given access to a model with an increase in the amount of training compute of 10x this was associated with a 12.3% reduction in time",
+   "page": 7,
+   "arm_id": "T2",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Higher Compute AI",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "An LLM with an order of magnitude (10x) greater model training compute.",
+   "sample": "Professional translators",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  }
+ ],
+ "outcomes": [
+  {
+   "quote": "the average time taken by participants to conduct a task without access to any AI model was almost exactly ten minutes (600.7 seconds).",
+   "page": 6,
+   "outcome_id": "O_time",
+   "measure": "Time taken",
+   "unit": "seconds",
+   "direction": "down",
+   "how_measured": "Timed completion of the translation task.",
+   "finding_type": "productivity_time",
+   "measure_kind": "duration",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "The second set of regression results illustrate the impact of model training compute on the time taken by participants to complete tasks.",
+   "page": 20,
+   "outcome_id": "O_time_log",
+   "measure": "Time taken (log)",
+   "unit": "log seconds",
+   "direction": "down",
+   "how_measured": "Natural logarithm of time taken to complete the task.",
+   "finding_type": "productivity_time",
+   "measure_kind": "duration",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "These grades consisted of the average of three professional translators who went through more stringent vetting",
+   "page": 6,
+   "outcome_id": "O_quality",
+   "measure": "Quality grade",
+   "unit": "points (1-7 scale)",
+   "direction": "up",
+   "how_measured": "Evaluated by three experienced professionals in the field.",
+   "finding_type": "productivity_quality",
+   "measure_kind": "rating",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "The average participant earned $1.18 per minute of completing tasks.",
+   "page": 9,
+   "outcome_id": "O_epm",
+   "measure": "Earnings per minute",
+   "unit": "$/minute",
+   "direction": "up",
+   "how_measured": "Calculated based on flat rate and quality bonus over time taken.",
+   "finding_type": "productivity_time",
+   "measure_kind": "throughput",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  }
+ ],
+ "estimands": [
+  {
+   "quote": "With access to any AI model this was reduced to 413.8 seconds (p=0.000), a statistically significant reduction in time of 31.1%.",
+   "page": 6,
+   "estimand_id": "E1",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_time",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 1",
+    "Table 2"
+   ],
+   "statement": "In Five translation tasks, Treatment (Any AI) versus Control (No AI) on Time taken, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "When participants were able to use an AI model this increased to 4.71, an increase of 0.2 points on a seven-point scale.",
+   "page": 7,
+   "estimand_id": "E2",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_quality",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 1",
+    "Table 2"
+   ],
+   "statement": "In Five translation tasks, Treatment (Any AI) versus Control (No AI) on Quality grade, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "When participants were given access to a model with an increase in the amount of training compute of 10x this was associated with a 12.3% reduction in time",
+   "page": 7,
+   "estimand_id": "E3",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O_time",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2",
+    "Table 3"
+   ],
+   "statement": "In Five translation tasks, Higher Compute AI versus Lower Compute AI on Time taken, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "The second set of regression results illustrate the impact of model training compute on the time taken by participants to complete tasks.",
+   "page": 20,
+   "estimand_id": "E4",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O_time_log",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In Five translation tasks, Higher Compute AI versus Lower Compute AI on Time taken (log), for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "participants scored on average 0.25 points higher (on a 7 point grading scheme) when given a model with training compute size an order of magnitude greater",
+   "page": 8,
+   "estimand_id": "E5",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O_quality",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 3",
+    "Table 4"
+   ],
+   "statement": "In Five translation tasks, Higher Compute AI versus Lower Compute AI on Quality grade, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "This increased by $0.19 a minute for every 10x increase in compute the model they received was given in training (p= 0.001).",
+   "page": 9,
+   "estimand_id": "E6",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O_epm",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 4",
+    "Table 5"
+   ],
+   "statement": "In Five translation tasks, Higher Compute AI versus Lower Compute AI on Earnings per minute, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "high-skilled participants reduce their time taken by 4.9% for every 10x increase in compute",
+   "page": 11,
+   "estimand_id": "E7",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O_time",
+   "subgroup": "high-skill",
+   "horizon": null,
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In Five translation tasks, Higher Compute AI versus Lower Compute AI on Time taken, for high-skill",
+   "check": "page"
+  },
+  {
+   "quote": "whilst high-skilled participants reduce their time taken by 4.9% for every 10x increase in compute those with low-skill have a 21.1% reduction (p=0.017).",
+   "page": 11,
+   "estimand_id": "E8",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O_time",
+   "subgroup": "low-skill",
+   "horizon": null,
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In Five translation tasks, Higher Compute AI versus Lower Compute AI on Time taken, for low-skill",
+   "check": "page"
+  },
+  {
+   "quote": "there is a significant difference in the gains of using AI models with greater training compute by skill level.",
+   "page": 11,
+   "estimand_id": "E9",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O_time",
+   "subgroup": "high-skill vs low-skill",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In Five translation tasks, Higher Compute AI versus Lower Compute AI on Time taken, for high-skill vs low-skill",
+   "check": "page"
+  }
+ ],
+ "estimates": [
+  {
+   "estimate_id": "est_1_1",
+   "estimand_id": "E1",
+   "role": "main",
+   "why_role": "Main estimate of time reduction without controls, quoted in text.",
+   "source": {
+    "exhibit": "Table 2",
+    "panel": null,
+    "column": "(1) Time",
+    "row": "AI",
+    "page": 20
+   },
+   "specification": "No controls",
+   "n_ref": null,
+   "mean_ref": 600.7017,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 1500,
+   "effect_reported": "-186.8728",
+   "effect_value": -186.8728,
+   "effect_type": "mean_difference",
+   "effect_units": "seconds",
+   "se": 50.9583,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": 0.0,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "-186.8728",
+   "se_cell_as_printed": "(50.9583)",
+   "sign_as_printed": "effect_of_ai",
+   "quote": "AI | -186.8728 | 0.2038 | -188.6417 | 0.2438",
+   "page": 20,
+   "text_quote": "With access to any AI model this was reduced to 413.8 seconds (p=0.000), a statistically signiﬁcant reduction in time of 31.1%.",
+   "text_page": 6,
+   "check": "page",
+   "text_check": "page"
+  },
+  {
+   "estimate_id": "est_1_2",
+   "estimand_id": "E1",
+   "role": "supporting",
+   "why_role": "Regression with controls.",
+   "source": {
+    "exhibit": "Table 2",
+    "panel": null,
+    "column": "(2) Time",
+    "row": "AI",
+    "page": 20
+   },
+   "specification": "With task and language controls",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 1500,
+   "effect_reported": "-188.6417",
+   "effect_value": -188.6417,
+   "effect_type": "mean_difference",
+   "effect_units": "seconds",
+   "se": 50.581,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "-188.6417",
+   "se_cell_as_printed": "(50.5810)",
+   "sign_as_printed": "effect_of_ai",
+   "quote": "AI | -186.8728 | 0.2038 | -188.6417 | 0.2438",
+   "page": 20,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_1_3",
+   "estimand_id": "E1",
+   "role": "supporting",
+   "why_role": "Expressed as a percentage reduction in text.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 6
+   },
+   "specification": "Percentage change",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "31.1%",
+   "effect_value": -31.1,
+   "effect_type": "percent_change",
+   "effect_units": "percent",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": "effect_of_ai",
+   "quote": "a statistically signiﬁcant reduction in time of 31.1%.",
+   "page": 6,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_2_1",
+   "estimand_id": "E2",
+   "role": "main",
+   "why_role": "Main specification for grade improvement, quoted in text.",
+   "source": {
+    "exhibit": "Table 2",
+    "panel": null,
+    "column": "(1) Grade",
+    "row": "AI",
+    "page": 20
+   },
+   "specification": "No controls",
+   "n_ref": null,
+   "mean_ref": 4.5094,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 1499,
+   "effect_reported": "0.2038",
+   "effect_value": 0.2038,
+   "effect_type": "mean_difference",
+   "effect_units": "points",
+   "se": 0.1408,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": 0.148,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.2038",
+   "se_cell_as_printed": "(0.1408)",
+   "sign_as_printed": "effect_of_ai",
+   "quote": "AI | -186.8728 | 0.2038 | -188.6417 | 0.2438",
+   "page": 20,
+   "text_quote": "When participants were able to use an AI model this increased to 4.71, an increase of 0.2 points on a seven-point scale.",
+   "text_page": 7,
+   "check": "page",
+   "text_check": "page"
+  },
+  {
+   "estimate_id": "est_2_2",
+   "estimand_id": "E2",
+   "role": "supporting",
+   "why_role": "Regression with controls.",
+   "source": {
+    "exhibit": "Table 2",
+    "panel": null,
+    "column": "(2) Grade",
+    "row": "AI",
+    "page": 20
+   },
+   "specification": "With task and language controls",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 1499,
+   "effect_reported": "0.2438",
+   "effect_value": 0.2438,
+   "effect_type": "mean_difference",
+   "effect_units": "points",
+   "se": 0.1023,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.2438",
+   "se_cell_as_printed": "(0.1023)",
+   "sign_as_printed": "effect_of_ai",
+   "quote": "AI | -186.8728 | 0.2038 | -188.6417 | 0.2438",
+   "page": 20,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_2_3",
+   "estimand_id": "E2",
+   "role": "supporting",
+   "why_role": "Expressed in standard deviations in text.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 7
+   },
+   "specification": "Standardized effect size",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "0.14",
+   "effect_value": 0.14,
+   "effect_type": "standardized_difference",
+   "effect_units": "SDs",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": "effect_of_ai",
+   "quote": "This equates to an increase of 0.14 standard deviations in the average grade.",
+   "page": 7,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_3_1",
+   "estimand_id": "E3",
+   "role": "main",
+   "why_role": "Main specification for time taken on compute scale without controls.",
+   "source": {
+    "exhibit": "Table 3",
+    "panel": null,
+    "column": "(1) Time",
+    "row": "Training Compute (log)",
+    "page": 21
+   },
+   "specification": "No controls",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 1392,
+   "effect_reported": "-51.35",
+   "effect_value": -51.35,
+   "effect_type": "regression_coefficient",
+   "effect_units": "seconds",
+   "se": 15.82,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": 0.001,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "-51.35",
+   "se_cell_as_printed": "(15.82)",
+   "sign_as_printed": null,
+   "quote": "Training Compute (log) | -51.35 | -50.85 | -0.0956 | -0.0933",
+   "page": 21,
+   "text_quote": "When participants were given access to a model with an increase in the amount of training compute of 10x this was associated with a 12.3% reduction in time in completing tasks (p=0.001).",
+   "text_page": 7,
+   "check": "page",
+   "text_check": "page"
+  },
+  {
+   "estimate_id": "est_3_2",
+   "estimand_id": "E3",
+   "role": "supporting",
+   "why_role": "Regression with controls.",
+   "source": {
+    "exhibit": "Table 3",
+    "panel": null,
+    "column": "(2) Time",
+    "row": "Training Compute (log)",
+    "page": 21
+   },
+   "specification": "With task and language controls",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 1392,
+   "effect_reported": "-50.85",
+   "effect_value": -50.85,
+   "effect_type": "regression_coefficient",
+   "effect_units": "seconds",
+   "se": 15.68,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "-50.85",
+   "se_cell_as_printed": "(15.68)",
+   "sign_as_printed": null,
+   "quote": "Training Compute (log) | -51.35 | -50.85 | -0.0956 | -0.0933",
+   "page": 21,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_3_3",
+   "estimand_id": "E3",
+   "role": "supporting",
+   "why_role": "Expressed as a percentage reduction in text.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 7
+   },
+   "specification": "Percentage change",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "12.3%",
+   "effect_value": -12.3,
+   "effect_type": "percent_change",
+   "effect_units": "percent",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "quote": "associated with a 12.3% reduction in time in completing tasks",
+   "page": 7,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_4_1",
+   "estimand_id": "E4",
+   "role": "main",
+   "why_role": "Log specification without controls.",
+   "source": {
+    "exhibit": "Table 3",
+    "panel": null,
+    "column": "(3) Time (log)",
+    "row": "Training Compute (log)",
+    "page": 21
+   },
+   "specification": "No controls",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 1392,
+   "effect_reported": "-0.0956",
+   "effect_value": -0.0956,
+   "effect_type": "regression_coefficient",
+   "effect_units": "log points",
+   "se": 0.0375,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "-0.0956",
+   "se_cell_as_printed": "(0.0375)",
+   "sign_as_printed": null,
+   "quote": "Training Compute (log) | -51.35 | -50.85 | -0.0956 | -0.0933",
+   "page": 21,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_4_2",
+   "estimand_id": "E4",
+   "role": "supporting",
+   "why_role": "Log specification with controls.",
+   "source": {
+    "exhibit": "Table 3",
+    "panel": null,
+    "column": "(4) Time (log)",
+    "row": "Training Compute (log)",
+    "page": 21
+   },
+   "specification": "With task and language controls",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 1392,
+   "effect_reported": "-0.0933",
+   "effect_value": -0.0933,
+   "effect_type": "regression_coefficient",
+   "effect_units": "log points",
+   "se": 0.0363,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "-0.0933",
+   "se_cell_as_printed": "(0.0363)",
+   "sign_as_printed": null,
+   "quote": "Training Compute (log) | -51.35 | -50.85 | -0.0956 | -0.0933",
+   "page": 21,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_5_1",
+   "estimand_id": "E5",
+   "role": "main",
+   "why_role": "Quoted in text as the main grade improvement per 10x compute.",
+   "source": {
+    "exhibit": "Table 4",
+    "panel": null,
+    "column": "(1) Grade",
+    "row": "logmodelcompute",
+    "page": 22
+   },
+   "specification": "No controls",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 1391,
+   "effect_reported": "0.2584",
+   "effect_value": 0.2584,
+   "effect_type": "regression_coefficient",
+   "effect_units": "points",
+   "se": 0.0442,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": 0.0,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.2584",
+   "se_cell_as_printed": "(0.0442)",
+   "sign_as_printed": null,
+   "quote": "logmodelcompute | 0.2584 | 0.2510",
+   "page": 22,
+   "text_quote": "participants scored on average 0.25 points higher (on a 7 point grading scheme) when given a model with training compute size an order of magnitude greater (p=0.000).",
+   "text_page": 8,
+   "check": "page",
+   "text_check": "page"
+  },
+  {
+   "estimate_id": "est_5_2",
+   "estimand_id": "E5",
+   "role": "supporting",
+   "why_role": "Regression with controls.",
+   "source": {
+    "exhibit": "Table 4",
+    "panel": null,
+    "column": "(2) Grade",
+    "row": "logmodelcompute",
+    "page": 22
+   },
+   "specification": "With task and language controls",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 1391,
+   "effect_reported": "0.2510",
+   "effect_value": 0.251,
+   "effect_type": "regression_coefficient",
+   "effect_units": "points",
+   "se": 0.0322,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.2510",
+   "se_cell_as_printed": "(0.0322)",
+   "sign_as_printed": null,
+   "quote": "logmodelcompute | 0.2584 | 0.2510",
+   "page": 22,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_5_3",
+   "estimand_id": "E5",
+   "role": "supporting",
+   "why_role": "Expressed in standard deviations in text.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 8
+   },
+   "specification": "Standardized effect size",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "0.18",
+   "effect_value": 0.18,
+   "effect_type": "standardized_difference",
+   "effect_units": "SDs",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "quote": "This is equivalent to a 0.18 standard deviation improvement in grades.",
+   "page": 8,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_6_1",
+   "estimand_id": "E6",
+   "role": "main",
+   "why_role": "Quoted in text as the main effect on earnings per minute.",
+   "source": {
+    "exhibit": "Table 5",
+    "panel": null,
+    "column": "(1) Total epm",
+    "row": "logmodelcompute",
+    "page": 23
+   },
+   "specification": "No controls",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 1392,
+   "effect_reported": "0.1921",
+   "effect_value": 0.1921,
+   "effect_type": "regression_coefficient",
+   "effect_units": "$/minute",
+   "se": 0.0755,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": 0.001,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.1921",
+   "se_cell_as_printed": "(0.0755)",
+   "sign_as_printed": null,
+   "quote": "logmodelcompute | 0.1921 | 0.1856",
+   "page": 23,
+   "text_quote": "This increased by $0.19 a minute for every 10x increase in compute the model they received was given in training (p= 0.001).",
+   "text_page": 9,
+   "check": "page",
+   "text_check": "page"
+  },
+  {
+   "estimate_id": "est_6_2",
+   "estimand_id": "E6",
+   "role": "supporting",
+   "why_role": "Regression with controls.",
+   "source": {
+    "exhibit": "Table 5",
+    "panel": null,
+    "column": "(2) Total epm",
+    "row": "logmodelcompute",
+    "page": 23
+   },
+   "specification": "With task and language controls",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 1392,
+   "effect_reported": "0.1856",
+   "effect_value": 0.1856,
+   "effect_type": "regression_coefficient",
+   "effect_units": "$/minute",
+   "se": 0.0718,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.1856",
+   "se_cell_as_printed": "(0.0718)",
+   "sign_as_printed": null,
+   "quote": "logmodelcompute | 0.1921 | 0.1856",
+   "page": 23,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_6_3",
+   "estimand_id": "E6",
+   "role": "supporting",
+   "why_role": "Expressed as a percentage in text.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 9
+   },
+   "specification": "Percentage change",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "16.1%",
+   "effect_value": 16.1,
+   "effect_type": "percent_change",
+   "effect_units": "percent",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "quote": "the average participant gained an 16.1% increase in earnings for every 10x increase in model training compute",
+   "page": 9,
+   "text_quote": null,
+   "text_page": null,
+   "check": "table_cells"
+  },
+  {
+   "estimate_id": "est_7_1",
+   "estimand_id": "E7",
+   "role": "main",
+   "why_role": "Main specification for high-skill effect.",
+   "source": {
+    "exhibit": "Table 1",
+    "panel": null,
+    "column": "(1) Coeﬃcient",
+    "row": "logmodelcompute",
+    "page": 12
+   },
+   "specification": "Base category effect (Skill=0)",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 1392,
+   "effect_reported": "-20.845",
+   "effect_value": -20.845,
+   "effect_type": "regression_coefficient",
+   "effect_units": "seconds",
+   "se": 20.449,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": "-1.02",
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "-20.845",
+   "se_cell_as_printed": "20.449",
+   "sign_as_printed": null,
+   "quote": "logmodelcompute | -20.845 | 20.449 | -22.725 | 20.642",
+   "page": 12,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_7_2",
+   "estimand_id": "E7",
+   "role": "supporting",
+   "why_role": "With controls.",
+   "source": {
+    "exhibit": "Table 1",
+    "panel": null,
+    "column": "(2) Coeﬃcient",
+    "row": "logmodelcompute",
+    "page": 12
+   },
+   "specification": "Base category effect with controls",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 1392,
+   "effect_reported": "-22.725",
+   "effect_value": -22.725,
+   "effect_type": "regression_coefficient",
+   "effect_units": "seconds",
+   "se": 20.642,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": "-1.10",
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "-22.725",
+   "se_cell_as_printed": "20.642",
+   "sign_as_printed": null,
+   "quote": "logmodelcompute | -20.845 | 20.449 | -22.725 | 20.642",
+   "page": 12,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_7_3",
+   "estimand_id": "E7",
+   "role": "supporting",
+   "why_role": "Expressed as percentage in text.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 11
+   },
+   "specification": "Percentage change",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "4.9%",
+   "effect_value": -4.9,
+   "effect_type": "percent_change",
+   "effect_units": "percent",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "quote": "whilst high-skilled participants reduce their time taken by 4.9% for every 10x increase in compute",
+   "page": 11,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_8_1",
+   "estimand_id": "E8",
+   "role": "main",
+   "why_role": "The only reported effect size for the low-skill subgroup.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 11
+   },
+   "specification": "Percentage change",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "21.1%",
+   "effect_value": -21.1,
+   "effect_type": "percent_change",
+   "effect_units": "percent",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "quote": "those with low-skill have a 21.1% reduction",
+   "page": 11,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_9_1",
+   "estimand_id": "E9",
+   "role": "main",
+   "why_role": "Main interaction specification without controls.",
+   "source": {
+    "exhibit": "Table 1",
+    "panel": null,
+    "column": "(1) Coeﬃcient",
+    "row": "Skill logmodelcompute",
+    "page": 12
+   },
+   "specification": "Interaction term",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 1392,
+   "effect_reported": "-69.399**",
+   "effect_value": -69.399,
+   "effect_type": "interaction",
+   "effect_units": "seconds",
+   "se": 29.141,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": 0.017,
+   "p_reported": "**",
+   "statistic": "-2.38",
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "-69.399**",
+   "se_cell_as_printed": "29.141",
+   "sign_as_printed": null,
+   "quote": "Skill logmodelcompute | -69.399** | 29.141 | -66.523** | 29.386",
+   "page": 12,
+   "text_quote": "those with low-skill have a 21.1% reduction (p=0.017).",
+   "text_page": 11,
+   "check": "page",
+   "text_check": "page"
+  },
+  {
+   "estimate_id": "est_9_2",
+   "estimand_id": "E9",
+   "role": "supporting",
+   "why_role": "Interaction with controls.",
+   "source": {
+    "exhibit": "Table 1",
+    "panel": null,
+    "column": "(2) Coeﬃcient",
+    "row": "Skill logmodelcompute",
+    "page": 12
+   },
+   "specification": "Interaction term with controls",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 1392,
+   "effect_reported": "-66.523**",
+   "effect_value": -66.523,
+   "effect_type": "interaction",
+   "effect_units": "seconds",
+   "se": 29.386,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "**",
+   "statistic": "-2.26",
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "-66.523**",
+   "se_cell_as_printed": "29.386",
+   "sign_as_printed": null,
+   "quote": "Skill logmodelcompute | -69.399** | 29.141 | -66.523** | 29.386",
+   "page": 12,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  }
+ ],
+ "units": [
+  {
+   "id": "U1",
+   "task": "T1",
+   "category": "productivity_time",
+   "arm_pairs": [
+    [
+     "T1",
+     "C"
+    ],
+    [
+     "T2",
+     "C2"
+    ]
+   ],
+   "outcomes": [
+    "O_time",
+    "O_time_log",
+    "O_epm"
+   ],
+   "estimands": [
+    "E1",
+    "E3",
+    "E4",
+    "E6",
+    "E7",
+    "E8",
+    "E9"
+   ],
+   "estimates": [
+    "est_1_1",
+    "est_1_2",
+    "est_1_3",
+    "est_3_1",
+    "est_3_2",
+    "est_3_3",
+    "est_4_1",
+    "est_4_2",
+    "est_6_1",
+    "est_6_2",
+    "est_6_3",
+    "est_7_1",
+    "est_7_2",
+    "est_7_3",
+    "est_8_1",
+    "est_9_1",
+    "est_9_2"
+   ],
+   "attributes": {
+    "level": "individual",
+    "unit_size": null,
+    "level_quote": "It conducts a randomized controlled trial (RCT) involving 300 profe ssional translators conducting 1800 tasks of varying complexities.",
+    "level_page": 2,
+    "level_check": "page",
+    "study_unit_of_analysis": "individual",
+    "measured_on": [
+     "worker"
+    ],
+    "estimand_types": [
+     "None"
+    ],
+    "contrast_types": [
+     "ai_vs_ai",
+     "ai_vs_no_ai",
+     "interaction"
+    ],
+    "cluster_levels": [],
+    "arms": [
+     {
+      "arm_id": "C",
+      "label": "Control (No AI)",
+      "is_reference": true,
+      "ai_model": null,
+      "ai_role": "none",
+      "is_agentic": null,
+      "ai_measure": null,
+      "sample_population_type": "professionals_in_domain",
+      "sample_expertise": "expert",
+      "sample_population": "professional translators",
+      "n_arm": null
+     },
+     {
+      "arm_id": "C2",
+      "label": "Lower Compute AI",
+      "is_reference": true,
+      "ai_model": null,
+      "ai_role": "open_ended_assistance",
+      "is_agentic": false,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "professionals_in_domain",
+      "sample_expertise": "expert",
+      "sample_population": "professional translators",
+      "n_arm": null
+     },
+     {
+      "arm_id": "T1",
+      "label": "Treatment (Any AI)",
+      "is_reference": false,
+      "ai_model": null,
+      "ai_role": "open_ended_assistance",
+      "is_agentic": false,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "professionals_in_domain",
+      "sample_expertise": "expert",
+      "sample_population": "professional translators",
+      "n_arm": null
+     },
+     {
+      "arm_id": "T2",
+      "label": "Higher Compute AI",
+      "is_reference": false,
+      "ai_model": null,
+      "ai_role": "open_ended_assistance",
+      "is_agentic": false,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "professionals_in_domain",
+      "sample_expertise": "expert",
+      "sample_population": "professional translators",
+      "n_arm": null
+     }
+    ]
+   }
+  },
+  {
+   "id": "U2",
+   "task": "T1",
+   "category": "productivity_quality",
+   "arm_pairs": [
+    [
+     "T1",
+     "C"
+    ],
+    [
+     "T2",
+     "C2"
+    ]
+   ],
+   "outcomes": [
+    "O_quality"
+   ],
+   "estimands": [
+    "E2",
+    "E5"
+   ],
+   "estimates": [
+    "est_2_1",
+    "est_2_2",
+    "est_2_3",
+    "est_5_1",
+    "est_5_2",
+    "est_5_3"
+   ],
+   "attributes": {
+    "level": "other",
+    "unit_size": null,
+    "level_quote": "A task was deemed of high-quality if it received an average grade (from the three human e xpert graders) of 6 or higher whilst a task was considered satisfactory if it received an average grade of 2 or higher.",
+    "level_page": 9,
+    "level_check": "page",
+    "study_unit_of_analysis": "individual",
+    "measured_on": [
+     "output"
+    ],
+    "estimand_types": [
+     "None"
+    ],
+    "contrast_types": [
+     "ai_vs_ai",
+     "ai_vs_no_ai"
+    ],
+    "cluster_levels": [],
+    "arms": [
+     {
+      "arm_id": "C",
+      "label": "Control (No AI)",
+      "is_reference": true,
+      "ai_model": null,
+      "ai_role": "none",
+      "is_agentic": null,
+      "ai_measure": null,
+      "sample_population_type": "professionals_in_domain",
+      "sample_expertise": "expert",
+      "sample_population": "professional translators",
+      "n_arm": null
+     },
+     {
+      "arm_id": "C2",
+      "label": "Lower Compute AI",
+      "is_reference": true,
+      "ai_model": null,
+      "ai_role": "open_ended_assistance",
+      "is_agentic": false,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "professionals_in_domain",
+      "sample_expertise": "expert",
+      "sample_population": "professional translators",
+      "n_arm": null
+     },
+     {
+      "arm_id": "T1",
+      "label": "Treatment (Any AI)",
+      "is_reference": false,
+      "ai_model": null,
+      "ai_role": "open_ended_assistance",
+      "is_agentic": false,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "professionals_in_domain",
+      "sample_expertise": "expert",
+      "sample_population": "professional translators",
+      "n_arm": null
+     },
+     {
+      "arm_id": "T2",
+      "label": "Higher Compute AI",
+      "is_reference": false,
+      "ai_model": null,
+      "ai_role": "open_ended_assistance",
+      "is_agentic": false,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "professionals_in_domain",
+      "sample_expertise": "expert",
+      "sample_population": "professional translators",
+      "n_arm": null
+     }
+    ]
+   }
+  }
+ ],
+ "task_evidence": {
+  "T1": [
+   {
+    "chunk": "P3",
+    "page": 2,
+    "text": "But there is so far a very limited understanding of how this reduction in perplexity aﬀects key economic and social outcomes. This paper aims to oﬀer the ﬁrst experimental evidence on this ques tion. It conducts a randomized controlled trial (RCT) involving 300 profe ssional translators conducting 1800 tasks of varying complexities. The pa rticipants were randomly assigned to either treatment groups where they co uld utilize one of thirteen LLMs of diﬀering model training compute to help them complete their task or to a control group where they completed tasks without any AI assistance.",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 95
+   },
+   {
+    "chunk": "P15",
+    "page": 5,
+    "text": "literature review is provided by Sanchez and Torron (2017). This pa per contributes to this literature by analyzing the eﬀects of 13 diﬀerent LL Ms of diﬀerent compute sizes on translator productivity and quality. 2 Experimental Design For this experiment, three hundred participants were recruited t hrough online recruiting platforms Freelancer and Fiverr. These participants were split evenly based on their proﬁciency on the three languages of interes t for this study Spanish, Hindi, and Arabic (all translations were made from En glish into the target language). All the participants completed a pre-sc reening survey in order to be eligible to take part in the full survey; requirem ents included that they had at least one year of experience as a profess ional translator, that they completed paid translation tasks in the past year, that they met certain standards of language ability, and that they were comf ortable having their AI model usage monitored throughout the experiment .",
+    "found": true,
+    "informs": [
+     "knowledge_education",
+     "what_was_done"
+    ],
+    "words": 158
+   },
+   {
+    "chunk": "P16",
+    "page": 5,
+    "text": "Over 70% of eligible participants had at least three years of profess ional experience as a translator and just over a third had at least ﬁve ye ars of experience as a professional. In self-reported analysis, translator s judged their translation abilities between English and the target language at 4.52/ 5 and their professional ﬂuency in the desired language at 4.85/5. Furth er, they reported a familiarity of AI tools for translation of 4.15/5 and self-e valuated their abilities in using AI tools for translation at 4.18/5. Participants who met all eligibility criteria then completed a baseline tas k where they translated a text from English without any AI or softwa re assistance.",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 113
+   },
+   {
+    "chunk": "P17",
+    "page": 5,
+    "text": "This task served as a benchmark of translation ability that w as used as a metric for the translator’s skill. If the translation wasn’t comple ted to a suﬃciently high quality the participant’s results for later tasks wer e not included in the experiment results. The participants then completed ﬁve more tasks during the experim ent. The tasks were all short, taking almost exactly ten minutes to comp lete each on average. The texts to be translated covered a range of mater ials including business, academic, and literary texts to simulate a wide variety of p oten- 5",
+    "found": true,
+    "informs": [
+     "goal_path_specification",
+     "interdependence",
+     "resources_context",
+     "what_was_done"
+    ],
+    "words": 98
+   },
+   {
+    "chunk": "P18",
+    "page": 6,
+    "text": "tial professional use cases. Participants overall reported that the tasks had an overall similarity score with those they completed professionally o f 3.53 out of 5. A full description of the tasks involved can be found in Appe ndix B. Participants were given high-powered incentives to complete high-q uality tasks. In return for completing the full survey all participants we re paid $10. They could earn up to $12 more, however, in bonus payments depending on performance. These were paid out as $2 per task that they achieved a score of six points or higher out of seven.",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 98
+   },
+   {
+    "chunk": "P19",
+    "page": 6,
+    "text": "These grades consisted of the average of three professional translators who went through more string ent vetting (they had an average of 5+ years of experience each, and were mo nitored in their grading of sample tasks). The graders themselves were incen tivized to grade carefully by oﬀering signiﬁcant bonus payments (up to doublin g their payment) based on if their grades given were suﬃciently close to the average grade given by other graders. To help the participants with their tasks, they were assigned either one of thirteen AI models to aid them (treatment) or were told to comple te the tasks by themselves (control).",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 105
+   },
+   {
+    "chunk": "P20",
+    "page": 6,
+    "text": "The participants were then given a ccess to the desired model and their interactions could be monitored. Befor e each genuine task they were given a practice task to use the model in so t hat they were able to understand the performance of the AI model they ha d been assigned and so that compliance with the experiment could be monitor ed. 3 Results Section 3.1: Productivity and Quality Impacts of any AI Usag e As a preliminary analysis, we study the impacts of participants receiv ing any AI model versus the control.",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 94
+   },
+   {
+    "chunk": "P28",
+    "page": 9,
+    "text": "A task was deemed of high-quality if it received an average grade (from the three human e xpert graders) of 6 or higher whilst a task was considered satisfactory if it received an average grade of 2 or higher. The average participant earned $1.18 per minute of completing tasks. This increased by $0.19 a minute for every 10x increase in compute the model they received was given in training (p= 0.001). As such, the average participant gained an 16.1% increase in earning s for ev- 9",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 86
+   },
+   {
+    "chunk": "P61",
+    "page": 24,
+    "text": "7 Appendix B The following section oﬀers the text description of all six tasks comp leted by participants in the experiment. Task One: Our calculations indicate that currently proposed U.S. pol icies to reduce pharmaceutical prices, though particularly beneﬁcial for low-income and elderly populations, could dramatically reduce ﬁrms’ investment in highly welfareimproving R&D. The U.S. subsidizes the worldwide pharmaceu tical market. One reason is U.S. prices are higher than elsewhere. If each d rug had a single international price across the highest-income OECD cou ntries, and total pharmaceutical ﬁrm proﬁts were held ﬁxed, then U.S. prices w ould fall by half and every other country’s prices would increase (by 28 to 300 %).",
+    "found": true,
+    "informs": [
+     "goal_path_specification",
+     "resources_context",
+     "what_was_done"
+    ],
+    "words": 113
+   },
+   {
+    "chunk": "P62",
+    "page": 24,
+    "text": "International prices would maintain ﬁrms’ R&D incentives and more e quitably share the costs of pharmaceutical research. Task Two: One has only to look over the hedges of eastern England to agre e with those who are predicting the worst harvest in living memory. What a ssessment has the Secretary of State made of the impact that will have on the wider rural economy—in particular, the availability and price of st raw, which is vital for the livestock sector, and important commodities such as potatoes, which are likely to be under great pressure in terms of supply and pr ice this autumn?",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 102
+   },
+   {
+    "chunk": "P63",
+    "page": 24,
+    "text": "Task Three: At the time, college coaches handled their own endorsement d eals separately from the universities they coached for, which often l ed to conﬂicts of interests between sponsors. When Jerry Claiborne became th e Kentucky football head coach he signed a deal with Pepsi that included side line rights in the stadium. Host attended a game that season with the larges t Coca-Cola distributor in the state of Kentucky who noticed the Pepsi cu ps on the team’s bench and grew confused. Task Four: 24",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 87
+   },
+   {
+    "chunk": "P64",
+    "page": 25,
+    "text": "We provide evidence on the role of fairness for tax complianc e: households are willing to pay more in taxes if they believe that other hou seholds are contributing their fair share. We conducted an information-di sclosure natural ﬁeld experiment in the context of property taxes in the Unite d States. We induced exogenous shocks to households’ perceptions about th e average tax rate paid by other households. We ﬁnd that a higher perceived aver age tax rate decreases the probability of ﬁling a tax appeal. Translating o ur estimates into a money metric, we ﬁnd that for each additional $1 contributed by the average household, a taxpayer is willing to pay an extra $0.43 in his or her own taxes.",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 121
+   },
+   {
+    "chunk": "P65",
+    "page": 25,
+    "text": "Task Five: When I write my book of windows, I want to leave all the scenes o pen, so the wind can blow through. At the same time, I want to explai n things. I want to explain those years when Mark and I were invisible to each other. When Mark disappeared into his relationship with Olivia, an d I disappeared into my work–I was a fashion model, for a boutique agency in th e city–and now we never talk about it, that period of our lives– one day we started referring to Mark’s relationship and my work in the past tense and t hat was that.",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 107
+   },
+   {
+    "chunk": "P66",
+    "page": 25,
+    "text": "Task Six: This paper uses the responses to questions about charitable contributions from the Survey of Consumer Finances (SCF) between 1992 and 2 022 to consider the rates of US households contributing money or ti me to charitable organizations. The fraction donating $500 or more remained relatively constant over this period, with about 47% answering they had donated in both 1991 and 2021. The fraction of households volunteering time declined consistently after 2005 from 34% to 26%.",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 77
+   }
+  ]
+ },
+ "appendix": {
+  "in_pdf": true,
+  "referenced": true,
+  "pointers": [
+   {
+    "id": "X1",
+    "page": 7,
+    "text": "Both of these results are repor ted in regression tables with and without controls as Table 1 in Appendix A. Without AI With AI 0 200 400 600 600.7 413.83 Time Taken (seconds) Time Taken Decrease (a) Time Taken Without AI With AI 0 2 4 6 4.51 4.71 Mean Quality (grade) Quality Increase (b) Mean Quality Figure 1: Impact on Time Taken and Quality of any AI Model Usage Section 3.2: Scaling Laws for Time Taken We now move on to deriving the impacts of additional model training compute on the productivity of participants.",
+    "unit_ids": [
+     "U1",
+     "U2"
+    ],
+    "may_hold": "regression tables with and without controls"
+   },
+   {
+    "id": "X2",
+    "page": 8,
+    "text": "No. Instead, as summarized in Figure 3 (and in Table 3 of Appendix A), participants scored on average 0.25 points higher (on a 7 point grading scheme) when given a model with training compute size an ord er of magnitude greater (p=0.000).",
+    "unit_ids": [
+     "U2"
+    ],
+    "may_hold": "results for quality scores"
+   },
+   {
+    "id": "X3",
+    "page": 10,
+    "text": "These results are summarized in Figure 3 below and a full r egression output can be found as Table 4 in Appendix A. 0.8 1 1.2 1.4 1.6 16.1% epm increase per 10x Compute Productivity (Earnings per Minute with Bonus) Productivity vs. Model Training Compute Figure 4: Productivity as a Function of Model Training Compute (Log Scale) Section 3.5: Scaling Laws for Skill-Based Wage Inequality All participants completed a baseline task without access to any AI m odels for which they received the same ﬁxed and bonus payments.",
+    "unit_ids": [
+     "U1"
+    ],
+    "may_hold": "full regression output for productivity"
+   },
+   {
+    "id": "X4",
+    "page": 20,
+    "text": "6 Appendix A In Appendix A, we report the regressions outlined in the Results sec tion.",
+    "unit_ids": [
+     "U1",
+     "U2"
+    ],
+    "may_hold": "regressions outlined in the Results section"
+   },
+   {
+    "id": "X5",
+    "page": 24,
+    "text": "7 Appendix B The following section oﬀers the text description of all six tasks comp leted by participants in the experiment.",
+    "unit_ids": [
+     "U1",
+     "U2"
+    ],
+    "may_hold": "text description of all six tasks"
+   }
+  ]
+ },
+ "abstract": {
+  "source": "pdf",
+  "how": "anchored",
+  "page": 1,
+  "lines": [
+   8,
+   17
+  ],
+  "text": " This paper derives ”scaling laws”—empirical relationship s between the training compute of Large Language Models (LLMs) and the ir performance—for economic outcomes. In a preregistered online experiment, 300 professional translators completed 1,800 tasks u sing one of 13 LLMs (or a control). A tenfold increase in model compute im proved task completion speed by 12.3%, grades by 0.18 standard devi ations, and earnings per minute by 16.1%. Gains were four times large r for lower-skilled workers. These ﬁndings suggest continued mo del scaling could boost U.S. productivity by at least 6.9% over the next d ecade."
+ },
+ "abstract_sentences": [
+  {
+   "id": "A1",
+   "page": 1,
+   "text": "This paper derives ”scaling laws”—empirical relationship s between the training compute of Large Language Models (LLMs) and the ir performance—for economic outcomes.",
+   "kind": "other",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A2",
+   "page": 1,
+   "text": "In a preregistered online experiment, 300 professional translators completed 1,800 tasks u sing one of 13 LLMs (or a control).",
+   "kind": "method",
+   "numbers": [
+    "300",
+    "1,800",
+    "one",
+    "13"
+   ],
+   "has_number": true,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A3",
+   "page": 1,
+   "text": "A tenfold increase in model compute im proved task completion speed by 12.3%, grades by 0.18 standard devi ations, and earnings per minute by 16.1%.",
+   "kind": "result",
+   "numbers": [
+    "tenfold",
+    "12.3%",
+    "0.18",
+    "16.1%"
+   ],
+   "has_number": true,
+   "intro": [
+    {
+     "id": "I14",
+     "page": 2,
+     "text": "For every 10x increase in model training co mpute, translator’s managed to complete a task 12.3% quicker (p=0.001)."
+    },
+    {
+     "id": "I17",
+     "page": 2,
+     "text": "For every 10x increase in model compute grades improved by 0.25 points on a 7-point scale or by 0.18 standard deviations (p=0.000)."
+    },
+    {
+     "id": "I18",
+     "page": 2,
+     "text": "This means that the tran slator’s overall productivity improvements (measured in earnings per minut e, inclusive of bonuses) was even greater than the reduction in time taken alone with a 16.1% increase in earnings per 10x increase in model compute or a 29 .7% increase per ‘GPT-jump’ (p=0.001)."
+    }
+   ],
+   "intro_has_number": true,
+   "note": null,
+   "estimate_ids": [
+    "est_3_1",
+    "est_3_3",
+    "est_5_1",
+    "est_5_2",
+    "est_5_3",
+    "est_6_1",
+    "est_6_3"
+   ],
+   "coverage": "partial",
+   "why": "The record prints the 12.3%, 0.18 SDs, and 16.1% effects stated in the abstract, but lacks the 29.7% increase and exactly 0.25 points mentioned in the introduction.",
+   "number_checks": [
+    {
+     "number": "12.3%",
+     "value": 12.3,
+     "from": "abstract",
+     "found": "exact",
+     "in": "est_3_1",
+     "field": "text_quote"
+    },
+    {
+     "number": "0.18",
+     "value": 0.18,
+     "from": "abstract",
+     "found": "exact",
+     "in": "est_5_3",
+     "field": "effect_reported"
+    },
+    {
+     "number": "16.1%",
+     "value": 16.1,
+     "from": "abstract",
+     "found": "exact",
+     "in": "est_6_3",
+     "field": "effect_reported"
+    },
+    {
+     "number": "10",
+     "value": 10.0,
+     "from": "I14",
+     "found": "exact",
+     "in": "est_3_1",
+     "field": "text_quote"
+    },
+    {
+     "number": "12.3%",
+     "value": 12.3,
+     "from": "I14",
+     "found": "exact",
+     "in": "est_3_1",
+     "field": "text_quote"
+    },
+    {
+     "number": "0.001",
+     "value": 0.001,
+     "from": "I14",
+     "found": "exact",
+     "in": "est_3_1",
+     "field": "p_value"
+    },
+    {
+     "number": "10",
+     "value": 10.0,
+     "from": "I17",
+     "found": "exact",
+     "in": "est_3_1",
+     "field": "text_quote"
+    },
+    {
+     "number": "0.25",
+     "value": 0.25,
+     "from": "I17",
+     "found": "exact",
+     "in": "est_5_1",
+     "field": "text_quote"
+    },
+    {
+     "number": "7",
+     "value": 7.0,
+     "from": "I17",
+     "found": "exact",
+     "in": "est_5_1",
+     "field": "text_quote"
+    },
+    {
+     "number": "0.18",
+     "value": 0.18,
+     "from": "I17",
+     "found": "exact",
+     "in": "est_5_3",
+     "field": "effect_reported"
+    },
+    {
+     "number": "0.000",
+     "value": 0.0,
+     "from": "I17",
+     "found": "exact",
+     "in": "est_5_1",
+     "field": "p_value"
+    },
+    {
+     "number": "16.1%",
+     "value": 16.1,
+     "from": "I18",
+     "found": "exact",
+     "in": "est_6_3",
+     "field": "effect_reported"
+    },
+    {
+     "number": "10",
+     "value": 10.0,
+     "from": "I18",
+     "found": "exact",
+     "in": "est_3_1",
+     "field": "text_quote"
+    },
+    {
+     "number": "29",
+     "value": 29.0,
+     "from": "I18",
+     "found": null,
+     "in": null,
+     "field": null
+    },
+    {
+     "number": "0.001",
+     "value": 0.001,
+     "from": "I18",
+     "found": "exact",
+     "in": "est_3_1",
+     "field": "p_value"
+    }
+   ],
+   "unknown_estimate_ids": [],
+   "from_estimands": [],
+   "numbers_found": "14/15",
+   "flag": null
+  },
+  {
+   "id": "A4",
+   "page": 1,
+   "text": "Gains were four times large r for lower-skilled workers.",
+   "kind": "result",
+   "numbers": [
+    "four"
+   ],
+   "has_number": true,
+   "intro": [
+    {
+     "id": "I22",
+     "page": 3,
+     "text": "Those with ‘high-s kill’ reduced their time taken per task by 4.9% whilst those with ‘low-skill’ saw a more than 4x larger reduction of 21.1% (p=0.017)."
+    }
+   ],
+   "intro_has_number": true,
+   "note": null,
+   "estimate_ids": [
+    "est_7_3",
+    "est_8_1",
+    "est_9_1"
+   ],
+   "coverage": "partial",
+   "why": "The record prints the 4.9% and 21.1% reductions for high- and low-skill workers, but the fourfold ratio stated in the abstract and introduction is a computed comparison not printed in any estimate.",
+   "number_checks": [
+    {
+     "number": "four",
+     "value": 4.0,
+     "from": "abstract",
+     "found": null,
+     "in": null,
+     "field": null
+    },
+    {
+     "number": "4.9%",
+     "value": 4.9,
+     "from": "I22",
+     "found": "exact",
+     "in": "est_7_3",
+     "field": "effect_reported"
+    },
+    {
+     "number": "4",
+     "value": 4.0,
+     "from": "I22",
+     "found": null,
+     "in": null,
+     "field": null
+    },
+    {
+     "number": "21.1%",
+     "value": 21.1,
+     "from": "I22",
+     "found": "exact",
+     "in": "est_8_1",
+     "field": "effect_reported"
+    },
+    {
+     "number": "0.017",
+     "value": 0.017,
+     "from": "I22",
+     "found": "exact",
+     "in": "est_9_1",
+     "field": "p_value"
+    }
+   ],
+   "unknown_estimate_ids": [],
+   "from_estimands": [],
+   "numbers_found": "3/5",
+   "flag": null
+  },
+  {
+   "id": "A5",
+   "page": 1,
+   "text": "These ﬁndings suggest continued mo del scaling could boost U.S. productivity by at least 6.9% over the next d ecade.",
+   "kind": "implication",
+   "numbers": [
+    "6.9%"
+   ],
+   "has_number": true,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  }
+ ],
+ "atomic_claims": [
+  {
+   "id": "A3-U1",
+   "sentence_id": "A3",
+   "statement": "A tenfold increase in model compute led to higher task completion speed and earnings per minute on the translation tasks, improving them by 12.3% and 16.1% respectively.",
+   "unit_id": "U1",
+   "number": "12.3% and 16.1%",
+   "direction": "better",
+   "subgroup_or_horizon": null,
+   "intro_ids": [
+    "I14",
+    "I18"
+   ],
+   "conclusion_ids": [
+    "D2"
+   ],
+   "source": "abstract",
+   "intro": [
+    {
+     "id": "I14",
+     "page": 2,
+     "text": "For every 10x increase in model training co mpute, translator’s managed to complete a task 12.3% quicker (p=0.001)."
+    },
+    {
+     "id": "I18",
+     "page": 2,
+     "text": "This means that the tran slator’s overall productivity improvements (measured in earnings per minut e, inclusive of bonuses) was even greater than the reduction in time taken alone with a 16.1% increase in earnings per 10x increase in model compute or a 29 .7% increase per ‘GPT-jump’ (p=0.001)."
+    }
+   ],
+   "conclusion": [
+    {
+     "id": "D2",
+     "page": 15,
+     "text": "Combined with forecasts from Epoch AI th at frontier LLMs may use 10,000x more training compute in six years time than the y currently do this experimental evidence suggests that future ge nerations of LLMs may have signiﬁcant productivity improvements."
+    }
+   ],
+   "numbers_in_restatements": [
+    "0.001",
+    "10",
+    "10,000",
+    "12.3%",
+    "16.1%",
+    "29",
+    "six"
+   ]
+  },
+  {
+   "id": "A3-U2",
+   "sentence_id": "A3",
+   "statement": "A tenfold increase in model compute led to higher quality grades on the translation tasks, with an improvement of 0.18 standard deviations.",
+   "unit_id": "U2",
+   "number": "0.18 standard deviations",
+   "direction": "better",
+   "subgroup_or_horizon": null,
+   "intro_ids": [
+    "I16",
+    "I17"
+   ],
+   "conclusion_ids": [],
+   "source": "abstract",
+   "intro": [
+    {
+     "id": "I16",
+     "page": 2,
+     "text": "Not only were responses completed m ore quickly, however, but they also received higher grades."
+    },
+    {
+     "id": "I17",
+     "page": 2,
+     "text": "For every 10x increase in model compute grades improved by 0.25 points on a 7-point scale or by 0.18 standard deviations (p=0.000)."
+    }
+   ],
+   "conclusion": [],
+   "numbers_in_restatements": [
+    "0.000",
+    "0.18",
+    "0.25",
+    "10",
+    "7"
+   ]
+  },
+  {
+   "id": "A4-U1",
+   "sentence_id": "A4",
+   "statement": "The productivity gains in task completion speed were four times larger for lower-skilled workers.",
+   "unit_id": "U1",
+   "number": "four times",
+   "direction": "better",
+   "subgroup_or_horizon": "lower-skilled workers",
+   "intro_ids": [
+    "I19",
+    "I21",
+    "I22"
+   ],
+   "conclusion_ids": [
+    "D3"
+   ],
+   "source": "abstract",
+   "intro": [
+    {
+     "id": "I19",
+     "page": 3,
+     "text": "These gains were not split evenly between all translators."
+    },
+    {
+     "id": "I21",
+     "page": 3,
+     "text": "Splitting the translator’s into two groups based on w hether their ﬁrst task was completed in above or below the median time the imp act of increased model compute diﬀered signiﬁcantly."
+    },
+    {
+     "id": "I22",
+     "page": 3,
+     "text": "Those with ‘high-s kill’ reduced their time taken per task by 4.9% whilst those with ‘low-skill’ saw a more than 4x larger reduction of 21.1% (p=0.017)."
+    }
+   ],
+   "conclusion": [
+    {
+     "id": "D3",
+     "page": 15,
+     "text": "These improv ements may be heterogenous with respect to ability, however, with the lowe st-skilled workers reaping the greatest gains."
+    }
+   ],
+   "numbers_in_restatements": [
+    "0.017",
+    "21.1%",
+    "4",
+    "4.9%",
+    "two"
+   ]
+  }
+ ],
+ "conclusion_sentences": [
+  {
+   "id": "D1",
+   "page": 15,
+   "text": "5 Discussion Previous research has already highlighted the potential for curre ntly available LLMs to oﬀer double-digit productivity improvements in a wide ran ge of settings including legal tasks, consulting, software engineering, a nd a variety of professional tasks."
+  },
+  {
+   "id": "D2",
+   "page": 15,
+   "text": "Combined with forecasts from Epoch AI th at frontier LLMs may use 10,000x more training compute in six years time than the y currently do this experimental evidence suggests that future ge nerations of LLMs may have signiﬁcant productivity improvements."
+  },
+  {
+   "id": "D3",
+   "page": 15,
+   "text": "These improv ements may be heterogenous with respect to ability, however, with the lowe st-skilled workers reaping the greatest gains."
+  },
+  {
+   "id": "D4",
+   "page": 15,
+   "text": "There are many limitations to this study."
+  },
+  {
+   "id": "D5",
+   "page": 15,
+   "text": "This paper focused on a sing le 15"
+  },
+  {
+   "id": "D6",
+   "page": 16,
+   "text": "professional skill (translation) and only tested participants on sh ort tasks."
+  },
+  {
+   "id": "D7",
+   "page": 16,
+   "text": "Further, the results were only derived on a range of just over two orders of magnitude of compute."
+  },
+  {
+   "id": "D8",
+   "page": 16,
+   "text": "Whether these economic scaling laws generalize to other domains and for greater model training compute sizes is a question for further res earch."
+  },
+  {
+   "id": "D9",
+   "page": 16,
+   "text": "For now, the evidence provided suggests future frontier LLMs may ha ve signiﬁcant economic implications."
+  }
+ ],
+ "uncovered_units": [],
+ "numeric_claims": [
+  {
+   "claim_id": "A3-U1",
+   "number": "12.3% and 16.1%",
+   "unit_id": "U1",
+   "from": "abstract",
+   "statement": "A tenfold increase in model compute led to higher task completion speed and earnings per minute on the translation tasks, improving them by 12.3% and 16.1% respectively."
+  },
+  {
+   "claim_id": "A3-U2",
+   "number": "0.18 standard deviations",
+   "unit_id": "U2",
+   "from": "abstract",
+   "statement": "A tenfold increase in model compute led to higher quality grades on the translation tasks, with an improvement of 0.18 standard deviations."
+  },
+  {
+   "claim_id": "A4-U1",
+   "number": "four times",
+   "unit_id": "U1",
+   "from": "abstract",
+   "statement": "The productivity gains in task completion speed were four times larger for lower-skilled workers."
+  }
+ ],
+ "chains": [
+  {
+   "claim_id": "A3-U1",
+   "number": "12.3%",
+   "estimate_ids": [
+    "est_3_3"
+   ],
+   "printed_in": "est_3_3.effect_reported",
+   "formula": null,
+   "inputs": [],
+   "why": "The number is exactly as printed in the text for the percentage change in time taken for a tenfold increase in compute.",
+   "unit_id": "U1",
+   "claimed_value": 12.3,
+   "verified": false,
+   "computed": null,
+   "cells": [
+    {
+     "name": "effect_reported",
+     "estimate_id": "est_3_3",
+     "field": "effect_reported",
+     "value": "12.3%",
+     "source": "text",
+     "page": 7
+    }
+   ]
+  },
+  {
+   "claim_id": "A3-U1",
+   "number": "16.1%",
+   "estimate_ids": [
+    "est_6_3"
+   ],
+   "printed_in": "est_6_3.effect_reported",
+   "formula": null,
+   "inputs": [],
+   "why": "The number is exactly as printed in the text for the percentage change in earnings per minute.",
+   "unit_id": "U1",
+   "claimed_value": 16.1,
+   "verified": false,
+   "computed": null,
+   "cells": [
+    {
+     "name": "effect_reported",
+     "estimate_id": "est_6_3",
+     "field": "effect_reported",
+     "value": "16.1%",
+     "source": "text",
+     "page": 9
+    }
+   ]
+  },
+  {
+   "claim_id": "A3-U2",
+   "number": "0.18 standard deviations",
+   "estimate_ids": [
+    "est_5_3"
+   ],
+   "printed_in": "est_5_3.effect_reported",
+   "formula": null,
+   "inputs": [],
+   "why": "The number 0.18 is printed exactly as the standardized effect size for quality grades.",
+   "unit_id": "U2",
+   "claimed_value": 0.18,
+   "verified": true,
+   "computed": 0.18,
+   "cells": [
+    {
+     "name": "effect_reported",
+     "estimate_id": "est_5_3",
+     "field": "effect_reported",
+     "value": "0.18",
+     "source": "text",
+     "page": 8
+    }
+   ]
+  },
+  {
+   "claim_id": "A4-U1",
+   "number": "four times",
+   "estimate_ids": [
+    "est_7_3",
+    "est_8_1"
+   ],
+   "printed_in": null,
+   "formula": "low_effect / high_effect",
+   "inputs": [
+    {
+     "name": "low_effect",
+     "estimate_id": "est_8_1",
+     "field": "effect_value"
+    },
+    {
+     "name": "high_effect",
+     "estimate_id": "est_7_3",
+     "field": "effect_value"
+    }
+   ],
+   "why": "The claim is derived by taking the ratio of the percentage reduction in time for low-skilled workers (-21.1%) to that for high-skilled workers (-4.9%), which yields approximately four.",
+   "unit_id": "U1",
+   "claimed_value": 4.0,
+   "verified": true,
+   "computed": 4.3061224489795915,
+   "cells": [
+    {
+     "name": "low_effect",
+     "estimate_id": "est_8_1",
+     "field": "effect_value",
+     "value": -21.1,
+     "source": "text",
+     "page": 11
+    },
+    {
+     "name": "high_effect",
+     "estimate_id": "est_7_3",
+     "field": "effect_value",
+     "value": -4.9,
+     "source": "text",
+     "page": 11
+    }
+   ]
+  }
+ ],
+ "decisions": [
+  {
+   "unit": "U1",
+   "claims": [
+    "A3-U1",
+    "A4-U1"
+   ],
+   "numeric_claims": [
+    "A3-U1",
+    "A4-U1"
+   ],
+   "branch": "several numeric claims → most mentioned → tie → tie-break: main-text table first, then the first estimate id",
+   "main": [
+    "est_7_3"
+   ],
+   "chain": null,
+   "note": "mentions: est_7_3 ×5, est_8_1 ×5, est_3_3 ×4, est_6_3 ×4"
+  },
+  {
+   "unit": "U2",
+   "claims": [
+    "A3-U2"
+   ],
+   "numeric_claims": [
+    "A3-U2"
+   ],
+   "branch": "one claim, numeric → printed",
+   "main": [
+    "est_5_3"
+   ],
+   "chain": "A3-U2",
+   "note": ""
+  }
+ ]
+}

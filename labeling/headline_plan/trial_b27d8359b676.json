@@ -1,0 +1,4607 @@
+{
+ "record_id": "b27d8359b676",
+ "title": "Generative AI and Physician Productivity",
+ "at": "2026-11-17 16:07",
+ "model": "gemini-3.1-pro-preview",
+ "usage": {
+  "input_tokens": 57344,
+  "output_tokens": 2327,
+  "thinking_tokens": 12110
+ },
+ "cost": 0.287932,
+ "tasks": [
+  {
+   "quote": "Our empirical setting is a large East Coast healthcare system that implemented an ambient AI documentation tool across a broad set of outpatient clinics.",
+   "page": 7,
+   "task_id": "T1",
+   "name": "Outpatient clinical documentation",
+   "description": "Providers conducting outpatient clinical encounters and completing EHR documentation.",
+   "sample": "2,094 providers (physicians, advanced practice providers, residents/fellows) in a large East Coast healthcare system",
+   "check": "page"
+  }
+ ],
+ "arms": [
+  {
+   "quote": "This approach compares newly treated providers against a control group of 1,692 providers who never adopted the tool during the study window.",
+   "page": 15,
+   "arm_id": "C",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Control (Never-treated / Not-yet-treated)",
+   "is_reference": true,
+   "control_type": "no_ai_concurrent",
+   "treatment": "Standard manual clinical documentation without ambient AI.",
+   "sample": "Providers who never adopted the tool, plus pre-adoption periods of adopters.",
+   "n": 1692,
+   "n_quote": "a control group of 1,692 providers who never adopted the tool during the study window.",
+   "n_page": 15,
+   "check": "page",
+   "n_check": "page"
+  },
+  {
+   "quote": "The total study population consists of N=2,094 providers, of whom 402 adopted the AI tool during the observation window.",
+   "page": 12,
+   "arm_id": "T1",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Ambient AI tool",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "An ambient AI documentation tool that passively listens to patient-provider encounters and automatically generates a structured draft clinical note.",
+   "sample": "Providers who adopted the AI tool during the observation window.",
+   "n": 402,
+   "n_quote": "The total study population consists of N=2,094 providers, of whom 402 adopted the AI tool during the observation window.",
+   "n_page": 12,
+   "check": "page",
+   "n_check": "page"
+  }
+ ],
+ "outcomes": [
+  {
+   "quote": "Our primary dependent variable is the log-transformed monthly documentation time (log(NoteTime)).",
+   "page": 15,
+   "outcome_id": "O1",
+   "measure": "NoteTime",
+   "unit": "log minutes",
+   "direction": "down",
+   "how_measured": "Monthly minutes spent on clinical note documentation, extracted from the EHR system logs.",
+   "finding_type": "productivity_time",
+   "measure_kind": "duration",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "we evaluate outcomes that map directly to core operational constructs: time spent on note activities, total time in the EHR, after-hours documentation, and productivity measures tied to reimbursement, specifically relative value units (RVUs) and patient charges.",
+   "page": 3,
+   "outcome_id": "O2",
+   "measure": "SystemTime",
+   "unit": "log minutes",
+   "direction": "down",
+   "how_measured": "Monthly minutes spent active within the EHR system.",
+   "finding_type": "productivity_time",
+   "measure_kind": "duration",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "we evaluate outcomes that map directly to core operational constructs: time spent on note activities, total time in the EHR, after-hours documentation, and productivity measures tied to reimbursement, specifically relative value units (RVUs) and patient charges.",
+   "page": 3,
+   "outcome_id": "O3",
+   "measure": "PajamaTime",
+   "unit": "log minutes",
+   "direction": "down",
+   "how_measured": "Monthly minutes spent in the EHR outside of standard clinical hours.",
+   "finding_type": "productivity_time",
+   "measure_kind": "duration",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "we evaluate outcomes that map directly to core operational constructs: time spent on note activities, total time in the EHR, after-hours documentation, and productivity measures tied to reimbursement, specifically relative value units (RVUs) and patient charges.",
+   "page": 3,
+   "outcome_id": "O4",
+   "measure": "RVU",
+   "unit": "log RVUs",
+   "direction": "up",
+   "how_measured": "Monthly total Relative Value Units (RVUs) generated.",
+   "finding_type": "productivity_time",
+   "measure_kind": "output_count",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "we evaluate outcomes that map directly to core operational constructs: time spent on note activities, total time in the EHR, after-hours documentation, and productivity measures tied to reimbursement, specifically relative value units (RVUs) and patient charges.",
+   "page": 3,
+   "outcome_id": "O5",
+   "measure": "Charges",
+   "unit": "log dollars",
+   "direction": "up",
+   "how_measured": "Monthly clinical charges billed by the provider.",
+   "finding_type": "other",
+   "measure_kind": "other",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": "revenue",
+   "measure_kind_proposed": "revenue",
+   "check": "page"
+  }
+ ],
+ "estimands": [
+  {
+   "quote": "Detailed coefficients for the dynamic and aggregated effects are provided in Table 4.",
+   "page": 17,
+   "estimand_id": "E1",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Full sample",
+   "horizon": "Simple Aggregate",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In Outpatient clinical documentation, Ambient AI tool versus Control on NoteTime, for Full sample, at Simple Aggregate",
+   "check": "page"
+  },
+  {
+   "quote": "Detailed coefficients for the dynamic and aggregated effects are provided in Table 4.",
+   "page": 17,
+   "estimand_id": "E2",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Full sample",
+   "horizon": "Group Aggregate",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In Outpatient clinical documentation, Ambient AI tool versus Control on NoteTime, for Full sample, at Group Aggregate",
+   "check": "page"
+  },
+  {
+   "quote": "Detailed coefficients for the dynamic and aggregated effects are provided in Table 4.",
+   "page": 17,
+   "estimand_id": "E3",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Full sample",
+   "horizon": "Dynamic Aggregate",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In Outpatient clinical documentation, Ambient AI tool versus Control on NoteTime, for Full sample, at Dynamic Aggregate",
+   "check": "page"
+  },
+  {
+   "quote": "Detailed coefficients for the dynamic and aggregated effects are provided in Table 4.",
+   "page": 17,
+   "estimand_id": "E4",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Full sample",
+   "horizon": "Month -14",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4",
+    "Figure 3"
+   ],
+   "statement": "In Outpatient clinical documentation, Ambient AI tool versus Control on NoteTime, for Full sample, at Month -14",
+   "check": "page"
+  },
+  {
+   "quote": "Detailed coefficients for the dynamic and aggregated effects are provided in Table 4.",
+   "page": 17,
+   "estimand_id": "E5",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Full sample",
+   "horizon": "Month -13",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4",
+    "Figure 3"
+   ],
+   "statement": "In Outpatient clinical documentation, Ambient AI tool versus Control on NoteTime, for Full sample, at Month -13",
+   "check": "page"
+  },
+  {
+   "quote": "Detailed coefficients for the dynamic and aggregated effects are provided in Table 4.",
+   "page": 17,
+   "estimand_id": "E6",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Full sample",
+   "horizon": "Month -12",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4",
+    "Figure 3"
+   ],
+   "statement": "In Outpatient clinical documentation, Ambient AI tool versus Control on NoteTime, for Full sample, at Month -12",
+   "check": "page"
+  },
+  {
+   "quote": "Detailed coefficients for the dynamic and aggregated effects are provided in Table 4.",
+   "page": 17,
+   "estimand_id": "E7",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Full sample",
+   "horizon": "Month -11",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4",
+    "Figure 3"
+   ],
+   "statement": "In Outpatient clinical documentation, Ambient AI tool versus Control on NoteTime, for Full sample, at Month -11",
+   "check": "page"
+  },
+  {
+   "quote": "Detailed coefficients for the dynamic and aggregated effects are provided in Table 4.",
+   "page": 17,
+   "estimand_id": "E8",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Full sample",
+   "horizon": "Month -10",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4",
+    "Figure 3"
+   ],
+   "statement": "In Outpatient clinical documentation, Ambient AI tool versus Control on NoteTime, for Full sample, at Month -10",
+   "check": "page"
+  },
+  {
+   "quote": "Detailed coefficients for the dynamic and aggregated effects are provided in Table 4.",
+   "page": 17,
+   "estimand_id": "E9",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Full sample",
+   "horizon": "Month -9",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4",
+    "Figure 3"
+   ],
+   "statement": "In Outpatient clinical documentation, Ambient AI tool versus Control on NoteTime, for Full sample, at Month -9",
+   "check": "page"
+  },
+  {
+   "quote": "Detailed coefficients for the dynamic and aggregated effects are provided in Table 4.",
+   "page": 17,
+   "estimand_id": "E10",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Full sample",
+   "horizon": "Month -8",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4",
+    "Figure 3"
+   ],
+   "statement": "In Outpatient clinical documentation, Ambient AI tool versus Control on NoteTime, for Full sample, at Month -8",
+   "check": "page"
+  },
+  {
+   "quote": "Detailed coefficients for the dynamic and aggregated effects are provided in Table 4.",
+   "page": 17,
+   "estimand_id": "E11",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Full sample",
+   "horizon": "Month -7",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4",
+    "Figure 3"
+   ],
+   "statement": "In Outpatient clinical documentation, Ambient AI tool versus Control on NoteTime, for Full sample, at Month -7",
+   "check": "page"
+  },
+  {
+   "quote": "Detailed coefficients for the dynamic and aggregated effects are provided in Table 4.",
+   "page": 17,
+   "estimand_id": "E12",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Full sample",
+   "horizon": "Month -6",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4",
+    "Figure 3"
+   ],
+   "statement": "In Outpatient clinical documentation, Ambient AI tool versus Control on NoteTime, for Full sample, at Month -6",
+   "check": "page"
+  },
+  {
+   "quote": "Detailed coefficients for the dynamic and aggregated effects are provided in Table 4.",
+   "page": 17,
+   "estimand_id": "E13",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Full sample",
+   "horizon": "Month -5",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4",
+    "Figure 3"
+   ],
+   "statement": "In Outpatient clinical documentation, Ambient AI tool versus Control on NoteTime, for Full sample, at Month -5",
+   "check": "page"
+  },
+  {
+   "quote": "Detailed coefficients for the dynamic and aggregated effects are provided in Table 4.",
+   "page": 17,
+   "estimand_id": "E14",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Full sample",
+   "horizon": "Month -4",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4",
+    "Figure 3"
+   ],
+   "statement": "In Outpatient clinical documentation, Ambient AI tool versus Control on NoteTime, for Full sample, at Month -4",
+   "check": "page"
+  },
+  {
+   "quote": "Detailed coefficients for the dynamic and aggregated effects are provided in Table 4.",
+   "page": 17,
+   "estimand_id": "E15",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Full sample",
+   "horizon": "Month -3",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4",
+    "Figure 3"
+   ],
+   "statement": "In Outpatient clinical documentation, Ambient AI tool versus Control on NoteTime, for Full sample, at Month -3",
+   "check": "page"
+  },
+  {
+   "quote": "Detailed coefficients for the dynamic and aggregated effects are provided in Table 4.",
+   "page": 17,
+   "estimand_id": "E16",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Full sample",
+   "horizon": "Month -2",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4",
+    "Figure 3"
+   ],
+   "statement": "In Outpatient clinical documentation, Ambient AI tool versus Control on NoteTime, for Full sample, at Month -2",
+   "check": "page"
+  },
+  {
+   "quote": "Detailed coefficients for the dynamic and aggregated effects are provided in Table 4.",
+   "page": 17,
+   "estimand_id": "E17",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Full sample",
+   "horizon": "Month -1",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4",
+    "Figure 3"
+   ],
+   "statement": "In Outpatient clinical documentation, Ambient AI tool versus Control on NoteTime, for Full sample, at Month -1",
+   "check": "page"
+  },
+  {
+   "quote": "Detailed coefficients for the dynamic and aggregated effects are provided in Table 4.",
+   "page": 17,
+   "estimand_id": "E18",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Full sample",
+   "horizon": "Month 0",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4",
+    "Figure 3"
+   ],
+   "statement": "In Outpatient clinical documentation, Ambient AI tool versus Control on NoteTime, for Full sample, at Month 0",
+   "check": "page"
+  },
+  {
+   "quote": "Detailed coefficients for the dynamic and aggregated effects are provided in Table 4.",
+   "page": 17,
+   "estimand_id": "E19",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Full sample",
+   "horizon": "Month 1",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4",
+    "Figure 3"
+   ],
+   "statement": "In Outpatient clinical documentation, Ambient AI tool versus Control on NoteTime, for Full sample, at Month 1",
+   "check": "page"
+  },
+  {
+   "quote": "Detailed coefficients for the dynamic and aggregated effects are provided in Table 4.",
+   "page": 17,
+   "estimand_id": "E20",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Full sample",
+   "horizon": "Month 2",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4",
+    "Figure 3"
+   ],
+   "statement": "In Outpatient clinical documentation, Ambient AI tool versus Control on NoteTime, for Full sample, at Month 2",
+   "check": "page"
+  },
+  {
+   "quote": "Detailed coefficients for the dynamic and aggregated effects are provided in Table 4.",
+   "page": 17,
+   "estimand_id": "E21",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Full sample",
+   "horizon": "Month 3",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4",
+    "Figure 3"
+   ],
+   "statement": "In Outpatient clinical documentation, Ambient AI tool versus Control on NoteTime, for Full sample, at Month 3",
+   "check": "page"
+  },
+  {
+   "quote": "Detailed coefficients for the dynamic and aggregated effects are provided in Table 4.",
+   "page": 17,
+   "estimand_id": "E22",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Full sample",
+   "horizon": "Month 4",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4",
+    "Figure 3"
+   ],
+   "statement": "In Outpatient clinical documentation, Ambient AI tool versus Control on NoteTime, for Full sample, at Month 4",
+   "check": "page"
+  },
+  {
+   "quote": "Detailed coefficients for the dynamic and aggregated effects are provided in Table 4.",
+   "page": 17,
+   "estimand_id": "E23",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Full sample",
+   "horizon": "Month 5",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4",
+    "Figure 3"
+   ],
+   "statement": "In Outpatient clinical documentation, Ambient AI tool versus Control on NoteTime, for Full sample, at Month 5",
+   "check": "page"
+  },
+  {
+   "quote": "Detailed coefficients for the dynamic and aggregated effects are provided in Table 4.",
+   "page": 17,
+   "estimand_id": "E24",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Full sample",
+   "horizon": "Month 6",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4",
+    "Figure 3"
+   ],
+   "statement": "In Outpatient clinical documentation, Ambient AI tool versus Control on NoteTime, for Full sample, at Month 6",
+   "check": "page"
+  },
+  {
+   "quote": "Detailed coefficients for the dynamic and aggregated effects are provided in Table 4.",
+   "page": 17,
+   "estimand_id": "E25",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Full sample",
+   "horizon": "Month 7",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4",
+    "Figure 3"
+   ],
+   "statement": "In Outpatient clinical documentation, Ambient AI tool versus Control on NoteTime, for Full sample, at Month 7",
+   "check": "page"
+  },
+  {
+   "quote": "Detailed coefficients for the dynamic and aggregated effects are provided in Table 4.",
+   "page": 17,
+   "estimand_id": "E26",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Full sample",
+   "horizon": "Month 8",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4",
+    "Figure 3"
+   ],
+   "statement": "In Outpatient clinical documentation, Ambient AI tool versus Control on NoteTime, for Full sample, at Month 8",
+   "check": "page"
+  },
+  {
+   "quote": "Detailed coefficients for the dynamic and aggregated effects are provided in Table 4.",
+   "page": 17,
+   "estimand_id": "E27",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Full sample",
+   "horizon": "Month 9",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4",
+    "Figure 3"
+   ],
+   "statement": "In Outpatient clinical documentation, Ambient AI tool versus Control on NoteTime, for Full sample, at Month 9",
+   "check": "page"
+  },
+  {
+   "quote": "Detailed coefficients for the dynamic and aggregated effects are provided in Table 4.",
+   "page": 17,
+   "estimand_id": "E28",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Full sample",
+   "horizon": "Month 10",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4",
+    "Figure 3"
+   ],
+   "statement": "In Outpatient clinical documentation, Ambient AI tool versus Control on NoteTime, for Full sample, at Month 10",
+   "check": "page"
+  },
+  {
+   "quote": "The results, summarized in Table 5, show that as providers increase tool usage across a larger share of their encounters, the benefits scale significantly.",
+   "page": 19,
+   "estimand_id": "E29",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "In Outpatient clinical documentation, Ambient AI tool versus Control on NoteTime, for Full sample",
+   "check": "page",
+   "contrast_type_model": "dose"
+  },
+  {
+   "quote": "The results, summarized in Table 5, show that as providers increase tool usage across a larger share of their encounters, the benefits scale significantly.",
+   "page": 19,
+   "estimand_id": "E30",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "Full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "In Outpatient clinical documentation, Ambient AI tool versus Control on SystemTime, for Full sample",
+   "check": "page",
+   "contrast_type_model": "dose"
+  },
+  {
+   "quote": "The results, summarized in Table 5, show that as providers increase tool usage across a larger share of their encounters, the benefits scale significantly.",
+   "page": 19,
+   "estimand_id": "E31",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "Full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "In Outpatient clinical documentation, Ambient AI tool versus Control on PajamaTime, for Full sample",
+   "check": "page",
+   "contrast_type_model": "dose"
+  },
+  {
+   "quote": "The results, summarized in Table 5, show that as providers increase tool usage across a larger share of their encounters, the benefits scale significantly.",
+   "page": 19,
+   "estimand_id": "E32",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "Full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "In Outpatient clinical documentation, Ambient AI tool versus Control on RVU, for Full sample",
+   "check": "page",
+   "contrast_type_model": "dose"
+  },
+  {
+   "quote": "The results, summarized in Table 5, show that as providers increase tool usage across a larger share of their encounters, the benefits scale significantly.",
+   "page": 19,
+   "estimand_id": "E33",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O5",
+   "subgroup": "Full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "In Outpatient clinical documentation, Ambient AI tool versus Control on Charges, for Full sample",
+   "check": "page",
+   "contrast_type_model": "dose"
+  },
+  {
+   "quote": "We evaluate the functional relationship between utilization intensity and documentation time using two complementary approaches... As shown in Figure 4(a)",
+   "page": 20,
+   "estimand_id": "E34",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 4"
+   ],
+   "statement": "In Outpatient clinical documentation, Ambient AI tool versus Control on NoteTime, for Full sample",
+   "check": "fragments",
+   "contrast_type_model": "dose"
+  },
+  {
+   "quote": "we also estimate a discretized specification where utilization is binned into quartiles. As illustrated in Figure 4(b)",
+   "page": 20,
+   "estimand_id": "E35",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Utilization quartile 0-13%",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 4"
+   ],
+   "statement": "In Outpatient clinical documentation, Ambient AI tool versus Control on NoteTime, for Utilization quartile 0-13%",
+   "check": "page",
+   "contrast_type_model": "dose"
+  },
+  {
+   "quote": "we also estimate a discretized specification where utilization is binned into quartiles. As illustrated in Figure 4(b)",
+   "page": 20,
+   "estimand_id": "E36",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Utilization quartile 13-42%",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 4"
+   ],
+   "statement": "In Outpatient clinical documentation, Ambient AI tool versus Control on NoteTime, for Utilization quartile 13-42%",
+   "check": "page",
+   "contrast_type_model": "dose"
+  },
+  {
+   "quote": "we also estimate a discretized specification where utilization is binned into quartiles. As illustrated in Figure 4(b)",
+   "page": 20,
+   "estimand_id": "E37",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Utilization quartile 42-68%",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 4"
+   ],
+   "statement": "In Outpatient clinical documentation, Ambient AI tool versus Control on NoteTime, for Utilization quartile 42-68%",
+   "check": "page",
+   "contrast_type_model": "dose"
+  },
+  {
+   "quote": "we also estimate a discretized specification where utilization is binned into quartiles. As illustrated in Figure 4(b)",
+   "page": 20,
+   "estimand_id": "E38",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Utilization quartile 68-100%",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 4"
+   ],
+   "statement": "In Outpatient clinical documentation, Ambient AI tool versus Control on NoteTime, for Utilization quartile 68-100%",
+   "check": "page",
+   "contrast_type_model": "dose"
+  },
+  {
+   "quote": "These results, detailed in Table 6 and visualized in Figure 5, show that while the tool is broadly effective, its operational impact is significantly shaped by the provider’s professional background",
+   "page": 22,
+   "estimand_id": "E39",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Experience 10-19 years vs 0-9 years",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 6"
+   ],
+   "statement": "In Outpatient clinical documentation, Ambient AI tool versus Control on NoteTime, for Experience 10-19 years vs 0-9 years",
+   "check": "page"
+  },
+  {
+   "quote": "These results, detailed in Table 6 and visualized in Figure 5, show that while the tool is broadly effective, its operational impact is significantly shaped by the provider’s professional background",
+   "page": 22,
+   "estimand_id": "E40",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Experience 20-29 years vs 0-9 years",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 6"
+   ],
+   "statement": "In Outpatient clinical documentation, Ambient AI tool versus Control on NoteTime, for Experience 20-29 years vs 0-9 years",
+   "check": "page"
+  },
+  {
+   "quote": "These results, detailed in Table 6 and visualized in Figure 5, show that while the tool is broadly effective, its operational impact is significantly shaped by the provider’s professional background",
+   "page": 22,
+   "estimand_id": "E41",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Experience 30-65 years vs 0-9 years",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 6"
+   ],
+   "statement": "In Outpatient clinical documentation, Ambient AI tool versus Control on NoteTime, for Experience 30-65 years vs 0-9 years",
+   "check": "page"
+  },
+  {
+   "quote": "These results, detailed in Table 6 and visualized in Figure 5, show that while the tool is broadly effective, its operational impact is significantly shaped by the provider’s professional background",
+   "page": 22,
+   "estimand_id": "E42",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Proficiency Moderate vs Low",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 6"
+   ],
+   "statement": "In Outpatient clinical documentation, Ambient AI tool versus Control on NoteTime, for Proficiency Moderate vs Low",
+   "check": "page"
+  },
+  {
+   "quote": "These results, detailed in Table 6 and visualized in Figure 5, show that while the tool is broadly effective, its operational impact is significantly shaped by the provider’s professional background",
+   "page": 22,
+   "estimand_id": "E43",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Proficiency High vs Low",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 6"
+   ],
+   "statement": "In Outpatient clinical documentation, Ambient AI tool versus Control on NoteTime, for Proficiency High vs Low",
+   "check": "page"
+  },
+  {
+   "quote": "These results, detailed in Table 6 and visualized in Figure 5, show that while the tool is broadly effective, its operational impact is significantly shaped by the provider’s professional background",
+   "page": 22,
+   "estimand_id": "E44",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Physician vs APP",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 6"
+   ],
+   "statement": "In Outpatient clinical documentation, Ambient AI tool versus Control on NoteTime, for Physician vs APP",
+   "check": "page"
+  },
+  {
+   "quote": "These results, detailed in Table 6 and visualized in Figure 5, show that while the tool is broadly effective, its operational impact is significantly shaped by the provider’s professional background",
+   "page": 22,
+   "estimand_id": "E45",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Resident/Fellow vs APP",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 6"
+   ],
+   "statement": "In Outpatient clinical documentation, Ambient AI tool versus Control on NoteTime, for Resident/Fellow vs APP",
+   "check": "page"
+  },
+  {
+   "quote": "These results, detailed in Table 6 and visualized in Figure 5, show that while the tool is broadly effective, its operational impact is significantly shaped by the provider’s professional background",
+   "page": 22,
+   "estimand_id": "E46",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Primary Care vs Non-Primary Care",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 6"
+   ],
+   "statement": "In Outpatient clinical documentation, Ambient AI tool versus Control on NoteTime, for Primary Care vs Non-Primary Care",
+   "check": "page"
+  },
+  {
+   "quote": "These results, detailed in Table 6 and visualized in Figure 5, show that while the tool is broadly effective, its operational impact is significantly shaped by the provider’s professional background",
+   "page": 22,
+   "estimand_id": "E47",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Experience 0-9 years",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 6",
+    "Figure 5"
+   ],
+   "statement": "In Outpatient clinical documentation, Ambient AI tool versus Control on NoteTime, for Experience 0-9 years",
+   "check": "page",
+   "contrast_type_model": "dose"
+  },
+  {
+   "quote": "These results, detailed in Table 6 and visualized in Figure 5, show that while the tool is broadly effective, its operational impact is significantly shaped by the provider’s professional background",
+   "page": 22,
+   "estimand_id": "E48",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Experience 10-19 years",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 5"
+   ],
+   "statement": "In Outpatient clinical documentation, Ambient AI tool versus Control on NoteTime, for Experience 10-19 years",
+   "check": "page",
+   "contrast_type_model": "dose"
+  },
+  {
+   "quote": "These results, detailed in Table 6 and visualized in Figure 5, show that while the tool is broadly effective, its operational impact is significantly shaped by the provider’s professional background",
+   "page": 22,
+   "estimand_id": "E49",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Experience 20-29 years",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 5"
+   ],
+   "statement": "In Outpatient clinical documentation, Ambient AI tool versus Control on NoteTime, for Experience 20-29 years",
+   "check": "page",
+   "contrast_type_model": "dose"
+  },
+  {
+   "quote": "These results, detailed in Table 6 and visualized in Figure 5, show that while the tool is broadly effective, its operational impact is significantly shaped by the provider’s professional background",
+   "page": 22,
+   "estimand_id": "E50",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Experience 30-65 years",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 5"
+   ],
+   "statement": "In Outpatient clinical documentation, Ambient AI tool versus Control on NoteTime, for Experience 30-65 years",
+   "check": "page",
+   "contrast_type_model": "dose"
+  },
+  {
+   "quote": "These results, detailed in Table 6 and visualized in Figure 5, show that while the tool is broadly effective, its operational impact is significantly shaped by the provider’s professional background",
+   "page": 22,
+   "estimand_id": "E51",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Low Proficiency",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 6",
+    "Figure 5"
+   ],
+   "statement": "In Outpatient clinical documentation, Ambient AI tool versus Control on NoteTime, for Low Proficiency",
+   "check": "page",
+   "contrast_type_model": "dose"
+  },
+  {
+   "quote": "These results, detailed in Table 6 and visualized in Figure 5, show that while the tool is broadly effective, its operational impact is significantly shaped by the provider’s professional background",
+   "page": 22,
+   "estimand_id": "E52",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Moderate Proficiency",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 5"
+   ],
+   "statement": "In Outpatient clinical documentation, Ambient AI tool versus Control on NoteTime, for Moderate Proficiency",
+   "check": "page",
+   "contrast_type_model": "dose"
+  },
+  {
+   "quote": "These results, detailed in Table 6 and visualized in Figure 5, show that while the tool is broadly effective, its operational impact is significantly shaped by the provider’s professional background",
+   "page": 22,
+   "estimand_id": "E53",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "High Proficiency",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 5"
+   ],
+   "statement": "In Outpatient clinical documentation, Ambient AI tool versus Control on NoteTime, for High Proficiency",
+   "check": "page",
+   "contrast_type_model": "dose"
+  },
+  {
+   "quote": "These results, detailed in Table 6 and visualized in Figure 5, show that while the tool is broadly effective, its operational impact is significantly shaped by the provider’s professional background",
+   "page": 22,
+   "estimand_id": "E54",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Advanced Practice Provider",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 6",
+    "Figure 5"
+   ],
+   "statement": "In Outpatient clinical documentation, Ambient AI tool versus Control on NoteTime, for Advanced Practice Provider",
+   "check": "page",
+   "contrast_type_model": "dose"
+  },
+  {
+   "quote": "These results, detailed in Table 6 and visualized in Figure 5, show that while the tool is broadly effective, its operational impact is significantly shaped by the provider’s professional background",
+   "page": 22,
+   "estimand_id": "E55",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Physician",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 5"
+   ],
+   "statement": "In Outpatient clinical documentation, Ambient AI tool versus Control on NoteTime, for Physician",
+   "check": "page",
+   "contrast_type_model": "dose"
+  },
+  {
+   "quote": "These results, detailed in Table 6 and visualized in Figure 5, show that while the tool is broadly effective, its operational impact is significantly shaped by the provider’s professional background",
+   "page": 22,
+   "estimand_id": "E56",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Resident/Fellow",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 5"
+   ],
+   "statement": "In Outpatient clinical documentation, Ambient AI tool versus Control on NoteTime, for Resident/Fellow",
+   "check": "page",
+   "contrast_type_model": "dose"
+  },
+  {
+   "quote": "These results, detailed in Table 6 and visualized in Figure 5, show that while the tool is broadly effective, its operational impact is significantly shaped by the provider’s professional background",
+   "page": 22,
+   "estimand_id": "E57",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Non-Primary Care",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 6",
+    "Figure 5"
+   ],
+   "statement": "In Outpatient clinical documentation, Ambient AI tool versus Control on NoteTime, for Non-Primary Care",
+   "check": "page",
+   "contrast_type_model": "dose"
+  },
+  {
+   "quote": "These results, detailed in Table 6 and visualized in Figure 5, show that while the tool is broadly effective, its operational impact is significantly shaped by the provider’s professional background",
+   "page": 22,
+   "estimand_id": "E58",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Primary Care",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 5"
+   ],
+   "statement": "In Outpatient clinical documentation, Ambient AI tool versus Control on NoteTime, for Primary Care",
+   "check": "page",
+   "contrast_type_model": "dose"
+  }
+ ],
+ "estimates": [
+  {
+   "estimate_id": "E1_1",
+   "estimand_id": "E1",
+   "role": "main",
+   "why_role": "Described in the text as the primary average treatment effect on the treated.",
+   "source": {
+    "exhibit": "Table 4",
+    "panel": "A. Aggregated Average Effects",
+    "column": "Estimate",
+    "row": "Simple Aggregate",
+    "page": 18
+   },
+   "specification": "Staggered difference-in-differences",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "-0.112",
+   "effect_value": -0.112,
+   "effect_type": "difference_in_differences",
+   "effect_units": "log points",
+   "se": 0.029,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "***",
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "-0.112",
+   "se_cell_as_printed": "(0.029)***",
+   "sign_as_printed": "effect_of_ai",
+   "quote": "Simple Aggregate | -0.112 | (0.029)***",
+   "page": 18,
+   "text_quote": "The simple aggregate average treatment effect on the treated (ATT) indicates that adoption leads to a statistically significant 10.6% (1−e −0.112) reduction in monthly note-related work.",
+   "text_page": 16,
+   "check": "page",
+   "text_check": "page"
+  },
+  {
+   "estimate_id": "E1_2",
+   "estimand_id": "E1",
+   "role": "robustness",
+   "why_role": "Alternative specification mentioned in the text to include not-yet-treated in the control group to address self-selection.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 18
+   },
+   "specification": "Staggered difference-in-differences with expanded control group",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "-0.113",
+   "effect_value": -0.113,
+   "effect_type": "difference_in_differences",
+   "effect_units": "log points",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": "effect_of_ai",
+   "quote": "Our findings are remarkably stable across both specifications, with a nearly identical simple aggregate effect of -0.113 compared to our primary -0.112 estimate.",
+   "page": 18,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "E2",
+   "estimand_id": "E2",
+   "role": "main",
+   "why_role": "Secondary aggregate effect presented alongside the main estimate.",
+   "source": {
+    "exhibit": "Table 4",
+    "panel": "A. Aggregated Average Effects",
+    "column": "Estimate",
+    "row": "Group Aggregate",
+    "page": 18
+   },
+   "specification": "Staggered difference-in-differences",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "-0.082",
+   "effect_value": -0.082,
+   "effect_type": "difference_in_differences",
+   "effect_units": "log points",
+   "se": 0.024,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "***",
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "-0.082",
+   "se_cell_as_printed": "(0.024)***",
+   "sign_as_printed": "effect_of_ai",
+   "quote": "Group Aggregate | -0.082 | (0.024)***",
+   "page": 18,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page",
+   "role_model": "supporting"
+  },
+  {
+   "estimate_id": "E3",
+   "estimand_id": "E3",
+   "role": "main",
+   "why_role": "Secondary aggregate effect by exposure length presented alongside the main estimate.",
+   "source": {
+    "exhibit": "Table 4",
+    "panel": "A. Aggregated Average Effects",
+    "column": "Estimate",
+    "row": "Dynamic Aggregate",
+    "page": 18
+   },
+   "specification": "Staggered difference-in-differences",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "-0.127",
+   "effect_value": -0.127,
+   "effect_type": "difference_in_differences",
+   "effect_units": "log points",
+   "se": 0.033,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "***",
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "-0.127",
+   "se_cell_as_printed": "(0.033)***",
+   "sign_as_printed": "effect_of_ai",
+   "quote": "Dynamic Aggregate | -0.127 | (0.033)***",
+   "page": 18,
+   "text_quote": "When aggregated by exposure length (dynamic aggregate), this effect size increases slightly to 11.9%.",
+   "text_page": 16,
+   "check": "page",
+   "text_check": "page",
+   "role_model": "supporting"
+  },
+  {
+   "estimate_id": "E4",
+   "estimand_id": "E4",
+   "role": "main",
+   "why_role": "Event study components presented alongside the aggregate effects.",
+   "source": {
+    "exhibit": "Table 4",
+    "panel": "B. Event Study",
+    "column": "Estimate",
+    "row": "-14",
+    "page": 18
+   },
+   "specification": "Staggered difference-in-differences",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "0.086",
+   "effect_value": 0.086,
+   "effect_type": "difference_in_differences",
+   "effect_units": "log points",
+   "se": 0.078,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.086",
+   "se_cell_as_printed": "(0.078)",
+   "sign_as_printed": "effect_of_ai",
+   "quote": "-14 | 0.086 | (0.078)",
+   "page": 18,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page",
+   "role_model": "supporting"
+  },
+  {
+   "estimate_id": "E5",
+   "estimand_id": "E5",
+   "role": "main",
+   "why_role": "Event study components presented alongside the aggregate effects.",
+   "source": {
+    "exhibit": "Table 4",
+    "panel": "B. Event Study",
+    "column": "Estimate",
+    "row": "-13",
+    "page": 18
+   },
+   "specification": "Staggered difference-in-differences",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "-0.015",
+   "effect_value": -0.015,
+   "effect_type": "difference_in_differences",
+   "effect_units": "log points",
+   "se": 0.05,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "-0.015",
+   "se_cell_as_printed": "(0.050)",
+   "sign_as_printed": "effect_of_ai",
+   "quote": "-13 | -0.015 | (0.050)",
+   "page": 18,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page",
+   "role_model": "supporting"
+  },
+  {
+   "estimate_id": "E6",
+   "estimand_id": "E6",
+   "role": "main",
+   "why_role": "Event study components presented alongside the aggregate effects.",
+   "source": {
+    "exhibit": "Table 4",
+    "panel": "B. Event Study",
+    "column": "Estimate",
+    "row": "-12",
+    "page": 18
+   },
+   "specification": "Staggered difference-in-differences",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "0.053",
+   "effect_value": 0.053,
+   "effect_type": "difference_in_differences",
+   "effect_units": "log points",
+   "se": 0.048,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.053",
+   "se_cell_as_printed": "(0.048)",
+   "sign_as_printed": "effect_of_ai",
+   "quote": "-12 | 0.053 | (0.048)",
+   "page": 18,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page",
+   "role_model": "supporting"
+  },
+  {
+   "estimate_id": "E7",
+   "estimand_id": "E7",
+   "role": "main",
+   "why_role": "Event study components presented alongside the aggregate effects.",
+   "source": {
+    "exhibit": "Table 4",
+    "panel": "B. Event Study",
+    "column": "Estimate",
+    "row": "-11",
+    "page": 18
+   },
+   "specification": "Staggered difference-in-differences",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "0.067",
+   "effect_value": 0.067,
+   "effect_type": "difference_in_differences",
+   "effect_units": "log points",
+   "se": 0.052,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.067",
+   "se_cell_as_printed": "(0.052)",
+   "sign_as_printed": "effect_of_ai",
+   "quote": "-11 | 0.067 | (0.052)",
+   "page": 18,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page",
+   "role_model": "supporting"
+  },
+  {
+   "estimate_id": "E8",
+   "estimand_id": "E8",
+   "role": "main",
+   "why_role": "Event study components presented alongside the aggregate effects.",
+   "source": {
+    "exhibit": "Table 4",
+    "panel": "B. Event Study",
+    "column": "Estimate",
+    "row": "-10",
+    "page": 18
+   },
+   "specification": "Staggered difference-in-differences",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "0.057",
+   "effect_value": 0.057,
+   "effect_type": "difference_in_differences",
+   "effect_units": "log points",
+   "se": 0.046,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.057",
+   "se_cell_as_printed": "(0.046)",
+   "sign_as_printed": "effect_of_ai",
+   "quote": "-10 | 0.057 | (0.046)",
+   "page": 18,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page",
+   "role_model": "supporting"
+  },
+  {
+   "estimate_id": "E9",
+   "estimand_id": "E9",
+   "role": "main",
+   "why_role": "Event study components presented alongside the aggregate effects.",
+   "source": {
+    "exhibit": "Table 4",
+    "panel": "B. Event Study",
+    "column": "Estimate",
+    "row": "-9",
+    "page": 18
+   },
+   "specification": "Staggered difference-in-differences",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "-0.010",
+   "effect_value": -0.01,
+   "effect_type": "difference_in_differences",
+   "effect_units": "log points",
+   "se": 0.043,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "-0.010",
+   "se_cell_as_printed": "(0.043)",
+   "sign_as_printed": "effect_of_ai",
+   "quote": "-9 | -0.010 | (0.043)",
+   "page": 18,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page",
+   "role_model": "supporting"
+  },
+  {
+   "estimate_id": "E10",
+   "estimand_id": "E10",
+   "role": "main",
+   "why_role": "Event study components presented alongside the aggregate effects.",
+   "source": {
+    "exhibit": "Table 4",
+    "panel": "B. Event Study",
+    "column": "Estimate",
+    "row": "-8",
+    "page": 18
+   },
+   "specification": "Staggered difference-in-differences",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "-0.012",
+   "effect_value": -0.012,
+   "effect_type": "difference_in_differences",
+   "effect_units": "log points",
+   "se": 0.044,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "-0.012",
+   "se_cell_as_printed": "(0.044)",
+   "sign_as_printed": "effect_of_ai",
+   "quote": "-8 | -0.012 | (0.044)",
+   "page": 18,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page",
+   "role_model": "supporting"
+  },
+  {
+   "estimate_id": "E11",
+   "estimand_id": "E11",
+   "role": "main",
+   "why_role": "Event study components presented alongside the aggregate effects.",
+   "source": {
+    "exhibit": "Table 4",
+    "panel": "B. Event Study",
+    "column": "Estimate",
+    "row": "-7",
+    "page": 18
+   },
+   "specification": "Staggered difference-in-differences",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "0.032",
+   "effect_value": 0.032,
+   "effect_type": "difference_in_differences",
+   "effect_units": "log points",
+   "se": 0.036,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.032",
+   "se_cell_as_printed": "(0.036)",
+   "sign_as_printed": "effect_of_ai",
+   "quote": "-7 | 0.032 | (0.036)",
+   "page": 18,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page",
+   "role_model": "supporting"
+  },
+  {
+   "estimate_id": "E12",
+   "estimand_id": "E12",
+   "role": "main",
+   "why_role": "Event study components presented alongside the aggregate effects.",
+   "source": {
+    "exhibit": "Table 4",
+    "panel": "B. Event Study",
+    "column": "Estimate",
+    "row": "-6",
+    "page": 18
+   },
+   "specification": "Staggered difference-in-differences",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "0.018",
+   "effect_value": 0.018,
+   "effect_type": "difference_in_differences",
+   "effect_units": "log points",
+   "se": 0.031,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.018",
+   "se_cell_as_printed": "(0.031)",
+   "sign_as_printed": "effect_of_ai",
+   "quote": "-6 | 0.018 | (0.031)",
+   "page": 18,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page",
+   "role_model": "supporting"
+  },
+  {
+   "estimate_id": "E13",
+   "estimand_id": "E13",
+   "role": "main",
+   "why_role": "Event study components presented alongside the aggregate effects.",
+   "source": {
+    "exhibit": "Table 4",
+    "panel": "B. Event Study",
+    "column": "Estimate",
+    "row": "-5",
+    "page": 18
+   },
+   "specification": "Staggered difference-in-differences",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "0.048",
+   "effect_value": 0.048,
+   "effect_type": "difference_in_differences",
+   "effect_units": "log points",
+   "se": 0.031,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.048",
+   "se_cell_as_printed": "(0.031)",
+   "sign_as_printed": "effect_of_ai",
+   "quote": "-5 | 0.048 | (0.031)",
+   "page": 18,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page",
+   "role_model": "supporting"
+  },
+  {
+   "estimate_id": "E14",
+   "estimand_id": "E14",
+   "role": "main",
+   "why_role": "Event study components presented alongside the aggregate effects.",
+   "source": {
+    "exhibit": "Table 4",
+    "panel": "B. Event Study",
+    "column": "Estimate",
+    "row": "-4",
+    "page": 18
+   },
+   "specification": "Staggered difference-in-differences",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "0.016",
+   "effect_value": 0.016,
+   "effect_type": "difference_in_differences",
+   "effect_units": "log points",
+   "se": 0.026,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.016",
+   "se_cell_as_printed": "(0.026)",
+   "sign_as_printed": "effect_of_ai",
+   "quote": "-4 | 0.016 | (0.026)",
+   "page": 18,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page",
+   "role_model": "supporting"
+  },
+  {
+   "estimate_id": "E15",
+   "estimand_id": "E15",
+   "role": "main",
+   "why_role": "Event study components presented alongside the aggregate effects.",
+   "source": {
+    "exhibit": "Table 4",
+    "panel": "B. Event Study",
+    "column": "Estimate",
+    "row": "-3",
+    "page": 18
+   },
+   "specification": "Staggered difference-in-differences",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "0.027",
+   "effect_value": 0.027,
+   "effect_type": "difference_in_differences",
+   "effect_units": "log points",
+   "se": 0.025,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.027",
+   "se_cell_as_printed": "(0.025)",
+   "sign_as_printed": "effect_of_ai",
+   "quote": "-3 | 0.027 | (0.025)",
+   "page": 18,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page",
+   "role_model": "supporting"
+  },
+  {
+   "estimate_id": "E16",
+   "estimand_id": "E16",
+   "role": "main",
+   "why_role": "Event study components presented alongside the aggregate effects.",
+   "source": {
+    "exhibit": "Table 4",
+    "panel": "B. Event Study",
+    "column": "Estimate",
+    "row": "-2",
+    "page": 18
+   },
+   "specification": "Staggered difference-in-differences",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "0.002",
+   "effect_value": 0.002,
+   "effect_type": "difference_in_differences",
+   "effect_units": "log points",
+   "se": 0.029,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.002",
+   "se_cell_as_printed": "(0.029)",
+   "sign_as_printed": "effect_of_ai",
+   "quote": "-2 | 0.002 | (0.029)",
+   "page": 18,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page",
+   "role_model": "supporting"
+  },
+  {
+   "estimate_id": "E17",
+   "estimand_id": "E17",
+   "role": "main",
+   "why_role": "Event study components presented alongside the aggregate effects.",
+   "source": {
+    "exhibit": "Table 4",
+    "panel": "B. Event Study",
+    "column": "Estimate",
+    "row": "-1",
+    "page": 18
+   },
+   "specification": "Staggered difference-in-differences",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "0.012",
+   "effect_value": 0.012,
+   "effect_type": "difference_in_differences",
+   "effect_units": "log points",
+   "se": 0.027,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.012",
+   "se_cell_as_printed": "(0.027)",
+   "sign_as_printed": "effect_of_ai",
+   "quote": "-1 | 0.012 | (0.027)",
+   "page": 18,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page",
+   "role_model": "supporting"
+  },
+  {
+   "estimate_id": "E18",
+   "estimand_id": "E18",
+   "role": "main",
+   "why_role": "Event study components presented alongside the aggregate effects.",
+   "source": {
+    "exhibit": "Table 4",
+    "panel": "B. Event Study",
+    "column": "Estimate",
+    "row": "0",
+    "page": 18
+   },
+   "specification": "Staggered difference-in-differences",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "0.024",
+   "effect_value": 0.024,
+   "effect_type": "difference_in_differences",
+   "effect_units": "log points",
+   "se": 0.026,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.024",
+   "se_cell_as_printed": "(0.026)",
+   "sign_as_printed": "effect_of_ai",
+   "quote": "0 | 0.024 | (0.026)",
+   "page": 18,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page",
+   "role_model": "supporting"
+  },
+  {
+   "estimate_id": "E19",
+   "estimand_id": "E19",
+   "role": "main",
+   "why_role": "Event study components presented alongside the aggregate effects.",
+   "source": {
+    "exhibit": "Table 4",
+    "panel": "B. Event Study",
+    "column": "Estimate",
+    "row": "1",
+    "page": 18
+   },
+   "specification": "Staggered difference-in-differences",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "-0.108",
+   "effect_value": -0.108,
+   "effect_type": "difference_in_differences",
+   "effect_units": "log points",
+   "se": 0.033,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "***",
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "-0.108",
+   "se_cell_as_printed": "(0.033)***",
+   "sign_as_printed": "effect_of_ai",
+   "quote": "1 | -0.108 | (0.033)***",
+   "page": 18,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page",
+   "role_model": "supporting"
+  },
+  {
+   "estimate_id": "E20",
+   "estimand_id": "E20",
+   "role": "main",
+   "why_role": "Event study components presented alongside the aggregate effects.",
+   "source": {
+    "exhibit": "Table 4",
+    "panel": "B. Event Study",
+    "column": "Estimate",
+    "row": "2",
+    "page": 18
+   },
+   "specification": "Staggered difference-in-differences",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "-0.123",
+   "effect_value": -0.123,
+   "effect_type": "difference_in_differences",
+   "effect_units": "log points",
+   "se": 0.034,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "***",
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "-0.123",
+   "se_cell_as_printed": "(0.034)***",
+   "sign_as_printed": "effect_of_ai",
+   "quote": "2 | -0.123 | (0.034)***",
+   "page": 18,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page",
+   "role_model": "supporting"
+  },
+  {
+   "estimate_id": "E21",
+   "estimand_id": "E21",
+   "role": "main",
+   "why_role": "Event study components presented alongside the aggregate effects.",
+   "source": {
+    "exhibit": "Table 4",
+    "panel": "B. Event Study",
+    "column": "Estimate",
+    "row": "3",
+    "page": 18
+   },
+   "specification": "Staggered difference-in-differences",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "-0.137",
+   "effect_value": -0.137,
+   "effect_type": "difference_in_differences",
+   "effect_units": "log points",
+   "se": 0.036,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "***",
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "-0.137",
+   "se_cell_as_printed": "(0.036)***",
+   "sign_as_printed": "effect_of_ai",
+   "quote": "3 | -0.137 | (0.036)***",
+   "page": 18,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page",
+   "role_model": "supporting"
+  },
+  {
+   "estimate_id": "E22",
+   "estimand_id": "E22",
+   "role": "main",
+   "why_role": "Event study components presented alongside the aggregate effects.",
+   "source": {
+    "exhibit": "Table 4",
+    "panel": "B. Event Study",
+    "column": "Estimate",
+    "row": "4",
+    "page": 18
+   },
+   "specification": "Staggered difference-in-differences",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "-0.153",
+   "effect_value": -0.153,
+   "effect_type": "difference_in_differences",
+   "effect_units": "log points",
+   "se": 0.035,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "***",
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "-0.153",
+   "se_cell_as_printed": "(0.035)***",
+   "sign_as_printed": "effect_of_ai",
+   "quote": "4 | -0.153 | (0.035)***",
+   "page": 18,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page",
+   "role_model": "supporting"
+  },
+  {
+   "estimate_id": "E23",
+   "estimand_id": "E23",
+   "role": "main",
+   "why_role": "Event study components presented alongside the aggregate effects.",
+   "source": {
+    "exhibit": "Table 4",
+    "panel": "B. Event Study",
+    "column": "Estimate",
+    "row": "5",
+    "page": 18
+   },
+   "specification": "Staggered difference-in-differences",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "-0.083",
+   "effect_value": -0.083,
+   "effect_type": "difference_in_differences",
+   "effect_units": "log points",
+   "se": 0.036,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "**",
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "-0.083",
+   "se_cell_as_printed": "(0.036)**",
+   "sign_as_printed": "effect_of_ai",
+   "quote": "5 | -0.083 | (0.036)**",
+   "page": 18,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page",
+   "role_model": "supporting"
+  },
+  {
+   "estimate_id": "E24",
+   "estimand_id": "E24",
+   "role": "main",
+   "why_role": "Event study components presented alongside the aggregate effects.",
+   "source": {
+    "exhibit": "Table 4",
+    "panel": "B. Event Study",
+    "column": "Estimate",
+    "row": "6",
+    "page": 18
+   },
+   "specification": "Staggered difference-in-differences",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "-0.149",
+   "effect_value": -0.149,
+   "effect_type": "difference_in_differences",
+   "effect_units": "log points",
+   "se": 0.044,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "***",
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "-0.149",
+   "se_cell_as_printed": "(0.044)***",
+   "sign_as_printed": "effect_of_ai",
+   "quote": "6 | -0.149 | (0.044)***",
+   "page": 18,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page",
+   "role_model": "supporting"
+  },
+  {
+   "estimate_id": "E25",
+   "estimand_id": "E25",
+   "role": "main",
+   "why_role": "Event study components presented alongside the aggregate effects.",
+   "source": {
+    "exhibit": "Table 4",
+    "panel": "B. Event Study",
+    "column": "Estimate",
+    "row": "7",
+    "page": 18
+   },
+   "specification": "Staggered difference-in-differences",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "-0.193",
+   "effect_value": -0.193,
+   "effect_type": "difference_in_differences",
+   "effect_units": "log points",
+   "se": 0.053,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "***",
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "-0.193",
+   "se_cell_as_printed": "(0.053)***",
+   "sign_as_printed": "effect_of_ai",
+   "quote": "7 | -0.193 | (0.053)***",
+   "page": 18,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page",
+   "role_model": "supporting"
+  },
+  {
+   "estimate_id": "E26",
+   "estimand_id": "E26",
+   "role": "main",
+   "why_role": "Event study components presented alongside the aggregate effects.",
+   "source": {
+    "exhibit": "Table 4",
+    "panel": "B. Event Study",
+    "column": "Estimate",
+    "row": "8",
+    "page": 18
+   },
+   "specification": "Staggered difference-in-differences",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "-0.166",
+   "effect_value": -0.166,
+   "effect_type": "difference_in_differences",
+   "effect_units": "log points",
+   "se": 0.053,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "***",
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "-0.166",
+   "se_cell_as_printed": "(0.053)***",
+   "sign_as_printed": "effect_of_ai",
+   "quote": "8 | -0.166 | (0.053)***",
+   "page": 18,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page",
+   "role_model": "supporting"
+  },
+  {
+   "estimate_id": "E27",
+   "estimand_id": "E27",
+   "role": "main",
+   "why_role": "Event study components presented alongside the aggregate effects.",
+   "source": {
+    "exhibit": "Table 4",
+    "panel": "B. Event Study",
+    "column": "Estimate",
+    "row": "9",
+    "page": 18
+   },
+   "specification": "Staggered difference-in-differences",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "-0.120",
+   "effect_value": -0.12,
+   "effect_type": "difference_in_differences",
+   "effect_units": "log points",
+   "se": 0.058,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "**",
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "-0.120",
+   "se_cell_as_printed": "(0.058)**",
+   "sign_as_printed": "effect_of_ai",
+   "quote": "9 | -0.120 | (0.058)**",
+   "page": 18,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page",
+   "role_model": "supporting"
+  },
+  {
+   "estimate_id": "E28",
+   "estimand_id": "E28",
+   "role": "main",
+   "why_role": "Event study components presented alongside the aggregate effects.",
+   "source": {
+    "exhibit": "Table 4",
+    "panel": "B. Event Study",
+    "column": "Estimate",
+    "row": "10",
+    "page": 18
+   },
+   "specification": "Staggered difference-in-differences",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "-0.189",
+   "effect_value": -0.189,
+   "effect_type": "difference_in_differences",
+   "effect_units": "log points",
+   "se": 0.073,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "***",
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "-0.189",
+   "se_cell_as_printed": "(0.073)***",
+   "sign_as_printed": "effect_of_ai",
+   "quote": "10 | -0.189 | (0.073)***",
+   "page": 18,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page",
+   "role_model": "supporting"
+  },
+  {
+   "estimate_id": "E29",
+   "estimand_id": "E29",
+   "role": "main",
+   "why_role": "Main table evaluating continuous usage intensity effects.",
+   "source": {
+    "exhibit": "Table 5",
+    "panel": null,
+    "column": "log(NoteTime)",
+    "row": "UtilRate",
+    "page": 19
+   },
+   "specification": "Two-way fixed effects with continuous treatment",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 22939,
+   "effect_reported": "-0.4072 ***",
+   "effect_value": -0.4072,
+   "effect_type": "regression_coefficient",
+   "effect_units": null,
+   "se": 0.0377,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "***",
+   "statistic": null,
+   "cluster_level": "Provider",
+   "estimand_type": "per_protocol",
+   "effect_type_proposed": null,
+   "cell_as_printed": "-0.4072 ***",
+   "se_cell_as_printed": "(0.0377)",
+   "sign_as_printed": "effect_of_ai",
+   "quote": "UtilRate | -0.4072 *** | -0.1087*** | -0.1493 | 0.1058 *** | 0.1091***",
+   "page": 19,
+   "text_quote": "Specifically, a 50 percentage point increase in AI utilization is associated with an 18% reduction in note-related activities",
+   "text_page": 19,
+   "check": "page",
+   "text_check": "page"
+  },
+  {
+   "estimate_id": "E30",
+   "estimand_id": "E30",
+   "role": "main",
+   "why_role": "Main table evaluating continuous usage intensity effects across different outcomes.",
+   "source": {
+    "exhibit": "Table 5",
+    "panel": null,
+    "column": "log(SystemTime)",
+    "row": "UtilRate",
+    "page": 19
+   },
+   "specification": "Two-way fixed effects with continuous treatment",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 22939,
+   "effect_reported": "-0.1087***",
+   "effect_value": -0.1087,
+   "effect_type": "regression_coefficient",
+   "effect_units": null,
+   "se": 0.0166,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "***",
+   "statistic": null,
+   "cluster_level": "Provider",
+   "estimand_type": "per_protocol",
+   "effect_type_proposed": null,
+   "cell_as_printed": "-0.1087***",
+   "se_cell_as_printed": "(0.0166)",
+   "sign_as_printed": "effect_of_ai",
+   "quote": "UtilRate | -0.4072 *** | -0.1087*** | -0.1493 | 0.1058 *** | 0.1091***",
+   "page": 19,
+   "text_quote": "and a 5% decrease in total system time.",
+   "text_page": 19,
+   "check": "page",
+   "text_check": "page"
+  },
+  {
+   "estimate_id": "E31",
+   "estimand_id": "E31",
+   "role": "main",
+   "why_role": "Main table evaluating continuous usage intensity effects across different outcomes.",
+   "source": {
+    "exhibit": "Table 5",
+    "panel": null,
+    "column": "log(PajamaTime)",
+    "row": "UtilRate",
+    "page": 19
+   },
+   "specification": "Two-way fixed effects with continuous treatment",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 22939,
+   "effect_reported": "-0.1493",
+   "effect_value": -0.1493,
+   "effect_type": "regression_coefficient",
+   "effect_units": null,
+   "se": 0.0945,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": 0.11,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": "Provider",
+   "estimand_type": "per_protocol",
+   "effect_type_proposed": null,
+   "cell_as_printed": "-0.1493",
+   "se_cell_as_printed": "(0.0945)",
+   "sign_as_printed": "effect_of_ai",
+   "quote": "UtilRate | -0.4072 *** | -0.1087*** | -0.1493 | 0.1058 *** | 0.1091***",
+   "page": 19,
+   "text_quote": "The tool also appears to mitigate administrative burden outside of clinical hours, as evidenced by a 7% decline in after-hours documentation time, although this coefficient is just shy of conventional statistical significance (p= 0.11).",
+   "text_page": 19,
+   "check": "page",
+   "text_check": "page"
+  },
+  {
+   "estimate_id": "E32",
+   "estimand_id": "E32",
+   "role": "main",
+   "why_role": "Main table evaluating continuous usage intensity effects across different outcomes.",
+   "source": {
+    "exhibit": "Table 5",
+    "panel": null,
+    "column": "log(RVU)",
+    "row": "UtilRate",
+    "page": 19
+   },
+   "specification": "Two-way fixed effects with continuous treatment",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 20062,
+   "effect_reported": "0.1058 ***",
+   "effect_value": 0.1058,
+   "effect_type": "regression_coefficient",
+   "effect_units": null,
+   "se": 0.0281,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "***",
+   "statistic": null,
+   "cluster_level": "Provider",
+   "estimand_type": "per_protocol",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.1058 ***",
+   "se_cell_as_printed": "(0.0281)",
+   "sign_as_printed": "effect_of_ai",
+   "quote": "UtilRate | -0.4072 *** | -0.1087*** | -0.1493 | 0.1058 *** | 0.1091***",
+   "page": 19,
+   "text_quote": "Importantly, these administrative time savings translate into tangible productivity gains; we find a 5% increase in both Relative Value Units and total charges.",
+   "text_page": 19,
+   "check": "page",
+   "text_check": "page"
+  },
+  {
+   "estimate_id": "E33",
+   "estimand_id": "E33",
+   "role": "main",
+   "why_role": "Main table evaluating continuous usage intensity effects across different outcomes.",
+   "source": {
+    "exhibit": "Table 5",
+    "panel": null,
+    "column": "log(Charges)",
+    "row": "UtilRate",
+    "page": 19
+   },
+   "specification": "Two-way fixed effects with continuous treatment",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 20062,
+   "effect_reported": "0.1091***",
+   "effect_value": 0.1091,
+   "effect_type": "regression_coefficient",
+   "effect_units": null,
+   "se": 0.0281,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "***",
+   "statistic": null,
+   "cluster_level": "Provider",
+   "estimand_type": "per_protocol",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.1091***",
+   "se_cell_as_printed": "(0.0281)",
+   "sign_as_printed": "effect_of_ai",
+   "quote": "UtilRate | -0.4072 *** | -0.1087*** | -0.1493 | 0.1058 *** | 0.1091***",
+   "page": 19,
+   "text_quote": "Importantly, these administrative time savings translate into tangible productivity gains; we find a 5% increase in both Relative Value Units and total charges.",
+   "text_page": 19,
+   "check": "page",
+   "text_check": "page"
+  },
+  {
+   "estimate_id": "E39",
+   "estimand_id": "E39",
+   "role": "main",
+   "why_role": "Main table evaluating moderation by provider background characteristics.",
+   "source": {
+    "exhibit": "Table 6",
+    "panel": null,
+    "column": "Dependent Variable: log(NoteTime)",
+    "row": "UtilRate×Experience10-19",
+    "page": 21
+   },
+   "specification": "Two-way fixed effects with interactions",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 17202,
+   "effect_reported": "0.2596 **",
+   "effect_value": 0.2596,
+   "effect_type": "interaction",
+   "effect_units": null,
+   "se": 0.1211,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "**",
+   "statistic": null,
+   "cluster_level": "Provider",
+   "estimand_type": "per_protocol",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.2596 **",
+   "se_cell_as_printed": "(0.1211)",
+   "sign_as_printed": "effect_of_ai",
+   "quote": "UtilRate×Experience10-19 | 0.2596 ** | | | |",
+   "page": 21,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "E40",
+   "estimand_id": "E40",
+   "role": "main",
+   "why_role": "Main table evaluating moderation by provider background characteristics.",
+   "source": {
+    "exhibit": "Table 6",
+    "panel": null,
+    "column": "Dependent Variable: log(NoteTime)",
+    "row": "UtilRate×Experience20-29",
+    "page": 21
+   },
+   "specification": "Two-way fixed effects with interactions",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 17202,
+   "effect_reported": "0.2483 **",
+   "effect_value": 0.2483,
+   "effect_type": "interaction",
+   "effect_units": null,
+   "se": 0.1249,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "**",
+   "statistic": null,
+   "cluster_level": "Provider",
+   "estimand_type": "per_protocol",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.2483 **",
+   "se_cell_as_printed": "(0.1249)",
+   "sign_as_printed": "effect_of_ai",
+   "quote": "UtilRate×Experience20-29 | 0.2483 ** | | | |",
+   "page": 21,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "E41",
+   "estimand_id": "E41",
+   "role": "main",
+   "why_role": "Main table evaluating moderation by provider background characteristics.",
+   "source": {
+    "exhibit": "Table 6",
+    "panel": null,
+    "column": "Dependent Variable: log(NoteTime)",
+    "row": "UtilRate×Experience30-65",
+    "page": 21
+   },
+   "specification": "Two-way fixed effects with interactions",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 17202,
+   "effect_reported": "0.2874 **",
+   "effect_value": 0.2874,
+   "effect_type": "interaction",
+   "effect_units": null,
+   "se": 0.1462,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "**",
+   "statistic": null,
+   "cluster_level": "Provider",
+   "estimand_type": "per_protocol",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.2874 **",
+   "se_cell_as_printed": "(0.1462)",
+   "sign_as_printed": "effect_of_ai",
+   "quote": "UtilRate×Experience30-65 | 0.2874 ** | | | |",
+   "page": 21,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "E42",
+   "estimand_id": "E42",
+   "role": "main",
+   "why_role": "Main table evaluating moderation by provider background characteristics.",
+   "source": {
+    "exhibit": "Table 6",
+    "panel": null,
+    "column": "Col 2",
+    "row": "UtilRate×ProficiencyModerate",
+    "page": 21
+   },
+   "specification": "Two-way fixed effects with interactions",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 22814,
+   "effect_reported": "0.0238",
+   "effect_value": 0.0238,
+   "effect_type": "interaction",
+   "effect_units": null,
+   "se": 0.1082,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": "Provider",
+   "estimand_type": "per_protocol",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.0238",
+   "se_cell_as_printed": "(0.1082)",
+   "sign_as_printed": "effect_of_ai",
+   "quote": "UtilRate×ProficiencyModerate | | 0.0238 | | |",
+   "page": 21,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "E43",
+   "estimand_id": "E43",
+   "role": "main",
+   "why_role": "Main table evaluating moderation by provider background characteristics.",
+   "source": {
+    "exhibit": "Table 6",
+    "panel": null,
+    "column": "Col 2",
+    "row": "UtilRate×ProficiencyHigh",
+    "page": 21
+   },
+   "specification": "Two-way fixed effects with interactions",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 22814,
+   "effect_reported": "-0.2005 **",
+   "effect_value": -0.2005,
+   "effect_type": "interaction",
+   "effect_units": null,
+   "se": 0.0955,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "**",
+   "statistic": null,
+   "cluster_level": "Provider",
+   "estimand_type": "per_protocol",
+   "effect_type_proposed": null,
+   "cell_as_printed": "-0.2005 **",
+   "se_cell_as_printed": "(0.0955)",
+   "sign_as_printed": "effect_of_ai",
+   "quote": "UtilRate×ProficiencyHigh | | -0.2005 ** | | |",
+   "page": 21,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "E44",
+   "estimand_id": "E44",
+   "role": "main",
+   "why_role": "Main table evaluating moderation by provider background characteristics.",
+   "source": {
+    "exhibit": "Table 6",
+    "panel": null,
+    "column": "Col 3",
+    "row": "UtilRate×TypePhysician",
+    "page": 21
+   },
+   "specification": "Two-way fixed effects with interactions",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 22939,
+   "effect_reported": "0.1287",
+   "effect_value": 0.1287,
+   "effect_type": "interaction",
+   "effect_units": null,
+   "se": 0.0947,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": "Provider",
+   "estimand_type": "per_protocol",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.1287",
+   "se_cell_as_printed": "(0.0947)",
+   "sign_as_printed": "effect_of_ai",
+   "quote": "UtilRate×TypePhysician | | | 0.1287 | |",
+   "page": 21,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "E45",
+   "estimand_id": "E45",
+   "role": "main",
+   "why_role": "Main table evaluating moderation by provider background characteristics.",
+   "source": {
+    "exhibit": "Table 6",
+    "panel": null,
+    "column": "Col 3",
+    "row": "UtilRate×TypeRF",
+    "page": 21
+   },
+   "specification": "Two-way fixed effects with interactions",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 22939,
+   "effect_reported": "0.2054",
+   "effect_value": 0.2054,
+   "effect_type": "interaction",
+   "effect_units": null,
+   "se": 0.1353,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": "Provider",
+   "estimand_type": "per_protocol",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.2054",
+   "se_cell_as_printed": "(0.1353)",
+   "sign_as_printed": "effect_of_ai",
+   "quote": "UtilRate×TypeRF | | | 0.2054 | |",
+   "page": 21,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "E46",
+   "estimand_id": "E46",
+   "role": "main",
+   "why_role": "Main table evaluating moderation by provider background characteristics.",
+   "source": {
+    "exhibit": "Table 6",
+    "panel": null,
+    "column": "Col 4",
+    "row": "UtilRate×PrimaryCare",
+    "page": 21
+   },
+   "specification": "Two-way fixed effects with interactions",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 17849,
+   "effect_reported": "-0.1574 *",
+   "effect_value": -0.1574,
+   "effect_type": "interaction",
+   "effect_units": null,
+   "se": 0.0819,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "*",
+   "statistic": null,
+   "cluster_level": "Provider",
+   "estimand_type": "per_protocol",
+   "effect_type_proposed": null,
+   "cell_as_printed": "-0.1574 *",
+   "se_cell_as_printed": "(0.0819)",
+   "sign_as_printed": "effect_of_ai",
+   "quote": "UtilRate×PrimaryCare | | | | -0.1574 * |",
+   "page": 21,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "E47",
+   "estimand_id": "E47",
+   "role": "main",
+   "why_role": "Base effect for the reference category in the moderation analysis table.",
+   "source": {
+    "exhibit": "Table 6",
+    "panel": null,
+    "column": "Dependent Variable: log(NoteTime)",
+    "row": "UtilRate",
+    "page": 21
+   },
+   "specification": "Two-way fixed effects",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 17202,
+   "effect_reported": "-0.6215 ***",
+   "effect_value": -0.6215,
+   "effect_type": "regression_coefficient",
+   "effect_units": null,
+   "se": 0.1054,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "***",
+   "statistic": null,
+   "cluster_level": "Provider",
+   "estimand_type": "per_protocol",
+   "effect_type_proposed": null,
+   "cell_as_printed": "-0.6215 ***",
+   "se_cell_as_printed": "(0.1054)",
+   "sign_as_printed": "effect_of_ai",
+   "quote": "UtilRate | -0.6215 *** | -0.3010*** | -0.5146*** | -0.3619***",
+   "page": 21,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "E51",
+   "estimand_id": "E51",
+   "role": "main",
+   "why_role": "Base effect for the reference category in the moderation analysis table.",
+   "source": {
+    "exhibit": "Table 6",
+    "panel": null,
+    "column": "Col 2",
+    "row": "UtilRate",
+    "page": 21
+   },
+   "specification": "Two-way fixed effects",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 22814,
+   "effect_reported": "-0.3010***",
+   "effect_value": -0.301,
+   "effect_type": "regression_coefficient",
+   "effect_units": null,
+   "se": 0.0819,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "***",
+   "statistic": null,
+   "cluster_level": "Provider",
+   "estimand_type": "per_protocol",
+   "effect_type_proposed": null,
+   "cell_as_printed": "-0.3010***",
+   "se_cell_as_printed": "(0.0819)",
+   "sign_as_printed": "effect_of_ai",
+   "quote": "UtilRate | -0.6215 *** | -0.3010*** | -0.5146*** | -0.3619***",
+   "page": 21,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "E54",
+   "estimand_id": "E54",
+   "role": "main",
+   "why_role": "Base effect for the reference category in the moderation analysis table.",
+   "source": {
+    "exhibit": "Table 6",
+    "panel": null,
+    "column": "Col 3",
+    "row": "UtilRate",
+    "page": 21
+   },
+   "specification": "Two-way fixed effects",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 22939,
+   "effect_reported": "-0.5146***",
+   "effect_value": -0.5146,
+   "effect_type": "regression_coefficient",
+   "effect_units": null,
+   "se": 0.0847,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "***",
+   "statistic": null,
+   "cluster_level": "Provider",
+   "estimand_type": "per_protocol",
+   "effect_type_proposed": null,
+   "cell_as_printed": "-0.5146***",
+   "se_cell_as_printed": "(0.0847)",
+   "sign_as_printed": "effect_of_ai",
+   "quote": "UtilRate | -0.6215 *** | -0.3010*** | -0.5146*** | -0.3619***",
+   "page": 21,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "E57",
+   "estimand_id": "E57",
+   "role": "main",
+   "why_role": "Base effect for the reference category in the moderation analysis table.",
+   "source": {
+    "exhibit": "Table 6",
+    "panel": null,
+    "column": "Col 4",
+    "row": "UtilRate",
+    "page": 21
+   },
+   "specification": "Two-way fixed effects",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 17849,
+   "effect_reported": "-0.3619***",
+   "effect_value": -0.3619,
+   "effect_type": "regression_coefficient",
+   "effect_units": null,
+   "se": 0.0526,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "***",
+   "statistic": null,
+   "cluster_level": "Provider",
+   "estimand_type": "per_protocol",
+   "effect_type_proposed": null,
+   "cell_as_printed": "-0.3619***",
+   "se_cell_as_printed": "(0.0526)",
+   "sign_as_printed": "effect_of_ai",
+   "quote": "UtilRate | -0.6215 *** | -0.3010*** | -0.5146*** | -0.3619***",
+   "page": 21,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  }
+ ],
+ "units": [
+  {
+   "id": "U1",
+   "task": "T1",
+   "category": "productivity_time",
+   "arm_pairs": [
+    [
+     "T1",
+     "C"
+    ]
+   ],
+   "outcomes": [
+    "O1",
+    "O2",
+    "O3",
+    "O4"
+   ],
+   "estimands": [
+    "E1",
+    "E2",
+    "E3",
+    "E4",
+    "E5",
+    "E6",
+    "E7",
+    "E8",
+    "E9",
+    "E10",
+    "E11",
+    "E12",
+    "E13",
+    "E14",
+    "E15",
+    "E16",
+    "E17",
+    "E18",
+    "E19",
+    "E20",
+    "E21",
+    "E22",
+    "E23",
+    "E24",
+    "E25",
+    "E26",
+    "E27",
+    "E28",
+    "E29",
+    "E30",
+    "E31",
+    "E32",
+    "E34",
+    "E35",
+    "E36",
+    "E37",
+    "E38",
+    "E39",
+    "E40",
+    "E41",
+    "E42",
+    "E43",
+    "E44",
+    "E45",
+    "E46",
+    "E47",
+    "E48",
+    "E49",
+    "E50",
+    "E51",
+    "E52",
+    "E53",
+    "E54",
+    "E55",
+    "E56",
+    "E57",
+    "E58"
+   ],
+   "estimates": [
+    "E1_1",
+    "E1_2",
+    "E2",
+    "E3",
+    "E4",
+    "E5",
+    "E6",
+    "E7",
+    "E8",
+    "E9",
+    "E10",
+    "E11",
+    "E12",
+    "E13",
+    "E14",
+    "E15",
+    "E16",
+    "E17",
+    "E18",
+    "E19",
+    "E20",
+    "E21",
+    "E22",
+    "E23",
+    "E24",
+    "E25",
+    "E26",
+    "E27",
+    "E28",
+    "E29",
+    "E30",
+    "E31",
+    "E32",
+    "E39",
+    "E40",
+    "E41",
+    "E42",
+    "E43",
+    "E44",
+    "E45",
+    "E46",
+    "E47",
+    "E51",
+    "E54",
+    "E57"
+   ],
+   "attributes": {
+    "level": "individual",
+    "unit_size": null,
+    "level_quote": "The primary data source is the system’s EHR, which records provider activities at the provider-month level.",
+    "level_page": 12,
+    "level_check": "page",
+    "study_unit_of_analysis": "individual",
+    "measured_on": [
+     "worker"
+    ],
+    "estimand_types": [
+     "None"
+    ],
+    "contrast_types": [
+     "ai_vs_no_ai",
+     "interaction"
+    ],
+    "cluster_levels": [
+     "Provider"
+    ],
+    "arms": [
+     {
+      "arm_id": "C",
+      "label": "Control (Never-treated / Not-yet-treated)",
+      "is_reference": true,
+      "ai_model": null,
+      "ai_role": "none",
+      "is_agentic": null,
+      "ai_measure": null,
+      "sample_population_type": "professionals_in_domain",
+      "sample_expertise": "expert",
+      "sample_population": "providers who never adopted the tool during the study window",
+      "n_arm": 1692
+     },
+     {
+      "arm_id": "T1",
+      "label": "Ambient AI tool",
+      "is_reference": false,
+      "ai_model": "ambient documentation tool",
+      "ai_role": "human_review",
+      "is_agentic": false,
+      "ai_measure": "adoption",
+      "sample_population_type": "professionals_in_domain",
+      "sample_expertise": "expert",
+      "sample_population": "providers who adopted the AI tool during the observation window",
+      "n_arm": 402
+     }
+    ]
+   }
+  },
+  {
+   "id": "U2",
+   "task": "T1",
+   "category": "other",
+   "arm_pairs": [
+    [
+     "T1",
+     "C"
+    ]
+   ],
+   "outcomes": [
+    "O5"
+   ],
+   "estimands": [
+    "E33"
+   ],
+   "estimates": [
+    "E33"
+   ],
+   "attributes": {
+    "level": "individual",
+    "unit_size": null,
+    "level_quote": "The primary data source is the system’s EHR, which records provider activities at the provider-month level.",
+    "level_page": 12,
+    "level_check": "page",
+    "study_unit_of_analysis": "individual",
+    "measured_on": [
+     "worker"
+    ],
+    "estimand_types": [
+     "None"
+    ],
+    "contrast_types": [
+     "ai_vs_no_ai"
+    ],
+    "cluster_levels": [
+     "Provider"
+    ],
+    "arms": [
+     {
+      "arm_id": "C",
+      "label": "Control (Never-treated / Not-yet-treated)",
+      "is_reference": true,
+      "ai_model": null,
+      "ai_role": "none",
+      "is_agentic": null,
+      "ai_measure": null,
+      "sample_population_type": "professionals_in_domain",
+      "sample_expertise": "expert",
+      "sample_population": "providers who never adopted the tool during the study window",
+      "n_arm": 1692
+     },
+     {
+      "arm_id": "T1",
+      "label": "Ambient AI tool",
+      "is_reference": false,
+      "ai_model": "ambient documentation tool",
+      "ai_role": "human_review",
+      "is_agentic": false,
+      "ai_measure": "adoption",
+      "sample_population_type": "professionals_in_domain",
+      "sample_expertise": "expert",
+      "sample_population": "providers who adopted the AI tool during the observation window",
+      "n_arm": 402
+     }
+    ]
+   }
+  }
+ ],
+ "task_evidence": {
+  "T1": [
+   {
+    "chunk": "P6",
+    "page": 2,
+    "text": "All of this raises an important empirical question for GenAI in healthcare: will the benefits be immediate and operationally meaningful, or will they be delayed and heterogeneous if at all? In this paper, we study an important and rapidly diffusing GenAI application: ambient clinical documentation. Ambient documentation tools listen to the clinician-patient encounter and automatically generate a structured draft clinical note, which the provider can then review, edit, and enter into the EHR system. Early clinical studies and field reports suggest that such tools can reduce perceived documentation burden while improving clinician experience and note quality (Albrecht et al. 2025, Balloch et al. 2024, Guo et al. 2025, Ma et al. 2025, Misurac et al. 2025, Owens et al. 2024, Shah et al. 2025).",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 124
+   },
+   {
+    "chunk": "P8",
+    "page": 3,
+    "text": "3 evaluations rely on small pilots or before-and-after comparisons that are vulnerable to confounding from contemporaneous operational changes and selection into use. Second, the operational and financial consequences of ambient documentation have not been established. Time savings do not necessarily translate into increased capacity utilization, and financial implications depend on whether the technology affects coding effectiveness, documentation completeness, or downstream billing. To address these gaps, we partner with a large East Coast healthcare system that implemented an AI ambient documentation tool across a range of outpatient settings. We observe a panel of 2,094 providers, from which a subset adopted the tool at different points between April 2023 and July 2024, and link detailed adoption and usage data to operational outcomes measured in the EHR.",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 124
+   },
+   {
+    "chunk": "P20",
+    "page": 6,
+    "text": "6 that dictate how notes must be constructed and recorded. Over time, these forces have contributed to “note bloat,” with systematic increases in note length and redundancy that expand review time while obscuring clinically relevant information (Rule et al. 2021, Downing et al. 2018). The operational implications of documentation depend critically on how clinicians incorporate the EHR into the clinical encounter. Documentation workflows vary considerably across providers and practice settings. Some clinicians document in real time during the visit; others complete notes immediately after the patient leaves; still others batch documentation at the end of a shift.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "interdependence"
+    ],
+    "words": 97
+   },
+   {
+    "chunk": "P23",
+    "page": 6,
+    "text": "Ambient Documentation Technology Ambient documentation tools represent a qualitatively different approach to this operational challenge. Unlike traditional speech recognition, which converts spoken words into text, ambient systems transform a naturalistic clinician-patient conversation into a structured clinical note. This workflow became feasible with the advent of large language model (LLM) capabilities that can summarize, structure, and transform unstructured dialogue into documentation-ready text (Ma et al. 2025). The ambient tool is designed to integrate seamlessly into the clinician’s existing workflow. The provider activates the tool at the start of the encounter, after which it listens passively in the background.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "resources_context"
+    ],
+    "words": 97
+   },
+   {
+    "chunk": "P24",
+    "page": 6,
+    "text": "By design, neither the clinician nor the patient is required to alter their normal interaction. The system processes the dialogue and, at the end of the encounter, generates a draft",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "goal_path_specification",
+     "resources_context"
+    ],
+    "words": 30
+   },
+   {
+    "chunk": "P25",
+    "page": 7,
+    "text": "7 Figure 1 Ambient AI Documentation Interface Note:This figure illustrates the generative-AI documentation interface. The right section displays the conversational transcript captured during the encounter, while the left section presents the AI-generated draft note. note organized in a clinically familiar structure, covering history, assessment, and plan. Non-clinical conversational elements such as greetings and small talk are excluded, so that the output functions as a medical document rather than a transcript (Wang et al. 2021). The clinician then reviews the draft, makes edits as needed, and submits the note into the EHR.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "interdependence"
+    ],
+    "words": 91
+   },
+   {
+    "chunk": "P29",
+    "page": 8,
+    "text": "We postulate that ambient AI improves the value-to-friction ratio by effectively decoupling the creation of the medical record from the delivery of care, allowing providers to generate necessary documentation without the mechanical drag on the patient interaction. This decoupling is critical given the cognitive costs associated with the traditional documentation workflow, which requires physicians to toggle between patient interaction and data entry. Research in healthcare operations has established that such multitasking is mentally demanding and can degrade performance due to the cognitive penalty of task-switching (KC 2014, 2020, Niewoehner et al. 2023).",
+    "found": true,
+    "informs": [
+     "interdependence"
+    ],
+    "words": 92
+   },
+   {
+    "chunk": "P38",
+    "page": 10,
+    "text": "Second, for providers who batch-process notes at the end of the day, the tool fundamentally changes the nature of that task. Prior research identifies task batching as a common discretionary behavior used to manage high workloads and improve individual productivity (Feizi et al. 2023). Manual batching of notes at the end of a shift is, however, cognitively taxing, as it requires providers to reconstruct patient encounters from memory. Ambient AI transforms this workflow by providing a streamlined draft that is ready for review at the close of the encounter. For the batch-processing provider, the task shifts from content creation to content verification.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "interdependence",
+     "resources_context"
+    ],
+    "words": 102
+   },
+   {
+    "chunk": "P39",
+    "page": 10,
+    "text": "Rather than drafting notes from scratch, the provider reviews the AI-generated output, correcting occasional errors or adding specific clarifications as needed. This reduction in cognitive effort enables a more efficient close to the workday, mitigating the after-hours burden that has been shown to degrade provider well-being and professional fulfillment (Butts et al. 2015). Hypothesis 3:Adoption of ambient AI documentation reduces the time providers spend on documentation tasks during after-hours periods. Clinical Productivity and Financial Performance The financial returns to IT investment represent a foundational question in the information systems literature (Bharadwaj et al. 1999, Bharadwaj 2000, Brynjolfsson 1993, Kohli and Devaraj 2003, Devaraj and Kohli 2003, Wu et al. 2020).",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "interdependence"
+    ],
+    "words": 110
+   },
+   {
+    "chunk": "P43",
+    "page": 11,
+    "text": "Resource constraints have been shown to incentivize unintended shortcuts in clinical protocols as providers struggle to maintain throughput (Lim et al. 2024a). Because billing charges and RVUs are directly tied to the level of documented medical decision-making, this pressure-induced brevity leads to under-coding, where the final note fails to reflect the true intensity of the encounter. Ambient AI documentation addresses this through two primary mechanisms. First, by reducing the clerical burden of note-taking, the tool frees up physician time and cognitive bandwidth during the encounter. This allows for a more thorough patient examination, enabling the provider to identify additional comorbidities, diagnose more accurately, and order relevant follow-up tests, all of which contribute to a higher volume of billable clinical detail.",
+    "found": true,
+    "informs": [
+     "knowledge_education",
+     "goal_path_specification"
+    ],
+    "words": 120
+   },
+   {
+    "chunk": "P45",
+    "page": 12,
+    "text": "Study Setting and Data Description Our study was conducted at a large East Coast healthcare system comprising a diverse network of outpatient clinical environments, with providers spanning 82 unique specialties. The primary data source is the system’s EHR, which records provider activities at the provider-month level. The study period spans April 2023 to July 2024, yielding 15 months of longitudinal observation (excluding August 2023 due to data gaps discussed in§4.1). The total study population consists of N=2,094 providers, of whom 402 adopted the AI tool during the observation window. The focal technology is the ambient documentation tool described in Section 2.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "knowledge_education",
+     "resources_context"
+    ],
+    "words": 101
+   },
+   {
+    "chunk": "P46",
+    "page": 12,
+    "text": "Briefly, the tool operates via a mobile application that listens passively to patient-provider encounters and automatically generates a structured draft clinical note, which the provider then reviews and signs directly within the EHR. Adoption of the tool was voluntary during the study period. While voluntary adoption introduces potential selection bias — for instance, providers with higher burnout or greater technical affinity may have been earlier adopters — we address these concerns in detail in§5.2 (seeValidation and Robustness). We define thetreatment startfor each provider as their first recorded use of the tool in the EHR system.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "resources_context"
+    ],
+    "words": 95
+   },
+   {
+    "chunk": "P48",
+    "page": 12,
+    "text": "This design mitigates the influence of time-varying shocks and system-level trends that might otherwise confound the estimated impact of the tool. Descriptive Statistics The study population consists ofN= 2,094providers observed from April 2023 to July 2024 (excluding August 2023 due to data gaps discussed below). The cohort is predominantly composed of physicians (72%) and advanced practice providers (20%), with the remaining 7.8% representing residents and fellows. In terms of specialty distribution, internal medicine (10%), family medicine",
+    "found": true,
+    "informs": [
+     "knowledge_education"
+    ],
+    "words": 76
+   },
+   {
+    "chunk": "P50",
+    "page": 13,
+    "text": "The light blue segments represent the Control periods, which include both the pre-adoption observations for treated providers and the entirety of the study period for the 1,692 never-treated providers. (8.7%), and cardiology (7.3%) represent the most prevalent groups among the 82 unique specialties captured in our data. Full summary statistics for categorical variables are provided in Table 1. Table 2 presents the summary statistics for our numeric measures, which collectively underscore the significant administrative burden characterizing the clinical environment. Most notably, the meanNote Timeis 690 minutes per month (approximately 11.5 hours), while totalSystem Time averages 1,899 minutes per month.",
+    "found": true,
+    "informs": [
+     "knowledge_education"
+    ],
+    "words": 99
+   },
+   {
+    "chunk": "P80",
+    "page": 22,
+    "text": "In these environments, clinical dialogs often follow a predictable and standardized structure that generative models can easily and accurately synthesize. Conversely, in highly complex, specialized, or non-routine cases, the nuances of medical decision-making may require more intensive manual review and exceptionhandling by the provider, potentially muting the time-saving benefits of the tool. To better understand these dynamics and the conditions under which ambient AI generates the greatest value, we estimate the heterogeneity treatment effects across four key dimensions: professional experience, baseline technical literacy, provider role, and clinical setting. These results, detailed in Table 6 and visualized in Figure 5, show that while the tool is broadly effective, its operational impact is significantly shaped by the provider’s professional background and the specific technical and clinical context in which they operate.",
+    "found": true,
+    "informs": [
+     "knowledge_education",
+     "goal_path_specification"
+    ],
+    "words": 129
+   }
+  ]
+ },
+ "appendix": {
+  "in_pdf": false,
+  "referenced": false,
+  "pointers": []
+ },
+ "abstract": {
+  "source": "pdf",
+  "how": "anchored",
+  "page": 1,
+  "lines": [
+   7,
+   19
+  ],
+  "text": "Clinical documentation imposes a significant burden on healthcare providers, consuming substantial clinician time and contributing to after-hours work that extends well beyond the clinical day. We study whether a rapidly diffusing generative AI application, ambient clinical documentation, can meaningfully reduce this burden. We partner with a large East Coast healthcare system that implemented an ambient AI tool across a range of outpatient settings and provider types. We link detailed adoption and utilization data to operational outcomes measured in the EHR: note activity time, total EHR time, after-hours documentation, and productivity measures tied to reimbursement, specifically relative value units (RVUs) and patient charges. Leveraging staggered adoption, we employ a difference-in-differences design complemented by models that exploit variation in utilization intensity. We find that adoption reduces note activity time by approximately 12% on average, with reductions exceeding 20% among higher-utilization adopters. The benefits arise immediately, extend to reductions in total EHR time and after-hours work, and are accompanied by increases in RVUs and charges. Effects are heterogeneous and scale with intensity of use. The largest gains accrue to less experienced clinicians, advanced practice providers, and primary care settings. Taken together, the findings provide strong evidence that ambient GenAI can simultaneously reduce administrative burden and improve operational and financial performance across a wide range of provider types and practice contexts."
+ },
+ "abstract_sentences": [
+  {
+   "id": "A1",
+   "page": 1,
+   "text": "Clinical documentation imposes a significant burden on healthcare providers, consuming substantial clinician time and contributing to after-hours work that extends well beyond the clinical day.",
+   "kind": "background",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A2",
+   "page": 1,
+   "text": "We study whether a rapidly diffusing generative AI application, ambient clinical documentation, can meaningfully reduce this burden.",
+   "kind": "background",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A3",
+   "page": 1,
+   "text": "We partner with a large East Coast healthcare system that implemented an ambient AI tool across a range of outpatient settings and provider types.",
+   "kind": "method",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A4",
+   "page": 1,
+   "text": "We link detailed adoption and utilization data to operational outcomes measured in the EHR: note activity time, total EHR time, after-hours documentation, and productivity measures tied to reimbursement, specifically relative value units (RVUs) and patient charges.",
+   "kind": "method",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A5",
+   "page": 1,
+   "text": "Leveraging staggered adoption, we employ a difference-in-differences design complemented by models that exploit variation in utilization intensity.",
+   "kind": "method",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A6",
+   "page": 1,
+   "text": "We find that adoption reduces note activity time by approximately 12% on average, with reductions exceeding 20% among higher-utilization adopters.",
+   "kind": "result",
+   "numbers": [
+    "12%",
+    "20%"
+   ],
+   "has_number": true,
+   "intro": [
+    {
+     "id": "I37",
+     "page": 3,
+     "text": "On average, adoption reduces note activity time by approximately 12%, with reductions exceeding 20% among higher-utilization adopters."
+    }
+   ],
+   "intro_has_number": true,
+   "note": null,
+   "estimate_ids": [
+    "E1_1",
+    "E3"
+   ],
+   "coverage": "partial",
+   "why": "The record supports the average reduction of approximately 12% (corresponding to -0.112 or -0.127 log points), but does not print the numerical estimates for higher-utilization adopters to support the 20% figure.",
+   "number_checks": [
+    {
+     "number": "12%",
+     "value": 12.0,
+     "from": "abstract",
+     "found": "rounded",
+     "in": "E3",
+     "field": "text_quote"
+    },
+    {
+     "number": "20%",
+     "value": 20.0,
+     "from": "abstract",
+     "found": null,
+     "in": null,
+     "field": null
+    },
+    {
+     "number": "12%",
+     "value": 12.0,
+     "from": "I37",
+     "found": "rounded",
+     "in": "E3",
+     "field": "text_quote"
+    },
+    {
+     "number": "20%",
+     "value": 20.0,
+     "from": "I37",
+     "found": null,
+     "in": null,
+     "field": null
+    }
+   ],
+   "unknown_estimate_ids": [],
+   "from_estimands": [],
+   "numbers_found": "2/4",
+   "flag": null
+  },
+  {
+   "id": "A7",
+   "page": 1,
+   "text": "The benefits arise immediately, extend to reductions in total EHR time and after-hours work, and are accompanied by increases in RVUs and charges.",
+   "kind": "result",
+   "numbers": [],
+   "has_number": false,
+   "intro": [
+    {
+     "id": "I36",
+     "page": 3,
+     "text": "We find that GenAI-enabled ambient documentation meaningfully reduces documentationrelated administrative burden, and that the benefits arise immediately rather than after an extended learning period."
+    },
+    {
+     "id": "I38",
+     "page": 3,
+     "text": "These efficiency gains extend beyond the narrow task of note writing: higher utilization is associated with significant reductions in total EHR time and after-hours documentation."
+    },
+    {
+     "id": "I42",
+     "page": 3,
+     "text": "Following adoption, providers record higher RVUs and associated charges."
+    }
+   ],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [
+    "E19",
+    "E30",
+    "E31",
+    "E32",
+    "E33"
+   ],
+   "coverage": "consistent",
+   "why": null,
+   "number_checks": [],
+   "unknown_estimate_ids": [],
+   "from_estimands": [],
+   "numbers_found": null,
+   "flag": null
+  },
+  {
+   "id": "A8",
+   "page": 1,
+   "text": "Effects are heterogeneous and scale with intensity of use.",
+   "kind": "result",
+   "numbers": [],
+   "has_number": false,
+   "intro": [
+    {
+     "id": "I47",
+     "page": 4,
+     "text": "Finally, we find that the impact of ambient documentation is heterogeneous, with benefits varying systematically by intensity of use."
+    }
+   ],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [
+    "E29"
+   ],
+   "coverage": "consistent",
+   "why": null,
+   "number_checks": [],
+   "unknown_estimate_ids": [],
+   "from_estimands": [],
+   "numbers_found": null,
+   "flag": null
+  },
+  {
+   "id": "A9",
+   "page": 1,
+   "text": "The largest gains accrue to less experienced clinicians, advanced practice providers, and primary care settings.",
+   "kind": "result",
+   "numbers": [],
+   "has_number": false,
+   "intro": [
+    {
+     "id": "I48",
+     "page": 4,
+     "text": "The largest efficiency gains accrue to less experienced clinicians, advanced practice providers (APPs), and primary care settings, contexts where documentation workload is high and where the tool has greater opportunity to substitute for clerical work."
+    }
+   ],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [
+    "E39",
+    "E40",
+    "E41",
+    "E44",
+    "E45",
+    "E46",
+    "E47",
+    "E54",
+    "E57"
+   ],
+   "coverage": "consistent",
+   "why": null,
+   "number_checks": [],
+   "unknown_estimate_ids": [],
+   "from_estimands": [],
+   "numbers_found": null,
+   "flag": null
+  },
+  {
+   "id": "A10",
+   "page": 1,
+   "text": "Taken together, the findings provide strong evidence that ambient GenAI can simultaneously reduce administrative burden and improve operational and financial performance across a wide range of provider types and practice contexts.",
+   "kind": "implication",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  }
+ ],
+ "atomic_claims": [
+  {
+   "id": "C1",
+   "sentence_id": "A6",
+   "statement": "Time taken on outpatient clinical documentation, specifically note activity time, is lower with the AI by approximately 12% on average.",
+   "unit_id": "U1",
+   "number": "12%",
+   "direction": "better",
+   "subgroup_or_horizon": "on average",
+   "intro_ids": [
+    "I37"
+   ],
+   "conclusion_ids": [
+    "D7"
+   ],
+   "source": "abstract",
+   "intro": [
+    {
+     "id": "I37",
+     "page": 3,
+     "text": "On average, adoption reduces note activity time by approximately 12%, with reductions exceeding 20% among higher-utilization adopters."
+    }
+   ],
+   "conclusion": [
+    {
+     "id": "D7",
+     "page": 24,
+     "text": "We find that on average, adoption reduces note activity time by approximately 12%, with reductions exceeding 20% among higher-utilization adopters."
+    }
+   ],
+   "numbers_in_restatements": [
+    "12%",
+    "20%"
+   ]
+  },
+  {
+   "id": "C2",
+   "sentence_id": "A6",
+   "statement": "Time taken on outpatient clinical documentation, measured by note activity time, is lower with the AI by more than 20% among higher-utilization adopters.",
+   "unit_id": "U1",
+   "number": "20%",
+   "direction": "better",
+   "subgroup_or_horizon": "higher-utilization adopters",
+   "intro_ids": [
+    "I37"
+   ],
+   "conclusion_ids": [
+    "D7"
+   ],
+   "source": "abstract",
+   "intro": [
+    {
+     "id": "I37",
+     "page": 3,
+     "text": "On average, adoption reduces note activity time by approximately 12%, with reductions exceeding 20% among higher-utilization adopters."
+    }
+   ],
+   "conclusion": [
+    {
+     "id": "D7",
+     "page": 24,
+     "text": "We find that on average, adoption reduces note activity time by approximately 12%, with reductions exceeding 20% among higher-utilization adopters."
+    }
+   ],
+   "numbers_in_restatements": [
+    "12%",
+    "20%"
+   ]
+  },
+  {
+   "id": "C3",
+   "sentence_id": "A7",
+   "statement": "Time taken on outpatient clinical documentation is lower with the AI, with immediate reductions extending to total EHR time and after-hours work.",
+   "unit_id": "U1",
+   "number": null,
+   "direction": "better",
+   "subgroup_or_horizon": "immediately",
+   "intro_ids": [
+    "I36",
+    "I38",
+    "I40"
+   ],
+   "conclusion_ids": [
+    "D6",
+    "D10",
+    "D15",
+    "D54"
+   ],
+   "source": "abstract",
+   "intro": [
+    {
+     "id": "I36",
+     "page": 3,
+     "text": "We find that GenAI-enabled ambient documentation meaningfully reduces documentationrelated administrative burden, and that the benefits arise immediately rather than after an extended learning period."
+    },
+    {
+     "id": "I38",
+     "page": 3,
+     "text": "These efficiency gains extend beyond the narrow task of note writing: higher utilization is associated with significant reductions in total EHR time and after-hours documentation."
+    },
+    {
+     "id": "I40",
+     "page": 3,
+     "text": "The system delivers measurable time savings within the first month of adoption, and effects remain stable thereafter."
+    }
+   ],
+   "conclusion": [
+    {
+     "id": "D6",
+     "page": 24,
+     "text": "First, ambient documentation reduces documentation effort in a way that is operationally meaningful and immediate."
+    },
+    {
+     "id": "D10",
+     "page": 24,
+     "text": "In our setting, the time savings are realized within the first month of adoption."
+    },
+    {
+     "id": "D15",
+     "page": 24,
+     "text": "Consistent with this, we find that higher utilization of the ambient tool is associated with reductions in total EHR time and reductions in after-hours documentation."
+    },
+    {
+     "id": "D54",
+     "page": 26,
+     "text": "The time savings appear quickly, persist over time, and extend to broader EHR time and after-hours documentation."
+    }
+   ],
+   "numbers_in_restatements": []
+  },
+  {
+   "id": "C4",
+   "sentence_id": "A7",
+   "statement": "Output for outpatient clinical documentation, measured by RVUs, is higher with the AI.",
+   "unit_id": "U1",
+   "number": null,
+   "direction": "better",
+   "subgroup_or_horizon": null,
+   "intro_ids": [
+    "I42"
+   ],
+   "conclusion_ids": [
+    "D19",
+    "D55"
+   ],
+   "source": "abstract",
+   "intro": [
+    {
+     "id": "I42",
+     "page": 3,
+     "text": "Following adoption, providers record higher RVUs and associated charges."
+    }
+   ],
+   "conclusion": [
+    {
+     "id": "D19",
+     "page": 25,
+     "text": "Following adoption, providers record higher RVUs and associated charges."
+    },
+    {
+     "id": "D55",
+     "page": 26,
+     "text": "We also find economically meaningful increases in RVUs and charges, suggesting that ambient documentation can improve both clinician experience and organizational financial performance."
+    }
+   ],
+   "numbers_in_restatements": []
+  },
+  {
+   "id": "C5",
+   "sentence_id": "A7",
+   "statement": "Other outcomes for outpatient clinical documentation, measured by charges, are higher with the AI.",
+   "unit_id": "U2",
+   "number": null,
+   "direction": "better",
+   "subgroup_or_horizon": null,
+   "intro_ids": [
+    "I42"
+   ],
+   "conclusion_ids": [
+    "D19",
+    "D55"
+   ],
+   "source": "abstract",
+   "intro": [
+    {
+     "id": "I42",
+     "page": 3,
+     "text": "Following adoption, providers record higher RVUs and associated charges."
+    }
+   ],
+   "conclusion": [
+    {
+     "id": "D19",
+     "page": 25,
+     "text": "Following adoption, providers record higher RVUs and associated charges."
+    },
+    {
+     "id": "D55",
+     "page": 26,
+     "text": "We also find economically meaningful increases in RVUs and charges, suggesting that ambient documentation can improve both clinician experience and organizational financial performance."
+    }
+   ],
+   "numbers_in_restatements": []
+  },
+  {
+   "id": "C6",
+   "sentence_id": "A8",
+   "statement": "The effects on time taken for outpatient clinical documentation are heterogeneous and scale with the intensity of use of the AI.",
+   "unit_id": "U1",
+   "number": null,
+   "direction": "better",
+   "subgroup_or_horizon": null,
+   "intro_ids": [
+    "I47",
+    "I52"
+   ],
+   "conclusion_ids": [
+    "D25",
+    "D27"
+   ],
+   "source": "abstract",
+   "intro": [
+    {
+     "id": "I47",
+     "page": 4,
+     "text": "Finally, we find that the impact of ambient documentation is heterogeneous, with benefits varying systematically by intensity of use."
+    },
+    {
+     "id": "I52",
+     "page": 4,
+     "text": "Moreover, providers who engage most deeply with the tool realize roughly twice the reduction in documentation time relative to light users."
+    }
+   ],
+   "conclusion": [
+    {
+     "id": "D25",
+     "page": 25,
+     "text": "The heterogeneity results reinforce the idea that ambient documentation is best viewed as an operational lever whose impact depends on where and how it is used."
+    },
+    {
+     "id": "D27",
+     "page": 25,
+     "text": "We also find that benefits scale with intensity of use: heavy users experience roughly twice the reductions in documentation time relative to light users."
+    }
+   ],
+   "numbers_in_restatements": [
+    "twice"
+   ]
+  },
+  {
+   "id": "C7",
+   "sentence_id": "A9",
+   "statement": "The reduction in time taken for outpatient clinical documentation with the AI is largest for less experienced clinicians, advanced practice providers, and in primary care settings.",
+   "unit_id": "U1",
+   "number": null,
+   "direction": "better",
+   "subgroup_or_horizon": "less experienced clinicians, advanced practice providers, and primary care settings",
+   "intro_ids": [
+    "I48"
+   ],
+   "conclusion_ids": [
+    "D26"
+   ],
+   "source": "abstract",
+   "intro": [
+    {
+     "id": "I48",
+     "page": 4,
+     "text": "The largest efficiency gains accrue to less experienced clinicians, advanced practice providers (APPs), and primary care settings, contexts where documentation workload is high and where the tool has greater opportunity to substitute for clerical work."
+    }
+   ],
+   "conclusion": [
+    {
+     "id": "D26",
+     "page": 25,
+     "text": "The largest efficiency gains accrue to less experienced clinicians, advanced practice providers, and primary care settings—contexts where documentation workload is high and where the tool has more opportunity to substitute for clerical work."
+    }
+   ],
+   "numbers_in_restatements": []
+  }
+ ],
+ "conclusion_sentences": [
+  {
+   "id": "D1",
+   "page": 24,
+   "text": "Discussion and Conclusion Clinical documentation has emerged as one of the most significant sources of operational inefficiency in outpatient care."
+  },
+  {
+   "id": "D2",
+   "page": 24,
+   "text": "Physicians spend nearly half their working day on EHR and desk work, with an additional one to two hours of after-hours documentation extending well beyond the clinical day (Sinsky et al. 2016)."
+  },
+  {
+   "id": "D3",
+   "page": 24,
+   "text": "This burden is not merely inconvenient; it is a leading driver of clinician burnout, voluntary attrition, and the erosion of time available for direct patient care."
+  },
+  {
+   "id": "D4",
+   "page": 24,
+   "text": "We study whether a rapidly diffusing GenAI application, ambient clinical documentation, can meaningfully reduce this burden, and whether any time savings show up where health systems actually feel them: total EHR time, after-hours work, and revenue-relevant productivity."
+  },
+  {
+   "id": "D5",
+   "page": 24,
+   "text": "Based on a detailed empirical analysis of pre- and post-adoption outcomes across a wide range of providers, three findings stand out."
+  },
+  {
+   "id": "D6",
+   "page": 24,
+   "text": "First, ambient documentation reduces documentation effort in a way that is operationally meaningful and immediate."
+  },
+  {
+   "id": "D7",
+   "page": 24,
+   "text": "We find that on average, adoption reduces note activity time by approximately 12%, with reductions exceeding 20% among higher-utilization adopters."
+  },
+  {
+   "id": "D8",
+   "page": 24,
+   "text": "These gains do not require an extended learning period."
+  },
+  {
+   "id": "D9",
+   "page": 24,
+   "text": "In many health IT implementations, the initial phase is marked by disruption and a temporary productivity dip, with improvements arriving only after workflows are redesigned and routines rebuilt (Dranove et al. 2014, Wang et al. 2003)."
+  },
+  {
+   "id": "D10",
+   "page": 24,
+   "text": "In our setting, the time savings are realized within the first month of adoption."
+  },
+  {
+   "id": "D11",
+   "page": 24,
+   "text": "This pattern suggests that ambient documentation functions less like a complex workflow overhaul and more like a direct substitution for a narrow but time-consuming task: producing a first draft of the note from the clinical encounter."
+  },
+  {
+   "id": "D12",
+   "page": 24,
+   "text": "Second, the benefits extend beyond the note itself."
+  },
+  {
+   "id": "D13",
+   "page": 24,
+   "text": "In outpatient practice, the clinical note is often the anchor task that pulls a set of related EHR activities, including reviewing prior documentation, cleaning up orders, closing encounters, and catching up on messages."
+  },
+  {
+   "id": "D14",
+   "page": 24,
+   "text": "When the anchor becomes lighter, the surrounding EHR session tends to become lighter as well."
+  },
+  {
+   "id": "D15",
+   "page": 24,
+   "text": "Consistent with this, we find that higher utilization of the ambient tool is associated with reductions in total EHR time and reductions in after-hours documentation."
+  },
+  {
+   "id": "D16",
+   "page": 24,
+   "text": "This is important because the operational cost of documentation is not simply the minutes spent producing a note."
+  },
+  {
+   "id": "D17",
+   "page": 24,
+   "text": "It is the timing and fragmentation of work, and the way that clerical tasks migrate into evenings and weekends, contributing to burnout and turnover risk (Han et al. 2019)."
+  },
+  {
+   "id": "D18",
+   "page": 25,
+   "text": "G¨urlek and KC:Generative AI and Physician Productivity 25 Third, we observe downstream effects that are economically important for health systems."
+  },
+  {
+   "id": "D19",
+   "page": 25,
+   "text": "Following adoption, providers record higher RVUs and associated charges."
+  },
+  {
+   "id": "D20",
+   "page": 25,
+   "text": "This result is significant because it points to a mechanism that is often overlooked in time-saving narratives."
+  },
+  {
+   "id": "D21",
+   "page": 25,
+   "text": "The relevant organizational question is not only whether the tool saves time, but also whether it changes what is captured and coded."
+  },
+  {
+   "id": "D22",
+   "page": 25,
+   "text": "A plausible interpretation is that AI-generated drafts more reliably capture clinically relevant detail for coding."
+  },
+  {
+   "id": "D23",
+   "page": 25,
+   "text": "From an operations perspective, this is a notable alignment: the tool appears to reduce administrative burden for clinicians while improving revenue proxies for the organization."
+  },
+  {
+   "id": "D24",
+   "page": 25,
+   "text": "In a setting where many interventions create tradeoffs between provider well-being and financial performance, this alignment may be an important driver of sustained adoption."
+  },
+  {
+   "id": "D25",
+   "page": 25,
+   "text": "The heterogeneity results reinforce the idea that ambient documentation is best viewed as an operational lever whose impact depends on where and how it is used."
+  },
+  {
+   "id": "D26",
+   "page": 25,
+   "text": "The largest efficiency gains accrue to less experienced clinicians, advanced practice providers, and primary care settings—contexts where documentation workload is high and where the tool has more opportunity to substitute for clerical work."
+  },
+  {
+   "id": "D27",
+   "page": 25,
+   "text": "We also find that benefits scale with intensity of use: heavy users experience roughly twice the reductions in documentation time relative to light users."
+  },
+  {
+   "id": "D28",
+   "page": 25,
+   "text": "In other words, this is not a technology where simply “turning it on” completes the job."
+  },
+  {
+   "id": "D29",
+   "page": 25,
+   "text": "The value comes from integrating it into routine work and using it consistently."
+  },
+  {
+   "id": "D30",
+   "page": 25,
+   "text": "These findings have several implications for implementation."
+  },
+  {
+   "id": "D31",
+   "page": 25,
+   "text": "Health systems seeking to realize the operational benefits of ambient documentation should treat adoption as a workflow intervention rather than a peripheral tool."
+  },
+  {
+   "id": "D32",
+   "page": 25,
+   "text": "Our results suggest that the magnitude of benefit scales with utilization intensity, which implies that the central management challenge is not simply achieving initial adoption but sustaining engagement over time."
+  },
+  {
+   "id": "D33",
+   "page": 25,
+   "text": "This in turn points to the importance of operational support in the early post-adoption period, when clinicians are developing stable routines for initiating encounter capture, reviewing AI-generated drafts, and closing notes efficiently."
+  },
+  {
+   "id": "D34",
+   "page": 25,
+   "text": "Our heterogeneity results further suggest that deployment efforts should prioritize settings where documentation burden is highest and where time savings are most likely to reduce after-hours work or relieve capacity constraints."
+  },
+  {
+   "id": "D35",
+   "page": 25,
+   "text": "At the same time, the RVU and charge results underscore the need for governance."
+  },
+  {
+   "id": "D36",
+   "page": 25,
+   "text": "If ambient documentation improves the capture of legitimate clinical detail, that is clearly beneficial."
+  },
+  {
+   "id": "D37",
+   "page": 25,
+   "text": "It also, however, creates an important consideration for administrators: to monitor note quality, ensure appropriate coding practices, and guard against drift toward documentation that is technically"
+  },
+  {
+   "id": "D38",
+   "page": 26,
+   "text": "G¨urlek and KC:Generative AI and Physician Productivity 26 complete but clinically uninformative."
+  },
+  {
+   "id": "D39",
+   "page": 26,
+   "text": "The goal is not longer notes; it is more accurate notes that reduce rework, support continuity of care, and faithfully reflect the clinical encounter."
+  },
+  {
+   "id": "D40",
+   "page": 26,
+   "text": "Several limitations also point to natural next steps."
+  },
+  {
+   "id": "D41",
+   "page": 26,
+   "text": "First, our setting is a single large healthcare system implementing a single ambient documentation tool."
+  },
+  {
+   "id": "D42",
+   "page": 26,
+   "text": "The staggered rollout provides credible identification within this context, but the magnitude of the effects may vary across organizations, EHR configurations, and clinical environments."
+  },
+  {
+   "id": "D43",
+   "page": 26,
+   "text": "Second, our outcomes focus on operational measures and revenue proxies that can be reliably observed in the EHR."
+  },
+  {
+   "id": "D44",
+   "page": 26,
+   "text": "We do not directly measure downstream clinical quality."
+  },
+  {
+   "id": "D45",
+   "page": 26,
+   "text": "Improving operational efficiency is a meaningful objective in its own right, and it is becoming increasingly consequential for organizational health as reimbursement is tied to relative performance and yardstick incentives (Lim et al. 2024b)."
+  },
+  {
+   "id": "D46",
+   "page": 26,
+   "text": "Future work should examine whether the improvements in documentation fidelity documented here translate into measurable quality gains, such as reductions in complication or readmission rates, that both improve patient outcomes and strengthen a hospital’s financial position in a value-based reimbursement environment."
+  },
+  {
+   "id": "D47",
+   "page": 26,
+   "text": "Third, we do not fully observe how clinicians reallocate the time saved."
+  },
+  {
+   "id": "D48",
+   "page": 26,
+   "text": "Reductions in afterhours documentation are valuable in their own right, but the implications for system-level capacity depend on whether freed time is converted into additional visits, longer consultations, expanded same-day access, or simply a less compressed workday."
+  },
+  {
+   "id": "D49",
+   "page": 26,
+   "text": "Each path has different implications for access, staffing, and patient experience."
+  },
+  {
+   "id": "D50",
+   "page": 26,
+   "text": "Finally, the patient experience may be shaped by awareness that an AI system is present during the encounter."
+  },
+  {
+   "id": "D51",
+   "page": 26,
+   "text": "Prior work has shown that disclosure of AI involvement can affect patient trust and willingness to share sensitive information, depending on how the technology is framed and humanized (Xu et al. 2026)."
+  },
+  {
+   "id": "D52",
+   "page": 26,
+   "text": "Future research should examine how such disclosure affects the patient-provider dynamic and whether patients respond differently to clinical interactions when they know a generative model is processing the dialogue."
+  },
+  {
+   "id": "D53",
+   "page": 26,
+   "text": "This paper provides evidence that GenAI-enabled ambient documentation can substantially reduce administrative overhead in outpatient care."
+  },
+  {
+   "id": "D54",
+   "page": 26,
+   "text": "The time savings appear quickly, persist over time, and extend to broader EHR time and after-hours documentation."
+  },
+  {
+   "id": "D55",
+   "page": 26,
+   "text": "We also find economically meaningful increases in RVUs and charges, suggesting that ambient documentation can improve both clinician experience and organizational financial performance."
+  },
+  {
+   "id": "D56",
+   "page": 26,
+   "text": "More broadly, our findings point to a useful way of thinking about GenAI in high-stakes service operations: the most scalable early gains may come not from automating medicine, but from removing the clerical friction that has long been a limiting factor in the delivery of care."
+  },
+  {
+   "id": "D57",
+   "page": 27,
+   "text": "G¨urlek and KC:Generative AI and Physician Productivity 27"
+  }
+ ],
+ "uncovered_units": [],
+ "numeric_claims": [
+  {
+   "claim_id": "C1",
+   "number": "12%",
+   "unit_id": "U1",
+   "from": "abstract",
+   "statement": "Time taken on outpatient clinical documentation, specifically note activity time, is lower with the AI by approximately 12% on average."
+  },
+  {
+   "claim_id": "C2",
+   "number": "20%",
+   "unit_id": "U1",
+   "from": "abstract",
+   "statement": "Time taken on outpatient clinical documentation, measured by note activity time, is lower with the AI by more than 20% among higher-utilization adopters."
+  },
+  {
+   "claim_id": "C6/I52",
+   "number": "twice",
+   "unit_id": "U1",
+   "from": "I52",
+   "statement": "Moreover, providers who engage most deeply with the tool realize roughly twice the reduction in documentation time relative to light users."
+  },
+  {
+   "claim_id": "C6/D27",
+   "number": "twice",
+   "unit_id": "U1",
+   "from": "D27",
+   "statement": "We also find that benefits scale with intensity of use: heavy users experience roughly twice the reductions in documentation time relative to light users."
+  }
+ ],
+ "chains": [
+  {
+   "claim_id": "C1",
+   "number": "12%",
+   "estimate_ids": [
+    "E3"
+   ],
+   "printed_in": null,
+   "formula": "abs(exp(E3) - 1)",
+   "inputs": [
+    {
+     "name": "E3",
+     "estimate_id": "E3",
+     "field": "effect_value"
+    }
+   ],
+   "why": "The dynamic aggregate effect of -0.127 log points translates to an approximately 11.9% reduction in time, which rounds to 12%.",
+   "unit_id": "U1",
+   "claimed_value": 12.0,
+   "verified": true,
+   "computed": 0.11926632740284304,
+   "cells": [
+    {
+     "name": "E3",
+     "estimate_id": "E3",
+     "field": "effect_value",
+     "value": -0.127,
+     "source": "Table 4, panel A. Aggregated Average Effects, col Estimate, row Dynamic Aggregate",
+     "page": 18
+    }
+   ]
+  },
+  {
+   "claim_id": "C2",
+   "number": "20%",
+   "estimate_ids": [
+    "E29"
+   ],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "The greater than 20% reduction for higher-utilization adopters relies on utilization quartile estimates (such as E37 or E38) or evaluated continuous utilization effects that are not explicitly printed in the provided tables.",
+   "unit_id": "U1",
+   "claimed_value": 20.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "C6/I52",
+   "number": "twice",
+   "estimate_ids": [
+    "E29"
+   ],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "The roughly twofold difference in time reduction between heavy and light users is derived from utilization quartile subgroup estimates that are omitted from the printed tables.",
+   "unit_id": "U1",
+   "claimed_value": 2.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "C6/D27",
+   "number": "twice",
+   "estimate_ids": [
+    "E29"
+   ],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "The roughly twofold difference in time reduction between heavy and light users is derived from utilization quartile subgroup estimates that are omitted from the printed tables.",
+   "unit_id": "U1",
+   "claimed_value": 2.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  }
+ ],
+ "decisions": [
+  {
+   "unit": "U1",
+   "claims": [
+    "C1",
+    "C2",
+    "C3",
+    "C4",
+    "C6",
+    "C7"
+   ],
+   "numeric_claims": [
+    "C1",
+    "C2"
+   ],
+   "branch": "several numeric claims → most mentioned → tie → tie-break: main-text table first, then the first estimate id",
+   "main": [
+    "E29"
+   ],
+   "chain": null,
+   "note": "mentions: E29 ×3, E3 ×3"
+  },
+  {
+   "unit": "U2",
+   "claims": [
+    "C5"
+   ],
+   "numeric_claims": [],
+   "branch": "one claim, not numeric → no number about it anywhere → results lead",
+   "main": [
+    "E33"
+   ],
+   "chain": null,
+   "note": "the restatements carry no number about this unit"
+  }
+ ]
+}

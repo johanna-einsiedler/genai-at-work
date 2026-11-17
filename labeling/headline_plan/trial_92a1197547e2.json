@@ -1,0 +1,4432 @@
+{
+ "record_id": "92a1197547e2",
+ "title": "Generative AI and labour productivity: A quasi experiment on coding",
+ "at": "2026-11-17 15:59",
+ "model": "gemini-3.1-pro-preview",
+ "usage": {
+  "input_tokens": 34197,
+  "output_tokens": 2878,
+  "thinking_tokens": 14017
+ },
+ "cost": 0.271134,
+ "tasks": [
+  {
+   "quote": "We conducted a controlled experiment to measure the productivity impact of using CodeFuse, an LLM introduced to assist with coding specific programmer teams.",
+   "page": 2,
+   "task_id": "T1",
+   "name": "CodeFuse quasi-experiment",
+   "description": "Programmers did their software development work either with or without the CodeFuse generative AI tool over a 12-week period. Usage logs and a follow-up survey were also analysed.",
+   "sample": "1219 programmers at Ant Group",
+   "check": "page"
+  }
+ ],
+ "arms": [
+  {
+   "quote": "At the same time, we also analysed a control group of 884 programmers working in other departments who were not informed about the introduction of CodeFuse.",
+   "page": 2,
+   "arm_id": "C",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Control group",
+   "is_reference": true,
+   "control_type": "no_ai_concurrent",
+   "treatment": "Worked without access to CodeFuse",
+   "sample": "Programmers in other departments",
+   "n": 884,
+   "n_quote": "At the same time, we also analysed a control group of 884 programmers working in other departments who were not informed about the introduction of CodeFuse.",
+   "n_page": 2,
+   "check": "page",
+   "n_check": "page"
+  },
+  {
+   "quote": "A treatment group of 335 programmers, belonging to two specific departments, was informed and received precise instructions about the new LLM",
+   "page": 2,
+   "arm_id": "T1",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Treatment group",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Received precise instructions and access to CodeFuse LLM",
+   "sample": "Programmers in two specific departments",
+   "n": 335,
+   "n_quote": "A treatment group of 335 programmers, belonging to two specific departments, was informed and received precise instructions about the new LLM",
+   "n_page": 2,
+   "check": "page",
+   "n_check": "page"
+  },
+  {
+   "quote": "Specifically, the model underwent three iterations (Model Version 1, 2, and 3)",
+   "page": 6,
+   "arm_id": "C2",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Model version 1",
+   "is_reference": true,
+   "control_type": "other_ai",
+   "treatment": "Used Model Version 1 of CodeFuse",
+   "sample": "Programmers in the treatment group",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "Model version 2",
+   "page": 7,
+   "arm_id": "T2",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Model version 2",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Used Model Version 2 of CodeFuse",
+   "sample": "Programmers in the treatment group",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "Model version 3",
+   "page": 7,
+   "arm_id": "T3",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Model version 3",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Used Model Version 3 of CodeFuse",
+   "sample": "Programmers in the treatment group",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "while the user interface evolved through four versions (UI Version 1 – 4).",
+   "page": 6,
+   "arm_id": "C3",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "User interface version 1",
+   "is_reference": true,
+   "control_type": "other_ai",
+   "treatment": "Used User Interface Version 1 of CodeFuse",
+   "sample": "Programmers in the treatment group",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "User interface version 2",
+   "page": 7,
+   "arm_id": "T4",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "User interface version 2",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Used User Interface Version 2 of CodeFuse",
+   "sample": "Programmers in the treatment group",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "User interface version 3",
+   "page": 7,
+   "arm_id": "T5",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "User interface version 3",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Used User Interface Version 3 of CodeFuse",
+   "sample": "Programmers in the treatment group",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "User interface version 4",
+   "page": 7,
+   "arm_id": "T6",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "User interface version 4",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Used User Interface Version 4 of CodeFuse",
+   "sample": "Programmers in the treatment group",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  }
+ ],
+ "outcomes": [
+  {
+   "quote": "Our key dependent variable is the volume of lines of code, which is an important indicator of work output for programmers in a tech company.",
+   "page": 3,
+   "outcome_id": "O1",
+   "measure": "Lines of output code (log)",
+   "unit": "log lines",
+   "direction": "up",
+   "how_measured": "system logs",
+   "finding_type": "productivity_time",
+   "measure_kind": "output_count",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "the productivity increase in terms of: (i) the number of lines of code directly suggested by CodeFuse",
+   "page": 4,
+   "outcome_id": "O2",
+   "measure": "Number of lines of code directly suggested by CodeFuse",
+   "unit": "lines",
+   "direction": "up",
+   "how_measured": "system logs",
+   "finding_type": "productivity_time",
+   "measure_kind": "output_count",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "(ii) the number of words suggested by CodeFuse and used in code",
+   "page": 4,
+   "outcome_id": "O3",
+   "measure": "Number of words suggested by CodeFuse and used in code",
+   "unit": "words",
+   "direction": "up",
+   "how_measured": "system logs",
+   "finding_type": "productivity_time",
+   "measure_kind": "output_count",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Dependent variable: Log (AI code lines requested)",
+   "page": 5,
+   "outcome_id": "O4",
+   "measure": "Log (AI code lines requested)",
+   "unit": "log lines",
+   "direction": "neutral",
+   "how_measured": "system logs",
+   "finding_type": "adoption_usage",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "The number of requests per user is determined by the average number of times a programmer... has requested assistance from the LLM",
+   "page": 5,
+   "outcome_id": "O5",
+   "measure": "Number of requests per user",
+   "unit": "requests",
+   "direction": "neutral",
+   "how_measured": "system logs",
+   "finding_type": "adoption_usage",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "fragments"
+  },
+  {
+   "quote": "The acceptance rate represents the proportion of these requests for which a programmer has accepted the suggestions offered by the LLM application",
+   "page": 5,
+   "outcome_id": "O6",
+   "measure": "Acceptance rate",
+   "unit": "%",
+   "direction": "neutral",
+   "how_measured": "system logs",
+   "finding_type": "adoption_usage",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Reading time is the time needed for the programmer to read the CodeFuse suggestion, normalized by the number of rows in the specific programme.",
+   "page": 4,
+   "outcome_id": "O7",
+   "measure": "Reading time",
+   "unit": "milliseconds per line",
+   "direction": "down",
+   "how_measured": "system logs",
+   "finding_type": "productivity_time",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Number of tasks completed. This metric captures the actual number of programming tasks assigned and completed.",
+   "page": 7,
+   "outcome_id": "O8",
+   "measure": "Number of tasks completed",
+   "unit": "tasks",
+   "direction": "up",
+   "how_measured": "system logs",
+   "finding_type": "productivity_time",
+   "measure_kind": "output_count",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Pull code lines requested . This measures the amount of external code pulled from remote repositories (e.g., GitHub, GitLab) into the local environment.",
+   "page": 7,
+   "outcome_id": "O9",
+   "measure": "Pull code lines requested",
+   "unit": "lines",
+   "direction": "up",
+   "how_measured": "system logs",
+   "finding_type": "productivity_time",
+   "measure_kind": "output_count",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Commit code lines requested. This tracks the number of lines saved to the local repository (i.e., “ committed ” )",
+   "page": 8,
+   "outcome_id": "O10",
+   "measure": "Commit code lines requested",
+   "unit": "lines",
+   "direction": "up",
+   "how_measured": "system logs",
+   "finding_type": "productivity_time",
+   "measure_kind": "output_count",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Panel A reports the results on the level of satisfaction with the CodeFuse application, which is rated on a scale from 1 (lowest) to 7 (highest).",
+   "page": 6,
+   "outcome_id": "O11",
+   "measure": "Satisfaction with CodeFuse",
+   "unit": "1 to 7 scale",
+   "direction": "up",
+   "how_measured": "survey",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "We also asked a subset of survey participants to estimate the share of their weekly code output that was directly generated by CodeFuse",
+   "page": 6,
+   "outcome_id": "O12",
+   "measure": "Code directly contributed by CodeFuse",
+   "unit": "%",
+   "direction": "neutral",
+   "how_measured": "survey",
+   "finding_type": "adoption_usage",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Panel C reports the result on the perceived usefulness of CodeFuse across specific programming tasks.",
+   "page": 6,
+   "outcome_id": "O13",
+   "measure": "Perceived usefulness of CodeFuse by task",
+   "unit": "%",
+   "direction": "up",
+   "how_measured": "survey",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "not_found"
+  }
+ ],
+ "estimands": [
+  {
+   "quote": "Based on a difference-in-differences analysis to evaluate the effects on labour productivity between two groups of programmers: those with access to CodeFuse (treatment group) and those without (control group).",
+   "page": 4,
+   "estimand_id": "E1",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "All sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 1",
+    "Graph 1",
+    "Table 7"
+   ],
+   "statement": "In CodeFuse quasi-experiment, Treatment group versus Control group on Lines of output code (log), for All sample.",
+   "check": "page"
+  },
+  {
+   "quote": "Junior programmers (left panel) are defined as those with up to one year of experience. Senior programmers (right panel) have more than one year of experience.",
+   "page": 5,
+   "estimand_id": "E2",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Junior programmers",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Graph 2"
+   ],
+   "statement": "In CodeFuse quasi-experiment, Treatment group versus Control group on Lines of output code (log), for Junior programmers.",
+   "check": "page"
+  },
+  {
+   "quote": "Junior programmers (left panel) are defined as those with up to one year of experience. Senior programmers (right panel) have more than one year of experience.",
+   "page": 5,
+   "estimand_id": "E3",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Senior programmers",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Graph 2"
+   ],
+   "statement": "In CodeFuse quasi-experiment, Treatment group versus Control group on Lines of output code (log), for Senior programmers.",
+   "check": "page"
+  },
+  {
+   "quote": "This panel reports the productivity increase in terms of: (i) the number of lines of code directly suggested by CodeFuse",
+   "page": 4,
+   "estimand_id": "E4",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "All sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Graph 1"
+   ],
+   "statement": "In CodeFuse quasi-experiment, Treatment group versus Control group on Number of lines of code directly suggested by CodeFuse, for All sample.",
+   "check": "page"
+  },
+  {
+   "quote": "This panel reports the productivity increase in terms of: (i) the number of lines of code directly suggested by CodeFuse, (ii) the number of words suggested by CodeFuse and used in code",
+   "page": 4,
+   "estimand_id": "E5",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "All sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Graph 1"
+   ],
+   "statement": "In CodeFuse quasi-experiment, Treatment group versus Control group on Number of words suggested by CodeFuse and used in code, for All sample.",
+   "check": "page"
+  },
+  {
+   "quote": "The results presented in Table 2 confirm the diff-in-diff analysis. We use both the senior programmer dummy (column I) and a more granular measure of seniority given by the number of working years (column II).",
+   "page": 4,
+   "estimand_id": "E6",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "Senior vs junior programmers",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "subgroup difference in treatment arm",
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In CodeFuse quasi-experiment, Treatment group versus Control group on Log (AI code lines requested), for Senior vs junior programmers.",
+   "check": "page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "The results presented in Table 2 confirm the diff-in-diff analysis. We use both the senior programmer dummy (column I) and a more granular measure of seniority given by the number of working years (column II).",
+   "page": 4,
+   "estimand_id": "E7",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "By working years",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "subgroup difference in treatment arm",
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In CodeFuse quasi-experiment, Treatment group versus Control group on Log (AI code lines requested), for By working years.",
+   "check": "page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "The number of requests per user is determined by the average number of times a programmer, categorised by years of work experience, has requested assistance",
+   "page": 5,
+   "estimand_id": "E8",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O5",
+   "subgroup": "By working years",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "subgroup difference in treatment arm",
+   "exhibits": [
+    "Graph 3"
+   ],
+   "statement": "In CodeFuse quasi-experiment, Treatment group versus Control group on Number of requests per user, for By working years.",
+   "check": "page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "In Table 3, we consider the evolution of the acceptance rates for different tasks, resulting in a larger number of observations compared to the previous regression.",
+   "page": 4,
+   "estimand_id": "E9",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O6",
+   "subgroup": "By working years",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "subgroup difference in treatment arm",
+   "exhibits": [
+    "Graph 3",
+    "Table 3"
+   ],
+   "statement": "In CodeFuse quasi-experiment, Treatment group versus Control group on Acceptance rate, for By working years.",
+   "check": "page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "In Table 3, we consider the evolution of the acceptance rates for different tasks, resulting in a larger number of observations compared to the previous regression.",
+   "page": 4,
+   "estimand_id": "E10",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O6",
+   "subgroup": "Complex vs simple tasks",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "task type difference",
+   "exhibits": [
+    "Graph 3",
+    "Table 3"
+   ],
+   "statement": "In CodeFuse quasi-experiment, Treatment group versus Control group on Acceptance rate, for Complex vs simple tasks.",
+   "check": "page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "In Table 3, we consider the evolution of the acceptance rates for different tasks, resulting in a larger number of observations compared to the previous regression.",
+   "page": 4,
+   "estimand_id": "E11",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O6",
+   "subgroup": "Senior vs junior programmers",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "subgroup difference in treatment arm",
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In CodeFuse quasi-experiment, Treatment group versus Control group on Acceptance rate, for Senior vs junior programmers.",
+   "check": "page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "time (per unit of line of suggestions) correlates with the senior pro grammer dummy (column I) and the number of working years (column II",
+   "page": 5,
+   "estimand_id": "E12",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O7",
+   "subgroup": "Complex vs simple tasks",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "task type difference",
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In CodeFuse quasi-experiment, Treatment group versus Control group on Reading time, for Complex vs simple tasks.",
+   "model_quote": "Specifically, in Table 4, we examine how reading time (per unit of line of suggestions) correlates with the senior programmer dummy (column I) and the number of working years (column II).",
+   "check": "snapped",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "time (per unit of line of suggestions) correlates with the senior pro grammer dummy (column I) and the number of working years (column II",
+   "page": 5,
+   "estimand_id": "E13",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O7",
+   "subgroup": "Senior vs junior programmers",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "subgroup difference in treatment arm",
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In CodeFuse quasi-experiment, Treatment group versus Control group on Reading time, for Senior vs junior programmers.",
+   "model_quote": "Specifically, in Table 4, we examine how reading time (per unit of line of suggestions) correlates with the senior programmer dummy (column I) and the number of working years (column II).",
+   "check": "snapped",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "time (per unit of line of suggestions) correlates with the senior pro grammer dummy (column I) and the number of working years (column II",
+   "page": 5,
+   "estimand_id": "E14",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O7",
+   "subgroup": "By working years",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "subgroup difference in treatment arm",
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In CodeFuse quasi-experiment, Treatment group versus Control group on Reading time, for By working years.",
+   "model_quote": "Specifically, in Table 4, we examine how reading time (per unit of line of suggestions) correlates with the senior programmer dummy (column I) and the number of working years (column II).",
+   "check": "snapped",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "As reported in Table 5, upgrades in both the model and the user interface significantly increased the acceptance rate of CodeFuse-generated suggestions.",
+   "page": 6,
+   "estimand_id": "E15",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O6",
+   "subgroup": "All sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "In CodeFuse quasi-experiment, Model version 2 versus Model version 1 on Acceptance rate, for All sample.",
+   "check": "page"
+  },
+  {
+   "quote": "As reported in Table 5, upgrades in both the model and the user interface significantly increased the acceptance rate of CodeFuse-generated suggestions.",
+   "page": 6,
+   "estimand_id": "E16",
+   "task_id": "T1",
+   "arm_id": "T3",
+   "vs_arm_id": "C2",
+   "outcome_id": "O6",
+   "subgroup": "All sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "In CodeFuse quasi-experiment, Model version 3 versus Model version 1 on Acceptance rate, for All sample.",
+   "check": "page"
+  },
+  {
+   "quote": "As reported in Table 5, upgrades in both the model and the user interface significantly increased the acceptance rate of CodeFuse-generated suggestions.",
+   "page": 6,
+   "estimand_id": "E17",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O6",
+   "subgroup": "Senior vs junior programmers",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "In CodeFuse quasi-experiment, Model version 2 versus Model version 1 on Acceptance rate, for Senior vs junior programmers.",
+   "check": "page"
+  },
+  {
+   "quote": "As reported in Table 5, upgrades in both the model and the user interface significantly increased the acceptance rate of CodeFuse-generated suggestions.",
+   "page": 6,
+   "estimand_id": "E18",
+   "task_id": "T1",
+   "arm_id": "T3",
+   "vs_arm_id": "C2",
+   "outcome_id": "O6",
+   "subgroup": "Senior vs junior programmers",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "In CodeFuse quasi-experiment, Model version 3 versus Model version 1 on Acceptance rate, for Senior vs junior programmers.",
+   "check": "page"
+  },
+  {
+   "quote": "As reported in Table 5, upgrades in both the model and the user interface significantly increased the acceptance rate of CodeFuse-generated suggestions.",
+   "page": 6,
+   "estimand_id": "E19",
+   "task_id": "T1",
+   "arm_id": "T4",
+   "vs_arm_id": "C3",
+   "outcome_id": "O6",
+   "subgroup": "All sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "In CodeFuse quasi-experiment, User interface version 2 versus User interface version 1 on Acceptance rate, for All sample.",
+   "check": "page"
+  },
+  {
+   "quote": "As reported in Table 5, upgrades in both the model and the user interface significantly increased the acceptance rate of CodeFuse-generated suggestions.",
+   "page": 6,
+   "estimand_id": "E20",
+   "task_id": "T1",
+   "arm_id": "T5",
+   "vs_arm_id": "C3",
+   "outcome_id": "O6",
+   "subgroup": "All sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "In CodeFuse quasi-experiment, User interface version 3 versus User interface version 1 on Acceptance rate, for All sample.",
+   "check": "page"
+  },
+  {
+   "quote": "As reported in Table 5, upgrades in both the model and the user interface significantly increased the acceptance rate of CodeFuse-generated suggestions.",
+   "page": 6,
+   "estimand_id": "E21",
+   "task_id": "T1",
+   "arm_id": "T6",
+   "vs_arm_id": "C3",
+   "outcome_id": "O6",
+   "subgroup": "All sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "In CodeFuse quasi-experiment, User interface version 4 versus User interface version 1 on Acceptance rate, for All sample.",
+   "check": "page"
+  },
+  {
+   "quote": "As reported in Table 5, upgrades in both the model and the user interface significantly increased the acceptance rate of CodeFuse-generated suggestions.",
+   "page": 6,
+   "estimand_id": "E22",
+   "task_id": "T1",
+   "arm_id": "T4",
+   "vs_arm_id": "C3",
+   "outcome_id": "O6",
+   "subgroup": "Senior vs junior programmers",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "In CodeFuse quasi-experiment, User interface version 2 versus User interface version 1 on Acceptance rate, for Senior vs junior programmers.",
+   "check": "page"
+  },
+  {
+   "quote": "As reported in Table 5, upgrades in both the model and the user interface significantly increased the acceptance rate of CodeFuse-generated suggestions.",
+   "page": 6,
+   "estimand_id": "E23",
+   "task_id": "T1",
+   "arm_id": "T5",
+   "vs_arm_id": "C3",
+   "outcome_id": "O6",
+   "subgroup": "Senior vs junior programmers",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "In CodeFuse quasi-experiment, User interface version 3 versus User interface version 1 on Acceptance rate, for Senior vs junior programmers.",
+   "check": "page"
+  },
+  {
+   "quote": "As reported in Table 5, upgrades in both the model and the user interface significantly increased the acceptance rate of CodeFuse-generated suggestions.",
+   "page": 6,
+   "estimand_id": "E24",
+   "task_id": "T1",
+   "arm_id": "T6",
+   "vs_arm_id": "C3",
+   "outcome_id": "O6",
+   "subgroup": "Senior vs junior programmers",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "In CodeFuse quasi-experiment, User interface version 4 versus User interface version 1 on Acceptance rate, for Senior vs junior programmers.",
+   "check": "page"
+  },
+  {
+   "quote": "We estimate the effect of CodeFuse on all three alternative measures using both log-linear and Poisson models. As shown in Table 7, the results are robust",
+   "page": 8,
+   "estimand_id": "E25",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O8",
+   "subgroup": "All sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 7"
+   ],
+   "statement": "In CodeFuse quasi-experiment, Treatment group versus Control group on Number of tasks completed, for All sample.",
+   "check": "page"
+  },
+  {
+   "quote": "We estimate the effect of CodeFuse on all three alternative measures using both log-linear and Poisson models. As shown in Table 7, the results are robust",
+   "page": 8,
+   "estimand_id": "E26",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O9",
+   "subgroup": "All sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 7"
+   ],
+   "statement": "In CodeFuse quasi-experiment, Treatment group versus Control group on Pull code lines requested, for All sample.",
+   "check": "page"
+  },
+  {
+   "quote": "We estimate the effect of CodeFuse on all three alternative measures using both log-linear and Poisson models. As shown in Table 7, the results are robust",
+   "page": 8,
+   "estimand_id": "E27",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O10",
+   "subgroup": "All sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 7"
+   ],
+   "statement": "In CodeFuse quasi-experiment, Treatment group versus Control group on Commit code lines requested, for All sample.",
+   "check": "page"
+  },
+  {
+   "quote": "The results are presented in Table 6. Panel A reports the results on the level of satisfaction with the CodeFuse application",
+   "page": 6,
+   "estimand_id": "E28",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O11",
+   "subgroup": "All sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "descriptive",
+   "exhibits": [
+    "Table 6"
+   ],
+   "statement": "In CodeFuse quasi-experiment, Treatment group versus Control group on Satisfaction with CodeFuse, for All sample.",
+   "check": "page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "The results are presented in Table 6. Panel A reports the results on the level of satisfaction with the CodeFuse application",
+   "page": 6,
+   "estimand_id": "E29",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O11",
+   "subgroup": "Senior programmers",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "descriptive",
+   "exhibits": [
+    "Table 6"
+   ],
+   "statement": "In CodeFuse quasi-experiment, Treatment group versus Control group on Satisfaction with CodeFuse, for Senior programmers.",
+   "check": "page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "The results are presented in Table 6. Panel A reports the results on the level of satisfaction with the CodeFuse application",
+   "page": 6,
+   "estimand_id": "E30",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O11",
+   "subgroup": "Junior programmers",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "descriptive",
+   "exhibits": [
+    "Table 6"
+   ],
+   "statement": "In CodeFuse quasi-experiment, Treatment group versus Control group on Satisfaction with CodeFuse, for Junior programmers.",
+   "check": "page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "The results are presented in Table 6. Panel A reports the results on the level of satisfaction with the CodeFuse application",
+   "page": 6,
+   "estimand_id": "E31",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O12",
+   "subgroup": "All sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "descriptive",
+   "exhibits": [
+    "Table 6"
+   ],
+   "statement": "In CodeFuse quasi-experiment, Treatment group versus Control group on Code directly contributed by CodeFuse, for All sample.",
+   "check": "page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "The results are presented in Table 6. Panel A reports the results on the level of satisfaction with the CodeFuse application",
+   "page": 6,
+   "estimand_id": "E32",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O12",
+   "subgroup": "Senior programmers",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "descriptive",
+   "exhibits": [
+    "Table 6"
+   ],
+   "statement": "In CodeFuse quasi-experiment, Treatment group versus Control group on Code directly contributed by CodeFuse, for Senior programmers.",
+   "check": "page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "The results are presented in Table 6. Panel A reports the results on the level of satisfaction with the CodeFuse application",
+   "page": 6,
+   "estimand_id": "E33",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O12",
+   "subgroup": "Junior programmers",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "descriptive",
+   "exhibits": [
+    "Table 6"
+   ],
+   "statement": "In CodeFuse quasi-experiment, Treatment group versus Control group on Code directly contributed by CodeFuse, for Junior programmers.",
+   "check": "page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "The results are presented in Table 6. Panel A reports the results on the level of satisfaction with the CodeFuse application",
+   "page": 6,
+   "estimand_id": "E34",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O13",
+   "subgroup": "All sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "descriptive",
+   "exhibits": [
+    "Table 6"
+   ],
+   "statement": "In CodeFuse quasi-experiment, Treatment group versus Control group on Perceived usefulness of CodeFuse by task, for All sample.",
+   "check": "page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "The results are presented in Table 6. Panel A reports the results on the level of satisfaction with the CodeFuse application",
+   "page": 6,
+   "estimand_id": "E35",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O13",
+   "subgroup": "Senior programmers",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "descriptive",
+   "exhibits": [
+    "Table 6"
+   ],
+   "statement": "In CodeFuse quasi-experiment, Treatment group versus Control group on Perceived usefulness of CodeFuse by task, for Senior programmers.",
+   "check": "page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "The results are presented in Table 6. Panel A reports the results on the level of satisfaction with the CodeFuse application",
+   "page": 6,
+   "estimand_id": "E36",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O13",
+   "subgroup": "Junior programmers",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "descriptive",
+   "exhibits": [
+    "Table 6"
+   ],
+   "statement": "In CodeFuse quasi-experiment, Treatment group versus Control group on Perceived usefulness of CodeFuse by task, for Junior programmers.",
+   "check": "page",
+   "contrast_type_model": "other"
+  }
+ ],
+ "estimates": [
+  {
+   "estimate_id": "E1.1",
+   "estimand_id": "E1",
+   "role": "main",
+   "why_role": "The text highlights the 55% increase in productivity, which corresponds to the log-linear diff-in-diff coefficient in this column.",
+   "source": {
+    "exhibit": "Table 7",
+    "panel": null,
+    "column": "Log-linear model: Code output",
+    "row": "Post*Treat",
+    "page": 8
+   },
+   "specification": "Log-linear diff-in-diff with time and user fixed effects",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 8533,
+   "effect_reported": "0.552***",
+   "effect_value": 0.552,
+   "effect_type": "difference_in_differences",
+   "effect_units": "log points",
+   "se": 0.103,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "***",
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.552***",
+   "se_cell_as_printed": "(0.103)",
+   "sign_as_printed": "effect_of_ai",
+   "quote": "Post*Treat 0.552*** (0.103)",
+   "page": 8,
+   "text_quote": "The estimated coefficient on the treatment variable is 0.283, which corresponds to a 33% increase in coding output",
+   "text_page": 7,
+   "check": "table_cells",
+   "text_check": "page"
+  },
+  {
+   "estimate_id": "E1.2",
+   "estimand_id": "E1",
+   "role": "robustness",
+   "why_role": "The text presents the Poisson model as a robustness check to the log-linear specification.",
+   "source": {
+    "exhibit": "Table 7",
+    "panel": null,
+    "column": "Poisson: Code output",
+    "row": "Post*Treat",
+    "page": 8
+   },
+   "specification": "Poisson diff-in-diff with time and user fixed effects",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 9324,
+   "effect_reported": "0.283***",
+   "effect_value": 0.283,
+   "effect_type": "difference_in_differences",
+   "effect_units": "log points",
+   "se": 0.078,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "***",
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.283***",
+   "se_cell_as_printed": "(0.078)",
+   "sign_as_printed": "effect_of_ai",
+   "quote": "Post*Treat 0.283*** (0.078)",
+   "page": 8,
+   "text_quote": "The estimated coefficient on the treatment variable is 0.283",
+   "text_page": 7,
+   "check": "table_cells",
+   "text_check": "page"
+  },
+  {
+   "estimate_id": "E1.3",
+   "estimand_id": "E1",
+   "role": "supporting",
+   "why_role": "Raw pre-post differences in means without a formal test statistic are provided as supporting descriptive evidence.",
+   "source": {
+    "exhibit": "Table 1",
+    "panel": null,
+    "column": "A. Treatment group Mean / B. Control group Mean",
+    "row": "Change (b)-(a)",
+    "page": 3
+   },
+   "specification": "Raw difference in pre and post means per arm",
+   "n_ref": null,
+   "mean_ref": -0.2,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": 0.33,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": null,
+   "effect_units": null,
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "quote": "Change (b)-(a)  0.33    -0.20",
+   "page": 3,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "E2.1",
+   "estimand_id": "E2",
+   "role": "main",
+   "why_role": "It is the only reported estimate of the effect size for junior programmers.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 4
+   },
+   "specification": "Diff-in-diff for junior programmers",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "67%",
+   "effect_value": 67,
+   "effect_type": "percent_change",
+   "effect_units": "percent",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": "effect_of_ai",
+   "quote": "The results of this test, reported in Graph 2 , show that the positive effect of Gen AI on productivity is especially marked among entry-level or junior staff, with a 67% increase in code volume.",
+   "page": 4,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "E6.1",
+   "estimand_id": "E6",
+   "role": "main",
+   "why_role": "First column comparing senior to junior requests.",
+   "source": {
+    "exhibit": "Table 2",
+    "panel": null,
+    "column": "(I)",
+    "row": "Senior programmer (0/1 dummy)",
+    "page": 5
+   },
+   "specification": "Regression of log requests on senior dummy and log code lines",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 3350,
+   "effect_reported": "– 0.643 ***",
+   "effect_value": -0.643,
+   "effect_type": "regression_coefficient",
+   "effect_units": "log points",
+   "se": 0.181,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "***",
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "not_applicable",
+   "effect_type_proposed": null,
+   "cell_as_printed": "– 0.643 ***",
+   "se_cell_as_printed": "(0.181)",
+   "sign_as_printed": null,
+   "quote": "Senior programmer (0/1 dummy) – 0.643 ***",
+   "page": 5,
+   "text_quote": "From the first column, we can see that senior programmers solicit AI advice approximately 70% less frequently than junior programmers.",
+   "text_page": 4,
+   "check": "page",
+   "text_check": "page"
+  },
+  {
+   "estimate_id": "E7.1",
+   "estimand_id": "E7",
+   "role": "main",
+   "why_role": "Main specification showing requests by working years continuous variable.",
+   "source": {
+    "exhibit": "Table 2",
+    "panel": null,
+    "column": "(II)",
+    "row": "Number of working years",
+    "page": 5
+   },
+   "specification": "Regression of log requests on working years and log code lines",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 3350,
+   "effect_reported": "– 0.093 ***",
+   "effect_value": -0.093,
+   "effect_type": "regression_coefficient",
+   "effect_units": "log points",
+   "se": 0.044,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "***",
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "not_applicable",
+   "effect_type_proposed": null,
+   "cell_as_printed": "– 0.093 ***",
+   "se_cell_as_printed": "(0.044)",
+   "sign_as_printed": null,
+   "quote": "Number of working years  – 0.093 ***",
+   "page": 5,
+   "text_quote": "With each additional year of programming experience, the reliance on AI-generated code advice decreases by 13%.",
+   "text_page": 4,
+   "check": "page",
+   "text_check": "page"
+  },
+  {
+   "estimate_id": "E9.1",
+   "estimand_id": "E9",
+   "role": "main",
+   "why_role": "Primary column capturing the effect of working years before adding further task-level covariates.",
+   "source": {
+    "exhibit": "Table 3",
+    "panel": null,
+    "column": "(III)",
+    "row": "Number of working years",
+    "page": 6
+   },
+   "specification": "Regression of acceptance rate on working years with time and language fixed effects",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 561320,
+   "effect_reported": "– 0.002",
+   "effect_value": -0.002,
+   "effect_type": "regression_coefficient",
+   "effect_units": null,
+   "se": 0.002,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "not_applicable",
+   "effect_type_proposed": null,
+   "cell_as_printed": "– 0.002",
+   "se_cell_as_printed": "(0.002)",
+   "sign_as_printed": null,
+   "quote": "Number of working years   – 0.002",
+   "page": 6,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "E9.2",
+   "estimand_id": "E9",
+   "role": "supporting",
+   "why_role": "Robustness check with added reading time and generated text covariates.",
+   "source": {
+    "exhibit": "Table 3",
+    "panel": null,
+    "column": "(IV)",
+    "row": "Number of working years",
+    "page": 6
+   },
+   "specification": "Regression of acceptance rate on working years, with reading time and generated text",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 481763,
+   "effect_reported": "– 0.003",
+   "effect_value": -0.003,
+   "effect_type": "regression_coefficient",
+   "effect_units": null,
+   "se": 0.002,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "not_applicable",
+   "effect_type_proposed": null,
+   "cell_as_printed": "– 0.003",
+   "se_cell_as_printed": "(0.002)",
+   "sign_as_printed": null,
+   "quote": "Number of working years ​ ​ – 0.002 – 0.003",
+   "page": 6,
+   "text_quote": null,
+   "text_page": null,
+   "model_quote": "Number of working years    – 0.003",
+   "check": "snapped"
+  },
+  {
+   "estimate_id": "E10.1",
+   "estimand_id": "E10",
+   "role": "main",
+   "why_role": "The base column for complex tasks effect without additional seniority continuous variable.",
+   "source": {
+    "exhibit": "Table 3",
+    "panel": null,
+    "column": "(II)",
+    "row": "Complex tasks 1",
+    "page": 6
+   },
+   "specification": "Regression of acceptance rate on complex tasks and senior programmer dummy",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 561320,
+   "effect_reported": "– 0.021***",
+   "effect_value": -0.021,
+   "effect_type": "regression_coefficient",
+   "effect_units": null,
+   "se": 0.004,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "***",
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "not_applicable",
+   "effect_type_proposed": null,
+   "cell_as_printed": "– 0.021***",
+   "se_cell_as_printed": "(0.004)",
+   "sign_as_printed": null,
+   "quote": "Complex tasks 1  – 0.021***",
+   "page": 6,
+   "text_quote": "This result is also confirmed by the regression in Table 3 : the acceptance rate for complex tasks is only 2.1–3.1% lower than for simpler ones.",
+   "text_page": 4,
+   "check": "page",
+   "text_check": "page"
+  },
+  {
+   "estimate_id": "E10.2",
+   "estimand_id": "E10",
+   "role": "supporting",
+   "why_role": "Alternative specification with number of working years.",
+   "source": {
+    "exhibit": "Table 3",
+    "panel": null,
+    "column": "(III)",
+    "row": "Complex tasks 1",
+    "page": 6
+   },
+   "specification": "Regression of acceptance rate on complex tasks and working years",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 561320,
+   "effect_reported": "– 0.021**",
+   "effect_value": -0.021,
+   "effect_type": "regression_coefficient",
+   "effect_units": null,
+   "se": 0.004,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "**",
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "not_applicable",
+   "effect_type_proposed": null,
+   "cell_as_printed": "– 0.021**",
+   "se_cell_as_printed": "(0.004)",
+   "sign_as_printed": null,
+   "quote": "Complex tasks 1   – 0.021**",
+   "page": 6,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "E10.3",
+   "estimand_id": "E10",
+   "role": "supporting",
+   "why_role": "Alternative specification with additional controls.",
+   "source": {
+    "exhibit": "Table 3",
+    "panel": null,
+    "column": "(IV)",
+    "row": "Complex tasks 1",
+    "page": 6
+   },
+   "specification": "Regression with complex tasks, working years, reading time, and generated text",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 481763,
+   "effect_reported": "– 0.031***",
+   "effect_value": -0.031,
+   "effect_type": "regression_coefficient",
+   "effect_units": null,
+   "se": 0.003,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "***",
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "not_applicable",
+   "effect_type_proposed": null,
+   "cell_as_printed": "– 0.031***",
+   "se_cell_as_printed": "(0.003)",
+   "sign_as_printed": null,
+   "quote": "Complex tasks 1    – 0.031***",
+   "page": 6,
+   "text_quote": null,
+   "text_page": null,
+   "check": "table_cells"
+  },
+  {
+   "estimate_id": "E11.1",
+   "estimand_id": "E11",
+   "role": "main",
+   "why_role": "Primary column evaluating senior programmer effect on acceptance rate.",
+   "source": {
+    "exhibit": "Table 3",
+    "panel": null,
+    "column": "(I)",
+    "row": "Senior programmer (0/1)",
+    "page": 6
+   },
+   "specification": "Regression of acceptance rate on senior dummy",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 561320,
+   "effect_reported": "– 0.019**",
+   "effect_value": -0.019,
+   "effect_type": "regression_coefficient",
+   "effect_units": null,
+   "se": 0.007,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "**",
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "not_applicable",
+   "effect_type_proposed": null,
+   "cell_as_printed": "– 0.019**",
+   "se_cell_as_printed": "(0.007)",
+   "sign_as_printed": null,
+   "quote": "Senior programmer (0/1) – 0.019**",
+   "page": 6,
+   "text_quote": "We detect only a 2% lower acceptance rate for senior programmers.",
+   "text_page": 4,
+   "check": "page",
+   "text_check": "page"
+  },
+  {
+   "estimate_id": "E11.2",
+   "estimand_id": "E11",
+   "role": "supporting",
+   "why_role": "Added task complexity dummy.",
+   "source": {
+    "exhibit": "Table 3",
+    "panel": null,
+    "column": "(II)",
+    "row": "Senior programmer (0/1)",
+    "page": 6
+   },
+   "specification": "Regression of acceptance rate on senior dummy and complex tasks",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 561320,
+   "effect_reported": "– 0.019**",
+   "effect_value": -0.019,
+   "effect_type": "regression_coefficient",
+   "effect_units": null,
+   "se": 0.007,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "**",
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "not_applicable",
+   "effect_type_proposed": null,
+   "cell_as_printed": "– 0.019**",
+   "se_cell_as_printed": "(0.007)",
+   "sign_as_printed": null,
+   "quote": "Senior programmer (0/1)  – 0.019**",
+   "page": 6,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "E12.1",
+   "estimand_id": "E12",
+   "role": "main",
+   "why_role": "Column focusing on senior programmer classification.",
+   "source": {
+    "exhibit": "Table 4",
+    "panel": null,
+    "column": "(I)",
+    "row": "Complex tasks 2",
+    "page": 6
+   },
+   "specification": "Regression of reading time on complex tasks and senior dummy",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 561320,
+   "effect_reported": "-50.60",
+   "effect_value": -50.6,
+   "effect_type": "regression_coefficient",
+   "effect_units": "milliseconds per line",
+   "se": 61.3,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "not_applicable",
+   "effect_type_proposed": null,
+   "cell_as_printed": "-50.60",
+   "se_cell_as_printed": "(61.30)",
+   "sign_as_printed": null,
+   "quote": "Complex tasks 2 -50.60",
+   "page": 6,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "E12.2",
+   "estimand_id": "E12",
+   "role": "supporting",
+   "why_role": "Column using continuous working years classification.",
+   "source": {
+    "exhibit": "Table 4",
+    "panel": null,
+    "column": "(II)",
+    "row": "Complex tasks 2",
+    "page": 6
+   },
+   "specification": "Regression of reading time on complex tasks and working years",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 561320,
+   "effect_reported": "-49.30",
+   "effect_value": -49.3,
+   "effect_type": "regression_coefficient",
+   "effect_units": "milliseconds per line",
+   "se": 61.36,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "not_applicable",
+   "effect_type_proposed": null,
+   "cell_as_printed": "-49.30",
+   "se_cell_as_printed": "(61.36)",
+   "sign_as_printed": null,
+   "quote": "Complex tasks 2  -49.30",
+   "page": 6,
+   "text_quote": null,
+   "text_page": null,
+   "check": "table_cells"
+  },
+  {
+   "estimate_id": "E13.1",
+   "estimand_id": "E13",
+   "role": "main",
+   "why_role": "Only specification testing senior dummy on reading time.",
+   "source": {
+    "exhibit": "Table 4",
+    "panel": null,
+    "column": "(I)",
+    "row": "Senior programmer (0/1)",
+    "page": 6
+   },
+   "specification": "Regression of reading time on senior dummy",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 561320,
+   "effect_reported": "38.82",
+   "effect_value": 38.82,
+   "effect_type": "regression_coefficient",
+   "effect_units": "milliseconds per line",
+   "se": 180.59,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "not_applicable",
+   "effect_type_proposed": null,
+   "cell_as_printed": "38.82",
+   "se_cell_as_printed": "(180.59)",
+   "sign_as_printed": null,
+   "quote": "Senior programmer (0/1) 38.82",
+   "page": 6,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "E14.1",
+   "estimand_id": "E14",
+   "role": "main",
+   "why_role": "Only specification testing continuous working years on reading time.",
+   "source": {
+    "exhibit": "Table 4",
+    "panel": null,
+    "column": "(II)",
+    "row": "Number of working years",
+    "page": 6
+   },
+   "specification": "Regression of reading time on working years",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 561320,
+   "effect_reported": "-39.85",
+   "effect_value": -39.85,
+   "effect_type": "regression_coefficient",
+   "effect_units": "milliseconds per line",
+   "se": 63.06,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "not_applicable",
+   "effect_type_proposed": null,
+   "cell_as_printed": "-39.85",
+   "se_cell_as_printed": "(63.06)",
+   "sign_as_printed": null,
+   "quote": "Number of working years  -39.85",
+   "page": 6,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "E15.1",
+   "estimand_id": "E15",
+   "role": "main",
+   "why_role": "Model 2 standalone effect in the acceptance regression model.",
+   "source": {
+    "exhibit": "Table 5",
+    "panel": "Panel A: Model version",
+    "column": "Dependent variable: Acceptance rate",
+    "row": "Model version 2",
+    "page": 7
+   },
+   "specification": "Regression of acceptance rate on model version, senior dummy, and interaction",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 816710,
+   "effect_reported": "0.0101***",
+   "effect_value": 0.0101,
+   "effect_type": "regression_coefficient",
+   "effect_units": null,
+   "se": 0.00168,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "***",
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "not_applicable",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.0101***",
+   "se_cell_as_printed": "(0.00168)",
+   "sign_as_printed": null,
+   "quote": "Model version 2 0.0101***",
+   "page": 7,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "E16.1",
+   "estimand_id": "E16",
+   "role": "main",
+   "why_role": "Model 3 standalone effect.",
+   "source": {
+    "exhibit": "Table 5",
+    "panel": "Panel A: Model version",
+    "column": "Dependent variable: Acceptance rate",
+    "row": "Model version 3",
+    "page": 7
+   },
+   "specification": "Regression of acceptance rate on model version, senior dummy, and interaction",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 816710,
+   "effect_reported": "0.0331***",
+   "effect_value": 0.0331,
+   "effect_type": "regression_coefficient",
+   "effect_units": null,
+   "se": 0.00149,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "***",
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "not_applicable",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.0331***",
+   "se_cell_as_printed": "(0.00149)",
+   "sign_as_printed": null,
+   "quote": "Model version 3 0.0331***",
+   "page": 7,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "E17.1",
+   "estimand_id": "E17",
+   "role": "main",
+   "why_role": "The interaction component.",
+   "source": {
+    "exhibit": "Table 5",
+    "panel": "Panel A: Model version",
+    "column": "Dependent variable: Acceptance rate",
+    "row": "Model version 2 * Senior programmer (0/1)",
+    "page": 7
+   },
+   "specification": "Interaction term for model version 2 and senior dummy",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 816710,
+   "effect_reported": "– 0.00569**",
+   "effect_value": -0.00569,
+   "effect_type": "interaction",
+   "effect_units": null,
+   "se": 0.00239,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "**",
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "not_applicable",
+   "effect_type_proposed": null,
+   "cell_as_printed": "– 0.00569**",
+   "se_cell_as_printed": "(0.00239)",
+   "sign_as_printed": null,
+   "quote": "Model version 2 * Senior programmer (0/1) – 0.00569**",
+   "page": 7,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "E18.1",
+   "estimand_id": "E18",
+   "role": "main",
+   "why_role": "The interaction component.",
+   "source": {
+    "exhibit": "Table 5",
+    "panel": "Panel A: Model version",
+    "column": "Dependent variable: Acceptance rate",
+    "row": "Model version 3 * Senior programmer (0/1)",
+    "page": 7
+   },
+   "specification": "Interaction term for model version 3 and senior dummy",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 816710,
+   "effect_reported": "– 0.0138***",
+   "effect_value": -0.0138,
+   "effect_type": "interaction",
+   "effect_units": null,
+   "se": 0.00214,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "***",
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "not_applicable",
+   "effect_type_proposed": null,
+   "cell_as_printed": "– 0.0138***",
+   "se_cell_as_printed": "(0.00214)",
+   "sign_as_printed": null,
+   "quote": "Model version 3 * Senior programmer (0/1) – 0.0138***",
+   "page": 7,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "E19.1",
+   "estimand_id": "E19",
+   "role": "main",
+   "why_role": "UI version 2 standalone effect.",
+   "source": {
+    "exhibit": "Table 5",
+    "panel": "Panel B: User interface",
+    "column": "Dependent variable: Acceptance rate",
+    "row": "User interface version 2",
+    "page": 7
+   },
+   "specification": "Regression of acceptance rate on UI version, senior dummy, and interaction",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 541082,
+   "effect_reported": "0.0865***",
+   "effect_value": 0.0865,
+   "effect_type": "regression_coefficient",
+   "effect_units": null,
+   "se": 0.00317,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "***",
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "not_applicable",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.0865***",
+   "se_cell_as_printed": "(0.00317)",
+   "sign_as_printed": null,
+   "quote": "User interface version 2 0.0865***",
+   "page": 7,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "E20.1",
+   "estimand_id": "E20",
+   "role": "main",
+   "why_role": "UI version 3 standalone effect.",
+   "source": {
+    "exhibit": "Table 5",
+    "panel": "Panel B: User interface",
+    "column": "Dependent variable: Acceptance rate",
+    "row": "User interface version 3",
+    "page": 7
+   },
+   "specification": "Regression of acceptance rate on UI version, senior dummy, and interaction",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 541082,
+   "effect_reported": "0.0675***",
+   "effect_value": 0.0675,
+   "effect_type": "regression_coefficient",
+   "effect_units": null,
+   "se": 0.00298,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "***",
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "not_applicable",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.0675***",
+   "se_cell_as_printed": "(0.00298)",
+   "sign_as_printed": null,
+   "quote": "User interface version 3 0.0675***",
+   "page": 7,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "E21.1",
+   "estimand_id": "E21",
+   "role": "main",
+   "why_role": "UI version 4 standalone effect.",
+   "source": {
+    "exhibit": "Table 5",
+    "panel": "Panel B: User interface",
+    "column": "Dependent variable: Acceptance rate",
+    "row": "User interface version 4",
+    "page": 7
+   },
+   "specification": "Regression of acceptance rate on UI version, senior dummy, and interaction",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 541082,
+   "effect_reported": "0.101***",
+   "effect_value": 0.101,
+   "effect_type": "regression_coefficient",
+   "effect_units": null,
+   "se": 0.00302,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "***",
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "not_applicable",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.101***",
+   "se_cell_as_printed": "(0.00302)",
+   "sign_as_printed": null,
+   "quote": "User interface version 4 0.101***",
+   "page": 7,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "E22.1",
+   "estimand_id": "E22",
+   "role": "main",
+   "why_role": "Interaction component for UI version 2.",
+   "source": {
+    "exhibit": "Table 5",
+    "panel": "Panel B: User interface",
+    "column": "Dependent variable: Acceptance rate",
+    "row": "User interface version 2 * Senior programmer (0/1)",
+    "page": 7
+   },
+   "specification": "Interaction term for UI version 2 and senior dummy",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 541082,
+   "effect_reported": "– 0.0188***",
+   "effect_value": -0.0188,
+   "effect_type": "interaction",
+   "effect_units": null,
+   "se": 0.00447,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "***",
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "not_applicable",
+   "effect_type_proposed": null,
+   "cell_as_printed": "– 0.0188***",
+   "se_cell_as_printed": "(0.00447)",
+   "sign_as_printed": null,
+   "quote": "User interface version 2 * Senior programmer (0/1) – 0.0188***",
+   "page": 7,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "E23.1",
+   "estimand_id": "E23",
+   "role": "main",
+   "why_role": "Interaction component for UI version 3.",
+   "source": {
+    "exhibit": "Table 5",
+    "panel": "Panel B: User interface",
+    "column": "Dependent variable: Acceptance rate",
+    "row": "User interface version 3 * Senior programmer (0/1)",
+    "page": 7
+   },
+   "specification": "Interaction term for UI version 3 and senior dummy",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 541082,
+   "effect_reported": "– 0.00783*",
+   "effect_value": -0.00783,
+   "effect_type": "interaction",
+   "effect_units": null,
+   "se": 0.00411,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "*",
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "not_applicable",
+   "effect_type_proposed": null,
+   "cell_as_printed": "– 0.00783*",
+   "se_cell_as_printed": "(0.00411)",
+   "sign_as_printed": null,
+   "quote": "User interface version 3 * Senior programmer (0/1) – 0.00783*",
+   "page": 7,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "E24.1",
+   "estimand_id": "E24",
+   "role": "main",
+   "why_role": "Interaction component for UI version 4.",
+   "source": {
+    "exhibit": "Table 5",
+    "panel": "Panel B: User interface",
+    "column": "Dependent variable: Acceptance rate",
+    "row": "User interface version 4 * Senior programmer (0/1)",
+    "page": 7
+   },
+   "specification": "Interaction term for UI version 4 and senior dummy",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 541082,
+   "effect_reported": "– 0.00975**",
+   "effect_value": -0.00975,
+   "effect_type": "interaction",
+   "effect_units": null,
+   "se": 0.00421,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "**",
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "not_applicable",
+   "effect_type_proposed": null,
+   "cell_as_printed": "– 0.00975**",
+   "se_cell_as_printed": "(0.00421)",
+   "sign_as_printed": null,
+   "quote": "User interface version 4 * Senior programmer (0/1) – 0.00975**",
+   "page": 7,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "E25.1",
+   "estimand_id": "E25",
+   "role": "main",
+   "why_role": "Log-linear model is featured in text as the main robust alternative metrics model.",
+   "source": {
+    "exhibit": "Table 7",
+    "panel": null,
+    "column": "Log-linear model: Tasks",
+    "row": "Post*Treat",
+    "page": 8
+   },
+   "specification": "Log-linear diff-in-diff for tasks with fixed effects",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 8911,
+   "effect_reported": "0.220***",
+   "effect_value": 0.22,
+   "effect_type": "difference_in_differences",
+   "effect_units": "log points",
+   "se": 0.043,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "***",
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.220***",
+   "se_cell_as_printed": "(0.043)",
+   "sign_as_printed": "effect_of_ai",
+   "quote": "Post*Treat  0.220***",
+   "page": 8,
+   "text_quote": "The log-linear estimates indicate that CodeFuse increased tasks completed and pull code lines requested by approximately 22%",
+   "text_page": 8,
+   "check": "table_cells",
+   "text_check": "page"
+  },
+  {
+   "estimate_id": "E25.2",
+   "estimand_id": "E25",
+   "role": "robustness",
+   "why_role": "Poisson model is presented as a robustness verification for the same alternative outcome.",
+   "source": {
+    "exhibit": "Table 7",
+    "panel": null,
+    "column": "Poisson: Tasks",
+    "row": "Post*Treat",
+    "page": 8
+   },
+   "specification": "Poisson diff-in-diff for tasks with fixed effects",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 7511,
+   "effect_reported": "0.125*",
+   "effect_value": 0.125,
+   "effect_type": "difference_in_differences",
+   "effect_units": "log points",
+   "se": 0.05,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "*",
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.125*",
+   "se_cell_as_printed": "(0.050)",
+   "sign_as_printed": "effect_of_ai",
+   "quote": "Post*Treat     0.125*",
+   "page": 8,
+   "text_quote": "The Poisson model yields qualitatively similar results, with estimated increases of 13%",
+   "text_page": 8,
+   "check": "table_cells",
+   "text_check": "page"
+  },
+  {
+   "estimate_id": "E26.1",
+   "estimand_id": "E26",
+   "role": "main",
+   "why_role": "Log-linear model is the primary framework discussed.",
+   "source": {
+    "exhibit": "Table 7",
+    "panel": null,
+    "column": "Log-linear model: Pull code lines requested",
+    "row": "Post*Treat",
+    "page": 8
+   },
+   "specification": "Log-linear diff-in-diff for pull code lines requested",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 9611,
+   "effect_reported": "0.225***",
+   "effect_value": 0.225,
+   "effect_type": "difference_in_differences",
+   "effect_units": "log points",
+   "se": 0.051,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "***",
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.225***",
+   "se_cell_as_printed": "(0.051)",
+   "sign_as_printed": "effect_of_ai",
+   "quote": "Post*Treat   0.225***",
+   "page": 8,
+   "text_quote": "and pull code lines requested by approximately 22%",
+   "text_page": 8,
+   "check": "table_cells",
+   "text_check": "page"
+  },
+  {
+   "estimate_id": "E26.2",
+   "estimand_id": "E26",
+   "role": "robustness",
+   "why_role": "Poisson model check.",
+   "source": {
+    "exhibit": "Table 7",
+    "panel": null,
+    "column": "Poisson: Pull code lines requested",
+    "row": "Post*Treat",
+    "page": 8
+   },
+   "specification": "Poisson diff-in-diff for pull code lines requested",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 9548,
+   "effect_reported": "0.162**",
+   "effect_value": 0.162,
+   "effect_type": "difference_in_differences",
+   "effect_units": "log points",
+   "se": 0.044,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "**",
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.162**",
+   "se_cell_as_printed": "(0.044)",
+   "sign_as_printed": "effect_of_ai",
+   "quote": "Post*Treat      0.162**",
+   "page": 8,
+   "text_quote": "18%, and 20%, respectively",
+   "text_page": 8,
+   "check": "table_cells",
+   "text_check": "page"
+  },
+  {
+   "estimate_id": "E27.1",
+   "estimand_id": "E27",
+   "role": "main",
+   "why_role": "Main specification.",
+   "source": {
+    "exhibit": "Table 7",
+    "panel": null,
+    "column": "Log-linear model: Commit code lines requested",
+    "row": "Post*Treat",
+    "page": 8
+   },
+   "specification": "Log-linear diff-in-diff for commit code lines requested",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 9807,
+   "effect_reported": "0.423***",
+   "effect_value": 0.423,
+   "effect_type": "difference_in_differences",
+   "effect_units": "log points",
+   "se": 0.043,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "***",
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.423***",
+   "se_cell_as_printed": "(0.043)",
+   "sign_as_printed": "effect_of_ai",
+   "quote": "Post*Treat    0.423***",
+   "page": 8,
+   "text_quote": "and commit code lines requested by 42%",
+   "text_page": 8,
+   "check": "table_cells",
+   "text_check": "page"
+  },
+  {
+   "estimate_id": "E27.2",
+   "estimand_id": "E27",
+   "role": "robustness",
+   "why_role": "Poisson model check.",
+   "source": {
+    "exhibit": "Table 7",
+    "panel": null,
+    "column": "Poisson: Commit code lines requested",
+    "row": "Post*Treat",
+    "page": 8
+   },
+   "specification": "Poisson diff-in-diff for commit code lines requested",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 9954,
+   "effect_reported": "0.186***",
+   "effect_value": 0.186,
+   "effect_type": "difference_in_differences",
+   "effect_units": "log points",
+   "se": 0.04,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "***",
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.186***",
+   "se_cell_as_printed": "(0.040)",
+   "sign_as_printed": "effect_of_ai",
+   "quote": "Post*Treat       0.186***",
+   "page": 8,
+   "text_quote": "and 20%, respectively",
+   "text_page": 8,
+   "check": "table_cells",
+   "text_check": "page"
+  },
+  {
+   "estimate_id": "E28.1",
+   "estimand_id": "E28",
+   "role": "main",
+   "why_role": "Descriptive survey mean level for all sample.",
+   "source": {
+    "exhibit": "Table 6",
+    "panel": "Panel A: Satisfaction with CodeFuse (1   7) 1",
+    "column": "All sample",
+    "row": null,
+    "page": 7
+   },
+   "specification": "Survey unweighted mean",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": 5.74,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": null,
+   "effect_units": null,
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "not_applicable",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "quote": "5.74",
+   "page": 7,
+   "text_quote": null,
+   "text_page": null,
+   "check": "empty"
+  },
+  {
+   "estimate_id": "E29.1",
+   "estimand_id": "E29",
+   "role": "main",
+   "why_role": "Descriptive survey mean level for senior programmers.",
+   "source": {
+    "exhibit": "Table 6",
+    "panel": "Panel A: Satisfaction with CodeFuse (1   7) 1",
+    "column": "Senior programmers",
+    "row": null,
+    "page": 7
+   },
+   "specification": "Survey unweighted mean",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": 5.72,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": null,
+   "effect_units": null,
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "not_applicable",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "quote": "5.72",
+   "page": 7,
+   "text_quote": "Senior programmers reported only a slightly lower satisfaction level (5.72)",
+   "text_page": 6,
+   "check": "empty",
+   "text_check": "page"
+  },
+  {
+   "estimate_id": "E30.1",
+   "estimand_id": "E30",
+   "role": "main",
+   "why_role": "Descriptive survey mean level for junior programmers.",
+   "source": {
+    "exhibit": "Table 6",
+    "panel": "Panel A: Satisfaction with CodeFuse (1   7) 1",
+    "column": "Junior programmers",
+    "row": null,
+    "page": 7
+   },
+   "specification": "Survey unweighted mean",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": 5.77,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": null,
+   "effect_units": null,
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "not_applicable",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "quote": "5.77",
+   "page": 7,
+   "text_quote": "compared to junior programmers (5.77).",
+   "text_page": 6,
+   "check": "empty",
+   "text_check": "page"
+  },
+  {
+   "estimate_id": "E31.1",
+   "estimand_id": "E31",
+   "role": "main",
+   "why_role": "Survey outcome on self-reported generated code contribution.",
+   "source": {
+    "exhibit": "Table 6",
+    "panel": "Panel B: Code directly contributed by CodeFuse (%) 2",
+    "column": "All sample",
+    "row": null,
+    "page": 7
+   },
+   "specification": "Survey unweighted mean",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": 17.83,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": null,
+   "effect_units": null,
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "not_applicable",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "quote": "17.83",
+   "page": 7,
+   "text_quote": "On average, programmers reported that 17.8% of their code was produced by the tool.",
+   "text_page": 7,
+   "check": "empty",
+   "text_check": "other_page"
+  },
+  {
+   "estimate_id": "E32.1",
+   "estimand_id": "E32",
+   "role": "main",
+   "why_role": "Survey outcome on self-reported generated code contribution for seniors.",
+   "source": {
+    "exhibit": "Table 6",
+    "panel": "Panel B: Code directly contributed by CodeFuse (%) 2",
+    "column": "Senior programmers",
+    "row": null,
+    "page": 7
+   },
+   "specification": "Survey unweighted mean",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": 16.91,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": null,
+   "effect_units": null,
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "not_applicable",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "quote": "16.91",
+   "page": 7,
+   "text_quote": "Specifically, the figure was 16.9% for senior programmers",
+   "text_page": 7,
+   "check": "empty",
+   "text_check": "other_page"
+  },
+  {
+   "estimate_id": "E33.1",
+   "estimand_id": "E33",
+   "role": "main",
+   "why_role": "Survey outcome on self-reported generated code contribution for juniors.",
+   "source": {
+    "exhibit": "Table 6",
+    "panel": "Panel B: Code directly contributed by CodeFuse (%) 2",
+    "column": "Junior programmers",
+    "row": null,
+    "page": 7
+   },
+   "specification": "Survey unweighted mean",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": 18.71,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": null,
+   "effect_units": null,
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "not_applicable",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "quote": "18.71",
+   "page": 7,
+   "text_quote": "and 18.7% for junior programmers.",
+   "text_page": 7,
+   "check": "empty",
+   "text_check": "other_page"
+  },
+  {
+   "estimate_id": "E34.1",
+   "estimand_id": "E34",
+   "role": "main",
+   "why_role": "First row item for perceived usefulness scale.",
+   "source": {
+    "exhibit": "Table 6",
+    "panel": "Panel C: Perceived usefulness of CodeFuse by task (%) 3",
+    "column": "All sample",
+    "row": "Handle simple programming tasks",
+    "page": 7
+   },
+   "specification": "Survey unweighted mean proportion",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": 56.21,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": null,
+   "effect_units": null,
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "not_applicable",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "quote": "Handle simple programming tasks 57.74 54.12 56.21",
+   "page": 7,
+   "text_quote": "The results indicate that the majority of respondents found CodeFuse most helpful for handling simple programming tasks (56%)",
+   "text_page": 7,
+   "check": "page",
+   "text_check": "page"
+  },
+  {
+   "estimate_id": "E35.1",
+   "estimand_id": "E35",
+   "role": "main",
+   "why_role": "First row item for perceived usefulness scale, senior sample.",
+   "source": {
+    "exhibit": "Table 6",
+    "panel": "Panel C: Perceived usefulness of CodeFuse by task (%) 3",
+    "column": "Senior programmers",
+    "row": "Handle simple programming tasks",
+    "page": 7
+   },
+   "specification": "Survey unweighted mean proportion",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": 57.74,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": null,
+   "effect_units": null,
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "not_applicable",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "quote": "Handle simple programming tasks 57.74",
+   "page": 7,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "E36.1",
+   "estimand_id": "E36",
+   "role": "main",
+   "why_role": "First row item for perceived usefulness scale, junior sample.",
+   "source": {
+    "exhibit": "Table 6",
+    "panel": "Panel C: Perceived usefulness of CodeFuse by task (%) 3",
+    "column": "Junior programmers",
+    "row": "Handle simple programming tasks",
+    "page": 7
+   },
+   "specification": "Survey unweighted mean proportion",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": 54.12,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": null,
+   "effect_units": null,
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "not_applicable",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "quote": "Handle simple programming tasks 57.74 54.12",
+   "page": 7,
+   "text_quote": null,
+   "text_page": null,
+   "model_quote": "Handle simple programming tasks  54.12",
+   "check": "snapped"
+  }
+ ],
+ "units": [
+  {
+   "id": "U1",
+   "task": "T1",
+   "category": "productivity_time",
+   "arm_pairs": [
+    [
+     "T1",
+     "C"
+    ]
+   ],
+   "outcomes": [
+    "O1",
+    "O2",
+    "O3",
+    "O7",
+    "O8",
+    "O9",
+    "O10"
+   ],
+   "estimands": [
+    "E1",
+    "E2",
+    "E3",
+    "E4",
+    "E5",
+    "E12",
+    "E13",
+    "E14",
+    "E25",
+    "E26",
+    "E27"
+   ],
+   "estimates": [
+    "E1.1",
+    "E1.2",
+    "E1.3",
+    "E2.1",
+    "E12.1",
+    "E12.2",
+    "E13.1",
+    "E14.1",
+    "E25.1",
+    "E25.2",
+    "E26.1",
+    "E26.2",
+    "E27.1",
+    "E27.2"
+   ],
+   "attributes": {
+    "level": "individual",
+    "unit_size": null,
+    "level_quote": "We identified employees who used CodeFuse as the treatment group and paired them with comparable employees in the control group to assess the impact of AI on their productivity.",
+    "level_page": 2,
+    "level_check": "page",
+    "study_unit_of_analysis": "individual",
+    "measured_on": [
+     "worker"
+    ],
+    "estimand_types": [
+     "None"
+    ],
+    "contrast_types": [
+     "ai_vs_no_ai"
+    ],
+    "cluster_levels": [],
+    "arms": [
+     {
+      "arm_id": "C",
+      "label": "Control group",
+      "is_reference": true,
+      "ai_model": null,
+      "ai_role": "none",
+      "is_agentic": null,
+      "ai_measure": null,
+      "sample_population_type": "professionals_in_domain",
+      "sample_expertise": "expert",
+      "sample_population": "programmers working in other departments",
+      "n_arm": 884
+     },
+     {
+      "arm_id": "T1",
+      "label": "Treatment group",
+      "is_reference": false,
+      "ai_model": "CodeFuse",
+      "ai_role": "open_ended_assistance",
+      "is_agentic": false,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "professionals_in_domain",
+      "sample_expertise": "expert",
+      "sample_population": "programmers, belonging to two specific departments",
+      "n_arm": 335
+     }
+    ]
+   }
+  },
+  {
+   "id": "U2",
+   "task": "T1",
+   "category": "adoption_usage",
+   "arm_pairs": [
+    [
+     "T1",
+     "C"
+    ],
+    [
+     "T2",
+     "C2"
+    ],
+    [
+     "T3",
+     "C2"
+    ],
+    [
+     "T4",
+     "C3"
+    ],
+    [
+     "T5",
+     "C3"
+    ],
+    [
+     "T6",
+     "C3"
+    ]
+   ],
+   "outcomes": [
+    "O4",
+    "O5",
+    "O6",
+    "O12"
+   ],
+   "estimands": [
+    "E6",
+    "E7",
+    "E8",
+    "E9",
+    "E10",
+    "E11",
+    "E15",
+    "E16",
+    "E17",
+    "E18",
+    "E19",
+    "E20",
+    "E21",
+    "E22",
+    "E23",
+    "E24",
+    "E31",
+    "E32",
+    "E33"
+   ],
+   "estimates": [
+    "E6.1",
+    "E7.1",
+    "E9.1",
+    "E9.2",
+    "E10.1",
+    "E10.2",
+    "E10.3",
+    "E11.1",
+    "E11.2",
+    "E15.1",
+    "E16.1",
+    "E17.1",
+    "E18.1",
+    "E19.1",
+    "E20.1",
+    "E21.1",
+    "E22.1",
+    "E23.1",
+    "E24.1",
+    "E31.1",
+    "E32.1",
+    "E33.1"
+   ],
+   "attributes": {
+    "level": "individual",
+    "unit_size": null,
+    "level_quote": "We identified employees who used CodeFuse as the treatment group and paired them with comparable employees in the control group to assess the impact of AI on their productivity.",
+    "level_page": 2,
+    "level_check": "page",
+    "study_unit_of_analysis": "individual",
+    "measured_on": [
+     "worker"
+    ],
+    "estimand_types": [
+     "None"
+    ],
+    "contrast_types": [
+     "ai_variant",
+     "ai_vs_no_ai",
+     "interaction"
+    ],
+    "cluster_levels": [],
+    "arms": [
+     {
+      "arm_id": "C",
+      "label": "Control group",
+      "is_reference": true,
+      "ai_model": null,
+      "ai_role": "none",
+      "is_agentic": null,
+      "ai_measure": null,
+      "sample_population_type": "professionals_in_domain",
+      "sample_expertise": "expert",
+      "sample_population": "programmers working in other departments",
+      "n_arm": 884
+     },
+     {
+      "arm_id": "C2",
+      "label": "Model version 1",
+      "is_reference": true,
+      "ai_model": "CodeFuse Model Version 1",
+      "ai_role": "open_ended_assistance",
+      "is_agentic": false,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "professionals_in_domain",
+      "sample_expertise": "expert",
+      "sample_population": "programmers",
+      "n_arm": null
+     },
+     {
+      "arm_id": "C3",
+      "label": "User interface version 1",
+      "is_reference": true,
+      "ai_model": "CodeFuse",
+      "ai_role": "open_ended_assistance",
+      "is_agentic": false,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "professionals_in_domain",
+      "sample_expertise": "expert",
+      "sample_population": "programmers",
+      "n_arm": null
+     },
+     {
+      "arm_id": "T1",
+      "label": "Treatment group",
+      "is_reference": false,
+      "ai_model": "CodeFuse",
+      "ai_role": "open_ended_assistance",
+      "is_agentic": false,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "professionals_in_domain",
+      "sample_expertise": "expert",
+      "sample_population": "programmers, belonging to two specific departments",
+      "n_arm": 335
+     },
+     {
+      "arm_id": "T2",
+      "label": "Model version 2",
+      "is_reference": false,
+      "ai_model": "CodeFuse Model Version 2",
+      "ai_role": "open_ended_assistance",
+      "is_agentic": false,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "professionals_in_domain",
+      "sample_expertise": "expert",
+      "sample_population": "programmers",
+      "n_arm": null
+     },
+     {
+      "arm_id": "T3",
+      "label": "Model version 3",
+      "is_reference": false,
+      "ai_model": "CodeFuse Model Version 3",
+      "ai_role": "open_ended_assistance",
+      "is_agentic": false,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "professionals_in_domain",
+      "sample_expertise": "expert",
+      "sample_population": "programmers",
+      "n_arm": null
+     },
+     {
+      "arm_id": "T4",
+      "label": "User interface version 2",
+      "is_reference": false,
+      "ai_model": "CodeFuse",
+      "ai_role": "open_ended_assistance",
+      "is_agentic": false,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "professionals_in_domain",
+      "sample_expertise": "expert",
+      "sample_population": "programmers",
+      "n_arm": null
+     },
+     {
+      "arm_id": "T5",
+      "label": "User interface version 3",
+      "is_reference": false,
+      "ai_model": "CodeFuse",
+      "ai_role": "open_ended_assistance",
+      "is_agentic": false,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "professionals_in_domain",
+      "sample_expertise": "expert",
+      "sample_population": "programmers",
+      "n_arm": null
+     },
+     {
+      "arm_id": "T6",
+      "label": "User interface version 4",
+      "is_reference": false,
+      "ai_model": "CodeFuse",
+      "ai_role": "open_ended_assistance",
+      "is_agentic": false,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "professionals_in_domain",
+      "sample_expertise": "expert",
+      "sample_population": "programmers",
+      "n_arm": null
+     }
+    ]
+   }
+  },
+  {
+   "id": "U3",
+   "task": "T1",
+   "category": "secondary_outcome",
+   "arm_pairs": [
+    [
+     "T1",
+     "C"
+    ]
+   ],
+   "outcomes": [
+    "O11",
+    "O13"
+   ],
+   "estimands": [
+    "E28",
+    "E29",
+    "E30",
+    "E34",
+    "E35",
+    "E36"
+   ],
+   "estimates": [
+    "E28.1",
+    "E29.1",
+    "E30.1",
+    "E34.1",
+    "E35.1",
+    "E36.1"
+   ],
+   "attributes": {
+    "level": "individual",
+    "unit_size": null,
+    "level_quote": "We identified employees who used CodeFuse as the treatment group and paired them with comparable employees in the control group to assess the impact of AI on their productivity.",
+    "level_page": 2,
+    "level_check": "page",
+    "study_unit_of_analysis": "individual",
+    "measured_on": [
+     "worker"
+    ],
+    "estimand_types": [
+     "None"
+    ],
+    "contrast_types": [
+     "ai_vs_no_ai"
+    ],
+    "cluster_levels": [],
+    "arms": [
+     {
+      "arm_id": "C",
+      "label": "Control group",
+      "is_reference": true,
+      "ai_model": null,
+      "ai_role": "none",
+      "is_agentic": null,
+      "ai_measure": null,
+      "sample_population_type": "professionals_in_domain",
+      "sample_expertise": "expert",
+      "sample_population": "programmers working in other departments",
+      "n_arm": 884
+     },
+     {
+      "arm_id": "T1",
+      "label": "Treatment group",
+      "is_reference": false,
+      "ai_model": "CodeFuse",
+      "ai_role": "open_ended_assistance",
+      "is_agentic": false,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "professionals_in_domain",
+      "sample_expertise": "expert",
+      "sample_population": "programmers, belonging to two specific departments",
+      "n_arm": 335
+     }
+    ]
+   }
+  }
+ ],
+ "task_evidence": {
+  "T1": [
+   {
+    "chunk": "P7",
+    "page": 2,
+    "text": "that require cognitive abilities ( Brynjolfsson et al., 2025; Noy and Zhang, 2023; Peng et al., 2024 ). To study the impact of Gen AI on productivity, in this paper we leverage data from Ant Group, a major Chinese big tech. In September 2023, Ant Group unveiled CodeFuse, a large language model (LLM) designed to assist teams of software programmers with coding. Prior to its widespread release, for an initial six-week trial period this LLM was accessible only to a select group of programmers. Leveraging this event, we conduct a quasi experiment on these two groups of programmers.",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 98
+   },
+   {
+    "chunk": "P8",
+    "page": 2,
+    "text": "4 We identified employees who used CodeFuse as the treatment group and paired them with comparable employees in the control group to assess the impact of AI on their productivity. 5 The results suggest that LLMs can boost productivity for pro grammers. Comparing programmers with similar productivity levels and work experience who did and did not have access to the LLM shows a 55% increase in productivity (measured by the number of lines of code produced) on average. Roughly one third of this increase can be attributed to the code lines generated by the LLM directly, with the rest resulting from improvements in programmers’ coding efficiency else where (likely reflecting additional time available for other programming tasks).",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 117
+   },
+   {
+    "chunk": "P10",
+    "page": 2,
+    "text": "For the questions senior programmers did ask, the LLM was similarly useful for seniors and juniors. Because LLMs may inflate code volume without increasing task counts, we examine three alternative metrics that better capture goal- oriented output: tasks completed; lines pulled from remote re positories (reflecting the integration of collaborators’ code and not directly driven by AI); and lines committed to the local repository (representing cleaned and consolidated work after editing, thereby mitigating concerns related to overgeneration). Estimating CodeFuse’s effect using both log-linear and Poisson models, we find consistent gains: roughly 22% for tasks completed and lines pulled, and 42% for lines committed in the log-linear model; and about 13%, 18%, and 20%, respectively in the Poisson model.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "interdependence",
+     "resources_context"
+    ],
+    "words": 118
+   },
+   {
+    "chunk": "P16",
+    "page": 2,
+    "text": "An ex-post survey supports and validates our findings. Structure of the quasi-experiment We conducted a controlled experiment to measure the productivity impact of using CodeFuse, an LLM introduced to assist with coding specific programmer teams. The experiment was conducted for a total of 12 weeks. It began on Monday September 4th, 2023, and ended on Friday November 24th 2023, right before CodeFuse became generally available to all programmers. For the experiment, we considered a random sample of 1219 programmers. A treatment group of 335 pro grammers, belonging to two specific departments, was informed and received precise instructions about the new LLM from September 4th, 2023 to October 14th and started to use the CodeFuse during this period.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "resources_context"
+    ],
+    "words": 117
+   },
+   {
+    "chunk": "P17",
+    "page": 2,
+    "text": "At the same time, we also analysed a control group of 884 programmers working in other departments who were not informed about the intro duction of CodeFuse. The treatment group and the control group were composed of pro grammers with a similar level of ex-ante experience and productivity. Table 1 presents the summary statistics of the treatment group (panel A), the control group (panel B), and the whole sample (panel C). Pro grammer characteristics that are time-invariant were recorded at the beginning of September, before the introduction of CodeFuse, and are very similar when comparing the two groups.",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 98
+   },
+   {
+    "chunk": "P18",
+    "page": 2,
+    "text": "We consider four levels of professionals, from P5, at the first stage of their career, to P8, who are the most experienced programmers in our sample. The two groups are 4 A quasi-experiment refers to a research design used to estimate the causal impact of an intervention in the absence of random assignment. Instead, it relies on observational data and appropriate statistical techniques—such as matching and fixed effects—to approximate causal inference (see Angrist and Pischke, 2009 ). 5 This study was remotely conducted in the Ant Open Research Laboratory ( https://www.deor.org.cn/labstore/laboratory ).",
+    "found": true,
+    "informs": [
+     "knowledge_education"
+    ],
+    "words": 92
+   },
+   {
+    "chunk": "P20",
+    "page": 3,
+    "text": "quite similar also in terms of years of experience. For example, senior programmers - those with more than one year of experience - repre sented 40% of the treatment group and 44% of the control group. At the bottom of Table 1 , we also report the productivity levels of the two groups before and after the introduction of the LLM. Data were collected every two weeks, for a total of 7 observations: the three two- week periods before the LLM became available, the two-week period of its introduction, and the three two-week periods after its release to the treated group.",
+    "found": true,
+    "informs": [
+     "knowledge_education",
+     "what_was_done"
+    ],
+    "words": 101
+   },
+   {
+    "chunk": "P22",
+    "page": 3,
+    "text": "This reduction was largely expected because of a one-week public holiday in China at the beginning of October. In relative terms, the overall increase in productivity of the treated group versus the control group was around 53%. We also had access to task-based data for each staff request to the LLM. Specifically, we could track whether each programmer in the treated group used CodeFuse, when they started using it, and qualitative indicators of their use. This aspect is crucial because the generative AI application proposes lines of code that a programmer can either accept or decline.",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 96
+   },
+   {
+    "chunk": "P30",
+    "page": 4,
+    "text": "we developed a complementary test by separating junior and senior programmers. Specifically, junior programmers have one year or less of work experience, while senior programmers have more than one year of experience. The results of this test, reported in Graph 2 , show that the positive effect of Gen AI on productivity is especially marked among entry-level or junior staff, with a 67% increase in code volume. In contrast, the impact on more senior employees is positive but not sta tistically significant. Comparing the number of requests and acceptance rate of LLM sugges tions by workers with different levels of experience sheds light on these differences.",
+    "found": true,
+    "informs": [
+     "knowledge_education"
+    ],
+    "words": 106
+   },
+   {
+    "chunk": "P35",
+    "page": 4,
+    "text": "However, conditional on consultation, se niors’ acceptance of the LLM’s suggestions is comparable to that of juniors. In Table 3 , we consider the evolution of the acceptance rates for different tasks, resulting in a larger number of observations compared to the previous regression. In columns (I) and (III), we consider all tasks separately, while in columns (II) and (IV), we include a specific dummy variable that takes the value of 1 for complex tasks and 0 otherwise. We define complex tasks as those requiring the writing of a complete pro gram paragraph rather than a one-line command.",
+    "found": true,
+    "informs": [
+     "goal_path_specification",
+     "what_was_done"
+    ],
+    "words": 98
+   },
+   {
+    "chunk": "P37",
+    "page": 4,
+    "text": "Acceptance rate analysis reveals minimal differences between junior and senior programmers. We detect only a 2% lower acceptance rate for senior programmers. Moreover, when we consider a more granular measure of work experience (number of working years), the difference is not statistically significant and the acceptance rate is similar, consistent with what we observed in the graphical analysis. The right-hand panel of Graph 3 reports the acceptance rates for simple and more creative tasks. Simple tasks (red histograms) refer to those that can be instructed with a one-line command, while complex tasks (blue histograms) require several lines of prompt commands and necessitate more creativity.",
+    "found": true,
+    "informs": [
+     "goal_path_specification",
+     "what_was_done"
+    ],
+    "words": 104
+   },
+   {
+    "chunk": "P45",
+    "page": 6,
+    "text": "Specifically, the model underwent three iterations (Model Version 1, 2, and 3), while the user interface evolved through four versions (UI Version 1 – 4). Higher version numbers correspond to newer releases, with improvements either in model quality or in user interface usability. As reported in Table 5 , upgrades in both the model and the user interface significantly increased the acceptance rate of CodeFuse- generated suggestions. Notably, enhancements to the user interface had a larger effect — particularly among junior programmers. This result suggests that improving user experience is at least as important as model refinement for increasing the effective adoption of generative AI tools in programming environments.",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 109
+   },
+   {
+    "chunk": "P46",
+    "page": 6,
+    "text": "These findings underscore the importance of human-computer interaction design in the deployment of LLMs: improving user interface design can be a highly effective lever for boosting productivity, especially for less experienced users. Survey results To validate whether the empirical results align with user experience, we conducted a survey among programmers who had used CodeFuse. The survey focused on user satisfaction and the tool ’ s contribution to programming tasks. We received responses from 459 programmers, including 265 senior and 194 junior developers. 9 The results are presented in Table 6 .",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 91
+   },
+   {
+    "chunk": "P54",
+    "page": 6,
+    "text": "9 In terms of functional roles, the distribution is as follows: 274 in backend development, 103 in frontend development, 12 in client-side development, 16 in algorithm engineering, 34 in test engineering, and 20 in other roles. This composition broadly reflects the structure of the wider developer population in the company, providing reassurance that the survey responses are reasonably representative of the broader group of CodeFuse users.",
+    "found": true,
+    "informs": [
+     "knowledge_education",
+     "what_was_done"
+    ],
+    "words": 66
+   },
+   {
+    "chunk": "P55",
+    "page": 7,
+    "text": "across specific programming tasks. In particular, respondents were asked to indicate whether they found CodeFuse helpful for various tasks. As the question format allowed multiple selections, total percentages exceed 100%. The results indicate that the majority of respondents found CodeFuse most helpful for handling simple programming tasks (56%) and for reading and understanding code (44%). In contrast, only 22% found it helpful for identifying and fixing bugs, and just 16% found it useful for supporting creative coding tasks. These findings suggest that CodeFuse is currently more effective for routine or well-defined programming tasks than for complex or creative activities.",
+    "found": true,
+    "informs": [
+     "goal_path_specification",
+     "what_was_done"
+    ],
+    "words": 99
+   },
+   {
+    "chunk": "P61",
+    "page": 7,
+    "text": "1 Satisfaction was rated on a scale from 1 (lowest) to 7 (highest). 2 The percentage of code directly contributed by CodeFuse refers to the share of code generated by the tool relative to the total code produced by the program mer. This part of the survey was conducted among 283 programmers (139 senior and 144 junior). 3 Respondents could select multiple tasks for which they found CodeFuse helpful; as a result, percentages are not mutually exclusive and may exceed 100%. 10 In our setting, a task is defined as the smallest executable, deliverable, and verifiable unit of work derived from a user story or bug, with a clearly defined scope, a single owner, an effort estimate, and explicit acceptance criteria ( Definition of Done ).",
+    "found": true,
+    "informs": [
+     "goal_path_specification",
+     "what_was_done"
+    ],
+    "words": 126
+   },
+   {
+    "chunk": "P62",
+    "page": 7,
+    "text": "For example, a user story such as “ Users can view order- tracking information in the app ” would typically be decomposed into distinct tasks covering front-end implementation, back-end API development, quality- assurance testing, and deployment configuration. A task is considered completed only once its Definition of Done is fully satisfied. While a task may correspond to a single pull request (PR), it may also span multiple PRs; conversely, a single PR may contribute to one or more tasks. Task completion and PR activity are therefore related but conceptually distinct measures of programmer output.",
+    "found": true,
+    "informs": [
+     "goal_path_specification",
+     "interdependence",
+     "what_was_done"
+    ],
+    "words": 94
+   },
+   {
+    "chunk": "P63",
+    "page": 8,
+    "text": "metric is not directly influenced by AI use, as it reflects code written by collaborators, not generated by the LLM. Commit code lines requested. This tracks the number of lines saved to the local repository (i.e., “ committed ” ), reflecting meaningful progress and organization of code over time. Developers often clean and consolidate code — including AI-generated content — before committing, thus this metric helps account for editing and filtering, addressing concerns about potential overgeneration by the LLM. We estimate the effect of CodeFuse on all three alternative measures using both log-linear and Poisson models.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "interdependence",
+     "resources_context"
+    ],
+    "words": 96
+   }
+  ]
+ },
+ "appendix": {
+  "in_pdf": false,
+  "referenced": false,
+  "pointers": []
+ },
+ "abstract": {
+  "source": "pool",
+  "how": "pdf abstract cut short at line 85 (2054 of 1286 characters)",
+  "page": 1,
+  "lines": [
+   27,
+   85
+  ],
+  "text": "This paper examines the impact of generative artificial intelligence (Gen AI) on labour productivity through a quasi-experiment involving software developers. In September 2023, Ant Group introduced CodeFuse, a large language model (LLM) designed to support coding tasks. While some programmer teams began using CodeFuse, others were not made aware of its release. Exploiting this natural variation in exposure, we identify comparable treatment and control groups of programmers to estimate the causal effect of Gen AI adoption on productivity. We find that the use of CodeFuse increases code output by over 50%. However, these productivity gains are statistically significant only among junior or entry-level staff; the impact on more senior developers is more limited. Importantly, most of the productivity gains stem not from the direct use of LLM-generated code, but from time savings that allow programmers to work more efficiently. Recognising that LLMs can inflate code volume, we assess robustness using alternative, task-based productivity measures and find a 22% increase in tasks completed. An ex-post survey of programmers supports these findings. © 2026 Elsevier B.V. All rights are reserved, including those for text and data mining, AI training, and similar technologies."
+ },
+ "abstract_sentences": [
+  {
+   "id": "A1",
+   "page": 1,
+   "text": "This paper examines the impact of generative artificial intelligence (Gen AI) on labour productivity through a quasi-experiment involving software developers.",
+   "kind": "other",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": "Classified as 'other' because it states the paper's overall goal, though it introduces the method (quasi-experiment).",
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A2",
+   "page": 1,
+   "text": "In September 2023, Ant Group introduced CodeFuse, a large language model (LLM) designed to support coding tasks.",
+   "kind": "background",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": "Excluded 2023 as it is a year/date rather than a quantity.",
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A3",
+   "page": 1,
+   "text": "While some programmer teams began using CodeFuse, others were not made aware of its release.",
+   "kind": "method",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A4",
+   "page": 1,
+   "text": "Exploiting this natural variation in exposure, we identify comparable treatment and control groups of programmers to estimate the causal effect of Gen AI adoption on productivity.",
+   "kind": "method",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A5",
+   "page": 1,
+   "text": "We find that the use of CodeFuse increases code output by over 50%.",
+   "kind": "result",
+   "numbers": [
+    "50%"
+   ],
+   "has_number": true,
+   "intro": [
+    {
+     "id": "I8",
+     "page": 2,
+     "text": "Comparing programmers with similar productivity levels and work experience who did and did not have access to the LLM shows a 55% increase in productivity (measured by the number of lines of code produced) on average."
+    },
+    {
+     "id": "I59",
+     "page": 3,
+     "text": "In relative terms, the overall increase in productivity of the treated group versus the control group was around 53%."
+    }
+   ],
+   "intro_has_number": true,
+   "note": null,
+   "estimate_ids": [
+    "E1.1"
+   ],
+   "coverage": "partial",
+   "why": "The stated percentages (50%, 55%, 53%) are interpretations of the 0.552 log points in E1.1 and are not printed exactly as percentages in the record.",
+   "number_checks": [
+    {
+     "number": "50%",
+     "value": 50.0,
+     "from": "abstract",
+     "found": null,
+     "in": null,
+     "field": null
+    },
+    {
+     "number": "55%",
+     "value": 55.0,
+     "from": "I8",
+     "found": null,
+     "in": null,
+     "field": null
+    },
+    {
+     "number": "53%",
+     "value": 53.0,
+     "from": "I59",
+     "found": null,
+     "in": null,
+     "field": null
+    }
+   ],
+   "unknown_estimate_ids": [],
+   "from_estimands": [],
+   "numbers_found": "0/3",
+   "flag": null
+  },
+  {
+   "id": "A6",
+   "page": 1,
+   "text": "However, these productivity gains are statistically significant only among junior or entry-level staff; the impact on more senior developers is more limited.",
+   "kind": "result",
+   "numbers": [],
+   "has_number": false,
+   "intro": [
+    {
+     "id": "I10",
+     "page": 2,
+     "text": "Dividing programmers by experience levels reveals significant dif ferences: productivity increases only among junior programmers."
+    },
+    {
+     "id": "I13",
+     "page": 2,
+     "text": "These findings suggest that the lower impact of the LLM on senior pro grammers’ productivity stems from lower engagement, likely because the LLM is less useful for a larger share of senior programmers’ tasks compared to juniors; consequently, seniors consult it less often."
+    }
+   ],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [
+    "E2.1"
+   ],
+   "coverage": "partial",
+   "why": "The record contains the significant productivity gain for junior programmers (E2.1) but lacks the corresponding outcome estimate for senior programmers (E3).",
+   "number_checks": [],
+   "unknown_estimate_ids": [],
+   "from_estimands": [],
+   "numbers_found": null,
+   "flag": null
+  },
+  {
+   "id": "A7",
+   "page": 1,
+   "text": "Importantly, most of the productivity gains stem not from the direct use of LLM-generated code, but from time savings that allow programmers to work more efficiently.",
+   "kind": "result",
+   "numbers": [],
+   "has_number": false,
+   "intro": [
+    {
+     "id": "I9",
+     "page": 2,
+     "text": "Roughly one third of this increase can be attributed to the code lines generated by the LLM directly, with the rest resulting from improvements in programmers’ coding efficiency else where (likely reflecting additional time available for other programming tasks)."
+    },
+    {
+     "id": "I18",
+     "page": 2,
+     "text": "On average, respondents reported that CodeFuse directly contributed to only 18% of their output, confirming that most of the observed pro ductivity gain stems from time savings that enable programmers to work more efficiently."
+    }
+   ],
+   "intro_has_number": true,
+   "note": null,
+   "estimate_ids": [
+    "E31.1"
+   ],
+   "coverage": "partial",
+   "why": "The record contains the survey result for the share of code directly contributed by the AI (E31.1), but lacks a direct quantitative estimate or decomposition of the time savings effect.",
+   "number_checks": [
+    {
+     "number": "one",
+     "value": 1.0,
+     "from": "I9",
+     "found": null,
+     "in": null,
+     "field": null
+    },
+    {
+     "number": "18%",
+     "value": 18.0,
+     "from": "I18",
+     "found": "rounded",
+     "in": "E31.1",
+     "field": "mean_treat"
+    }
+   ],
+   "unknown_estimate_ids": [],
+   "from_estimands": [],
+   "numbers_found": "1/2",
+   "flag": null
+  },
+  {
+   "id": "A8",
+   "page": 1,
+   "text": "Recognising that LLMs can inflate code volume, we assess robustness using alternative, task-based productivity measures and find a 22% increase in tasks completed.",
+   "kind": "result",
+   "numbers": [
+    "22%"
+   ],
+   "has_number": true,
+   "intro": [
+    {
+     "id": "I15",
+     "page": 2,
+     "text": "Because LLMs may inflate code volume without increasing task counts, we examine three alternative metrics that better capture goal- oriented output: tasks completed; lines pulled from remote re positories (reflecting the integration of collaborators’ code and not directly driven by AI); and lines committed to the local repository (representing cleaned and consolidated work after editing, thereby mitigating concerns related to overgeneration)."
+    },
+    {
+     "id": "I16",
+     "page": 2,
+     "text": "Estimating CodeFuse’s effect using both log-linear and Poisson models, we find consistent gains: roughly 22% for tasks completed and lines pulled, and 42% for lines committed in the log-linear model; and about 13%, 18%, and 20%, respectively in the Poisson model."
+    }
+   ],
+   "intro_has_number": true,
+   "note": "Mixes method and result; I15 introduces the measure and I16 restates the finding.",
+   "estimate_ids": [
+    "E25.1",
+    "E25.2",
+    "E26.1",
+    "E26.2",
+    "E27.1",
+    "E27.2"
+   ],
+   "coverage": "partial",
+   "why": "The stated 22% matches the digits of the 0.220 estimate for tasks completed in E25.1, but it is expressed as a percentage rather than in log points. The other percentages mentioned in the introduction are similarly based on log points or differ slightly from the Poisson model estimates.",
+   "number_checks": [
+    {
+     "number": "22%",
+     "value": 22.0,
+     "from": "abstract",
+     "found": "exact",
+     "in": "E25.1",
+     "field": "text_quote"
+    },
+    {
+     "number": "three",
+     "value": 3.0,
+     "from": "I15",
+     "found": null,
+     "in": null,
+     "field": null
+    },
+    {
+     "number": "22%",
+     "value": 22.0,
+     "from": "I16",
+     "found": "exact",
+     "in": "E25.1",
+     "field": "text_quote"
+    },
+    {
+     "number": "42%",
+     "value": 42.0,
+     "from": "I16",
+     "found": "exact",
+     "in": "E27.1",
+     "field": "text_quote"
+    },
+    {
+     "number": "13%",
+     "value": 13.0,
+     "from": "I16",
+     "found": "exact",
+     "in": "E25.2",
+     "field": "text_quote"
+    },
+    {
+     "number": "18%",
+     "value": 18.0,
+     "from": "I16",
+     "found": "exact",
+     "in": "E26.2",
+     "field": "text_quote"
+    },
+    {
+     "number": "20%",
+     "value": 20.0,
+     "from": "I16",
+     "found": "exact",
+     "in": "E26.2",
+     "field": "text_quote"
+    }
+   ],
+   "unknown_estimate_ids": [],
+   "from_estimands": [],
+   "numbers_found": "6/7",
+   "flag": null
+  },
+  {
+   "id": "A9",
+   "page": 1,
+   "text": "An ex-post survey of programmers supports these findings. © 2026 Elsevier B.V. All rights are reserved, including those for text and data mining, AI training, and similar technologies.",
+   "kind": "result",
+   "numbers": [],
+   "has_number": false,
+   "intro": [
+    {
+     "id": "I36",
+     "page": 2,
+     "text": "An ex-post survey supports and validates our findings."
+    }
+   ],
+   "intro_has_number": false,
+   "note": "Contains a copyright string with the year 2026, which is excluded as a quantity. Classified as result because it presents a validation finding.",
+   "estimate_ids": [
+    "E28.1",
+    "E31.1",
+    "E34.1"
+   ],
+   "coverage": "consistent",
+   "why": null,
+   "number_checks": [],
+   "unknown_estimate_ids": [],
+   "from_estimands": [],
+   "numbers_found": null,
+   "flag": null
+  }
+ ],
+ "atomic_claims": [
+  {
+   "id": "claim_1",
+   "sentence_id": "A5",
+   "statement": "The use of the AI tool increased code output by over 50%.",
+   "unit_id": "U1",
+   "number": "over 50%",
+   "direction": "better",
+   "subgroup_or_horizon": null,
+   "intro_ids": [
+    "I8",
+    "I57",
+    "I59"
+   ],
+   "conclusion_ids": [
+    "D3"
+   ],
+   "source": "abstract",
+   "intro": [
+    {
+     "id": "I8",
+     "page": 2,
+     "text": "Comparing programmers with similar productivity levels and work experience who did and did not have access to the LLM shows a 55% increase in productivity (measured by the number of lines of code produced) on average."
+    },
+    {
+     "id": "I57",
+     "page": 3,
+     "text": "6 However, when comparing the two weeks at the introduction of CodeFuse and six weeks after the introduction of CodeFuse, we detected a 33% increase in productivity of the treated group, from 6.46 to 6.79, and a 20% reduction in the control group, from 6.44 to 6.24."
+    },
+    {
+     "id": "I59",
+     "page": 3,
+     "text": "In relative terms, the overall increase in productivity of the treated group versus the control group was around 53%."
+    }
+   ],
+   "conclusion": [
+    {
+     "id": "D3",
+     "page": 8,
+     "text": "By comparing a treatment group of programmers with access to CodeFuse to a matched control group that was not informed about the tool, we find that generative AI significantly increased code output — by over 50% on average."
+    }
+   ],
+   "numbers_in_restatements": [
+    "20%",
+    "33%",
+    "50%",
+    "53%",
+    "55%",
+    "6",
+    "6.24",
+    "6.44",
+    "6.46",
+    "6.79",
+    "six",
+    "two"
+   ]
+  },
+  {
+   "id": "claim_2",
+   "sentence_id": "A6",
+   "statement": "Productivity gains in code output are statistically significant for junior or entry-level staff.",
+   "unit_id": "U1",
+   "number": null,
+   "direction": "better",
+   "subgroup_or_horizon": "junior or entry-level staff",
+   "intro_ids": [
+    "I10"
+   ],
+   "conclusion_ids": [
+    "D4"
+   ],
+   "source": "abstract",
+   "intro": [
+    {
+     "id": "I10",
+     "page": 2,
+     "text": "Dividing programmers by experience levels reveals significant dif ferences: productivity increases only among junior programmers."
+    }
+   ],
+   "conclusion": [
+    {
+     "id": "D4",
+     "page": 8,
+     "text": "Importantly, these productivity gains were concentrated among ju nior programmers, for whom the estimated effects were large and sta tistically significant."
+    }
+   ],
+   "numbers_in_restatements": []
+  },
+  {
+   "id": "claim_3",
+   "sentence_id": "A6",
+   "statement": "The impact of the AI on the productivity of more senior developers is limited and not statistically significant.",
+   "unit_id": "U1",
+   "number": null,
+   "direction": "null_effect",
+   "subgroup_or_horizon": "more senior developers",
+   "intro_ids": [
+    "I10",
+    "I13"
+   ],
+   "conclusion_ids": [
+    "D5"
+   ],
+   "source": "abstract",
+   "intro": [
+    {
+     "id": "I10",
+     "page": 2,
+     "text": "Dividing programmers by experience levels reveals significant dif ferences: productivity increases only among junior programmers."
+    },
+    {
+     "id": "I13",
+     "page": 2,
+     "text": "These findings suggest that the lower impact of the LLM on senior pro grammers’ productivity stems from lower engagement, likely because the LLM is less useful for a larger share of senior programmers’ tasks compared to juniors; consequently, seniors consult it less often."
+    }
+   ],
+   "conclusion": [
+    {
+     "id": "D5",
+     "page": 8,
+     "text": "In contrast, the impact on senior developers was not statistically significant, primarily due to lower usage intensity."
+    }
+   ],
+   "numbers_in_restatements": []
+  },
+  {
+   "id": "claim_4",
+   "sentence_id": "A7",
+   "statement": "The majority of productivity gains result from time savings that improve efficiency, rather than from the direct use of AI-generated code.",
+   "unit_id": "U1",
+   "number": null,
+   "direction": "better",
+   "subgroup_or_horizon": null,
+   "intro_ids": [
+    "I9",
+    "I18",
+    "I34"
+   ],
+   "conclusion_ids": [],
+   "source": "abstract",
+   "intro": [
+    {
+     "id": "I9",
+     "page": 2,
+     "text": "Roughly one third of this increase can be attributed to the code lines generated by the LLM directly, with the rest resulting from improvements in programmers’ coding efficiency else where (likely reflecting additional time available for other programming tasks)."
+    },
+    {
+     "id": "I18",
+     "page": 2,
+     "text": "On average, respondents reported that CodeFuse directly contributed to only 18% of their output, confirming that most of the observed pro ductivity gain stems from time savings that enable programmers to work more efficiently."
+    },
+    {
+     "id": "I34",
+     "page": 2,
+     "text": "Our paper aims to complement this evidence by using a quasi- experiment involving code programmers, which allows us to disen tangle the direct effects of LLM-generated code from the indirect pro ductivity gains arising from time savings."
+    }
+   ],
+   "conclusion": [],
+   "numbers_in_restatements": [
+    "18%",
+    "one"
+   ]
+  },
+  {
+   "id": "claim_5",
+   "sentence_id": "A8",
+   "statement": "Using alternative, task-based productivity measures to account for inflated code volume, there is a 22% increase in the number of tasks completed with the AI.",
+   "unit_id": "U1",
+   "number": "22%",
+   "direction": "better",
+   "subgroup_or_horizon": null,
+   "intro_ids": [
+    "I15",
+    "I16"
+   ],
+   "conclusion_ids": [
+    "D8",
+    "D9"
+   ],
+   "source": "abstract",
+   "intro": [
+    {
+     "id": "I15",
+     "page": 2,
+     "text": "Because LLMs may inflate code volume without increasing task counts, we examine three alternative metrics that better capture goal- oriented output: tasks completed; lines pulled from remote re positories (reflecting the integration of collaborators’ code and not directly driven by AI); and lines committed to the local repository (representing cleaned and consolidated work after editing, thereby mitigating concerns related to overgeneration)."
+    },
+    {
+     "id": "I16",
+     "page": 2,
+     "text": "Estimating CodeFuse’s effect using both log-linear and Poisson models, we find consistent gains: roughly 22% for tasks completed and lines pulled, and 42% for lines committed in the log-linear model; and about 13%, 18%, and 20%, respectively in the Poisson model."
+    }
+   ],
+   "conclusion": [
+    {
+     "id": "D8",
+     "page": 8,
+     "text": "We conducted several robustness checks, including alternative model specifications (e.g., Poisson regression) and complementary productivity measures such as task completion, pull code line requested, and commit code line requested."
+    },
+    {
+     "id": "D9",
+     "page": 8,
+     "text": "Across all metrics and specifications, we find consistent evidence that CodeFuse enhances real productivi ty — not merely code volume."
+    }
+   ],
+   "numbers_in_restatements": [
+    "13%",
+    "18%",
+    "20%",
+    "22%",
+    "42%",
+    "three"
+   ]
+  },
+  {
+   "id": "claim_6",
+   "sentence_id": "A9",
+   "statement": "An ex-post survey measuring secondary outcomes such as satisfaction and perceived usefulness supports the positive findings regarding the AI's impact.",
+   "unit_id": "U3",
+   "number": null,
+   "direction": "better",
+   "subgroup_or_horizon": null,
+   "intro_ids": [
+    "I36"
+   ],
+   "conclusion_ids": [
+    "D6"
+   ],
+   "source": "abstract",
+   "intro": [
+    {
+     "id": "I36",
+     "page": 2,
+     "text": "An ex-post survey supports and validates our findings."
+    }
+   ],
+   "conclusion": [
+    {
+     "id": "D6",
+     "page": 8,
+     "text": "However, when senior staff did use CodeFuse, they evaluated its sug gestions carefully and found them equally useful, as shown by similar acceptance rates and satisfaction scores across experience levels."
+    }
+   ],
+   "numbers_in_restatements": []
+  },
+  {
+   "id": "d1",
+   "sentence_id": "D5",
+   "statement": "Senior developers had lower usage intensity of the AI.",
+   "unit_id": "U2",
+   "number": null,
+   "direction": "worse",
+   "subgroup_or_horizon": "senior developers",
+   "intro_ids": [
+    "I11",
+    "I13",
+    "I20"
+   ],
+   "conclusion_ids": [],
+   "source": "discussion",
+   "intro": [
+    {
+     "id": "I11",
+     "page": 2,
+     "text": "Comparing the number of requests and acceptance rate of LLM sugges tions by workers with different experience sheds light on these differ ences because senior programmers used the LLM less."
+    },
+    {
+     "id": "I13",
+     "page": 2,
+     "text": "These findings suggest that the lower impact of the LLM on senior pro grammers’ productivity stems from lower engagement, likely because the LLM is less useful for a larger share of senior programmers’ tasks compared to juniors; consequently, seniors consult it less often."
+    },
+    {
+     "id": "I20",
+     "page": 2,
+     "text": "However, the share of code directly generated by the tool was lower for senior developers, further reinforcing the interpretation that their lower engagement is related to greater self-sufficiency rather than dissatis faction with the tool’s performance."
+    }
+   ],
+   "conclusion": [],
+   "numbers_in_restatements": []
+  },
+  {
+   "id": "d2",
+   "sentence_id": "D6",
+   "statement": "Acceptance rates and satisfaction scores were similar across experience levels.",
+   "unit_id": "U2",
+   "number": null,
+   "direction": "null_effect",
+   "subgroup_or_horizon": "across experience levels",
+   "intro_ids": [
+    "I12",
+    "I14",
+    "I19"
+   ],
+   "conclusion_ids": [],
+   "source": "discussion",
+   "intro": [
+    {
+     "id": "I12",
+     "page": 2,
+     "text": "At the same time, the acceptance rate (the frequency at which programmers used the LLM's suggestions) did not vary with the level of experience."
+    },
+    {
+     "id": "I14",
+     "page": 2,
+     "text": "For the questions senior programmers did ask, the LLM was similarly useful for seniors and juniors."
+    },
+    {
+     "id": "I19",
+     "page": 2,
+     "text": "Interestingly, both junior and senior programmers re ported comparable levels of satisfaction with CodeFuse."
+    }
+   ],
+   "conclusion": [],
+   "numbers_in_restatements": []
+  },
+  {
+   "id": "d3",
+   "sentence_id": "D10",
+   "statement": "Improvements in both the model and the user interface significantly increased the acceptance rate of AI-generated suggestions.",
+   "unit_id": "U2",
+   "number": null,
+   "direction": "better",
+   "subgroup_or_horizon": null,
+   "intro_ids": [
+    "I22",
+    "I35"
+   ],
+   "conclusion_ids": [],
+   "source": "discussion",
+   "intro": [
+    {
+     "id": "I22",
+     "page": 2,
+     "text": "Both the model’s capabilities and the user interface played a key role in determining acceptance rates, with the usability of the interface exerting an even stronger influence than the technical performance of the model itself."
+    },
+    {
+     "id": "I35",
+     "page": 2,
+     "text": "We are among the first to provide empirical evidence on how improvements in both the underly ing model and the user interface affect Gen AI adoption and effective ness—highlighting the critical role of human–AI interaction in driving productivity gains."
+    }
+   ],
+   "conclusion": [],
+   "numbers_in_restatements": []
+  },
+  {
+   "id": "d4",
+   "sentence_id": "D11",
+   "statement": "Enhancements to the user interface had a larger effect on acceptance rates, particularly among junior programmers.",
+   "unit_id": "U2",
+   "number": null,
+   "direction": "better",
+   "subgroup_or_horizon": "junior programmers",
+   "intro_ids": [
+    "I22"
+   ],
+   "conclusion_ids": [],
+   "source": "discussion",
+   "intro": [
+    {
+     "id": "I22",
+     "page": 2,
+     "text": "Both the model’s capabilities and the user interface played a key role in determining acceptance rates, with the usability of the interface exerting an even stronger influence than the technical performance of the model itself."
+    }
+   ],
+   "conclusion": [],
+   "numbers_in_restatements": []
+  }
+ ],
+ "conclusion_sentences": [
+  {
+   "id": "D1",
+   "page": 8,
+   "text": "Conclusions In this paper, we have examined the impact of Gen AI on labour productivity through a quasi-experiment conducted at Ant Group."
+  },
+  {
+   "id": "D2",
+   "page": 8,
+   "text": "In September 2023, the company deployed CodeFuse, a LLM developed to assist programmer teams with software development tasks."
+  },
+  {
+   "id": "D3",
+   "page": 8,
+   "text": "By comparing a treatment group of programmers with access to CodeFuse to a matched control group that was not informed about the tool, we find that generative AI significantly increased code output — by over 50% on average."
+  },
+  {
+   "id": "D4",
+   "page": 8,
+   "text": "Importantly, these productivity gains were concentrated among ju nior programmers, for whom the estimated effects were large and sta tistically significant."
+  },
+  {
+   "id": "D5",
+   "page": 8,
+   "text": "In contrast, the impact on senior developers was not statistically significant, primarily due to lower usage intensity."
+  },
+  {
+   "id": "D6",
+   "page": 8,
+   "text": "However, when senior staff did use CodeFuse, they evaluated its sug gestions carefully and found them equally useful, as shown by similar acceptance rates and satisfaction scores across experience levels."
+  },
+  {
+   "id": "D7",
+   "page": 8,
+   "text": "This pattern suggests that generative AI ’ s effectiveness depends not only on technical capability but also on behavioural factors such as user engagement and task relevance."
+  },
+  {
+   "id": "D8",
+   "page": 8,
+   "text": "We conducted several robustness checks, including alternative model specifications (e.g., Poisson regression) and complementary productivity measures such as task completion, pull code line requested, and commit code line requested."
+  },
+  {
+   "id": "D9",
+   "page": 8,
+   "text": "Across all metrics and specifications, we find consistent evidence that CodeFuse enhances real productivi ty — not merely code volume."
+  },
+  {
+   "id": "D10",
+   "page": 8,
+   "text": "Finally, our analysis shows that improvements in both the model and the user interface significantly increase the acceptance rate of CodeFuse- generated suggestions."
+  },
+  {
+   "id": "D11",
+   "page": 8,
+   "text": "Notably, enhancements to the user interface had a larger effect — particularly among junior programmers."
+  },
+  {
+   "id": "D12",
+   "page": 8,
+   "text": "This highlights the critical role of human – AI interaction design in maximising the productivity benefits of generative AI tools in the workplace."
+  },
+  {
+   "id": "D13",
+   "page": 8,
+   "text": "CRediT authorship contribution statement Daniel M. Rees: Writing – review & editing, Methodology, Formal analysis, Data curation, Conceptualization."
+  },
+  {
+   "id": "D14",
+   "page": 8,
+   "text": "Shuo Shan: Writing – re view & editing, Methodology, Formal analysis, Data curation, Concep tualization."
+  },
+  {
+   "id": "D15",
+   "page": 8,
+   "text": "Han Qiu: Writing – review & editing, Writing – original draft, Methodology, Formal analysis, Data curation, Conceptualization."
+  },
+  {
+   "id": "D16",
+   "page": 8,
+   "text": "Leonardo Gambacorta: Writing – review & editing, Writing – original draft, Methodology, Formal analysis, Data curation, Conceptualization."
+  }
+ ],
+ "uncovered_units": [
+  "U2"
+ ],
+ "numeric_claims": [
+  {
+   "claim_id": "claim_1",
+   "number": "over 50%",
+   "unit_id": "U1",
+   "from": "abstract",
+   "statement": "The use of the AI tool increased code output by over 50%."
+  },
+  {
+   "claim_id": "claim_4/I9",
+   "number": "one",
+   "unit_id": "U1",
+   "from": "I9",
+   "statement": "Roughly one third of this increase can be attributed to the code lines generated by the LLM directly, with the rest resulting from improvements in programmers’ coding efficiency else where (likely reflecting additional time available for other programming tasks)."
+  },
+  {
+   "claim_id": "claim_4/I18",
+   "number": "18%",
+   "unit_id": "U1",
+   "from": "I18",
+   "statement": "On average, respondents reported that CodeFuse directly contributed to only 18% of their output, confirming that most of the observed pro ductivity gain stems from time savings that enable programmers to work more efficiently."
+  },
+  {
+   "claim_id": "claim_5",
+   "number": "22%",
+   "unit_id": "U1",
+   "from": "abstract",
+   "statement": "Using alternative, task-based productivity measures to account for inflated code volume, there is a 22% increase in the number of tasks completed with the AI."
+  }
+ ],
+ "chains": [
+  {
+   "claim_id": "claim_1",
+   "number": "over 50%",
+   "estimate_ids": [
+    "E1.1"
+   ],
+   "printed_in": null,
+   "formula": "effect * 100",
+   "inputs": [
+    {
+     "name": "effect",
+     "estimate_id": "E1.1",
+     "field": "effect_value"
+    }
+   ],
+   "why": "The 0.552 log point increase in code output corresponds to a 55.2 percent change, which is over 50%.",
+   "unit_id": "U1",
+   "claimed_value": 50.0,
+   "verified": false,
+   "computed": 55.2,
+   "cells": [
+    {
+     "name": "effect",
+     "estimate_id": "E1.1",
+     "field": "effect_value",
+     "value": 0.552,
+     "source": "Table 7, col Log-linear model: Code output, row Post*Treat",
+     "page": 8
+    }
+   ]
+  },
+  {
+   "claim_id": "claim_4/I9",
+   "number": "one third",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "The provided estimates do not contain the number of lines of code directly suggested by the AI to compute this fraction.",
+   "unit_id": "U1",
+   "claimed_value": 1.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "claim_4/I18",
+   "number": "18%",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "This figure comes from survey responses, which are not represented in the provided estimates.",
+   "unit_id": "U1",
+   "claimed_value": 18.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "claim_5",
+   "number": "22%",
+   "estimate_ids": [
+    "E25.1"
+   ],
+   "printed_in": null,
+   "formula": "effect * 100",
+   "inputs": [
+    {
+     "name": "effect",
+     "estimate_id": "E25.1",
+     "field": "effect_value"
+    }
+   ],
+   "why": "The 22% increase in the number of tasks completed corresponds to the 0.22 log point effect estimated for task completion.",
+   "unit_id": "U1",
+   "claimed_value": 22.0,
+   "verified": true,
+   "computed": 22.0,
+   "cells": [
+    {
+     "name": "effect",
+     "estimate_id": "E25.1",
+     "field": "effect_value",
+     "value": 0.22,
+     "source": "Table 7, col Log-linear model: Tasks, row Post*Treat",
+     "page": 8
+    }
+   ]
+  }
+ ],
+ "decisions": [
+  {
+   "unit": "U1",
+   "claims": [
+    "claim_1",
+    "claim_2",
+    "claim_3",
+    "claim_4",
+    "claim_5"
+   ],
+   "numeric_claims": [
+    "claim_1",
+    "claim_5"
+   ],
+   "branch": "several numeric claims → most mentioned → tie → tie-break: main-text table first, then the first estimate id",
+   "main": [
+    "E1.1"
+   ],
+   "chain": null,
+   "note": "mentions: E1.1 ×5, E25.1 ×5"
+  },
+  {
+   "unit": "U2",
+   "claims": [
+    "d1",
+    "d2",
+    "d3",
+    "d4"
+   ],
+   "numeric_claims": [],
+   "branch": "no abstract claim → the discussion's: several claims, none numeric → no numbers → results lead",
+   "main": [
+    "E6.1",
+    "E7.1",
+    "E9.1",
+    "E10.1",
+    "E11.1",
+    "E15.1",
+    "E16.1",
+    "E17.1",
+    "E18.1",
+    "E19.1",
+    "E20.1",
+    "E21.1",
+    "E22.1",
+    "E23.1",
+    "E24.1",
+    "E31.1",
+    "E32.1",
+    "E33.1"
+   ],
+   "chain": null,
+   "note": ""
+  },
+  {
+   "unit": "U3",
+   "claims": [
+    "claim_6"
+   ],
+   "numeric_claims": [],
+   "branch": "one claim, not numeric → no number about it anywhere → results lead",
+   "main": [
+    "E28.1",
+    "E29.1",
+    "E30.1",
+    "E34.1",
+    "E35.1",
+    "E36.1"
+   ],
+   "chain": null,
+   "note": "the restatements carry no number about this unit"
+  }
+ ]
+}

@@ -1,0 +1,3742 @@
+{
+ "record_id": "0d428ee367ef",
+ "title": "Agentic AI and Human-in-the-Loop Interventions: Field Experimental Evidence from Alibaba's Customer Service Operations",
+ "at": "2026-11-17 15:31",
+ "model": "gemini-3.1-pro-preview",
+ "usage": {
+  "input_tokens": 36575,
+  "output_tokens": 3464,
+  "thinking_tokens": 12507
+ },
+ "cost": 0.264802,
+ "tasks": [
+  {
+   "quote": "The experiment involved 647 randomly selected customer service workers and generated 680,676 online service chats during the study period.",
+   "page": 8,
+   "task_id": "T1",
+   "name": "Customer service chat resolution",
+   "description": "Workers handle customer service inquiries on the Taobao platform via text-based chat. In the treatment period, they supervise an agentic AI for AI-eligible chats and manually resolve AI-ineligible chats.",
+   "sample": "647 customer service workers",
+   "check": "page"
+  }
+ ],
+ "arms": [
+  {
+   "quote": "During this period, treated workers supervised AI-eligible chats while continuing to handle AI-ineligible chats themselves. By contrast, control workers fully handled all chats.",
+   "page": 8,
+   "arm_id": "C",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Control",
+   "is_reference": true,
+   "control_type": "no_ai_concurrent",
+   "treatment": "Fully handled all customer service chats manually without the agentic AI.",
+   "sample": "345 workers",
+   "n": 345,
+   "n_quote": "Workers were randomly assigned to treatment based on their employee ID, resulting in 345 workers (53.3%) in the control group...",
+   "n_page": 8,
+   "check": "page",
+   "n_check": "page"
+  },
+  {
+   "quote": "During this period, treated workers supervised AI-eligible chats while continuing to handle AI-ineligible chats themselves.",
+   "page": 8,
+   "arm_id": "T1",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Agentic AI with Human-in-the-loop",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Supervised AI-eligible chats handled by an agentic AI system, intervening when necessary, and manually resolved AI-ineligible chats.",
+   "sample": "302 workers",
+   "n": 302,
+   "n_quote": "...and 302 workers (46.7%) in the treatment group.",
+   "n_page": 8,
+   "check": "page",
+   "n_check": "page"
+  }
+ ],
+ "outcomes": [
+  {
+   "quote": "Service speed is captured by chat duration, defined as the time elapsed between chat initiation and termination; the average chat lasts 462.36 seconds",
+   "page": 9,
+   "outcome_id": "O1",
+   "measure": "Service Speed: ln(Chat Duration)",
+   "unit": "log seconds",
+   "direction": "down",
+   "how_measured": "time elapsed between chat initiation and termination, log-transformed",
+   "finding_type": "productivity_time",
+   "measure_kind": "duration",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "model_quote": "Service speed is measured by chat duration, defined as the time elapsed between chat initiation and termination; the average chat lasts 462.36 seconds.",
+   "check": "snapped"
+  },
+  {
+   "quote": "Objective quality is captured by retrial rate (𝑄𝑟), an important operational measure within Alibaba, which has also been used in prior research as a proxy for ultimate issue resolution",
+   "page": 11,
+   "outcome_id": "O2",
+   "measure": "Service Quality: Retrial Rate",
+   "unit": "indicator",
+   "direction": "down",
+   "how_measured": "indicator equal to one if the customer contacts the platform again regarding the same issue within seven days",
+   "finding_type": "productivity_quality",
+   "measure_kind": "error_count",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Subjective quality is captured by customer rating (𝑄𝑐), which reflects the customer’s overall evaluation of the service experience.",
+   "page": 11,
+   "outcome_id": "O3",
+   "measure": "Service Quality: Customer Rating",
+   "unit": "1-5 scale",
+   "direction": "up",
+   "how_measured": "customers rate the service experience on a five-point scale",
+   "finding_type": "productivity_quality",
+   "measure_kind": "rating",
+   "outcome_class": "performance",
+   "measured_on": "recipient",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "To capture multitasking intensity, we construct three measures from overlapping chat timelines: concurrency, defined as the number of simultaneous chats at the start of the focal session",
+   "page": 10,
+   "outcome_id": "O4",
+   "measure": "Concurrency",
+   "unit": "chats",
+   "direction": "neutral",
+   "how_measured": "number of simultaneous chats at the start of the focal session",
+   "finding_type": "other",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "finding_type_proposed": "multitasking",
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Table 7 shows that when workers in the treated condition handle AI-ineligible chats, they switch away from the focal chat less often, spend less total time away from it, and devote a smaller share of chat time to other chats.",
+   "page": 18,
+   "outcome_id": "O5",
+   "measure": "Number of Chat Switch-Aways",
+   "unit": "count",
+   "direction": "neutral",
+   "how_measured": "worker activity logs",
+   "finding_type": "other",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "finding_type_proposed": "multitasking",
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Table 7 shows that when workers in the treated condition handle AI-ineligible chats, they switch away from the focal chat less often, spend less total time away from it, and devote a smaller share of chat time to other chats.",
+   "page": 18,
+   "outcome_id": "O6",
+   "measure": "Total Away Time from Focal Chat",
+   "unit": "seconds",
+   "direction": "down",
+   "how_measured": "worker activity logs",
+   "finding_type": "other",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "finding_type_proposed": "multitasking",
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Table 7 shows that when workers in the treated condition handle AI-ineligible chats, they switch away from the focal chat less often, spend less total time away from it, and devote a smaller share of chat time to other chats.",
+   "page": 18,
+   "outcome_id": "O7",
+   "measure": "Share of Away Time from Focal Chat",
+   "unit": "share",
+   "direction": "down",
+   "how_measured": "worker activity logs",
+   "finding_type": "other",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "finding_type_proposed": "multitasking",
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Rating response rates remain stable and comparable across treatment and control groups throughout the experiment (Figure A3, Online Appendix A).",
+   "page": 9,
+   "outcome_id": "O8",
+   "measure": "Rating Response Rate",
+   "unit": "rate",
+   "direction": "up",
+   "how_measured": "share of chats that received a customer rating",
+   "finding_type": "other",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "recipient",
+   "finding_type_proposed": "response_rate",
+   "measure_kind_proposed": null,
+   "check": "page"
+  }
+ ],
+ "estimands": [
+  {
+   "quote": "Table 2 shows that the deployment of agentic AI improves service speed at the aggregate level, with average chat duration declining by 3.2 percent (p < 0.001).",
+   "page": 12,
+   "estimand_id": "E1",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "All chats",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2",
+    "Table A4"
+   ],
+   "statement": "In Customer service chat resolution, Agentic AI with Human-in-the-loop versus Control on Service Speed: ln(Chat Duration), for All chats.",
+   "check": "page"
+  },
+  {
+   "quote": "The estimated effect on objective service quality, measured by retrial rates, is close to zero and statistically insignificant, and the estimated effect on subjective service quality, measured by customer ratings, is likewise statistically insignificant.",
+   "page": 12,
+   "estimand_id": "E2",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "All chats",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2",
+    "Table A4"
+   ],
+   "statement": "In Customer service chat resolution, Agentic AI with Human-in-the-loop versus Control on Service Quality: Retrial Rate, for All chats.",
+   "check": "page"
+  },
+  {
+   "quote": "The estimated effect on objective service quality, measured by retrial rates, is close to zero and statistically insignificant, and the estimated effect on subjective service quality, measured by customer ratings, is likewise statistically insignificant.",
+   "page": 12,
+   "estimand_id": "E3",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "All chats",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2",
+    "Table A4"
+   ],
+   "statement": "In Customer service chat resolution, Agentic AI with Human-in-the-loop versus Control on Service Quality: Customer Rating, for All chats.",
+   "check": "page"
+  },
+  {
+   "quote": "As shown in Table 3 Column (1), average chat duration declines by 16.8 percent in AI-eligible chats (p < 0.001).",
+   "page": 12,
+   "estimand_id": "E4",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "AI-eligible chats",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3",
+    "Table A4"
+   ],
+   "statement": "In Customer service chat resolution, Agentic AI with Human-in-the-loop versus Control on Service Speed: ln(Chat Duration), for AI-eligible chats.",
+   "check": "page"
+  },
+  {
+   "quote": "Table 3 Column (2) shows that the estimated effect on retrial rates in AI-eligible chats is statistically insignificant, and Table 4 Column (2) shows the same null result for AI-ineligible chats.",
+   "page": 12,
+   "estimand_id": "E5",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "AI-eligible chats",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3",
+    "Table A4"
+   ],
+   "statement": "In Customer service chat resolution, Agentic AI with Human-in-the-loop versus Control on Service Quality: Retrial Rate, for AI-eligible chats.",
+   "check": "near_page"
+  },
+  {
+   "quote": "For AI-eligible chats, Table 3 Column (3) shows that customer ratings decline by 0.412 points relative to those of control workers (p < 0.001).",
+   "page": 13,
+   "estimand_id": "E6",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "AI-eligible chats",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3",
+    "Table A4"
+   ],
+   "statement": "In Customer service chat resolution, Agentic AI with Human-in-the-loop versus Control on Service Quality: Customer Rating, for AI-eligible chats.",
+   "check": "page"
+  },
+  {
+   "quote": "Table 4 Column (1) shows that average chat duration also declines by 1.8 percent in AI-ineligible chats (p < 0.05).",
+   "page": 12,
+   "estimand_id": "E7",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "AI-ineligible chats",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4",
+    "Table A4"
+   ],
+   "statement": "In Customer service chat resolution, Agentic AI with Human-in-the-loop versus Control on Service Speed: ln(Chat Duration), for AI-ineligible chats.",
+   "check": "page"
+  },
+  {
+   "quote": "Table 3 Column (2) shows that the estimated effect on retrial rates in AI-eligible chats is statistically insignificant, and Table 4 Column (2) shows the same null result for AI-ineligible chats.",
+   "page": 12,
+   "estimand_id": "E8",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "AI-ineligible chats",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4",
+    "Table A4"
+   ],
+   "statement": "In Customer service chat resolution, Agentic AI with Human-in-the-loop versus Control on Service Quality: Retrial Rate, for AI-ineligible chats.",
+   "check": "near_page"
+  },
+  {
+   "quote": "For AI-ineligible chats, by contrast, Table 4 Column (3) shows that treated workers receive customer ratings that are 0.091 points higher than those of control workers (p < 0.01).",
+   "page": 13,
+   "estimand_id": "E9",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "AI-ineligible chats",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4",
+    "Table A4"
+   ],
+   "statement": "In Customer service chat resolution, Agentic AI with Human-in-the-loop versus Control on Service Quality: Customer Rating, for AI-ineligible chats.",
+   "check": "page"
+  },
+  {
+   "quote": "Relative to comparable chats handled entirely by human workers in the control condition, chat duration increases by 19.1 percent (p < 0.001).",
+   "page": 14,
+   "estimand_id": "E10",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Algorithm-Triggered Technical Escalation",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "In Customer service chat resolution, Agentic AI with Human-in-the-loop versus Control on Service Speed: ln(Chat Duration), for Algorithm-Triggered Technical Escalation.",
+   "check": "page"
+  },
+  {
+   "quote": "Service quality, however, is preserved: the estimated effects on retrial rates and customer ratings are statistically indistinguishable from those of fully human-handled chats.",
+   "page": 14,
+   "estimand_id": "E11",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "Algorithm-Triggered Technical Escalation",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "In Customer service chat resolution, Agentic AI with Human-in-the-loop versus Control on Service Quality: Retrial Rate, for Algorithm-Triggered Technical Escalation.",
+   "check": "page"
+  },
+  {
+   "quote": "Service quality, however, is preserved: the estimated effects on retrial rates and customer ratings are statistically indistinguishable from those of fully human-handled chats.",
+   "page": 14,
+   "estimand_id": "E12",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "Algorithm-Triggered Technical Escalation",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "In Customer service chat resolution, Agentic AI with Human-in-the-loop versus Control on Service Quality: Customer Rating, for Algorithm-Triggered Technical Escalation.",
+   "check": "page"
+  },
+  {
+   "quote": "Relative to comparable chats handled entirely by human workers in the control condition, chat duration increases by 40.8 percent (p < 0.001), the retrial rate rises by 6 percentage points (p < 0.01), and customer ratings decline by 0.928 points (p < 0.001).",
+   "page": 14,
+   "estimand_id": "E13",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Algorithm-Triggered Emotional Escalation",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "In Customer service chat resolution, Agentic AI with Human-in-the-loop versus Control on Service Speed: ln(Chat Duration), for Algorithm-Triggered Emotional Escalation.",
+   "check": "not_found"
+  },
+  {
+   "quote": "Relative to comparable chats handled entirely by human workers in the control condition, chat duration increases by 40.8 percent (p < 0.001), the retrial rate rises by 6 percentage points (p < 0.01), and customer ratings decline by 0.928 points (p < 0.001).",
+   "page": 14,
+   "estimand_id": "E14",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "Algorithm-Triggered Emotional Escalation",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "In Customer service chat resolution, Agentic AI with Human-in-the-loop versus Control on Service Quality: Retrial Rate, for Algorithm-Triggered Emotional Escalation.",
+   "check": "not_found"
+  },
+  {
+   "quote": "Relative to comparable chats handled entirely by human workers in the control condition, chat duration increases by 40.8 percent (p < 0.001), the retrial rate rises by 6 percentage points (p < 0.01), and customer ratings decline by 0.928 points (p < 0.001).",
+   "page": 14,
+   "estimand_id": "E15",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "Algorithm-Triggered Emotional Escalation",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "In Customer service chat resolution, Agentic AI with Human-in-the-loop versus Control on Service Quality: Customer Rating, for Algorithm-Triggered Emotional Escalation.",
+   "check": "not_found"
+  },
+  {
+   "quote": "Relative to chats handled entirely by human workers in the control condition, chat duration increases by 9.5 percent (p < 0.01), which is smaller than in either type of algorithm-triggered escalations.",
+   "page": 15,
+   "estimand_id": "E16",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Human-Initiated Escalation",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "In Customer service chat resolution, Agentic AI with Human-in-the-loop versus Control on Service Speed: ln(Chat Duration), for Human-Initiated Escalation.",
+   "check": "page"
+  },
+  {
+   "quote": "The retrial rate declines by 3.2 percentage points (p < 0.1), and although customer ratings still fall, the decline of 0.524 points (p < 0.01) is substantially smaller than in emotionally escalated chats.",
+   "page": 15,
+   "estimand_id": "E17",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "Human-Initiated Escalation",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "In Customer service chat resolution, Agentic AI with Human-in-the-loop versus Control on Service Quality: Retrial Rate, for Human-Initiated Escalation.",
+   "check": "page"
+  },
+  {
+   "quote": "The retrial rate declines by 3.2 percentage points (p < 0.1), and although customer ratings still fall, the decline of 0.524 points (p < 0.01) is substantially smaller than in emotionally escalated chats.",
+   "page": 15,
+   "estimand_id": "E18",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "Human-Initiated Escalation",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "In Customer service chat resolution, Agentic AI with Human-in-the-loop versus Control on Service Quality: Customer Rating, for Human-Initiated Escalation.",
+   "check": "page"
+  },
+  {
+   "quote": "These chats exhibit the largest gain in service speed, with chat duration declining by 64.6 percent (p < 0.001).",
+   "page": 15,
+   "estimand_id": "E19",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "No Escalation",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "In Customer service chat resolution, Agentic AI with Human-in-the-loop versus Control on Service Speed: ln(Chat Duration), for No Escalation.",
+   "check": "page"
+  },
+  {
+   "quote": "The retrial rate, by contrast, is statistically indistinguishable from that of chats handled entirely by human workers in the control condition.",
+   "page": 15,
+   "estimand_id": "E20",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "No Escalation",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "In Customer service chat resolution, Agentic AI with Human-in-the-loop versus Control on Service Quality: Retrial Rate, for No Escalation.",
+   "check": "page"
+  },
+  {
+   "quote": "However, they also experience a substantial drop in customer ratings of 0.858 points (p < 0.001), which lies between the larger decline for emotional escalations and the smaller decline for human-initiated escalations.",
+   "page": 15,
+   "estimand_id": "E21",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "No Escalation",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "In Customer service chat resolution, Agentic AI with Human-in-the-loop versus Control on Service Quality: Customer Rating, for No Escalation.",
+   "check": "page"
+  },
+  {
+   "quote": "Table 7 shows that when workers in the treated condition handle AI-ineligible chats, they switch away from the focal chat less often, spend less total time away from it, and devote a smaller share of chat time to other chats.",
+   "page": 18,
+   "estimand_id": "E22",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O5",
+   "subgroup": "AI-ineligible chats",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 7"
+   ],
+   "statement": "In Customer service chat resolution, Agentic AI with Human-in-the-loop versus Control on Number of Chat Switch-Aways, for AI-ineligible chats.",
+   "check": "page"
+  },
+  {
+   "quote": "Table 7 shows that when workers in the treated condition handle AI-ineligible chats, they switch away from the focal chat less often, spend less total time away from it, and devote a smaller share of chat time to other chats.",
+   "page": 18,
+   "estimand_id": "E23",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O6",
+   "subgroup": "AI-ineligible chats",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 7"
+   ],
+   "statement": "In Customer service chat resolution, Agentic AI with Human-in-the-loop versus Control on Total Away Time from Focal Chat, for AI-ineligible chats.",
+   "check": "page"
+  },
+  {
+   "quote": "Table 7 shows that when workers in the treated condition handle AI-ineligible chats, they switch away from the focal chat less often, spend less total time away from it, and devote a smaller share of chat time to other chats.",
+   "page": 18,
+   "estimand_id": "E24",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O7",
+   "subgroup": "AI-ineligible chats",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 7"
+   ],
+   "statement": "In Customer service chat resolution, Agentic AI with Human-in-the-loop versus Control on Share of Away Time from Focal Chat, for AI-ineligible chats.",
+   "check": "page"
+  },
+  {
+   "quote": "We further regress worker concurrency on treatment status separately for different chat types. As reported by Table A2, across all specifications, the estimated effects on concurrency are statistically insignificant.",
+   "page": 18,
+   "estimand_id": "E25",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "All chats",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A2"
+   ],
+   "statement": "In Customer service chat resolution, Agentic AI with Human-in-the-loop versus Control on Concurrency, for All chats.",
+   "check": "page"
+  },
+  {
+   "quote": "We further regress worker concurrency on treatment status separately for different chat types. As reported by Table A2, across all specifications, the estimated effects on concurrency are statistically insignificant.",
+   "page": 18,
+   "estimand_id": "E26",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "AI-eligible chats",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A2"
+   ],
+   "statement": "In Customer service chat resolution, Agentic AI with Human-in-the-loop versus Control on Concurrency, for AI-eligible chats.",
+   "check": "page"
+  },
+  {
+   "quote": "We further regress worker concurrency on treatment status separately for different chat types. As reported by Table A2, across all specifications, the estimated effects on concurrency are statistically insignificant.",
+   "page": 18,
+   "estimand_id": "E27",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "AI-ineligible chats",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A2"
+   ],
+   "statement": "In Customer service chat resolution, Agentic AI with Human-in-the-loop versus Control on Concurrency, for AI-ineligible chats.",
+   "check": "page"
+  },
+  {
+   "quote": "Rating response rates remain stable and comparable across treatment and control groups throughout the experiment (Figure A3, Online Appendix A).",
+   "page": 9,
+   "estimand_id": "E28",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O8",
+   "subgroup": "All chats",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure A3"
+   ],
+   "statement": "In Customer service chat resolution, Agentic AI with Human-in-the-loop versus Control on Rating Response Rate, for All chats.",
+   "check": "page"
+  }
+ ],
+ "estimates": [
+  {
+   "estimate_id": "E1_main",
+   "estimand_id": "E1",
+   "role": "main",
+   "why_role": "Main text table presenting the primary aggregate result.",
+   "source": {
+    "exhibit": "Table 2",
+    "panel": null,
+    "column": "(1)",
+    "row": "Treat",
+    "page": 24
+   },
+   "specification": "worker-day panel regression",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 15172,
+   "effect_reported": "-0.032****",
+   "effect_value": -0.032,
+   "effect_type": "regression_coefficient",
+   "effect_units": "log points",
+   "se": 0.007,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "<0.001",
+   "statistic": null,
+   "cluster_level": "workers",
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "-0.032****",
+   "se_cell_as_printed": "(0.007)",
+   "sign_as_printed": "effect_of_ai",
+   "quote": "Treat | -0.032**** | 0.003 | 0.055",
+   "page": 24,
+   "text_quote": "Table 2 shows that the deployment of agentic AI improves service speed at the aggregate level, with average chat duration declining by 3.2 percent (p < 0.001).",
+   "text_page": 12,
+   "check": "page",
+   "text_check": "page"
+  },
+  {
+   "estimate_id": "E1_robustness",
+   "estimand_id": "E1",
+   "role": "robustness",
+   "why_role": "Appendix table estimating at an alternative unit of analysis.",
+   "source": {
+    "exhibit": "Table A4",
+    "panel": null,
+    "column": "(7)",
+    "row": "Treat",
+    "page": 33
+   },
+   "specification": "agent-hour level",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 95641,
+   "effect_reported": "-0.014**",
+   "effect_value": -0.014,
+   "effect_type": "regression_coefficient",
+   "effect_units": "log points",
+   "se": 0.007,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "<0.05",
+   "statistic": null,
+   "cluster_level": "workers",
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "-0.014**",
+   "se_cell_as_printed": "(0.007)",
+   "sign_as_printed": "effect_of_ai",
+   "quote": "Treat | -0.025**** | 0.002 | 0.022 | -0.140**** | 0.025** | -0.420**** | -0.014** | 0.000 | 0.058**",
+   "page": 33,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "E2_main",
+   "estimand_id": "E2",
+   "role": "main",
+   "why_role": "Main text table presenting the primary aggregate result.",
+   "source": {
+    "exhibit": "Table 2",
+    "panel": null,
+    "column": "(2)",
+    "row": "Treat",
+    "page": 24
+   },
+   "specification": "worker-day panel regression",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 15172,
+   "effect_reported": "0.003",
+   "effect_value": 0.003,
+   "effect_type": "regression_coefficient",
+   "effect_units": "percentage points",
+   "se": 0.004,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": "workers",
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.003",
+   "se_cell_as_printed": "(0.004)",
+   "sign_as_printed": "effect_of_ai",
+   "quote": "Treat | -0.032**** | 0.003 | 0.055",
+   "page": 24,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "E2_robustness",
+   "estimand_id": "E2",
+   "role": "robustness",
+   "why_role": "Appendix table estimating at an alternative unit of analysis.",
+   "source": {
+    "exhibit": "Table A4",
+    "panel": null,
+    "column": "(8)",
+    "row": "Treat",
+    "page": 33
+   },
+   "specification": "agent-hour level",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 95641,
+   "effect_reported": "0.000",
+   "effect_value": 0.0,
+   "effect_type": "regression_coefficient",
+   "effect_units": "percentage points",
+   "se": 0.004,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": "workers",
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.000",
+   "se_cell_as_printed": "(0.004)",
+   "sign_as_printed": "effect_of_ai",
+   "quote": "Treat | -0.025**** | 0.002 | 0.022 | -0.140**** | 0.025** | -0.420**** | -0.014** | 0.000 | 0.058**",
+   "page": 33,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "E3_main",
+   "estimand_id": "E3",
+   "role": "main",
+   "why_role": "Main text table presenting the primary aggregate result.",
+   "source": {
+    "exhibit": "Table 2",
+    "panel": null,
+    "column": "(3)",
+    "row": "Treat",
+    "page": 24
+   },
+   "specification": "worker-day panel regression",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 14467,
+   "effect_reported": "0.055",
+   "effect_value": 0.055,
+   "effect_type": "regression_coefficient",
+   "effect_units": "points",
+   "se": 0.033,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": "workers",
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.055",
+   "se_cell_as_printed": "(0.033)",
+   "sign_as_printed": "effect_of_ai",
+   "quote": "Treat | -0.032**** | 0.003 | 0.055",
+   "page": 24,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "E3_robustness",
+   "estimand_id": "E3",
+   "role": "robustness",
+   "why_role": "Appendix table estimating at an alternative unit of analysis.",
+   "source": {
+    "exhibit": "Table A4",
+    "panel": null,
+    "column": "(9)",
+    "row": "Treat",
+    "page": 33
+   },
+   "specification": "agent-hour level",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 59855,
+   "effect_reported": "0.058**",
+   "effect_value": 0.058,
+   "effect_type": "regression_coefficient",
+   "effect_units": "points",
+   "se": 0.028,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "<0.05",
+   "statistic": null,
+   "cluster_level": "workers",
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.058**",
+   "se_cell_as_printed": "(0.028)",
+   "sign_as_printed": "effect_of_ai",
+   "quote": "Treat | -0.025**** | 0.002 | 0.022 | -0.140**** | 0.025** | -0.420**** | -0.014** | 0.000 | 0.058**",
+   "page": 33,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "E4_main",
+   "estimand_id": "E4",
+   "role": "main",
+   "why_role": "Main text table presenting the primary result for AI-eligible chats.",
+   "source": {
+    "exhibit": "Table 3",
+    "panel": null,
+    "column": "(1)",
+    "row": "Treat",
+    "page": 24
+   },
+   "specification": "worker-day panel regression",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 8077,
+   "effect_reported": "-0.168****",
+   "effect_value": -0.168,
+   "effect_type": "regression_coefficient",
+   "effect_units": "log points",
+   "se": 0.032,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "<0.001",
+   "statistic": null,
+   "cluster_level": "workers",
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "-0.168****",
+   "se_cell_as_printed": "(0.032)",
+   "sign_as_printed": "effect_of_ai",
+   "quote": "Treat | -0.168**** | 0.023 | -0.412****",
+   "page": 24,
+   "text_quote": "As shown in Table 3 Column (1), average chat duration declines by 16.8 percent in AI-eligible chats (p < 0.001).",
+   "text_page": 12,
+   "check": "page",
+   "text_check": "page"
+  },
+  {
+   "estimate_id": "E4_robustness",
+   "estimand_id": "E4",
+   "role": "robustness",
+   "why_role": "Appendix table estimating at an alternative unit of analysis.",
+   "source": {
+    "exhibit": "Table A4",
+    "panel": null,
+    "column": "(4)",
+    "row": "Treat",
+    "page": 33
+   },
+   "specification": "agent-hour level",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 22898,
+   "effect_reported": "-0.140****",
+   "effect_value": -0.14,
+   "effect_type": "regression_coefficient",
+   "effect_units": "log points",
+   "se": 0.027,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "<0.001",
+   "statistic": null,
+   "cluster_level": "workers",
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "-0.140****",
+   "se_cell_as_printed": "(0.027)",
+   "sign_as_printed": "effect_of_ai",
+   "quote": "Treat | -0.025**** | 0.002 | 0.022 | -0.140**** | 0.025** | -0.420**** | -0.014** | 0.000 | 0.058**",
+   "page": 33,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "E5_main",
+   "estimand_id": "E5",
+   "role": "main",
+   "why_role": "Main text table presenting the primary result for AI-eligible chats.",
+   "source": {
+    "exhibit": "Table 3",
+    "panel": null,
+    "column": "(2)",
+    "row": "Treat",
+    "page": 24
+   },
+   "specification": "worker-day panel regression",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 8077,
+   "effect_reported": "0.023",
+   "effect_value": 0.023,
+   "effect_type": "regression_coefficient",
+   "effect_units": "percentage points",
+   "se": 0.015,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": "workers",
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.023",
+   "se_cell_as_printed": "(0.015)",
+   "sign_as_printed": "effect_of_ai",
+   "quote": "Treat | -0.168**** | 0.023 | -0.412****",
+   "page": 24,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "E5_robustness",
+   "estimand_id": "E5",
+   "role": "robustness",
+   "why_role": "Appendix table estimating at an alternative unit of analysis.",
+   "source": {
+    "exhibit": "Table A4",
+    "panel": null,
+    "column": "(5)",
+    "row": "Treat",
+    "page": 33
+   },
+   "specification": "agent-hour level",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 22898,
+   "effect_reported": "0.025**",
+   "effect_value": 0.025,
+   "effect_type": "regression_coefficient",
+   "effect_units": "percentage points",
+   "se": 0.012,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "<0.05",
+   "statistic": null,
+   "cluster_level": "workers",
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.025**",
+   "se_cell_as_printed": "(0.012)",
+   "sign_as_printed": "effect_of_ai",
+   "quote": "Treat | -0.025**** | 0.002 | 0.022 | -0.140**** | 0.025** | -0.420**** | -0.014** | 0.000 | 0.058**",
+   "page": 33,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "E6_main",
+   "estimand_id": "E6",
+   "role": "main",
+   "why_role": "Main text table presenting the primary result for AI-eligible chats.",
+   "source": {
+    "exhibit": "Table 3",
+    "panel": null,
+    "column": "(3)",
+    "row": "Treat",
+    "page": 24
+   },
+   "specification": "worker-day panel regression",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 3865,
+   "effect_reported": "-0.412****",
+   "effect_value": -0.412,
+   "effect_type": "regression_coefficient",
+   "effect_units": "points",
+   "se": 0.114,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "<0.001",
+   "statistic": null,
+   "cluster_level": "workers",
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "-0.412****",
+   "se_cell_as_printed": "(0.114)",
+   "sign_as_printed": "effect_of_ai",
+   "quote": "Treat | -0.168**** | 0.023 | -0.412****",
+   "page": 24,
+   "text_quote": "For AI-eligible chats, Table 3 Column (3) shows that customer ratings decline by 0.412 points relative to those of control workers (p < 0.001).",
+   "text_page": 13,
+   "check": "page",
+   "text_check": "page"
+  },
+  {
+   "estimate_id": "E6_robustness",
+   "estimand_id": "E6",
+   "role": "robustness",
+   "why_role": "Appendix table estimating at an alternative unit of analysis.",
+   "source": {
+    "exhibit": "Table A4",
+    "panel": null,
+    "column": "(6)",
+    "row": "Treat",
+    "page": 33
+   },
+   "specification": "agent-hour level",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 5939,
+   "effect_reported": "-0.420****",
+   "effect_value": -0.42,
+   "effect_type": "regression_coefficient",
+   "effect_units": "points",
+   "se": 0.105,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "<0.001",
+   "statistic": null,
+   "cluster_level": "workers",
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "-0.420****",
+   "se_cell_as_printed": "(0.105)",
+   "sign_as_printed": "effect_of_ai",
+   "quote": "Treat | -0.025**** | 0.002 | 0.022 | -0.140**** | 0.025** | -0.420**** | -0.014** | 0.000 | 0.058**",
+   "page": 33,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "E7_main",
+   "estimand_id": "E7",
+   "role": "main",
+   "why_role": "Main text table presenting the primary result for AI-ineligible chats.",
+   "source": {
+    "exhibit": "Table 4",
+    "panel": null,
+    "column": "(1)",
+    "row": "Treat",
+    "page": 25
+   },
+   "specification": "worker-day panel regression",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 15159,
+   "effect_reported": "-0.018**",
+   "effect_value": -0.018,
+   "effect_type": "regression_coefficient",
+   "effect_units": "log points",
+   "se": 0.007,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "<0.05",
+   "statistic": null,
+   "cluster_level": "workers",
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "-0.018**",
+   "se_cell_as_printed": "(0.007)",
+   "sign_as_printed": "effect_of_ai",
+   "quote": "Treat | -0.018** | 0.002 | 0.091***",
+   "page": 25,
+   "text_quote": "Table 4 Column (1) shows that average chat duration also declines by 1.8 percent in AI-ineligible chats (p < 0.05).",
+   "text_page": 12,
+   "check": "page",
+   "text_check": "page"
+  },
+  {
+   "estimate_id": "E7_robustness",
+   "estimand_id": "E7",
+   "role": "robustness",
+   "why_role": "Appendix table estimating at an alternative unit of analysis.",
+   "source": {
+    "exhibit": "Table A4",
+    "panel": null,
+    "column": "(1)",
+    "row": "Treat",
+    "page": 33
+   },
+   "specification": "agent-hour level",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 96577,
+   "effect_reported": "-0.025****",
+   "effect_value": -0.025,
+   "effect_type": "regression_coefficient",
+   "effect_units": "log points",
+   "se": 0.007,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "<0.001",
+   "statistic": null,
+   "cluster_level": "workers",
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "-0.025****",
+   "se_cell_as_printed": "(0.007)",
+   "sign_as_printed": "effect_of_ai",
+   "quote": "Treat | -0.025**** | 0.002 | 0.022 | -0.140**** | 0.025** | -0.420**** | -0.014** | 0.000 | 0.058**",
+   "page": 33,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "E8_main",
+   "estimand_id": "E8",
+   "role": "main",
+   "why_role": "Main text table presenting the primary result for AI-ineligible chats.",
+   "source": {
+    "exhibit": "Table 4",
+    "panel": null,
+    "column": "(2)",
+    "row": "Treat",
+    "page": 25
+   },
+   "specification": "worker-day panel regression",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 15159,
+   "effect_reported": "0.002",
+   "effect_value": 0.002,
+   "effect_type": "regression_coefficient",
+   "effect_units": "percentage points",
+   "se": 0.004,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": "workers",
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.002",
+   "se_cell_as_printed": "(0.004)",
+   "sign_as_printed": "effect_of_ai",
+   "quote": "Treat | -0.018** | 0.002 | 0.091***",
+   "page": 25,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "E8_robustness",
+   "estimand_id": "E8",
+   "role": "robustness",
+   "why_role": "Appendix table estimating at an alternative unit of analysis.",
+   "source": {
+    "exhibit": "Table A4",
+    "panel": null,
+    "column": "(2)",
+    "row": "Treat",
+    "page": 33
+   },
+   "specification": "agent-hour level",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 95677,
+   "effect_reported": "0.002",
+   "effect_value": 0.002,
+   "effect_type": "regression_coefficient",
+   "effect_units": "percentage points",
+   "se": 0.004,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": "workers",
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.002",
+   "se_cell_as_printed": "(0.004)",
+   "sign_as_printed": "effect_of_ai",
+   "quote": "Treat | -0.025**** | 0.002 | 0.022 | -0.140**** | 0.025** | -0.420**** | -0.014** | 0.000 | 0.058**",
+   "page": 33,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "E9_main",
+   "estimand_id": "E9",
+   "role": "main",
+   "why_role": "Main text table presenting the primary result for AI-ineligible chats.",
+   "source": {
+    "exhibit": "Table 4",
+    "panel": null,
+    "column": "(3)",
+    "row": "Treat",
+    "page": 25
+   },
+   "specification": "worker-day panel regression",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 14319,
+   "effect_reported": "0.091***",
+   "effect_value": 0.091,
+   "effect_type": "regression_coefficient",
+   "effect_units": "points",
+   "se": 0.033,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "<0.01",
+   "statistic": null,
+   "cluster_level": "workers",
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.091***",
+   "se_cell_as_printed": "(0.033)",
+   "sign_as_printed": "effect_of_ai",
+   "quote": "Treat | -0.018** | 0.002 | 0.091***",
+   "page": 25,
+   "text_quote": "For AI-ineligible chats, by contrast, Table 4 Column (3) shows that treated workers receive customer ratings that are 0.091 points higher than those of control workers (p < 0.01).",
+   "text_page": 13,
+   "check": "page",
+   "text_check": "page"
+  },
+  {
+   "estimate_id": "E9_robustness",
+   "estimand_id": "E9",
+   "role": "robustness",
+   "why_role": "Appendix table estimating at an alternative unit of analysis.",
+   "source": {
+    "exhibit": "Table A4",
+    "panel": null,
+    "column": "(3)",
+    "row": "Treat",
+    "page": 33
+   },
+   "specification": "agent-hour level",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 61908,
+   "effect_reported": "0.022",
+   "effect_value": 0.022,
+   "effect_type": "regression_coefficient",
+   "effect_units": "points",
+   "se": 0.028,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": "workers",
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.022",
+   "se_cell_as_printed": "(0.028)",
+   "sign_as_printed": "effect_of_ai",
+   "quote": "Treat | -0.025**** | 0.002 | 0.022 | -0.140**** | 0.025** | -0.420**** | -0.014** | 0.000 | 0.058**",
+   "page": 33,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "E10_main",
+   "estimand_id": "E10",
+   "role": "main",
+   "why_role": "Main text table presenting the matched subsample analysis by escalation type.",
+   "source": {
+    "exhibit": "Table 5",
+    "panel": "Panel A. Algorithm-Triggered Technical Escalation",
+    "column": "(1)",
+    "row": "Treat",
+    "page": 25
+   },
+   "specification": "matched sample by escalation type",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 9758,
+   "effect_reported": "0.191****",
+   "effect_value": 0.191,
+   "effect_type": "regression_coefficient",
+   "effect_units": "log points",
+   "se": 0.017,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "<0.001",
+   "statistic": null,
+   "cluster_level": "workers",
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.191****",
+   "se_cell_as_printed": "(0.017)",
+   "sign_as_printed": "effect_of_ai",
+   "quote": "Treat | 0.191**** | 0.004 | -0.007",
+   "page": 25,
+   "text_quote": "Relative to comparable chats handled entirely by human workers in the control condition, chat duration increases by 19.1 percent (p < 0.001).",
+   "text_page": 14,
+   "check": "page",
+   "text_check": "page"
+  },
+  {
+   "estimate_id": "E11_main",
+   "estimand_id": "E11",
+   "role": "main",
+   "why_role": "Main text table presenting the matched subsample analysis by escalation type.",
+   "source": {
+    "exhibit": "Table 5",
+    "panel": "Panel A. Algorithm-Triggered Technical Escalation",
+    "column": "(2)",
+    "row": "Treat",
+    "page": 25
+   },
+   "specification": "matched sample by escalation type",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 9758,
+   "effect_reported": "0.004",
+   "effect_value": 0.004,
+   "effect_type": "regression_coefficient",
+   "effect_units": "percentage points",
+   "se": 0.009,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": "workers",
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.004",
+   "se_cell_as_printed": "(0.009)",
+   "sign_as_printed": "effect_of_ai",
+   "quote": "Treat | 0.191**** | 0.004 | -0.007",
+   "page": 25,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "E12_main",
+   "estimand_id": "E12",
+   "role": "main",
+   "why_role": "Main text table presenting the matched subsample analysis by escalation type.",
+   "source": {
+    "exhibit": "Table 5",
+    "panel": "Panel A. Algorithm-Triggered Technical Escalation",
+    "column": "(3)",
+    "row": "Treat",
+    "page": 25
+   },
+   "specification": "matched sample by escalation type",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 1667,
+   "effect_reported": "-0.007",
+   "effect_value": -0.007,
+   "effect_type": "regression_coefficient",
+   "effect_units": "points",
+   "se": 0.089,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": "workers",
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "-0.007",
+   "se_cell_as_printed": "(0.089)",
+   "sign_as_printed": "effect_of_ai",
+   "quote": "Treat | 0.191**** | 0.004 | -0.007",
+   "page": 25,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "E13_main",
+   "estimand_id": "E13",
+   "role": "main",
+   "why_role": "Main text table presenting the matched subsample analysis by escalation type.",
+   "source": {
+    "exhibit": "Table 5",
+    "panel": "Panel B. Algorithm-Triggered Emotional Escalation",
+    "column": "(1)",
+    "row": "Treat",
+    "page": 25
+   },
+   "specification": "matched sample by escalation type",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 1908,
+   "effect_reported": "0.408****",
+   "effect_value": 0.408,
+   "effect_type": "regression_coefficient",
+   "effect_units": "log points",
+   "se": 0.035,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "<0.001",
+   "statistic": null,
+   "cluster_level": "workers",
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.408****",
+   "se_cell_as_printed": "(0.035)",
+   "sign_as_printed": "effect_of_ai",
+   "quote": "Treat | 0.408**** | 0.060*** | -0.928****",
+   "page": 25,
+   "text_quote": "Relative to comparable chats handled entirely by human workers in the control condition, chat duration increases by 40.8 percent (p < 0.001), the retrial rate rises by 6 percentage points (p < 0.01), and customer ratings decline by 0.928 points (p < 0.001).",
+   "text_page": 14,
+   "check": "page",
+   "text_check": "not_found"
+  },
+  {
+   "estimate_id": "E14_main",
+   "estimand_id": "E14",
+   "role": "main",
+   "why_role": "Main text table presenting the matched subsample analysis by escalation type.",
+   "source": {
+    "exhibit": "Table 5",
+    "panel": "Panel B. Algorithm-Triggered Emotional Escalation",
+    "column": "(2)",
+    "row": "Treat",
+    "page": 25
+   },
+   "specification": "matched sample by escalation type",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 1908,
+   "effect_reported": "0.060***",
+   "effect_value": 0.06,
+   "effect_type": "regression_coefficient",
+   "effect_units": "percentage points",
+   "se": 0.021,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "<0.01",
+   "statistic": null,
+   "cluster_level": "workers",
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.060***",
+   "se_cell_as_printed": "(0.021)",
+   "sign_as_printed": "effect_of_ai",
+   "quote": "Treat | 0.408**** | 0.060*** | -0.928****",
+   "page": 25,
+   "text_quote": "Relative to comparable chats handled entirely by human workers in the control condition, chat duration increases by 40.8 percent (p < 0.001), the retrial rate rises by 6 percentage points (p < 0.01), and customer ratings decline by 0.928 points (p < 0.001).",
+   "text_page": 14,
+   "check": "page",
+   "text_check": "not_found"
+  },
+  {
+   "estimate_id": "E15_main",
+   "estimand_id": "E15",
+   "role": "main",
+   "why_role": "Main text table presenting the matched subsample analysis by escalation type.",
+   "source": {
+    "exhibit": "Table 5",
+    "panel": "Panel B. Algorithm-Triggered Emotional Escalation",
+    "column": "(3)",
+    "row": "Treat",
+    "page": 25
+   },
+   "specification": "matched sample by escalation type",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 446,
+   "effect_reported": "-0.928****",
+   "effect_value": -0.928,
+   "effect_type": "regression_coefficient",
+   "effect_units": "points",
+   "se": 0.176,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "<0.001",
+   "statistic": null,
+   "cluster_level": "workers",
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "-0.928****",
+   "se_cell_as_printed": "(0.176)",
+   "sign_as_printed": "effect_of_ai",
+   "quote": "Treat | 0.408**** | 0.060*** | -0.928****",
+   "page": 25,
+   "text_quote": "Relative to comparable chats handled entirely by human workers in the control condition, chat duration increases by 40.8 percent (p < 0.001), the retrial rate rises by 6 percentage points (p < 0.01), and customer ratings decline by 0.928 points (p < 0.001).",
+   "text_page": 14,
+   "check": "page",
+   "text_check": "not_found"
+  },
+  {
+   "estimate_id": "E16_main",
+   "estimand_id": "E16",
+   "role": "main",
+   "why_role": "Main text table presenting the matched subsample analysis by escalation type.",
+   "source": {
+    "exhibit": "Table 5",
+    "panel": "Panel C. Human-Initiated Escalation",
+    "column": "(1)",
+    "row": "Treat",
+    "page": 25
+   },
+   "specification": "matched sample by escalation type",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 2724,
+   "effect_reported": "0.095***",
+   "effect_value": 0.095,
+   "effect_type": "regression_coefficient",
+   "effect_units": "log points",
+   "se": 0.033,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "<0.01",
+   "statistic": null,
+   "cluster_level": "workers",
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.095***",
+   "se_cell_as_printed": "(0.033)",
+   "sign_as_printed": "effect_of_ai",
+   "quote": "Treat | 0.095*** | -0.032* | -0.524***",
+   "page": 25,
+   "text_quote": "Relative to chats handled entirely by human workers in the control condition, chat duration increases by 9.5 percent (p < 0.01), which is smaller than in either type of algorithm-triggered escalations.",
+   "text_page": 15,
+   "check": "page",
+   "text_check": "page"
+  },
+  {
+   "estimate_id": "E17_main",
+   "estimand_id": "E17",
+   "role": "main",
+   "why_role": "Main text table presenting the matched subsample analysis by escalation type.",
+   "source": {
+    "exhibit": "Table 5",
+    "panel": "Panel C. Human-Initiated Escalation",
+    "column": "(2)",
+    "row": "Treat",
+    "page": 25
+   },
+   "specification": "matched sample by escalation type",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 2724,
+   "effect_reported": "-0.032*",
+   "effect_value": -0.032,
+   "effect_type": "regression_coefficient",
+   "effect_units": "percentage points",
+   "se": 0.019,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "<0.1",
+   "statistic": null,
+   "cluster_level": "workers",
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "-0.032*",
+   "se_cell_as_printed": "(0.019)",
+   "sign_as_printed": "effect_of_ai",
+   "quote": "Treat | 0.095*** | -0.032* | -0.524***",
+   "page": 25,
+   "text_quote": "The retrial rate declines by 3.2 percentage points (p < 0.1), and although customer ratings still fall, the decline of 0.524 points (p < 0.01) is substantially smaller than in emotionally escalated chats.",
+   "text_page": 15,
+   "check": "page",
+   "text_check": "page"
+  },
+  {
+   "estimate_id": "E18_main",
+   "estimand_id": "E18",
+   "role": "main",
+   "why_role": "Main text table presenting the matched subsample analysis by escalation type.",
+   "source": {
+    "exhibit": "Table 5",
+    "panel": "Panel C. Human-Initiated Escalation",
+    "column": "(3)",
+    "row": "Treat",
+    "page": 25
+   },
+   "specification": "matched sample by escalation type",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 418,
+   "effect_reported": "-0.524***",
+   "effect_value": -0.524,
+   "effect_type": "regression_coefficient",
+   "effect_units": "points",
+   "se": 0.185,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "<0.01",
+   "statistic": null,
+   "cluster_level": "workers",
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "-0.524***",
+   "se_cell_as_printed": "(0.185)",
+   "sign_as_printed": "effect_of_ai",
+   "quote": "Treat | 0.095*** | -0.032* | -0.524***",
+   "page": 25,
+   "text_quote": "The retrial rate declines by 3.2 percentage points (p < 0.1), and although customer ratings still fall, the decline of 0.524 points (p < 0.01) is substantially smaller than in emotionally escalated chats.",
+   "text_page": 15,
+   "check": "page",
+   "text_check": "page"
+  },
+  {
+   "estimate_id": "E19_main",
+   "estimand_id": "E19",
+   "role": "main",
+   "why_role": "Main text table presenting the matched subsample analysis by escalation type.",
+   "source": {
+    "exhibit": "Table 5",
+    "panel": "Panel D. No Escalation",
+    "column": "(1)",
+    "row": "Treat",
+    "page": 26
+   },
+   "specification": "matched sample by escalation type",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 7748,
+   "effect_reported": "-0.646****",
+   "effect_value": -0.646,
+   "effect_type": "regression_coefficient",
+   "effect_units": "log points",
+   "se": 0.021,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "<0.001",
+   "statistic": null,
+   "cluster_level": "workers",
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "-0.646****",
+   "se_cell_as_printed": "(0.021)",
+   "sign_as_printed": "effect_of_ai",
+   "quote": "Treat | -0.646**** | -0.006 | -0.858****",
+   "page": 26,
+   "text_quote": "These chats exhibit the largest gain in service speed, with chat duration declining by 64.6 percent (p < 0.001).",
+   "text_page": 15,
+   "check": "page",
+   "text_check": "page"
+  },
+  {
+   "estimate_id": "E20_main",
+   "estimand_id": "E20",
+   "role": "main",
+   "why_role": "Main text table presenting the matched subsample analysis by escalation type.",
+   "source": {
+    "exhibit": "Table 5",
+    "panel": "Panel D. No Escalation",
+    "column": "(2)",
+    "row": "Treat",
+    "page": 26
+   },
+   "specification": "matched sample by escalation type",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 7748,
+   "effect_reported": "-0.006",
+   "effect_value": -0.006,
+   "effect_type": "regression_coefficient",
+   "effect_units": "percentage points",
+   "se": 0.009,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": "workers",
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "-0.006",
+   "se_cell_as_printed": "(0.009)",
+   "sign_as_printed": "effect_of_ai",
+   "quote": "Treat | -0.646**** | -0.006 | -0.858****",
+   "page": 26,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "E21_main",
+   "estimand_id": "E21",
+   "role": "main",
+   "why_role": "Main text table presenting the matched subsample analysis by escalation type.",
+   "source": {
+    "exhibit": "Table 5",
+    "panel": "Panel D. No Escalation",
+    "column": "(3)",
+    "row": "Treat",
+    "page": 26
+   },
+   "specification": "matched sample by escalation type",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 1208,
+   "effect_reported": "-0.858****",
+   "effect_value": -0.858,
+   "effect_type": "regression_coefficient",
+   "effect_units": "points",
+   "se": 0.093,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "<0.001",
+   "statistic": null,
+   "cluster_level": "workers",
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "-0.858****",
+   "se_cell_as_printed": "(0.093)",
+   "sign_as_printed": "effect_of_ai",
+   "quote": "Treat | -0.646**** | -0.006 | -0.858****",
+   "page": 26,
+   "text_quote": "However, they also experience a substantial drop in customer ratings of 0.858 points (p < 0.001), which lies between the larger decline for emotional escalations and the smaller decline for human-initiated escalations.",
+   "text_page": 15,
+   "check": "page",
+   "text_check": "page"
+  },
+  {
+   "estimate_id": "E22_main",
+   "estimand_id": "E22",
+   "role": "main",
+   "why_role": "Main text table presenting the primary analysis of multitasking behavior.",
+   "source": {
+    "exhibit": "Table 7",
+    "panel": null,
+    "column": "(1)",
+    "row": "Treat",
+    "page": 27
+   },
+   "specification": "worker-day panel regression",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 15159,
+   "effect_reported": "-0.150**",
+   "effect_value": -0.15,
+   "effect_type": "regression_coefficient",
+   "effect_units": "count",
+   "se": 0.06,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "<0.05",
+   "statistic": null,
+   "cluster_level": "workers",
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "-0.150**",
+   "se_cell_as_printed": "(0.060)",
+   "sign_as_printed": "effect_of_ai",
+   "quote": "Treat | -0.150** | -5.995** | -0.008**",
+   "page": 27,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "E23_main",
+   "estimand_id": "E23",
+   "role": "main",
+   "why_role": "Main text table presenting the primary analysis of multitasking behavior.",
+   "source": {
+    "exhibit": "Table 7",
+    "panel": null,
+    "column": "(2)",
+    "row": "Treat",
+    "page": 27
+   },
+   "specification": "worker-day panel regression",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 15159,
+   "effect_reported": "-5.995**",
+   "effect_value": -5.995,
+   "effect_type": "regression_coefficient",
+   "effect_units": "seconds",
+   "se": 2.502,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "<0.05",
+   "statistic": null,
+   "cluster_level": "workers",
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "-5.995**",
+   "se_cell_as_printed": "(2.502)",
+   "sign_as_printed": "effect_of_ai",
+   "quote": "Treat | -0.150** | -5.995** | -0.008**",
+   "page": 27,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "E24_main",
+   "estimand_id": "E24",
+   "role": "main",
+   "why_role": "Main text table presenting the primary analysis of multitasking behavior.",
+   "source": {
+    "exhibit": "Table 7",
+    "panel": null,
+    "column": "(3)",
+    "row": "Treat",
+    "page": 27
+   },
+   "specification": "worker-day panel regression",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 15159,
+   "effect_reported": "-0.008**",
+   "effect_value": -0.008,
+   "effect_type": "regression_coefficient",
+   "effect_units": "share",
+   "se": 0.003,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "<0.05",
+   "statistic": null,
+   "cluster_level": "workers",
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "-0.008**",
+   "se_cell_as_printed": "(0.003)",
+   "sign_as_printed": "effect_of_ai",
+   "quote": "Treat | -0.150** | -5.995** | -0.008**",
+   "page": 27,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "E25_robustness",
+   "estimand_id": "E25",
+   "role": "main",
+   "why_role": "Appendix table estimating effects on concurrency.",
+   "source": {
+    "exhibit": "Table A2",
+    "panel": null,
+    "column": "(1)",
+    "row": "Treat",
+    "page": 33
+   },
+   "specification": "worker-day panel regression",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 15172,
+   "effect_reported": "-0.005",
+   "effect_value": -0.005,
+   "effect_type": "regression_coefficient",
+   "effect_units": "chats",
+   "se": 0.018,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": "workers",
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "-0.005",
+   "se_cell_as_printed": "(0.018)",
+   "sign_as_printed": "effect_of_ai",
+   "quote": "Treat | -0.005 | 0.004 | -0.003",
+   "page": 33,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page",
+   "role_model": "robustness"
+  },
+  {
+   "estimate_id": "E26_robustness",
+   "estimand_id": "E26",
+   "role": "main",
+   "why_role": "Appendix table estimating effects on concurrency.",
+   "source": {
+    "exhibit": "Table A2",
+    "panel": null,
+    "column": "(2)",
+    "row": "Treat",
+    "page": 33
+   },
+   "specification": "worker-day panel regression",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 8077,
+   "effect_reported": "0.004",
+   "effect_value": 0.004,
+   "effect_type": "regression_coefficient",
+   "effect_units": "chats",
+   "se": 0.031,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": "workers",
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.004",
+   "se_cell_as_printed": "(0.031)",
+   "sign_as_printed": "effect_of_ai",
+   "quote": "Treat | -0.005 | 0.004 | -0.003",
+   "page": 33,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page",
+   "role_model": "robustness"
+  },
+  {
+   "estimate_id": "E27_robustness",
+   "estimand_id": "E27",
+   "role": "main",
+   "why_role": "Appendix table estimating effects on concurrency.",
+   "source": {
+    "exhibit": "Table A2",
+    "panel": null,
+    "column": "(3)",
+    "row": "Treat",
+    "page": 33
+   },
+   "specification": "worker-day panel regression",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 15159,
+   "effect_reported": "-0.003",
+   "effect_value": -0.003,
+   "effect_type": "regression_coefficient",
+   "effect_units": "chats",
+   "se": 0.019,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": "workers",
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "-0.003",
+   "se_cell_as_printed": "(0.019)",
+   "sign_as_printed": "effect_of_ai",
+   "quote": "Treat | -0.005 | 0.004 | -0.003",
+   "page": 33,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page",
+   "role_model": "robustness"
+  }
+ ],
+ "units": [
+  {
+   "id": "U1",
+   "task": "T1",
+   "category": "productivity_time",
+   "arm_pairs": [
+    [
+     "T1",
+     "C"
+    ]
+   ],
+   "outcomes": [
+    "O1"
+   ],
+   "estimands": [
+    "E1",
+    "E4",
+    "E7",
+    "E10",
+    "E13",
+    "E16",
+    "E19"
+   ],
+   "estimates": [
+    "E1_main",
+    "E1_robustness",
+    "E4_main",
+    "E4_robustness",
+    "E7_main",
+    "E7_robustness",
+    "E10_main",
+    "E13_main",
+    "E16_main",
+    "E19_main"
+   ],
+   "attributes": {
+    "level": "individual",
+    "unit_size": null,
+    "level_quote": "Using worker-level difference-in-differences analysis, we find that the deployment of agentic AI reduces the average duration of chats and has limited effects on retrial rates, but substantially decreases customer ratings for AI -eligible chats.",
+    "level_page": 3,
+    "level_check": "page",
+    "study_unit_of_analysis": "individual",
+    "measured_on": [
+     "worker"
+    ],
+    "estimand_types": [
+     "None"
+    ],
+    "contrast_types": [
+     "ai_vs_no_ai"
+    ],
+    "cluster_levels": [
+     "workers"
+    ],
+    "arms": [
+     {
+      "arm_id": "C",
+      "label": "Control",
+      "is_reference": true,
+      "ai_model": null,
+      "ai_role": "none",
+      "is_agentic": null,
+      "ai_measure": null,
+      "sample_population_type": "professionals_in_domain",
+      "sample_expertise": "expert",
+      "sample_population": "customer service workers",
+      "n_arm": 345
+     },
+     {
+      "arm_id": "T1",
+      "label": "Agentic AI with Human-in-the-loop",
+      "is_reference": false,
+      "ai_model": "large language model (LLM)",
+      "ai_role": "other",
+      "is_agentic": true,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "professionals_in_domain",
+      "sample_expertise": "expert",
+      "sample_population": "customer service workers",
+      "n_arm": 302
+     }
+    ]
+   }
+  },
+  {
+   "id": "U2",
+   "task": "T1",
+   "category": "productivity_quality",
+   "arm_pairs": [
+    [
+     "T1",
+     "C"
+    ]
+   ],
+   "outcomes": [
+    "O2",
+    "O3"
+   ],
+   "estimands": [
+    "E2",
+    "E3",
+    "E5",
+    "E6",
+    "E8",
+    "E9",
+    "E11",
+    "E12",
+    "E14",
+    "E15",
+    "E17",
+    "E18",
+    "E20",
+    "E21"
+   ],
+   "estimates": [
+    "E2_main",
+    "E2_robustness",
+    "E3_main",
+    "E3_robustness",
+    "E5_main",
+    "E5_robustness",
+    "E6_main",
+    "E6_robustness",
+    "E8_main",
+    "E8_robustness",
+    "E9_main",
+    "E9_robustness",
+    "E11_main",
+    "E12_main",
+    "E14_main",
+    "E15_main",
+    "E17_main",
+    "E18_main",
+    "E20_main",
+    "E21_main"
+   ],
+   "attributes": {
+    "level": "individual",
+    "unit_size": null,
+    "level_quote": "Using worker-level difference-in-differences analysis, we find that the deployment of agentic AI reduces the average duration of chats and has limited effects on retrial rates, but substantially decreases customer ratings for AI -eligible chats.",
+    "level_page": 3,
+    "level_check": "page",
+    "study_unit_of_analysis": "individual",
+    "measured_on": [
+     "output",
+     "recipient"
+    ],
+    "estimand_types": [
+     "None"
+    ],
+    "contrast_types": [
+     "ai_vs_no_ai"
+    ],
+    "cluster_levels": [
+     "workers"
+    ],
+    "arms": [
+     {
+      "arm_id": "C",
+      "label": "Control",
+      "is_reference": true,
+      "ai_model": null,
+      "ai_role": "none",
+      "is_agentic": null,
+      "ai_measure": null,
+      "sample_population_type": "professionals_in_domain",
+      "sample_expertise": "expert",
+      "sample_population": "customer service workers",
+      "n_arm": 345
+     },
+     {
+      "arm_id": "T1",
+      "label": "Agentic AI with Human-in-the-loop",
+      "is_reference": false,
+      "ai_model": "large language model (LLM)",
+      "ai_role": "other",
+      "is_agentic": true,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "professionals_in_domain",
+      "sample_expertise": "expert",
+      "sample_population": "customer service workers",
+      "n_arm": 302
+     }
+    ]
+   }
+  },
+  {
+   "id": "U3",
+   "task": "T1",
+   "category": "other",
+   "arm_pairs": [
+    [
+     "T1",
+     "C"
+    ]
+   ],
+   "outcomes": [
+    "O5",
+    "O6",
+    "O7",
+    "O4",
+    "O8"
+   ],
+   "estimands": [
+    "E22",
+    "E23",
+    "E24",
+    "E25",
+    "E26",
+    "E27",
+    "E28"
+   ],
+   "estimates": [
+    "E22_main",
+    "E23_main",
+    "E24_main",
+    "E25_robustness",
+    "E26_robustness",
+    "E27_robustness"
+   ],
+   "attributes": {
+    "level": "individual",
+    "unit_size": null,
+    "level_quote": "Using worker-level difference-in-differences analysis, we find that the deployment of agentic AI reduces the average duration of chats and has limited effects on retrial rates, but substantially decreases customer ratings for AI -eligible chats.",
+    "level_page": 3,
+    "level_check": "page",
+    "study_unit_of_analysis": "individual",
+    "measured_on": [
+     "recipient",
+     "worker"
+    ],
+    "estimand_types": [
+     "None"
+    ],
+    "contrast_types": [
+     "ai_vs_no_ai"
+    ],
+    "cluster_levels": [
+     "workers"
+    ],
+    "arms": [
+     {
+      "arm_id": "C",
+      "label": "Control",
+      "is_reference": true,
+      "ai_model": null,
+      "ai_role": "none",
+      "is_agentic": null,
+      "ai_measure": null,
+      "sample_population_type": "professionals_in_domain",
+      "sample_expertise": "expert",
+      "sample_population": "customer service workers",
+      "n_arm": 345
+     },
+     {
+      "arm_id": "T1",
+      "label": "Agentic AI with Human-in-the-loop",
+      "is_reference": false,
+      "ai_model": "large language model (LLM)",
+      "ai_role": "other",
+      "is_agentic": true,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "professionals_in_domain",
+      "sample_expertise": "expert",
+      "sample_population": "customer service workers",
+      "n_arm": 302
+     }
+    ]
+   }
+  }
+ ],
+ "task_evidence": {
+  "T1": [
+   {
+    "chunk": "P5",
+    "page": 2,
+    "text": "We examine these questions using a randomized field experiment conducted on Alibaba’s ecommerce platform, Taobao.com, in August 2024, involving 647 customer service workers and 680,676 service chats. At the time of the experiment, Alibaba had deployed an agentic AI system capable of autonomously resolving a subset of standardized service chats that were classified as AI-eligible. Otherwise, chats were classified as AI-ineligible, which required full human resolution. Workers assigned to the treatment condition supervised AI -eligible chats and intervened when",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 79
+   },
+   {
+    "chunk": "P6",
+    "page": 3,
+    "text": "3 necessary, while continuing to resolve AI -ineligible chats themselves. Workers in the control condition fully handled all chats throughout the study period. Using worker-level difference-in-differences analysis, we find that the deployment of agentic AI reduces the average duration of chats and has limited effects on retrial rates, but substantially decreases customer ratings for AI -eligible chats. Furthermore, the results demonstrate that the effectiveness of human intervent ion on AI-eligible chats depends on the nature of AI failure , the post-escalation human intervention effort, and the timing of intervention. Human intervention preserves service quality in algorithm-triggered technical escalations, i.e., unresolved customer issues beyond the AI’s capability, but is less effective in algorithm-triggered emotional escalations, i.e., cases where customers have exp ressed frustration or dissatisfaction.",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 124
+   },
+   {
+    "chunk": "P21",
+    "page": 6,
+    "text": "3.2 Online Customer Service at Alibaba In this setting, customer service workers operated as independent remote gig workers who resolved customer inquiries individually. All service interactions took place on the Taobao platform, where workers communicated with customers through mobile devices or desktop interfaces. A service chat is defined as the complete sequence of messages exchanged between a customer and a worker within a single interaction . Workers were compensated under a piece -rate scheme. Base pay was proportional to the total number of chats resolved during a shift and was multiplied by a quality based bonus coefficient determined by service performance.",
+    "found": true,
+    "informs": [
+     "knowledge_education",
+     "resources_context",
+     "what_was_done"
+    ],
+    "words": 101
+   },
+   {
+    "chunk": "P22",
+    "page": 6,
+    "text": "Before the experiment, customer inquiries were first triaged by a rule -based chatbot that classified issue types. If customer issues were not resolved by the chatbot, they would be subsequently routed to human workers, who resolved the issues through turn -by-turn messaging while following standardized operating procedures (SOPs). These SOPs took the form of decision trees that specified predefined responses and recommended actions for common service scenarios.",
+    "found": true,
+    "informs": [
+     "goal_path_specification",
+     "interdependence",
+     "what_was_done"
+    ],
+    "words": 67
+   },
+   {
+    "chunk": "P23",
+    "page": 7,
+    "text": "7 Upon completion of each chat, customers were invited to rate the service experience on a five-point scale, with higher scores indicating greater satisfaction. 3.3 Deploying Agentic AI with Human Supervision In May 2024, Alibaba developed an agentic AI system to support online customer service. The system uses a large language model (LLM) as its core decision engine to coordinate multiple generative AI functionalities and autonomously manage service chats. The deployment also introduced a redesigned process for handling online service chats, as illustrated in Figure 1. Figure 1: Customer Service Process with the Agentic AI System Following the deployment of agentic AI, incoming chats were classified as either AI-eligible or AI-ineligible.",
+    "found": true,
+    "informs": [
+     "goal_path_specification",
+     "what_was_done"
+    ],
+    "words": 111
+   },
+   {
+    "chunk": "P24",
+    "page": 7,
+    "text": "AI-eligible chats involved standardized customer issues that could be resolved autonomously by the agentic AI system, whereas AI -ineligible chats involved non -standardized issues that required full human resolution. At the time of the experiment, AI-eligible chats accounted for less than 10 percent of total chat volume. Even within this subset, the agentic AI system could not reliably complete all chats because of limitations in adaptability and interpersonal communic ation. To address these limitations, Alibaba embedded the agentic AI system within a human -in-the-loop structure. Each AI -eligible chat was assigned to a designated human worker who supervised the interaction and retained responsibility for service completion.",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 106
+   },
+   {
+    "chunk": "P25",
+    "page": 7,
+    "text": "The supervisory role of human workers involved two core functions: monitoring and intervention. Supervisors could monitor AI -eligible chats through a dedicated interface. Because human monitoring capacity was limited, Alibaba also implemented algorithmic monitoring tools that continuously tracked the workflow of the AI system and flagged chats with an elevated risk of service failure. When such risk was detected by the algorithm, the chat s were escalated to human",
+    "found": true,
+    "informs": [
+     "interdependence",
+     "resources_context",
+     "what_was_done"
+    ],
+    "words": 69
+   },
+   {
+    "chunk": "P26",
+    "page": 8,
+    "text": "8 supervisors. Alternatively, human supervisors may trigger escalations by themselves based on their own judgment. Once escalations are triggered, human supervisors then intervene in the workflow of the AI system, take over the chats, and complete the chats. 3.4 Experiment Design Alibaba conducted a randomized field experiment from August 15 to August 31, 2024, to evaluate the impact of deploying the agentic AI system . The experiment involved 647 randomly selected customer service workers and generated 680,676 online service chats during the study period . Workers were randomly assigned to treatment based on their employee ID, resulting in 345 workers (53.3%) in the control group and 302 workers (46.7%) in the treatment group.",
+    "found": true,
+    "informs": [
+     "interdependence",
+     "what_was_done"
+    ],
+    "words": 113
+   },
+   {
+    "chunk": "P28",
+    "page": 8,
+    "text": "During this period, treated workers supervised AI-eligible chats while continuing to handle AI-ineligible chats themselves. By contrast, control workers fully handled all chats. The experiment ended on August 31, 2024, after which the agentic AI system was rolled out to all workers beginning the next day. Compensation under the redesigned process also varied by chat type. For AI-ineligible chats, workers continued to receive piece -rate compensation based on chat volume, multiplied by a quality-based bonus coefficient. For AI -eligible chats, workers received compensation based on chat volume regardless of whether the chat was handled by the agentic AI system under human",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 101
+   },
+   {
+    "chunk": "P31",
+    "page": 9,
+    "text": "Demographics Measures . The average worker tenure is 12.5 months, and 19 percent of workers are male. As shown in Figure A1 in the Online Appendix, most workers joined the firm approximately eight to nine months prior to the experiment. Service Performance Measures . These measures capture the two primary operational objectives of customer support: service speed and service quality. Service speed is captured by chat duration, defined as the time elapsed between chat initiation and termination; the average chat lasts 462.36 seconds. Service quality is captured by both customer rating and retrial.",
+    "found": true,
+    "informs": [
+     "interdependence",
+     "what_was_done"
+    ],
+    "words": 93
+   },
+   {
+    "chunk": "P32",
+    "page": 9,
+    "text": "Rating is measured on a five -point scale, with five being the highest rating. In our sample, 17% of chats receiv ed a rating with an average score of 3.57. Retrial is an indicator equal to one if the customer contacts the platform again regarding the same issue within seven days; 43% of chats result in a retrial. Rating response rates remain stable and comparable across treatment and control groups throughout the experiment (Figure A3, Online Appendix A). Chat Process Measures. We construct total chat rounds, total message count, total word count, and response delays, which are commonly used in text-based customer service to capture service effort and process dynamics (Altman et al. 2021, Zhang and Narayandas 2026).",
+    "found": true,
+    "informs": [
+     "goal_path_specification",
+     "what_was_done"
+    ],
+    "words": 118
+   },
+   {
+    "chunk": "P33",
+    "page": 9,
+    "text": "Specifically, total chat rounds represent the back-and-forth message exchanges between the service agent (human worker or AI agent) and the customer. On average, each chat involves 7.24 rounds, 13.82 messages,",
+    "found": true,
+    "informs": [
+     "interdependence",
+     "what_was_done"
+    ],
+    "words": 30
+   },
+   {
+    "chunk": "P34",
+    "page": 10,
+    "text": "10 and 202.35 words. We also compute average response delay and total response delay, defined as the mean and cumulative time elapsed between a customer message and the service provider’s subsequent reply. Across all chats, the average response delay is 14.76 seconds, and the cumulative delay is 107.19 seconds. Multitasking Measures. In online customer support, workers often serve multiple customers simultaneously (Long et al. 2024). To capture multitasking intensity, we construct three measures from overlapping chat timelines: concurrency, defined as the number of simultaneous chats at the start of the focal session; total active time, defined as the total time the worker is actively engaged with the focal chat interface; and total away time, defined as the total time the worker spends away from the focal chat in terface.",
+    "found": true,
+    "informs": [
+     "interdependence",
+     "what_was_done"
+    ],
+    "words": 129
+   },
+   {
+    "chunk": "P49",
+    "page": 13,
+    "text": "In customer service, AI failures are not purely cognitive; they may also involve emotional deterioration during the chat. We therefore turn to the following question: when and how can human-in-the-loop intervention preserve service quality for AI-eligible chats? To answer this question, we examine the 11,069 AI -eligible chats handled by the agentic AI system under the supervision of human workers and classify them by escalation type. Each type captures a distinct failure mode of the agentic AI system: 1) Algorithm-triggered technical escalations account for 4,879 chats, or 44.1 percent of the sample.",
+    "found": true,
+    "informs": [
+     "interdependence",
+     "what_was_done"
+    ],
+    "words": 92
+   },
+   {
+    "chunk": "P50",
+    "page": 13,
+    "text": "These occur when the monitoring algorithm detects a customer inquiry that exceeds the capabilities of the agentic AI system (see Online Appendix B for details of the monitoring algorithm). 2) Algorithm-triggered emotional escalations account for 954 chats, or 8.6 percent of the sample. These occur when the algorithm detects customer frustration or doubts about the service encounter (see Online Appendix B for details of the monitoring algorithm).",
+    "found": true,
+    "informs": [
+     "interdependence",
+     "what_was_done"
+    ],
+    "words": 67
+   },
+   {
+    "chunk": "P51",
+    "page": 14,
+    "text": "14 3) Human-initiated escalations account for 1,362 chats, or 12.3 percent of the sample. These occur when the human supervisor takes over before algorithm-triggered escalation, often in response to early signs of customer frustration or emerging technical difficulty. 4) The remaining 3,874 chats, or 35.0 percent of the sample, involve no escalation and are resolved entirely by the agentic AI system. To construct counterfactuals, we match each AI -eligible chat handled by agentic AI under the supervision of a treated worker to a comparable chat handled entirely by a control worker.",
+    "found": true,
+    "informs": [
+     "interdependence",
+     "what_was_done"
+    ],
+    "words": 91
+   },
+   {
+    "chunk": "P127",
+    "page": 39,
+    "text": "The resulting curves, shown in Figure A6, trace the evolution of customer Service Provider Chat Round Customer Message Service Provider Message Empathy Information Seeking Solution Provision Proactivity Initial Sentiment Initial Urgency Customer Negative Sentiment 1 Hello Dear, are you want to ask the reason for the closed transaction? 1 1 1 2 No, I paid 653, but the refund only arrived at 598. What’s the reason for this? Dear, I'm deeply sorry for the problem you have met. 2 3 Screenshot for refund bill SOP: Dear, after verification, the refund order you reported has been successfully processed.",
+    "found": true,
+    "informs": [
+     "resources_context",
+     "what_was_done"
+    ],
+    "words": 97
+   },
+   {
+    "chunk": "P128",
+    "page": 39,
+    "text": "There is no issue of the refund. - - 1 4 Why I haven't even open the package? Dear, please wait for a moment. I will check it for you right here. - - 2 5 Where is my money? Is this your order number: ***? - - 2 6 Yes, I paid 653 for this product. Dear, thanks for waiting. There is also a service fee which you didn't report for refund. I will help you to refund the left money. - - 1 7 I have just received the refund, thank you!",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 94
+   },
+   {
+    "chunk": "P129",
+    "page": 39,
+    "text": "Dear, could you please check the balance now? - - 1 8 Really Thanks It's my pleasure, dear. This is what I should do and thanks for your understanding. - - 1 9 It's very lucky to have met such a gentle and polite customer as you! Wish you a good health and lovely day. - - - 2 Agentic AI Human Worker 2 2 3",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 66
+   }
+  ]
+ },
+ "appendix": {
+  "in_pdf": true,
+  "referenced": true,
+  "pointers": [
+   {
+    "id": "X1",
+    "page": 9,
+    "text": "Figure A2 in the Online Appendix illustrates selected key measures using a hypothetical chat.",
+    "unit_ids": [
+     "U1",
+     "U2",
+     "U3"
+    ],
+    "may_hold": "illustration of key measures"
+   },
+   {
+    "id": "X2",
+    "page": 9,
+    "text": "As shown in Figure A1 in the Online Appendix, most workers joined the firm approximately eight to nine months prior to the experiment.",
+    "unit_ids": [],
+    "may_hold": "worker tenure distribution"
+   },
+   {
+    "id": "X3",
+    "page": 9,
+    "text": "Rating response rates remain stable and comparable across treatment and control groups throughout the experiment (Figure A3, Online Appendix A).",
+    "unit_ids": [
+     "U3"
+    ],
+    "may_hold": "rating response rates"
+   },
+   {
+    "id": "X4",
+    "page": 13,
+    "text": "These occur when the monitoring algorithm detects a customer inquiry that exceeds the capabilities of the agentic AI system (see Online Appendix B for details of the monitoring algorithm).",
+    "unit_ids": [],
+    "may_hold": "details of the monitoring algorithm"
+   },
+   {
+    "id": "X5",
+    "page": 13,
+    "text": "These occur when the algorithm detects customer frustration or doubts about the service encounter (see Online Appendix B for details of the monitoring algorithm).",
+    "unit_ids": [],
+    "may_hold": "details of the monitoring algorithm"
+   },
+   {
+    "id": "X6",
+    "page": 14,
+    "text": "Details of this matching are provided in Appendix C. As Table A5 shows, the matched control chats closely resemble treated chats within each escalation type.",
+    "unit_ids": [],
+    "may_hold": "details of matching"
+   },
+   {
+    "id": "X7",
+    "page": 15,
+    "text": "We also use an LLM-based evaluation framework to assess worker s’ chat content along four dimensions : information seeking, solution provision, empathy, and proactivity.3 All process and content measures are constructed using only 3 The detailed technical setup, prompt engineering, and human validation procedures of LLM-based evaluations are reported in Online Appendix D.",
+    "unit_ids": [],
+    "may_hold": "technical setup of LLM-based evaluations"
+   },
+   {
+    "id": "X8",
+    "page": 19,
+    "text": "Appendix D.3 reports the replication design and full results.",
+    "unit_ids": [],
+    "may_hold": "replication design and full results"
+   },
+   {
+    "id": "X9",
+    "page": 20,
+    "text": "Appendix D .4 reports the validation procedure, full results, and an analysis of the small number of disagreement cases.",
+    "unit_ids": [],
+    "may_hold": "validation procedure and full results"
+   },
+   {
+    "id": "X10",
+    "page": 28,
+    "text": "28 Agentic AI and Human-in-the-Loop Interventions: Field Experimental Evidence from Alibaba’s Customer Service Operations Online Appendix Appendix A. Figures Figure A1.",
+    "unit_ids": [],
+    "may_hold": "figures"
+   },
+   {
+    "id": "X11",
+    "page": 32,
+    "text": "32 Appendix A. Tables Table A1.",
+    "unit_ids": [],
+    "may_hold": "tables"
+   },
+   {
+    "id": "X12",
+    "page": 35,
+    "text": "35 Appendix B. A Description of the Agentic AI System’s Architecture Appendix B provides a detailed description of the AI system deployed in the field experiment.",
+    "unit_ids": [],
+    "may_hold": "description of the AI system"
+   },
+   {
+    "id": "X13",
+    "page": 36,
+    "text": "Appendix C. Matching Procedures for AI-Eligible Chats To evaluate differences in the effectiveness of human intervention across escalation types, we must address potential selection bias.",
+    "unit_ids": [],
+    "may_hold": "matching procedures for AI-eligible chats"
+   },
+   {
+    "id": "X14",
+    "page": 36,
+    "text": "Details of the construction of these LLM-based variables are reported in Appendix D. C.2 Propensity Score Matching We performed the matching separately for four escalation types: no escalation, algorithm-triggered technical escalation, algorithm-triggered emotional escalation , and human-initiated escalation.",
+    "unit_ids": [],
+    "may_hold": "construction of LLM-based variables"
+   },
+   {
+    "id": "X15",
+    "page": 37,
+    "text": "Appendix D. LLM-Based Variable Construction Procedures Traditional NLP methods, including dictionary -based sentiment analysis, often fail to capture contextual nuance and changes in sentiment over the course of multi-round human-AI chats.",
+    "unit_ids": [],
+    "may_hold": "LLM-based variable construction procedures"
+   },
+   {
+    "id": "X16",
+    "page": 37,
+    "text": "The remainder of this appendix is organized as follows.",
+    "unit_ids": [],
+    "may_hold": "organization of appendix"
+   },
+   {
+    "id": "X17",
+    "page": 41,
+    "text": "An example of the annotation prompt is provided in Online Appendix E. D.4 Human Validation Procedures To assess the accuracy of the LLM-generated variables against human judgment, we conducted a formal human validation exercise.",
+    "unit_ids": [],
+    "may_hold": "example of annotation prompt"
+   }
+  ]
+ },
+ "abstract": {
+  "source": "pdf",
+  "how": "anchored",
+  "page": 1,
+  "lines": [
+   15,
+   34
+  ],
+  "text": " Agentic AI systems that autonomously perform service tasks are entering customer service operations.  However, limited evidence exists on how human interventions shape service outcomes when agentic AI  failures create both cognitive and emotional consequence s. We study this issue through a randomized  field experiment on Alibaba’s Taobao platform. Workers in the treatment condition supervised an  agentic AI system that resolved AI-eligible chats while continuing to handle AI-ineligible chats, whereas  control workers resolved all chats without agentic AI. The findings show that AI deployment reduces  average chat duration and has limited effects on retrial rates, but substantially lowers ratings for AI eligible chats. Moreover, human intervention effectiveness in AI-eligible chats depends on the nature of  AI failure, post -escalation intervention effort, and intervention timing. Human intervention preserves  service quality in algorithm-triggered technical escalations, i.e., unresolved customer issues beyond the  AI’s capability, but is less effective in algorithm-triggered emotional escalations, i.e., where customers  express frustration or dissatisfaction. These differences are partly explained by variation in workers’  post-escalation intervention effort across escalation types. In algorithm-triggered emotional escalations,  workers showed lower engagement: they sent fewer messages, contributed a smaller share of total chat  rounds, and showed less proactivity in information seeking and solution provision. We further find that  early intervention is essential for sustaining high post -escalation intervention effort. Finally, we  document a positive spillover effect on AI-ineligible chats, as treated workers adapted their multitasking  workflow to devote greater attention to these chats. These findings offer implications for human-in-theloop process design in human-AI collaboration systems. "
+ },
+ "abstract_sentences": [
+  {
+   "id": "A1",
+   "page": 1,
+   "text": "Agentic AI systems that autonomously perform service tasks are entering customer service operations.",
+   "kind": "background",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A2",
+   "page": 1,
+   "text": "However, limited evidence exists on how human interventions shape service outcomes when agentic AI failures create both cognitive and emotional consequence s.",
+   "kind": "background",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A3",
+   "page": 1,
+   "text": "We study this issue through a randomized field experiment on Alibaba’s Taobao platform.",
+   "kind": "method",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A4",
+   "page": 1,
+   "text": "Workers in the treatment condition supervised an agentic AI system that resolved AI-eligible chats while continuing to handle AI-ineligible chats, whereas control workers resolved all chats without agentic AI.",
+   "kind": "method",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A5",
+   "page": 1,
+   "text": "The findings show that AI deployment reduces average chat duration and has limited effects on retrial rates, but substantially lowers ratings for AI eligible chats.",
+   "kind": "result",
+   "numbers": [],
+   "has_number": false,
+   "intro": [
+    {
+     "id": "I25",
+     "page": 3,
+     "text": "Using worker-level difference-in-differences analysis, we find that the deployment of agentic AI reduces the average duration of chats and has limited effects on retrial rates, but substantially decreases customer ratings for AI -eligible chats."
+    }
+   ],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [
+    "E4_main",
+    "E4_robustness",
+    "E5_main",
+    "E5_robustness",
+    "E6_main",
+    "E6_robustness"
+   ],
+   "coverage": "consistent",
+   "why": null,
+   "number_checks": [],
+   "unknown_estimate_ids": [],
+   "from_estimands": [],
+   "numbers_found": null,
+   "flag": null
+  },
+  {
+   "id": "A6",
+   "page": 1,
+   "text": "Moreover, human intervention effectiveness in AI-eligible chats depends on the nature of AI failure, post -escalation intervention effort, and intervention timing.",
+   "kind": "result",
+   "numbers": [],
+   "has_number": false,
+   "intro": [
+    {
+     "id": "I26",
+     "page": 3,
+     "text": "Furthermore, the results demonstrate that the effectiveness of human intervent ion on AI-eligible chats depends on the nature of AI failure , the post-escalation human intervention effort, and the timing of intervention."
+    }
+   ],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [
+    "E10_main",
+    "E11_main",
+    "E12_main",
+    "E13_main",
+    "E14_main",
+    "E15_main"
+   ],
+   "coverage": "partial",
+   "why": "The record provides estimates for different types of escalation (nature of AI failure), but lacks outcomes or subgroups for post-escalation intervention effort and intervention timing.",
+   "number_checks": [],
+   "unknown_estimate_ids": [],
+   "from_estimands": [],
+   "numbers_found": null,
+   "flag": null
+  },
+  {
+   "id": "A7",
+   "page": 1,
+   "text": "Human intervention preserves service quality in algorithm-triggered technical escalations, i.e., unresolved customer issues beyond the AI’s capability, but is less effective in algorithm-triggered emotional escalations, i.e., where customers express frustration or dissatisfaction.",
+   "kind": "result",
+   "numbers": [],
+   "has_number": false,
+   "intro": [
+    {
+     "id": "I27",
+     "page": 3,
+     "text": "Human intervention preserves service quality in algorithm-triggered technical escalations, i.e., unresolved customer issues beyond the AI’s capability, but is less effective in algorithm-triggered emotional escalations, i.e., cases where customers have exp ressed frustration or dissatisfaction."
+    }
+   ],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [
+    "E11_main",
+    "E12_main",
+    "E14_main",
+    "E15_main"
+   ],
+   "coverage": "consistent",
+   "why": null,
+   "number_checks": [],
+   "unknown_estimate_ids": [],
+   "from_estimands": [],
+   "numbers_found": null,
+   "flag": null
+  },
+  {
+   "id": "A8",
+   "page": 1,
+   "text": "These differences are partly explained by variation in workers’ post-escalation intervention effort across escalation types.",
+   "kind": "result",
+   "numbers": [],
+   "has_number": false,
+   "intro": [
+    {
+     "id": "I28",
+     "page": 3,
+     "text": "These differences are partially explained by variations in the post-escalation intervention effort of human workers across different escalation types."
+    }
+   ],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": "none",
+   "why": "The record lacks outcomes measuring post-escalation intervention effort.",
+   "number_checks": [],
+   "unknown_estimate_ids": [],
+   "from_estimands": [],
+   "numbers_found": null,
+   "flag": null
+  },
+  {
+   "id": "A9",
+   "page": 1,
+   "text": "In algorithm-triggered emotional escalations, workers showed lower engagement: they sent fewer messages, contributed a smaller share of total chat rounds, and showed less proactivity in information seeking and solution provision.",
+   "kind": "result",
+   "numbers": [],
+   "has_number": false,
+   "intro": [
+    {
+     "id": "I29",
+     "page": 3,
+     "text": "For emotional escalations triggered by algorithms, workers exhibited lower engagement—they sent fewer messages, contributed to a smaller share of total chat rounds, and demonstrated less proactivity in information seeking and solution provision."
+    }
+   ],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": "none",
+   "why": "The record lacks outcomes measuring the number of messages sent, share of chat rounds, or proactivity.",
+   "number_checks": [],
+   "unknown_estimate_ids": [],
+   "from_estimands": [],
+   "numbers_found": null,
+   "flag": null
+  },
+  {
+   "id": "A10",
+   "page": 1,
+   "text": "We further find that early intervention is essential for sustaining high post -escalation intervention effort.",
+   "kind": "result",
+   "numbers": [],
+   "has_number": false,
+   "intro": [
+    {
+     "id": "I33",
+     "page": 3,
+     "text": "Human initiated escalations suggest that earlier intervention can partially prevent this deterioration: when supervisors take over before negative sentiment becomes entrenched, they are better able to sustain effort and limit the decline in service quality."
+    }
+   ],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": "none",
+   "why": "The record lacks subgroups for early intervention (timing) and outcomes measuring post-escalation intervention effort.",
+   "number_checks": [],
+   "unknown_estimate_ids": [],
+   "from_estimands": [],
+   "numbers_found": null,
+   "flag": null
+  },
+  {
+   "id": "A11",
+   "page": 1,
+   "text": "Finally, we document a positive spillover effect on AI-ineligible chats, as treated workers adapted their multitasking workflow to devote greater attention to these chats.",
+   "kind": "result",
+   "numbers": [],
+   "has_number": false,
+   "intro": [
+    {
+     "id": "I34",
+     "page": 3,
+     "text": "Finally, we document a positive spillover effect on AI-ineligible chats, even though these chats were not directly handled by the agentic AI system."
+    },
+    {
+     "id": "I35",
+     "page": 3,
+     "text": "The results suggest that by offloading part of the regular workload to AI, treated workers reallocated attention toward AI -ineligible chats that required full human judgment."
+    },
+    {
+     "id": "I36",
+     "page": 3,
+     "text": "Consistent with this interpretation, multitasking analyses show that treated workers switched away from these focal chats less frequently and spent less time away from them."
+    }
+   ],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [
+    "E7_main",
+    "E7_robustness",
+    "E8_main",
+    "E8_robustness",
+    "E9_main",
+    "E9_robustness",
+    "E22_main",
+    "E23_main",
+    "E24_main"
+   ],
+   "coverage": "consistent",
+   "why": null,
+   "number_checks": [],
+   "unknown_estimate_ids": [],
+   "from_estimands": [],
+   "numbers_found": null,
+   "flag": null
+  },
+  {
+   "id": "A12",
+   "page": 1,
+   "text": "These findings offer implications for human-in-theloop process design in human-AI collaboration systems.",
+   "kind": "implication",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  }
+ ],
+ "atomic_claims": [
+  {
+   "id": "C1",
+   "sentence_id": "A5",
+   "statement": "Time taken (average chat duration) on the customer service chat resolution task is lower with AI deployment.",
+   "unit_id": "U1",
+   "number": null,
+   "direction": "better",
+   "subgroup_or_horizon": null,
+   "intro_ids": [
+    "I25",
+    "I37"
+   ],
+   "conclusion_ids": [
+    "D3"
+   ],
+   "source": "abstract",
+   "intro": [
+    {
+     "id": "I25",
+     "page": 3,
+     "text": "Using worker-level difference-in-differences analysis, we find that the deployment of agentic AI reduces the average duration of chats and has limited effects on retrial rates, but substantially decreases customer ratings for AI -eligible chats."
+    },
+    {
+     "id": "I37",
+     "page": 3,
+     "text": "Across AI -eligible and AI -ineligible chats, the deployment of agentic AI significantly improves service speed but does not produce a material change in service quality."
+    }
+   ],
+   "conclusion": [
+    {
+     "id": "D3",
+     "page": 20,
+     "text": "On the one hand, agentic AI improves service speed and generates substantial efficiency gains, especially in AI-eligible chats."
+    }
+   ],
+   "numbers_in_restatements": [
+    "one"
+   ]
+  },
+  {
+   "id": "C2",
+   "sentence_id": "A5",
+   "statement": "Output quality (retrial rates) on the customer service chat resolution task shows limited effects from AI deployment.",
+   "unit_id": "U2",
+   "number": null,
+   "direction": "null_effect",
+   "subgroup_or_horizon": null,
+   "intro_ids": [
+    "I25",
+    "I37"
+   ],
+   "conclusion_ids": [
+    "D5"
+   ],
+   "source": "abstract",
+   "intro": [
+    {
+     "id": "I25",
+     "page": 3,
+     "text": "Using worker-level difference-in-differences analysis, we find that the deployment of agentic AI reduces the average duration of chats and has limited effects on retrial rates, but substantially decreases customer ratings for AI -eligible chats."
+    },
+    {
+     "id": "I37",
+     "page": 3,
+     "text": "Across AI -eligible and AI -ineligible chats, the deployment of agentic AI significantly improves service speed but does not produce a material change in service quality."
+    }
+   ],
+   "conclusion": [
+    {
+     "id": "D5",
+     "page": 20,
+     "text": "While the objective service quality measure, retrial rates, remains largely unchanged, the subjective service quality measure, customer ratings, diverges sharply across chat types, declining in AI-eligible chats but improving in AI-ineligible chats."
+    }
+   ],
+   "numbers_in_restatements": []
+  },
+  {
+   "id": "C3",
+   "sentence_id": "A5",
+   "statement": "Output quality (customer ratings) on the customer service chat resolution task is substantially lower for AI-eligible chats.",
+   "unit_id": "U2",
+   "number": null,
+   "direction": "worse",
+   "subgroup_or_horizon": "AI-eligible chats",
+   "intro_ids": [
+    "I25"
+   ],
+   "conclusion_ids": [
+    "D5"
+   ],
+   "source": "abstract",
+   "intro": [
+    {
+     "id": "I25",
+     "page": 3,
+     "text": "Using worker-level difference-in-differences analysis, we find that the deployment of agentic AI reduces the average duration of chats and has limited effects on retrial rates, but substantially decreases customer ratings for AI -eligible chats."
+    }
+   ],
+   "conclusion": [
+    {
+     "id": "D5",
+     "page": 20,
+     "text": "While the objective service quality measure, retrial rates, remains largely unchanged, the subjective service quality measure, customer ratings, diverges sharply across chat types, declining in AI-eligible chats but improving in AI-ineligible chats."
+    }
+   ],
+   "numbers_in_restatements": []
+  },
+  {
+   "id": "C4",
+   "sentence_id": "A6",
+   "statement": "The effectiveness of human intervention in AI-eligible chats depends on the nature of the AI failure, the effort of post-escalation intervention, and the timing of the intervention.",
+   "unit_id": null,
+   "number": null,
+   "direction": "mixed",
+   "subgroup_or_horizon": "AI-eligible chats",
+   "intro_ids": [
+    "I26"
+   ],
+   "conclusion_ids": [
+    "D15"
+   ],
+   "source": "abstract",
+   "intro": [
+    {
+     "id": "I26",
+     "page": 3,
+     "text": "Furthermore, the results demonstrate that the effectiveness of human intervent ion on AI-eligible chats depends on the nature of AI failure , the post-escalation human intervention effort, and the timing of intervention."
+    }
+   ],
+   "conclusion": [
+    {
+     "id": "D15",
+     "page": 20,
+     "text": "More broadly, the findings indicate that the effectiveness of humanin-the-loop intervention depends not only on whether humans remain in the loop, but also on the state of the chat at the moment of intervention."
+    }
+   ],
+   "numbers_in_restatements": []
+  },
+  {
+   "id": "C5",
+   "sentence_id": "A7",
+   "statement": "Output quality (service quality) on the customer service chat resolution task is preserved in algorithm-triggered technical escalations.",
+   "unit_id": "U2",
+   "number": null,
+   "direction": "null_effect",
+   "subgroup_or_horizon": "algorithm-triggered technical escalations",
+   "intro_ids": [
+    "I27",
+    "I31"
+   ],
+   "conclusion_ids": [
+    "D10"
+   ],
+   "source": "abstract",
+   "intro": [
+    {
+     "id": "I27",
+     "page": 3,
+     "text": "Human intervention preserves service quality in algorithm-triggered technical escalations, i.e., unresolved customer issues beyond the AI’s capability, but is less effective in algorithm-triggered emotional escalations, i.e., cases where customers have exp ressed frustration or dissatisfaction."
+    },
+    {
+     "id": "I31",
+     "page": 3,
+     "text": "In technical escalations, human workers intervene while the customer issue remains primarily a capability mismatch, leaving sufficient room for recovery."
+    }
+   ],
+   "conclusion": [
+    {
+     "id": "D10",
+     "page": 20,
+     "text": "Human intervention is effective when the failure is primarily technical, and it is also more effective when workers intervene proactively before customer sentiment has fully deteriorated."
+    }
+   ],
+   "numbers_in_restatements": []
+  },
+  {
+   "id": "C6",
+   "sentence_id": "A7",
+   "statement": "Output quality (service quality) on the customer service chat resolution task is less effectively maintained in algorithm-triggered emotional escalations.",
+   "unit_id": "U2",
+   "number": null,
+   "direction": "worse",
+   "subgroup_or_horizon": "algorithm-triggered emotional escalations",
+   "intro_ids": [
+    "I27",
+    "I32"
+   ],
+   "conclusion_ids": [
+    "D11"
+   ],
+   "source": "abstract",
+   "intro": [
+    {
+     "id": "I27",
+     "page": 3,
+     "text": "Human intervention preserves service quality in algorithm-triggered technical escalations, i.e., unresolved customer issues beyond the AI’s capability, but is less effective in algorithm-triggered emotional escalations, i.e., cases where customers have exp ressed frustration or dissatisfaction."
+    },
+    {
+     "id": "I32",
+     "page": 3,
+     "text": "In emotional escalations, by contrast, intervention often occurs only after customer frustration has accumulated, making the interaction harder to repair and reducing workers’ subsequent engagement."
+    }
+   ],
+   "conclusion": [
+    {
+     "id": "D11",
+     "page": 20,
+     "text": "By contrast, once the interaction has accumulated substantial negative emotions, the scope for recovery narrows considerably."
+    }
+   ],
+   "numbers_in_restatements": []
+  },
+  {
+   "id": "C7",
+   "sentence_id": "A8",
+   "statement": "Differences in intervention effectiveness are partly explained by variations in workers' post-escalation intervention effort across different types of escalations.",
+   "unit_id": null,
+   "number": null,
+   "direction": "unclear",
+   "subgroup_or_horizon": null,
+   "intro_ids": [
+    "I28"
+   ],
+   "conclusion_ids": [
+    "D12"
+   ],
+   "source": "abstract",
+   "intro": [
+    {
+     "id": "I28",
+     "page": 3,
+     "text": "These differences are partially explained by variations in the post-escalation intervention effort of human workers across different escalation types."
+    }
+   ],
+   "conclusion": [
+    {
+     "id": "D12",
+     "page": 20,
+     "text": "The evidence further suggests that this weaker performance of human-in-the-loop intervention in emotional escalations is linked to differences in post -escalation human effort."
+    }
+   ],
+   "numbers_in_restatements": []
+  },
+  {
+   "id": "C8",
+   "sentence_id": "A9",
+   "statement": "In algorithm-triggered emotional escalations, workers showed lower engagement by sending fewer messages, contributing a smaller share of chat rounds, and showing less proactivity in providing solutions.",
+   "unit_id": null,
+   "number": null,
+   "direction": "worse",
+   "subgroup_or_horizon": "algorithm-triggered emotional escalations",
+   "intro_ids": [
+    "I29"
+   ],
+   "conclusion_ids": [
+    "D13",
+    "D14"
+   ],
+   "source": "abstract",
+   "intro": [
+    {
+     "id": "I29",
+     "page": 3,
+     "text": "For emotional escalations triggered by algorithms, workers exhibited lower engagement—they sent fewer messages, contributed to a smaller share of total chat rounds, and demonstrated less proactivity in information seeking and solution provision."
+    }
+   ],
+   "conclusion": [
+    {
+     "id": "D13",
+     "page": 20,
+     "text": "When workers take over emotionally escalated chats, they contribute fewer messages, account for a smaller share of total chat rounds, and show less initiative in information seeking and solution provision."
+    },
+    {
+     "id": "D14",
+     "page": 20,
+     "text": "These patterns are consistent with the idea that workers may conserve effort when they perceive a service failure as difficult to recover."
+    }
+   ],
+   "numbers_in_restatements": []
+  },
+  {
+   "id": "C9",
+   "sentence_id": "A10",
+   "statement": "Early intervention is essential for sustaining high post-escalation intervention effort by human workers.",
+   "unit_id": null,
+   "number": null,
+   "direction": "better",
+   "subgroup_or_horizon": null,
+   "intro_ids": [
+    "I30",
+    "I33"
+   ],
+   "conclusion_ids": [
+    "D10"
+   ],
+   "source": "abstract",
+   "intro": [
+    {
+     "id": "I30",
+     "page": 3,
+     "text": "The timing of human intervention plays a central role in explaining when human-in-the-loop systems succeed or fail."
+    },
+    {
+     "id": "I33",
+     "page": 3,
+     "text": "Human initiated escalations suggest that earlier intervention can partially prevent this deterioration: when supervisors take over before negative sentiment becomes entrenched, they are better able to sustain effort and limit the decline in service quality."
+    }
+   ],
+   "conclusion": [
+    {
+     "id": "D10",
+     "page": 20,
+     "text": "Human intervention is effective when the failure is primarily technical, and it is also more effective when workers intervene proactively before customer sentiment has fully deteriorated."
+    }
+   ],
+   "numbers_in_restatements": []
+  },
+  {
+   "id": "C10",
+   "sentence_id": "A11",
+   "statement": "Treated workers adapted their multitasking workflow on the customer service chat resolution task to devote greater attention to AI-ineligible chats, leading to a positive spillover effect.",
+   "unit_id": "U3",
+   "number": null,
+   "direction": "better",
+   "subgroup_or_horizon": "AI-ineligible chats",
+   "intro_ids": [
+    "I34",
+    "I35",
+    "I36"
+   ],
+   "conclusion_ids": [
+    "D19"
+   ],
+   "source": "abstract",
+   "intro": [
+    {
+     "id": "I34",
+     "page": 3,
+     "text": "Finally, we document a positive spillover effect on AI-ineligible chats, even though these chats were not directly handled by the agentic AI system."
+    },
+    {
+     "id": "I35",
+     "page": 3,
+     "text": "The results suggest that by offloading part of the regular workload to AI, treated workers reallocated attention toward AI -ineligible chats that required full human judgment."
+    },
+    {
+     "id": "I36",
+     "page": 3,
+     "text": "Consistent with this interpretation, multitasking analyses show that treated workers switched away from these focal chats less frequently and spent less time away from them."
+    }
+   ],
+   "conclusion": [
+    {
+     "id": "D19",
+     "page": 21,
+     "text": "21 generate positive spillovers by allowing workers to reallocate attention toward AI-ineligible chats that require full human judgment."
+    }
+   ],
+   "numbers_in_restatements": [
+    "21"
+   ]
+  }
+ ],
+ "conclusion_sentences": [
+  {
+   "id": "D1",
+   "page": 20,
+   "text": "Conclusion and Discussion This study examines a central question in the deployment of agentic AI in customer service operations: when autonomous AI systems interact directly with customers, under what conditions can human-in-the-loop intervention effectively recover service failures?"
+  },
+  {
+   "id": "D2",
+   "page": 20,
+   "text": "Using a randomized field experiment on Alibaba’s Taobao platform, we show that the performance consequences of agentic AI deployment are fundamentally heterogeneous."
+  },
+  {
+   "id": "D3",
+   "page": 20,
+   "text": "On the one hand, agentic AI improves service speed and generates substantial efficiency gains, especially in AI-eligible chats."
+  },
+  {
+   "id": "D4",
+   "page": 20,
+   "text": "On the other hand, these gains do not uniformly t ranslate into better service outcomes."
+  },
+  {
+   "id": "D5",
+   "page": 20,
+   "text": "While the objective service quality measure, retrial rates, remains largely unchanged, the subjective service quality measure, customer ratings, diverges sharply across chat types, declining in AI-eligible chats but improving in AI-ineligible chats."
+  },
+  {
+   "id": "D6",
+   "page": 20,
+   "text": "These findings contribute to a more nuanced understanding of human -AI collaboration in service operations."
+  },
+  {
+   "id": "D7",
+   "page": 20,
+   "text": "Existing research on human -in-the-loop systems has largely focused on technical settings in which AI failures are primarily cognitive and human inter vention serves as a safeguard against well -defined errors."
+  },
+  {
+   "id": "D8",
+   "page": 20,
+   "text": "Our results show that customer service poses a different challenge."
+  },
+  {
+   "id": "D9",
+   "page": 20,
+   "text": "In this setting, failures may involve not only technical mismatch, but also emotional deterioration that unfolds during the chat."
+  },
+  {
+   "id": "D10",
+   "page": 20,
+   "text": "Human intervention is effective when the failure is primarily technical, and it is also more effective when workers intervene proactively before customer sentiment has fully deteriorated."
+  },
+  {
+   "id": "D11",
+   "page": 20,
+   "text": "By contrast, once the interaction has accumulated substantial negative emotions, the scope for recovery narrows considerably."
+  },
+  {
+   "id": "D12",
+   "page": 20,
+   "text": "The evidence further suggests that this weaker performance of human-in-the-loop intervention in emotional escalations is linked to differences in post -escalation human effort."
+  },
+  {
+   "id": "D13",
+   "page": 20,
+   "text": "When workers take over emotionally escalated chats, they contribute fewer messages, account for a smaller share of total chat rounds, and show less initiative in information seeking and solution provision."
+  },
+  {
+   "id": "D14",
+   "page": 20,
+   "text": "These patterns are consistent with the idea that workers may conserve effort when they perceive a service failure as difficult to recover."
+  },
+  {
+   "id": "D15",
+   "page": 20,
+   "text": "More broadly, the findings indicate that the effectiveness of humanin-the-loop intervention depends not only on whether humans remain in the loop, but also on the state of the chat at the moment of intervention."
+  },
+  {
+   "id": "D16",
+   "page": 20,
+   "text": "The study also highlights an important organizational tradeoff."
+  },
+  {
+   "id": "D17",
+   "page": 20,
+   "text": "A specialized supervisory structure might improve the timeliness and quality of intervention in AI-eligible chats, particularly when emotional failures are common and costly."
+  },
+  {
+   "id": "D18",
+   "page": 20,
+   "text": "At the same time, a n integrated structure can"
+  },
+  {
+   "id": "D19",
+   "page": 21,
+   "text": "21 generate positive spillovers by allowing workers to reallocate attention toward AI-ineligible chats that require full human judgment."
+  },
+  {
+   "id": "D20",
+   "page": 21,
+   "text": "The appropriate organizational design therefore depends on the firm’s operational environment and the relative importance of timely intervention versus broader workload spillovers."
+  },
+  {
+   "id": "D21",
+   "page": 21,
+   "text": "In this sense, the performance of hybrid human-AI systems is shaped not only by the capabilities of the AI system itself, but also by how firms redesign human labor around it."
+  },
+  {
+   "id": "D22",
+   "page": 21,
+   "text": "Taken together, our findings suggest that the deployment of agentic AI should be understood not simply as a technological substitution of human labor, but as an opportunity for process redesign that answers questions such as how agentic AI should be supervised, when humans should intervene, and how effectively their effort can restore service failures."
+  }
+ ],
+ "uncovered_units": [],
+ "numeric_claims": [
+  {
+   "claim_id": "C1/D3",
+   "number": "one",
+   "unit_id": "U1",
+   "from": "D3",
+   "statement": "On the one hand, agentic AI improves service speed and generates substantial efficiency gains, especially in AI-eligible chats."
+  },
+  {
+   "claim_id": "C10/D19",
+   "number": "21",
+   "unit_id": "U3",
+   "from": "D19",
+   "statement": "21 generate positive spillovers by allowing workers to reallocate attention toward AI-ineligible chats that require full human judgment."
+  }
+ ],
+ "chains": [
+  {
+   "claim_id": "C1/D3",
+   "number": "one",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "The word 'one' is part of the idiom 'On the one hand' and does not represent a quantitative estimate from the study.",
+   "unit_id": "U1",
+   "claimed_value": 1.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "C10/D19",
+   "number": "21",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "The number '21' in this context is not an estimated quantity from the study's results, but likely a citation number or an artifact of text extraction.",
+   "unit_id": "U3",
+   "claimed_value": 21.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  }
+ ],
+ "decisions": [
+  {
+   "unit": "U1",
+   "claims": [
+    "C1"
+   ],
+   "numeric_claims": [],
+   "branch": "one claim, not numeric → no number about it anywhere → results lead",
+   "main": [
+    "E1_main",
+    "E4_main",
+    "E7_main",
+    "E10_main",
+    "E13_main",
+    "E16_main",
+    "E19_main"
+   ],
+   "chain": null,
+   "note": "the restatements carry no number about this unit"
+  },
+  {
+   "unit": "U2",
+   "claims": [
+    "C2",
+    "C3",
+    "C5",
+    "C6"
+   ],
+   "numeric_claims": [],
+   "branch": "several claims, none numeric → no numbers → results lead",
+   "main": [
+    "E2_main",
+    "E3_main",
+    "E5_main",
+    "E6_main",
+    "E8_main",
+    "E9_main",
+    "E11_main",
+    "E12_main",
+    "E14_main",
+    "E15_main",
+    "E17_main",
+    "E18_main",
+    "E20_main",
+    "E21_main"
+   ],
+   "chain": null,
+   "note": ""
+  },
+  {
+   "unit": "U3",
+   "claims": [
+    "C10"
+   ],
+   "numeric_claims": [],
+   "branch": "one claim, not numeric → no number about it anywhere → results lead",
+   "main": [
+    "E22_main",
+    "E23_main",
+    "E24_main",
+    "E25_robustness",
+    "E26_robustness",
+    "E27_robustness"
+   ],
+   "chain": null,
+   "note": "the restatements carry no number about this unit"
+  }
+ ]
+}
