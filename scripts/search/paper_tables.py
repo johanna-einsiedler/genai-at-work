@@ -673,7 +673,7 @@ def flow_counts():
     po = ROOT / "screening" / "fulltext" / "T1" / "other_criteria" / "excl_audit" / "passed_on.txt"
     c["passed_on"] = len([l for l in po.read_text().split() if l]) if po.exists() else None
     rd = ROOT / "screening" / "fulltext" / "T1" / "sample_size" / "n_sample" / "set3_decisions.csv"
-    c["routed_settled"] = sum(1 for r in csv.DictReader(rd.open()) if r["stratum"] == "settle" and r["decision"] == "exclude") if rd.exists() else None
+    c["routed_settled"] = sum(1 for r in csv.DictReader(rd.open()) if r["stratum"] == "settle" and r["decision"].startswith("exclude")) if rd.exists() else None
     return c
 
 
