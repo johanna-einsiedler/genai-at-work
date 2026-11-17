@@ -323,7 +323,8 @@ def draw_set3(a):
 def score_set3(a):
     """The reader's export of the third set: the audit stratum (rules A-C) with its bound, pooled with the second set's audit of the
     first rule's exclusions into one bound over every automatic exclusion of the gate; the rule-D passes the reader puts at 200
-    or under; and the routed papers' decisions -> n_sample/set3_decisions.csv."""
+    or under; and the routed papers' decisions -> n_sample/set3_decisions.csv. A reader's "cannot tell" is an exclusion as unclear:
+    the PDF establishes no count of people at the work unit."""
     from scipy.stats import beta
     from .n_first import load_v2
     up = lambda k, n: 1.0 if k >= n else float(beta.ppf(0.95, k + 1, n - k))
@@ -341,7 +342,9 @@ def score_set3(a):
         if not h:
             strata[k["stratum"]]["unlabelled"] += 1; continue
         strata[k["stratum"]][h] += 1
-        decision = {"over": "pass", "not over": "exclude", "not per unit": "exclude", "cannot tell": "open"}[h]
+        # "cannot tell" after the PDF: no count of people at the work unit could be established, so the paper does not meet the
+        # criterion and is excluded as unclear (the reader's decision, 17 Nov 2026)
+        decision = {"over": "pass", "not over": "exclude", "not per unit": "exclude", "cannot tell": "exclude (unclear)"}[h]
         if k["stratum"] == "audit_rule" and h == "over":
             wrong.append((rid, k["group"], (lab[rid].get("sizes") or "")[:40], k["gate_n_max_r1"], k["gate_n_max_r2"], k["title"][:50]))
         rows.append({"record_id": rid, "stratum": k["stratum"], "group": k["group"], "human_over_200": h, "human_unit": (lab[rid].get("unit") or ""),

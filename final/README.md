@@ -6,7 +6,8 @@ A self-contained copy of the screening pipeline for the Work experiments tier, b
 |---|---|---|
 | `src/literature_search/` | the searches and the pool |  |
 | `src/abstract_screening/` | prompt t1v0, screener, human labels, decisions |  |
-| `src/full_text_screening/sample_size/` | the gate: prompt, input, results, human labels |  |
+| `src/full_text_screening/retrieval/` | the PDFs and texts of the kept records |  |
+| `src/full_text_screening/sample_size/` | the gate: prompt, results, human labels |  |
 | `src/full_text_screening/criteria_screening/` | criteria 1, 2 and 4: prompt, judge, gold, audit |  |
 | `data/search/` | search results per source |  |
 | `data/abstracts/` | records and abstracts |  |

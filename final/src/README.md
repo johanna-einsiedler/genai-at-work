@@ -6,6 +6,7 @@ Copies of the pipeline's scripts by stage. They are copies for reading: each run
 |---|---|---|
 | `literature_search/` | the searches and the pool |  |
 | `abstract_screening/` | prompt, screener, human labels, decisions |  |
+| `full_text_screening/retrieval/` | the PDFs and texts |  |
 | `full_text_screening/sample_size/` | the gate |  |
 | `full_text_screening/criteria_screening/` | criteria 1, 2 and 4 |  |
 | `common/` | shared modules |  |

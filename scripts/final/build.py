@@ -7,7 +7,7 @@
 Layout (every file keyed by record_id; records as JSON lines, tables as CSV with a header, flags as 0/1, dates ISO):
     final/src/literature_search/      the search scripts, the term blocks, the source adapters, the pool builder
     final/src/abstract_screening/     the prompt as run (t1v0), the screener and its evaluation, the human labels, the decisions
-    final/src/full_text_screening/    sample_size/ (the gate: prompt, scripts, input, results, human labels)
+    final/src/full_text_screening/    retrieval/ (PDFs and texts of the kept records), sample_size/ (the gate: prompt, scripts, results, human labels)
                                       criteria_screening/ (criteria 1, 2 and 4: prompt, judge, gold, audit)
     final/data/abstracts/             the T1 records: abstracts found, abstracts missing, records removed after backfill, decisions
     final/data/pdfs/                  the PDFs of the kept T1 records and pdfs.csv (every kept record: tried, found, file, text)
@@ -215,7 +215,23 @@ def build_src():
             ("results/llm_decisions.csv", "the screener's decision per record", "record_id, verdict (include / full_text / exclude), exclusion_criterion, unanimous_cells"),
             ("results/kept_for_full_text.csv", "the 675 records that go on to full text", "record_id, abstract_verdict (include / full_text)"),
             ("results/tables/", "the statistics of the paper's appendix (t1_initial, t1_followup, t1_recall, t1_summary) as LaTeX, and summary.md", "")])
-    # (c) full-text screening: the gate
+    # (c) full-text retrieval: the PDFs and texts of the kept records
+    R = S / "full_text_screening" / "retrieval"
+    R.mkdir(parents=True, exist_ok=True)
+    for name in ("fetch_pdfs.py", "zotero_import.py", "ocr_scanned.py"):
+        copy(SCRIPTS / "screening" / name, R / name)
+    kept = kept_t1(); miss = {r["record_id"] for r in csv.DictReader((T1 / "pdf_missing.csv").open())} if (T1 / "pdf_missing.csv").exists() else set()
+    for r in kept:
+        r["pdf_file"] = f"{r['record_id']}.pdf" if (PDF_DIR / f"{r['record_id']}.pdf").exists() else ""
+        r["has_text"] = int((TXT_DIR / f"{r['record_id']}.txt").exists()); r["marked_missing"] = int(r["record_id"] in miss)
+    write_csv(R / "kept_records.csv", kept, ["record_id", "title", "doi", "url", "abstract_verdict", "pdf_file", "has_text", "marked_missing"])
+    readme(R / "README.md", "Full-text retrieval",
+           "The records the abstract stage kept and how their full text was obtained: open-access PDFs fetched by DOI and URL (`fetch_pdfs.py`), the rest through Zotero "
+           "(`zotero_import.py`), scanned PDFs OCRed (`ocr_scanned.py`); every PDF is turned into page-marked text. A record without a PDF after these steps is marked missing.",
+           [("kept_records.csv", "the records the abstract stage kept, with the PDF and text status", "record_id, abstract_verdict, pdf_file, has_text, marked_missing"),
+            ("fetch_pdfs.py", "open-access PDFs by DOI and URL", ""), ("zotero_import.py", "the PDFs Zotero retrieved, with page-marked text", ""),
+            ("ocr_scanned.py", "OCR for PDFs without a text layer", "")])
+    # (d) full-text screening: the sample-size gate
     G = S / "full_text_screening" / "sample_size"
     try:
         from ..screening import n_first
@@ -224,38 +240,34 @@ def build_src():
                                      + "\n\n## Answer schema\n\n```json\n" + json.dumps(n_first.SCHEMA, indent=1) + "\n```\n", encoding="utf-8")
     except Exception as e:                                                      # noqa: BLE001
         notes.append(f"gate prompt not written: {e}")
-    for name in ("n_first.py", "n_sample.py", "n_unit.py", "n_check.py", "apply_n_rule.py", "fetch_pdfs.py", "zotero_import.py", "ocr_scanned.py"):
+    for name in ("n_first.py", "n_sample.py"):
         copy(SCRIPTS / "screening" / name, G / name)
-    kept = kept_t1(); miss = {r["record_id"] for r in csv.DictReader((T1 / "pdf_missing.csv").open())} if (T1 / "pdf_missing.csv").exists() else set()
-    for r in kept:
-        r["pdf_file"] = f"{r['record_id']}.pdf" if (PDF_DIR / f"{r['record_id']}.pdf").exists() else ""
-        r["has_text"] = int((TXT_DIR / f"{r['record_id']}.txt").exists()); r["marked_missing"] = int(r["record_id"] in miss)
-    write_csv(G / "input_kept_records.csv", kept, ["record_id", "title", "doi", "url", "abstract_verdict", "pdf_file", "has_text", "marked_missing"])
     SS = T1 / "sample_size"
-    for name in ("n_first.csv", "n_first_routing.csv", "n_first_routing_v2.csv", "n_unit.csv"):
-        copy(SS / name, G / "results" / name)
-    for name in ("n_sample_key.csv", "n_sample_excluded_key.csv", "n_sample_set3_key.csv"):
-        copy(SS / name, G / "human_labels" / name)
-    for name in ("labels_pilot.json", "labels_set2.json", "set3_decisions.csv", "index.html", "excluded.html", "set3.html"):
-        copy(SS / "n_sample" / name, G / "human_labels" / name)
+    copy(SS / "n_first.csv", G / "results" / "n_first.csv")
+    copy(SS / "n_first_routing_v2.csv", G / "results" / "n_first_routing_v2.csv")
+    copy(SS / "n_first_routing.csv", G / "results" / "n_first_routing_v1.csv")
+    H = G / "human_labels"
+    copy(SS / "n_sample_key.csv", H / "set1_pilot_key.csv"); copy(SS / "n_sample" / "labels_pilot.json", H / "set1_pilot_labels.json"); copy(SS / "n_sample" / "index.html", H / "set1_pilot_page.html")
+    copy(SS / "n_sample_excluded_key.csv", H / "set2_excluded_key.csv"); copy(SS / "n_sample" / "labels_set2.json", H / "set2_excluded_labels.json"); copy(SS / "n_sample" / "excluded.html", H / "set2_excluded_page.html")
+    copy(SS / "n_sample_set3_key.csv", H / "set3_key.csv"); copy(SS / "n_sample_set3_anon.json", H / "set3_labels.json"); copy(SS / "n_sample" / "set3_decisions.csv", H / "set3_decisions.csv")
+    copy(SS / "n_sample" / "set3.html", H / "set3_page.html")
     readme(G / "README.md", "Full-text screening, pass 1: the sample-size gate",
-           "Two runs of one prompt per paper (`prompt.md`, `n_first.py`) list every study with an AI-versus-no-AI comparison and its analysed people. The decision rule "
-           "(`n_first.routing_v2`, results/n_first_routing_v2.csv): a paper both runs put over 200 people passes, one both runs put at 200 or under (or whose statistics both find "
-           "reported per recipient or document only) is excluded, and the rest (no count, runs disagreeing, mixed units) go to a reader. The first version of the rule "
-           "(results/n_first_routing.csv) also routed papers a run was unsure about or that counted teams; its automatic decisions are unchanged. The input is every record the "
-           "abstract stage kept (`input_kept_records.csv`); the reader's blind pages (`human_labels/*.html`, sentences with numbers only) and labels validate the gate: the pilot, "
-           "the second set (a random 60 of the first rule's automatic exclusions, with unmarked passes) and the third set (a random 30 of the exclusions the second rule adds, "
-           "rule-D passes mixed in, and the routed papers whose size the reader settles).",
+           "Two runs of one prompt per paper (`prompt.md`, `n_first.py`) list every study with an AI-versus-no-AI comparison and its analysed people, counted at the work unit. "
+           "The decision rule (`n_first.routing_v2`, results/n_first_routing_v2.csv): a paper both runs put over 200 people passes (group D when a run was unsure or the sample is teams or firms), "
+           "one both runs put at 200 or under, or whose statistics both find reported per recipient or document only, is excluded (certain_exclude under the strict form; A-C under the extension), "
+           "and the rest (E: no count, runs disagreeing, mixed units) go to the coder. The first form of the rule (results/n_first_routing_v1.csv) routed more and excluded the same 304. "
+           "The texts come from `../retrieval/`. Three blind reading sets (`n_sample.py`; pages that show the sentences carrying a number, nothing of the model) validate the gate: "
+           "set 1, a pilot of 30 scored papers; set 2, a random 60 of the strict exclusions with passes mixed in (0 of 58 settled were over 200); set 3, a random 30 of the extension's "
+           "exclusions with 15 group-D passes mixed in (0 of 30 over 200, 17 unclear and excluded; all 15 passes over 200) and the 38 routed papers that pass the other criteria, "
+           "which the coder decided (5 kept, 21 under, 12 unclear and excluded). The first-pass judge's sample-size follow-ups (n_unit, n_check, apply_n_rule) were superseded by the gate and are not copied here.",
            [("prompt.md", "the gate's system instruction and answer schema, with its hash", ""),
-            ("input_kept_records.csv", "the records the abstract stage kept, with the PDF and text status", "record_id, abstract_verdict, pdf_file, has_text, marked_missing"),
+            ("n_first.py", "the two runs, the quote check and the decision rule", ""), ("n_sample.py", "the reading sets, their pages and scoring", ""),
             ("results/n_first.csv", "one row per paper and run", "record_id, run, n_studies, n_max, over, certainty, units, basis, quote, page"),
-            ("results/n_first_routing.csv", "one row per paper under the first rule: the two runs' answers, the routing reasons, the verdict", "record_id, over_r1, over_r2, disagree, uncertain, not_individual, unknown, route, verdict"),
-            ("results/n_first_routing_v2.csv", "one row per paper under the second rule: group (certain_pass / certain_exclude / A-E), verdict_v2 (pass / exclude / route), the route reason", "record_id, group, verdict_v2, route_reason"),
-            ("results/n_unit.csv", "the unit pass: what the earlier judge's number counted", "record_id, unit, is_people, people_n"),
-            ("human_labels/n_sample_key.csv + labels_pilot.json", "the pilot (30 papers): the key and the reader's labels", "record_id, over_200, sizes, unit, certainty, from_snippets"),
-            ("human_labels/n_sample_excluded_key.csv + labels_set2.json", "the second set (60 automatic exclusions, passes mixed in)", "record_id, gate, band"),
-            ("human_labels/n_sample_set3_key.csv + set3_decisions.csv", "the third set: the audit of rules A-C (30), rule-D passes (15), the routed papers to settle; the decisions once read", "record_id, stratum, group, verdict_v2"),
-            ("human_labels/*.html", "the blind labelling pages", "")])
+            ("results/n_first_routing_v2.csv", "one row per paper under the rule: group (certain_pass / certain_exclude / A-E), verdict_v2 (pass / exclude / route), the route reason", "record_id, group, verdict_v2, route_reason"),
+            ("results/n_first_routing_v1.csv", "the rule's first form, for the record", "record_id, over_r1, over_r2, disagree, uncertain, not_individual, unknown, route, verdict"),
+            ("human_labels/set1_pilot_*", "set 1, the pilot (30 papers): key, the coder's labels, the page", "record_id, over_200, sizes, unit, certainty, from_snippets"),
+            ("human_labels/set2_excluded_*", "set 2 (60 strict exclusions, passes mixed in): key, labels, page", "record_id, gate, band"),
+            ("human_labels/set3_*", "set 3 (30 extension exclusions, 15 passes, 38 routed): key, labels, decisions (pass / exclude / exclude (unclear)), page", "record_id, stratum, group, decision")])
     # (c) full-text screening: criteria 1, 2 and 4
     C = S / "full_text_screening" / "criteria_screening"
     copy(T1 / "other_criteria" / "prompts" / "fulltext_t1v3_pass2.md", C / "prompt_t1v3_pass2.md", "pass-2 prompt")
@@ -296,7 +308,7 @@ def build_src():
            "`python3 -m scripts.screening.<name>` (the module docstrings give the exact calls), with the Gemini key in `.env`. Shared modules: `scripts/paths.py` (where every file lives), "
            "`scripts/textnorm.py` (text normalisation for quote checks), `scripts/extraction/llm.py` (the cached model client); copies are under `common/`.",
            [("literature_search/", "the searches and the pool", ""), ("abstract_screening/", "prompt, screener, human labels, decisions", ""),
-            ("full_text_screening/sample_size/", "the gate", ""), ("full_text_screening/criteria_screening/", "criteria 1, 2 and 4", ""), ("common/", "shared modules", "")])
+            ("full_text_screening/retrieval/", "the PDFs and texts", ""), ("full_text_screening/sample_size/", "the gate", ""), ("full_text_screening/criteria_screening/", "criteria 1, 2 and 4", ""), ("common/", "shared modules", "")])
     for src, dst in ((SCRIPTS / "paths.py", "paths.py"), (SCRIPTS / "textnorm.py", "textnorm.py"), (SCRIPTS / "extraction" / "llm.py", "llm.py")):
         copy(src, S / "common" / dst)
 
@@ -390,7 +402,8 @@ def main() -> int:
            "`src/` holds the scripts and prompts by stage with the human labels and the model's decisions; `data/` the records at every stage. "
            "Every file is keyed by `record_id`; records are JSON lines, tables CSV with a header, flags 0/1, dates ISO. Each folder has a README listing its files and fields.",
            [("src/literature_search/", "the searches and the pool", ""), ("src/abstract_screening/", "prompt t1v0, screener, human labels, decisions", ""),
-            ("src/full_text_screening/sample_size/", "the gate: prompt, input, results, human labels", ""),
+            ("src/full_text_screening/retrieval/", "the PDFs and texts of the kept records", ""),
+            ("src/full_text_screening/sample_size/", "the gate: prompt, results, human labels", ""),
             ("src/full_text_screening/criteria_screening/", "criteria 1, 2 and 4: prompt, judge, gold, audit", ""),
             ("data/search/", "search results per source", ""), ("data/abstracts/", "records and abstracts", ""), ("data/pdfs/", f"the PDFs of the {n_kept:,} kept records and pdfs.csv", "")])
     print(f"final/ written; {copied} PDFs copied this run")
