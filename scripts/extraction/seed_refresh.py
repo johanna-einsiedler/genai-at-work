@@ -10,6 +10,7 @@ Nothing printed names an account.
     python3 -m scripts.extraction.seed_refresh labeling/metalens/seed/seed_judgment.json [--base https://beta.metalens.tech] [--paper RID] [--no-seed]
 """
 import argparse
+import re
 import json
 import subprocess
 import sys
@@ -29,10 +30,15 @@ def login(base, email, password):
 
 
 def own_preset(c, title):
-    for row in c.get("/api/presets", params={"usage": "import"}).json()["presets"]:
-        rtitle = ((row.get("spec") or {}).get("meta") or {}).get("title") or row.get("title")
-        if row.get("personal") and row.get("owned") and rtitle == title:
-            return row.get("preset_id") or row.get("id"), row.get("schema_id")
+    """The account's own copy of the preset: by exact title, else by the title without its version suffix (the copy still
+    reads "— v2" when the spec went to v3; the PATCH brings the title along)."""
+    base = re.sub(r"\s+—\s+v\d+$", "", title)
+    rows = [r for r in c.get("/api/presets", params={"usage": "import"}).json()["presets"] if r.get("personal") and r.get("owned")]
+    rtitle = lambda r: ((r.get("spec") or {}).get("meta") or {}).get("title") or r.get("title") or ""
+    for want in (lambda t: t == title, lambda t: re.sub(r"\s+—\s+v\d+$", "", t) == base):
+        for row in rows:
+            if want(rtitle(row)):
+                return row.get("preset_id") or row.get("id"), row.get("schema_id")
     return None, None
 
 
