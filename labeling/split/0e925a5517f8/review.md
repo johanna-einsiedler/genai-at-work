@@ -726,8 +726,8 @@ Distribution plots illustrating review behavior metrics differences before and a
 ## Stability across runs (primary vs r2)
 
 - tasks: 1 of 1 aligned (1 in r2); arms 3 of 4; outcomes 11 of 11
-- estimands: 14 in both runs, 22 only here, 11 only in r2
-- estimates: 8 stable, 17 with a differing field, 19 without a counterpart in r2, 11 extra in r2 (11 matched by their cell under another estimand)
+- estimands: 25 in both runs, 11 only here, 0 only in r2
+- estimates: 8 stable, 17 with a differing field, 19 without a counterpart in r2, 22 extra in r2 (6 matched by their cell under another estimand)
 - design cells equal: study 14/14, tasks 4/4, arms 21/24
 - design cells over 0 runs and the primary: 45 agree, 4 settled by a majority (uncertainty marker), 0 unsettled (for a coder)
 

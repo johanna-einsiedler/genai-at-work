@@ -1361,13 +1361,19 @@ Numbers found on the page: 29/29.
 ## Stability across runs (primary vs r2)
 
 - tasks: 8 of 9 aligned (8 in r2); arms 18 of 20; outcomes 23 of 23
-- estimands: 29 in both runs, 39 only here, 44 only in r2
-- estimates: 0 stable, 2 with a differing field, 14 without a counterpart in r2, 10 extra in r2
+- estimands: 63 in both runs, 5 only here, 10 only in r2
+- estimates: 0 stable, 8 with a differing field, 8 without a counterpart in r2, 13 extra in r2
 - design cells equal: study 13/14, tasks 32/32, arms 127/128
 - design cells over 0 runs and the primary: 201 agree, 7 settled by a majority (uncertainty marker), 0 unsettled (for a coder)
 
 Disagreements:
 
+- `tasks[0].results[1]`: estimate est_E7_text: run r2 gives ci_low=72.5, ci_high=80.6
+- `tasks[1].results[1]`: estimate est_E16_text: run r2 gives n_obs=3840
+- `tasks[3].results[1]`: estimate est_E24_text: run r2 gives effect_value=-63.3, ci_low=-88.6, ci_high=-37.9
+- `tasks[6].results[1]`: estimate est_E37_text: run r2 gives n_obs=338
+- `tasks[6].results[3]`: estimate est_E38_text: run r2 gives n_ref=205, n_treat=133, n_obs=338
+- `tasks[6].results[5]`: estimate est_E39_text: run r2 gives n_ref=205, n_treat=133, n_obs=338
 - `tasks[8].results[1]`: estimate est_E65_text: run r2 gives mean_ref=13, mean_treat=15, n_obs=1500
 - `tasks[8].results[3]`: estimate est_E66_text: run r2 gives mean_ref=4, mean_treat=5
 - `tasks`: 9 tasks in the primary run, 8 in run r2

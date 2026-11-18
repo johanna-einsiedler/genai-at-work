@@ -636,8 +636,8 @@ A chart showing the adoption rate of teaching strategies by hierarchy.
 ## Stability across runs (primary vs r2)
 
 - tasks: 2 of 2 aligned (2 in r2); arms 7 of 7; outcomes 15 of 16
-- estimands: 20 in both runs, 2 only here, 8 only in r2
-- estimates: 10 stable, 8 with a differing field, 2 without a counterpart in r2, 2 extra in r2
+- estimands: 21 in both runs, 1 only here, 7 only in r2
+- estimates: 10 stable, 9 with a differing field, 1 without a counterpart in r2, 2 extra in r2
 - design cells equal: study 13/14, tasks 7/8, arms 53/56
 - design cells over 0 runs and the primary: 73 agree, 5 settled by a majority (uncertainty marker), 0 unsettled (for a coder)
 
@@ -651,6 +651,7 @@ Disagreements:
 - `tasks[0].results[33]`: estimate est_E20: run r2 gives n_obs=126
 - `tasks[0].results[35]`: estimate est_E21: run r2 gives n_obs=118
 - `tasks[0].results[37]`: estimate est_E22: run r2 gives n_obs=118
+- `tasks[1].results[1]`: estimate est_E14: run r2 gives n_ref=None, n_treat=None, n_obs=2000
 - `study.focus_topic_secondary`: () by 2 of 3 readings; also ('other',) (1)
 - `tasks[0].soc_major_group`: 'not_applicable' by 2 of 3 readings; also 27 (1)
 - `tasks[0].arms[4].sample_expertise`: 'expert' by 2 of 3 readings; also not_applicable (1)

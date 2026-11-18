@@ -1852,8 +1852,8 @@ Numbers found on the page: 6/6.
 ## Stability across runs (primary vs r2)
 
 - tasks: 4 of 4 aligned (5 in r2); arms 3 of 3; outcomes 18 of 19
-- estimands: 61 in both runs, 20 only here, 10 only in r2
-- estimates: 27 stable, 15 with a differing field, 14 without a counterpart in r2, 0 extra in r2 (1 matched by their cell under another estimand)
+- estimands: 62 in both runs, 19 only here, 9 only in r2
+- estimates: 27 stable, 15 with a differing field, 14 without a counterpart in r2, 0 extra in r2
 - design cells equal: study 14/14, tasks 12/16, arms 88/88
 - design cells over 0 runs and the primary: 114 agree, 4 settled by a majority (uncertainty marker), 0 unsettled (for a coder)
 

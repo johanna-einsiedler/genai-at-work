@@ -2474,7 +2474,7 @@ Bar chart reporting mean participant ratings of the perceived helpfulness of o1-
 ## Stability across runs (primary vs r2)
 
 - tasks: 7 of 8 aligned (7 in r2); arms 3 of 3; outcomes 16 of 19
-- estimands: 132 in both runs, 17 only here, 30 only in r2
+- estimands: 149 in both runs, 0 only here, 13 only in r2
 - estimates: 108 stable, 0 with a differing field, 0 without a counterpart in r2, 0 extra in r2
 - design cells equal: study 14/14, tasks 27/28, arms 168/168
 - design cells over 0 runs and the primary: 228 agree, 1 settled by a majority (uncertainty marker), 1 unsettled (for a coder)

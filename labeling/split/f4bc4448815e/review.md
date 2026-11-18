@@ -547,8 +547,8 @@ Figure mapping the brainstorming process and incorporation of AI.
 ## Stability across runs (primary vs r2)
 
 - tasks: 1 of 1 aligned (1 in r2); arms 4 of 4; outcomes 6 of 6
-- estimands: 12 in both runs, 12 only here, 6 only in r2
-- estimates: 0 stable, 12 with a differing field, 12 without a counterpart in r2, 0 extra in r2
+- estimands: 18 in both runs, 6 only here, 0 only in r2
+- estimates: 0 stable, 18 with a differing field, 6 without a counterpart in r2, 0 extra in r2
 - design cells equal: study 14/14, tasks 3/4, arms 30/32
 - design cells over 0 runs and the primary: 44 agree, 4 settled by a majority (uncertainty marker), 1 unsettled (for a coder)
 
@@ -560,10 +560,16 @@ Disagreements:
 - `tasks[0].results[11]`: estimate est_E6_1: run r2 gives effect_value=None
 - `tasks[0].results[13]`: estimate est_E7_1: run r2 gives effect_value=None
 - `tasks[0].results[17]`: estimate est_E9_1: run r2 gives effect_value=None
+- `tasks[0].results[19]`: estimate est_E10_1: run r2 gives effect_value=None
+- `tasks[0].results[21]`: estimate est_E11_1: run r2 gives effect_value=None
 - `tasks[0].results[23]`: estimate est_E12_1: run r2 gives effect_value=None
 - `tasks[0].results[27]`: estimate est_E14_1: run r2 gives effect_value=None
+- `tasks[0].results[29]`: estimate est_E15_1: run r2 gives effect_value=None
+- `tasks[0].results[31]`: estimate est_E16_1: run r2 gives effect_value=None
 - `tasks[0].results[33]`: estimate est_E17_1: run r2 gives effect_value=None
 - `tasks[0].results[37]`: estimate est_E19_1: run r2 gives effect_value=None
+- `tasks[0].results[39]`: estimate est_E20_1: run r2 gives effect_value=None
+- `tasks[0].results[41]`: estimate est_E21_1: run r2 gives effect_value=None
 - `tasks[0].results[43]`: estimate est_E22_1: run r2 gives effect_value=None
 - `tasks[0].results[47]`: estimate est_E24_1: run r2 gives effect_value=None
 - `study.focus_topic`: 'productivity' by 2 of 3 readings; also other (1)

@@ -707,9 +707,22 @@
        ]
       ],
       "_runs": {
-       "found": 1,
+       "found": 2,
        "of": 2,
-       "alt": {}
+       "alt": {
+        "ci_low": [
+         [
+          72.5,
+          1
+         ]
+        ],
+        "ci_high": [
+         [
+          80.6,
+          1
+         ]
+        ]
+       }
       }
      }
     ],
@@ -1254,9 +1267,16 @@
        ]
       ],
       "_runs": {
-       "found": 1,
+       "found": 2,
        "of": 2,
-       "alt": {}
+       "alt": {
+        "n_obs": [
+         [
+          3840,
+          1
+         ]
+        ]
+       }
       }
      },
      {
@@ -2127,9 +2147,28 @@
        ]
       ],
       "_runs": {
-       "found": 1,
+       "found": 2,
        "of": 2,
-       "alt": {}
+       "alt": {
+        "effect_value": [
+         [
+          -63.3,
+          1
+         ]
+        ],
+        "ci_low": [
+         [
+          -88.6,
+          1
+         ]
+        ],
+        "ci_high": [
+         [
+          -37.9,
+          1
+         ]
+        ]
+       }
       }
      }
     ],
@@ -3112,9 +3151,16 @@
        ]
       ],
       "_runs": {
-       "found": 1,
+       "found": 2,
        "of": 2,
-       "alt": {}
+       "alt": {
+        "n_obs": [
+         [
+          338,
+          1
+         ]
+        ]
+       }
       }
      },
      {
@@ -3253,9 +3299,28 @@
        ]
       ],
       "_runs": {
-       "found": 1,
+       "found": 2,
        "of": 2,
-       "alt": {}
+       "alt": {
+        "n_ref": [
+         [
+          205,
+          1
+         ]
+        ],
+        "n_treat": [
+         [
+          133,
+          1
+         ]
+        ],
+        "n_obs": [
+         [
+          338,
+          1
+         ]
+        ]
+       }
       }
      },
      {
@@ -3394,9 +3459,28 @@
        ]
       ],
       "_runs": {
-       "found": 1,
+       "found": 2,
        "of": 2,
-       "alt": {}
+       "alt": {
+        "n_ref": [
+         [
+          205,
+          1
+         ]
+        ],
+        "n_treat": [
+         [
+          133,
+          1
+         ]
+        ],
+        "n_obs": [
+         [
+          338,
+          1
+         ]
+        ]
+       }
       }
      }
     ],
@@ -7516,14 +7600,14 @@
   {
    "severity": "warn",
    "path": "tasks[0].results[1]",
-   "code": "not_in_all_runs",
-   "message": "estimate est_E7_text has no counterpart in run r2"
+   "code": "runs_disagree",
+   "message": "estimate est_E7_text: run r2 gives ci_low=72.5, ci_high=80.6"
   },
   {
    "severity": "warn",
    "path": "tasks[1].results[1]",
-   "code": "not_in_all_runs",
-   "message": "estimate est_E16_text has no counterpart in run r2"
+   "code": "runs_disagree",
+   "message": "estimate est_E16_text: run r2 gives n_obs=3840"
   },
   {
    "severity": "warn",
@@ -7534,8 +7618,8 @@
   {
    "severity": "warn",
    "path": "tasks[3].results[1]",
-   "code": "not_in_all_runs",
-   "message": "estimate est_E24_text has no counterpart in run r2"
+   "code": "runs_disagree",
+   "message": "estimate est_E24_text: run r2 gives effect_value=-63.3, ci_low=-88.6, ci_high=-37.9"
   },
   {
    "severity": "warn",
@@ -7546,20 +7630,20 @@
   {
    "severity": "warn",
    "path": "tasks[6].results[1]",
-   "code": "not_in_all_runs",
-   "message": "estimate est_E37_text has no counterpart in run r2"
+   "code": "runs_disagree",
+   "message": "estimate est_E37_text: run r2 gives n_obs=338"
   },
   {
    "severity": "warn",
    "path": "tasks[6].results[3]",
-   "code": "not_in_all_runs",
-   "message": "estimate est_E38_text has no counterpart in run r2"
+   "code": "runs_disagree",
+   "message": "estimate est_E38_text: run r2 gives n_ref=205, n_treat=133, n_obs=338"
   },
   {
    "severity": "warn",
    "path": "tasks[6].results[5]",
-   "code": "not_in_all_runs",
-   "message": "estimate est_E39_text has no counterpart in run r2"
+   "code": "runs_disagree",
+   "message": "estimate est_E39_text: run r2 gives n_ref=205, n_treat=133, n_obs=338"
   },
   {
    "severity": "warn",
@@ -7685,16 +7769,18 @@
   "arms_matched": 18,
   "outcomes_primary": 23,
   "outcomes_matched": 23,
-  "estimands_both": 29,
-  "estimands_only_primary": 39,
-  "estimands_only_run": 44,
+  "estimands_both": 63,
+  "estimands_only_primary": 5,
+  "estimands_only_run": 10,
   "estimates_primary": 16,
   "estimates_stable": 0,
-  "estimates_differ": 2,
-  "estimates_missing": 14,
-  "estimates_extra_in_run": 10,
+  "estimates_differ": 8,
+  "estimates_missing": 8,
+  "estimates_extra_in_run": 13,
   "estimates_other_estimand": 0,
   "share_unstable_estimates": 1.0,
+  "estimands_model_paired": 34,
+  "estimands_run_only_missed": 9,
   "design_agreement": {
    "study": [
     13,

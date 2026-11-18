@@ -1,0 +1,150 @@
+{
+ "run": "r2",
+ "at": "2026-11-18 02:53",
+ "model": "gemini-3.1-pro-preview",
+ "deterministic_pairs": 9,
+ "tid_map": {
+  "T1": "T1",
+  "T2": "T2",
+  "T3": "T3",
+  "T4": "T4",
+  "T5": "T5"
+ },
+ "aid_map": {
+  "C": "C",
+  "C2": "C2",
+  "C5": "C3",
+  "T1": "T1",
+  "T3": "T2",
+  "T5": "T3"
+ },
+ "oid_map": {
+  "O3": "O3",
+  "O5": "O5",
+  "O6": "O6",
+  "O7": "O7",
+  "O8": "O8",
+  "O10": "O10",
+  "O11": "O11",
+  "O12": "O12",
+  "O13": "O13",
+  "O2": "O2",
+  "O1": "O1",
+  "O4": "O4",
+  "O9": "O9"
+ },
+ "a_unpaired": 16,
+ "b_unpaired": 16,
+ "pairs": {
+  "E2": "E2_1",
+  "E3": "E3_1",
+  "E4": "E4_1",
+  "E6": "E2_2",
+  "E7": "E3_2",
+  "E8": "E4_2",
+  "E10": "E2_3",
+  "E11": "E3_3",
+  "E12": "E4_3"
+ },
+ "model_pairs": [
+  {
+   "a": "E2",
+   "b": "E2_1",
+   "why": "Both represent the grade on the Contract Drafting task comparing Group A (with GPT-4) to Group B (without GPT-4)."
+  },
+  {
+   "a": "E3",
+   "b": "E3_1",
+   "why": "Both represent the grade on the Employee Handbook task comparing Group B (with GPT-4) to Group A (without GPT-4)."
+  },
+  {
+   "a": "E4",
+   "b": "E4_1",
+   "why": "Both represent the grade on the Client Memo task comparing Group B (with GPT-4) to Group A (without GPT-4)."
+  },
+  {
+   "a": "E6",
+   "b": "E2_2",
+   "why": "Both measure the time taken on the Contract Drafting task between Group A (with GPT-4) and Group B (without GPT-4)."
+  },
+  {
+   "a": "E7",
+   "b": "E3_2",
+   "why": "Both measure the time taken on the Employee Handbook task between Group B (with GPT-4) and Group A (without GPT-4)."
+  },
+  {
+   "a": "E8",
+   "b": "E4_2",
+   "why": "Both measure the time taken on the Client Memo task between Group B (with GPT-4) and Group A (without GPT-4)."
+  },
+  {
+   "a": "E10",
+   "b": "E2_3",
+   "why": "Both capture the slope of performance between tasks for Contract Drafting comparing Group A and Group B."
+  },
+  {
+   "a": "E11",
+   "b": "E3_3",
+   "why": "Both capture the slope of performance between tasks for the Employee Handbook comparing Group B and Group A."
+  },
+  {
+   "a": "E12",
+   "b": "E4_3",
+   "why": "Both capture the slope of performance between tasks for the Client Memo comparing Group B and Group A."
+  }
+ ],
+ "rejected": [],
+ "run_only": [
+  {
+   "estimand_id": "E3_4",
+   "reason": "not_in_primary",
+   "why": "List A does not record the slope of time taken between tasks for the Employee Handbook."
+  },
+  {
+   "estimand_id": "E4_4",
+   "reason": "not_in_primary",
+   "why": "List A does not record the slope of time taken between tasks for the Client Memo."
+  },
+  {
+   "estimand_id": "E5_8",
+   "reason": "not_in_primary",
+   "why": "List A measures perceived helpfulness for this task against a descriptive benchmark, rather than comparing Group A directly to Group B."
+  },
+  {
+   "estimand_id": "E5_7",
+   "reason": "not_in_primary",
+   "why": "List A measures perceived helpfulness for this task against a descriptive benchmark, rather than comparing Group A directly to Group B."
+  },
+  {
+   "estimand_id": "E5_9",
+   "reason": "not_in_primary",
+   "why": "List A measures perceived helpfulness for this task against a descriptive benchmark, rather than comparing Group A directly to Group B."
+  },
+  {
+   "estimand_id": "E5_6",
+   "reason": "not_in_primary",
+   "why": "List A measures perceived helpfulness for this task against a descriptive benchmark, rather than comparing Group A directly to Group B."
+  },
+  {
+   "estimand_id": "E2_4",
+   "reason": "not_in_primary",
+   "why": "List A does not record the slope of time taken between tasks for Contract Drafting."
+  }
+ ],
+ "primary_only": [
+  "E14",
+  "E15",
+  "E16",
+  "E22",
+  "E23",
+  "E24",
+  "E25"
+ ],
+ "usage": {
+  "input_tokens": 3348,
+  "output_tokens": 928,
+  "thinking_tokens": 2566,
+  "model_version": "gemini-3.1-pro-preview"
+ },
+ "cost": 0.048624
+}

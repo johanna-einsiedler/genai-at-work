@@ -1,0 +1,106 @@
+{
+ "run": "r2",
+ "at": "2026-11-18 02:47",
+ "model": "gemini-3.1-pro-preview",
+ "deterministic_pairs": 44,
+ "tid_map": {
+  "T1": "T1"
+ },
+ "aid_map": {
+  "C": "C",
+  "C2": "C3",
+  "T1": "T1"
+ },
+ "oid_map": {
+  "O1": "O1",
+  "O2": "O2",
+  "O3": "O3",
+  "O4": "O4",
+  "O5": "O5",
+  "O6": "O6",
+  "O7": "O7",
+  "O10": "O10",
+  "O9": "O9",
+  "O11": "O11",
+  "O12": "O12",
+  "O8": "O8"
+ },
+ "a_unpaired": 6,
+ "b_unpaired": 8,
+ "pairs": {},
+ "model_pairs": [],
+ "rejected": [
+  {
+   "a": "E17 | task: Customer Support Chat | arms: Post-AI (Treated) (Access to a generative AI chat assistant providing real-time suggested responses.) vs Never Treated / Pre-AI Baseline (No access to the AI tool.) | outcome: Average Handle Time (minutes) | subgroup: Agent skill at AI deployment (Q1 to Q5) | horizon: post-treatment | In T1, T1 versus C1 on O2, for Agent skill at AI deployment (Q1 to Q5)",
+   "b": "E9 | task: Customer Support Chat | arms: AI Assistant (Agents are given access to an AI assistant that monitors chats and provides real-time text suggestions and links to technical documentation.) vs No AI (Never Treated and Pre-Treatment) (Agents handle customer chats without access to the AI tool (combines never-treated agents and the pre-rollout periods of eventually treated agents).) | outcome: Average Handle Time (minutes) | subgroup: Skill quintiles | horizon: post-treatment | In T1, T1_AI versus C1 on AHT, for Skill quintiles.",
+   "why": "Both estimands evaluate the post-treatment effect of AI access on Average Handle Time across agent skill quintiles."
+  },
+  {
+   "a": "E25 | task: Customer Support Chat | arms: Post-AI (Treated) (Access to a generative AI chat assistant providing real-time suggested responses.) vs Never Treated / Pre-AI Baseline (No access to the AI tool.) | outcome: Average Handle Time (minutes) | subgroup: Agent tenure at AI deployment (0 Mos to >12 Mos) | horizon: post-treatment | In T1, T1 versus C1 on O2, for Agent tenure at AI deployment (0 Mos to >12 Mos)",
+   "b": "E10 | task: Customer Support Chat | arms: AI Assistant (Agents are given access to an AI assistant that monitors chats and provides real-time text suggestions and links to technical documentation.) vs No AI (Never Treated and Pre-Treatment) (Agents handle customer chats without access to the AI tool (combines never-treated agents and the pre-rollout periods of eventually treated agents).) | outcome: Average Handle Time (minutes) | subgroup: Tenure groups | horizon: post-treatment | In T1, T1_AI versus C1 on AHT, for Tenure groups.",
+   "why": "Both estimands evaluate the post-treatment effect of AI access on Average Handle Time across agent tenure groups."
+  },
+  {
+   "a": "E49 | task: Customer Support Chat | arms: Post-AI (Treated) (Access to a generative AI chat assistant providing real-time suggested responses.) vs Never Treated / Pre-AI Baseline (No access to the AI tool.) | outcome: Within Agent Similarity to Pre AI Window (cosine similarity) | subgroup: Agent Skill (High vs Low) | horizon: post-treatment | In T1, T1 versus C1 on O11, for Agent Skill (High vs Low)",
+   "b": "E51 | task: Customer Support Chat | arms: AI Assistant (Agents are given access to an AI assistant that monitors chats and provides real-time text suggestions and links to technical documentation.) vs No AI (Never Treated and Pre-Treatment) (Agents handle customer chats without access to the AI tool (combines never-treated agents and the pre-rollout periods of eventually treated agents).) | outcome: Within-Person Textual Similarity (cosine similarity) | subgroup: Low and High Skill | horizon: post-treatment | In T1, T1_AI versus C1 on Within-Person Textual Similarity, for Low and High Skill.",
+   "why": "Both estimands measure the post-treatment effect on within-agent textual similarity for the high and low skill subgroups."
+  }
+ ],
+ "run_only": [
+  {
+   "estimand_id": "E13",
+   "reason": "other",
+   "why": "not given"
+  },
+  {
+   "estimand_id": "E46",
+   "reason": "other",
+   "why": "not given"
+  },
+  {
+   "estimand_id": "E15",
+   "reason": "other",
+   "why": "not given"
+  },
+  {
+   "estimand_id": "E16",
+   "reason": "other",
+   "why": "not given"
+  },
+  {
+   "estimand_id": "E10",
+   "reason": "other",
+   "why": "not given"
+  },
+  {
+   "estimand_id": "E50",
+   "reason": "other",
+   "why": "not given"
+  },
+  {
+   "estimand_id": "E51",
+   "reason": "other",
+   "why": "not given"
+  },
+  {
+   "estimand_id": "E9",
+   "reason": "other",
+   "why": "not given"
+  }
+ ],
+ "primary_only": [
+  "E17",
+  "E25",
+  "E46",
+  "E47",
+  "E48",
+  "E49"
+ ],
+ "usage": {
+  "input_tokens": 2077,
+  "output_tokens": 1784,
+  "thinking_tokens": 5104,
+  "model_version": "gemini-3.1-pro-preview"
+ },
+ "cost": 0.08681
+}

@@ -2304,8 +2304,8 @@ Numbers found on the page: 2/2.
 ## Stability across runs (primary vs r2)
 
 - tasks: 0 of 1 aligned (2 in r2); arms 6 of 6; outcomes 20 of 20
-- estimands: 0 in both runs, 194 only here, 172 only in r2
-- estimates: 26 stable, 20 with a differing field, 18 without a counterpart in r2, 0 extra in r2 (46 matched by their cell under another estimand)
+- estimands: 166 in both runs, 28 only here, 6 only in r2
+- estimates: 26 stable, 38 with a differing field, 0 without a counterpart in r2, 0 extra in r2
 - design cells equal: study 13/14, tasks 0/0, arms 0/0
 - design cells over 0 runs and the primary: 59 agree, 3 settled by a majority (uncertainty marker), 0 unsettled (for a coder)
 
@@ -2314,6 +2314,24 @@ Disagreements:
 - `tasks[0].results[1]`: estimate est_E1_A2: run r2 gives n_ref=None, n_treat=None
 - `tasks[0].results[3]`: estimate est_E2_A2: run r2 gives n_ref=None, n_treat=None
 - `tasks[0].results[5]`: estimate est_E3_A2: run r2 gives n_ref=None, n_treat=None
+- `tasks[0].results[6]`: estimate est_E4_A3: run r2 gives role=robustness
+- `tasks[0].results[7]`: estimate est_E5_A3: run r2 gives role=robustness
+- `tasks[0].results[8]`: estimate est_E6_A3: run r2 gives role=robustness
+- `tasks[0].results[9]`: estimate est_E7_A3: run r2 gives role=robustness
+- `tasks[0].results[10]`: estimate est_E8_A3: run r2 gives role=robustness
+- `tasks[0].results[11]`: estimate est_E9_A3: run r2 gives role=robustness
+- `tasks[0].results[13]`: estimate est_E10_A4: run r2 gives mean_ref=88.4, mean_treat=88.6, effect_value=0.2, ci_low=-5.1, ci_high=5.5, role=robustness
+- `tasks[0].results[15]`: estimate est_E11_A4: run r2 gives mean_ref=85.4, mean_treat=91.2, effect_value=5.8, ci_low=-0.3, ci_high=11.9, role=robustness
+- `tasks[0].results[17]`: estimate est_E12_A4: run r2 gives mean_ref=85.5, mean_treat=88.2, effect_value=2.7, ci_low=-3.7, ci_high=9.1, role=robustness
+- `tasks[0].results[19]`: estimate est_E13_A4: run r2 gives mean_ref=88.1, mean_treat=90.6, effect_value=2.6, ci_low=-4.0, ci_high=9.2, role=robustness
+- `tasks[0].results[21]`: estimate est_E14_A4: run r2 gives mean_ref=93.5, mean_treat=97.3, effect_value=3.8, ci_low=-5.0, ci_high=12.7, role=robustness
+- `tasks[0].results[23]`: estimate est_E15_A4: run r2 gives mean_ref=87.8, mean_treat=88.3, effect_value=0.5, ci_low=-7.3, ci_high=8.3, role=robustness
+- `tasks[0].results[25]`: estimate est_E16_A4: run r2 gives mean_ref=86.5, mean_treat=85.4, effect_value=-1.2, ci_low=-7.0, ci_high=4.6, role=robustness
+- `tasks[0].results[27]`: estimate est_E17_A4: run r2 gives mean_ref=83.4, mean_treat=86.3, effect_value=2.9, ci_low=-3.9, ci_high=9.7, role=robustness
+- `tasks[0].results[29]`: estimate est_E18_A4: run r2 gives mean_ref=83.6, mean_treat=85.2, effect_value=1.6, ci_low=-5.3, ci_high=8.4, role=robustness
+- `tasks[0].results[31]`: estimate est_E19_A4: run r2 gives mean_ref=86.9, mean_treat=87.5, effect_value=0.6, ci_low=-6.6, ci_high=7.7, role=robustness
+- `tasks[0].results[33]`: estimate est_E20_A4: run r2 gives mean_ref=91.3, mean_treat=94.6, effect_value=3.3, ci_low=-7.7, ci_high=14.2, role=robustness
+- `tasks[0].results[35]`: estimate est_E21_A4: run r2 gives mean_ref=86.5, mean_treat=85.8, effect_value=-0.7, ci_low=-9.0, ci_high=7.7, role=robustness
 - `tasks[0].results[63]`: estimate est_E35_A8: run r2 gives n_treat=294
 - `tasks[0].results[65]`: estimate est_E36_A8: run r2 gives n_treat=294
 - `tasks[0].results[67]`: estimate est_E37_A8: run r2 gives n_treat=294

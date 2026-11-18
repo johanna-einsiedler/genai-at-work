@@ -1153,8 +1153,8 @@ The figure displays the treatment effect size (in percentage change) for several
 ## Stability across runs (primary vs r2)
 
 - tasks: 2 of 2 aligned (2 in r2); arms 5 of 5; outcomes 9 of 9
-- estimands: 18 in both runs, 18 only here, 34 only in r2
-- estimates: 27 stable, 5 with a differing field, 1 without a counterpart in r2, 9 extra in r2 (15 matched by their cell under another estimand)
+- estimands: 36 in both runs, 0 only here, 16 only in r2
+- estimates: 27 stable, 5 with a differing field, 1 without a counterpart in r2, 9 extra in r2
 - design cells equal: study 13/14, tasks 8/8, arms 40/40
 - design cells over 0 runs and the primary: 85 agree, 0 settled by a majority (uncertainty marker), 1 unsettled (for a coder)
 

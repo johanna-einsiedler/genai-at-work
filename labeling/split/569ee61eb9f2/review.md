@@ -1898,7 +1898,7 @@ This ﬁgure provides weighted IV estimates of the effect of adopting Copilot on
 ## Stability across runs (primary vs r2)
 
 - tasks: 5 of 5 aligned (5 in r2); arms 10 of 11; outcomes 11 of 13
-- estimands: 103 in both runs, 39 only here, 24 only in r2
+- estimands: 106 in both runs, 36 only here, 21 only in r2
 - estimates: 10 stable, 1 with a differing field, 38 without a counterpart in r2, 7 extra in r2 (1 matched by their cell under another estimand)
 - design cells equal: study 11/14, tasks 20/20, arms 80/80
 - design cells over 0 runs and the primary: 131 agree, 3 settled by a majority (uncertainty marker), 12 unsettled (for a coder)

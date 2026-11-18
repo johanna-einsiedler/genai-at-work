@@ -338,8 +338,8 @@ A screenshot of an email sent to the participants.
 ## Stability across runs (primary vs r2)
 
 - tasks: 2 of 2 aligned (2 in r2); arms 4 of 4; outcomes 6 of 6
-- estimands: 4 in both runs, 4 only here, 4 only in r2
-- estimates: 8 stable, 3 with a differing field, 1 without a counterpart in r2, 3 extra in r2 (5 matched by their cell under another estimand)
+- estimands: 7 in both runs, 1 only here, 1 only in r2
+- estimates: 4 stable, 8 with a differing field, 0 without a counterpart in r2, 3 extra in r2
 - design cells equal: study 13/14, tasks 8/8, arms 32/32
 - design cells over 0 runs and the primary: 53 agree, 1 settled by a majority (uncertainty marker), 0 unsettled (for a coder)
 
@@ -348,4 +348,9 @@ Disagreements:
 - `tasks[0].results[2]`: estimate E1_2: run r2 gives mean_ref=None
 - `tasks[0].results[4]`: estimate E2_1: run r2 gives effect_value=12.92, role=supporting
 - `tasks[0].results[5]`: estimate E2_2: run r2 gives effect_value=21.83
+- `tasks[1].results[3]`: estimate E6_1: run r2 gives effect_value=7.75, role=supporting
+- `tasks[1].results[4]`: estimate E6_2: run r2 gives effect_value=7.51
+- `tasks[1].results[5]`: estimate E6_3: run r2 gives effect_value=8.69, role=main
+- `tasks[1].results[9]`: estimate E8_1: run r2 gives effect_value=84, role=supporting
+- `tasks[1].results[10]`: estimate E8_2: run r2 gives effect_value=107, role=main
 - `study.data_source`: ('experimental_data', 'private_admin_data') by 2 of 3 readings; also ('experimental_data',) (1)

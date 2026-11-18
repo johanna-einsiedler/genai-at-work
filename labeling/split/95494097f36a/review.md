@@ -995,8 +995,8 @@ Distribution curve of differences in mean time taken.
 ## Stability across runs (primary vs r2)
 
 - tasks: 5 of 5 aligned (5 in r2); arms 6 of 7; outcomes 13 of 13
-- estimands: 9 in both runs, 16 only here, 16 only in r2
-- estimates: 20 stable, 0 with a differing field, 0 without a counterpart in r2, 0 extra in r2 (15 matched by their cell under another estimand)
+- estimands: 18 in both runs, 7 only here, 7 only in r2
+- estimates: 20 stable, 0 with a differing field, 0 without a counterpart in r2, 0 extra in r2 (3 matched by their cell under another estimand)
 - design cells equal: study 13/14, tasks 18/20, arms 39/40
 - design cells over 0 runs and the primary: 136 agree, 10 settled by a majority (uncertainty marker), 6 unsettled (for a coder)
 

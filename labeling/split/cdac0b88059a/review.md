@@ -909,8 +909,8 @@ Shows effects of AI on customer requests for manager assistance by skill and ten
 ## Stability across runs (primary vs r2)
 
 - tasks: 1 of 1 aligned (1 in r2); arms 2 of 2; outcomes 12 of 20
-- estimands: 26 in both runs, 31 only here, 25 only in r2
-- estimates: 18 stable, 9 with a differing field, 3 without a counterpart in r2, 0 extra in r2 (14 matched by their cell under another estimand)
+- estimands: 48 in both runs, 9 only here, 3 only in r2
+- estimates: 18 stable, 9 with a differing field, 3 without a counterpart in r2, 1 extra in r2 (12 matched by their cell under another estimand)
 - design cells equal: study 13/14, tasks 4/4, arms 14/16
 - design cells over 0 runs and the primary: 30 agree, 4 settled by a majority (uncertainty marker), 0 unsettled (for a coder)
 

@@ -2827,8 +2827,8 @@ Schematic depiction of the usefulness of AI in relation to task complexity and a
 ## Stability across runs (primary vs r2)
 
 - tasks: 3 of 3 aligned (3 in r2); arms 2 of 2; outcomes 5 of 15
-- estimands: 39 in both runs, 78 only here, 150 only in r2
-- estimates: 99 stable, 59 with a differing field, 55 without a counterpart in r2, 5 extra in r2 (100 matched by their cell under another estimand)
+- estimands: 115 in both runs, 2 only here, 74 only in r2
+- estimates: 107 stable, 73 with a differing field, 33 without a counterpart in r2, 7 extra in r2 (6 matched by their cell under another estimand)
 - design cells equal: study 12/14, tasks 12/12, arms 42/48
 - design cells over 0 runs and the primary: 66 agree, 8 settled by a majority (uncertainty marker), 0 unsettled (for a coder)
 
@@ -2883,6 +2883,19 @@ Disagreements:
 - `tasks[0].results[105]`: estimate E38_S16: run r2 gives mean_ref=3
 - `tasks[1].results[4]`: estimate E40_S19C: run r2 gives role=main
 - `tasks[1].results[13]`: estimate E41_4: run r2 gives role=main
+- `tasks[1].results[65]`: estimate E56_1: run r2 gives mean_ref=None, mean_treat=None
+- `tasks[1].results[67]`: estimate E57_1: run r2 gives mean_ref=None, mean_treat=None
+- `tasks[1].results[69]`: estimate E58_1: run r2 gives mean_ref=None, mean_treat=None
+- `tasks[1].results[71]`: estimate E59_1: run r2 gives mean_ref=None, mean_treat=None
+- `tasks[1].results[73]`: estimate E60_1: run r2 gives mean_ref=None, mean_treat=None
+- `tasks[1].results[75]`: estimate E61_1: run r2 gives mean_ref=None, mean_treat=None
+- `tasks[1].results[93]`: estimate E69_1: run r2 gives mean_ref=3, mean_treat=70, n_obs=732
+- `tasks[1].results[95]`: estimate E70_1: run r2 gives mean_ref=13, mean_treat=77, n_obs=309
+- `tasks[1].results[97]`: estimate E71_1: run r2 gives n_ref=386, n_treat=346
+- `tasks[1].results[99]`: estimate E72_1: run r2 gives n_ref=151, n_treat=158
+- `tasks[1].results[101]`: estimate E75_1: run r2 gives n_ref=212, mean_ref=8, n_treat=190, mean_treat=81, n_obs=402
+- `tasks[1].results[103]`: estimate E76_1: run r2 gives n_ref=231, mean_ref=4, n_treat=216, mean_treat=71, n_obs=447
+- `tasks[1].results[105]`: estimate E77_1: run r2 gives n_ref=94, mean_ref=2, n_treat=98, mean_treat=59, n_obs=192
 - `tasks[2].results[4]`: estimate E79_4: run r2 gives role=main
 - `tasks[2].results[13]`: estimate E80_4: run r2 gives role=main
 - `tasks[2].results[19]`: estimate E81_main: run r2 gives role=supporting
@@ -2893,6 +2906,7 @@ Disagreements:
 - `tasks[2].results[41]`: estimate E88_main: run r2 gives role=supporting
 - `tasks[2].results[45]`: estimate E89_main: run r2 gives role=supporting
 - `tasks[2].results[53]`: estimate E91_main: run r2 gives role=robustness
+- `tasks[2].results[107]`: estimate E117_main: run r2 gives n_ref=35, n_treat=35
 - `study.identification_strategy`: 'random_assignment' by 2 of 3 readings; also instrumental_variable (1)
 - `study.data_source`: ('experimental_data',) by 2 of 3 readings; also ('experimental_data', 'worker_household_survey') (1)
 - `tasks[0].arms[0].sample_population_type`: 'general_population' by 2 of 3 readings; also crowdworkers_online_panel (1)
@@ -2900,4 +2914,4 @@ Disagreements:
 - `tasks[1].arms[0].sample_population_type`: 'general_population' by 2 of 3 readings; also crowdworkers_online_panel (1)
 - `tasks[1].arms[1].sample_population_type`: 'general_population' by 2 of 3 readings; also crowdworkers_online_panel (1)
 - `tasks[2].arms[0].sample_population_type`: 'general_population' by 2 of 3 readings; also crowdworkers_online_panel (1)
-- `tasks[2].arms[1].sample_population_type`: 'general_population' by 2 of 3 readings; also crowdworkers_online_panel (1)
+- … 1 more

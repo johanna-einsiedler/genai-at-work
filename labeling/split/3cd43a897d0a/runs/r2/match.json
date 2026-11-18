@@ -1,0 +1,66 @@
+{
+ "run": "r2",
+ "at": "2026-11-18 02:51",
+ "model": "gemini-3.1-pro-preview",
+ "deterministic_pairs": 4,
+ "tid_map": {
+  "T1": "T1",
+  "T2": "T2"
+ },
+ "aid_map": {
+  "C": "C",
+  "C2": "C2",
+  "T1": "T1",
+  "T2": "T2"
+ },
+ "oid_map": {
+  "O4": "O1",
+  "O1": "O2",
+  "O7": "O3",
+  "O3": "O4",
+  "O6": "O5",
+  "O2": "O6"
+ },
+ "a_unpaired": 4,
+ "b_unpaired": 4,
+ "pairs": {
+  "E5": "E8",
+  "E6": "E5",
+  "E8": "E7"
+ },
+ "model_pairs": [
+  {
+   "a": "E5",
+   "b": "E8",
+   "why": "Both represent the effect of GitHub Copilot access on the cumulative adoption of Copilot for the full sample in the Accenture experiment."
+  },
+  {
+   "a": "E6",
+   "b": "E5",
+   "why": "Both represent the effect of GitHub Copilot access on the number of pull requests for the full sample in the Accenture experiment."
+  },
+  {
+   "a": "E8",
+   "b": "E7",
+   "why": "Both represent the effect of GitHub Copilot access on the number of successful builds for the full sample in the Accenture experiment."
+  }
+ ],
+ "rejected": [],
+ "run_only": [
+  {
+   "estimand_id": "E2",
+   "reason": "not_in_primary",
+   "why": "List A records 'Total number of builds' for the Microsoft experiment but does not include an estimand for 'Number of successful builds'."
+  }
+ ],
+ "primary_only": [
+  "E3"
+ ],
+ "usage": {
+  "input_tokens": 1242,
+  "output_tokens": 248,
+  "thinking_tokens": 921,
+  "model_version": "gemini-3.1-pro-preview"
+ },
+ "cost": 0.016512
+}

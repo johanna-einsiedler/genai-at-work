@@ -1590,13 +1590,16 @@ Note: The chart displays the relative distribution of individual-AI pairs and AI
 ## Stability across runs (primary vs r2)
 
 - tasks: 1 of 1 aligned (2 in r2); arms 5 of 7; outcomes 8 of 8
-- estimands: 20 in both runs, 30 only here, 24 only in r2
-- estimates: 23 stable, 6 with a differing field, 39 without a counterpart in r2, 0 extra in r2
+- estimands: 44 in both runs, 6 only here, 0 only in r2
+- estimates: 48 stable, 9 with a differing field, 11 without a counterpart in r2, 12 extra in r2
 - design cells equal: study 11/14, tasks 3/4, arms 28/32
 - design cells over 0 runs and the primary: 66 agree, 8 settled by a majority (uncertainty marker), 0 unsettled (for a coder)
 
 Disagreements:
 
+- `tasks[0].results[19]`: estimate E7_supporting: run r2 gives role=robustness
+- `tasks[0].results[21]`: estimate E8_supporting: run r2 gives role=robustness
+- `tasks[0].results[23]`: estimate E9_supporting: run r2 gives role=robustness
 - `tasks[0].results[25]`: estimate E10_supporting: run r2 gives role=robustness
 - `tasks[0].results[27]`: estimate E11_supporting: run r2 gives role=robustness
 - `tasks[0].results[29]`: estimate E12_supporting: run r2 gives role=robustness

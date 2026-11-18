@@ -1813,8 +1813,8 @@ Distribution of standardized test scores depending on applicants’ choice of in
 ## Stability across runs (primary vs r2)
 
 - tasks: 1 of 1 aligned (1 in r2); arms 3 of 4; outcomes 35 of 43
-- estimands: 41 in both runs, 21 only here, 14 only in r2
-- estimates: 6 stable, 10 with a differing field, 79 without a counterpart in r2, 10 extra in r2 (6 matched by their cell under another estimand)
+- estimands: 45 in both runs, 17 only here, 10 only in r2
+- estimates: 6 stable, 11 with a differing field, 78 without a counterpart in r2, 10 extra in r2 (4 matched by their cell under another estimand)
 - design cells equal: study 13/14, tasks 4/4, arms 19/24
 - design cells over 0 runs and the primary: 37 agree, 9 settled by a majority (uncertainty marker), 2 unsettled (for a coder)
 
@@ -1826,6 +1826,7 @@ Disagreements:
 - `tasks[0].results[17]`: estimate e4_rob1: run r2 gives mean_ref=0.0442, n_obs=53660, role=main
 - `tasks[0].results[28]`: estimate e7_main: run r2 gives mean_treat=None, n_obs=4708, se=0.0158, p_value=None
 - `tasks[0].results[34]`: estimate e8_rob1: run r2 gives role=main
+- `tasks[0].results[68]`: estimate e22_main: run r2 gives effect_value=None
 - `tasks[0].results[107]`: estimate e51_main: run r2 gives mean_ref=52.0, mean_treat=71.0, effect_value=None, p_value=None
 - `tasks[0].results[109]`: estimate e52_main: run r2 gives n_obs=9864, effect_value=-0.029
 - `tasks[0].results[114]`: estimate e53_main: run r2 gives n_obs=9864, effect_value=0.022, se=0.011

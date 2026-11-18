@@ -479,9 +479,14 @@ def one(rid, runs, write=True):
     run = runs[0]
     P, R = load(rid, run)
     al = align(P, R)
+    from . import match_runs as MR                             # the model's pairs where the alignment left estimands unmatched (match.json, 18 Nov 2026)
+    mt = MR.load_match(rid, run)
+    paired = MR.apply_match(al, mt) if mt else 0
     est, extras = compare_estimates(P, R, al)
     des = compare_design(P, R, al)
     m = metrics(P, R, al, est, extras, des)
+    m["estimands_model_paired"] = paired
+    m["estimands_run_only_missed"] = sum(x["reason"] == "not_in_primary" for x in (mt or {}).get("run_only") or [])
     per_run = [(run, des)]
     for extra in runs[1:]:
         _, R2 = load(rid, extra)

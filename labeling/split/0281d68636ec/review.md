@@ -878,8 +878,8 @@ Horizontal bar charts showing rated polarity of the facts used in the decision-m
 ## Stability across runs (primary vs r2)
 
 - tasks: 1 of 1 aligned (1 in r2); arms 4 of 4; outcomes 24 of 29
-- estimands: 29 in both runs, 37 only here, 5 only in r2
-- estimates: 13 stable, 0 with a differing field, 11 without a counterpart in r2, 0 extra in r2
+- estimands: 30 in both runs, 36 only here, 4 only in r2
+- estimates: 14 stable, 0 with a differing field, 10 without a counterpart in r2, 0 extra in r2
 - design cells equal: study 13/14, tasks 3/4, arms 30/32
 - design cells over 0 runs and the primary: 47 agree, 3 settled by a majority (uncertainty marker), 0 unsettled (for a coder)
 

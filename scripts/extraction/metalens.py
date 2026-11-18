@@ -647,6 +647,42 @@ def import_file(m, e, pages, summary=None, blind=False, evidence_only=False, spl
                     if q:
                         ev(q, pg, f"paper_metadata.model_estimates[{k}]", "estimate")
         meta["model_estimates"] = rows
+        if workflow == "values":                                          # what the second reading found and the first did not: candidate rows (match_runs, 18 Nov 2026)
+            from . import match_runs as MR
+            rid_ = split["record"].get("record_id")
+            for run in MR.runs_with_match(rid_):
+                cand = MR.run_only_candidates(rid_, run)
+                tm, am, om = cand["maps"].get("tid_map") or {}, cand["maps"].get("aid_map") or {}, cand["maps"].get("oid_map") or {}
+                added = set()
+                for e2 in cand["estimands"]:
+                    task, outc = tm.get(e2["task_id"]), om.get(e2["outcome_id"])
+                    if only_units is not None and (task is None or outc is None or (str(task), str(outc)) not in only_units):
+                        continue                                          # the unit is unknown or not sampled
+                    eid = f"{run}:{e2['estimand_id']}"; added.add(e2["estimand_id"])
+                    k = len(meta["model_estimands"])
+                    meta["model_estimands"].append({"estimand_id": eid, "task": task or e2["task_id"], "arm": am.get(e2["arm_id"], e2["arm_id"]), "vs_arm": am.get(e2["vs_arm_id"], e2["vs_arm_id"]),
+                                                    "outcome": e2["_outcome"].get("measure") or e2["outcome_id"], "subgroup": e2.get("subgroup"), "horizon": e2.get("horizon"),
+                                                    "exhibits": ", ".join(e2.get("exhibits") or []) or None, "match": "matched",
+                                                    "coder_task": task or e2["task_id"], "coder_arm": am.get(e2["arm_id"], e2["arm_id"]), "coder_outcome": outc or e2["outcome_id"],
+                                                    "note": f"found by the second reading only ({e2['_reason'].replace('_', ' ')}): {(e2.get('_why') or '').replace('List A', 'the first reading').replace('List B', 'the second reading').replace('list A', 'the first reading').replace('list B', 'the second reading')}".strip()})
+                    if e2.get("check") in FOUND:
+                        ev(e2["quote"], e2["page"], f"paper_metadata.model_estimands[{k}]", "estimand")
+                for r in cand["rows"]:
+                    if r.get("estimand_id") not in added:
+                        continue
+                    row = {"task": tm.get(r.get("_run_task"), r.get("_run_task"))}
+                    for v in T.by_level("result"):
+                        if v["field"] in cols:
+                            row[v["field"]] = _other(r.get(v["field"]), v)
+                    for f_ in ("arm", "vs_arm"):
+                        if row.get(f_) is not None:
+                            row[f_] = am.get(row[f_], row[f_])
+                    row.update({"estimate_id": f"{run}:{r.get('estimate_id')}", "estimand_id": f"{run}:{r.get('estimand_id')}", "role": r.get("role"),
+                                "is_main": bool(r.get("is_main")), "flags": "second reading only: not in the first", "verdict": None, "note": None})
+                    k = len(rows); rows.append(row)
+                    for q_, pg in (r.get("_quote_parts") or [(r.get("effect_quote") or r.get("stats_quote"), r.get("effect_page") or r.get("stats_page"))]):
+                        if q_:
+                            ev(q_, pg, f"paper_metadata.model_estimates[{k}]", "estimate")
         tasks = []
         if workflow == "labels":                                          # the coder never sees a number of the model's
             meta["model_estimates"] = []

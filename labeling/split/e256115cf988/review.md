@@ -914,8 +914,8 @@ Charts displaying the results of the parallel trends test. No printed numbers in
 ## Stability across runs (primary vs r2)
 
 - tasks: 2 of 2 aligned (2 in r2); arms 4 of 4; outcomes 2 of 2
-- estimands: 16 in both runs, 10 only here, 4 only in r2
-- estimates: 18 stable, 3 with a differing field, 1 without a counterpart in r2, 0 extra in r2 (5 matched by their cell under another estimand)
+- estimands: 19 in both runs, 7 only here, 1 only in r2
+- estimates: 18 stable, 3 with a differing field, 1 without a counterpart in r2, 0 extra in r2 (2 matched by their cell under another estimand)
 - design cells equal: study 13/14, tasks 8/8, arms 30/32
 - design cells over 0 runs and the primary: 49 agree, 3 settled by a majority (uncertainty marker), 0 unsettled (for a coder)
 
