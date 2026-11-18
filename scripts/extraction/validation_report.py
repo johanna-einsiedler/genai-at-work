@@ -59,6 +59,20 @@ def load(mode):
     return out
 
 
+def first_line(v):
+    return str(v or "").split("\n")[0].strip()
+
+
+def mask(v):
+    from .validation_imports import mask_numbers
+    return first_line(mask_numbers(str(v or "")))
+
+
+def estimands_of(rid):
+    f = SPLIT / rid / "estimands.json"
+    return json.loads(f.read_text(encoding="utf-8")) if f.exists() else {}
+
+
 def record_of(rid):
     f = SPLIT / rid / "record.json"
     return json.loads(f.read_text(encoding="utf-8"))["record"] if f.exists() else None
@@ -93,15 +107,19 @@ def judgment():
             hv, mv = norm((h.get("study") or {}).get(f)), norm((rec.get("study") or {}).get(f))
             if hv is not None:
                 t.add(("design agreement coder–model", f), hv == mv)
-        # categories
+        # categories: the row's first line (masked as the import masks it) names the pass-2 unit
+        es = estimands_of(rid)
+        by_task = {mask(x.get("name")): value_of(x.get("task_id")) for x in es.get("tasks") or []}
+        by_arm = {mask(x.get("label")): x for x in es.get("arms") or []}
+        by_out = {mask(f"{x.get('measure')}" + (f" ({x.get('unit')})" if x.get("unit") else "")): x for x in es.get("outcomes") or []}
         labels = {value_of(tk.get("task_id")): norm(tk.get("task_label")) for tk in rec.get("tasks") or []}
         arms = {value_of(a.get("arm_id")): a for tk in rec.get("tasks") or [] for a in (tk.get("arms") or [])}
-        outs = outcomes_of(rid)
         for r in (h["tables"].get("j_tasks") or []):
-            if norm(r.get("category")) is not None and r.get("task_id") in labels:
-                t.add(("category agreement coder–model", "task category"), norm(r.get("category")) == labels[r.get("task_id")])
+            tid = by_task.get(first_line(r.get("task")))
+            if norm(r.get("category")) is not None and tid in labels:
+                t.add(("category agreement coder–model", "task category"), norm(r.get("category")) == labels[tid])
         for r in (h["tables"].get("j_arms") or []):
-            a = arms.get(r.get("arm_id"))
+            x = by_arm.get(first_line(r.get("arm"))); a = arms.get((x or {}).get("arm_id"))
             if a is None:
                 continue
             if norm(r.get("control_type")) is not None:
@@ -109,23 +127,23 @@ def judgment():
             if norm(r.get("ai_role")) is not None:
                 t.add(("category agreement coder–model", "arm ai_role"), norm(r.get("ai_role")) == norm(a.get("ai_role")))
         for r in (h["tables"].get("j_outcomes") or []):
-            o = outs.get(r.get("outcome_id"))
+            o = by_out.get(first_line(r.get("outcome")))
             if o is None:
                 continue
-            for col, key in (("outcome_class", "outcome_class"), ("finding_type", "finding_type")):
+            for col in ("outcome_class", "finding_type"):
                 if norm(r.get(col)) is not None:
-                    t.add(("category agreement coder–model", f"outcome {col}"), norm(r.get(col)) == norm(o.get(key)))
-        # unit precision and recall per table
-        for name, idc in (("j_tasks", "task_id"), ("j_arms", "arm_id"), ("j_outcomes", "outcome_id"), ("j_subgroups", "subgroup"), ("j_horizons", "horizon"), ("j_estimands", "estimand_id")):
-            model_ids = {r.get(idc) for r in (m.get(name) or [])}
+                    t.add(("category agreement coder–model", f"outcome {col}"), norm(r.get(col)) == norm(o.get(col)))
+        # unit precision and recall per table: a row is the model's when its text is in the import
+        for name, col0 in (("j_tasks", "task"), ("j_arms", "arm"), ("j_outcomes", "outcome"), ("j_subgroups", "subgroup"), ("j_horizons", "horizon")):
+            model_texts = {str(r.get(col0) or "").strip() for r in (m.get(name) or [])}
             rows = h["tables"].get(name) or []
-            kept = [r for r in rows if r.get(idc) in model_ids]
-            added = [r for r in rows if r.get(idc) not in model_ids]
+            kept = [r for r in rows if str(r.get(col0) or "").strip() in model_texts]
+            added = [r for r in rows if str(r.get(col0) or "").strip() not in model_texts]
             for r in kept:
                 t.add(("unit precision (row kept)", name), r.get("verdict") in OK)
             t.add(("unit recall (model rows ÷ model + added)", name), True, len(kept)); t.add(("unit recall (model rows ÷ model + added)", name), False, len(added))
         for r in (h["tables"].get("j_headlines") or []):
-            if r.get("unit") not in (None, "", "—") and r.get("verdict") not in (None, ""):
+            if "→ no unit matched" not in str(r.get("sentence") or "") and r.get("verdict") not in (None, ""):
                 t.add(("headline unit right", "j_headlines"), r.get("verdict") == "unit_right")
         t.add(("full review requested", "papers"), str((h.get("review") or {}).get("full_review")).lower() == "yes")
     # coder–coder on the papers two coders did
@@ -137,8 +155,8 @@ def judgment():
             av, bv = norm((a.get("study") or {}).get(f)), norm((b.get("study") or {}).get(f))
             if av is not None and bv is not None:
                 t.add(("design agreement coder–coder", f), av == bv)
-        for name, idc, col in (("j_tasks", "task_id", "category"), ("j_arms", "arm_id", "control_type"), ("j_arms", "arm_id", "ai_role"), ("j_outcomes", "outcome_id", "outcome_class"), ("j_outcomes", "outcome_id", "finding_type")):
-            ra = {r.get(idc): norm(r.get(col)) for r in (a["tables"].get(name) or [])}; rb = {r.get(idc): norm(r.get(col)) for r in (b["tables"].get(name) or [])}
+        for name, idc, col in (("j_tasks", "task", "category"), ("j_arms", "arm", "control_type"), ("j_arms", "arm", "ai_role"), ("j_outcomes", "outcome", "outcome_class"), ("j_outcomes", "outcome", "finding_type")):
+            ra = {first_line(r.get(idc)): norm(r.get(col)) for r in (a["tables"].get(name) or [])}; rb = {first_line(r.get(idc)): norm(r.get(col)) for r in (b["tables"].get(name) or [])}
             for k in ra.keys() & rb.keys():
                 if ra[k] is not None and rb[k] is not None:
                     t.add(("category agreement coder–coder", f"{name[2:]} {col}"), ra[k] == rb[k])

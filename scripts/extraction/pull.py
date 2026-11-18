@@ -261,7 +261,7 @@ def dataset_name(d, fname):
     return coder, mode
 
 
-VALIDATION_TABLES = {"judgment": ("j_tasks", "j_arms", "j_outcomes", "j_subgroups", "j_horizons", "j_estimands", "j_headlines"),
+VALIDATION_TABLES = {"judgment": ("j_tasks", "j_arms", "j_outcomes", "j_subgroups", "j_horizons", "j_headlines"),
                      "check": ("x_exhibit", "x_cells"), "routed": ("r_reasons", "r_flags")}
 VALIDATION_MODES = tuple(VALIDATION_TABLES)
 

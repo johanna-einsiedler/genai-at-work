@@ -51,7 +51,7 @@ CHECK_SEED = "check-v1"
 ROUTED_CAP = 60
 SOFT_CODES = {"number_on_page_not_in_quote", "n_not_in_quote"}       # informational: the number is on the page, only not in the quoted cell
 NUM = re.compile(r"(?<![A-Za-z_])[-−+]?\d[\d,.]*(?:\s?%)?")
-MASKED = {"j_tasks": ("description",), "j_arms": ("what_it_got",), "j_outcomes": ("how_measured",), "j_headlines": ("sentence",)}
+MASKED = {"j_tasks": ("task",), "j_arms": ("arm",), "j_outcomes": ("outcome",), "j_subgroups": ("subgroup",), "j_horizons": ("horizon",), "j_headlines": ("sentence",)}
 
 
 # ------------------------------------------------------------------ helpers
@@ -134,27 +134,32 @@ def judgment_file(rid, sp, em, claims, heads, e, pages):
     for x in es.get("estimands") or []:
         tasks_of[("arm", x.get("arm_id"))].add(x.get("task_id")); tasks_of[("arm", x.get("vs_arm_id"))].add(x.get("task_id"))
         tasks_of[("outcome", x.get("outcome_id"))].add(x.get("task_id"))
+    task_name = {t_.get("task_id"): (t_.get("name") or t_.get("task_id")) for t_ in es.get("tasks") or []}
+    several = len(task_name) > 1
+    def in_tasks(ids):
+        names = [task_name.get(i, i) for i in sorted(ids, key=str)]
+        return f"\nin: {'; '.join(names)}" if several and names else ""
     rows = []
-    for t in es.get("tasks") or []:
+    for t_ in es.get("tasks") or []:
         k = len(rows)
-        rows.append({"task_id": t.get("task_id"), "name": t.get("name"), "description": mask_numbers(t.get("description")), "category": None, "verdict": None, "note": None})
-        if t.get("check") in FOUND:
-            ev(evidence, t.get("quote"), t.get("page"), f"paper_metadata.j_tasks[{k}]", "task", pages)
+        rows.append({"task": mask_numbers(f"{t_.get('name')}\n{t_.get('description') or ''}".rstrip()), "category": None, "verdict": None, "note": None})
+        if t_.get("check") in FOUND:
+            ev(evidence, t_.get("quote"), t_.get("page"), f"paper_metadata.j_tasks[{k}]", "task", pages)
     meta["j_tasks"] = rows
     rows = []
     for a in es.get("arms") or []:
         k = len(rows)
-        rows.append({"arm_id": a.get("arm_id"), "tasks": ", ".join(sorted(a.get("task_ids") or tasks_of[("arm", a.get("arm_id"))], key=ST.nat if hasattr(ST, "nat") else str)),
-                     "label": a.get("label"), "what_it_got": mask_numbers(a.get("treatment")), "reference": bool(a.get("is_reference")),
-                     "control_type": None, "ai_role": None, "verdict": None, "note": None})
+        rows.append({"arm": mask_numbers(f"{a.get('label')}\n{a.get('treatment') or ''}".rstrip() + in_tasks(a.get("task_ids") or tasks_of[("arm", a.get("arm_id"))])),
+                     "reference": bool(a.get("is_reference")), "control_type": None, "ai_role": None, "verdict": None, "note": None})
         if a.get("check") in FOUND:
             ev(evidence, a.get("quote"), a.get("page"), f"paper_metadata.j_arms[{k}]", "arm", pages)
     meta["j_arms"] = rows
     rows = []
     for o in es.get("outcomes") or []:
         k = len(rows)
-        rows.append({"outcome_id": o.get("outcome_id"), "tasks": ", ".join(sorted(tasks_of[("outcome", o.get("outcome_id"))], key=str)), "measure": o.get("measure"),
-                     "how_measured": mask_numbers(o.get("how_measured")), "unit": o.get("unit"), "outcome_class": None, "finding_type": None, "verdict": None, "note": None})
+        head = f"{o.get('measure')}" + (f" ({o.get('unit')})" if o.get("unit") else "")
+        rows.append({"outcome": mask_numbers(f"{head}\n{o.get('how_measured') or ''}".rstrip() + in_tasks(tasks_of[("outcome", o.get("outcome_id"))])),
+                     "outcome_class": None, "finding_type": None, "verdict": None, "note": None})
         if o.get("check") in FOUND:
             ev(evidence, o.get("quote"), o.get("page"), f"paper_metadata.j_outcomes[{k}]", "outcome", pages)
     meta["j_outcomes"] = rows
@@ -169,34 +174,24 @@ def judgment_file(rid, sp, em, claims, heads, e, pages):
             if nk in seen:
                 rows[seen[nk]]["_tasks"].add(x.get("task_id")); continue
             seen[nk] = len(rows)
-            rows.append({key: v, "_tasks": {x.get("task_id")}, "verdict": None, "note": None, "_q": (x.get("quote"), x.get("page")) if x.get("check") in FOUND else None})
+            rows.append({key: v, "_tasks": {x.get("task_id")}, "_q": (x.get("quote"), x.get("page")) if x.get("check") in FOUND else None})
+        out_rows = []
         for k, r in enumerate(rows):
-            r["tasks"] = ", ".join(sorted(r.pop("_tasks"), key=str)); q = r.pop("_q")
-            if q:
-                ev(evidence, q[0], q[1], f"paper_metadata.{table}[{k}]", key, pages)
-        meta[table] = [{key: r[key], "tasks": r["tasks"], "verdict": None, "note": None} for r in rows]
-    # estimands with at least one estimate in the record
-    by_est = contrast_rows(rec)
-    with_rows = {r.get("estimand_id") for r in by_est.values()}
-    rows = []
-    for x in es.get("estimands") or []:
-        if x.get("estimand_id") not in with_rows:
-            continue
-        k = len(rows)
-        rows.append({"estimand_id": x.get("estimand_id"), "task": x.get("task_id"), "arm": arm_label(es, x.get("arm_id")), "vs_arm": arm_label(es, x.get("vs_arm_id")),
-                     "outcome": measure_of(es, x.get("outcome_id")), "subgroup": x.get("subgroup") or "full sample", "horizon": x.get("horizon") or "post-treatment",
-                     "verdict": None, "note": None})
-        if x.get("check") in FOUND:
-            ev(evidence, x.get("quote"), x.get("page"), f"paper_metadata.j_estimands[{k}]", "estimand", pages)
-    meta["j_estimands"] = rows
+            if r["_q"]:
+                ev(evidence, r["_q"][0], r["_q"][1], f"paper_metadata.{table}[{k}]", key, pages)
+            out_rows.append({key: mask_numbers(r[key] + in_tasks(r["_tasks"])), "verdict": None, "note": None})
+        meta[table] = out_rows
     # the abstract's sentences with their matched unit
+    by_est = contrast_rows(rec)
     units = heads.get("units") or []
     by_head = {u.get("headline"): u for u in units if u.get("headline")}
     by_key = {(u.get("kind"), u.get("task"), u.get("arm"), u.get("vs_arm")): u for u in units}
     def unit_words(u):
-        return f"{u.get('task')} · {arm_label(es, u.get('arm'))} vs {arm_label(es, u.get('vs_arm'))} · {u.get('measure') or u.get('kind')} · {u.get('horizon') or 'post-treatment'}"
+        return f"{task_name.get(u.get('task'), u.get('task'))} · {arm_label(es, u.get('arm'))} vs {arm_label(es, u.get('vs_arm'))} · {u.get('measure') or u.get('kind')} · {u.get('horizon') or 'post-treatment'}"
     rows = []
     for s_ in claims.get("sentences") or []:
+        if s_.get("kind") == "other":                              # front-matter caught with the abstract (a series disclaimer, keywords)
+            continue
         ids = list(s_.get("estimate_ids") or [])
         u = next((by_head[i] for i in ids if i in by_head), None)
         if u is None:
@@ -207,7 +202,7 @@ def judgment_file(rid, sp, em, claims, heads, e, pages):
                     if key in by_key:
                         u = by_key[key]; break
         k = len(rows)
-        rows.append({"sentence_id": s_.get("id"), "sentence": mask_numbers(s_.get("text")), "unit": unit_words(u) if u else "—", "verdict": None, "note": None})
+        rows.append({"sentence": mask_numbers(f"{s_.get('text')}\n→ {unit_words(u) if u else 'no unit matched'}"), "verdict": None, "note": None})
         ev(evidence, s_.get("text"), s_.get("page"), f"paper_metadata.j_headlines[{k}]", "sentence", pages)
         if u and by_est.get(u.get("headline")):
             for q, pg in row_quotes(by_est[u["headline"]]):

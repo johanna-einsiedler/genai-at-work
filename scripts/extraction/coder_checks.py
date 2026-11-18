@@ -251,26 +251,27 @@ def judgment_checks(h):
     for f in DESIGN_REQUIRED:
         if empty(study.get(f)):
             out.append(issue("design_required_empty", "fail", f"study.{f}", f"{f} is empty: decide it from the PDF (or say in Notes why it cannot be decided)"))
-    for name, cats in (("j_tasks", ("category",)), ("j_arms", ()), ("j_outcomes", ("outcome_class", "finding_type"))):
+    head = lambda r, c: str(r.get(c) or "").split("\n")[0][:60]           # the unit's name: the first line of its text cell
+    for name, col0, cats in (("j_tasks", "task", ("category",)), ("j_arms", "arm", ()), ("j_outcomes", "outcome", ("outcome_class", "finding_type"))):
         for k, r in enumerate(_rows(h, name)):
             dropped = r.get("verdict") not in (None, "", "ok")
             for c in cats:
                 if empty(r.get(c)) and not dropped:
-                    out.append(issue(f"{name}_{c}_empty", "fail", f"{name}[{k}]", f"{name[2:-1]} {r.get(name[2:-1] + '_id') or k}: {c} not given"))
+                    out.append(issue(f"{name}_{c}_empty", "fail", f"{name}[{k}]", f"{name[2:-1]} “{head(r, col0)}”: {c} not given"))
             if name == "j_arms" and not dropped:
                 if r.get("reference") is True and empty(r.get("control_type")):
-                    out.append(issue("reference_control_type_empty", "fail", f"j_arms[{k}]", f"reference arm {r.get('arm_id')}: control type not given"))
+                    out.append(issue("reference_control_type_empty", "fail", f"j_arms[{k}]", f"reference arm “{head(r, col0)}”: control type not given"))
                 if r.get("reference") is not True and empty(r.get("ai_role")):
-                    out.append(issue("treatment_ai_role_empty", "fail", f"j_arms[{k}]", f"arm {r.get('arm_id')}: AI role not given"))
+                    out.append(issue("treatment_ai_role_empty", "fail", f"j_arms[{k}]", f"arm “{head(r, col0)}”: AI role not given"))
             if dropped and empty(r.get("note")):
-                out.append(issue("verdict_without_note", "warn", f"{name}[{k}]", f"{name}[{k}] verdict {r.get('verdict')!r} without a note"))
-    for name in ("j_subgroups", "j_horizons", "j_estimands", "j_headlines"):
+                out.append(issue("verdict_without_note", "warn", f"{name}[{k}]", f"{name[2:-1]} “{head(r, col0)}”: verdict {r.get('verdict')!r} without a note"))
+    for name, col0 in (("j_subgroups", "subgroup"), ("j_horizons", "horizon"), ("j_headlines", "sentence")):
         for k, r in enumerate(_rows(h, name)):
             if r.get("verdict") not in (None, "", "ok", "unit_right") and empty(r.get("note")):
-                out.append(issue("verdict_without_note", "warn", f"{name}[{k}]", f"{name}[{k}] verdict {r.get('verdict')!r} without a note"))
+                out.append(issue("verdict_without_note", "warn", f"{name}[{k}]", f"{name[2:]} “{head(r, col0)}”: verdict {r.get('verdict')!r} without a note"))
     for k, r in enumerate(_rows(h, "j_headlines")):
-        if empty(r.get("verdict")) and r.get("unit") not in (None, "", "—"):
-            out.append(issue("headline_verdict_missing", "fail", f"j_headlines[{k}]", f"sentence {r.get('sentence_id')}: is it about the matched unit?"))
+        if empty(r.get("verdict")) and "→ no unit matched" not in str(r.get("sentence") or ""):
+            out.append(issue("headline_verdict_missing", "fail", f"j_headlines[{k}]", f"“{head(r, 'sentence')}”: is it about the matched unit?"))
     rev = h.get("review") or {}
     if str(rev.get("full_review")).lower() == "yes" and empty(rev.get("full_review_why")):
         out.append(issue("full_review_without_why", "fail", "review", "full review requested without a reason"))

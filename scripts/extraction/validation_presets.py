@@ -30,7 +30,7 @@ if __package__ in (None, ""):
 from . import metalens as M  # noqa: E402
 from . import taxonomy as T  # noqa: E402
 
-VALIDATION_PRESET_VERSION = 1
+VALIDATION_PRESET_VERSION = 2
 PRESETS = {"judgment": "genai-work-judgment", "check": "genai-work-extraction-check", "routed": "genai-work-routed"}
 WORKFLOW_OF = {v: k for k, v in PRESETS.items()}
 
@@ -99,34 +99,30 @@ def table(name, label, help_, columns):
 def judgment_spec():
     task_label = T.option_rows("task_label", "task"); control = T.option_rows("control_type", "arm"); ai_role = T.option_rows("ai_role", "arm")
     oclass = T.option_rows("outcome_class", "result"); finding = T.option_rows("finding_type", "result")
-    j_tasks = table("j_tasks", "Tasks", "the tasks the paper's participants performed, as the extraction listed them: confirm each, give its category",
-                    [col("task_id", "Id"), col("name", "Task"), col("description", "What it was", "text"),
+    j_tasks = table("j_tasks", "Tasks", "the tasks the paper's participants performed, as the extraction listed them: the page tag opens the passage; confirm each and give its category",
+                    [col("task", "Task", "text", help="the task, then what it was in one sentence (numbers masked)"),
                      enum_col("category", "Category", task_label, "the category the core activity falls in; type the paper's own term when none fits", allow_other=True),
                      verdict_col(["ok", "not_a_task", "split_or_merge", "unsure"], "blank or ok = a task as the paper has it; not_a_task = not a piece of work done by participants; split_or_merge = the paper has one where this lists two, or the reverse"),
                      NOTE])
     j_arms = table("j_arms", "Arms", "the conditions of each task; the reference arm is the one the others are compared with",
-                   [col("arm_id", "Id"), col("tasks", "Tasks"), col("label", "Arm"), col("what_it_got", "What it got", "text"),
+                   [col("arm", "Arm", "text", help="the condition, then what it got; the task it belongs to when the paper has several"),
                     col("reference", "Reference", "boolean", help="true on the arm the others are compared with"),
                     enum_col("control_type", "Control type", control, "reference arm only: what the comparison is against", allow_other=True),
                     enum_col("ai_role", "AI role", ai_role, "treatment arms only: how the AI took part in the work", allow_other=True),
                     verdict_col(["ok", "not_an_arm", "wrong", "unsure"], "blank or ok = a condition as the paper has it; not_an_arm = a subgroup, a period or a benchmark, not a condition; wrong = the description does not fit"),
                     NOTE])
     j_outcomes = table("j_outcomes", "Outcomes", "the measures the tasks are scored on; give each its class and its kind of finding",
-                       [col("outcome_id", "Id"), col("tasks", "Tasks"), col("measure", "Measure"), col("how_measured", "How measured", "text"), col("unit", "Unit"),
+                       [col("outcome", "Outcome", "text", help="the measure and its unit, then how it was measured; the task when the paper has several"),
                         enum_col("outcome_class", "Class", oclass, "performance = the work itself (time, quantity, quality, accuracy); behaviour; subjective; labour market"),
                         enum_col("finding_type", "Kind of finding", finding, "the kind of result the measure speaks to; type the paper's own term when none fits", allow_other=True),
                         verdict_col(["ok", "not_an_outcome", "wrong", "duplicate", "unsure"], "blank or ok = a measure the paper reports for a task; duplicate = the same measure listed twice"),
                         NOTE])
     j_subgroups = table("j_subgroups", "Subgroups", "the subgroups the paper reports estimates for (the full sample is not listed)",
-                        [col("subgroup", "Subgroup"), col("tasks", "Tasks"), verdict_col(["ok", "not_in_paper", "unsure"]), NOTE])
+                        [col("subgroup", "Subgroup", "text"), verdict_col(["ok", "not_in_paper", "unsure"]), NOTE])
     j_horizons = table("j_horizons", "Horizons", "the horizons the paper reports estimates at (the post-treatment effect is not listed)",
-                       [col("horizon", "Horizon"), col("tasks", "Tasks"), verdict_col(["ok", "not_in_paper", "unsure"]), NOTE])
-    j_estimands = table("j_estimands", "Estimands", "what the paper estimates: one row per task × arm versus reference arm × outcome × subgroup × horizon that has at least one estimate; no numbers here",
-                        [col("estimand_id", "Id"), col("task", "Task"), col("arm", "Arm"), col("vs_arm", "vs"), col("outcome", "Outcome"), col("subgroup", "Subgroup"), col("horizon", "Horizon"),
-                         verdict_col(["ok", "not_in_paper", "wrong_unit", "duplicate", "unsure"], "blank or ok = the paper estimates this; wrong_unit = the arms, outcome, subgroup or horizon are not what the paper compares; duplicate = the same estimand listed twice"),
-                         NOTE])
-    j_headlines = table("j_headlines", "Abstract sentences", "every sentence of the abstract, its numbers masked (#), with the unit the extraction matched it to",
-                        [col("sentence_id", "No."), col("sentence", "Sentence", "text"), col("unit", "Matched unit", help="task · arm vs reference · outcome · subgroup · horizon, or — when none"),
+                       [col("horizon", "Horizon", "text"), verdict_col(["ok", "not_in_paper", "unsure"]), NOTE])
+    j_headlines = table("j_headlines", "Abstract sentences", "every sentence of the abstract, its numbers masked (#), and under it the unit the extraction matched it to",
+                        [col("sentence", "Sentence · matched unit", "text", help="the sentence, then → the unit (task · arm vs reference · outcome · horizon) or → no unit matched"),
                          verdict_col(["unit_right", "unit_wrong", "claim_without_unit", "not_a_claim", "unsure"],
                                      "unit_right = the sentence is about this unit; unit_wrong = about another task, arms or outcome; claim_without_unit = a result the paper reports that no listed unit covers; not_a_claim = background, method, implication"),
                          NOTE])
@@ -136,20 +132,20 @@ def judgment_spec():
          "help": "From the PDF alone — nothing is prefilled and nothing is highlighted on this panel. Decide the three screening "
                  "criteria first, then the design fields; a field the paper does not state stays empty. Use the marks tool (✎) to "
                  "keep the passages you relied on; write doubts in Notes."},
-        {"id": "units", "label": "Units", "paper_fields": ["j_tasks", "j_arms", "j_outcomes", "j_subgroups", "j_horizons", "j_estimands", "notes"],
+        {"id": "units", "label": "Units", "paper_fields": ["j_tasks", "j_arms", "j_outcomes", "j_subgroups", "j_horizons", "notes"],
          "help": "The units as the extraction listed them, without categories and without numbers. Each row's page tag opens the "
                  "passage it rests on. Confirm or reject each row (blank = as in the paper), **give every task its category, every "
                  "reference arm its control type, every treatment arm its AI role, every outcome its class and kind of finding**. "
-                 "Add a row (＋) for a task, arm, outcome, subgroup, horizon or estimand the paper has and the list lacks."},
+                 "Add a row (＋) for a task, arm, outcome, subgroup or horizon the paper has and the list lacks."},
         {"id": "headline", "label": "Headline", "paper_fields": ["j_headlines", "notes"], "fields": ["full_review", "full_review_why"],
          "help": "Each sentence of the abstract (numbers masked) with the unit — task, arms, outcome, subgroup, horizon — the "
                  "extraction matched it to. Say whether the sentence is about that unit. Then press done; set *Full review needed* "
                  "when the paper's extraction as a whole looks doubtful, and say why."}]
     return base("judgment", "GenAI at work — judgment", "Study design blind; the units as extracted, categorised by the coder; the abstract's claims against their units. No numbers.",
                 "The judgment workflow of the validation: (a) the study design and the screening criteria from the PDF alone; (b) the tasks, arms, "
-                "outcomes, subgroups, horizons and estimands as the extraction listed them, each confirmed and categorised by the coder without "
+                "outcomes, subgroups and horizons as the extraction listed them, each confirmed and categorised by the coder without "
                 "seeing the model's category; (c) the abstract's sentences against the units they were matched to. Two coders per paper, independently.",
-                design_fields() + [j_tasks, j_arms, j_outcomes, j_subgroups, j_horizons, j_estimands, j_headlines], stages)
+                design_fields() + [j_tasks, j_arms, j_outcomes, j_subgroups, j_horizons, j_headlines], stages)
 
 
 # ------------------------------------------------------------------ (ii) extraction check
