@@ -1,5 +1,7 @@
 # Metalens changes the validation presets need (18 Nov 2026)
 
+§1–§4 were implemented in PR #64 (stage-sections-stacked) and are live on beta; §5 and §6 are open (the user's second look, 18 Nov 2026).
+
 Rendering changes in the stages layout (`42_labelling_software`, branch `stages-split` or its successor). Each is a new,
 optional preset key; a preset without it renders as today. Line numbers refer to `paperlens/preset_spec.py` and
 `paperlens/static/workspace.js` at `3c7069d`. The three presets that will use them: `labeling/metalens_preset/
@@ -65,3 +67,25 @@ highlight from the located box, Enter / Shift+Enter cycle the matches.
 local engine the judgment preset shows: stage A without the evidence pane and with the six sub-panels; stage B with
 every unit as a block (page tag and name, the sentence, the controls); stage C with each sentence as a block. The
 presets omit the new keys until the validator accepts them (an unknown key is an error, preset_spec.py:392–395).
+
+## 5. The unit's text opens its passage — a click on a stacked block's head, not only on its page tag
+
+The user: "if I click on a subgroup, task or so we show highlights in the paper". Checked on the local engine (18 Nov,
+Noy & Zhang, stage B): every one of the 26 page tags (`.rv-rowcite > *`) lights its rectangles on click (2–5 each); a
+click on the block's head line (`.rv-stacklead`) or on its text does nothing. The tag is a 28-px badge; the coder clicks
+the name.
+
+- UI (grammar.js `renderStackedTable`, ~:328–360, and the row-citation wiring in workspace.js ~:2492–2498): a click on
+  `.rv-stacklead` outside an editable control behaves as a click on the row's citation slot — scroll the PDF pane to the
+  page and flash the row's rectangles (`flashRects`). The same for a typed table's row text (the `tr`), so the check and
+  routed presets get it too. Keep the tag as it is; give it `cursor: pointer` and a `title` ("open the passage, p. N").
+- Nothing changes in the import files: the rows already carry their evidence (`paper_metadata.<table>[k]` rows with
+  snippet and page; 97% of the judgment rows over the 23 round-1 papers).
+- Not a Metalens matter: a PDF without a text layer never highlights (two of the 116 papers, 499475fb7ae5 among the
+  three trial papers). See §6.
+
+## 6. Optional — OCR at ingest when a page has no text layer
+
+`/api/ingest-pdf` could run OCR (tesseract via ocrmypdf or PyMuPDF's OCR) on pages whose text layer is empty, so
+`/locate` finds quotes in scanned PDFs; the located quotes then highlight as on any other paper. Low priority: two
+papers of 116, neither in round 1.

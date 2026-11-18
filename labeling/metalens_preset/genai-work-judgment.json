@@ -1,9 +1,9 @@
 {
   "format": 2,
   "id": "genai-work-judgment",
-  "version": 2,
+  "version": 3,
   "meta": {
-    "title": "GenAI at work — judgment — v2",
+    "title": "GenAI at work — judgment — v3",
     "tagline": "Study design blind; the units as extracted, categorised by the coder; the abstract's claims against their units. No numbers.",
     "description": "The judgment workflow of the validation: (a) the study design and the screening criteria from the PDF alone; (b) the tasks, arms, outcomes, subgroups and horizons as the extraction listed them, each confirmed and categorised by the coder without seeing the model's category; (c) the abstract's sentences against the units they were matched to. Two coders per paper, independently. Taxonomy schema b5ed1ca67c; codebook in labeling/codebook.md.",
     "mode": "import",
@@ -640,112 +640,92 @@
         "name": "j_arms",
         "type": "table",
         "label": "Arms",
-        "help": "the conditions of each task; the reference arm is the one the others are compared with",
+        "help": "the conditions of each task; the reference arm (marked) is the one the others are compared with",
         "evidence": "row",
         "columns": [
           {
             "name": "arm",
             "type": "text",
             "label": "Arm",
-            "help": "the condition, then what it got; the task it belongs to when the paper has several"
+            "help": "the condition, then what it got; the task it belongs to when the paper has several; the reference arm is marked"
           },
           {
-            "name": "reference",
-            "type": "boolean",
-            "label": "Reference",
-            "help": "true on the arm the others are compared with"
-          },
-          {
-            "name": "control_type",
+            "name": "category",
             "type": "enum",
-            "label": "Control type",
+            "label": "Category",
             "options": [
               {
-                "value": "no_ai_concurrent",
-                "label": "no AI, concurrent group",
+                "value": "ref:no_ai_concurrent",
+                "label": "reference arm · no AI, concurrent group",
                 "help": "a concurrent group or condition doing the task without the AI, drawn from the same pool (randomized or assigned; design_type says which)"
               },
               {
-                "value": "no_ai_prior",
-                "label": "no AI, the same units before",
+                "value": "ref:no_ai_prior",
+                "label": "reference arm · no AI, the same units before",
                 "help": "the same people or units before access: a pre-period, an own baseline, the not-yet-treated state of a rollout"
               },
               {
-                "value": "no_ai_after",
-                "label": "no AI, the same units after",
+                "value": "ref:no_ai_after",
+                "label": "reference arm · no AI, the same units after",
                 "help": "the same people or units after the AI was taken away (a ban, an outage, the end of access): the time or group with the AI is the treatment arm, the one without it the reference arm, whatever the paper calls the treatment"
               },
               {
-                "value": "placebo_tool",
-                "label": "another, non-AI tool",
+                "value": "ref:placebo_tool",
+                "label": "reference arm · another, non-AI tool",
                 "help": "the comparison condition got a non-AI aid instead: a search engine, documentation, templates, a checklist, non-generative software"
               },
               {
-                "value": "other_ai",
-                "label": "another AI",
+                "value": "ref:other_ai",
+                "label": "reference arm · another AI",
                 "help": "a different AI system or configuration is the comparison (an older model, no retrieval, a different prompt or interface, non-agentic); every arm uses AI"
               },
               {
-                "value": "expert_benchmark",
-                "label": "expert benchmark",
+                "value": "ref:expert_benchmark",
+                "label": "reference arm · expert benchmark",
                 "help": "unassisted experts or incumbents whose performance is the reference for AI-assisted others: a different population, not an assigned condition"
               },
               {
-                "value": "ai_alone",
-                "label": "the AI alone",
+                "value": "ref:ai_alone",
+                "label": "reference arm · the AI alone",
                 "help": "the AI's own output with no human; recorded only when the paper's contrast is against it, with n_arm null"
               },
               {
-                "value": "external_norm",
-                "label": "external norm",
+                "value": "ref:external_norm",
+                "label": "reference arm · external norm",
                 "help": "a published norm, a historical rate or a market benchmark; no participants"
               },
               {
-                "value": "none",
-                "label": "None",
+                "value": "ref:none",
+                "label": "reference arm · None",
                 "help": "no comparison: a single arm, descriptive"
-              }
-            ],
-            "help": "reference arm only: what the comparison is against",
-            "allow_other": true
-          },
-          {
-            "name": "ai_role",
-            "type": "enum",
-            "label": "AI role",
-            "options": [
+              },
               {
-                "value": "open_ended_assistance",
-                "label": "Open-ended assistance",
+                "value": "ai:open_ended_assistance",
+                "label": "treatment arm · Open-ended assistance",
                 "help": "the human has open-ended access and uses it however they like; a general-purpose chatbot or agent is open_ended_assistance"
               },
               {
-                "value": "ai_review",
-                "label": "AI review",
+                "value": "ai:ai_review",
+                "label": "treatment arm · AI review",
                 "help": "The human produces the work and AI provides feedback."
               },
               {
-                "value": "ai_advice",
-                "label": "AI advice",
+                "value": "ai:ai_advice",
+                "label": "treatment arm · AI advice",
                 "help": "AI gives a recommendation like a prediction or a label but human makes decision. E.g. radiology image classification or algorithmic hiring"
               },
               {
-                "value": "human_review",
-                "label": "Human review",
+                "value": "ai:human_review",
+                "label": "treatment arm · Human review",
                 "help": "AI produces the work and the human reviews it."
               },
               {
-                "value": "ai_only",
-                "label": "AI-only",
+                "value": "ai:ai_only",
+                "label": "treatment arm · AI-only",
                 "help": "Full delegation with human limited to prompting, guiding and giving feedback."
-              },
-              {
-                "value": "none",
-                "label": "None",
-                "help": "the arm did not use AI (a no-AI reference arm)"
               }
             ],
-            "help": "treatment arms only: how the AI took part in the work",
+            "help": "reference arm: what the comparison is against; treatment arm: how the AI took part in the work; type the paper's own term when none fits",
             "allow_other": true
           },
           {
@@ -773,105 +753,77 @@
         "name": "j_outcomes",
         "type": "table",
         "label": "Outcomes",
-        "help": "the measures the tasks are scored on; give each its class and its kind of finding",
+        "help": "the measures the tasks are scored on; give each its category (the kind of finding, its class in brackets). ◆ marks an index or composite that groups other listed measures: the index and its components are both listed, on purpose",
         "evidence": "row",
         "columns": [
           {
             "name": "outcome",
             "type": "text",
             "label": "Outcome",
-            "help": "the measure and its unit, then how it was measured; the task when the paper has several"
+            "help": "the measure and its unit, then how it was measured; ◆ an index of other listed measures, and which; the task when the paper has several"
           },
           {
-            "name": "outcome_class",
+            "name": "category",
             "type": "enum",
-            "label": "Class",
-            "options": [
-              {
-                "value": "performance",
-                "label": "work performance",
-                "help": "the work produced or the task performed, measured by graders, instruments, timers, counts or an answer key: time, output volume, quality, accuracy, errors, completion, creativity or novelty rated by others"
-              },
-              {
-                "value": "behaviour",
-                "label": "Behaviour",
-                "help": "what people did, observed: use or adoption of the AI, reliance on or acceptance of its suggestions, take-up of the assigned condition, time allocation across tasks, effort, help-seeking, collaboration"
-              },
-              {
-                "value": "subjective",
-                "label": "subjective report",
-                "help": "what people reported about themselves or the work: satisfaction, enjoyment, well-being, stress, perceived agency or autonomy, trust, confidence, self-assessed performance, beliefs, attitudes, intentions"
-              },
-              {
-                "value": "labour_market",
-                "label": "labour market",
-                "help": "employment status, retention or attrition, earnings, hours, promotion, hiring"
-              }
-            ],
-            "help": "performance = the work itself (time, quantity, quality, accuracy); behaviour; subjective; labour market"
-          },
-          {
-            "name": "finding_type",
-            "type": "enum",
-            "label": "Kind of finding",
+            "label": "Category",
             "options": [
               {
                 "value": "productivity_time",
-                "label": "Time taken",
+                "label": "Time taken [performance]",
                 "help": "time to complete a piece of work, or output per period: durations, counts per period, throughput, completion share"
               },
               {
                 "value": "productivity_quality",
-                "label": "Output quality",
+                "label": "Output quality [performance]",
                 "help": "the quality of the work: ratings on a scale, pass or acceptance rates, error and revision counts"
               },
               {
                 "value": "employment_hiring",
-                "label": "Employment or hiring",
+                "label": "Employment or hiring [labour market]",
                 "help": "employment status, hiring, retention or attrition as the outcome"
               },
               {
                 "value": "wages_earnings",
-                "label": "Wages or earnings",
+                "label": "Wages or earnings [labour market]",
                 "help": "pay, earnings or income as the outcome"
               },
               {
                 "value": "labor_demand",
-                "label": "Labour demand",
+                "label": "Labour demand [labour market]",
                 "help": "demand for workers or for a kind of work: vacancies, postings, hours demanded"
               },
               {
                 "value": "skill_split",
-                "label": "Skill split",
+                "label": "Skill split [performance]",
                 "help": "Lower- vs higher-skill effect"
               },
               {
                 "value": "task_shift",
-                "label": "Task shift",
+                "label": "Task shift [behaviour]",
                 "help": "Change in share/volume of a kind of work"
               },
               {
                 "value": "output_diversity",
-                "label": "Output diversity",
+                "label": "Output diversity [performance]",
                 "help": "Collective output diversity across people or items"
               },
               {
                 "value": "performance_dispersion",
-                "label": "Performance dispersion",
+                "label": "Performance dispersion [performance]",
                 "help": "the spread of performance across people: a slope by baseline skill, a variance, a correlation across tasks"
               },
               {
                 "value": "adoption_usage",
-                "label": "Adoption or usage of the AI",
+                "label": "Adoption or usage of the AI [behaviour]",
                 "help": "adoption or usage of AI as the outcome"
               },
               {
                 "value": "secondary_outcome",
-                "label": "Secondary outcome",
+                "label": "Secondary outcome [subjective]",
                 "help": "well-being, attitudes, beliefs, trust"
               }
             ],
-            "help": "the kind of result the measure speaks to; type the paper's own term when none fits",
+            "help": "the kind of finding the measure speaks to, with the class it implies [performance, behaviour, subjective, labour market]; type the paper's own term when none fits",
             "allow_other": true
           },
           {
@@ -885,7 +837,7 @@
               "duplicate",
               "unsure"
             ],
-            "help": "blank or ok = a measure the paper reports for a task; duplicate = the same measure listed twice"
+            "help": "blank or ok = a measure the paper reports for a task; duplicate = the same measure listed twice (an index and its components are not duplicates)"
           },
           {
             "name": "note",
@@ -1201,7 +1153,7 @@
             "j_horizons",
             "notes"
           ],
-          "help": "The units as the extraction listed them, without categories and without numbers. Each row's page tag opens the passage it rests on. Confirm or reject each row (blank = as in the paper), **give every task its category, every reference arm its control type, every treatment arm its AI role, every outcome its class and kind of finding**. Add a row (＋) for a task, arm, outcome, subgroup or horizon the paper has and the list lacks."
+          "help": "The units as the extraction listed them, without categories and without numbers. Each row's page tag opens the passage it rests on. Confirm or reject each row (blank = as in the paper) and **give every task, arm and outcome its category** — a task's kind of work; the comparison a reference arm stands for or the part the AI played in a treatment arm; the kind of finding an outcome speaks to. ◆ marks an index that groups other listed outcomes. Add a row (＋) for a task, arm, outcome, subgroup or horizon the paper has and the list lacks."
         },
         {
           "id": "headline",

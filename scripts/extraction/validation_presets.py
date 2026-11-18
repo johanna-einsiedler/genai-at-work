@@ -3,8 +3,9 @@
 labeling/metalens_preset/ and validated with Metalens's preset_spec:
 
   genai-work-judgment          (i)  three panels: a · the study design, blind; b · the units as extracted (tasks, arms,
-                                    outcomes, subgroups, horizons, estimands) with a category column the coder fills and
-                                    the model's category never shown, no numbers; c · the abstract's sentences with the
+                                    outcomes, subgroups, horizons), each a block with one category, one verdict and a note
+                                    (the user, 18 Nov 2026: "for units, category, verdict and note"); the model's category
+                                    never shown, no numbers except a scale's own; c · the abstract's sentences with the
                                     unit each was matched to, no numbers. A notes field on every panel.
   genai-work-extraction-check  (ii) one table or figure of the paper, drawn at random among those the estimates cite: its
                                     transcription in the pane and one row per cited cell with its value as printed and the
@@ -30,7 +31,7 @@ if __package__ in (None, ""):
 from . import metalens as M  # noqa: E402
 from . import taxonomy as T  # noqa: E402
 
-VALIDATION_PRESET_VERSION = 2
+VALIDATION_PRESET_VERSION = 3
 PRESETS = {"judgment": "genai-work-judgment", "check": "genai-work-extraction-check", "routed": "genai-work-routed"}
 WORKFLOW_OF = {v: k for k, v in PRESETS.items()}
 
@@ -43,7 +44,8 @@ def col(name, label, type_="string", **kw):
 
 def enum_col(name, label, options, help_=None, allow_other=False):
     """An enum column; `options` either taxonomy option rows (with definitions as tooltips) or plain codes."""
-    opts = M.enum_options(options, drop_other=allow_other) if options and isinstance(options[0], dict) else list(options)
+    taxonomy_rows = bool(options) and isinstance(options[0], dict) and "code" in options[0]      # else ready-made {value, label} options
+    opts = M.enum_options(options, drop_other=allow_other) if taxonomy_rows else list(options)
     d = col(name, label, "enum", options=opts, help=help_)
     if allow_other:
         d["allow_other"] = True
@@ -55,6 +57,51 @@ def verdict_col(options, help_="blank = as in the paper; set only what is wrong"
 
 
 NOTE = col("note", "Note")
+REF_MARK = " (reference arm)"       # on the head line of the reference arm's block (the boolean column it replaces, v3)
+INDEX_MARK = "◆ "                   # before an outcome that is an index of other listed outcomes (validation_imports.composite_groups)
+FINDING_CLASS = {"productivity_time": "performance", "productivity_quality": "performance", "skill_split": "performance",
+                 "output_diversity": "performance", "performance_dispersion": "performance", "employment_hiring": "labour_market",
+                 "wages_earnings": "labour_market", "labor_demand": "labour_market", "task_shift": "behaviour", "adoption_usage": "behaviour",
+                 "secondary_outcome": "subjective"}   # the class a kind of finding implies; `other` implies none
+
+
+def arm_head(a):
+    """The first line of an arm's block: its label, the reference arm marked."""
+    return f"{a.get('label') or a.get('arm_id')}" + (REF_MARK if a.get("is_reference") else "")
+
+
+def outcome_head(o):
+    """The first line of an outcome's block (without the index marker): the measure and its unit."""
+    return f"{o.get('measure') or o.get('outcome_id')}" + (f" ({o.get('unit')})" if o.get("unit") else "")
+
+
+def is_reference_row(r):
+    return REF_MARK in str(r.get("arm") or "").split("\n")[0]
+
+
+def arm_side(code):
+    """An arm category split: ("ref", control_type) | ("ai", ai_role) | (None, the free term or None)."""
+    code = str(code or "")
+    for side in ("ref", "ai"):
+        if code.startswith(side + ":"):
+            return side, code[len(side) + 1:]
+    return None, code or None
+
+
+def arm_category_options():
+    """One enum for every arm: the control types for the reference arm, the AI roles for a treatment arm."""
+    out = [{**o, "value": f"ref:{o['value']}", "label": f"reference arm · {o['label']}"}
+           for o in M.enum_options(T.option_rows("control_type", "arm"), drop_other=True)]
+    out += [{**o, "value": f"ai:{o['value']}", "label": f"treatment arm · {o['label']}"}
+            for o in M.enum_options(T.option_rows("ai_role", "arm"), drop_other=True) if o["value"] != "none"]
+    return out
+
+
+def outcome_category_options():
+    """One enum for every outcome: the kind of finding, the class it implies in brackets."""
+    nice = {"performance": "performance", "behaviour": "behaviour", "subjective": "subjective", "labour_market": "labour market"}
+    return [{**o, "label": o["label"] + (f" [{nice[FINDING_CLASS[o['value']]]}]" if o["value"] in FINDING_CLASS else "")}
+            for o in M.enum_options(T.option_rows("finding_type", "result"), drop_other=True)]
 NOTES_FIELD = {"name": "notes", "type": "text", "label": "Notes", "evidence": "none",
                "help": "anything worth recording about this paper: a doubt, a rule you applied, a place to look at again"}
 ITEMS_FIELD = {"name": "evidence_items", "type": "table", "label": "Evidence", "evidence": "none", "columns": json.loads(json.dumps(T.ITEM_COLUMNS))}
@@ -97,25 +144,24 @@ def table(name, label, help_, columns):
 
 # ------------------------------------------------------------------ (i) judgment
 def judgment_spec():
-    task_label = T.option_rows("task_label", "task"); control = T.option_rows("control_type", "arm"); ai_role = T.option_rows("ai_role", "arm")
-    oclass = T.option_rows("outcome_class", "result"); finding = T.option_rows("finding_type", "result")
+    task_label = T.option_rows("task_label", "task")
     j_tasks = table("j_tasks", "Tasks", "the tasks the paper's participants performed, as the extraction listed them: the page tag opens the passage; confirm each and give its category",
                     [col("task", "Task", "text", help="the task, then what it was in one sentence (numbers masked)"),
                      enum_col("category", "Category", task_label, "the category the core activity falls in; type the paper's own term when none fits", allow_other=True),
                      verdict_col(["ok", "not_a_task", "split_or_merge", "unsure"], "blank or ok = a task as the paper has it; not_a_task = not a piece of work done by participants; split_or_merge = the paper has one where this lists two, or the reverse"),
                      NOTE])
-    j_arms = table("j_arms", "Arms", "the conditions of each task; the reference arm is the one the others are compared with",
-                   [col("arm", "Arm", "text", help="the condition, then what it got; the task it belongs to when the paper has several"),
-                    col("reference", "Reference", "boolean", help="true on the arm the others are compared with"),
-                    enum_col("control_type", "Control type", control, "reference arm only: what the comparison is against", allow_other=True),
-                    enum_col("ai_role", "AI role", ai_role, "treatment arms only: how the AI took part in the work", allow_other=True),
+    j_arms = table("j_arms", "Arms", "the conditions of each task; the reference arm (marked) is the one the others are compared with",
+                   [col("arm", "Arm", "text", help="the condition, then what it got; the task it belongs to when the paper has several; the reference arm is marked"),
+                    enum_col("category", "Category", arm_category_options(),
+                             "reference arm: what the comparison is against; treatment arm: how the AI took part in the work; type the paper's own term when none fits", allow_other=True),
                     verdict_col(["ok", "not_an_arm", "wrong", "unsure"], "blank or ok = a condition as the paper has it; not_an_arm = a subgroup, a period or a benchmark, not a condition; wrong = the description does not fit"),
                     NOTE])
-    j_outcomes = table("j_outcomes", "Outcomes", "the measures the tasks are scored on; give each its class and its kind of finding",
-                       [col("outcome", "Outcome", "text", help="the measure and its unit, then how it was measured; the task when the paper has several"),
-                        enum_col("outcome_class", "Class", oclass, "performance = the work itself (time, quantity, quality, accuracy); behaviour; subjective; labour market"),
-                        enum_col("finding_type", "Kind of finding", finding, "the kind of result the measure speaks to; type the paper's own term when none fits", allow_other=True),
-                        verdict_col(["ok", "not_an_outcome", "wrong", "duplicate", "unsure"], "blank or ok = a measure the paper reports for a task; duplicate = the same measure listed twice"),
+    j_outcomes = table("j_outcomes", "Outcomes", "the measures the tasks are scored on; give each its category (the kind of finding, its class in brackets). "
+                       "◆ marks an index or composite that groups other listed measures: the index and its components are both listed, on purpose",
+                       [col("outcome", "Outcome", "text", help="the measure and its unit, then how it was measured; ◆ an index of other listed measures, and which; the task when the paper has several"),
+                        enum_col("category", "Category", outcome_category_options(),
+                                 "the kind of finding the measure speaks to, with the class it implies [performance, behaviour, subjective, labour market]; type the paper's own term when none fits", allow_other=True),
+                        verdict_col(["ok", "not_an_outcome", "wrong", "duplicate", "unsure"], "blank or ok = a measure the paper reports for a task; duplicate = the same measure listed twice (an index and its components are not duplicates)"),
                         NOTE])
     j_subgroups = table("j_subgroups", "Subgroups", "the subgroups the paper reports estimates for (the full sample is not listed)",
                         [col("subgroup", "Subgroup", "text"), verdict_col(["ok", "not_in_paper", "unsure"]), NOTE])
@@ -143,8 +189,9 @@ def judgment_spec():
                  "keep the passages you relied on; write doubts in Notes."},
         {"id": "units", "label": "Units", "paper_fields": ["j_tasks", "j_arms", "j_outcomes", "j_subgroups", "j_horizons", "notes"],
          "help": "The units as the extraction listed them, without categories and without numbers. Each row's page tag opens the "
-                 "passage it rests on. Confirm or reject each row (blank = as in the paper), **give every task its category, every "
-                 "reference arm its control type, every treatment arm its AI role, every outcome its class and kind of finding**. "
+                 "passage it rests on. Confirm or reject each row (blank = as in the paper) and **give every task, arm and outcome its "
+                 "category** — a task's kind of work; the comparison a reference arm stands for or the part the AI played in a treatment arm; "
+                 "the kind of finding an outcome speaks to. ◆ marks an index that groups other listed outcomes. "
                  "Add a row (＋) for a task, arm, outcome, subgroup or horizon the paper has and the list lacks."},
         {"id": "headline", "label": "Headline", "paper_fields": ["j_headlines", "notes"], "fields": ["full_review", "full_review_why"],
          "help": "Each sentence of the abstract (numbers masked) with the unit — task, arms, outcome, subgroup, horizon — the "

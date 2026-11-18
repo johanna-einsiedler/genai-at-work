@@ -3,7 +3,8 @@
 Wilson 95% intervals; no prediction-powered inference (the user's decision, 18 Nov 2026).
 
   judgment   design-field agreement coder–model (the record) and coder–coder; category agreement per column (tasks: category
-             vs the record's task_label; arms: control_type and ai_role vs the record's arms; outcomes: class and kind vs
+             vs the record's task_label; arms: the category (a control type on the reference arm, an AI role on a treatment
+             arm) vs the record's arms; outcomes: the kind of finding, and the class it implies, vs
              pass 2); unit precision (rows kept) and recall (rows added) per table; headline unit_right share.
   check      value precision, mapping precision (yes ÷ answered), in-exhibit recall (model rows ÷ model + added rows).
   routed     verdict shares by kind, corrections, the papers a coder would exclude.
@@ -22,6 +23,7 @@ if __package__ in (None, ""):
     __package__ = "scripts.extraction"
 
 from . import taxonomy as T  # noqa: E402
+from . import validation_presets as VP  # noqa: E402
 from .checks import value_of  # noqa: E402
 
 CORRECTIONS = T.EXTRACTION / "corrections"
@@ -60,7 +62,9 @@ def load(mode):
 
 
 def first_line(v):
-    return str(v or "").split("\n")[0].strip()
+    """The unit's name: the first line of its text cell, the index marker dropped."""
+    line = str(v or "").split("\n")[0].strip()
+    return line[len(VP.INDEX_MARK):] if line.startswith(VP.INDEX_MARK) else line
 
 
 def mask(v):
@@ -110,8 +114,8 @@ def judgment():
         # categories: the row's first line (masked as the import masks it) names the pass-2 unit
         es = estimands_of(rid)
         by_task = {mask(x.get("name")): value_of(x.get("task_id")) for x in es.get("tasks") or []}
-        by_arm = {mask(x.get("label")): x for x in es.get("arms") or []}
-        by_out = {mask(f"{x.get('measure')}" + (f" ({x.get('unit')})" if x.get("unit") else "")): x for x in es.get("outcomes") or []}
+        by_arm = {mask(VP.arm_head(x)): x for x in es.get("arms") or []}
+        by_out = {mask(VP.outcome_head(x)): x for x in es.get("outcomes") or []}
         labels = {value_of(tk.get("task_id")): norm(tk.get("task_label")) for tk in rec.get("tasks") or []}
         arms = {value_of(a.get("arm_id")): a for tk in rec.get("tasks") or [] for a in (tk.get("arms") or [])}
         for r in (h["tables"].get("j_tasks") or []):
@@ -122,17 +126,20 @@ def judgment():
             x = by_arm.get(first_line(r.get("arm"))); a = arms.get((x or {}).get("arm_id"))
             if a is None:
                 continue
-            if norm(r.get("control_type")) is not None:
-                t.add(("category agreement coder–model", "arm control_type"), norm(r.get("control_type")) == norm(a.get("control_type")))
-            if norm(r.get("ai_role")) is not None:
-                t.add(("category agreement coder–model", "arm ai_role"), norm(r.get("ai_role")) == norm(a.get("ai_role")))
+            side, code = VP.arm_side(r.get("category"))
+            if side == "ref":
+                t.add(("category agreement coder–model", "arm control_type (reference arm)"), code == norm(a.get("control_type")))
+            elif side == "ai":
+                t.add(("category agreement coder–model", "arm ai_role (treatment arm)"), code == norm(a.get("ai_role")))
         for r in (h["tables"].get("j_outcomes") or []):
             o = by_out.get(first_line(r.get("outcome")))
             if o is None:
                 continue
-            for col in ("outcome_class", "finding_type"):
-                if norm(r.get(col)) is not None:
-                    t.add(("category agreement coder–model", f"outcome {col}"), norm(r.get(col)) == norm(o.get(col)))
+            kind = norm(r.get("category"))
+            if kind is not None:
+                t.add(("category agreement coder–model", "outcome finding_type"), kind == norm(o.get("finding_type")))
+                if VP.FINDING_CLASS.get(kind):                         # the class the kind implies, against the extraction's class
+                    t.add(("category agreement coder–model", "outcome class (implied by the kind)"), VP.FINDING_CLASS[kind] == norm(o.get("outcome_class")))
         # unit precision and recall per table: a row is the model's when its text is in the import
         for name, col0 in (("j_tasks", "task"), ("j_arms", "arm"), ("j_outcomes", "outcome"), ("j_subgroups", "subgroup"), ("j_horizons", "horizon")):
             model_texts = {str(r.get(col0) or "").strip() for r in (m.get(name) or [])}
@@ -155,7 +162,7 @@ def judgment():
             av, bv = norm((a.get("study") or {}).get(f)), norm((b.get("study") or {}).get(f))
             if av is not None and bv is not None:
                 t.add(("design agreement coder–coder", f), av == bv)
-        for name, idc, col in (("j_tasks", "task", "category"), ("j_arms", "arm", "control_type"), ("j_arms", "arm", "ai_role"), ("j_outcomes", "outcome", "outcome_class"), ("j_outcomes", "outcome", "finding_type")):
+        for name, idc, col in (("j_tasks", "task", "category"), ("j_arms", "arm", "category"), ("j_outcomes", "outcome", "category")):
             ra = {first_line(r.get(idc)): norm(r.get(col)) for r in (a["tables"].get(name) or [])}; rb = {first_line(r.get(idc)): norm(r.get(col)) for r in (b["tables"].get(name) or [])}
             for k in ra.keys() & rb.keys():
                 if ra[k] is not None and rb[k] is not None:

@@ -40,6 +40,7 @@ from . import pass_checks as PC  # noqa: E402
 from . import route as R  # noqa: E402
 from . import stability as ST  # noqa: E402
 from . import taxonomy as T  # noqa: E402
+from . import headlines as H  # noqa: E402
 from . import validation_presets as VP  # noqa: E402
 from .checks import FOUND_ALL as FOUND, value_of  # noqa: E402
 
@@ -51,12 +52,67 @@ CHECK_SEED = "check-v1"
 ROUTED_CAP = 60
 SOFT_CODES = {"number_on_page_not_in_quote", "n_not_in_quote"}       # informational: the number is on the page, only not in the quoted cell
 NUM = re.compile(r"(?<![A-Za-z_])[-−+]?\d[\d,.]*(?:\s?%)?")
+_END = r"\d+(?:\s*\([^()\n]{1,40}\))?"                                  # a scale endpoint with its anchor: "1 (very low)"
+SCALE = re.compile(                                                        # numbers that describe a measurement scale stay (the user, 18 Nov 2026)
+    r"(?:\b\d+\s*-?\s*point\b)"                                           # 7-point, 5 point
+    r"|(?:\bout of \d+\b)"                                                 # out of 10
+    r"|(?:\b(?:scales?|index|Likert|ratings?|rubric|rated)\b(?:\s*\([A-Z][A-Za-z]{1,6}\))?\s*(?:ranging\s+)?(?:\(|of|from|between)\s*"
+    + _END + r"\s*(?:to|and|-|–|—|−)\s*" + _END + r"\)?)"                   # scale of 1 to 7, index (0-10), scale ranging from 1 (very low) to 5 (very high)
+    r"|(?:" + _END + r"\s*(?:to|-|–|—|−)\s*" + _END + r"\s*(?:-?\s*point)?\s*(?:scale|Likert|index|rating|rubric|range)\b)",  # 1-7 scale, 0 to 10 scale
+    re.I)
 MASKED = {"j_tasks": ("task",), "j_arms": ("arm",), "j_outcomes": ("outcome",), "j_subgroups": ("subgroup",), "j_horizons": ("horizon",), "j_headlines": ("sentence",)}
 
 
 # ------------------------------------------------------------------ helpers
 def mask_numbers(s):
-    return NUM.sub("#", s) if isinstance(s, str) else s
+    """Every number replaced by #, except the ones that describe a measurement scale (its endpoints, its number of points):
+    "scale of 1 to 7" stays, "rose from 3.2 to 4.1" does not. Masking twice changes nothing; judgment_leak relies on it."""
+    if not isinstance(s, str):
+        return s
+    out, i = [], 0
+    for m in SCALE.finditer(s):
+        if m.start() < i:
+            continue
+        out.append(NUM.sub("#", s[i:m.start()])); out.append(m.group(0)); i = m.end()
+    out.append(NUM.sub("#", s[i:]))
+    return "".join(out)
+
+
+def composite_groups(es):
+    """The outcomes the extraction lists that aggregate other listed outcomes — an index, a composite, an overall or
+    average score (headlines.COMPOSITE on the measure's name) — with the components found among the outcomes of the same
+    tasks: a measure the index's description names, or one sharing the index's own noun ("Average grades" groups
+    "Grades for originality"). Returns ({index_id: [component ids]}, {component_id: [index ids]}); an index whose
+    components are not found is in the first map with an empty list. The headline rule treats these as the composite tier."""
+    outs = es.get("outcomes") or []
+    tasks_of = defaultdict(set)
+    for x in es.get("estimands") or []:
+        tasks_of[x.get("outcome_id")].add(x.get("task_id"))
+    words = lambda t: {w for w in re.findall(r"[a-z][a-z\-]{3,}", str(t or "").lower()) if w not in GENERIC}
+    is_index = lambda o: H.COMPOSITE.search(str(o.get("measure") or "")) and not re.search(r"\boverall,", str(o.get("measure") or ""), re.I)  # "Overall, the system…" is an item's wording
+    indexes = [o for o in outs if is_index(o)]
+    groups, part_of = {}, defaultdict(list)
+    for o in indexes:
+        oid = o.get("outcome_id"); desc = str(o.get("how_measured") or "").lower(); noun = words(o.get("measure"))
+        aggregate = bool(H.AGGREGATE.search(str(o.get("measure") or "")))
+        comps = []
+        for c in outs:
+            cid = c.get("outcome_id")
+            if cid == oid or c in indexes or (tasks_of[oid] and tasks_of[cid] and not tasks_of[oid] & tasks_of[cid]):
+                continue
+            cw = words(c.get("measure"))
+            hits = sum(1 for w in cw if re.search(rf"\b{re.escape(w)}", desc))
+            named = bool(cw) and hits >= max(1, -(-2 * len(cw) // 3))                  # two thirds of its words in the index's description: "combining novelty, faithfulness, …"
+            shared = aggregate and bool(noun & cw) and c.get("measure_kind") == o.get("measure_kind") and c.get("outcome_class") == o.get("outcome_class")   # "Average grades" — "Grades for …", the same kind of measure
+            if named or shared:
+                comps.append(cid); part_of[cid].append(oid)
+        groups[oid] = comps
+    return groups, part_of
+
+
+GENERIC = {"score", "scores", "scale", "rating", "ratings", "rated", "index", "overall", "average", "mean", "total", "composite", "combined",
+           "aggregate", "aggregated", "summary", "measure", "measures", "level", "rate", "number", "percent", "percentage", "share", "task",
+           "tasks", "final", "global", "self", "reported", "perceived", "with", "from", "that", "this", "their", "between", "across", "based"}
 
 
 def ev(evidence, snippet, page, path, source, pages):
@@ -149,17 +205,23 @@ def judgment_file(rid, sp, em, claims, heads, e, pages):
     rows = []
     for a in es.get("arms") or []:
         k = len(rows)
-        rows.append({"arm": mask_numbers(f"{a.get('label')}\n{a.get('treatment') or ''}".rstrip() + in_tasks(a.get("task_ids") or tasks_of[("arm", a.get("arm_id"))])),
-                     "reference": bool(a.get("is_reference")), "control_type": None, "ai_role": None, "verdict": None, "note": None})
+        rows.append({"arm": mask_numbers(f"{VP.arm_head(a)}\n{a.get('treatment') or ''}".rstrip() + in_tasks(a.get("task_ids") or tasks_of[("arm", a.get("arm_id"))])),
+                     "category": None, "verdict": None, "note": None})
         if a.get("check") in FOUND:
             ev(evidence, a.get("quote"), a.get("page"), f"paper_metadata.j_arms[{k}]", "arm", pages)
     meta["j_arms"] = rows
     rows = []
+    groups, part_of = composite_groups(es)
+    measure_name = {o.get("outcome_id"): (o.get("measure") or o.get("outcome_id")) for o in es.get("outcomes") or []}
     for o in es.get("outcomes") or []:
-        k = len(rows)
-        head = f"{o.get('measure')}" + (f" ({o.get('unit')})" if o.get("unit") else "")
-        rows.append({"outcome": mask_numbers(f"{head}\n{o.get('how_measured') or ''}".rstrip() + in_tasks(tasks_of[("outcome", o.get("outcome_id"))])),
-                     "outcome_class": None, "finding_type": None, "verdict": None, "note": None})
+        k = len(rows); oid = o.get("outcome_id")
+        head = (VP.INDEX_MARK if oid in groups else "") + VP.outcome_head(o)
+        text = f"{head}\n{o.get('how_measured') or ''}".rstrip()
+        if oid in groups:                                           # (3) the user: an index and its components are both listed; say which is which
+            text += f"\n{VP.INDEX_MARK}an index: groups {'; '.join(measure_name[c] for c in groups[oid])}" if groups[oid] else f"\n{VP.INDEX_MARK}an index or composite, by its name"
+        if part_of.get(oid):
+            text += f"\n{VP.INDEX_MARK}part of: {'; '.join(measure_name[i] for i in part_of[oid])}"
+        rows.append({"outcome": mask_numbers(text + in_tasks(tasks_of[("outcome", oid)])), "category": None, "verdict": None, "note": None})
         if o.get("check") in FOUND:
             ev(evidence, o.get("quote"), o.get("page"), f"paper_metadata.j_outcomes[{k}]", "outcome", pages)
     meta["j_outcomes"] = rows
@@ -224,9 +286,9 @@ def judgment_leak(obj):
     for table, cols in MASKED.items():
         for k, r in enumerate(meta.get(table) or []):
             for c in cols:
-                if NUM.search(str(r.get(c) or "")):                   # a number; a digit inside a name (o1-preview, GPT-4o) is not one
+                if mask_numbers(str(r.get(c) or "")) != str(r.get(c) or ""):   # a number the mask would still take; scale ranges and digits in names (GPT-4o) pass
                     bad.append(f"{table}[{k}].{c} carries a number")
-            for c in ("category", "control_type", "ai_role", "outcome_class", "finding_type", "verdict"):
+            for c in ("category", "verdict"):
                 if r.get(c) not in (None, ""):
                     bad.append(f"{table}[{k}].{c} prefilled")
     return bad

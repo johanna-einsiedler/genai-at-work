@@ -29,6 +29,7 @@ if __package__ in (None, ""):
 
 from . import checks as C  # noqa: E402
 from . import taxonomy as T  # noqa: E402
+from . import validation_presets as VP  # noqa: E402
 
 CORRECTIONS = T.EXTRACTION / "corrections"
 FIXLIST = T.EXTRACTION / "metalens" / "fixlist"
@@ -252,17 +253,17 @@ def judgment_checks(h):
         if empty(study.get(f)):
             out.append(issue("design_required_empty", "fail", f"study.{f}", f"{f} is empty: decide it from the PDF (or say in Notes why it cannot be decided)"))
     head = lambda r, c: str(r.get(c) or "").split("\n")[0][:60]           # the unit's name: the first line of its text cell
-    for name, col0, cats in (("j_tasks", "task", ("category",)), ("j_arms", "arm", ()), ("j_outcomes", "outcome", ("outcome_class", "finding_type"))):
+    for name, col0 in (("j_tasks", "task"), ("j_arms", "arm"), ("j_outcomes", "outcome")):
         for k, r in enumerate(_rows(h, name)):
             dropped = r.get("verdict") not in (None, "", "ok")
-            for c in cats:
-                if empty(r.get(c)) and not dropped:
-                    out.append(issue(f"{name}_{c}_empty", "fail", f"{name}[{k}]", f"{name[2:-1]} “{head(r, col0)}”: {c} not given"))
-            if name == "j_arms" and not dropped:
-                if r.get("reference") is True and empty(r.get("control_type")):
-                    out.append(issue("reference_control_type_empty", "fail", f"j_arms[{k}]", f"reference arm “{head(r, col0)}”: control type not given"))
-                if r.get("reference") is not True and empty(r.get("ai_role")):
-                    out.append(issue("treatment_ai_role_empty", "fail", f"j_arms[{k}]", f"arm “{head(r, col0)}”: AI role not given"))
+            if empty(r.get("category")) and not dropped:
+                out.append(issue(f"{name}_category_empty", "fail", f"{name}[{k}]", f"{name[2:-1]} “{head(r, col0)}”: category not given"))
+            if name == "j_arms" and not dropped and not empty(r.get("category")):
+                side, _ = VP.arm_side(r.get("category")); ref = VP.is_reference_row(r)
+                if ref and side == "ai":
+                    out.append(issue("reference_arm_treatment_category", "warn", f"j_arms[{k}]", f"reference arm “{head(r, col0)}”: given a treatment-arm category (how the AI took part); a reference arm takes what the comparison is against"))
+                if not ref and side == "ref":
+                    out.append(issue("treatment_arm_reference_category", "warn", f"j_arms[{k}]", f"arm “{head(r, col0)}”: given a reference-arm category; a treatment arm takes how the AI took part (or mark it the reference in a note)"))
             if dropped and empty(r.get("note")):
                 out.append(issue("verdict_without_note", "warn", f"{name}[{k}]", f"{name[2:-1]} “{head(r, col0)}”: verdict {r.get('verdict')!r} without a note"))
     for name, col0 in (("j_subgroups", "subgroup"), ("j_horizons", "horizon"), ("j_headlines", "sentence")):
@@ -277,11 +278,11 @@ def judgment_checks(h):
         out.append(issue("full_review_without_why", "fail", "review", "full review requested without a reason"))
     # the screening cells against the coder's own units (data: the coder decides, this only records a tension)
     arms = _rows(h, "j_arms")
-    if arms and study.get("screen_ai_treatment") == "true" and not any(r.get("reference") is True and r.get("control_type") in NO_AI for r in arms):
+    if arms and study.get("screen_ai_treatment") == "true" and not any(VP.arm_side(r.get("category")) == ("ref", c) for r in arms for c in NO_AI):
         out.append(issue("screen_ai_vs_arms", "warn", "study.screen_ai_treatment", "criterion 1 true but no reference arm of yours has a no-AI control type"))
     outs = _rows(h, "j_outcomes")
-    if outs and study.get("screen_work_outcome") == "true" and not any(r.get("outcome_class") == "performance" for r in outs):
-        out.append(issue("screen_outcome_vs_outcomes", "warn", "study.screen_work_outcome", "criterion 2 true but no outcome of yours is of class performance"))
+    if outs and study.get("screen_work_outcome") == "true" and not any(VP.FINDING_CLASS.get(str(r.get("category") or "")) == "performance" for r in outs):
+        out.append(issue("screen_outcome_vs_outcomes", "warn", "study.screen_work_outcome", "criterion 2 true but no outcome of yours is of a performance kind (time taken, output quality, dispersion, diversity, skill split)"))
     return out
 
 

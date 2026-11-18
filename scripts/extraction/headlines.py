@@ -33,6 +33,7 @@ PRE = re.compile(r"\bpre[- ]?(treatment|period|test|intervention|deployment)|bas
 APPENDIX = re.compile(r"appendix|\b[A-Z]\d{1,2}\b|supplement|online", re.I)
 COMPOSITE = re.compile(r"\b(composite|index|overall|aggregate|aggregated|combined|summary score|total score|global (score|rating)|average of|mean of|sum of)\b", re.I)
 ROLE_RANK = {"main": 0, "supporting": 1, "robustness": 2}
+AGGREGATE = re.compile(r"\b(composite|overall|aggregate|aggregated|combined|average|mean|total|summary|global|sum)\b", re.I)   # the words that make a measure an aggregate of others
 COMPOSITE_KINDS = {"productivity_quality", "productivity_time"}   # where a composite aggregates the unit's other measures; secondary and other are grab-bags
 ITT = {"itt", "not_applicable", None, ""}
 
