@@ -113,3 +113,19 @@ line (grammar.js `renderStackedTable` ~:333–357 hands the other columns to `re
 - A one-line alternative without a preset key: grammar.css:446 → `grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr))`
   so short controls flow side by side at the pane's width and wrap when it is narrow; the `text` columns would need
   `grid-column: 1 / -1` to keep their own line.
+
+## 8. Bigger headings for the paper tables on a stage ("Tasks", "Arms", "Subgroups" …)
+
+The user (18 Nov 2026, evening): "can we make the headlines e.g. subgroups bigger?" A Metalens matter: the heading of a
+paper table in the stage pane is the field's label row, `.rv-row.rv-row-block > .rv-key` (grammar.css:9–11 and :24), drawn
+like every other field key — 600 weight in the muted colour at the pane's base size; the group line above it ("STUDY",
+`.evi-sub`, :404) and a section's heading (`.stg-section-h`, :431) are smaller still (10.5px uppercase). Nothing in a preset
+changes a label's size, so wrapping each table in a `section` would not help.
+
+- CSS, no preset key needed: in the stage pane, a table field's label row reads as a heading —
+  `.stg-cells .rv-row-block > .rv-key { font-size: 15px; font-weight: 700; color: var(--text); margin-top: 14px; }`
+  (the first one without the top margin: `.stg-cells .rv-obj > .rv-row-block:first-child > .rv-key { margin-top: 0 }`);
+  keep the ⓘ at its 10px (`.rv-help`, :13). A stacked table (`display: "stacked"`) and a typed table get the same.
+- If a key is wanted instead: `heading: true` on a table field (preset_spec.py:78 beside `display` and `lead`), the renderer
+  adding a class `rv-key-heading` to that label row; the presets would set it on `j_tasks`, `j_arms`, `j_outcomes`,
+  `j_subgroups`, `j_horizons`, `j_headlines`, `x_cells` and `r_flags`.
