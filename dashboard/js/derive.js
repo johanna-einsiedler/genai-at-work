@@ -9,7 +9,7 @@
 export const Z = 1.959964;
 const d3 = window.d3;
 
-// One estimate per study × task, the "headline": among the rows given (main role, full sample,
+// One estimate per study × task, the page's own "headline" rule: among the rows given (main role, full sample,
 // against the task's reference arm, on a common scale), (a) the task's primary horizon — the one
 // the most outcome × arm pairs share; (b) the first treatment arm the paper defines (T1 before T2);
 // (c) the first outcome the paper defines, work performance before behaviour, subjective reports
@@ -17,7 +17,10 @@ const d3 = window.d3;
 export const CLASS_RANK = { performance: 0, behaviour: 1, subjective: 2, learning: 3, labour_market: 4 };
 const nat = (a, b) => String(a ?? "").localeCompare(String(b ?? ""), undefined, { numeric: true });
 export function pickHeadlines(rows, byOutcome = false) {
-  const out = [];
+  // papers with a headline file (load.js, from scripts/extraction/headlines.py) take its rows: one per outcome kind × task ×
+  // arm pair, the abstract's claim deciding where it names one; the rule below serves the papers without one
+  const out = rows.filter((d) => d.headline === true);
+  rows = rows.filter((d) => d.headline === undefined);
   for (const [, rs] of d3.groups(rows, (d) => `${d.rec.id}|${d.task}${byOutcome ? `|${d.row.get("outcome")}` : ""}`)) {
     const hz = d3.rollups(rs, (v) => new Set(v.map((d) => `${d.row.get("outcome")}|${d.row.get("arm")}`)).size, (d) => d.horizon)
       .sort((a, b) => b[1] - a[1])[0][0];

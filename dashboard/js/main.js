@@ -33,7 +33,7 @@ async function main() {
   };
   const tipsOv = createTips({ release, panel: "#ov-panel" }), tipsFx = createTips({ release, panel: "#fx-panel" }), tipsSub = createTips({ release, panel: "#sub-panel" });
   const controls = $("#fx-controls");
-  controls.innerHTML = `<button class="seg on" data-mode="main">main estimate (one per study and task)</button><button class="seg" data-mode="estimates">all estimates</button><button class="seg" data-mode="all">incl. subgroup and robustness estimates</button>`;
+  controls.innerHTML = `<button class="seg on" data-mode="main">headline estimate (one per outcome kind, task and arm pair)</button><button class="seg" data-mode="estimates">all estimates</button><button class="seg" data-mode="all">incl. subgroup and robustness estimates</button>`;
   controls.querySelectorAll("button").forEach((b) => b.addEventListener("click", () => { state.mode = b.dataset.mode; controls.querySelectorAll("button").forEach((x) => x.classList.toggle("on", x === b)); redraw(); }));
   const toggle = (field, value) => { if (state.filters[field] === value) delete state.filters[field]; else state.filters[field] = value; redraw(); };
 

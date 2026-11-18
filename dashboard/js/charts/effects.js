@@ -47,14 +47,14 @@ export function drawPanel(root, rows, panel, { yKey, yLabel, colour, tips, table
 }
 
 export function drawEffects(roots, model, { tips, tables, colour, classLabel, state }) {
-  // main: one per study and task (the headline rule); estimates: every main specification for the full
+  // main: one per outcome kind × task × arm pair (the headline rule); estimates: every main specification for the full
   // sample; all: those plus the subgroup, supporting and robustness estimates
   const contrasts = model.rows.filter((d) => d.role !== "reference");
   let rows;
   if (state.mode === "all") rows = contrasts;
   else if (state.mode === "estimates") rows = contrasts.filter((d) => d.role === "main" && !d.subgroupRow);
-  else { const h = new Set(pickHeadlines(contrasts.filter((d) => d.role === "main" && !d.subgroupRow && (d.pct || d.g))).map((d) => d.i)); rows = contrasts.filter((d) => h.has(d.i)); }
-  const what = state.mode === "main" ? "main estimates (one per study and task)" : state.mode === "estimates" ? "estimates (the papers' main specifications)" : "estimates, subgroup, supporting and robustness ones included";
+  else { const h = new Set(pickHeadlines(contrasts.filter((d) => (d.pct || d.g) && (d.headline === true || (d.headline === undefined && d.role === "main" && !d.subgroupRow)))).map((d) => d.i)); rows = contrasts.filter((d) => h.has(d.i)); }
+  const what = state.mode === "main" ? "headline estimates (one per outcome kind, task and arm pair)" : state.mode === "estimates" ? "estimates (the papers' main specifications)" : "estimates, subgroup, supporting and robustness ones included";
   const pctRows = rows.filter((d) => d.pct), gRows = rows.filter((d) => d.g);
   const yKey = (d) => d.findingType || d.outcomeClass || "other";
   for (const [root, panel, rs, title, caption, axisTitle] of [

@@ -46,8 +46,19 @@ Z = 1.959964
 
 
 # ------------------------------------------------------------------ the rows: log response ratios with a variance
+def headline_sidecar(folder):
+    """{title: (headline estimate ids, excluded component ids)} from the release's headlines.json (scripts/extraction/headlines.py)."""
+    f = Path(folder) / "headlines.json"
+    if not f.exists():
+        return {}
+    heads = json.loads(f.read_text(encoding="utf-8")).get("papers", {})
+    studies = json.loads((Path(folder) / "studies.json").read_text(encoding="utf-8")).get("studies", {}) if (Path(folder) / "studies.json").exists() else {}
+    return {studies[rid]["title"]: (set(h.get("headlines") or []), set(h.get("excluded") or [])) for rid, h in heads.items() if rid in studies}
+
+
 def rows_of(folder):
     _, results = table(folder, "results")
+    sidecar = headline_sidecar(folder)
     key = lambda r, arm: (r["rec"], r["get"]("task_id"), arm, r["get"]("outcome"), r["get"]("subgroup") or "", r["get"]("horizon") or "")
     refs = {key(r, r["get"]("arm")): r for r in results if role_of(r) == "reference"}
     out = []
@@ -60,6 +71,11 @@ def rows_of(folder):
         if "sign unverified" in str(g("result_notes") or ""):     # the sentence contradicts the sign and no means decide: not pooled until verified
             skipped += 1
             continue
+        hl = sidecar.get(str(g("_title") or ""))
+        if hl and str(g("estimate") or "") in hl[1]:                # a component of a composite the unit's headline aggregates: out of the pooled models
+            skipped_components = globals().setdefault("_skipped_components", [0]); skipped_components[0] += 1
+            continue
+        headline = (str(g("estimate") or "") in hl[0]) if hl else None
         ref = refs.get(key(r, g("vs_arm")))
         et, ev = code(g("effect_type")), num(g("effect_value"))
         mean, sd, n = num(g("mean")), num(g("sd")), num(g("n"))
@@ -99,9 +115,12 @@ def rows_of(folder):
         s = -1.0 if code(g("direction")) == "down" else 1.0
         out.append({"i": r["i"], "study": str(g("_title") or r["rec"]), "label": str(g("_study") or ""), "rec": r["rec"], "task": g("task_id"), "task_label": code(g("task_label")) or "other",
                     "outcome": code(g("finding_type")) or "other", "direction": "down" if s < 0 else "up", "full": bool(FULL.match(str(g("subgroup") or ""))),
-                    "role": role, "y": s * y, "var": var, "how": how, "horizon": str(g("horizon") or ""), "arm": str(g("arm") or ""), "outcome_id": str(g("outcome") or ""), "estimate": str(g("estimate") or "")})
+                    "role": role, "y": s * y, "var": var, "how": how, "horizon": str(g("horizon") or ""), "arm": str(g("arm") or ""), "outcome_id": str(g("outcome") or ""), "estimate": str(g("estimate") or ""),
+                    "headline": headline})
     if skipped:
         print(f"{skipped} rows left out of the pooling: sign unverified")
+    if globals().get("_skipped_components", [0])[0]:
+        print(f"{globals()['_skipped_components'][0]} rows left out of the pooling: components of a composite measure (headlines.json)")
     return out
 
 
@@ -227,15 +246,19 @@ def pct_of(beta, direction):
 
 
 def headline_per_study(rows):
-    """One row per study: the dashboard's rule (primary horizon, first arm, first outcome, first estimate) on the
-    study's first task, among the main full-sample rows."""
+    """One row per study: the first headline unit (headlines.json: by task, arm, outcome) where the paper has one; else the
+    page's rule (primary horizon, first arm, first outcome, first estimate) on the study's first task, among the main
+    full-sample rows."""
     by = defaultdict(list)
     for r in rows:
-        if r["role"] == "main" and r["full"]:
+        if r.get("headline") is True or (r.get("headline") is None and r["role"] == "main" and r["full"]):
             by[r["study"]].append(r)
     out = []
     nat = lambda s: [int(t) if t.isdigit() else t for t in __import__("re").split(r"(\d+)", str(s))]
     for study, rs in by.items():
+        if any(r.get("headline") is True for r in rs):            # the sidecar's headlines: the first unit by task, arm, outcome
+            rs.sort(key=lambda r: (nat(r["task"]), nat(r["arm"]), nat(r["outcome_id"]), nat(r["estimate"])))
+            out.append(rs[0]); continue
         tasks = sorted({r["task"] for r in rs}, key=nat)
         rs = [r for r in rs if r["task"] == tasks[0]]
         hz = Counter(r["horizon"] for r in rs).most_common(1)[0][0]

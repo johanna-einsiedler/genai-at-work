@@ -15,8 +15,19 @@ export async function loadAll() {
   try { const r = await fetch(new URL(`${cfg.release}/studies.json`, DATA), { cache: "no-cache" }); if (r.ok) studies = await r.json(); } catch (e) { /* no sidecar */ }
   let subgroups = {};
   try { const r = await fetch(new URL(`${cfg.release}/subgroups.json`, DATA), { cache: "no-cache" }); if (r.ok) subgroups = await r.json(); } catch (e) { /* no mapping yet */ }
+  let headlines = null;                                            // scripts/extraction/headlines.py: one headline per outcome kind × task × arm pair, per paper
+  try { const r = await fetch(new URL(`${cfg.release}/headlines.json`, DATA), { cache: "no-cache" }); if (r.ok) headlines = await r.json(); } catch (e) { /* no sidecar */ }
   const model = buildModel(release, tables, studies);
   for (const d of model.rows) d.subgroupRow = !FULL.test(d.subgroup.trim());
+  // d.headline: true/false when the paper has a headline file (the sidecar's rule), undefined otherwise (the page's own rule applies)
+  const byRid = (headlines && headlines.papers) || {};
+  for (const p of model.papers) {
+    const h = p.rid ? byRid[p.rid] : null;
+    if (!h) continue;
+    const ids = new Set(h.headlines || []), ex = new Set(h.excluded || []);
+    for (const d of p.rows) { const id = String(d.row.get("estimate") ?? ""); d.headline = ids.has(id); d.component = ex.has(id); }
+  }
+  model.headlines = headlines;
   for (const p of model.papers) { const s = studies && studies.studies && p.rid ? studies.studies[p.rid] : null; p.date = s && s.date ? s.date : null; }
   const pretty = (s) => { s = String(s).replace(/^productivity_effect\s+/i, "Productivity: ").replace(/_/g, " "); return s.charAt(0).toUpperCase() + s.slice(1); };
   const labelOf = (table, column, value, sc) => {

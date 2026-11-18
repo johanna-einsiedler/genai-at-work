@@ -14,13 +14,13 @@ export function drawRadial(root, model, { tips, tables, colour, labelOf, state, 
   const kindLabel = labelOf(tables.results, "finding_type", kind);
   const every = model.rows.filter((d) => d.role !== "reference" && d.pct && (d.findingType || "other") === kind);
   const all = every.filter((d) => d.role === "main" && !d.subgroupRow);
-  const head = new Set(pickHeadlines(all).map((d) => d.i));
-  const rows = state.mode === "main" ? all.filter((d) => head.has(d.i)) : state.mode === "estimates" ? all : every;
+  const head = new Set(pickHeadlines(every.filter((d) => d.headline === true || (d.headline === undefined && d.role === "main" && !d.subgroupRow))).map((d) => d.i));
+  const rows = state.mode === "main" ? every.filter((d) => head.has(d.i)) : state.mode === "estimates" ? all : every;
   const body = block(root, isTime ? "Time saved, by task type" : `${kindLabel}, by task type`,
     isTime ? "Every main estimate of a time outcome, as the share of time saved against the reference arm (outer = more time saved; inside the dashed ring the AI arm took longer). "
-      + "The wedge is the sector's median over its headline estimates, one per study and task; the large dots are those headline estimates, the small ones the paper's other time outcomes."
+      + "The wedge is the sector's median over its headline estimates, one per outcome kind, task and arm pair; the large dots are those headline estimates, the small ones the paper's other time outcomes."
       : `Every main estimate of a ${kindLabel.toLowerCase()} outcome, as the percent change against the reference arm in the better direction (outer = the AI arm did better; inside the dashed ring it did worse). `
-      + "The wedge is the sector's median over its headline estimates, one per study and task; the large dots are those headline estimates, the small ones the paper's other estimates of this kind.");
+      + "The wedge is the sector's median over its headline estimates, one per outcome kind, task and arm pair; the large dots are those headline estimates, the small ones the paper's other estimates of this kind.");
   if (onOutcome) {
     const ctl = document.createElement("div"); ctl.className = "controls";
     ctl.innerHTML = kinds.map(([k, n]) => `<button class="seg${k === kind ? " on" : ""}" data-kind="${esc(k)}">${esc(labelOf(tables.results, "finding_type", k))} (${n})</button>`).join("");
@@ -76,7 +76,7 @@ export function drawRadial(root, model, { tips, tables, colour, labelOf, state, 
   c.append("tspan").attr("x", cx).attr("dy", "1.2em").text("by task type");
   legend(body, sectors.map(([k, rs]) => ({ label: `${labelOf(tables.entries, "task_label", k)} (${rs.length})`, colour: colour.of(k), round: true }))
     .concat([{ label: "headline estimate (large) · other time outcomes (small)", colour: "var(--grey)", round: true }, { label: "not yet verified (dashed outline)", hollow: true, round: true }]));
-  countLine(body, `${rows.length} ${isTime ? "time" : kindLabel.toLowerCase()} estimates from ${new Set(rows.map((d) => d.study)).size} studies; ${head.size} headline estimates (one per study and task).`);
+  countLine(body, `${rows.length} ${isTime ? "time" : kindLabel.toLowerCase()} estimates from ${new Set(rows.map((d) => d.study)).size} studies; ${head.size} headline estimates (one per outcome kind, task and arm pair).`);
   const det = document.createElement("details"); det.className = "table";
   det.innerHTML = `<summary>The ${rows.length} estimates as a table</summary><div class="tablewrap"><table><thead><tr><th>Study</th><th>Task</th><th>Task type</th><th>Outcome</th><th>${isTime ? "Time saved" : "Change, better direction"}</th><th>As reported</th><th>Headline</th></tr></thead><tbody>`
     + rows.map((d) => `<tr><td>${esc(d.study)}</td><td>${esc(d.taskName)}</td><td>${esc(labelOf(tables.entries, "task_label", d.taskLabel || "other"))}</td><td>${esc(d.measure)}${d.horizon ? ` · ${esc(d.horizon)}` : ""}</td><td class="n">${pctText(d.pct.v)}</td><td class="n">${esc(d.effReported)} ${esc(d.effUnits)}</td><td>${head.has(d.i) ? "yes" : ""}</td></tr>`).join("") + "</tbody></table></div>";

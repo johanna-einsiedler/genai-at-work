@@ -64,6 +64,10 @@ def main() -> int:
     cells = ev.get("cells", {}).get("results", {})
     key = lambda r, arm: (r["rec"], r["get"]("task_id"), arm, r["get"]("outcome"), r["get"]("subgroup") or "", r["get"]("horizon") or "")
     refs = {key(r, r["get"]("arm")): r for r in results if role_of(r) == "reference"}
+    heads = json.loads((folder / "headlines.json").read_text(encoding="utf-8")).get("papers", {}) if (folder / "headlines.json").exists() else {}
+    studies = json.loads((folder / "studies.json").read_text(encoding="utf-8")).get("studies", {}) if (folder / "studies.json").exists() else {}
+    rid_of_title = {v.get("title"): rid for rid, v in studies.items()}
+    head_ids = {rid: set(h.get("headlines") or []) for rid, h in heads.items()}; ex_ids = {rid: set(h.get("excluded") or []) for rid, h in heads.items()}
     c = Counter()
     pct_by, g_by = Counter(), Counter()
     no_ev = []
@@ -93,6 +97,10 @@ def main() -> int:
             g = "reported as a standardised difference"
         elif ref and hedges_g(mean, rm, sd, num(ref["get"]("sd")), n, num(ref["get"]("n"))):
             g = "Hedges' g from the two arms' mean, SD and n"
+        rid = rid_of_title.get(r["get"]("_title"))
+        if rid in head_ids:                                       # as derive.js: the sidecar's headlines where the paper has them
+            est = str(r["get"]("estimate") or "")
+            c["headline (sidecar)"] += est in head_ids[rid]; c["component rows excluded"] += est in ex_ids[rid]
         if pct:
             c["pct"] += 1; pct_by[pct] += 1
         if g:
@@ -114,6 +122,8 @@ def main() -> int:
             groups[(r["rec"], r["get"]("task_id"))].append(r)
     heads = len(groups)
     print(f"rows {len(results)}: reference {c['reference']}, main {c['main']}, supporting {c['supporting']}, robustness {c['robustness']}; headline (one per study × task) {heads}")
+    if c["headline (sidecar)"]:
+        print(f"headlines from headlines.json (one per outcome kind × task × arm pair): {c['headline (sidecar)']} rows; component rows of a composite left out of the pooled models: {c['component rows excluded']}")
     print(f"percent panel {c['pct']}: " + ", ".join(f"{v} {k}" for k, v in pct_by.items()))
     print(f"standardised panel {c['g']}: " + ", ".join(f"{v} {k}" for k, v in g_by.items()))
     print(f"native only {c['nativeOnly']}; plotted subgroup estimates {c['subgroup']}")
