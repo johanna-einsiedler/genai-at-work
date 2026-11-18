@@ -257,8 +257,34 @@ def dataset_name(d, fname):
     title = f"{d.get('title') or ''} {fname}"
     m = re.search(r"coder\s*([0-9]+)", title, re.I)
     coder = f"coder{m.group(1)}" if m else "coder"
-    mode = next((m for m in ("labels", "values", "blind") if re.search(m, title, re.I)), "assisted")   # the dataset's title names the workflow
+    mode = next((m for m in ("judgment", "check", "routed", "labels", "values", "blind") if re.search(m, title, re.I)), "assisted")   # the dataset's title names the workflow
     return coder, mode
+
+
+VALIDATION_TABLES = {"judgment": ("j_tasks", "j_arms", "j_outcomes", "j_subgroups", "j_horizons", "j_estimands", "j_headlines"),
+                     "check": ("x_exhibit", "x_cells"), "routed": ("r_reasons", "r_flags")}
+VALIDATION_MODES = tuple(VALIDATION_TABLES)
+
+
+def validation_record(paper, mode):
+    """The coder's side of a validation-workflow export (validation_presets.py): the study fields they filled (judgment), the
+    workflow's tables as corrected, the review entry (full_review, why) and its status, the notes."""
+    pm = paper.get("paper_metadata") or {}
+    recs = paper.get("records") or []
+    review = (recs[0].get("values") or {}) if recs else {}
+    return {"study": human_node(pm, "study") if mode == "judgment" else {},
+            "tables": {k: pm.get(k) for k in VALIDATION_TABLES[mode]},
+            "notes": pm.get("notes"), "review": {k: review.get(k) for k in ("full_review", "full_review_why")},
+            "status": recs[0].get("verification_status") if recs else None}
+
+
+def validation_model(rid, mode):
+    """The tables the import gave the coder (labeling/metalens/import_<mode>/<rid>.json), for the comparison."""
+    f = T.EXTRACTION / "metalens" / f"import_{mode}" / f"{rid}.json"
+    if not f.exists():
+        return None
+    pm = json.loads(f.read_text(encoding="utf-8")).get("paper_metadata") or {}
+    return {k: pm.get(k) for k in VALIDATION_TABLES[mode]}
 
 
 def read_exports(folder):
@@ -316,6 +342,19 @@ def main() -> int:
             mrec = load_record(rid)
             if not mrec:
                 print(f"   {rid} ({coder}): no model record; skipped", file=sys.stderr)
+                continue
+            if mode in VALIDATION_MODES:                              # the three validation workflows: tables, no record diff
+                human = validation_record(p, mode)
+                done = done_marker(rid, coder) or human["status"] in ("verified", "flagged")
+                out = {"record_id": rid, "coder": coder, "mode": mode, "dataset": title, "export": f.name, "kind": kind,
+                       "schema_hash": T.schema_hash(), "prompt_hash": mrec.get("prompt_hash"), "exported_at": f.stat().st_mtime,
+                       "reviewed": bool(done), "status": human["status"], "done_marker": done_marker(rid, coder),
+                       "model": validation_model(rid, mode), "human": human}
+                (CORRECTIONS / f"{rid}.{coder}.{mode}.json").write_text(json.dumps(out, indent=1, ensure_ascii=False), encoding="utf-8")
+                n_written += 1
+                filled = sum(1 for t in (human["tables"] or {}).values() if isinstance(t, list) for r in t for k, v in r.items()
+                             if k in ("category", "verdict", "control_type", "ai_role", "outcome_class", "finding_type", "value_ok", "mapping_ok") and v not in (None, ""))
+                print(f"   {rid} {coder}/{mode}: {'done' if done else 'open'}; {filled} cells decided; full review {human['review'].get('full_review')}")
                 continue
             h_study, h_tasks, status = human_record(p)
             tables = status.pop("_tables", {}) or {}

@@ -239,10 +239,96 @@ def values_checks(tasks, verdicts, units=None, pages=None):
 
 # ------------------------------------------------------------------ one correction file
 
+def _rows(h, name):
+    return [r for r in ((h.get("tables") or {}).get(name) or []) if isinstance(r, dict)]
+
+
+def judgment_checks(h):
+    """The judgment workflow: the design fields and screening cells filled, every category given, a verdict other than ok
+    explained, the full-review flag explained."""
+    out = []
+    study = h.get("study") or {}
+    for f in DESIGN_REQUIRED:
+        if empty(study.get(f)):
+            out.append(issue("design_required_empty", "fail", f"study.{f}", f"{f} is empty: decide it from the PDF (or say in Notes why it cannot be decided)"))
+    for name, cats in (("j_tasks", ("category",)), ("j_arms", ()), ("j_outcomes", ("outcome_class", "finding_type"))):
+        for k, r in enumerate(_rows(h, name)):
+            dropped = r.get("verdict") not in (None, "", "ok")
+            for c in cats:
+                if empty(r.get(c)) and not dropped:
+                    out.append(issue(f"{name}_{c}_empty", "fail", f"{name}[{k}]", f"{name[2:-1]} {r.get(name[2:-1] + '_id') or k}: {c} not given"))
+            if name == "j_arms" and not dropped:
+                if r.get("reference") is True and empty(r.get("control_type")):
+                    out.append(issue("reference_control_type_empty", "fail", f"j_arms[{k}]", f"reference arm {r.get('arm_id')}: control type not given"))
+                if r.get("reference") is not True and empty(r.get("ai_role")):
+                    out.append(issue("treatment_ai_role_empty", "fail", f"j_arms[{k}]", f"arm {r.get('arm_id')}: AI role not given"))
+            if dropped and empty(r.get("note")):
+                out.append(issue("verdict_without_note", "warn", f"{name}[{k}]", f"{name}[{k}] verdict {r.get('verdict')!r} without a note"))
+    for name in ("j_subgroups", "j_horizons", "j_estimands", "j_headlines"):
+        for k, r in enumerate(_rows(h, name)):
+            if r.get("verdict") not in (None, "", "ok", "unit_right") and empty(r.get("note")):
+                out.append(issue("verdict_without_note", "warn", f"{name}[{k}]", f"{name}[{k}] verdict {r.get('verdict')!r} without a note"))
+    for k, r in enumerate(_rows(h, "j_headlines")):
+        if empty(r.get("verdict")) and r.get("unit") not in (None, "", "—"):
+            out.append(issue("headline_verdict_missing", "fail", f"j_headlines[{k}]", f"sentence {r.get('sentence_id')}: is it about the matched unit?"))
+    rev = h.get("review") or {}
+    if str(rev.get("full_review")).lower() == "yes" and empty(rev.get("full_review_why")):
+        out.append(issue("full_review_without_why", "fail", "review", "full review requested without a reason"))
+    # the screening cells against the coder's own units (data: the coder decides, this only records a tension)
+    arms = _rows(h, "j_arms")
+    if arms and study.get("screen_ai_treatment") == "true" and not any(r.get("reference") is True and r.get("control_type") in NO_AI for r in arms):
+        out.append(issue("screen_ai_vs_arms", "warn", "study.screen_ai_treatment", "criterion 1 true but no reference arm of yours has a no-AI control type"))
+    outs = _rows(h, "j_outcomes")
+    if outs and study.get("screen_work_outcome") == "true" and not any(r.get("outcome_class") == "performance" for r in outs):
+        out.append(issue("screen_outcome_vs_outcomes", "warn", "study.screen_work_outcome", "criterion 2 true but no outcome of yours is of class performance"))
+    return out
+
+
+def check_checks(h):
+    """The extraction-check workflow: every cited cell answered twice (value, mapping), a 'no' explained, an added row with a value."""
+    out = []
+    for k, r in enumerate(_rows(h, "x_cells")):
+        added = empty(r.get("estimate_id"))
+        if added:
+            if empty(r.get("value_as_printed")):
+                out.append(issue("added_cell_without_value", "fail", f"x_cells[{k}]", "a row you added has no value as printed"))
+            continue
+        for c in ("value_ok", "mapping_ok"):
+            if empty(r.get(c)):
+                out.append(issue(f"{c}_missing", "fail", f"x_cells[{k}]", f"{r.get('estimate_id')}: {c.replace('_ok', '')} not judged"))
+            elif str(r.get(c)).lower() in ("no", "unsure") and empty(r.get("note")):
+                out.append(issue(f"{c}_without_note", "warn", f"x_cells[{k}]", f"{r.get('estimate_id')}: {c.replace('_ok', '')} {r.get(c)} without a note"))
+    rev = h.get("review") or {}
+    if str(rev.get("full_review")).lower() == "yes" and empty(rev.get("full_review_why")):
+        out.append(issue("full_review_without_why", "fail", "review", "full review requested without a reason"))
+    return out
+
+
+def routed_checks(h):
+    """The routed workflow: a verdict on every flag, a corrected value when corrected, a criterion row decided on the paper."""
+    out = []
+    for k, r in enumerate(_rows(h, "r_flags")):
+        v = r.get("verdict")
+        if empty(v):
+            out.append(issue("flag_verdict_missing", "fail", f"r_flags[{k}]", f"{r.get('code')} on {r.get('estimate_id') or 'the paper'}: no verdict"))
+        elif v == "corrected" and empty(r.get("corrected_value")):
+            out.append(issue("corrected_without_value", "fail", f"r_flags[{k}]", f"{r.get('code')} on {r.get('estimate_id')}: corrected, but no corrected value"))
+        elif r.get("kind") == "criterion" and v not in ("keep_paper", "exclude_paper", "cannot_tell"):
+            out.append(issue("criterion_verdict_off", "warn", f"r_flags[{k}]", f"{r.get('code')}: a criterion row takes keep_paper, exclude_paper or cannot_tell (got {v})"))
+        if v in ("cannot_tell", "exclude_paper") and empty(r.get("note")):
+            out.append(issue("verdict_without_note", "warn", f"r_flags[{k}]", f"{r.get('code')}: {v} without a note"))
+    return out
+
+
 def check_file(corr, units=None, pages=None):
     h = corr.get("human") or {}
-    study, tasks = h.get("study") or {}, h.get("tasks") or []
     wf = corr.get("mode")
+    if wf in ("judgment", "check", "routed"):
+        out = {"judgment": judgment_checks, "check": check_checks, "routed": routed_checks}[wf](h)
+        if not corr.get("reviewed") and not corr.get("done_marker"):
+            out.append(issue("done_not_pressed", "warn", "paper", "the paper was not marked done in Metalens"))
+        return out
+    study, tasks = h.get("study") or {}, h.get("tasks") or []
     out = common_checks(study, tasks)
     if wf == "labels":
         out = [i for i in out if i["code"] != "no_results"]          # a labels record carries no result rows by design

@@ -60,17 +60,20 @@ from ..paths import PDF_DIR as PDF  # noqa: E402
 PRESET_VERSION = 19         # bumped with every change of the taxonomy schema or the preset (18: the screening cells, the flags column, the labels and values presets)
 
 
+def enum_options(rows, drop_other=False):
+    """Taxonomy option rows as preset options: the code, a label in words, the definition as a tooltip. `drop_other`
+    for an open field: the free term the coder types IS the other ("Other…")."""
+    nice = lambda o: o["label"] if o["label"] != o["code"] else o["code"].replace("_", " ").capitalize()
+    return [{"value": o["code"], "label": nice(o), **({"help": " ".join(o["definition"].split())} if o.get("definition") else {})}
+            if isinstance(o, dict) else o for o in rows if not (drop_other and isinstance(o, dict) and o["code"] == "other")]
+
+
 def _field(v):
     f = {"name": v["field"], "type": v["type"], "label": v["label"], "help": T.help_text(v["field"], v["level"], with_options=False)}
     # no `required` flags: Metalens would report a blind record's empty cells as "structural issues
     # in the model output"; which fields must be filled is checked by checks.py on the model side
     if v["options"]:
-        opts = v["options"]
-        if v["open"]:
-            opts = [o for o in opts if o["code"] != "other"]       # the free term typed by the coder IS the other ("Other…")
-        nice = lambda o: o["label"] if o["label"] != o["code"] else o["code"].replace("_", " ").capitalize()   # a code shown as words
-        f["options"] = [{"value": o["code"], "label": nice(o), **({"help": " ".join(o["definition"].split())} if o.get("definition") else {})}
-                        for o in opts]                                  # the definition shows as a tooltip
+        f["options"] = enum_options(v["options"], drop_other=v["open"])
         if v["open"]:
             f["allow_other"] = True
     if v["columns"]:
@@ -80,9 +83,7 @@ def _field(v):
                  **{k: c[k] for k in ("help", "verbatim", "required") if c.get(k)}}
             opts = T.option_rows(c["options_from"], "result") if c.get("options_from") else c.get("options")
             if opts:                                                    # a column's codes, with their definitions as tooltips
-                d["options"] = [{"value": o["code"], "label": o["label"] if o["label"] != o["code"] else o["code"].replace("_", " ").capitalize(),
-                                 **({"help": " ".join(o["definition"].split())} if o.get("definition") else {})}
-                                if isinstance(o, dict) else o for o in opts]
+                d["options"] = enum_options(opts)
             cols.append(d)
         f["columns"] = cols
     ev = v["ev"]
@@ -264,6 +265,27 @@ def unusable(sp):
     return sorted({i["code"] for i in sp["record"].get("issues") or [] if i["code"] in GATE_CODES})
 
 
+def estimate_issues(sp):
+    """[(estimate_id, code, severity, message, field)]: every stored issue that addresses one estimate, whether by its record
+    row (tasks[i].results[j][.field]) or by its id (estimates[<id>], the pass checks); paper-level issues are not listed."""
+    rec = sp["record"]["record"]; by_path = {}
+    for i, t in enumerate(rec.get("tasks") or []):
+        for j, r in enumerate(t.get("results") or []):
+            by_path[f"tasks[{i}].results[{j}]"] = r
+    known = {r.get("estimate") or r.get("estimate_id") for r in by_path.values()}
+    out = []
+    for iss in sp["record"].get("issues") or []:
+        path = iss.get("path") or ""
+        m = re.match(r"(tasks\[\d+\]\.results\[\d+\])(?:\.([A-Za-z_]+))?", path)
+        if m:
+            r = by_path.get(m.group(1)); eid = r and (r.get("estimate") or r.get("estimate_id")); field = m.group(2)
+        else:                                              # the pass checks address the estimate by its id: estimates[<id>]
+            m = re.match(r"estimates\[([^\]]+)\]", path); eid = m.group(1) if m else None; field = None
+        if eid and eid in known:
+            out.append((eid, iss.get("code"), iss.get("severity"), iss.get("message"), field))
+    return out
+
+
 def estimate_flags(sp):
     """{estimate_id: 'code; code; unstable: f, g'}: the checks each of the model's estimates failed, from the stored issues
     (paths tasks[i].results[j]…) and the rows' runs across chains; blank rows carry nothing."""
@@ -272,17 +294,9 @@ def estimate_flags(sp):
         for j, r in enumerate(t.get("results") or []):
             by_path[f"tasks[{i}].results[{j}]"] = r
     out = {}
-    known = {r.get("estimate") or r.get("estimate_id") for r in by_path.values()}
-    for iss in sp["record"].get("issues") or []:
-        if iss.get("code") not in FLAG_CODES:
-            continue
-        m = re.match(r"(tasks\[\d+\]\.results\[\d+\])", iss.get("path") or "")
-        if m:
-            r = by_path.get(m.group(1)); eid = r and (r.get("estimate") or r.get("estimate_id"))
-        else:                                              # the pass checks address the estimate by its id: estimates[<id>]
-            m = re.match(r"estimates\[([^\]]+)\]", iss.get("path") or ""); eid = m.group(1) if m else None
-        if eid and eid in known:
-            out.setdefault(eid, set()).add(iss["code"].replace("_", " "))
+    for eid, code, sev, msg, field in estimate_issues(sp):
+        if code in FLAG_CODES:
+            out.setdefault(eid, set()).add(code.replace("_", " "))
     for r in by_path.values():
         alt = ((r.get("_runs") or {}).get("alt") or {}); eid = r.get("estimate") or r.get("estimate_id")
         if eid and alt:
@@ -377,6 +391,21 @@ def exhibit_key(s):
     return f"{m.group(1)} {m.group(2)}" if m else s
 
 
+def exhibit_item(x, which):
+    """A transcribed table or figure as an evidence item of kind "table": its caption and panels as markdown (the pane renders
+    it), the caption as what locates it in the PDF, the count of cells or numbers found on the page as the note."""
+    if which == "tables":
+        md = "\n\n".join(((f"**Panel {p['panel']}**\n\n" if p.get("panel") else "") + (p.get("markdown") or "")) for p in x.get("panels") or [])
+        text = f"**{x.get('id')}. {x.get('caption')}**\n\n{md}" + (f"\n\n*{x['notes']}*" if x.get("notes") else "")
+        note = f"{x.get('id')}: {x.get('cells_found')}/{x.get('cells_checked')} cells found on the page"
+    else:
+        nums = "\n".join(f"- {n.get('label')}: {n.get('value')}" for n in x.get("numbers") or [])
+        text = f"**{x.get('id')}. {x.get('caption')}**\n\n{x.get('note') or ''}\n\n{nums}"
+        note = f"{x.get('id')}: {x.get('numbers_found')}/{x.get('numbers_checked')} numbers found on the page"
+    return {"kind": "table", "page": int(x.get("page") or 0), "text": text, "note": note, "locate": x.get("caption") or x.get("id"),
+            "owner": ("exhibit", exhibit_key(x.get("id"))), "short": x.get("id")}
+
+
 def split_items(sp, stage_ids=None, units=None, terse=False):
     """The evidence items of a split import: the exhibits (tables, figures with their numbers,
     the sentences that state numbers) and the sentences the passes rest on, each tagged with
@@ -408,15 +437,11 @@ def split_items(sp, stage_ids=None, units=None, terse=False):
                       "_short": short})
     ex, es, rec = sp["exhibits"], sp["estimands"], sp["record"]["record"]
     for tb in ex.get("tables") or []:
-        md = "\n\n".join(((f"**Panel {p['panel']}**\n\n" if p.get("panel") else "") + (p.get("markdown") or "")) for p in tb.get("panels") or [])
-        add("table", tb.get("page"), f"**{tb.get('id')}. {tb.get('caption')}**\n\n{md}" + (f"\n\n*{tb['notes']}*" if tb.get("notes") else ""),
-            f"{tb.get('id')}: {tb.get('cells_found')}/{tb.get('cells_checked')} cells found on the page", ["model_estimates"], locate=tb.get("caption"),
-            owner=("exhibit", exhibit_key(tb.get("id"))), short=tb.get("id"))
+        it = exhibit_item(tb, "tables")
+        add("table", it["page"], it["text"], it["note"], ["model_estimates"], locate=it["locate"], owner=it["owner"], short=it["short"])
     for fg in ex.get("figures") or []:
-        nums = "\n".join(f"- {n.get('label')}: {n.get('value')}" for n in fg.get("numbers") or [])
-        add("table", fg.get("page"), f"**{fg.get('id')}. {fg.get('caption')}**\n\n{fg.get('note') or ''}\n\n{nums}",
-            f"{fg.get('id')}: {fg.get('numbers_found')}/{fg.get('numbers_checked')} numbers found on the page", ["model_estimates"], locate=fg.get("caption"),
-            owner=("exhibit", exhibit_key(fg.get("id"))), short=fg.get("id"))
+        it = exhibit_item(fg, "figures")
+        add("table", it["page"], it["text"], it["note"], ["model_estimates"], locate=it["locate"], owner=it["owner"], short=it["short"])
     for tn in ex.get("text_numbers") or []:
         if tn.get("check") in FOUND:
             add("passage", tn.get("page"), tn.get("quote"), tn.get("about"), ["model_estimates"], owner=("quote", norm(tn.get("quote") or "")[:120]), soft_note=True)
@@ -834,6 +859,36 @@ def load_split(rid):
             "exhibits": json.loads((d / "exhibits.json").read_text(encoding="utf-8"))}
 
 
+def metalens_spec(preset_path):
+    """(preset_spec module, the normalised spec) from the Metalens checkout, or (None, None) when it is not importable."""
+    try:
+        sys.path.insert(0, METALENS_SRC)
+        from paperlens import preset_spec as PS  # type: ignore
+        return PS, PS.normalize(json.loads(Path(preset_path).read_text(encoding="utf-8")))
+    except Exception:
+        return None, None
+
+
+def write_import_file(out_dir, rid, obj, spec=None, PS=None):
+    """One import file and its PDF: the Metalens validator's issues printed (missing_confidence ignored), NUL bytes from the PDF
+    text stripped (the engine's database refuses them), compact JSON when over the engine's 1 MB form part. Returns the
+    number of validator issues."""
+    n = 0
+    if PS and spec:
+        problems = [x for x in PS.validate_result(obj, spec) if x.get("code") not in ("missing_confidence",)]
+        n = len(problems)
+        if problems:
+            print(f"   {rid}: {len(problems)} validator issues, e.g. {problems[0]}")
+    text = json.dumps(obj, indent=1, ensure_ascii=False).replace("\\u0000", "")
+    if len(text.encode("utf-8")) > 1_000_000:
+        text = json.dumps(obj, ensure_ascii=False, separators=(",", ":")).replace("\\u0000", "")
+    (Path(out_dir) / f"{rid}.json").write_text(text, encoding="utf-8")
+    src = PDF / f"{rid}.pdf"
+    if src.exists():
+        shutil.copyfile(src, Path(out_dir) / f"{rid}.pdf")
+    return n
+
+
 def write_imports(ids=None, blind=False, force=False, out_dir=None, evidence_only=False, split=False, assisted=False, frame=False,
                   workflow=None, units_file=None):
     """out_dir: write somewhere else (a trial set for the interface) without touching imported.csv;
@@ -855,13 +910,7 @@ def write_imports(ids=None, blind=False, force=False, out_dir=None, evidence_onl
     ids = ids or ([p.name for p in sorted(SPLIT_DIR.glob("*")) if (p / "record.json").exists()] if split
                   else [p.stem for p in sorted(MODEL_DIR.glob("*.json"))])
     written, skipped, issues_total = [], [], 0
-    try:
-        sys.path.insert(0, METALENS_SRC)
-        from paperlens import preset_spec as PS  # type: ignore
-        preset = PRESET_DIR / f"{PRESET_ID}-{workflow}.json" if workflow else PRESET_FILE
-        spec = PS.normalize(json.loads(preset.read_text()))
-    except Exception:
-        PS, spec = None, None
+    PS, spec = metalens_spec(PRESET_DIR / f"{PRESET_ID}-{workflow}.json" if workflow else PRESET_FILE)
     blocked, unstable = [], []
     for rid in ids:
         if rid in done and not force:
@@ -886,18 +935,7 @@ def write_imports(ids=None, blind=False, force=False, out_dir=None, evidence_onl
         if workflow == "labels":
             leak = blind_leak(obj)
             assert not leak, f"{rid}: the labels import shows the model: {leak[:5]}"
-        if PS and spec:
-            problems = [x for x in PS.validate_result(obj, spec) if x.get("code") not in ("missing_confidence",)]
-            issues_total += len(problems)
-            if problems:
-                print(f"   {rid}: {len(problems)} validator issues, e.g. {problems[0]}")
-        text = json.dumps(obj, indent=1, ensure_ascii=False).replace("\\u0000", "")   # a NUL in the PDF text (a minus sign, as a rule) is refused by the engine's database
-        if len(text.encode("utf-8")) > 1_000_000:                                      # the engine takes a form part of at most 1 MB
-            text = json.dumps(obj, ensure_ascii=False, separators=(",", ":")).replace("\\u0000", "")
-        (out_dir / f"{rid}.json").write_text(text, encoding="utf-8")
-        src = PDF / f"{rid}.pdf"
-        if src.exists():
-            shutil.copyfile(src, out_dir / f"{rid}.pdf")
+        issues_total += write_import_file(out_dir, rid, obj, spec, PS)
         done[rid] = {"record_id": rid, "mode": workflow or ("pilot" if split and assisted else "split" if split else "blind" if blind else "evidence" if evidence_only else "assisted"), "prompt_hash": m.get("prompt_hash"),
                      "schema_hash": T.schema_hash(), "preset_version": PRESET_VERSION,
                      "written_at": time.strftime("%Y-%m-%dT%H:%M:%S")}
