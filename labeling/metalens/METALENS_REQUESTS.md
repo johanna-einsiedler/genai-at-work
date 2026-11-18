@@ -88,7 +88,9 @@ the name.
 
 `/api/ingest-pdf` could run OCR (tesseract via ocrmypdf or PyMuPDF's OCR) on pages whose text layer is empty, so
 `/locate` finds quotes in scanned PDFs; the located quotes then highlight as on any other paper. Low priority: two
-papers of 116, neither in round 1.
+papers of 116, neither in round 1. Related: `/api/ingest-pdf` of 499475fb7ae5 (19 page images, no text layer) took the live
+server about 27 minutes per dataset on 18 Nov 2026 (20:26→20:53→21:19 for three accounts), against 2–3 minutes for a
+text-layer PDF of 41 pages; the ingest timed out at the client's 600 s and had to be re-run with a longer timeout.
 
 ## 7. A stacked block's short controls side by side — `inline` on a table field
 
