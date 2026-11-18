@@ -65,8 +65,21 @@ def import_papers(c, ds, schema_id, folder, ids=None, force=False, produced_by=P
     return done, skipped, failed
 
 
+def resolve_schema(c, preset_id):
+    """The content-addressed schema id (preset@hash) of a loaded import preset; the id itself when the engine lists none
+    (a dataset created on a bare preset id renders its papers in the generic layout)."""
+    try:
+        for row in c.get("/api/presets", params={"usage": "import"}).json().get("presets", []):
+            if ((row.get("spec") or {}).get("id") or row.get("id")) == preset_id and row.get("schema_id"):
+                return row["schema_id"]
+    except Exception:
+        pass
+    return preset_id
+
+
 def push(folder, title, schema_id, ids=None, force=False, url="http://127.0.0.1:8775", description=None):
     c = client(url)
+    schema_id = resolve_schema(c, schema_id)
     ds, how = ensure_dataset(c, title, schema_id, description)
     print(f"dataset {how}: {url}/dataset?id={ds}  ({title}, {schema_id})")
     return ds, import_papers(c, ds, schema_id, folder, ids, force)
