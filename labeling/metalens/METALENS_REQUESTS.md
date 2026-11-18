@@ -1,6 +1,6 @@
 # Metalens changes the validation presets need (18 Nov 2026)
 
-§1–§4 were implemented in PR #64 (stage-sections-stacked) and are live on beta; §5 and §6 are open (the user's second look, 18 Nov 2026).
+§1–§4 were implemented in PR #64 (stage-sections-stacked) and are live on beta; §5 is implemented in PR #65 (`row-click-opens-passage`, opened 18 Nov 2026, not yet merged); §6 is open (the user's second look, 18 Nov 2026).
 
 Rendering changes in the stages layout (`42_labelling_software`, branch `stages-split` or its successor). Each is a new,
 optional preset key; a preset without it renders as today. Line numbers refer to `paperlens/preset_spec.py` and
@@ -89,3 +89,25 @@ the name.
 `/api/ingest-pdf` could run OCR (tesseract via ocrmypdf or PyMuPDF's OCR) on pages whose text layer is empty, so
 `/locate` finds quotes in scanned PDFs; the located quotes then highlight as on any other paper. Low priority: two
 papers of 116, neither in round 1.
+
+## 7. A stacked block's short controls side by side — `inline` on a table field
+
+The user (third look, 18 Nov 2026): "what do I need to do to have category, verdict and note horizontally next to each
+other?" Nothing in a preset can do it today: a stacked block draws every non-lead column as its own label-and-control
+line (grammar.js `renderStackedTable` ~:333–357 hands the other columns to `renderFields`, and grammar.css:446 forces
+`.rv-stackrest .rv-obj` to one column). The stage-level `inline` key (preset_spec.py:2308, workspace.js `inlineRows`
+~:3794) groups paper or entry fields, not a table's columns.
+
+- Spec: on a `table` field with `display: "stacked"`, an optional `inline: [[column names…], …]` — groups of two or
+  more of the table's columns drawn on one line inside every block, validated like the stage key (each name a column of
+  the table; preset_spec.py:574–584 beside `display` and `lead`; add `inline` to the field keys at :78).
+- UI: after the block's `renderFields`, apply `inlineRows` to the block with the table's groups (the same `.rv-inline`
+  flex wrapper, grammar.css:30–31; the rows keep their paths, so edits and exports do not change). The note column
+  should take the remaining width (`flex: 2 1 0` for a `text` or `string` column, or let the last member grow).
+- Preset use (judgment): `j_tasks`, `j_arms`, `j_outcomes` with `inline: [["category", "verdict", "note"]]`;
+  `j_subgroups`, `j_horizons` with `[["verdict", "note"]]`; `j_headlines` (v4: sentence, then task, arms, outcome,
+  sample, horizon, verdict, note) with `[["task", "arms", "outcome"], ["subgroup", "horizon"], ["verdict", "note"]]`.
+  The presets omit the key until the validator accepts it (an unknown key is an error).
+- A one-line alternative without a preset key: grammar.css:446 → `grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr))`
+  so short controls flow side by side at the pane's width and wrap when it is narrow; the `text` columns would need
+  `grid-column: 1 / -1` to keep their own line.

@@ -31,7 +31,7 @@ if __package__ in (None, ""):
 from . import metalens as M  # noqa: E402
 from . import taxonomy as T  # noqa: E402
 
-VALIDATION_PRESET_VERSION = 3
+VALIDATION_PRESET_VERSION = 4
 PRESETS = {"judgment": "genai-work-judgment", "check": "genai-work-extraction-check", "routed": "genai-work-routed"}
 WORKFLOW_OF = {v: k for k, v in PRESETS.items()}
 
@@ -167,10 +167,16 @@ def judgment_spec():
                         [col("subgroup", "Subgroup", "text"), verdict_col(["ok", "not_in_paper", "unsure"]), NOTE])
     j_horizons = table("j_horizons", "Horizons", "the horizons the paper reports estimates at (the post-treatment effect is not listed)",
                        [col("horizon", "Horizon", "text"), verdict_col(["ok", "not_in_paper", "unsure"]), NOTE])
-    j_headlines = table("j_headlines", "Abstract sentences", "every sentence of the abstract, its numbers masked (#), and under it the unit the extraction matched it to",
-                        [col("sentence", "Sentence · matched unit", "text", help="the sentence, then → the unit (task · arm vs reference · outcome · horizon) or → no unit matched"),
+    j_headlines = table("j_headlines", "Abstract sentences", "every sentence of the abstract, its numbers masked (#), with the unit the extraction matched it to spelled out: "
+                        "the task, the arm and its reference, the outcome, the sample and the horizon (v4: one field each, after the user's third look)",
+                        [col("sentence", "Sentence", "text", help="the sentence as the abstract has it (numbers masked); → no unit matched when the extraction tied it to no unit"),
+                         col("task", "Task", help="the task the sentence was matched to"),
+                         col("arms", "Arm vs reference", help="the treatment arm and the reference arm it is compared with"),
+                         col("outcome", "Outcome", help="the measure"),
+                         col("subgroup", "Sample", help="the subgroup the matched estimate is for, or the full sample"),
+                         col("horizon", "Horizon", help="when the matched estimate is measured, or post-treatment"),
                          verdict_col(["unit_right", "unit_wrong", "claim_without_unit", "not_a_claim", "unsure"],
-                                     "unit_right = the sentence is about this unit; unit_wrong = about another task, arms or outcome; claim_without_unit = a result the paper reports that no listed unit covers; not_a_claim = background, method, implication"),
+                                     "unit_right = the sentence is about this task, these arms, this outcome, sample and horizon; unit_wrong = about another; claim_without_unit = a result the paper reports that no listed unit covers; not_a_claim = background, method, implication"),
                          NOTE])
     for tbl, lead in ((j_tasks, "task"), (j_arms, "arm"), (j_outcomes, "outcome"), (j_subgroups, "subgroup"), (j_horizons, "horizon"), (j_headlines, "sentence")):
         tbl["display"], tbl["lead"] = "stacked", lead              # METALENS_REQUESTS.md §3; stripped by write_presets() until the engine knows the key
@@ -194,9 +200,9 @@ def judgment_spec():
                  "the kind of finding an outcome speaks to. ◆ marks an index that groups other listed outcomes. "
                  "Add a row (＋) for a task, arm, outcome, subgroup or horizon the paper has and the list lacks."},
         {"id": "headline", "label": "Headline", "paper_fields": ["j_headlines", "notes"], "fields": ["full_review", "full_review_why"],
-         "help": "Each sentence of the abstract (numbers masked) with the unit — task, arms, outcome, subgroup, horizon — the "
-                 "extraction matched it to. Say whether the sentence is about that unit. Then press done; set *Full review needed* "
-                 "when the paper's extraction as a whole looks doubtful, and say why."}]
+         "help": "Each sentence of the abstract (numbers masked) with the unit the extraction matched it to, one line each: the task, "
+                 "the arm and its reference, the outcome, the sample, the horizon. Say whether the sentence is about that unit. Then press "
+                 "done; set *Full review needed* when the paper's extraction as a whole looks doubtful, and say why."}]
     return base("judgment", "GenAI at work — judgment", "Study design blind; the units as extracted, categorised by the coder; the abstract's claims against their units. No numbers.",
                 "The judgment workflow of the validation: (a) the study design and the screening criteria from the PDF alone; (b) the tasks, arms, "
                 "outcomes, subgroups and horizons as the extraction listed them, each confirmed and categorised by the coder without "

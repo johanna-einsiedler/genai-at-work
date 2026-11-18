@@ -60,7 +60,9 @@ SCALE = re.compile(                                                        # num
     + _END + r"\s*(?:to|and|-|–|—|−)\s*" + _END + r"\)?)"                   # scale of 1 to 7, index (0-10), scale ranging from 1 (very low) to 5 (very high)
     r"|(?:" + _END + r"\s*(?:to|-|–|—|−)\s*" + _END + r"\s*(?:-?\s*point)?\s*(?:scale|Likert|index|rating|rubric|range)\b)",  # 1-7 scale, 0 to 10 scale
     re.I)
-MASKED = {"j_tasks": ("task",), "j_arms": ("arm",), "j_outcomes": ("outcome",), "j_subgroups": ("subgroup",), "j_horizons": ("horizon",), "j_headlines": ("sentence",)}
+MASKED = {"j_tasks": ("task",), "j_arms": ("arm",), "j_outcomes": ("outcome",), "j_subgroups": ("subgroup",), "j_horizons": ("horizon",),
+          "j_headlines": ("sentence", "task", "arms", "outcome", "subgroup", "horizon")}
+UNIT_COLS = ("task", "arms", "outcome", "subgroup", "horizon")                 # j_headlines v4: the matched unit, one field each
 
 
 # ------------------------------------------------------------------ helpers
@@ -248,8 +250,13 @@ def judgment_file(rid, sp, em, claims, heads, e, pages):
     units = heads.get("units") or []
     by_head = {u.get("headline"): u for u in units if u.get("headline")}
     by_key = {(u.get("kind"), u.get("task"), u.get("arm"), u.get("vs_arm")): u for u in units}
-    def unit_words(u):
-        return f"{task_name.get(u.get('task'), u.get('task'))} · {arm_label(es, u.get('arm'))} vs {arm_label(es, u.get('vs_arm'))} · {u.get('measure') or u.get('kind')} · {u.get('horizon') or 'post-treatment'}"
+    def unit_cells(u):
+        """The matched unit, one cell each (v4): task, arm vs reference, outcome, sample, horizon — the sample and the horizon from
+        the headline estimate's row when the record has it (a headline unit is the full-sample tier), else the unit's."""
+        r = by_est.get(u.get("headline")) or {}
+        return {"task": task_name.get(u.get("task"), u.get("task")), "arms": f"{arm_label(es, u.get('arm'))} vs {arm_label(es, u.get('vs_arm'))}",
+                "outcome": u.get("measure") or u.get("kind"), "subgroup": value_of(r.get("subgroup")) or "full sample",
+                "horizon": value_of(r.get("horizon")) or u.get("horizon") or "post-treatment"}
     rows = []
     for s_ in claims.get("sentences") or []:
         if s_.get("kind") == "other":                              # front-matter caught with the abstract (a series disclaimer, keywords)
@@ -264,7 +271,9 @@ def judgment_file(rid, sp, em, claims, heads, e, pages):
                     if key in by_key:
                         u = by_key[key]; break
         k = len(rows)
-        rows.append({"sentence": mask_numbers(f"{s_.get('text')}\n→ {unit_words(u) if u else 'no unit matched'}"), "verdict": None, "note": None})
+        cells = unit_cells(u) if u else {c: None for c in UNIT_COLS}
+        rows.append({"sentence": mask_numbers(s_.get("text") + ("" if u else "\n→ no unit matched")),
+                     **{c: mask_numbers(cells[c]) for c in UNIT_COLS}, "verdict": None, "note": None})
         ev(evidence, s_.get("text"), s_.get("page"), f"paper_metadata.j_headlines[{k}]", "sentence", pages)
         if u and by_est.get(u.get("headline")):
             for q, pg in row_quotes(by_est[u["headline"]]):

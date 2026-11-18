@@ -7,7 +7,9 @@ when something is missing (idempotent), then per account: sign in, find the acco
 title, PATCH its spec, re-ingest the chosen paper (delete and ingest again) into the account's dataset, sign out.
 Nothing printed names an account.
 
-    python3 -m scripts.extraction.seed_refresh labeling/metalens/seed/seed_judgment.json [--base https://beta.metalens.tech] [--paper RID] [--no-seed]
+    python3 -m scripts.extraction.seed_refresh labeling/metalens/seed/seed_judgment.json [--base https://beta.metalens.tech] [--paper RID] [--no-seed] [--no-ingest]
+
+--no-ingest only updates the preset copies (a change of wording or version that leaves the import files as they are).
 """
 import argparse
 import re
@@ -42,7 +44,7 @@ def own_preset(c, title):
     return None, None
 
 
-def refresh_account(c, spec, acct, folder, rid, produced_by):
+def refresh_account(c, spec, acct, folder, rid, produced_by, ingest=True):
     title = spec["meta"]["title"]
     pid, schema_id = own_preset(c, title)
     if not pid:
@@ -51,6 +53,8 @@ def refresh_account(c, spec, acct, folder, rid, produced_by):
     if r.status_code != 200:
         return f"preset PATCH failed ({r.status_code} {r.text[:160]})"
     out = [f"preset copy updated ({pid[:8]}…)"]
+    if not ingest:
+        return "; ".join(out)
     _, schema_id2 = own_preset(c, title)
     schema_id = schema_id2 or schema_id
     ds = next((d["id"] for d in c.get("/api/datasets").json()["datasets"] if d["title"] == acct["dataset"]), None)
@@ -77,6 +81,7 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("manifest", type=Path); ap.add_argument("--base"); ap.add_argument("--paper"); ap.add_argument("--no-seed", action="store_true")
     ap.add_argument("--account", type=int, help="only this account (1-based position in the manifest)")
+    ap.add_argument("--no-ingest", action="store_true", help="update the preset copies only; re-ingest nothing")
     a = ap.parse_args()
     m = json.loads(a.manifest.read_text(encoding="utf-8")); root = a.manifest.resolve().parent
     base = (a.base or m.get("base") or "").rstrip("/")
@@ -95,7 +100,7 @@ def main() -> int:
         if not c:
             print(f"account {i}: {how}"); continue
         try:
-            print(f"account {i} ({acct['dataset']}): {refresh_account(c, spec, acct, folder, rid, m.get('produced_by'))}", flush=True)
+            print(f"account {i} ({acct['dataset']}): {refresh_account(c, spec, acct, folder, rid, m.get('produced_by'), ingest=not a.no_ingest)}", flush=True)
         finally:
             try:
                 c.post("/api/auth/logout")

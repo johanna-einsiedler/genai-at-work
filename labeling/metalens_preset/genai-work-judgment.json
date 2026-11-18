@@ -1,9 +1,9 @@
 {
   "format": 2,
   "id": "genai-work-judgment",
-  "version": 3,
+  "version": 4,
   "meta": {
-    "title": "GenAI at work — judgment — v3",
+    "title": "GenAI at work — judgment — v4",
     "tagline": "Study design blind; the units as extracted, categorised by the coder; the abstract's claims against their units. No numbers.",
     "description": "The judgment workflow of the validation: (a) the study design and the screening criteria from the PDF alone; (b) the tasks, arms, outcomes, subgroups and horizons as the extraction listed them, each confirmed and categorised by the coder without seeing the model's category; (c) the abstract's sentences against the units they were matched to. Two coders per paper, independently. Taxonomy schema b5ed1ca67c; codebook in labeling/codebook.md.",
     "mode": "import",
@@ -916,14 +916,44 @@
         "name": "j_headlines",
         "type": "table",
         "label": "Abstract sentences",
-        "help": "every sentence of the abstract, its numbers masked (#), and under it the unit the extraction matched it to",
+        "help": "every sentence of the abstract, its numbers masked (#), with the unit the extraction matched it to spelled out: the task, the arm and its reference, the outcome, the sample and the horizon (v4: one field each, after the user's third look)",
         "evidence": "row",
         "columns": [
           {
             "name": "sentence",
             "type": "text",
-            "label": "Sentence · matched unit",
-            "help": "the sentence, then → the unit (task · arm vs reference · outcome · horizon) or → no unit matched"
+            "label": "Sentence",
+            "help": "the sentence as the abstract has it (numbers masked); → no unit matched when the extraction tied it to no unit"
+          },
+          {
+            "name": "task",
+            "type": "string",
+            "label": "Task",
+            "help": "the task the sentence was matched to"
+          },
+          {
+            "name": "arms",
+            "type": "string",
+            "label": "Arm vs reference",
+            "help": "the treatment arm and the reference arm it is compared with"
+          },
+          {
+            "name": "outcome",
+            "type": "string",
+            "label": "Outcome",
+            "help": "the measure"
+          },
+          {
+            "name": "subgroup",
+            "type": "string",
+            "label": "Sample",
+            "help": "the subgroup the matched estimate is for, or the full sample"
+          },
+          {
+            "name": "horizon",
+            "type": "string",
+            "label": "Horizon",
+            "help": "when the matched estimate is measured, or post-treatment"
           },
           {
             "name": "verdict",
@@ -936,7 +966,7 @@
               "not_a_claim",
               "unsure"
             ],
-            "help": "unit_right = the sentence is about this unit; unit_wrong = about another task, arms or outcome; claim_without_unit = a result the paper reports that no listed unit covers; not_a_claim = background, method, implication"
+            "help": "unit_right = the sentence is about this task, these arms, this outcome, sample and horizon; unit_wrong = about another; claim_without_unit = a result the paper reports that no listed unit covers; not_a_claim = background, method, implication"
           },
           {
             "name": "note",
@@ -1166,7 +1196,7 @@
             "full_review",
             "full_review_why"
           ],
-          "help": "Each sentence of the abstract (numbers masked) with the unit — task, arms, outcome, subgroup, horizon — the extraction matched it to. Say whether the sentence is about that unit. Then press done; set *Full review needed* when the paper's extraction as a whole looks doubtful, and say why."
+          "help": "Each sentence of the abstract (numbers masked) with the unit the extraction matched it to, one line each: the task, the arm and its reference, the outcome, the sample, the horizon. Say whether the sentence is about that unit. Then press done; set *Full review needed* when the paper's extraction as a whole looks doubtful, and say why."
         }
       ]
     }
