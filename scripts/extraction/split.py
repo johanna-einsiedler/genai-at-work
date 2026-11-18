@@ -314,8 +314,13 @@ Units:
   text).
 
 Every unit carries `quote`: the verbatim sentence (10 to 40 words, from one page, no
-paraphrase, no ellipsis) that establishes it — for an estimand, the sentence that says this
-comparison is made or reported — and its `page`.
+paraphrase, no ellipsis) that establishes it, and its `page`. What the sentence must say
+depends on the unit: for a task, what the participants did (the work, not who they were or
+how many); for an arm, what this condition got or did without (the sentence that names its
+treatment, never a sentence shared with another arm, never the sentence that introduces the
+analysis); for an outcome, how it was measured; for an estimand, that this comparison is
+made or reported. Two units never carry the same sentence unless the paper has only one
+sentence about them.
 
 Codes, exactly as written. Where a code list allows `other`, use it only when no code fits,
 and put the paper's own term in the `_proposed` field beside it (`contrast_type_proposed` on
