@@ -23,8 +23,8 @@ import httpx
 SEEDER = Path("/Users/einsie0004/Documents/research/42_labelling_software/stages-layout/scripts/seed_accounts.py")
 
 
-def login(base, email, password):
-    c = httpx.Client(base_url=base, timeout=httpx.Timeout(600.0, connect=20.0), follow_redirects=True)
+def login(base, email, password, timeout=600.0):
+    c = httpx.Client(base_url=base, timeout=httpx.Timeout(timeout, connect=20.0), follow_redirects=True)
     r = c.post("/api/auth/login", json={"email": email, "password": password})
     if r.status_code != 200:
         c.close(); return None, f"sign-in failed ({r.status_code})"
@@ -82,6 +82,7 @@ def main() -> int:
     ap.add_argument("manifest", type=Path); ap.add_argument("--base"); ap.add_argument("--paper"); ap.add_argument("--no-seed", action="store_true")
     ap.add_argument("--account", type=int, help="only this account (1-based position in the manifest)")
     ap.add_argument("--no-ingest", action="store_true", help="update the preset copies only; re-ingest nothing")
+    ap.add_argument("--timeout", type=float, default=600.0, help="seconds to wait for one request (an image-only PDF took the live server over 10 min, 18 Nov 2026)")
     a = ap.parse_args()
     m = json.loads(a.manifest.read_text(encoding="utf-8")); root = a.manifest.resolve().parent
     base = (a.base or m.get("base") or "").rstrip("/")
@@ -96,11 +97,13 @@ def main() -> int:
         if a.account and i != a.account:
             continue
         rid = a.paper or (acct.get("papers") or [None])[0]
-        c, how = login(base, acct["email"], acct["password"])
+        c, how = login(base, acct["email"], acct["password"], a.timeout)
         if not c:
             print(f"account {i}: {how}"); continue
         try:
             print(f"account {i} ({acct['dataset']}): {refresh_account(c, spec, acct, folder, rid, m.get('produced_by'), ingest=not a.no_ingest)}", flush=True)
+        except httpx.HTTPError as e:                                   # one account's failure leaves the next ones to run
+            print(f"account {i} ({acct['dataset']}): failed — {type(e).__name__}: {e}", flush=True)
         finally:
             try:
                 c.post("/api/auth/logout")
