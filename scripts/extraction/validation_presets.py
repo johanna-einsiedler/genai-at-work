@@ -126,9 +126,18 @@ def judgment_spec():
                          verdict_col(["unit_right", "unit_wrong", "claim_without_unit", "not_a_claim", "unsure"],
                                      "unit_right = the sentence is about this unit; unit_wrong = about another task, arms or outcome; claim_without_unit = a result the paper reports that no listed unit covers; not_a_claim = background, method, implication"),
                          NOTE])
+    for tbl, lead in ((j_tasks, "task"), (j_arms, "arm"), (j_outcomes, "outcome"), (j_subgroups, "subgroup"), (j_horizons, "horizon"), (j_headlines, "sentence")):
+        tbl["display"], tbl["lead"] = "stacked", lead              # METALENS_REQUESTS.md §3; stripped by write_presets() until the engine knows the key
     stages = [
         {"id": "design", "label": "Study design", "paper_fields": [f["name"] for f in design_fields()] + ["notes"],
          "inline": [["period_start_year", "period_start_month"], ["period_end_year", "period_end_month"]],
+         "evidence": "none",                                        # §1: no evidence pane on the blind stage
+         "sections": [{"label": "Screening", "fields": ["screen_ai_treatment", "screen_work_outcome", "screen_design"]},   # §2: stacked sub-panels
+                      {"label": "Design", "fields": ["scale", "research_design", "identification_strategy", "experimental_design", "unit_of_analysis", "data_source"]},
+                      {"label": "Period and sample", "fields": ["period_start_year", "period_start_month", "period_end_year", "period_end_month", "sample_size"]},
+                      {"label": "Setting", "fields": ["preregistered", "incentivized", "vendor_affiliated"]},
+                      {"label": "Topic", "fields": ["focus_topic", "focus_topic_secondary", "focus_dimension"]},
+                      {"label": "Notes", "fields": ["notes"]}],
          "help": "From the PDF alone — nothing is prefilled and nothing is highlighted on this panel. Decide the three screening "
                  "criteria first, then the design fields; a field the paper does not state stays empty. Use the marks tool (✎) to "
                  "keep the passages you relied on; write doubts in Notes."},
@@ -197,11 +206,47 @@ def routed_spec():
 SPECS = {"judgment": judgment_spec, "check": check_spec, "routed": routed_spec}
 
 
+EXTRA_STAGE_KEYS = ("evidence", "sections")      # the Metalens keys requested in labeling/metalens/METALENS_REQUESTS.md
+EXTRA_TABLE_KEYS = ("display", "lead")
+
+
+def strip_extras(spec):
+    """The spec without the requested keys, for an engine whose validator does not know them yet."""
+    spec = json.loads(json.dumps(spec))
+    for st in spec["display"]["review"]["stages"]:
+        for k in EXTRA_STAGE_KEYS:
+            st.pop(k, None)
+    for f in spec["paper"]["fields"]:
+        for k in EXTRA_TABLE_KEYS:
+            f.pop(k, None)
+    return spec
+
+
+def validator():
+    try:
+        sys.path.insert(0, M.METALENS_SRC)
+        from paperlens import preset_spec as PS  # type: ignore
+        return PS
+    except ImportError:
+        return None
+
+
 def write_presets():
+    """The three files; a spec is written with the requested Metalens keys when the engine's validator accepts them,
+    without them otherwise (the fallback is said on the console)."""
     M.PRESET_DIR.mkdir(parents=True, exist_ok=True)
+    PS = validator()
     out = {}
     for wf, fn in SPECS.items():
         spec = fn()
+        if PS is not None:
+            try:
+                errs, _ = PS.validate(PS.normalize(json.loads(json.dumps(spec))))
+            except PS.SpecError as ex:
+                errs = [str(ex)]
+            if errs and any(k in " ".join(errs) for k in EXTRA_STAGE_KEYS + EXTRA_TABLE_KEYS):
+                print(f"   {PRESETS[wf]}: the engine's validator does not know the requested keys yet; written without them")
+                spec = strip_extras(spec)
         path = M.PRESET_DIR / f"{PRESETS[wf]}.json"
         path.write_text(json.dumps(spec, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
         out[wf] = path
