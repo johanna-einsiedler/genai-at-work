@@ -70,6 +70,7 @@ def refresh_account(c, spec, acct, folder, rid, produced_by):
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("manifest", type=Path); ap.add_argument("--base"); ap.add_argument("--paper"); ap.add_argument("--no-seed", action="store_true")
+    ap.add_argument("--account", type=int, help="only this account (1-based position in the manifest)")
     a = ap.parse_args()
     m = json.loads(a.manifest.read_text(encoding="utf-8")); root = a.manifest.resolve().parent
     base = (a.base or m.get("base") or "").rstrip("/")
@@ -81,6 +82,8 @@ def main() -> int:
         import re
         print(re.sub(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+", "…@…", r.stdout + r.stderr)[-1500:])
     for i, acct in enumerate(m.get("accounts") or [], 1):
+        if a.account and i != a.account:
+            continue
         rid = a.paper or (acct.get("papers") or [None])[0]
         c, how = login(base, acct["email"], acct["password"])
         if not c:
