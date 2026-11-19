@@ -148,3 +148,18 @@ record. Two things stood in the way of running the loop as written:
   every gate reads "waits for 1 coders" and no task can be coded locally. Letting the owner count as a coder (`coders: ["owner"]`,
   or the local user automatically in the pool) would make a local pilot codeable end to end.
 - metalens.tech and beta run genai-work v3 without `/api/projects` (19 Nov 2026): the live pilot waits for the deploy of PRs #74–#78.
+
+## 10. A block head that prints a blinded field — the judgment template's outcomes (the user's first look at v4, 19 Nov 2026)
+
+In the judgment template's Units stage every outcome block is headed "O3 · Output quality": the block has no `title` of its own, so
+it inherits the preset child's `"{outcome_id} · {outcome_finding}"` (genai-work-extraction.json, entries.children[outcomes].title)
+— and `outcome_finding` is the model's category, which the template lists under `blind.fields` and asks the coder to give. The
+tasks ("{task_id} · {task_name}") and arms ("{arm_id} · {arm_label}") heads are names, not categories, and are fine.
+
+- Template: `"title": "{outcome_id} · {outcome_name}"` on the outcomes block of `paperlens/templates/genai-work-judgment.json`.
+- Engine (so it cannot recur): `templates.py` should refuse, or render blank, a title placeholder that names a field in `blind.fields`
+  — whether the title is the block's own or inherited from the preset.
+- Nothing changes in the import files; the record keeps `outcome_finding` (the dashboard's release and the agreement report read it).
+
+The import now carries only the abstract sentences an estimate was assigned to (the user, 19 Nov 2026): the Headline stage of the
+three pilot papers shows 4, 5 and 2 sentences instead of 12, 11 and 8.

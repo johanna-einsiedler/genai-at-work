@@ -545,7 +545,8 @@ def pilot_fields(obj, rid, sp, pages):
       tasks[].task_description, arms[].treatment   estimands.json, by id (the reference arm keeps its sentence too: the judgment
                                                    template shows an arm as its label and this text)
       outcomes[].composite_of                      composite_groups: the component measures' names
-      claims                                       claims.json's abstract sentences (kind "other" skipped), VERBATIM — the judgment
+      claims                                       claims.json's abstract sentences that were assigned an estimate (the rest and
+                                                   kind "other" skipped; the user, 19 Nov 2026), VERBATIM — the judgment
                                                    template masks the digits itself — with kind "abstract" (the template shows only
                                                    those rows) and the unit the headline rule matched (headlines.json), unmasked
       exhibits                                     every table and figure of exhibits.json with n_cited from the estimates that
@@ -589,9 +590,9 @@ def pilot_fields(obj, rid, sp, pages):
     by_key = {(u.get("kind"), u.get("task"), u.get("arm"), u.get("vs_arm")): u for u in units}
     rows = []
     for s_ in claims.get("sentences") or []:
-        if s_.get("kind") == "other":                              # front-matter caught with the abstract
-            continue
         ids = [str(i) for i in s_.get("estimate_ids") or []]
+        if s_.get("kind") == "other" or not ids:                   # front-matter caught with the abstract; a sentence no estimate was
+            continue                                               # assigned to (the user, 19 Nov 2026: only the assigned ones are judged)
         u = match_unit(ids, by_head, by_key, by_est)
         cells = matched_unit(es, by_est, task_name, u) if u else {c: None for c in UNIT_COLS}
         r = by_est.get(u.get("headline")) if u else None
