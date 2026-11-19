@@ -163,3 +163,16 @@ tasks ("{task_id} · {task_name}") and arms ("{arm_id} · {arm_label}") heads ar
 
 The import now carries only the abstract sentences an estimate was assigned to (the user, 19 Nov 2026): the Headline stage of the
 three pilot papers shows 4, 5 and 2 sentences instead of 12, 11 and 8.
+
+## 11. A live ingest that dies on the database's statement timeout (19 Nov 2026, the pilot on v4)
+
+The pilot's third paper, 0e925a5517f8 (13 pages, a 210 KB import file with 383 evidence rows, 80 result rows and 33 exhibit cells),
+failed three times on metalens.tech with `502 {"detail": "Import failed: canceling statement due to statement timeout\nCONTEXT:
+while inserting index tuple (56,10) in relation \"paper\""}`, while the 44- and 48-page papers of the same size class went in
+(415 and 248 quotes located). The import file validates (two pre-existing uncited study values) and ingests on a local engine in
+seconds. So the live database's statement timeout cuts an insert into `paper` — an index on that table that has grown, or a lock
+held by another statement — not the file. The pilot runs with two papers (the user's call); the seeder's manifest keeps the id in
+`only_full`. Worth a look at the `paper` table's indexes and the statement timeout on the live server. A related nuisance: a
+seeder re-run after a failed upload starts a NEW run when the previous one is done, and an empty run then becomes "the latest" on
+the project page and in `/api/projects/{id}/tasks` — the earlier run's assignments disappear from the card until that run is
+cancelled or a fresh run is started over what the dataset holds.
