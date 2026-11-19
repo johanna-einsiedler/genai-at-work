@@ -392,7 +392,7 @@ class Page:
 <body class="pp">
 <header class="hero small">
   <div class="wrap">
-    <div class="eyebrow">A living review · work experiments · one study</div>
+    <div class="eyebrow">A Living Literature Review · AI and Work · one study</div>
     <h1>{E(d['title'])}</h1>
     <p class="lede">{E(by)}{(' · ' + E(pool.get('venue') or '')) if pool.get('venue') else ''}{(' · ' + str(pool.get('year'))) if pool.get('year') else ''}{(f' · <a href="https://doi.org/{E(doi)}" target="_blank" rel="noopener">doi:{E(doi)}</a>') if doi else ''}</p>
   </div>

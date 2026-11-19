@@ -1,65 +1,148 @@
-// timeline-bars.js — papers over time as stacked bars, the layout of the earlier site: the dimension buttons
-// above, the legend as a row, one bar per publication month segmented by task label, research design,
-// AI role or sample, every month on the axis. (The lanes version is charts/timeline.js.)
-import { svgIn, widthOf, legend, countLine, colourScale, esc } from "./shared.js";
+// Home page: paper counts by category, and over time (all papers per year, then one small panel per category).
+import { svgIn, widthOf, esc, SLOTS, OTHER } from "./shared.js";
 import { code } from "../derive.js";
 
 const d3 = window.d3;
-const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-const ym = (p) => (p.date && p.date.length >= 7 ? p.date.slice(0, 7) : (p.date || p.year) ? `${String(p.date || p.year).slice(0, 4)}-07` : null);
-const monthLabel = (k) => `${MONTHS[+k.slice(5, 7) - 1]} ’${k.slice(2, 4)}`;
-const nextMonth = (k) => { let y = +k.slice(0, 4), m = +k.slice(5, 7) + 1; if (m > 12) { m = 1; y++; } return `${y}-${String(m).padStart(2, "0")}`; };
+const MIN = 5;   // over time: a category needs this many papers for its own panel; smaller ones are named in a note
+// a tooltip on hover, but no box pinned under the chart on click (only the all-papers bars keep that)
+const hoverOnly = (sel) => sel.on("click", null).on("keydown", null).style("cursor", "default");
+const yearOf = (p) => String(p.year || p.date || "").slice(0, 4);
 
 export function drawTimelineBars(root, model, { tables, labelOf, studies, tips }) {
-  root.innerHTML = "";
+  const papers = model.papers;
   const dims = {
-    task: { label: "Task", of: (p) => [...new Set(p.tasks.map((t) => code(t.get("task_label")) || "other"))], name: (k) => labelOf(tables.entries, "task_label", k), note: "a paper counts once per task type it covers, so the bars can sum higher than the paper count" },
-    design: { label: "Research design", of: (p) => [code((p.fields.research_design || {}).value) || "not recorded"], name: (k) => labelOf(null, "research_design", k, studies), note: "" },
-    role: { label: "AI role", of: (p) => [...new Set(p.arms.filter((a) => a.get("is_baseline") !== true).map((a) => code(a.get("ai_role")) || "none"))], name: (k) => labelOf(tables.arms, "ai_role", k), note: "a paper counts once per AI role among its treatment arms" },
-    sample: { label: "Sample", of: (p) => [...new Set(p.arms.map((a) => code(a.get("sample_population_type"))).filter(Boolean))], name: (k) => labelOf(tables.arms, "sample_population_type", k), note: "a paper counts once per population type among its arms" },
+    task: { label: "Task", of: (p) => [...new Set(p.tasks.map((t) => code(t.get("task_label")) || "other"))], name: (k) => labelOf(tables.entries, "task_label", k), multiple: true },
+    design: { label: "Research design", of: (p) => [code((p.fields.research_design || {}).value) || "not recorded"], name: (k) => labelOf(null, "research_design", k, studies), multiple: false },
+    role: { label: "AI role", of: (p) => [...new Set(p.arms.filter((a) => a.get("is_baseline") !== true).map((a) => code(a.get("ai_role")) || "none"))], name: (k) => labelOf(tables.arms, "ai_role", k), multiple: true },
+    sample: { label: "Participants", of: (p) => [...new Set(p.arms.map((a) => code(a.get("sample_population_type"))).filter(Boolean))], name: (k) => labelOf(tables.arms, "sample_population_type", k), multiple: true },
   };
-  const state = { dim: "task" };
-  const head = document.createElement("div"); head.innerHTML = `<div class="eyebrow" style="margin-bottom:6px">Papers over time</div><div class="controls" id="tl-controls"></div>`;
-  root.appendChild(head);
-  const body = document.createElement("div"); root.appendChild(body);
-  const ctl = head.querySelector("#tl-controls");
-  ctl.innerHTML = Object.entries(dims).map(([k, d]) => `<button class="seg${k === state.dim ? " on" : ""}" data-dim="${k}">${esc(d.label)}</button>`).join("");
-  ctl.querySelectorAll("button").forEach((b) => b.addEventListener("click", () => { state.dim = b.dataset.dim; ctl.querySelectorAll("button").forEach((x) => x.classList.toggle("on", x === b)); draw(); }));
+  const state = { view: "total", dim: "task" };
+  root.innerHTML = `<div class="controls home-view" aria-label="Chart view"><button class="seg on" data-view="total" aria-pressed="true">All papers</button><button class="seg" data-view="year" aria-pressed="false">Papers over time</button></div><div class="controls home-dim" aria-label="Group papers by"></div><div class="home-chart"></div><p class="home-interpretation"></p>`;
+  const viewButtons = root.querySelectorAll(".home-view button");
+  const dimButtons = root.querySelector(".home-dim");
+  dimButtons.innerHTML = `<span class="home-dim-label">Group by</span>` + Object.entries(dims).map(([k, d]) => `<button class="seg${k === state.dim ? " on" : ""}" data-dim="${k}" aria-pressed="${k === state.dim}">${esc(d.label)}</button>`).join("");
+  const activate = (buttons, key, value) => buttons.forEach((b) => { const on = b.dataset[key] === value; b.classList.toggle("on", on); b.setAttribute("aria-pressed", String(on)); });
+  viewButtons.forEach((b) => b.addEventListener("click", () => { state.view = b.dataset.view; activate(viewButtons, "view", state.view); draw(); }));
+  dimButtons.querySelectorAll("button").forEach((b) => b.addEventListener("click", () => { state.dim = b.dataset.dim; activate(dimButtons.querySelectorAll("button"), "dim", state.dim); draw(); }));
   draw();
 
   function draw() {
-    body.innerHTML = "";
-    const dim = dims[state.dim];
-    const papers = model.papers.filter((p) => ym(p));
-    const yearOnly = papers.filter((p) => !(p.date && p.date.length >= 7)).length;
-    const keys = [], cells = new Map();                                    // month → category → papers
-    for (const p of papers) for (const k of dim.of(p)) { keys.push(k); const m = ym(p); if (!cells.has(m)) cells.set(m, new Map()); const c = cells.get(m); if (!c.has(k)) c.set(k, []); c.get(k).push(p); }
-    const colour = colourScale(keys);
-    const months = []; if (papers.length) { let k = d3.min(papers, ym), end = d3.max(papers, ym); while (k <= end && months.length < 120) { months.push(k); k = nextMonth(k); } }
-    const cats = colour.keys.map((k) => (k === "other" ? "other" : k));
-    const catOf = (k) => (colour.keys.includes(k) ? k : "other");
-    const stacks = months.map((m) => { const c = cells.get(m) || new Map(); const seg = {}; for (const [k, ps] of c) seg[catOf(k)] = (seg[catOf(k)] || []).concat(ps); return { m, seg }; });
-    const leg = legend(body, colour.keys.map((k) => ({ label: k === "other" ? `other (${colour.folded.map(dim.name).join(", ")})` : dim.name(k), colour: colour.of(k) })));
-    leg.style.margin = "4px 0 10px";
-    const W = Math.min(1060, widthOf(body)), left = 44, right = 10, top = 10, bottom = 58, H = 300;
-    const svg = svgIn(body, W, H, "papers over time");
-    const x = d3.scaleBand().domain(months).range([left, W - right]).paddingInner(0.25);
-    const ymax = Math.max(2, d3.max(stacks, (s) => d3.sum(Object.values(s.seg), (v) => v.length)) || 0);
-    const y = d3.scaleLinear().domain([0, ymax]).nice().range([H - bottom, top]);
-    svg.append("g").attr("class", "grid").selectAll("line").data(y.ticks(Math.min(ymax, 6))).join("line").attr("x1", left).attr("x2", W - right).attr("y1", y).attr("y2", y);
-    svg.append("g").attr("class", "axis").attr("transform", `translate(${left},0)`).call(d3.axisLeft(y).ticks(Math.min(ymax, 6)).tickFormat(d3.format("d")).tickSize(3));
-    svg.append("text").attr("class", "axistitle").attr("transform", `translate(11,${(top + H - bottom) / 2}) rotate(-90)`).attr("text-anchor", "middle").text("↑ papers");
-    const every = Math.max(1, Math.ceil(months.length / Math.max(6, W / 34)));
-    svg.append("g").attr("class", "axis").attr("transform", `translate(0,${H - bottom})`)
-      .call(d3.axisBottom(x).tickValues(months.filter((m, i) => i % every === 0)).tickFormat(monthLabel).tickSize(3))
-      .selectAll("text").attr("transform", "translate(0,6) rotate(-45)").attr("text-anchor", "end").attr("dx", "-4").attr("dy", "2");
-    const segs = [];
-    for (const s of stacks) { let y0 = 0; for (const k of cats) { const ps = s.seg[k]; if (!ps || !ps.length) continue; segs.push({ m: s.m, k, ps, y0, y1: y0 + ps.length }); y0 += ps.length; } }
-    const marks = svg.append("g").selectAll("rect").data(segs).join("rect").attr("class", "mark")
-      .attr("x", (d) => x(d.m)).attr("width", x.bandwidth()).attr("y", (d) => y(d.y1)).attr("height", (d) => Math.max(1, y(d.y0) - y(d.y1) - 1))
-      .attr("rx", 0).attr("fill", (d) => colour.of(d.k)).style("stroke", "none");   // the stylesheet strokes every .mark; the bars go without
-    tips.mark(marks, (d) => ({ title: `${monthLabel(d.m)} · ${d.k === "other" ? "other" : dim.name(d.k)}`, values: [{ label: "papers", value: d.ps.length }],
-      note: d.ps.map((p) => `${p.study}: ${p.title}`).join(" · ") }));
-    countLine(body, `${papers.length} papers by publication month${yearOnly ? ` (${yearOnly} dated by year only, placed in July)` : ""}${dim.note ? `; ${dim.note}` : ""}.`);
+    const body = root.querySelector(".home-chart"); body.replaceChildren();
+    document.getElementById("home-panel")?.replaceChildren();   // a pinned box belongs to the chart it came from
+    const dim = dims[state.dim], byCategory = new Map();
+    for (const p of papers) for (const k of dim.of(p)) {
+      if (!byCategory.has(k)) byCategory.set(k, []);
+      byCategory.get(k).push(p);
+    }
+    // Keep categories and colours stable when switching views; fold long tails into Other.
+    const ranked = [...byCategory].filter(([k]) => k !== "other").sort((a, b) => b[1].length - a[1].length || a[0].localeCompare(b[0])).map(([k]) => k);
+    const fold = (limit, only) => {
+      const keep = only || ranked.slice(0, limit);
+      const cats = [...keep, ...([...byCategory.keys()].some((k) => !keep.includes(k)) ? ["other"] : [])];
+      const grouped = new Map(cats.map((k) => [k, new Set()]));
+      for (const [k, ps] of byCategory) for (const p of ps) grouped.get(keep.includes(k) ? k : "other").add(p);
+      return { cats, groups: new Map([...grouped].map(([k, ps]) => [k, [...ps]])) };
+    };
+    const named = ranked.slice(0, SLOTS.length);
+    const { cats: categories, groups } = fold(SLOTS.length);
+    if (!categories.length) { body.textContent = "No papers are available for this view."; return; }
+    const nameOf = (k) => k === "other" ? "Other" : dim.name(k);
+    const colourOf = (k) => k === "other" ? OTHER : SLOTS[named.indexOf(k)];
+    if (state.view === "total") drawTotals(body, categories, groups, nameOf, colourOf);
+    else {
+      // categories with at least MIN papers get a panel; the rest are named in a line under the grid
+      const big = named.filter((k) => byCategory.get(k).length >= MIN);
+      const f = fold(0, big);
+      drawYearTotals(body, f.cats, f.groups, (k) => k === "other" ? "Smaller categories" : nameOf(k), dim);
+      if (big.length) drawMultiples(body, big, f.groups, nameOf, colourOf);
+      const small = [...byCategory.keys()].filter((k) => !big.includes(k));
+      if (small.length) {
+        const shown = small.filter((k) => k !== "other").sort((a, b) => byCategory.get(b).length - byCategory.get(a).length || a.localeCompare(b));
+        const list = shown.slice(0, 4).map((k) => `${nameOf(k)} (${byCategory.get(k).length})`);
+        const rest = small.length - list.length;
+        const note = document.createElement("p"); note.className = "multiples-note";
+        note.textContent = `Not shown as panels: ${f.groups.get("other").length} papers in ${small.length} smaller ${small.length === 1 ? "category" : "categories"} with fewer than ${MIN} papers each${list.length ? `, such as ${list.join(", ")}${rest > 0 ? ` and ${rest} more` : ""}` : ""}.`;
+        body.appendChild(note);
+      }
+    }
+    const interpretation = root.querySelector(".home-interpretation");
+    if (state.view === "total") {
+      const largest = named[0] || categories[0];
+      interpretation.textContent = `${nameOf(largest)} is the most common ${dim.label.toLowerCase()} category (${groups.get(largest).length} papers). ${dim.multiple ? "A paper can appear in several categories, so the bars do not add up to the paper total." : "Each paper appears in one design category."}`;
+    } else {
+      const byYear = d3.rollups(papers.filter((p) => yearOf(p)), (v) => v.length, yearOf).sort((a, b) => a[0].localeCompare(b[0]));
+      const first = byYear[0], last = byYear[byYear.length - 1];
+      interpretation.textContent = `The sample contains ${first[1]} papers published in ${first[0]} and ${last[1]} in ${last[0]}. Each panel counts the papers in one category per year, all on the same scale.${dim.multiple ? " Papers can appear in more than one category." : ""}`;
+    }
+  }
+
+  function drawTotals(body, categories, groups, nameOf, colourOf) {
+    const W = Math.min(980, widthOf(body)), left = Math.min(220, Math.max(125, W * .29)), right = 42, top = 12, rowH = 31, bottom = 32;
+    const H = top + categories.length * rowH + bottom;
+    const svg = svgIn(body, W, H, "Papers by category, all years");
+    const max = d3.max(categories, (k) => groups.get(k).length) || 1;
+    const x = d3.scaleLinear().domain([0, max]).nice().range([left, W - right]);
+    const y = d3.scaleBand().domain(categories).range([top, H - bottom]).padding(.25);
+    svg.append("g").attr("class", "grid").selectAll("line").data(x.ticks(5)).join("line").attr("x1", x).attr("x2", x).attr("y1", top).attr("y2", H - bottom);
+    svg.append("g").attr("class", "axis").attr("transform", `translate(0,${H - bottom})`).call(d3.axisBottom(x).ticks(5).tickFormat(d3.format("d")));
+    svg.append("g").selectAll("text").data(categories).join("text").attr("class", "rowlabel").attr("x", 4).attr("y", (k) => y(k) + y.bandwidth() / 2 + 4).text(nameOf)
+      .each(function () { const t = d3.select(this); let s = t.text(); while (this.getComputedTextLength() > left - 12 && s.length > 6) { s = s.slice(0, -4); t.text(s + "…"); } });
+    const bars = svg.append("g").selectAll("rect").data(categories).join("rect").attr("class", "mark")
+      .attr("x", x(0)).attr("y", y).attr("width", (k) => x(groups.get(k).length) - x(0)).attr("height", y.bandwidth()).attr("fill", colourOf).style("stroke", "none");
+    svg.append("g").selectAll("text").data(categories).join("text").attr("class", "label").attr("x", (k) => x(groups.get(k).length) + 6).attr("y", (k) => y(k) + y.bandwidth() / 2 + 4).text((k) => groups.get(k).length);
+    hoverOnly(tips.mark(bars, (k) => ({ title: nameOf(k), values: [{ label: "papers", value: groups.get(k).length }] })));
+  }
+
+  // Over time, first: all papers per year, no grouping.
+  function drawYearTotals(body, cats, groups, nameOf, dim) {
+    const years = [...new Set(papers.map(yearOf).filter(Boolean))].sort();
+    const data = years.map((year) => ({ year, n: papers.filter((p) => yearOf(p) === year).length }));
+    const head = document.createElement("div"); head.className = "multiples-head"; head.textContent = `All papers (${papers.length})`; body.appendChild(head);
+    const W = Math.min(980, widthOf(body)), left = 8, right = 8, top = 20, bottom = 26, H = 190;
+    const svg = svgIn(body, W, H, "All papers by publication year");
+    const x = d3.scaleBand().domain(years).range([left, W - right]).padding(.3);
+    const y = d3.scaleLinear().domain([0, d3.max(data, (d) => d.n) || 1]).range([H - bottom, top]);
+    svg.append("line").attr("class", "baseline").attr("x1", left).attr("x2", W - right).attr("y1", H - bottom).attr("y2", H - bottom);
+    const bars = svg.append("g").selectAll("rect").data(data).join("rect").attr("class", "mark")
+      .attr("x", (d) => x(d.year)).attr("width", x.bandwidth()).attr("y", (d) => y(d.n)).attr("height", (d) => y(0) - y(d.n)).attr("fill", "var(--c1)").style("stroke", "none");
+    svg.append("g").selectAll("text").data(data).join("text").attr("class", "label").attr("text-anchor", "middle")
+      .attr("x", (d) => x(d.year) + x.bandwidth() / 2).attr("y", (d) => y(d.n) - 5).text((d) => d.n);
+    svg.append("g").selectAll("text").data(years).join("text").attr("class", "axislabel").attr("text-anchor", "middle")
+      .attr("x", (yr) => x(yr) + x.bandwidth() / 2).attr("y", H - 7).text((yr) => yr);
+    // the hover lists each category's number of papers that year, for the current Group by
+    const shares = (year, n) => cats.map((k) => ({ k, c: groups.get(k).filter((p) => yearOf(p) === year).length })).filter((e) => e.c > 0)
+      .sort((a, b) => (a.k === "other") - (b.k === "other") || b.c - a.c)
+      .map((e) => `${nameOf(e.k)}: ${e.c}`);
+    // the year and total are on the chart already, so the hover shows only the breakdown
+    tips.mark(bars, (d) => ({ title: "", values: [],
+      note: `By ${dim.label.toLowerCase()}:\n${shares(d.year, d.n).join("\n")}${dim.multiple ? "\nA paper can be in several categories, so the numbers can add up to more than the total." : ""}` }));
+    bars.attr("aria-label", (d) => `${d.year}: ${d.n} papers`);
+    const sub = document.createElement("div"); sub.className = "multiples-head"; sub.textContent = "By category"; body.appendChild(sub);
+  }
+
+  // Over time, then: one small panel per category, papers per year, all panels on one y scale.
+  function drawMultiples(body, categories, groups, nameOf, colourOf) {
+    const years = [...new Set(papers.map(yearOf).filter(Boolean))].sort();
+    const countOf = (k, year) => groups.get(k).filter((p) => yearOf(p) === year).length;
+    const max = d3.max(categories, (k) => d3.max(years, (y) => countOf(k, y))) || 1;
+    const grid = document.createElement("div"); grid.className = "multiples"; body.appendChild(grid);
+    const W = 240, H = 150, left = 8, right = 8, top = 18, bottom = 24;
+    for (const k of categories) {
+      const panel = document.createElement("div"); panel.className = "multiple";
+      panel.innerHTML = `<div class="multiple-title"><span class="sw" style="background:${colourOf(k)}"></span><span class="multiple-name" title="${esc(nameOf(k))}">${esc(nameOf(k))}</span><span class="multiple-n">${groups.get(k).length}</span></div>`;
+      grid.appendChild(panel);
+      const svg = svgIn(panel, W, H, `${nameOf(k)}: papers by publication year`);
+      const x = d3.scaleBand().domain(years).range([left, W - right]).padding(.22);
+      const y = d3.scaleLinear().domain([0, max]).range([H - bottom, top]);
+      svg.append("line").attr("class", "baseline").attr("x1", left).attr("x2", W - right).attr("y1", H - bottom).attr("y2", H - bottom);
+      const data = years.map((year) => ({ year, k, n: countOf(k, year) }));
+      const bars = svg.append("g").selectAll("rect").data(data).join("rect").attr("class", "mark")
+        .attr("x", (d) => x(d.year)).attr("width", x.bandwidth()).attr("y", (d) => y(d.n)).attr("height", (d) => y(0) - y(d.n)).attr("fill", colourOf(k)).style("stroke", "none");
+      svg.append("g").selectAll("text").data(data).join("text").attr("class", "label").attr("text-anchor", "middle")
+        .attr("x", (d) => x(d.year) + x.bandwidth() / 2).attr("y", (d) => y(d.n) - 4).text((d) => d.n || "");
+      svg.append("g").selectAll("text").data(years).join("text").attr("class", "axislabel").attr("text-anchor", "middle")
+        .attr("x", (yr) => x(yr) + x.bandwidth() / 2).attr("y", H - 6).text((yr) => yr);
+      hoverOnly(tips.mark(bars, (d) => ({ title: `${d.year} · ${nameOf(k)}`, values: [{ label: "papers", value: d.n }] })));
+    }
   }
 }
