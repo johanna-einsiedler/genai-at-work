@@ -1,6 +1,6 @@
 # Metalens changes the validation presets need (18 Nov 2026)
 
-§1–§4 were implemented in PR #64 (stage-sections-stacked) and are live on beta; §5 is implemented in PR #65 (`row-click-opens-passage`, opened 18 Nov 2026, not yet merged); §6 is open (the user's second look, 18 Nov 2026).
+§1–§4 were implemented in PR #64 (stage-sections-stacked) and §5 in PR #65 (`row-click-opens-passage`), both merged 18 Nov 2026; §7 and §8 are implemented in PR #66 (`stacked-inline-headings`, opened 18 Nov 2026, not yet merged — after the merge the judgment preset gets the `inline` groups of §7); §6 is open (the user's second look, 18 Nov 2026). The three presets are becoming a Metalens workflow (one workflow dataset per study, coders added by email instead of one dataset per coder): PR #67 brings coders, PR #68 (stacked on it) bundles the presets, declares the `genai-work` workflow and adds a seeder mode (19 Nov 2026, both open). Later on 19 Nov 2026 (Plan R, PRs #70–#77 merged or open, #78 `retire-presets`): the three presets became review TEMPLATES over the one extraction record (`paperlens/templates/genai-work-{judgment,check,routed}.json`; per-unit questions answered into the coder's coding), `genai-work` v4 runs them as three review tasks of one PROJECT, and the three validation presets are retired from the bundle (#78). The seeder seeds the project from `papers: {extraction: …}` and sets a task's coders from `tasks` (the manifest here: `review_judgment` → 1 coder for the solo pilot).
 
 Rendering changes in the stages layout (`42_labelling_software`, branch `stages-split` or its successor). Each is a new,
 optional preset key; a preset without it renders as today. Line numbers refer to `paperlens/preset_spec.py` and
@@ -129,3 +129,22 @@ changes a label's size, so wrapping each table in a `section` would not help.
 - If a key is wanted instead: `heading: true` on a table field (preset_spec.py:78 beside `display` and `lead`), the renderer
   adding a class `rv-key-heading` to that label row; the presets would set it on `j_tasks`, `j_arms`, `j_outcomes`,
   `j_subgroups`, `j_horizons`, `j_headlines`, `x_cells` and `r_flags`.
+
+## 9. The pilot on genai-work v4 (19 Nov 2026): what the local engine cannot do
+
+The review project's side is done: `metalens.py --import --assisted-split` writes the extraction record with the contract's review
+fields (`validation_imports.pilot_fields`: task_description, treatment, composite_of, claims, exhibits, exhibit_cells, flags,
+routed, route_reasons, triage_score), the project's preset copy is Metalens's bundled v20 (`metalens.py --preset` copies it from
+`METALENS_SRC`), and `labeling/metalens/seed/seed_workflow.json` holds the pilot (0d428ee367ef, 0e925a5517f8 and the routed
+2859377fc5f7). On a local engine from the stack's tip (38f702c) the three papers went in, the record checks ran (99 findings), the
+judgment task counts 3 papers, the check task 3 drawn exhibits, the routed task 1 paper, and the three templates render from the
+record. Two things stood in the way of running the loop as written:
+
+- `scripts/seed_accounts.py` in project mode registers the owner and adds people by email; a local engine has no accounts
+  (`/api/auth/register` → 404 "Accounts do not exist in local mode"), so the pilot was seeded by hand with the `X-Session-Id`
+  header (`POST /api/projects`, `…/group/link`, `PATCH …/tasks/review_judgment`, the run, `/api/ingest-pdf` with run and step,
+  `…/complete`). A `--local` path in the seeder (no register, no people, the local user as the owner) would let the loop run locally.
+- A review task with `coders: N` waits for people even when the owner is the only person; in local mode nobody can be added, so
+  every gate reads "waits for 1 coders" and no task can be coded locally. Letting the owner count as a coder (`coders: ["owner"]`,
+  or the local user automatically in the pool) would make a local pilot codeable end to end.
+- metalens.tech and beta run genai-work v3 without `/api/projects` (19 Nov 2026): the live pilot waits for the deploy of PRs #74–#78.

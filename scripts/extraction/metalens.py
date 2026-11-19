@@ -57,7 +57,7 @@ PRESET_FILE = PRESET_DIR / f"{PRESET_ID}.json"
 IMPORT = T.EXTRACTION / "metalens" / "import"
 IMPORTED = T.EXTRACTION / "metalens" / "imported.csv"
 from ..paths import PDF_DIR as PDF  # noqa: E402
-PRESET_VERSION = 19         # bumped with every change of the taxonomy schema or the preset (18: the screening cells, the flags column, the labels and values presets)
+PRESET_VERSION = 19         # the taxonomy-built presets (bumped with every change of the taxonomy schema or the preset; 18: the screening cells, the flags column, the labels and values presets). The extraction contract itself is Metalens's bundled v20 since 19 Nov 2026 (write_preset copies it)
 
 
 def enum_options(rows, drop_other=False):
@@ -204,10 +204,30 @@ def items_rows(p):
     return rows
 
 
+def bundled_preset():
+    """Metalens's bundled copy of the extraction contract in the checkout METALENS_SRC names."""
+    return Path(METALENS_SRC) / "paperlens" / "presets" / f"{PRESET_ID}.json"
+
+
 def write_preset():
+    """The extraction preset: since Metalens genai-work v4 (19 Nov 2026) the contract is the bundled file in the Metalens checkout
+    (`paperlens/presets/genai-work-extraction.json`, v20: the taxonomy's fields plus the review fields the templates read), copied
+    here unchanged — build_spec() knows only the taxonomy and would write v19 again. METALENS_SRC must point at a checkout that
+    carries it (main after PR #78); the project's copy only drives the local validator, the datasets on metalens.tech use the
+    schema the workflow pins. The staged, labels and values variants (retired workflows) are still built from the taxonomy."""
     PRESET_DIR.mkdir(parents=True, exist_ok=True)
     spec = build_spec()
-    PRESET_FILE.write_text(json.dumps(spec, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    BUNDLED_PRESET = bundled_preset()
+    if BUNDLED_PRESET.exists():
+        bundled = json.loads(BUNDLED_PRESET.read_text(encoding="utf-8"))
+        if bundled.get("id") == PRESET_ID and (bundled.get("version") or 0) > PRESET_VERSION:   # the bundled contract succeeds the taxonomy-built v19
+            shutil.copyfile(BUNDLED_PRESET, PRESET_FILE)
+            spec_out = bundled
+        else:
+            raise SystemExit(f"{BUNDLED_PRESET} is {bundled.get('id')} v{bundled.get('version')}: not the extraction contract v{PRESET_VERSION} or later")
+    else:
+        raise SystemExit(f"no bundled {PRESET_ID}.json under METALENS_SRC={METALENS_SRC} (a checkout of Metalens main after PR #78); the copy in "
+                         f"{PRESET_FILE.relative_to(ROOT)} stays as it is")
     prompt_md = S.PROMPT_FILE.read_text(encoding="utf-8") if S.PROMPT_FILE.exists() else S.system_prompt()
     note = "<!-- the extraction runs outside Metalens (scripts/extraction/extract.py); this is its prompt, for reading -->\n\n"
     (PRESET_DIR / f"{PRESET_ID}.prompt.md").write_text(note + prompt_md, encoding="utf-8")
@@ -233,7 +253,7 @@ def write_preset():
         v["meta"]["description"] = desc + f" Taxonomy schema {T.schema_hash()}; codebook in labeling/codebook.md."
         v["display"]["review"] = {"layout": "stages", "items": "evidence_items", "stages": review_stages(stages_), "verify": "paper"}
         (PRESET_DIR / f"{PRESET_ID}-{variant}.json").write_text(json.dumps(v, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    return spec
+    return spec_out
 
 
 LABELS_DESC = ("The labels workflow of the validation: the coder decides the three screening criteria and builds the paper's record "
@@ -834,7 +854,11 @@ def import_file(m, e, pages, summary=None, blind=False, evidence_only=False, spl
         if parts is not None:
             out["outcomes"] = outcomes
         tasks.append(out)
-    return {"paper_metadata": meta, "tasks": tasks, "evidence": evidence, "source_pdf": f"{m['record_id']}.pdf"}
+    obj = {"paper_metadata": meta, "tasks": tasks, "evidence": evidence, "source_pdf": f"{m['record_id']}.pdf"}
+    if parts is not None:                                                   # the review fields of contract v20 (genai-work v4, 19 Nov 2026)
+        from .validation_imports import pilot_fields
+        pilot_fields(obj, m["record_id"], parts, pages)
+    return obj
 
 
 def read_imported():
@@ -971,7 +995,7 @@ def main() -> int:
     ap.add_argument("--blind", action="store_true", help="nothing prefilled, no evidence")
     ap.add_argument("--evidence", action="store_true", help="the reader's passages and tables shown and highlighted, no label prefilled")
     ap.add_argument("--split", action="store_true", help="the four-pass records of labeling/split/: structure blind, the model's estimands and estimates in their stages")
-    ap.add_argument("--assisted-split", action="store_true", help="the four-pass records with everything prefilled (tasks, arms, outcomes, results and their quotes), into import_pilot/ for the dashboard's release")
+    ap.add_argument("--assisted-split", action="store_true", help="the four-pass records with everything prefilled (tasks, arms, outcomes, results and their quotes) and the review fields the genai-work templates read (validation_imports.pilot_fields), into import_pilot/: the extraction side of the Metalens project and the dashboard's release")
     ap.add_argument("--frame", action="store_true", help="with --split: only the papers with a sampled unit in labeling/sampling_frame.csv, the model's estimands and estimates restricted to those units")
     ap.add_argument("--labels", action="store_true", help="the labels workflow: split records, blind to every value of the model's, stages design/define/label/match, the evidence pane listing the kind of each highlighted passage, into import_labels/")
     ap.add_argument("--values", action="store_true", help="the values workflow: the sampled units (--units or the frame), the model's structure given, only the evidence of those units, stages match/verify, into import_values/")
@@ -982,7 +1006,7 @@ def main() -> int:
     if a.preset:
         spec = write_preset()
         n = len(spec["paper"]["fields"]) + len(spec["entries"]["fields"]) + sum(len(c["fields"]) for c in spec["entries"]["children"])
-        print(f"preset {PRESET_ID} v{PRESET_VERSION} ({n} fields, schema {T.schema_hash()}) -> {PRESET_FILE.relative_to(ROOT)} and .prompt.md")
+        print(f"preset {PRESET_ID} v{spec.get('version')} ({n} fields, taxonomy schema {T.schema_hash()}; copied from {bundled_preset()}) -> {PRESET_FILE.relative_to(ROOT)} and .prompt.md")
         try:
             sys.path.insert(0, METALENS_SRC)
             from paperlens import preset_spec as PS  # type: ignore
@@ -991,7 +1015,7 @@ def main() -> int:
                     errs, warns = PS.validate(PS.normalize(json.loads(name.read_text())))
                 except PS.SpecError as ex:                       # an older Metalens checkout: say so, do not stop
                     errs, warns = [str(ex)], []
-                print(f"   Metalens validator, {name.name}: {len(errs)} errors, {len(warns)} warnings")
+                print(f"   Metalens validator, {name.name}: {len(errs)} errors, {len(warns)} warnings" + (f", schema {PS.schema_id(PS.normalize(json.loads(name.read_text())))}" if not errs else ""))
                 for x in errs[:20]:
                     print("   E", x)
                 for x in warns[:10]:

@@ -1,6 +1,10 @@
 #!/usr/bin/env python3
 """Import files for the three validation workflows (validation_presets.py; the user's design, 18 Nov 2026), from the
-four-pass records of labeling/split/:
+four-pass records of labeling/split/ — and, since Metalens genai-work v4 (19 Nov 2026) retired the three presets for three
+review TEMPLATES over the extraction record, the builder `pilot_fields` that sets the record's review fields (contract v20:
+task_description, treatment, composite_of, claims, exhibits, exhibit_cells, flags, routed, route_reasons, triage_score) on an
+assisted-split import (metalens.py --assisted-split, import_pilot/). The three builders below stay for datasets imported
+under the retired presets:
 
   judgment   (a) the study-design fields empty, no evidence item at all (the pane stays empty, nothing is highlighted:
                  a stage is blind by what the import contains); (b) the units as extracted — tasks, arms, outcomes,
@@ -164,6 +168,29 @@ def unit_text(es, x):
             f" · {x.get('subgroup') or 'full sample'} · {x.get('horizon') or 'post-treatment'}")
 
 
+def match_unit(ids, by_head, by_key, by_est):
+    """The headline unit (headlines.json) a sentence's estimate ids point to: the unit whose headline estimate is among them,
+    else a unit holding any of them through the record's rows, else None."""
+    u = next((by_head[i] for i in ids if i in by_head), None)
+    if u is None:
+        for i in ids:
+            r = by_est.get(i)
+            if r:
+                key = (value_of(r.get("finding_type")) or value_of(r.get("outcome_class")) or "other", r.get("_task"), value_of(r.get("arm")), value_of(r.get("vs_arm")))
+                if key in by_key:
+                    return by_key[key]
+    return u
+
+
+def matched_unit(es, by_est, task_name, u):
+    """The matched unit, one cell each (judgment v4): task, arm vs reference, outcome, sample, horizon — the sample and the
+    horizon from the headline estimate's row when the record has it (a headline unit is the full-sample tier), else the unit's."""
+    r = by_est.get(u.get("headline")) or {}
+    return {"task": task_name.get(u.get("task"), u.get("task")), "arms": f"{arm_label(es, u.get('arm'))} vs {arm_label(es, u.get('vs_arm'))}",
+            "outcome": u.get("measure") or u.get("kind"), "subgroup": value_of(r.get("subgroup")) or "full sample",
+            "horizon": value_of(r.get("horizon")) or u.get("horizon") or "post-treatment"}
+
+
 def contrast_rows(rec):
     """{estimate_id: row} over the record's contrast rows (the reference rows share the id; the contrast row wins)."""
     out = {}
@@ -250,28 +277,14 @@ def judgment_file(rid, sp, em, claims, heads, e, pages):
     units = heads.get("units") or []
     by_head = {u.get("headline"): u for u in units if u.get("headline")}
     by_key = {(u.get("kind"), u.get("task"), u.get("arm"), u.get("vs_arm")): u for u in units}
-    def unit_cells(u):
-        """The matched unit, one cell each (v4): task, arm vs reference, outcome, sample, horizon — the sample and the horizon from
-        the headline estimate's row when the record has it (a headline unit is the full-sample tier), else the unit's."""
-        r = by_est.get(u.get("headline")) or {}
-        return {"task": task_name.get(u.get("task"), u.get("task")), "arms": f"{arm_label(es, u.get('arm'))} vs {arm_label(es, u.get('vs_arm'))}",
-                "outcome": u.get("measure") or u.get("kind"), "subgroup": value_of(r.get("subgroup")) or "full sample",
-                "horizon": value_of(r.get("horizon")) or u.get("horizon") or "post-treatment"}
     rows = []
     for s_ in claims.get("sentences") or []:
         if s_.get("kind") == "other":                              # front-matter caught with the abstract (a series disclaimer, keywords)
             continue
         ids = list(s_.get("estimate_ids") or [])
-        u = next((by_head[i] for i in ids if i in by_head), None)
-        if u is None:
-            for i in ids:
-                r = by_est.get(i)
-                if r:
-                    key = (value_of(r.get("finding_type")) or value_of(r.get("outcome_class")) or "other", r.get("_task"), value_of(r.get("arm")), value_of(r.get("vs_arm")))
-                    if key in by_key:
-                        u = by_key[key]; break
+        u = match_unit(ids, by_head, by_key, by_est)
         k = len(rows)
-        cells = unit_cells(u) if u else {c: None for c in UNIT_COLS}
+        cells = matched_unit(es, by_est, task_name, u) if u else {c: None for c in UNIT_COLS}
         rows.append({"sentence": mask_numbers(s_.get("text") + ("" if u else "\n→ no unit matched")),
                      **{c: mask_numbers(cells[c]) for c in UNIT_COLS}, "verdict": None, "note": None})
         ev(evidence, s_.get("text"), s_.get("page"), f"paper_metadata.j_headlines[{k}]", "sentence", pages)
@@ -321,6 +334,28 @@ def pick_exhibit(rid, sp, em):
     return random.Random(f"{CHECK_SEED}:{rid}").choice(sorted(groups)), groups
 
 
+def cell_of(kind, x, est, r):
+    """(panel, row label, column, value as printed) of the cell an estimate cites in exhibit `x`, from the resolved source."""
+    src = est.get("source") or {}
+    panels = x.get("panels") or []
+    if kind == "tables" and r.get("row_i") is not None:
+        p_ = panels[r["panel_i"]]; row = p_["rows"][r["row_i"]]
+        panel, row_label = p_.get("panel"), row[0] if row else src.get("row")
+        column = (p_.get("header") or [None] * 99)[r["col_i"]] if r.get("col_i") is not None and r["col_i"] < len(p_.get("header") or []) else src.get("column")
+        value = est.get("cell_as_printed") or est.get("effect_reported") or (str(r["cell"]) if r.get("cell") is not None else None)
+    else:
+        panel, row_label, column = (src.get("panel") if kind == "tables" else "—"), src.get("row"), src.get("column") or "—"
+        value = est.get("cell_as_printed") or est.get("effect_reported")
+        if kind == "figures" and not row_label:
+            hit = next((n for n in x.get("numbers") or [] if est.get("effect_reported") and str(n.get("value")) == str(est.get("effect_reported"))), None)
+            row_label = hit.get("label") if hit else None
+    return panel, row_label, column, value
+
+
+def cited_order(ests):
+    return sorted(ests, key=lambda er: (er[1].get("panel_i") or 0, er[1].get("row_i") if er[1].get("row_i") is not None else 9999, str(er[0].get("estimate_id"))))
+
+
 def check_file(rid, sp, em, e, pages):
     es, rec, m = sp["estimands"], sp["record"]["record"], sp["record"]
     chosen, groups = pick_exhibit(rid, sp, em)
@@ -334,19 +369,8 @@ def check_file(rid, sp, em, e, pages):
     panels = x.get("panels") or []
     meta["x_exhibit"] = f"{x.get('id')} (p. {x.get('page')}) · " + (f"{len(panels)} panel(s) · " if kind == "tables" else "figure · ") + f"{len(ests)} cited cell(s)"
     evidence, rows = [], []
-    for est, r in sorted(ests, key=lambda er: (er[1].get("panel_i") or 0, er[1].get("row_i") if er[1].get("row_i") is not None else 9999, str(er[0].get("estimate_id")))):
-        src = est.get("source") or {}
-        if kind == "tables" and r.get("row_i") is not None:
-            p_ = panels[r["panel_i"]]; row = p_["rows"][r["row_i"]]
-            panel, row_label = p_.get("panel"), row[0] if row else src.get("row")
-            column = (p_.get("header") or [None] * 99)[r["col_i"]] if r.get("col_i") is not None and r["col_i"] < len(p_.get("header") or []) else src.get("column")
-            value = est.get("cell_as_printed") or est.get("effect_reported") or (str(r["cell"]) if r.get("cell") is not None else None)
-        else:
-            panel, row_label, column = (src.get("panel") if kind == "tables" else "—"), src.get("row"), src.get("column") or "—"
-            value = est.get("cell_as_printed") or est.get("effect_reported")
-            if kind == "figures" and not row_label:
-                hit = next((n for n in x.get("numbers") or [] if est.get("effect_reported") and str(n.get("value")) == str(est.get("effect_reported"))), None)
-                row_label = hit.get("label") if hit else None
+    for est, r in cited_order(ests):
+        panel, row_label, column, value = cell_of(kind, x, est, r)
         stats = [f"{lab} {est.get(k)}" for k, lab in (("n_ref", "ref n"), ("mean_ref", "ref mean"), ("sd_ref", "ref sd"), ("n_treat", "treat n"), ("mean_treat", "treat mean"), ("sd_treat", "treat sd"))
                  if est.get(k) is not None]
         z = estimands.get(est.get("estimand_id"))
@@ -398,11 +422,11 @@ def coder_check_flags(rid):
     return out
 
 
-def routed_file(rid, sp, em, heads, e, pages, routed_rows):
-    es, rec, m = sp["estimands"], sp["record"]["record"], sp["record"]
-    meta = base_meta(e, m)
-    meta["notes"] = None
-    lines = [f"{r['code']}: {r['detail']}" for r in routed_rows if r["record_id"] == rid and r["source"] != "info"]
+def collect_flags(rid, sp, heads, routed_rows):
+    """The flags of a paper in the routed order — the checks' fails and warns on headline estimates and fails on other main rows
+    (SOFT_CODES left out), the runs' disagreements, the criteria the record contradicts (routed.csv), the coders' flags from the
+    check corrections — each with group, estimate_id, kind, code, message, source, extracted and note."""
+    es, rec = sp["estimands"], sp["record"]["record"]
     by_est = contrast_rows(rec)
     estimands = {z.get("estimand_id"): z for z in es.get("estimands") or []}
     heads_ids = set(heads.get("headlines") or [])
@@ -422,17 +446,26 @@ def routed_file(rid, sp, em, heads, e, pages, routed_rows):
         if extracted is None and m_:
             extracted = m_.group(2)                               # the value sits on the reference row of the same estimate
         flags.append({"group": group_of(eid), "estimate_id": eid, "kind": kind, "code": code, "message": msg, "source": value_of(r.get("source")),
-                      "extracted": None if extracted is None else str(extracted), "verdict": None, "corrected_value": None, "note": None})
+                      "extracted": None if extracted is None else str(extracted), "note": None})
     for r in routed_rows:
         if r["record_id"] == rid and r["source"] == "criterion":
             flags.append({"group": "paper", "estimate_id": None, "kind": "criterion", "code": r["code"], "message": r["detail"], "source": "the record",
-                          "extracted": None, "verdict": None, "corrected_value": None, "note": None})
+                          "extracted": None, "note": None})
     for detail, eid, note in coder_check_flags(rid):
         flags.append({"group": group_of(eid) if eid else "paper", "estimate_id": eid, "kind": "coder_flag", "code": "coder_flag", "message": detail,
-                      "source": value_of((by_est.get(eid) or {}).get("source")) if eid else "the check workflow", "extracted": None, "verdict": None,
-                      "corrected_value": None, "note": note})
+                      "source": value_of((by_est.get(eid) or {}).get("source")) if eid else "the check workflow", "extracted": None, "note": note})
     order = {"criterion": 0, "coder_flag": 1, "check_fail": 2, "unstable": 3, "check_warn": 4}
     flags.sort(key=lambda f: (0 if f["group"] == "paper" else 1, f["group"], order.get(f["kind"], 9), str(f["estimate_id"]), str(f["code"])))
+    return flags
+
+
+def routed_file(rid, sp, em, heads, e, pages, routed_rows):
+    es, rec, m = sp["estimands"], sp["record"]["record"], sp["record"]
+    meta = base_meta(e, m)
+    meta["notes"] = None
+    lines = [f"{r['code']}: {r['detail']}" for r in routed_rows if r["record_id"] == rid and r["source"] != "info"]
+    by_est = contrast_rows(rec)
+    flags = [dict(f, verdict=None, corrected_value=None) for f in collect_flags(rid, sp, heads, routed_rows)]
     if len(flags) > ROUTED_CAP:
         lines.append(f"{len(flags) - ROUTED_CAP} further flags not listed (cap {ROUTED_CAP}; the rest in review.md)")
         flags = flags[:ROUTED_CAP]
@@ -459,6 +492,161 @@ def routed_file(rid, sp, em, heads, e, pages, routed_rows):
         ev(evidence, it["locate"], it["page"], "paper_metadata.evidence_items", f"item {len(items)} (table)", pages)
     meta["evidence_items"] = items
     return {"paper_metadata": meta, "review": review_entry(), "evidence": evidence, "source_pdf": f"{rid}.pdf"}
+
+
+# ------------------------------------------------------------------ the record's review fields (Metalens genai-work v4, 19 Nov 2026)
+_TRIAGE = None
+CRITERION_PATHS = {"C1_no_noai_reference": ("tasks[0].arms[0]", "tasks["), "C2_no_performance_outcome": ("tasks[0].outcomes", "tasks[0].results", "tasks["),
+                   "C4_not_identified": ("study.research_design", "study.identification_strategy", "study."),
+                   "C5_all_sizes_below_200": ("study.sample_size", "tasks[0].arms[0].n_arm", "tasks[")}   # what locates a criterion flag
+
+
+def _int(x):
+    try:
+        return int(x) if x not in (None, "") else None
+    except (TypeError, ValueError):
+        return None
+
+
+def routed_rows():
+    return list(csv.DictReader(R.ROUTED.open(encoding="utf-8"))) if R.ROUTED.exists() else []
+
+
+def triage_max(rid):
+    """The highest triage score among the paper's rows in labeling/split/triage.csv, or None when it has none."""
+    global _TRIAGE
+    if _TRIAGE is None:
+        _TRIAGE = {}
+        f = SPLIT / "triage.csv"
+        for r in (csv.DictReader(f.open(encoding="utf-8")) if f.exists() else []):
+            try:
+                v = float(r.get("score") or 0)
+            except ValueError:
+                continue
+            _TRIAGE[r["record_id"]] = max(_TRIAGE.get(r["record_id"], v), v)
+    return _TRIAGE.get(rid)
+
+
+def study_quote(m, prefixes):
+    """The record's first stored quote (record.json `quotes`) whose path starts with one of `prefixes`, else its first quote at
+    all: what locates a paper-level flag (a criterion, a coder's flag without an estimate) in the PDF."""
+    qs = [q for q in m.get("quotes") or [] if q.get("quote")]
+    for pre in prefixes:
+        for q in qs:
+            if str(q.get("path") or "").startswith(pre):
+                return q.get("quote"), q.get("page")
+    return (qs[0].get("quote"), qs[0].get("page")) if qs else (None, None)
+
+
+def pilot_fields(obj, rid, sp, pages):
+    """The review fields of the extraction contract v20 (Metalens genai-work v4: the three retired passes became review templates
+    over the record), set on an assisted-split import from the files the pipeline writes under labeling/split/<rid>/ — a port
+    of the three builders above, nothing newly computed:
+      tasks[].task_description, arms[].treatment   estimands.json, by id (the reference arm keeps its sentence too: the judgment
+                                                   template shows an arm as its label and this text)
+      outcomes[].composite_of                      composite_groups: the component measures' names
+      claims                                       claims.json's abstract sentences (kind "other" skipped), VERBATIM — the judgment
+                                                   template masks the digits itself — with kind "abstract" (the template shows only
+                                                   those rows) and the unit the headline rule matched (headlines.json), unmasked
+      exhibits                                     every table and figure of exhibits.json with n_cited from the estimates that
+                                                   resolve to it: the check task draws one per paper among n_cited > 0, seeded by the
+                                                   paper, in place of pick_exhibit and check_exhibits.csv
+      exhibit_cells                                one row per cited cell of every cited exhibit (not only a drawn one)
+      flags                                        collect_flags (the routed loop) with flag_id and page
+      routed, route_reasons, triage_score          routed.csv (source not info) and the paper's highest triage score
+    Claims, exhibits and flags carry one evidence row per row (the contract says evidence: row); the drawn exhibit's cells need
+    none. Each cited exhibit's transcription joins evidence_items bearing on both exhibit tables. No row carries _rid: Metalens
+    assigns the ids at ingest, and the coders' answers are keyed by them."""
+    d = SPLIT / rid
+    load = lambda name, default: json.loads((d / name).read_text(encoding="utf-8")) if (d / name).exists() else default   # noqa: E731
+    em, claims, heads = load("estimates.json", {"estimates": []}), load("claims.json", {}), load("headlines.json", {"units": [], "headlines": []})
+    es, rec, m = sp["estimands"], sp["record"]["record"], sp["record"]
+    meta, evidence = obj["paper_metadata"], obj["evidence"]
+    # the units' own words
+    desc = {t.get("task_id"): t.get("description") for t in es.get("tasks") or []}
+    arms2 = {a.get("arm_id"): a for a in es.get("arms") or []}
+    outs2 = {o.get("outcome_id"): o for o in es.get("outcomes") or []}
+    groups, _ = composite_groups(es)
+    measure_name = {o.get("outcome_id"): (o.get("measure") or o.get("outcome_id")) for o in es.get("outcomes") or []}
+    for i, t in enumerate(obj.get("tasks") or []):
+        t["task_description"] = desc.get(t.get("task_id"))
+        for j, a in enumerate(t.get("arms") or []):
+            a2 = arms2.get(a.get("arm_id")) or {}
+            a["treatment"] = a2.get("treatment")
+            if a["treatment"] and a2.get("check") in FOUND:                   # the value's own citation: the arm's pass-2 sentence
+                ev(evidence, a2.get("quote"), a2.get("page"), f"tasks[{i}].arms[{j}].treatment", "arm", pages)
+        for j, o in enumerate(t.get("outcomes") or []):
+            comps = [measure_name.get(c, c) for c in groups.get(o.get("outcome_id")) or []]
+            o["composite_of"] = comps or None                                  # an empty list would count as a value
+            o2 = outs2.get(o.get("outcome_id")) or {}
+            if comps and o2.get("check") in FOUND:
+                ev(evidence, o2.get("quote"), o2.get("page"), f"tasks[{i}].outcomes[{j}].composite_of", "outcome", pages)
+    # the abstract's sentences with the unit each was matched to
+    by_est = contrast_rows(rec)
+    task_name = {t_.get("task_id"): (t_.get("name") or t_.get("task_id")) for t_ in es.get("tasks") or []}
+    units = heads.get("units") or []
+    by_head = {u.get("headline"): u for u in units if u.get("headline")}
+    by_key = {(u.get("kind"), u.get("task"), u.get("arm"), u.get("vs_arm")): u for u in units}
+    rows = []
+    for s_ in claims.get("sentences") or []:
+        if s_.get("kind") == "other":                              # front-matter caught with the abstract
+            continue
+        ids = [str(i) for i in s_.get("estimate_ids") or []]
+        u = match_unit(ids, by_head, by_key, by_est)
+        cells = matched_unit(es, by_est, task_name, u) if u else {c: None for c in UNIT_COLS}
+        r = by_est.get(u.get("headline")) if u else None
+        k = len(rows)
+        rows.append({"claim_id": str(s_.get("id") or f"A{k + 1}"), "sentence": s_.get("text"), "page": _int(s_.get("page")), "kind": "abstract",
+                     "estimate_ids": ids, "estimand_id": value_of(r.get("estimand_id")) if r else None, **cells})
+        ev(evidence, s_.get("text"), s_.get("page"), f"paper_metadata.claims[{k}]", "sentence", pages)
+        for q, pg in (row_quotes(r) if r else []):
+            ev(evidence, q, pg, f"paper_metadata.claims[{k}]", "estimate", pages)
+    meta["claims"] = rows
+    # every exhibit, the cited ones with their cells and their transcription as an item
+    cited = cited_exhibits(sp, em)
+    estimands = {z.get("estimand_id"): z for z in es.get("estimands") or []}
+    items = list(meta.get("evidence_items") or [])
+    n_item = max((int(it.get("n") or 0) for it in items), default=0)
+    ex_rows, cell_rows = [], []
+    for kind in ("tables", "figures"):
+        for x in sp["exhibits"].get(kind) or []:
+            xid = x.get("id"); hit = cited.get(xid); panels = x.get("panels") or []
+            n_cells = sum(max(len(r_) - 1, 0) for p_ in panels for r_ in p_.get("rows") or []) if kind == "tables" else len(x.get("numbers") or [])
+            k = len(ex_rows)
+            ex_rows.append({"exhibit_id": xid, "kind": "table" if kind == "tables" else "figure", "page": _int(x.get("page")), "caption": x.get("caption"),
+                            "panels": [p_.get("panel") for p_ in panels if p_.get("panel")], "n_cells": n_cells, "n_cited": len(hit[2]) if hit else 0})
+            it = M.exhibit_item(x, kind)
+            ev(evidence, it["locate"], it["page"], f"paper_metadata.exhibits[{k}]", "exhibit", pages)
+            if not hit:
+                continue
+            n_item += 1
+            items.append({"n": n_item, "page": it["page"], "kind": "table", "text": it["text"], "note": it["note"], "bears_on": ["exhibits", "exhibit_cells"]})
+            ev(evidence, it["locate"], it["page"], "paper_metadata.evidence_items", f"item {n_item} (table)", pages)
+            for est, r in cited_order(hit[2]):
+                panel, row_label, column, value = cell_of(kind, x, est, r)
+                z = estimands.get(est.get("estimand_id"))
+                cell_rows.append({"exhibit_id": xid, "panel": panel, "row_label": row_label, "column": column, "value_as_printed": value,
+                                  "se_as_printed": est.get("se_cell_as_printed"), "is_se": False, "arm_stats": False,
+                                  "estimate_id": est.get("estimate_id"), "estimand_id": est.get("estimand_id"),
+                                  "estimand_text": unit_text(es, z) if z else None, "role": "contrast"})
+    meta["exhibits"], meta["exhibit_cells"], meta["evidence_items"] = ex_rows, cell_rows, items
+    # the flags, the routing and the triage
+    rr = routed_rows()
+    reasons = sorted({r["code"] for r in rr if r["record_id"] == rid and r["source"] != "info"})
+    flags = []
+    for k, f in enumerate(collect_flags(rid, sp, heads, rr)):
+        est = by_est.get(f["estimate_id"]) if f["estimate_id"] else None
+        quotes = [(q, pg) for q, pg in (row_quotes(est) if est else []) if q]
+        if not quotes:
+            q, pg = study_quote(m, CRITERION_PATHS.get(f["code"]) or ("study.",))
+            quotes = [(q, pg)] if q else []
+        flags.append({"flag_id": f"F{k + 1}", "group": f["group"], "estimate_id": f["estimate_id"], "kind": f["kind"], "code": f["code"],
+                      "message": f["message"] + (f" — {f['note']}" if f.get("note") else ""), "source": f["source"], "extracted": f["extracted"],
+                      "page": actual_page(quotes[0][0], _int(quotes[0][1]) or 0, pages) if quotes else None})
+        for q, pg in quotes:
+            ev(evidence, q, pg, f"paper_metadata.flags[{k}]", "estimate" if est else "study", pages)
+    meta["flags"], meta["routed"], meta["route_reasons"], meta["triage_score"] = flags, bool(reasons), reasons, triage_max(rid)
+    return obj
 
 
 # ------------------------------------------------------------------ writing
