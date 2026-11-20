@@ -16,14 +16,15 @@
     html.gated body > :not(.gate) { visibility: hidden }
     .gate { position: fixed; inset: 0; z-index: 50; background: var(--band, #c1e2ff); display: grid; place-items: center;
       padding: 24px max(16px, env(safe-area-inset-right, 0px)) 24px max(16px, env(safe-area-inset-left, 0px)); font-family: var(--sans, sans-serif); }
-    .gate form { background: var(--paper, #fff); border: 1px solid var(--line, #dadce0); border-radius: 12px; padding: 28px 28px 24px; width: min(100%, 400px); display: grid; gap: 12px; }
-    .gate h1 { font-family: var(--serif, serif); font-weight: 400; font-size: 24px; line-height: 1.2; margin: 0; }
-    .gate p { margin: 0; color: var(--muted, #5f6368); font-size: 13.5px; line-height: 1.5; }
-    .gate input[type="password"] { font: inherit; padding: 9px 11px; border: 1px solid var(--line, #dadce0); border-radius: 8px; width: 100%; box-sizing: border-box; }
-    .gate label.gate-ack { display: flex; align-items: flex-start; gap: 9px; font-size: 13px; line-height: 1.45; color: var(--ink, #202124); cursor: pointer; }
-    .gate input[type="checkbox"] { margin: 2px 0 0; width: 15px; height: 15px; flex: 0 0 auto; accent-color: var(--ink, #202124); cursor: pointer; }
-    .gate button { font: inherit; padding: 8px 16px; border-radius: 999px; border: 1px solid var(--stroke, #4a4a4a); background: var(--paper, #fff); cursor: pointer; justify-self: start; }
-    .gate .gate-err { color: #b3261e; font-size: 13px; min-height: 1.2em; }`;
+    .gate form { background: var(--paper, #fff); border: 1px solid var(--line, #dadce0); border-radius: 12px; padding: 36px 36px 30px; width: min(100%, 480px); display: grid; gap: 15px; }
+    .gate h1 { font-family: var(--serif, serif); font-weight: 400; font-size: 32px; line-height: 1.15; margin: 0; max-width: none; color: var(--ink, #1f1f1f); }
+    .gate .gate-sub { font-family: var(--serif, serif); font-size: 17px; line-height: 1.3; color: var(--muted, #5f6368); margin: -8px 0 2px; }
+    .gate p { margin: 0; color: var(--muted, #5f6368); font-size: 15px; line-height: 1.5; }
+    .gate input[type="password"] { font: inherit; font-size: 15px; padding: 11px 13px; border: 1px solid var(--line, #dadce0); border-radius: 8px; width: 100%; box-sizing: border-box; }
+    .gate label.gate-ack { display: flex; align-items: flex-start; gap: 10px; font-size: 14.5px; line-height: 1.45; color: var(--ink, #1f1f1f); cursor: pointer; }
+    .gate input[type="checkbox"] { margin: 3px 0 0; width: 16px; height: 16px; flex: 0 0 auto; accent-color: var(--ink, #1f1f1f); cursor: pointer; }
+    .gate button { font: inherit; font-size: 15px; padding: 9px 20px; border-radius: 999px; border: 1px solid var(--stroke, #4a4a4a); background: var(--paper, #fff); color: var(--ink, #1f1f1f); cursor: pointer; justify-self: start; }
+    .gate .gate-err { color: #b3261e; font-size: 14px; min-height: 1.2em; }`;
   document.head.appendChild(css);
   async function sha256(s) {
     const b = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s));
@@ -31,9 +32,10 @@
   }
   document.addEventListener("DOMContentLoaded", () => {
     const g = document.createElement("div"); g.className = "gate";
-    g.innerHTML = `<form><h1>Observatory on AI and work</h1><p>This is an early preview of our living review, shared with colleagues for feedback while the results are still being verified. Enter the password you were given to take a look.</p>
+    g.innerHTML = `<form><h1>Generative AI at Work</h1><div class="gate-sub">A Live Research Observatory</div>
+      <p>An early preview shared for feedback while results are still being verified. Enter the password to continue.</p>
       <input type="password" autocomplete="current-password" aria-label="Password" placeholder="Password">
-      <label class="gate-ack"><input type="checkbox"><span>I understand this is preliminary, unpublished work and agree not to share it further.</span></label>
+      <label class="gate-ack"><input type="checkbox"><span>I understand this is preliminary work and agree not to share it further.</span></label>
       <div class="gate-err" aria-live="polite"></div><button type="submit">Open</button></form>`;
     document.body.appendChild(g);
     const form = g.querySelector("form"), input = g.querySelector('input[type="password"]'), ack = g.querySelector('input[type="checkbox"]'), err = g.querySelector(".gate-err");
