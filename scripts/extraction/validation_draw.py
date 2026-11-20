@@ -29,7 +29,7 @@ COLS = ["record_id", "workflow", "coders", "batch", "seed", "title"]
 SEED = "validation-draw"
 
 
-SAME_PAPER = {"0c76071b5bb3"}            # the SSRN copy of a paper included under another id (scripts/dashboard/build.py)
+from .same_study import DUPLICATES as SAME_PAPER   # other reports of a study included under another id (scripts/extraction/same_study.py)
 
 
 def included():

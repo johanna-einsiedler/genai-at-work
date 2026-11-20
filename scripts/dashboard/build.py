@@ -43,7 +43,7 @@ DESCRIPTION = ("Work experiments on generative AI: tasks, arms, outcomes and eve
                "the included papers, extracted in four passes and checked against the PDF; verification by the coders in progress.")
 KEYWORDS = ["generative AI", "work", "productivity", "experiments", "systematic review", "living review"]
 AUTHORS = "Johanna Einsiedler, Ole Teutloff"
-SAME_PAPER = {"0c76071b5bb3"}                                  # the SSRN copy of cdac0b88059a (NBER): the engine keeps the copy imported first
+from ..extraction.same_study import DUPLICATES as SAME_PAPER   # other reports of a study included under another id (the NBER and SSRN copies of the QJE article)
 STUDY_FIELDS = ("scale", "research_design", "identification_strategy", "experimental_design", "unit_of_analysis", "data_source",
                 "period_start_year", "period_start_month", "period_end_year", "period_end_month", "sample_size",
                 "preregistered", "incentivized", "vendor_affiliated", "focus_topic", "focus_topic_secondary", "focus_dimension", "study_notes")

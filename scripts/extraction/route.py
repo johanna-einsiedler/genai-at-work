@@ -30,6 +30,7 @@ if __package__ in (None, ""):
     __package__ = "scripts.extraction"
 
 from .checks import value_of  # noqa: E402
+from .same_study import DUPLICATES  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 SPLIT = ROOT / "labeling" / "split"
@@ -108,7 +109,7 @@ def routing(threshold=THRESHOLD, rids=None):
     tri, flags = triage_rows(threshold), coder_flags()
     for d in sorted(SPLIT.iterdir()):
         rid = d.name
-        if rids and rid not in rids or not (d / "record.json").exists():
+        if rids and rid not in rids or not (d / "record.json").exists() or rid in DUPLICATES:   # another report of a study included under another id
             continue
         rec = json.loads((d / "record.json").read_text(encoding="utf-8"))["record"]
         es = json.loads((d / "estimands.json").read_text(encoding="utf-8")) if (d / "estimands.json").exists() else None
