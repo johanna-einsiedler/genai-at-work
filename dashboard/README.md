@@ -11,16 +11,20 @@ the figure. The page fetches, so it needs an http server:
 
 ## What it shows
 
-`index.html`
-1. Overview: the counts in one line and the papers over time, one bar per publication month,
-   segmented by task type, research design, AI role or sample.
-2. What the evidence covers: tasks × AI role, who did the tasks, their expertise.
-3. Effects on performance in two panels — % change against the reference arm and standardised
+`index.html`: a short introduction, an overview (studies, years, tasks and estimates, counted from
+the release; a description of the studies; links to About and Methods), then the papers by task,
+research design, AI role or participants. "All papers" shows one bar per category; "Papers over
+time" shows all papers per publication year, then one small panel per category with at least
+`MIN` (5) papers, the smaller categories named in a note. A short interpretation follows either view.
+
+`analysis.html`
+1. What the evidence covers: tasks × AI role, who did the tasks, their expertise.
+2. Effects on performance in two panels — % change against the reference arm and standardised
    differences — one dot per estimate by outcome kind; main estimates large, the rest small,
    unverified rows with a dashed outline. Nothing is pooled across units or papers.
-4. Who benefits: the estimates reported for a part of the sample. (The spread of gains across
+3. Who benefits: the estimates reported for a part of the sample. (The spread of gains across
    a paper's subgroups, `drawSpread` in effects.js, is switched off for now.)
-5. Methods and status, the citation from `release.json`.
+4. Methods and status, the citation from `release.json`.
 
 `papers.html`: the index of studies — every study listed under each task type it covers, then
 per study its design facts (the paper-level fields from the sidecar) and the link to its page.
@@ -46,8 +50,8 @@ better); `scripts/dashboard/check.py` recomputes them in Python and prints the c
 
 ## Pages (1 Nov 2026)
 
-`index.html` is the landing page: the status line and the time-saved chart (one headline estimate per
-study and task), with links on. `analysis.html` holds everything else over the release: what the evidence covers (free terms folded into "other"),
+`index.html` is the landing page: an introduction, the status line, the overview figures and paper
+counts in total or over time, with links on. `analysis.html` holds everything else over the release: what the evidence covers (free terms folded into "other"),
 the effects in percent (the standardised panel is switched off: too few estimates carry one) and the
 subgroups. `papers.html` lists the studies, `papers/<rid>.html` is one study, `about.html` and
 `methods.html` are static prose (minimal for now). Every page shares the navigation and the password curtain.

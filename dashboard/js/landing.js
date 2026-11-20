@@ -11,10 +11,24 @@ async function main() {
   const { cred, rel, ds, dsUrl } = statusLine(ctx);
   $("#status").innerHTML = `<span class="badge ${esc(cred.tier || "")}">${esc(cred.label || "extracted by a model")}</span>
     <span>release v${rel.number}${rel.created_at ? ` · ${esc(day(rel.created_at))}` : ""} · ${meta.n_papers} papers</span>
-    ${dsUrl ? `<a href="${esc(dsUrl)}">the dataset on Metalens</a>` : `<span>cut from the model's records, before the coders' verification</span>`}`;
+    ${dsUrl ? `<a href="${esc(dsUrl)}">the dataset on Metalens</a>` : ""}`;
+  overview(ctx);
   const tips = createTips({ release, panel: "#home-panel" });
   drawTimelineBars($("#home-timeline"), model, { tables, labelOf, studies: ctx.studies, tips });
   $("#foot").innerHTML = `Built on release v${rel.number} of “${esc(ds.title || ctx.cfg.release)}” (sha256 ${esc((rel.content_sha || "").slice(0, 12))}) with D3 and the Metalens dev kit. Part of <a href="https://metalens.tech">metalens</a>.`;
+}
+
+// The overview tiles: every number comes from the release, as the chart below it does.
+function overview({ model, counts }) {
+  const years = model.papers.map((p) => +String(p.year || p.date || "").slice(0, 4)).filter(Boolean);
+  const fmt = (n) => n.toLocaleString("en-GB");
+  const stats = {
+    studies: fmt(model.papers.length),
+    years: years.length ? (Math.min(...years) === Math.max(...years) ? String(years[0]) : `${Math.min(...years)}–${Math.max(...years)}`) : "–",
+    tasks: fmt(model.papers.reduce((s, p) => s + p.tasks.length, 0)),
+    estimates: fmt(counts.rows - (counts.reference || 0)),
+  };
+  for (const [k, v] of Object.entries(stats)) { const el = document.querySelector(`[data-stat="${k}"]`); if (el) el.textContent = v; }
 }
 
 main().catch((e) => { console.error(e); $("#status").innerHTML = `<span class="err">Could not load the release: ${esc(e.message)}.</span>`; });

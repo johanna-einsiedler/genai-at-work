@@ -20,7 +20,7 @@ async function main() {
 
   $("#status").innerHTML = `<span class="badge ${esc(cred.tier || "")}">${esc(cred.label || "extracted by a model")}</span>
     <span>release v${rel.number}${rel.created_at ? ` · ${esc(day(rel.created_at))}` : ""} · ${meta.n_papers} papers</span>
-    ${dsUrl ? `<a href="${esc(dsUrl)}">the dataset on Metalens</a>` : `<span>cut from the model's records on a local Metalens, before the coders' verification</span>`}
+    ${dsUrl ? `<a href="${esc(dsUrl)}">the dataset on Metalens</a>` : ""}
     <span class="mono">${esc((rel.content_sha || "").slice(0, 10))}</span>`;
 
   // the view under the active filters: a contrast row passes when every filtered field matches
