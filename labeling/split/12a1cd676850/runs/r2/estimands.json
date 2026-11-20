@@ -1,22 +1,14 @@
 {
  "tasks": [
   {
-   "quote": "In the survey, respondents completed a short survey that included an open-ended task: they read a brief article and then wrote a short summary in their own words.",
-   "page": 11,
+   "quote": "-ended task. They read one of seven short articles, each assigned at random, and then wrote a brief summary of the article and a short headline",
+   "page": 29,
    "task_id": "T1",
-   "name": "Human respondent summary task",
-   "description": "Participants read a short article and wrote a brief summary in their own words, followed by a comprehension question.",
-   "sample": "Participants recruited through CloudResearch Connect",
-   "check": "page"
-  },
-  {
-   "quote": "we administered the same instrument to a scripted browser-based agent using gpt-4o-mini and, separately, the open-weight Qwen3 4B model",
-   "page": 14,
-   "task_id": "T2",
-   "name": "Synthetic AI agent summary task",
-   "description": "Browser-based AI agents completed the same survey instrument and summary task as human respondents to benchmark fully automated responding.",
-   "sample": "Scripted browser-based agents using language models",
-   "check": "page"
+   "name": "Summary task",
+   "description": "Participants read a short article, wrote a brief summary and a headline, and then answered a comprehension question about the article.",
+   "sample": "1,718 human participants recruited through CloudResearch Connect and synthetic browser-based AI agents",
+   "model_quote": "Participants read one of seven short articles, each assigned at random, and then wrote a brief summary of the article and a short headline.",
+   "check": "snapped"
   }
  ],
  "arms": [
@@ -25,19 +17,18 @@
    "page": 11,
    "arm_id": "C",
    "task_ids": [
-    "T1",
-    "T2"
+    "T1"
    ],
-   "label": "Control",
+   "label": "Baseline Control",
    "is_reference": true,
    "control_type": "no_ai_concurrent",
    "treatment": "Instructed not to use external AI tools",
    "sample": "Human respondents",
    "n": 428,
    "n_quote": "respondents assigned to the blocked-AI control condition (n=428)",
-   "n_page": 12,
+   "n_page": 11,
    "check": "page",
-   "n_check": "page"
+   "n_check": "other_page"
   },
   {
    "quote": "In the treatment condition, respondents were informed that an AI writing assistant was available and that its use was entirely optional.",
@@ -53,284 +44,271 @@
    "sample": "Human respondents",
    "n": 436,
    "n_quote": "respondents assigned to the standard AI-access condition (n=436)",
-   "n_page": 12,
+   "n_page": 11,
    "check": "page",
-   "n_check": "page"
+   "n_check": "other_page"
   },
   {
-   "quote": "two additional treatment arms that varied the framing and perceived quality of the AI tool.",
-   "page": 12,
+   "quote": "a long-term automation framing condition (n = 416)",
+   "page": 11,
    "arm_id": "T2",
-   "task_ids": [
-    "T1"
-   ],
-   "label": "AI assistance (low quality)",
-   "is_reference": false,
-   "control_type": null,
-   "treatment": "Provided with an embedded AI writing assistant that produced low quality summaries",
-   "sample": "Human respondents",
-   "n": 438,
-   "n_quote": "a low-quality AI condition (n = 438)",
-   "n_page": 12,
-   "check": "page",
-   "n_check": "elsewhere"
-  },
-  {
-   "quote": "two additional treatment arms that varied the framing and perceived quality of the AI tool.",
-   "page": 12,
-   "arm_id": "T3",
    "task_ids": [
     "T1"
    ],
    "label": "AI assistance + employer intent",
    "is_reference": false,
    "control_type": null,
-   "treatment": "Provided with AI assistance framed with long-term automation employer intent",
+   "treatment": "Provided with an optional embedded AI writing assistant with a long-term automation framing",
    "sample": "Human respondents",
    "n": 416,
    "n_quote": "a long-term automation framing condition (n = 416)",
-   "n_page": 12,
-   "check": "page",
+   "n_page": 11,
+   "check": "elsewhere",
+   "n_check": "elsewhere"
+  },
+  {
+   "quote": "and a low-quality AI condition (n = 438).",
+   "page": 11,
+   "arm_id": "T3",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "AI assistance (low quality)",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Provided with an optional embedded AI writing assistant presented as low quality",
+   "sample": "Human respondents",
+   "n": 438,
+   "n_quote": "and a low-quality AI condition (n = 438).",
+   "n_page": 11,
+   "check": "elsewhere",
+   "n_check": "elsewhere"
+  },
+  {
+   "quote": "Actual use is defined as submitting at least one nonempty message to the study-provided chatbot.",
+   "page": 13,
+   "arm_id": "T4",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Actual AI users",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Submitted at least one nonempty message to the provided chatbot",
+   "sample": "Human respondents assigned to standard AI assistance",
+   "n": 294,
+   "n_quote": "Among the 436 final-analysis respondents assigned AI access, 294 (67.4%) used the chatbot",
+   "n_page": 29,
+   "check": "other_page",
    "n_check": "elsewhere"
   },
   {
    "quote": "we administered the same instrument to a scripted browser-based agent using gpt-4o-mini",
-   "page": 14,
-   "arm_id": "T4",
+   "page": 13,
+   "arm_id": "T5",
    "task_ids": [
-    "T2"
+    "T1"
    ],
    "label": "AI agent (GPT)",
    "is_reference": false,
    "control_type": null,
-   "treatment": "Fully automated survey completion using a browser-based agent driven by GPT-4o-mini",
-   "sample": "Scripted browser-based agents",
+   "treatment": "Survey completed autonomously by a browser-based agent using gpt-4o-mini",
+   "sample": "Synthetic AI agent",
    "n": 406,
-   "n_quote": "406 have valid generated summaries and enter the agent analyses",
-   "n_page": 19,
-   "check": "page",
+   "n_quote": "The AI-agent comparison uses N = 834 observations (406 valid AI agents and 428 controls).",
+   "n_page": 43,
+   "check": "other_page",
    "n_check": "elsewhere"
   },
   {
    "quote": "we repeated the data collection using the open-weight Qwen3-4B-Instruct-2507-4bit model",
-   "page": 46,
-   "arm_id": "T5",
+   "page": 45,
+   "arm_id": "T6",
    "task_ids": [
-    "T2"
+    "T1"
    ],
-   "label": "Qwen AI agent",
+   "label": "AI agent (Qwen)",
    "is_reference": false,
    "control_type": null,
-   "treatment": "Fully automated survey completion using a browser-based agent driven by Qwen3 4B",
-   "sample": "Scripted browser-based agents",
+   "treatment": "Survey completed autonomously by a browser-based agent using the Qwen3-4B model",
+   "sample": "Synthetic AI agent",
    "n": 553,
    "n_quote": "This leaves 553 substantive Qwen-agent responses",
-   "n_page": 46,
+   "n_page": 45,
    "check": "elsewhere",
    "n_check": "elsewhere"
   }
  ],
  "outcomes": [
   {
-   "quote": "Task submission was 87.2% in the control group and 90.4% in the standard AI-assistance group.",
+   "quote": "The four-arm test for submission of a written response is marginal at the 1",
    "page": 26,
-   "outcome_id": "o_sub_resp",
+   "outcome_id": "O1",
    "measure": "Submitted written response",
    "unit": "percentage points",
-   "direction": "up",
-   "how_measured": "Survey completion log recording presence of text",
+   "direction": "neutral",
+   "how_measured": "Recorded retention stage in survey platform",
    "finding_type": "other",
    "measure_kind": null,
    "outcome_class": "behaviour",
    "measured_on": "worker",
-   "finding_type_proposed": "survey_retention",
+   "finding_type_proposed": "retention",
    "measure_kind_proposed": null,
-   "check": "page"
+   "model_quote": "The four-arm test for submission of a written response is marginal at the 10% level",
+   "check": "snapped"
   },
   {
-   "quote": "Final completion rates were 85.8% and 87.2%, respectively.",
-   "page": 26,
-   "outcome_id": "o_fin_comp",
+   "quote": "The corresponding test for final survey completion is also not statistically significant",
+   "page": 27,
+   "outcome_id": "O2",
    "measure": "Final survey completion",
    "unit": "percentage points",
-   "direction": "up",
-   "how_measured": "Survey completion log tracking final submission",
+   "direction": "neutral",
+   "how_measured": "Recorded retention stage in survey platform",
    "finding_type": "other",
    "measure_kind": null,
    "outcome_class": "behaviour",
    "measured_on": "worker",
-   "finding_type_proposed": "survey_retention",
+   "finding_type_proposed": "retention",
    "measure_kind_proposed": null,
    "check": "page"
   },
   {
    "quote": "Among respondents who submitted text, the AI-assistance group was 1.9 percentage points less likely to complete the remaining survey",
    "page": 27,
-   "outcome_id": "o_fin_comp_text",
+   "outcome_id": "O3",
    "measure": "Final completion among text submitters",
    "unit": "percentage points",
-   "direction": "up",
-   "how_measured": "Survey completion log conditional on text submission",
+   "direction": "neutral",
+   "how_measured": "Recorded retention stage in survey platform",
    "finding_type": "other",
    "measure_kind": null,
    "outcome_class": "behaviour",
    "measured_on": "worker",
-   "finding_type_proposed": "survey_retention",
+   "finding_type_proposed": "retention",
    "measure_kind_proposed": null,
    "check": "page"
   },
   {
-   "quote": "A respondent is classified as an AI user if they submitted at least one nonempty message to the study-provided chatbot.",
-   "page": 28,
-   "outcome_id": "o_chat_users",
-   "measure": "Chat users / Use rate",
-   "unit": "%",
-   "direction": "up",
-   "how_measured": "Interaction log tracking nonempty messages to chatbot",
-   "finding_type": "adoption_usage",
-   "measure_kind": null,
-   "outcome_class": "behaviour",
-   "measured_on": "worker",
-   "finding_type_proposed": null,
-   "measure_kind_proposed": null,
-   "check": "page"
-  },
-  {
-   "quote": "Among users, respondents submitted approximately 2.4–2.8 messages on average.",
-   "page": 28,
-   "outcome_id": "o_mean_msg",
-   "measure": "Mean messages (users)",
-   "unit": "count",
-   "direction": "up",
-   "how_measured": "Interaction log tracking messages to chatbot",
-   "finding_type": "adoption_usage",
-   "measure_kind": null,
-   "outcome_class": "behaviour",
-   "measured_on": "worker",
-   "finding_type_proposed": null,
-   "measure_kind_proposed": null,
-   "check": "page"
-  },
-  {
-   "quote": "The behavioral measures draw on response-process paradata, including keystrokes, revisions, paste activity, and task timing.",
-   "page": 3,
-   "outcome_id": "o_words",
-   "measure": "Words",
-   "unit": "Standardized count",
+   "quote": "Keystroke–Character Ratio: Ratio of total key presses to final characters (keystrokes/characters)",
+   "page": 17,
+   "outcome_id": "O4",
+   "measure": "Keystroke / char ratio",
+   "unit": "ratio",
    "direction": "neutral",
-   "how_measured": "Word count of the final submitted summary",
-   "finding_type": "productivity_time",
-   "measure_kind": "output_count",
+   "how_measured": "Derived from the parsed keystroke log recorded by custom JavaScript",
+   "finding_type": "other",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "finding_type_proposed": "keystroke to character ratio",
+   "measure_kind_proposed": null,
+   "check": "elsewhere"
+  },
+  {
+   "quote": "deletion rate are constructed as shown in Figure A.6.",
+   "page": 10,
+   "outcome_id": "O5",
+   "measure": "Deletion rate",
+   "unit": "rate",
+   "direction": "neutral",
+   "how_measured": "Calculated from keystroke log as excess keystrokes over character count divided by total keystrokes",
+   "finding_type": "other",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "finding_type_proposed": "revision intensity",
+   "measure_kind_proposed": null,
+   "check": "elsewhere"
+  },
+  {
+   "quote": "Paste Event: Binary indicator denoting whether a paste action (Ctrl/Command+V) occurred during text entry.",
+   "page": 17,
+   "outcome_id": "O6",
+   "measure": "Paste detected",
+   "unit": "binary indicator",
+   "direction": "neutral",
+   "how_measured": "Captured by custom JavaScript keydown event listeners",
+   "finding_type": "other",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "finding_type_proposed": "paste events",
+   "measure_kind_proposed": null,
+   "check": "elsewhere"
+  },
+  {
+   "quote": "Character Count: Total number of characters in the final submitted response.",
+   "page": 17,
+   "outcome_id": "O7",
+   "measure": "Words",
+   "unit": "word count",
+   "direction": "neutral",
+   "how_measured": "Calculated from the final submitted text string",
+   "finding_type": "other",
+   "measure_kind": "other",
    "outcome_class": "performance",
    "measured_on": "output",
-   "finding_type_proposed": null,
-   "measure_kind_proposed": null,
-   "check": "page"
+   "finding_type_proposed": "output length",
+   "measure_kind_proposed": "word count",
+   "check": "elsewhere"
   },
   {
-   "quote": "The behavioral measures draw on response-process paradata, including keystrokes, revisions, paste activity, and task timing.",
-   "page": 3,
-   "outcome_id": "o_sec_word",
+   "quote": "Seconds per word is then computed from task time and final word count, as shown in Figure A.7.",
+   "page": 10,
+   "outcome_id": "O8",
    "measure": "Seconds per word",
-   "unit": "Standardized seconds",
+   "unit": "seconds",
    "direction": "down",
-   "how_measured": "Task time divided by final word count",
+   "how_measured": "Calculated by dividing total task time by word count",
    "finding_type": "productivity_time",
    "measure_kind": "duration",
    "outcome_class": "performance",
    "measured_on": "worker",
    "finding_type_proposed": null,
    "measure_kind_proposed": null,
-   "check": "page"
+   "check": "elsewhere"
   },
   {
-   "quote": "The behavioral measures draw on response-process paradata, including keystrokes, revisions, paste activity, and task timing.",
-   "page": 3,
-   "outcome_id": "o_key_char",
-   "measure": "Keystroke / char ratio",
-   "unit": "Standardized ratio",
-   "direction": "neutral",
-   "how_measured": "Ratio of total key presses to final characters",
-   "finding_type": "other",
-   "measure_kind": null,
-   "outcome_class": "behaviour",
-   "measured_on": "worker",
-   "finding_type_proposed": "keystroke_dynamics",
-   "measure_kind_proposed": null,
-   "check": "page"
-  },
-  {
-   "quote": "The behavioral measures draw on response-process paradata, including keystrokes, revisions, paste activity, and task timing.",
-   "page": 3,
-   "outcome_id": "o_del_rate",
-   "measure": "Deletion rate",
-   "unit": "Standardized rate",
-   "direction": "neutral",
-   "how_measured": "Derived from parsed keystroke log measuring deletion keys",
-   "finding_type": "other",
-   "measure_kind": null,
-   "outcome_class": "behaviour",
-   "measured_on": "worker",
-   "finding_type_proposed": "keystroke_dynamics",
-   "measure_kind_proposed": null,
-   "check": "page"
-  },
-  {
-   "quote": "The behavioral measures draw on response-process paradata, including keystrokes, revisions, paste activity, and task timing.",
-   "page": 3,
-   "outcome_id": "o_paste",
-   "measure": "Paste detected",
-   "unit": "Standardized flag",
-   "direction": "neutral",
-   "how_measured": "Indicator denoting whether a paste action occurred",
-   "finding_type": "other",
-   "measure_kind": null,
-   "outcome_class": "behaviour",
-   "measured_on": "worker",
-   "finding_type_proposed": "keystroke_dynamics",
-   "measure_kind_proposed": null,
-   "check": "page"
-  },
-  {
-   "quote": "The behavioral measures draw on response-process paradata, including keystrokes, revisions, paste activity, and task timing.",
-   "page": 3,
-   "outcome_id": "o_cut",
+   "quote": "cut detection, delete counts, and longest delete runs are derived from the parsed keystroke log as shown in Figure A.5.",
+   "page": 10,
+   "outcome_id": "O9",
    "measure": "Cut detected",
-   "unit": "Standardized flag",
+   "unit": "binary indicator",
    "direction": "neutral",
-   "how_measured": "Indicator denoting whether a cut action occurred",
+   "how_measured": "Captured by custom JavaScript checking key modifiers",
    "finding_type": "other",
    "measure_kind": null,
    "outcome_class": "behaviour",
    "measured_on": "worker",
-   "finding_type_proposed": "keystroke_dynamics",
+   "finding_type_proposed": "cut events",
    "measure_kind_proposed": null,
-   "check": "page"
+   "check": "elsewhere"
   },
   {
-   "quote": "The AI signature category measures how closely a respondent’s answer resembles benchmark AI output for the same prompt.",
-   "page": 7,
-   "outcome_id": "o_sim_ai",
+   "quote": "Cosine Similarity to AI Answer: Semantic similarity between the participant’s response and a topic-specific reference summary",
+   "page": 18,
+   "outcome_id": "O10",
    "measure": "Similarity to AI baseline",
-   "unit": "Standardized cosine similarity",
+   "unit": "cosine similarity",
    "direction": "neutral",
-   "how_measured": "Semantic similarity between response and AI benchmark embeddings",
+   "how_measured": "Calculated using sentence-transformers/all-MiniLM-L6-v2 embeddings compared to a model-generated benchmark",
    "finding_type": "other",
    "measure_kind": "other",
    "outcome_class": "performance",
    "measured_on": "output",
-   "finding_type_proposed": "ai_similarity",
-   "measure_kind_proposed": "cosine_similarity",
-   "check": "other_page"
+   "finding_type_proposed": "AI similarity",
+   "measure_kind_proposed": "cosine similarity",
+   "check": "elsewhere"
   },
   {
-   "quote": "We then assess the apparent quality of the final response—including its clarity, accuracy, and presence of typographical errors",
-   "page": 7,
-   "outcome_id": "o_typos",
+   "quote": "Typos flag indicates whether evaluators identified typos.",
+   "page": 13,
+   "outcome_id": "O11",
    "measure": "Typos flag",
-   "unit": "Standardized flag",
+   "unit": "binary indicator",
    "direction": "down",
-   "how_measured": "Evaluator identified typos via LLM judge",
+   "how_measured": "Flagged by gpt-4o-mini as an LLM judge based on spelling and grammar pass",
    "finding_type": "productivity_quality",
    "measure_kind": "error_count",
    "outcome_class": "performance",
@@ -340,160 +318,160 @@
    "check": "other_page"
   },
   {
-   "quote": "peer originality, defined as the cosine distance—one minus cosine similarity—between each response’s embedding and the centroid of the embeddings for eligible responses.",
-   "page": 8,
-   "outcome_id": "o_peer_orig",
+   "quote": "Peer Originality: Embedding distance between a participant’s summary and the centroid of all summaries written about the same article",
+   "page": 18,
+   "outcome_id": "O12",
    "measure": "Peer originality",
-   "unit": "Standardized cosine distance",
+   "unit": "cosine distance",
    "direction": "up",
-   "how_measured": "Embedding distance between response and centroid of peer summaries",
+   "how_measured": "Calculated as topic-standardized cosine distance to the peer centroid in the embedding space",
    "finding_type": "performance_dispersion",
    "measure_kind": "dispersion",
    "outcome_class": "performance",
    "measured_on": "output",
    "finding_type_proposed": null,
    "measure_kind_proposed": null,
-   "check": "other_page",
+   "check": "elsewhere",
    "finding_type_model": "output_diversity"
   },
   {
-   "quote": "These originality components are aggregated into a composite Creativity Index after topic-specific standardization.",
-   "page": 39,
-   "outcome_id": "o_creativity",
+   "quote": "The index combines novelty relative to the AI benchmark, article faithfulness, title-summary alignment, lexical diversity, n-gram novelty, and peer originality",
+   "page": 15,
+   "outcome_id": "O13",
    "measure": "Creativity index",
-   "unit": "Standardized index",
+   "unit": "standardized index",
    "direction": "up",
-   "how_measured": "Composite score aggregating novelty, faithfulness, lexical diversity, etc.",
+   "how_measured": "Composite index of novelty, faithfulness, alignment, lexical diversity, and peer originality",
    "finding_type": "productivity_quality",
    "measure_kind": "rating",
    "outcome_class": "performance",
    "measured_on": "output",
    "finding_type_proposed": null,
    "measure_kind_proposed": null,
-   "check": "other_page"
+   "check": "elsewhere"
   },
   {
-   "quote": "Measures such as the type-token ratio, Yule’s K, and n-gram novelty capture how varied or formulaic the writing is.",
-   "page": 8,
-   "outcome_id": "o_ttr",
-   "measure": "Lexical TTR",
-   "unit": "Standardized ratio",
-   "direction": "up",
-   "how_measured": "Type-token ratio calculated from text",
-   "finding_type": "output_diversity",
-   "measure_kind": "other",
-   "outcome_class": "performance",
-   "measured_on": "output",
-   "finding_type_proposed": null,
-   "measure_kind_proposed": "lexical_diversity",
-   "check": "other_page"
-  },
-  {
-   "quote": "Measures such as the type-token ratio, Yule’s K, and n-gram novelty capture how varied or formulaic the writing is.",
-   "page": 8,
-   "outcome_id": "o_yules_k",
+   "quote": "Lexical Diversity: Vocabulary richness estimated via the type–token ratio (TTR) and Yule’s K statistic.",
+   "page": 18,
+   "outcome_id": "O14",
    "measure": "Lexical Yule's K",
-   "unit": "Standardized statistic",
-   "direction": "down",
-   "how_measured": "Yule's K statistic calculated from text",
+   "unit": "statistic",
+   "direction": "neutral",
+   "how_measured": "Calculated from word token frequencies in the submitted text",
    "finding_type": "output_diversity",
    "measure_kind": "other",
    "outcome_class": "performance",
    "measured_on": "output",
    "finding_type_proposed": null,
-   "measure_kind_proposed": "lexical_diversity",
-   "check": "other_page"
+   "measure_kind_proposed": "lexical diversity statistic",
+   "check": "elsewhere"
   },
   {
    "quote": "Measures such as the type-token ratio, Yule’s K, and n-gram novelty capture how varied or formulaic the writing is.",
    "page": 8,
-   "outcome_id": "o_ngram_nov",
-   "measure": "N-gram novelty share",
-   "unit": "Standardized share",
+   "outcome_id": "O15",
+   "measure": "Lexical TTR",
+   "unit": "ratio",
    "direction": "up",
-   "how_measured": "Proportion of bigrams/trigrams not present in original article",
+   "how_measured": "Calculated as unique tokens divided by total tokens",
    "finding_type": "output_diversity",
    "measure_kind": "other",
    "outcome_class": "performance",
    "measured_on": "output",
    "finding_type_proposed": null,
-   "measure_kind_proposed": "ngram_novelty",
+   "measure_kind_proposed": "lexical diversity statistic",
    "check": "other_page"
   },
   {
-   "quote": "We additionally measure each response’s similarity to the original article, a task-specific proxy for source alignment enabled by the common source text.",
-   "page": 8,
-   "outcome_id": "o_sim_art",
-   "measure": "Similarity to article",
-   "unit": "Standardized cosine similarity",
+   "quote": "N-gram Novelty: Proportion of bigrams and trigrams in the participant’s response not present in the original article",
+   "page": 18,
+   "outcome_id": "O16",
+   "measure": "N-gram novelty share",
+   "unit": "proportion",
    "direction": "up",
-   "how_measured": "Similarity between response and original article text",
-   "finding_type": "other",
+   "how_measured": "Calculated by extracting n-grams and comparing with those in the source article text",
+   "finding_type": "output_diversity",
    "measure_kind": "other",
    "outcome_class": "performance",
    "measured_on": "output",
-   "finding_type_proposed": "source_similarity",
-   "measure_kind_proposed": "cosine_similarity",
-   "check": "other_page"
+   "finding_type_proposed": null,
+   "measure_kind_proposed": "n-gram novelty",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "Cosine Similarity to Article: Similarity between the participant’s response and the original article text, reflecting topical faithfulness.",
+   "page": 18,
+   "outcome_id": "O17",
+   "measure": "Similarity to article",
+   "unit": "cosine similarity",
+   "direction": "neutral",
+   "how_measured": "Calculated using sentence-transformers embeddings compared to the source article",
+   "finding_type": "productivity_quality",
+   "measure_kind": "other",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": "cosine similarity",
+   "check": "elsewhere"
   },
   {
    "quote": "Each participant summary is scored against the reference article on clarity and coherence, factual accuracy, use of own words, and typographical quality.",
-   "page": 40,
-   "outcome_id": "o_clarity",
+   "page": 15,
+   "outcome_id": "O18",
    "measure": "Clarity / coherence",
-   "unit": "Standardized score",
+   "unit": "1 to 5 scale",
    "direction": "up",
-   "how_measured": "Structured 1-5 ratings provided by an LLM judge",
+   "how_measured": "Rated on a 1-5 scale by gpt-4o-mini as an LLM judge based on a provided rubric",
    "finding_type": "productivity_quality",
    "measure_kind": "rating",
    "outcome_class": "performance",
    "measured_on": "output",
    "finding_type_proposed": null,
    "measure_kind_proposed": null,
-   "check": "page"
+   "check": "elsewhere"
   },
   {
-   "quote": "Each participant summary is scored against the reference article on clarity and coherence, factual accuracy, use of own words, and typographical quality.",
-   "page": 40,
-   "outcome_id": "o_accuracy",
+   "quote": "Accuracy (faithfulness to the article’s main idea, key points, and significance)",
+   "page": 16,
+   "outcome_id": "O19",
    "measure": "Accuracy",
-   "unit": "Standardized score",
+   "unit": "1 to 5 scale",
    "direction": "up",
-   "how_measured": "Structured 1-5 ratings provided by an LLM judge",
+   "how_measured": "Rated on a 1-5 scale by gpt-4o-mini as an LLM judge based on the reference article",
    "finding_type": "productivity_quality",
    "measure_kind": "rating",
    "outcome_class": "performance",
    "measured_on": "output",
    "finding_type_proposed": null,
    "measure_kind_proposed": null,
-   "check": "page"
+   "check": "elsewhere"
   },
   {
    "quote": "After completing the writing task, participants answered a comprehension question about the article.",
-   "page": 30,
-   "outcome_id": "o_comp_acc",
+   "page": 10,
+   "outcome_id": "O20",
    "measure": "Comprehension accuracy",
-   "unit": "Percentage points",
+   "unit": "percentage points",
    "direction": "up",
-   "how_measured": "Correct response to post-task comprehension question",
+   "how_measured": "Binary correctness of the answer to a multiple choice comprehension question",
    "finding_type": "productivity_quality",
    "measure_kind": "pass_rate",
    "outcome_class": "performance",
    "measured_on": "worker",
    "finding_type_proposed": null,
    "measure_kind_proposed": null,
-   "check": "other_page"
+   "check": "elsewhere"
   }
  ],
  "estimands": [
   {
-   "quote": "Text-submission and final-completion rates did not differ significantly between the Control and the AI-access condition",
-   "page": 12,
-   "estimand_id": "e1",
+   "quote": "Task submission was 87.2% in the control group and 90.4% in the standard AI-assistance group.",
+   "page": 1,
+   "estimand_id": "E1",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "o_sub_resp",
+   "outcome_id": "O1",
    "subgroup": "full sample",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
@@ -502,17 +480,17 @@
     "Table A.2",
     "Table A.3"
    ],
-   "statement": "In Human respondent summary task, AI assistance versus Control on Submitted written response, for full sample.",
-   "check": "page"
+   "statement": "In Summary task, AI assistance versus Baseline Control on Submitted written response, for full sample",
+   "check": "elsewhere"
   },
   {
-   "quote": "Text-submission and final-completion rates did not differ significantly between the Control and the AI-access condition",
-   "page": 12,
-   "estimand_id": "e2",
+   "quote": "The corresponding test for final survey completion is also not statistically significant",
+   "page": 2,
+   "estimand_id": "E2",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "o_fin_comp",
+   "outcome_id": "O2",
    "subgroup": "full sample",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
@@ -521,17 +499,17 @@
     "Table A.2",
     "Table A.3"
    ],
-   "statement": "In Human respondent summary task, AI assistance versus Control on Final survey completion, for full sample.",
-   "check": "page"
+   "statement": "In Summary task, AI assistance versus Baseline Control on Final survey completion, for full sample",
+   "check": "elsewhere"
   },
   {
    "quote": "Among respondents who submitted text, the AI-assistance group was 1.9 percentage points less likely to complete the remaining survey",
-   "page": 27,
-   "estimand_id": "e3",
+   "page": 2,
+   "estimand_id": "E3",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "o_fin_comp_text",
+   "outcome_id": "O3",
    "subgroup": "full sample",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
@@ -540,125 +518,233 @@
     "Table A.2",
     "Table A.3"
    ],
-   "statement": "In Human respondent summary task, AI assistance versus Control on Final completion among text submitters, for full sample.",
-   "check": "page"
+   "statement": "In Summary task, AI assistance versus Baseline Control on Final completion among text submitters, for full sample",
+   "check": "elsewhere"
   },
   {
-   "quote": "Pairwise retention comparisons with the control group",
-   "page": 27,
-   "estimand_id": "e4",
-   "task_id": "T1",
-   "arm_id": "T2",
-   "vs_arm_id": "C",
-   "outcome_id": "o_sub_resp",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table A.3"
-   ],
-   "statement": "In Human respondent summary task, AI assistance (low quality) versus Control on Submitted written response, for full sample.",
-   "check": "page"
-  },
-  {
-   "quote": "Pairwise retention comparisons with the control group",
-   "page": 27,
-   "estimand_id": "e5",
-   "task_id": "T1",
-   "arm_id": "T2",
-   "vs_arm_id": "C",
-   "outcome_id": "o_fin_comp",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table A.3"
-   ],
-   "statement": "In Human respondent summary task, AI assistance (low quality) versus Control on Final survey completion, for full sample.",
-   "check": "page"
-  },
-  {
-   "quote": "Pairwise retention comparisons with the control group",
-   "page": 27,
-   "estimand_id": "e6",
-   "task_id": "T1",
-   "arm_id": "T2",
-   "vs_arm_id": "C",
-   "outcome_id": "o_fin_comp_text",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table A.3"
-   ],
-   "statement": "In Human respondent summary task, AI assistance (low quality) versus Control on Final completion among text submitters, for full sample.",
-   "check": "page"
-  },
-  {
-   "quote": "Pairwise retention comparisons with the control group",
-   "page": 27,
-   "estimand_id": "e7",
-   "task_id": "T1",
-   "arm_id": "T3",
-   "vs_arm_id": "C",
-   "outcome_id": "o_sub_resp",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table A.3"
-   ],
-   "statement": "In Human respondent summary task, AI assistance + employer intent versus Control on Submitted written response, for full sample.",
-   "check": "page"
-  },
-  {
-   "quote": "Pairwise retention comparisons with the control group",
-   "page": 27,
-   "estimand_id": "e8",
-   "task_id": "T1",
-   "arm_id": "T3",
-   "vs_arm_id": "C",
-   "outcome_id": "o_fin_comp",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table A.3"
-   ],
-   "statement": "In Human respondent summary task, AI assistance + employer intent versus Control on Final survey completion, for full sample.",
-   "check": "page"
-  },
-  {
-   "quote": "Pairwise retention comparisons with the control group",
-   "page": 27,
-   "estimand_id": "e9",
-   "task_id": "T1",
-   "arm_id": "T3",
-   "vs_arm_id": "C",
-   "outcome_id": "o_fin_comp_text",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table A.3"
-   ],
-   "statement": "In Human respondent summary task, AI assistance + employer intent versus Control on Final completion among text submitters, for full sample.",
-   "check": "page"
-  },
-  {
-   "quote": "Heterogeneity p-values test the interaction between AI assignment and subgroup membership",
-   "page": 28,
-   "estimand_id": "e10",
+   "quote": "The analysis is limited to the preregistered comparison between Control and standard AI assistance.",
+   "page": 3,
+   "estimand_id": "E4",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "o_sub_resp",
+   "outcome_id": "O1",
+   "subgroup": "Female",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A.4"
+   ],
+   "statement": "In Summary task, AI assistance versus Baseline Control on Submitted written response, for Female",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "The displayed retention rates apply to respondents belonging to the indicated subgroup.",
+   "page": 3,
+   "estimand_id": "E5",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Age 46 or older",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A.4"
+   ],
+   "statement": "In Summary task, AI assistance versus Baseline Control on Submitted written response, for Age 46 or older",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "Heterogeneity p-values test the interaction between AI assignment and subgroup membership in a linear-probability model",
+   "page": 3,
+   "estimand_id": "E6",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "No bachelor's degree",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A.4"
+   ],
+   "statement": "In Summary task, AI assistance versus Baseline Control on Submitted written response, for No bachelor's degree",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "they therefore test whether the treatment effect differs between the indicated subgroup and its complement.",
+   "page": 3,
+   "estimand_id": "E7",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Non-White",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A.4"
+   ],
+   "statement": "In Summary task, AI assistance versus Baseline Control on Submitted written response, for Non-White",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "Holm adjustments are applied separately to the task-submission and final-completion families.",
+   "page": 3,
+   "estimand_id": "E8",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Hispanic/Latino",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A.4"
+   ],
+   "statement": "In Summary task, AI assistance versus Baseline Control on Submitted written response, for Hispanic/Latino",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "The AI-minus-Control column reports the subgroup-specific retention difference.",
+   "page": 3,
+   "estimand_id": "E9",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Not currently working",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A.4"
+   ],
+   "statement": "In Summary task, AI assistance versus Baseline Control on Submitted written response, for Not currently working",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "Final survey completion Female",
+   "page": 3,
+   "estimand_id": "E10",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "Female",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A.4"
+   ],
+   "statement": "In Summary task, AI assistance versus Baseline Control on Final survey completion, for Female",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "Final survey completion Age 46 or older",
+   "page": 3,
+   "estimand_id": "E11",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "Age 46 or older",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A.4"
+   ],
+   "statement": "In Summary task, AI assistance versus Baseline Control on Final survey completion, for Age 46 or older",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "Final survey completion No bachelor’s degree",
+   "page": 3,
+   "estimand_id": "E12",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "No bachelor's degree",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A.4"
+   ],
+   "statement": "In Summary task, AI assistance versus Baseline Control on Final survey completion, for No bachelor's degree",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "Final survey completion Non-White",
+   "page": 3,
+   "estimand_id": "E13",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "Non-White",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A.4"
+   ],
+   "statement": "In Summary task, AI assistance versus Baseline Control on Final survey completion, for Non-White",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "Final survey completion Hispanic/Latino",
+   "page": 3,
+   "estimand_id": "E14",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "Hispanic/Latino",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A.4"
+   ],
+   "statement": "In Summary task, AI assistance versus Baseline Control on Final survey completion, for Hispanic/Latino",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "Final survey completion Not currently working",
+   "page": 3,
+   "estimand_id": "E15",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "Not currently working",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A.4"
+   ],
+   "statement": "In Summary task, AI assistance versus Baseline Control on Final survey completion, for Not currently working",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "The smallest unadjusted interaction p-value concerns gender and task submission",
+   "page": 2,
+   "estimand_id": "E16",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
    "subgroup": "Female vs complement",
    "horizon": null,
    "contrast_type": "interaction",
@@ -666,17 +752,107 @@
    "exhibits": [
     "Table A.4"
    ],
-   "statement": "In Human respondent summary task, AI assistance versus Control on Submitted written response, for Female vs complement.",
-   "check": "page"
+   "statement": "In Summary task, AI assistance versus Baseline Control on Submitted written response, for Female vs complement",
+   "check": "elsewhere"
   },
   {
-   "quote": "Heterogeneity p-values test the interaction between AI assignment and subgroup membership",
-   "page": 28,
-   "estimand_id": "e11",
+   "quote": "Table A.4:Subgroup heterogeneity in retention under AI assistance",
+   "page": 3,
+   "estimand_id": "E17",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "o_fin_comp",
+   "outcome_id": "O1",
+   "subgroup": "Age 46 or older vs complement",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A.4"
+   ],
+   "statement": "In Summary task, AI assistance versus Baseline Control on Submitted written response, for Age 46 or older vs complement",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "Heterogeneity p Holm-adjusted p",
+   "page": 3,
+   "estimand_id": "E18",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "No bachelor's degree vs complement",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A.4"
+   ],
+   "statement": "In Summary task, AI assistance versus Baseline Control on Submitted written response, for No bachelor's degree vs complement",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "Submitted written response Non-White",
+   "page": 3,
+   "estimand_id": "E19",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Non-White vs complement",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A.4"
+   ],
+   "statement": "In Summary task, AI assistance versus Baseline Control on Submitted written response, for Non-White vs complement",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "Submitted written response Hispanic/Latino",
+   "page": 3,
+   "estimand_id": "E20",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Hispanic/Latino vs complement",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A.4"
+   ],
+   "statement": "In Summary task, AI assistance versus Baseline Control on Submitted written response, for Hispanic/Latino vs complement",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "Submitted written response Not currently working",
+   "page": 3,
+   "estimand_id": "E21",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Not currently working vs complement",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A.4"
+   ],
+   "statement": "In Summary task, AI assistance versus Baseline Control on Submitted written response, for Not currently working vs complement",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "Final survey completion Female 86.5%",
+   "page": 3,
+   "estimand_id": "E22",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
    "subgroup": "Female vs complement",
    "horizon": null,
    "contrast_type": "interaction",
@@ -684,17 +860,17 @@
    "exhibits": [
     "Table A.4"
    ],
-   "statement": "In Human respondent summary task, AI assistance versus Control on Final survey completion, for Female vs complement.",
-   "check": "page"
+   "statement": "In Summary task, AI assistance versus Baseline Control on Final survey completion, for Female vs complement",
+   "check": "elsewhere"
   },
   {
-   "quote": "Heterogeneity p-values test the interaction between AI assignment and subgroup membership",
-   "page": 28,
-   "estimand_id": "e12",
+   "quote": "Final survey completion Age 46 or older 83.4%",
+   "page": 3,
+   "estimand_id": "E23",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "o_sub_resp",
+   "outcome_id": "O2",
    "subgroup": "Age 46 or older vs complement",
    "horizon": null,
    "contrast_type": "interaction",
@@ -702,35 +878,17 @@
    "exhibits": [
     "Table A.4"
    ],
-   "statement": "In Human respondent summary task, AI assistance versus Control on Submitted written response, for Age 46 or older vs complement.",
-   "check": "page"
+   "statement": "In Summary task, AI assistance versus Baseline Control on Final survey completion, for Age 46 or older vs complement",
+   "check": "elsewhere"
   },
   {
-   "quote": "Heterogeneity p-values test the interaction between AI assignment and subgroup membership",
-   "page": 28,
-   "estimand_id": "e13",
+   "quote": "Final survey completion No bachelor’s degree 83.6%",
+   "page": 3,
+   "estimand_id": "E24",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "o_fin_comp",
-   "subgroup": "Age 46 or older vs complement",
-   "horizon": null,
-   "contrast_type": "interaction",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table A.4"
-   ],
-   "statement": "In Human respondent summary task, AI assistance versus Control on Final survey completion, for Age 46 or older vs complement.",
-   "check": "page"
-  },
-  {
-   "quote": "Heterogeneity p-values test the interaction between AI assignment and subgroup membership",
-   "page": 28,
-   "estimand_id": "e14",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "o_sub_resp",
+   "outcome_id": "O2",
    "subgroup": "No bachelor's degree vs complement",
    "horizon": null,
    "contrast_type": "interaction",
@@ -738,35 +896,17 @@
    "exhibits": [
     "Table A.4"
    ],
-   "statement": "In Human respondent summary task, AI assistance versus Control on Submitted written response, for No bachelor's degree vs complement.",
-   "check": "page"
+   "statement": "In Summary task, AI assistance versus Baseline Control on Final survey completion, for No bachelor's degree vs complement",
+   "check": "elsewhere"
   },
   {
-   "quote": "Heterogeneity p-values test the interaction between AI assignment and subgroup membership",
-   "page": 28,
-   "estimand_id": "e15",
+   "quote": "Final survey completion Non-White 86.9%",
+   "page": 3,
+   "estimand_id": "E25",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "o_fin_comp",
-   "subgroup": "No bachelor's degree vs complement",
-   "horizon": null,
-   "contrast_type": "interaction",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table A.4"
-   ],
-   "statement": "In Human respondent summary task, AI assistance versus Control on Final survey completion, for No bachelor's degree vs complement.",
-   "check": "page"
-  },
-  {
-   "quote": "Heterogeneity p-values test the interaction between AI assignment and subgroup membership",
-   "page": 28,
-   "estimand_id": "e16",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "o_sub_resp",
+   "outcome_id": "O2",
    "subgroup": "Non-White vs complement",
    "horizon": null,
    "contrast_type": "interaction",
@@ -774,35 +914,17 @@
    "exhibits": [
     "Table A.4"
    ],
-   "statement": "In Human respondent summary task, AI assistance versus Control on Submitted written response, for Non-White vs complement.",
-   "check": "page"
+   "statement": "In Summary task, AI assistance versus Baseline Control on Final survey completion, for Non-White vs complement",
+   "check": "elsewhere"
   },
   {
-   "quote": "Heterogeneity p-values test the interaction between AI assignment and subgroup membership",
-   "page": 28,
-   "estimand_id": "e17",
+   "quote": "Final survey completion Hispanic/Latino 91.3%",
+   "page": 3,
+   "estimand_id": "E26",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "o_fin_comp",
-   "subgroup": "Non-White vs complement",
-   "horizon": null,
-   "contrast_type": "interaction",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table A.4"
-   ],
-   "statement": "In Human respondent summary task, AI assistance versus Control on Final survey completion, for Non-White vs complement.",
-   "check": "page"
-  },
-  {
-   "quote": "Heterogeneity p-values test the interaction between AI assignment and subgroup membership",
-   "page": 28,
-   "estimand_id": "e18",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "o_sub_resp",
+   "outcome_id": "O2",
    "subgroup": "Hispanic/Latino vs complement",
    "horizon": null,
    "contrast_type": "interaction",
@@ -810,35 +932,17 @@
    "exhibits": [
     "Table A.4"
    ],
-   "statement": "In Human respondent summary task, AI assistance versus Control on Submitted written response, for Hispanic/Latino vs complement.",
-   "check": "page"
+   "statement": "In Summary task, AI assistance versus Baseline Control on Final survey completion, for Hispanic/Latino vs complement",
+   "check": "elsewhere"
   },
   {
-   "quote": "Heterogeneity p-values test the interaction between AI assignment and subgroup membership",
-   "page": 28,
-   "estimand_id": "e19",
+   "quote": "Final survey completion Not currently working 86.5%",
+   "page": 3,
+   "estimand_id": "E27",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "o_fin_comp",
-   "subgroup": "Hispanic/Latino vs complement",
-   "horizon": null,
-   "contrast_type": "interaction",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table A.4"
-   ],
-   "statement": "In Human respondent summary task, AI assistance versus Control on Final survey completion, for Hispanic/Latino vs complement.",
-   "check": "page"
-  },
-  {
-   "quote": "Heterogeneity p-values test the interaction between AI assignment and subgroup membership",
-   "page": 28,
-   "estimand_id": "e20",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "o_sub_resp",
+   "outcome_id": "O2",
    "subgroup": "Not currently working vs complement",
    "horizon": null,
    "contrast_type": "interaction",
@@ -846,149 +950,17 @@
    "exhibits": [
     "Table A.4"
    ],
-   "statement": "In Human respondent summary task, AI assistance versus Control on Submitted written response, for Not currently working vs complement.",
-   "check": "page"
+   "statement": "In Summary task, AI assistance versus Baseline Control on Final survey completion, for Not currently working vs complement",
+   "check": "elsewhere"
   },
   {
-   "quote": "Heterogeneity p-values test the interaction between AI assignment and subgroup membership",
-   "page": 28,
-   "estimand_id": "e21",
+   "quote": "AI assistance reduces the keystrokes-per-character ratio by 1.040, a drop more than twice the control-group level.",
+   "page": 12,
+   "estimand_id": "E28",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "o_fin_comp",
-   "subgroup": "Not currently working vs complement",
-   "horizon": null,
-   "contrast_type": "interaction",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table A.4"
-   ],
-   "statement": "In Human respondent summary task, AI assistance versus Control on Final survey completion, for Not currently working vs complement.",
-   "check": "page"
-  },
-  {
-   "quote": "Use of the study-provided AI assistant by randomized assignment arm",
-   "page": 28,
-   "estimand_id": "e22",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "o_chat_users",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table A.5"
-   ],
-   "statement": "In Human respondent summary task, AI assistance versus Control on Chat users / Use rate, for full sample.",
-   "check": "page",
-   "contrast_type_model": "none"
-  },
-  {
-   "quote": "Use of the study-provided AI assistant by randomized assignment arm",
-   "page": 28,
-   "estimand_id": "e23",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "o_mean_msg",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table A.5"
-   ],
-   "statement": "In Human respondent summary task, AI assistance versus Control on Mean messages (users), for full sample.",
-   "check": "page",
-   "contrast_type_model": "none"
-  },
-  {
-   "quote": "Use of the study-provided AI assistant by randomized assignment arm",
-   "page": 28,
-   "estimand_id": "e24",
-   "task_id": "T1",
-   "arm_id": "T2",
-   "vs_arm_id": "C",
-   "outcome_id": "o_chat_users",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table A.5"
-   ],
-   "statement": "In Human respondent summary task, AI assistance (low quality) versus Control on Chat users / Use rate, for full sample.",
-   "check": "page",
-   "contrast_type_model": "none"
-  },
-  {
-   "quote": "Use of the study-provided AI assistant by randomized assignment arm",
-   "page": 28,
-   "estimand_id": "e25",
-   "task_id": "T1",
-   "arm_id": "T2",
-   "vs_arm_id": "C",
-   "outcome_id": "o_mean_msg",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table A.5"
-   ],
-   "statement": "In Human respondent summary task, AI assistance (low quality) versus Control on Mean messages (users), for full sample.",
-   "check": "page",
-   "contrast_type_model": "none"
-  },
-  {
-   "quote": "Use of the study-provided AI assistant by randomized assignment arm",
-   "page": 28,
-   "estimand_id": "e26",
-   "task_id": "T1",
-   "arm_id": "T3",
-   "vs_arm_id": "C",
-   "outcome_id": "o_chat_users",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table A.5"
-   ],
-   "statement": "In Human respondent summary task, AI assistance + employer intent versus Control on Chat users / Use rate, for full sample.",
-   "check": "page",
-   "contrast_type_model": "none"
-  },
-  {
-   "quote": "Use of the study-provided AI assistant by randomized assignment arm",
-   "page": 28,
-   "estimand_id": "e27",
-   "task_id": "T1",
-   "arm_id": "T3",
-   "vs_arm_id": "C",
-   "outcome_id": "o_mean_msg",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table A.5"
-   ],
-   "statement": "In Human respondent summary task, AI assistance + employer intent versus Control on Mean messages (users), for full sample.",
-   "check": "page",
-   "contrast_type_model": "none"
-  },
-  {
-   "quote": "Circles show intent-to-treat estimates comparing respondents assigned AI access with the control group.",
-   "page": 13,
-   "estimand_id": "e28",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "o_words",
+   "outcome_id": "O4",
    "subgroup": "full sample",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
@@ -1002,17 +974,17 @@
     "Figure A.22",
     "Figure A.34"
    ],
-   "statement": "In Human respondent summary task, AI assistance versus Control on Words, for full sample.",
+   "statement": "In Summary task, AI assistance versus Baseline Control on Keystroke / char ratio, for full sample",
    "check": "other_page"
   },
   {
    "quote": "Circles show intent-to-treat estimates comparing respondents assigned AI access with the control group.",
    "page": 13,
-   "estimand_id": "e29",
+   "estimand_id": "E29",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "o_sec_word",
+   "outcome_id": "O5",
    "subgroup": "full sample",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
@@ -1026,17 +998,17 @@
     "Figure A.22",
     "Figure A.34"
    ],
-   "statement": "In Human respondent summary task, AI assistance versus Control on Seconds per word, for full sample.",
+   "statement": "In Summary task, AI assistance versus Baseline Control on Deletion rate, for full sample",
    "check": "other_page"
   },
   {
-   "quote": "Circles show intent-to-treat estimates comparing respondents assigned AI access with the control group.",
+   "quote": "Positive coefficients indicate higher values relative to the control group.",
    "page": 13,
-   "estimand_id": "e30",
+   "estimand_id": "E30",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "o_key_char",
+   "outcome_id": "O6",
    "subgroup": "full sample",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
@@ -1050,17 +1022,17 @@
     "Figure A.22",
     "Figure A.34"
    ],
-   "statement": "In Human respondent summary task, AI assistance versus Control on Keystroke / char ratio, for full sample.",
+   "statement": "In Summary task, AI assistance versus Baseline Control on Paste detected, for full sample",
    "check": "other_page"
   },
   {
-   "quote": "Circles show intent-to-treat estimates comparing respondents assigned AI access with the control group.",
-   "page": 13,
-   "estimand_id": "e31",
+   "quote": "Across these outcomes, AI access is associated with longer submitted text",
+   "page": 12,
+   "estimand_id": "E31",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "o_del_rate",
+   "outcome_id": "O7",
    "subgroup": "full sample",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
@@ -1074,17 +1046,17 @@
     "Figure A.22",
     "Figure A.34"
    ],
-   "statement": "In Human respondent summary task, AI assistance versus Control on Deletion rate, for full sample.",
+   "statement": "In Summary task, AI assistance versus Baseline Control on Words, for full sample",
    "check": "other_page"
   },
   {
-   "quote": "Circles show intent-to-treat estimates comparing respondents assigned AI access with the control group.",
-   "page": 13,
-   "estimand_id": "e32",
+   "quote": "and shorter completion times.",
+   "page": 12,
+   "estimand_id": "E32",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "o_paste",
+   "outcome_id": "O8",
    "subgroup": "full sample",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
@@ -1098,17 +1070,17 @@
     "Figure A.22",
     "Figure A.34"
    ],
-   "statement": "In Human respondent summary task, AI assistance versus Control on Paste detected, for full sample.",
+   "statement": "In Summary task, AI assistance versus Baseline Control on Seconds per word, for full sample",
    "check": "other_page"
   },
   {
-   "quote": "Circles show intent-to-treat estimates comparing respondents assigned AI access with the control group.",
+   "quote": "Points report standardized coefficients from separate models with article-topic fixed effects.",
    "page": 13,
-   "estimand_id": "e33",
+   "estimand_id": "E33",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "o_cut",
+   "outcome_id": "O9",
    "subgroup": "full sample",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
@@ -1122,17 +1094,17 @@
     "Figure A.22",
     "Figure A.34"
    ],
-   "statement": "In Human respondent summary task, AI assistance versus Control on Cut detected, for full sample.",
+   "statement": "In Summary task, AI assistance versus Baseline Control on Cut detected, for full sample",
    "check": "other_page"
   },
   {
-   "quote": "Circles show intent-to-treat estimates comparing respondents assigned AI access with the control group.",
-   "page": 13,
-   "estimand_id": "e34",
+   "quote": "Figure 3 shows that AI-assisted responses move closer to the study-specific AI benchmark",
+   "page": 12,
+   "estimand_id": "E34",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "o_sim_ai",
+   "outcome_id": "O10",
    "subgroup": "full sample",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
@@ -1148,17 +1120,17 @@
     "Figure A.31",
     "Figure A.34"
    ],
-   "statement": "In Human respondent summary task, AI assistance versus Control on Similarity to AI baseline, for full sample.",
+   "statement": "In Summary task, AI assistance versus Baseline Control on Similarity to AI baseline, for full sample",
    "check": "other_page"
   },
   {
-   "quote": "Circles show intent-to-treat estimates comparing respondents assigned AI access with the control group.",
-   "page": 13,
-   "estimand_id": "e35",
+   "quote": "Furthermore, the evaluator identifies fewer typos in AI-assisted answers relative to the control.",
+   "page": 12,
+   "estimand_id": "E35",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "o_typos",
+   "outcome_id": "O11",
    "subgroup": "full sample",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
@@ -1174,17 +1146,17 @@
     "Figure A.31",
     "Figure A.34"
    ],
-   "statement": "In Human respondent summary task, AI assistance versus Control on Typos flag, for full sample.",
+   "statement": "In Summary task, AI assistance versus Baseline Control on Typos flag, for full sample",
    "check": "other_page"
   },
   {
-   "quote": "Circles show intent-to-treat estimates comparing respondents assigned AI access with the control group.",
-   "page": 13,
-   "estimand_id": "e36",
+   "quote": "and peer distinctiveness falls. Non-adversarial",
+   "page": 4,
+   "estimand_id": "E36",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "o_peer_orig",
+   "outcome_id": "O12",
    "subgroup": "full sample",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
@@ -1198,17 +1170,18 @@
     "Figure A.22",
     "Figure A.34"
    ],
-   "statement": "In Human respondent summary task, AI assistance versus Control on Peer originality, for full sample.",
-   "check": "other_page"
+   "statement": "In Summary task, AI assistance versus Baseline Control on Peer originality, for full sample",
+   "model_quote": "and peer distinctiveness also decline.",
+   "check": "snapped"
   },
   {
-   "quote": "Circles show intent-to-treat estimates comparing respondents assigned AI access with the control group.",
+   "quote": "Bars show 95% confidence intervals based on HC1 robust standard errors.",
    "page": 13,
-   "estimand_id": "e37",
+   "estimand_id": "E37",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "o_creativity",
+   "outcome_id": "O13",
    "subgroup": "full sample",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
@@ -1222,17 +1195,17 @@
     "Figure A.22",
     "Figure A.34"
    ],
-   "statement": "In Human respondent summary task, AI assistance versus Control on Creativity index, for full sample.",
+   "statement": "In Summary task, AI assistance versus Baseline Control on Creativity index, for full sample",
    "check": "other_page"
   },
   {
-   "quote": "Circles show intent-to-treat estimates comparing respondents assigned AI access with the control group.",
+   "quote": "Creativity and originality includes peer originality, creativity, lexical diversity, and n-gram novelty.",
    "page": 13,
-   "estimand_id": "e38",
+   "estimand_id": "E38",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "o_ttr",
+   "outcome_id": "O14",
    "subgroup": "full sample",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
@@ -1246,17 +1219,17 @@
     "Figure A.22",
     "Figure A.34"
    ],
-   "statement": "In Human respondent summary task, AI assistance versus Control on Lexical TTR, for full sample.",
+   "statement": "In Summary task, AI assistance versus Baseline Control on Lexical Yule's K, for full sample",
    "check": "other_page"
   },
   {
-   "quote": "Circles show intent-to-treat estimates comparing respondents assigned AI access with the control group.",
+   "quote": "Full estimates appear in Tables Table A.7 and Table A.8.",
    "page": 13,
-   "estimand_id": "e39",
+   "estimand_id": "E39",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "o_yules_k",
+   "outcome_id": "O15",
    "subgroup": "full sample",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
@@ -1270,17 +1243,17 @@
     "Figure A.22",
     "Figure A.34"
    ],
-   "statement": "In Human respondent summary task, AI assistance versus Control on Lexical Yule's K, for full sample.",
+   "statement": "In Summary task, AI assistance versus Baseline Control on Lexical TTR, for full sample",
    "check": "other_page"
   },
   {
-   "quote": "Circles show intent-to-treat estimates comparing respondents assigned AI access with the control group.",
+   "quote": "Additional measures appear in Figure A.22",
    "page": 13,
-   "estimand_id": "e40",
+   "estimand_id": "E40",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "o_ngram_nov",
+   "outcome_id": "O16",
    "subgroup": "full sample",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
@@ -1294,281 +1267,17 @@
     "Figure A.22",
     "Figure A.34"
    ],
-   "statement": "In Human respondent summary task, AI assistance versus Control on N-gram novelty share, for full sample.",
+   "statement": "In Summary task, AI assistance versus Baseline Control on N-gram novelty share, for full sample",
    "check": "other_page"
   },
   {
-   "quote": "Squares show 2SLS estimates of actual chatbot use, instrumented by randomized assignment.",
-   "page": 13,
-   "estimand_id": "e41",
+   "quote": "Relative to Figure 3, this extended specification adds a Text alignment category",
+   "page": 32,
+   "estimand_id": "E41",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "o_words",
-   "subgroup": "Compliers (actual AI use)",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Figure 3",
-    "Table A.8",
-    "Figure A.34"
-   ],
-   "statement": "In Human respondent summary task, AI assistance versus Control on Words, for Compliers (actual AI use).",
-   "check": "other_page"
-  },
-  {
-   "quote": "Squares show 2SLS estimates of actual chatbot use, instrumented by randomized assignment.",
-   "page": 13,
-   "estimand_id": "e42",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "o_sec_word",
-   "subgroup": "Compliers (actual AI use)",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Figure 3",
-    "Table A.8",
-    "Figure A.34"
-   ],
-   "statement": "In Human respondent summary task, AI assistance versus Control on Seconds per word, for Compliers (actual AI use).",
-   "check": "other_page"
-  },
-  {
-   "quote": "Squares show 2SLS estimates of actual chatbot use, instrumented by randomized assignment.",
-   "page": 13,
-   "estimand_id": "e43",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "o_key_char",
-   "subgroup": "Compliers (actual AI use)",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Figure 3",
-    "Table A.8",
-    "Figure A.34"
-   ],
-   "statement": "In Human respondent summary task, AI assistance versus Control on Keystroke / char ratio, for Compliers (actual AI use).",
-   "check": "other_page"
-  },
-  {
-   "quote": "Squares show 2SLS estimates of actual chatbot use, instrumented by randomized assignment.",
-   "page": 13,
-   "estimand_id": "e44",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "o_del_rate",
-   "subgroup": "Compliers (actual AI use)",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Figure 3",
-    "Table A.8",
-    "Figure A.34"
-   ],
-   "statement": "In Human respondent summary task, AI assistance versus Control on Deletion rate, for Compliers (actual AI use).",
-   "check": "other_page"
-  },
-  {
-   "quote": "Squares show 2SLS estimates of actual chatbot use, instrumented by randomized assignment.",
-   "page": 13,
-   "estimand_id": "e45",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "o_paste",
-   "subgroup": "Compliers (actual AI use)",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Figure 3",
-    "Table A.8",
-    "Figure A.34"
-   ],
-   "statement": "In Human respondent summary task, AI assistance versus Control on Paste detected, for Compliers (actual AI use).",
-   "check": "other_page"
-  },
-  {
-   "quote": "Squares show 2SLS estimates of actual chatbot use, instrumented by randomized assignment.",
-   "page": 13,
-   "estimand_id": "e46",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "o_cut",
-   "subgroup": "Compliers (actual AI use)",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Figure 3",
-    "Table A.8",
-    "Figure A.34"
-   ],
-   "statement": "In Human respondent summary task, AI assistance versus Control on Cut detected, for Compliers (actual AI use).",
-   "check": "other_page"
-  },
-  {
-   "quote": "Squares show 2SLS estimates of actual chatbot use, instrumented by randomized assignment.",
-   "page": 13,
-   "estimand_id": "e47",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "o_sim_ai",
-   "subgroup": "Compliers (actual AI use)",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Figure 3",
-    "Table A.8",
-    "Figure A.30",
-    "Figure A.31",
-    "Figure A.34"
-   ],
-   "statement": "In Human respondent summary task, AI assistance versus Control on Similarity to AI baseline, for Compliers (actual AI use).",
-   "check": "other_page"
-  },
-  {
-   "quote": "Squares show 2SLS estimates of actual chatbot use, instrumented by randomized assignment.",
-   "page": 13,
-   "estimand_id": "e48",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "o_typos",
-   "subgroup": "Compliers (actual AI use)",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Figure 3",
-    "Table A.8",
-    "Figure A.30",
-    "Figure A.31",
-    "Figure A.34"
-   ],
-   "statement": "In Human respondent summary task, AI assistance versus Control on Typos flag, for Compliers (actual AI use).",
-   "check": "other_page"
-  },
-  {
-   "quote": "Squares show 2SLS estimates of actual chatbot use, instrumented by randomized assignment.",
-   "page": 13,
-   "estimand_id": "e49",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "o_peer_orig",
-   "subgroup": "Compliers (actual AI use)",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Figure 3",
-    "Table A.8",
-    "Figure A.34"
-   ],
-   "statement": "In Human respondent summary task, AI assistance versus Control on Peer originality, for Compliers (actual AI use).",
-   "check": "other_page"
-  },
-  {
-   "quote": "Squares show 2SLS estimates of actual chatbot use, instrumented by randomized assignment.",
-   "page": 13,
-   "estimand_id": "e50",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "o_creativity",
-   "subgroup": "Compliers (actual AI use)",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Figure 3",
-    "Table A.8",
-    "Figure A.34"
-   ],
-   "statement": "In Human respondent summary task, AI assistance versus Control on Creativity index, for Compliers (actual AI use).",
-   "check": "other_page"
-  },
-  {
-   "quote": "Squares show 2SLS estimates of actual chatbot use, instrumented by randomized assignment.",
-   "page": 13,
-   "estimand_id": "e51",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "o_ttr",
-   "subgroup": "Compliers (actual AI use)",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Figure 3",
-    "Table A.8",
-    "Figure A.34"
-   ],
-   "statement": "In Human respondent summary task, AI assistance versus Control on Lexical TTR, for Compliers (actual AI use).",
-   "check": "other_page"
-  },
-  {
-   "quote": "Squares show 2SLS estimates of actual chatbot use, instrumented by randomized assignment.",
-   "page": 13,
-   "estimand_id": "e52",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "o_yules_k",
-   "subgroup": "Compliers (actual AI use)",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Figure 3",
-    "Table A.8",
-    "Figure A.34"
-   ],
-   "statement": "In Human respondent summary task, AI assistance versus Control on Lexical Yule's K, for Compliers (actual AI use).",
-   "check": "other_page"
-  },
-  {
-   "quote": "Squares show 2SLS estimates of actual chatbot use, instrumented by randomized assignment.",
-   "page": 13,
-   "estimand_id": "e53",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "o_ngram_nov",
-   "subgroup": "Compliers (actual AI use)",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Figure 3",
-    "Table A.8",
-    "Figure A.34"
-   ],
-   "statement": "In Human respondent summary task, AI assistance versus Control on N-gram novelty share, for Compliers (actual AI use).",
-   "check": "other_page"
-  },
-  {
-   "quote": "The figure reports standardized coefficients from separate topic-adjusted OLS regressions estimated on the original human dataset",
-   "page": 31,
-   "estimand_id": "e54",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "o_sim_art",
+   "outcome_id": "O17",
    "subgroup": "full sample",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
@@ -1577,17 +1286,17 @@
     "Figure A.21",
     "Figure A.22"
    ],
-   "statement": "In Human respondent summary task, AI assistance versus Control on Similarity to article, for full sample.",
+   "statement": "In Summary task, AI assistance versus Baseline Control on Similarity to article, for full sample",
    "check": "elsewhere"
   },
   {
-   "quote": "The figure reports standardized coefficients from separate topic-adjusted OLS regressions estimated on the original human dataset",
-   "page": 31,
-   "estimand_id": "e55",
+   "quote": "and expands the Evaluation category to include Clarity / coherence and Accuracy",
+   "page": 32,
+   "estimand_id": "E42",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "o_clarity",
+   "outcome_id": "O18",
    "subgroup": "full sample",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
@@ -1598,17 +1307,17 @@
     "Figure A.30",
     "Figure A.31"
    ],
-   "statement": "In Human respondent summary task, AI assistance versus Control on Clarity / coherence, for full sample.",
+   "statement": "In Summary task, AI assistance versus Baseline Control on Clarity / coherence, for full sample",
    "check": "elsewhere"
   },
   {
-   "quote": "The figure reports standardized coefficients from separate topic-adjusted OLS regressions estimated on the original human dataset",
-   "page": 31,
-   "estimand_id": "e56",
+   "quote": "where higher values indicate better evaluator assessments.",
+   "page": 32,
+   "estimand_id": "E43",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "o_accuracy",
+   "outcome_id": "O19",
    "subgroup": "full sample",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
@@ -1619,593 +1328,17 @@
     "Figure A.30",
     "Figure A.31"
    ],
-   "statement": "In Human respondent summary task, AI assistance versus Control on Accuracy, for full sample.",
-   "check": "elsewhere"
-  },
-  {
-   "quote": "The figure reports standardized coefficients from separate topic-adjusted OLS regressions estimated on the original human dataset",
-   "page": 31,
-   "estimand_id": "e57",
-   "task_id": "T1",
-   "arm_id": "T2",
-   "vs_arm_id": "C",
-   "outcome_id": "o_words",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Figure A.21"
-   ],
-   "statement": "In Human respondent summary task, AI assistance (low quality) versus Control on Words, for full sample.",
-   "check": "elsewhere"
-  },
-  {
-   "quote": "The figure reports standardized coefficients from separate topic-adjusted OLS regressions estimated on the original human dataset",
-   "page": 31,
-   "estimand_id": "e58",
-   "task_id": "T1",
-   "arm_id": "T2",
-   "vs_arm_id": "C",
-   "outcome_id": "o_sec_word",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Figure A.21"
-   ],
-   "statement": "In Human respondent summary task, AI assistance (low quality) versus Control on Seconds per word, for full sample.",
-   "check": "elsewhere"
-  },
-  {
-   "quote": "The figure reports standardized coefficients from separate topic-adjusted OLS regressions estimated on the original human dataset",
-   "page": 31,
-   "estimand_id": "e59",
-   "task_id": "T1",
-   "arm_id": "T2",
-   "vs_arm_id": "C",
-   "outcome_id": "o_key_char",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Figure A.21"
-   ],
-   "statement": "In Human respondent summary task, AI assistance (low quality) versus Control on Keystroke / char ratio, for full sample.",
-   "check": "elsewhere"
-  },
-  {
-   "quote": "The figure reports standardized coefficients from separate topic-adjusted OLS regressions estimated on the original human dataset",
-   "page": 31,
-   "estimand_id": "e60",
-   "task_id": "T1",
-   "arm_id": "T2",
-   "vs_arm_id": "C",
-   "outcome_id": "o_del_rate",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Figure A.21"
-   ],
-   "statement": "In Human respondent summary task, AI assistance (low quality) versus Control on Deletion rate, for full sample.",
-   "check": "elsewhere"
-  },
-  {
-   "quote": "The figure reports standardized coefficients from separate topic-adjusted OLS regressions estimated on the original human dataset",
-   "page": 31,
-   "estimand_id": "e61",
-   "task_id": "T1",
-   "arm_id": "T2",
-   "vs_arm_id": "C",
-   "outcome_id": "o_paste",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Figure A.21"
-   ],
-   "statement": "In Human respondent summary task, AI assistance (low quality) versus Control on Paste detected, for full sample.",
-   "check": "elsewhere"
-  },
-  {
-   "quote": "The figure reports standardized coefficients from separate topic-adjusted OLS regressions estimated on the original human dataset",
-   "page": 31,
-   "estimand_id": "e62",
-   "task_id": "T1",
-   "arm_id": "T2",
-   "vs_arm_id": "C",
-   "outcome_id": "o_cut",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Figure A.21"
-   ],
-   "statement": "In Human respondent summary task, AI assistance (low quality) versus Control on Cut detected, for full sample.",
-   "check": "elsewhere"
-  },
-  {
-   "quote": "The figure reports standardized coefficients from separate topic-adjusted OLS regressions estimated on the original human dataset",
-   "page": 31,
-   "estimand_id": "e63",
-   "task_id": "T1",
-   "arm_id": "T2",
-   "vs_arm_id": "C",
-   "outcome_id": "o_sim_ai",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Figure A.21"
-   ],
-   "statement": "In Human respondent summary task, AI assistance (low quality) versus Control on Similarity to AI baseline, for full sample.",
-   "check": "elsewhere"
-  },
-  {
-   "quote": "The figure reports standardized coefficients from separate topic-adjusted OLS regressions estimated on the original human dataset",
-   "page": 31,
-   "estimand_id": "e64",
-   "task_id": "T1",
-   "arm_id": "T2",
-   "vs_arm_id": "C",
-   "outcome_id": "o_typos",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Figure A.21"
-   ],
-   "statement": "In Human respondent summary task, AI assistance (low quality) versus Control on Typos flag, for full sample.",
-   "check": "elsewhere"
-  },
-  {
-   "quote": "The figure reports standardized coefficients from separate topic-adjusted OLS regressions estimated on the original human dataset",
-   "page": 31,
-   "estimand_id": "e65",
-   "task_id": "T1",
-   "arm_id": "T2",
-   "vs_arm_id": "C",
-   "outcome_id": "o_peer_orig",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Figure A.21"
-   ],
-   "statement": "In Human respondent summary task, AI assistance (low quality) versus Control on Peer originality, for full sample.",
-   "check": "elsewhere"
-  },
-  {
-   "quote": "The figure reports standardized coefficients from separate topic-adjusted OLS regressions estimated on the original human dataset",
-   "page": 31,
-   "estimand_id": "e66",
-   "task_id": "T1",
-   "arm_id": "T2",
-   "vs_arm_id": "C",
-   "outcome_id": "o_creativity",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Figure A.21"
-   ],
-   "statement": "In Human respondent summary task, AI assistance (low quality) versus Control on Creativity index, for full sample.",
-   "check": "elsewhere"
-  },
-  {
-   "quote": "The figure reports standardized coefficients from separate topic-adjusted OLS regressions estimated on the original human dataset",
-   "page": 31,
-   "estimand_id": "e67",
-   "task_id": "T1",
-   "arm_id": "T2",
-   "vs_arm_id": "C",
-   "outcome_id": "o_ttr",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Figure A.21"
-   ],
-   "statement": "In Human respondent summary task, AI assistance (low quality) versus Control on Lexical TTR, for full sample.",
-   "check": "elsewhere"
-  },
-  {
-   "quote": "The figure reports standardized coefficients from separate topic-adjusted OLS regressions estimated on the original human dataset",
-   "page": 31,
-   "estimand_id": "e68",
-   "task_id": "T1",
-   "arm_id": "T2",
-   "vs_arm_id": "C",
-   "outcome_id": "o_yules_k",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Figure A.21"
-   ],
-   "statement": "In Human respondent summary task, AI assistance (low quality) versus Control on Lexical Yule's K, for full sample.",
-   "check": "elsewhere"
-  },
-  {
-   "quote": "The figure reports standardized coefficients from separate topic-adjusted OLS regressions estimated on the original human dataset",
-   "page": 31,
-   "estimand_id": "e69",
-   "task_id": "T1",
-   "arm_id": "T2",
-   "vs_arm_id": "C",
-   "outcome_id": "o_ngram_nov",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Figure A.21"
-   ],
-   "statement": "In Human respondent summary task, AI assistance (low quality) versus Control on N-gram novelty share, for full sample.",
-   "check": "elsewhere"
-  },
-  {
-   "quote": "The figure reports standardized coefficients from separate topic-adjusted OLS regressions estimated on the original human dataset",
-   "page": 31,
-   "estimand_id": "e70",
-   "task_id": "T1",
-   "arm_id": "T2",
-   "vs_arm_id": "C",
-   "outcome_id": "o_sim_art",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Figure A.21"
-   ],
-   "statement": "In Human respondent summary task, AI assistance (low quality) versus Control on Similarity to article, for full sample.",
-   "check": "elsewhere"
-  },
-  {
-   "quote": "The figure reports standardized coefficients from separate topic-adjusted OLS regressions estimated on the original human dataset",
-   "page": 31,
-   "estimand_id": "e71",
-   "task_id": "T1",
-   "arm_id": "T2",
-   "vs_arm_id": "C",
-   "outcome_id": "o_clarity",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Figure A.21"
-   ],
-   "statement": "In Human respondent summary task, AI assistance (low quality) versus Control on Clarity / coherence, for full sample.",
-   "check": "elsewhere"
-  },
-  {
-   "quote": "The figure reports standardized coefficients from separate topic-adjusted OLS regressions estimated on the original human dataset",
-   "page": 31,
-   "estimand_id": "e72",
-   "task_id": "T1",
-   "arm_id": "T2",
-   "vs_arm_id": "C",
-   "outcome_id": "o_accuracy",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Figure A.21"
-   ],
-   "statement": "In Human respondent summary task, AI assistance (low quality) versus Control on Accuracy, for full sample.",
-   "check": "elsewhere"
-  },
-  {
-   "quote": "The figure reports standardized coefficients from separate topic-adjusted OLS regressions estimated on the original human dataset",
-   "page": 31,
-   "estimand_id": "e73",
-   "task_id": "T1",
-   "arm_id": "T3",
-   "vs_arm_id": "C",
-   "outcome_id": "o_words",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Figure A.21"
-   ],
-   "statement": "In Human respondent summary task, AI assistance + employer intent versus Control on Words, for full sample.",
-   "check": "elsewhere"
-  },
-  {
-   "quote": "The figure reports standardized coefficients from separate topic-adjusted OLS regressions estimated on the original human dataset",
-   "page": 31,
-   "estimand_id": "e74",
-   "task_id": "T1",
-   "arm_id": "T3",
-   "vs_arm_id": "C",
-   "outcome_id": "o_sec_word",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Figure A.21"
-   ],
-   "statement": "In Human respondent summary task, AI assistance + employer intent versus Control on Seconds per word, for full sample.",
-   "check": "elsewhere"
-  },
-  {
-   "quote": "The figure reports standardized coefficients from separate topic-adjusted OLS regressions estimated on the original human dataset",
-   "page": 31,
-   "estimand_id": "e75",
-   "task_id": "T1",
-   "arm_id": "T3",
-   "vs_arm_id": "C",
-   "outcome_id": "o_key_char",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Figure A.21"
-   ],
-   "statement": "In Human respondent summary task, AI assistance + employer intent versus Control on Keystroke / char ratio, for full sample.",
-   "check": "elsewhere"
-  },
-  {
-   "quote": "The figure reports standardized coefficients from separate topic-adjusted OLS regressions estimated on the original human dataset",
-   "page": 31,
-   "estimand_id": "e76",
-   "task_id": "T1",
-   "arm_id": "T3",
-   "vs_arm_id": "C",
-   "outcome_id": "o_del_rate",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Figure A.21"
-   ],
-   "statement": "In Human respondent summary task, AI assistance + employer intent versus Control on Deletion rate, for full sample.",
-   "check": "elsewhere"
-  },
-  {
-   "quote": "The figure reports standardized coefficients from separate topic-adjusted OLS regressions estimated on the original human dataset",
-   "page": 31,
-   "estimand_id": "e77",
-   "task_id": "T1",
-   "arm_id": "T3",
-   "vs_arm_id": "C",
-   "outcome_id": "o_paste",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Figure A.21"
-   ],
-   "statement": "In Human respondent summary task, AI assistance + employer intent versus Control on Paste detected, for full sample.",
-   "check": "elsewhere"
-  },
-  {
-   "quote": "The figure reports standardized coefficients from separate topic-adjusted OLS regressions estimated on the original human dataset",
-   "page": 31,
-   "estimand_id": "e78",
-   "task_id": "T1",
-   "arm_id": "T3",
-   "vs_arm_id": "C",
-   "outcome_id": "o_cut",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Figure A.21"
-   ],
-   "statement": "In Human respondent summary task, AI assistance + employer intent versus Control on Cut detected, for full sample.",
-   "check": "elsewhere"
-  },
-  {
-   "quote": "The figure reports standardized coefficients from separate topic-adjusted OLS regressions estimated on the original human dataset",
-   "page": 31,
-   "estimand_id": "e79",
-   "task_id": "T1",
-   "arm_id": "T3",
-   "vs_arm_id": "C",
-   "outcome_id": "o_sim_ai",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Figure A.21"
-   ],
-   "statement": "In Human respondent summary task, AI assistance + employer intent versus Control on Similarity to AI baseline, for full sample.",
-   "check": "elsewhere"
-  },
-  {
-   "quote": "The figure reports standardized coefficients from separate topic-adjusted OLS regressions estimated on the original human dataset",
-   "page": 31,
-   "estimand_id": "e80",
-   "task_id": "T1",
-   "arm_id": "T3",
-   "vs_arm_id": "C",
-   "outcome_id": "o_typos",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Figure A.21"
-   ],
-   "statement": "In Human respondent summary task, AI assistance + employer intent versus Control on Typos flag, for full sample.",
-   "check": "elsewhere"
-  },
-  {
-   "quote": "The figure reports standardized coefficients from separate topic-adjusted OLS regressions estimated on the original human dataset",
-   "page": 31,
-   "estimand_id": "e81",
-   "task_id": "T1",
-   "arm_id": "T3",
-   "vs_arm_id": "C",
-   "outcome_id": "o_peer_orig",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Figure A.21"
-   ],
-   "statement": "In Human respondent summary task, AI assistance + employer intent versus Control on Peer originality, for full sample.",
-   "check": "elsewhere"
-  },
-  {
-   "quote": "The figure reports standardized coefficients from separate topic-adjusted OLS regressions estimated on the original human dataset",
-   "page": 31,
-   "estimand_id": "e82",
-   "task_id": "T1",
-   "arm_id": "T3",
-   "vs_arm_id": "C",
-   "outcome_id": "o_creativity",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Figure A.21"
-   ],
-   "statement": "In Human respondent summary task, AI assistance + employer intent versus Control on Creativity index, for full sample.",
-   "check": "elsewhere"
-  },
-  {
-   "quote": "The figure reports standardized coefficients from separate topic-adjusted OLS regressions estimated on the original human dataset",
-   "page": 31,
-   "estimand_id": "e83",
-   "task_id": "T1",
-   "arm_id": "T3",
-   "vs_arm_id": "C",
-   "outcome_id": "o_ttr",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Figure A.21"
-   ],
-   "statement": "In Human respondent summary task, AI assistance + employer intent versus Control on Lexical TTR, for full sample.",
-   "check": "elsewhere"
-  },
-  {
-   "quote": "The figure reports standardized coefficients from separate topic-adjusted OLS regressions estimated on the original human dataset",
-   "page": 31,
-   "estimand_id": "e84",
-   "task_id": "T1",
-   "arm_id": "T3",
-   "vs_arm_id": "C",
-   "outcome_id": "o_yules_k",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Figure A.21"
-   ],
-   "statement": "In Human respondent summary task, AI assistance + employer intent versus Control on Lexical Yule's K, for full sample.",
-   "check": "elsewhere"
-  },
-  {
-   "quote": "The figure reports standardized coefficients from separate topic-adjusted OLS regressions estimated on the original human dataset",
-   "page": 31,
-   "estimand_id": "e85",
-   "task_id": "T1",
-   "arm_id": "T3",
-   "vs_arm_id": "C",
-   "outcome_id": "o_ngram_nov",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Figure A.21"
-   ],
-   "statement": "In Human respondent summary task, AI assistance + employer intent versus Control on N-gram novelty share, for full sample.",
-   "check": "elsewhere"
-  },
-  {
-   "quote": "The figure reports standardized coefficients from separate topic-adjusted OLS regressions estimated on the original human dataset",
-   "page": 31,
-   "estimand_id": "e86",
-   "task_id": "T1",
-   "arm_id": "T3",
-   "vs_arm_id": "C",
-   "outcome_id": "o_sim_art",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Figure A.21"
-   ],
-   "statement": "In Human respondent summary task, AI assistance + employer intent versus Control on Similarity to article, for full sample.",
-   "check": "elsewhere"
-  },
-  {
-   "quote": "The figure reports standardized coefficients from separate topic-adjusted OLS regressions estimated on the original human dataset",
-   "page": 31,
-   "estimand_id": "e87",
-   "task_id": "T1",
-   "arm_id": "T3",
-   "vs_arm_id": "C",
-   "outcome_id": "o_clarity",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Figure A.21"
-   ],
-   "statement": "In Human respondent summary task, AI assistance + employer intent versus Control on Clarity / coherence, for full sample.",
-   "check": "elsewhere"
-  },
-  {
-   "quote": "The figure reports standardized coefficients from separate topic-adjusted OLS regressions estimated on the original human dataset",
-   "page": 31,
-   "estimand_id": "e88",
-   "task_id": "T1",
-   "arm_id": "T3",
-   "vs_arm_id": "C",
-   "outcome_id": "o_accuracy",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Figure A.21"
-   ],
-   "statement": "In Human respondent summary task, AI assistance + employer intent versus Control on Accuracy, for full sample.",
+   "statement": "In Summary task, AI assistance versus Baseline Control on Accuracy, for full sample",
    "check": "elsewhere"
   },
   {
    "quote": "Each point compares one AI condition with the shared human control baseline in a separate linear probability model",
    "page": 32,
-   "estimand_id": "e89",
+   "estimand_id": "E44",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "o_comp_acc",
+   "outcome_id": "O20",
    "subgroup": "full sample",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
@@ -2213,17 +1346,612 @@
    "exhibits": [
     "Figure A.23"
    ],
-   "statement": "In Human respondent summary task, AI assistance versus Control on Comprehension accuracy, for full sample.",
+   "statement": "In Summary task, AI assistance versus Baseline Control on Comprehension accuracy, for full sample",
    "check": "elsewhere"
   },
   {
-   "quote": "Each point compares one AI condition with the shared human control baseline in a separate linear probability model",
-   "page": 32,
-   "estimand_id": "e90",
+   "quote": "models estimated independently within each familiarity subgroup show that the principal behavioral and textual signals are not attenuated",
+   "page": 47,
+   "estimand_id": "E45",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "High prior AI familiarity",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure A.35"
+   ],
+   "statement": "In Summary task, AI assistance versus Baseline Control on Keystroke / char ratio, for High prior AI familiarity",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "Full-opacity estimates correspond to high familiarity",
+   "page": 47,
+   "estimand_id": "E46",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O5",
+   "subgroup": "High prior AI familiarity",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure A.35"
+   ],
+   "statement": "In Summary task, AI assistance versus Baseline Control on Deletion rate, for High prior AI familiarity",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "while transparent estimates correspond to low familiarity.",
+   "page": 47,
+   "estimand_id": "E47",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O6",
+   "subgroup": "High prior AI familiarity",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure A.35"
+   ],
+   "statement": "In Summary task, AI assistance versus Baseline Control on Paste detected, for High prior AI familiarity",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "Orange circles report intent-to-treat effects of assignment to AI assistance",
+   "page": 47,
+   "estimand_id": "E48",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O7",
+   "subgroup": "High prior AI familiarity",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure A.35"
+   ],
+   "statement": "In Summary task, AI assistance versus Baseline Control on Words, for High prior AI familiarity",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "Thick inner intervals are 90% confidence intervals",
+   "page": 47,
+   "estimand_id": "E49",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O8",
+   "subgroup": "High prior AI familiarity",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure A.35"
+   ],
+   "statement": "In Summary task, AI assistance versus Baseline Control on Seconds per word, for High prior AI familiarity",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "and thin outer intervals are 95% confidence intervals.",
+   "page": 47,
+   "estimand_id": "E50",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O9",
+   "subgroup": "High prior AI familiarity",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure A.35"
+   ],
+   "statement": "In Summary task, AI assistance versus Baseline Control on Cut detected, for High prior AI familiarity",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "Outcomes are standardized using the pooled AI-assistance-versus-Control sample.",
+   "page": 47,
+   "estimand_id": "E51",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O10",
+   "subgroup": "High prior AI familiarity",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure A.35"
+   ],
+   "statement": "In Summary task, AI assistance versus Baseline Control on Similarity to AI baseline, for High prior AI familiarity",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "All models include familiarity-specific article-topic fixed effects and use HC1 robust standard errors.",
+   "page": 47,
+   "estimand_id": "E52",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O11",
+   "subgroup": "High prior AI familiarity",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure A.35"
+   ],
+   "statement": "In Summary task, AI assistance versus Baseline Control on Typos flag, for High prior AI familiarity",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "In the high-familiarity sample (N = 588)",
+   "page": 47,
+   "estimand_id": "E53",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O12",
+   "subgroup": "High prior AI familiarity",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure A.35"
+   ],
+   "statement": "In Summary task, AI assistance versus Baseline Control on Peer originality, for High prior AI familiarity",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "assignment to AI assistance increased similarity to the AI benchmark",
+   "page": 47,
+   "estimand_id": "E54",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O13",
+   "subgroup": "High prior AI familiarity",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure A.35"
+   ],
+   "statement": "In Summary task, AI assistance versus Baseline Control on Creativity index, for High prior AI familiarity",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "by 0.492 standard deviations",
+   "page": 47,
+   "estimand_id": "E55",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O14",
+   "subgroup": "High prior AI familiarity",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure A.35"
+   ],
+   "statement": "In Summary task, AI assistance versus Baseline Control on Lexical Yule's K, for High prior AI familiarity",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "while the corresponding CACE estimate was 0.659 standard deviations.",
+   "page": 47,
+   "estimand_id": "E56",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O15",
+   "subgroup": "High prior AI familiarity",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure A.35"
+   ],
+   "statement": "In Summary task, AI assistance versus Baseline Control on Lexical TTR, for High prior AI familiarity",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "In the low-familiarity sample (N = 276)",
+   "page": 47,
+   "estimand_id": "E57",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O16",
+   "subgroup": "High prior AI familiarity",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure A.35"
+   ],
+   "statement": "In Summary task, AI assistance versus Baseline Control on N-gram novelty share, for High prior AI familiarity",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "the analogous estimates were 0.125 and 0.236 standard deviations.",
+   "page": 47,
+   "estimand_id": "E58",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "Low prior AI familiarity",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure A.35"
+   ],
+   "statement": "In Summary task, AI assistance versus Baseline Control on Keystroke / char ratio, for Low prior AI familiarity",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "Because outcomes are standardized separately within each subgroup",
+   "page": 47,
+   "estimand_id": "E59",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O5",
+   "subgroup": "Low prior AI familiarity",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure A.35"
+   ],
+   "statement": "In Summary task, AI assistance versus Baseline Control on Deletion rate, for Low prior AI familiarity",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "these coefficients represent within-group standardized effects.",
+   "page": 47,
+   "estimand_id": "E60",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O6",
+   "subgroup": "Low prior AI familiarity",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure A.35"
+   ],
+   "statement": "In Summary task, AI assistance versus Baseline Control on Paste detected, for Low prior AI familiarity",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "Formal tests of differences across groups rely on the pooled common-scale interaction models",
+   "page": 47,
+   "estimand_id": "E61",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O7",
+   "subgroup": "Low prior AI familiarity",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure A.35"
+   ],
+   "statement": "In Summary task, AI assistance versus Baseline Control on Words, for Low prior AI familiarity",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "only the ITT interaction for the typo indicator remains statistically significant after Holm adjustment",
+   "page": 47,
+   "estimand_id": "E62",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O8",
+   "subgroup": "Low prior AI familiarity",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure A.35"
+   ],
+   "statement": "In Summary task, AI assistance versus Baseline Control on Seconds per word, for Low prior AI familiarity",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "CACE interaction remains significant after adjustment",
+   "page": 73,
+   "estimand_id": "E63",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O9",
+   "subgroup": "Low prior AI familiarity",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure A.35"
+   ],
+   "statement": "In Summary task, AI assistance versus Baseline Control on Cut detected, for Low prior AI familiarity",
+   "model_quote": "and no CACE interaction remains significant after adjustment.",
+   "check": "snapped"
+  },
+  {
+   "quote": "Taken together, the subset and interaction results provide no general evidence",
+   "page": 48,
+   "estimand_id": "E64",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O10",
+   "subgroup": "Low prior AI familiarity",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure A.35"
+   ],
+   "statement": "In Summary task, AI assistance versus Baseline Control on Similarity to AI baseline, for Low prior AI familiarity",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "that the observable effects of AI assistance are weaker among respondents with greater prior AI experience.",
+   "page": 48,
+   "estimand_id": "E65",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O11",
+   "subgroup": "Low prior AI familiarity",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure A.35"
+   ],
+   "statement": "In Summary task, AI assistance versus Baseline Control on Typos flag, for Low prior AI familiarity",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "Effects of AI assistance by prior AI familiarity",
+   "page": 47,
+   "estimand_id": "E66",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O12",
+   "subgroup": "Low prior AI familiarity",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure A.35"
+   ],
+   "statement": "In Summary task, AI assistance versus Baseline Control on Peer originality, for Low prior AI familiarity",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "High prior familiarity includes respondents who reported using AI tools often or a lot",
+   "page": 47,
+   "estimand_id": "E67",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O13",
+   "subgroup": "Low prior AI familiarity",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure A.35"
+   ],
+   "statement": "In Summary task, AI assistance versus Baseline Control on Creativity index, for Low prior AI familiarity",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "low prior familiarity includes respondents who had tried them only once or twice or had never used them.",
+   "page": 47,
+   "estimand_id": "E68",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O14",
+   "subgroup": "Low prior AI familiarity",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure A.35"
+   ],
+   "statement": "In Summary task, AI assistance versus Baseline Control on Lexical Yule's K, for Low prior AI familiarity",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "Estimand ITT: AI assistance assignment",
+   "page": 47,
+   "estimand_id": "E69",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O15",
+   "subgroup": "Low prior AI familiarity",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure A.35"
+   ],
+   "statement": "In Summary task, AI assistance versus Baseline Control on Lexical TTR, for Low prior AI familiarity",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "Separate familiarity subsets High familiarity",
+   "page": 47,
+   "estimand_id": "E70",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O16",
+   "subgroup": "Low prior AI familiarity",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure A.35"
+   ],
+   "statement": "In Summary task, AI assistance versus Baseline Control on N-gram novelty share, for Low prior AI familiarity",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "Formal tests of differences across groups rely on the pooled common-scale interaction models...",
+   "page": 47,
+   "estimand_id": "E71",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "High vs Low prior AI familiarity",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure A.35"
+   ],
+   "statement": "In Summary task, AI assistance versus Baseline Control on Keystroke / char ratio, for High vs Low prior AI familiarity",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "only the ITT interaction for the typo indicator remains statistically significant",
+   "page": 47,
+   "estimand_id": "E72",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O11",
+   "subgroup": "High vs Low prior AI familiarity",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure A.35"
+   ],
+   "statement": "In Summary task, AI assistance versus Baseline Control on Typos flag, for High vs Low prior AI familiarity",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "Submitted written response AI assistance + employer intent - Control",
+   "page": 2,
+   "estimand_id": "E73",
    "task_id": "T1",
    "arm_id": "T2",
    "vs_arm_id": "C",
-   "outcome_id": "o_comp_acc",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A.3"
+   ],
+   "statement": "In Summary task, AI assistance + employer intent versus Baseline Control on Submitted written response, for full sample",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "Final survey completion AI assistance + employer intent - Control",
+   "page": 2,
+   "estimand_id": "E74",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A.3"
+   ],
+   "statement": "In Summary task, AI assistance + employer intent versus Baseline Control on Final survey completion, for full sample",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "Final completion among text submitters AI assistance + employer intent - Control",
+   "page": 2,
+   "estimand_id": "E75",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A.3"
+   ],
+   "statement": "In Summary task, AI assistance + employer intent versus Baseline Control on Final completion among text submitters, for full sample",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "The three series correspond to AI_only (n = 436), AI_low (n = 438), and AI_long_term (n = 416)",
+   "page": 31,
+   "estimand_id": "E76",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure A.21"
+   ],
+   "statement": "In Summary task, AI assistance + employer intent versus Baseline Control on Keystroke / char ratio, for full sample",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "each compared against baseline control (n = 428 ).",
+   "page": 31,
+   "estimand_id": "E77",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O17",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure A.21"
+   ],
+   "statement": "In Summary task, AI assistance + employer intent versus Baseline Control on Similarity to article, for full sample",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "The four contrasts are AI_only, AI_low, AI_long_term, and the AI-agent benchmark.",
+   "page": 32,
+   "estimand_id": "E78",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O20",
    "subgroup": "full sample",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
@@ -2231,35 +1959,107 @@
    "exhibits": [
     "Figure A.23"
    ],
-   "statement": "In Human respondent summary task, AI assistance (low quality) versus Control on Comprehension accuracy, for full sample.",
+   "statement": "In Summary task, AI assistance + employer intent versus Baseline Control on Comprehension accuracy, for full sample",
    "check": "elsewhere"
   },
   {
-   "quote": "Each point compares one AI condition with the shared human control baseline in a separate linear probability model",
-   "page": 32,
-   "estimand_id": "e91",
+   "quote": "Submitted written response AI assistance (low quality) - Control",
+   "page": 2,
+   "estimand_id": "E79",
    "task_id": "T1",
    "arm_id": "T3",
    "vs_arm_id": "C",
-   "outcome_id": "o_comp_acc",
+   "outcome_id": "O1",
    "subgroup": "full sample",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
-    "Figure A.23"
+    "Table A.3"
    ],
-   "statement": "In Human respondent summary task, AI assistance + employer intent versus Control on Comprehension accuracy, for full sample.",
+   "statement": "In Summary task, AI assistance (low quality) versus Baseline Control on Submitted written response, for full sample",
    "check": "elsewhere"
   },
   {
-   "quote": "Each point compares one AI condition with the shared human control baseline in a separate linear probability model",
+   "quote": "Final survey completion AI assistance (low quality) - Control",
+   "page": 2,
+   "estimand_id": "E80",
+   "task_id": "T1",
+   "arm_id": "T3",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A.3"
+   ],
+   "statement": "In Summary task, AI assistance (low quality) versus Baseline Control on Final survey completion, for full sample",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "Final completion among text submitters AI assistance (low quality) - Control",
+   "page": 2,
+   "estimand_id": "E81",
+   "task_id": "T1",
+   "arm_id": "T3",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A.3"
+   ],
+   "statement": "In Summary task, AI assistance (low quality) versus Baseline Control on Final completion among text submitters, for full sample",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "The extended specification includes Seconds per word in Behavior",
+   "page": 31,
+   "estimand_id": "E82",
+   "task_id": "T1",
+   "arm_id": "T3",
+   "vs_arm_id": "C",
+   "outcome_id": "O8",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure A.21"
+   ],
+   "statement": "In Summary task, AI assistance (low quality) versus Baseline Control on Seconds per word, for full sample",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "Similarity to article in Text alignment, and Clarity / coherence and Accuracy in Evaluation.",
+   "page": 31,
+   "estimand_id": "E83",
+   "task_id": "T1",
+   "arm_id": "T3",
+   "vs_arm_id": "C",
+   "outcome_id": "O17",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure A.21"
+   ],
+   "statement": "In Summary task, AI assistance (low quality) versus Baseline Control on Similarity to article, for full sample",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "Horizontal bars show 95% HC1 confidence intervals.",
    "page": 32,
-   "estimand_id": "e92",
-   "task_id": "T2",
-   "arm_id": "T4",
+   "estimand_id": "E84",
+   "task_id": "T1",
+   "arm_id": "T3",
    "vs_arm_id": "C",
-   "outcome_id": "o_comp_acc",
+   "outcome_id": "O20",
    "subgroup": "full sample",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
@@ -2267,281 +2067,79 @@
    "exhibits": [
     "Figure A.23"
    ],
-   "statement": "In Synthetic AI agent summary task, AI agent (GPT) versus Control on Comprehension accuracy, for full sample.",
+   "statement": "In Summary task, AI assistance (low quality) versus Baseline Control on Comprehension accuracy, for full sample",
    "check": "elsewhere"
   },
   {
-   "quote": "The figure reports two benchmark contrasts against the same human control group: the standard AI-assistance treatment versus control, and the AI agent versus control.",
-   "page": 19,
-   "estimand_id": "e93",
-   "task_id": "T2",
+   "quote": "Squares show 2SLS estimates of actual chatbot use, instrumented by randomized assignment.",
+   "page": 13,
+   "estimand_id": "E85",
+   "task_id": "T1",
    "arm_id": "T4",
    "vs_arm_id": "C",
-   "outcome_id": "o_words",
+   "outcome_id": "O4",
    "subgroup": "full sample",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
-    "Figure A.16",
-    "Table A.9",
+    "Figure 3",
+    "Table A.8",
     "Figure A.34"
    ],
-   "statement": "In Synthetic AI agent summary task, AI agent (GPT) versus Control on Words, for full sample.",
-   "check": "elsewhere"
+   "statement": "In Summary task, Actual AI users versus Baseline Control on Keystroke / char ratio, for full sample",
+   "check": "other_page"
   },
   {
-   "quote": "The figure reports two benchmark contrasts against the same human control group: the standard AI-assistance treatment versus control, and the AI agent versus control.",
-   "page": 19,
-   "estimand_id": "e94",
-   "task_id": "T2",
+   "quote": "Actual AI use (2SLS CACE)",
+   "page": 29,
+   "estimand_id": "E86",
+   "task_id": "T1",
    "arm_id": "T4",
    "vs_arm_id": "C",
-   "outcome_id": "o_sec_word",
+   "outcome_id": "O5",
    "subgroup": "full sample",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
-    "Figure A.16",
-    "Table A.9",
+    "Figure 3",
+    "Table A.8",
     "Figure A.34"
    ],
-   "statement": "In Synthetic AI agent summary task, AI agent (GPT) versus Control on Seconds per word, for full sample.",
+   "statement": "In Summary task, Actual AI users versus Baseline Control on Deletion rate, for full sample",
    "check": "elsewhere"
   },
   {
-   "quote": "The figure reports two benchmark contrasts against the same human control group: the standard AI-assistance treatment versus control, and the AI agent versus control.",
-   "page": 19,
-   "estimand_id": "e95",
-   "task_id": "T2",
+   "quote": "Each column reports a separate, exactly identified 2SLS regression.",
+   "page": 29,
+   "estimand_id": "E87",
+   "task_id": "T1",
    "arm_id": "T4",
    "vs_arm_id": "C",
-   "outcome_id": "o_key_char",
+   "outcome_id": "O10",
    "subgroup": "full sample",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
-    "Figure A.16",
-    "Table A.9",
-    "Figure A.34"
-   ],
-   "statement": "In Synthetic AI agent summary task, AI agent (GPT) versus Control on Keystroke / char ratio, for full sample.",
-   "check": "elsewhere"
-  },
-  {
-   "quote": "The figure reports two benchmark contrasts against the same human control group: the standard AI-assistance treatment versus control, and the AI agent versus control.",
-   "page": 19,
-   "estimand_id": "e96",
-   "task_id": "T2",
-   "arm_id": "T4",
-   "vs_arm_id": "C",
-   "outcome_id": "o_del_rate",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Figure A.16",
-    "Table A.9",
-    "Figure A.34"
-   ],
-   "statement": "In Synthetic AI agent summary task, AI agent (GPT) versus Control on Deletion rate, for full sample.",
-   "check": "elsewhere"
-  },
-  {
-   "quote": "The figure reports two benchmark contrasts against the same human control group: the standard AI-assistance treatment versus control, and the AI agent versus control.",
-   "page": 19,
-   "estimand_id": "e97",
-   "task_id": "T2",
-   "arm_id": "T4",
-   "vs_arm_id": "C",
-   "outcome_id": "o_paste",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Figure A.16",
-    "Table A.9",
-    "Figure A.34"
-   ],
-   "statement": "In Synthetic AI agent summary task, AI agent (GPT) versus Control on Paste detected, for full sample.",
-   "check": "elsewhere"
-  },
-  {
-   "quote": "The figure reports two benchmark contrasts against the same human control group: the standard AI-assistance treatment versus control, and the AI agent versus control.",
-   "page": 19,
-   "estimand_id": "e98",
-   "task_id": "T2",
-   "arm_id": "T4",
-   "vs_arm_id": "C",
-   "outcome_id": "o_cut",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Figure A.16",
-    "Table A.9",
-    "Figure A.34"
-   ],
-   "statement": "In Synthetic AI agent summary task, AI agent (GPT) versus Control on Cut detected, for full sample.",
-   "check": "elsewhere"
-  },
-  {
-   "quote": "The figure reports two benchmark contrasts against the same human control group: the standard AI-assistance treatment versus control, and the AI agent versus control.",
-   "page": 19,
-   "estimand_id": "e99",
-   "task_id": "T2",
-   "arm_id": "T4",
-   "vs_arm_id": "C",
-   "outcome_id": "o_sim_ai",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Figure A.16",
-    "Table A.9",
+    "Figure 3",
+    "Table A.8",
     "Figure A.30",
     "Figure A.31",
     "Figure A.34"
    ],
-   "statement": "In Synthetic AI agent summary task, AI agent (GPT) versus Control on Similarity to AI baseline, for full sample.",
+   "statement": "In Summary task, Actual AI users versus Baseline Control on Similarity to AI baseline, for full sample",
    "check": "elsewhere"
   },
   {
-   "quote": "The figure reports two benchmark contrasts against the same human control group: the standard AI-assistance treatment versus control, and the AI agent versus control.",
-   "page": 19,
-   "estimand_id": "e100",
-   "task_id": "T2",
+   "quote": "red squares report 2SLS CACE estimates of actual AI use instrumented by randomized assignment",
+   "page": 42,
+   "estimand_id": "E88",
+   "task_id": "T1",
    "arm_id": "T4",
    "vs_arm_id": "C",
-   "outcome_id": "o_typos",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Figure A.16",
-    "Table A.9",
-    "Figure A.30",
-    "Figure A.31",
-    "Figure A.34"
-   ],
-   "statement": "In Synthetic AI agent summary task, AI agent (GPT) versus Control on Typos flag, for full sample.",
-   "check": "elsewhere"
-  },
-  {
-   "quote": "The figure reports two benchmark contrasts against the same human control group: the standard AI-assistance treatment versus control, and the AI agent versus control.",
-   "page": 19,
-   "estimand_id": "e101",
-   "task_id": "T2",
-   "arm_id": "T4",
-   "vs_arm_id": "C",
-   "outcome_id": "o_peer_orig",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Figure A.16",
-    "Table A.9",
-    "Figure A.34"
-   ],
-   "statement": "In Synthetic AI agent summary task, AI agent (GPT) versus Control on Peer originality, for full sample.",
-   "check": "elsewhere"
-  },
-  {
-   "quote": "The figure reports two benchmark contrasts against the same human control group: the standard AI-assistance treatment versus control, and the AI agent versus control.",
-   "page": 19,
-   "estimand_id": "e102",
-   "task_id": "T2",
-   "arm_id": "T4",
-   "vs_arm_id": "C",
-   "outcome_id": "o_creativity",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Figure A.16",
-    "Table A.9",
-    "Figure A.34"
-   ],
-   "statement": "In Synthetic AI agent summary task, AI agent (GPT) versus Control on Creativity index, for full sample.",
-   "check": "elsewhere"
-  },
-  {
-   "quote": "The figure reports two benchmark contrasts against the same human control group: the standard AI-assistance treatment versus control, and the AI agent versus control.",
-   "page": 19,
-   "estimand_id": "e103",
-   "task_id": "T2",
-   "arm_id": "T4",
-   "vs_arm_id": "C",
-   "outcome_id": "o_ttr",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Figure A.16",
-    "Table A.9",
-    "Figure A.34"
-   ],
-   "statement": "In Synthetic AI agent summary task, AI agent (GPT) versus Control on Lexical TTR, for full sample.",
-   "check": "elsewhere"
-  },
-  {
-   "quote": "The figure reports two benchmark contrasts against the same human control group: the standard AI-assistance treatment versus control, and the AI agent versus control.",
-   "page": 19,
-   "estimand_id": "e104",
-   "task_id": "T2",
-   "arm_id": "T4",
-   "vs_arm_id": "C",
-   "outcome_id": "o_yules_k",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Figure A.16",
-    "Table A.9",
-    "Figure A.34"
-   ],
-   "statement": "In Synthetic AI agent summary task, AI agent (GPT) versus Control on Lexical Yule's K, for full sample.",
-   "check": "elsewhere"
-  },
-  {
-   "quote": "The figure reports two benchmark contrasts against the same human control group: the standard AI-assistance treatment versus control, and the AI agent versus control.",
-   "page": 19,
-   "estimand_id": "e105",
-   "task_id": "T2",
-   "arm_id": "T4",
-   "vs_arm_id": "C",
-   "outcome_id": "o_ngram_nov",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Figure A.16",
-    "Table A.9",
-    "Figure A.34"
-   ],
-   "statement": "In Synthetic AI agent summary task, AI agent (GPT) versus Control on N-gram novelty share, for full sample.",
-   "check": "elsewhere"
-  },
-  {
-   "quote": "Blue triangles compare valid AI-agent responses with the Baseline Control group.",
-   "page": 43,
-   "estimand_id": "e106",
-   "task_id": "T2",
-   "arm_id": "T4",
-   "vs_arm_id": "C",
-   "outcome_id": "o_clarity",
+   "outcome_id": "O18",
    "subgroup": "full sample",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
@@ -2550,17 +2148,17 @@
     "Figure A.30",
     "Figure A.31"
    ],
-   "statement": "In Synthetic AI agent summary task, AI agent (GPT) versus Control on Clarity / coherence, for full sample.",
+   "statement": "In Summary task, Actual AI users versus Baseline Control on Clarity / coherence, for full sample",
    "check": "elsewhere"
   },
   {
-   "quote": "Blue triangles compare valid AI-agent responses with the Baseline Control group.",
-   "page": 43,
-   "estimand_id": "e107",
-   "task_id": "T2",
+   "quote": "A CACE interpretation requires the standard instrumental-variable assumptions.",
+   "page": 42,
+   "estimand_id": "E89",
+   "task_id": "T1",
    "arm_id": "T4",
    "vs_arm_id": "C",
-   "outcome_id": "o_accuracy",
+   "outcome_id": "O19",
    "subgroup": "full sample",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
@@ -2569,251 +2167,17 @@
     "Figure A.30",
     "Figure A.31"
    ],
-   "statement": "In Synthetic AI agent summary task, AI agent (GPT) versus Control on Accuracy, for full sample.",
+   "statement": "In Summary task, Actual AI users versus Baseline Control on Accuracy, for full sample",
    "check": "elsewhere"
   },
   {
-   "quote": "The figure reports standardized coefficients for the intention-to-treat effect of AI assistance, the 2SLS complier average causal effect of actual AI use, and descriptive comparisons of valid GPT- and Qwen-agent responses with the human Control group.",
-   "page": 46,
-   "estimand_id": "e108",
-   "task_id": "T2",
-   "arm_id": "T5",
-   "vs_arm_id": "C",
-   "outcome_id": "o_words",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Figure A.34"
-   ],
-   "statement": "In Synthetic AI agent summary task, Qwen AI agent versus Control on Words, for full sample.",
-   "check": "elsewhere"
-  },
-  {
-   "quote": "The figure reports standardized coefficients for the intention-to-treat effect of AI assistance, the 2SLS complier average causal effect of actual AI use, and descriptive comparisons of valid GPT- and Qwen-agent responses with the human Control group.",
-   "page": 46,
-   "estimand_id": "e109",
-   "task_id": "T2",
-   "arm_id": "T5",
-   "vs_arm_id": "C",
-   "outcome_id": "o_sec_word",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Figure A.34"
-   ],
-   "statement": "In Synthetic AI agent summary task, Qwen AI agent versus Control on Seconds per word, for full sample.",
-   "check": "elsewhere"
-  },
-  {
-   "quote": "The figure reports standardized coefficients for the intention-to-treat effect of AI assistance, the 2SLS complier average causal effect of actual AI use, and descriptive comparisons of valid GPT- and Qwen-agent responses with the human Control group.",
-   "page": 46,
-   "estimand_id": "e110",
-   "task_id": "T2",
-   "arm_id": "T5",
-   "vs_arm_id": "C",
-   "outcome_id": "o_key_char",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Figure A.34"
-   ],
-   "statement": "In Synthetic AI agent summary task, Qwen AI agent versus Control on Keystroke / char ratio, for full sample.",
-   "check": "elsewhere"
-  },
-  {
-   "quote": "The figure reports standardized coefficients for the intention-to-treat effect of AI assistance, the 2SLS complier average causal effect of actual AI use, and descriptive comparisons of valid GPT- and Qwen-agent responses with the human Control group.",
-   "page": 46,
-   "estimand_id": "e111",
-   "task_id": "T2",
-   "arm_id": "T5",
-   "vs_arm_id": "C",
-   "outcome_id": "o_del_rate",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Figure A.34"
-   ],
-   "statement": "In Synthetic AI agent summary task, Qwen AI agent versus Control on Deletion rate, for full sample.",
-   "check": "elsewhere"
-  },
-  {
-   "quote": "The figure reports standardized coefficients for the intention-to-treat effect of AI assistance, the 2SLS complier average causal effect of actual AI use, and descriptive comparisons of valid GPT- and Qwen-agent responses with the human Control group.",
-   "page": 46,
-   "estimand_id": "e112",
-   "task_id": "T2",
-   "arm_id": "T5",
-   "vs_arm_id": "C",
-   "outcome_id": "o_paste",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Figure A.34"
-   ],
-   "statement": "In Synthetic AI agent summary task, Qwen AI agent versus Control on Paste detected, for full sample.",
-   "check": "elsewhere"
-  },
-  {
-   "quote": "The figure reports standardized coefficients for the intention-to-treat effect of AI assistance, the 2SLS complier average causal effect of actual AI use, and descriptive comparisons of valid GPT- and Qwen-agent responses with the human Control group.",
-   "page": 46,
-   "estimand_id": "e113",
-   "task_id": "T2",
-   "arm_id": "T5",
-   "vs_arm_id": "C",
-   "outcome_id": "o_cut",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Figure A.34"
-   ],
-   "statement": "In Synthetic AI agent summary task, Qwen AI agent versus Control on Cut detected, for full sample.",
-   "check": "elsewhere"
-  },
-  {
-   "quote": "The figure reports standardized coefficients for the intention-to-treat effect of AI assistance, the 2SLS complier average causal effect of actual AI use, and descriptive comparisons of valid GPT- and Qwen-agent responses with the human Control group.",
-   "page": 46,
-   "estimand_id": "e114",
-   "task_id": "T2",
-   "arm_id": "T5",
-   "vs_arm_id": "C",
-   "outcome_id": "o_sim_ai",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Figure A.34"
-   ],
-   "statement": "In Synthetic AI agent summary task, Qwen AI agent versus Control on Similarity to AI baseline, for full sample.",
-   "check": "elsewhere"
-  },
-  {
-   "quote": "The figure reports standardized coefficients for the intention-to-treat effect of AI assistance, the 2SLS complier average causal effect of actual AI use, and descriptive comparisons of valid GPT- and Qwen-agent responses with the human Control group.",
-   "page": 46,
-   "estimand_id": "e115",
-   "task_id": "T2",
-   "arm_id": "T5",
-   "vs_arm_id": "C",
-   "outcome_id": "o_typos",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Figure A.34"
-   ],
-   "statement": "In Synthetic AI agent summary task, Qwen AI agent versus Control on Typos flag, for full sample.",
-   "check": "elsewhere"
-  },
-  {
-   "quote": "The figure reports standardized coefficients for the intention-to-treat effect of AI assistance, the 2SLS complier average causal effect of actual AI use, and descriptive comparisons of valid GPT- and Qwen-agent responses with the human Control group.",
-   "page": 46,
-   "estimand_id": "e116",
-   "task_id": "T2",
-   "arm_id": "T5",
-   "vs_arm_id": "C",
-   "outcome_id": "o_peer_orig",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Figure A.34"
-   ],
-   "statement": "In Synthetic AI agent summary task, Qwen AI agent versus Control on Peer originality, for full sample.",
-   "check": "elsewhere"
-  },
-  {
-   "quote": "The figure reports standardized coefficients for the intention-to-treat effect of AI assistance, the 2SLS complier average causal effect of actual AI use, and descriptive comparisons of valid GPT- and Qwen-agent responses with the human Control group.",
-   "page": 46,
-   "estimand_id": "e117",
-   "task_id": "T2",
-   "arm_id": "T5",
-   "vs_arm_id": "C",
-   "outcome_id": "o_creativity",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Figure A.34"
-   ],
-   "statement": "In Synthetic AI agent summary task, Qwen AI agent versus Control on Creativity index, for full sample.",
-   "check": "elsewhere"
-  },
-  {
-   "quote": "The figure reports standardized coefficients for the intention-to-treat effect of AI assistance, the 2SLS complier average causal effect of actual AI use, and descriptive comparisons of valid GPT- and Qwen-agent responses with the human Control group.",
-   "page": 46,
-   "estimand_id": "e118",
-   "task_id": "T2",
-   "arm_id": "T5",
-   "vs_arm_id": "C",
-   "outcome_id": "o_ttr",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Figure A.34"
-   ],
-   "statement": "In Synthetic AI agent summary task, Qwen AI agent versus Control on Lexical TTR, for full sample.",
-   "check": "elsewhere"
-  },
-  {
-   "quote": "The figure reports standardized coefficients for the intention-to-treat effect of AI assistance, the 2SLS complier average causal effect of actual AI use, and descriptive comparisons of valid GPT- and Qwen-agent responses with the human Control group.",
-   "page": 46,
-   "estimand_id": "e119",
-   "task_id": "T2",
-   "arm_id": "T5",
-   "vs_arm_id": "C",
-   "outcome_id": "o_yules_k",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Figure A.34"
-   ],
-   "statement": "In Synthetic AI agent summary task, Qwen AI agent versus Control on Lexical Yule's K, for full sample.",
-   "check": "elsewhere"
-  },
-  {
-   "quote": "The figure reports standardized coefficients for the intention-to-treat effect of AI assistance, the 2SLS complier average causal effect of actual AI use, and descriptive comparisons of valid GPT- and Qwen-agent responses with the human Control group.",
-   "page": 46,
-   "estimand_id": "e120",
-   "task_id": "T2",
-   "arm_id": "T5",
-   "vs_arm_id": "C",
-   "outcome_id": "o_ngram_nov",
-   "subgroup": "full sample",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Figure A.34"
-   ],
-   "statement": "In Synthetic AI agent summary task, Qwen AI agent versus Control on N-gram novelty share, for full sample.",
-   "check": "elsewhere"
-  },
-  {
-   "quote": "models estimated independently within each familiarity subgroup show that the principal behavioral and textual signals are not attenuated",
+   "quote": "and red squares report 2SLS complier-average causal effects of actual logged AI use.",
    "page": 47,
-   "estimand_id": "e121",
+   "estimand_id": "E90",
    "task_id": "T1",
-   "arm_id": "T1",
+   "arm_id": "T4",
    "vs_arm_id": "C",
-   "outcome_id": "o_words",
+   "outcome_id": "O4",
    "subgroup": "High prior AI familiarity",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
@@ -2821,926 +2185,129 @@
    "exhibits": [
     "Figure A.35"
    ],
-   "statement": "In Human respondent summary task, AI assistance versus Control on Words, for High prior AI familiarity.",
+   "statement": "In Summary task, Actual AI users versus Baseline Control on Keystroke / char ratio, for High prior AI familiarity",
    "check": "elsewhere"
   },
   {
-   "quote": "models estimated independently within each familiarity subgroup show that the principal behavioral and textual signals are not attenuated",
-   "page": 47,
-   "estimand_id": "e122",
+   "quote": "The figure reports two benchmark contrasts against the same human control group: the standard AI-assistance treatment versus control, and the AI agent versus control.",
+   "page": 19,
+   "estimand_id": "E91",
    "task_id": "T1",
-   "arm_id": "T1",
+   "arm_id": "T5",
    "vs_arm_id": "C",
-   "outcome_id": "o_words",
-   "subgroup": "Low prior AI familiarity",
+   "outcome_id": "O4",
+   "subgroup": "full sample",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
+   "contrast_type_proposed": "ai_agent_vs_human",
    "exhibits": [
-    "Figure A.35"
+    "Figure A.16",
+    "Table A.9",
+    "Figure A.34"
    ],
-   "statement": "In Human respondent summary task, AI assistance versus Control on Words, for Low prior AI familiarity.",
-   "check": "elsewhere"
+   "statement": "In Summary task, AI agent (GPT) versus Baseline Control on Keystroke / char ratio, for full sample",
+   "check": "elsewhere",
+   "contrast_type_model": "other"
   },
   {
-   "quote": "models estimated independently within each familiarity subgroup show that the principal behavioral and textual signals are not attenuated",
-   "page": 47,
-   "estimand_id": "e123",
+   "quote": "blue triangles compare valid AI-agent summaries with human Control summaries.",
+   "page": 42,
+   "estimand_id": "E92",
    "task_id": "T1",
-   "arm_id": "T1",
+   "arm_id": "T5",
    "vs_arm_id": "C",
-   "outcome_id": "o_sec_word",
-   "subgroup": "High prior AI familiarity",
+   "outcome_id": "O10",
+   "subgroup": "full sample",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
+   "contrast_type_proposed": "ai_agent_vs_human",
    "exhibits": [
-    "Figure A.35"
+    "Figure A.16",
+    "Table A.9",
+    "Figure A.30",
+    "Figure A.31",
+    "Figure A.34"
    ],
-   "statement": "In Human respondent summary task, AI assistance versus Control on Seconds per word, for High prior AI familiarity.",
-   "check": "elsewhere"
+   "statement": "In Summary task, AI agent (GPT) versus Baseline Control on Similarity to AI baseline, for full sample",
+   "check": "elsewhere",
+   "contrast_type_model": "other"
   },
   {
-   "quote": "models estimated independently within each familiarity subgroup show that the principal behavioral and textual signals are not attenuated",
-   "page": 47,
-   "estimand_id": "e124",
+   "quote": "The AI-agent estimates compare the same 428 Control respondents with 406 valid AI-agent summaries",
+   "page": 42,
+   "estimand_id": "E93",
    "task_id": "T1",
-   "arm_id": "T1",
+   "arm_id": "T5",
    "vs_arm_id": "C",
-   "outcome_id": "o_sec_word",
-   "subgroup": "Low prior AI familiarity",
+   "outcome_id": "O18",
+   "subgroup": "full sample",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
+   "contrast_type_proposed": "ai_agent_vs_human",
    "exhibits": [
-    "Figure A.35"
+    "Figure A.30",
+    "Figure A.31"
    ],
-   "statement": "In Human respondent summary task, AI assistance versus Control on Seconds per word, for Low prior AI familiarity.",
-   "check": "elsewhere"
+   "statement": "In Summary task, AI agent (GPT) versus Baseline Control on Clarity / coherence, for full sample",
+   "check": "elsewhere",
+   "contrast_type_model": "other"
   },
   {
-   "quote": "models estimated independently within each familiarity subgroup show that the principal behavioral and textual signals are not attenuated",
-   "page": 47,
-   "estimand_id": "e125",
+   "quote": "Coefficients are reported in percentage points, so positive values indicate higher probability",
+   "page": 32,
+   "estimand_id": "E94",
    "task_id": "T1",
-   "arm_id": "T1",
+   "arm_id": "T5",
    "vs_arm_id": "C",
-   "outcome_id": "o_key_char",
-   "subgroup": "High prior AI familiarity",
+   "outcome_id": "O20",
+   "subgroup": "full sample",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
+   "contrast_type_proposed": "ai_agent_vs_human",
    "exhibits": [
-    "Figure A.35"
+    "Figure A.23"
    ],
-   "statement": "In Human respondent summary task, AI assistance versus Control on Keystroke / char ratio, for High prior AI familiarity.",
-   "check": "elsewhere"
+   "statement": "In Summary task, AI agent (GPT) versus Baseline Control on Comprehension accuracy, for full sample",
+   "check": "elsewhere",
+   "contrast_type_model": "other"
   },
   {
-   "quote": "models estimated independently within each familiarity subgroup show that the principal behavioral and textual signals are not attenuated",
-   "page": 47,
-   "estimand_id": "e126",
+   "quote": "and descriptive comparisons of valid GPT- and Qwen-agent responses with the human Control group.",
+   "page": 46,
+   "estimand_id": "E95",
    "task_id": "T1",
-   "arm_id": "T1",
+   "arm_id": "T6",
    "vs_arm_id": "C",
-   "outcome_id": "o_key_char",
-   "subgroup": "Low prior AI familiarity",
+   "outcome_id": "O4",
+   "subgroup": "full sample",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
+   "contrast_type_proposed": "ai_agent_vs_human",
    "exhibits": [
-    "Figure A.35"
+    "Figure A.34"
    ],
-   "statement": "In Human respondent summary task, AI assistance versus Control on Keystroke / char ratio, for Low prior AI familiarity.",
-   "check": "elsewhere"
+   "statement": "In Summary task, AI agent (Qwen) versus Baseline Control on Keystroke / char ratio, for full sample",
+   "check": "elsewhere",
+   "contrast_type_model": "other"
   },
   {
-   "quote": "models estimated independently within each familiarity subgroup show that the principal behavioral and textual signals are not attenuated",
-   "page": 47,
-   "estimand_id": "e127",
+   "quote": "All models include article-topic fixed effects and HC1 standard errors.",
+   "page": 46,
+   "estimand_id": "E96",
    "task_id": "T1",
-   "arm_id": "T1",
+   "arm_id": "T6",
    "vs_arm_id": "C",
-   "outcome_id": "o_del_rate",
-   "subgroup": "High prior AI familiarity",
+   "outcome_id": "O10",
+   "subgroup": "full sample",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
+   "contrast_type_proposed": "ai_agent_vs_human",
    "exhibits": [
-    "Figure A.35"
+    "Figure A.34"
    ],
-   "statement": "In Human respondent summary task, AI assistance versus Control on Deletion rate, for High prior AI familiarity.",
-   "check": "elsewhere"
-  },
-  {
-   "quote": "models estimated independently within each familiarity subgroup show that the principal behavioral and textual signals are not attenuated",
-   "page": 47,
-   "estimand_id": "e128",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "o_del_rate",
-   "subgroup": "Low prior AI familiarity",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Figure A.35"
-   ],
-   "statement": "In Human respondent summary task, AI assistance versus Control on Deletion rate, for Low prior AI familiarity.",
-   "check": "elsewhere"
-  },
-  {
-   "quote": "models estimated independently within each familiarity subgroup show that the principal behavioral and textual signals are not attenuated",
-   "page": 47,
-   "estimand_id": "e129",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "o_paste",
-   "subgroup": "High prior AI familiarity",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Figure A.35"
-   ],
-   "statement": "In Human respondent summary task, AI assistance versus Control on Paste detected, for High prior AI familiarity.",
-   "check": "elsewhere"
-  },
-  {
-   "quote": "models estimated independently within each familiarity subgroup show that the principal behavioral and textual signals are not attenuated",
-   "page": 47,
-   "estimand_id": "e130",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "o_paste",
-   "subgroup": "Low prior AI familiarity",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Figure A.35"
-   ],
-   "statement": "In Human respondent summary task, AI assistance versus Control on Paste detected, for Low prior AI familiarity.",
-   "check": "elsewhere"
-  },
-  {
-   "quote": "models estimated independently within each familiarity subgroup show that the principal behavioral and textual signals are not attenuated",
-   "page": 47,
-   "estimand_id": "e131",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "o_cut",
-   "subgroup": "High prior AI familiarity",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Figure A.35"
-   ],
-   "statement": "In Human respondent summary task, AI assistance versus Control on Cut detected, for High prior AI familiarity.",
-   "check": "elsewhere"
-  },
-  {
-   "quote": "models estimated independently within each familiarity subgroup show that the principal behavioral and textual signals are not attenuated",
-   "page": 47,
-   "estimand_id": "e132",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "o_cut",
-   "subgroup": "Low prior AI familiarity",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Figure A.35"
-   ],
-   "statement": "In Human respondent summary task, AI assistance versus Control on Cut detected, for Low prior AI familiarity.",
-   "check": "elsewhere"
-  },
-  {
-   "quote": "models estimated independently within each familiarity subgroup show that the principal behavioral and textual signals are not attenuated",
-   "page": 47,
-   "estimand_id": "e133",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "o_sim_ai",
-   "subgroup": "High prior AI familiarity",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Figure A.35"
-   ],
-   "statement": "In Human respondent summary task, AI assistance versus Control on Similarity to AI baseline, for High prior AI familiarity.",
-   "check": "elsewhere"
-  },
-  {
-   "quote": "models estimated independently within each familiarity subgroup show that the principal behavioral and textual signals are not attenuated",
-   "page": 47,
-   "estimand_id": "e134",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "o_sim_ai",
-   "subgroup": "Low prior AI familiarity",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Figure A.35"
-   ],
-   "statement": "In Human respondent summary task, AI assistance versus Control on Similarity to AI baseline, for Low prior AI familiarity.",
-   "check": "elsewhere"
-  },
-  {
-   "quote": "models estimated independently within each familiarity subgroup show that the principal behavioral and textual signals are not attenuated",
-   "page": 47,
-   "estimand_id": "e135",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "o_typos",
-   "subgroup": "High prior AI familiarity",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Figure A.35"
-   ],
-   "statement": "In Human respondent summary task, AI assistance versus Control on Typos flag, for High prior AI familiarity.",
-   "check": "elsewhere"
-  },
-  {
-   "quote": "models estimated independently within each familiarity subgroup show that the principal behavioral and textual signals are not attenuated",
-   "page": 47,
-   "estimand_id": "e136",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "o_typos",
-   "subgroup": "Low prior AI familiarity",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Figure A.35"
-   ],
-   "statement": "In Human respondent summary task, AI assistance versus Control on Typos flag, for Low prior AI familiarity.",
-   "check": "elsewhere"
-  },
-  {
-   "quote": "models estimated independently within each familiarity subgroup show that the principal behavioral and textual signals are not attenuated",
-   "page": 47,
-   "estimand_id": "e137",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "o_peer_orig",
-   "subgroup": "High prior AI familiarity",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Figure A.35"
-   ],
-   "statement": "In Human respondent summary task, AI assistance versus Control on Peer originality, for High prior AI familiarity.",
-   "check": "elsewhere"
-  },
-  {
-   "quote": "models estimated independently within each familiarity subgroup show that the principal behavioral and textual signals are not attenuated",
-   "page": 47,
-   "estimand_id": "e138",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "o_peer_orig",
-   "subgroup": "Low prior AI familiarity",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Figure A.35"
-   ],
-   "statement": "In Human respondent summary task, AI assistance versus Control on Peer originality, for Low prior AI familiarity.",
-   "check": "elsewhere"
-  },
-  {
-   "quote": "models estimated independently within each familiarity subgroup show that the principal behavioral and textual signals are not attenuated",
-   "page": 47,
-   "estimand_id": "e139",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "o_creativity",
-   "subgroup": "High prior AI familiarity",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Figure A.35"
-   ],
-   "statement": "In Human respondent summary task, AI assistance versus Control on Creativity index, for High prior AI familiarity.",
-   "check": "elsewhere"
-  },
-  {
-   "quote": "models estimated independently within each familiarity subgroup show that the principal behavioral and textual signals are not attenuated",
-   "page": 47,
-   "estimand_id": "e140",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "o_creativity",
-   "subgroup": "Low prior AI familiarity",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Figure A.35"
-   ],
-   "statement": "In Human respondent summary task, AI assistance versus Control on Creativity index, for Low prior AI familiarity.",
-   "check": "elsewhere"
-  },
-  {
-   "quote": "models estimated independently within each familiarity subgroup show that the principal behavioral and textual signals are not attenuated",
-   "page": 47,
-   "estimand_id": "e141",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "o_ttr",
-   "subgroup": "High prior AI familiarity",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Figure A.35"
-   ],
-   "statement": "In Human respondent summary task, AI assistance versus Control on Lexical TTR, for High prior AI familiarity.",
-   "check": "elsewhere"
-  },
-  {
-   "quote": "models estimated independently within each familiarity subgroup show that the principal behavioral and textual signals are not attenuated",
-   "page": 47,
-   "estimand_id": "e142",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "o_ttr",
-   "subgroup": "Low prior AI familiarity",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Figure A.35"
-   ],
-   "statement": "In Human respondent summary task, AI assistance versus Control on Lexical TTR, for Low prior AI familiarity.",
-   "check": "elsewhere"
-  },
-  {
-   "quote": "models estimated independently within each familiarity subgroup show that the principal behavioral and textual signals are not attenuated",
-   "page": 47,
-   "estimand_id": "e143",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "o_yules_k",
-   "subgroup": "High prior AI familiarity",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Figure A.35"
-   ],
-   "statement": "In Human respondent summary task, AI assistance versus Control on Lexical Yule's K, for High prior AI familiarity.",
-   "check": "elsewhere"
-  },
-  {
-   "quote": "models estimated independently within each familiarity subgroup show that the principal behavioral and textual signals are not attenuated",
-   "page": 47,
-   "estimand_id": "e144",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "o_yules_k",
-   "subgroup": "Low prior AI familiarity",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Figure A.35"
-   ],
-   "statement": "In Human respondent summary task, AI assistance versus Control on Lexical Yule's K, for Low prior AI familiarity.",
-   "check": "elsewhere"
-  },
-  {
-   "quote": "models estimated independently within each familiarity subgroup show that the principal behavioral and textual signals are not attenuated",
-   "page": 47,
-   "estimand_id": "e145",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "o_ngram_nov",
-   "subgroup": "High prior AI familiarity",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Figure A.35"
-   ],
-   "statement": "In Human respondent summary task, AI assistance versus Control on N-gram novelty share, for High prior AI familiarity.",
-   "check": "elsewhere"
-  },
-  {
-   "quote": "models estimated independently within each familiarity subgroup show that the principal behavioral and textual signals are not attenuated",
-   "page": 47,
-   "estimand_id": "e146",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "o_ngram_nov",
-   "subgroup": "Low prior AI familiarity",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Figure A.35"
-   ],
-   "statement": "In Human respondent summary task, AI assistance versus Control on N-gram novelty share, for Low prior AI familiarity.",
-   "check": "elsewhere"
-  },
-  {
-   "quote": "models estimated independently within each familiarity subgroup show that the principal behavioral and textual signals are not attenuated",
-   "page": 47,
-   "estimand_id": "e147",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "o_words",
-   "subgroup": "High prior AI familiarity compliers (actual AI use)",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Figure A.35"
-   ],
-   "statement": "In Human respondent summary task, AI assistance versus Control on Words, for High prior AI familiarity compliers (actual AI use).",
-   "check": "elsewhere"
-  },
-  {
-   "quote": "models estimated independently within each familiarity subgroup show that the principal behavioral and textual signals are not attenuated",
-   "page": 47,
-   "estimand_id": "e148",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "o_words",
-   "subgroup": "Low prior AI familiarity compliers (actual AI use)",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Figure A.35"
-   ],
-   "statement": "In Human respondent summary task, AI assistance versus Control on Words, for Low prior AI familiarity compliers (actual AI use).",
-   "check": "elsewhere"
-  },
-  {
-   "quote": "models estimated independently within each familiarity subgroup show that the principal behavioral and textual signals are not attenuated",
-   "page": 47,
-   "estimand_id": "e149",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "o_sec_word",
-   "subgroup": "High prior AI familiarity compliers (actual AI use)",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Figure A.35"
-   ],
-   "statement": "In Human respondent summary task, AI assistance versus Control on Seconds per word, for High prior AI familiarity compliers (actual AI use).",
-   "check": "elsewhere"
-  },
-  {
-   "quote": "models estimated independently within each familiarity subgroup show that the principal behavioral and textual signals are not attenuated",
-   "page": 47,
-   "estimand_id": "e150",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "o_sec_word",
-   "subgroup": "Low prior AI familiarity compliers (actual AI use)",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Figure A.35"
-   ],
-   "statement": "In Human respondent summary task, AI assistance versus Control on Seconds per word, for Low prior AI familiarity compliers (actual AI use).",
-   "check": "elsewhere"
-  },
-  {
-   "quote": "models estimated independently within each familiarity subgroup show that the principal behavioral and textual signals are not attenuated",
-   "page": 47,
-   "estimand_id": "e151",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "o_key_char",
-   "subgroup": "High prior AI familiarity compliers (actual AI use)",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Figure A.35"
-   ],
-   "statement": "In Human respondent summary task, AI assistance versus Control on Keystroke / char ratio, for High prior AI familiarity compliers (actual AI use).",
-   "check": "elsewhere"
-  },
-  {
-   "quote": "models estimated independently within each familiarity subgroup show that the principal behavioral and textual signals are not attenuated",
-   "page": 47,
-   "estimand_id": "e152",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "o_key_char",
-   "subgroup": "Low prior AI familiarity compliers (actual AI use)",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Figure A.35"
-   ],
-   "statement": "In Human respondent summary task, AI assistance versus Control on Keystroke / char ratio, for Low prior AI familiarity compliers (actual AI use).",
-   "check": "elsewhere"
-  },
-  {
-   "quote": "models estimated independently within each familiarity subgroup show that the principal behavioral and textual signals are not attenuated",
-   "page": 47,
-   "estimand_id": "e153",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "o_del_rate",
-   "subgroup": "High prior AI familiarity compliers (actual AI use)",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Figure A.35"
-   ],
-   "statement": "In Human respondent summary task, AI assistance versus Control on Deletion rate, for High prior AI familiarity compliers (actual AI use).",
-   "check": "elsewhere"
-  },
-  {
-   "quote": "models estimated independently within each familiarity subgroup show that the principal behavioral and textual signals are not attenuated",
-   "page": 47,
-   "estimand_id": "e154",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "o_del_rate",
-   "subgroup": "Low prior AI familiarity compliers (actual AI use)",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Figure A.35"
-   ],
-   "statement": "In Human respondent summary task, AI assistance versus Control on Deletion rate, for Low prior AI familiarity compliers (actual AI use).",
-   "check": "elsewhere"
-  },
-  {
-   "quote": "models estimated independently within each familiarity subgroup show that the principal behavioral and textual signals are not attenuated",
-   "page": 47,
-   "estimand_id": "e155",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "o_paste",
-   "subgroup": "High prior AI familiarity compliers (actual AI use)",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Figure A.35"
-   ],
-   "statement": "In Human respondent summary task, AI assistance versus Control on Paste detected, for High prior AI familiarity compliers (actual AI use).",
-   "check": "elsewhere"
-  },
-  {
-   "quote": "models estimated independently within each familiarity subgroup show that the principal behavioral and textual signals are not attenuated",
-   "page": 47,
-   "estimand_id": "e156",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "o_paste",
-   "subgroup": "Low prior AI familiarity compliers (actual AI use)",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Figure A.35"
-   ],
-   "statement": "In Human respondent summary task, AI assistance versus Control on Paste detected, for Low prior AI familiarity compliers (actual AI use).",
-   "check": "elsewhere"
-  },
-  {
-   "quote": "models estimated independently within each familiarity subgroup show that the principal behavioral and textual signals are not attenuated",
-   "page": 47,
-   "estimand_id": "e157",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "o_cut",
-   "subgroup": "High prior AI familiarity compliers (actual AI use)",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Figure A.35"
-   ],
-   "statement": "In Human respondent summary task, AI assistance versus Control on Cut detected, for High prior AI familiarity compliers (actual AI use).",
-   "check": "elsewhere"
-  },
-  {
-   "quote": "models estimated independently within each familiarity subgroup show that the principal behavioral and textual signals are not attenuated",
-   "page": 47,
-   "estimand_id": "e158",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "o_cut",
-   "subgroup": "Low prior AI familiarity compliers (actual AI use)",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Figure A.35"
-   ],
-   "statement": "In Human respondent summary task, AI assistance versus Control on Cut detected, for Low prior AI familiarity compliers (actual AI use).",
-   "check": "elsewhere"
-  },
-  {
-   "quote": "models estimated independently within each familiarity subgroup show that the principal behavioral and textual signals are not attenuated",
-   "page": 47,
-   "estimand_id": "e159",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "o_sim_ai",
-   "subgroup": "High prior AI familiarity compliers (actual AI use)",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Figure A.35"
-   ],
-   "statement": "In Human respondent summary task, AI assistance versus Control on Similarity to AI baseline, for High prior AI familiarity compliers (actual AI use).",
-   "check": "elsewhere"
-  },
-  {
-   "quote": "models estimated independently within each familiarity subgroup show that the principal behavioral and textual signals are not attenuated",
-   "page": 47,
-   "estimand_id": "e160",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "o_sim_ai",
-   "subgroup": "Low prior AI familiarity compliers (actual AI use)",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Figure A.35"
-   ],
-   "statement": "In Human respondent summary task, AI assistance versus Control on Similarity to AI baseline, for Low prior AI familiarity compliers (actual AI use).",
-   "check": "elsewhere"
-  },
-  {
-   "quote": "models estimated independently within each familiarity subgroup show that the principal behavioral and textual signals are not attenuated",
-   "page": 47,
-   "estimand_id": "e161",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "o_typos",
-   "subgroup": "High prior AI familiarity compliers (actual AI use)",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Figure A.35"
-   ],
-   "statement": "In Human respondent summary task, AI assistance versus Control on Typos flag, for High prior AI familiarity compliers (actual AI use).",
-   "check": "elsewhere"
-  },
-  {
-   "quote": "models estimated independently within each familiarity subgroup show that the principal behavioral and textual signals are not attenuated",
-   "page": 47,
-   "estimand_id": "e162",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "o_typos",
-   "subgroup": "Low prior AI familiarity compliers (actual AI use)",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Figure A.35"
-   ],
-   "statement": "In Human respondent summary task, AI assistance versus Control on Typos flag, for Low prior AI familiarity compliers (actual AI use).",
-   "check": "elsewhere"
-  },
-  {
-   "quote": "models estimated independently within each familiarity subgroup show that the principal behavioral and textual signals are not attenuated",
-   "page": 47,
-   "estimand_id": "e163",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "o_peer_orig",
-   "subgroup": "High prior AI familiarity compliers (actual AI use)",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Figure A.35"
-   ],
-   "statement": "In Human respondent summary task, AI assistance versus Control on Peer originality, for High prior AI familiarity compliers (actual AI use).",
-   "check": "elsewhere"
-  },
-  {
-   "quote": "models estimated independently within each familiarity subgroup show that the principal behavioral and textual signals are not attenuated",
-   "page": 47,
-   "estimand_id": "e164",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "o_peer_orig",
-   "subgroup": "Low prior AI familiarity compliers (actual AI use)",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Figure A.35"
-   ],
-   "statement": "In Human respondent summary task, AI assistance versus Control on Peer originality, for Low prior AI familiarity compliers (actual AI use).",
-   "check": "elsewhere"
-  },
-  {
-   "quote": "models estimated independently within each familiarity subgroup show that the principal behavioral and textual signals are not attenuated",
-   "page": 47,
-   "estimand_id": "e165",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "o_creativity",
-   "subgroup": "High prior AI familiarity compliers (actual AI use)",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Figure A.35"
-   ],
-   "statement": "In Human respondent summary task, AI assistance versus Control on Creativity index, for High prior AI familiarity compliers (actual AI use).",
-   "check": "elsewhere"
-  },
-  {
-   "quote": "models estimated independently within each familiarity subgroup show that the principal behavioral and textual signals are not attenuated",
-   "page": 47,
-   "estimand_id": "e166",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "o_creativity",
-   "subgroup": "Low prior AI familiarity compliers (actual AI use)",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Figure A.35"
-   ],
-   "statement": "In Human respondent summary task, AI assistance versus Control on Creativity index, for Low prior AI familiarity compliers (actual AI use).",
-   "check": "elsewhere"
-  },
-  {
-   "quote": "models estimated independently within each familiarity subgroup show that the principal behavioral and textual signals are not attenuated",
-   "page": 47,
-   "estimand_id": "e167",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "o_ttr",
-   "subgroup": "High prior AI familiarity compliers (actual AI use)",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Figure A.35"
-   ],
-   "statement": "In Human respondent summary task, AI assistance versus Control on Lexical TTR, for High prior AI familiarity compliers (actual AI use).",
-   "check": "elsewhere"
-  },
-  {
-   "quote": "models estimated independently within each familiarity subgroup show that the principal behavioral and textual signals are not attenuated",
-   "page": 47,
-   "estimand_id": "e168",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "o_ttr",
-   "subgroup": "Low prior AI familiarity compliers (actual AI use)",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Figure A.35"
-   ],
-   "statement": "In Human respondent summary task, AI assistance versus Control on Lexical TTR, for Low prior AI familiarity compliers (actual AI use).",
-   "check": "elsewhere"
-  },
-  {
-   "quote": "models estimated independently within each familiarity subgroup show that the principal behavioral and textual signals are not attenuated",
-   "page": 47,
-   "estimand_id": "e169",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "o_yules_k",
-   "subgroup": "High prior AI familiarity compliers (actual AI use)",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Figure A.35"
-   ],
-   "statement": "In Human respondent summary task, AI assistance versus Control on Lexical Yule's K, for High prior AI familiarity compliers (actual AI use).",
-   "check": "elsewhere"
-  },
-  {
-   "quote": "models estimated independently within each familiarity subgroup show that the principal behavioral and textual signals are not attenuated",
-   "page": 47,
-   "estimand_id": "e170",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "o_yules_k",
-   "subgroup": "Low prior AI familiarity compliers (actual AI use)",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Figure A.35"
-   ],
-   "statement": "In Human respondent summary task, AI assistance versus Control on Lexical Yule's K, for Low prior AI familiarity compliers (actual AI use).",
-   "check": "elsewhere"
-  },
-  {
-   "quote": "models estimated independently within each familiarity subgroup show that the principal behavioral and textual signals are not attenuated",
-   "page": 47,
-   "estimand_id": "e171",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "o_ngram_nov",
-   "subgroup": "High prior AI familiarity compliers (actual AI use)",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Figure A.35"
-   ],
-   "statement": "In Human respondent summary task, AI assistance versus Control on N-gram novelty share, for High prior AI familiarity compliers (actual AI use).",
-   "check": "elsewhere"
-  },
-  {
-   "quote": "models estimated independently within each familiarity subgroup show that the principal behavioral and textual signals are not attenuated",
-   "page": 47,
-   "estimand_id": "e172",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "o_ngram_nov",
-   "subgroup": "Low prior AI familiarity compliers (actual AI use)",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Figure A.35"
-   ],
-   "statement": "In Human respondent summary task, AI assistance versus Control on N-gram novelty share, for Low prior AI familiarity compliers (actual AI use).",
-   "check": "elsewhere"
+   "statement": "In Summary task, AI agent (Qwen) versus Baseline Control on Similarity to AI baseline, for full sample",
+   "check": "elsewhere",
+   "contrast_type_model": "other"
   }
  ]
 }

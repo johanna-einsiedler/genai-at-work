@@ -1,0 +1,336 @@
+{
+ "tasks": [
+  {
+   "quote": "The experiment focused on two specific types of tasks: traffic accident handling and traffic violation processing.",
+   "page": 11,
+   "task_id": "T1",
+   "name": "Traffic enforcement tasks",
+   "description": "Employees processed either a traffic accident (complex task) or a traffic violation (simple task).",
+   "sample": "408 public sector employees in a traffic division",
+   "check": "page"
+  }
+ ],
+ "arms": [
+  {
+   "quote": "In the manual group, employees independently perform the full process, including video review, extraction of all case details (e.g. time, location, vehicle IDs, violation type), legal matching, and documentation without AI assistance.",
+   "page": 11,
+   "arm_id": "C",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "non-AI-assisted group",
+   "is_reference": true,
+   "control_type": "no_ai_concurrent",
+   "treatment": "Performed the full task independently without AI assistance.",
+   "sample": "Employees randomly assigned to the manual conditions.",
+   "n": 204,
+   "n_quote": "From each skill stratum, we randomly selected 204 employees and then randomly assigned them evenly across four experimental groups in a 2 × 2 factorial design",
+   "n_page": 12,
+   "check": "page",
+   "n_check": "page"
+  },
+  {
+   "quote": "AI-assisted participants received structured decision support-such as automated evidence retrieval, image processing, and preliminary legal suggestions-while manual groups performed all steps independently.",
+   "page": 12,
+   "arm_id": "T1",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "AI-assisted group",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Received structured decision support from the AI system.",
+   "sample": "Employees randomly assigned to the AI-assisted conditions.",
+   "n": 204,
+   "n_quote": "From each skill stratum, we randomly selected 204 employees and then randomly assigned them evenly across four experimental groups in a 2 × 2 factorial design",
+   "n_page": 12,
+   "check": "page",
+   "n_check": "page"
+  }
+ ],
+ "outcomes": [
+  {
+   "quote": "Based on these, a single overall rating from 1 (very poor) to 5 (excellent) was assigned using predefined behavioural anchors.",
+   "page": 13,
+   "outcome_id": "O1",
+   "measure": "Work Performance",
+   "unit": "1-5 score",
+   "direction": "up",
+   "how_measured": "Evaluated by a panel of three senior evaluators rating five core dimensions of the final case handled.",
+   "finding_type": "productivity_quality",
+   "measure_kind": "rating",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Supervisors evaluated IWB at the end of the experiment based on employees’ cumulative behaviour throughout the treatment period, capturing responses to the assigned AI condition.",
+   "page": 14,
+   "outcome_id": "O2",
+   "measure": "Innovative Work Behaviour",
+   "unit": "1-5 score",
+   "direction": "up",
+   "how_measured": "Evaluated by supervisors at the end of the experiment along three dimensions.",
+   "finding_type": "other",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "finding_type_proposed": "innovative work behaviour",
+   "measure_kind_proposed": null,
+   "check": "page"
+  }
+ ],
+ "estimands": [
+  {
+   "quote": "Employees who received AI assistance performed significantly better, with an average score of 4.01, outperforming those in the no-AI group by 0.93 points (a statistically significant difference at the 1% level).",
+   "page": 16,
+   "estimand_id": "E1",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3",
+    "Table 5",
+    "Table 6",
+    "Figure 2",
+    "Figure 7"
+   ],
+   "statement": "In Traffic enforcement tasks, AI-assisted group versus non-AI-assisted group on Work Performance, for Full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "The marginal effect of task complexity is shown in Figure 4 , highlighting the stronger influence of AI on complex tasks compared to simple tasks.",
+   "page": 17,
+   "estimand_id": "E2",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Complex tasks versus simple tasks",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3",
+    "Figure 4"
+   ],
+   "statement": "In Traffic enforcement tasks, AI-assisted group versus non-AI-assisted group on Work Performance, for Complex tasks versus simple tasks.",
+   "check": "page"
+  },
+  {
+   "quote": "We further conducted subgroup analyses by estimating separate models for simple and complex tasks (Models 5 and 6).",
+   "page": 17,
+   "estimand_id": "E3",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Simple task group",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 1",
+    "Table 3",
+    "Table 5",
+    "Figure 3"
+   ],
+   "statement": "In Traffic enforcement tasks, AI-assisted group versus non-AI-assisted group on Work Performance, for Simple task group.",
+   "check": "page"
+  },
+  {
+   "quote": "However, with AI assistance, the performance boost was notably larger for complex tasks, with employees showing substantial improvement in complex tasks (Δ 3 = 1.26) compared to simple tasks (Δ 2 = 0.62).",
+   "page": 16,
+   "estimand_id": "E4",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Complex task group",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 1",
+    "Table 3",
+    "Table 5",
+    "Figure 3"
+   ],
+   "statement": "In Traffic enforcement tasks, AI-assisted group versus non-AI-assisted group on Work Performance, for Complex task group.",
+   "check": "page"
+  },
+  {
+   "quote": "This stratified randomization allowed us to examine the differential effects of AI assistance on high-skilled versus low-skilled employees.",
+   "page": 19,
+   "estimand_id": "E5",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "high-skill employee, simple task",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 5"
+   ],
+   "statement": "In Traffic enforcement tasks, AI-assisted group versus non-AI-assisted group on Work Performance, for high-skill employee, simple task.",
+   "check": "page"
+  },
+  {
+   "quote": "Figure 5 shows that AI assistance significantly improved the performance of low-skilled employees more than high-skilled employees, in both simple tasks (Δ 8 = 0.78 vs. Δ 6 = 0.45) and complex tasks ((Δ 9 = 1.47 vs. Δ 7 = 1.04).",
+   "page": 19,
+   "estimand_id": "E6",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "low-skill employee, simple task",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 5"
+   ],
+   "statement": "In Traffic enforcement tasks, AI-assisted group versus non-AI-assisted group on Work Performance, for low-skill employee, simple task.",
+   "check": "page"
+  },
+  {
+   "quote": "Furthermore, task complexity had a more substantial moderating effect on low-skilled employees.",
+   "page": 19,
+   "estimand_id": "E7",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "high-skill employee, complex task",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 5"
+   ],
+   "statement": "In Traffic enforcement tasks, AI-assisted group versus non-AI-assisted group on Work Performance, for high-skill employee, complex task.",
+   "check": "page"
+  },
+  {
+   "quote": "These results strengthen the validity of our core hypothesis, suggesting that AI improves performance by reducing cognitive load and fostering innovative behaviour, particularly among those with more room to improve.",
+   "page": 19,
+   "estimand_id": "E8",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "low-skill employee, complex task",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 5"
+   ],
+   "statement": "In Traffic enforcement tasks, AI-assisted group versus non-AI-assisted group on Work Performance, for low-skill employee, complex task.",
+   "check": "page"
+  },
+  {
+   "quote": "Figure 5 shows that AI assistance significantly improved the performance of low-skilled employees more than high-skilled employees, in both simple tasks (Δ 8 = 0.78 vs. Δ 6 = 0.45) and complex tasks ((Δ 9 = 1.47 vs. Δ 7 = 1.04).",
+   "page": 19,
+   "estimand_id": "E9",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "low-skill versus high-skill employee, simple task",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 5"
+   ],
+   "statement": "In Traffic enforcement tasks, AI-assisted group versus non-AI-assisted group on Work Performance, for low-skill versus high-skill employee, simple task.",
+   "check": "page"
+  },
+  {
+   "quote": "Figure 5 shows that AI assistance significantly improved the performance of low-skilled employees more than high-skilled employees, in both simple tasks (Δ 8 = 0.78 vs. Δ 6 = 0.45) and complex tasks ((Δ 9 = 1.47 vs. Δ 7 = 1.04).",
+   "page": 19,
+   "estimand_id": "E10",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "low-skill versus high-skill employee, complex task",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 5"
+   ],
+   "statement": "In Traffic enforcement tasks, AI-assisted group versus non-AI-assisted group on Work Performance, for low-skill versus high-skill employee, complex task.",
+   "check": "page"
+  },
+  {
+   "quote": "As shown in Figure 6 , employees with AI assistance had significantly higher average IWB scores than those without AI assistance (Δ 10 = 0.66, p < 0.01), indicating that AI assistance enhances employee innovative work behaviour during task execution.",
+   "page": 20,
+   "estimand_id": "E11",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "Full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 6",
+    "Table 5",
+    "Figure 7"
+   ],
+   "statement": "In Traffic enforcement tasks, AI-assisted group versus non-AI-assisted group on Innovative Work Behaviour, for Full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "To explore whether the mediating role of IWB differs between task types, we conducted separate mediation analyses for simple and complex tasks.",
+   "page": 20,
+   "estimand_id": "E12",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "Simple task group",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 1",
+    "Table 5"
+   ],
+   "statement": "In Traffic enforcement tasks, AI-assisted group versus non-AI-assisted group on Innovative Work Behaviour, for Simple task group.",
+   "check": "page"
+  },
+  {
+   "quote": "For simple tasks, we estimated Models 5, 8, and 11, while for complex tasks, we used Models 6, 9, and 12.",
+   "page": 20,
+   "estimand_id": "E13",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "Complex task group",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 1",
+    "Table 5"
+   ],
+   "statement": "In Traffic enforcement tasks, AI-assisted group versus non-AI-assisted group on Innovative Work Behaviour, for Complex task group.",
+   "check": "page"
+  }
+ ]
+}

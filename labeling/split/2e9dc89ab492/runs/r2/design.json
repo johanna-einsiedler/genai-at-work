@@ -2,7 +2,7 @@
  "study": {
   "scale": {
    "value": "micro",
-   "quote": "assessed through instrumented task environments that logged all work activities.",
+   "quote": "Productivity was operationalized as task completion rate (number of standardized tasks completed per hour) assessed through instrumented task environments",
    "page": 5,
    "_check": "page"
   },
@@ -28,18 +28,17 @@
   },
   "unit_of_analysis": {
    "value": "individual",
-   "quote": "Participants were randomly assigned to conditions stratified by knowledge work context (consulting analysis, software",
-   "page": 4,
+   "quote": "Two hundred twenty-five knowledge workers from 18 organizations across three sectors were enrolled",
+   "page": 5,
    "proposed": null,
-   "model_quote": "Participants were randomly assigned to conditions stratified by knowledge work context and prior expertise level",
-   "_check": "snapped"
+   "_check": "page"
   },
   "data_source": {
    "value": [
     "experimental_data"
    ],
-   "quote": "The study employs a longitudinal randomized field experiment with five between-subjects conditions",
-   "page": 4,
+   "quote": "assessed through instrumented task environments that logged all work activities.",
+   "page": 5,
    "proposed": null,
    "_check": "page"
   },
@@ -74,17 +73,16 @@
   },
   "focus_topic": {
    "value": "other",
-   "quote": "This study introduces the concept of human-AI skill drift—the gradual, often imperceptible change in worker cognitive capability resulting from sustained reliance on AI-assisted task execution",
-   "page": 2,
+   "quote": "what happens to the human expert over time when expert-level AI assistance is routinely available for tasks that previously demanded expert-level human cognition?",
+   "page": 1,
    "proposed": "skill_drift",
    "_check": "page"
   },
   "focus_topic_secondary": {
    "value": [
-    "productivity",
-    "substitute_complement"
+    "productivity"
    ],
-   "quote": "If AI copilots generate sustained productivity improvements while simultaneously degrading the independent cognitive capabilities of the workers they assist",
+   "quote": "If AI copilots generate sustained productivity improvements while simultaneously degrading the independent cognitive capabilities",
    "page": 1,
    "proposed": null,
    "_check": "not_found"
@@ -93,34 +91,35 @@
    "value": [
     "supply"
    ],
-   "quote": "what happens to the human expert over time when expert-level AI assistance is routinely available for tasks that previously demanded expert-level human cognition?",
-   "page": 1,
-   "_check": "page"
+   "quote": "This study introduces the concept of human -AI skill drift — the gradual, often imperceptible change in worker cognitive capability",
+   "page": 2,
+   "model_quote": "The study introduces the concept of human-AI skill drift—the gradual, often imperceptible change in worker cognitive capability",
+   "_check": "snapped"
   },
-  "study_notes": "Study explores skill drift in a 6-month longitudinal field RCT.",
+  "study_notes": "The study evaluates skill drift over a six-month longitudinal field experiment across 5 between-subject arms.",
   "confidence": {
    "design": {
     "level": "high",
-    "notes": "Experimental setup and identification are clear."
+    "notes": "Clear experimental field RCT design described"
    }
   }
  },
  "tasks": [
   {
    "task_id": "T1",
-   "task_name": "Knowledge work tasks",
+   "task_name": "knowledge work tasks (consulting analysis, software development, academic writing)",
    "task_label": {
     "value": "other",
-    "quote": "consulting analysis, software development, academic writing",
+    "quote": "knowledge work context (consulting analysis, software development, academic writing)",
     "page": 4,
     "proposed": "mixed_knowledge_work",
     "_check": "page"
    },
    "soc_major_group": {
     "value": "not_applicable",
-    "quote": "consulting analysis, software development, academic writing",
-    "page": 4,
-    "_check": "page"
+    "quote": "75 management consultants... 75 software developers... and 75 academic researchers",
+    "page": 5,
+    "_check": "fragments"
    },
    "task_structure": {
     "value": "open_ended",
@@ -135,60 +134,59 @@
     "_check": "page"
    },
    "knowledge_education": {
-    "value": "Participants were junior and senior knowledge workers with at least six months of tenure, performing consulting analysis, software development, and academic writing. This requires specialized domain expertise and procedural knowledge.",
-    "quote": "were required to have a minimum of six months' tenure in their current role and to perform a minimum of 50% of their working time on AI amenable knowledge tasks",
-    "page": 5,
-    "model_quote": "participants to have a minimum of six months' tenure in their current role and to perform a minimum of 50% of their working time on AI-amenable knowledge tasks.",
-    "_check": "snapped"
-   },
-   "goal_path_specification": {
-    "value": "Tasks were domain-relevant knowledge work tasks requiring reasoning, writing, and problem-solving, with subjective quality assessed by domain-expert blind raters. The route involved generating and evaluating outputs, requiring productive struggle.",
-    "quote": "Output Quality was assessed by domain-expert blind raters on standardized rubrics",
+    "value": "Required domain expertise in consulting, software development, or academic research, with at least six months of tenure in their current role.",
+    "quote": "Participants were required to have a minimum of six months' tenure in their current role",
     "page": 5,
     "_check": "page"
    },
+   "goal_path_specification": {
+    "value": "The tasks were standard domain tasks and independent probe tasks without AI, evaluated on output quality and error detection.",
+    "quote": "standardized tasks completed per hour... outputs deliberately seeded with domain-specific errors",
+    "page": 5,
+    "_check": "fragments"
+   },
    "interdependence": {
-    "value": "These tasks likely involved multi-step cognitive processes where earlier errors could propagate and affect the final output quality, making intermediate evaluation critical.",
-    "quote": "tasks that previously demanded expert-level human cognition",
-    "page": 1,
+    "value": "The work involved ongoing knowledge tasks over a six-month period, consisting of generative reasoning, problem-solving, and writing.",
+    "quote": "offloading not merely information storage but generative cognitive processes—reasoning, writing, problem-solving—that constitute the operational core of knowledge work expertise.",
+    "page": 3,
     "_check": "page"
    },
    "resources_context": {
-    "value": "Participants performed tasks in their natural work environments, likely needing access to domain-specific materials, context, and standard tools of their respective professions.",
+    "value": "Instrumented task environments with or without varying levels of AI assistance, requiring domain-specific knowledge.",
     "quote": "assessed through instrumented task environments that logged all work activities.",
     "page": 5,
     "_check": "page"
    },
-   "task_notes": "Mixed real-world tasks across 3 different contexts (consulting, software development, academic writing).",
+   "task_notes": "Tasks span three distinct professional domains and include regular AI-assisted work as well as unannounced independent (no-AI) probe tasks.",
    "arms": [
     {
      "arm_id": "C",
-     "arm_label": "Control",
+     "arm_label": "Control (C0)",
      "is_baseline": true,
      "control_type": {
       "value": "no_ai_concurrent",
-      "quote": "Control None (C0) No AI tools available",
+      "quote": "No AI tools available",
       "page": 4,
       "proposed": null
      },
      "sample_population": {
-      "value": "knowledge workers from 18 organizations across three sectors",
-      "quote": "Two hundred twenty-five knowledge workers from 18 organizations across three sectors were enrolled",
+      "value": "management consultants... software developers... and academic researchers",
+      "quote": "75 management consultants... 75 software developers... and 75 academic researchers",
       "page": 5,
-      "_check": "page"
+      "_check": "fragments"
      },
      "sample_population_type": {
       "value": "professionals_in_domain",
-      "quote": "Two hundred twenty-five knowledge workers from 18 organizations across three sectors were enrolled",
+      "quote": "knowledge workers from 18 organizations across three sectors were enrolled",
       "page": 5,
       "proposed": null,
       "_check": "page"
      },
      "sample_expertise": {
-      "value": "expert",
-      "quote": "knowledge workers from 18 organizations across three sectors were enrolled: 75 management consultants",
+      "value": "mixed",
+      "quote": "75 management consultants (junior analysts and senior consultants)... 75 software developers (junior and mid-level)... and 75 academic researchers (doctoral students and early-career postdoctoral researchers)",
       "page": 5,
-      "_check": "page"
+      "_check": "fragments"
      },
      "sample_representativeness": {
       "value": "non_representative_sample",
@@ -211,14 +209,14 @@
      },
      "arm_description": {
       "value": "No AI tools available",
-      "quote": "Control None (C0) No AI tools available",
+      "quote": "No AI tools available",
       "page": 4
      },
      "arm_notes": null,
      "ai_model": {
       "value": null,
       "quote": "",
-      "page": 1
+      "page": 4
      },
      "ai_role": {
       "value": "none",
@@ -230,131 +228,48 @@
      "is_agentic": {
       "value": null,
       "quote": "",
-      "page": 1
-     },
-     "ai_measure": {
-      "value": null,
-      "quote": "",
-      "page": 1
-     },
-     "confidence": {
-      "arm": {
-       "level": "high",
-       "notes": "Clearly described sample and condition."
-      }
-     }
-    },
-    {
-     "arm_id": "C2",
-     "arm_label": "Baseline (All Participants)",
-     "is_baseline": true,
-     "control_type": {
-      "value": "no_ai_prior",
-      "quote": "Baseline human-only performance before experimental intervention",
-      "page": 4,
-      "proposed": null
-     },
-     "sample_population": {
-      "value": "knowledge workers from 18 organizations across three sectors",
-      "quote": "Two hundred twenty-five knowledge workers from 18 organizations across three sectors were enrolled",
-      "page": 5,
-      "_check": "page"
-     },
-     "sample_population_type": {
-      "value": "professionals_in_domain",
-      "quote": "Two hundred twenty-five knowledge workers from 18 organizations across three sectors were enrolled",
-      "page": 5,
-      "proposed": null,
-      "_check": "page"
-     },
-     "sample_expertise": {
-      "value": "expert",
-      "quote": "knowledge workers from 18 organizations across three sectors were enrolled",
-      "page": 5,
-      "_check": "page"
-     },
-     "sample_representativeness": {
-      "value": "non_representative_sample",
-      "quote": "Two hundred twenty-five knowledge workers from 18 organizations across three sectors were enrolled",
-      "page": 5,
-      "_check": "page"
-     },
-     "countries": {
-      "value": [
-       "online, unspecified"
-      ],
-      "quote": "Two hundred twenty-five knowledge workers from 18 organizations across three sectors were enrolled",
-      "page": 5,
-      "_check": "page"
-     },
-     "n_arm": {
-      "value": 225,
-      "quote": "total sample N = 225",
-      "page": 5
-     },
-     "arm_description": {
-      "value": "Baseline human-only performance before experimental intervention",
-      "quote": "Baseline human-only performance before experimental intervention",
       "page": 4
      },
-     "arm_notes": null,
-     "ai_model": {
-      "value": null,
-      "quote": "",
-      "page": 1
-     },
-     "ai_role": {
-      "value": "none",
-      "quote": "Baseline human-only performance before experimental intervention",
-      "page": 4,
-      "proposed": null,
-      "_check": "not_found"
-     },
-     "is_agentic": {
-      "value": null,
-      "quote": "",
-      "page": 1
-     },
      "ai_measure": {
       "value": null,
       "quote": "",
-      "page": 1
+      "page": 4
      },
      "confidence": {
       "arm": {
        "level": "high",
-       "notes": "Pre-treatment baseline."
+       "notes": "Clearly described control condition."
       }
      }
     },
     {
      "arm_id": "T1",
-     "arm_label": "Minimal Support (C1)",
+     "arm_label": "Low Support Minimal (C1)",
      "is_baseline": false,
      "control_type": {
       "value": null,
       "quote": "",
-      "page": 1,
+      "page": 5,
       "proposed": null
      },
      "sample_population": {
-      "value": "knowledge workers from 18 organizations across three sectors",
-      "quote": "Two hundred twenty-five knowledge workers from 18 organizations across three sectors were enrolled",
+      "value": "management consultants... software developers... and academic researchers",
+      "quote": "75 management consultants... 75 software developers... and 75 academic researchers",
       "page": 5,
-      "_check": "page"
+      "_check": "fragments"
      },
      "sample_population_type": {
       "value": "professionals_in_domain",
-      "quote": "Two hundred twenty-five knowledge workers from 18 organizations across three sectors were enrolled",
+      "quote": "knowledge workers from 18 organizations across three sectors were enrolled",
       "page": 5,
       "proposed": null,
       "_check": "page"
      },
      "sample_expertise": {
-      "value": "expert",
-      "quote": "knowledge workers from 18 organizations across three sectors were enrolled",
+      "value": "mixed",
+      "quote": "75 management consultants (junior analysts and senior consultants)... 75 software developers (junior and mid-level)... and 75 academic researchers (doctoral students and early-career postdoctoral researchers)",
       "page": 5,
-      "_check": "page"
+      "_check": "fragments"
      },
      "sample_representativeness": {
       "value": "non_representative_sample",
@@ -384,13 +299,13 @@
      "ai_model": {
       "value": null,
       "quote": "",
-      "page": 1
+      "page": 5
      },
      "ai_role": {
       "value": "other",
-      "quote": "Autocomplete suggestions only; no generative output",
+      "quote": "Autocomplete suggestions only",
       "page": 5,
-      "proposed": "autocomplete",
+      "proposed": "autocomplete_suggestions",
       "_check": "page"
      },
      "is_agentic": {
@@ -401,45 +316,45 @@
      },
      "ai_measure": {
       "value": "experimental_access",
-      "quote": "The study employs a longitudinal randomized field experiment with five between-subjects conditions",
+      "quote": "Participants were randomly assigned to conditions stratified by knowledge work context",
       "page": 4,
       "_check": "page"
      },
      "confidence": {
       "arm": {
        "level": "high",
-       "notes": "Treatment cleanly described."
+       "notes": "Clearly described low support condition."
       }
      }
     },
     {
      "arm_id": "T2",
-     "arm_label": "Balanced Support (C2)",
+     "arm_label": "Moderate Support Balanced (C2)",
      "is_baseline": false,
      "control_type": {
       "value": null,
       "quote": "",
-      "page": 1,
+      "page": 5,
       "proposed": null
      },
      "sample_population": {
-      "value": "knowledge workers from 18 organizations across three sectors",
-      "quote": "Two hundred twenty-five knowledge workers from 18 organizations across three sectors were enrolled",
+      "value": "management consultants... software developers... and academic researchers",
+      "quote": "75 management consultants... 75 software developers... and 75 academic researchers",
       "page": 5,
-      "_check": "page"
+      "_check": "fragments"
      },
      "sample_population_type": {
       "value": "professionals_in_domain",
-      "quote": "Two hundred twenty-five knowledge workers from 18 organizations across three sectors were enrolled",
+      "quote": "knowledge workers from 18 organizations across three sectors were enrolled",
       "page": 5,
       "proposed": null,
       "_check": "page"
      },
      "sample_expertise": {
-      "value": "expert",
-      "quote": "knowledge workers from 18 organizations across three sectors were enrolled",
+      "value": "mixed",
+      "quote": "75 management consultants (junior analysts and senior consultants)... 75 software developers (junior and mid-level)... and 75 academic researchers (doctoral students and early-career postdoctoral researchers)",
       "page": 5,
-      "_check": "page"
+      "_check": "fragments"
      },
      "sample_representativeness": {
       "value": "non_representative_sample",
@@ -469,7 +384,7 @@
      "ai_model": {
       "value": null,
       "quote": "",
-      "page": 1
+      "page": 5
      },
      "ai_role": {
       "value": "human_review",
@@ -486,45 +401,45 @@
      },
      "ai_measure": {
       "value": "experimental_access",
-      "quote": "The study employs a longitudinal randomized field experiment with five between-subjects conditions",
+      "quote": "Participants were randomly assigned to conditions stratified by knowledge work context",
       "page": 4,
       "_check": "page"
      },
      "confidence": {
       "arm": {
        "level": "high",
-       "notes": "Treatment clearly described."
+       "notes": "Clearly described moderate support condition."
       }
      }
     },
     {
      "arm_id": "T3",
-     "arm_label": "Full Support (C3)",
+     "arm_label": "High Support Full (C3)",
      "is_baseline": false,
      "control_type": {
       "value": null,
       "quote": "",
-      "page": 1,
+      "page": 5,
       "proposed": null
      },
      "sample_population": {
-      "value": "knowledge workers from 18 organizations across three sectors",
-      "quote": "Two hundred twenty-five knowledge workers from 18 organizations across three sectors were enrolled",
+      "value": "management consultants... software developers... and academic researchers",
+      "quote": "75 management consultants... 75 software developers... and 75 academic researchers",
       "page": 5,
-      "_check": "page"
+      "_check": "fragments"
      },
      "sample_population_type": {
       "value": "professionals_in_domain",
-      "quote": "Two hundred twenty-five knowledge workers from 18 organizations across three sectors were enrolled",
+      "quote": "knowledge workers from 18 organizations across three sectors were enrolled",
       "page": 5,
       "proposed": null,
       "_check": "page"
      },
      "sample_expertise": {
-      "value": "expert",
-      "quote": "knowledge workers from 18 organizations across three sectors were enrolled",
+      "value": "mixed",
+      "quote": "75 management consultants (junior analysts and senior consultants)... 75 software developers (junior and mid-level)... and 75 academic researchers (doctoral students and early-career postdoctoral researchers)",
       "page": 5,
-      "_check": "page"
+      "_check": "fragments"
      },
      "sample_representativeness": {
       "value": "non_representative_sample",
@@ -554,7 +469,7 @@
      "ai_model": {
       "value": null,
       "quote": "",
-      "page": 1
+      "page": 5
      },
      "ai_role": {
       "value": "human_review",
@@ -571,45 +486,45 @@
      },
      "ai_measure": {
       "value": "experimental_access",
-      "quote": "The study employs a longitudinal randomized field experiment with five between-subjects conditions",
+      "quote": "Participants were randomly assigned to conditions stratified by knowledge work context",
       "page": 4,
       "_check": "page"
      },
      "confidence": {
       "arm": {
        "level": "high",
-       "notes": "Treatment clearly described."
+       "notes": "Clearly described high support condition."
       }
      }
     },
     {
      "arm_id": "T4",
-     "arm_label": "Adaptive Support (C4)",
+     "arm_label": "Adaptive Support Dynamic (C4)",
      "is_baseline": false,
      "control_type": {
       "value": null,
       "quote": "",
-      "page": 1,
+      "page": 5,
       "proposed": null
      },
      "sample_population": {
-      "value": "knowledge workers from 18 organizations across three sectors",
-      "quote": "Two hundred twenty-five knowledge workers from 18 organizations across three sectors were enrolled",
+      "value": "management consultants... software developers... and academic researchers",
+      "quote": "75 management consultants... 75 software developers... and 75 academic researchers",
       "page": 5,
-      "_check": "page"
+      "_check": "fragments"
      },
      "sample_population_type": {
       "value": "professionals_in_domain",
-      "quote": "Two hundred twenty-five knowledge workers from 18 organizations across three sectors were enrolled",
+      "quote": "knowledge workers from 18 organizations across three sectors were enrolled",
       "page": 5,
       "proposed": null,
       "_check": "page"
      },
      "sample_expertise": {
-      "value": "expert",
-      "quote": "knowledge workers from 18 organizations across three sectors were enrolled",
+      "value": "mixed",
+      "quote": "75 management consultants (junior analysts and senior consultants)... 75 software developers (junior and mid-level)... and 75 academic researchers (doctoral students and early-career postdoctoral researchers)",
       "page": 5,
-      "_check": "page"
+      "_check": "fragments"
      },
      "sample_representativeness": {
       "value": "non_representative_sample",
@@ -639,7 +554,7 @@
      "ai_model": {
       "value": null,
       "quote": "",
-      "page": 1
+      "page": 5
      },
      "ai_role": {
       "value": "other",
@@ -656,99 +571,14 @@
      },
      "ai_measure": {
       "value": "experimental_access",
-      "quote": "The study employs a longitudinal randomized field experiment with five between-subjects conditions",
+      "quote": "Participants were randomly assigned to conditions stratified by knowledge work context",
       "page": 4,
       "_check": "page"
      },
      "confidence": {
       "arm": {
        "level": "high",
-       "notes": "Treatment clearly described."
-      }
-     }
-    },
-    {
-     "arm_id": "T5",
-     "arm_label": "All participants (Month 6)",
-     "is_baseline": false,
-     "control_type": {
-      "value": null,
-      "quote": "",
-      "page": 1,
-      "proposed": null
-     },
-     "sample_population": {
-      "value": "knowledge workers from 18 organizations across three sectors",
-      "quote": "Two hundred twenty-five knowledge workers from 18 organizations across three sectors were enrolled",
-      "page": 5,
-      "_check": "page"
-     },
-     "sample_population_type": {
-      "value": "professionals_in_domain",
-      "quote": "Two hundred twenty-five knowledge workers from 18 organizations across three sectors were enrolled",
-      "page": 5,
-      "proposed": null,
-      "_check": "page"
-     },
-     "sample_expertise": {
-      "value": "expert",
-      "quote": "knowledge workers from 18 organizations across three sectors were enrolled",
-      "page": 5,
-      "_check": "page"
-     },
-     "sample_representativeness": {
-      "value": "non_representative_sample",
-      "quote": "Two hundred twenty-five knowledge workers from 18 organizations across three sectors were enrolled",
-      "page": 5,
-      "_check": "page"
-     },
-     "countries": {
-      "value": [
-       "online, unspecified"
-      ],
-      "quote": "Two hundred twenty-five knowledge workers from 18 organizations across three sectors were enrolled",
-      "page": 5,
-      "_check": "page"
-     },
-     "n_arm": {
-      "value": 225,
-      "quote": "total sample N = 225",
-      "page": 5
-     },
-     "arm_description": {
-      "value": "Completed 6 months of the study (across all conditions)",
-      "quote": "six-month study completion",
-      "page": 5
-     },
-     "arm_notes": null,
-     "ai_model": {
-      "value": null,
-      "quote": "",
-      "page": 1
-     },
-     "ai_role": {
-      "value": "other",
-      "quote": "six-month study completion",
-      "page": 5,
-      "proposed": "mixed",
-      "_check": "page"
-     },
-     "is_agentic": {
-      "value": false,
-      "quote": "six-month study completion",
-      "page": 5,
-      "_check": "page"
-     },
-     "ai_measure": {
-      "value": "experimental_access",
-      "quote": "The study employs a longitudinal randomized field experiment with five between-subjects conditions",
-      "page": 4,
-      "_check": "page"
-     },
-     "confidence": {
-      "arm": {
-       "level": "high",
-       "notes": "Aggregation condition for Month 6 trajectories."
+       "notes": "Clearly described adaptive support condition."
       }
      }
     }
@@ -756,11 +586,11 @@
    "confidence": {
     "task": {
      "level": "high",
-     "notes": "Task structure and participants well described."
+     "notes": "Task and complexity well described across domains"
     },
     "complexity": {
      "level": "high",
-     "notes": "Complexity is typical of domain-expert level assignments."
+     "notes": "Clear description of standard knowledge work capabilities required"
     }
    }
   }

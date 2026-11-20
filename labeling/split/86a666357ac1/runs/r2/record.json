@@ -4,74 +4,73 @@
  "status": "done",
  "mode": "split",
  "model": "gemini-3.1-pro-preview",
- "prompt_hash": "810861b1ac",
+ "prompt_hash": "2b9af957a9",
  "run": "r2",
- "schema_hash": "b5ed1ca67c",
- "extracted_at": "2026-11-17 11:30",
+ "schema_hash": "9c7787dd92",
+ "extracted_at": "2026-11-20 03:33",
  "rescored": false,
  "abstract_withheld": true,
  "n_tasks": 1,
  "n_arms": 6,
  "n_results": 30,
- "quotes_total": 140,
- "quotes_failed": 1,
- "issues_fail": 1,
- "issues_warn": 304,
+ "quotes_total": 139,
+ "quotes_failed": 15,
+ "issues_fail": 17,
+ "issues_warn": 300,
  "exhibit_coverage": {
   "coefficient_rows_in_use": 270,
   "referenced": 15,
   "ratio": 0.05555555555555555
  },
  "unmatched_reasons": {
-  "figure_no_numbers": 2,
-  "text_without_number": 1
+  "text_without_number": 2
  },
  "usage": {
-  "input_tokens": 39465,
-  "output_tokens": 6206,
-  "thinking_tokens": 3840
+  "input_tokens": 39601,
+  "output_tokens": 6078,
+  "thinking_tokens": 4840
  },
  "record": {
   "study": {
    "scale": {
     "value": "micro",
-    "quote": "Specifically, we analyze digital trace data from multiple large international companies to examine how the introduction of generative AI tools in knowledge work shifts the balance between two major activities among knowledge workers",
+    "quote": "we examine the impact of AI system use on the quantity and nature of information work, as measured by user actions recorded in the Microsoft M365 application suite.",
     "page": 1,
-    "_check": "not_found"
+    "_check": "page"
    },
    "research_design": {
-    "value": "natural_experiment",
-    "quote": "Using large-scale observational data to conduct a natural experiment on user work patterns following the adoption of generative AI tools",
-    "page": 7,
+    "value": "quasi_experiment",
+    "quote": "We conduct descriptive analyses and quasi-experiments to examine the effect of enabling AI tools on work activities by comparing users’ behavior before and after enablement",
+    "page": 3,
     "proposed": null,
     "_check": "page"
    },
    "identification_strategy": {
     "value": "difference_in_differences",
-    "quote": "we apply a Difference-in-Differences (DiD) model to quantify the increase for the treatment group on these actions after enabling Copilot",
-    "page": 4,
+    "quote": "Difference-in-Differences analyses show that the adoption of AI is related to a significant increase in both productivity (21.2% gain) and communication (7.1% gain)",
+    "page": 2,
     "proposed": null,
     "_check": "page"
    },
    "experimental_design": {
-    "value": "within_person",
-    "quote": "comparing users’ behavior before and after enablement, as well as against later adopters who share similar work activities",
+    "value": "across_person",
+    "quote": "comparing users’ behavior before and after enablement, as well as against later adopters who share similar work activities and seniority.",
     "page": 3,
     "_check": "page"
    },
    "unit_of_analysis": {
     "value": "individual",
-    "quote": "estimate the average treatment effect on the treated (ATT) of workers in the treatment group on all outcome measures",
+    "quote": "we use internal action count data from two types of work applications... The actions capture users’ intended activities",
     "page": 10,
     "proposed": null,
-    "_check": "page"
+    "_check": "fragments"
    },
    "data_source": {
     "value": [
      "private_admin_data"
     ],
-    "quote": "we use internal action count data from two types of work applications: communication applications including Outlook, Teams, and Streams; and productivity applications",
-    "page": 10,
+    "quote": "Specifically, we analyze digital trace data from multiple large international companies",
+    "page": 1,
     "proposed": null,
     "_check": "page"
    },
@@ -90,8 +89,8 @@
    },
    "period_end_month": 9,
    "sample_size": {
-    "value": -1,
-    "quote": "In total, we have 40,164 users who are enabled during this time, and 7,831 users used Copilot more than 100 times in the first 20 weeks of adoption.",
+    "value": 40164,
+    "quote": "In total, we have 40,164 users who are enabled during this time",
     "page": 10,
     "_check": "page"
    },
@@ -107,107 +106,103 @@
    },
    "focus_topic": {
     "value": "productivity",
-    "quote": "Our findings show that AI adoption does more than boost efficiency—it alters work practices.",
+    "quote": "In this study, we examine the impact of AI system use on the quantity and nature of information work, as measured by user actions",
     "page": 1,
     "proposed": null,
     "_check": "page"
    },
    "focus_topic_secondary": {
-    "value": [
-     "other"
-    ],
-    "quote": "in knowledge work shifts the balance between two major activities among knowledge workers: communication and productivity-oriented activities",
-    "page": 2,
-    "proposed": "work practices",
-    "model_quote": "we examine how the introduction of generative AI tools in knowledge work shifts the balance between two major activities among knowledge workers: communication and productivity-oriented activities",
-    "_check": "snapped"
+    "value": [],
+    "quote": "",
+    "page": 1,
+    "proposed": null
    },
    "focus_dimension": {
     "value": [
      "supply"
     ],
-    "quote": "investigate whether generative AI shifts the balance between communication and individual productivity work",
-    "page": 3,
-    "_check": "page"
+    "quote": "examine how the introduction of generative AI tools in knowledge work shifts the balance between two major activities among knowledge workers",
+    "page": 1,
+    "_check": "not_found"
    },
-   "study_notes": "The exact sample size for the matched comparison group is not explicitly stated, only the 7,831 treated individuals with at least 100 uses are defined precisely.",
+   "study_notes": "Observational Difference-in-Differences studying the staggered enablement of Microsoft Copilot among knowledge workers in 11 companies.",
    "confidence": {
     "design": {
      "level": "high",
-     "notes": "Research design and identification strategy are clearly stated as a natural experiment using difference-in-differences."
+     "notes": "Clearly stated as a quasi-experiment using a Difference-in-Differences design on internal digital trace data."
     }
    }
   },
   "tasks": [
    {
     "task_id": "T1",
-    "task_name": "Everyday knowledge work tracked in M365",
+    "task_name": "knowledge work using Microsoft 365",
     "task_label": {
      "value": "other",
-     "quote": "communication and productivity-oriented activities (e.g., content creation in Word).",
+     "quote": "communication and productivity-oriented activities (e.g., content creation in Word)",
      "page": 2,
      "proposed": "general knowledge work",
      "_check": "page"
     },
     "soc_major_group": {
      "value": "not_applicable",
-     "quote": "knowledge workers",
-     "page": 2,
-     "_check": "page"
+     "quote": "knowledge workers across 11 international companies",
+     "page": 10,
+     "_check": "not_found"
     },
     "task_structure": {
      "value": "open_ended",
-     "quote": "how time and attention are allocated. This in turn can have downstream effects on collaboration patterns, coordination needs, and the pace of idea generation",
-     "page": 3,
+     "quote": "shifts the balance between two major activities among knowledge workers: communication and productivity-oriented activities",
+     "page": 2,
      "_check": "page"
     },
     "task_embodiment": {
      "value": "remote",
-     "quote": "we use internal action count data from two types of work applications: communication applications including Outlook, Teams, and Streams; and productivity applications",
+     "quote": "internal action count data from two types of work applications: communication applications including Outlook, Teams, and Streams; and productivity applications including Word, PowerPoint, Excel",
      "page": 10,
      "_check": "page"
     },
     "knowledge_education": {
-     "value": "Participants must bring the necessary occupational and domain expertise to perform their respective jobs as knowledge workers at large international companies.",
-     "quote": "In knowledge-intensive environments, work typically falls into two fundamental domains: communication work",
+     "value": "Participants were knowledge workers who needed to know how to perform their regular duties in a corporate environment using Microsoft 365 tools.",
+     "quote": "knowledge workers across 11 international companies",
+     "page": 10,
+     "_check": "not_found"
+    },
+    "goal_path_specification": {
+     "value": "The task was their normal daily work, with various open-ended goals defined by their specific roles and responsibilities.",
+     "quote": "communication and productivity-oriented activities (e.g., content creation in Word)",
      "page": 2,
      "_check": "page"
     },
-    "goal_path_specification": {
-     "value": "There was no specified path or single right answer; workers performed their natural day-to-day job duties, managing their own time and activities.",
-     "quote": "The actions capture users’ intended activities",
-     "page": 10,
-     "_check": "page"
-    },
     "interdependence": {
-     "value": "The work involves a mix of independent focus work and interdependent communication tasks such as emails, meetings, and coordination.",
-     "quote": "communication work–emails, meetings, and coordination–and focus work–deep, individual tasks",
+     "value": "Their work likely involved a mix of independent tasks and interdependent collaborative activities, as they used both productivity and communication tools.",
+     "quote": "shifts the balance between two major activities among knowledge workers: communication and productivity-oriented activities",
      "page": 2,
      "_check": "page"
     },
     "resources_context": {
-     "value": "Workers used the enterprise Microsoft 365 application suite, including Word, Excel, PowerPoint, Outlook, and Teams, in their regular corporate environment.",
-     "quote": "The dataset tracks employee-trigger actions in communication tools (e.g., email, chat, video meetings) and productivity tools",
-     "page": 3,
+     "value": "They used their normal workplace resources, including organizational data, emails, documents, and standard software applications.",
+     "quote": "internal action count data from two types of work applications: communication applications including Outlook, Teams, and Streams; and productivity applications including Word, PowerPoint, Excel",
+     "page": 10,
      "_check": "page"
     },
-    "task_notes": "The task encompasses the full range of natural daily work activities captured by M365 trace data rather than a controlled, isolated experimental task.",
+    "task_notes": "Observational study of digital trace data capturing normal workplace tasks performed within Microsoft 365 applications.",
     "confidence": {
      "task": {
       "level": "high",
-      "notes": "Task describes naturally occurring work tracked by software analytics."
+      "notes": "Description of normal workplace digital activity is straightforward."
      },
      "complexity": {
       "level": "high",
-      "notes": "Complexity is typical of corporate knowledge work across these digital tools."
+      "notes": "Tasks represent a broad array of normal work duties, so specific structures are inferred from the context of generalized knowledge work."
      }
     },
     "outcomes": [
      {
       "outcome_id": "O1",
       "outcome_name": "Productivity application action count",
-      "how_measured": "System logs of user-initiated actions in productivity apps (Word, Excel, PowerPoint).",
-      "outcome_unit": "count",
+      "how_measured": "internal action count data from productivity applications including Word, PowerPoint, Excel, Loop, and OneNote",
+      "outcome_unit": "actions",
       "outcome_direction": "up",
       "outcome_type": "performance",
       "outcome_finding": "productivity_time",
@@ -217,8 +212,8 @@
      {
       "outcome_id": "O2",
       "outcome_name": "Communication application action count",
-      "how_measured": "System logs of user-initiated actions in communication apps (Outlook, Teams).",
-      "outcome_unit": "count",
+      "how_measured": "internal action count data from communication applications including Outlook, Teams, and Streams",
+      "outcome_unit": "actions",
       "outcome_direction": "up",
       "outcome_type": "performance",
       "outcome_finding": "productivity_time",
@@ -227,10 +222,10 @@
      },
      {
       "outcome_id": "O3",
-      "outcome_name": "Productivity application action count ratio",
-      "how_measured": "Number of actions in productivity apps divided by total actions in both productivity and communication apps.",
-      "outcome_unit": "ratio",
-      "outcome_direction": "neutral",
+      "outcome_name": "Productivity application use ratio",
+      "how_measured": "calculated as the number of human actions in productivity apps divided by the total number of human actions in both productivity and communication apps",
+      "outcome_unit": "percentage",
+      "outcome_direction": "up",
       "outcome_type": "behaviour",
       "outcome_finding": "task_shift",
       "outcome_measure_kind": null,
@@ -238,31 +233,31 @@
      },
      {
       "outcome_id": "O4",
-      "outcome_name": "Top weekly actions in Word",
-      "how_measured": "System logs of specific actions in Word.",
-      "outcome_unit": "percentage increase",
-      "outcome_direction": "neutral",
-      "outcome_type": "behaviour",
-      "outcome_finding": "task_shift",
-      "outcome_measure_kind": null,
+      "outcome_name": "Specific actions in Word (e.g., Paste, Open App)",
+      "how_measured": "top 10 specific actions extracted from the internal action data",
+      "outcome_unit": "actions",
+      "outcome_direction": "up",
+      "outcome_type": "performance",
+      "outcome_finding": "productivity_time",
+      "outcome_measure_kind": "output_count",
       "outcome_measured_on": "worker"
      },
      {
       "outcome_id": "O5",
-      "outcome_name": "Top weekly actions in Outlook",
-      "how_measured": "System logs of specific actions in Outlook.",
-      "outcome_unit": "percentage increase",
+      "outcome_name": "Specific actions in Outlook (e.g., Organize, Read, Move)",
+      "how_measured": "top 10 specific actions extracted from the internal action data for Outlook",
+      "outcome_unit": "actions",
       "outcome_direction": "neutral",
-      "outcome_type": "behaviour",
-      "outcome_finding": "task_shift",
-      "outcome_measure_kind": null,
+      "outcome_type": "performance",
+      "outcome_finding": "productivity_time",
+      "outcome_measure_kind": "output_count",
       "outcome_measured_on": "worker"
      },
      {
       "outcome_id": "O6",
-      "outcome_name": "Number of small group emails sent",
-      "how_measured": "System logs of emails sent with fewer than 10 recipients.",
-      "outcome_unit": "count",
+      "outcome_name": "Small group emails sent",
+      "how_measured": "dataset that tracks emails sent with fewer than 10 recipients",
+      "outcome_unit": "emails",
       "outcome_direction": "neutral",
       "outcome_type": "performance",
       "outcome_finding": "productivity_time",
@@ -271,9 +266,9 @@
      },
      {
       "outcome_id": "O7",
-      "outcome_name": "Number of unique recipients for small group emails",
-      "how_measured": "System logs of unique users emailed in small group emails.",
-      "outcome_unit": "count",
+      "outcome_name": "Unique users (recipients)",
+      "how_measured": "dataset that tracks emails sent with fewer than 10 recipients",
+      "outcome_unit": "users",
       "outcome_direction": "neutral",
       "outcome_type": "behaviour",
       "outcome_finding": "other",
@@ -283,8 +278,8 @@
      {
       "outcome_id": "O8",
       "outcome_name": "Rounds of email conversation",
-      "how_measured": "System logs of email exchange rounds.",
-      "outcome_unit": "count",
+      "how_measured": "dataset that tracks emails sent with fewer than 10 recipients",
+      "outcome_unit": "rounds",
       "outcome_direction": "neutral",
       "outcome_type": "performance",
       "outcome_finding": "productivity_time",
@@ -292,51 +287,62 @@
       "outcome_measured_on": "worker"
      },
      {
-      "outcome_id": "O10",
-      "outcome_name": "Total emails sent",
-      "how_measured": "System logs of all emails sent, including group emails and calendar invites.",
-      "outcome_unit": "count",
+      "outcome_id": "O9",
+      "outcome_name": "Relative increase in specific communication actions associated with Summarization prompt usage",
+      "how_measured": "relative increase in specific communication actions compared to the increase observed in a control group, correlated with AI inputs",
+      "outcome_unit": "percentage",
       "outcome_direction": "neutral",
-      "outcome_type": "performance",
-      "outcome_finding": "productivity_time",
-      "outcome_measure_kind": "output_count",
+      "outcome_type": "behaviour",
+      "outcome_finding": "other",
+      "outcome_measure_kind": null,
+      "outcome_measured_on": "worker"
+     },
+     {
+      "outcome_id": "O10",
+      "outcome_name": "Relative increase in specific communication actions associated with Suggested Replies prompt usage",
+      "how_measured": "relative increase in specific communication actions compared to the increase observed in a control group, correlated with AI inputs",
+      "outcome_unit": "percentage",
+      "outcome_direction": "neutral",
+      "outcome_type": "behaviour",
+      "outcome_finding": "other",
+      "outcome_measure_kind": null,
       "outcome_measured_on": "worker"
      }
     ],
     "arms": [
      {
       "arm_id": "C",
-      "arm_label": "Control (Later adopters)",
+      "arm_label": "Control (Later Adopters)",
       "is_baseline": true,
       "control_type": {
        "value": "no_ai_concurrent",
-       "quote": "For comparison, we also present results for a control group of users who enabled Copilot after our observation window (post-20 weeks).",
-       "page": 4,
+       "quote": "In the control groups, there are users who enabled Copilot after September 1, 2024, but had been in the company for the same amount of time as the treatment group.",
+       "page": 10,
        "proposed": null,
        "_check": "page"
       },
       "sample_population": {
-       "value": "users who enabled Copilot after September 1, 2024, but had been in the company for the same amount of time as the treatment group",
-       "quote": "users who enabled Copilot after September 1, 2024, but had been in the company for the same amount of time as the treatment group.",
-       "page": 10,
+       "value": "users who enabled Copilot after our observation window",
+       "quote": "For comparison, we also present results for a control group of users who enabled Copilot after our observation window (post-20 weeks).",
+       "page": 4,
        "_check": "page"
       },
       "sample_population_type": {
-       "value": "professionals_in_domain",
-       "quote": "knowledge workers",
-       "page": 2,
-       "proposed": null,
-       "_check": "page"
+       "value": "other",
+       "quote": "knowledge workers across 11 international companies",
+       "page": 10,
+       "proposed": "knowledge workers",
+       "_check": "not_found"
       },
       "sample_expertise": {
        "value": "expert",
-       "quote": "knowledge workers",
-       "page": 2,
-       "_check": "page"
+       "quote": "knowledge workers across 11 international companies",
+       "page": 10,
+       "_check": "not_found"
       },
       "sample_representativeness": {
        "value": "non_representative_sample",
-       "quote": "We consider 11 international companies",
+       "quote": "11 international companies across different industries",
        "page": 10,
        "_check": "page"
       },
@@ -344,20 +350,20 @@
        "value": [
         "online, unspecified"
        ],
-       "quote": "11 international companies",
+       "quote": "11 international companies across different industries",
        "page": 10,
        "_check": "page"
       },
       "n_arm": {
        "value": null,
-       "quote": "For comparison, we also present results for a control group of users who enabled Copilot after our observation window (post-20 weeks).",
-       "page": 4,
+       "quote": "In the control groups, there are users who enabled Copilot after September 1, 2024, but had been in the company for the same amount of time as the treatment group.",
+       "page": 10,
        "_check": "page"
       },
       "arm_description": {
-       "value": "No AI access during the observation window (enabled Copilot after the 20-week period).",
-       "quote": "For comparison, we also present results for a control group of users who enabled Copilot after our observation window (post-20 weeks).",
-       "page": 4,
+       "value": "Did not have Copilot enabled during the 30-week observation window; enabled it later.",
+       "quote": "In the control groups, there are users who enabled Copilot after September 1, 2024, but had been in the company for the same amount of time as the treatment group.",
+       "page": 10,
        "_check": "page"
       },
       "arm_notes": null,
@@ -385,13 +391,13 @@
       "confidence": {
        "arm": {
         "level": "high",
-        "notes": "Matched control group details are clearly described."
+        "notes": "Matched control group comprised of later adopters."
        }
       }
      },
      {
       "arm_id": "T1",
-      "arm_label": "Copilot users (>=100 uses)",
+      "arm_label": "Copilot (>=100 uses)",
       "is_baseline": false,
       "control_type": {
        "value": null,
@@ -401,27 +407,27 @@
        "_check": "page"
       },
       "sample_population": {
-       "value": "users who enabled Copilot and used it at least 100 times during the enablement period",
-       "quote": "users who enabled Copilot and used it at least 100 times during the enablement period.",
+       "value": "users who enabled Copilot and used it at least 100 times",
+       "quote": "The treatment group consists of users who enabled Copilot and used it at least 100 times during the enablement period.",
        "page": 4,
        "_check": "page"
       },
       "sample_population_type": {
-       "value": "professionals_in_domain",
-       "quote": "knowledge workers",
-       "page": 2,
-       "proposed": null,
-       "_check": "page"
+       "value": "other",
+       "quote": "knowledge workers across 11 international companies",
+       "page": 10,
+       "proposed": "knowledge workers",
+       "_check": "not_found"
       },
       "sample_expertise": {
        "value": "expert",
-       "quote": "knowledge workers",
-       "page": 2,
-       "_check": "page"
+       "quote": "knowledge workers across 11 international companies",
+       "page": 10,
+       "_check": "not_found"
       },
       "sample_representativeness": {
        "value": "non_representative_sample",
-       "quote": "We consider 11 international companies",
+       "quote": "11 international companies across different industries",
        "page": 10,
        "_check": "page"
       },
@@ -429,18 +435,18 @@
        "value": [
         "online, unspecified"
        ],
-       "quote": "11 international companies",
+       "quote": "11 international companies across different industries",
        "page": 10,
        "_check": "page"
       },
       "n_arm": {
        "value": 7831,
-       "quote": "In total, we have 40,164 users who are enabled during this time, and 7,831 users used Copilot more than 100 times in the first 20 weeks of adoption.",
+       "quote": "7,831 users used Copilot more than 100 times in the first 20 weeks of adoption.",
        "page": 10,
        "_check": "page"
       },
       "arm_description": {
-       "value": "Enabled Microsoft Copilot and used it at least 100 times in the first 20 weeks.",
+       "value": "Copilot enabled and used at least 100 times in the first 20 weeks",
        "quote": "The treatment group consists of users who enabled Copilot and used it at least 100 times during the enablement period.",
        "page": 4,
        "_check": "page"
@@ -448,7 +454,7 @@
       "arm_notes": null,
       "ai_model": {
        "value": "Microsoft Copilot",
-       "quote": "multiple large international companies that adopted Microsoft Copilot in early 2024.",
+       "quote": "adopted Microsoft Copilot in early 2024.",
        "page": 3,
        "_check": "page"
       },
@@ -461,7 +467,7 @@
       },
       "is_agentic": {
        "value": false,
-       "quote": "Copilot is an AI-powered assistant that integrates with Microsoft 365 applications",
+       "quote": "Copilot is an AI-powered assistant that integrates with Microsoft 365 applications (e.g., Word, Excel, Outlook, Teams).",
        "page": 3,
        "_check": "page"
       },
@@ -474,43 +480,43 @@
       "confidence": {
        "arm": {
         "level": "high",
-        "notes": "Treatment group and AI usage threshold clearly defined."
+        "notes": "Clearly defined treatment group based on >=100 usage occasions."
        }
       }
      },
      {
       "arm_id": "T2",
-      "arm_label": "Copilot users (>=200 uses)",
+      "arm_label": "Copilot (>=200 uses)",
       "is_baseline": false,
       "control_type": {
        "value": null,
-       "quote": "filtering users who used Copilot at least 100, 200, 300, 400, or 500 times within the first 20 weeks after enablement.",
-       "page": 5,
+       "quote": "with the treatment group defined as users who generated at least 200 Gen-AI inputs within the first 20 weeks of Gen-AI enablement",
+       "page": 17,
        "proposed": null,
        "_check": "page"
       },
       "sample_population": {
-       "value": "users who used Copilot at least 100, 200, 300, 400, or 500 times within the first 20 weeks after enablement",
-       "quote": "users who used Copilot at least 100, 200, 300, 400, or 500 times within the first 20 weeks after enablement.",
+       "value": "users who used Copilot at least 200 times",
+       "quote": "filtering users who used Copilot at least 100, 200, 300, 400, or 500 times within the first 20 weeks",
        "page": 5,
        "_check": "page"
       },
       "sample_population_type": {
-       "value": "professionals_in_domain",
-       "quote": "knowledge workers",
-       "page": 2,
-       "proposed": null,
-       "_check": "page"
+       "value": "other",
+       "quote": "knowledge workers across 11 international companies",
+       "page": 10,
+       "proposed": "knowledge workers",
+       "_check": "not_found"
       },
       "sample_expertise": {
        "value": "expert",
-       "quote": "knowledge workers",
-       "page": 2,
-       "_check": "page"
+       "quote": "knowledge workers across 11 international companies",
+       "page": 10,
+       "_check": "not_found"
       },
       "sample_representativeness": {
        "value": "non_representative_sample",
-       "quote": "We consider 11 international companies",
+       "quote": "11 international companies across different industries",
        "page": 10,
        "_check": "page"
       },
@@ -518,26 +524,26 @@
        "value": [
         "online, unspecified"
        ],
-       "quote": "11 international companies",
+       "quote": "11 international companies across different industries",
        "page": 10,
        "_check": "page"
       },
       "n_arm": {
        "value": null,
-       "quote": "filtering users who used Copilot at least 100, 200, 300, 400, or 500 times within the first 20 weeks after enablement.",
-       "page": 5,
+       "quote": "with the treatment group defined as users who generated at least 200 Gen-AI inputs within the first 20 weeks of Gen-AI enablement",
+       "page": 17,
        "_check": "page"
       },
       "arm_description": {
-       "value": "Enabled Microsoft Copilot and used it at least 200 times in the first 20 weeks.",
-       "quote": "filtering users who used Copilot at least 100, 200, 300, 400, or 500 times within the first 20 weeks after enablement.",
-       "page": 5,
+       "value": "Copilot enabled and used at least 200 times",
+       "quote": "with the treatment group defined as users who generated at least 200 Gen-AI inputs within the first 20 weeks of Gen-AI enablement",
+       "page": 17,
        "_check": "page"
       },
       "arm_notes": null,
       "ai_model": {
        "value": "Microsoft Copilot",
-       "quote": "multiple large international companies that adopted Microsoft Copilot in early 2024.",
+       "quote": "adopted Microsoft Copilot in early 2024.",
        "page": 3,
        "_check": "page"
       },
@@ -556,50 +562,50 @@
       },
       "ai_measure": {
        "value": "observed_usage",
-       "quote": "users who used Copilot at least 100, 200, 300, 400, or 500 times within the first 20 weeks",
+       "quote": "filtering users who used Copilot at least 100, 200, 300, 400, or 500 times within the first 20 weeks",
        "page": 5,
        "_check": "page"
       },
       "confidence": {
        "arm": {
         "level": "high",
-        "notes": "Clearly defined usage thresholds."
+        "notes": "Treatment group conditioned on usage intensity."
        }
       }
      },
      {
       "arm_id": "T3",
-      "arm_label": "Copilot users (>=300 uses)",
+      "arm_label": "Copilot (>=300 uses)",
       "is_baseline": false,
       "control_type": {
        "value": null,
-       "quote": "filtering users who used Copilot at least 100, 200, 300, 400, or 500 times within the first 20 weeks after enablement.",
-       "page": 5,
+       "quote": "with the treatment group defined as users who generated at least 300 Gen-AI inputs within the first 20 weeks of Gen-AI enablement",
+       "page": 17,
        "proposed": null,
        "_check": "page"
       },
       "sample_population": {
-       "value": "users who used Copilot at least 100, 200, 300, 400, or 500 times within the first 20 weeks after enablement",
-       "quote": "users who used Copilot at least 100, 200, 300, 400, or 500 times within the first 20 weeks after enablement.",
+       "value": "users who used Copilot at least 300 times",
+       "quote": "filtering users who used Copilot at least 100, 200, 300, 400, or 500 times within the first 20 weeks",
        "page": 5,
        "_check": "page"
       },
       "sample_population_type": {
-       "value": "professionals_in_domain",
-       "quote": "knowledge workers",
-       "page": 2,
-       "proposed": null,
-       "_check": "page"
+       "value": "other",
+       "quote": "knowledge workers across 11 international companies",
+       "page": 10,
+       "proposed": "knowledge workers",
+       "_check": "not_found"
       },
       "sample_expertise": {
        "value": "expert",
-       "quote": "knowledge workers",
-       "page": 2,
-       "_check": "page"
+       "quote": "knowledge workers across 11 international companies",
+       "page": 10,
+       "_check": "not_found"
       },
       "sample_representativeness": {
        "value": "non_representative_sample",
-       "quote": "We consider 11 international companies",
+       "quote": "11 international companies across different industries",
        "page": 10,
        "_check": "page"
       },
@@ -607,26 +613,26 @@
        "value": [
         "online, unspecified"
        ],
-       "quote": "11 international companies",
+       "quote": "11 international companies across different industries",
        "page": 10,
        "_check": "page"
       },
       "n_arm": {
        "value": null,
-       "quote": "filtering users who used Copilot at least 100, 200, 300, 400, or 500 times within the first 20 weeks after enablement.",
-       "page": 5,
+       "quote": "with the treatment group defined as users who generated at least 300 Gen-AI inputs within the first 20 weeks of Gen-AI enablement",
+       "page": 17,
        "_check": "page"
       },
       "arm_description": {
-       "value": "Enabled Microsoft Copilot and used it at least 300 times in the first 20 weeks.",
-       "quote": "filtering users who used Copilot at least 100, 200, 300, 400, or 500 times within the first 20 weeks after enablement.",
-       "page": 5,
+       "value": "Copilot enabled and used at least 300 times",
+       "quote": "with the treatment group defined as users who generated at least 300 Gen-AI inputs within the first 20 weeks of Gen-AI enablement",
+       "page": 17,
        "_check": "page"
       },
       "arm_notes": null,
       "ai_model": {
        "value": "Microsoft Copilot",
-       "quote": "multiple large international companies that adopted Microsoft Copilot in early 2024.",
+       "quote": "adopted Microsoft Copilot in early 2024.",
        "page": 3,
        "_check": "page"
       },
@@ -645,50 +651,50 @@
       },
       "ai_measure": {
        "value": "observed_usage",
-       "quote": "users who used Copilot at least 100, 200, 300, 400, or 500 times within the first 20 weeks",
+       "quote": "filtering users who used Copilot at least 100, 200, 300, 400, or 500 times within the first 20 weeks",
        "page": 5,
        "_check": "page"
       },
       "confidence": {
        "arm": {
         "level": "high",
-        "notes": "Clearly defined usage thresholds."
+        "notes": "Treatment group conditioned on usage intensity."
        }
       }
      },
      {
       "arm_id": "T4",
-      "arm_label": "Copilot users (>=400 uses)",
+      "arm_label": "Copilot (>=400 uses)",
       "is_baseline": false,
       "control_type": {
        "value": null,
-       "quote": "filtering users who used Copilot at least 100, 200, 300, 400, or 500 times within the first 20 weeks after enablement.",
-       "page": 5,
+       "quote": "with the treatment group defined as users who generated at least 400 Gen-AI inputs within the first 20 weeks of Gen-AI enablement",
+       "page": 18,
        "proposed": null,
        "_check": "page"
       },
       "sample_population": {
-       "value": "users who used Copilot at least 100, 200, 300, 400, or 500 times within the first 20 weeks after enablement",
-       "quote": "users who used Copilot at least 100, 200, 300, 400, or 500 times within the first 20 weeks after enablement.",
+       "value": "users who used Copilot at least 400 times",
+       "quote": "filtering users who used Copilot at least 100, 200, 300, 400, or 500 times within the first 20 weeks",
        "page": 5,
        "_check": "page"
       },
       "sample_population_type": {
-       "value": "professionals_in_domain",
-       "quote": "knowledge workers",
-       "page": 2,
-       "proposed": null,
-       "_check": "page"
+       "value": "other",
+       "quote": "knowledge workers across 11 international companies",
+       "page": 10,
+       "proposed": "knowledge workers",
+       "_check": "not_found"
       },
       "sample_expertise": {
        "value": "expert",
-       "quote": "knowledge workers",
-       "page": 2,
-       "_check": "page"
+       "quote": "knowledge workers across 11 international companies",
+       "page": 10,
+       "_check": "not_found"
       },
       "sample_representativeness": {
        "value": "non_representative_sample",
-       "quote": "We consider 11 international companies",
+       "quote": "11 international companies across different industries",
        "page": 10,
        "_check": "page"
       },
@@ -696,26 +702,26 @@
        "value": [
         "online, unspecified"
        ],
-       "quote": "11 international companies",
+       "quote": "11 international companies across different industries",
        "page": 10,
        "_check": "page"
       },
       "n_arm": {
        "value": null,
-       "quote": "filtering users who used Copilot at least 100, 200, 300, 400, or 500 times within the first 20 weeks after enablement.",
-       "page": 5,
+       "quote": "with the treatment group defined as users who generated at least 400 Gen-AI inputs within the first 20 weeks of Gen-AI enablement",
+       "page": 18,
        "_check": "page"
       },
       "arm_description": {
-       "value": "Enabled Microsoft Copilot and used it at least 400 times in the first 20 weeks.",
-       "quote": "filtering users who used Copilot at least 100, 200, 300, 400, or 500 times within the first 20 weeks after enablement.",
-       "page": 5,
+       "value": "Copilot enabled and used at least 400 times",
+       "quote": "with the treatment group defined as users who generated at least 400 Gen-AI inputs within the first 20 weeks of Gen-AI enablement",
+       "page": 18,
        "_check": "page"
       },
       "arm_notes": null,
       "ai_model": {
        "value": "Microsoft Copilot",
-       "quote": "multiple large international companies that adopted Microsoft Copilot in early 2024.",
+       "quote": "adopted Microsoft Copilot in early 2024.",
        "page": 3,
        "_check": "page"
       },
@@ -734,50 +740,50 @@
       },
       "ai_measure": {
        "value": "observed_usage",
-       "quote": "users who used Copilot at least 100, 200, 300, 400, or 500 times within the first 20 weeks",
+       "quote": "filtering users who used Copilot at least 100, 200, 300, 400, or 500 times within the first 20 weeks",
        "page": 5,
        "_check": "page"
       },
       "confidence": {
        "arm": {
         "level": "high",
-        "notes": "Clearly defined usage thresholds."
+        "notes": "Treatment group conditioned on usage intensity."
        }
       }
      },
      {
       "arm_id": "T5",
-      "arm_label": "Copilot users (>=500 uses)",
+      "arm_label": "Copilot (>=500 uses)",
       "is_baseline": false,
       "control_type": {
        "value": null,
-       "quote": "filtering users who used Copilot at least 100, 200, 300, 400, or 500 times within the first 20 weeks after enablement.",
-       "page": 5,
+       "quote": "with the treatment group defined as users who generated at least 500 Gen-AI inputs within the first 20 weeks of Gen-AI enablement",
+       "page": 18,
        "proposed": null,
        "_check": "page"
       },
       "sample_population": {
-       "value": "users who used Copilot at least 100, 200, 300, 400, or 500 times within the first 20 weeks after enablement",
-       "quote": "users who used Copilot at least 100, 200, 300, 400, or 500 times within the first 20 weeks after enablement.",
+       "value": "users who used Copilot at least 500 times",
+       "quote": "filtering users who used Copilot at least 100, 200, 300, 400, or 500 times within the first 20 weeks",
        "page": 5,
        "_check": "page"
       },
       "sample_population_type": {
-       "value": "professionals_in_domain",
-       "quote": "knowledge workers",
-       "page": 2,
-       "proposed": null,
-       "_check": "page"
+       "value": "other",
+       "quote": "knowledge workers across 11 international companies",
+       "page": 10,
+       "proposed": "knowledge workers",
+       "_check": "not_found"
       },
       "sample_expertise": {
        "value": "expert",
-       "quote": "knowledge workers",
-       "page": 2,
-       "_check": "page"
+       "quote": "knowledge workers across 11 international companies",
+       "page": 10,
+       "_check": "not_found"
       },
       "sample_representativeness": {
        "value": "non_representative_sample",
-       "quote": "We consider 11 international companies",
+       "quote": "11 international companies across different industries",
        "page": 10,
        "_check": "page"
       },
@@ -785,26 +791,26 @@
        "value": [
         "online, unspecified"
        ],
-       "quote": "11 international companies",
+       "quote": "11 international companies across different industries",
        "page": 10,
        "_check": "page"
       },
       "n_arm": {
        "value": null,
-       "quote": "filtering users who used Copilot at least 100, 200, 300, 400, or 500 times within the first 20 weeks after enablement.",
-       "page": 5,
+       "quote": "with the treatment group defined as users who generated at least 500 Gen-AI inputs within the first 20 weeks of Gen-AI enablement",
+       "page": 18,
        "_check": "page"
       },
       "arm_description": {
-       "value": "Enabled Microsoft Copilot and used it at least 500 times in the first 20 weeks.",
-       "quote": "filtering users who used Copilot at least 100, 200, 300, 400, or 500 times within the first 20 weeks after enablement.",
-       "page": 5,
+       "value": "Copilot enabled and used at least 500 times",
+       "quote": "with the treatment group defined as users who generated at least 500 Gen-AI inputs within the first 20 weeks of Gen-AI enablement",
+       "page": 18,
        "_check": "page"
       },
       "arm_notes": null,
       "ai_model": {
        "value": "Microsoft Copilot",
-       "quote": "multiple large international companies that adopted Microsoft Copilot in early 2024.",
+       "quote": "adopted Microsoft Copilot in early 2024.",
        "page": 3,
        "_check": "page"
       },
@@ -823,14 +829,14 @@
       },
       "ai_measure": {
        "value": "observed_usage",
-       "quote": "users who used Copilot at least 100, 200, 300, 400, or 500 times within the first 20 weeks",
+       "quote": "filtering users who used Copilot at least 100, 200, 300, 400, or 500 times within the first 20 weeks",
        "page": 5,
        "_check": "page"
       },
       "confidence": {
        "arm": {
         "level": "high",
-        "notes": "Clearly defined usage thresholds."
+        "notes": "Treatment group conditioned on usage intensity."
        }
       }
      }
@@ -838,7 +844,7 @@
     "results": [
      {
       "measure": "Productivity application action count",
-      "measure_unit": "count",
+      "measure_unit": "actions",
       "outcome_class": "performance",
       "finding_type": {
        "value": "productivity_time",
@@ -857,7 +863,7 @@
       "estimated": false,
       "source": "Table S1, col coef, row D T",
       "outcome": "O1",
-      "estimate": "E1_TableS1",
+      "estimate": "est_E1_main",
       "estimand_id": "E1",
       "confidence": {
        "results": {
@@ -890,17 +896,17 @@
       "p_reported": null,
       "is_main": true,
       "result_notes": "reference arm; no reference statistics printed",
-      "stats_quote": "For comparison, we also present results for a control group of users who enabled Copilot after our observation window (post-20 weeks).",
-      "stats_page": 4,
+      "stats_quote": "In the control groups, there are users who enabled Copilot after September 1, 2024, but had been in the company for the same amount of time as the treatment group.",
+      "stats_page": 10,
       "effect_quote": null,
       "effect_page": null,
-      "estimate_id": "E1_TableS1",
+      "estimate_id": "est_E1_main",
       "role": "reference",
       "_quote_parts": []
      },
      {
       "measure": "Productivity application action count",
-      "measure_unit": "count",
+      "measure_unit": "actions",
       "outcome_class": "performance",
       "finding_type": {
        "value": "productivity_time",
@@ -919,7 +925,7 @@
       "estimated": false,
       "source": "Table S1, col coef, row D T",
       "outcome": "O1",
-      "estimate": "E1_TableS1",
+      "estimate": "est_E1_main",
       "estimand_id": "E1",
       "confidence": {
        "results": {
@@ -942,27 +948,27 @@
       "effect_value": 0.2127,
       "effect_type": {
        "value": "difference_in_differences",
-       "proposed": "DiD coefficient"
+       "proposed": null
       },
       "effect_units": null,
       "se": 0.012,
       "ci_low": 0.189,
       "ci_high": 0.237,
       "p_value": 0.0,
-      "p_reported": "0.000",
+      "p_reported": null,
       "is_main": true,
       "_cell_as_printed": "0.2127",
       "_se_cell_as_printed": "0.012",
-      "result_notes": "main: Difference-in-Differences, OLS, users with >=100 uses — It is the primary specification for this outcome (>= 100 uses threshold), highlighted first in the main text.",
-      "stats_quote": "| D T | 0.2127 | 0.012 | 17.488 | 0.000 | 0.189 | 0.237 | | Using a DiD design, we observe a 21.2% increase (p<0.05) weekly compared with propensity score-matched users who gain enablement after week 20, among users who used Copilot at least 100 times.",
+      "result_notes": "main: Difference-in-Differences, OLS, 100 uses threshold — Primary text finding for the 100-use threshold on productivity applications.",
+      "stats_quote": "D T | 0.2127 | 0.012 | 17.488 | 0.000 | 0.189 | 0.237 | Using a DiD design, we observe a 21.2% increase (p<0.05) weekly compared with propensity score-matched users who gain enablement after week 20, among users who used Copilot at least 100 times.",
       "stats_page": 4,
-      "effect_quote": "| D T | 0.2127 | 0.012 | 17.488 | 0.000 | 0.189 | 0.237 | | Using a DiD design, we observe a 21.2% increase (p<0.05) weekly compared with propensity score-matched users who gain enablement after week 20, among users who used Copilot at least 100 times.",
+      "effect_quote": "D T | 0.2127 | 0.012 | 17.488 | 0.000 | 0.189 | 0.237 | Using a DiD design, we observe a 21.2% increase (p<0.05) weekly compared with propensity score-matched users who gain enablement after week 20, among users who used Copilot at least 100 times.",
       "effect_page": 16,
-      "estimate_id": "E1_TableS1",
+      "estimate_id": "est_E1_main",
       "role": "main",
       "_quote_parts": [
        [
-        "| D T | 0.2127 | 0.012 | 17.488 | 0.000 | 0.189 | 0.237 |",
+        "D T | 0.2127 | 0.012 | 17.488 | 0.000 | 0.189 | 0.237",
         16
        ],
        [
@@ -973,7 +979,7 @@
      },
      {
       "measure": "Productivity application action count",
-      "measure_unit": "count",
+      "measure_unit": "actions",
       "outcome_class": "performance",
       "finding_type": {
        "value": "productivity_time",
@@ -992,7 +998,7 @@
       "estimated": false,
       "source": "Table S2, col coef, row D T",
       "outcome": "O1",
-      "estimate": "E2_TableS2",
+      "estimate": "est_E2_robust",
       "estimand_id": "E2",
       "confidence": {
        "results": {
@@ -1015,34 +1021,38 @@
       "effect_value": 0.2542,
       "effect_type": {
        "value": "difference_in_differences",
-       "proposed": "DiD coefficient"
+       "proposed": null
       },
       "effect_units": null,
       "se": 0.017,
       "ci_low": 0.22,
       "ci_high": 0.288,
       "p_value": 0.0,
-      "p_reported": "0.000",
+      "p_reported": null,
       "is_main": true,
       "_cell_as_printed": "0.2542",
       "_se_cell_as_printed": "0.017",
-      "result_notes": "main: Difference-in-Differences, OLS, users with >=200 uses — Shows variation by usage intensity, presented alongside main in the text.",
-      "stats_quote": "| D T | 0.2542 | 0.017 | 14.554 | 0.000 | 0.220 | 0.288 |",
-      "stats_page": 17,
-      "effect_quote": "| D T | 0.2542 | 0.017 | 14.554 | 0.000 | 0.220 | 0.288 |",
+      "result_notes": "main: Difference-in-Differences, OLS, 200 uses threshold — An alternative treatment definition based on a higher usage threshold (200 times).",
+      "stats_quote": "D T | 0.2542 | 0.017 | 14.554 | 0.000 | 0.220 | 0.288 | Figure 2(A) shows that we observe a significant increase: users who adopt Copilot more than 100 to 500 times receive a 21.2% to 27.0% increase, respectively (see Tables S1–S5 in the SI).",
+      "stats_page": 5,
+      "effect_quote": "D T | 0.2542 | 0.017 | 14.554 | 0.000 | 0.220 | 0.288 | Figure 2(A) shows that we observe a significant increase: users who adopt Copilot more than 100 to 500 times receive a 21.2% to 27.0% increase, respectively (see Tables S1–S5 in the SI).",
       "effect_page": 17,
-      "estimate_id": "E2_TableS2",
+      "estimate_id": "est_E2_robust",
       "role": "main",
       "_quote_parts": [
        [
-        "| D T | 0.2542 | 0.017 | 14.554 | 0.000 | 0.220 | 0.288 |",
+        "D T | 0.2542 | 0.017 | 14.554 | 0.000 | 0.220 | 0.288",
         17
+       ],
+       [
+        "Figure 2(A) shows that we observe a significant increase: users who adopt Copilot more than 100 to 500 times receive a 21.2% to 27.0% increase, respectively (see Tables S1–S5 in the SI).",
+        5
        ]
       ]
      },
      {
       "measure": "Productivity application action count",
-      "measure_unit": "count",
+      "measure_unit": "actions",
       "outcome_class": "performance",
       "finding_type": {
        "value": "productivity_time",
@@ -1061,7 +1071,7 @@
       "estimated": false,
       "source": "Table S3, col coef, row D T",
       "outcome": "O1",
-      "estimate": "E3_TableS3",
+      "estimate": "est_E3_robust",
       "estimand_id": "E3",
       "confidence": {
        "results": {
@@ -1084,34 +1094,34 @@
       "effect_value": 0.2534,
       "effect_type": {
        "value": "difference_in_differences",
-       "proposed": "DiD coefficient"
+       "proposed": null
       },
       "effect_units": null,
       "se": 0.023,
       "ci_low": 0.209,
       "ci_high": 0.298,
       "p_value": 0.0,
-      "p_reported": "0.000",
+      "p_reported": null,
       "is_main": true,
       "_cell_as_printed": "0.2534",
       "_se_cell_as_printed": "0.023",
-      "result_notes": "main: Difference-in-Differences, OLS, users with >=300 uses — Shows variation by usage intensity, presented alongside main in the text.",
-      "stats_quote": "| D T | 0.2534 | 0.023 | 11.098 | 0.000 | 0.209 | 0.298 |",
+      "result_notes": "main: Difference-in-Differences, OLS, 300 uses threshold — An alternative treatment definition based on a higher usage threshold (300 times).",
+      "stats_quote": "D T | 0.2534 | 0.023 | 11.098 | 0.000 | 0.209 | 0.298",
       "stats_page": 17,
-      "effect_quote": "| D T | 0.2534 | 0.023 | 11.098 | 0.000 | 0.209 | 0.298 |",
+      "effect_quote": "D T | 0.2534 | 0.023 | 11.098 | 0.000 | 0.209 | 0.298",
       "effect_page": 17,
-      "estimate_id": "E3_TableS3",
+      "estimate_id": "est_E3_robust",
       "role": "main",
       "_quote_parts": [
        [
-        "| D T | 0.2534 | 0.023 | 11.098 | 0.000 | 0.209 | 0.298 |",
+        "D T | 0.2534 | 0.023 | 11.098 | 0.000 | 0.209 | 0.298",
         17
        ]
       ]
      },
      {
       "measure": "Productivity application action count",
-      "measure_unit": "count",
+      "measure_unit": "actions",
       "outcome_class": "performance",
       "finding_type": {
        "value": "productivity_time",
@@ -1130,7 +1140,7 @@
       "estimated": false,
       "source": "Table S4, col coef, row D T",
       "outcome": "O1",
-      "estimate": "E4_TableS4",
+      "estimate": "est_E4_robust",
       "estimand_id": "E4",
       "confidence": {
        "results": {
@@ -1153,34 +1163,34 @@
       "effect_value": 0.2731,
       "effect_type": {
        "value": "difference_in_differences",
-       "proposed": "DiD coefficient"
+       "proposed": null
       },
       "effect_units": null,
       "se": 0.029,
       "ci_low": 0.217,
       "ci_high": 0.329,
       "p_value": 0.0,
-      "p_reported": "0.000",
+      "p_reported": null,
       "is_main": true,
       "_cell_as_printed": "0.2731",
       "_se_cell_as_printed": "0.029",
-      "result_notes": "main: Difference-in-Differences, OLS, users with >=400 uses — Shows variation by usage intensity, presented alongside main in the text.",
-      "stats_quote": "| D T | 0.2731 | 0.029 | 9.568 | 0.000 | 0.217 | 0.329 |",
+      "result_notes": "main: Difference-in-Differences, OLS, 400 uses threshold — An alternative treatment definition based on a higher usage threshold (400 times).",
+      "stats_quote": "D T | 0.2731 | 0.029 | 9.568 | 0.000 | 0.217 | 0.329",
       "stats_page": 18,
-      "effect_quote": "| D T | 0.2731 | 0.029 | 9.568 | 0.000 | 0.217 | 0.329 |",
+      "effect_quote": "D T | 0.2731 | 0.029 | 9.568 | 0.000 | 0.217 | 0.329",
       "effect_page": 18,
-      "estimate_id": "E4_TableS4",
+      "estimate_id": "est_E4_robust",
       "role": "main",
       "_quote_parts": [
        [
-        "| D T | 0.2731 | 0.029 | 9.568 | 0.000 | 0.217 | 0.329 |",
+        "D T | 0.2731 | 0.029 | 9.568 | 0.000 | 0.217 | 0.329",
         18
        ]
       ]
      },
      {
       "measure": "Productivity application action count",
-      "measure_unit": "count",
+      "measure_unit": "actions",
       "outcome_class": "performance",
       "finding_type": {
        "value": "productivity_time",
@@ -1199,7 +1209,7 @@
       "estimated": false,
       "source": "Table S5, col coef, row D T",
       "outcome": "O1",
-      "estimate": "E5_TableS5",
+      "estimate": "est_E5_robust",
       "estimand_id": "E5",
       "confidence": {
        "results": {
@@ -1222,38 +1232,38 @@
       "effect_value": 0.2703,
       "effect_type": {
        "value": "difference_in_differences",
-       "proposed": "DiD coefficient"
+       "proposed": null
       },
       "effect_units": null,
       "se": 0.034,
       "ci_low": 0.204,
       "ci_high": 0.337,
       "p_value": 0.0,
-      "p_reported": "0.000",
+      "p_reported": null,
       "is_main": true,
       "_cell_as_printed": "0.2703",
       "_se_cell_as_printed": "0.034",
-      "result_notes": "main: Difference-in-Differences, OLS, users with >=500 uses — Shows variation by usage intensity, presented alongside main in the text.",
-      "stats_quote": "| D T | 0.2703 | 0.034 | 7.941 | 0.000 | 0.204 | 0.337 | | users who adopt Copilot more than 100 to 500 times receive a 21.2% to 27.0% increase",
-      "stats_page": 18,
-      "effect_quote": "| D T | 0.2703 | 0.034 | 7.941 | 0.000 | 0.204 | 0.337 | | users who adopt Copilot more than 100 to 500 times receive a 21.2% to 27.0% increase",
+      "result_notes": "main: Difference-in-Differences, OLS, 500 uses threshold — An alternative treatment definition based on a higher usage threshold (500 times).",
+      "stats_quote": "D T | 0.2703 | 0.034 | 7.941 | 0.000 | 0.204 | 0.337 | Figure 2(A) shows that we observe a significant increase: users who adopt Copilot more than 100 to 500 times receive a 21.2% to 27.0% increase, respectively (see Tables S1–S5 in the SI).",
+      "stats_page": 5,
+      "effect_quote": "D T | 0.2703 | 0.034 | 7.941 | 0.000 | 0.204 | 0.337 | Figure 2(A) shows that we observe a significant increase: users who adopt Copilot more than 100 to 500 times receive a 21.2% to 27.0% increase, respectively (see Tables S1–S5 in the SI).",
       "effect_page": 18,
-      "estimate_id": "E5_TableS5",
+      "estimate_id": "est_E5_robust",
       "role": "main",
       "_quote_parts": [
        [
-        "| D T | 0.2703 | 0.034 | 7.941 | 0.000 | 0.204 | 0.337 |",
+        "D T | 0.2703 | 0.034 | 7.941 | 0.000 | 0.204 | 0.337",
         18
        ],
        [
-        "users who adopt Copilot more than 100 to 500 times receive a 21.2% to 27.0% increase",
+        "Figure 2(A) shows that we observe a significant increase: users who adopt Copilot more than 100 to 500 times receive a 21.2% to 27.0% increase, respectively (see Tables S1–S5 in the SI).",
         5
        ]
       ]
      },
      {
       "measure": "Communication application action count",
-      "measure_unit": "count",
+      "measure_unit": "actions",
       "outcome_class": "performance",
       "finding_type": {
        "value": "productivity_time",
@@ -1272,7 +1282,7 @@
       "estimated": false,
       "source": "Table S6, col coef, row D T",
       "outcome": "O2",
-      "estimate": "E6_TableS6",
+      "estimate": "est_E6_main",
       "estimand_id": "E6",
       "confidence": {
        "results": {
@@ -1305,17 +1315,17 @@
       "p_reported": null,
       "is_main": true,
       "result_notes": "reference arm; no reference statistics printed",
-      "stats_quote": "For comparison, we also present results for a control group of users who enabled Copilot after our observation window (post-20 weeks).",
-      "stats_page": 4,
+      "stats_quote": "In the control groups, there are users who enabled Copilot after September 1, 2024, but had been in the company for the same amount of time as the treatment group.",
+      "stats_page": 10,
       "effect_quote": null,
       "effect_page": null,
-      "estimate_id": "E6_TableS6",
+      "estimate_id": "est_E6_main",
       "role": "reference",
       "_quote_parts": []
      },
      {
       "measure": "Communication application action count",
-      "measure_unit": "count",
+      "measure_unit": "actions",
       "outcome_class": "performance",
       "finding_type": {
        "value": "productivity_time",
@@ -1334,7 +1344,7 @@
       "estimated": false,
       "source": "Table S6, col coef, row D T",
       "outcome": "O2",
-      "estimate": "E6_TableS6",
+      "estimate": "est_E6_main",
       "estimand_id": "E6",
       "confidence": {
        "results": {
@@ -1357,38 +1367,38 @@
       "effect_value": 0.0711,
       "effect_type": {
        "value": "difference_in_differences",
-       "proposed": "DiD coefficient"
+       "proposed": null
       },
       "effect_units": null,
       "se": 0.006,
       "ci_low": 0.059,
       "ci_high": 0.083,
       "p_value": 0.0,
-      "p_reported": "0.000",
+      "p_reported": null,
       "is_main": true,
       "_cell_as_printed": "0.0711",
       "_se_cell_as_printed": "0.006",
-      "result_notes": "main: Difference-in-Differences, OLS, users with >=100 uses — It is the primary specification for this outcome (>= 100 uses threshold), highlighted first in the main text.",
-      "stats_quote": "| D T | 0.0711 | 0.006 | 11.528 | 0.000 | 0.059 | 0.083 | | In the DiD design, we see a 7.1% (p<0.05) weekly increase compared with users who gain enablement after week 20.",
-      "stats_page": 19,
-      "effect_quote": "| D T | 0.0711 | 0.006 | 11.528 | 0.000 | 0.059 | 0.083 | | In the DiD design, we see a 7.1% (p<0.05) weekly increase compared with users who gain enablement after week 20.",
+      "result_notes": "main: Difference-in-Differences, OLS, 100 uses threshold — Primary estimate of the 100-use threshold for communication applications.",
+      "stats_quote": "D T | 0.0711 | 0.006 | 11.528 | 0.000 | 0.059 | 0.083 | In Figure 1(B), while we do not observe clear evidence when comparing the treatment and control groups before and after the adoption of AI, in the DiD design, we see a 7.1% (p<0.05) weekly increase compared with users who gain enablement after week 20.",
+      "stats_page": 4,
+      "effect_quote": "D T | 0.0711 | 0.006 | 11.528 | 0.000 | 0.059 | 0.083 | In Figure 1(B), while we do not observe clear evidence when comparing the treatment and control groups before and after the adoption of AI, in the DiD design, we see a 7.1% (p<0.05) weekly increase compared with users who gain enablement after week 20.",
       "effect_page": 19,
-      "estimate_id": "E6_TableS6",
+      "estimate_id": "est_E6_main",
       "role": "main",
       "_quote_parts": [
        [
-        "| D T | 0.0711 | 0.006 | 11.528 | 0.000 | 0.059 | 0.083 |",
+        "D T | 0.0711 | 0.006 | 11.528 | 0.000 | 0.059 | 0.083",
         19
        ],
        [
-        "In the DiD design, we see a 7.1% (p<0.05) weekly increase compared with users who gain enablement after week 20.",
+        "In Figure 1(B), while we do not observe clear evidence when comparing the treatment and control groups before and after the adoption of AI, in the DiD design, we see a 7.1% (p<0.05) weekly increase compared with users who gain enablement after week 20.",
         4
        ]
       ]
      },
      {
       "measure": "Communication application action count",
-      "measure_unit": "count",
+      "measure_unit": "actions",
       "outcome_class": "performance",
       "finding_type": {
        "value": "productivity_time",
@@ -1407,7 +1417,7 @@
       "estimated": false,
       "source": "Table S7, col coef, row D T",
       "outcome": "O2",
-      "estimate": "E7_TableS7",
+      "estimate": "est_E7_robust",
       "estimand_id": "E7",
       "confidence": {
        "results": {
@@ -1430,34 +1440,38 @@
       "effect_value": 0.0923,
       "effect_type": {
        "value": "difference_in_differences",
-       "proposed": "DiD coefficient"
+       "proposed": null
       },
       "effect_units": null,
       "se": 0.009,
       "ci_low": 0.075,
       "ci_high": 0.11,
       "p_value": 0.0,
-      "p_reported": "0.000",
+      "p_reported": null,
       "is_main": true,
       "_cell_as_printed": "0.0923",
       "_se_cell_as_printed": "0.009",
-      "result_notes": "main: Difference-in-Differences, OLS, users with >=200 uses — Shows variation by usage intensity, presented alongside main in the text.",
-      "stats_quote": "| D T | 0.0923 | 0.009 | 10.442 | 0.000 | 0.075 | 0.110 |",
-      "stats_page": 19,
-      "effect_quote": "| D T | 0.0923 | 0.009 | 10.442 | 0.000 | 0.075 | 0.110 |",
+      "result_notes": "main: Difference-in-Differences, OLS, 200 uses threshold — An alternative treatment definition based on a higher usage threshold (200 times).",
+      "stats_quote": "D T | 0.0923 | 0.009 | 10.442 | 0.000 | 0.075 | 0.110 | Like the increase in productivity actions, this happens at a similar rate: when Copilot use increases from 100 to 500 times, Copilot users receive a 7.1% to 13.0% increase (see Tables S6–S10 in the SI).",
+      "stats_page": 5,
+      "effect_quote": "D T | 0.0923 | 0.009 | 10.442 | 0.000 | 0.075 | 0.110 | Like the increase in productivity actions, this happens at a similar rate: when Copilot use increases from 100 to 500 times, Copilot users receive a 7.1% to 13.0% increase (see Tables S6–S10 in the SI).",
       "effect_page": 19,
-      "estimate_id": "E7_TableS7",
+      "estimate_id": "est_E7_robust",
       "role": "main",
       "_quote_parts": [
        [
-        "| D T | 0.0923 | 0.009 | 10.442 | 0.000 | 0.075 | 0.110 |",
+        "D T | 0.0923 | 0.009 | 10.442 | 0.000 | 0.075 | 0.110",
         19
+       ],
+       [
+        "Like the increase in productivity actions, this happens at a similar rate: when Copilot use increases from 100 to 500 times, Copilot users receive a 7.1% to 13.0% increase (see Tables S6–S10 in the SI).",
+        5
        ]
       ]
      },
      {
       "measure": "Communication application action count",
-      "measure_unit": "count",
+      "measure_unit": "actions",
       "outcome_class": "performance",
       "finding_type": {
        "value": "productivity_time",
@@ -1476,7 +1490,7 @@
       "estimated": false,
       "source": "Table S8, col coef, row D T",
       "outcome": "O2",
-      "estimate": "E8_TableS8",
+      "estimate": "est_E8_robust",
       "estimand_id": "E8",
       "confidence": {
        "results": {
@@ -1499,34 +1513,34 @@
       "effect_value": 0.1117,
       "effect_type": {
        "value": "difference_in_differences",
-       "proposed": "DiD coefficient"
+       "proposed": null
       },
       "effect_units": null,
       "se": 0.011,
       "ci_low": 0.089,
       "ci_high": 0.134,
       "p_value": 0.0,
-      "p_reported": "0.000",
+      "p_reported": null,
       "is_main": true,
       "_cell_as_printed": "0.1117",
       "_se_cell_as_printed": "0.011",
-      "result_notes": "main: Difference-in-Differences, OLS, users with >=300 uses — Shows variation by usage intensity, presented alongside main in the text.",
-      "stats_quote": "| D T | 0.1117 | 0.011 | 9.742 | 0.000 | 0.089 | 0.134 |",
+      "result_notes": "main: Difference-in-Differences, OLS, 300 uses threshold — An alternative treatment definition based on a higher usage threshold (300 times).",
+      "stats_quote": "D T | 0.1117 | 0.011 | 9.742 | 0.000 | 0.089 | 0.134",
       "stats_page": 20,
-      "effect_quote": "| D T | 0.1117 | 0.011 | 9.742 | 0.000 | 0.089 | 0.134 |",
+      "effect_quote": "D T | 0.1117 | 0.011 | 9.742 | 0.000 | 0.089 | 0.134",
       "effect_page": 20,
-      "estimate_id": "E8_TableS8",
+      "estimate_id": "est_E8_robust",
       "role": "main",
       "_quote_parts": [
        [
-        "| D T | 0.1117 | 0.011 | 9.742 | 0.000 | 0.089 | 0.134 |",
+        "D T | 0.1117 | 0.011 | 9.742 | 0.000 | 0.089 | 0.134",
         20
        ]
       ]
      },
      {
       "measure": "Communication application action count",
-      "measure_unit": "count",
+      "measure_unit": "actions",
       "outcome_class": "performance",
       "finding_type": {
        "value": "productivity_time",
@@ -1545,7 +1559,7 @@
       "estimated": false,
       "source": "Table S9, col coef, row D T",
       "outcome": "O2",
-      "estimate": "E9_TableS9",
+      "estimate": "est_E9_robust",
       "estimand_id": "E9",
       "confidence": {
        "results": {
@@ -1568,34 +1582,34 @@
       "effect_value": 0.1289,
       "effect_type": {
        "value": "difference_in_differences",
-       "proposed": "DiD coefficient"
+       "proposed": null
       },
       "effect_units": null,
       "se": 0.014,
       "ci_low": 0.101,
       "ci_high": 0.157,
       "p_value": 0.0,
-      "p_reported": "0.000",
+      "p_reported": null,
       "is_main": true,
       "_cell_as_printed": "0.1289",
       "_se_cell_as_printed": "0.014",
-      "result_notes": "main: Difference-in-Differences, OLS, users with >=400 uses — Shows variation by usage intensity, presented alongside main in the text.",
-      "stats_quote": "| D T | 0.1289 | 0.014 | 9.034 | 0.000 | 0.101 | 0.157 |",
+      "result_notes": "main: Difference-in-Differences, OLS, 400 uses threshold — An alternative treatment definition based on a higher usage threshold (400 times).",
+      "stats_quote": "D T | 0.1289 | 0.014 | 9.034 | 0.000 | 0.101 | 0.157",
       "stats_page": 20,
-      "effect_quote": "| D T | 0.1289 | 0.014 | 9.034 | 0.000 | 0.101 | 0.157 |",
+      "effect_quote": "D T | 0.1289 | 0.014 | 9.034 | 0.000 | 0.101 | 0.157",
       "effect_page": 20,
-      "estimate_id": "E9_TableS9",
+      "estimate_id": "est_E9_robust",
       "role": "main",
       "_quote_parts": [
        [
-        "| D T | 0.1289 | 0.014 | 9.034 | 0.000 | 0.101 | 0.157 |",
+        "D T | 0.1289 | 0.014 | 9.034 | 0.000 | 0.101 | 0.157",
         20
        ]
       ]
      },
      {
       "measure": "Communication application action count",
-      "measure_unit": "count",
+      "measure_unit": "actions",
       "outcome_class": "performance",
       "finding_type": {
        "value": "productivity_time",
@@ -1614,7 +1628,7 @@
       "estimated": false,
       "source": "Table S10, col coef, row D T",
       "outcome": "O2",
-      "estimate": "E10_TableS10",
+      "estimate": "est_E10_robust",
       "estimand_id": "E10",
       "confidence": {
        "results": {
@@ -1637,38 +1651,38 @@
       "effect_value": 0.1307,
       "effect_type": {
        "value": "difference_in_differences",
-       "proposed": "DiD coefficient"
+       "proposed": null
       },
       "effect_units": null,
       "se": 0.017,
       "ci_low": 0.098,
       "ci_high": 0.164,
       "p_value": 0.0,
-      "p_reported": "0.000",
+      "p_reported": null,
       "is_main": true,
       "_cell_as_printed": "0.1307",
       "_se_cell_as_printed": "0.017",
-      "result_notes": "main: Difference-in-Differences, OLS, users with >=500 uses — Shows variation by usage intensity, presented alongside main in the text.",
-      "stats_quote": "| D T | 0.1307 | 0.017 | 7.758 | 0.000 | 0.098 | 0.164 | | when Copilot use increases from 100 to 500 times, Copilot users receive a 7.1% to 13.0% increase",
-      "stats_page": 21,
-      "effect_quote": "| D T | 0.1307 | 0.017 | 7.758 | 0.000 | 0.098 | 0.164 | | when Copilot use increases from 100 to 500 times, Copilot users receive a 7.1% to 13.0% increase",
+      "result_notes": "main: Difference-in-Differences, OLS, 500 uses threshold — An alternative treatment definition based on a higher usage threshold (500 times).",
+      "stats_quote": "D T | 0.1307 | 0.017 | 7.758 | 0.000 | 0.098 | 0.164 | Like the increase in productivity actions, this happens at a similar rate: when Copilot use increases from 100 to 500 times, Copilot users receive a 7.1% to 13.0% increase (see Tables S6–S10 in the SI).",
+      "stats_page": 5,
+      "effect_quote": "D T | 0.1307 | 0.017 | 7.758 | 0.000 | 0.098 | 0.164 | Like the increase in productivity actions, this happens at a similar rate: when Copilot use increases from 100 to 500 times, Copilot users receive a 7.1% to 13.0% increase (see Tables S6–S10 in the SI).",
       "effect_page": 21,
-      "estimate_id": "E10_TableS10",
+      "estimate_id": "est_E10_robust",
       "role": "main",
       "_quote_parts": [
        [
-        "| D T | 0.1307 | 0.017 | 7.758 | 0.000 | 0.098 | 0.164 |",
+        "D T | 0.1307 | 0.017 | 7.758 | 0.000 | 0.098 | 0.164",
         21
        ],
        [
-        "when Copilot use increases from 100 to 500 times, Copilot users receive a 7.1% to 13.0% increase",
+        "Like the increase in productivity actions, this happens at a similar rate: when Copilot use increases from 100 to 500 times, Copilot users receive a 7.1% to 13.0% increase (see Tables S6–S10 in the SI).",
         5
        ]
       ]
      },
      {
-      "measure": "Productivity application action count ratio",
-      "measure_unit": "ratio",
+      "measure": "Productivity application use ratio",
+      "measure_unit": "percentage",
       "outcome_class": "behaviour",
       "finding_type": {
        "value": "task_shift",
@@ -1678,7 +1692,7 @@
        "value": null,
        "proposed": null
       },
-      "direction": "neutral",
+      "direction": "up",
       "subgroup": "full sample",
       "horizon": null,
       "measured_on": "worker",
@@ -1687,7 +1701,7 @@
       "estimated": false,
       "source": "Table S11, col coef, row D T",
       "outcome": "O3",
-      "estimate": "E11_TableS11",
+      "estimate": "est_E11_main",
       "estimand_id": "E11",
       "confidence": {
        "results": {
@@ -1720,17 +1734,17 @@
       "p_reported": null,
       "is_main": true,
       "result_notes": "reference arm; no reference statistics printed",
-      "stats_quote": "For comparison, we also present results for a control group of users who enabled Copilot after our observation window (post-20 weeks).",
-      "stats_page": 4,
+      "stats_quote": "In the control groups, there are users who enabled Copilot after September 1, 2024, but had been in the company for the same amount of time as the treatment group.",
+      "stats_page": 10,
       "effect_quote": null,
       "effect_page": null,
-      "estimate_id": "E11_TableS11",
+      "estimate_id": "est_E11_main",
       "role": "reference",
       "_quote_parts": []
      },
      {
-      "measure": "Productivity application action count ratio",
-      "measure_unit": "ratio",
+      "measure": "Productivity application use ratio",
+      "measure_unit": "percentage",
       "outcome_class": "behaviour",
       "finding_type": {
        "value": "task_shift",
@@ -1740,7 +1754,7 @@
        "value": null,
        "proposed": null
       },
-      "direction": "neutral",
+      "direction": "up",
       "subgroup": "full sample",
       "horizon": null,
       "measured_on": "worker",
@@ -1749,7 +1763,7 @@
       "estimated": false,
       "source": "Table S11, col coef, row D T",
       "outcome": "O3",
-      "estimate": "E11_TableS11",
+      "estimate": "est_E11_main",
       "estimand_id": "E11",
       "confidence": {
        "results": {
@@ -1772,27 +1786,27 @@
       "effect_value": 0.0144,
       "effect_type": {
        "value": "difference_in_differences",
-       "proposed": "DiD coefficient"
+       "proposed": null
       },
       "effect_units": null,
       "se": 0.001,
       "ci_low": 0.013,
       "ci_high": 0.016,
       "p_value": 0.0,
-      "p_reported": "0.000",
+      "p_reported": null,
       "is_main": true,
       "_cell_as_printed": "0.0144",
       "_se_cell_as_printed": "0.001",
-      "result_notes": "main: Difference-in-Differences, OLS, users with >=100 uses — It is the primary specification for this outcome (>= 100 uses threshold), highlighted first in the main text.",
-      "stats_quote": "| D T | 0.0144 | 0.001 | 15.456 | 0.000 | 0.013 | 0.016 | | In the DiD model, we observe a 1.4% shift toward productivity action (see Table S11 in the SI).",
+      "result_notes": "main: Difference-in-Differences, OLS, 100 uses threshold — Primary estimate of the 100-use threshold for the productivity use ratio.",
+      "stats_quote": "D T | 0.0144 | 0.001 | 15.456 | 0.000 | 0.013 | 0.016 | In the DiD model, we observe a 1.4% shift toward productivity action (see Table S11 in the SI).",
       "stats_page": 21,
-      "effect_quote": "| D T | 0.0144 | 0.001 | 15.456 | 0.000 | 0.013 | 0.016 | | In the DiD model, we observe a 1.4% shift toward productivity action (see Table S11 in the SI).",
+      "effect_quote": "D T | 0.0144 | 0.001 | 15.456 | 0.000 | 0.013 | 0.016 | In the DiD model, we observe a 1.4% shift toward productivity action (see Table S11 in the SI).",
       "effect_page": 21,
-      "estimate_id": "E11_TableS11",
+      "estimate_id": "est_E11_main",
       "role": "main",
       "_quote_parts": [
        [
-        "| D T | 0.0144 | 0.001 | 15.456 | 0.000 | 0.013 | 0.016 |",
+        "D T | 0.0144 | 0.001 | 15.456 | 0.000 | 0.013 | 0.016",
         21
        ],
        [
@@ -1802,8 +1816,8 @@
       ]
      },
      {
-      "measure": "Productivity application action count ratio",
-      "measure_unit": "ratio",
+      "measure": "Productivity application use ratio",
+      "measure_unit": "percentage",
       "outcome_class": "behaviour",
       "finding_type": {
        "value": "task_shift",
@@ -1813,7 +1827,7 @@
        "value": null,
        "proposed": null
       },
-      "direction": "neutral",
+      "direction": "up",
       "subgroup": "full sample",
       "horizon": null,
       "measured_on": "worker",
@@ -1822,7 +1836,7 @@
       "estimated": false,
       "source": "Table S12, col coef, row D T",
       "outcome": "O3",
-      "estimate": "E12_TableS12",
+      "estimate": "est_E12_robust",
       "estimand_id": "E12",
       "confidence": {
        "results": {
@@ -1845,34 +1859,38 @@
       "effect_value": 0.0166,
       "effect_type": {
        "value": "difference_in_differences",
-       "proposed": "DiD coefficient"
+       "proposed": null
       },
       "effect_units": null,
       "se": 0.001,
       "ci_low": 0.014,
       "ci_high": 0.019,
       "p_value": 0.0,
-      "p_reported": "0.000",
+      "p_reported": null,
       "is_main": true,
       "_cell_as_printed": "0.0166",
       "_se_cell_as_printed": "0.001",
-      "result_notes": "main: Difference-in-Differences, OLS, users with >=200 uses — Shows variation by usage intensity, presented alongside main in the text.",
-      "stats_quote": "| D T | 0.0166 | 0.001 | 12.411 | 0.000 | 0.014 | 0.019 |",
-      "stats_page": 22,
-      "effect_quote": "| D T | 0.0166 | 0.001 | 12.411 | 0.000 | 0.014 | 0.019 |",
+      "result_notes": "main: Difference-in-Differences, OLS, 200 uses threshold — An alternative treatment definition based on a higher usage threshold (200 times).",
+      "stats_quote": "D T | 0.0166 | 0.001 | 12.411 | 0.000 | 0.014 | 0.019 | Altogether, the shift toward the productivity action ratio is from 1.4% to 2.1% (see Tables S11–S15 in the SI).",
+      "stats_page": 5,
+      "effect_quote": "D T | 0.0166 | 0.001 | 12.411 | 0.000 | 0.014 | 0.019 | Altogether, the shift toward the productivity action ratio is from 1.4% to 2.1% (see Tables S11–S15 in the SI).",
       "effect_page": 22,
-      "estimate_id": "E12_TableS12",
+      "estimate_id": "est_E12_robust",
       "role": "main",
       "_quote_parts": [
        [
-        "| D T | 0.0166 | 0.001 | 12.411 | 0.000 | 0.014 | 0.019 |",
+        "D T | 0.0166 | 0.001 | 12.411 | 0.000 | 0.014 | 0.019",
         22
+       ],
+       [
+        "Altogether, the shift toward the productivity action ratio is from 1.4% to 2.1% (see Tables S11–S15 in the SI).",
+        5
        ]
       ]
      },
      {
-      "measure": "Productivity application action count ratio",
-      "measure_unit": "ratio",
+      "measure": "Productivity application use ratio",
+      "measure_unit": "percentage",
       "outcome_class": "behaviour",
       "finding_type": {
        "value": "task_shift",
@@ -1882,7 +1900,7 @@
        "value": null,
        "proposed": null
       },
-      "direction": "neutral",
+      "direction": "up",
       "subgroup": "full sample",
       "horizon": null,
       "measured_on": "worker",
@@ -1891,7 +1909,7 @@
       "estimated": false,
       "source": "Table S13, col coef, row D T",
       "outcome": "O3",
-      "estimate": "E13_TableS13",
+      "estimate": "est_E13_robust",
       "estimand_id": "E13",
       "confidence": {
        "results": {
@@ -1914,34 +1932,34 @@
       "effect_value": 0.0198,
       "effect_type": {
        "value": "difference_in_differences",
-       "proposed": "DiD coefficient"
+       "proposed": null
       },
       "effect_units": null,
       "se": 0.002,
       "ci_low": 0.016,
       "ci_high": 0.023,
       "p_value": 0.0,
-      "p_reported": "0.000",
+      "p_reported": null,
       "is_main": true,
       "_cell_as_printed": "0.0198",
       "_se_cell_as_printed": "0.002",
-      "result_notes": "main: Difference-in-Differences, OLS, users with >=300 uses — Shows variation by usage intensity, presented alongside main in the text.",
-      "stats_quote": "| D T | 0.0198 | 0.002 | 11.322 | 0.000 | 0.016 | 0.023 |",
+      "result_notes": "main: Difference-in-Differences, OLS, 300 uses threshold — An alternative treatment definition based on a higher usage threshold (300 times).",
+      "stats_quote": "D T | 0.0198 | 0.002 | 11.322 | 0.000 | 0.016 | 0.023",
       "stats_page": 22,
-      "effect_quote": "| D T | 0.0198 | 0.002 | 11.322 | 0.000 | 0.016 | 0.023 |",
+      "effect_quote": "D T | 0.0198 | 0.002 | 11.322 | 0.000 | 0.016 | 0.023",
       "effect_page": 22,
-      "estimate_id": "E13_TableS13",
+      "estimate_id": "est_E13_robust",
       "role": "main",
       "_quote_parts": [
        [
-        "| D T | 0.0198 | 0.002 | 11.322 | 0.000 | 0.016 | 0.023 |",
+        "D T | 0.0198 | 0.002 | 11.322 | 0.000 | 0.016 | 0.023",
         22
        ]
       ]
      },
      {
-      "measure": "Productivity application action count ratio",
-      "measure_unit": "ratio",
+      "measure": "Productivity application use ratio",
+      "measure_unit": "percentage",
       "outcome_class": "behaviour",
       "finding_type": {
        "value": "task_shift",
@@ -1951,7 +1969,7 @@
        "value": null,
        "proposed": null
       },
-      "direction": "neutral",
+      "direction": "up",
       "subgroup": "full sample",
       "horizon": null,
       "measured_on": "worker",
@@ -1960,7 +1978,7 @@
       "estimated": false,
       "source": "Table S14, col coef, row D T",
       "outcome": "O3",
-      "estimate": "E14_TableS14",
+      "estimate": "est_E14_robust",
       "estimand_id": "E14",
       "confidence": {
        "results": {
@@ -1983,34 +2001,34 @@
       "effect_value": 0.0211,
       "effect_type": {
        "value": "difference_in_differences",
-       "proposed": "DiD coefficient"
+       "proposed": null
       },
       "effect_units": null,
       "se": 0.002,
       "ci_low": 0.017,
       "ci_high": 0.025,
       "p_value": 0.0,
-      "p_reported": "0.000",
+      "p_reported": null,
       "is_main": true,
       "_cell_as_printed": "0.0211",
       "_se_cell_as_printed": "0.002",
-      "result_notes": "main: Difference-in-Differences, OLS, users with >=400 uses — Shows variation by usage intensity, presented alongside main in the text.",
-      "stats_quote": "| D T | 0.0211 | 0.002 | 9.718 | 0.000 | 0.017 | 0.025 |",
+      "result_notes": "main: Difference-in-Differences, OLS, 400 uses threshold — An alternative treatment definition based on a higher usage threshold (400 times).",
+      "stats_quote": "D T | 0.0211 | 0.002 | 9.718 | 0.000 | 0.017 | 0.025",
       "stats_page": 23,
-      "effect_quote": "| D T | 0.0211 | 0.002 | 9.718 | 0.000 | 0.017 | 0.025 |",
+      "effect_quote": "D T | 0.0211 | 0.002 | 9.718 | 0.000 | 0.017 | 0.025",
       "effect_page": 23,
-      "estimate_id": "E14_TableS14",
+      "estimate_id": "est_E14_robust",
       "role": "main",
       "_quote_parts": [
        [
-        "| D T | 0.0211 | 0.002 | 9.718 | 0.000 | 0.017 | 0.025 |",
+        "D T | 0.0211 | 0.002 | 9.718 | 0.000 | 0.017 | 0.025",
         23
        ]
       ]
      },
      {
-      "measure": "Productivity application action count ratio",
-      "measure_unit": "ratio",
+      "measure": "Productivity application use ratio",
+      "measure_unit": "percentage",
       "outcome_class": "behaviour",
       "finding_type": {
        "value": "task_shift",
@@ -2020,7 +2038,7 @@
        "value": null,
        "proposed": null
       },
-      "direction": "neutral",
+      "direction": "up",
       "subgroup": "full sample",
       "horizon": null,
       "measured_on": "worker",
@@ -2029,7 +2047,7 @@
       "estimated": false,
       "source": "Table S15, col coef, row D T",
       "outcome": "O3",
-      "estimate": "E15_TableS15",
+      "estimate": "est_E15_robust",
       "estimand_id": "E15",
       "confidence": {
        "results": {
@@ -2052,27 +2070,27 @@
       "effect_value": 0.0214,
       "effect_type": {
        "value": "difference_in_differences",
-       "proposed": "DiD coefficient"
+       "proposed": null
       },
       "effect_units": null,
       "se": 0.003,
       "ci_low": 0.016,
       "ci_high": 0.026,
       "p_value": 0.0,
-      "p_reported": "0.000",
+      "p_reported": null,
       "is_main": true,
       "_cell_as_printed": "0.0214",
       "_se_cell_as_printed": "0.003",
-      "result_notes": "main: Difference-in-Differences, OLS, users with >=500 uses — Shows variation by usage intensity, presented alongside main in the text.",
-      "stats_quote": "| D T | 0.0214 | 0.003 | 8.310 | 0.000 | 0.016 | 0.026 | | Altogether, the shift toward the productivity action ratio is from 1.4% to 2.1% (see Tables S11–S15 in the SI).",
+      "result_notes": "main: Difference-in-Differences, OLS, 500 uses threshold — An alternative treatment definition based on a higher usage threshold (500 times).",
+      "stats_quote": "D T | 0.0214 | 0.003 | 8.310 | 0.000 | 0.016 | 0.026 | Altogether, the shift toward the productivity action ratio is from 1.4% to 2.1% (see Tables S11–S15 in the SI).",
       "stats_page": 5,
-      "effect_quote": "| D T | 0.0214 | 0.003 | 8.310 | 0.000 | 0.016 | 0.026 | | Altogether, the shift toward the productivity action ratio is from 1.4% to 2.1% (see Tables S11–S15 in the SI).",
+      "effect_quote": "D T | 0.0214 | 0.003 | 8.310 | 0.000 | 0.016 | 0.026 | Altogether, the shift toward the productivity action ratio is from 1.4% to 2.1% (see Tables S11–S15 in the SI).",
       "effect_page": 23,
-      "estimate_id": "E15_TableS15",
+      "estimate_id": "est_E15_robust",
       "role": "main",
       "_quote_parts": [
        [
-        "| D T | 0.0214 | 0.003 | 8.310 | 0.000 | 0.016 | 0.026 |",
+        "D T | 0.0214 | 0.003 | 8.310 | 0.000 | 0.016 | 0.026",
         23
        ],
        [
@@ -2082,18 +2100,18 @@
       ]
      },
      {
-      "measure": "Top weekly actions in Word",
-      "measure_unit": "percentage increase",
-      "outcome_class": "behaviour",
+      "measure": "Specific actions in Word (e.g., Paste, Open App)",
+      "measure_unit": "actions",
+      "outcome_class": "performance",
       "finding_type": {
-       "value": "task_shift",
+       "value": "productivity_time",
        "proposed": null
       },
       "measure_kind": {
-       "value": null,
+       "value": "output_count",
        "proposed": null
       },
-      "direction": "neutral",
+      "direction": "up",
       "subgroup": "full sample",
       "horizon": null,
       "measured_on": "worker",
@@ -2102,7 +2120,7 @@
       "estimated": false,
       "source": "text",
       "outcome": "O4",
-      "estimate": "E16_Paste",
+      "estimate": "est_E16_1",
       "estimand_id": "E16",
       "confidence": {
        "results": {
@@ -2135,27 +2153,27 @@
       "p_reported": null,
       "is_main": true,
       "result_notes": "reference arm; no reference statistics printed",
-      "stats_quote": "For comparison, we also present results for a control group of users who enabled Copilot after our observation window (post-20 weeks).",
-      "stats_page": 4,
+      "stats_quote": "In the control groups, there are users who enabled Copilot after September 1, 2024, but had been in the company for the same amount of time as the treatment group.",
+      "stats_page": 10,
       "effect_quote": null,
       "effect_page": null,
-      "estimate_id": "E16_Paste",
+      "estimate_id": "est_E16_1",
       "role": "reference",
       "_quote_parts": []
      },
      {
-      "measure": "Top weekly actions in Word",
-      "measure_unit": "percentage increase",
-      "outcome_class": "behaviour",
+      "measure": "Specific actions in Word (e.g., Paste, Open App)",
+      "measure_unit": "actions",
+      "outcome_class": "performance",
       "finding_type": {
-       "value": "task_shift",
+       "value": "productivity_time",
        "proposed": null
       },
       "measure_kind": {
-       "value": null,
+       "value": "output_count",
        "proposed": null
       },
-      "direction": "neutral",
+      "direction": "up",
       "subgroup": "full sample",
       "horizon": null,
       "measured_on": "worker",
@@ -2164,7 +2182,7 @@
       "estimated": false,
       "source": "text",
       "outcome": "O4",
-      "estimate": "E16_Paste",
+      "estimate": "est_E16_1",
       "estimand_id": "E16",
       "confidence": {
        "results": {
@@ -2183,10 +2201,10 @@
       "n_obs": null,
       "mean": null,
       "sd": null,
-      "effect_reported": "4.4%",
+      "effect_reported": "4.4",
       "effect_value": 4.4,
       "effect_type": {
-       "value": "percent_change",
+       "value": "difference_in_differences",
        "proposed": null
       },
       "effect_units": "percent",
@@ -2198,33 +2216,33 @@
       "is_main": true,
       "_cell_as_printed": null,
       "_se_cell_as_printed": null,
-      "result_notes": "main: Paste action in Word — Reported in text as example of Word actions.",
-      "stats_quote": "For example, the adoption of AI leads to a 4.4% increase in Paste (p<0.05)",
+      "result_notes": "main: Paste action, Difference-in-Differences — The sole quantitative report in the text for the Word Paste action.",
+      "stats_quote": "For example, the adoption of AI leads to a 4.4% increase in Paste (p<0.05) and 7.1% in Open App (p<0.05), both of which indicate working more in the application.",
       "stats_page": 6,
-      "effect_quote": "For example, the adoption of AI leads to a 4.4% increase in Paste (p<0.05)",
+      "effect_quote": "For example, the adoption of AI leads to a 4.4% increase in Paste (p<0.05) and 7.1% in Open App (p<0.05), both of which indicate working more in the application.",
       "effect_page": 6,
-      "estimate_id": "E16_Paste",
+      "estimate_id": "est_E16_1",
       "role": "main",
       "_quote_parts": [
        [
-        "For example, the adoption of AI leads to a 4.4% increase in Paste (p<0.05)",
+        "For example, the adoption of AI leads to a 4.4% increase in Paste (p<0.05) and 7.1% in Open App (p<0.05), both of which indicate working more in the application.",
         6
        ]
       ]
      },
      {
-      "measure": "Top weekly actions in Word",
-      "measure_unit": "percentage increase",
-      "outcome_class": "behaviour",
+      "measure": "Specific actions in Word (e.g., Paste, Open App)",
+      "measure_unit": "actions",
+      "outcome_class": "performance",
       "finding_type": {
-       "value": "task_shift",
+       "value": "productivity_time",
        "proposed": null
       },
       "measure_kind": {
-       "value": null,
+       "value": "output_count",
        "proposed": null
       },
-      "direction": "neutral",
+      "direction": "up",
       "subgroup": "full sample",
       "horizon": null,
       "measured_on": "worker",
@@ -2233,12 +2251,12 @@
       "estimated": false,
       "source": "text",
       "outcome": "O4",
-      "estimate": "E16_OpenApp",
+      "estimate": "est_E16_2",
       "estimand_id": "E16",
       "confidence": {
        "results": {
         "level": "medium",
-        "notes": "supporting; mapped from text"
+        "notes": "main; mapped from text"
        }
       },
       "arm": "T1",
@@ -2252,10 +2270,10 @@
       "n_obs": null,
       "mean": null,
       "sd": null,
-      "effect_reported": "7.1%",
+      "effect_reported": "7.1",
       "effect_value": 7.1,
       "effect_type": {
-       "value": "percent_change",
+       "value": "difference_in_differences",
        "proposed": null
       },
       "effect_units": "percent",
@@ -2264,33 +2282,33 @@
       "ci_high": null,
       "p_value": null,
       "p_reported": "<0.05",
-      "is_main": false,
+      "is_main": true,
       "_cell_as_printed": null,
       "_se_cell_as_printed": null,
-      "result_notes": "supporting: Open App action in Word",
-      "stats_quote": "and 7.1% in Open App (p<0.05), both of which indicate working more in the application.",
+      "result_notes": "main: Open App action, Difference-in-Differences — The sole quantitative report in the text for the Word Open App action.",
+      "stats_quote": "For example, the adoption of AI leads to a 4.4% increase in Paste (p<0.05) and 7.1% in Open App (p<0.05), both of which indicate working more in the application.",
       "stats_page": 6,
-      "effect_quote": "and 7.1% in Open App (p<0.05), both of which indicate working more in the application.",
+      "effect_quote": "For example, the adoption of AI leads to a 4.4% increase in Paste (p<0.05) and 7.1% in Open App (p<0.05), both of which indicate working more in the application.",
       "effect_page": 6,
-      "estimate_id": "E16_OpenApp",
-      "role": "supporting",
+      "estimate_id": "est_E16_2",
+      "role": "main",
       "_quote_parts": [
        [
-        "and 7.1% in Open App (p<0.05), both of which indicate working more in the application.",
+        "For example, the adoption of AI leads to a 4.4% increase in Paste (p<0.05) and 7.1% in Open App (p<0.05), both of which indicate working more in the application.",
         6
        ]
       ]
      },
      {
-      "measure": "Top weekly actions in Outlook",
-      "measure_unit": "percentage increase",
-      "outcome_class": "behaviour",
+      "measure": "Specific actions in Outlook (e.g., Organize, Read, Move)",
+      "measure_unit": "actions",
+      "outcome_class": "performance",
       "finding_type": {
-       "value": "task_shift",
+       "value": "productivity_time",
        "proposed": null
       },
       "measure_kind": {
-       "value": null,
+       "value": "output_count",
        "proposed": null
       },
       "direction": "neutral",
@@ -2302,7 +2320,7 @@
       "estimated": false,
       "source": "text",
       "outcome": "O5",
-      "estimate": "E17_Reading",
+      "estimate": "est_E17_1",
       "estimand_id": "E17",
       "confidence": {
        "results": {
@@ -2335,24 +2353,24 @@
       "p_reported": null,
       "is_main": true,
       "result_notes": "reference arm; no reference statistics printed",
-      "stats_quote": "For comparison, we also present results for a control group of users who enabled Copilot after our observation window (post-20 weeks).",
-      "stats_page": 4,
+      "stats_quote": "In the control groups, there are users who enabled Copilot after September 1, 2024, but had been in the company for the same amount of time as the treatment group.",
+      "stats_page": 10,
       "effect_quote": null,
       "effect_page": null,
-      "estimate_id": "E17_Reading",
+      "estimate_id": "est_E17_1",
       "role": "reference",
       "_quote_parts": []
      },
      {
-      "measure": "Top weekly actions in Outlook",
-      "measure_unit": "percentage increase",
-      "outcome_class": "behaviour",
+      "measure": "Specific actions in Outlook (e.g., Organize, Read, Move)",
+      "measure_unit": "actions",
+      "outcome_class": "performance",
       "finding_type": {
-       "value": "task_shift",
+       "value": "productivity_time",
        "proposed": null
       },
       "measure_kind": {
-       "value": null,
+       "value": "output_count",
        "proposed": null
       },
       "direction": "neutral",
@@ -2364,7 +2382,7 @@
       "estimated": false,
       "source": "text",
       "outcome": "O5",
-      "estimate": "E17_Reading",
+      "estimate": "est_E17_1",
       "estimand_id": "E17",
       "confidence": {
        "results": {
@@ -2383,10 +2401,10 @@
       "n_obs": null,
       "mean": null,
       "sd": null,
-      "effect_reported": "5.5%",
-      "effect_value": -5.5,
+      "effect_reported": "5.5",
+      "effect_value": 5.5,
       "effect_type": {
-       "value": "percent_change",
+       "value": "difference_in_differences",
        "proposed": null
       },
       "effect_units": "percent",
@@ -2398,30 +2416,30 @@
       "is_main": true,
       "_cell_as_printed": null,
       "_se_cell_as_printed": null,
-      "result_notes": "main: Reading email — Reported in text as example of Outlook actions.",
-      "stats_quote": "indicating a decrease in direct consumption of information by 5.5% (p<0.05)",
+      "result_notes": "main: Organizing and reading email action, Difference-in-Differences — The sole quantitative report in the text for the Outlook organizing and reading email action.",
+      "stats_quote": "However, at the same time, we observe significant decreases in organizing and reading email, indicating a decrease in direct consumption of information by 5.5% (p<0.05) and a decrease in managing mail (moving mail) by 7% (p<0.05).",
       "stats_page": 6,
-      "effect_quote": "indicating a decrease in direct consumption of information by 5.5% (p<0.05)",
+      "effect_quote": "However, at the same time, we observe significant decreases in organizing and reading email, indicating a decrease in direct consumption of information by 5.5% (p<0.05) and a decrease in managing mail (moving mail) by 7% (p<0.05).",
       "effect_page": 6,
-      "estimate_id": "E17_Reading",
+      "estimate_id": "est_E17_1",
       "role": "main",
       "_quote_parts": [
        [
-        "indicating a decrease in direct consumption of information by 5.5% (p<0.05)",
+        "However, at the same time, we observe significant decreases in organizing and reading email, indicating a decrease in direct consumption of information by 5.5% (p<0.05) and a decrease in managing mail (moving mail) by 7% (p<0.05).",
         6
        ]
       ]
      },
      {
-      "measure": "Top weekly actions in Outlook",
-      "measure_unit": "percentage increase",
-      "outcome_class": "behaviour",
+      "measure": "Specific actions in Outlook (e.g., Organize, Read, Move)",
+      "measure_unit": "actions",
+      "outcome_class": "performance",
       "finding_type": {
-       "value": "task_shift",
+       "value": "productivity_time",
        "proposed": null
       },
       "measure_kind": {
-       "value": null,
+       "value": "output_count",
        "proposed": null
       },
       "direction": "neutral",
@@ -2433,12 +2451,12 @@
       "estimated": false,
       "source": "text",
       "outcome": "O5",
-      "estimate": "E17_Managing",
+      "estimate": "est_E17_2",
       "estimand_id": "E17",
       "confidence": {
        "results": {
         "level": "medium",
-        "notes": "supporting; mapped from text"
+        "notes": "main; mapped from text"
        }
       },
       "arm": "T1",
@@ -2452,10 +2470,10 @@
       "n_obs": null,
       "mean": null,
       "sd": null,
-      "effect_reported": "7%",
-      "effect_value": -7.0,
+      "effect_reported": "7",
+      "effect_value": 7.0,
       "effect_type": {
-       "value": "percent_change",
+       "value": "difference_in_differences",
        "proposed": null
       },
       "effect_units": "percent",
@@ -2464,26 +2482,26 @@
       "ci_high": null,
       "p_value": null,
       "p_reported": "<0.05",
-      "is_main": false,
+      "is_main": true,
       "_cell_as_printed": null,
       "_se_cell_as_printed": null,
-      "result_notes": "supporting: Managing mail",
-      "stats_quote": "and a decrease in managing mail (moving mail) by 7% (p<0.05).",
+      "result_notes": "main: Managing mail (moving mail) action, Difference-in-Differences — The sole quantitative report in the text for the Outlook managing mail (moving mail) action.",
+      "stats_quote": "However, at the same time, we observe significant decreases in organizing and reading email, indicating a decrease in direct consumption of information by 5.5% (p<0.05) and a decrease in managing mail (moving mail) by 7% (p<0.05).",
       "stats_page": 6,
-      "effect_quote": "and a decrease in managing mail (moving mail) by 7% (p<0.05).",
+      "effect_quote": "However, at the same time, we observe significant decreases in organizing and reading email, indicating a decrease in direct consumption of information by 5.5% (p<0.05) and a decrease in managing mail (moving mail) by 7% (p<0.05).",
       "effect_page": 6,
-      "estimate_id": "E17_Managing",
-      "role": "supporting",
+      "estimate_id": "est_E17_2",
+      "role": "main",
       "_quote_parts": [
        [
-        "and a decrease in managing mail (moving mail) by 7% (p<0.05).",
+        "However, at the same time, we observe significant decreases in organizing and reading email, indicating a decrease in direct consumption of information by 5.5% (p<0.05) and a decrease in managing mail (moving mail) by 7% (p<0.05).",
         6
        ]
       ]
      },
      {
-      "measure": "Number of small group emails sent",
-      "measure_unit": "count",
+      "measure": "Small group emails sent",
+      "measure_unit": "emails",
       "outcome_class": "performance",
       "finding_type": {
        "value": "productivity_time",
@@ -2502,7 +2520,7 @@
       "estimated": false,
       "source": "text",
       "outcome": "O6",
-      "estimate": "E18_main",
+      "estimate": "est_E18_main",
       "estimand_id": "E18",
       "confidence": {
        "results": {
@@ -2535,17 +2553,17 @@
       "p_reported": null,
       "is_main": true,
       "result_notes": "reference arm; no reference statistics printed",
-      "stats_quote": "For comparison, we also present results for a control group of users who enabled Copilot after our observation window (post-20 weeks).",
-      "stats_page": 4,
+      "stats_quote": "In the control groups, there are users who enabled Copilot after September 1, 2024, but had been in the company for the same amount of time as the treatment group.",
+      "stats_page": 10,
       "effect_quote": null,
       "effect_page": null,
-      "estimate_id": "E18_main",
+      "estimate_id": "est_E18_main",
       "role": "reference",
       "_quote_parts": []
      },
      {
-      "measure": "Number of small group emails sent",
-      "measure_unit": "count",
+      "measure": "Small group emails sent",
+      "measure_unit": "emails",
       "outcome_class": "performance",
       "finding_type": {
        "value": "productivity_time",
@@ -2564,7 +2582,7 @@
       "estimated": false,
       "source": "text",
       "outcome": "O6",
-      "estimate": "E18_main",
+      "estimate": "est_E18_main",
       "estimand_id": "E18",
       "confidence": {
        "results": {
@@ -2583,10 +2601,10 @@
       "n_obs": null,
       "mean": null,
       "sd": null,
-      "effect_reported": "4.7%",
-      "effect_value": -4.7,
+      "effect_reported": "4.7",
+      "effect_value": 4.7,
       "effect_type": {
-       "value": "percent_change",
+       "value": "difference_in_differences",
        "proposed": null
       },
       "effect_units": "percent",
@@ -2598,27 +2616,27 @@
       "is_main": true,
       "_cell_as_printed": null,
       "_se_cell_as_printed": null,
-      "result_notes": "main: Small group emails sent — Reported in text.",
-      "stats_quote": "there is a significant decrease in 4.7% (p <0.05) in the number of small group emails sent",
+      "result_notes": "main: Difference-in-Differences, small group emails sent, 100 uses threshold — This is the only estimate of this estimand reported in the text.",
+      "stats_quote": "After the adoption of AI, while we observe no significant effect (p<0.05) in total emails sent (including all group emails or calendar invites), there is a significant decrease in 4.7% (p <0.05) in the number of small group emails sent",
       "stats_page": 6,
-      "effect_quote": "there is a significant decrease in 4.7% (p <0.05) in the number of small group emails sent",
+      "effect_quote": "After the adoption of AI, while we observe no significant effect (p<0.05) in total emails sent (including all group emails or calendar invites), there is a significant decrease in 4.7% (p <0.05) in the number of small group emails sent",
       "effect_page": 6,
-      "estimate_id": "E18_main",
+      "estimate_id": "est_E18_main",
       "role": "main",
       "_quote_parts": [
        [
-        "there is a significant decrease in 4.7% (p <0.05) in the number of small group emails sent",
+        "After the adoption of AI, while we observe no significant effect (p<0.05) in total emails sent (including all group emails or calendar invites), there is a significant decrease in 4.7% (p <0.05) in the number of small group emails sent",
         6
        ]
       ]
      },
      {
-      "measure": "Number of unique recipients for small group emails",
-      "measure_unit": "count",
+      "measure": "Unique users (recipients)",
+      "measure_unit": "users",
       "outcome_class": "behaviour",
       "finding_type": {
        "value": "other",
-       "proposed": "communication_network_size"
+       "proposed": "network_size"
       },
       "measure_kind": {
        "value": null,
@@ -2633,7 +2651,7 @@
       "estimated": false,
       "source": "text",
       "outcome": "O7",
-      "estimate": "E19_main",
+      "estimate": "est_E19_main",
       "estimand_id": "E19",
       "confidence": {
        "results": {
@@ -2666,21 +2684,21 @@
       "p_reported": null,
       "is_main": true,
       "result_notes": "reference arm; no reference statistics printed",
-      "stats_quote": "For comparison, we also present results for a control group of users who enabled Copilot after our observation window (post-20 weeks).",
-      "stats_page": 4,
+      "stats_quote": "In the control groups, there are users who enabled Copilot after September 1, 2024, but had been in the company for the same amount of time as the treatment group.",
+      "stats_page": 10,
       "effect_quote": null,
       "effect_page": null,
-      "estimate_id": "E19_main",
+      "estimate_id": "est_E19_main",
       "role": "reference",
       "_quote_parts": []
      },
      {
-      "measure": "Number of unique recipients for small group emails",
-      "measure_unit": "count",
+      "measure": "Unique users (recipients)",
+      "measure_unit": "users",
       "outcome_class": "behaviour",
       "finding_type": {
        "value": "other",
-       "proposed": "communication_network_size"
+       "proposed": "network_size"
       },
       "measure_kind": {
        "value": null,
@@ -2695,7 +2713,7 @@
       "estimated": false,
       "source": "text",
       "outcome": "O7",
-      "estimate": "E19_main",
+      "estimate": "est_E19_main",
       "estimand_id": "E19",
       "confidence": {
        "results": {
@@ -2714,10 +2732,10 @@
       "n_obs": null,
       "mean": null,
       "sd": null,
-      "effect_reported": "1.6%",
-      "effect_value": -1.6,
+      "effect_reported": "1.6",
+      "effect_value": 1.6,
       "effect_type": {
-       "value": "percent_change",
+       "value": "difference_in_differences",
        "proposed": null
       },
       "effect_units": "percent",
@@ -2729,12 +2747,12 @@
       "is_main": true,
       "_cell_as_printed": null,
       "_se_cell_as_printed": null,
-      "result_notes": "main: Unique users — Reported in text.",
+      "result_notes": "main: Difference-in-Differences, unique users, 100 uses threshold — This is the only estimate of this estimand reported in the text.",
       "stats_quote": "1.6% (p<0.05) in the number of unique users",
       "stats_page": 6,
       "effect_quote": "1.6% (p<0.05) in the number of unique users",
       "effect_page": 6,
-      "estimate_id": "E19_main",
+      "estimate_id": "est_E19_main",
       "role": "main",
       "_quote_parts": [
        [
@@ -2745,7 +2763,7 @@
      },
      {
       "measure": "Rounds of email conversation",
-      "measure_unit": "count",
+      "measure_unit": "rounds",
       "outcome_class": "performance",
       "finding_type": {
        "value": "productivity_time",
@@ -2764,7 +2782,7 @@
       "estimated": false,
       "source": "text",
       "outcome": "O8",
-      "estimate": "E20_main",
+      "estimate": "est_E20_main",
       "estimand_id": "E20",
       "confidence": {
        "results": {
@@ -2797,17 +2815,17 @@
       "p_reported": null,
       "is_main": true,
       "result_notes": "reference arm; no reference statistics printed",
-      "stats_quote": "For comparison, we also present results for a control group of users who enabled Copilot after our observation window (post-20 weeks).",
-      "stats_page": 4,
+      "stats_quote": "In the control groups, there are users who enabled Copilot after September 1, 2024, but had been in the company for the same amount of time as the treatment group.",
+      "stats_page": 10,
       "effect_quote": null,
       "effect_page": null,
-      "estimate_id": "E20_main",
+      "estimate_id": "est_E20_main",
       "role": "reference",
       "_quote_parts": []
      },
      {
       "measure": "Rounds of email conversation",
-      "measure_unit": "count",
+      "measure_unit": "rounds",
       "outcome_class": "performance",
       "finding_type": {
        "value": "productivity_time",
@@ -2826,7 +2844,7 @@
       "estimated": false,
       "source": "text",
       "outcome": "O8",
-      "estimate": "E20_main",
+      "estimate": "est_E20_main",
       "estimand_id": "E20",
       "confidence": {
        "results": {
@@ -2845,10 +2863,10 @@
       "n_obs": null,
       "mean": null,
       "sd": null,
-      "effect_reported": "2.1%",
-      "effect_value": -2.1,
+      "effect_reported": "2.1",
+      "effect_value": 2.1,
       "effect_type": {
-       "value": "percent_change",
+       "value": "difference_in_differences",
        "proposed": null
       },
       "effect_units": "percent",
@@ -2860,12 +2878,12 @@
       "is_main": true,
       "_cell_as_printed": null,
       "_se_cell_as_printed": null,
-      "result_notes": "main: Rounds of email conversation — Reported in text.",
+      "result_notes": "main: Difference-in-Differences, rounds of email conversation, 100 uses threshold — This is the only estimate of this estimand reported in the text.",
       "stats_quote": "and 2.1% (p<0.05) in rounds of email conversation for users who use Copilot at least 100 times.",
       "stats_page": 6,
       "effect_quote": "and 2.1% (p<0.05) in rounds of email conversation for users who use Copilot at least 100 times.",
       "effect_page": 6,
-      "estimate_id": "E20_main",
+      "estimate_id": "est_E20_main",
       "role": "main",
       "_quote_parts": [
        [
@@ -2881,38 +2899,38 @@
  "quotes": [
   {
    "path": "study.scale",
-   "quote": "Specifically, we analyze digital trace data from multiple large international companies to examine how the introduction of generative AI tools in knowledge work shifts the balance between two major activities among knowledge workers",
+   "quote": "we examine the impact of AI system use on the quantity and nature of information work, as measured by user actions recorded in the Microsoft M365 application suite.",
    "page": 1,
-   "check": "not_found"
+   "check": "page"
   },
   {
    "path": "study.research_design",
-   "quote": "Using large-scale observational data to conduct a natural experiment on user work patterns following the adoption of generative AI tools",
-   "page": 7,
+   "quote": "We conduct descriptive analyses and quasi-experiments to examine the effect of enabling AI tools on work activities by comparing users’ behavior before and after enablement",
+   "page": 3,
    "check": "page"
   },
   {
    "path": "study.identification_strategy",
-   "quote": "we apply a Difference-in-Differences (DiD) model to quantify the increase for the treatment group on these actions after enabling Copilot",
-   "page": 4,
+   "quote": "Difference-in-Differences analyses show that the adoption of AI is related to a significant increase in both productivity (21.2% gain) and communication (7.1% gain)",
+   "page": 2,
    "check": "page"
   },
   {
    "path": "study.experimental_design",
-   "quote": "comparing users’ behavior before and after enablement, as well as against later adopters who share similar work activities",
+   "quote": "comparing users’ behavior before and after enablement, as well as against later adopters who share similar work activities and seniority.",
    "page": 3,
    "check": "page"
   },
   {
    "path": "study.unit_of_analysis",
-   "quote": "estimate the average treatment effect on the treated (ATT) of workers in the treatment group on all outcome measures",
+   "quote": "we use internal action count data from two types of work applications... The actions capture users’ intended activities",
    "page": 10,
-   "check": "page"
+   "check": "fragments"
   },
   {
    "path": "study.data_source",
-   "quote": "we use internal action count data from two types of work applications: communication applications including Outlook, Teams, and Streams; and productivity applications",
-   "page": 10,
+   "quote": "Specifically, we analyze digital trace data from multiple large international companies",
+   "page": 1,
    "check": "page"
   },
   {
@@ -2929,123 +2947,116 @@
   },
   {
    "path": "study.sample_size",
-   "quote": "In total, we have 40,164 users who are enabled during this time, and 7,831 users used Copilot more than 100 times in the first 20 weeks of adoption.",
+   "quote": "In total, we have 40,164 users who are enabled during this time",
    "page": 10,
    "check": "page"
   },
   {
    "path": "study.focus_topic",
-   "quote": "Our findings show that AI adoption does more than boost efficiency—it alters work practices.",
+   "quote": "In this study, we examine the impact of AI system use on the quantity and nature of information work, as measured by user actions",
    "page": 1,
    "check": "page"
   },
   {
-   "path": "study.focus_topic_secondary",
-   "quote": "in knowledge work shifts the balance between two major activities among knowledge workers: communication and productivity-oriented activities",
-   "page": 2,
-   "check": "snapped",
-   "model_quote": "we examine how the introduction of generative AI tools in knowledge work shifts the balance between two major activities among knowledge workers: communication and productivity-oriented activities"
-  },
-  {
    "path": "study.focus_dimension",
-   "quote": "investigate whether generative AI shifts the balance between communication and individual productivity work",
-   "page": 3,
-   "check": "page"
+   "quote": "examine how the introduction of generative AI tools in knowledge work shifts the balance between two major activities among knowledge workers",
+   "page": 1,
+   "check": "not_found"
   },
   {
    "path": "tasks[0].task_label",
-   "quote": "communication and productivity-oriented activities (e.g., content creation in Word).",
+   "quote": "communication and productivity-oriented activities (e.g., content creation in Word)",
    "page": 2,
    "check": "page"
   },
   {
    "path": "tasks[0].soc_major_group",
-   "quote": "knowledge workers",
+   "quote": "knowledge workers across 11 international companies",
+   "page": 10,
+   "check": "not_found"
+  },
+  {
+   "path": "tasks[0].task_structure",
+   "quote": "shifts the balance between two major activities among knowledge workers: communication and productivity-oriented activities",
    "page": 2,
    "check": "page"
   },
   {
-   "path": "tasks[0].task_structure",
-   "quote": "how time and attention are allocated. This in turn can have downstream effects on collaboration patterns, coordination needs, and the pace of idea generation",
-   "page": 3,
-   "check": "page"
-  },
-  {
    "path": "tasks[0].task_embodiment",
-   "quote": "we use internal action count data from two types of work applications: communication applications including Outlook, Teams, and Streams; and productivity applications",
+   "quote": "internal action count data from two types of work applications: communication applications including Outlook, Teams, and Streams; and productivity applications including Word, PowerPoint, Excel",
    "page": 10,
    "check": "page"
   },
   {
    "path": "tasks[0].knowledge_education",
-   "quote": "In knowledge-intensive environments, work typically falls into two fundamental domains: communication work",
+   "quote": "knowledge workers across 11 international companies",
+   "page": 10,
+   "check": "not_found"
+  },
+  {
+   "path": "tasks[0].goal_path_specification",
+   "quote": "communication and productivity-oriented activities (e.g., content creation in Word)",
    "page": 2,
    "check": "page"
   },
   {
-   "path": "tasks[0].goal_path_specification",
-   "quote": "The actions capture users’ intended activities",
-   "page": 10,
-   "check": "page"
-  },
-  {
    "path": "tasks[0].interdependence",
-   "quote": "communication work–emails, meetings, and coordination–and focus work–deep, individual tasks",
+   "quote": "shifts the balance between two major activities among knowledge workers: communication and productivity-oriented activities",
    "page": 2,
    "check": "page"
   },
   {
    "path": "tasks[0].resources_context",
-   "quote": "The dataset tracks employee-trigger actions in communication tools (e.g., email, chat, video meetings) and productivity tools",
-   "page": 3,
+   "quote": "internal action count data from two types of work applications: communication applications including Outlook, Teams, and Streams; and productivity applications including Word, PowerPoint, Excel",
+   "page": 10,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[0].control_type",
+   "quote": "In the control groups, there are users who enabled Copilot after September 1, 2024, but had been in the company for the same amount of time as the treatment group.",
+   "page": 10,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[0].sample_population",
    "quote": "For comparison, we also present results for a control group of users who enabled Copilot after our observation window (post-20 weeks).",
    "page": 4,
    "check": "page"
   },
   {
-   "path": "tasks[0].arms[0].sample_population",
-   "quote": "users who enabled Copilot after September 1, 2024, but had been in the company for the same amount of time as the treatment group.",
-   "page": 10,
-   "check": "page"
-  },
-  {
    "path": "tasks[0].arms[0].sample_population_type",
-   "quote": "knowledge workers",
-   "page": 2,
-   "check": "page"
+   "quote": "knowledge workers across 11 international companies",
+   "page": 10,
+   "check": "not_found"
   },
   {
    "path": "tasks[0].arms[0].sample_expertise",
-   "quote": "knowledge workers",
-   "page": 2,
-   "check": "page"
+   "quote": "knowledge workers across 11 international companies",
+   "page": 10,
+   "check": "not_found"
   },
   {
    "path": "tasks[0].arms[0].sample_representativeness",
-   "quote": "We consider 11 international companies",
+   "quote": "11 international companies across different industries",
    "page": 10,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[0].countries",
-   "quote": "11 international companies",
+   "quote": "11 international companies across different industries",
    "page": 10,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[0].n_arm",
-   "quote": "For comparison, we also present results for a control group of users who enabled Copilot after our observation window (post-20 weeks).",
-   "page": 4,
+   "quote": "In the control groups, there are users who enabled Copilot after September 1, 2024, but had been in the company for the same amount of time as the treatment group.",
+   "page": 10,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[0].arm_description",
-   "quote": "For comparison, we also present results for a control group of users who enabled Copilot after our observation window (post-20 weeks).",
-   "page": 4,
+   "quote": "In the control groups, there are users who enabled Copilot after September 1, 2024, but had been in the company for the same amount of time as the treatment group.",
+   "page": 10,
    "check": "page"
   },
   {
@@ -3056,37 +3067,37 @@
   },
   {
    "path": "tasks[0].arms[1].sample_population",
-   "quote": "users who enabled Copilot and used it at least 100 times during the enablement period.",
+   "quote": "The treatment group consists of users who enabled Copilot and used it at least 100 times during the enablement period.",
    "page": 4,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[1].sample_population_type",
-   "quote": "knowledge workers",
-   "page": 2,
-   "check": "page"
+   "quote": "knowledge workers across 11 international companies",
+   "page": 10,
+   "check": "not_found"
   },
   {
    "path": "tasks[0].arms[1].sample_expertise",
-   "quote": "knowledge workers",
-   "page": 2,
-   "check": "page"
+   "quote": "knowledge workers across 11 international companies",
+   "page": 10,
+   "check": "not_found"
   },
   {
    "path": "tasks[0].arms[1].sample_representativeness",
-   "quote": "We consider 11 international companies",
+   "quote": "11 international companies across different industries",
    "page": 10,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[1].countries",
-   "quote": "11 international companies",
+   "quote": "11 international companies across different industries",
    "page": 10,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[1].n_arm",
-   "quote": "In total, we have 40,164 users who are enabled during this time, and 7,831 users used Copilot more than 100 times in the first 20 weeks of adoption.",
+   "quote": "7,831 users used Copilot more than 100 times in the first 20 weeks of adoption.",
    "page": 10,
    "check": "page"
   },
@@ -3098,7 +3109,7 @@
   },
   {
    "path": "tasks[0].arms[1].ai_model",
-   "quote": "multiple large international companies that adopted Microsoft Copilot in early 2024.",
+   "quote": "adopted Microsoft Copilot in early 2024.",
    "page": 3,
    "check": "page"
   },
@@ -3110,7 +3121,7 @@
   },
   {
    "path": "tasks[0].arms[1].is_agentic",
-   "quote": "Copilot is an AI-powered assistant that integrates with Microsoft 365 applications",
+   "quote": "Copilot is an AI-powered assistant that integrates with Microsoft 365 applications (e.g., Word, Excel, Outlook, Teams).",
    "page": 3,
    "check": "page"
   },
@@ -3122,55 +3133,55 @@
   },
   {
    "path": "tasks[0].arms[2].control_type",
-   "quote": "filtering users who used Copilot at least 100, 200, 300, 400, or 500 times within the first 20 weeks after enablement.",
-   "page": 5,
+   "quote": "with the treatment group defined as users who generated at least 200 Gen-AI inputs within the first 20 weeks of Gen-AI enablement",
+   "page": 17,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[2].sample_population",
-   "quote": "users who used Copilot at least 100, 200, 300, 400, or 500 times within the first 20 weeks after enablement.",
+   "quote": "filtering users who used Copilot at least 100, 200, 300, 400, or 500 times within the first 20 weeks",
    "page": 5,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[2].sample_population_type",
-   "quote": "knowledge workers",
-   "page": 2,
-   "check": "page"
+   "quote": "knowledge workers across 11 international companies",
+   "page": 10,
+   "check": "not_found"
   },
   {
    "path": "tasks[0].arms[2].sample_expertise",
-   "quote": "knowledge workers",
-   "page": 2,
-   "check": "page"
+   "quote": "knowledge workers across 11 international companies",
+   "page": 10,
+   "check": "not_found"
   },
   {
    "path": "tasks[0].arms[2].sample_representativeness",
-   "quote": "We consider 11 international companies",
+   "quote": "11 international companies across different industries",
    "page": 10,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[2].countries",
-   "quote": "11 international companies",
+   "quote": "11 international companies across different industries",
    "page": 10,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[2].n_arm",
-   "quote": "filtering users who used Copilot at least 100, 200, 300, 400, or 500 times within the first 20 weeks after enablement.",
-   "page": 5,
+   "quote": "with the treatment group defined as users who generated at least 200 Gen-AI inputs within the first 20 weeks of Gen-AI enablement",
+   "page": 17,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[2].arm_description",
-   "quote": "filtering users who used Copilot at least 100, 200, 300, 400, or 500 times within the first 20 weeks after enablement.",
-   "page": 5,
+   "quote": "with the treatment group defined as users who generated at least 200 Gen-AI inputs within the first 20 weeks of Gen-AI enablement",
+   "page": 17,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[2].ai_model",
-   "quote": "multiple large international companies that adopted Microsoft Copilot in early 2024.",
+   "quote": "adopted Microsoft Copilot in early 2024.",
    "page": 3,
    "check": "page"
   },
@@ -3188,61 +3199,61 @@
   },
   {
    "path": "tasks[0].arms[2].ai_measure",
-   "quote": "users who used Copilot at least 100, 200, 300, 400, or 500 times within the first 20 weeks",
+   "quote": "filtering users who used Copilot at least 100, 200, 300, 400, or 500 times within the first 20 weeks",
    "page": 5,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[3].control_type",
-   "quote": "filtering users who used Copilot at least 100, 200, 300, 400, or 500 times within the first 20 weeks after enablement.",
-   "page": 5,
+   "quote": "with the treatment group defined as users who generated at least 300 Gen-AI inputs within the first 20 weeks of Gen-AI enablement",
+   "page": 17,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[3].sample_population",
-   "quote": "users who used Copilot at least 100, 200, 300, 400, or 500 times within the first 20 weeks after enablement.",
+   "quote": "filtering users who used Copilot at least 100, 200, 300, 400, or 500 times within the first 20 weeks",
    "page": 5,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[3].sample_population_type",
-   "quote": "knowledge workers",
-   "page": 2,
-   "check": "page"
+   "quote": "knowledge workers across 11 international companies",
+   "page": 10,
+   "check": "not_found"
   },
   {
    "path": "tasks[0].arms[3].sample_expertise",
-   "quote": "knowledge workers",
-   "page": 2,
-   "check": "page"
+   "quote": "knowledge workers across 11 international companies",
+   "page": 10,
+   "check": "not_found"
   },
   {
    "path": "tasks[0].arms[3].sample_representativeness",
-   "quote": "We consider 11 international companies",
+   "quote": "11 international companies across different industries",
    "page": 10,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[3].countries",
-   "quote": "11 international companies",
+   "quote": "11 international companies across different industries",
    "page": 10,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[3].n_arm",
-   "quote": "filtering users who used Copilot at least 100, 200, 300, 400, or 500 times within the first 20 weeks after enablement.",
-   "page": 5,
+   "quote": "with the treatment group defined as users who generated at least 300 Gen-AI inputs within the first 20 weeks of Gen-AI enablement",
+   "page": 17,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[3].arm_description",
-   "quote": "filtering users who used Copilot at least 100, 200, 300, 400, or 500 times within the first 20 weeks after enablement.",
-   "page": 5,
+   "quote": "with the treatment group defined as users who generated at least 300 Gen-AI inputs within the first 20 weeks of Gen-AI enablement",
+   "page": 17,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[3].ai_model",
-   "quote": "multiple large international companies that adopted Microsoft Copilot in early 2024.",
+   "quote": "adopted Microsoft Copilot in early 2024.",
    "page": 3,
    "check": "page"
   },
@@ -3260,61 +3271,61 @@
   },
   {
    "path": "tasks[0].arms[3].ai_measure",
-   "quote": "users who used Copilot at least 100, 200, 300, 400, or 500 times within the first 20 weeks",
+   "quote": "filtering users who used Copilot at least 100, 200, 300, 400, or 500 times within the first 20 weeks",
    "page": 5,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[4].control_type",
-   "quote": "filtering users who used Copilot at least 100, 200, 300, 400, or 500 times within the first 20 weeks after enablement.",
-   "page": 5,
+   "quote": "with the treatment group defined as users who generated at least 400 Gen-AI inputs within the first 20 weeks of Gen-AI enablement",
+   "page": 18,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[4].sample_population",
-   "quote": "users who used Copilot at least 100, 200, 300, 400, or 500 times within the first 20 weeks after enablement.",
+   "quote": "filtering users who used Copilot at least 100, 200, 300, 400, or 500 times within the first 20 weeks",
    "page": 5,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[4].sample_population_type",
-   "quote": "knowledge workers",
-   "page": 2,
-   "check": "page"
+   "quote": "knowledge workers across 11 international companies",
+   "page": 10,
+   "check": "not_found"
   },
   {
    "path": "tasks[0].arms[4].sample_expertise",
-   "quote": "knowledge workers",
-   "page": 2,
-   "check": "page"
+   "quote": "knowledge workers across 11 international companies",
+   "page": 10,
+   "check": "not_found"
   },
   {
    "path": "tasks[0].arms[4].sample_representativeness",
-   "quote": "We consider 11 international companies",
+   "quote": "11 international companies across different industries",
    "page": 10,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[4].countries",
-   "quote": "11 international companies",
+   "quote": "11 international companies across different industries",
    "page": 10,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[4].n_arm",
-   "quote": "filtering users who used Copilot at least 100, 200, 300, 400, or 500 times within the first 20 weeks after enablement.",
-   "page": 5,
+   "quote": "with the treatment group defined as users who generated at least 400 Gen-AI inputs within the first 20 weeks of Gen-AI enablement",
+   "page": 18,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[4].arm_description",
-   "quote": "filtering users who used Copilot at least 100, 200, 300, 400, or 500 times within the first 20 weeks after enablement.",
-   "page": 5,
+   "quote": "with the treatment group defined as users who generated at least 400 Gen-AI inputs within the first 20 weeks of Gen-AI enablement",
+   "page": 18,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[4].ai_model",
-   "quote": "multiple large international companies that adopted Microsoft Copilot in early 2024.",
+   "quote": "adopted Microsoft Copilot in early 2024.",
    "page": 3,
    "check": "page"
   },
@@ -3332,61 +3343,61 @@
   },
   {
    "path": "tasks[0].arms[4].ai_measure",
-   "quote": "users who used Copilot at least 100, 200, 300, 400, or 500 times within the first 20 weeks",
+   "quote": "filtering users who used Copilot at least 100, 200, 300, 400, or 500 times within the first 20 weeks",
    "page": 5,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[5].control_type",
-   "quote": "filtering users who used Copilot at least 100, 200, 300, 400, or 500 times within the first 20 weeks after enablement.",
-   "page": 5,
+   "quote": "with the treatment group defined as users who generated at least 500 Gen-AI inputs within the first 20 weeks of Gen-AI enablement",
+   "page": 18,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[5].sample_population",
-   "quote": "users who used Copilot at least 100, 200, 300, 400, or 500 times within the first 20 weeks after enablement.",
+   "quote": "filtering users who used Copilot at least 100, 200, 300, 400, or 500 times within the first 20 weeks",
    "page": 5,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[5].sample_population_type",
-   "quote": "knowledge workers",
-   "page": 2,
-   "check": "page"
+   "quote": "knowledge workers across 11 international companies",
+   "page": 10,
+   "check": "not_found"
   },
   {
    "path": "tasks[0].arms[5].sample_expertise",
-   "quote": "knowledge workers",
-   "page": 2,
-   "check": "page"
+   "quote": "knowledge workers across 11 international companies",
+   "page": 10,
+   "check": "not_found"
   },
   {
    "path": "tasks[0].arms[5].sample_representativeness",
-   "quote": "We consider 11 international companies",
+   "quote": "11 international companies across different industries",
    "page": 10,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[5].countries",
-   "quote": "11 international companies",
+   "quote": "11 international companies across different industries",
    "page": 10,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[5].n_arm",
-   "quote": "filtering users who used Copilot at least 100, 200, 300, 400, or 500 times within the first 20 weeks after enablement.",
-   "page": 5,
+   "quote": "with the treatment group defined as users who generated at least 500 Gen-AI inputs within the first 20 weeks of Gen-AI enablement",
+   "page": 18,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[5].arm_description",
-   "quote": "filtering users who used Copilot at least 100, 200, 300, 400, or 500 times within the first 20 weeks after enablement.",
-   "page": 5,
+   "quote": "with the treatment group defined as users who generated at least 500 Gen-AI inputs within the first 20 weeks of Gen-AI enablement",
+   "page": 18,
    "check": "page"
   },
   {
    "path": "tasks[0].arms[5].ai_model",
-   "quote": "multiple large international companies that adopted Microsoft Copilot in early 2024.",
+   "quote": "adopted Microsoft Copilot in early 2024.",
    "page": 3,
    "check": "page"
   },
@@ -3404,290 +3415,290 @@
   },
   {
    "path": "tasks[0].arms[5].ai_measure",
-   "quote": "users who used Copilot at least 100, 200, 300, 400, or 500 times within the first 20 weeks",
+   "quote": "filtering users who used Copilot at least 100, 200, 300, 400, or 500 times within the first 20 weeks",
    "page": 5,
    "check": "page"
   },
   {
    "path": "tasks[0].results[0].stats",
-   "quote": "For comparison, we also present results for a control group of users who enabled Copilot after our observation window (post-20 weeks).",
-   "page": 4,
+   "quote": "In the control groups, there are users who enabled Copilot after September 1, 2024, but had been in the company for the same amount of time as the treatment group.",
+   "page": 10,
    "check": "page"
   },
   {
    "path": "tasks[0].results[1].stats",
-   "quote": "| D T | 0.2127 | 0.012 | 17.488 | 0.000 | 0.189 | 0.237 | | Using a DiD design, we observe a 21.2% increase (p<0.05) weekly compared with propensity score-matched users who gain enablement after week 20, among users who used Copilot at least 100 times.",
+   "quote": "D T | 0.2127 | 0.012 | 17.488 | 0.000 | 0.189 | 0.237 | Using a DiD design, we observe a 21.2% increase (p<0.05) weekly compared with propensity score-matched users who gain enablement after week 20, among users who used Copilot at least 100 times.",
    "page": 4,
    "check": "fragments"
   },
   {
    "path": "tasks[0].results[1].effect",
-   "quote": "| D T | 0.2127 | 0.012 | 17.488 | 0.000 | 0.189 | 0.237 | | Using a DiD design, we observe a 21.2% increase (p<0.05) weekly compared with propensity score-matched users who gain enablement after week 20, among users who used Copilot at least 100 times.",
+   "quote": "D T | 0.2127 | 0.012 | 17.488 | 0.000 | 0.189 | 0.237 | Using a DiD design, we observe a 21.2% increase (p<0.05) weekly compared with propensity score-matched users who gain enablement after week 20, among users who used Copilot at least 100 times.",
    "page": 16,
    "check": "fragments"
   },
   {
    "path": "tasks[0].results[2].stats",
-   "quote": "| D T | 0.2542 | 0.017 | 14.554 | 0.000 | 0.220 | 0.288 |",
-   "page": 17,
-   "check": "page"
+   "quote": "D T | 0.2542 | 0.017 | 14.554 | 0.000 | 0.220 | 0.288 | Figure 2(A) shows that we observe a significant increase: users who adopt Copilot more than 100 to 500 times receive a 21.2% to 27.0% increase, respectively (see Tables S1–S5 in the SI).",
+   "page": 5,
+   "check": "fragments"
   },
   {
    "path": "tasks[0].results[2].effect",
-   "quote": "| D T | 0.2542 | 0.017 | 14.554 | 0.000 | 0.220 | 0.288 |",
+   "quote": "D T | 0.2542 | 0.017 | 14.554 | 0.000 | 0.220 | 0.288 | Figure 2(A) shows that we observe a significant increase: users who adopt Copilot more than 100 to 500 times receive a 21.2% to 27.0% increase, respectively (see Tables S1–S5 in the SI).",
    "page": 17,
-   "check": "page"
+   "check": "fragments"
   },
   {
    "path": "tasks[0].results[3].stats",
-   "quote": "| D T | 0.2534 | 0.023 | 11.098 | 0.000 | 0.209 | 0.298 |",
+   "quote": "D T | 0.2534 | 0.023 | 11.098 | 0.000 | 0.209 | 0.298",
    "page": 17,
    "check": "page"
   },
   {
    "path": "tasks[0].results[3].effect",
-   "quote": "| D T | 0.2534 | 0.023 | 11.098 | 0.000 | 0.209 | 0.298 |",
+   "quote": "D T | 0.2534 | 0.023 | 11.098 | 0.000 | 0.209 | 0.298",
    "page": 17,
    "check": "page"
   },
   {
    "path": "tasks[0].results[4].stats",
-   "quote": "| D T | 0.2731 | 0.029 | 9.568 | 0.000 | 0.217 | 0.329 |",
+   "quote": "D T | 0.2731 | 0.029 | 9.568 | 0.000 | 0.217 | 0.329",
    "page": 18,
    "check": "page"
   },
   {
    "path": "tasks[0].results[4].effect",
-   "quote": "| D T | 0.2731 | 0.029 | 9.568 | 0.000 | 0.217 | 0.329 |",
+   "quote": "D T | 0.2731 | 0.029 | 9.568 | 0.000 | 0.217 | 0.329",
    "page": 18,
    "check": "page"
   },
   {
    "path": "tasks[0].results[5].stats",
-   "quote": "| D T | 0.2703 | 0.034 | 7.941 | 0.000 | 0.204 | 0.337 | | users who adopt Copilot more than 100 to 500 times receive a 21.2% to 27.0% increase",
-   "page": 18,
+   "quote": "D T | 0.2703 | 0.034 | 7.941 | 0.000 | 0.204 | 0.337 | Figure 2(A) shows that we observe a significant increase: users who adopt Copilot more than 100 to 500 times receive a 21.2% to 27.0% increase, respectively (see Tables S1–S5 in the SI).",
+   "page": 5,
    "check": "fragments"
   },
   {
    "path": "tasks[0].results[5].effect",
-   "quote": "| D T | 0.2703 | 0.034 | 7.941 | 0.000 | 0.204 | 0.337 | | users who adopt Copilot more than 100 to 500 times receive a 21.2% to 27.0% increase",
+   "quote": "D T | 0.2703 | 0.034 | 7.941 | 0.000 | 0.204 | 0.337 | Figure 2(A) shows that we observe a significant increase: users who adopt Copilot more than 100 to 500 times receive a 21.2% to 27.0% increase, respectively (see Tables S1–S5 in the SI).",
    "page": 18,
    "check": "fragments"
   },
   {
    "path": "tasks[0].results[6].stats",
-   "quote": "For comparison, we also present results for a control group of users who enabled Copilot after our observation window (post-20 weeks).",
-   "page": 4,
+   "quote": "In the control groups, there are users who enabled Copilot after September 1, 2024, but had been in the company for the same amount of time as the treatment group.",
+   "page": 10,
    "check": "page"
   },
   {
    "path": "tasks[0].results[7].stats",
-   "quote": "| D T | 0.0711 | 0.006 | 11.528 | 0.000 | 0.059 | 0.083 | | In the DiD design, we see a 7.1% (p<0.05) weekly increase compared with users who gain enablement after week 20.",
-   "page": 19,
+   "quote": "D T | 0.0711 | 0.006 | 11.528 | 0.000 | 0.059 | 0.083 | In Figure 1(B), while we do not observe clear evidence when comparing the treatment and control groups before and after the adoption of AI, in the DiD design, we see a 7.1% (p<0.05) weekly increase compared with users who gain enablement after week 20.",
+   "page": 4,
    "check": "fragments"
   },
   {
    "path": "tasks[0].results[7].effect",
-   "quote": "| D T | 0.0711 | 0.006 | 11.528 | 0.000 | 0.059 | 0.083 | | In the DiD design, we see a 7.1% (p<0.05) weekly increase compared with users who gain enablement after week 20.",
+   "quote": "D T | 0.0711 | 0.006 | 11.528 | 0.000 | 0.059 | 0.083 | In Figure 1(B), while we do not observe clear evidence when comparing the treatment and control groups before and after the adoption of AI, in the DiD design, we see a 7.1% (p<0.05) weekly increase compared with users who gain enablement after week 20.",
    "page": 19,
    "check": "fragments"
   },
   {
    "path": "tasks[0].results[8].stats",
-   "quote": "| D T | 0.0923 | 0.009 | 10.442 | 0.000 | 0.075 | 0.110 |",
-   "page": 19,
-   "check": "page"
+   "quote": "D T | 0.0923 | 0.009 | 10.442 | 0.000 | 0.075 | 0.110 | Like the increase in productivity actions, this happens at a similar rate: when Copilot use increases from 100 to 500 times, Copilot users receive a 7.1% to 13.0% increase (see Tables S6–S10 in the SI).",
+   "page": 5,
+   "check": "fragments"
   },
   {
    "path": "tasks[0].results[8].effect",
-   "quote": "| D T | 0.0923 | 0.009 | 10.442 | 0.000 | 0.075 | 0.110 |",
+   "quote": "D T | 0.0923 | 0.009 | 10.442 | 0.000 | 0.075 | 0.110 | Like the increase in productivity actions, this happens at a similar rate: when Copilot use increases from 100 to 500 times, Copilot users receive a 7.1% to 13.0% increase (see Tables S6–S10 in the SI).",
    "page": 19,
-   "check": "page"
+   "check": "fragments"
   },
   {
    "path": "tasks[0].results[9].stats",
-   "quote": "| D T | 0.1117 | 0.011 | 9.742 | 0.000 | 0.089 | 0.134 |",
+   "quote": "D T | 0.1117 | 0.011 | 9.742 | 0.000 | 0.089 | 0.134",
    "page": 20,
    "check": "page"
   },
   {
    "path": "tasks[0].results[9].effect",
-   "quote": "| D T | 0.1117 | 0.011 | 9.742 | 0.000 | 0.089 | 0.134 |",
+   "quote": "D T | 0.1117 | 0.011 | 9.742 | 0.000 | 0.089 | 0.134",
    "page": 20,
    "check": "page"
   },
   {
    "path": "tasks[0].results[10].stats",
-   "quote": "| D T | 0.1289 | 0.014 | 9.034 | 0.000 | 0.101 | 0.157 |",
+   "quote": "D T | 0.1289 | 0.014 | 9.034 | 0.000 | 0.101 | 0.157",
    "page": 20,
    "check": "page"
   },
   {
    "path": "tasks[0].results[10].effect",
-   "quote": "| D T | 0.1289 | 0.014 | 9.034 | 0.000 | 0.101 | 0.157 |",
+   "quote": "D T | 0.1289 | 0.014 | 9.034 | 0.000 | 0.101 | 0.157",
    "page": 20,
    "check": "page"
   },
   {
    "path": "tasks[0].results[11].stats",
-   "quote": "| D T | 0.1307 | 0.017 | 7.758 | 0.000 | 0.098 | 0.164 | | when Copilot use increases from 100 to 500 times, Copilot users receive a 7.1% to 13.0% increase",
-   "page": 21,
+   "quote": "D T | 0.1307 | 0.017 | 7.758 | 0.000 | 0.098 | 0.164 | Like the increase in productivity actions, this happens at a similar rate: when Copilot use increases from 100 to 500 times, Copilot users receive a 7.1% to 13.0% increase (see Tables S6–S10 in the SI).",
+   "page": 5,
    "check": "fragments"
   },
   {
    "path": "tasks[0].results[11].effect",
-   "quote": "| D T | 0.1307 | 0.017 | 7.758 | 0.000 | 0.098 | 0.164 | | when Copilot use increases from 100 to 500 times, Copilot users receive a 7.1% to 13.0% increase",
+   "quote": "D T | 0.1307 | 0.017 | 7.758 | 0.000 | 0.098 | 0.164 | Like the increase in productivity actions, this happens at a similar rate: when Copilot use increases from 100 to 500 times, Copilot users receive a 7.1% to 13.0% increase (see Tables S6–S10 in the SI).",
    "page": 21,
    "check": "fragments"
   },
   {
    "path": "tasks[0].results[12].stats",
-   "quote": "For comparison, we also present results for a control group of users who enabled Copilot after our observation window (post-20 weeks).",
-   "page": 4,
+   "quote": "In the control groups, there are users who enabled Copilot after September 1, 2024, but had been in the company for the same amount of time as the treatment group.",
+   "page": 10,
    "check": "page"
   },
   {
    "path": "tasks[0].results[13].stats",
-   "quote": "| D T | 0.0144 | 0.001 | 15.456 | 0.000 | 0.013 | 0.016 | | In the DiD model, we observe a 1.4% shift toward productivity action (see Table S11 in the SI).",
+   "quote": "D T | 0.0144 | 0.001 | 15.456 | 0.000 | 0.013 | 0.016 | In the DiD model, we observe a 1.4% shift toward productivity action (see Table S11 in the SI).",
    "page": 21,
    "check": "fragments"
   },
   {
    "path": "tasks[0].results[13].effect",
-   "quote": "| D T | 0.0144 | 0.001 | 15.456 | 0.000 | 0.013 | 0.016 | | In the DiD model, we observe a 1.4% shift toward productivity action (see Table S11 in the SI).",
+   "quote": "D T | 0.0144 | 0.001 | 15.456 | 0.000 | 0.013 | 0.016 | In the DiD model, we observe a 1.4% shift toward productivity action (see Table S11 in the SI).",
    "page": 21,
    "check": "fragments"
   },
   {
    "path": "tasks[0].results[14].stats",
-   "quote": "| D T | 0.0166 | 0.001 | 12.411 | 0.000 | 0.014 | 0.019 |",
-   "page": 22,
-   "check": "page"
+   "quote": "D T | 0.0166 | 0.001 | 12.411 | 0.000 | 0.014 | 0.019 | Altogether, the shift toward the productivity action ratio is from 1.4% to 2.1% (see Tables S11–S15 in the SI).",
+   "page": 5,
+   "check": "fragments"
   },
   {
    "path": "tasks[0].results[14].effect",
-   "quote": "| D T | 0.0166 | 0.001 | 12.411 | 0.000 | 0.014 | 0.019 |",
+   "quote": "D T | 0.0166 | 0.001 | 12.411 | 0.000 | 0.014 | 0.019 | Altogether, the shift toward the productivity action ratio is from 1.4% to 2.1% (see Tables S11–S15 in the SI).",
    "page": 22,
-   "check": "page"
+   "check": "fragments"
   },
   {
    "path": "tasks[0].results[15].stats",
-   "quote": "| D T | 0.0198 | 0.002 | 11.322 | 0.000 | 0.016 | 0.023 |",
+   "quote": "D T | 0.0198 | 0.002 | 11.322 | 0.000 | 0.016 | 0.023",
    "page": 22,
    "check": "page"
   },
   {
    "path": "tasks[0].results[15].effect",
-   "quote": "| D T | 0.0198 | 0.002 | 11.322 | 0.000 | 0.016 | 0.023 |",
+   "quote": "D T | 0.0198 | 0.002 | 11.322 | 0.000 | 0.016 | 0.023",
    "page": 22,
    "check": "page"
   },
   {
    "path": "tasks[0].results[16].stats",
-   "quote": "| D T | 0.0211 | 0.002 | 9.718 | 0.000 | 0.017 | 0.025 |",
+   "quote": "D T | 0.0211 | 0.002 | 9.718 | 0.000 | 0.017 | 0.025",
    "page": 23,
    "check": "page"
   },
   {
    "path": "tasks[0].results[16].effect",
-   "quote": "| D T | 0.0211 | 0.002 | 9.718 | 0.000 | 0.017 | 0.025 |",
+   "quote": "D T | 0.0211 | 0.002 | 9.718 | 0.000 | 0.017 | 0.025",
    "page": 23,
    "check": "page"
   },
   {
    "path": "tasks[0].results[17].stats",
-   "quote": "| D T | 0.0214 | 0.003 | 8.310 | 0.000 | 0.016 | 0.026 | | Altogether, the shift toward the productivity action ratio is from 1.4% to 2.1% (see Tables S11–S15 in the SI).",
+   "quote": "D T | 0.0214 | 0.003 | 8.310 | 0.000 | 0.016 | 0.026 | Altogether, the shift toward the productivity action ratio is from 1.4% to 2.1% (see Tables S11–S15 in the SI).",
    "page": 5,
    "check": "fragments"
   },
   {
    "path": "tasks[0].results[17].effect",
-   "quote": "| D T | 0.0214 | 0.003 | 8.310 | 0.000 | 0.016 | 0.026 | | Altogether, the shift toward the productivity action ratio is from 1.4% to 2.1% (see Tables S11–S15 in the SI).",
+   "quote": "D T | 0.0214 | 0.003 | 8.310 | 0.000 | 0.016 | 0.026 | Altogether, the shift toward the productivity action ratio is from 1.4% to 2.1% (see Tables S11–S15 in the SI).",
    "page": 23,
    "check": "fragments"
   },
   {
    "path": "tasks[0].results[18].stats",
-   "quote": "For comparison, we also present results for a control group of users who enabled Copilot after our observation window (post-20 weeks).",
-   "page": 4,
+   "quote": "In the control groups, there are users who enabled Copilot after September 1, 2024, but had been in the company for the same amount of time as the treatment group.",
+   "page": 10,
    "check": "page"
   },
   {
    "path": "tasks[0].results[19].stats",
-   "quote": "For example, the adoption of AI leads to a 4.4% increase in Paste (p<0.05)",
+   "quote": "For example, the adoption of AI leads to a 4.4% increase in Paste (p<0.05) and 7.1% in Open App (p<0.05), both of which indicate working more in the application.",
    "page": 6,
    "check": "page"
   },
   {
    "path": "tasks[0].results[19].effect",
-   "quote": "For example, the adoption of AI leads to a 4.4% increase in Paste (p<0.05)",
+   "quote": "For example, the adoption of AI leads to a 4.4% increase in Paste (p<0.05) and 7.1% in Open App (p<0.05), both of which indicate working more in the application.",
    "page": 6,
    "check": "page"
   },
   {
    "path": "tasks[0].results[20].stats",
-   "quote": "and 7.1% in Open App (p<0.05), both of which indicate working more in the application.",
+   "quote": "For example, the adoption of AI leads to a 4.4% increase in Paste (p<0.05) and 7.1% in Open App (p<0.05), both of which indicate working more in the application.",
    "page": 6,
    "check": "page"
   },
   {
    "path": "tasks[0].results[20].effect",
-   "quote": "and 7.1% in Open App (p<0.05), both of which indicate working more in the application.",
+   "quote": "For example, the adoption of AI leads to a 4.4% increase in Paste (p<0.05) and 7.1% in Open App (p<0.05), both of which indicate working more in the application.",
    "page": 6,
    "check": "page"
   },
   {
    "path": "tasks[0].results[21].stats",
-   "quote": "For comparison, we also present results for a control group of users who enabled Copilot after our observation window (post-20 weeks).",
-   "page": 4,
+   "quote": "In the control groups, there are users who enabled Copilot after September 1, 2024, but had been in the company for the same amount of time as the treatment group.",
+   "page": 10,
    "check": "page"
   },
   {
    "path": "tasks[0].results[22].stats",
-   "quote": "indicating a decrease in direct consumption of information by 5.5% (p<0.05)",
+   "quote": "However, at the same time, we observe significant decreases in organizing and reading email, indicating a decrease in direct consumption of information by 5.5% (p<0.05) and a decrease in managing mail (moving mail) by 7% (p<0.05).",
    "page": 6,
    "check": "page"
   },
   {
    "path": "tasks[0].results[22].effect",
-   "quote": "indicating a decrease in direct consumption of information by 5.5% (p<0.05)",
+   "quote": "However, at the same time, we observe significant decreases in organizing and reading email, indicating a decrease in direct consumption of information by 5.5% (p<0.05) and a decrease in managing mail (moving mail) by 7% (p<0.05).",
    "page": 6,
    "check": "page"
   },
   {
    "path": "tasks[0].results[23].stats",
-   "quote": "and a decrease in managing mail (moving mail) by 7% (p<0.05).",
+   "quote": "However, at the same time, we observe significant decreases in organizing and reading email, indicating a decrease in direct consumption of information by 5.5% (p<0.05) and a decrease in managing mail (moving mail) by 7% (p<0.05).",
    "page": 6,
    "check": "page"
   },
   {
    "path": "tasks[0].results[23].effect",
-   "quote": "and a decrease in managing mail (moving mail) by 7% (p<0.05).",
+   "quote": "However, at the same time, we observe significant decreases in organizing and reading email, indicating a decrease in direct consumption of information by 5.5% (p<0.05) and a decrease in managing mail (moving mail) by 7% (p<0.05).",
    "page": 6,
    "check": "page"
   },
   {
    "path": "tasks[0].results[24].stats",
-   "quote": "For comparison, we also present results for a control group of users who enabled Copilot after our observation window (post-20 weeks).",
-   "page": 4,
+   "quote": "In the control groups, there are users who enabled Copilot after September 1, 2024, but had been in the company for the same amount of time as the treatment group.",
+   "page": 10,
    "check": "page"
   },
   {
    "path": "tasks[0].results[25].stats",
-   "quote": "there is a significant decrease in 4.7% (p <0.05) in the number of small group emails sent",
+   "quote": "After the adoption of AI, while we observe no significant effect (p<0.05) in total emails sent (including all group emails or calendar invites), there is a significant decrease in 4.7% (p <0.05) in the number of small group emails sent",
    "page": 6,
    "check": "page"
   },
   {
    "path": "tasks[0].results[25].effect",
-   "quote": "there is a significant decrease in 4.7% (p <0.05) in the number of small group emails sent",
+   "quote": "After the adoption of AI, while we observe no significant effect (p<0.05) in total emails sent (including all group emails or calendar invites), there is a significant decrease in 4.7% (p <0.05) in the number of small group emails sent",
    "page": 6,
    "check": "page"
   },
   {
    "path": "tasks[0].results[26].stats",
-   "quote": "For comparison, we also present results for a control group of users who enabled Copilot after our observation window (post-20 weeks).",
-   "page": 4,
+   "quote": "In the control groups, there are users who enabled Copilot after September 1, 2024, but had been in the company for the same amount of time as the treatment group.",
+   "page": 10,
    "check": "page"
   },
   {
@@ -3704,8 +3715,8 @@
   },
   {
    "path": "tasks[0].results[28].stats",
-   "quote": "For comparison, we also present results for a control group of users who enabled Copilot after our observation window (post-20 weeks).",
-   "page": 4,
+   "quote": "In the control groups, there are users who enabled Copilot after September 1, 2024, but had been in the company for the same amount of time as the treatment group.",
+   "page": 10,
    "check": "page"
   },
   {
@@ -3723,10 +3734,94 @@
  ],
  "issues": [
   {
-   "path": "study.scale",
+   "path": "study.focus_dimension",
    "code": "quote_not_found",
    "severity": "fail",
-   "message": "quote not found in the PDF text (p. 1): \"Specifically, we analyze digital trace data from multiple large international companies to examine how the introduction \""
+   "message": "quote not found in the PDF text (p. 1): \"examine how the introduction of generative AI tools in knowledge work shifts the balance between two major activities am\""
+  },
+  {
+   "path": "tasks[0].soc_major_group",
+   "code": "quote_not_found",
+   "severity": "fail",
+   "message": "quote not found in the PDF text (p. 10): \"knowledge workers across 11 international companies\""
+  },
+  {
+   "path": "tasks[0].knowledge_education",
+   "code": "quote_not_found",
+   "severity": "fail",
+   "message": "quote not found in the PDF text (p. 10): \"knowledge workers across 11 international companies\""
+  },
+  {
+   "path": "tasks[0].arms[0].sample_population_type",
+   "code": "quote_not_found",
+   "severity": "fail",
+   "message": "quote not found in the PDF text (p. 10): \"knowledge workers across 11 international companies\""
+  },
+  {
+   "path": "tasks[0].arms[0].sample_expertise",
+   "code": "quote_not_found",
+   "severity": "fail",
+   "message": "quote not found in the PDF text (p. 10): \"knowledge workers across 11 international companies\""
+  },
+  {
+   "path": "tasks[0].arms[1].sample_population_type",
+   "code": "quote_not_found",
+   "severity": "fail",
+   "message": "quote not found in the PDF text (p. 10): \"knowledge workers across 11 international companies\""
+  },
+  {
+   "path": "tasks[0].arms[1].sample_expertise",
+   "code": "quote_not_found",
+   "severity": "fail",
+   "message": "quote not found in the PDF text (p. 10): \"knowledge workers across 11 international companies\""
+  },
+  {
+   "path": "tasks[0].arms[2].sample_population_type",
+   "code": "quote_not_found",
+   "severity": "fail",
+   "message": "quote not found in the PDF text (p. 10): \"knowledge workers across 11 international companies\""
+  },
+  {
+   "path": "tasks[0].arms[2].sample_expertise",
+   "code": "quote_not_found",
+   "severity": "fail",
+   "message": "quote not found in the PDF text (p. 10): \"knowledge workers across 11 international companies\""
+  },
+  {
+   "path": "tasks[0].arms[3].sample_population_type",
+   "code": "quote_not_found",
+   "severity": "fail",
+   "message": "quote not found in the PDF text (p. 10): \"knowledge workers across 11 international companies\""
+  },
+  {
+   "path": "tasks[0].arms[3].sample_expertise",
+   "code": "quote_not_found",
+   "severity": "fail",
+   "message": "quote not found in the PDF text (p. 10): \"knowledge workers across 11 international companies\""
+  },
+  {
+   "path": "tasks[0].arms[4].sample_population_type",
+   "code": "quote_not_found",
+   "severity": "fail",
+   "message": "quote not found in the PDF text (p. 10): \"knowledge workers across 11 international companies\""
+  },
+  {
+   "path": "tasks[0].arms[4].sample_expertise",
+   "code": "quote_not_found",
+   "severity": "fail",
+   "message": "quote not found in the PDF text (p. 10): \"knowledge workers across 11 international companies\""
+  },
+  {
+   "path": "tasks[0].arms[5].sample_population_type",
+   "code": "quote_not_found",
+   "severity": "fail",
+   "message": "quote not found in the PDF text (p. 10): \"knowledge workers across 11 international companies\""
+  },
+  {
+   "path": "tasks[0].arms[5].sample_expertise",
+   "code": "quote_not_found",
+   "severity": "fail",
+   "message": "quote not found in the PDF text (p. 10): \"knowledge workers across 11 international companies\""
   },
   {
    "path": "tasks[0].results[1].effect:n_obs",
@@ -3817,6 +3912,18 @@
    "code": "number_on_page_not_in_quote",
    "severity": "warn",
    "message": "n_obs = 61409 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[20]",
+   "code": "duplicate_main",
+   "severity": "fail",
+   "message": "a second main row for the same estimand"
+  },
+  {
+   "path": "tasks[0].results[23]",
+   "code": "duplicate_main",
+   "severity": "fail",
+   "message": "a second main row for the same estimand"
   },
   {
    "severity": "warn",
@@ -5532,13 +5639,7 @@
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T2 vs C on O10"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T1]",
-   "code": "grid_gap",
-   "message": "task T1: no estimand for T2 vs C on O6"
+   "message": "task T1: no estimand for T2 vs C on O4"
   },
   {
    "severity": "info",
@@ -5550,13 +5651,19 @@
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
+   "message": "task T1: no estimand for T2 vs C on O6"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
    "message": "task T1: no estimand for T2 vs C on O8"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T2 vs C on O4"
+   "message": "task T1: no estimand for T2 vs C on O9"
   },
   {
    "severity": "info",
@@ -5568,25 +5675,7 @@
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T3 vs C on O10"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T1]",
-   "code": "grid_gap",
-   "message": "task T1: no estimand for T3 vs C on O6"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T1]",
-   "code": "grid_gap",
-   "message": "task T1: no estimand for T3 vs C on O5"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T1]",
-   "code": "grid_gap",
-   "message": "task T1: no estimand for T3 vs C on O8"
+   "message": "task T1: no estimand for T2 vs C on O10"
   },
   {
    "severity": "info",
@@ -5598,31 +5687,37 @@
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
+   "message": "task T1: no estimand for T3 vs C on O5"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T3 vs C on O6"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T3 vs C on O8"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T3 vs C on O9"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
    "message": "task T1: no estimand for T3 vs C on O7"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T4 vs C on O10"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T1]",
-   "code": "grid_gap",
-   "message": "task T1: no estimand for T4 vs C on O6"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T1]",
-   "code": "grid_gap",
-   "message": "task T1: no estimand for T4 vs C on O5"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T1]",
-   "code": "grid_gap",
-   "message": "task T1: no estimand for T4 vs C on O8"
+   "message": "task T1: no estimand for T3 vs C on O10"
   },
   {
    "severity": "info",
@@ -5634,31 +5729,37 @@
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
+   "message": "task T1: no estimand for T4 vs C on O5"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T4 vs C on O6"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T4 vs C on O8"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T4 vs C on O9"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
    "message": "task T1: no estimand for T4 vs C on O7"
   },
   {
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
-   "message": "task T1: no estimand for T5 vs C on O10"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T1]",
-   "code": "grid_gap",
-   "message": "task T1: no estimand for T5 vs C on O6"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T1]",
-   "code": "grid_gap",
-   "message": "task T1: no estimand for T5 vs C on O5"
-  },
-  {
-   "severity": "info",
-   "path": "estimands[T1]",
-   "code": "grid_gap",
-   "message": "task T1: no estimand for T5 vs C on O8"
+   "message": "task T1: no estimand for T4 vs C on O10"
   },
   {
    "severity": "info",
@@ -5670,31 +5771,37 @@
    "severity": "info",
    "path": "estimands[T1]",
    "code": "grid_gap",
+   "message": "task T1: no estimand for T5 vs C on O5"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T5 vs C on O6"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T5 vs C on O8"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T5 vs C on O9"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
    "message": "task T1: no estimand for T5 vs C on O7"
   },
   {
-   "severity": "warn",
-   "path": "estimates[E11_TableS11]",
-   "code": "ci_se_inconsistent",
-   "message": "(ci_high − ci_low)/(2·se) = 1.50"
-  },
-  {
-   "severity": "warn",
-   "path": "estimates[E12_TableS12]",
-   "code": "ci_se_inconsistent",
-   "message": "(ci_high − ci_low)/(2·se) = 2.50"
-  },
-  {
-   "severity": "warn",
-   "path": "estimates[E13_TableS13]",
-   "code": "ci_se_inconsistent",
-   "message": "(ci_high − ci_low)/(2·se) = 1.75"
-  },
-  {
-   "severity": "warn",
-   "path": "estimates[E15_TableS15]",
-   "code": "ci_se_inconsistent",
-   "message": "(ci_high − ci_low)/(2·se) = 1.67"
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T5 vs C on O10"
   }
  ]
 }

@@ -1,0 +1,343 @@
+{
+ "tasks": [
+  {
+   "quote": "Using data on all Airbnb listings in New York City from the fourth quarter of 2021 through the fourth quarter of 2023, we construct a panel dataset of 32,773 listing–quarter observations.",
+   "page": 2,
+   "task_id": "T1",
+   "name": "Airbnb listing management",
+   "description": "Airbnb hosts managing their listings before and after the release of ChatGPT. The study assesses the effect of hosts' off-platform occupational GAI exposure (HGAIP) on their listing demand and description texts.",
+   "sample": "Airbnb listings in New York City",
+   "check": "page"
+  }
+ ],
+ "arms": [
+  {
+   "quote": "the unexpected launch of ChatGPT in November 2022 as a quasi-natural experiment, we employ a generalized difference-in-differences design to compare changes in listing demand before and after the technological shock",
+   "page": 2,
+   "arm_id": "C",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Pre-ChatGPT baseline",
+   "is_reference": true,
+   "control_type": "no_ai_prior",
+   "treatment": "The observation periods prior to the release of ChatGPT in November 2022.",
+   "sample": "Airbnb listings in New York City",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "model_quote": "using the unexpected launch of ChatGPT in November 2022 as a quasi-natural experiment, we employ a generalized difference-in-differences design to compare changes in listing demand before and after the technological shock",
+   "check": "snapped"
+  },
+  {
+   "quote": "HGAIP_i × Post_t captures the differential change in demand for listings after the launch of ChatGPT, attributable to variations in host GAI penetration rates.",
+   "page": 10,
+   "arm_id": "T1",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Post-ChatGPT with varying HGAIP",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "The observation periods after the release of ChatGPT, interacted with the host's varying occupational exposure to GAI (Host GAI Penetration).",
+   "sample": "Airbnb listings in New York City",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  }
+ ],
+ "outcomes": [
+  {
+   "quote": "we use the cumulative number of reviews received by listing i by time t as a proxy variable for listing demand.",
+   "page": 10,
+   "outcome_id": "O1",
+   "measure": "Listing Demand",
+   "unit": "log cumulative reviews",
+   "direction": "up",
+   "how_measured": "Measured as the natural logarithm of the cumulative number of reviews received by the listing by time t.",
+   "finding_type": "productivity_time",
+   "measure_kind": "output_count",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "We proxy information volume by the logarithm of text length, and measure information diversity using Shannon entropy",
+   "page": 10,
+   "outcome_id": "O2",
+   "measure": "Text Length of Listing Description",
+   "unit": "log words/characters",
+   "direction": "up",
+   "how_measured": "Measured as the logarithm of text length of the listing description.",
+   "finding_type": "other",
+   "measure_kind": "other",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": "information volume",
+   "measure_kind_proposed": "text length",
+   "check": "page"
+  },
+  {
+   "quote": "Column (3) further examines the joint effect of HGAIP × Post and the Shannon Entropy of Listing Description that host GAI penetration continues to have a significantly positive impact",
+   "page": 12,
+   "outcome_id": "O3",
+   "measure": "Shannon Entropy of Listing Description",
+   "unit": "Shannon entropy",
+   "direction": "up",
+   "how_measured": "Measured as the Shannon entropy of the listing description.",
+   "finding_type": "output_diversity",
+   "measure_kind": "other",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": "Shannon entropy",
+   "check": "page"
+  },
+  {
+   "quote": "We next examine whether host GAI penetration improves listing demand by enriching the information volume and diversity of host descriptions.",
+   "page": 12,
+   "outcome_id": "O4",
+   "measure": "Text Length of Host's Description",
+   "unit": "log words/characters",
+   "direction": "up",
+   "how_measured": "Measured as the logarithm of text length of the host's description.",
+   "finding_type": "other",
+   "measure_kind": "other",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": "information volume",
+   "measure_kind_proposed": "text length",
+   "check": "page"
+  },
+  {
+   "quote": "This result indicates that hosts' use of GAI significantly increases the Shannon entropy of their self-descriptions, thereby enhancing informational diversity.",
+   "page": 13,
+   "outcome_id": "O5",
+   "measure": "Shannon Entropy of Host's Description",
+   "unit": "Shannon entropy",
+   "direction": "up",
+   "how_measured": "Measured as the Shannon entropy of the host's description.",
+   "finding_type": "output_diversity",
+   "measure_kind": "other",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": "Shannon entropy",
+   "check": "page"
+  }
+ ],
+ "estimands": [
+  {
+   "quote": "Table 2 reports the estimated effect of host GAI penetration on listing demand.",
+   "page": 11,
+   "estimand_id": "E1",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2",
+    "Table 5",
+    "Table 6"
+   ],
+   "statement": "In Airbnb listing management, Post-ChatGPT with varying HGAIP versus Pre-ChatGPT baseline on Listing Demand, for the full sample.",
+   "check": "page",
+   "contrast_type_model": "dose"
+  },
+  {
+   "quote": "we estimate a multi-period dynamic-effects (event-study) specification that uses the quarter immediately preceding the release of ChatGPT as the reference period",
+   "page": 11,
+   "estimand_id": "E1b",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": "multi-period dynamic-effects",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 6"
+   ],
+   "statement": "In Airbnb listing management, Post-ChatGPT with varying HGAIP versus Pre-ChatGPT baseline on Listing Demand, for the full sample, over a multi-period dynamic-effects horizon.",
+   "check": "page",
+   "contrast_type_model": "dose"
+  },
+  {
+   "quote": "Table 3 reports how host's response efficiency moderates the relationship between host GAI penetration and listing demand.",
+   "page": 11,
+   "estimand_id": "E2",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "interaction: Host's response efficiency",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In Airbnb listing management, Post-ChatGPT with varying HGAIP versus Pre-ChatGPT baseline on Listing Demand, by Host's response efficiency.",
+   "check": "page"
+  },
+  {
+   "quote": "Table 4 reports the moderating effect of Host's Response Rate on the relationship between host GAI penetration and listing demand.",
+   "page": 12,
+   "estimand_id": "E3",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "interaction: Host's response rate",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In Airbnb listing management, Post-ChatGPT with varying HGAIP versus Pre-ChatGPT baseline on Listing Demand, by Host's response rate.",
+   "check": "other_page"
+  },
+  {
+   "quote": "Column (2) of Panel A shows that the coefficient on HGAIP × Post in the regression for Text Length of Listing Description is 0.0201",
+   "page": 12,
+   "estimand_id": "E4",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "In Airbnb listing management, Post-ChatGPT with varying HGAIP versus Pre-ChatGPT baseline on Text Length of Listing Description, for the full sample.",
+   "check": "page",
+   "contrast_type_model": "dose"
+  },
+  {
+   "quote": "column (2) of Panel B in Table 5 shows that the coefficient on HGAIP × Post in the regression for the Shannon Entropy of Listing Description is 0.0237",
+   "page": 12,
+   "estimand_id": "E5",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "In Airbnb listing management, Post-ChatGPT with varying HGAIP versus Pre-ChatGPT baseline on Shannon Entropy of Listing Description, for the full sample.",
+   "check": "page",
+   "contrast_type_model": "dose"
+  },
+  {
+   "quote": "Column (2) of Panel A shows that the coefficient of HGAIP × Post is 0.0156 (p < 0.01), indicating that hosts' use of GAI significantly increases the information volume of their self-descriptions.",
+   "page": 12,
+   "estimand_id": "E6",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 6"
+   ],
+   "statement": "In Airbnb listing management, Post-ChatGPT with varying HGAIP versus Pre-ChatGPT baseline on Text Length of Host's Description, for the full sample.",
+   "check": "page",
+   "contrast_type_model": "dose"
+  },
+  {
+   "quote": "column (2) of Panel B in Table 6 reports the regression of HGAIP × Post on the Shannon Entropy of Hosts' Descriptions",
+   "page": 13,
+   "estimand_id": "E7",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O5",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 6"
+   ],
+   "statement": "In Airbnb listing management, Post-ChatGPT with varying HGAIP versus Pre-ChatGPT baseline on Shannon Entropy of Host's Description, for the full sample.",
+   "check": "page",
+   "contrast_type_model": "dose"
+  },
+  {
+   "quote": "By contrast, information processing and technical occupations also exhibit a significantly positive effect",
+   "page": 13,
+   "estimand_id": "E8",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Information Processing and Technical Occupations",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 7"
+   ],
+   "statement": "In Airbnb listing management, Post-ChatGPT with varying HGAIP versus Pre-ChatGPT baseline on Listing Demand, for Information Processing and Technical Occupations.",
+   "check": "page",
+   "contrast_type_model": "dose"
+  },
+  {
+   "quote": "The strongest effect is observed among hosts in social interaction and service occupations",
+   "page": 13,
+   "estimand_id": "E9",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Social Interaction and Service Occupations",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 7"
+   ],
+   "statement": "In Airbnb listing management, Post-ChatGPT with varying HGAIP versus Pre-ChatGPT baseline on Listing Demand, for Social Interaction and Service Occupations.",
+   "check": "page",
+   "contrast_type_model": "dose"
+  },
+  {
+   "quote": "Further, the coefficient for on-site execution and physical occupations is not statistically significant",
+   "page": 14,
+   "estimand_id": "E10",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "On-Site Execution and Physical Occupations",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 7"
+   ],
+   "statement": "In Airbnb listing management, Post-ChatGPT with varying HGAIP versus Pre-ChatGPT baseline on Listing Demand, for On-Site Execution and Physical Occupations.",
+   "check": "page",
+   "contrast_type_model": "dose"
+  }
+ ]
+}

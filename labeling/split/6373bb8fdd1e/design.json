@@ -1,0 +1,340 @@
+{
+ "study": {
+  "scale": {
+   "value": "micro",
+   "quote": "Using data on all Airbnb listings in New York City... we construct a panel dataset of 32,773 listing–quarter observations.",
+   "page": 2,
+   "_check": "fragments"
+  },
+  "research_design": {
+   "value": "natural_experiment",
+   "quote": "leveraging the unexpected launch of ChatGPT in November 2022 as a quasi-natural experiment, we employ a generalized difference-in-differences design",
+   "page": 2,
+   "proposed": null,
+   "_check": "page"
+  },
+  "identification_strategy": {
+   "value": "difference_in_differences",
+   "quote": "employ a generalized difference-in-differences design to compare changes in listing demand before and after the technological shock across hosts with different levels of GAI penetration.",
+   "page": 2,
+   "proposed": null,
+   "_check": "page"
+  },
+  "experimental_design": {
+   "value": "within_person",
+   "quote": "we employ a generalized difference-in-differences design to compare changes in listing demand before and after the technological shock across hosts",
+   "page": 2,
+   "_check": "page"
+  },
+  "unit_of_analysis": {
+   "value": "other",
+   "quote": "we construct a panel dataset of 32,773 listing–quarter observations.",
+   "page": 2,
+   "proposed": "listing",
+   "_check": "page"
+  },
+  "data_source": {
+   "value": [
+    "online_platform_data"
+   ],
+   "quote": "Our data are obtained from InsideAirbnb (https://insideairbnb.com) and cover listing-level information",
+   "page": 6,
+   "proposed": null,
+   "_check": "page"
+  },
+  "period_start_year": {
+   "value": 2021,
+   "quote": "from the fourth quarter of 2021 through the fourth quarter of 2023",
+   "page": 2,
+   "_check": "page"
+  },
+  "period_start_month": 10,
+  "period_end_year": {
+   "value": 2023,
+   "quote": "from the fourth quarter of 2021 through the fourth quarter of 2023",
+   "page": 2,
+   "_check": "page"
+  },
+  "period_end_month": 12,
+  "sample_size": {
+   "value": -1,
+   "quote": "The final estimation sample consists of 5840 unique listings and 32,773 listing-quarter observations.",
+   "page": 6,
+   "_check": "page"
+  },
+  "preregistered": {
+   "value": "not_stated",
+   "quote": "",
+   "page": 1
+  },
+  "incentivized": {
+   "value": "not_stated",
+   "quote": "",
+   "page": 1
+  },
+  "focus_topic": {
+   "value": "other",
+   "quote": "can hosts’ GAI application proficiency, developed in their off-platform occupations, transcend role boundaries and translate into superior on-platform operational capabilities, ultimately yielding higher market demand for their listings?",
+   "page": 2,
+   "proposed": "capability transfer and market demand",
+   "_check": "page"
+  },
+  "focus_topic_secondary": {
+   "value": [],
+   "quote": "",
+   "page": 1,
+   "proposed": null
+  },
+  "focus_dimension": {
+   "value": [
+    "supply"
+   ],
+   "quote": "This study examines how hosts' generative artificial intelligence (GAI) application proficiency—accumulated through their off-platform occupations—affects demand for peer-to-peer listings.",
+   "page": 16,
+   "_check": "page"
+  },
+  "study_notes": "The study analyzes Airbnb listings, mapping hosts' off-platform occupations to a GAI exposure index (HGAIP). The exact number of human hosts is not stated, only the number of unique listings (5840).",
+  "confidence": {
+   "design": {
+    "level": "high",
+    "notes": "The research design is clearly a natural experiment with a generalized DiD approach."
+   }
+  }
+ },
+ "tasks": [
+  {
+   "task_id": "T1",
+   "task_name": "operating Airbnb listings",
+   "task_label": {
+    "value": "other",
+    "quote": "producing accurate and appealing listing and self-description content, and responding to guest inquiries",
+    "page": 5,
+    "proposed": "listing management (content generation and guest interaction)",
+    "_check": "page"
+   },
+   "soc_major_group": {
+    "value": "not_applicable",
+    "quote": "hosts on P2P accommodation platforms",
+    "page": 5,
+    "_check": "other_page"
+   },
+   "task_structure": {
+    "value": "open_ended",
+    "quote": "prospective guests confront non-standardized properties and highly idiosyncratic hosts, and must evaluate options and make booking decisions",
+    "page": 6,
+    "_check": "page"
+   },
+   "task_embodiment": {
+    "value": "remote",
+    "quote": "On P2P accommodation platforms, hosts' core tasks fall into two broad categories: information production and host–guest interaction.",
+    "page": 5,
+    "_check": "page"
+   },
+   "knowledge_education": {
+    "value": "Hosts needed to know how to provide accommodation services and interact with guests.",
+    "quote": "information production and host–guest interaction",
+    "page": 5,
+    "_check": "page"
+   },
+   "goal_path_specification": {
+    "value": "The goal is to increase listing demand by producing high-quality listing descriptions and interacting effectively with guests.",
+    "quote": "producing accurate and appealing listing and self-description content, and responding to guest inquiries in a timely, professional, and personable manner.",
+    "page": 5,
+    "_check": "page"
+   },
+   "interdependence": {
+    "value": "The task involves continuous interaction with the platform and guests, updating descriptions and responding to inquiries.",
+    "quote": "The value of GAI does not operate in isolation; rather, it is mutually reinforcing with hosts' day-to-day operational performance, and together they shape listings' market outcomes.",
+    "page": 12,
+    "_check": "page"
+   },
+   "resources_context": {
+    "value": "Hosts needed access to their Airbnb listings and information about their properties.",
+    "quote": "Based on the core details supplied by hosts, GAI can enrich descriptions with functional specifics and usage scenarios",
+    "page": 6,
+    "_check": "page"
+   },
+   "task_notes": "The task is the day-to-day operation of an Airbnb listing, focusing on content production and guest communication.",
+   "arms": [
+    {
+     "arm_id": "C",
+     "arm_label": "Pre-ChatGPT baseline",
+     "is_baseline": true,
+     "control_type": {
+      "value": "no_ai_prior",
+      "quote": "before the release of ChatGPT",
+      "page": 11,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "Airbnb listings in New York City",
+      "quote": "data on all Airbnb listings in New York City",
+      "page": 2,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "hosts on P2P accommodation platforms",
+      "page": 5,
+      "proposed": null,
+      "_check": "other_page"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "hosts on P2P accommodation platforms",
+      "page": 5,
+      "_check": "other_page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "The final estimation sample consists of 5840 unique listings",
+      "page": 6,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "United States"
+      ],
+      "quote": "Airbnb listings in New York City",
+      "page": 2,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "",
+      "page": 1
+     },
+     "arm_description": {
+      "value": "The observation periods prior to the release of ChatGPT.",
+      "quote": "Post_t = 0 otherwise.",
+      "page": 10
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": null,
+      "quote": "",
+      "page": 1
+     },
+     "ai_role": {
+      "value": "none",
+      "quote": "",
+      "page": 1,
+      "proposed": null
+     },
+     "is_agentic": {
+      "value": null,
+      "quote": "",
+      "page": 1
+     },
+     "ai_measure": {
+      "value": null,
+      "quote": "",
+      "page": 1
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Arm fields are explicitly defined by the panel data structure and sample description."
+      }
+     }
+    },
+    {
+     "arm_id": "T1",
+     "arm_label": "Post-ChatGPT with varying HGAIP",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "",
+      "page": 1,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "Airbnb listings in New York City",
+      "quote": "data on all Airbnb listings in New York City",
+      "page": 2,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "hosts on P2P accommodation platforms",
+      "page": 5,
+      "proposed": null,
+      "_check": "other_page"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "hosts on P2P accommodation platforms",
+      "page": 5,
+      "_check": "other_page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "The final estimation sample consists of 5840 unique listings",
+      "page": 6,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "United States"
+      ],
+      "quote": "Airbnb listings in New York City",
+      "page": 2,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "",
+      "page": 1
+     },
+     "arm_description": {
+      "value": "The observation periods after the release of ChatGPT.",
+      "quote": "Post_t = 1 for observation periods in the fourth quarter of 2022 and later",
+      "page": 10
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "ChatGPT",
+      "quote": "Since OpenAI released ChatGPT on November 30, 2022, GAI has diffused rapidly",
+      "page": 10,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "open_ended_assistance",
+      "quote": "use GAI more effectively to draft listing descriptions and refine self-presentations",
+      "page": 8,
+      "proposed": null,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "use GAI more effectively to draft listing descriptions and refine self-presentations",
+      "page": 8,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "exposure",
+      "quote": "host-level measure of GAI penetration by matching hosts’ off-platform occupations to the GAI Occupation Exposure (GAIOE) index",
+      "page": 2,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Arm fields are explicitly defined by the panel data structure and sample description."
+      }
+     }
+    }
+   ],
+   "confidence": {
+    "task": {
+     "level": "high",
+     "notes": "Task and complexity fields are clearly described in the theoretical framing."
+    },
+    "complexity": {
+     "level": "high",
+     "notes": "The nature of the task is well documented in the paper."
+    }
+   }
+  }
+ ]
+}

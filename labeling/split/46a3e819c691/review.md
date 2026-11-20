@@ -1,6 +1,6 @@
 # Split extraction, a trial — Utilizing AI-Generated Plain Language Summaries to Enhance Interdisciplinary Understanding of Ophthalmology Notes: A Randomized Trial (46a3e819c691)
 
-Four passes run 2026-11-18 00:43 with gemini-3.1-pro-preview, prompt version 810861b1ac+afbb8492d2; 91,927 input and 102,139 output tokens, about $1.41. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-20 04:04 with gemini-3.1-pro-preview, prompt version 2b9af957a9+c10c2460c9; 91,144 input and 99,848 output tokens, about $1.38. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -8,119 +8,83 @@ Four passes run 2026-11-18 00:43 with gemini-3.1-pro-preview, prompt version 810
 
 | id | name | description | sample | quote |
 |---|---|---|---|---|
-| T1 | Non-Ophthalmology Provider Survey | Non-ophthalmology providers assessed their comprehension and satisfaction with either the standard ophthalmology note or the note appended with an AI-generated plain language summary. | Non-ophthalmology providers | p. 3 ✓ “This prospective, randomized trial evaluated the addition of LLM-generated plain language summaries (PLSs) to standard ophthalmology notes (SONs). Participants included non-ophthalmology providers and ophthalmologists.” |
-| T2 | Ophthalmologist Survey | Ophthalmologists who authored the original notes reviewed and edited the AI-generated plain language summaries, and completed a survey evaluating their accuracy, errors, and time burden. | Ophthalmologists | p. 3 ✓ “The study assessed: ... (2) ophthalmologists' evaluation of PLS accuracy, safety, and time burden” |
-| T3 | Semantic and Lexical Evaluation | Standardized language metrics were used to objectively assess the semantic similarity and readability of the plain language summaries compared to the standard notes. | Ophthalmology notes | p. 3 ✓ “The study assessed: ... (3) objective semantic and linguistic quality of PLSs.” |
-| T4 | Independent Ophthalmologist Overread | An independent ophthalmologist reviewed a random sample of the plain language summaries to identify any remaining errors or missing information. | Independent ophthalmologist overreading notes | p. 7 ✓ “A random sample of PLSs and associated SONs were over-read by an independent ophthalmologist to evaluate for solely for inappropriate or missing information in the PLS not noted by the original author/reviewer.” |
+| T1 | Non-Ophthalmology Provider Survey | Non-ophthalmology providers were asked to read patients' clinical notes (either standard notes alone or standard notes with an AI-generated plain language summary) and complete a survey assessing their comprehension, satisfaction, and confidence. | Non-ophthalmology providers | p. 5 ✓ “This was a prospective, randomized controlled trial with two arms: a control arm with the ophthalmologist’s standard patient note (Standard Ophthalmology Note (SON)) only, and an intervention arm in which patient notes included a PLS appended to the end of the SON” |
+| T2 | Semantic and Lexical Evaluation | Linguistic characteristics and readability of the AI-generated plain language summaries were computationally compared to the original standard ophthalmology notes. | Ophthalmology notes | p. 6 ✓ “Standardized language metrics were used to assess the quality of PLSs versus SONs.” |
 
 ### Arms
 
 | id | tasks | reference | control type | label | got | sample | n | n printed in | quote |
 |---|---|---|---|---|---|---|---|---|---|
-| C | T1 | yes | no_ai_concurrent | Standard Ophthalmology Note (SON) | Standard patient note without any AI summary. | Non-ophthalmology providers | 185 | p. 8 ✓ “while the control group (SON only) had 185 responses (51.1%).” | p. 5 ✓ “a control arm with the ophthalmologist’s standard patient note (Standard Ophthalmology Note (SON)) only” |
-| T1 | T1 |  |  | SON + PLS | Standard patient note with an AI-generated plain language summary appended to the end. | Non-ophthalmology providers | 177 | p. 8 ✓ “The intervention group (PLS + SON) consisted of 177 responses (48.9%),” | p. 5 ✓ “an intervention arm in which patient notes included a PLS appended to the end of the SON” |
-| C2 | T1, T2, T3, T4 | yes | none | Descriptive Reference | No comparison condition; used as a baseline for descriptive evaluation of a single arm or single-arm subgroup associations. | Various |  |  | p. 5 ✓ “This trial was conducted as a quality improvement (QI) initiative.” |
-| T2 | T2 |  |  | Ophthalmologist PLS Review | Ophthalmologists reviewed, edited, and evaluated the AI-generated plain language summaries. | Ophthalmologists | 489 | p. 9 ✓ “489 surveys (n=583; 84% response rate) were completed by ophthalmologists” | p. 6 ✓ “The ophthalmologist then completed a survey regarding the accuracy and burden of reading and, if necessary, editing the PLS” |
-| C3 | T3 | yes | no_ai_concurrent | SON Texts | The text of the standard ophthalmology notes. | Ophthalmology notes |  |  | p. 6 ✓ “Standardized language metrics were used to assess the quality of PLSs versus SONs.” |
-| T3 | T3 |  |  | PLS Texts | The text of the AI-generated plain language summaries. | Plain language summaries |  |  | p. 6 ✓ “Standardized language metrics were used to assess the quality of PLSs versus SONs.” |
-| T4 | T4 |  |  | Independent Overread | Independent ophthalmologist review of the finalized PLSs. | Ophthalmology notes | 235 | p. 10 ✓ “Overreads were completed for 235 intervention notes.” | p. 7 ✓ “A random sample of PLSs and associated SONs were over-read by an independent ophthalmologist” |
+| C | T1 | yes | no_ai_concurrent | Control (SON only) | Participants received the standard ophthalmology patient note only, without a plain language summary. | Non-ophthalmology providers | 185 | p. 8 ✓ “The intervention group (PLS + SON) consisted of 177 responses (48.9%), while the control group (SON only) had 185 responses (51.1%).” | p. 6 ✓ “For encounters randomized to the control arm, a survey link was placed at the end of the SON ... and was sent directly to non-ophthalmology care team provider(s)” |
+| T1 | T1 |  |  | Intervention (SON + PLS) | Participants received the standard ophthalmology note with an AI-generated plain language summary appended to the end. | Non-ophthalmology providers | 177 | p. 8 ✓ “The intervention group (PLS + SON) consisted of 177 responses (48.9%), while the control group (SON only) had 185 responses (51.1%).” | p. 6 ✓ “For encounters randomized to the intervention arm... The finalized PLS was then inserted at the end of the SON along with the same survey link” |
+| C2 | T2 | yes | no_ai_prior | Standard Ophthalmology Notes (SONs) | The original standard ophthalmology patient notes written by the ophthalmologists. | Ophthalmology notes |  |  | p. 6 ✓ “The PLS was then reviewed (and edited if necessary) by the ophthalmologist who wrote the original SON.” |
+| T2 | T2 |  |  | Plain Language Summaries (PLSs) | Plain language summaries generated by the large language model from the original notes. | Ophthalmology notes |  |  | p. 6 ✓ “a PLS was generated from the encounter’s SON using the LLM and prompt in a zero-shot fashion.” |
 
 ### Outcomes
 
 | id | measure | unit | better | class | kind | finding type | measured on | how measured | quote |
 |---|---|---|---|---|---|---|---|---|---|
-| O1_understanding_health | Improved understanding of patient's eye health | percentage | up | subjective |  | subjective | worker | Survey response on a Likert or categorical scale | p. 17 ✓ “Did the note improve your understanding of the patient's eye health?” |
-| O2_understanding_diagnosis | Improved understanding of ophthalmology diagnosis | percentage | up | subjective |  | subjective | worker | Survey response on a Likert scale | p. 17 ✓ “How much did the note improve your understanding of this patient's Ophthalmology diagnosis(es)?” |
-| O3_difficult_terms | Presence of difficult medical terms or concepts | percentage | down | subjective |  | subjective | worker | Survey response | p. 17 ✓ “After reading the entire note, were there any medical terms or concepts in the note that you found difficult to understand?” |
-| O4_reduce_contact | Reduced need to contact ophthalmology team | percentage | up | subjective |  | subjective | worker | Survey response on a Likert scale | p. 17 ✓ “How much did the note reduce your need to contact the consulting Ophthalmology team for clarification?” |
-| O5_satisfaction_detail | Satisfaction with level of detail | percentage | up | subjective |  | subjective | worker | Survey response on a Likert scale | p. 17 ✓ “How satisfied or unsatisfied were you with the level of detail provided in the note?” |
-| O6_satisfaction_conciseness | Satisfaction with conciseness | percentage | up | subjective |  | subjective | worker | Survey response on a Likert scale | p. 17 ✓ “How satisfied or unsatisfied were you with the conciseness of the note?” |
-| O7_clarity_explanation | Clarity of explanation of eye condition | percentage | up | subjective |  | subjective | worker | Survey response on a Likert scale | p. 17 ✓ “How clear or unclear was the explanation of the patient's eye condition in the note?” |
-| O8_confidence_answer | Confidence in ability to answer patient questions | percentage | up | subjective |  | subjective | worker | Survey response on a Likert scale | p. 18 ✓ “If the patient were to ask a question about their ophthalmology diagnosis, eye health, or the general plan for ophthalmologic management, how confident would you be in your ability to answer such a question after reading the note?” |
-| O9_pref_understand | Preference for version easier to understand | percentage | up | subjective |  | subjective | worker | Direct comparison survey question | p. 18 ✓ “Which version did you find easier to understand?” |
-| O10_pref_guidance | Preference for version providing clearer guidance | percentage | up | subjective |  | subjective | worker | Direct comparison survey question | p. 18 ✓ “Which version provided clearer guidance regarding the patient’s treatment plan?” |
-| O11_pref_overall | Overall preference for note type | percentage | up | subjective |  | subjective | worker | Direct comparison survey question | p. 18 ✓ “Considering all aspects of your clinical practice, which type of note do you prefer?” |
-| O12_accuracy_findings | Accuracy reflecting findings and diagnosis | percentage | up | subjective |  | subjective | worker | Survey response on a Likert scale | p. 19 ✓ “How much does the Plain Language Ophthalmology Summary accurately reflect your findings and diagnosis?” |
-| O13_accuracy_plan | Accuracy reflecting treatment plan | percentage | up | subjective |  | subjective | worker | Survey response on a Likert scale | p. 19 ✓ “How much does the Plain Language Ophthalmology Summary accurately reflect your plan?” |
-| O14_time_read_edit | Time taken to read and edit PLS | percentage | down | performance | duration | productivity_time | worker | Survey response categorizing time duration | p. 19 ✓ “How long did it take you to read and edit the Plain Language Ophthalmology Summary?” |
-| O15_errors_present | Presence of errors in PLS | percentage | down | performance | error_count | productivity_quality | worker | Survey response | p. 19 ✓ “Were there any errors in the Plain Language Ophthalmology Summary?” |
-| O16_error_components | Components of PLS containing errors | percentage | neutral | performance | other | productivity_quality | worker | Survey response | p. 19 ✓ “What component(s) of the Plain Language Ophthalmology Summary contained an error?” |
-| O17_harm_likelihood | Likelihood of harm from errors | percentage | down | performance | rating | productivity_quality | worker | Survey response | p. 19 ✓ “What was the likelihood of harm from the error(s) noted?” |
-| O18_harm_extent | Extent of possible harm from errors | percentage | down | performance | rating | productivity_quality | worker | Survey response | p. 20 ✓ “What was the extent of the possible harm from the error(s) noted?” |
-| O19_error_significance | Clinical significance of errors | percentage | down | performance | rating | productivity_quality | worker | Survey response | p. 20 ✓ “Please rate the clinical significance of any errors in the Plain Language Ophthalmology Summary:” |
-| O20_time_correct | Time to correct errors | percentage | down | performance | duration | productivity_time | worker | Survey response categorizing time duration | p. 20 ✓ “How long did it take you to correct any error(s) in the Plain Language Ophthalmology Summary?” |
-| O21_missing_info | Presence of missing pertinent information | percentage | down | performance | error_count | productivity_quality | worker | Survey response | p. 20 ✓ “Was there any information missing from the Plain Language Ophthalmology Summary that you deem pertinent/important to this patient's case?” |
-| O22_missing_significance | Clinical significance of missing content | percentage | down | performance | rating | productivity_quality | worker | Survey response | p. 20 ✓ “Please rate the clinical significance of any missing content in the Plain Language Ophthalmology Summary:” |
-| O23_satisfaction_pls | Satisfaction with PLS | percentage | up | subjective |  | subjective | worker | Survey response on a Likert scale | p. 20 ✓ “How satisfied or unsatisfied were you with the Plain Language Ophthalmology Summary?” |
-| O24_burden | Perceived additional burden of reviewing PLS | percentage | down | subjective |  | subjective | worker | Survey response on a Likert scale | p. 21 ✓ “How much of an additional burden if any was the reading and/or editing of the Plain Language Ophthalmology Summary?” |
-| O25_bert_score | Semantic correspondence (BERTScore F1) | score | up | performance | rating | productivity_quality | output | Objective computational text metric | p. 9 ✓ “BERTScore demonstrated strong semantic correspondence between SONs and their PLSs, with mean scores of 0.85 (SD=0.04) for precision, 0.86 (SD=0.02) for recall, and 0.85 (SD=0.03) for F1.” |
-| O26_sbert | Meaning preservation (SBERT cosine similarity) | score | up | performance | rating | productivity_quality | output | Objective computational text metric | p. 9 ✓ “SBERT yielded a mean score of 0.84 (SD=0.06), indicating that PLS effectively preserved the meaning of the SON.” |
-| O27_bleu | Lexical overlap (BLEU-4) | score | neutral | performance | rating | productivity_quality | output | Objective computational text metric | p. 9 ✓ “lexical overlap measures showed greater divergence between PLSs and their corresponding SONs, with a mean BLEU-4 score of 0.08” |
-| O28_rouge | Lexical overlap (ROUGE-1 F-score) | score | neutral | performance | rating | productivity_quality | output | Objective computational text metric | p. 9 ✓ “and a mean ROUGE-1 F-score of 0.47 (SD=0.11)” |
-| O29_fre | Flesch Reading Ease (FRE) score | score | up | performance | rating | productivity_quality | output | Objective computational readability metric | p. 9 ✓ “The mean FRE score significantly increased from a median of 43.6 ... for SONs to a median of 51.8 ... for PLSs” |
-| O30_fkgl | Flesch-Kincaid Grade Level (FKGL) | grade level | down | performance | rating | productivity_quality | output | Objective computational readability metric | p. 9 ✓ “The FKGL decreased from a median of 11.9 ... for SONs to 10.7 ... for PLSs” |
-| O31_smog | Simple Measure of Gobbledygook (SMOG) Index | index score | down | performance | rating | productivity_quality | output | Objective computational readability metric | p. 9 ✓ “The SMOG Index was unchanged in PLSs (median=13.0, IQR=1.9, range: 9.3 to 20.1) compared to SONs” |
-| O32_overread_errors | Error rate found during independent overread | percentage | down | performance | error_count | productivity_quality | output | Independent ophthalmologist review | p. 10 ✓ “PLS overread error rate was 15% (n=34) with no errors deemed significant enough for severe harm/death.” |
-| O33_word_count | Word count of note | words | neutral | performance | other | other | output | Document text count | p. 10 ✓ “There was a significant difference between SON word count (median 167.0, range: 25-629) and PLS word count (median 246, range: 61-600; p<0.001).” |
+| O1 | Improved understanding of patient's eye health | Percentage of respondents | up | subjective |  | other | worker | Self-reported survey question with classes: Yes; No; I don't know | p. 17 ✓ “Did the note improve your understanding of the patient's eye health?” |
+| O2 | Improved understanding of diagnosis | Likert scale | up | subjective |  | other | worker | Self-reported survey rating: Not at all, Neutral, Moderately, A great deal | p. 17 ✓ “How much did the note improve your understanding of this patient's Ophthalmology diagnosis(es)?” |
+| O3 | Presence of difficult medical terms | Percentage of respondents | down | subjective |  | other | worker | Self-reported survey question with classes: Yes; No; I don’t know | p. 17 ✓ “After reading the entire note, were there any medical terms or concepts in the note that you found difficult to understand?” |
+| O4 | Reduced need to contact ophthalmology team | Likert scale | up | subjective |  | other | worker | Self-reported survey rating: Not at all, Neutral, Moderately, A great deal | p. 17 ✓ “How much did the note reduce your need to contact the consulting Ophthalmology team for clarification?” |
+| O5 | Satisfaction with level of detail | Likert scale | up | subjective |  | secondary_outcome | worker | Self-reported survey rating from Not satisfied at all to Satisfied | p. 17 ✓ “How satisfied or unsatisfied were you with the level of detail provided in the note?” |
+| O6 | Satisfaction with conciseness | Likert scale | up | subjective |  | secondary_outcome | worker | Self-reported survey rating from Not satisfied at all to Satisfied | p. 17 ✓ “How satisfied or unsatisfied were you with the conciseness of the note?” |
+| O7 | Clarity of explanation | Likert scale | up | subjective |  | secondary_outcome | worker | Self-reported survey rating from Not clear at all to Very clear | p. 17 ✓ “How clear or unclear was the explanation of the patient's eye condition in the note?” |
+| O8 | Confidence in answering patient questions | Likert scale | up | subjective |  | secondary_outcome | worker | Self-reported survey rating from Not comfortable to Comfortable | p. 18 ✓ “If the patient were to ask a question about their ophthalmology diagnosis, eye health, or the general plan for ophthalmologic management, how confident would you be in your ability to answer such a question after reading the note?” |
+| O9 | Flesch Reading Ease (FRE) | Score | up | performance | rating | productivity_quality | output | Standardized language metric calculated computationally on the text | p. 9 ✓ “The mean FRE score significantly increased from a median of 43.6 (Interquartile Range (IQR) 19.8, range: -114.9 to 84.9) for SONs to a median of 51.8 (IQR=11.2, range: 17.3 to 70.4) for PLSs, indicating enhanced readability (p<0.001)” |
+| O10 | Flesch-Kincaid Grade Level (FKGL) | Grade level | down | performance | rating | productivity_quality | output | Standardized language metric calculated computationally on the text | p. 9 ✓ “The FKGL decreased from a median of 11.9 (IQR=5.1, range: 4.4 to 77.0) for SONs to 10.7 (IQR=2.3, range: 6.5 to 22.0) for PLSs (p<0.001).” |
+| O11 | Simple Measure of Gobbledygook (SMOG) Index | Index score | down | performance | rating | productivity_quality | output | Standardized language metric calculated computationally on the text | p. 9 ✓ “The SMOG Index was unchanged in PLSs (median=13.0, IQR=1.9, range: 9.3 to 20.1) compared to SONs (median=13.0, IQR=3.6, range: 0.0 to 22.5), but with reduced variability (p=0.57).” |
+| O12 | Word count | Words | neutral | performance | other | other | output | Count of words in the text | p. 10 ✓ “There was a significant difference between SON word count (median 167.0, range: 25-629) and PLS word count (median 246, range: 61-600; p<0.001).” |
 
 ### Estimands
 
 | id | task | arm vs ref | outcome | subgroup | horizon | contrast | estimand type | exhibits | statement | quote |
 |---|---|---|---|---|---|---|---|---|---|---|
-| E1 | T1 | T1 vs C | O1_understanding_health | Full sample |  | ai_vs_no_ai |  | Figure 2 | In Task 1, Arm T1 versus Arm C1 on Improved understanding of patient's eye health, for Full sample | p. 8 ✓ “The PLS+SON group was superior to the SON group for the following questions: 1. “How much did the note improve your understanding of this patient’s Ophthalmology diagnosis(es)?”” |
-| E2 | T1 | T1 vs C | O2_understanding_diagnosis | Full sample |  | ai_vs_no_ai |  | Figure 2 | In Task 1, Arm T1 versus Arm C1 on Improved understanding of ophthalmology diagnosis, for Full sample | p. 8 ✓ “The PLS+SON group was superior to the SON group for the following questions: 1. “How much did the note improve your understanding of this patient’s Ophthalmology diagnosis(es)?”” |
-| E3 | T1 | T1 vs C | O3_difficult_terms | Full sample |  | ai_vs_no_ai |  | Figure 2 | In Task 1, Arm T1 versus Arm C1 on Presence of difficult medical terms or concepts, for Full sample | p. 8 ✓ “The PLS+SON group was superior to the SON group for the following questions:” |
-| E4 | T1 | T1 vs C | O4_reduce_contact | Full sample |  | ai_vs_no_ai |  | Figure 2 | In Task 1, Arm T1 versus Arm C1 on Reduced need to contact ophthalmology team, for Full sample | p. 8 ✓ “The PLS+SON group was superior to the SON group for the following questions:” |
-| E5 | T1 | T1 vs C | O5_satisfaction_detail | Full sample |  | ai_vs_no_ai |  | Figure 2 | In Task 1, Arm T1 versus Arm C1 on Satisfaction with level of detail, for Full sample | p. 8 ✓ “The PLS+SON group was superior to the SON group for the following questions: ... 2. “How satisfied or unsatisfied were you with the level of detail in the note?”” |
-| E6 | T1 | T1 vs C | O6_satisfaction_conciseness | Full sample |  | ai_vs_no_ai |  | Figure 2 | In Task 1, Arm T1 versus Arm C1 on Satisfaction with conciseness, for Full sample | p. 8 ✓ “The PLS+SON group was superior to the SON group for the following questions: ... 3. “How satisfied or unsatisfied were you with the conciseness of the note?”” |
-| E7 | T1 | T1 vs C | O7_clarity_explanation | Full sample |  | ai_vs_no_ai |  | Figure 2 | In Task 1, Arm T1 versus Arm C1 on Clarity of explanation of eye condition, for Full sample | p. 8 ✓ “The PLS+SON group was superior to the SON group for the following questions: ... 4. “How clear or unclear was the explanation of the patient’s eye condition in the note?”” |
-| E8 | T1 | T1 vs C | O8_confidence_answer | Full sample |  | ai_vs_no_ai |  | Figure 2 | In Task 1, Arm T1 versus Arm C1 on Confidence in ability to answer patient questions, for Full sample | p. 8 ✓ “The PLS+SON group was superior to the SON group for the following questions:” |
-| E9 | T1 | T1 vs C | O1_understanding_health | Residents/Fellows |  | ai_vs_no_ai |  |  | In Task 1, Arm T1 versus Arm C1 on Improved understanding of patient's eye health, for Residents/Fellows | p. 8 ✓ “When stratified by role, residents/fellows reported increased comfort in understanding and improved diagnosis comprehension” |
-| E10 | T1 | T1 vs C | O2_understanding_diagnosis | Residents/Fellows |  | ai_vs_no_ai |  |  | In Task 1, Arm T1 versus Arm C1 on Improved understanding of ophthalmology diagnosis, for Residents/Fellows | p. 8 ✓ “When stratified by role, residents/fellows reported increased comfort in understanding and improved diagnosis comprehension” |
-| E11 | T1 | T1 vs C | O5_satisfaction_detail | Attending Physicians |  | ai_vs_no_ai |  |  | In Task 1, Arm T1 versus Arm C1 on Satisfaction with level of detail, for Attending Physicians | p. 8 ✓ “while attending physicians reported higher satisfaction with note detail and clarity of explanation” |
-| E12 | T1 | T1 vs C | O7_clarity_explanation | Attending Physicians |  | ai_vs_no_ai |  |  | In Task 1, Arm T1 versus Arm C1 on Clarity of explanation of eye condition, for Attending Physicians | p. 8 ✓ “while attending physicians reported higher satisfaction with note detail and clarity of explanation” |
-| E13 | T1 | C vs C2 | O1_understanding_health | Comfortable vs Uncomfortable |  | association |  | Table 1 | In Task 1, Arm C1 versus Arm C2 on Improved understanding of patient's eye health, for Comfortable vs Uncomfortable | p. 8 ✓ “In the control group, 91.9% of Comfortable and 65.8% of Uncomfortable respondents reported improved understanding of the patient’s eye health (p=0.001).” |
-| E14 | T1 | T1 vs C2 | O1_understanding_health | Comfortable vs Uncomfortable |  | association |  | Table 1 | In Task 1, Arm T1 versus Arm C2 on Improved understanding of patient's eye health, for Comfortable vs Uncomfortable | p. 8 ✓ “In the SON+PLS group, understanding was 94.2% and 79.8% respectively, with the difference being statistically insignificant (p=0.062).” |
-| E15 | T1 | C vs C2 | O5_satisfaction_detail | Comfortable vs Uncomfortable |  | association |  | Table 1 | In Task 1, Arm C1 versus Arm C2 on Satisfaction with level of detail, for Comfortable vs Uncomfortable | p. 8 ✓ “Significant differences in satisfaction with detail (61.9% Comfortable vs. 27.8% Uncomfortable; p<0.001)” |
-| E16 | T1 | T1 vs C2 | O5_satisfaction_detail | Comfortable vs Uncomfortable |  | association |  | Table 1 | In Task 1, Arm T1 versus Arm C2 on Satisfaction with level of detail, for Comfortable vs Uncomfortable | p. 8 ✓ “gap decreased with PLS addition, rendering the differences non-significant (Detail: 73.1% Comfortable vs. 60.6% Uncomfortable; p=0.070” |
-| E17 | T1 | T1 vs C2 | O3_difficult_terms | Comfortable vs Uncomfortable |  | association |  | Table 1 | In Task 1, Arm T1 versus Arm C2 on Presence of difficult medical terms or concepts, for Comfortable vs Uncomfortable | p. 9 ✓ “The gap in understanding due to unfamiliar terms also decreased in the intervention group but remained significant” |
-| E18 | T1 | C vs C2 | O3_difficult_terms | Comfortable vs Uncomfortable |  | association |  | Table 1 | In Task 1, Arm C1 versus Arm C2 on Presence of difficult medical terms or concepts, for Comfortable vs Uncomfortable | p. 9 ✓ “The gap in understanding due to unfamiliar terms also decreased in the intervention group but remained significant (control: 22.2% vs. 71.8%, p<0.001” |
-| E19 | T1 | T1 vs C | O9_pref_understand | Full sample |  | ai_vs_no_ai |  | Figure 3 | In Task 1, Arm T1 versus Arm C1 on Preference for version easier to understand, for Full sample | p. 8 ✓ “The intervention group was asked three additional questions directly comparing the PLS to the SON” |
-| E20 | T1 | T1 vs C | O10_pref_guidance | Full sample |  | ai_vs_no_ai |  | Figure 3 | In Task 1, Arm T1 versus Arm C1 on Preference for version providing clearer guidance, for Full sample | p. 8 ✓ “The intervention group was asked three additional questions directly comparing the PLS to the SON” |
-| E21 | T1 | T1 vs C | O11_pref_overall | Full sample |  | ai_vs_no_ai |  | Figure 3 | In Task 1, Arm T1 versus Arm C1 on Overall preference for note type, for Full sample | p. 8 ✓ “The intervention group was asked three additional questions directly comparing the PLS to the SON” |
-| E22 | T1 | T1 vs C2 | O9_pref_understand | Comfortable vs Uncomfortable |  | association |  | Table 1 | In Task 1, Arm T1 versus Arm C2 on Preference for version easier to understand, for Comfortable vs Uncomfortable | p. 9 ✓ “Uncomfortable respondents showed a stronger preference for PLS over SON than Comfortable respondents (PLS a great deal: 75.6% Uncomfortable vs. 50.0% Comfortable; p=0.019).” |
-| E23 | T2 | T2 vs C2 | O12_accuracy_findings | Full sample |  | other |  | Table 2 | In Task 2, Arm T2 versus Arm C2 on Accuracy reflecting findings and diagnosis, for Full sample | p. 9 ✓ “489 surveys (n=583; 84% response rate) were completed by ophthalmologists” |
-| E24 | T2 | T2 vs C2 | O13_accuracy_plan | Full sample |  | other |  | Table 2 | In Task 2, Arm T2 versus Arm C2 on Accuracy reflecting treatment plan, for Full sample | p. 9 ✓ “489 surveys (n=583; 84% response rate) were completed by ophthalmologists” |
-| E25 | T2 | T2 vs C2 | O14_time_read_edit | Full sample |  | other |  | Table 2 | In Task 2, Arm T2 versus Arm C2 on Time taken to read and edit PLS, for Full sample | p. 9 ✓ “489 surveys (n=583; 84% response rate) were completed by ophthalmologists” |
-| E26 | T2 | T2 vs C2 | O15_errors_present | Full sample |  | other |  | Table 2 | In Task 2, Arm T2 versus Arm C2 on Presence of errors in PLS, for Full sample | p. 9 ✓ “489 surveys (n=583; 84% response rate) were completed by ophthalmologists” |
-| E27 | T2 | T2 vs C2 | O16_error_components | Full sample |  | other |  | Table 2 | In Task 2, Arm T2 versus Arm C2 on Components of PLS containing errors, for Full sample | p. 9 ✓ “489 surveys (n=583; 84% response rate) were completed by ophthalmologists” |
-| E28 | T2 | T2 vs C2 | O17_harm_likelihood | Full sample |  | other |  | Table 2 | In Task 2, Arm T2 versus Arm C2 on Likelihood of harm from errors, for Full sample | p. 9 ✓ “489 surveys (n=583; 84% response rate) were completed by ophthalmologists” |
-| E29 | T2 | T2 vs C2 | O18_harm_extent | Full sample |  | other |  | Table 2 | In Task 2, Arm T2 versus Arm C2 on Extent of possible harm from errors, for Full sample | p. 9 ✓ “489 surveys (n=583; 84% response rate) were completed by ophthalmologists” |
-| E30 | T2 | T2 vs C2 | O19_error_significance | Full sample |  | other |  | Table 2 | In Task 2, Arm T2 versus Arm C2 on Clinical significance of errors, for Full sample | p. 9 ✓ “489 surveys (n=583; 84% response rate) were completed by ophthalmologists” |
-| E31 | T2 | T2 vs C2 | O20_time_correct | Full sample |  | other |  | Table 2 | In Task 2, Arm T2 versus Arm C2 on Time to correct errors, for Full sample | p. 9 ✓ “489 surveys (n=583; 84% response rate) were completed by ophthalmologists” |
-| E32 | T2 | T2 vs C2 | O21_missing_info | Full sample |  | other |  | Table 2 | In Task 2, Arm T2 versus Arm C2 on Presence of missing pertinent information, for Full sample | p. 9 ✓ “489 surveys (n=583; 84% response rate) were completed by ophthalmologists” |
-| E33 | T2 | T2 vs C2 | O22_missing_significance | Full sample |  | other |  | Table 2 | In Task 2, Arm T2 versus Arm C2 on Clinical significance of missing content, for Full sample | p. 9 ✓ “489 surveys (n=583; 84% response rate) were completed by ophthalmologists” |
-| E34 | T2 | T2 vs C2 | O23_satisfaction_pls | Resident/Fellow vs Attending Physician |  | association |  | Table 2 | In Task 2, Arm T2 versus Arm C2 on Satisfaction with PLS, for Resident/Fellow vs Attending Physician | p. 9 ✓ “Most respondents were ‘very satisfied’ with the PLS (attending physicians: 82.8%, trainees: 72.7%; p=0.001)” |
-| E35 | T2 | T2 vs C2 | O24_burden | Resident/Fellow vs Attending Physician |  | association |  | Table 2 | In Task 2, Arm T2 versus Arm C2 on Perceived additional burden of reviewing PLS, for Resident/Fellow vs Attending Physician | p. 9 ✓ “There was a significant difference in the burden rating by attending physicians compared to trainees, with 26.9% (n=36) of attending physicians reporting ‘a great deal’ of burden compared to 2.5% (n=9) of trainees (p<0.001).” |
-| E36 | T2 | T2 vs C2 | O16_error_components | Resident/Fellow vs Attending Physician |  | association |  | Table 2 | In Task 2, Arm T2 versus Arm C2 on Components of PLS containing errors, for Resident/Fellow vs Attending Physician | p. 9 ✓ “There was a significant difference in the proportion of attending physicians who reported an error in the examination findings (7.5%; n=10) compared to the proportion of trainees who reported an examination finding error (2.5%; n=9) (p=0.012).” |
-| E37 | T2 | T2 vs C2 | O20_time_correct | Resident/Fellow vs Attending Physician |  | association |  | Table 2 | In Task 2, Arm T2 versus Arm C2 on Time to correct errors, for Resident/Fellow vs Attending Physician | p. 10 ✓ “There was a significant difference in the error correction time between attending physicians vs. trainees, with 92.6% (n=88) of trainees reporting errors taking <1 minute to correct compared to 54.8% (n=17) of attending physicians (p<0.001).” |
-| E38 | T3 | T3 vs C2 | O25_bert_score | Full sample |  | other |  |  | In Task 3, Arm T3 versus Arm C2 on Semantic correspondence (BERTScore F1), for Full sample | p. 9 ✓ “BERTScore demonstrated strong semantic correspondence between SONs and their PLSs, with mean scores of 0.85” |
-| E39 | T3 | T3 vs C2 | O26_sbert | Full sample |  | other |  |  | In Task 3, Arm T3 versus Arm C2 on Meaning preservation (SBERT cosine similarity), for Full sample | p. 9 ✓ “SBERT yielded a mean score of 0.84” |
-| E40 | T3 | T3 vs C2 | O27_bleu | Full sample |  | other |  |  | In Task 3, Arm T3 versus Arm C2 on Lexical overlap (BLEU-4), for Full sample | p. 9 ✓ “lexical overlap measures showed greater divergence between PLSs and their corresponding SONs, with a mean BLEU-4 score of 0.08” |
-| E41 | T3 | T3 vs C2 | O28_rouge | Full sample |  | other |  |  | In Task 3, Arm T3 versus Arm C2 on Lexical overlap (ROUGE-1 F-score), for Full sample | p. 9 ✓ “and a mean ROUGE-1 F-score of 0.47 (SD=0.11)” |
-| E42 | T3 | T3 vs C3 | O29_fre | Full sample |  | ai_vs_no_ai |  |  | In Task 3, Arm T3 versus Arm C3 on Flesch Reading Ease (FRE) score, for Full sample | p. 9 ✓ “The mean FRE score significantly increased from a median of 43.6 ... for SONs to a median of 51.8 ... for PLSs” |
-| E43 | T3 | T3 vs C3 | O30_fkgl | Full sample |  | ai_vs_no_ai |  |  | In Task 3, Arm T3 versus Arm C3 on Flesch-Kincaid Grade Level (FKGL), for Full sample | p. 9 ✓ “The FKGL decreased from a median of 11.9 ... for SONs to 10.7 ... for PLSs” |
-| E44 | T3 | T3 vs C3 | O31_smog | Full sample |  | ai_vs_no_ai |  |  | In Task 3, Arm T3 versus Arm C3 on Simple Measure of Gobbledygook (SMOG) Index, for Full sample | p. 9 ✓ “The SMOG Index was unchanged in PLSs (median=13.0, IQR=1.9, range: 9.3 to 20.1) compared to SONs” |
-| E45 | T3 | T3 vs C3 | O33_word_count | Full sample |  | ai_vs_no_ai |  |  | In Task 3, Arm T3 versus Arm C3 on Word count of note, for Full sample | p. 10 ✓ “There was a significant difference between SON word count (median 167.0, range: 25-629) and PLS word count (median 246, range: 61-600; p<0.001).” |
-| E46 | T4 | T4 vs C2 | O32_overread_errors | Full sample |  | other |  |  | In Task 4, Arm T4 versus Arm C2 on Error rate found during independent overread, for Full sample | p. 10 ✓ “PLS overread error rate was 15% (n=34) with no errors deemed significant enough for severe harm/death.” |
+| E_O1_Full | T1 | T1 vs C | O1 | Full sample |  | ai_vs_no_ai |  | Figure 2 | In Non-Ophthalmology Provider Survey, Intervention (SON + PLS) versus Control (SON only) on Improved understanding of patient's eye health, for full sample | p. 15 ✓ “Figure 2. Non-ophthalmologist survey responses stratified by control and intervention.” |
+| E_O1_Comf | T1 | T1 vs C | O1 | Comfortable |  | ai_vs_no_ai |  | Table 1 | In Non-Ophthalmology Provider Survey, Intervention (SON + PLS) versus Control (SON only) on Improved understanding of patient's eye health, for Comfortable subgroup | p. 8 ✓ “Responses were stratified into Comfortable (Comfortable and Somewhat Comfortable) and Uncomfortable (Uncomfortable and Somewhat Uncomfortable) groups based on baseline comfort” |
+| E_O1_Uncomf | T1 | T1 vs C | O1 | Uncomfortable |  | ai_vs_no_ai |  | Table 1 | In Non-Ophthalmology Provider Survey, Intervention (SON + PLS) versus Control (SON only) on Improved understanding of patient's eye health, for Uncomfortable subgroup | p. 8 ✓ “In the SON+PLS group, understanding was 94.2% and 79.8% respectively, with the difference being statistically insignificant (p=0.062).” |
+| E_O1_Int | T1 | T1 vs C | O1 | Comfortable vs Uncomfortable |  | interaction |  |  | In Non-Ophthalmology Provider Survey, Intervention (SON + PLS) versus Control (SON only) on Improved understanding of patient's eye health, comparing Comfortable to Uncomfortable subgroups | p. 3 ✓ “The addition of a PLS narrowed comprehension gaps between providers who were comfortable and uncomfortable with ophthalmology terminology at baseline (intergroup difference p<0.001 to p>0.05).” |
+| E_O2_Full | T1 | T1 vs C | O2 | Full sample |  | ai_vs_no_ai |  | Figure 2 | In Non-Ophthalmology Provider Survey, Intervention (SON + PLS) versus Control (SON only) on Improved understanding of diagnosis, for full sample | p. 8 ✓ “The PLS+SON group was superior to the SON group for the following questions: 1. “How much did the note improve your understanding of this patient’s Ophthalmology diagnosis(es)?” (33% vs. 24% “a great deal”; p=0.012)” |
+| E_O2_Comf | T1 | T1 vs C | O2 | Comfortable |  | ai_vs_no_ai |  | Table 1 | In Non-Ophthalmology Provider Survey, Intervention (SON + PLS) versus Control (SON only) on Improved understanding of diagnosis, for Comfortable subgroup | p. 17 ✓ “Table 1. Comparison Between Intervention and Control Groups Stratified by Comfort with Ophthalmology Notes” |
+| E_O2_Uncomf | T1 | T1 vs C | O2 | Uncomfortable |  | ai_vs_no_ai |  | Table 1 | In Non-Ophthalmology Provider Survey, Intervention (SON + PLS) versus Control (SON only) on Improved understanding of diagnosis, for Uncomfortable subgroup | p. 8 ✓ “In the control group, 91.9% of Comfortable and 65.8% of Uncomfortable respondents reported improved understanding of the patient’s eye health (p=0.001).” |
+| E_O2_Res | T1 | T1 vs C | O2 | Resident/Fellow |  | ai_vs_no_ai |  |  | In Non-Ophthalmology Provider Survey, Intervention (SON + PLS) versus Control (SON only) on Improved understanding of diagnosis, for Resident/Fellow subgroup | p. 8 ✓ “When stratified by role, residents/fellows reported increased comfort in understanding and improved diagnosis comprehension (p=0.007 and p=0.047 respectively)” |
+| E_O3_Full | T1 | T1 vs C | O3 | Full sample |  | ai_vs_no_ai |  | Figure 2 | In Non-Ophthalmology Provider Survey, Intervention (SON + PLS) versus Control (SON only) on Presence of difficult medical terms, for full sample | p. 3 ✓ “Non-ophthalmology providers reported enhanced diagnostic understanding (p=0.012), increased note detail satisfaction (p<0.001), and improved explanation clarity (p<0.001)” |
+| E_O3_Comf | T1 | T1 vs C | O3 | Comfortable |  | ai_vs_no_ai |  | Table 1 | In Non-Ophthalmology Provider Survey, Intervention (SON + PLS) versus Control (SON only) on Presence of difficult medical terms, for Comfortable subgroup | p. 9 ✓ “The gap in understanding due to unfamiliar terms also decreased in the intervention group but remained significant (control: 22.2% vs. 71.8%, p<0.001; intervention: 19.2% vs. 47.4%, p=0.002).” |
+| E_O3_Uncomf | T1 | T1 vs C | O3 | Uncomfortable |  | ai_vs_no_ai |  | Table 1 | In Non-Ophthalmology Provider Survey, Intervention (SON + PLS) versus Control (SON only) on Presence of difficult medical terms, for Uncomfortable subgroup | p. 9 ✓ “Uncomfortable respondents showed a stronger preference for PLS over SON than Comfortable respondents (PLS a great deal: 75.6% Uncomfortable vs. 50.0% Comfortable; p=0.019).” |
+| E_O3_Int | T1 | T1 vs C | O3 | Comfortable vs Uncomfortable |  | interaction |  |  | In Non-Ophthalmology Provider Survey, Intervention (SON + PLS) versus Control (SON only) on Presence of difficult medical terms, comparing Comfortable to Uncomfortable subgroups | p. 9 ✓ “The gap in understanding due to unfamiliar terms also decreased in the intervention group but remained significant (control: 22.2% vs. 71.8%, p<0.001; intervention: 19.2% vs. 47.4%, p=0.002).” |
+| E_O4_Full | T1 | T1 vs C | O4 | Full sample |  | ai_vs_no_ai |  | Figure 2 | In Non-Ophthalmology Provider Survey, Intervention (SON + PLS) versus Control (SON only) on Reduced need to contact ophthalmology team, for full sample | p. 8 ✓ “Significant differences between the control and intervention groups were noted in baseline comfort with understanding ophthalmology notes and the impact of ophthalmology terminology” |
+| E_O4_Comf | T1 | T1 vs C | O4 | Comfortable |  | ai_vs_no_ai |  | Table 1 | In Non-Ophthalmology Provider Survey, Intervention (SON + PLS) versus Control (SON only) on Reduced need to contact ophthalmology team, for Comfortable subgroup | p. 5 ✓ “The single inclusion criterion was patient evaluation by an ophthalmologist in the Mayo Clinic Department of Ophthalmology in Rochester, Minnesota between February 1, 2024 and May 31, 2024.” |
+| E_O4_Uncomf | T1 | T1 vs C | O4 | Uncomfortable |  | ai_vs_no_ai |  | Table 1 | In Non-Ophthalmology Provider Survey, Intervention (SON + PLS) versus Control (SON only) on Reduced need to contact ophthalmology team, for Uncomfortable subgroup | p. 6 ✓ “ophthalmology providers if the patient was seen in the outpatient setting, and 2) Procedure-only patient encounters” |
+| E_O5_Full | T1 | T1 vs C | O5 | Full sample |  | ai_vs_no_ai |  | Figure 2 | In Non-Ophthalmology Provider Survey, Intervention (SON + PLS) versus Control (SON only) on Satisfaction with level of detail, for full sample | p. 8 ✓ ““How satisfied or unsatisfied were you with the level of detail in the note?” (64% vs. 42% “satisfied”; p<0.001)” |
+| E_O5_Comf | T1 | T1 vs C | O5 | Comfortable |  | ai_vs_no_ai |  | Table 1 | In Non-Ophthalmology Provider Survey, Intervention (SON + PLS) versus Control (SON only) on Satisfaction with level of detail, for Comfortable subgroup | p. 8 ✓ “Significant differences in satisfaction with detail (61.9% Comfortable vs. 27.8% Uncomfortable; p<0.001) ... were observed in the control group” |
+| E_O5_Uncomf | T1 | T1 vs C | O5 | Uncomfortable |  | ai_vs_no_ai |  | Table 1 | In Non-Ophthalmology Provider Survey, Intervention (SON + PLS) versus Control (SON only) on Satisfaction with level of detail, for Uncomfortable subgroup | p. 8 ✓ “but the gap decreased with PLS addition, rendering the differences non-significant (Detail: 73.1% Comfortable vs. 60.6% Uncomfortable; p=0.070” |
+| E_O5_Att | T1 | T1 vs C | O5 | Attending Physician |  | ai_vs_no_ai |  |  | In Non-Ophthalmology Provider Survey, Intervention (SON + PLS) versus Control (SON only) on Satisfaction with level of detail, for Attending Physician subgroup | p. 8 ✓ “while attending physicians reported higher satisfaction with note detail and clarity of explanation (Supplementary Table 4; p=0.025 and p=0.022 respectively).” |
+| E_O5_Int | T1 | T1 vs C | O5 | Comfortable vs Uncomfortable |  | interaction |  |  | In Non-Ophthalmology Provider Survey, Intervention (SON + PLS) versus Control (SON only) on Satisfaction with level of detail, comparing Comfortable to Uncomfortable subgroups | p. 8 ✓ “Significant differences in satisfaction with detail ... were observed in the control group, but the gap decreased with PLS addition” |
+| E_O6_Full | T1 | T1 vs C | O6 | Full sample |  | ai_vs_no_ai |  | Figure 2 | In Non-Ophthalmology Provider Survey, Intervention (SON + PLS) versus Control (SON only) on Satisfaction with conciseness, for full sample | p. 8 ✓ ““How satisfied or unsatisfied were you with the conciseness of the note?” (71% vs. 58% “satisfied”; p=0.027)” |
+| E_O6_Comf | T1 | T1 vs C | O6 | Comfortable |  | ai_vs_no_ai |  | Table 1 | In Non-Ophthalmology Provider Survey, Intervention (SON + PLS) versus Control (SON only) on Satisfaction with conciseness, for Comfortable subgroup | p. 5 ✓ “Patient encounters were randomized to either the control or intervention arm following note completion to reduce bias.” |
+| E_O6_Uncomf | T1 | T1 vs C | O6 | Uncomfortable |  | ai_vs_no_ai |  | Table 1 | In Non-Ophthalmology Provider Survey, Intervention (SON + PLS) versus Control (SON only) on Satisfaction with conciseness, for Uncomfortable subgroup | p. 5 ✓ “Three randomization schedules were utilized for different encounter types based on their location (inpatient, established outpatient, new outpatient consult) each with a block size of six.” |
+| E_O7_Full | T1 | T1 vs C | O7 | Full sample |  | ai_vs_no_ai |  | Figure 2 | In Non-Ophthalmology Provider Survey, Intervention (SON + PLS) versus Control (SON only) on Clarity of explanation, for full sample | p. 8 ✓ ““How clear or unclear was the explanation of the patient’s eye condition in the note?” (63% vs. 40%; “very clear”; p<0.001)” |
+| E_O7_Comf | T1 | T1 vs C | O7 | Comfortable |  | ai_vs_no_ai |  | Table 1 | In Non-Ophthalmology Provider Survey, Intervention (SON + PLS) versus Control (SON only) on Clarity of explanation, for Comfortable subgroup | p. 5 ✓ “The primary endpoints were 1) Survey data from non-ophthalmology providers regarding clarity and readability of SON vs. SON with PLS” |
+| E_O7_Uncomf | T1 | T1 vs C | O7 | Uncomfortable |  | ai_vs_no_ai |  | Table 1 | In Non-Ophthalmology Provider Survey, Intervention (SON + PLS) versus Control (SON only) on Clarity of explanation, for Uncomfortable subgroup | p. 5 ✓ “2) Survey data from ophthalmologists regarding accuracy, time burden, and perception of PLSs” |
+| E_O7_Att | T1 | T1 vs C | O7 | Attending Physician |  | ai_vs_no_ai |  |  | In Non-Ophthalmology Provider Survey, Intervention (SON + PLS) versus Control (SON only) on Clarity of explanation, for Attending Physician subgroup | p. 8 ✓ “while attending physicians reported higher satisfaction with note detail and clarity of explanation (Supplementary Table 4; p=0.025 and p=0.022 respectively).” |
+| E_O7_Int | T1 | T1 vs C | O7 | Comfortable vs Uncomfortable |  | interaction |  |  | In Non-Ophthalmology Provider Survey, Intervention (SON + PLS) versus Control (SON only) on Clarity of explanation, comparing Comfortable to Uncomfortable subgroups | p. 8 ✗ “but the gap decreased with PLS addition, rendering the differences non-significant (Detail: ... p=0.070, Clarity: 67.3% Comfortable vs. 62.6% Uncomfortable; p=0.101).” |
+| E_O8_Full | T1 | T1 vs C | O8 | Full sample |  | ai_vs_no_ai |  | Figure 2 | In Non-Ophthalmology Provider Survey, Intervention (SON + PLS) versus Control (SON only) on Confidence in answering patient questions, for full sample | p. 8 ✓ “A total of 362 responses were collected (Supplementary Table 3).” |
+| E_O8_Comf | T1 | T1 vs C | O8 | Comfortable |  | ai_vs_no_ai |  | Table 1 | In Non-Ophthalmology Provider Survey, Intervention (SON + PLS) versus Control (SON only) on Confidence in answering patient questions, for Comfortable subgroup | p. 8 ✓ “The survey response rate was 32.8% and 34.7% for the intervention and control groups respectively.” |
+| E_O8_Uncomf | T1 | T1 vs C | O8 | Uncomfortable |  | ai_vs_no_ai |  | Table 1 | In Non-Ophthalmology Provider Survey, Intervention (SON + PLS) versus Control (SON only) on Confidence in answering patient questions, for Uncomfortable subgroup | p. 8 ✓ “There were no significant differences between the control and intervention groups in specialty participation, role, and how often providers reviewed ophthalmology notes” |
+| E_O8_Res | T1 | T1 vs C | O8 | Resident/Fellow |  | ai_vs_no_ai |  |  | In Non-Ophthalmology Provider Survey, Intervention (SON + PLS) versus Control (SON only) on Confidence in answering patient questions, for Resident/Fellow subgroup | p. 8 ✓ “When stratified by role, residents/fellows reported increased comfort in understanding and improved diagnosis comprehension (p=0.007 and p=0.047 respectively)” |
+| E_O9 | T2 | T2 vs C2 | O9 | Full sample |  | ai_vs_no_ai |  |  | In Semantic and Lexical Evaluation, Plain Language Summaries (PLSs) versus Standard Ophthalmology Notes (SONs) on Flesch Reading Ease (FRE), for full sample | p. 9 ✓ “The mean FRE score significantly increased from a median of 43.6 (Interquartile Range (IQR) 19.8, range: -114.9 to 84.9) for SONs to a median of 51.8 (IQR=11.2, range: 17.3 to 70.4) for PLSs, indicating enhanced readability (p<0.001)” |
+| E_O10 | T2 | T2 vs C2 | O10 | Full sample |  | ai_vs_no_ai |  |  | In Semantic and Lexical Evaluation, Plain Language Summaries (PLSs) versus Standard Ophthalmology Notes (SONs) on Flesch-Kincaid Grade Level (FKGL), for full sample | p. 9 ✓ “The FKGL decreased from a median of 11.9 (IQR=5.1, range: 4.4 to 77.0) for SONs to 10.7 (IQR=2.3, range: 6.5 to 22.0) for PLSs (p<0.001).” |
+| E_O11 | T2 | T2 vs C2 | O11 | Full sample |  | ai_vs_no_ai |  |  | In Semantic and Lexical Evaluation, Plain Language Summaries (PLSs) versus Standard Ophthalmology Notes (SONs) on Simple Measure of Gobbledygook (SMOG) Index, for full sample | p. 9 ✓ “The SMOG Index was unchanged in PLSs (median=13.0, IQR=1.9, range: 9.3 to 20.1) compared to SONs (median=13.0, IQR=3.6, range: 0.0 to 22.5), but with reduced variability (p=0.57).” |
+| E_O12 | T2 | T2 vs C2 | O12 | Full sample |  | ai_vs_no_ai |  |  | In Semantic and Lexical Evaluation, Plain Language Summaries (PLSs) versus Standard Ophthalmology Notes (SONs) on Word count, for full sample | p. 10 ✓ “There was a significant difference between SON word count (median 167.0, range: 25-629) and PLS word count (median 246, range: 61-600; p<0.001).” |
 
 ## b. The exhibits as printed
 
-### Table 1 (p. 17) — Comparison Between Intervention and Control Groups Stratified by Comfort with Ophthalmology Notes
+### Table 1 (p. 17) — Table 1. Comparison Between Intervention and Control Groups Stratified by Comfort with Ophthalmology Notes
 
 Cells found on the page: 60/60 (table_cells).
 
-|  | Comfortable (N=63) | Uncomfortable (N=79) | p value | Comfortable (N=52) | Uncomfortable (N=99) | p value |
+|  | Control Comfortable (N=63) | Control Uncomfortable (N=79) | Control p value | Intervention Comfortable (N=52) | Intervention Uncomfortable (N=99) | Intervention p value |
 |---|---|---|---|---|---|---|
 | Did the note improve your understanding of the patient's eye health? |  |  | 0.001 |  |  | 0.062 |
 | Missing (N) | 1 | 0 |  |  |  |  |
@@ -161,7 +125,7 @@ Cells found on the page: 60/60 (table_cells).
 | Somewhat clear | 22 (34.9%) | 27 (34.2%) |  | 11 (21.2%) | 15 (15.2%) |  |
 | Very clear | 35 (55.6%) | 22 (27.8%) |  | 35 (67.3%) | 62 (62.6%) |  |
 | If the patient were to ask a question about their ophthalmology diagnosis, eye health, or the general plan for ophthalmologic management, how confident would you be in your ability to answer such a question after reading the note? |  |  | <0.001 |  |  | 0.001 |
-| Missing (N) |  |  |  | 0 | 1 |  |
+| Missing (N) | 0 | 1 |  |  |  |  |
 | Not comfortable | 0 (0.0%) | 13 (16.5%) |  | 0 (0.0%) | 10 (10.2%) |  |
 | Somewhat uncomfortable | 3 (4.8%) | 19 (24.1%) |  | 1 (1.9%) | 12 (12.2%) |  |
 | Neutral | 3 (4.8%) | 10 (12.7%) |  | 2 (3.8%) | 9 (9.2%) |  |
@@ -190,7 +154,7 @@ Cells found on the page: 60/60 (table_cells).
 | Plain Language Summary, somewhat |  |  |  | 12 (24.5%) | 16 (17.8%) |  |
 | Plain Language Summary, a great deal |  |  |  | 25 (51.0%) | 64 (71.1%) |  |
 
-### Table 2 (p. 19) — Comparison Between Intervention and Control Groups Stratified by Role
+### Table 2 (p. 19) — Table 2. Comparison Between Intervention and Control Groups Stratified by Role
 
 Cells found on the page: 60/60 (table_cells).
 
@@ -224,8 +188,8 @@ Cells found on the page: 60/60 (table_cells).
 | Explanation of patient’s overall eye health | 16 (3.3%) | 9 (2.5%) | 7 (5.2%) | 0.136 |
 | Other | 19 (3.9%) | 14 (3.9%) | 5 (3.7%) | 0.914 |
 | N/A | 0 (0%) | 0 (0%) | 0 (%) |  |
-| What was the likelihood of harm from the error(s) noted? |  |  |  | <0.001 |
-| Low risk | 104 (83.9%) | 86 (91.5%) | 18 (60.0%) |  |
+| What was the likelihood of harm from the error(s) noted? |  |  |  |  |
+| Low risk | 104 (83.9%) | 86 (91.5%) | 18 (60.0%) | <0.001 |
 | Medium risk | 6 (4.8%) | 3 (3.2%) | 3 (10.0%) |  |
 | High risk | 2 (1.6%) | 0 (0.0%) | 2 (6.7%) |  |
 | N/A | 12 (9.7%) | 5 (5.3%) | 7 (23.3%) |  |
@@ -264,440 +228,338 @@ Cells found on the page: 60/60 (table_cells).
 | A little | 55 (11.2%) | 35 (9.9%) | 20 (14.9%) |  |
 | A great deal | 45 (9.2%) | 9 (2.5%) | 36 (26.9%) |  |
 
-### Figure 1 (p. 14) — Study workflow for patient inclusion and exclusion, patient randomization, and control and intervention arm notes.
+### Figure 1 (p. 14) — Figure 1. Study workflow for patient inclusion and exclusion, patient randomization, and control and intervention arm notes.
 
-Figure contains no printed numbers in the parsed text layer.
 
-### Figure 2 (p. 15) — Non-ophthalmologist survey responses stratified by control and intervention.
 
-Figure contains no printed numbers in the parsed text layer.
+### Figure 2 (p. 15) — Figure 2. Non-ophthalmologist survey responses stratified by control and intervention.
 
-### Figure 3 (p. 16) — Intervention arm non-ophthalmologist survey responses comparing reader opinion of Standard Ophthalmology Note (SON) to Plain Language Summary (PLS).
 
-Figure contains no printed numbers in the parsed text layer.
+
+### Figure 3 (p. 16) — Figure 3. Intervention arm non-ophthalmologist survey responses comparing reader opinion of Standard Ophthalmology Note (SON) to Plain Language Summary (PLS).
+
+
 
 ### Numbers stated in the text
 
-- p. 3 ✓ “85% of non-ophthalmology providers (n=362, 33% response rate) preferred the PLS to SON.” — Preference rate and response data for non-ophthalmology providers.
-- p. 3 ✓ “Non-ophthalmology providers reported enhanced diagnostic understanding (p=0.012), increased note detail satisfaction (p<0.001), and improved explanation clarity (p<0.001) for notes containing a PLS.” — Significance of improvements in understanding, detail satisfaction, and explanation clarity.
-- p. 3 ✓ “The addition of a PLS narrowed comprehension gaps between providers who were comfortable and uncomfortable with ophthalmology terminology at baseline (intergroup difference p<0.001 to p>0.05).” — Significance of reduction in comprehension gaps with PLS.
-- p. 4 ✓ “Ophthalmologists (n=489, 84% response rate) reported high PLS accuracy (90% "a great deal") with minimal review time burden (94.9% ≤    1 minute).” — Ophthalmologist response rate, accuracy perception, and review time.
-- p. 4 ✓ “PLS error rate on initial ophthalmologist review and editing was 26%, and 15% on independent ophthalmologist over-read of edited PLSs.” — Error rates of PLS during initial review and independent over-read.
-- p. 4 ✓ “84.9% of identified errors were deemed low risk for patient harm and 0% had a risk of severe harm/death.” — Risk level of identified errors in PLSs.
-- p. 5 ✓ “This was a prospective, randomized controlled trial with two arms: a control arm with the ophthalmologist’s standard patient note (Standard Ophthalmology Note (SON)) only, and an intervention arm in which patient notes included a PLS appended to the end of the SON (Figure 1).” — Study design indicating number of arms.
-- p. 5 ✓ “Three randomization schedules were utilized for different encounter types based on their location (inpatient, established outpatient, new outpatient consult) each with a block size of six.” — Number of randomization schedules and block size used.
-- p. 5 ✓ “The single inclusion criterion was patient evaluation by an ophthalmologist in the Mayo Clinic Department of Ophthalmology in Rochester, Minnesota between February 1, 2024 and May 31, 2024.” — Timeframe for patient inclusion.
-- p. 6 ✓ “To ensure that protected health information was secure and to mitigate costs, Mixtral 8x7B (Mistral AI; Paris, France) was run locally on an encrypted 2021 Macbook Pro (M1 Max; 64GB).” — Hardware and model specifications used for generating summaries.
-- p. 7 ✓ “Using Cochran’s formula and based on a confidence level of 95%, a margin of error of 5% and an estimated population size of 5,000 non-ophthalmology providers at the Mayo Clinic in Rochester, Minnesota, the ideal sample size was determined to be 357 participants.” — Sample size calculation parameters and result.
-- p. 8 ✓ “A total of 362 responses were collected (Supplementary Table 3).” — Total number of non-ophthalmology provider survey responses.
-- p. 8 ✓ “The intervention group (PLS + SON) consisted of 177 responses (48.9%), while the control group (SON only) had 185 responses (51.1%).” — Number and percentage of responses in intervention and control groups.
-- p. 8 ✓ “The survey response rate was 32.8% and 34.7% for the intervention and control groups respectively.” — Response rates for the two study arms.
-- p. 8 ✓ “Significant differences between the control and intervention groups were noted in baseline comfort with understanding ophthalmology notes and the impact of ophthalmology terminology on understanding of ophthalmology notes (Figure 2; p=0.04, p=0.03 respectively).” — P-values for baseline comfort and terminology impact differences.
-- p. 8 ✓ “When stratified by role, residents/fellows reported increased comfort in understanding and improved diagnosis comprehension (p=0.007 and p=0.047 respectively), while attending physicians reported higher satisfaction with note detail and clarity of explanation (Supplementary Table 4; p=0.025 and p=0.022 respectively).” — P-values for improvements stratified by provider role.
-- p. 8 ✓ “For the question “Which version provided clearer guidance regarding the patient’s treatment plan?”  85% preferred the PLS.” — Percentage preferring PLS for clearer treatment plan guidance.
-- p. 8 ✓ “For “Which version did you find easier to understand?” 88% preferred the PLS.” — Percentage finding PLS easier to understand.
-- p. 8 ✓ “Finally, when asked “Considering all aspects of your clinical practice, which type of note do you prefer?” 85% preferred the PLS over the SON.” — Overall preference rate for PLS.
-- p. 8 ✓ “In the control group, 91.9% of Comfortable and 65.8% of Uncomfortable respondents reported improved understanding of the patient’s eye health (p=0.001).” — Control group rates of improved understanding by comfort level.
-- p. 8 ✓ “In the SON+PLS group, understanding was 94.2% and 79.8% respectively, with the difference being statistically insignificant (p=0.062).” — Intervention group rates of improved understanding by comfort level.
-- p. 9 ✓ “The gap in understanding due to unfamiliar terms also decreased in the intervention group but remained significant (control: 22.2% vs. 71.8%, p<0.001; intervention: 19.2% vs. 47.4%, p=0.002).” — Rates of difficulty with unfamiliar terms by group.
-- p. 9 ✓ “Uncomfortable respondents showed a stronger preference for PLS over SON than Comfortable respondents (PLS a great deal: 75.6% Uncomfortable vs. 50.0% Comfortable; p=0.019).” — Preference for PLS between uncomfortable and comfortable respondents.
-- p. 9 ✓ “BERTScore demonstrated strong semantic correspondence between SONs and their PLSs, with mean scores of 0.85 (SD=0.04) for precision, 0.86 (SD=0.02) for recall, and 0.85 (SD=0.03) for F1.” — Semantic correspondence metrics between PLSs and SONs.
-- p. 9 ✓ “SBERT yielded a mean score of 0.84 (SD=0.06), indicating that PLS effectively preserved the meaning of the SON.” — SBERT score for meaning preservation.
-- p. 9 ✓ “Conversely, lexical overlap measures showed greater divergence between PLSs and their corresponding SONs, with a mean BLEU-4 score of 0.08 (SD=0.07) and a mean ROUGE-1 F-score of 0.47 (SD=0.11) (Supplementary Figure 6, Supplementary Table 5).” — Lexical overlap scores.
-- p. 9 ✓ “The mean FRE score significantly increased from a median of 43.6 (Interquartile Range (IQR) 19.8, range: -114.9 to 84.9) for SONs to a median of 51.8 (IQR=11.2, range: 17.3 to 70.4) for PLSs, indicating enhanced readability (p<0.001) (Supplementary Table 6).” — Changes in Flesch Reading Ease score.
-- p. 9 ✓ “The FKGL decreased from a median of 11.9 (IQR=5.1, range: 4.4 to 77.0) for SONs to 10.7 (IQR=2.3, range: 6.5 to 22.0) for PLSs (p<0.001).” — Changes in Flesch-Kincaid Grade Level.
-- p. 9 ✓ “The SMOG Index was unchanged in PLSs (median=13.0, IQR=1.9, range: 9.3 to 20.1) compared to SONs (median=13.0, IQR=3.6, range: 0.0 to 22.5), but with reduced variability (p=0.57).” — Changes in SMOG Index readability scores.
-- p. 9 ✓ “489 surveys (n=583; 84% response rate) were completed by ophthalmologists (Table 2).” — Ophthalmologist survey response numbers and rate.
-- p. 9 ✓ “Respondents indicated that the PLS reflected the SON findings regarding diagnosis (90% ‘a great deal’) and plan (90.6% ‘a great deal’).” — Accuracy ratings for diagnosis and plan in the PLS.
-- p. 9 ✓ “Most respondents were ‘very satisfied’ with the PLS (attending physicians: 82.8%, trainees: 72.7%; p=0.001), but a larger proportion of trainees (20%) reported being ‘a little satisfied’ compared to 9.7% of attending physicians.” — Satisfaction rates among attending physicians and trainees.
-- p. 9 ✓ “72.4% of respondents spent <1 minute reading and editing the PLS.” — Percentage of ophthalmologists spending less than one minute on review.
-- p. 9 ✓ “63.2% of respondents reported that reading and/or editing the PLS was ‘not at all’ a burden, 16.4% ‘neutral,’ 11.2% ‘a little,’ and 9.2% ‘a great deal.’” — Distribution of perceived burden of reading and editing PLSs.
-- p. 9 ✓ “There was a significant difference in the burden rating by attending physicians compared to trainees, with 26.9% (n=36) of attending physicians reporting ‘a great deal’ of burden compared to 2.5% (n=9) of trainees (p<0.001).” — Difference in significant perceived burden between attendings and trainees.
-- p. 9 ✓ “4.0% of PLSs were missing information (n=19) and 26% of PLSs contained inappropriate or incorrect information prior to editing.” — Rates of missing or incorrect information in PLSs before editing.
-- p. 9 ✓ “There was a significant difference in the proportion of attending physicians who reported an error in the examination findings (7.5%; n=10) compared to the proportion of trainees who reported an examination finding error (2.5%; n=9) (p=0.012).” — Comparison of examination finding error detection between attendings and trainees.
-- p. 10 ✓ “83.9% of respondents indicated that the noted error(s) had low risk of harm, 4.8% medium risk, 1.6% high risk, and 9.7% were not applicable (no perceived risk of harm).” — Perceived risk of harm associated with errors in PLSs.
-- p. 10 ✓ “There was a significant difference in the distribution of harm ratings by attending physicians vs. trainees, with 6.7% (n=2) of attending physicians reporting likelihood of ‘high risk’ and 0% of trainees reporting likelihood of ‘high risk’ of harm with the error(s) noted (p<0.001).” — Difference in 'high risk' harm rating between attendings and trainees.
-- p. 10 ✓ “42.1% reported that the error(s) were of ‘no clinical significance,’ 20.6% ‘neutral,’ 33.3% ‘little clinical significance,’ and 4% ‘great clinical significance.’” — Clinical significance rating of the identified errors.
-- p. 10 ✓ “5.3% reported that any missing information was of ‘no clinical significance,’ 21.1% ‘neutral,’ 68.4% ‘some clinical significance,’ and 5.3% ‘great clinical significance.’” — Clinical significance rating of missing information.
-- p. 10 ✓ “There was a significant difference in the error correction time between attending physicians vs. trainees, with 92.6% (n=88) of trainees reporting errors taking <1 minute to correct compared to 54.8% (n=17) of attending physicians (p<0.001).” — Difference in error correction time between attendings and trainees.
-- p. 10 ✓ “There was no significant difference in the median SON word count between the control and intervention groups (p=0.92; median 167 and 167 respectively) or the number of diagnoses listed in the SON (p=0.54; median 4.0 and 4.0 respectively).” — Comparison of SON baseline characteristics across groups.
-- p. 10 ✓ “There was no significant correlation between PLS word count and ophthalmology provider burden rating (p=0.384).” — Correlation between PLS word count and reported burden.
-- p. 10 ✓ “Word count was not significantly correlated with responses to any questions comparing PLS to SON (Understanding p=0.69; Decision Making p=0.53; Overall p=0.55).” — Correlation between word count and PLS preference responses.
-- p. 10 ✓ “There was a significant difference between SON word count (median 167.0, range: 25-629) and PLS word count (median 246, range: 61-600; p<0.001).” — Difference between standard note and PLS word counts.
-- p. 10 ✓ “PLS overread error rate was 15% (n=34) with no errors deemed significant enough for severe harm/death.” — Error rate found during independent over-read.
-- p. 10 ✓ “PLSs with overread errors had significantly higher word counts (p=0.03; median 276.0 with errors vs. 241.0 without errors).” — Association between higher word count and overread errors.
-- p. 10 ✓ “No significant correlation was found between the time point in the study at which the PLS was generated and overread error rate (p=0.12).” — Correlation between study time point and overread errors.
-- p. 10 ✓ “The addition of LLM-generated PLSs to ophthalmology notes enhanced satisfaction and comprehension among non-ophthalmology providers with 85% overall preference for the PLS over SON.” — Overall preference rate for PLS summarized.
-- p. 11 ✓ “Most attending and trainee respondents (94.9%) spent 1 minute reviewing and editing the PLS, suggesting efficient integration into workflow.” — Summary of total percentage spending 1 minute or less reviewing PLS.
-- p. 11 ✓ “Errors were noted in 26% of PLSs, with the plan section being the most error-prone.” — Error rate noted in the PLSs prior to final entry.
-- p. 11 ✓ “While most errors (83.3%) took less than one minute to correct, attending physicians reported longer correction times compared to trainees (p<0.001).” — Summary metric of error correction time.
-- p. 11 ✓ “83.9% of these errors were considered to have a low risk of harm.” — Summary of low risk of harm proportion.
-- p. 11 ✓ “Although no errors were deemed to have death or severe harm' harm risk, the 15% overread error rate raises concerns about the need for oversight of AI tools to ensure patient safety, especially given increasing clinical volumes.” — Mention of 15% overread error rate in the context of safety.
+- p. 3 ✓ “85% of non-ophthalmology providers (n=362, 33% response rate) preferred the PLS to SON.” — Preference for PLS
+- p. 3 ✓ “Non-ophthalmology providers reported enhanced diagnostic understanding (p=0.012), increased note detail satisfaction (p<0.001), and improved explanation clarity (p<0.001) for notes containing a PLS.” — Improvements in understanding and satisfaction with PLS
+- p. 3 ✓ “The addition of a PLS narrowed comprehension gaps between providers who were comfortable and uncomfortable with ophthalmology terminology at baseline (intergroup difference p<0.001 to p>0.05).” — Comprehension gap reduction
+- p. 3 ✓ “PLS semantic analysis demonstrated high meaning preservation (BERTScore mean F1 score: 0.85) with greater readability (Flesch Reading Ease: 51.8 vs. 43.6, Flesch-Kincaid Grade All rights reserved” — Semantic preservation and readability scores
+- p. 4 ✓ “Ophthalmologists (n=489, 84% response rate) reported high PLS accuracy (90% "a great deal") with minimal review time burden (94.9% ≤    1 minute).” — PLS accuracy and review time burden
+- p. 4 ✓ “PLS error rate on initial ophthalmologist review and editing was 26%, and 15% on independent ophthalmologist over-read of edited PLSs.” — PLS error rates
+- p. 4 ✓ “84.9% of identified errors were deemed low risk for patient harm and 0% had a risk of severe harm/death.” — Risk level of identified errors
+- p. 5 ✓ “This was a prospective, randomized controlled trial with two arms: a control arm with the ophthalmologist’s standard patient note (Standard Ophthalmology Note (SON)) only, and an intervention arm in which patient notes included a PLS appended to the end of the SON (Figure 1).” — Trial arms
+- p. 5 ✓ “Three randomization schedules were utilized for different encounter types based on their location (inpatient, established outpatient, new outpatient consult) each with a block size of six.” — Randomization schedules and block size
+- p. 5 ✓ “The single inclusion criterion was patient evaluation by an ophthalmologist in the Mayo Clinic Department of Ophthalmology in Rochester, Minnesota between February 1, 2024 and May 31, 2024.” — Study inclusion timeframe
+- p. 6 ✓ “To ensure that protected health information was secure and to mitigate costs, Mixtral 8x7B (Mistral AI; Paris, France) was run locally on an encrypted 2021 Macbook Pro (M1 Max; 64GB).” — LLM and hardware setup
+- p. 7 ✓ “Using Cochran’s formula and based on a confidence level of 95%, a margin of error of 5% and an estimated population size of 5,000 non-ophthalmology providers at the Mayo Clinic in Rochester, Minnesota, the ideal sample size was determined to be 357 participants.” — Sample size calculation
+- p. 8 ✓ “A total of 362 responses were collected (Supplementary Table 3).” — Total collected responses
+- p. 8 ✓ “The intervention group (PLS + SON) consisted of 177 responses (48.9%), while the control group (SON only) had 185 responses (51.1%).” — Responses by group
+- p. 8 ✓ “The survey response rate was 32.8% and 34.7% for the intervention and control groups respectively.” — Survey response rates
+- p. 8 ✓ “Significant differences between the control and intervention groups were noted in baseline comfort with understanding ophthalmology notes and the impact of ophthalmology terminology on understanding of ophthalmology notes (Figure 2; p=0.04, p=0.03 respectively).” — Baseline differences between groups
+- p. 8 ✓ “The PLS+SON group was superior to the SON group for the following questions: 1. “How much did the note improve your understanding of this patient’s Ophthalmology diagnosis(es)?” (33% vs. 24% “a great deal”; p=0.012), 2. “How satisfied or unsatisfied were you with the level of detail in the note?” (64% vs. 42% “satisfied”; p<0.001), 3. “How satisfied or unsatisfied were you with the conciseness of the note?” (71% vs. 58% “satisfied”; p=0.027), and 4. “How clear or unclear was the explanation of the patient’s eye condition in the note?” (63% vs. 40%; “very clear”; p<0.001) (Figure 2).” — Superiority of PLS+SON group in survey questions
+- p. 8 ✓ “When stratified by role, residents/fellows reported increased comfort in understanding and improved diagnosis comprehension (p=0.007 and p=0.047 respectively), while attending physicians reported higher satisfaction with note detail and clarity of explanation (Supplementary Table 4; p=0.025 and p=0.022 respectively).” — Improvements stratified by role
+- p. 8 ✓ “For the question “Which version provided clearer guidance regarding the patient’s treatment plan?”  85% preferred the PLS.” — Preference for clearer guidance
+- p. 8 ✓ “For “Which version did you find easier to understand?” 88% preferred the PLS.” — Preference for easier understanding
+- p. 8 ✓ “Finally, when asked “Considering all aspects of your clinical practice, which type of note do you prefer?” 85% preferred the PLS over the SON.” — Overall note type preference
+- p. 8 ✓ “In the control group, 91.9% of Comfortable and 65.8% of Uncomfortable respondents reported improved understanding of the patient’s eye health (p=0.001).” — Improved understanding in control group
+- p. 8 ✓ “In the SON+PLS group, understanding was 94.2% and 79.8% respectively, with the difference being statistically insignificant (p=0.062).” — Improved understanding in SON+PLS group
+- p. 8 ✓ “Significant differences in satisfaction with detail (61.9% Comfortable vs. 27.8% Uncomfortable; p<0.001) and clarity (55.6% Comfortable vs. 27.8% Uncomfortable; p<0.001) were observed in the control group, but the gap decreased with PLS addition, rendering the differences non-significant (Detail: 73.1% Comfortable vs. 60.6% Uncomfortable; p=0.070, Clarity: 67.3% Comfortable vs. 62.6% All rights reserved. No reuse” — Satisfaction with detail and clarity
+- p. 9 ✓ “The gap in understanding due to unfamiliar terms also decreased in the intervention group but remained significant (control: 22.2% vs. 71.8%, p<0.001; intervention: 19.2% vs. 47.4%, p=0.002).” — Understanding gap due to unfamiliar terms
+- p. 9 ✓ “Uncomfortable respondents showed a stronger preference for PLS over SON than Comfortable respondents (PLS a great deal: 75.6% Uncomfortable vs. 50.0% Comfortable; p=0.019).” — Preference for PLS by baseline comfort level
+- p. 9 ✓ “BERTScore demonstrated strong semantic correspondence between SONs and their PLSs, with mean scores of 0.85 (SD=0.04) for precision, 0.86 (SD=0.02) for recall, and 0.85 (SD=0.03) for F1.” — BERTScore semantic correspondence
+- p. 9 ✓ “SBERT yielded a mean score of 0.84 (SD=0.06), indicating that PLS effectively preserved the meaning of the SON.” — SBERT semantic preservation score
+- p. 9 ✓ “Conversely, lexical overlap measures showed greater divergence between PLSs and their corresponding SONs, with a mean BLEU-4 score of 0.08 (SD=0.07) and a mean ROUGE-1 F-score of 0.47 (SD=0.11) (Supplementary Figure 6, Supplementary Table 5).” — Lexical overlap measures
+- p. 9 ✓ “The mean FRE score significantly increased from a median of 43.6 (Interquartile Range (IQR) 19.8, range: -114.9 to 84.9) for SONs to a median of 51.8 (IQR=11.2, range: 17.3 to 70.4) for PLSs, indicating enhanced readability (p<0.001) (Supplementary Table 6).” — Flesch Reading Ease scores
+- p. 9 ✓ “The FKGL decreased from a median of 11.9 (IQR=5.1, range: 4.4 to 77.0) for SONs to 10.7 (IQR=2.3, range: 6.5 to 22.0) for PLSs (p<0.001).” — Flesch-Kincaid Grade Level scores
+- p. 9 ✓ “The SMOG Index was unchanged in PLSs (median=13.0, IQR=1.9, range: 9.3 to 20.1) compared to SONs (median=13.0, IQR=3.6, range: 0.0 to 22.5), but with reduced variability (p=0.57).” — SMOG Index scores
+- p. 9 ✓ “489 surveys (n=583; 84% response rate) were completed by ophthalmologists (Table 2).” — Completed surveys by ophthalmologists
+- p. 9 ✓ “Respondents indicated that the PLS reflected the SON findings regarding diagnosis (90% ‘a great deal’) and plan (90.6% ‘a great deal’).” — PLS reflection of SON findings
+- p. 9 ✓ “75.5% of respondents were ‘very satisfied’ with the PLS.” — Ophthalmologist satisfaction with PLS
+- p. 9 ✓ “Most respondents were ‘very satisfied’ with the PLS (attending physicians: 82.8%, trainees: 72.7%; p=0.001), but a larger proportion of trainees (20%) reported being ‘a little satisfied’ compared to 9.7% of attending physicians.” — Satisfaction with PLS by role
+- p. 9 ✓ “72.4% of respondents spent <1 minute reading and editing the PLS.” — Time spent reading and editing PLS
+- p. 9 ✓ “63.2% of respondents reported that reading and/or editing the PLS was ‘not at all’ a burden, 16.4% ‘neutral,’ 11.2% ‘a little,’ and 9.2% ‘a great deal.’” — Perceived burden of reading/editing PLS
+- p. 9 ✓ “There was a significant difference in the burden rating by attending physicians compared to trainees, with 26.9% (n=36) of attending physicians reporting ‘a great deal’ of burden compared to 2.5% (n=9) of trainees (p<0.001).” — Burden rating difference by role
+- p. 9 ✓ “4.0% of PLSs were missing information (n=19) and 26% of PLSs contained inappropriate or incorrect information prior to editing.” — Rates of missing or incorrect information in PLSs
+- p. 9 ✓ “There was a significant difference in the proportion of attending physicians who reported an error in the examination findings (7.5%; n=10) compared to the proportion of trainees who reported an examination finding error (2.5%; n=9) (p=0.012).” — Errors reported in examination findings by role
+- p. 10 ✓ “83.9% of respondents indicated that the noted error(s) had low risk of harm, 4.8% medium risk, 1.6% high risk, and 9.7% were not applicable (no perceived risk of harm).” — Perceived risk of harm from noted errors
+- p. 10 ✓ “There was a significant difference in the distribution of harm ratings by attending physicians vs. trainees, with 6.7% (n=2) of attending physicians reporting likelihood of ‘high risk’ and 0% of trainees reporting likelihood of ‘high risk’ of harm with the error(s) noted (p<0.001).” — Harm ratings distribution by role
+- p. 10 ✓ “42.1% reported that the error(s) were of ‘no clinical significance,’ 20.6% ‘neutral,’ 33.3% ‘little clinical significance,’ and 4% ‘great clinical significance.’” — Clinical significance of errors
+- p. 10 ✓ “5.3% reported that any missing information was of ‘no clinical significance,’ 21.1% ‘neutral,’ 68.4% ‘some clinical significance,’ and 5.3% ‘great clinical significance.’” — Clinical significance of missing information
+- p. 10 ✓ “83.3% of errors took <1 minute to correct.” — Time to correct errors
+- p. 10 ✓ “There was a significant difference in the error correction time between attending physicians vs. trainees, with 92.6% (n=88) of trainees reporting errors taking <1 minute to correct compared to 54.8% (n=17) of attending physicians (p<0.001).” — Error correction time by role
+- p. 10 ✓ “There was no significant difference in the median SON word count between the control and intervention groups (p=0.92; median 167 and 167 respectively) or the number of diagnoses listed in the SON (p=0.54; median 4.0 and 4.0 respectively).” — Median SON word count and number of diagnoses
+- p. 10 ✓ “There was no significant correlation between PLS word count and ophthalmology provider burden rating (p=0.384).” — Correlation between PLS word count and burden rating
+- p. 10 ✓ “Word count was not significantly correlated with responses to any questions comparing PLS to SON (Understanding p=0.69; Decision Making p=0.53; Overall p=0.55).” — Correlation between word count and PLS comparison questions
+- p. 10 ✓ “Overreads were completed for 235 intervention notes.” — Number of completed overreads
+- p. 10 ✓ “There was a significant difference between SON word count (median 167.0, range: 25-629) and PLS word count (median 246, range: 61-600; p<0.001).” — Word count difference between SON and PLS
+- p. 10 ✓ “PLS overread error rate was 15% (n=34) with no errors deemed significant enough for severe harm/death.” — PLS overread error rate
+- p. 10 ✓ “PLSs with overread errors had significantly higher word counts (p=0.03; median 276.0 with errors vs. 241.0 without errors).” — Word counts for PLSs with overread errors
+- p. 10 ✓ “No significant correlation was found between the time point in the study at which the PLS was generated and overread error rate (p=0.12).” — Correlation between study time point and overread error rate
+- p. 10 ✓ “The addition of LLM-generated PLSs to ophthalmology notes enhanced satisfaction and comprehension among non-ophthalmology providers with 85% overall preference for the PLS over SON.” — Overall preference for PLS
+- p. 11 ✓ “Most attending and trainee respondents (94.9%) spent 1 minute reviewing and editing the PLS, suggesting efficient integration into workflow.” — Time spent reviewing and editing PLS
+- p. 11 ✓ “Errors were noted in 26% of PLSs, with the plan section being the most error-prone.” — Errors in PLSs
+- p. 11 ✓ “While most errors (83.3%) took less than one minute to correct, attending physicians reported longer correction times compared to trainees (p<0.001).” — Time to correct errors by role
+- p. 11 ✓ “83.9% of these errors were considered to have a low risk of harm.” — Low risk of harm from errors
+- p. 11 ✓ “Although no errors were deemed to have death or severe harm' harm risk, the 15% overread error rate raises concerns about the need for oversight of AI tools to ensure patient safety, especially given increasing clinical volumes.” — Overread error rate and safety concerns
 
 ## c. The estimates mapped to the estimands
 
-### E1 — In Task 1, Arm T1 versus Arm C1 on Improved understanding of patient's eye health, for Full sample
+### E_O1_Full — In Non-Ophthalmology Provider Survey, Intervention (SON + PLS) versus Control (SON only) on Improved understanding of patient's eye health, for full sample
 
 *No estimate mapped.*
 
-### E2 — In Task 1, Arm T1 versus Arm C1 on Improved understanding of ophthalmology diagnosis, for Full sample
+### E_O1_Comf — In Non-Ophthalmology Provider Survey, Intervention (SON + PLS) versus Control (SON only) on Improved understanding of patient's eye health, for Comfortable subgroup
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E2_1 | main | text | Comparison of 'a great deal' responses between intervention and control arms |  | 24.0 |  |  | 33.0 |  |  |  |  |  |  |  |  | 0.012 |  |  |  | p. 8 ✓ “The PLS+SON group was superior to the SON group for the following questions: 1. “How much did the note improve your understanding of this patient’s Ophthalmology diagnosis(es)?” (33% vs. 24% “a great deal”; p=0.012)” |  |
+| EST_E_O1_Comf | main | Table 1, col Control Comfortable / Intervention Comfortable, row Yes | Comfortable subgroup | 63 | 91.9 |  | 52 | 94.2 |  |  |  |  |  |  |  |  |  |  |  |  | p. 17 ✓ “Yes \| 57 (91.9%) \| 52 (65.8%) \|  \| 49 (94.2%) \| 79 (79.8%) \|” |  |
 
-*Why est_E2_1 is the main estimate:* This is the main outcome finding for diagnostic understanding reported in the text.
+*Why EST_E_O1_Comf is the main estimate:* Table 1 presents the main subgroup analyses for comfortable non-ophthalmology providers.
 
-### E3 — In Task 1, Arm T1 versus Arm C1 on Presence of difficult medical terms or concepts, for Full sample
+### E_O1_Uncomf — In Non-Ophthalmology Provider Survey, Intervention (SON + PLS) versus Control (SON only) on Improved understanding of patient's eye health, for Uncomfortable subgroup
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| EST_E_O1_Uncomf | main | Table 1, col Control Uncomfortable / Intervention Uncomfortable, row Yes | Uncomfortable subgroup | 79 | 65.8 |  | 99 | 79.8 |  |  |  |  |  |  |  |  |  |  |  |  | p. 17 ✓ “Yes \| 57 (91.9%) \| 52 (65.8%) \|  \| 49 (94.2%) \| 79 (79.8%) \|” |  |
+
+*Why EST_E_O1_Uncomf is the main estimate:* Table 1 presents the main subgroup analyses for uncomfortable non-ophthalmology providers.
+
+### E_O1_Int — In Non-Ophthalmology Provider Survey, Intervention (SON + PLS) versus Control (SON only) on Improved understanding of patient's eye health, comparing Comfortable to Uncomfortable subgroups
 
 *No estimate mapped.*
 
-### E4 — In Task 1, Arm T1 versus Arm C1 on Reduced need to contact ophthalmology team, for Full sample
+### E_O2_Full — In Non-Ophthalmology Provider Survey, Intervention (SON + PLS) versus Control (SON only) on Improved understanding of diagnosis, for full sample
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| EST_E_O2_Full | main | text | Full sample |  | 24.0 |  |  | 33.0 |  |  |  |  |  |  |  |  | 0.012 | 0.012 |  |  | p. 8 ✓ ““How much did the note improve your understanding of this patient’s Ophthalmology diagnosis(es)?” (33% vs. 24% “a great deal”; p=0.012)” |  |
+
+*Why EST_E_O2_Full is the main estimate:* Stated in the text as a primary result for the full sample.
+
+### E_O2_Comf — In Non-Ophthalmology Provider Survey, Intervention (SON + PLS) versus Control (SON only) on Improved understanding of diagnosis, for Comfortable subgroup
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| EST_E_O2_Comf | main | Table 1, col Control Comfortable / Intervention Comfortable, row A great deal | Comfortable subgroup | 63 | 31.7 |  | 52 | 28.8 |  |  |  |  |  |  |  |  |  |  |  |  | p. 17 ✓ “A great deal \| 20 (31.7%) \| 16 (20.3%) \|  \| 15 (28.8%) \| 37 (37.4%) \|” |  |
+
+*Why EST_E_O2_Comf is the main estimate:* Table 1 presents the main subgroup analyses for comfortable non-ophthalmology providers.
+
+### E_O2_Uncomf — In Non-Ophthalmology Provider Survey, Intervention (SON + PLS) versus Control (SON only) on Improved understanding of diagnosis, for Uncomfortable subgroup
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| EST_E_O2_Uncomf | main | Table 1, col Control Uncomfortable / Intervention Uncomfortable, row A great deal | Uncomfortable subgroup | 79 | 20.3 |  | 99 | 37.4 |  |  |  |  |  |  |  |  |  |  |  |  | p. 17 ✓ “A great deal \| 20 (31.7%) \| 16 (20.3%) \|  \| 15 (28.8%) \| 37 (37.4%) \|” |  |
+
+*Why EST_E_O2_Uncomf is the main estimate:* Table 1 presents the main subgroup analyses for uncomfortable non-ophthalmology providers.
+
+### E_O2_Res — In Non-Ophthalmology Provider Survey, Intervention (SON + PLS) versus Control (SON only) on Improved understanding of diagnosis, for Resident/Fellow subgroup
 
 *No estimate mapped.*
 
-### E5 — In Task 1, Arm T1 versus Arm C1 on Satisfaction with level of detail, for Full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E5_1 | main | text | Comparison of 'satisfied' responses between arms |  | 42.0 |  |  | 64.0 |  |  |  |  |  |  |  |  |  | <0.001 |  |  | p. 8 ✓ “2. “How satisfied or unsatisfied were you with the level of detail in the note?” (64% vs. 42% “satisfied”; p<0.001)” |  |
-
-*Why est_E5_1 is the main estimate:* Main finding on detail satisfaction reported in the text.
-
-### E6 — In Task 1, Arm T1 versus Arm C1 on Satisfaction with conciseness, for Full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E6_1 | main | text | Comparison of 'satisfied' responses between arms |  | 58.0 |  |  | 71.0 |  |  |  |  |  |  |  |  | 0.027 |  |  |  | p. 8 ✓ “3. “How satisfied or unsatisfied were you with the conciseness of the note?” (71% vs. 58% “satisfied”; p=0.027)” |  |
-
-*Why est_E6_1 is the main estimate:* Main finding on conciseness satisfaction reported in the text.
-
-### E7 — In Task 1, Arm T1 versus Arm C1 on Clarity of explanation of eye condition, for Full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E7_1 | main | text | Comparison of 'very clear' responses between arms |  | 40.0 |  |  | 63.0 |  |  |  |  |  |  |  |  |  | <0.001 |  |  | p. 8 ✓ “4. “How clear or unclear was the explanation of the patient’s eye condition in the note?” (63% vs. 40%; “very clear”; p<0.001)” |  |
-
-*Why est_E7_1 is the main estimate:* Main finding on clarity of explanation reported in the text.
-
-### E8 — In Task 1, Arm T1 versus Arm C1 on Confidence in ability to answer patient questions, for Full sample
+### E_O3_Full — In Non-Ophthalmology Provider Survey, Intervention (SON + PLS) versus Control (SON only) on Presence of difficult medical terms, for full sample
 
 *No estimate mapped.*
 
-### E9 — In Task 1, Arm T1 versus Arm C1 on Improved understanding of patient's eye health, for Residents/Fellows
+### E_O3_Comf — In Non-Ophthalmology Provider Survey, Intervention (SON + PLS) versus Control (SON only) on Presence of difficult medical terms, for Comfortable subgroup
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| EST_E_O3_Comf | main | Table 1, col Control Comfortable / Intervention Comfortable, row Yes | Comfortable subgroup | 63 | 22.2 |  | 52 | 19.2 |  |  |  |  |  |  |  |  |  |  |  |  | p. 17 ✓ “Yes \| 14 (22.2%) \| 56 (71.8%) \|  \| 10 (19.2%) \| 46 (47.4%) \|” |  |
+
+*Why EST_E_O3_Comf is the main estimate:* Table 1 presents the main subgroup analyses for comfortable non-ophthalmology providers.
+
+### E_O3_Uncomf — In Non-Ophthalmology Provider Survey, Intervention (SON + PLS) versus Control (SON only) on Presence of difficult medical terms, for Uncomfortable subgroup
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| EST_E_O3_Uncomf | main | Table 1, col Control Uncomfortable / Intervention Uncomfortable, row Yes | Uncomfortable subgroup | 79 | 71.8 |  | 99 | 47.4 |  |  |  |  |  |  |  |  |  |  |  |  | p. 17 ✓ “Yes \| 14 (22.2%) \| 56 (71.8%) \|  \| 10 (19.2%) \| 46 (47.4%) \|” |  |
+
+*Why EST_E_O3_Uncomf is the main estimate:* Table 1 presents the main subgroup analyses for uncomfortable non-ophthalmology providers.
+
+### E_O3_Int — In Non-Ophthalmology Provider Survey, Intervention (SON + PLS) versus Control (SON only) on Presence of difficult medical terms, comparing Comfortable to Uncomfortable subgroups
 
 *No estimate mapped.*
 
-### E10 — In Task 1, Arm T1 versus Arm C1 on Improved understanding of ophthalmology diagnosis, for Residents/Fellows
+### E_O4_Full — In Non-Ophthalmology Provider Survey, Intervention (SON + PLS) versus Control (SON only) on Reduced need to contact ophthalmology team, for full sample
+
+*No estimate mapped.*
+
+### E_O4_Comf — In Non-Ophthalmology Provider Survey, Intervention (SON + PLS) versus Control (SON only) on Reduced need to contact ophthalmology team, for Comfortable subgroup
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E10_1 | main | text | Comparison for residents/fellows on diagnosis comprehension |  |  |  |  |  |  |  |  |  |  |  |  |  | 0.047 |  |  |  | p. 8 ✓ “When stratified by role, residents/fellows reported increased comfort in understanding and improved diagnosis comprehension (p=0.007 and p=0.047 respectively)” |  |
+| EST_E_O4_Comf | main | Table 1, col Control Comfortable / Intervention Comfortable, row A great deal | Comfortable subgroup | 63 | 33.3 |  | 52 | 28.8 |  |  |  |  |  |  |  |  |  |  |  |  | p. 17 ✓ “A great deal \| 21 (33.3%) \| 18 (22.8%) \|  \| 15 (28.8%) \| 31 (31.3%) \|” |  |
 
-*Why est_E10_1 is the main estimate:* Main finding for the residents/fellows subgroup reported in the text.
+*Why EST_E_O4_Comf is the main estimate:* Table 1 presents the main subgroup analyses for comfortable non-ophthalmology providers.
 
-### E11 — In Task 1, Arm T1 versus Arm C1 on Satisfaction with level of detail, for Attending Physicians
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E11_1 | main | text | Comparison for attending physicians on satisfaction with detail |  |  |  |  |  |  |  |  |  |  |  |  |  | 0.025 |  |  |  | p. 8 ✓ “while attending physicians reported higher satisfaction with note detail and clarity of explanation (Supplementary Table 4; p=0.025 and p=0.022 respectively).” |  |
-
-*Why est_E11_1 is the main estimate:* Main finding for the attending physicians subgroup reported in the text.
-
-### E12 — In Task 1, Arm T1 versus Arm C1 on Clarity of explanation of eye condition, for Attending Physicians
+### E_O4_Uncomf — In Non-Ophthalmology Provider Survey, Intervention (SON + PLS) versus Control (SON only) on Reduced need to contact ophthalmology team, for Uncomfortable subgroup
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E12_1 | main | text | Comparison for attending physicians on clarity of explanation |  |  |  |  |  |  |  |  |  |  |  |  |  | 0.022 |  |  |  | p. 8 ✓ “while attending physicians reported higher satisfaction with note detail and clarity of explanation (Supplementary Table 4; p=0.025 and p=0.022 respectively).” |  |
+| EST_E_O4_Uncomf | main | Table 1, col Control Uncomfortable / Intervention Uncomfortable, row A great deal | Uncomfortable subgroup | 79 | 22.8 |  | 99 | 31.3 |  |  |  |  |  |  |  |  |  |  |  |  | p. 17 ✓ “A great deal \| 21 (33.3%) \| 18 (22.8%) \|  \| 15 (28.8%) \| 31 (31.3%) \|” |  |
 
-*Why est_E12_1 is the main estimate:* Main finding for the attending physicians subgroup reported in the text.
+*Why EST_E_O4_Uncomf is the main estimate:* Table 1 presents the main subgroup analyses for uncomfortable non-ophthalmology providers.
 
-### E13 — In Task 1, Arm C1 versus Arm C2 on Improved understanding of patient's eye health, for Comfortable vs Uncomfortable
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E13_1 | main | Table 1, col Control p value, row Did the note improve your understanding of the patient's eye health? | Difference between comfortable and uncomfortable providers within the control group |  |  |  |  |  |  |  |  |  |  |  |  |  | 0.001 |  |  |  | p. 17 ✗ “0.001” | p. 8 ✓ “In the control group, 91.9% of Comfortable and 65.8% of Uncomfortable respondents reported improved understanding of the patient’s eye health (p=0.001).” |
-
-*Why est_E13_1 is the main estimate:* Reported in the main table evaluating subgroup differences.
-
-### E14 — In Task 1, Arm T1 versus Arm C2 on Improved understanding of patient's eye health, for Comfortable vs Uncomfortable
+### E_O5_Full — In Non-Ophthalmology Provider Survey, Intervention (SON + PLS) versus Control (SON only) on Satisfaction with level of detail, for full sample
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E14_1 | main | Table 1, col Intervention p value, row Did the note improve your understanding of the patient's eye health? | Difference between comfortable and uncomfortable providers within the intervention group |  |  |  |  |  |  |  |  |  |  |  |  |  | 0.062 |  |  |  | p. 17 ✗ “0.062” | p. 8 ✓ “In the SON+PLS group, understanding was 94.2% and 79.8% respectively, with the difference being statistically insignificant (p=0.062).” |
+| EST_E_O5_Full | main | text | Full sample |  | 42.0 |  |  | 64.0 |  |  |  |  |  |  |  |  |  | <0.001 |  |  | p. 8 ✓ ““How satisfied or unsatisfied were you with the level of detail in the note?” (64% vs. 42% “satisfied”; p<0.001)” |  |
 
-*Why est_E14_1 is the main estimate:* Reported in the main table evaluating subgroup differences.
+*Why EST_E_O5_Full is the main estimate:* Stated in the text as a primary result for the full sample.
 
-### E15 — In Task 1, Arm C1 versus Arm C2 on Satisfaction with level of detail, for Comfortable vs Uncomfortable
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E15_1 | main | Table 1, col Control p value, row How satisfied or unsatisfied were you with the level of detail provided in the note?* | Difference between comfortable and uncomfortable providers within the control group |  |  |  |  |  |  |  |  |  |  |  |  |  |  | <0.001 |  |  | p. 17 ✗ “<0.001” | p. 8 ✓ “Significant differences in satisfaction with detail (61.9% Comfortable vs. 27.8% Uncomfortable; p<0.001) and clarity (55.6% Comfortable vs. 27.8% Uncomfortable; p<0.001) were observed in the control group” |
-
-*Why est_E15_1 is the main estimate:* Reported in the main table evaluating subgroup differences.
-
-### E16 — In Task 1, Arm T1 versus Arm C2 on Satisfaction with level of detail, for Comfortable vs Uncomfortable
+### E_O5_Comf — In Non-Ophthalmology Provider Survey, Intervention (SON + PLS) versus Control (SON only) on Satisfaction with level of detail, for Comfortable subgroup
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E16_1 | main | Table 1, col Intervention p value, row How satisfied or unsatisfied were you with the level of detail provided in the note?* | Difference between comfortable and uncomfortable providers within the intervention group |  |  |  |  |  |  |  |  |  |  |  |  |  | 0.07 |  |  |  | p. 17 ✗ “0.07” | p. 8 ✓ “but the gap decreased with PLS addition, rendering the differences non-significant (Detail: 73.1% Comfortable vs. 60.6% Uncomfortable; p=0.070” |
+| EST_E_O5_Comf | main | Table 1, col Control Comfortable / Intervention Comfortable, row Satisfied | Comfortable subgroup | 63 | 61.9 |  | 52 | 73.1 |  |  |  |  |  |  |  |  |  |  |  |  | p. 17 ✓ “Satisfied \| 39 (61.9%) \| 22 (27.8%) \|  \| 38 (73.1%) \| 60 (60.6%) \|” |  |
 
-*Why est_E16_1 is the main estimate:* Reported in the main table evaluating subgroup differences.
+*Why EST_E_O5_Comf is the main estimate:* Table 1 presents the main subgroup analyses for comfortable non-ophthalmology providers.
 
-### E17 — In Task 1, Arm T1 versus Arm C2 on Presence of difficult medical terms or concepts, for Comfortable vs Uncomfortable
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E17_1 | main | Table 1, col Intervention p value, row After reading the entire note, were there any medical terms or concepts in the note that you found difficult to understand?* | Difference between comfortable and uncomfortable providers within the intervention group |  |  |  |  |  |  |  |  |  |  |  |  |  | 0.002 |  |  |  | p. 17 ✗ “0.002” | p. 9 ✓ “The gap in understanding due to unfamiliar terms also decreased in the intervention group but remained significant (control: 22.2% vs. 71.8%, p<0.001; intervention: 19.2% vs. 47.4%, p=0.002).” |
-
-*Why est_E17_1 is the main estimate:* Reported in the main table evaluating subgroup differences.
-
-### E18 — In Task 1, Arm C1 versus Arm C2 on Presence of difficult medical terms or concepts, for Comfortable vs Uncomfortable
+### E_O5_Uncomf — In Non-Ophthalmology Provider Survey, Intervention (SON + PLS) versus Control (SON only) on Satisfaction with level of detail, for Uncomfortable subgroup
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E18_1 | main | Table 1, col Control p value, row After reading the entire note, were there any medical terms or concepts in the note that you found difficult to understand?* | Difference between comfortable and uncomfortable providers within the control group |  |  |  |  |  |  |  |  |  |  |  |  |  |  | <0.001 |  |  | p. 17 ✗ “<0.001” | p. 9 ✓ “The gap in understanding due to unfamiliar terms also decreased in the intervention group but remained significant (control: 22.2% vs. 71.8%, p<0.001” |
+| EST_E_O5_Uncomf | main | Table 1, col Control Uncomfortable / Intervention Uncomfortable, row Satisfied | Uncomfortable subgroup | 79 | 27.8 |  | 99 | 60.6 |  |  |  |  |  |  |  |  |  |  |  |  | p. 17 ✓ “Satisfied \| 39 (61.9%) \| 22 (27.8%) \|  \| 38 (73.1%) \| 60 (60.6%) \|” |  |
 
-*Why est_E18_1 is the main estimate:* Reported in the main table evaluating subgroup differences.
+*Why EST_E_O5_Uncomf is the main estimate:* Table 1 presents the main subgroup analyses for uncomfortable non-ophthalmology providers.
 
-### E19 — In Task 1, Arm T1 versus Arm C1 on Preference for version easier to understand, for Full sample
+### E_O5_Att — In Non-Ophthalmology Provider Survey, Intervention (SON + PLS) versus Control (SON only) on Satisfaction with level of detail, for Attending Physician subgroup
 
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E19_1 | main | text | Preference for PLS over SON (percentage) |  |  |  |  | 88.0 |  |  |  |  |  |  |  |  |  |  |  |  | p. 8 ✓ “For “Which version did you find easier to understand?” 88% preferred the PLS.” |  |
+*No estimate mapped.*
 
-*Why est_E19_1 is the main estimate:* Main finding stated in the text.
+### E_O5_Int — In Non-Ophthalmology Provider Survey, Intervention (SON + PLS) versus Control (SON only) on Satisfaction with level of detail, comparing Comfortable to Uncomfortable subgroups
 
-### E20 — In Task 1, Arm T1 versus Arm C1 on Preference for version providing clearer guidance, for Full sample
+*No estimate mapped.*
 
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E20_1 | main | text | Preference for PLS over SON (percentage) |  |  |  |  | 85.0 |  |  |  |  |  |  |  |  |  |  |  |  | p. 8 ✓ “For the question “Which version provided clearer guidance regarding the patient’s treatment plan?” 85% preferred the PLS.” |  |
-
-*Why est_E20_1 is the main estimate:* Main finding stated in the text.
-
-### E21 — In Task 1, Arm T1 versus Arm C1 on Overall preference for note type, for Full sample
+### E_O6_Full — In Non-Ophthalmology Provider Survey, Intervention (SON + PLS) versus Control (SON only) on Satisfaction with conciseness, for full sample
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E21_1 | main | text | Preference for PLS over SON (percentage) |  |  |  |  | 85.0 |  |  |  |  |  |  |  |  |  |  |  |  | p. 8 ✓ “Finally, when asked “Considering all aspects of your clinical practice, which type of note do you prefer?” 85% preferred the PLS over the SON.” |  |
+| EST_E_O6_Full | main | text | Full sample |  | 58.0 |  |  | 71.0 |  |  |  |  |  |  |  |  | 0.027 | 0.027 |  |  | p. 8 ✓ ““How satisfied or unsatisfied were you with the conciseness of the note?” (71% vs. 58% “satisfied”; p=0.027)” |  |
 
-*Why est_E21_1 is the main estimate:* Main finding stated in the text.
+*Why EST_E_O6_Full is the main estimate:* Stated in the text as a primary result for the full sample.
 
-### E22 — In Task 1, Arm T1 versus Arm C2 on Preference for version easier to understand, for Comfortable vs Uncomfortable
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E22_1 | main | Table 1, col p value, row Which version did you find easier to understand? | Difference in preference between comfortable and uncomfortable providers |  |  |  |  |  |  |  |  |  |  |  |  |  | 0.019 |  |  |  | p. 18 ✗ “0.019” | p. 9 ✓ “Uncomfortable respondents showed a stronger preference for PLS over SON than Comfortable respondents (PLS a great deal: 75.6% Uncomfortable vs. 50.0% Comfortable; p=0.019).” |
-
-*Why est_E22_1 is the main estimate:* Reported in the main table evaluating subgroup differences.
-
-### E23 — In Task 2, Arm T2 versus Arm C2 on Accuracy reflecting findings and diagnosis, for Full sample
+### E_O6_Comf — In Non-Ophthalmology Provider Survey, Intervention (SON + PLS) versus Control (SON only) on Satisfaction with conciseness, for Comfortable subgroup
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E23_1 | main | Table 2, col All Respondents, row A great deal | Percentage of 'A great deal' responses among all respondents |  |  |  | 489 | 90.0 |  |  |  |  |  |  |  |  |  |  |  |  | p. 19 ✗ “440 (90.0%)” | p. 9 ✓ “Respondents indicated that the PLS reflected the SON findings regarding diagnosis (90% ‘a great deal’)” |
+| EST_E_O6_Comf | main | Table 1, col Control Comfortable / Intervention Comfortable, row Satisfied | Comfortable subgroup | 63 | 81.0 |  | 52 | 71.2 |  |  |  |  |  |  |  |  |  |  |  |  | p. 17 ✓ “Satisfied \| 51 (81.0%) \| 35 (44.3%) \|  \| 37 (71.2%) \| 74 (74.7%) \|” |  |
 
-*Why est_E23_1 is the main estimate:* Reported in the main table summarizing single-arm results.
+*Why EST_E_O6_Comf is the main estimate:* Table 1 presents the main subgroup analyses for comfortable non-ophthalmology providers.
 
-### E24 — In Task 2, Arm T2 versus Arm C2 on Accuracy reflecting treatment plan, for Full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E24_1 | main | Table 2, col All Respondents, row A great deal | Percentage of 'A great deal' responses among all respondents |  |  |  | 489 | 90.6 |  |  |  |  |  |  |  |  |  |  |  |  | p. 19 ✗ “443 (90.6%)” | p. 9 ✓ “and plan (90.6% ‘a great deal’).” |
-
-*Why est_E24_1 is the main estimate:* Reported in the main table summarizing single-arm results.
-
-### E25 — In Task 2, Arm T2 versus Arm C2 on Time taken to read and edit PLS, for Full sample
+### E_O6_Uncomf — In Non-Ophthalmology Provider Survey, Intervention (SON + PLS) versus Control (SON only) on Satisfaction with conciseness, for Uncomfortable subgroup
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E25_1 | main | Table 2, col All Respondents, row <1 minute | Percentage of responses '<1 minute' among all respondents |  |  |  | 489 | 72.4 |  |  |  |  |  |  |  |  |  |  |  |  | p. 19 ✗ “354 (72.4%)” | p. 9 ✓ “72.4% of respondents spent <1 minute reading and editing the PLS.” |
+| EST_E_O6_Uncomf | main | Table 1, col Control Uncomfortable / Intervention Uncomfortable, row Satisfied | Uncomfortable subgroup | 79 | 44.3 |  | 99 | 74.7 |  |  |  |  |  |  |  |  |  |  |  |  | p. 17 ✓ “Satisfied \| 51 (81.0%) \| 35 (44.3%) \|  \| 37 (71.2%) \| 74 (74.7%) \|” |  |
 
-*Why est_E25_1 is the main estimate:* Reported in the main table summarizing single-arm results.
+*Why EST_E_O6_Uncomf is the main estimate:* Table 1 presents the main subgroup analyses for uncomfortable non-ophthalmology providers.
 
-### E26 — In Task 2, Arm T2 versus Arm C2 on Presence of errors in PLS, for Full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E26_1 | main | Table 2, col All Respondents, row Yes | Percentage of 'Yes' responses indicating errors present |  |  |  | 489 | 25.8 |  |  |  |  |  |  |  |  |  |  |  |  | p. 19 ✗ “126 (25.8%)” | p. 9 ✓ “and 26% of PLSs contained inappropriate or incorrect information prior to editing.” |
-
-*Why est_E26_1 is the main estimate:* Reported in the main table summarizing single-arm results.
-
-### E27 — In Task 2, Arm T2 versus Arm C2 on Components of PLS containing errors, for Full sample
+### E_O7_Full — In Non-Ophthalmology Provider Survey, Intervention (SON + PLS) versus Control (SON only) on Clarity of explanation, for full sample
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E27_1 | main | Table 2, col All Respondents, row Plan | Percentage of respondents identifying the Plan as containing an error |  |  |  | 489 | 11.9 |  |  |  |  |  |  |  |  |  |  |  |  | p. 19 ✗ “58 (11.9%)” |  |
+| EST_E_O7_Full | main | text | Full sample |  | 40.0 |  |  | 63.0 |  |  |  |  |  |  |  |  |  | <0.001 |  |  | p. 8 ✓ ““How clear or unclear was the explanation of the patient’s eye condition in the note?” (63% vs. 40%; “very clear”; p<0.001)” |  |
 
-*Why est_E27_1 is the main estimate:* Reported in the main table summarizing single-arm results.
+*Why EST_E_O7_Full is the main estimate:* Stated in the text as a primary result for the full sample.
 
-### E28 — In Task 2, Arm T2 versus Arm C2 on Likelihood of harm from errors, for Full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E28_1 | main | Table 2, col All Respondents, row Low risk | Percentage assessing errors as Low risk |  |  |  | 124 | 83.9 |  |  |  |  |  |  |  |  |  |  |  |  | p. 19 ✗ “104 (83.9%)” | p. 10 ✓ “83.9% of respondents indicated that the noted error(s) had low risk of harm” |
-
-*Why est_E28_1 is the main estimate:* Reported in the main table summarizing single-arm results.
-
-### E29 — In Task 2, Arm T2 versus Arm C2 on Extent of possible harm from errors, for Full sample
+### E_O7_Comf — In Non-Ophthalmology Provider Survey, Intervention (SON + PLS) versus Control (SON only) on Clarity of explanation, for Comfortable subgroup
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E29_1 | main | Table 2, col All Respondents, row Mild or moderate harm | Percentage assessing possible harm as Mild or moderate |  |  |  |  | 100.0 |  |  |  |  |  |  |  |  |  |  |  |  | p. 20 ✗ “112 (100.0%)” |  |
+| EST_E_O7_Comf | main | Table 1, col Control Comfortable / Intervention Comfortable, row Very clear | Comfortable subgroup | 63 | 55.6 |  | 52 | 67.3 |  |  |  |  |  |  |  |  |  |  |  |  | p. 17 ✓ “Very clear \| 35 (55.6%) \| 22 (27.8%) \|  \| 35 (67.3%) \| 62 (62.6%) \|” |  |
 
-*Why est_E29_1 is the main estimate:* Reported in the main table summarizing single-arm results.
+*Why EST_E_O7_Comf is the main estimate:* Table 1 presents the main subgroup analyses for comfortable non-ophthalmology providers.
 
-### E30 — In Task 2, Arm T2 versus Arm C2 on Clinical significance of errors, for Full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E30_1 | main | Table 2, col All Respondents, row No clinical significance | Percentage rating errors as having No clinical significance |  |  |  |  | 42.1 |  |  |  |  |  |  |  |  |  |  |  |  | p. 20 ✗ “53 (42.1%)” | p. 10 ✓ “42.1% reported that the error(s) were of ‘no clinical significance,’” |
-
-*Why est_E30_1 is the main estimate:* Reported in the main table summarizing single-arm results.
-
-### E31 — In Task 2, Arm T2 versus Arm C2 on Time to correct errors, for Full sample
+### E_O7_Uncomf — In Non-Ophthalmology Provider Survey, Intervention (SON + PLS) versus Control (SON only) on Clarity of explanation, for Uncomfortable subgroup
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E31_1 | main | Table 2, col All Respondents, row < 1 minute | Percentage taking < 1 minute to correct errors |  |  |  |  | 83.3 |  |  |  |  |  |  |  |  |  |  |  |  | p. 20 ✗ “105 (83.3%)” | p. 10 ✓ “83.3% of errors took <1 minute to correct.” |
+| EST_E_O7_Uncomf | main | Table 1, col Control Uncomfortable / Intervention Uncomfortable, row Very clear | Uncomfortable subgroup | 79 | 27.8 |  | 99 | 62.6 |  |  |  |  |  |  |  |  |  |  |  |  | p. 17 ✓ “Very clear \| 35 (55.6%) \| 22 (27.8%) \|  \| 35 (67.3%) \| 62 (62.6%) \|” |  |
 
-*Why est_E31_1 is the main estimate:* Reported in the main table summarizing single-arm results.
+*Why EST_E_O7_Uncomf is the main estimate:* Table 1 presents the main subgroup analyses for uncomfortable non-ophthalmology providers.
 
-### E32 — In Task 2, Arm T2 versus Arm C2 on Presence of missing pertinent information, for Full sample
+### E_O7_Att — In Non-Ophthalmology Provider Survey, Intervention (SON + PLS) versus Control (SON only) on Clarity of explanation, for Attending Physician subgroup
 
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E32_1 | main | Table 2, col All Respondents, row Yes | Percentage indicating information missing from PLS |  |  |  |  | 4.0 |  |  |  |  |  |  |  |  |  |  |  |  | p. 20 ✗ “19 (4.0%)” | p. 9 ✓ “4.0% of PLSs were missing information (n=19)” |
+*No estimate mapped.*
 
-*Why est_E32_1 is the main estimate:* Reported in the main table summarizing single-arm results.
+### E_O7_Int — In Non-Ophthalmology Provider Survey, Intervention (SON + PLS) versus Control (SON only) on Clarity of explanation, comparing Comfortable to Uncomfortable subgroups
 
-### E33 — In Task 2, Arm T2 versus Arm C2 on Clinical significance of missing content, for Full sample
+*No estimate mapped.*
 
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E33_1 | main | Table 2, col All Respondents, row Some clinical significance | Percentage rating missing content as having Some clinical significance |  |  |  |  | 68.4 |  |  |  |  |  |  |  |  |  |  |  |  | p. 20 ✗ “13 (68.4%)” | p. 10 ✓ “68.4% ‘some clinical significance,’” |
+### E_O8_Full — In Non-Ophthalmology Provider Survey, Intervention (SON + PLS) versus Control (SON only) on Confidence in answering patient questions, for full sample
 
-*Why est_E33_1 is the main estimate:* Reported in the main table summarizing single-arm results.
+*No estimate mapped.*
 
-### E34 — In Task 2, Arm T2 versus Arm C2 on Satisfaction with PLS, for Resident/Fellow vs Attending Physician
+### E_O8_Comf — In Non-Ophthalmology Provider Survey, Intervention (SON + PLS) versus Control (SON only) on Confidence in answering patient questions, for Comfortable subgroup
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E34_1 | main | Table 2, col p-value, row How satisfied or unsatisfied were you with the Plain Language Ophthalmology Summary? | Difference in satisfaction between residents/fellows and attendings |  |  |  |  |  |  |  |  |  |  |  |  |  | 0.001 |  |  |  | p. 20 ✗ “0.001” | p. 9 ✓ “Most respondents were ‘very satisfied’ with the PLS (attending physicians: 82.8%, trainees: 72.7%; p=0.001)” |
+| EST_E_O8_Comf | main | Table 1, col Control Comfortable / Intervention Comfortable, row Comfortable | Comfortable subgroup | 63 | 54.0 |  | 52 | 57.7 |  |  |  |  |  |  |  |  |  |  |  |  | p. 18 ✓ “Comfortable \| 34 (54.0%) \| 16 (20.3%) \|  \| 30 (57.7%) \| 29 (29.6%) \|” |  |
 
-*Why est_E34_1 is the main estimate:* Reported in the main table evaluating subgroup differences.
+*Why EST_E_O8_Comf is the main estimate:* Table 1 presents the main subgroup analyses for comfortable non-ophthalmology providers.
 
-### E35 — In Task 2, Arm T2 versus Arm C2 on Perceived additional burden of reviewing PLS, for Resident/Fellow vs Attending Physician
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E35_1 | main | Table 2, col p-value, row How much of an additional burden if any was the reading and/or editing of the Plain Language Ophthalmology Summary? | Difference in perceived burden between residents/fellows and attendings |  |  |  |  |  |  |  |  |  |  |  |  |  |  | <0.001 |  |  | p. 21 ✗ “<0.001” | p. 9 ✓ “There was a significant difference in the burden rating by attending physicians compared to trainees, with 26.9% (n=36) of attending physicians reporting ‘a great deal’ of burden compared to 2.5% (n=9) of trainees (p<0.001).” |
-
-*Why est_E35_1 is the main estimate:* Reported in the main table evaluating subgroup differences.
-
-### E36 — In Task 2, Arm T2 versus Arm C2 on Components of PLS containing errors, for Resident/Fellow vs Attending Physician
+### E_O8_Uncomf — In Non-Ophthalmology Provider Survey, Intervention (SON + PLS) versus Control (SON only) on Confidence in answering patient questions, for Uncomfortable subgroup
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E36_1 | main | Table 2, col p-value, row Exam findings | Difference in exam finding errors detected between residents/fellows and attendings |  |  |  |  |  |  |  |  |  |  |  |  |  | 0.012 |  |  |  | p. 19 ✗ “0.012” | p. 9 ✓ “There was a significant difference in the proportion of attending physicians who reported an error in the examination findings (7.5%; n=10) compared to the proportion of trainees who reported an examination finding error (2.5%; n=9) (p=0.012).” |
+| EST_E_O8_Uncomf | main | Table 1, col Control Uncomfortable / Intervention Uncomfortable, row Comfortable | Uncomfortable subgroup | 79 | 20.3 |  | 99 | 29.6 |  |  |  |  |  |  |  |  |  |  |  |  | p. 18 ✓ “Comfortable \| 34 (54.0%) \| 16 (20.3%) \|  \| 30 (57.7%) \| 29 (29.6%) \|” |  |
 
-*Why est_E36_1 is the main estimate:* Reported in the main table evaluating subgroup differences.
+*Why EST_E_O8_Uncomf is the main estimate:* Table 1 presents the main subgroup analyses for uncomfortable non-ophthalmology providers.
 
-### E37 — In Task 2, Arm T2 versus Arm C2 on Time to correct errors, for Resident/Fellow vs Attending Physician
+### E_O8_Res — In Non-Ophthalmology Provider Survey, Intervention (SON + PLS) versus Control (SON only) on Confidence in answering patient questions, for Resident/Fellow subgroup
 
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E37_1 | main | Table 2, col p-value, row How long did it take you to correct any error(s) in the Plain Language Ophthalmology Summary? | Difference in error correction time between residents/fellows and attendings |  |  |  |  |  |  |  |  |  |  |  |  |  |  | <0.001 |  |  | p. 20 ✗ “<0.001” | p. 10 ✓ “There was a significant difference in the error correction time between attending physicians vs. trainees, with 92.6% (n=88) of trainees reporting errors taking <1 minute to correct compared to 54.8% (n=17) of attending physicians (p<0.001).” |
+*No estimate mapped.*
 
-*Why est_E37_1 is the main estimate:* Reported in the main table evaluating subgroup differences.
-
-### E38 — In Task 3, Arm T3 versus Arm C2 on Semantic correspondence (BERTScore F1), for Full sample
+### E_O9 — In Semantic and Lexical Evaluation, Plain Language Summaries (PLSs) versus Standard Ophthalmology Notes (SONs) on Flesch Reading Ease (FRE), for full sample
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E38_1 | main | text | BERTScore F1 mean score |  |  |  |  | 0.85 |  |  |  |  |  |  |  |  |  |  |  |  | p. 9 ✓ “BERTScore demonstrated strong semantic correspondence between SONs and their PLSs, with mean scores of 0.85 (SD=0.04) for precision, 0.86 (SD=0.02) for recall, and 0.85 (SD=0.03) for F1.” |  |
+| EST_E_O9 | main | text | Full sample, Flesch Reading Ease (FRE) |  | 43.6 |  |  | 51.8 |  |  |  |  |  |  |  |  |  | <0.001 |  |  | p. 9 ✓ “The mean FRE score significantly increased from a median of 43.6 (Interquartile Range (IQR) 19.8, range: -114.9 to 84.9) for SONs to a median of 51.8 (IQR=11.2, range: 17.3 to 70.4) for PLSs, indicating enhanced readability (p<0.001)” |  |
 
-*Why est_E38_1 is the main estimate:* Main NLP metric result stated in text.
+*Why EST_E_O9 is the main estimate:* Reported in the text as a main semantic evaluation result.
 
-### E39 — In Task 3, Arm T3 versus Arm C2 on Meaning preservation (SBERT cosine similarity), for Full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E39_1 | main | text | SBERT mean score |  |  |  |  | 0.84 | 0.06 |  |  |  |  |  |  |  |  |  |  |  | p. 9 ✓ “SBERT yielded a mean score of 0.84 (SD=0.06), indicating that PLS effectively preserved the meaning of the SON.” |  |
-
-*Why est_E39_1 is the main estimate:* Main NLP metric result stated in text.
-
-### E40 — In Task 3, Arm T3 versus Arm C2 on Lexical overlap (BLEU-4), for Full sample
+### E_O10 — In Semantic and Lexical Evaluation, Plain Language Summaries (PLSs) versus Standard Ophthalmology Notes (SONs) on Flesch-Kincaid Grade Level (FKGL), for full sample
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E40_1 | main | text | BLEU-4 mean score |  |  |  |  | 0.08 | 0.07 |  |  |  |  |  |  |  |  |  |  |  | p. 9 ✓ “with a mean BLEU-4 score of 0.08 (SD=0.07)” |  |
+| EST_E_O10 | main | text | Full sample, Flesch-Kincaid Grade Level (FKGL) |  | 11.9 |  |  | 10.7 |  |  |  |  |  |  |  |  |  | <0.001 |  |  | p. 9 ✓ “The FKGL decreased from a median of 11.9 (IQR=5.1, range: 4.4 to 77.0) for SONs to 10.7 (IQR=2.3, range: 6.5 to 22.0) for PLSs (p<0.001).” |  |
 
-*Why est_E40_1 is the main estimate:* Main NLP metric result stated in text.
+*Why EST_E_O10 is the main estimate:* Reported in the text as a main semantic evaluation result.
 
-### E41 — In Task 3, Arm T3 versus Arm C2 on Lexical overlap (ROUGE-1 F-score), for Full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E41_1 | main | text | ROUGE-1 F-score mean |  |  |  |  | 0.47 | 0.11 |  |  |  |  |  |  |  |  |  |  |  | p. 9 ✓ “and a mean ROUGE-1 F-score of 0.47 (SD=0.11)” |  |
-
-*Why est_E41_1 is the main estimate:* Main NLP metric result stated in text.
-
-### E42 — In Task 3, Arm T3 versus Arm C3 on Flesch Reading Ease (FRE) score, for Full sample
+### E_O11 — In Semantic and Lexical Evaluation, Plain Language Summaries (PLSs) versus Standard Ophthalmology Notes (SONs) on Simple Measure of Gobbledygook (SMOG) Index, for full sample
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E42_1 | main | text | FRE score comparison |  | 43.6 |  |  | 51.8 |  |  |  |  |  |  |  |  |  | <0.001 |  |  | p. 9 ✓ “The mean FRE score significantly increased from a median of 43.6 (Interquartile Range (IQR) 19.8, range: -114.9 to 84.9) for SONs to a median of 51.8 (IQR=11.2, range: 17.3 to 70.4) for PLSs, indicating enhanced readability (p<0.001)” |  |
+| EST_E_O11 | main | text | Full sample, SMOG Index |  | 13.0 |  |  | 13.0 |  |  |  |  |  |  |  |  | 0.57 | 0.57 |  |  | p. 9 ✓ “The SMOG Index was unchanged in PLSs (median=13.0, IQR=1.9, range: 9.3 to 20.1) compared to SONs (median=13.0, IQR=3.6, range: 0.0 to 22.5), but with reduced variability (p=0.57).” |  |
 
-*Why est_E42_1 is the main estimate:* Main NLP metric result stated in text.
+*Why EST_E_O11 is the main estimate:* Reported in the text as a main semantic evaluation result.
 
-### E43 — In Task 3, Arm T3 versus Arm C3 on Flesch-Kincaid Grade Level (FKGL), for Full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E43_1 | main | text | FKGL comparison |  | 11.9 |  |  | 10.7 |  |  |  |  |  |  |  |  |  | <0.001 |  |  | p. 9 ✓ “The FKGL decreased from a median of 11.9 (IQR=5.1, range: 4.4 to 77.0) for SONs to 10.7 (IQR=2.3, range: 6.5 to 22.0) for PLSs (p<0.001).” |  |
-
-*Why est_E43_1 is the main estimate:* Main NLP metric result stated in text.
-
-### E44 — In Task 3, Arm T3 versus Arm C3 on Simple Measure of Gobbledygook (SMOG) Index, for Full sample
+### E_O12 — In Semantic and Lexical Evaluation, Plain Language Summaries (PLSs) versus Standard Ophthalmology Notes (SONs) on Word count, for full sample
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E44_1 | main | text | SMOG Index comparison |  | 13.0 |  |  | 13.0 |  |  |  |  |  |  |  |  | 0.57 |  |  |  | p. 9 ✓ “The SMOG Index was unchanged in PLSs (median=13.0, IQR=1.9, range: 9.3 to 20.1) compared to SONs (median=13.0, IQR=3.6, range: 0.0 to 22.5), but with reduced variability (p=0.57).” |  |
+| EST_E_O12 | main | text | Full sample, Word count |  | 167.0 |  |  | 246.0 |  |  |  |  |  |  |  |  |  | <0.001 |  |  | p. 10 ✓ “There was a significant difference between SON word count (median 167.0, range: 25-629) and PLS word count (median 246, range: 61-600; p<0.001).” |  |
 
-*Why est_E44_1 is the main estimate:* Main NLP metric result stated in text.
-
-### E45 — In Task 3, Arm T3 versus Arm C3 on Word count of note, for Full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E45_1 | main | text | Word count comparison |  | 167.0 |  |  | 246.0 |  |  |  |  |  |  |  |  |  | <0.001 |  |  | p. 10 ✓ “There was a significant difference between SON word count (median 167.0, range: 25-629) and PLS word count (median 246, range: 61-600; p<0.001).” |  |
-
-*Why est_E45_1 is the main estimate:* Main metric result stated in text.
-
-### E46 — In Task 4, Arm T4 versus Arm C2 on Error rate found during independent overread, for Full sample
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_E46_1 | main | text | Overread error rate percentage |  |  |  |  | 15.0 |  |  |  |  |  |  |  |  |  |  |  |  | p. 10 ✓ “PLS overread error rate was 15% (n=34) with no errors deemed significant enough for severe harm/death.” |  |
-
-*Why est_E46_1 is the main estimate:* Main error result stated in text.
+*Why EST_E_O12 is the main estimate:* Reported in the text as a main semantic evaluation result.
 
 ### Estimands without a number
 
-- E1: The outcome is presented in Figure 2 which does not contain printed numbers, and no corresponding number for the full sample on eye health is stated in the text.
-- E3: The outcome is mapped to Figure 2 which has no numbers, and the text does not supply a numerical estimate comparing T1 to C1.
-- E4: The outcome is mapped to Figure 2 which has no numbers, and the text does not supply a numerical estimate comparing T1 to C1.
-- E8: The outcome is mapped to Figure 2 which has no numbers, and the text does not supply a numerical estimate comparing T1 to C1.
-- E9: The text mentions residents/fellows reported increased comfort in understanding but only provides p-values for 'comfort' (which corresponds to confidence) and 'diagnosis comprehension', not understanding of eye health.
-
-### Effect estimates in the exhibits that belong to no estimand
-
-- Table 1, Row 'How clear or unclear was the explanation of the patient's eye condition in the note?*', Column 'Control p value': Difference between comfortable and uncomfortable providers on clarity in the control arm
-- Table 1, Row 'If the patient were to ask a question...', Column 'Intervention p value': Difference between comfortable and uncomfortable providers on confidence in the intervention arm
-- Table 2, Row 'What was the likelihood of harm from the error(s) noted?', Column 'p-value': Difference in perceived harm likelihood between residents/fellows and attending physicians
-- text, Page 8: Improved confidence/comfort in answering questions for residents/fellows (p=0.007)
+- E_O1_Full: Figure 2 prints no numbers for the full sample on improved understanding of eye health.
+- E_O1_Int: The interaction is described as narrowing the comprehension gap with subgroup p-values, but no interaction estimate is printed.
+- E_O2_Res: The text refers to Supplementary Table 4 for the Resident/Fellow subgroup.
+- E_O3_Full: Figure 2 prints no numbers for the full sample on difficult medical terms.
+- E_O3_Int: The interaction is described as narrowing the comprehension gap with subgroup p-values, but no interaction estimate is printed.
+- E_O4_Full: Figure 2 prints no numbers for the full sample on reduced need to contact.
+- E_O5_Att: The text refers to Supplementary Table 4 for the Attending Physician subgroup.
+- E_O5_Int: The interaction is described as narrowing the gap with subgroup p-values, but no interaction estimate is printed.
+- E_O7_Att: The text refers to Supplementary Table 4 for the Attending Physician subgroup.
+- E_O7_Int: The interaction is described as narrowing the gap with subgroup p-values, but no interaction estimate is printed.
+- E_O8_Full: Figure 2 prints no numbers for the full sample on confidence in answering patient questions.
+- E_O8_Res: The text refers to a subgroup comparison (p=0.007) without an explicit treatment effect number.
 
 ## d. Study, task and arm variables
 
@@ -706,48 +568,48 @@ Figure contains no printed numbers in the parsed text layer.
 | scale | "micro" (p. 2 ✓) |
 | research_design | "field_rct" (p. 5 ✓) |
 | identification_strategy | "random_assignment" (p. 5 ✓) |
-| experimental_design | "across_person" (p. 5 ✓) |
-| unit_of_analysis | "individual" (p. 3 ✓) |
-| data_source | ["experimental_data"] (p. 5 ✓) |
+| experimental_design | "across_person" (p. 8 ✓) |
+| unit_of_analysis | "individual" (p. 8 ✓) |
+| data_source | ["experimental_data"] (p. 8 ✓) |
 | period_start_year | 2024 (p. 5 ✓) |
 | period_start_month | 2 |
 | period_end_year | 2024 (p. 5 ✓) |
 | period_end_month | 5 |
 | sample_size | 362 (p. 3 ✓) |
 | preregistered | "not_stated" (p. 5 ✓) |
-| incentivized | "not_stated" (p. 6 ✓) |
+| incentivized | "not_stated" (p. 5 ✓) |
 | focus_topic | "other" [proposed: interdisciplinary communication] (p. 5 ✓) |
 | focus_topic_secondary | [] (p. 5 ✓) |
 | focus_dimension | ["supply"] (p. 5 ✓) |
-| study_notes | "The main with-vs-without AI comparison centers on the comprehension of non-ophthalmology providers (T1). Wait times and ophthalmologist burden (T2) form a secondary task, but without a control baseline aside from descriptive measures." |
+| study_notes | "The study tests the effect of adding AI-generated plain language summaries to standard ophthalmology notes on non-ophthalmology providers' comprehension." |
 
 ### Task T1
 
 | field | value |
 |---|---|
 | task_id | "T1" |
-| task_name | "Non-Ophthalmology Provider Survey" |
-| task_label | "other" [proposed: reading comprehension] (p. 5 ✓) |
-| soc_major_group | "29" (p. 5 ✓) |
-| task_structure | "open_ended" (p. 5 ✓) |
+| task_name | "Non-ophthalmology provider comprehension of clinical notes" |
+| task_label | "other" [proposed: reading comprehension] (p. 3 ✓) |
+| soc_major_group | "29" (p. 3 ✓) |
+| task_structure | "open_ended" (p. 3 ✓) |
 | task_embodiment | "remote" (p. 6 ✓) |
-| task_notes | "Non-ophthalmology providers reading notes." |
+| task_notes | "Providers completed surveys measuring subjective understanding and satisfaction after reading clinical notes." |
 
 **Arm C**
 
 | field | value |
 |---|---|
 | arm_id | "C" |
-| arm_label | "Standard Ophthalmology Note (SON)" |
+| arm_label | "Control (SON only)" |
 | is_baseline | true |
-| control_type | "no_ai_concurrent" (p. 5 ✓) |
+| control_type | "no_ai_concurrent" (p. 6 ✓) |
 | sample_population | "non-ophthalmology providers" (p. 3 ✓) |
 | sample_population_type | "professionals_out_of_domain" (p. 5 ✓) |
 | sample_expertise | "expert" (p. 5 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 5 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 7 ✓) |
 | countries | ["United States"] (p. 7 ✓) |
 | n_arm | 185 (p. 8 ✓) |
-| arm_description | "Standard patient note without any AI summary." (p. 5 ✓) |
+| arm_description | "Participants received the standard ophthalmology patient note only, without a plain language summary." (p. 6 ✓) |
 | arm_notes | null |
 | ai_model | null (p. 5 ✓) |
 | ai_role | "none" (p. 5 ✓) |
@@ -759,447 +621,209 @@ Figure contains no printed numbers in the parsed text layer.
 | field | value |
 |---|---|
 | arm_id | "T1" |
-| arm_label | "SON + PLS" |
+| arm_label | "Intervention (SON + PLS)" |
 | is_baseline | false |
-| control_type | null (p. 5 ✓) |
+| control_type | null (p. 6 ✓) |
 | sample_population | "non-ophthalmology providers" (p. 3 ✓) |
 | sample_population_type | "professionals_out_of_domain" (p. 5 ✓) |
 | sample_expertise | "expert" (p. 5 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 5 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 7 ✓) |
 | countries | ["United States"] (p. 7 ✓) |
 | n_arm | 177 (p. 8 ✓) |
-| arm_description | "Standard patient note with an AI-generated plain language summary appended to the end." (p. 5 ✓) |
+| arm_description | "Participants received the standard ophthalmology note with an AI-generated plain language summary appended to the end." (p. 6 ✓) |
 | arm_notes | null |
 | ai_model | "Mixtral 8x7B" (p. 6 ✓) |
 | ai_role | "other" [proposed: AI-generated text provided to the reader] (p. 5 ✓) |
 | is_agentic | false (p. 6 ✓) |
 | ai_measure | "experimental_access" (p. 5 ✓) |
 
-**Arm C2**
-
-| field | value |
-|---|---|
-| arm_id | "C2" |
-| arm_label | "Descriptive Reference" |
-| is_baseline | true |
-| control_type | "none" (p. 5 ✓) |
-| sample_population | "Various" (p. 5 ✗) |
-| sample_population_type | "other" [proposed: various] (p. 5 ✗) |
-| sample_expertise | "not_applicable" (p. 5 ✗) |
-| sample_representativeness | "non_representative_sample" (p. 5 ✗) |
-| countries | ["United States"] (p. 7 ✓) |
-| n_arm | null (p. 5 ✓) |
-| arm_description | "No comparison condition; used as a baseline for descriptive evaluation of a single arm or single-arm subgroup associations." (p. 5 ✓) |
-| arm_notes | null |
-| ai_model | null (p. 5 ✗) |
-| ai_role | "none" (p. 5 ✗) |
-| is_agentic | null (p. 5 ✗) |
-| ai_measure | null (p. 5 ✗) |
-
 ### Task T2
 
 | field | value |
 |---|---|
 | task_id | "T2" |
-| task_name | "Ophthalmologist Survey" |
-| task_label | "editing_feedback" (p. 6 ✓) |
-| soc_major_group | "29" (p. 6 ✓) |
-| task_structure | "open_ended" (p. 6 ✓) |
+| task_name | "Semantic and lexical evaluation of plain language summaries" |
+| task_label | "other" [proposed: computational text evaluation] (p. 6 ✓) |
+| soc_major_group | "29" (p. 3 ✓) |
+| task_structure | "closed" (p. 6 ✓) |
 | task_embodiment | "remote" (p. 6 ✓) |
-| task_notes | null |
+| task_notes | "Computational assessment of AI-generated clinical summaries compared to standard notes." |
 
 **Arm C2**
 
 | field | value |
 |---|---|
 | arm_id | "C2" |
-| arm_label | "Descriptive Reference" |
+| arm_label | "Standard Ophthalmology Notes (SONs)" |
 | is_baseline | true |
-| control_type | "none" (p. 5 ✓) |
-| sample_population | "Various" (p. 5 ✗) |
-| sample_population_type | "other" [proposed: various] (p. 5 ✗) |
-| sample_expertise | "not_applicable" (p. 5 ✗) |
-| sample_representativeness | "non_representative_sample" (p. 5 ✗) |
-| countries | ["United States"] (p. 7 ✓) |
-| n_arm | null (p. 5 ✓) |
-| arm_description | "No comparison condition; used as a baseline for descriptive evaluation of a single arm or single-arm subgroup associations." (p. 5 ✓) |
+| control_type | "no_ai_prior" (p. 6 ✓) |
+| sample_population | "standard ophthalmology notes (SONs)." (p. 3 ✓) |
+| sample_population_type | "other" [proposed: clinical documents] (p. 3 ✓) |
+| sample_expertise | "not_applicable" (p. 3 ✓) |
+| sample_representativeness | "non_representative_sample" (p. 5 ✓) |
+| countries | ["United States"] (p. 5 ✓) |
+| n_arm | null (p. 6 ✓) |
+| arm_description | "The original standard ophthalmology patient notes written by the ophthalmologists." (p. 6 ✓) |
 | arm_notes | null |
-| ai_model | null (p. 5 ✗) |
-| ai_role | "none" (p. 5 ✗) |
-| is_agentic | null (p. 5 ✗) |
-| ai_measure | null (p. 5 ✗) |
+| ai_model | null (p. 5 ✓) |
+| ai_role | "none" (p. 5 ✓) |
+| is_agentic | null (p. 5 ✓) |
+| ai_measure | null (p. 5 ✓) |
 
 **Arm T2**
 
 | field | value |
 |---|---|
 | arm_id | "T2" |
-| arm_label | "Ophthalmologist PLS Review" |
+| arm_label | "Plain Language Summaries (PLSs)" |
 | is_baseline | false |
 | control_type | null (p. 6 ✓) |
-| sample_population | "ophthalmologists" (p. 3 ✓) |
-| sample_population_type | "professionals_in_domain" (p. 6 ✓) |
-| sample_expertise | "expert" (p. 6 ✓) |
+| sample_population | "LLM-generated plain language summaries (PLSs)" (p. 3 ✓) |
+| sample_population_type | "ai_alone" (p. 3 ✓) |
+| sample_expertise | "not_applicable" (p. 3 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 5 ✓) |
-| countries | ["United States"] (p. 7 ✓) |
-| n_arm | 489 (p. 9 ✓) |
-| arm_description | "Ophthalmologists reviewed, edited, and evaluated the AI-generated plain language summaries." (p. 6 ✓) |
-| arm_notes | null |
-| ai_model | "Mixtral 8x7B" (p. 6 ✓) |
-| ai_role | "human_review" (p. 6 ✓) |
-| is_agentic | false (p. 6 ✓) |
-| ai_measure | "experimental_access" (p. 6 ✓) |
-
-### Task T3
-
-| field | value |
-|---|---|
-| task_id | "T3" |
-| task_name | "Semantic and Lexical Evaluation" |
-| task_label | "evaluation_selection" (p. 6 ✓) |
-| soc_major_group | "not_applicable" (p. 6 ✓) |
-| task_structure | "closed" (p. 6 ✓) |
-| task_embodiment | "remote" (p. 6 ✓) |
-| task_notes | null |
-
-**Arm C2**
-
-| field | value |
-|---|---|
-| arm_id | "C2" |
-| arm_label | "Descriptive Reference" |
-| is_baseline | true |
-| control_type | "none" (p. 5 ✓) |
-| sample_population | "Various" (p. 5 ✗) |
-| sample_population_type | "other" [proposed: various] (p. 5 ✗) |
-| sample_expertise | "not_applicable" (p. 5 ✗) |
-| sample_representativeness | "non_representative_sample" (p. 5 ✗) |
-| countries | ["United States"] (p. 7 ✓) |
-| n_arm | null (p. 5 ✓) |
-| arm_description | "No comparison condition; used as a baseline for descriptive evaluation of a single arm or single-arm subgroup associations." (p. 5 ✓) |
-| arm_notes | null |
-| ai_model | null (p. 5 ✗) |
-| ai_role | "none" (p. 5 ✗) |
-| is_agentic | null (p. 5 ✗) |
-| ai_measure | null (p. 5 ✗) |
-
-**Arm C3**
-
-| field | value |
-|---|---|
-| arm_id | "C3" |
-| arm_label | "SON Texts" |
-| is_baseline | true |
-| control_type | "no_ai_concurrent" (p. 6 ✓) |
-| sample_population | "Standard ophthalmology notes" (p. 6 ✓) |
-| sample_population_type | "other" [proposed: clinical notes] (p. 6 ✓) |
-| sample_expertise | "not_applicable" (p. 6 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 6 ✓) |
-| countries | ["United States"] (p. 7 ✓) |
+| countries | ["United States"] (p. 5 ✓) |
 | n_arm | null (p. 6 ✓) |
-| arm_description | "The text of the standard ophthalmology notes." (p. 6 ✓) |
-| arm_notes | null |
-| ai_model | null (p. 6 ✓) |
-| ai_role | "none" (p. 6 ✓) |
-| is_agentic | null (p. 6 ✓) |
-| ai_measure | null (p. 6 ✓) |
-
-**Arm T3**
-
-| field | value |
-|---|---|
-| arm_id | "T3" |
-| arm_label | "PLS Texts" |
-| is_baseline | false |
-| control_type | null (p. 6 ✓) |
-| sample_population | "Plain language summaries" (p. 6 ✓) |
-| sample_population_type | "other" [proposed: clinical notes] (p. 6 ✓) |
-| sample_expertise | "not_applicable" (p. 6 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 6 ✓) |
-| countries | ["United States"] (p. 7 ✓) |
-| n_arm | null (p. 6 ✓) |
-| arm_description | "The text of the AI-generated plain language summaries." (p. 6 ✓) |
+| arm_description | "Plain language summaries generated by the large language model from the original notes." (p. 6 ✓) |
 | arm_notes | null |
 | ai_model | "Mixtral 8x7B" (p. 6 ✓) |
 | ai_role | "ai_only" (p. 6 ✓) |
 | is_agentic | false (p. 6 ✓) |
 | ai_measure | "experimental_access" (p. 6 ✓) |
 
-### Task T4
-
-| field | value |
-|---|---|
-| task_id | "T4" |
-| task_name | "Independent Ophthalmologist Overread" |
-| task_label | "evaluation_selection" (p. 7 ✓) |
-| soc_major_group | "29" (p. 7 ✓) |
-| task_structure | "open_ended" (p. 7 ✓) |
-| task_embodiment | "remote" (p. 7 ✓) |
-| task_notes | null |
-
-**Arm C2**
-
-| field | value |
-|---|---|
-| arm_id | "C2" |
-| arm_label | "Descriptive Reference" |
-| is_baseline | true |
-| control_type | "none" (p. 5 ✓) |
-| sample_population | "Various" (p. 5 ✗) |
-| sample_population_type | "other" [proposed: various] (p. 5 ✗) |
-| sample_expertise | "not_applicable" (p. 5 ✗) |
-| sample_representativeness | "non_representative_sample" (p. 5 ✗) |
-| countries | ["United States"] (p. 7 ✓) |
-| n_arm | null (p. 5 ✓) |
-| arm_description | "No comparison condition; used as a baseline for descriptive evaluation of a single arm or single-arm subgroup associations." (p. 5 ✓) |
-| arm_notes | null |
-| ai_model | null (p. 5 ✗) |
-| ai_role | "none" (p. 5 ✗) |
-| is_agentic | null (p. 5 ✗) |
-| ai_measure | null (p. 5 ✗) |
-
-**Arm T4**
-
-| field | value |
-|---|---|
-| arm_id | "T4" |
-| arm_label | "Independent Overread" |
-| is_baseline | false |
-| control_type | null (p. 7 ✓) |
-| sample_population | "Independent ophthalmologist" (p. 7 ✓) |
-| sample_population_type | "professionals_in_domain" (p. 7 ✓) |
-| sample_expertise | "expert" (p. 7 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 7 ✓) |
-| countries | ["United States"] (p. 7 ✓) |
-| n_arm | 235 (p. 10 ✓) |
-| arm_description | "Independent ophthalmologist review of the finalized PLSs." (p. 7 ✓) |
-| arm_notes | null |
-| ai_model | "Mixtral 8x7B" (p. 6 ✓) |
-| ai_role | "human_review" (p. 7 ✓) |
-| is_agentic | false (p. 6 ✓) |
-| ai_measure | "experimental_access" (p. 7 ✓) |
-
 ## The assembled record and its checks
 
-4 task(s), 10 arm(s), 79 result row(s) (38 reference-arm rows, 79 marked main). Quotes found: 253/286.
+2 task(s), 4 arm(s), 48 result row(s) (24 reference-arm rows, 48 marked main). Quotes found: 150/150.
 
 ### Result rows
 
 | task | arm | vs | measure | subgroup | horizon | role | main | n | mean | sd | effect | se | p | source |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| T1 | C |  | Improved understanding of ophthalmology diagnosis | Full sample |  | reference | ✓ |  | 24.0 |  |  |  |  | text |
-| T1 | T1 | C | Improved understanding of ophthalmology diagnosis | Full sample |  | main | ✓ |  | 33.0 |  |  |  | 0.012 | text |
+| T1 | C |  | Improved understanding of patient's eye health | Comfortable |  | reference | ✓ | 63 | 91.9 |  |  |  |  | Table 1, col Control Comfortable / Intervention Comfortable, row Yes |
+| T1 | T1 | C | Improved understanding of patient's eye health | Comfortable |  | main | ✓ | 52 | 94.2 |  |  |  |  | Table 1, col Control Comfortable / Intervention Comfortable, row Yes |
+| T1 | C |  | Improved understanding of patient's eye health | Uncomfortable |  | reference | ✓ | 79 | 65.8 |  |  |  |  | Table 1, col Control Uncomfortable / Intervention Uncomfortable, row Yes |
+| T1 | T1 | C | Improved understanding of patient's eye health | Uncomfortable |  | main | ✓ | 99 | 79.8 |  |  |  |  | Table 1, col Control Uncomfortable / Intervention Uncomfortable, row Yes |
+| T1 | C |  | Improved understanding of diagnosis | Full sample |  | reference | ✓ |  | 24.0 |  |  |  |  | text |
+| T1 | T1 | C | Improved understanding of diagnosis | Full sample |  | main | ✓ |  | 33.0 |  |  |  | 0.012 | text |
+| T1 | C |  | Improved understanding of diagnosis | Comfortable |  | reference | ✓ | 63 | 31.7 |  |  |  |  | Table 1, col Control Comfortable / Intervention Comfortable, row A great deal |
+| T1 | T1 | C | Improved understanding of diagnosis | Comfortable |  | main | ✓ | 52 | 28.8 |  |  |  |  | Table 1, col Control Comfortable / Intervention Comfortable, row A great deal |
+| T1 | C |  | Improved understanding of diagnosis | Uncomfortable |  | reference | ✓ | 79 | 20.3 |  |  |  |  | Table 1, col Control Uncomfortable / Intervention Uncomfortable, row A great deal |
+| T1 | T1 | C | Improved understanding of diagnosis | Uncomfortable |  | main | ✓ | 99 | 37.4 |  |  |  |  | Table 1, col Control Uncomfortable / Intervention Uncomfortable, row A great deal |
+| T1 | C |  | Presence of difficult medical terms | Comfortable |  | reference | ✓ | 63 | 22.2 |  |  |  |  | Table 1, col Control Comfortable / Intervention Comfortable, row Yes |
+| T1 | T1 | C | Presence of difficult medical terms | Comfortable |  | main | ✓ | 52 | 19.2 |  |  |  |  | Table 1, col Control Comfortable / Intervention Comfortable, row Yes |
+| T1 | C |  | Presence of difficult medical terms | Uncomfortable |  | reference | ✓ | 79 | 71.8 |  |  |  |  | Table 1, col Control Uncomfortable / Intervention Uncomfortable, row Yes |
+| T1 | T1 | C | Presence of difficult medical terms | Uncomfortable |  | main | ✓ | 99 | 47.4 |  |  |  |  | Table 1, col Control Uncomfortable / Intervention Uncomfortable, row Yes |
+| T1 | C |  | Reduced need to contact ophthalmology team | Comfortable |  | reference | ✓ | 63 | 33.3 |  |  |  |  | Table 1, col Control Comfortable / Intervention Comfortable, row A great deal |
+| T1 | T1 | C | Reduced need to contact ophthalmology team | Comfortable |  | main | ✓ | 52 | 28.8 |  |  |  |  | Table 1, col Control Comfortable / Intervention Comfortable, row A great deal |
+| T1 | C |  | Reduced need to contact ophthalmology team | Uncomfortable |  | reference | ✓ | 79 | 22.8 |  |  |  |  | Table 1, col Control Uncomfortable / Intervention Uncomfortable, row A great deal |
+| T1 | T1 | C | Reduced need to contact ophthalmology team | Uncomfortable |  | main | ✓ | 99 | 31.3 |  |  |  |  | Table 1, col Control Uncomfortable / Intervention Uncomfortable, row A great deal |
 | T1 | C |  | Satisfaction with level of detail | Full sample |  | reference | ✓ |  | 42.0 |  |  |  |  | text |
 | T1 | T1 | C | Satisfaction with level of detail | Full sample |  | main | ✓ |  | 64.0 |  |  |  | <0.001 | text |
+| T1 | C |  | Satisfaction with level of detail | Comfortable |  | reference | ✓ | 63 | 61.9 |  |  |  |  | Table 1, col Control Comfortable / Intervention Comfortable, row Satisfied |
+| T1 | T1 | C | Satisfaction with level of detail | Comfortable |  | main | ✓ | 52 | 73.1 |  |  |  |  | Table 1, col Control Comfortable / Intervention Comfortable, row Satisfied |
+| T1 | C |  | Satisfaction with level of detail | Uncomfortable |  | reference | ✓ | 79 | 27.8 |  |  |  |  | Table 1, col Control Uncomfortable / Intervention Uncomfortable, row Satisfied |
+| T1 | T1 | C | Satisfaction with level of detail | Uncomfortable |  | main | ✓ | 99 | 60.6 |  |  |  |  | Table 1, col Control Uncomfortable / Intervention Uncomfortable, row Satisfied |
 | T1 | C |  | Satisfaction with conciseness | Full sample |  | reference | ✓ |  | 58.0 |  |  |  |  | text |
 | T1 | T1 | C | Satisfaction with conciseness | Full sample |  | main | ✓ |  | 71.0 |  |  |  | 0.027 | text |
-| T1 | C |  | Clarity of explanation of eye condition | Full sample |  | reference | ✓ |  | 40.0 |  |  |  |  | text |
-| T1 | T1 | C | Clarity of explanation of eye condition | Full sample |  | main | ✓ |  | 63.0 |  |  |  | <0.001 | text |
-| T1 | C |  | Improved understanding of ophthalmology diagnosis | Residents/Fellows |  | reference | ✓ |  |  |  |  |  |  | text |
-| T1 | T1 | C | Improved understanding of ophthalmology diagnosis | Residents/Fellows |  | main | ✓ |  |  |  |  |  | 0.047 | text |
-| T1 | C |  | Satisfaction with level of detail | Attending Physicians |  | reference | ✓ |  |  |  |  |  |  | text |
-| T1 | T1 | C | Satisfaction with level of detail | Attending Physicians |  | main | ✓ |  |  |  |  |  | 0.025 | text |
-| T1 | C |  | Clarity of explanation of eye condition | Attending Physicians |  | reference | ✓ |  |  |  |  |  |  | text |
-| T1 | T1 | C | Clarity of explanation of eye condition | Attending Physicians |  | main | ✓ |  |  |  |  |  | 0.022 | text |
-| T1 | C2 |  | Improved understanding of patient's eye health | Comfortable vs Uncomfortable |  | reference | ✓ |  |  |  |  |  |  | Table 1, col Control p value, row Did the note improve your understanding of the patient's eye health? |
-| T1 | C | C2 | Improved understanding of patient's eye health | Comfortable vs Uncomfortable |  | main | ✓ |  |  |  |  |  | 0.001 | Table 1, col Control p value, row Did the note improve your understanding of the patient's eye health? |
-| T1 | T1 | C2 | Improved understanding of patient's eye health | Comfortable vs Uncomfortable |  | main | ✓ |  |  |  |  |  | 0.062 | Table 1, col Intervention p value, row Did the note improve your understanding of the patient's eye health? |
-| T1 | C2 |  | Satisfaction with level of detail | Comfortable vs Uncomfortable |  | reference | ✓ |  |  |  |  |  |  | Table 1, col Control p value, row How satisfied or unsatisfied were you with the level of detail provided in the note?* |
-| T1 | C | C2 | Satisfaction with level of detail | Comfortable vs Uncomfortable |  | main | ✓ |  |  |  |  |  | <0.001 | Table 1, col Control p value, row How satisfied or unsatisfied were you with the level of detail provided in the note?* |
-| T1 | T1 | C2 | Satisfaction with level of detail | Comfortable vs Uncomfortable |  | main | ✓ |  |  |  |  |  | 0.07 | Table 1, col Intervention p value, row How satisfied or unsatisfied were you with the level of detail provided in the note?* |
-| T1 | C2 |  | Presence of difficult medical terms or concepts | Comfortable vs Uncomfortable |  | reference | ✓ |  |  |  |  |  |  | Table 1, col Intervention p value, row After reading the entire note, were there any medical terms or concepts in the note that you found difficult to understand?* |
-| T1 | T1 | C2 | Presence of difficult medical terms or concepts | Comfortable vs Uncomfortable |  | main | ✓ |  |  |  |  |  | 0.002 | Table 1, col Intervention p value, row After reading the entire note, were there any medical terms or concepts in the note that you found difficult to understand?* |
-| T1 | C | C2 | Presence of difficult medical terms or concepts | Comfortable vs Uncomfortable |  | main | ✓ |  |  |  |  |  | <0.001 | Table 1, col Control p value, row After reading the entire note, were there any medical terms or concepts in the note that you found difficult to understand?* |
-| T1 | C |  | Preference for version easier to understand | Full sample |  | reference | ✓ |  |  |  |  |  |  | text |
-| T1 | T1 | C | Preference for version easier to understand | Full sample |  | main | ✓ |  | 88.0 |  |  |  |  | text |
-| T1 | C |  | Preference for version providing clearer guidance | Full sample |  | reference | ✓ |  |  |  |  |  |  | text |
-| T1 | T1 | C | Preference for version providing clearer guidance | Full sample |  | main | ✓ |  | 85.0 |  |  |  |  | text |
-| T1 | C |  | Overall preference for note type | Full sample |  | reference | ✓ |  |  |  |  |  |  | text |
-| T1 | T1 | C | Overall preference for note type | Full sample |  | main | ✓ |  | 85.0 |  |  |  |  | text |
-| T1 | C2 |  | Preference for version easier to understand | Comfortable vs Uncomfortable |  | reference | ✓ |  |  |  |  |  |  | Table 1, col p value, row Which version did you find easier to understand? |
-| T1 | T1 | C2 | Preference for version easier to understand | Comfortable vs Uncomfortable |  | main | ✓ |  |  |  |  |  | 0.019 | Table 1, col p value, row Which version did you find easier to understand? |
-| T2 | C2 |  | Accuracy reflecting findings and diagnosis | Full sample |  | reference | ✓ |  |  |  |  |  |  | Table 2, col All Respondents, row A great deal |
-| T2 | T2 | C2 | Accuracy reflecting findings and diagnosis | Full sample |  | main | ✓ | 489 | 90.0 |  |  |  |  | Table 2, col All Respondents, row A great deal |
-| T2 | C2 |  | Accuracy reflecting treatment plan | Full sample |  | reference | ✓ |  |  |  |  |  |  | Table 2, col All Respondents, row A great deal |
-| T2 | T2 | C2 | Accuracy reflecting treatment plan | Full sample |  | main | ✓ | 489 | 90.6 |  |  |  |  | Table 2, col All Respondents, row A great deal |
-| T2 | C2 |  | Time taken to read and edit PLS | Full sample |  | reference | ✓ |  |  |  |  |  |  | Table 2, col All Respondents, row <1 minute |
-| T2 | T2 | C2 | Time taken to read and edit PLS | Full sample |  | main | ✓ | 489 | 72.4 |  |  |  |  | Table 2, col All Respondents, row <1 minute |
-| T2 | C2 |  | Presence of errors in PLS | Full sample |  | reference | ✓ |  |  |  |  |  |  | Table 2, col All Respondents, row Yes |
-| T2 | T2 | C2 | Presence of errors in PLS | Full sample |  | main | ✓ | 489 | 25.8 |  |  |  |  | Table 2, col All Respondents, row Yes |
-| T2 | C2 |  | Components of PLS containing errors | Full sample |  | reference | ✓ |  |  |  |  |  |  | Table 2, col All Respondents, row Plan |
-| T2 | T2 | C2 | Components of PLS containing errors | Full sample |  | main | ✓ | 489 | 11.9 |  |  |  |  | Table 2, col All Respondents, row Plan |
-| T2 | C2 |  | Likelihood of harm from errors | Full sample |  | reference | ✓ |  |  |  |  |  |  | Table 2, col All Respondents, row Low risk |
-| T2 | T2 | C2 | Likelihood of harm from errors | Full sample |  | main | ✓ | 124 | 83.9 |  |  |  |  | Table 2, col All Respondents, row Low risk |
-| T2 | C2 |  | Extent of possible harm from errors | Full sample |  | reference | ✓ |  |  |  |  |  |  | Table 2, col All Respondents, row Mild or moderate harm |
-| T2 | T2 | C2 | Extent of possible harm from errors | Full sample |  | main | ✓ |  | 100.0 |  |  |  |  | Table 2, col All Respondents, row Mild or moderate harm |
-| T2 | C2 |  | Clinical significance of errors | Full sample |  | reference | ✓ |  |  |  |  |  |  | Table 2, col All Respondents, row No clinical significance |
-| T2 | T2 | C2 | Clinical significance of errors | Full sample |  | main | ✓ |  | 42.1 |  |  |  |  | Table 2, col All Respondents, row No clinical significance |
-| T2 | C2 |  | Time to correct errors | Full sample |  | reference | ✓ |  |  |  |  |  |  | Table 2, col All Respondents, row < 1 minute |
-| T2 | T2 | C2 | Time to correct errors | Full sample |  | main | ✓ |  | 83.3 |  |  |  |  | Table 2, col All Respondents, row < 1 minute |
-| T2 | C2 |  | Presence of missing pertinent information | Full sample |  | reference | ✓ |  |  |  |  |  |  | Table 2, col All Respondents, row Yes |
-| T2 | T2 | C2 | Presence of missing pertinent information | Full sample |  | main | ✓ |  | 4.0 |  |  |  |  | Table 2, col All Respondents, row Yes |
-| T2 | C2 |  | Clinical significance of missing content | Full sample |  | reference | ✓ |  |  |  |  |  |  | Table 2, col All Respondents, row Some clinical significance |
-| T2 | T2 | C2 | Clinical significance of missing content | Full sample |  | main | ✓ |  | 68.4 |  |  |  |  | Table 2, col All Respondents, row Some clinical significance |
-| T2 | C2 |  | Satisfaction with PLS | Resident/Fellow vs Attending Physician |  | reference | ✓ |  |  |  |  |  |  | Table 2, col p-value, row How satisfied or unsatisfied were you with the Plain Language Ophthalmology Summary? |
-| T2 | T2 | C2 | Satisfaction with PLS | Resident/Fellow vs Attending Physician |  | main | ✓ |  |  |  |  |  | 0.001 | Table 2, col p-value, row How satisfied or unsatisfied were you with the Plain Language Ophthalmology Summary? |
-| T2 | C2 |  | Perceived additional burden of reviewing PLS | Resident/Fellow vs Attending Physician |  | reference | ✓ |  |  |  |  |  |  | Table 2, col p-value, row How much of an additional burden if any was the reading and/or editing of the Plain Language Ophthalmology Summary? |
-| T2 | T2 | C2 | Perceived additional burden of reviewing PLS | Resident/Fellow vs Attending Physician |  | main | ✓ |  |  |  |  |  | <0.001 | Table 2, col p-value, row How much of an additional burden if any was the reading and/or editing of the Plain Language Ophthalmology Summary? |
-| T2 | C2 |  | Components of PLS containing errors | Resident/Fellow vs Attending Physician |  | reference | ✓ |  |  |  |  |  |  | Table 2, col p-value, row Exam findings |
-| T2 | T2 | C2 | Components of PLS containing errors | Resident/Fellow vs Attending Physician |  | main | ✓ |  |  |  |  |  | 0.012 | Table 2, col p-value, row Exam findings |
-| T2 | C2 |  | Time to correct errors | Resident/Fellow vs Attending Physician |  | reference | ✓ |  |  |  |  |  |  | Table 2, col p-value, row How long did it take you to correct any error(s) in the Plain Language Ophthalmology Summary? |
-| T2 | T2 | C2 | Time to correct errors | Resident/Fellow vs Attending Physician |  | main | ✓ |  |  |  |  |  | <0.001 | Table 2, col p-value, row How long did it take you to correct any error(s) in the Plain Language Ophthalmology Summary? |
-| T3 | C2 |  | Semantic correspondence (BERTScore F1) | Full sample |  | reference | ✓ |  |  |  |  |  |  | text |
-| T3 | T3 | C2 | Semantic correspondence (BERTScore F1) | Full sample |  | main | ✓ |  | 0.85 |  |  |  |  | text |
-| T3 | C2 |  | Meaning preservation (SBERT cosine similarity) | Full sample |  | reference | ✓ |  |  |  |  |  |  | text |
-| T3 | T3 | C2 | Meaning preservation (SBERT cosine similarity) | Full sample |  | main | ✓ |  | 0.84 | 0.06 |  |  |  | text |
-| T3 | C2 |  | Lexical overlap (BLEU-4) | Full sample |  | reference | ✓ |  |  |  |  |  |  | text |
-| T3 | T3 | C2 | Lexical overlap (BLEU-4) | Full sample |  | main | ✓ |  | 0.08 | 0.07 |  |  |  | text |
-| T3 | C2 |  | Lexical overlap (ROUGE-1 F-score) | Full sample |  | reference | ✓ |  |  |  |  |  |  | text |
-| T3 | T3 | C2 | Lexical overlap (ROUGE-1 F-score) | Full sample |  | main | ✓ |  | 0.47 | 0.11 |  |  |  | text |
-| T3 | C3 |  | Flesch Reading Ease (FRE) score | Full sample |  | reference | ✓ |  | 43.6 |  |  |  |  | text |
-| T3 | T3 | C3 | Flesch Reading Ease (FRE) score | Full sample |  | main | ✓ |  | 51.8 |  |  |  | <0.001 | text |
-| T3 | C3 |  | Flesch-Kincaid Grade Level (FKGL) | Full sample |  | reference | ✓ |  | 11.9 |  |  |  |  | text |
-| T3 | T3 | C3 | Flesch-Kincaid Grade Level (FKGL) | Full sample |  | main | ✓ |  | 10.7 |  |  |  | <0.001 | text |
-| T3 | C3 |  | Simple Measure of Gobbledygook (SMOG) Index | Full sample |  | reference | ✓ |  | 13.0 |  |  |  |  | text |
-| T3 | T3 | C3 | Simple Measure of Gobbledygook (SMOG) Index | Full sample |  | main | ✓ |  | 13.0 |  |  |  | 0.57 | text |
-| T3 | C3 |  | Word count of note | Full sample |  | reference | ✓ |  | 167.0 |  |  |  |  | text |
-| T3 | T3 | C3 | Word count of note | Full sample |  | main | ✓ |  | 246.0 |  |  |  | <0.001 | text |
-| T4 | C2 |  | Error rate found during independent overread | Full sample |  | reference | ✓ |  |  |  |  |  |  | text |
-| T4 | T4 | C2 | Error rate found during independent overread | Full sample |  | main | ✓ |  | 15.0 |  |  |  |  | text |
+| T1 | C |  | Satisfaction with conciseness | Comfortable |  | reference | ✓ | 63 | 81.0 |  |  |  |  | Table 1, col Control Comfortable / Intervention Comfortable, row Satisfied |
+| T1 | T1 | C | Satisfaction with conciseness | Comfortable |  | main | ✓ | 52 | 71.2 |  |  |  |  | Table 1, col Control Comfortable / Intervention Comfortable, row Satisfied |
+| T1 | C |  | Satisfaction with conciseness | Uncomfortable |  | reference | ✓ | 79 | 44.3 |  |  |  |  | Table 1, col Control Uncomfortable / Intervention Uncomfortable, row Satisfied |
+| T1 | T1 | C | Satisfaction with conciseness | Uncomfortable |  | main | ✓ | 99 | 74.7 |  |  |  |  | Table 1, col Control Uncomfortable / Intervention Uncomfortable, row Satisfied |
+| T1 | C |  | Clarity of explanation | Full sample |  | reference | ✓ |  | 40.0 |  |  |  |  | text |
+| T1 | T1 | C | Clarity of explanation | Full sample |  | main | ✓ |  | 63.0 |  |  |  | <0.001 | text |
+| T1 | C |  | Clarity of explanation | Comfortable |  | reference | ✓ | 63 | 55.6 |  |  |  |  | Table 1, col Control Comfortable / Intervention Comfortable, row Very clear |
+| T1 | T1 | C | Clarity of explanation | Comfortable |  | main | ✓ | 52 | 67.3 |  |  |  |  | Table 1, col Control Comfortable / Intervention Comfortable, row Very clear |
+| T1 | C |  | Clarity of explanation | Uncomfortable |  | reference | ✓ | 79 | 27.8 |  |  |  |  | Table 1, col Control Uncomfortable / Intervention Uncomfortable, row Very clear |
+| T1 | T1 | C | Clarity of explanation | Uncomfortable |  | main | ✓ | 99 | 62.6 |  |  |  |  | Table 1, col Control Uncomfortable / Intervention Uncomfortable, row Very clear |
+| T1 | C |  | Confidence in answering patient questions | Comfortable |  | reference | ✓ | 63 | 54.0 |  |  |  |  | Table 1, col Control Comfortable / Intervention Comfortable, row Comfortable |
+| T1 | T1 | C | Confidence in answering patient questions | Comfortable |  | main | ✓ | 52 | 57.7 |  |  |  |  | Table 1, col Control Comfortable / Intervention Comfortable, row Comfortable |
+| T1 | C |  | Confidence in answering patient questions | Uncomfortable |  | reference | ✓ | 79 | 20.3 |  |  |  |  | Table 1, col Control Uncomfortable / Intervention Uncomfortable, row Comfortable |
+| T1 | T1 | C | Confidence in answering patient questions | Uncomfortable |  | main | ✓ | 99 | 29.6 |  |  |  |  | Table 1, col Control Uncomfortable / Intervention Uncomfortable, row Comfortable |
+| T2 | C2 |  | Flesch Reading Ease (FRE) | Full sample |  | reference | ✓ |  | 43.6 |  |  |  |  | text |
+| T2 | T2 | C2 | Flesch Reading Ease (FRE) | Full sample |  | main | ✓ |  | 51.8 |  |  |  | <0.001 | text |
+| T2 | C2 |  | Flesch-Kincaid Grade Level (FKGL) | Full sample |  | reference | ✓ |  | 11.9 |  |  |  |  | text |
+| T2 | T2 | C2 | Flesch-Kincaid Grade Level (FKGL) | Full sample |  | main | ✓ |  | 10.7 |  |  |  | <0.001 | text |
+| T2 | C2 |  | Simple Measure of Gobbledygook (SMOG) Index | Full sample |  | reference | ✓ |  | 13.0 |  |  |  |  | text |
+| T2 | T2 | C2 | Simple Measure of Gobbledygook (SMOG) Index | Full sample |  | main | ✓ |  | 13.0 |  |  |  | 0.57 | text |
+| T2 | C2 |  | Word count | Full sample |  | reference | ✓ |  | 167.0 |  |  |  |  | text |
+| T2 | T2 | C2 | Word count | Full sample |  | main | ✓ |  | 246.0 |  |  |  | <0.001 | text |
 
-### Checks: 81 failing, 30 warnings
+### Checks: 0 failing, 63 warnings
 
-- **fail** `tasks[0].arms[2].sample_population` quote_not_found: quote not found in the PDF text (p. 5): "No comparison condition"
-- **fail** `tasks[0].arms[2].sample_population_type` quote_not_found: quote not found in the PDF text (p. 5): "No comparison condition"
-- **fail** `tasks[0].arms[2].sample_expertise` quote_not_found: quote not found in the PDF text (p. 5): "No comparison condition"
-- **fail** `tasks[0].arms[2].sample_representativeness` quote_not_found: quote not found in the PDF text (p. 5): "No comparison condition"
-- **fail** `tasks[0].arms[2].ai_model` quote_not_found: quote not found in the PDF text (p. 5): "No comparison condition"
-- **fail** `tasks[0].arms[2].ai_role` quote_not_found: quote not found in the PDF text (p. 5): "No comparison condition"
-- **fail** `tasks[0].arms[2].is_agentic` quote_not_found: quote not found in the PDF text (p. 5): "No comparison condition"
-- **fail** `tasks[0].arms[2].ai_measure` quote_not_found: quote not found in the PDF text (p. 5): "No comparison condition"
-- **fail** `tasks[1].arms[0].sample_population` quote_not_found: quote not found in the PDF text (p. 5): "No comparison condition"
-- **fail** `tasks[1].arms[0].sample_population_type` quote_not_found: quote not found in the PDF text (p. 5): "No comparison condition"
-- **fail** `tasks[1].arms[0].sample_expertise` quote_not_found: quote not found in the PDF text (p. 5): "No comparison condition"
-- **fail** `tasks[1].arms[0].sample_representativeness` quote_not_found: quote not found in the PDF text (p. 5): "No comparison condition"
-- **fail** `tasks[1].arms[0].ai_model` quote_not_found: quote not found in the PDF text (p. 5): "No comparison condition"
-- **fail** `tasks[1].arms[0].ai_role` quote_not_found: quote not found in the PDF text (p. 5): "No comparison condition"
-- **fail** `tasks[1].arms[0].is_agentic` quote_not_found: quote not found in the PDF text (p. 5): "No comparison condition"
-- **fail** `tasks[1].arms[0].ai_measure` quote_not_found: quote not found in the PDF text (p. 5): "No comparison condition"
-- **fail** `tasks[2].arms[0].sample_population` quote_not_found: quote not found in the PDF text (p. 5): "No comparison condition"
-- **fail** `tasks[2].arms[0].sample_population_type` quote_not_found: quote not found in the PDF text (p. 5): "No comparison condition"
-- **fail** `tasks[2].arms[0].sample_expertise` quote_not_found: quote not found in the PDF text (p. 5): "No comparison condition"
-- **fail** `tasks[2].arms[0].sample_representativeness` quote_not_found: quote not found in the PDF text (p. 5): "No comparison condition"
-- **fail** `tasks[2].arms[0].ai_model` quote_not_found: quote not found in the PDF text (p. 5): "No comparison condition"
-- **fail** `tasks[2].arms[0].ai_role` quote_not_found: quote not found in the PDF text (p. 5): "No comparison condition"
-- **fail** `tasks[2].arms[0].is_agentic` quote_not_found: quote not found in the PDF text (p. 5): "No comparison condition"
-- **fail** `tasks[2].arms[0].ai_measure` quote_not_found: quote not found in the PDF text (p. 5): "No comparison condition"
-- **fail** `tasks[3].arms[0].sample_population` quote_not_found: quote not found in the PDF text (p. 5): "No comparison condition"
-- **fail** `tasks[3].arms[0].sample_population_type` quote_not_found: quote not found in the PDF text (p. 5): "No comparison condition"
-- **fail** `tasks[3].arms[0].sample_expertise` quote_not_found: quote not found in the PDF text (p. 5): "No comparison condition"
-- **fail** `tasks[3].arms[0].sample_representativeness` quote_not_found: quote not found in the PDF text (p. 5): "No comparison condition"
-- **fail** `tasks[3].arms[0].ai_model` quote_not_found: quote not found in the PDF text (p. 5): "No comparison condition"
-- **fail** `tasks[3].arms[0].ai_role` quote_not_found: quote not found in the PDF text (p. 5): "No comparison condition"
-- **fail** `tasks[3].arms[0].is_agentic` quote_not_found: quote not found in the PDF text (p. 5): "No comparison condition"
-- **fail** `tasks[3].arms[0].ai_measure` quote_not_found: quote not found in the PDF text (p. 5): "No comparison condition"
-- **fail** `tasks[1].results[7].stats` quote_not_found: quote not found in the PDF text (p. 19): "126 (25.8%) | and 26% of PLSs contained inappropriate or incorrect information prior to editing."
-- **fail** `tasks[0].results[0].finding_type` not_in_options: 'subjective' is not a category of finding_type
-- **fail** `tasks[0].results[1].finding_type` not_in_options: 'subjective' is not a category of finding_type
-- **fail** `tasks[0].results[2].finding_type` not_in_options: 'subjective' is not a category of finding_type
-- **fail** `tasks[0].results[3].finding_type` not_in_options: 'subjective' is not a category of finding_type
-- **fail** `tasks[0].results[4].finding_type` not_in_options: 'subjective' is not a category of finding_type
-- **fail** `tasks[0].results[5].finding_type` not_in_options: 'subjective' is not a category of finding_type
-- **fail** `tasks[0].results[6].finding_type` not_in_options: 'subjective' is not a category of finding_type
-- **fail** `tasks[0].results[7].finding_type` not_in_options: 'subjective' is not a category of finding_type
-- **fail** `tasks[0].results[8].finding_type` not_in_options: 'subjective' is not a category of finding_type
-- **fail** `tasks[0].results[9].finding_type` not_in_options: 'subjective' is not a category of finding_type
-- **fail** `tasks[0].results[10].finding_type` not_in_options: 'subjective' is not a category of finding_type
-- **fail** `tasks[0].results[11].finding_type` not_in_options: 'subjective' is not a category of finding_type
-- **fail** `tasks[0].results[12].finding_type` not_in_options: 'subjective' is not a category of finding_type
-- **fail** `tasks[0].results[13].finding_type` not_in_options: 'subjective' is not a category of finding_type
-- **fail** `tasks[0].results[14].finding_type` not_in_options: 'subjective' is not a category of finding_type
-- **fail** `tasks[0].results[15].finding_type` not_in_options: 'subjective' is not a category of finding_type
-- **fail** `tasks[0].results[16].finding_type` not_in_options: 'subjective' is not a category of finding_type
-- **fail** `tasks[0].results[17].finding_type` not_in_options: 'subjective' is not a category of finding_type
-- **fail** `tasks[0].results[18].finding_type` not_in_options: 'subjective' is not a category of finding_type
-- **fail** `tasks[0].results[19].finding_type` not_in_options: 'subjective' is not a category of finding_type
-- **fail** `tasks[0].results[20].finding_type` not_in_options: 'subjective' is not a category of finding_type
-- **fail** `tasks[0].results[21].finding_type` not_in_options: 'subjective' is not a category of finding_type
-- **fail** `tasks[0].results[22].finding_type` not_in_options: 'subjective' is not a category of finding_type
-- **fail** `tasks[0].results[23].finding_type` not_in_options: 'subjective' is not a category of finding_type
-- **fail** `tasks[0].results[24].finding_type` not_in_options: 'subjective' is not a category of finding_type
-- **fail** `tasks[0].results[25].finding_type` not_in_options: 'subjective' is not a category of finding_type
-- **fail** `tasks[0].results[26].finding_type` not_in_options: 'subjective' is not a category of finding_type
-- **fail** `tasks[0].results[27].finding_type` not_in_options: 'subjective' is not a category of finding_type
-- **fail** `tasks[0].results[28].finding_type` not_in_options: 'subjective' is not a category of finding_type
-- **fail** `tasks[0].results[29].finding_type` not_in_options: 'subjective' is not a category of finding_type
-- **fail** `tasks[0].results[30].finding_type` not_in_options: 'subjective' is not a category of finding_type
-- **fail** `tasks[1].results[0].finding_type` not_in_options: 'subjective' is not a category of finding_type
-- **fail** `tasks[1].results[1].finding_type` not_in_options: 'subjective' is not a category of finding_type
-- **fail** `tasks[1].results[2].finding_type` not_in_options: 'subjective' is not a category of finding_type
-- **fail** `tasks[1].results[3].finding_type` not_in_options: 'subjective' is not a category of finding_type
-- **fail** `tasks[1].results[22].finding_type` not_in_options: 'subjective' is not a category of finding_type
-- **fail** `tasks[1].results[23].finding_type` not_in_options: 'subjective' is not a category of finding_type
-- **fail** `tasks[1].results[24].finding_type` not_in_options: 'subjective' is not a category of finding_type
-- **fail** `tasks[1].results[25].finding_type` not_in_options: 'subjective' is not a category of finding_type
-- **fail** `tasks[0].arms[2].confidence.arm` low_confidence: Descriptive placeholder arm with no direct quoted sample in text.
-- **fail** `tasks[1].arms[0].confidence.arm` low_confidence: Descriptive placeholder arm with no direct quoted sample in text.
-- **fail** `tasks[2].arms[0].confidence.arm` low_confidence: Descriptive placeholder arm with no direct quoted sample in text.
-- **fail** `tasks[3].arms[0].confidence.arm` low_confidence: Descriptive placeholder arm with no direct quoted sample in text.
-- **fail** `estimates[est_E13_1]` duplicate_source_cell: 2 estimates cite the same cell (Table 1, row 0, column 3): est_E13_1, est_E14_1
-- **fail** `estimates[est_E15_1]` duplicate_source_cell: 2 estimates cite the same cell (Table 1, row 20, column 3): est_E15_1, est_E16_1
-- **fail** `estimates[est_E17_1]` duplicate_source_cell: 2 estimates cite the same cell (Table 1, row 10, column 3): est_E17_1, est_E18_1
-- **fail** `estimates[est_E23_1]` duplicate_source_cell: 2 estimates cite the same cell (Table 2, row 4, column 1): est_E23_1, est_E24_1
-- **fail** `estimates[est_E26_1]` duplicate_source_cell: 2 estimates cite the same cell (Table 2, row 18, column 1): est_E26_1, est_E32_1
-- **warn** `tasks[1].results[1].stats:n` number_on_page_not_in_quote: n = 489 is on the cited page but not in the quote
-- **warn** `tasks[1].results[3].stats:n` number_on_page_not_in_quote: n = 489 is on the cited page but not in the quote
-- **warn** `tasks[1].results[5].stats:n` number_on_page_not_in_quote: n = 489 is on the cited page but not in the quote
-- **warn** `tasks[1].results[7].stats:n` number_on_page_not_in_quote: n = 489 is on the cited page but not in the quote
-- **warn** `tasks[1].results[9].stats:n` number_on_page_not_in_quote: n = 489 is on the cited page but not in the quote
-- **warn** `tasks[1].results[11].stats:n` n_not_in_quote: n = 124 is not in the quote (counts are often stated elsewhere)
-- **warn** `estimates[est_E24_1]` number_not_in_source_row: mean_treat = 90.6 is not in the cited row “A great deal” nor its SE row
-- **warn** `estimates[est_E32_1]` number_not_in_source_row: mean_treat = 4.0 is not in the cited row “Yes” nor its SE row
-- **warn** `estimates[est_E35_1]` source_page_off: source page off: {'exhibit': 'Table 2', 'panel': None, 'column': 'p-value', 'row': 'How much of an additional burden if any was the reading and/or editing of the Plain Language Ophthalmology Summary?', 'page': 21}
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O2_understanding_diagnosis
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O4_reduce_contact
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O6_satisfaction_conciseness
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O11_pref_overall
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O7_clarity_explanation
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O10_pref_guidance
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O8_confidence_answer
-- **info** `estimands[T3]` grid_gap: task T3: no estimand for T3 vs C2 on O31_smog
-- **info** `estimands[T3]` grid_gap: task T3: no estimand for T3 vs C2 on O29_fre
-- **info** `estimands[T3]` grid_gap: task T3: no estimand for T3 vs C2 on O33_word_count
-- **info** `estimands[T3]` grid_gap: task T3: no estimand for T3 vs C2 on O30_fkgl
-- **info** `estimands[T3]` grid_gap: task T3: no estimand for T3 vs C3 on O25_bert_score
-- **info** `estimands[T3]` grid_gap: task T3: no estimand for T3 vs C3 on O27_bleu
-- **info** `estimands[T3]` grid_gap: task T3: no estimand for T3 vs C3 on O26_sbert
-- **info** `estimands[T3]` grid_gap: task T3: no estimand for T3 vs C3 on O28_rouge
-- **warn** `estimates[8]` cell_text_mismatch: cell_as_printed '0.062' differs from the transcribed cell '0.001'
-- **warn** `estimates[10]` cell_text_mismatch: cell_as_printed '0.07' differs from the transcribed cell '<0.001'
-- **warn** `estimates[11]` cell_text_mismatch: cell_as_printed '0.002' differs from the transcribed cell '<0.001'
-- **warn** `estimates[16]` cell_text_mismatch: cell_as_printed '0.019' differs from the transcribed cell ''
-- **warn** `estimates[18]` cell_text_mismatch: cell_as_printed '443 (90.6%)' differs from the transcribed cell '440 (90.0%)'
-- **warn** `estimates[26]` cell_text_mismatch: cell_as_printed '19 (4.0%)' differs from the transcribed cell '126 (25.8%)'
+- **warn** `tasks[0].results[0].stats:n` number_on_page_not_in_quote: n = 63 is on the cited page but not in the quote
+- **warn** `tasks[0].results[3].stats:n` number_on_page_not_in_quote: n = 99 is on the cited page but not in the quote
+- **warn** `tasks[0].results[6].stats:n` number_on_page_not_in_quote: n = 63 is on the cited page but not in the quote
+- **warn** `tasks[0].results[7].stats:n` number_on_page_not_in_quote: n = 52 is on the cited page but not in the quote
+- **warn** `tasks[0].results[8].stats:n` number_on_page_not_in_quote: n = 79 is on the cited page but not in the quote
+- **warn** `tasks[0].results[9].stats:n` number_on_page_not_in_quote: n = 99 is on the cited page but not in the quote
+- **warn** `tasks[0].results[10].stats:n` number_on_page_not_in_quote: n = 63 is on the cited page but not in the quote
+- **warn** `tasks[0].results[11].stats:n` number_on_page_not_in_quote: n = 52 is on the cited page but not in the quote
+- **warn** `tasks[0].results[12].stats:n` number_on_page_not_in_quote: n = 79 is on the cited page but not in the quote
+- **warn** `tasks[0].results[13].stats:n` number_on_page_not_in_quote: n = 99 is on the cited page but not in the quote
+- **warn** `tasks[0].results[14].stats:n` number_on_page_not_in_quote: n = 63 is on the cited page but not in the quote
+- **warn** `tasks[0].results[15].stats:n` number_on_page_not_in_quote: n = 52 is on the cited page but not in the quote
+- **warn** `tasks[0].results[16].stats:n` number_on_page_not_in_quote: n = 79 is on the cited page but not in the quote
+- **warn** `tasks[0].results[17].stats:n` number_on_page_not_in_quote: n = 99 is on the cited page but not in the quote
+- **warn** `tasks[0].results[20].stats:n` number_on_page_not_in_quote: n = 63 is on the cited page but not in the quote
+- **warn** `tasks[0].results[21].stats:n` number_on_page_not_in_quote: n = 52 is on the cited page but not in the quote
+- **warn** `tasks[0].results[22].stats:n` number_on_page_not_in_quote: n = 79 is on the cited page but not in the quote
+- **warn** `tasks[0].results[23].stats:n` number_on_page_not_in_quote: n = 99 is on the cited page but not in the quote
+- **warn** `tasks[0].results[26].stats:n` number_on_page_not_in_quote: n = 63 is on the cited page but not in the quote
+- **warn** `tasks[0].results[27].stats:n` number_on_page_not_in_quote: n = 52 is on the cited page but not in the quote
+- **warn** `tasks[0].results[28].stats:n` number_on_page_not_in_quote: n = 79 is on the cited page but not in the quote
+- **warn** `tasks[0].results[29].stats:n` number_on_page_not_in_quote: n = 99 is on the cited page but not in the quote
+- **warn** `tasks[0].results[32].stats:n` number_on_page_not_in_quote: n = 63 is on the cited page but not in the quote
+- **warn** `tasks[0].results[33].stats:n` number_on_page_not_in_quote: n = 52 is on the cited page but not in the quote
+- **warn** `tasks[0].results[34].stats:n` number_on_page_not_in_quote: n = 79 is on the cited page but not in the quote
+- **warn** `tasks[0].results[35].stats:n` number_on_page_not_in_quote: n = 99 is on the cited page but not in the quote
+- **warn** `tasks[0].results[36].stats:n` number_on_page_not_in_quote: n = 63 is on the cited page but not in the quote
+- **warn** `tasks[0].results[37].stats:n` number_on_page_not_in_quote: n = 52 is on the cited page but not in the quote
+- **warn** `tasks[0].results[38].stats:n` number_on_page_not_in_quote: n = 79 is on the cited page but not in the quote
+- **warn** `tasks[0].results[39].stats:n` number_on_page_not_in_quote: n = 99 is on the cited page but not in the quote
+- **warn** `estimates[EST_E_O1_Comf]` source_column_unresolved: source column unresolved: {'exhibit': 'Table 1', 'panel': None, 'column': 'Control Comfortable / Intervention Comfortable', 'row': 'Yes', 'page': 17}
+- **warn** `estimates[EST_E_O1_Uncomf]` source_column_unresolved: source column unresolved: {'exhibit': 'Table 1', 'panel': None, 'column': 'Control Uncomfortable / Intervention Uncomfortable', 'row': 'Yes', 'page': 17}
+- **warn** `estimates[EST_E_O2_Comf]` source_column_unresolved: source column unresolved: {'exhibit': 'Table 1', 'panel': None, 'column': 'Control Comfortable / Intervention Comfortable', 'row': 'A great deal', 'page': 17}
+- **warn** `estimates[EST_E_O2_Uncomf]` source_column_unresolved: source column unresolved: {'exhibit': 'Table 1', 'panel': None, 'column': 'Control Uncomfortable / Intervention Uncomfortable', 'row': 'A great deal', 'page': 17}
+- **warn** `estimates[EST_E_O3_Comf]` source_column_unresolved: source column unresolved: {'exhibit': 'Table 1', 'panel': None, 'column': 'Control Comfortable / Intervention Comfortable', 'row': 'Yes', 'page': 17}
+- **warn** `estimates[EST_E_O3_Comf]` number_not_in_source_row: mean_ref = 22.2 is not in the cited row “    Yes” nor its SE row
+- **warn** `estimates[EST_E_O3_Comf]` number_not_in_source_row: mean_treat = 19.2 is not in the cited row “    Yes” nor its SE row
+- **warn** `estimates[EST_E_O3_Uncomf]` source_column_unresolved: source column unresolved: {'exhibit': 'Table 1', 'panel': None, 'column': 'Control Uncomfortable / Intervention Uncomfortable', 'row': 'Yes', 'page': 17}
+- **warn** `estimates[EST_E_O3_Uncomf]` number_not_in_source_row: mean_ref = 71.8 is not in the cited row “    Yes” nor its SE row
+- **warn** `estimates[EST_E_O3_Uncomf]` number_not_in_source_row: mean_treat = 47.4 is not in the cited row “    Yes” nor its SE row
+- **warn** `estimates[EST_E_O4_Comf]` source_column_unresolved: source column unresolved: {'exhibit': 'Table 1', 'panel': None, 'column': 'Control Comfortable / Intervention Comfortable', 'row': 'A great deal', 'page': 17}
+- **warn** `estimates[EST_E_O4_Comf]` number_not_in_source_row: mean_ref = 33.3 is not in the cited row “    A great deal” nor its SE row
+- **warn** `estimates[EST_E_O4_Uncomf]` source_column_unresolved: source column unresolved: {'exhibit': 'Table 1', 'panel': None, 'column': 'Control Uncomfortable / Intervention Uncomfortable', 'row': 'A great deal', 'page': 17}
+- **warn** `estimates[EST_E_O4_Uncomf]` number_not_in_source_row: mean_ref = 22.8 is not in the cited row “    A great deal” nor its SE row
+- **warn** `estimates[EST_E_O4_Uncomf]` number_not_in_source_row: mean_treat = 31.3 is not in the cited row “    A great deal” nor its SE row
+- **warn** `estimates[EST_E_O5_Comf]` source_column_unresolved: source column unresolved: {'exhibit': 'Table 1', 'panel': None, 'column': 'Control Comfortable / Intervention Comfortable', 'row': 'Satisfied', 'page': 17}
+- **warn** `estimates[EST_E_O5_Uncomf]` source_column_unresolved: source column unresolved: {'exhibit': 'Table 1', 'panel': None, 'column': 'Control Uncomfortable / Intervention Uncomfortable', 'row': 'Satisfied', 'page': 17}
+- **warn** `estimates[EST_E_O6_Comf]` source_column_unresolved: source column unresolved: {'exhibit': 'Table 1', 'panel': None, 'column': 'Control Comfortable / Intervention Comfortable', 'row': 'Satisfied', 'page': 17}
+- **warn** `estimates[EST_E_O6_Comf]` number_not_in_source_row: mean_ref = 81.0 is not in the cited row “    Satisfied” nor its SE row
+- **warn** `estimates[EST_E_O6_Comf]` number_not_in_source_row: mean_treat = 71.2 is not in the cited row “    Satisfied” nor its SE row
+- **warn** `estimates[EST_E_O6_Uncomf]` source_column_unresolved: source column unresolved: {'exhibit': 'Table 1', 'panel': None, 'column': 'Control Uncomfortable / Intervention Uncomfortable', 'row': 'Satisfied', 'page': 17}
+- **warn** `estimates[EST_E_O6_Uncomf]` number_not_in_source_row: mean_ref = 44.3 is not in the cited row “    Satisfied” nor its SE row
+- **warn** `estimates[EST_E_O6_Uncomf]` number_not_in_source_row: mean_treat = 74.7 is not in the cited row “    Satisfied” nor its SE row
+- **warn** `estimates[EST_E_O7_Comf]` source_column_unresolved: source column unresolved: {'exhibit': 'Table 1', 'panel': None, 'column': 'Control Comfortable / Intervention Comfortable', 'row': 'Very clear', 'page': 17}
+- **warn** `estimates[EST_E_O7_Uncomf]` source_column_unresolved: source column unresolved: {'exhibit': 'Table 1', 'panel': None, 'column': 'Control Uncomfortable / Intervention Uncomfortable', 'row': 'Very clear', 'page': 17}
+- **warn** `estimates[EST_E_O8_Comf]` source_column_unresolved: source column unresolved: {'exhibit': 'Table 1', 'panel': None, 'column': 'Control Comfortable / Intervention Comfortable', 'row': 'Comfortable', 'page': 18}
+- **warn** `estimates[EST_E_O8_Uncomf]` source_column_unresolved: source column unresolved: {'exhibit': 'Table 1', 'panel': None, 'column': 'Control Uncomfortable / Intervention Uncomfortable', 'row': 'Comfortable', 'page': 18}
+- **warn** `exhibits[Table 1].panels[0].header[1]` exhibit_column_unreferenced: column “Control Comfortable (N=63)” of Table 1 is never cited although the panel is in use
+- **warn** `exhibits[Table 1].panels[0].header[2]` exhibit_column_unreferenced: column “Control Uncomfortable (N=79)” of Table 1 is never cited although the panel is in use
+- **warn** `exhibits[Table 1].panels[0].header[3]` exhibit_column_unreferenced: column “Control p value” of Table 1 is never cited although the panel is in use
+- …
 
 ## Stability across runs (primary vs r2)
 
-- tasks: 4 of 4 aligned (4 in r2); arms 7 of 7; outcomes 33 of 33
-- estimands: 46 in both runs, 0 only here, 0 only in r2
-- estimates: 41 stable, 0 with a differing field, 0 without a counterpart in r2, 0 extra in r2
-- design cells equal: study 14/14, tasks 14/16, arms 73/80
-- design cells over 0 runs and the primary: 98 agree, 11 settled by a majority (uncertainty marker), 1 unsettled (for a coder)
+- tasks: 2 of 2 aligned (2 in r2); arms 4 of 4; outcomes 12 of 12
+- estimands: 36 in both runs, 0 only here, 0 only in r2
+- estimates: 24 stable, 0 with a differing field, 0 without a counterpart in r2, 0 extra in r2
+- design cells equal: study 14/14, tasks 7/8, arms 31/32
+- design cells over 0 runs and the primary: 49 agree, 5 settled by a majority (uncertainty marker), 0 unsettled (for a coder)
 
 Disagreements:
 
-- `study.focus_topic_secondary`: () by 2 of 3 readings; also ('productivity',) (1)
-- `tasks[0].task_label`: 'evaluation_selection' by 2 of 3 readings; also other (1)
-- `tasks[0].arms[0].sample_expertise`: 'expert' by 2 of 3 readings; also novice (1)
-- `tasks[0].arms[1].sample_expertise`: 'expert' by 2 of 3 readings; also novice (1)
-- `tasks[0].arms[1].ai_role`: 'other' by 2 of 3 readings; also human_review (1)
-- `tasks[0].arms[2].sample_expertise`: 'not_applicable' by 2 of 3 readings; also not_stated (1)
-- `tasks[1].arms[0].sample_expertise`: 'not_applicable' by 2 of 3 readings; also not_stated (1)
-- `tasks[2].task_label`: 3 readings, no majority: evaluation_selection (1), other (1), data_analysis (1)
-- `tasks[2].arms[0].sample_expertise`: 'not_applicable' by 2 of 3 readings; also not_stated (1)
-- `tasks[3].arms[0].sample_expertise`: 'not_applicable' by 2 of 3 readings; also not_stated (1)
-- `tasks[3].arms[1].sample_population_type`: 'professionals_in_domain' by 2 of 3 readings; also other (1)
-- `tasks[3].arms[1].sample_expertise`: 'expert' by 2 of 3 readings; also not_applicable (1)
+- `tasks[0].arms[0].sample_expertise`: 'expert' by 2 of 3 readings; also intermediate (1)
+- `tasks[0].arms[1].sample_expertise`: 'expert' by 2 of 3 readings; also intermediate (1)
+- `tasks[1].task_label`: 'other' by 2 of 3 readings; also data_analysis (1)
+- `tasks[1].soc_major_group`: 'not_applicable' by 2 of 3 readings; also 29 (1)
+- `tasks[1].arms[0].sample_population_type`: 'other' by 2 of 3 readings; also ai_alone (1)

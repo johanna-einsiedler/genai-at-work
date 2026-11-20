@@ -1,52 +1,52 @@
 {
  "tasks": [
   {
-   "quote": "The experiment involved over 6,000 workers across multiple industries, occupations, and levels of seniority.",
+   "quote": "we create worker-week level metrics of activity around sending and reading emails, attending meetings, and creating, reading, and editing documents.",
    "page": 1,
    "task_id": "T1",
    "name": "M365 Copilot Field Experiment",
-   "description": "A field experiment measuring how randomized access to M365 Copilot changes work patterns in email, documents, and meetings.",
+   "description": "Workers' weekly behaviors in Outlook, Teams, and Office (reading/sending emails, meetings, document editing) tracked via product telemetry.",
    "sample": "over 6,000 workers across multiple industries, occupations, and levels of seniority",
    "check": "page"
   }
  ],
  "arms": [
   {
-   "quote": "During the experiment, we collected and analyzed millions of M365 usage signals for both the treated and designated control workers.",
-   "page": 3,
+   "quote": "relative to workers who look similar to these regular users but did not have access to Copilot because of the experimental design.",
+   "page": 1,
    "arm_id": "C",
    "task_ids": [
     "T1"
    ],
-   "label": "Control",
+   "label": "Control Group",
    "is_reference": true,
    "control_type": "no_ai_concurrent",
-   "treatment": "No Copilot license assigned",
-   "sample": "Designated control workers",
+   "treatment": "designated control workers",
+   "sample": "designated control workers",
    "n": null,
    "n_quote": null,
    "n_page": null,
    "check": "page"
   },
   {
-   "quote": "We worked with 56 firms to randomize the allocation of some of these scarce licenses within a pool of suitable workers",
-   "page": 3,
+   "quote": "The first effect measures the average impact of having access to Copilot, including the behavior of workers who had access but did not use it",
+   "page": 1,
    "arm_id": "T1",
    "task_ids": [
     "T1"
    ],
-   "label": "Copilot License Effect",
+   "label": "Copilot Licensees",
    "is_reference": false,
    "control_type": null,
-   "treatment": "Randomly allocated a Copilot license",
-   "sample": "Workers allocated a Copilot license",
+   "treatment": "randomly allocated a Copilot license",
+   "sample": "workers in the experiment who were randomly allocated a Copilot license",
    "n": null,
    "n_quote": null,
    "n_page": null,
    "check": "page"
   },
   {
-   "quote": "In the analyses below, we use an instrumental variable analysis to estimate the effect of a Copilot license on people who actually use Copilot (Copilot users)",
+   "quote": "we use an instrumental variable analysis to estimate the effect of a Copilot license on people who actually use Copilot (Copilot users)",
    "page": 4,
    "arm_id": "T2",
    "task_ids": [
@@ -55,8 +55,8 @@
    "label": "Copilot Users",
    "is_reference": false,
    "control_type": null,
-   "treatment": "Actively used Copilot",
-   "sample": "Workers who actively used Copilot for work",
+   "treatment": "actively using Copilot",
+   "sample": "people who actually use Copilot",
    "n": null,
    "n_quote": null,
    "n_page": null,
@@ -65,13 +65,13 @@
  ],
  "outcomes": [
   {
-   "quote": "Messages Read",
+   "quote": "one email read represents a unique email read at least once by a worker in a calendar week.",
    "page": 5,
    "outcome_id": "O1",
    "measure": "Messages Read",
-   "unit": "count per week",
-   "direction": "down",
-   "how_measured": "product telemetry data",
+   "unit": "count",
+   "direction": "neutral",
+   "how_measured": "telemetry data",
    "finding_type": "productivity_time",
    "measure_kind": "output_count",
    "outcome_class": "performance",
@@ -81,29 +81,29 @@
    "check": "page"
   },
   {
-   "quote": "Reply Conversation Length",
+   "quote": "had conversations of roughly the same length.",
    "page": 5,
    "outcome_id": "O2",
    "measure": "Reply Conversation Length",
    "unit": "count",
    "direction": "neutral",
-   "how_measured": "product telemetry data",
+   "how_measured": "telemetry data",
    "finding_type": "other",
    "measure_kind": "other",
    "outcome_class": "performance",
    "measured_on": "worker",
-   "finding_type_proposed": "communication length",
-   "measure_kind_proposed": "message count per conversation",
+   "finding_type_proposed": "productivity_time",
+   "measure_kind_proposed": "length",
    "check": "page"
   },
   {
-   "quote": "Reply Conversation Count",
+   "quote": "workers with Copilot replied to roughly the same number of conversations per week",
    "page": 5,
    "outcome_id": "O3",
    "measure": "Reply Conversation Count",
-   "unit": "count per week",
+   "unit": "count",
    "direction": "neutral",
-   "how_measured": "product telemetry data",
+   "how_measured": "telemetry data",
    "finding_type": "productivity_time",
    "measure_kind": "output_count",
    "outcome_class": "performance",
@@ -113,13 +113,13 @@
    "check": "page"
   },
   {
-   "quote": "Read Duration (min)",
+   "quote": "spend a few seconds less reading each email on average.",
    "page": 5,
    "outcome_id": "O4",
    "measure": "Read Duration (min)",
-   "unit": "minutes per email",
+   "unit": "minutes",
    "direction": "down",
-   "how_measured": "product telemetry data",
+   "how_measured": "telemetry data",
    "finding_type": "productivity_time",
    "measure_kind": "duration",
    "outcome_class": "performance",
@@ -129,13 +129,13 @@
    "check": "page"
   },
   {
-   "quote": "log(Read Duration)",
-   "page": 5,
+   "quote": "focus on the effects on log(minutes spent per email), which is less noisy than the raw time spent.",
+   "page": 6,
    "outcome_id": "O5",
    "measure": "log(Read Duration)",
-   "unit": "log minutes",
+   "unit": "log(minutes)",
    "direction": "down",
-   "how_measured": "product telemetry data",
+   "how_measured": "telemetry data",
    "finding_type": "productivity_time",
    "measure_kind": "duration",
    "outcome_class": "performance",
@@ -145,13 +145,13 @@
    "check": "page"
   },
   {
-   "quote": "Total Read Duration (min)",
+   "quote": "spent 12 fewer minutes reading emails each week, a 7% decrease.",
    "page": 5,
    "outcome_id": "O6",
    "measure": "Total Read Duration (min)",
-   "unit": "minutes per week",
+   "unit": "minutes",
    "direction": "down",
-   "how_measured": "product telemetry data",
+   "how_measured": "telemetry data",
    "finding_type": "productivity_time",
    "measure_kind": "duration",
    "outcome_class": "performance",
@@ -161,29 +161,29 @@
    "check": "page"
   },
   {
-   "quote": "Time to Reply from Read Start Time (min)",
+   "quote": "replied to emails 18 minutes (4%) faster on average",
    "page": 5,
    "outcome_id": "O7",
    "measure": "Time to Reply from Read Start Time (min)",
    "unit": "minutes",
    "direction": "down",
-   "how_measured": "product telemetry data",
+   "how_measured": "telemetry data",
    "finding_type": "productivity_time",
    "measure_kind": "duration",
    "outcome_class": "performance",
    "measured_on": "worker",
    "finding_type_proposed": null,
    "measure_kind_proposed": null,
-   "check": "elsewhere"
+   "check": "page"
   },
   {
-   "quote": "Wrd, Exl, Ppt Files Edited",
+   "quote": "Copilot drives small increases in the overall number if Word, Excel, and PowerPoint files edited",
    "page": 6,
    "outcome_id": "O8",
    "measure": "Wrd, Exl, Ppt Files Edited",
-   "unit": "count per week",
+   "unit": "count",
    "direction": "up",
-   "how_measured": "product telemetry data",
+   "how_measured": "telemetry data",
    "finding_type": "productivity_time",
    "measure_kind": "output_count",
    "outcome_class": "performance",
@@ -193,13 +193,13 @@
    "check": "page"
   },
   {
-   "quote": "Word Docs Created",
+   "quote": "A worker is identified as the creator of a Word document if they make the first edit.",
    "page": 6,
    "outcome_id": "O9",
    "measure": "Word Docs Created",
-   "unit": "count per week",
+   "unit": "count",
    "direction": "up",
-   "how_measured": "product telemetry data",
+   "how_measured": "telemetry data",
    "finding_type": "productivity_time",
    "measure_kind": "output_count",
    "outcome_class": "performance",
@@ -209,13 +209,13 @@
    "check": "page"
   },
   {
-   "quote": "Primary Editor Word Docs",
+   "quote": "They are the primary contributor if they make the most edits.",
    "page": 6,
    "outcome_id": "O10",
    "measure": "Primary Editor Word Docs",
-   "unit": "count per week",
+   "unit": "count",
    "direction": "up",
-   "how_measured": "product telemetry data",
+   "how_measured": "telemetry data",
    "finding_type": "productivity_time",
    "measure_kind": "output_count",
    "outcome_class": "performance",
@@ -225,29 +225,29 @@
    "check": "page"
   },
   {
-   "quote": "Read Other’s Word Docs",
+   "quote": "read 6% (14%) more of their colleagues’ Word documents while they are being actively edited",
    "page": 6,
    "outcome_id": "O11",
    "measure": "Read Other’s Word Docs",
-   "unit": "count per week",
+   "unit": "count",
    "direction": "up",
-   "how_measured": "product telemetry data",
-   "finding_type": "productivity_time",
-   "measure_kind": "output_count",
-   "outcome_class": "performance",
+   "how_measured": "telemetry data",
+   "finding_type": "behaviour",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
    "measured_on": "worker",
    "finding_type_proposed": null,
    "measure_kind_proposed": null,
    "check": "page"
   },
   {
-   "quote": "Time to Complete (days)",
+   "quote": "counting the time from when the document is first begun to when 90% of the total edits",
    "page": 6,
    "outcome_id": "O12",
    "measure": "Time to Complete (days)",
    "unit": "days",
    "direction": "down",
-   "how_measured": "product telemetry data",
+   "how_measured": "telemetry data",
    "finding_type": "productivity_time",
    "measure_kind": "duration",
    "outcome_class": "performance",
@@ -257,13 +257,13 @@
    "check": "page"
   },
   {
-   "quote": "Completed Word Docs in ≤ 1 wk",
-   "page": 6,
+   "quote": "driven mainly by an increase in the number of quickly-completed Word documents",
+   "page": 7,
    "outcome_id": "O13",
-   "measure": "Completed Word Docs in ≤ 1 wk",
-   "unit": "count per week",
+   "measure": "Completed Word Docs in <= 1 wk",
+   "unit": "count",
    "direction": "up",
-   "how_measured": "product telemetry data",
+   "how_measured": "telemetry data",
    "finding_type": "productivity_time",
    "measure_kind": "output_count",
    "outcome_class": "performance",
@@ -273,13 +273,13 @@
    "check": "page"
   },
   {
-   "quote": "Completed Word Docs in > 1 wk",
-   "page": 6,
+   "quote": "without a decrease in documents that take more than a week to complete.",
+   "page": 7,
    "outcome_id": "O14",
    "measure": "Completed Word Docs in > 1 wk",
-   "unit": "count per week",
+   "unit": "count",
    "direction": "neutral",
-   "how_measured": "product telemetry data",
+   "how_measured": "telemetry data",
    "finding_type": "productivity_time",
    "measure_kind": "output_count",
    "outcome_class": "performance",
@@ -289,13 +289,13 @@
    "check": "page"
   },
   {
-   "quote": "Total Session Duration Minutes",
+   "quote": "We looked at Copilot’s effect on the number of Teams meetings attended and total time spent in meetings each week.",
    "page": 7,
    "outcome_id": "O15",
    "measure": "Total Session Duration Minutes",
-   "unit": "minutes per week",
+   "unit": "minutes",
    "direction": "neutral",
-   "how_measured": "product telemetry data",
+   "how_measured": "telemetry data",
    "finding_type": "productivity_time",
    "measure_kind": "duration",
    "outcome_class": "performance",
@@ -305,13 +305,13 @@
    "check": "page"
   },
   {
-   "quote": "Total Scheduled Meetings Attended",
+   "quote": "receiving a Copilot license leads to small and statistically insignificant increases in both metrics",
    "page": 7,
    "outcome_id": "O16",
    "measure": "Total Scheduled Meetings Attended",
-   "unit": "count per week",
+   "unit": "count",
    "direction": "neutral",
-   "how_measured": "product telemetry data",
+   "how_measured": "telemetry data",
    "finding_type": "productivity_time",
    "measure_kind": "output_count",
    "outcome_class": "performance",
@@ -321,34 +321,34 @@
    "check": "page"
   },
   {
-   "quote": "Joined Scheduled Meeting 5 Min Late",
+   "quote": "Copilot licensees are likelier to join meetings later",
    "page": 7,
    "outcome_id": "O17",
    "measure": "Joined Scheduled Meeting 5 Min Late",
-   "unit": "count per week",
-   "direction": "neutral",
-   "how_measured": "product telemetry data",
-   "finding_type": "other",
+   "unit": "count",
+   "direction": "down",
+   "how_measured": "telemetry data",
+   "finding_type": "behaviour",
    "measure_kind": null,
    "outcome_class": "behaviour",
    "measured_on": "worker",
-   "finding_type_proposed": "meeting adherence",
+   "finding_type_proposed": null,
    "measure_kind_proposed": null,
    "check": "page"
   },
   {
-   "quote": "Left Scheduled Meeting 10 Min Early",
+   "quote": "decrease in the proportion of scheduled meeting time during which people actually met",
    "page": 7,
    "outcome_id": "O18",
    "measure": "Left Scheduled Meeting 10 Min Early",
-   "unit": "count per week",
+   "unit": "count",
    "direction": "neutral",
-   "how_measured": "product telemetry data",
-   "finding_type": "other",
+   "how_measured": "telemetry data",
+   "finding_type": "behaviour",
    "measure_kind": null,
    "outcome_class": "behaviour",
    "measured_on": "worker",
-   "finding_type_proposed": "meeting adherence",
+   "finding_type_proposed": null,
    "measure_kind_proposed": null,
    "check": "page"
   }
@@ -369,121 +369,13 @@
    "exhibits": [
     "Table II"
    ],
-   "statement": "In Task1, T1 versus C on O1, for Full Panel",
+   "statement": "In T1, T1 versus C on O1, for Full Panel",
    "check": "page"
   },
   {
    "quote": "Table II: Effect of Copilot on Email Metrics - Full Panel",
    "page": 5,
    "estimand_id": "E2",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O2",
-   "subgroup": "Full Panel",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table II"
-   ],
-   "statement": "In Task1, T1 versus C on O2, for Full Panel",
-   "check": "page"
-  },
-  {
-   "quote": "Table II: Effect of Copilot on Email Metrics - Full Panel",
-   "page": 5,
-   "estimand_id": "E3",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O3",
-   "subgroup": "Full Panel",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table II"
-   ],
-   "statement": "In Task1, T1 versus C on O3, for Full Panel",
-   "check": "page"
-  },
-  {
-   "quote": "Table II: Effect of Copilot on Email Metrics - Full Panel",
-   "page": 5,
-   "estimand_id": "E4",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O4",
-   "subgroup": "Full Panel",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table II"
-   ],
-   "statement": "In Task1, T1 versus C on O4, for Full Panel",
-   "check": "page"
-  },
-  {
-   "quote": "Table II: Effect of Copilot on Email Metrics - Full Panel",
-   "page": 5,
-   "estimand_id": "E5",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O5",
-   "subgroup": "Full Panel",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table II"
-   ],
-   "statement": "In Task1, T1 versus C on O5, for Full Panel",
-   "check": "page"
-  },
-  {
-   "quote": "Table II: Effect of Copilot on Email Metrics - Full Panel",
-   "page": 5,
-   "estimand_id": "E6",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O6",
-   "subgroup": "Full Panel",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table II"
-   ],
-   "statement": "In Task1, T1 versus C on O6, for Full Panel",
-   "check": "page"
-  },
-  {
-   "quote": "Table II: Effect of Copilot on Email Metrics - Full Panel",
-   "page": 5,
-   "estimand_id": "E7",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O7",
-   "subgroup": "Full Panel",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table II"
-   ],
-   "statement": "In Task1, T1 versus C on O7, for Full Panel",
-   "check": "page"
-  },
-  {
-   "quote": "Table II: Effect of Copilot on Email Metrics - Full Panel",
-   "page": 5,
-   "estimand_id": "E8",
    "task_id": "T1",
    "arm_id": "T2",
    "vs_arm_id": "C",
@@ -495,13 +387,31 @@
    "exhibits": [
     "Table II"
    ],
-   "statement": "In Task1, T2 versus C on O1, for Full Panel",
+   "statement": "In T1, T2 versus C on O1, for Full Panel",
    "check": "page"
   },
   {
    "quote": "Table II: Effect of Copilot on Email Metrics - Full Panel",
    "page": 5,
-   "estimand_id": "E9",
+   "estimand_id": "E3",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "Full Panel",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table II"
+   ],
+   "statement": "In T1, T1 versus C on O2, for Full Panel",
+   "check": "page"
+  },
+  {
+   "quote": "Table II: Effect of Copilot on Email Metrics - Full Panel",
+   "page": 5,
+   "estimand_id": "E4",
    "task_id": "T1",
    "arm_id": "T2",
    "vs_arm_id": "C",
@@ -513,13 +423,31 @@
    "exhibits": [
     "Table II"
    ],
-   "statement": "In Task1, T2 versus C on O2, for Full Panel",
+   "statement": "In T1, T2 versus C on O2, for Full Panel",
    "check": "page"
   },
   {
    "quote": "Table II: Effect of Copilot on Email Metrics - Full Panel",
    "page": 5,
-   "estimand_id": "E10",
+   "estimand_id": "E5",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "Full Panel",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table II"
+   ],
+   "statement": "In T1, T1 versus C on O3, for Full Panel",
+   "check": "page"
+  },
+  {
+   "quote": "Table II: Effect of Copilot on Email Metrics - Full Panel",
+   "page": 5,
+   "estimand_id": "E6",
    "task_id": "T1",
    "arm_id": "T2",
    "vs_arm_id": "C",
@@ -531,13 +459,31 @@
    "exhibits": [
     "Table II"
    ],
-   "statement": "In Task1, T2 versus C on O3, for Full Panel",
+   "statement": "In T1, T2 versus C on O3, for Full Panel",
    "check": "page"
   },
   {
    "quote": "Table II: Effect of Copilot on Email Metrics - Full Panel",
    "page": 5,
-   "estimand_id": "E11",
+   "estimand_id": "E7",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "Full Panel",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table II"
+   ],
+   "statement": "In T1, T1 versus C on O4, for Full Panel",
+   "check": "page"
+  },
+  {
+   "quote": "Table II: Effect of Copilot on Email Metrics - Full Panel",
+   "page": 5,
+   "estimand_id": "E8",
    "task_id": "T1",
    "arm_id": "T2",
    "vs_arm_id": "C",
@@ -549,13 +495,31 @@
    "exhibits": [
     "Table II"
    ],
-   "statement": "In Task1, T2 versus C on O4, for Full Panel",
+   "statement": "In T1, T2 versus C on O4, for Full Panel",
    "check": "page"
   },
   {
    "quote": "Table II: Effect of Copilot on Email Metrics - Full Panel",
    "page": 5,
-   "estimand_id": "E12",
+   "estimand_id": "E9",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O5",
+   "subgroup": "Full Panel",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table II"
+   ],
+   "statement": "In T1, T1 versus C on O5, for Full Panel",
+   "check": "page"
+  },
+  {
+   "quote": "Table II: Effect of Copilot on Email Metrics - Full Panel",
+   "page": 5,
+   "estimand_id": "E10",
    "task_id": "T1",
    "arm_id": "T2",
    "vs_arm_id": "C",
@@ -567,13 +531,31 @@
    "exhibits": [
     "Table II"
    ],
-   "statement": "In Task1, T2 versus C on O5, for Full Panel",
+   "statement": "In T1, T2 versus C on O5, for Full Panel",
    "check": "page"
   },
   {
    "quote": "Table II: Effect of Copilot on Email Metrics - Full Panel",
    "page": 5,
-   "estimand_id": "E13",
+   "estimand_id": "E11",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O6",
+   "subgroup": "Full Panel",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table II"
+   ],
+   "statement": "In T1, T1 versus C on O6, for Full Panel",
+   "check": "page"
+  },
+  {
+   "quote": "Table II: Effect of Copilot on Email Metrics - Full Panel",
+   "page": 5,
+   "estimand_id": "E12",
    "task_id": "T1",
    "arm_id": "T2",
    "vs_arm_id": "C",
@@ -585,7 +567,25 @@
    "exhibits": [
     "Table II"
    ],
-   "statement": "In Task1, T2 versus C on O6, for Full Panel",
+   "statement": "In T1, T2 versus C on O6, for Full Panel",
+   "check": "page"
+  },
+  {
+   "quote": "Table II: Effect of Copilot on Email Metrics - Full Panel",
+   "page": 5,
+   "estimand_id": "E13",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O7",
+   "subgroup": "Full Panel",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table II"
+   ],
+   "statement": "In T1, T1 versus C on O7, for Full Panel",
    "check": "page"
   },
   {
@@ -603,7 +603,7 @@
    "exhibits": [
     "Table II"
    ],
-   "statement": "In Task1, T2 versus C on O7, for Full Panel",
+   "statement": "In T1, T2 versus C on O7, for Full Panel",
    "check": "page"
   },
   {
@@ -621,67 +621,13 @@
    "exhibits": [
     "Table III"
    ],
-   "statement": "In Task1, T1 versus C on O1, for Individual Contributor (IC)",
+   "statement": "In T1, T1 versus C on O1, for Individual Contributor (IC)",
    "check": "page"
   },
   {
    "quote": "Table III: Effect of Copilot on Email Metrics - Individual Contributor (IC), Manager (Mgr) Panels",
    "page": 5,
    "estimand_id": "E16",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O5",
-   "subgroup": "Individual Contributor (IC)",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table III"
-   ],
-   "statement": "In Task1, T1 versus C on O5, for Individual Contributor (IC)",
-   "check": "page"
-  },
-  {
-   "quote": "Table III: Effect of Copilot on Email Metrics - Individual Contributor (IC), Manager (Mgr) Panels",
-   "page": 5,
-   "estimand_id": "E17",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O6",
-   "subgroup": "Individual Contributor (IC)",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table III"
-   ],
-   "statement": "In Task1, T1 versus C on O6, for Individual Contributor (IC)",
-   "check": "page"
-  },
-  {
-   "quote": "Table III: Effect of Copilot on Email Metrics - Individual Contributor (IC), Manager (Mgr) Panels",
-   "page": 5,
-   "estimand_id": "E18",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O7",
-   "subgroup": "Individual Contributor (IC)",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table III"
-   ],
-   "statement": "In Task1, T1 versus C on O7, for Individual Contributor (IC)",
-   "check": "page"
-  },
-  {
-   "quote": "Table III: Effect of Copilot on Email Metrics - Individual Contributor (IC), Manager (Mgr) Panels",
-   "page": 5,
-   "estimand_id": "E19",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
@@ -693,13 +639,31 @@
    "exhibits": [
     "Table III"
    ],
-   "statement": "In Task1, T1 versus C on O1, for Manager (Mgr)",
+   "statement": "In T1, T1 versus C on O1, for Manager (Mgr)",
    "check": "page"
   },
   {
    "quote": "Table III: Effect of Copilot on Email Metrics - Individual Contributor (IC), Manager (Mgr) Panels",
    "page": 5,
-   "estimand_id": "E20",
+   "estimand_id": "E17",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O5",
+   "subgroup": "Individual Contributor (IC)",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table III"
+   ],
+   "statement": "In T1, T1 versus C on O5, for Individual Contributor (IC)",
+   "check": "page"
+  },
+  {
+   "quote": "Table III: Effect of Copilot on Email Metrics - Individual Contributor (IC), Manager (Mgr) Panels",
+   "page": 5,
+   "estimand_id": "E18",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
@@ -711,13 +675,31 @@
    "exhibits": [
     "Table III"
    ],
-   "statement": "In Task1, T1 versus C on O5, for Manager (Mgr)",
+   "statement": "In T1, T1 versus C on O5, for Manager (Mgr)",
    "check": "page"
   },
   {
    "quote": "Table III: Effect of Copilot on Email Metrics - Individual Contributor (IC), Manager (Mgr) Panels",
    "page": 5,
-   "estimand_id": "E21",
+   "estimand_id": "E19",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O6",
+   "subgroup": "Individual Contributor (IC)",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table III"
+   ],
+   "statement": "In T1, T1 versus C on O6, for Individual Contributor (IC)",
+   "check": "page"
+  },
+  {
+   "quote": "Table III: Effect of Copilot on Email Metrics - Individual Contributor (IC), Manager (Mgr) Panels",
+   "page": 5,
+   "estimand_id": "E20",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
@@ -729,7 +711,25 @@
    "exhibits": [
     "Table III"
    ],
-   "statement": "In Task1, T1 versus C on O6, for Manager (Mgr)",
+   "statement": "In T1, T1 versus C on O6, for Manager (Mgr)",
+   "check": "page"
+  },
+  {
+   "quote": "Table III: Effect of Copilot on Email Metrics - Individual Contributor (IC), Manager (Mgr) Panels",
+   "page": 5,
+   "estimand_id": "E21",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O7",
+   "subgroup": "Individual Contributor (IC)",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table III"
+   ],
+   "statement": "In T1, T1 versus C on O7, for Individual Contributor (IC)",
    "check": "page"
   },
   {
@@ -747,7 +747,7 @@
    "exhibits": [
     "Table III"
    ],
-   "statement": "In Task1, T1 versus C on O7, for Manager (Mgr)",
+   "statement": "In T1, T1 versus C on O7, for Manager (Mgr)",
    "check": "page"
   },
   {
@@ -765,121 +765,13 @@
    "exhibits": [
     "Table IV"
    ],
-   "statement": "In Task1, T1 versus C on O8, for Full Panel",
+   "statement": "In T1, T1 versus C on O8, for Full Panel",
    "check": "page"
   },
   {
    "quote": "Table IV: Effect of Copilot on Word, Excel, and PowerPoint Document Metrics",
    "page": 6,
    "estimand_id": "E24",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O9",
-   "subgroup": "Full Panel",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table IV"
-   ],
-   "statement": "In Task1, T1 versus C on O9, for Full Panel",
-   "check": "page"
-  },
-  {
-   "quote": "Table IV: Effect of Copilot on Word, Excel, and PowerPoint Document Metrics",
-   "page": 6,
-   "estimand_id": "E25",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O10",
-   "subgroup": "Full Panel",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table IV"
-   ],
-   "statement": "In Task1, T1 versus C on O10, for Full Panel",
-   "check": "page"
-  },
-  {
-   "quote": "Table IV: Effect of Copilot on Word, Excel, and PowerPoint Document Metrics",
-   "page": 6,
-   "estimand_id": "E26",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O11",
-   "subgroup": "Full Panel",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table IV"
-   ],
-   "statement": "In Task1, T1 versus C on O11, for Full Panel",
-   "check": "page"
-  },
-  {
-   "quote": "Table IV: Effect of Copilot on Word, Excel, and PowerPoint Document Metrics",
-   "page": 6,
-   "estimand_id": "E27",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O12",
-   "subgroup": "Full Panel",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table IV"
-   ],
-   "statement": "In Task1, T1 versus C on O12, for Full Panel",
-   "check": "page"
-  },
-  {
-   "quote": "Table IV: Effect of Copilot on Word, Excel, and PowerPoint Document Metrics",
-   "page": 6,
-   "estimand_id": "E28",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O13",
-   "subgroup": "Full Panel",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table IV"
-   ],
-   "statement": "In Task1, T1 versus C on O13, for Full Panel",
-   "check": "page"
-  },
-  {
-   "quote": "Table IV: Effect of Copilot on Word, Excel, and PowerPoint Document Metrics",
-   "page": 6,
-   "estimand_id": "E29",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O14",
-   "subgroup": "Full Panel",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table IV"
-   ],
-   "statement": "In Task1, T1 versus C on O14, for Full Panel",
-   "check": "page"
-  },
-  {
-   "quote": "Table IV: Effect of Copilot on Word, Excel, and PowerPoint Document Metrics",
-   "page": 6,
-   "estimand_id": "E30",
    "task_id": "T1",
    "arm_id": "T2",
    "vs_arm_id": "C",
@@ -891,13 +783,31 @@
    "exhibits": [
     "Table IV"
    ],
-   "statement": "In Task1, T2 versus C on O8, for Full Panel",
+   "statement": "In T1, T2 versus C on O8, for Full Panel",
    "check": "page"
   },
   {
    "quote": "Table IV: Effect of Copilot on Word, Excel, and PowerPoint Document Metrics",
    "page": 6,
-   "estimand_id": "E31",
+   "estimand_id": "E25",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O9",
+   "subgroup": "Full Panel",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table IV"
+   ],
+   "statement": "In T1, T1 versus C on O9, for Full Panel",
+   "check": "page"
+  },
+  {
+   "quote": "Table IV: Effect of Copilot on Word, Excel, and PowerPoint Document Metrics",
+   "page": 6,
+   "estimand_id": "E26",
    "task_id": "T1",
    "arm_id": "T2",
    "vs_arm_id": "C",
@@ -909,13 +819,31 @@
    "exhibits": [
     "Table IV"
    ],
-   "statement": "In Task1, T2 versus C on O9, for Full Panel",
+   "statement": "In T1, T2 versus C on O9, for Full Panel",
    "check": "page"
   },
   {
    "quote": "Table IV: Effect of Copilot on Word, Excel, and PowerPoint Document Metrics",
    "page": 6,
-   "estimand_id": "E32",
+   "estimand_id": "E27",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O10",
+   "subgroup": "Full Panel",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table IV"
+   ],
+   "statement": "In T1, T1 versus C on O10, for Full Panel",
+   "check": "page"
+  },
+  {
+   "quote": "Table IV: Effect of Copilot on Word, Excel, and PowerPoint Document Metrics",
+   "page": 6,
+   "estimand_id": "E28",
    "task_id": "T1",
    "arm_id": "T2",
    "vs_arm_id": "C",
@@ -927,13 +855,31 @@
    "exhibits": [
     "Table IV"
    ],
-   "statement": "In Task1, T2 versus C on O10, for Full Panel",
+   "statement": "In T1, T2 versus C on O10, for Full Panel",
    "check": "page"
   },
   {
    "quote": "Table IV: Effect of Copilot on Word, Excel, and PowerPoint Document Metrics",
    "page": 6,
-   "estimand_id": "E33",
+   "estimand_id": "E29",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O11",
+   "subgroup": "Full Panel",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table IV"
+   ],
+   "statement": "In T1, T1 versus C on O11, for Full Panel",
+   "check": "page"
+  },
+  {
+   "quote": "Table IV: Effect of Copilot on Word, Excel, and PowerPoint Document Metrics",
+   "page": 6,
+   "estimand_id": "E30",
    "task_id": "T1",
    "arm_id": "T2",
    "vs_arm_id": "C",
@@ -945,13 +891,31 @@
    "exhibits": [
     "Table IV"
    ],
-   "statement": "In Task1, T2 versus C on O11, for Full Panel",
+   "statement": "In T1, T2 versus C on O11, for Full Panel",
    "check": "page"
   },
   {
    "quote": "Table IV: Effect of Copilot on Word, Excel, and PowerPoint Document Metrics",
    "page": 6,
-   "estimand_id": "E34",
+   "estimand_id": "E31",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O12",
+   "subgroup": "Full Panel",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table IV"
+   ],
+   "statement": "In T1, T1 versus C on O12, for Full Panel",
+   "check": "page"
+  },
+  {
+   "quote": "Table IV: Effect of Copilot on Word, Excel, and PowerPoint Document Metrics",
+   "page": 6,
+   "estimand_id": "E32",
    "task_id": "T1",
    "arm_id": "T2",
    "vs_arm_id": "C",
@@ -963,13 +927,31 @@
    "exhibits": [
     "Table IV"
    ],
-   "statement": "In Task1, T2 versus C on O12, for Full Panel",
+   "statement": "In T1, T2 versus C on O12, for Full Panel",
    "check": "page"
   },
   {
    "quote": "Table IV: Effect of Copilot on Word, Excel, and PowerPoint Document Metrics",
    "page": 6,
-   "estimand_id": "E35",
+   "estimand_id": "E33",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O13",
+   "subgroup": "Full Panel",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table IV"
+   ],
+   "statement": "In T1, T1 versus C on O13, for Full Panel",
+   "check": "page"
+  },
+  {
+   "quote": "Table IV: Effect of Copilot on Word, Excel, and PowerPoint Document Metrics",
+   "page": 6,
+   "estimand_id": "E34",
    "task_id": "T1",
    "arm_id": "T2",
    "vs_arm_id": "C",
@@ -981,7 +963,25 @@
    "exhibits": [
     "Table IV"
    ],
-   "statement": "In Task1, T2 versus C on O13, for Full Panel",
+   "statement": "In T1, T2 versus C on O13, for Full Panel",
+   "check": "page"
+  },
+  {
+   "quote": "Table IV: Effect of Copilot on Word, Excel, and PowerPoint Document Metrics",
+   "page": 6,
+   "estimand_id": "E35",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O14",
+   "subgroup": "Full Panel",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table IV"
+   ],
+   "statement": "In T1, T1 versus C on O14, for Full Panel",
    "check": "page"
   },
   {
@@ -999,7 +999,7 @@
    "exhibits": [
     "Table IV"
    ],
-   "statement": "In Task1, T2 versus C on O14, for Full Panel",
+   "statement": "In T1, T2 versus C on O14, for Full Panel",
    "check": "page"
   },
   {
@@ -1017,67 +1017,13 @@
    "exhibits": [
     "Table V"
    ],
-   "statement": "In Task1, T1 versus C on O15, for Full Panel",
+   "statement": "In T1, T1 versus C on O15, for Full Panel",
    "check": "page"
   },
   {
    "quote": "Table V: Effect of Copilot on Teams Meeting Metrics",
    "page": 7,
    "estimand_id": "E38",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O16",
-   "subgroup": "Full Panel",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table V"
-   ],
-   "statement": "In Task1, T1 versus C on O16, for Full Panel",
-   "check": "page"
-  },
-  {
-   "quote": "Table V: Effect of Copilot on Teams Meeting Metrics",
-   "page": 7,
-   "estimand_id": "E39",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O17",
-   "subgroup": "Full Panel",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table V"
-   ],
-   "statement": "In Task1, T1 versus C on O17, for Full Panel",
-   "check": "page"
-  },
-  {
-   "quote": "Table V: Effect of Copilot on Teams Meeting Metrics",
-   "page": 7,
-   "estimand_id": "E40",
-   "task_id": "T1",
-   "arm_id": "T1",
-   "vs_arm_id": "C",
-   "outcome_id": "O18",
-   "subgroup": "Full Panel",
-   "horizon": null,
-   "contrast_type": "ai_vs_no_ai",
-   "contrast_type_proposed": null,
-   "exhibits": [
-    "Table V"
-   ],
-   "statement": "In Task1, T1 versus C on O18, for Full Panel",
-   "check": "page"
-  },
-  {
-   "quote": "Table V: Effect of Copilot on Teams Meeting Metrics",
-   "page": 7,
-   "estimand_id": "E41",
    "task_id": "T1",
    "arm_id": "T2",
    "vs_arm_id": "C",
@@ -1089,13 +1035,31 @@
    "exhibits": [
     "Table V"
    ],
-   "statement": "In Task1, T2 versus C on O15, for Full Panel",
+   "statement": "In T1, T2 versus C on O15, for Full Panel",
    "check": "page"
   },
   {
    "quote": "Table V: Effect of Copilot on Teams Meeting Metrics",
    "page": 7,
-   "estimand_id": "E42",
+   "estimand_id": "E39",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O16",
+   "subgroup": "Full Panel",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table V"
+   ],
+   "statement": "In T1, T1 versus C on O16, for Full Panel",
+   "check": "page"
+  },
+  {
+   "quote": "Table V: Effect of Copilot on Teams Meeting Metrics",
+   "page": 7,
+   "estimand_id": "E40",
    "task_id": "T1",
    "arm_id": "T2",
    "vs_arm_id": "C",
@@ -1107,13 +1071,31 @@
    "exhibits": [
     "Table V"
    ],
-   "statement": "In Task1, T2 versus C on O16, for Full Panel",
+   "statement": "In T1, T2 versus C on O16, for Full Panel",
    "check": "page"
   },
   {
    "quote": "Table V: Effect of Copilot on Teams Meeting Metrics",
    "page": 7,
-   "estimand_id": "E43",
+   "estimand_id": "E41",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O17",
+   "subgroup": "Full Panel",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table V"
+   ],
+   "statement": "In T1, T1 versus C on O17, for Full Panel",
+   "check": "page"
+  },
+  {
+   "quote": "Table V: Effect of Copilot on Teams Meeting Metrics",
+   "page": 7,
+   "estimand_id": "E42",
    "task_id": "T1",
    "arm_id": "T2",
    "vs_arm_id": "C",
@@ -1125,7 +1107,25 @@
    "exhibits": [
     "Table V"
    ],
-   "statement": "In Task1, T2 versus C on O17, for Full Panel",
+   "statement": "In T1, T2 versus C on O17, for Full Panel",
+   "check": "page"
+  },
+  {
+   "quote": "Table V: Effect of Copilot on Teams Meeting Metrics",
+   "page": 7,
+   "estimand_id": "E43",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O18",
+   "subgroup": "Full Panel",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table V"
+   ],
+   "statement": "In T1, T1 versus C on O18, for Full Panel",
    "check": "page"
   },
   {
@@ -1143,7 +1143,7 @@
    "exhibits": [
     "Table V"
    ],
-   "statement": "In Task1, T2 versus C on O18, for Full Panel",
+   "statement": "In T1, T2 versus C on O18, for Full Panel",
    "check": "page"
   },
   {
@@ -1161,7 +1161,7 @@
    "exhibits": [
     "Table VI"
    ],
-   "statement": "In Task1, T1 versus C on O15, for Positive Firms",
+   "statement": "In T1, T1 versus C on O15, for Positive Firms",
    "check": "page"
   },
   {
@@ -1179,25 +1179,25 @@
    "exhibits": [
     "Table VI"
    ],
-   "statement": "In Task1, T1 versus C on O15, for Negative Firms",
+   "statement": "In T1, T1 versus C on O15, for Negative Firms",
    "check": "page"
   },
   {
-   "quote": "Figure 4: Effect on Total Time in Teams Meetings by Firm Avg. Pre-period Weekly Meetings",
-   "page": 8,
+   "quote": "Table VII: Effect of Copilot on All Metrics by Industry",
+   "page": 10,
    "estimand_id": "E47",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O15",
-   "subgroup": "Firm Avg. Pre-period Weekly Meetings",
+   "outcome_id": "O1",
+   "subgroup": "Telecommunications",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
-    "Figure 4"
+    "Table VII"
    ],
-   "statement": "In Task1, T1 versus C on O15, for Firm Avg. Pre-period Weekly Meetings",
+   "statement": "In T1, T1 versus C on O1, for Telecommunications",
    "check": "page"
   },
   {
@@ -1205,17 +1205,17 @@
    "page": 10,
    "estimand_id": "E48",
    "task_id": "T1",
-   "arm_id": "T1",
+   "arm_id": "T2",
    "vs_arm_id": "C",
    "outcome_id": "O1",
-   "subgroup": "Industry (Telecommunications; Professional Services; Banking and Financial Services; Construction and Manufacturing)",
+   "subgroup": "Telecommunications",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
     "Table VII"
    ],
-   "statement": "In Task1, T1 versus C on O1, for Industry (Telecommunications; Professional Services; Banking and Financial Services; Construction and Manufacturing)",
+   "statement": "In T1, T2 versus C on O1, for Telecommunications",
    "check": "page"
   },
   {
@@ -1226,14 +1226,14 @@
    "arm_id": "T1",
    "vs_arm_id": "C",
    "outcome_id": "O2",
-   "subgroup": "Industry (Telecommunications; Professional Services; Banking and Financial Services; Construction and Manufacturing)",
+   "subgroup": "Telecommunications",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
     "Table VII"
    ],
-   "statement": "In Task1, T1 versus C on O2, for Industry (Telecommunications; Professional Services; Banking and Financial Services; Construction and Manufacturing)",
+   "statement": "In T1, T1 versus C on O2, for Telecommunications",
    "check": "page"
   },
   {
@@ -1241,17 +1241,17 @@
    "page": 10,
    "estimand_id": "E50",
    "task_id": "T1",
-   "arm_id": "T1",
+   "arm_id": "T2",
    "vs_arm_id": "C",
-   "outcome_id": "O3",
-   "subgroup": "Industry (Telecommunications; Professional Services; Banking and Financial Services; Construction and Manufacturing)",
+   "outcome_id": "O2",
+   "subgroup": "Telecommunications",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
     "Table VII"
    ],
-   "statement": "In Task1, T1 versus C on O3, for Industry (Telecommunications; Professional Services; Banking and Financial Services; Construction and Manufacturing)",
+   "statement": "In T1, T2 versus C on O2, for Telecommunications",
    "check": "page"
   },
   {
@@ -1261,15 +1261,15 @@
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O4",
-   "subgroup": "Industry (Telecommunications; Professional Services; Banking and Financial Services; Construction and Manufacturing)",
+   "outcome_id": "O3",
+   "subgroup": "Telecommunications",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
     "Table VII"
    ],
-   "statement": "In Task1, T1 versus C on O4, for Industry (Telecommunications; Professional Services; Banking and Financial Services; Construction and Manufacturing)",
+   "statement": "In T1, T1 versus C on O3, for Telecommunications",
    "check": "page"
   },
   {
@@ -1277,17 +1277,17 @@
    "page": 10,
    "estimand_id": "E52",
    "task_id": "T1",
-   "arm_id": "T1",
+   "arm_id": "T2",
    "vs_arm_id": "C",
-   "outcome_id": "O5",
-   "subgroup": "Industry (Telecommunications; Professional Services; Banking and Financial Services; Construction and Manufacturing)",
+   "outcome_id": "O3",
+   "subgroup": "Telecommunications",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
     "Table VII"
    ],
-   "statement": "In Task1, T1 versus C on O5, for Industry (Telecommunications; Professional Services; Banking and Financial Services; Construction and Manufacturing)",
+   "statement": "In T1, T2 versus C on O3, for Telecommunications",
    "check": "page"
   },
   {
@@ -1297,15 +1297,15 @@
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O6",
-   "subgroup": "Industry (Telecommunications; Professional Services; Banking and Financial Services; Construction and Manufacturing)",
+   "outcome_id": "O4",
+   "subgroup": "Telecommunications",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
     "Table VII"
    ],
-   "statement": "In Task1, T1 versus C on O6, for Industry (Telecommunications; Professional Services; Banking and Financial Services; Construction and Manufacturing)",
+   "statement": "In T1, T1 versus C on O4, for Telecommunications",
    "check": "page"
   },
   {
@@ -1313,17 +1313,17 @@
    "page": 10,
    "estimand_id": "E54",
    "task_id": "T1",
-   "arm_id": "T1",
+   "arm_id": "T2",
    "vs_arm_id": "C",
-   "outcome_id": "O7",
-   "subgroup": "Industry (Telecommunications; Professional Services; Banking and Financial Services; Construction and Manufacturing)",
+   "outcome_id": "O4",
+   "subgroup": "Telecommunications",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
     "Table VII"
    ],
-   "statement": "In Task1, T1 versus C on O7, for Industry (Telecommunications; Professional Services; Banking and Financial Services; Construction and Manufacturing)",
+   "statement": "In T1, T2 versus C on O4, for Telecommunications",
    "check": "page"
   },
   {
@@ -1333,15 +1333,15 @@
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O8",
-   "subgroup": "Industry (Telecommunications; Professional Services; Banking and Financial Services; Construction and Manufacturing)",
+   "outcome_id": "O5",
+   "subgroup": "Telecommunications",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
     "Table VII"
    ],
-   "statement": "In Task1, T1 versus C on O8, for Industry (Telecommunications; Professional Services; Banking and Financial Services; Construction and Manufacturing)",
+   "statement": "In T1, T1 versus C on O5, for Telecommunications",
    "check": "page"
   },
   {
@@ -1349,17 +1349,17 @@
    "page": 10,
    "estimand_id": "E56",
    "task_id": "T1",
-   "arm_id": "T1",
+   "arm_id": "T2",
    "vs_arm_id": "C",
-   "outcome_id": "O9",
-   "subgroup": "Industry (Telecommunications; Professional Services; Banking and Financial Services; Construction and Manufacturing)",
+   "outcome_id": "O5",
+   "subgroup": "Telecommunications",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
     "Table VII"
    ],
-   "statement": "In Task1, T1 versus C on O9, for Industry (Telecommunications; Professional Services; Banking and Financial Services; Construction and Manufacturing)",
+   "statement": "In T1, T2 versus C on O5, for Telecommunications",
    "check": "page"
   },
   {
@@ -1369,15 +1369,15 @@
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O10",
-   "subgroup": "Industry (Telecommunications; Professional Services; Banking and Financial Services; Construction and Manufacturing)",
+   "outcome_id": "O6",
+   "subgroup": "Telecommunications",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
     "Table VII"
    ],
-   "statement": "In Task1, T1 versus C on O10, for Industry (Telecommunications; Professional Services; Banking and Financial Services; Construction and Manufacturing)",
+   "statement": "In T1, T1 versus C on O6, for Telecommunications",
    "check": "page"
   },
   {
@@ -1385,17 +1385,17 @@
    "page": 10,
    "estimand_id": "E58",
    "task_id": "T1",
-   "arm_id": "T1",
+   "arm_id": "T2",
    "vs_arm_id": "C",
-   "outcome_id": "O11",
-   "subgroup": "Industry (Telecommunications; Professional Services; Banking and Financial Services; Construction and Manufacturing)",
+   "outcome_id": "O6",
+   "subgroup": "Telecommunications",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
     "Table VII"
    ],
-   "statement": "In Task1, T1 versus C on O11, for Industry (Telecommunications; Professional Services; Banking and Financial Services; Construction and Manufacturing)",
+   "statement": "In T1, T2 versus C on O6, for Telecommunications",
    "check": "page"
   },
   {
@@ -1405,15 +1405,15 @@
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O12",
-   "subgroup": "Industry (Telecommunications; Professional Services; Banking and Financial Services; Construction and Manufacturing)",
+   "outcome_id": "O7",
+   "subgroup": "Telecommunications",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
     "Table VII"
    ],
-   "statement": "In Task1, T1 versus C on O12, for Industry (Telecommunications; Professional Services; Banking and Financial Services; Construction and Manufacturing)",
+   "statement": "In T1, T1 versus C on O7, for Telecommunications",
    "check": "page"
   },
   {
@@ -1421,17 +1421,17 @@
    "page": 10,
    "estimand_id": "E60",
    "task_id": "T1",
-   "arm_id": "T1",
+   "arm_id": "T2",
    "vs_arm_id": "C",
-   "outcome_id": "O13",
-   "subgroup": "Industry (Telecommunications; Professional Services; Banking and Financial Services; Construction and Manufacturing)",
+   "outcome_id": "O7",
+   "subgroup": "Telecommunications",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
     "Table VII"
    ],
-   "statement": "In Task1, T1 versus C on O13, for Industry (Telecommunications; Professional Services; Banking and Financial Services; Construction and Manufacturing)",
+   "statement": "In T1, T2 versus C on O7, for Telecommunications",
    "check": "page"
   },
   {
@@ -1441,15 +1441,15 @@
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O14",
-   "subgroup": "Industry (Telecommunications; Professional Services; Banking and Financial Services; Construction and Manufacturing)",
+   "outcome_id": "O15",
+   "subgroup": "Telecommunications",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
     "Table VII"
    ],
-   "statement": "In Task1, T1 versus C on O14, for Industry (Telecommunications; Professional Services; Banking and Financial Services; Construction and Manufacturing)",
+   "statement": "In T1, T1 versus C on O15, for Telecommunications",
    "check": "page"
   },
   {
@@ -1457,17 +1457,17 @@
    "page": 10,
    "estimand_id": "E62",
    "task_id": "T1",
-   "arm_id": "T1",
+   "arm_id": "T2",
    "vs_arm_id": "C",
    "outcome_id": "O15",
-   "subgroup": "Industry (Telecommunications; Professional Services; Banking and Financial Services; Construction and Manufacturing)",
+   "subgroup": "Telecommunications",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
     "Table VII"
    ],
-   "statement": "In Task1, T1 versus C on O15, for Industry (Telecommunications; Professional Services; Banking and Financial Services; Construction and Manufacturing)",
+   "statement": "In T1, T2 versus C on O15, for Telecommunications",
    "check": "page"
   },
   {
@@ -1478,14 +1478,14 @@
    "arm_id": "T1",
    "vs_arm_id": "C",
    "outcome_id": "O16",
-   "subgroup": "Industry (Telecommunications; Professional Services; Banking and Financial Services; Construction and Manufacturing)",
+   "subgroup": "Telecommunications",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
     "Table VII"
    ],
-   "statement": "In Task1, T1 versus C on O16, for Industry (Telecommunications; Professional Services; Banking and Financial Services; Construction and Manufacturing)",
+   "statement": "In T1, T1 versus C on O16, for Telecommunications",
    "check": "page"
   },
   {
@@ -1493,17 +1493,17 @@
    "page": 10,
    "estimand_id": "E64",
    "task_id": "T1",
-   "arm_id": "T1",
+   "arm_id": "T2",
    "vs_arm_id": "C",
-   "outcome_id": "O17",
-   "subgroup": "Industry (Telecommunications; Professional Services; Banking and Financial Services; Construction and Manufacturing)",
+   "outcome_id": "O16",
+   "subgroup": "Telecommunications",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
     "Table VII"
    ],
-   "statement": "In Task1, T1 versus C on O17, for Industry (Telecommunications; Professional Services; Banking and Financial Services; Construction and Manufacturing)",
+   "statement": "In T1, T2 versus C on O16, for Telecommunications",
    "check": "page"
   },
   {
@@ -1513,15 +1513,15 @@
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O18",
-   "subgroup": "Industry (Telecommunications; Professional Services; Banking and Financial Services; Construction and Manufacturing)",
+   "outcome_id": "O17",
+   "subgroup": "Telecommunications",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
     "Table VII"
    ],
-   "statement": "In Task1, T1 versus C on O18, for Industry (Telecommunications; Professional Services; Banking and Financial Services; Construction and Manufacturing)",
+   "statement": "In T1, T1 versus C on O17, for Telecommunications",
    "check": "page"
   },
   {
@@ -1531,15 +1531,15 @@
    "task_id": "T1",
    "arm_id": "T2",
    "vs_arm_id": "C",
-   "outcome_id": "O1",
-   "subgroup": "Industry (Telecommunications; Professional Services; Banking and Financial Services; Construction and Manufacturing)",
+   "outcome_id": "O17",
+   "subgroup": "Telecommunications",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
     "Table VII"
    ],
-   "statement": "In Task1, T2 versus C on O1, for Industry (Telecommunications; Professional Services; Banking and Financial Services; Construction and Manufacturing)",
+   "statement": "In T1, T2 versus C on O17, for Telecommunications",
    "check": "page"
   },
   {
@@ -1547,17 +1547,17 @@
    "page": 10,
    "estimand_id": "E67",
    "task_id": "T1",
-   "arm_id": "T2",
+   "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O2",
-   "subgroup": "Industry (Telecommunications; Professional Services; Banking and Financial Services; Construction and Manufacturing)",
+   "outcome_id": "O18",
+   "subgroup": "Telecommunications",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
     "Table VII"
    ],
-   "statement": "In Task1, T2 versus C on O2, for Industry (Telecommunications; Professional Services; Banking and Financial Services; Construction and Manufacturing)",
+   "statement": "In T1, T1 versus C on O18, for Telecommunications",
    "check": "page"
   },
   {
@@ -1567,15 +1567,15 @@
    "task_id": "T1",
    "arm_id": "T2",
    "vs_arm_id": "C",
-   "outcome_id": "O3",
-   "subgroup": "Industry (Telecommunications; Professional Services; Banking and Financial Services; Construction and Manufacturing)",
+   "outcome_id": "O18",
+   "subgroup": "Telecommunications",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
     "Table VII"
    ],
-   "statement": "In Task1, T2 versus C on O3, for Industry (Telecommunications; Professional Services; Banking and Financial Services; Construction and Manufacturing)",
+   "statement": "In T1, T2 versus C on O18, for Telecommunications",
    "check": "page"
   },
   {
@@ -1583,17 +1583,17 @@
    "page": 10,
    "estimand_id": "E69",
    "task_id": "T1",
-   "arm_id": "T2",
+   "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O4",
-   "subgroup": "Industry (Telecommunications; Professional Services; Banking and Financial Services; Construction and Manufacturing)",
+   "outcome_id": "O8",
+   "subgroup": "Telecommunications",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
     "Table VII"
    ],
-   "statement": "In Task1, T2 versus C on O4, for Industry (Telecommunications; Professional Services; Banking and Financial Services; Construction and Manufacturing)",
+   "statement": "In T1, T1 versus C on O8, for Telecommunications",
    "check": "page"
   },
   {
@@ -1603,15 +1603,15 @@
    "task_id": "T1",
    "arm_id": "T2",
    "vs_arm_id": "C",
-   "outcome_id": "O5",
-   "subgroup": "Industry (Telecommunications; Professional Services; Banking and Financial Services; Construction and Manufacturing)",
+   "outcome_id": "O8",
+   "subgroup": "Telecommunications",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
     "Table VII"
    ],
-   "statement": "In Task1, T2 versus C on O5, for Industry (Telecommunications; Professional Services; Banking and Financial Services; Construction and Manufacturing)",
+   "statement": "In T1, T2 versus C on O8, for Telecommunications",
    "check": "page"
   },
   {
@@ -1619,17 +1619,17 @@
    "page": 10,
    "estimand_id": "E71",
    "task_id": "T1",
-   "arm_id": "T2",
+   "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O6",
-   "subgroup": "Industry (Telecommunications; Professional Services; Banking and Financial Services; Construction and Manufacturing)",
+   "outcome_id": "O9",
+   "subgroup": "Telecommunications",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
     "Table VII"
    ],
-   "statement": "In Task1, T2 versus C on O6, for Industry (Telecommunications; Professional Services; Banking and Financial Services; Construction and Manufacturing)",
+   "statement": "In T1, T1 versus C on O9, for Telecommunications",
    "check": "page"
   },
   {
@@ -1639,15 +1639,15 @@
    "task_id": "T1",
    "arm_id": "T2",
    "vs_arm_id": "C",
-   "outcome_id": "O7",
-   "subgroup": "Industry (Telecommunications; Professional Services; Banking and Financial Services; Construction and Manufacturing)",
+   "outcome_id": "O9",
+   "subgroup": "Telecommunications",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
     "Table VII"
    ],
-   "statement": "In Task1, T2 versus C on O7, for Industry (Telecommunications; Professional Services; Banking and Financial Services; Construction and Manufacturing)",
+   "statement": "In T1, T2 versus C on O9, for Telecommunications",
    "check": "page"
   },
   {
@@ -1655,17 +1655,17 @@
    "page": 10,
    "estimand_id": "E73",
    "task_id": "T1",
-   "arm_id": "T2",
+   "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O8",
-   "subgroup": "Industry (Telecommunications; Professional Services; Banking and Financial Services; Construction and Manufacturing)",
+   "outcome_id": "O10",
+   "subgroup": "Telecommunications",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
     "Table VII"
    ],
-   "statement": "In Task1, T2 versus C on O8, for Industry (Telecommunications; Professional Services; Banking and Financial Services; Construction and Manufacturing)",
+   "statement": "In T1, T1 versus C on O10, for Telecommunications",
    "check": "page"
   },
   {
@@ -1675,15 +1675,15 @@
    "task_id": "T1",
    "arm_id": "T2",
    "vs_arm_id": "C",
-   "outcome_id": "O9",
-   "subgroup": "Industry (Telecommunications; Professional Services; Banking and Financial Services; Construction and Manufacturing)",
+   "outcome_id": "O10",
+   "subgroup": "Telecommunications",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
     "Table VII"
    ],
-   "statement": "In Task1, T2 versus C on O9, for Industry (Telecommunications; Professional Services; Banking and Financial Services; Construction and Manufacturing)",
+   "statement": "In T1, T2 versus C on O10, for Telecommunications",
    "check": "page"
   },
   {
@@ -1691,17 +1691,17 @@
    "page": 10,
    "estimand_id": "E75",
    "task_id": "T1",
-   "arm_id": "T2",
+   "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O10",
-   "subgroup": "Industry (Telecommunications; Professional Services; Banking and Financial Services; Construction and Manufacturing)",
+   "outcome_id": "O11",
+   "subgroup": "Telecommunications",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
     "Table VII"
    ],
-   "statement": "In Task1, T2 versus C on O10, for Industry (Telecommunications; Professional Services; Banking and Financial Services; Construction and Manufacturing)",
+   "statement": "In T1, T1 versus C on O11, for Telecommunications",
    "check": "page"
   },
   {
@@ -1712,14 +1712,14 @@
    "arm_id": "T2",
    "vs_arm_id": "C",
    "outcome_id": "O11",
-   "subgroup": "Industry (Telecommunications; Professional Services; Banking and Financial Services; Construction and Manufacturing)",
+   "subgroup": "Telecommunications",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
     "Table VII"
    ],
-   "statement": "In Task1, T2 versus C on O11, for Industry (Telecommunications; Professional Services; Banking and Financial Services; Construction and Manufacturing)",
+   "statement": "In T1, T2 versus C on O11, for Telecommunications",
    "check": "page"
   },
   {
@@ -1727,17 +1727,17 @@
    "page": 10,
    "estimand_id": "E77",
    "task_id": "T1",
-   "arm_id": "T2",
+   "arm_id": "T1",
    "vs_arm_id": "C",
    "outcome_id": "O12",
-   "subgroup": "Industry (Telecommunications; Professional Services; Banking and Financial Services; Construction and Manufacturing)",
+   "subgroup": "Telecommunications",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
     "Table VII"
    ],
-   "statement": "In Task1, T2 versus C on O12, for Industry (Telecommunications; Professional Services; Banking and Financial Services; Construction and Manufacturing)",
+   "statement": "In T1, T1 versus C on O12, for Telecommunications",
    "check": "page"
   },
   {
@@ -1747,15 +1747,15 @@
    "task_id": "T1",
    "arm_id": "T2",
    "vs_arm_id": "C",
-   "outcome_id": "O13",
-   "subgroup": "Industry (Telecommunications; Professional Services; Banking and Financial Services; Construction and Manufacturing)",
+   "outcome_id": "O12",
+   "subgroup": "Telecommunications",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
     "Table VII"
    ],
-   "statement": "In Task1, T2 versus C on O13, for Industry (Telecommunications; Professional Services; Banking and Financial Services; Construction and Manufacturing)",
+   "statement": "In T1, T2 versus C on O12, for Telecommunications",
    "check": "page"
   },
   {
@@ -1763,17 +1763,17 @@
    "page": 10,
    "estimand_id": "E79",
    "task_id": "T1",
-   "arm_id": "T2",
+   "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O14",
-   "subgroup": "Industry (Telecommunications; Professional Services; Banking and Financial Services; Construction and Manufacturing)",
+   "outcome_id": "O13",
+   "subgroup": "Telecommunications",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
     "Table VII"
    ],
-   "statement": "In Task1, T2 versus C on O14, for Industry (Telecommunications; Professional Services; Banking and Financial Services; Construction and Manufacturing)",
+   "statement": "In T1, T1 versus C on O13, for Telecommunications",
    "check": "page"
   },
   {
@@ -1783,15 +1783,15 @@
    "task_id": "T1",
    "arm_id": "T2",
    "vs_arm_id": "C",
-   "outcome_id": "O15",
-   "subgroup": "Industry (Telecommunications; Professional Services; Banking and Financial Services; Construction and Manufacturing)",
+   "outcome_id": "O13",
+   "subgroup": "Telecommunications",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
     "Table VII"
    ],
-   "statement": "In Task1, T2 versus C on O15, for Industry (Telecommunications; Professional Services; Banking and Financial Services; Construction and Manufacturing)",
+   "statement": "In T1, T2 versus C on O13, for Telecommunications",
    "check": "page"
   },
   {
@@ -1799,17 +1799,17 @@
    "page": 10,
    "estimand_id": "E81",
    "task_id": "T1",
-   "arm_id": "T2",
+   "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O16",
-   "subgroup": "Industry (Telecommunications; Professional Services; Banking and Financial Services; Construction and Manufacturing)",
+   "outcome_id": "O14",
+   "subgroup": "Telecommunications",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
     "Table VII"
    ],
-   "statement": "In Task1, T2 versus C on O16, for Industry (Telecommunications; Professional Services; Banking and Financial Services; Construction and Manufacturing)",
+   "statement": "In T1, T1 versus C on O14, for Telecommunications",
    "check": "page"
   },
   {
@@ -1819,15 +1819,15 @@
    "task_id": "T1",
    "arm_id": "T2",
    "vs_arm_id": "C",
-   "outcome_id": "O17",
-   "subgroup": "Industry (Telecommunications; Professional Services; Banking and Financial Services; Construction and Manufacturing)",
+   "outcome_id": "O14",
+   "subgroup": "Telecommunications",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
     "Table VII"
    ],
-   "statement": "In Task1, T2 versus C on O17, for Industry (Telecommunications; Professional Services; Banking and Financial Services; Construction and Manufacturing)",
+   "statement": "In T1, T2 versus C on O14, for Telecommunications",
    "check": "page"
   },
   {
@@ -1835,665 +1835,3905 @@
    "page": 10,
    "estimand_id": "E83",
    "task_id": "T1",
-   "arm_id": "T2",
+   "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O18",
-   "subgroup": "Industry (Telecommunications; Professional Services; Banking and Financial Services; Construction and Manufacturing)",
+   "outcome_id": "O1",
+   "subgroup": "Professional Services",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
     "Table VII"
    ],
-   "statement": "In Task1, T2 versus C on O18, for Industry (Telecommunications; Professional Services; Banking and Financial Services; Construction and Manufacturing)",
+   "statement": "In T1, T1 versus C on O1, for Professional Services",
    "check": "page"
   },
   {
-   "quote": "Table VIII: Effect of Copilot on All Metrics by Industry Groups",
+   "quote": "Table VII: Effect of Copilot on All Metrics by Industry",
    "page": 10,
    "estimand_id": "E84",
    "task_id": "T1",
-   "arm_id": "T1",
+   "arm_id": "T2",
    "vs_arm_id": "C",
    "outcome_id": "O1",
-   "subgroup": "Industry Groups (Retail + Consumer Goods; Construction & Manufacturing + Energy & Mining; Telecommunications + Technology)",
+   "subgroup": "Professional Services",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
-    "Table VIII"
+    "Table VII"
    ],
-   "statement": "In Task1, T1 versus C on O1, for Industry Groups (Retail + Consumer Goods; Construction & Manufacturing + Energy & Mining; Telecommunications + Technology)",
+   "statement": "In T1, T2 versus C on O1, for Professional Services",
    "check": "page"
   },
   {
-   "quote": "Table VIII: Effect of Copilot on All Metrics by Industry Groups",
+   "quote": "Table VII: Effect of Copilot on All Metrics by Industry",
    "page": 10,
    "estimand_id": "E85",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
    "outcome_id": "O2",
-   "subgroup": "Industry Groups (Retail + Consumer Goods; Construction & Manufacturing + Energy & Mining; Telecommunications + Technology)",
+   "subgroup": "Professional Services",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
-    "Table VIII"
+    "Table VII"
    ],
-   "statement": "In Task1, T1 versus C on O2, for Industry Groups (Retail + Consumer Goods; Construction & Manufacturing + Energy & Mining; Telecommunications + Technology)",
+   "statement": "In T1, T1 versus C on O2, for Professional Services",
    "check": "page"
   },
   {
-   "quote": "Table VIII: Effect of Copilot on All Metrics by Industry Groups",
+   "quote": "Table VII: Effect of Copilot on All Metrics by Industry",
    "page": 10,
    "estimand_id": "E86",
    "task_id": "T1",
-   "arm_id": "T1",
+   "arm_id": "T2",
    "vs_arm_id": "C",
-   "outcome_id": "O3",
-   "subgroup": "Industry Groups (Retail + Consumer Goods; Construction & Manufacturing + Energy & Mining; Telecommunications + Technology)",
+   "outcome_id": "O2",
+   "subgroup": "Professional Services",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
-    "Table VIII"
+    "Table VII"
    ],
-   "statement": "In Task1, T1 versus C on O3, for Industry Groups (Retail + Consumer Goods; Construction & Manufacturing + Energy & Mining; Telecommunications + Technology)",
+   "statement": "In T1, T2 versus C on O2, for Professional Services",
    "check": "page"
   },
   {
-   "quote": "Table VIII: Effect of Copilot on All Metrics by Industry Groups",
+   "quote": "Table VII: Effect of Copilot on All Metrics by Industry",
    "page": 10,
    "estimand_id": "E87",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O4",
-   "subgroup": "Industry Groups (Retail + Consumer Goods; Construction & Manufacturing + Energy & Mining; Telecommunications + Technology)",
+   "outcome_id": "O3",
+   "subgroup": "Professional Services",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
-    "Table VIII"
+    "Table VII"
    ],
-   "statement": "In Task1, T1 versus C on O4, for Industry Groups (Retail + Consumer Goods; Construction & Manufacturing + Energy & Mining; Telecommunications + Technology)",
+   "statement": "In T1, T1 versus C on O3, for Professional Services",
    "check": "page"
   },
   {
-   "quote": "Table VIII: Effect of Copilot on All Metrics by Industry Groups",
+   "quote": "Table VII: Effect of Copilot on All Metrics by Industry",
    "page": 10,
    "estimand_id": "E88",
    "task_id": "T1",
-   "arm_id": "T1",
+   "arm_id": "T2",
    "vs_arm_id": "C",
-   "outcome_id": "O5",
-   "subgroup": "Industry Groups (Retail + Consumer Goods; Construction & Manufacturing + Energy & Mining; Telecommunications + Technology)",
+   "outcome_id": "O3",
+   "subgroup": "Professional Services",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
-    "Table VIII"
+    "Table VII"
    ],
-   "statement": "In Task1, T1 versus C on O5, for Industry Groups (Retail + Consumer Goods; Construction & Manufacturing + Energy & Mining; Telecommunications + Technology)",
+   "statement": "In T1, T2 versus C on O3, for Professional Services",
    "check": "page"
   },
   {
-   "quote": "Table VIII: Effect of Copilot on All Metrics by Industry Groups",
+   "quote": "Table VII: Effect of Copilot on All Metrics by Industry",
    "page": 10,
    "estimand_id": "E89",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O6",
-   "subgroup": "Industry Groups (Retail + Consumer Goods; Construction & Manufacturing + Energy & Mining; Telecommunications + Technology)",
+   "outcome_id": "O4",
+   "subgroup": "Professional Services",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
-    "Table VIII"
+    "Table VII"
    ],
-   "statement": "In Task1, T1 versus C on O6, for Industry Groups (Retail + Consumer Goods; Construction & Manufacturing + Energy & Mining; Telecommunications + Technology)",
+   "statement": "In T1, T1 versus C on O4, for Professional Services",
    "check": "page"
   },
   {
-   "quote": "Table VIII: Effect of Copilot on All Metrics by Industry Groups",
+   "quote": "Table VII: Effect of Copilot on All Metrics by Industry",
    "page": 10,
    "estimand_id": "E90",
    "task_id": "T1",
-   "arm_id": "T1",
+   "arm_id": "T2",
    "vs_arm_id": "C",
-   "outcome_id": "O7",
-   "subgroup": "Industry Groups (Retail + Consumer Goods; Construction & Manufacturing + Energy & Mining; Telecommunications + Technology)",
+   "outcome_id": "O4",
+   "subgroup": "Professional Services",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
-    "Table VIII"
+    "Table VII"
    ],
-   "statement": "In Task1, T1 versus C on O7, for Industry Groups (Retail + Consumer Goods; Construction & Manufacturing + Energy & Mining; Telecommunications + Technology)",
+   "statement": "In T1, T2 versus C on O4, for Professional Services",
    "check": "page"
   },
   {
-   "quote": "Table VIII: Effect of Copilot on All Metrics by Industry Groups",
+   "quote": "Table VII: Effect of Copilot on All Metrics by Industry",
    "page": 10,
    "estimand_id": "E91",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O8",
-   "subgroup": "Industry Groups (Retail + Consumer Goods; Construction & Manufacturing + Energy & Mining; Telecommunications + Technology)",
+   "outcome_id": "O5",
+   "subgroup": "Professional Services",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
-    "Table VIII"
+    "Table VII"
    ],
-   "statement": "In Task1, T1 versus C on O8, for Industry Groups (Retail + Consumer Goods; Construction & Manufacturing + Energy & Mining; Telecommunications + Technology)",
+   "statement": "In T1, T1 versus C on O5, for Professional Services",
    "check": "page"
   },
   {
-   "quote": "Table VIII: Effect of Copilot on All Metrics by Industry Groups",
+   "quote": "Table VII: Effect of Copilot on All Metrics by Industry",
    "page": 10,
    "estimand_id": "E92",
    "task_id": "T1",
-   "arm_id": "T1",
+   "arm_id": "T2",
    "vs_arm_id": "C",
-   "outcome_id": "O9",
-   "subgroup": "Industry Groups (Retail + Consumer Goods; Construction & Manufacturing + Energy & Mining; Telecommunications + Technology)",
+   "outcome_id": "O5",
+   "subgroup": "Professional Services",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
-    "Table VIII"
+    "Table VII"
    ],
-   "statement": "In Task1, T1 versus C on O9, for Industry Groups (Retail + Consumer Goods; Construction & Manufacturing + Energy & Mining; Telecommunications + Technology)",
+   "statement": "In T1, T2 versus C on O5, for Professional Services",
    "check": "page"
   },
   {
-   "quote": "Table VIII: Effect of Copilot on All Metrics by Industry Groups",
+   "quote": "Table VII: Effect of Copilot on All Metrics by Industry",
    "page": 10,
    "estimand_id": "E93",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O10",
-   "subgroup": "Industry Groups (Retail + Consumer Goods; Construction & Manufacturing + Energy & Mining; Telecommunications + Technology)",
+   "outcome_id": "O6",
+   "subgroup": "Professional Services",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
-    "Table VIII"
+    "Table VII"
    ],
-   "statement": "In Task1, T1 versus C on O10, for Industry Groups (Retail + Consumer Goods; Construction & Manufacturing + Energy & Mining; Telecommunications + Technology)",
+   "statement": "In T1, T1 versus C on O6, for Professional Services",
    "check": "page"
   },
   {
-   "quote": "Table VIII: Effect of Copilot on All Metrics by Industry Groups",
+   "quote": "Table VII: Effect of Copilot on All Metrics by Industry",
    "page": 10,
    "estimand_id": "E94",
    "task_id": "T1",
-   "arm_id": "T1",
+   "arm_id": "T2",
    "vs_arm_id": "C",
-   "outcome_id": "O11",
-   "subgroup": "Industry Groups (Retail + Consumer Goods; Construction & Manufacturing + Energy & Mining; Telecommunications + Technology)",
+   "outcome_id": "O6",
+   "subgroup": "Professional Services",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
-    "Table VIII"
+    "Table VII"
    ],
-   "statement": "In Task1, T1 versus C on O11, for Industry Groups (Retail + Consumer Goods; Construction & Manufacturing + Energy & Mining; Telecommunications + Technology)",
+   "statement": "In T1, T2 versus C on O6, for Professional Services",
    "check": "page"
   },
   {
-   "quote": "Table VIII: Effect of Copilot on All Metrics by Industry Groups",
+   "quote": "Table VII: Effect of Copilot on All Metrics by Industry",
    "page": 10,
    "estimand_id": "E95",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O12",
-   "subgroup": "Industry Groups (Retail + Consumer Goods; Construction & Manufacturing + Energy & Mining; Telecommunications + Technology)",
+   "outcome_id": "O7",
+   "subgroup": "Professional Services",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
-    "Table VIII"
+    "Table VII"
    ],
-   "statement": "In Task1, T1 versus C on O12, for Industry Groups (Retail + Consumer Goods; Construction & Manufacturing + Energy & Mining; Telecommunications + Technology)",
+   "statement": "In T1, T1 versus C on O7, for Professional Services",
    "check": "page"
   },
   {
-   "quote": "Table VIII: Effect of Copilot on All Metrics by Industry Groups",
+   "quote": "Table VII: Effect of Copilot on All Metrics by Industry",
    "page": 10,
    "estimand_id": "E96",
    "task_id": "T1",
-   "arm_id": "T1",
+   "arm_id": "T2",
    "vs_arm_id": "C",
-   "outcome_id": "O13",
-   "subgroup": "Industry Groups (Retail + Consumer Goods; Construction & Manufacturing + Energy & Mining; Telecommunications + Technology)",
+   "outcome_id": "O7",
+   "subgroup": "Professional Services",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
-    "Table VIII"
+    "Table VII"
    ],
-   "statement": "In Task1, T1 versus C on O13, for Industry Groups (Retail + Consumer Goods; Construction & Manufacturing + Energy & Mining; Telecommunications + Technology)",
+   "statement": "In T1, T2 versus C on O7, for Professional Services",
    "check": "page"
   },
   {
-   "quote": "Table VIII: Effect of Copilot on All Metrics by Industry Groups",
+   "quote": "Table VII: Effect of Copilot on All Metrics by Industry",
    "page": 10,
    "estimand_id": "E97",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O14",
-   "subgroup": "Industry Groups (Retail + Consumer Goods; Construction & Manufacturing + Energy & Mining; Telecommunications + Technology)",
+   "outcome_id": "O15",
+   "subgroup": "Professional Services",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
-    "Table VIII"
+    "Table VII"
    ],
-   "statement": "In Task1, T1 versus C on O14, for Industry Groups (Retail + Consumer Goods; Construction & Manufacturing + Energy & Mining; Telecommunications + Technology)",
+   "statement": "In T1, T1 versus C on O15, for Professional Services",
    "check": "page"
   },
   {
-   "quote": "Table VIII: Effect of Copilot on All Metrics by Industry Groups",
+   "quote": "Table VII: Effect of Copilot on All Metrics by Industry",
    "page": 10,
    "estimand_id": "E98",
    "task_id": "T1",
-   "arm_id": "T1",
+   "arm_id": "T2",
    "vs_arm_id": "C",
    "outcome_id": "O15",
-   "subgroup": "Industry Groups (Retail + Consumer Goods; Construction & Manufacturing + Energy & Mining; Telecommunications + Technology)",
+   "subgroup": "Professional Services",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
-    "Table VIII"
+    "Table VII"
    ],
-   "statement": "In Task1, T1 versus C on O15, for Industry Groups (Retail + Consumer Goods; Construction & Manufacturing + Energy & Mining; Telecommunications + Technology)",
+   "statement": "In T1, T2 versus C on O15, for Professional Services",
    "check": "page"
   },
   {
-   "quote": "Table VIII: Effect of Copilot on All Metrics by Industry Groups",
+   "quote": "Table VII: Effect of Copilot on All Metrics by Industry",
    "page": 10,
    "estimand_id": "E99",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
    "outcome_id": "O16",
-   "subgroup": "Industry Groups (Retail + Consumer Goods; Construction & Manufacturing + Energy & Mining; Telecommunications + Technology)",
+   "subgroup": "Professional Services",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
-    "Table VIII"
+    "Table VII"
    ],
-   "statement": "In Task1, T1 versus C on O16, for Industry Groups (Retail + Consumer Goods; Construction & Manufacturing + Energy & Mining; Telecommunications + Technology)",
+   "statement": "In T1, T1 versus C on O16, for Professional Services",
    "check": "page"
   },
   {
-   "quote": "Table VIII: Effect of Copilot on All Metrics by Industry Groups",
+   "quote": "Table VII: Effect of Copilot on All Metrics by Industry",
    "page": 10,
    "estimand_id": "E100",
    "task_id": "T1",
-   "arm_id": "T1",
+   "arm_id": "T2",
    "vs_arm_id": "C",
-   "outcome_id": "O17",
-   "subgroup": "Industry Groups (Retail + Consumer Goods; Construction & Manufacturing + Energy & Mining; Telecommunications + Technology)",
+   "outcome_id": "O16",
+   "subgroup": "Professional Services",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
-    "Table VIII"
+    "Table VII"
    ],
-   "statement": "In Task1, T1 versus C on O17, for Industry Groups (Retail + Consumer Goods; Construction & Manufacturing + Energy & Mining; Telecommunications + Technology)",
+   "statement": "In T1, T2 versus C on O16, for Professional Services",
    "check": "page"
   },
   {
-   "quote": "Table VIII: Effect of Copilot on All Metrics by Industry Groups",
+   "quote": "Table VII: Effect of Copilot on All Metrics by Industry",
    "page": 10,
    "estimand_id": "E101",
    "task_id": "T1",
    "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O18",
-   "subgroup": "Industry Groups (Retail + Consumer Goods; Construction & Manufacturing + Energy & Mining; Telecommunications + Technology)",
+   "outcome_id": "O17",
+   "subgroup": "Professional Services",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
-    "Table VIII"
+    "Table VII"
    ],
-   "statement": "In Task1, T1 versus C on O18, for Industry Groups (Retail + Consumer Goods; Construction & Manufacturing + Energy & Mining; Telecommunications + Technology)",
+   "statement": "In T1, T1 versus C on O17, for Professional Services",
    "check": "page"
   },
   {
-   "quote": "Table VIII: Effect of Copilot on All Metrics by Industry Groups",
+   "quote": "Table VII: Effect of Copilot on All Metrics by Industry",
    "page": 10,
    "estimand_id": "E102",
    "task_id": "T1",
    "arm_id": "T2",
    "vs_arm_id": "C",
-   "outcome_id": "O1",
-   "subgroup": "Industry Groups (Retail + Consumer Goods; Construction & Manufacturing + Energy & Mining; Telecommunications + Technology)",
+   "outcome_id": "O17",
+   "subgroup": "Professional Services",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
-    "Table VIII"
+    "Table VII"
    ],
-   "statement": "In Task1, T2 versus C on O1, for Industry Groups (Retail + Consumer Goods; Construction & Manufacturing + Energy & Mining; Telecommunications + Technology)",
+   "statement": "In T1, T2 versus C on O17, for Professional Services",
    "check": "page"
   },
   {
-   "quote": "Table VIII: Effect of Copilot on All Metrics by Industry Groups",
+   "quote": "Table VII: Effect of Copilot on All Metrics by Industry",
    "page": 10,
    "estimand_id": "E103",
    "task_id": "T1",
-   "arm_id": "T2",
+   "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O2",
-   "subgroup": "Industry Groups (Retail + Consumer Goods; Construction & Manufacturing + Energy & Mining; Telecommunications + Technology)",
+   "outcome_id": "O18",
+   "subgroup": "Professional Services",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
-    "Table VIII"
+    "Table VII"
    ],
-   "statement": "In Task1, T2 versus C on O2, for Industry Groups (Retail + Consumer Goods; Construction & Manufacturing + Energy & Mining; Telecommunications + Technology)",
+   "statement": "In T1, T1 versus C on O18, for Professional Services",
    "check": "page"
   },
   {
-   "quote": "Table VIII: Effect of Copilot on All Metrics by Industry Groups",
+   "quote": "Table VII: Effect of Copilot on All Metrics by Industry",
    "page": 10,
    "estimand_id": "E104",
    "task_id": "T1",
    "arm_id": "T2",
    "vs_arm_id": "C",
-   "outcome_id": "O3",
-   "subgroup": "Industry Groups (Retail + Consumer Goods; Construction & Manufacturing + Energy & Mining; Telecommunications + Technology)",
+   "outcome_id": "O18",
+   "subgroup": "Professional Services",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
-    "Table VIII"
+    "Table VII"
    ],
-   "statement": "In Task1, T2 versus C on O3, for Industry Groups (Retail + Consumer Goods; Construction & Manufacturing + Energy & Mining; Telecommunications + Technology)",
+   "statement": "In T1, T2 versus C on O18, for Professional Services",
    "check": "page"
   },
   {
-   "quote": "Table VIII: Effect of Copilot on All Metrics by Industry Groups",
+   "quote": "Table VII: Effect of Copilot on All Metrics by Industry",
    "page": 10,
    "estimand_id": "E105",
    "task_id": "T1",
-   "arm_id": "T2",
+   "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O4",
-   "subgroup": "Industry Groups (Retail + Consumer Goods; Construction & Manufacturing + Energy & Mining; Telecommunications + Technology)",
+   "outcome_id": "O8",
+   "subgroup": "Professional Services",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
-    "Table VIII"
+    "Table VII"
    ],
-   "statement": "In Task1, T2 versus C on O4, for Industry Groups (Retail + Consumer Goods; Construction & Manufacturing + Energy & Mining; Telecommunications + Technology)",
+   "statement": "In T1, T1 versus C on O8, for Professional Services",
    "check": "page"
   },
   {
-   "quote": "Table VIII: Effect of Copilot on All Metrics by Industry Groups",
+   "quote": "Table VII: Effect of Copilot on All Metrics by Industry",
    "page": 10,
    "estimand_id": "E106",
    "task_id": "T1",
    "arm_id": "T2",
    "vs_arm_id": "C",
-   "outcome_id": "O5",
-   "subgroup": "Industry Groups (Retail + Consumer Goods; Construction & Manufacturing + Energy & Mining; Telecommunications + Technology)",
+   "outcome_id": "O8",
+   "subgroup": "Professional Services",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
-    "Table VIII"
+    "Table VII"
    ],
-   "statement": "In Task1, T2 versus C on O5, for Industry Groups (Retail + Consumer Goods; Construction & Manufacturing + Energy & Mining; Telecommunications + Technology)",
+   "statement": "In T1, T2 versus C on O8, for Professional Services",
    "check": "page"
   },
   {
-   "quote": "Table VIII: Effect of Copilot on All Metrics by Industry Groups",
+   "quote": "Table VII: Effect of Copilot on All Metrics by Industry",
    "page": 10,
    "estimand_id": "E107",
    "task_id": "T1",
-   "arm_id": "T2",
+   "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O6",
-   "subgroup": "Industry Groups (Retail + Consumer Goods; Construction & Manufacturing + Energy & Mining; Telecommunications + Technology)",
+   "outcome_id": "O9",
+   "subgroup": "Professional Services",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
-    "Table VIII"
+    "Table VII"
    ],
-   "statement": "In Task1, T2 versus C on O6, for Industry Groups (Retail + Consumer Goods; Construction & Manufacturing + Energy & Mining; Telecommunications + Technology)",
+   "statement": "In T1, T1 versus C on O9, for Professional Services",
    "check": "page"
   },
   {
-   "quote": "Table VIII: Effect of Copilot on All Metrics by Industry Groups",
+   "quote": "Table VII: Effect of Copilot on All Metrics by Industry",
    "page": 10,
    "estimand_id": "E108",
    "task_id": "T1",
    "arm_id": "T2",
    "vs_arm_id": "C",
-   "outcome_id": "O7",
-   "subgroup": "Industry Groups (Retail + Consumer Goods; Construction & Manufacturing + Energy & Mining; Telecommunications + Technology)",
+   "outcome_id": "O9",
+   "subgroup": "Professional Services",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
-    "Table VIII"
+    "Table VII"
    ],
-   "statement": "In Task1, T2 versus C on O7, for Industry Groups (Retail + Consumer Goods; Construction & Manufacturing + Energy & Mining; Telecommunications + Technology)",
+   "statement": "In T1, T2 versus C on O9, for Professional Services",
    "check": "page"
   },
   {
-   "quote": "Table VIII: Effect of Copilot on All Metrics by Industry Groups",
+   "quote": "Table VII: Effect of Copilot on All Metrics by Industry",
    "page": 10,
    "estimand_id": "E109",
    "task_id": "T1",
-   "arm_id": "T2",
+   "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O8",
-   "subgroup": "Industry Groups (Retail + Consumer Goods; Construction & Manufacturing + Energy & Mining; Telecommunications + Technology)",
+   "outcome_id": "O10",
+   "subgroup": "Professional Services",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
-    "Table VIII"
+    "Table VII"
    ],
-   "statement": "In Task1, T2 versus C on O8, for Industry Groups (Retail + Consumer Goods; Construction & Manufacturing + Energy & Mining; Telecommunications + Technology)",
+   "statement": "In T1, T1 versus C on O10, for Professional Services",
    "check": "page"
   },
   {
-   "quote": "Table VIII: Effect of Copilot on All Metrics by Industry Groups",
+   "quote": "Table VII: Effect of Copilot on All Metrics by Industry",
    "page": 10,
    "estimand_id": "E110",
    "task_id": "T1",
    "arm_id": "T2",
    "vs_arm_id": "C",
-   "outcome_id": "O9",
-   "subgroup": "Industry Groups (Retail + Consumer Goods; Construction & Manufacturing + Energy & Mining; Telecommunications + Technology)",
+   "outcome_id": "O10",
+   "subgroup": "Professional Services",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
-    "Table VIII"
+    "Table VII"
    ],
-   "statement": "In Task1, T2 versus C on O9, for Industry Groups (Retail + Consumer Goods; Construction & Manufacturing + Energy & Mining; Telecommunications + Technology)",
+   "statement": "In T1, T2 versus C on O10, for Professional Services",
    "check": "page"
   },
   {
-   "quote": "Table VIII: Effect of Copilot on All Metrics by Industry Groups",
+   "quote": "Table VII: Effect of Copilot on All Metrics by Industry",
    "page": 10,
    "estimand_id": "E111",
    "task_id": "T1",
-   "arm_id": "T2",
+   "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O10",
-   "subgroup": "Industry Groups (Retail + Consumer Goods; Construction & Manufacturing + Energy & Mining; Telecommunications + Technology)",
+   "outcome_id": "O11",
+   "subgroup": "Professional Services",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
-    "Table VIII"
+    "Table VII"
    ],
-   "statement": "In Task1, T2 versus C on O10, for Industry Groups (Retail + Consumer Goods; Construction & Manufacturing + Energy & Mining; Telecommunications + Technology)",
+   "statement": "In T1, T1 versus C on O11, for Professional Services",
    "check": "page"
   },
   {
-   "quote": "Table VIII: Effect of Copilot on All Metrics by Industry Groups",
+   "quote": "Table VII: Effect of Copilot on All Metrics by Industry",
    "page": 10,
    "estimand_id": "E112",
    "task_id": "T1",
    "arm_id": "T2",
    "vs_arm_id": "C",
    "outcome_id": "O11",
-   "subgroup": "Industry Groups (Retail + Consumer Goods; Construction & Manufacturing + Energy & Mining; Telecommunications + Technology)",
+   "subgroup": "Professional Services",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
-    "Table VIII"
+    "Table VII"
    ],
-   "statement": "In Task1, T2 versus C on O11, for Industry Groups (Retail + Consumer Goods; Construction & Manufacturing + Energy & Mining; Telecommunications + Technology)",
+   "statement": "In T1, T2 versus C on O11, for Professional Services",
    "check": "page"
   },
   {
-   "quote": "Table VIII: Effect of Copilot on All Metrics by Industry Groups",
+   "quote": "Table VII: Effect of Copilot on All Metrics by Industry",
    "page": 10,
    "estimand_id": "E113",
    "task_id": "T1",
-   "arm_id": "T2",
+   "arm_id": "T1",
    "vs_arm_id": "C",
    "outcome_id": "O12",
-   "subgroup": "Industry Groups (Retail + Consumer Goods; Construction & Manufacturing + Energy & Mining; Telecommunications + Technology)",
+   "subgroup": "Professional Services",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
-    "Table VIII"
+    "Table VII"
    ],
-   "statement": "In Task1, T2 versus C on O12, for Industry Groups (Retail + Consumer Goods; Construction & Manufacturing + Energy & Mining; Telecommunications + Technology)",
+   "statement": "In T1, T1 versus C on O12, for Professional Services",
    "check": "page"
   },
   {
-   "quote": "Table VIII: Effect of Copilot on All Metrics by Industry Groups",
+   "quote": "Table VII: Effect of Copilot on All Metrics by Industry",
    "page": 10,
    "estimand_id": "E114",
    "task_id": "T1",
    "arm_id": "T2",
    "vs_arm_id": "C",
-   "outcome_id": "O13",
-   "subgroup": "Industry Groups (Retail + Consumer Goods; Construction & Manufacturing + Energy & Mining; Telecommunications + Technology)",
+   "outcome_id": "O12",
+   "subgroup": "Professional Services",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
-    "Table VIII"
+    "Table VII"
    ],
-   "statement": "In Task1, T2 versus C on O13, for Industry Groups (Retail + Consumer Goods; Construction & Manufacturing + Energy & Mining; Telecommunications + Technology)",
+   "statement": "In T1, T2 versus C on O12, for Professional Services",
    "check": "page"
   },
   {
-   "quote": "Table VIII: Effect of Copilot on All Metrics by Industry Groups",
+   "quote": "Table VII: Effect of Copilot on All Metrics by Industry",
    "page": 10,
    "estimand_id": "E115",
    "task_id": "T1",
-   "arm_id": "T2",
+   "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O14",
-   "subgroup": "Industry Groups (Retail + Consumer Goods; Construction & Manufacturing + Energy & Mining; Telecommunications + Technology)",
+   "outcome_id": "O13",
+   "subgroup": "Professional Services",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
-    "Table VIII"
+    "Table VII"
    ],
-   "statement": "In Task1, T2 versus C on O14, for Industry Groups (Retail + Consumer Goods; Construction & Manufacturing + Energy & Mining; Telecommunications + Technology)",
+   "statement": "In T1, T1 versus C on O13, for Professional Services",
    "check": "page"
   },
   {
-   "quote": "Table VIII: Effect of Copilot on All Metrics by Industry Groups",
+   "quote": "Table VII: Effect of Copilot on All Metrics by Industry",
    "page": 10,
    "estimand_id": "E116",
    "task_id": "T1",
    "arm_id": "T2",
    "vs_arm_id": "C",
-   "outcome_id": "O15",
-   "subgroup": "Industry Groups (Retail + Consumer Goods; Construction & Manufacturing + Energy & Mining; Telecommunications + Technology)",
+   "outcome_id": "O13",
+   "subgroup": "Professional Services",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
-    "Table VIII"
+    "Table VII"
    ],
-   "statement": "In Task1, T2 versus C on O15, for Industry Groups (Retail + Consumer Goods; Construction & Manufacturing + Energy & Mining; Telecommunications + Technology)",
+   "statement": "In T1, T2 versus C on O13, for Professional Services",
    "check": "page"
   },
   {
-   "quote": "Table VIII: Effect of Copilot on All Metrics by Industry Groups",
+   "quote": "Table VII: Effect of Copilot on All Metrics by Industry",
    "page": 10,
    "estimand_id": "E117",
    "task_id": "T1",
-   "arm_id": "T2",
+   "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O16",
-   "subgroup": "Industry Groups (Retail + Consumer Goods; Construction & Manufacturing + Energy & Mining; Telecommunications + Technology)",
+   "outcome_id": "O14",
+   "subgroup": "Professional Services",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
-    "Table VIII"
+    "Table VII"
    ],
-   "statement": "In Task1, T2 versus C on O16, for Industry Groups (Retail + Consumer Goods; Construction & Manufacturing + Energy & Mining; Telecommunications + Technology)",
+   "statement": "In T1, T1 versus C on O14, for Professional Services",
    "check": "page"
   },
   {
-   "quote": "Table VIII: Effect of Copilot on All Metrics by Industry Groups",
+   "quote": "Table VII: Effect of Copilot on All Metrics by Industry",
    "page": 10,
    "estimand_id": "E118",
    "task_id": "T1",
    "arm_id": "T2",
    "vs_arm_id": "C",
-   "outcome_id": "O17",
-   "subgroup": "Industry Groups (Retail + Consumer Goods; Construction & Manufacturing + Energy & Mining; Telecommunications + Technology)",
+   "outcome_id": "O14",
+   "subgroup": "Professional Services",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
-    "Table VIII"
+    "Table VII"
    ],
-   "statement": "In Task1, T2 versus C on O17, for Industry Groups (Retail + Consumer Goods; Construction & Manufacturing + Energy & Mining; Telecommunications + Technology)",
+   "statement": "In T1, T2 versus C on O14, for Professional Services",
+   "check": "page"
+  },
+  {
+   "quote": "Table VII: Effect of Copilot on All Metrics by Industry",
+   "page": 10,
+   "estimand_id": "E119",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Banking and Financial Services",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table VII"
+   ],
+   "statement": "In T1, T1 versus C on O1, for Banking and Financial Services",
+   "check": "page"
+  },
+  {
+   "quote": "Table VII: Effect of Copilot on All Metrics by Industry",
+   "page": 10,
+   "estimand_id": "E120",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Banking and Financial Services",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table VII"
+   ],
+   "statement": "In T1, T2 versus C on O1, for Banking and Financial Services",
+   "check": "page"
+  },
+  {
+   "quote": "Table VII: Effect of Copilot on All Metrics by Industry",
+   "page": 10,
+   "estimand_id": "E121",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "Banking and Financial Services",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table VII"
+   ],
+   "statement": "In T1, T1 versus C on O2, for Banking and Financial Services",
+   "check": "page"
+  },
+  {
+   "quote": "Table VII: Effect of Copilot on All Metrics by Industry",
+   "page": 10,
+   "estimand_id": "E122",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "Banking and Financial Services",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table VII"
+   ],
+   "statement": "In T1, T2 versus C on O2, for Banking and Financial Services",
+   "check": "page"
+  },
+  {
+   "quote": "Table VII: Effect of Copilot on All Metrics by Industry",
+   "page": 10,
+   "estimand_id": "E123",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "Banking and Financial Services",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table VII"
+   ],
+   "statement": "In T1, T1 versus C on O3, for Banking and Financial Services",
+   "check": "page"
+  },
+  {
+   "quote": "Table VII: Effect of Copilot on All Metrics by Industry",
+   "page": 10,
+   "estimand_id": "E124",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "Banking and Financial Services",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table VII"
+   ],
+   "statement": "In T1, T2 versus C on O3, for Banking and Financial Services",
+   "check": "page"
+  },
+  {
+   "quote": "Table VII: Effect of Copilot on All Metrics by Industry",
+   "page": 10,
+   "estimand_id": "E125",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "Banking and Financial Services",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table VII"
+   ],
+   "statement": "In T1, T1 versus C on O4, for Banking and Financial Services",
+   "check": "page"
+  },
+  {
+   "quote": "Table VII: Effect of Copilot on All Metrics by Industry",
+   "page": 10,
+   "estimand_id": "E126",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "Banking and Financial Services",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table VII"
+   ],
+   "statement": "In T1, T2 versus C on O4, for Banking and Financial Services",
+   "check": "page"
+  },
+  {
+   "quote": "Table VII: Effect of Copilot on All Metrics by Industry",
+   "page": 10,
+   "estimand_id": "E127",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O5",
+   "subgroup": "Banking and Financial Services",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table VII"
+   ],
+   "statement": "In T1, T1 versus C on O5, for Banking and Financial Services",
+   "check": "page"
+  },
+  {
+   "quote": "Table VII: Effect of Copilot on All Metrics by Industry",
+   "page": 10,
+   "estimand_id": "E128",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O5",
+   "subgroup": "Banking and Financial Services",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table VII"
+   ],
+   "statement": "In T1, T2 versus C on O5, for Banking and Financial Services",
+   "check": "page"
+  },
+  {
+   "quote": "Table VII: Effect of Copilot on All Metrics by Industry",
+   "page": 10,
+   "estimand_id": "E129",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O6",
+   "subgroup": "Banking and Financial Services",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table VII"
+   ],
+   "statement": "In T1, T1 versus C on O6, for Banking and Financial Services",
+   "check": "page"
+  },
+  {
+   "quote": "Table VII: Effect of Copilot on All Metrics by Industry",
+   "page": 10,
+   "estimand_id": "E130",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O6",
+   "subgroup": "Banking and Financial Services",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table VII"
+   ],
+   "statement": "In T1, T2 versus C on O6, for Banking and Financial Services",
+   "check": "page"
+  },
+  {
+   "quote": "Table VII: Effect of Copilot on All Metrics by Industry",
+   "page": 10,
+   "estimand_id": "E131",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O7",
+   "subgroup": "Banking and Financial Services",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table VII"
+   ],
+   "statement": "In T1, T1 versus C on O7, for Banking and Financial Services",
+   "check": "page"
+  },
+  {
+   "quote": "Table VII: Effect of Copilot on All Metrics by Industry",
+   "page": 10,
+   "estimand_id": "E132",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O7",
+   "subgroup": "Banking and Financial Services",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table VII"
+   ],
+   "statement": "In T1, T2 versus C on O7, for Banking and Financial Services",
+   "check": "page"
+  },
+  {
+   "quote": "Table VII: Effect of Copilot on All Metrics by Industry",
+   "page": 10,
+   "estimand_id": "E133",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O15",
+   "subgroup": "Banking and Financial Services",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table VII"
+   ],
+   "statement": "In T1, T1 versus C on O15, for Banking and Financial Services",
+   "check": "page"
+  },
+  {
+   "quote": "Table VII: Effect of Copilot on All Metrics by Industry",
+   "page": 10,
+   "estimand_id": "E134",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O15",
+   "subgroup": "Banking and Financial Services",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table VII"
+   ],
+   "statement": "In T1, T2 versus C on O15, for Banking and Financial Services",
+   "check": "page"
+  },
+  {
+   "quote": "Table VII: Effect of Copilot on All Metrics by Industry",
+   "page": 10,
+   "estimand_id": "E135",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O16",
+   "subgroup": "Banking and Financial Services",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table VII"
+   ],
+   "statement": "In T1, T1 versus C on O16, for Banking and Financial Services",
+   "check": "page"
+  },
+  {
+   "quote": "Table VII: Effect of Copilot on All Metrics by Industry",
+   "page": 10,
+   "estimand_id": "E136",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O16",
+   "subgroup": "Banking and Financial Services",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table VII"
+   ],
+   "statement": "In T1, T2 versus C on O16, for Banking and Financial Services",
+   "check": "page"
+  },
+  {
+   "quote": "Table VII: Effect of Copilot on All Metrics by Industry",
+   "page": 10,
+   "estimand_id": "E137",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O17",
+   "subgroup": "Banking and Financial Services",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table VII"
+   ],
+   "statement": "In T1, T1 versus C on O17, for Banking and Financial Services",
+   "check": "page"
+  },
+  {
+   "quote": "Table VII: Effect of Copilot on All Metrics by Industry",
+   "page": 10,
+   "estimand_id": "E138",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O17",
+   "subgroup": "Banking and Financial Services",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table VII"
+   ],
+   "statement": "In T1, T2 versus C on O17, for Banking and Financial Services",
+   "check": "page"
+  },
+  {
+   "quote": "Table VII: Effect of Copilot on All Metrics by Industry",
+   "page": 10,
+   "estimand_id": "E139",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O18",
+   "subgroup": "Banking and Financial Services",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table VII"
+   ],
+   "statement": "In T1, T1 versus C on O18, for Banking and Financial Services",
+   "check": "page"
+  },
+  {
+   "quote": "Table VII: Effect of Copilot on All Metrics by Industry",
+   "page": 10,
+   "estimand_id": "E140",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O18",
+   "subgroup": "Banking and Financial Services",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table VII"
+   ],
+   "statement": "In T1, T2 versus C on O18, for Banking and Financial Services",
+   "check": "page"
+  },
+  {
+   "quote": "Table VII: Effect of Copilot on All Metrics by Industry",
+   "page": 10,
+   "estimand_id": "E141",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O8",
+   "subgroup": "Banking and Financial Services",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table VII"
+   ],
+   "statement": "In T1, T1 versus C on O8, for Banking and Financial Services",
+   "check": "page"
+  },
+  {
+   "quote": "Table VII: Effect of Copilot on All Metrics by Industry",
+   "page": 10,
+   "estimand_id": "E142",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O8",
+   "subgroup": "Banking and Financial Services",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table VII"
+   ],
+   "statement": "In T1, T2 versus C on O8, for Banking and Financial Services",
+   "check": "page"
+  },
+  {
+   "quote": "Table VII: Effect of Copilot on All Metrics by Industry",
+   "page": 10,
+   "estimand_id": "E143",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O9",
+   "subgroup": "Banking and Financial Services",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table VII"
+   ],
+   "statement": "In T1, T1 versus C on O9, for Banking and Financial Services",
+   "check": "page"
+  },
+  {
+   "quote": "Table VII: Effect of Copilot on All Metrics by Industry",
+   "page": 10,
+   "estimand_id": "E144",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O9",
+   "subgroup": "Banking and Financial Services",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table VII"
+   ],
+   "statement": "In T1, T2 versus C on O9, for Banking and Financial Services",
+   "check": "page"
+  },
+  {
+   "quote": "Table VII: Effect of Copilot on All Metrics by Industry",
+   "page": 10,
+   "estimand_id": "E145",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O10",
+   "subgroup": "Banking and Financial Services",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table VII"
+   ],
+   "statement": "In T1, T1 versus C on O10, for Banking and Financial Services",
+   "check": "page"
+  },
+  {
+   "quote": "Table VII: Effect of Copilot on All Metrics by Industry",
+   "page": 10,
+   "estimand_id": "E146",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O10",
+   "subgroup": "Banking and Financial Services",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table VII"
+   ],
+   "statement": "In T1, T2 versus C on O10, for Banking and Financial Services",
+   "check": "page"
+  },
+  {
+   "quote": "Table VII: Effect of Copilot on All Metrics by Industry",
+   "page": 10,
+   "estimand_id": "E147",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O11",
+   "subgroup": "Banking and Financial Services",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table VII"
+   ],
+   "statement": "In T1, T1 versus C on O11, for Banking and Financial Services",
+   "check": "page"
+  },
+  {
+   "quote": "Table VII: Effect of Copilot on All Metrics by Industry",
+   "page": 10,
+   "estimand_id": "E148",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O11",
+   "subgroup": "Banking and Financial Services",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table VII"
+   ],
+   "statement": "In T1, T2 versus C on O11, for Banking and Financial Services",
+   "check": "page"
+  },
+  {
+   "quote": "Table VII: Effect of Copilot on All Metrics by Industry",
+   "page": 10,
+   "estimand_id": "E149",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O12",
+   "subgroup": "Banking and Financial Services",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table VII"
+   ],
+   "statement": "In T1, T1 versus C on O12, for Banking and Financial Services",
+   "check": "page"
+  },
+  {
+   "quote": "Table VII: Effect of Copilot on All Metrics by Industry",
+   "page": 10,
+   "estimand_id": "E150",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O12",
+   "subgroup": "Banking and Financial Services",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table VII"
+   ],
+   "statement": "In T1, T2 versus C on O12, for Banking and Financial Services",
+   "check": "page"
+  },
+  {
+   "quote": "Table VII: Effect of Copilot on All Metrics by Industry",
+   "page": 10,
+   "estimand_id": "E151",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O13",
+   "subgroup": "Banking and Financial Services",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table VII"
+   ],
+   "statement": "In T1, T1 versus C on O13, for Banking and Financial Services",
+   "check": "page"
+  },
+  {
+   "quote": "Table VII: Effect of Copilot on All Metrics by Industry",
+   "page": 10,
+   "estimand_id": "E152",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O13",
+   "subgroup": "Banking and Financial Services",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table VII"
+   ],
+   "statement": "In T1, T2 versus C on O13, for Banking and Financial Services",
+   "check": "page"
+  },
+  {
+   "quote": "Table VII: Effect of Copilot on All Metrics by Industry",
+   "page": 10,
+   "estimand_id": "E153",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O14",
+   "subgroup": "Banking and Financial Services",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table VII"
+   ],
+   "statement": "In T1, T1 versus C on O14, for Banking and Financial Services",
+   "check": "page"
+  },
+  {
+   "quote": "Table VII: Effect of Copilot on All Metrics by Industry",
+   "page": 10,
+   "estimand_id": "E154",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O14",
+   "subgroup": "Banking and Financial Services",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table VII"
+   ],
+   "statement": "In T1, T2 versus C on O14, for Banking and Financial Services",
+   "check": "page"
+  },
+  {
+   "quote": "Table VII: Effect of Copilot on All Metrics by Industry",
+   "page": 10,
+   "estimand_id": "E155",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Construction and Manufacturing",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table VII"
+   ],
+   "statement": "In T1, T1 versus C on O1, for Construction and Manufacturing",
+   "check": "page"
+  },
+  {
+   "quote": "Table VII: Effect of Copilot on All Metrics by Industry",
+   "page": 10,
+   "estimand_id": "E156",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Construction and Manufacturing",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table VII"
+   ],
+   "statement": "In T1, T2 versus C on O1, for Construction and Manufacturing",
+   "check": "page"
+  },
+  {
+   "quote": "Table VII: Effect of Copilot on All Metrics by Industry",
+   "page": 10,
+   "estimand_id": "E157",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "Construction and Manufacturing",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table VII"
+   ],
+   "statement": "In T1, T1 versus C on O2, for Construction and Manufacturing",
+   "check": "page"
+  },
+  {
+   "quote": "Table VII: Effect of Copilot on All Metrics by Industry",
+   "page": 10,
+   "estimand_id": "E158",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "Construction and Manufacturing",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table VII"
+   ],
+   "statement": "In T1, T2 versus C on O2, for Construction and Manufacturing",
+   "check": "page"
+  },
+  {
+   "quote": "Table VII: Effect of Copilot on All Metrics by Industry",
+   "page": 10,
+   "estimand_id": "E159",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "Construction and Manufacturing",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table VII"
+   ],
+   "statement": "In T1, T1 versus C on O3, for Construction and Manufacturing",
+   "check": "page"
+  },
+  {
+   "quote": "Table VII: Effect of Copilot on All Metrics by Industry",
+   "page": 10,
+   "estimand_id": "E160",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "Construction and Manufacturing",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table VII"
+   ],
+   "statement": "In T1, T2 versus C on O3, for Construction and Manufacturing",
+   "check": "page"
+  },
+  {
+   "quote": "Table VII: Effect of Copilot on All Metrics by Industry",
+   "page": 10,
+   "estimand_id": "E161",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "Construction and Manufacturing",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table VII"
+   ],
+   "statement": "In T1, T1 versus C on O4, for Construction and Manufacturing",
+   "check": "page"
+  },
+  {
+   "quote": "Table VII: Effect of Copilot on All Metrics by Industry",
+   "page": 10,
+   "estimand_id": "E162",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "Construction and Manufacturing",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table VII"
+   ],
+   "statement": "In T1, T2 versus C on O4, for Construction and Manufacturing",
+   "check": "page"
+  },
+  {
+   "quote": "Table VII: Effect of Copilot on All Metrics by Industry",
+   "page": 10,
+   "estimand_id": "E163",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O5",
+   "subgroup": "Construction and Manufacturing",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table VII"
+   ],
+   "statement": "In T1, T1 versus C on O5, for Construction and Manufacturing",
+   "check": "page"
+  },
+  {
+   "quote": "Table VII: Effect of Copilot on All Metrics by Industry",
+   "page": 10,
+   "estimand_id": "E164",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O5",
+   "subgroup": "Construction and Manufacturing",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table VII"
+   ],
+   "statement": "In T1, T2 versus C on O5, for Construction and Manufacturing",
+   "check": "page"
+  },
+  {
+   "quote": "Table VII: Effect of Copilot on All Metrics by Industry",
+   "page": 10,
+   "estimand_id": "E165",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O6",
+   "subgroup": "Construction and Manufacturing",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table VII"
+   ],
+   "statement": "In T1, T1 versus C on O6, for Construction and Manufacturing",
+   "check": "page"
+  },
+  {
+   "quote": "Table VII: Effect of Copilot on All Metrics by Industry",
+   "page": 10,
+   "estimand_id": "E166",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O6",
+   "subgroup": "Construction and Manufacturing",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table VII"
+   ],
+   "statement": "In T1, T2 versus C on O6, for Construction and Manufacturing",
+   "check": "page"
+  },
+  {
+   "quote": "Table VII: Effect of Copilot on All Metrics by Industry",
+   "page": 10,
+   "estimand_id": "E167",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O7",
+   "subgroup": "Construction and Manufacturing",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table VII"
+   ],
+   "statement": "In T1, T1 versus C on O7, for Construction and Manufacturing",
+   "check": "page"
+  },
+  {
+   "quote": "Table VII: Effect of Copilot on All Metrics by Industry",
+   "page": 10,
+   "estimand_id": "E168",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O7",
+   "subgroup": "Construction and Manufacturing",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table VII"
+   ],
+   "statement": "In T1, T2 versus C on O7, for Construction and Manufacturing",
+   "check": "page"
+  },
+  {
+   "quote": "Table VII: Effect of Copilot on All Metrics by Industry",
+   "page": 10,
+   "estimand_id": "E169",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O15",
+   "subgroup": "Construction and Manufacturing",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table VII"
+   ],
+   "statement": "In T1, T1 versus C on O15, for Construction and Manufacturing",
+   "check": "page"
+  },
+  {
+   "quote": "Table VII: Effect of Copilot on All Metrics by Industry",
+   "page": 10,
+   "estimand_id": "E170",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O15",
+   "subgroup": "Construction and Manufacturing",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table VII"
+   ],
+   "statement": "In T1, T2 versus C on O15, for Construction and Manufacturing",
+   "check": "page"
+  },
+  {
+   "quote": "Table VII: Effect of Copilot on All Metrics by Industry",
+   "page": 10,
+   "estimand_id": "E171",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O16",
+   "subgroup": "Construction and Manufacturing",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table VII"
+   ],
+   "statement": "In T1, T1 versus C on O16, for Construction and Manufacturing",
+   "check": "page"
+  },
+  {
+   "quote": "Table VII: Effect of Copilot on All Metrics by Industry",
+   "page": 10,
+   "estimand_id": "E172",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O16",
+   "subgroup": "Construction and Manufacturing",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table VII"
+   ],
+   "statement": "In T1, T2 versus C on O16, for Construction and Manufacturing",
+   "check": "page"
+  },
+  {
+   "quote": "Table VII: Effect of Copilot on All Metrics by Industry",
+   "page": 10,
+   "estimand_id": "E173",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O17",
+   "subgroup": "Construction and Manufacturing",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table VII"
+   ],
+   "statement": "In T1, T1 versus C on O17, for Construction and Manufacturing",
+   "check": "page"
+  },
+  {
+   "quote": "Table VII: Effect of Copilot on All Metrics by Industry",
+   "page": 10,
+   "estimand_id": "E174",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O17",
+   "subgroup": "Construction and Manufacturing",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table VII"
+   ],
+   "statement": "In T1, T2 versus C on O17, for Construction and Manufacturing",
+   "check": "page"
+  },
+  {
+   "quote": "Table VII: Effect of Copilot on All Metrics by Industry",
+   "page": 10,
+   "estimand_id": "E175",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O18",
+   "subgroup": "Construction and Manufacturing",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table VII"
+   ],
+   "statement": "In T1, T1 versus C on O18, for Construction and Manufacturing",
+   "check": "page"
+  },
+  {
+   "quote": "Table VII: Effect of Copilot on All Metrics by Industry",
+   "page": 10,
+   "estimand_id": "E176",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O18",
+   "subgroup": "Construction and Manufacturing",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table VII"
+   ],
+   "statement": "In T1, T2 versus C on O18, for Construction and Manufacturing",
+   "check": "page"
+  },
+  {
+   "quote": "Table VII: Effect of Copilot on All Metrics by Industry",
+   "page": 10,
+   "estimand_id": "E177",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O8",
+   "subgroup": "Construction and Manufacturing",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table VII"
+   ],
+   "statement": "In T1, T1 versus C on O8, for Construction and Manufacturing",
+   "check": "page"
+  },
+  {
+   "quote": "Table VII: Effect of Copilot on All Metrics by Industry",
+   "page": 10,
+   "estimand_id": "E178",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O8",
+   "subgroup": "Construction and Manufacturing",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table VII"
+   ],
+   "statement": "In T1, T2 versus C on O8, for Construction and Manufacturing",
+   "check": "page"
+  },
+  {
+   "quote": "Table VII: Effect of Copilot on All Metrics by Industry",
+   "page": 10,
+   "estimand_id": "E179",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O9",
+   "subgroup": "Construction and Manufacturing",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table VII"
+   ],
+   "statement": "In T1, T1 versus C on O9, for Construction and Manufacturing",
+   "check": "page"
+  },
+  {
+   "quote": "Table VII: Effect of Copilot on All Metrics by Industry",
+   "page": 10,
+   "estimand_id": "E180",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O9",
+   "subgroup": "Construction and Manufacturing",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table VII"
+   ],
+   "statement": "In T1, T2 versus C on O9, for Construction and Manufacturing",
+   "check": "page"
+  },
+  {
+   "quote": "Table VII: Effect of Copilot on All Metrics by Industry",
+   "page": 10,
+   "estimand_id": "E181",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O10",
+   "subgroup": "Construction and Manufacturing",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table VII"
+   ],
+   "statement": "In T1, T1 versus C on O10, for Construction and Manufacturing",
+   "check": "page"
+  },
+  {
+   "quote": "Table VII: Effect of Copilot on All Metrics by Industry",
+   "page": 10,
+   "estimand_id": "E182",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O10",
+   "subgroup": "Construction and Manufacturing",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table VII"
+   ],
+   "statement": "In T1, T2 versus C on O10, for Construction and Manufacturing",
+   "check": "page"
+  },
+  {
+   "quote": "Table VII: Effect of Copilot on All Metrics by Industry",
+   "page": 10,
+   "estimand_id": "E183",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O11",
+   "subgroup": "Construction and Manufacturing",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table VII"
+   ],
+   "statement": "In T1, T1 versus C on O11, for Construction and Manufacturing",
+   "check": "page"
+  },
+  {
+   "quote": "Table VII: Effect of Copilot on All Metrics by Industry",
+   "page": 10,
+   "estimand_id": "E184",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O11",
+   "subgroup": "Construction and Manufacturing",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table VII"
+   ],
+   "statement": "In T1, T2 versus C on O11, for Construction and Manufacturing",
+   "check": "page"
+  },
+  {
+   "quote": "Table VII: Effect of Copilot on All Metrics by Industry",
+   "page": 10,
+   "estimand_id": "E185",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O12",
+   "subgroup": "Construction and Manufacturing",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table VII"
+   ],
+   "statement": "In T1, T1 versus C on O12, for Construction and Manufacturing",
+   "check": "page"
+  },
+  {
+   "quote": "Table VII: Effect of Copilot on All Metrics by Industry",
+   "page": 10,
+   "estimand_id": "E186",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O12",
+   "subgroup": "Construction and Manufacturing",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table VII"
+   ],
+   "statement": "In T1, T2 versus C on O12, for Construction and Manufacturing",
+   "check": "page"
+  },
+  {
+   "quote": "Table VII: Effect of Copilot on All Metrics by Industry",
+   "page": 10,
+   "estimand_id": "E187",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O13",
+   "subgroup": "Construction and Manufacturing",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table VII"
+   ],
+   "statement": "In T1, T1 versus C on O13, for Construction and Manufacturing",
+   "check": "page"
+  },
+  {
+   "quote": "Table VII: Effect of Copilot on All Metrics by Industry",
+   "page": 10,
+   "estimand_id": "E188",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O13",
+   "subgroup": "Construction and Manufacturing",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table VII"
+   ],
+   "statement": "In T1, T2 versus C on O13, for Construction and Manufacturing",
+   "check": "page"
+  },
+  {
+   "quote": "Table VII: Effect of Copilot on All Metrics by Industry",
+   "page": 10,
+   "estimand_id": "E189",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O14",
+   "subgroup": "Construction and Manufacturing",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table VII"
+   ],
+   "statement": "In T1, T1 versus C on O14, for Construction and Manufacturing",
+   "check": "page"
+  },
+  {
+   "quote": "Table VII: Effect of Copilot on All Metrics by Industry",
+   "page": 10,
+   "estimand_id": "E190",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O14",
+   "subgroup": "Construction and Manufacturing",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table VII"
+   ],
+   "statement": "In T1, T2 versus C on O14, for Construction and Manufacturing",
    "check": "page"
   },
   {
    "quote": "Table VIII: Effect of Copilot on All Metrics by Industry Groups",
    "page": 10,
-   "estimand_id": "E119",
+   "estimand_id": "E191",
    "task_id": "T1",
-   "arm_id": "T2",
+   "arm_id": "T1",
    "vs_arm_id": "C",
-   "outcome_id": "O18",
-   "subgroup": "Industry Groups (Retail + Consumer Goods; Construction & Manufacturing + Energy & Mining; Telecommunications + Technology)",
+   "outcome_id": "O1",
+   "subgroup": "Retail + Consumer Goods",
    "horizon": null,
    "contrast_type": "ai_vs_no_ai",
    "contrast_type_proposed": null,
    "exhibits": [
     "Table VIII"
    ],
-   "statement": "In Task1, T2 versus C on O18, for Industry Groups (Retail + Consumer Goods; Construction & Manufacturing + Energy & Mining; Telecommunications + Technology)",
+   "statement": "In T1, T1 versus C on O1, for Retail + Consumer Goods",
+   "check": "page"
+  },
+  {
+   "quote": "Table VIII: Effect of Copilot on All Metrics by Industry Groups",
+   "page": 10,
+   "estimand_id": "E192",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Retail + Consumer Goods",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table VIII"
+   ],
+   "statement": "In T1, T2 versus C on O1, for Retail + Consumer Goods",
+   "check": "page"
+  },
+  {
+   "quote": "Table VIII: Effect of Copilot on All Metrics by Industry Groups",
+   "page": 10,
+   "estimand_id": "E193",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "Retail + Consumer Goods",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table VIII"
+   ],
+   "statement": "In T1, T1 versus C on O2, for Retail + Consumer Goods",
+   "check": "page"
+  },
+  {
+   "quote": "Table VIII: Effect of Copilot on All Metrics by Industry Groups",
+   "page": 10,
+   "estimand_id": "E194",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "Retail + Consumer Goods",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table VIII"
+   ],
+   "statement": "In T1, T2 versus C on O2, for Retail + Consumer Goods",
+   "check": "page"
+  },
+  {
+   "quote": "Table VIII: Effect of Copilot on All Metrics by Industry Groups",
+   "page": 10,
+   "estimand_id": "E195",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "Retail + Consumer Goods",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table VIII"
+   ],
+   "statement": "In T1, T1 versus C on O3, for Retail + Consumer Goods",
+   "check": "page"
+  },
+  {
+   "quote": "Table VIII: Effect of Copilot on All Metrics by Industry Groups",
+   "page": 10,
+   "estimand_id": "E196",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "Retail + Consumer Goods",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table VIII"
+   ],
+   "statement": "In T1, T2 versus C on O3, for Retail + Consumer Goods",
+   "check": "page"
+  },
+  {
+   "quote": "Table VIII: Effect of Copilot on All Metrics by Industry Groups",
+   "page": 10,
+   "estimand_id": "E197",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "Retail + Consumer Goods",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table VIII"
+   ],
+   "statement": "In T1, T1 versus C on O4, for Retail + Consumer Goods",
+   "check": "page"
+  },
+  {
+   "quote": "Table VIII: Effect of Copilot on All Metrics by Industry Groups",
+   "page": 10,
+   "estimand_id": "E198",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "Retail + Consumer Goods",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table VIII"
+   ],
+   "statement": "In T1, T2 versus C on O4, for Retail + Consumer Goods",
+   "check": "page"
+  },
+  {
+   "quote": "Table VIII: Effect of Copilot on All Metrics by Industry Groups",
+   "page": 10,
+   "estimand_id": "E199",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O5",
+   "subgroup": "Retail + Consumer Goods",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table VIII"
+   ],
+   "statement": "In T1, T1 versus C on O5, for Retail + Consumer Goods",
+   "check": "page"
+  },
+  {
+   "quote": "Table VIII: Effect of Copilot on All Metrics by Industry Groups",
+   "page": 10,
+   "estimand_id": "E200",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O5",
+   "subgroup": "Retail + Consumer Goods",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table VIII"
+   ],
+   "statement": "In T1, T2 versus C on O5, for Retail + Consumer Goods",
+   "check": "page"
+  },
+  {
+   "quote": "Table VIII: Effect of Copilot on All Metrics by Industry Groups",
+   "page": 10,
+   "estimand_id": "E201",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O6",
+   "subgroup": "Retail + Consumer Goods",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table VIII"
+   ],
+   "statement": "In T1, T1 versus C on O6, for Retail + Consumer Goods",
+   "check": "page"
+  },
+  {
+   "quote": "Table VIII: Effect of Copilot on All Metrics by Industry Groups",
+   "page": 10,
+   "estimand_id": "E202",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O6",
+   "subgroup": "Retail + Consumer Goods",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table VIII"
+   ],
+   "statement": "In T1, T2 versus C on O6, for Retail + Consumer Goods",
+   "check": "page"
+  },
+  {
+   "quote": "Table VIII: Effect of Copilot on All Metrics by Industry Groups",
+   "page": 10,
+   "estimand_id": "E203",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O7",
+   "subgroup": "Retail + Consumer Goods",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table VIII"
+   ],
+   "statement": "In T1, T1 versus C on O7, for Retail + Consumer Goods",
+   "check": "page"
+  },
+  {
+   "quote": "Table VIII: Effect of Copilot on All Metrics by Industry Groups",
+   "page": 10,
+   "estimand_id": "E204",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O7",
+   "subgroup": "Retail + Consumer Goods",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table VIII"
+   ],
+   "statement": "In T1, T2 versus C on O7, for Retail + Consumer Goods",
+   "check": "page"
+  },
+  {
+   "quote": "Table VIII: Effect of Copilot on All Metrics by Industry Groups",
+   "page": 10,
+   "estimand_id": "E205",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O15",
+   "subgroup": "Retail + Consumer Goods",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table VIII"
+   ],
+   "statement": "In T1, T1 versus C on O15, for Retail + Consumer Goods",
+   "check": "page"
+  },
+  {
+   "quote": "Table VIII: Effect of Copilot on All Metrics by Industry Groups",
+   "page": 10,
+   "estimand_id": "E206",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O15",
+   "subgroup": "Retail + Consumer Goods",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table VIII"
+   ],
+   "statement": "In T1, T2 versus C on O15, for Retail + Consumer Goods",
+   "check": "page"
+  },
+  {
+   "quote": "Table VIII: Effect of Copilot on All Metrics by Industry Groups",
+   "page": 10,
+   "estimand_id": "E207",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O16",
+   "subgroup": "Retail + Consumer Goods",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table VIII"
+   ],
+   "statement": "In T1, T1 versus C on O16, for Retail + Consumer Goods",
+   "check": "page"
+  },
+  {
+   "quote": "Table VIII: Effect of Copilot on All Metrics by Industry Groups",
+   "page": 10,
+   "estimand_id": "E208",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O16",
+   "subgroup": "Retail + Consumer Goods",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table VIII"
+   ],
+   "statement": "In T1, T2 versus C on O16, for Retail + Consumer Goods",
+   "check": "page"
+  },
+  {
+   "quote": "Table VIII: Effect of Copilot on All Metrics by Industry Groups",
+   "page": 10,
+   "estimand_id": "E209",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O17",
+   "subgroup": "Retail + Consumer Goods",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table VIII"
+   ],
+   "statement": "In T1, T1 versus C on O17, for Retail + Consumer Goods",
+   "check": "page"
+  },
+  {
+   "quote": "Table VIII: Effect of Copilot on All Metrics by Industry Groups",
+   "page": 10,
+   "estimand_id": "E210",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O17",
+   "subgroup": "Retail + Consumer Goods",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table VIII"
+   ],
+   "statement": "In T1, T2 versus C on O17, for Retail + Consumer Goods",
+   "check": "page"
+  },
+  {
+   "quote": "Table VIII: Effect of Copilot on All Metrics by Industry Groups",
+   "page": 10,
+   "estimand_id": "E211",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O18",
+   "subgroup": "Retail + Consumer Goods",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table VIII"
+   ],
+   "statement": "In T1, T1 versus C on O18, for Retail + Consumer Goods",
+   "check": "page"
+  },
+  {
+   "quote": "Table VIII: Effect of Copilot on All Metrics by Industry Groups",
+   "page": 10,
+   "estimand_id": "E212",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O18",
+   "subgroup": "Retail + Consumer Goods",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table VIII"
+   ],
+   "statement": "In T1, T2 versus C on O18, for Retail + Consumer Goods",
+   "check": "page"
+  },
+  {
+   "quote": "Table VIII: Effect of Copilot on All Metrics by Industry Groups",
+   "page": 10,
+   "estimand_id": "E213",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O8",
+   "subgroup": "Retail + Consumer Goods",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table VIII"
+   ],
+   "statement": "In T1, T1 versus C on O8, for Retail + Consumer Goods",
+   "check": "page"
+  },
+  {
+   "quote": "Table VIII: Effect of Copilot on All Metrics by Industry Groups",
+   "page": 10,
+   "estimand_id": "E214",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O8",
+   "subgroup": "Retail + Consumer Goods",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table VIII"
+   ],
+   "statement": "In T1, T2 versus C on O8, for Retail + Consumer Goods",
+   "check": "page"
+  },
+  {
+   "quote": "Table VIII: Effect of Copilot on All Metrics by Industry Groups",
+   "page": 10,
+   "estimand_id": "E215",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O9",
+   "subgroup": "Retail + Consumer Goods",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table VIII"
+   ],
+   "statement": "In T1, T1 versus C on O9, for Retail + Consumer Goods",
+   "check": "page"
+  },
+  {
+   "quote": "Table VIII: Effect of Copilot on All Metrics by Industry Groups",
+   "page": 10,
+   "estimand_id": "E216",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O9",
+   "subgroup": "Retail + Consumer Goods",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table VIII"
+   ],
+   "statement": "In T1, T2 versus C on O9, for Retail + Consumer Goods",
+   "check": "page"
+  },
+  {
+   "quote": "Table VIII: Effect of Copilot on All Metrics by Industry Groups",
+   "page": 10,
+   "estimand_id": "E217",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O10",
+   "subgroup": "Retail + Consumer Goods",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table VIII"
+   ],
+   "statement": "In T1, T1 versus C on O10, for Retail + Consumer Goods",
+   "check": "page"
+  },
+  {
+   "quote": "Table VIII: Effect of Copilot on All Metrics by Industry Groups",
+   "page": 10,
+   "estimand_id": "E218",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O10",
+   "subgroup": "Retail + Consumer Goods",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table VIII"
+   ],
+   "statement": "In T1, T2 versus C on O10, for Retail + Consumer Goods",
+   "check": "page"
+  },
+  {
+   "quote": "Table VIII: Effect of Copilot on All Metrics by Industry Groups",
+   "page": 10,
+   "estimand_id": "E219",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O11",
+   "subgroup": "Retail + Consumer Goods",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table VIII"
+   ],
+   "statement": "In T1, T1 versus C on O11, for Retail + Consumer Goods",
+   "check": "page"
+  },
+  {
+   "quote": "Table VIII: Effect of Copilot on All Metrics by Industry Groups",
+   "page": 10,
+   "estimand_id": "E220",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O11",
+   "subgroup": "Retail + Consumer Goods",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table VIII"
+   ],
+   "statement": "In T1, T2 versus C on O11, for Retail + Consumer Goods",
+   "check": "page"
+  },
+  {
+   "quote": "Table VIII: Effect of Copilot on All Metrics by Industry Groups",
+   "page": 10,
+   "estimand_id": "E221",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O12",
+   "subgroup": "Retail + Consumer Goods",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table VIII"
+   ],
+   "statement": "In T1, T1 versus C on O12, for Retail + Consumer Goods",
+   "check": "page"
+  },
+  {
+   "quote": "Table VIII: Effect of Copilot on All Metrics by Industry Groups",
+   "page": 10,
+   "estimand_id": "E222",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O12",
+   "subgroup": "Retail + Consumer Goods",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table VIII"
+   ],
+   "statement": "In T1, T2 versus C on O12, for Retail + Consumer Goods",
+   "check": "page"
+  },
+  {
+   "quote": "Table VIII: Effect of Copilot on All Metrics by Industry Groups",
+   "page": 10,
+   "estimand_id": "E223",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O13",
+   "subgroup": "Retail + Consumer Goods",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table VIII"
+   ],
+   "statement": "In T1, T1 versus C on O13, for Retail + Consumer Goods",
+   "check": "page"
+  },
+  {
+   "quote": "Table VIII: Effect of Copilot on All Metrics by Industry Groups",
+   "page": 10,
+   "estimand_id": "E224",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O13",
+   "subgroup": "Retail + Consumer Goods",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table VIII"
+   ],
+   "statement": "In T1, T2 versus C on O13, for Retail + Consumer Goods",
+   "check": "page"
+  },
+  {
+   "quote": "Table VIII: Effect of Copilot on All Metrics by Industry Groups",
+   "page": 10,
+   "estimand_id": "E225",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O14",
+   "subgroup": "Retail + Consumer Goods",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table VIII"
+   ],
+   "statement": "In T1, T1 versus C on O14, for Retail + Consumer Goods",
+   "check": "page"
+  },
+  {
+   "quote": "Table VIII: Effect of Copilot on All Metrics by Industry Groups",
+   "page": 10,
+   "estimand_id": "E226",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O14",
+   "subgroup": "Retail + Consumer Goods",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table VIII"
+   ],
+   "statement": "In T1, T2 versus C on O14, for Retail + Consumer Goods",
+   "check": "page"
+  },
+  {
+   "quote": "Table VIII: Effect of Copilot on All Metrics by Industry Groups",
+   "page": 10,
+   "estimand_id": "E227",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Construction & Manufacturing + Energy & Mining",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table VIII"
+   ],
+   "statement": "In T1, T1 versus C on O1, for Construction & Manufacturing + Energy & Mining",
+   "check": "page"
+  },
+  {
+   "quote": "Table VIII: Effect of Copilot on All Metrics by Industry Groups",
+   "page": 10,
+   "estimand_id": "E228",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Construction & Manufacturing + Energy & Mining",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table VIII"
+   ],
+   "statement": "In T1, T2 versus C on O1, for Construction & Manufacturing + Energy & Mining",
+   "check": "page"
+  },
+  {
+   "quote": "Table VIII: Effect of Copilot on All Metrics by Industry Groups",
+   "page": 10,
+   "estimand_id": "E229",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "Construction & Manufacturing + Energy & Mining",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table VIII"
+   ],
+   "statement": "In T1, T1 versus C on O2, for Construction & Manufacturing + Energy & Mining",
+   "check": "page"
+  },
+  {
+   "quote": "Table VIII: Effect of Copilot on All Metrics by Industry Groups",
+   "page": 10,
+   "estimand_id": "E230",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "Construction & Manufacturing + Energy & Mining",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table VIII"
+   ],
+   "statement": "In T1, T2 versus C on O2, for Construction & Manufacturing + Energy & Mining",
+   "check": "page"
+  },
+  {
+   "quote": "Table VIII: Effect of Copilot on All Metrics by Industry Groups",
+   "page": 10,
+   "estimand_id": "E231",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "Construction & Manufacturing + Energy & Mining",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table VIII"
+   ],
+   "statement": "In T1, T1 versus C on O3, for Construction & Manufacturing + Energy & Mining",
+   "check": "page"
+  },
+  {
+   "quote": "Table VIII: Effect of Copilot on All Metrics by Industry Groups",
+   "page": 10,
+   "estimand_id": "E232",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "Construction & Manufacturing + Energy & Mining",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table VIII"
+   ],
+   "statement": "In T1, T2 versus C on O3, for Construction & Manufacturing + Energy & Mining",
+   "check": "page"
+  },
+  {
+   "quote": "Table VIII: Effect of Copilot on All Metrics by Industry Groups",
+   "page": 10,
+   "estimand_id": "E233",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "Construction & Manufacturing + Energy & Mining",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table VIII"
+   ],
+   "statement": "In T1, T1 versus C on O4, for Construction & Manufacturing + Energy & Mining",
+   "check": "page"
+  },
+  {
+   "quote": "Table VIII: Effect of Copilot on All Metrics by Industry Groups",
+   "page": 10,
+   "estimand_id": "E234",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "Construction & Manufacturing + Energy & Mining",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table VIII"
+   ],
+   "statement": "In T1, T2 versus C on O4, for Construction & Manufacturing + Energy & Mining",
+   "check": "page"
+  },
+  {
+   "quote": "Table VIII: Effect of Copilot on All Metrics by Industry Groups",
+   "page": 10,
+   "estimand_id": "E235",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O5",
+   "subgroup": "Construction & Manufacturing + Energy & Mining",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table VIII"
+   ],
+   "statement": "In T1, T1 versus C on O5, for Construction & Manufacturing + Energy & Mining",
+   "check": "page"
+  },
+  {
+   "quote": "Table VIII: Effect of Copilot on All Metrics by Industry Groups",
+   "page": 10,
+   "estimand_id": "E236",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O5",
+   "subgroup": "Construction & Manufacturing + Energy & Mining",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table VIII"
+   ],
+   "statement": "In T1, T2 versus C on O5, for Construction & Manufacturing + Energy & Mining",
+   "check": "page"
+  },
+  {
+   "quote": "Table VIII: Effect of Copilot on All Metrics by Industry Groups",
+   "page": 10,
+   "estimand_id": "E237",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O6",
+   "subgroup": "Construction & Manufacturing + Energy & Mining",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table VIII"
+   ],
+   "statement": "In T1, T1 versus C on O6, for Construction & Manufacturing + Energy & Mining",
+   "check": "page"
+  },
+  {
+   "quote": "Table VIII: Effect of Copilot on All Metrics by Industry Groups",
+   "page": 10,
+   "estimand_id": "E238",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O6",
+   "subgroup": "Construction & Manufacturing + Energy & Mining",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table VIII"
+   ],
+   "statement": "In T1, T2 versus C on O6, for Construction & Manufacturing + Energy & Mining",
+   "check": "page"
+  },
+  {
+   "quote": "Table VIII: Effect of Copilot on All Metrics by Industry Groups",
+   "page": 10,
+   "estimand_id": "E239",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O7",
+   "subgroup": "Construction & Manufacturing + Energy & Mining",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table VIII"
+   ],
+   "statement": "In T1, T1 versus C on O7, for Construction & Manufacturing + Energy & Mining",
+   "check": "page"
+  },
+  {
+   "quote": "Table VIII: Effect of Copilot on All Metrics by Industry Groups",
+   "page": 10,
+   "estimand_id": "E240",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O7",
+   "subgroup": "Construction & Manufacturing + Energy & Mining",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table VIII"
+   ],
+   "statement": "In T1, T2 versus C on O7, for Construction & Manufacturing + Energy & Mining",
+   "check": "page"
+  },
+  {
+   "quote": "Table VIII: Effect of Copilot on All Metrics by Industry Groups",
+   "page": 10,
+   "estimand_id": "E241",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O15",
+   "subgroup": "Construction & Manufacturing + Energy & Mining",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table VIII"
+   ],
+   "statement": "In T1, T1 versus C on O15, for Construction & Manufacturing + Energy & Mining",
+   "check": "page"
+  },
+  {
+   "quote": "Table VIII: Effect of Copilot on All Metrics by Industry Groups",
+   "page": 10,
+   "estimand_id": "E242",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O15",
+   "subgroup": "Construction & Manufacturing + Energy & Mining",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table VIII"
+   ],
+   "statement": "In T1, T2 versus C on O15, for Construction & Manufacturing + Energy & Mining",
+   "check": "page"
+  },
+  {
+   "quote": "Table VIII: Effect of Copilot on All Metrics by Industry Groups",
+   "page": 10,
+   "estimand_id": "E243",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O16",
+   "subgroup": "Construction & Manufacturing + Energy & Mining",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table VIII"
+   ],
+   "statement": "In T1, T1 versus C on O16, for Construction & Manufacturing + Energy & Mining",
+   "check": "page"
+  },
+  {
+   "quote": "Table VIII: Effect of Copilot on All Metrics by Industry Groups",
+   "page": 10,
+   "estimand_id": "E244",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O16",
+   "subgroup": "Construction & Manufacturing + Energy & Mining",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table VIII"
+   ],
+   "statement": "In T1, T2 versus C on O16, for Construction & Manufacturing + Energy & Mining",
+   "check": "page"
+  },
+  {
+   "quote": "Table VIII: Effect of Copilot on All Metrics by Industry Groups",
+   "page": 10,
+   "estimand_id": "E245",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O17",
+   "subgroup": "Construction & Manufacturing + Energy & Mining",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table VIII"
+   ],
+   "statement": "In T1, T1 versus C on O17, for Construction & Manufacturing + Energy & Mining",
+   "check": "page"
+  },
+  {
+   "quote": "Table VIII: Effect of Copilot on All Metrics by Industry Groups",
+   "page": 10,
+   "estimand_id": "E246",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O17",
+   "subgroup": "Construction & Manufacturing + Energy & Mining",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table VIII"
+   ],
+   "statement": "In T1, T2 versus C on O17, for Construction & Manufacturing + Energy & Mining",
+   "check": "page"
+  },
+  {
+   "quote": "Table VIII: Effect of Copilot on All Metrics by Industry Groups",
+   "page": 10,
+   "estimand_id": "E247",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O18",
+   "subgroup": "Construction & Manufacturing + Energy & Mining",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table VIII"
+   ],
+   "statement": "In T1, T1 versus C on O18, for Construction & Manufacturing + Energy & Mining",
+   "check": "page"
+  },
+  {
+   "quote": "Table VIII: Effect of Copilot on All Metrics by Industry Groups",
+   "page": 10,
+   "estimand_id": "E248",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O18",
+   "subgroup": "Construction & Manufacturing + Energy & Mining",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table VIII"
+   ],
+   "statement": "In T1, T2 versus C on O18, for Construction & Manufacturing + Energy & Mining",
+   "check": "page"
+  },
+  {
+   "quote": "Table VIII: Effect of Copilot on All Metrics by Industry Groups",
+   "page": 10,
+   "estimand_id": "E249",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O8",
+   "subgroup": "Construction & Manufacturing + Energy & Mining",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table VIII"
+   ],
+   "statement": "In T1, T1 versus C on O8, for Construction & Manufacturing + Energy & Mining",
+   "check": "page"
+  },
+  {
+   "quote": "Table VIII: Effect of Copilot on All Metrics by Industry Groups",
+   "page": 10,
+   "estimand_id": "E250",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O8",
+   "subgroup": "Construction & Manufacturing + Energy & Mining",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table VIII"
+   ],
+   "statement": "In T1, T2 versus C on O8, for Construction & Manufacturing + Energy & Mining",
+   "check": "page"
+  },
+  {
+   "quote": "Table VIII: Effect of Copilot on All Metrics by Industry Groups",
+   "page": 10,
+   "estimand_id": "E251",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O9",
+   "subgroup": "Construction & Manufacturing + Energy & Mining",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table VIII"
+   ],
+   "statement": "In T1, T1 versus C on O9, for Construction & Manufacturing + Energy & Mining",
+   "check": "page"
+  },
+  {
+   "quote": "Table VIII: Effect of Copilot on All Metrics by Industry Groups",
+   "page": 10,
+   "estimand_id": "E252",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O9",
+   "subgroup": "Construction & Manufacturing + Energy & Mining",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table VIII"
+   ],
+   "statement": "In T1, T2 versus C on O9, for Construction & Manufacturing + Energy & Mining",
+   "check": "page"
+  },
+  {
+   "quote": "Table VIII: Effect of Copilot on All Metrics by Industry Groups",
+   "page": 10,
+   "estimand_id": "E253",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O10",
+   "subgroup": "Construction & Manufacturing + Energy & Mining",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table VIII"
+   ],
+   "statement": "In T1, T1 versus C on O10, for Construction & Manufacturing + Energy & Mining",
+   "check": "page"
+  },
+  {
+   "quote": "Table VIII: Effect of Copilot on All Metrics by Industry Groups",
+   "page": 10,
+   "estimand_id": "E254",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O10",
+   "subgroup": "Construction & Manufacturing + Energy & Mining",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table VIII"
+   ],
+   "statement": "In T1, T2 versus C on O10, for Construction & Manufacturing + Energy & Mining",
+   "check": "page"
+  },
+  {
+   "quote": "Table VIII: Effect of Copilot on All Metrics by Industry Groups",
+   "page": 10,
+   "estimand_id": "E255",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O11",
+   "subgroup": "Construction & Manufacturing + Energy & Mining",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table VIII"
+   ],
+   "statement": "In T1, T1 versus C on O11, for Construction & Manufacturing + Energy & Mining",
+   "check": "page"
+  },
+  {
+   "quote": "Table VIII: Effect of Copilot on All Metrics by Industry Groups",
+   "page": 10,
+   "estimand_id": "E256",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O11",
+   "subgroup": "Construction & Manufacturing + Energy & Mining",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table VIII"
+   ],
+   "statement": "In T1, T2 versus C on O11, for Construction & Manufacturing + Energy & Mining",
+   "check": "page"
+  },
+  {
+   "quote": "Table VIII: Effect of Copilot on All Metrics by Industry Groups",
+   "page": 10,
+   "estimand_id": "E257",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O12",
+   "subgroup": "Construction & Manufacturing + Energy & Mining",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table VIII"
+   ],
+   "statement": "In T1, T1 versus C on O12, for Construction & Manufacturing + Energy & Mining",
+   "check": "page"
+  },
+  {
+   "quote": "Table VIII: Effect of Copilot on All Metrics by Industry Groups",
+   "page": 10,
+   "estimand_id": "E258",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O12",
+   "subgroup": "Construction & Manufacturing + Energy & Mining",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table VIII"
+   ],
+   "statement": "In T1, T2 versus C on O12, for Construction & Manufacturing + Energy & Mining",
+   "check": "page"
+  },
+  {
+   "quote": "Table VIII: Effect of Copilot on All Metrics by Industry Groups",
+   "page": 10,
+   "estimand_id": "E259",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O13",
+   "subgroup": "Construction & Manufacturing + Energy & Mining",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table VIII"
+   ],
+   "statement": "In T1, T1 versus C on O13, for Construction & Manufacturing + Energy & Mining",
+   "check": "page"
+  },
+  {
+   "quote": "Table VIII: Effect of Copilot on All Metrics by Industry Groups",
+   "page": 10,
+   "estimand_id": "E260",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O13",
+   "subgroup": "Construction & Manufacturing + Energy & Mining",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table VIII"
+   ],
+   "statement": "In T1, T2 versus C on O13, for Construction & Manufacturing + Energy & Mining",
+   "check": "page"
+  },
+  {
+   "quote": "Table VIII: Effect of Copilot on All Metrics by Industry Groups",
+   "page": 10,
+   "estimand_id": "E261",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O14",
+   "subgroup": "Construction & Manufacturing + Energy & Mining",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table VIII"
+   ],
+   "statement": "In T1, T1 versus C on O14, for Construction & Manufacturing + Energy & Mining",
+   "check": "page"
+  },
+  {
+   "quote": "Table VIII: Effect of Copilot on All Metrics by Industry Groups",
+   "page": 10,
+   "estimand_id": "E262",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O14",
+   "subgroup": "Construction & Manufacturing + Energy & Mining",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table VIII"
+   ],
+   "statement": "In T1, T2 versus C on O14, for Construction & Manufacturing + Energy & Mining",
+   "check": "page"
+  },
+  {
+   "quote": "Table VIII: Effect of Copilot on All Metrics by Industry Groups",
+   "page": 10,
+   "estimand_id": "E263",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Telecommunications + Technology",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table VIII"
+   ],
+   "statement": "In T1, T1 versus C on O1, for Telecommunications + Technology",
+   "check": "page"
+  },
+  {
+   "quote": "Table VIII: Effect of Copilot on All Metrics by Industry Groups",
+   "page": 10,
+   "estimand_id": "E264",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Telecommunications + Technology",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table VIII"
+   ],
+   "statement": "In T1, T2 versus C on O1, for Telecommunications + Technology",
+   "check": "page"
+  },
+  {
+   "quote": "Table VIII: Effect of Copilot on All Metrics by Industry Groups",
+   "page": 10,
+   "estimand_id": "E265",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "Telecommunications + Technology",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table VIII"
+   ],
+   "statement": "In T1, T1 versus C on O2, for Telecommunications + Technology",
+   "check": "page"
+  },
+  {
+   "quote": "Table VIII: Effect of Copilot on All Metrics by Industry Groups",
+   "page": 10,
+   "estimand_id": "E266",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "Telecommunications + Technology",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table VIII"
+   ],
+   "statement": "In T1, T2 versus C on O2, for Telecommunications + Technology",
+   "check": "page"
+  },
+  {
+   "quote": "Table VIII: Effect of Copilot on All Metrics by Industry Groups",
+   "page": 10,
+   "estimand_id": "E267",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "Telecommunications + Technology",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table VIII"
+   ],
+   "statement": "In T1, T1 versus C on O3, for Telecommunications + Technology",
+   "check": "page"
+  },
+  {
+   "quote": "Table VIII: Effect of Copilot on All Metrics by Industry Groups",
+   "page": 10,
+   "estimand_id": "E268",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "Telecommunications + Technology",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table VIII"
+   ],
+   "statement": "In T1, T2 versus C on O3, for Telecommunications + Technology",
+   "check": "page"
+  },
+  {
+   "quote": "Table VIII: Effect of Copilot on All Metrics by Industry Groups",
+   "page": 10,
+   "estimand_id": "E269",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "Telecommunications + Technology",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table VIII"
+   ],
+   "statement": "In T1, T1 versus C on O4, for Telecommunications + Technology",
+   "check": "page"
+  },
+  {
+   "quote": "Table VIII: Effect of Copilot on All Metrics by Industry Groups",
+   "page": 10,
+   "estimand_id": "E270",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "Telecommunications + Technology",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table VIII"
+   ],
+   "statement": "In T1, T2 versus C on O4, for Telecommunications + Technology",
+   "check": "page"
+  },
+  {
+   "quote": "Table VIII: Effect of Copilot on All Metrics by Industry Groups",
+   "page": 10,
+   "estimand_id": "E271",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O5",
+   "subgroup": "Telecommunications + Technology",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table VIII"
+   ],
+   "statement": "In T1, T1 versus C on O5, for Telecommunications + Technology",
+   "check": "page"
+  },
+  {
+   "quote": "Table VIII: Effect of Copilot on All Metrics by Industry Groups",
+   "page": 10,
+   "estimand_id": "E272",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O5",
+   "subgroup": "Telecommunications + Technology",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table VIII"
+   ],
+   "statement": "In T1, T2 versus C on O5, for Telecommunications + Technology",
+   "check": "page"
+  },
+  {
+   "quote": "Table VIII: Effect of Copilot on All Metrics by Industry Groups",
+   "page": 10,
+   "estimand_id": "E273",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O6",
+   "subgroup": "Telecommunications + Technology",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table VIII"
+   ],
+   "statement": "In T1, T1 versus C on O6, for Telecommunications + Technology",
+   "check": "page"
+  },
+  {
+   "quote": "Table VIII: Effect of Copilot on All Metrics by Industry Groups",
+   "page": 10,
+   "estimand_id": "E274",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O6",
+   "subgroup": "Telecommunications + Technology",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table VIII"
+   ],
+   "statement": "In T1, T2 versus C on O6, for Telecommunications + Technology",
+   "check": "page"
+  },
+  {
+   "quote": "Table VIII: Effect of Copilot on All Metrics by Industry Groups",
+   "page": 10,
+   "estimand_id": "E275",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O7",
+   "subgroup": "Telecommunications + Technology",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table VIII"
+   ],
+   "statement": "In T1, T1 versus C on O7, for Telecommunications + Technology",
+   "check": "page"
+  },
+  {
+   "quote": "Table VIII: Effect of Copilot on All Metrics by Industry Groups",
+   "page": 10,
+   "estimand_id": "E276",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O7",
+   "subgroup": "Telecommunications + Technology",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table VIII"
+   ],
+   "statement": "In T1, T2 versus C on O7, for Telecommunications + Technology",
+   "check": "page"
+  },
+  {
+   "quote": "Table VIII: Effect of Copilot on All Metrics by Industry Groups",
+   "page": 10,
+   "estimand_id": "E277",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O15",
+   "subgroup": "Telecommunications + Technology",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table VIII"
+   ],
+   "statement": "In T1, T1 versus C on O15, for Telecommunications + Technology",
+   "check": "page"
+  },
+  {
+   "quote": "Table VIII: Effect of Copilot on All Metrics by Industry Groups",
+   "page": 10,
+   "estimand_id": "E278",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O15",
+   "subgroup": "Telecommunications + Technology",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table VIII"
+   ],
+   "statement": "In T1, T2 versus C on O15, for Telecommunications + Technology",
+   "check": "page"
+  },
+  {
+   "quote": "Table VIII: Effect of Copilot on All Metrics by Industry Groups",
+   "page": 10,
+   "estimand_id": "E279",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O16",
+   "subgroup": "Telecommunications + Technology",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table VIII"
+   ],
+   "statement": "In T1, T1 versus C on O16, for Telecommunications + Technology",
+   "check": "page"
+  },
+  {
+   "quote": "Table VIII: Effect of Copilot on All Metrics by Industry Groups",
+   "page": 10,
+   "estimand_id": "E280",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O16",
+   "subgroup": "Telecommunications + Technology",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table VIII"
+   ],
+   "statement": "In T1, T2 versus C on O16, for Telecommunications + Technology",
+   "check": "page"
+  },
+  {
+   "quote": "Table VIII: Effect of Copilot on All Metrics by Industry Groups",
+   "page": 10,
+   "estimand_id": "E281",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O17",
+   "subgroup": "Telecommunications + Technology",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table VIII"
+   ],
+   "statement": "In T1, T1 versus C on O17, for Telecommunications + Technology",
+   "check": "page"
+  },
+  {
+   "quote": "Table VIII: Effect of Copilot on All Metrics by Industry Groups",
+   "page": 10,
+   "estimand_id": "E282",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O17",
+   "subgroup": "Telecommunications + Technology",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table VIII"
+   ],
+   "statement": "In T1, T2 versus C on O17, for Telecommunications + Technology",
+   "check": "page"
+  },
+  {
+   "quote": "Table VIII: Effect of Copilot on All Metrics by Industry Groups",
+   "page": 10,
+   "estimand_id": "E283",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O18",
+   "subgroup": "Telecommunications + Technology",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table VIII"
+   ],
+   "statement": "In T1, T1 versus C on O18, for Telecommunications + Technology",
+   "check": "page"
+  },
+  {
+   "quote": "Table VIII: Effect of Copilot on All Metrics by Industry Groups",
+   "page": 10,
+   "estimand_id": "E284",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O18",
+   "subgroup": "Telecommunications + Technology",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table VIII"
+   ],
+   "statement": "In T1, T2 versus C on O18, for Telecommunications + Technology",
+   "check": "page"
+  },
+  {
+   "quote": "Table VIII: Effect of Copilot on All Metrics by Industry Groups",
+   "page": 10,
+   "estimand_id": "E285",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O8",
+   "subgroup": "Telecommunications + Technology",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table VIII"
+   ],
+   "statement": "In T1, T1 versus C on O8, for Telecommunications + Technology",
+   "check": "page"
+  },
+  {
+   "quote": "Table VIII: Effect of Copilot on All Metrics by Industry Groups",
+   "page": 10,
+   "estimand_id": "E286",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O8",
+   "subgroup": "Telecommunications + Technology",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table VIII"
+   ],
+   "statement": "In T1, T2 versus C on O8, for Telecommunications + Technology",
+   "check": "page"
+  },
+  {
+   "quote": "Table VIII: Effect of Copilot on All Metrics by Industry Groups",
+   "page": 10,
+   "estimand_id": "E287",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O9",
+   "subgroup": "Telecommunications + Technology",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table VIII"
+   ],
+   "statement": "In T1, T1 versus C on O9, for Telecommunications + Technology",
+   "check": "page"
+  },
+  {
+   "quote": "Table VIII: Effect of Copilot on All Metrics by Industry Groups",
+   "page": 10,
+   "estimand_id": "E288",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O9",
+   "subgroup": "Telecommunications + Technology",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table VIII"
+   ],
+   "statement": "In T1, T2 versus C on O9, for Telecommunications + Technology",
+   "check": "page"
+  },
+  {
+   "quote": "Table VIII: Effect of Copilot on All Metrics by Industry Groups",
+   "page": 10,
+   "estimand_id": "E289",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O10",
+   "subgroup": "Telecommunications + Technology",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table VIII"
+   ],
+   "statement": "In T1, T1 versus C on O10, for Telecommunications + Technology",
+   "check": "page"
+  },
+  {
+   "quote": "Table VIII: Effect of Copilot on All Metrics by Industry Groups",
+   "page": 10,
+   "estimand_id": "E290",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O10",
+   "subgroup": "Telecommunications + Technology",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table VIII"
+   ],
+   "statement": "In T1, T2 versus C on O10, for Telecommunications + Technology",
+   "check": "page"
+  },
+  {
+   "quote": "Table VIII: Effect of Copilot on All Metrics by Industry Groups",
+   "page": 10,
+   "estimand_id": "E291",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O11",
+   "subgroup": "Telecommunications + Technology",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table VIII"
+   ],
+   "statement": "In T1, T1 versus C on O11, for Telecommunications + Technology",
+   "check": "page"
+  },
+  {
+   "quote": "Table VIII: Effect of Copilot on All Metrics by Industry Groups",
+   "page": 10,
+   "estimand_id": "E292",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O11",
+   "subgroup": "Telecommunications + Technology",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table VIII"
+   ],
+   "statement": "In T1, T2 versus C on O11, for Telecommunications + Technology",
+   "check": "page"
+  },
+  {
+   "quote": "Table VIII: Effect of Copilot on All Metrics by Industry Groups",
+   "page": 10,
+   "estimand_id": "E293",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O12",
+   "subgroup": "Telecommunications + Technology",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table VIII"
+   ],
+   "statement": "In T1, T1 versus C on O12, for Telecommunications + Technology",
+   "check": "page"
+  },
+  {
+   "quote": "Table VIII: Effect of Copilot on All Metrics by Industry Groups",
+   "page": 10,
+   "estimand_id": "E294",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O12",
+   "subgroup": "Telecommunications + Technology",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table VIII"
+   ],
+   "statement": "In T1, T2 versus C on O12, for Telecommunications + Technology",
+   "check": "page"
+  },
+  {
+   "quote": "Table VIII: Effect of Copilot on All Metrics by Industry Groups",
+   "page": 10,
+   "estimand_id": "E295",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O13",
+   "subgroup": "Telecommunications + Technology",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table VIII"
+   ],
+   "statement": "In T1, T1 versus C on O13, for Telecommunications + Technology",
+   "check": "page"
+  },
+  {
+   "quote": "Table VIII: Effect of Copilot on All Metrics by Industry Groups",
+   "page": 10,
+   "estimand_id": "E296",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O13",
+   "subgroup": "Telecommunications + Technology",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table VIII"
+   ],
+   "statement": "In T1, T2 versus C on O13, for Telecommunications + Technology",
+   "check": "page"
+  },
+  {
+   "quote": "Table VIII: Effect of Copilot on All Metrics by Industry Groups",
+   "page": 10,
+   "estimand_id": "E297",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O14",
+   "subgroup": "Telecommunications + Technology",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table VIII"
+   ],
+   "statement": "In T1, T1 versus C on O14, for Telecommunications + Technology",
+   "check": "page"
+  },
+  {
+   "quote": "Table VIII: Effect of Copilot on All Metrics by Industry Groups",
+   "page": 10,
+   "estimand_id": "E298",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O14",
+   "subgroup": "Telecommunications + Technology",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table VIII"
+   ],
+   "statement": "In T1, T2 versus C on O14, for Telecommunications + Technology",
+   "check": "page"
+  },
+  {
+   "quote": "Figure 4: Effect on Total Time in Teams Meetings by Firm Avg. Pre-period Weekly Meetings",
+   "page": 8,
+   "estimand_id": "E299",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O15",
+   "subgroup": "by Firm Avg. Pre-period Weekly Meetings",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 4"
+   ],
+   "statement": "In T1, T1 versus C on O15, for by Firm Avg. Pre-period Weekly Meetings",
    "check": "page"
   }
  ]

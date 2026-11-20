@@ -1,6 +1,6 @@
 # Split extraction, a trial — Human-AI Skill Drift: Do AI Copilots Enhance Expertise Or Create Cognitive Dependency? (2e9dc89ab492)
 
-Four passes run 2026-11-17 11:25 with gemini-3.1-pro-preview, prompt version 810861b1ac+afbb8492d2; 27,774 input and 13,461 output tokens, about $0.22. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
+Four passes run 2026-11-20 04:19 with gemini-3.1-pro-preview, prompt version 2b9af957a9+c10c2460c9; 27,844 input and 9,628 output tokens, about $0.17. ✓ = the quote was found on its page (✗ not found). The abstract was withheld.
 
 ## a. What the paper estimates
 
@@ -8,61 +8,45 @@ Four passes run 2026-11-17 11:25 with gemini-3.1-pro-preview, prompt version 810
 
 | id | name | description | sample | quote |
 |---|---|---|---|---|
-| T1 | Knowledge work tasks | Participants performed core professional tasks in their respective domains (consulting analysis, software development, academic writing) over six months using instrumented environments. Post-tests and unassisted measures included Independent Task Performance (ITP) via no-AI probe tasks, Learning Retention Score (LRS) via diagnostic assessments, and a composite Skill Drift Index (SDI) which are not listed as outcomes here since they were conducted without AI. | 225 knowledge workers from 18 organizations (75 management consultants, 75 software developers, 75 academic researchers) | p. 5 ✓ “Two hundred twenty-five knowledge workers from 18 organizations across three sectors were enrolled: 75 management consultants from four professional services firms; 75 software developers from seven technology companies; and 75 academic researchers” |
+| T1 | AI-assisted knowledge work and independent skill assessments | Participants performed their standard domain tasks (consulting analysis, software development, academic writing) using their assigned AI condition in instrumented environments. Independent capabilities were additionally assessed without AI via unannounced probe tasks (Independent Task Performance), error detection tests on seeded AI outputs, and learning retention tests, which were aggregated into a Skill Drift Index (SDI) post-test. | Knowledge workers (consultants, software developers, academic researchers) | p. 5 ✓ “Participants were required to have a minimum of six months' tenure in their current role and to perform a minimum of 50% of their working time on AI-amenable knowledge tasks.” |
 
 ### Arms
 
 | id | tasks | reference | control type | label | got | sample | n | n printed in | quote |
 |---|---|---|---|---|---|---|---|---|---|
-| C | T1 | yes | no_ai_concurrent | Control | No AI tools available | Knowledge workers assigned to control | 45 | p. 5 ✓ “N per condition per context = 15 (total N per condition = 45; total sample N = 225).” | p. 7 ✓ “C0 = Control (no AI); C1 = Minimal; C2 = Balanced; C3 = Full; C4 = Adaptive.” |
-| C2 | T1 | yes | no_ai_prior | Baseline (All Participants) | Baseline human-only performance before experimental intervention | Full sample of knowledge workers | 225 | p. 6 ✓ “Table 2. Descriptive Statistics and Six-Month Longitudinal Change for All Study Measures (N = 225)” | p. 4 ✓ “The study employs a longitudinal randomized field experiment with five between-subjects conditions (C0–C4) and three measurement waves (Baseline, Month 3, Month 6).” |
-| T1 | T1 |  |  | Minimal Support (C1) | Autocomplete suggestions only; no generative output | Knowledge workers assigned to minimal support | 45 | p. 5 ✓ “N per condition per context = 15 (total N per condition = 45; total sample N = 225).” | p. 7 ✓ “C0 = Control (no AI); C1 = Minimal; C2 = Balanced; C3 = Full; C4 = Adaptive.” |
-| T2 | T1 |  |  | Balanced Support (C2) | AI drafts; human reviews, edits, and approves | Knowledge workers assigned to balanced support | 45 | p. 5 ✓ “N per condition per context = 15 (total N per condition = 45; total sample N = 225).” | p. 7 ✓ “C0 = Control (no AI); C1 = Minimal; C2 = Balanced; C3 = Full; C4 = Adaptive.” |
-| T3 | T1 |  |  | Full Support (C3) | AI generates; human reviews output with minimal editing | Knowledge workers assigned to full support | 45 | p. 5 ✓ “N per condition per context = 15 (total N per condition = 45; total sample N = 225).” | p. 7 ✓ “Condition C3 (Full AI) achieves the highest productivity (M = 9.04) and output quality (M = 8.14) scores but the lowest independent task performance” |
-| T4 | T1 |  |  | Adaptive Support (C4) | AI adjusts assistance based on real-time skill signals | Knowledge workers assigned to adaptive support | 45 | p. 5 ✓ “N per condition per context = 15 (total N per condition = 45; total sample N = 225).” | p. 5 ✓ “Condition C4 employs a dynamic assistance algorithm that adjusts AI support intensity in real time based on performance signals, error patterns, and metacognitive indicators” |
-| T5 | T1 |  |  | All participants (Month 6) | Completed 6 months of the study (across all conditions) | Full sample of knowledge workers | 225 | p. 6 ✓ “Table 2. Descriptive Statistics and Six-Month Longitudinal Change for All Study Measures (N = 225)” | p. 6 ✓ “Table 2 presents descriptive statistics and longitudinal change scores for all study measures across the full sample.” |
+| C | T1 | yes | no_ai_concurrent | Control (C0) | No AI tools available | Knowledge workers | 45 | p. 5 ✓ “N per condition per context = 15 (total N per condition = 45; total sample N = 225).” | p. 4 ✓ “Control None (C0) No AI tools available” |
+| T1 | T1 |  |  | Low Support Minimal (C1) | Autocomplete suggestions only; no generative output | Knowledge workers | 45 | p. 5 ✓ “N per condition per context = 15 (total N per condition = 45; total sample N = 225).” | p. 5 ✓ “Low Support Minimal (C1) Autocomplete suggestions only; no generative output” |
+| T2 | T1 |  |  | Moderate Support Balanced (C2) | AI drafts; human reviews, edits, and approves | Knowledge workers | 45 | p. 5 ✓ “N per condition per context = 15 (total N per condition = 45; total sample N = 225).” | p. 5 ✓ “Moderate Support Balanced (C2) AI drafts; human reviews, edits, and approves” |
+| T3 | T1 |  |  | High Support Full (C3) | AI generates; human reviews output with minimal editing | Knowledge workers | 45 | p. 5 ✓ “N per condition per context = 15 (total N per condition = 45; total sample N = 225).” | p. 5 ✓ “High Support Full (C3) AI generates; human reviews output with minimal editing” |
+| T4 | T1 |  |  | Adaptive Support Dynamic (C4) | AI adjusts assistance based on real-time skill signals | Knowledge workers | 45 | p. 5 ✓ “N per condition per context = 15 (total N per condition = 45; total sample N = 225).” | p. 5 ✓ “Adaptive Support Dynamic (C4) AI adjusts assistance based on real-time skill signals” |
 
 ### Outcomes
 
 | id | measure | unit | better | class | kind | finding type | measured on | how measured | quote |
 |---|---|---|---|---|---|---|---|---|---|
-| O_prod | Productivity Score | tasks/hr | up | performance | throughput | productivity_time | worker | instrumented task environments that logged all work activities | p. 5 ✓ “Productivity was operationalized as task completion rate (number of standardized tasks completed per hour) assessed through instrumented task environments that logged all work activities.” |
-| O_qual | Output Quality Rating | 0-10 | up | performance | rating | productivity_quality | output | domain-expert blind raters on standardized rubrics | p. 5 ✓ “Output Quality was assessed by domain-expert blind raters on standardized rubrics (interrater reliability ICC = 0.84).” |
-| O_err | Error Detection Rate | % | up | performance | pass_rate | productivity_quality | worker | accuracy on AI-generated outputs deliberately seeded with domain-specific errors | p. 5 ✓ “Error Detection Rate measured accuracy on AI-generated outputs deliberately seeded with domain-specific errors at three severity levels.” |
-| O_cog | Cognitive Load Index | 0-10 | down | subjective |  | secondary_outcome | worker | Index from 0 to 10 | p. 6 ✓ “Mediation analyses tested cognitive load and metacognitive accuracy as mechanisms linking AI assistance intensity to skill drift outcomes.” |
-| O_aoi | AI Over-reliance Index | index | down | behaviour |  | adoption_usage | worker | proportion of task decisions directly adopted from AI recommendations without modification, assessed through behavioral logging | p. 5 ✓ “AI Over-reliance Index (AOI) measured the proportion of task decisions directly adopted from AI recommendations without modification, assessed through behavioral logging.” |
-| O_meta | Metacognitive Accuracy | 0-1 | up | subjective |  | secondary_outcome | worker | Index from 0 to 1 | p. 6 ✓ “Mediation analyses tested cognitive load and metacognitive accuracy as mechanisms linking AI assistance intensity to skill drift outcomes.” |
-| O_eff | Self-Efficacy Scale | 1-7 | up | subjective |  | secondary_outcome | worker | Self-reported scale | p. 6 ✓ “Table 2 presents descriptive statistics and longitudinal change scores for all study measures across the full sample.” |
+| O1 | Productivity Score | tasks/hr | up | performance | throughput | productivity_time | worker | task completion rate assessed through instrumented task environments that logged all work activities | p. 5 ✓ “Productivity was operationalized as task completion rate (number of standardized tasks completed per hour) assessed through instrumented task environments that logged all work activities.” |
+| O2 | Output Quality Rating | 0-10 scale | up | performance | rating | productivity_quality | output | assessed by domain-expert blind raters on standardized rubrics | p. 5 ✓ “Output Quality was assessed by domain-expert blind raters on standardized rubrics (interrater reliability ICC = 0.84).” |
+| O3 | AI Over-reliance Index | proportion | down | behaviour |  | adoption_usage | worker | proportion of task decisions directly adopted from AI recommendations without modification, assessed through behavioral logging | p. 5 ✓ “AI Over-reliance Index (AOI) measured the proportion of task decisions directly adopted from AI recommendations without modification, assessed through behavioral logging.” |
 
 ### Estimands
 
 | id | task | arm vs ref | outcome | subgroup | horizon | contrast | estimand type | exhibits | statement | quote |
 |---|---|---|---|---|---|---|---|---|---|---|
-| E_t2_prod | T1 | T5 vs C2 | O_prod | full sample | Month 6 | pre_vs_post |  | Table 2 | In Knowledge work tasks, All participants (Month 6) versus Baseline (All Participants) on Productivity Score, for full sample, at Month 6. | p. 6 ✓ “Table 2 presents descriptive statistics and longitudinal change scores for all study measures across the full sample.” |
-| E_t2_qual | T1 | T5 vs C2 | O_qual | full sample | Month 6 | pre_vs_post |  | Table 2 | In Knowledge work tasks, All participants (Month 6) versus Baseline (All Participants) on Output Quality Rating, for full sample, at Month 6. | p. 6 ✓ “Table 2 presents descriptive statistics and longitudinal change scores for all study measures across the full sample.” |
-| E_t2_err | T1 | T5 vs C2 | O_err | full sample | Month 6 | pre_vs_post |  | Table 2 | In Knowledge work tasks, All participants (Month 6) versus Baseline (All Participants) on Error Detection Rate, for full sample, at Month 6. | p. 6 ✓ “Table 2 presents descriptive statistics and longitudinal change scores for all study measures across the full sample.” |
-| E_t2_cog | T1 | T5 vs C2 | O_cog | full sample | Month 6 | pre_vs_post |  | Table 2 | In Knowledge work tasks, All participants (Month 6) versus Baseline (All Participants) on Cognitive Load Index, for full sample, at Month 6. | p. 6 ✓ “Table 2 presents descriptive statistics and longitudinal change scores for all study measures across the full sample.” |
-| E_t2_aoi | T1 | T5 vs C2 | O_aoi | full sample | Month 6 | pre_vs_post |  | Table 2 | In Knowledge work tasks, All participants (Month 6) versus Baseline (All Participants) on AI Over-reliance Index, for full sample, at Month 6. | p. 6 ✓ “Table 2 presents descriptive statistics and longitudinal change scores for all study measures across the full sample.” |
-| E_t2_meta | T1 | T5 vs C2 | O_meta | full sample | Month 6 | pre_vs_post |  | Table 2 | In Knowledge work tasks, All participants (Month 6) versus Baseline (All Participants) on Metacognitive Accuracy, for full sample, at Month 6. | p. 6 ✓ “Table 2 presents descriptive statistics and longitudinal change scores for all study measures across the full sample.” |
-| E_t2_eff | T1 | T5 vs C2 | O_eff | full sample | Month 6 | pre_vs_post |  | Table 2 | In Knowledge work tasks, All participants (Month 6) versus Baseline (All Participants) on Self-Efficacy Scale, for full sample, at Month 6. | p. 6 ✓ “Table 2 presents descriptive statistics and longitudinal change scores for all study measures across the full sample.” |
-| E_t3_c1_prod | T1 | T1 vs C | O_prod | full sample | Month 6 | ai_vs_no_ai |  | Table 3 | In Knowledge work tasks, Minimal Support (C1) versus Control on Productivity Score, for full sample, at Month 6. | p. 7 ✓ “Table 3 presents ANCOVA results comparing all five conditions on each outcome variable at Month 6, controlling for baseline performance, context, and expertise level.” |
-| E_t3_c1_qual | T1 | T1 vs C | O_qual | full sample | Month 6 | ai_vs_no_ai |  | Table 3 | In Knowledge work tasks, Minimal Support (C1) versus Control on Output Quality Rating, for full sample, at Month 6. | p. 7 ✓ “Table 3 presents ANCOVA results comparing all five conditions on each outcome variable at Month 6, controlling for baseline performance, context, and expertise level.” |
-| E_t3_c1_err | T1 | T1 vs C | O_err | full sample | Month 6 | ai_vs_no_ai |  | Table 3 | In Knowledge work tasks, Minimal Support (C1) versus Control on Error Detection Rate, for full sample, at Month 6. | p. 7 ✓ “Table 3 presents ANCOVA results comparing all five conditions on each outcome variable at Month 6, controlling for baseline performance, context, and expertise level.” |
-| E_t3_c1_aoi | T1 | T1 vs C | O_aoi | full sample | Month 6 | ai_vs_no_ai |  | Table 3 | In Knowledge work tasks, Minimal Support (C1) versus Control on AI Over-reliance Index, for full sample, at Month 6. | p. 7 ✓ “Table 3 presents ANCOVA results comparing all five conditions on each outcome variable at Month 6, controlling for baseline performance, context, and expertise level.” |
-| E_t3_c2_prod | T1 | T2 vs C | O_prod | full sample | Month 6 | ai_vs_no_ai |  | Table 3 | In Knowledge work tasks, Balanced Support (C2) versus Control on Productivity Score, for full sample, at Month 6. | p. 7 ✓ “Table 3 presents ANCOVA results comparing all five conditions on each outcome variable at Month 6, controlling for baseline performance, context, and expertise level.” |
-| E_t3_c2_qual | T1 | T2 vs C | O_qual | full sample | Month 6 | ai_vs_no_ai |  | Table 3 | In Knowledge work tasks, Balanced Support (C2) versus Control on Output Quality Rating, for full sample, at Month 6. | p. 7 ✓ “Table 3 presents ANCOVA results comparing all five conditions on each outcome variable at Month 6, controlling for baseline performance, context, and expertise level.” |
-| E_t3_c2_err | T1 | T2 vs C | O_err | full sample | Month 6 | ai_vs_no_ai |  | Table 3 | In Knowledge work tasks, Balanced Support (C2) versus Control on Error Detection Rate, for full sample, at Month 6. | p. 7 ✓ “Table 3 presents ANCOVA results comparing all five conditions on each outcome variable at Month 6, controlling for baseline performance, context, and expertise level.” |
-| E_t3_c2_aoi | T1 | T2 vs C | O_aoi | full sample | Month 6 | ai_vs_no_ai |  | Table 3 | In Knowledge work tasks, Balanced Support (C2) versus Control on AI Over-reliance Index, for full sample, at Month 6. | p. 7 ✓ “Table 3 presents ANCOVA results comparing all five conditions on each outcome variable at Month 6, controlling for baseline performance, context, and expertise level.” |
-| E_t3_c3_prod | T1 | T3 vs C | O_prod | full sample | Month 6 | ai_vs_no_ai |  | Table 3 | In Knowledge work tasks, Full Support (C3) versus Control on Productivity Score, for full sample, at Month 6. | p. 7 ✓ “Table 3 presents ANCOVA results comparing all five conditions on each outcome variable at Month 6, controlling for baseline performance, context, and expertise level.” |
-| E_t3_c3_qual | T1 | T3 vs C | O_qual | full sample | Month 6 | ai_vs_no_ai |  | Table 3 | In Knowledge work tasks, Full Support (C3) versus Control on Output Quality Rating, for full sample, at Month 6. | p. 7 ✓ “Table 3 presents ANCOVA results comparing all five conditions on each outcome variable at Month 6, controlling for baseline performance, context, and expertise level.” |
-| E_t3_c3_err | T1 | T3 vs C | O_err | full sample | Month 6 | ai_vs_no_ai |  | Table 3 | In Knowledge work tasks, Full Support (C3) versus Control on Error Detection Rate, for full sample, at Month 6. | p. 7 ✓ “Table 3 presents ANCOVA results comparing all five conditions on each outcome variable at Month 6, controlling for baseline performance, context, and expertise level.” |
-| E_t3_c3_aoi | T1 | T3 vs C | O_aoi | full sample | Month 6 | ai_vs_no_ai |  | Table 3 | In Knowledge work tasks, Full Support (C3) versus Control on AI Over-reliance Index, for full sample, at Month 6. | p. 7 ✓ “Table 3 presents ANCOVA results comparing all five conditions on each outcome variable at Month 6, controlling for baseline performance, context, and expertise level.” |
-| E_t3_c4_prod | T1 | T4 vs C | O_prod | full sample | Month 6 | ai_vs_no_ai |  | Table 3 | In Knowledge work tasks, Adaptive Support (C4) versus Control on Productivity Score, for full sample, at Month 6. | p. 7 ✓ “Table 3 presents ANCOVA results comparing all five conditions on each outcome variable at Month 6, controlling for baseline performance, context, and expertise level.” |
-| E_t3_c4_qual | T1 | T4 vs C | O_qual | full sample | Month 6 | ai_vs_no_ai |  | Table 3 | In Knowledge work tasks, Adaptive Support (C4) versus Control on Output Quality Rating, for full sample, at Month 6. | p. 7 ✓ “Table 3 presents ANCOVA results comparing all five conditions on each outcome variable at Month 6, controlling for baseline performance, context, and expertise level.” |
-| E_t3_c4_err | T1 | T4 vs C | O_err | full sample | Month 6 | ai_vs_no_ai |  | Table 3 | In Knowledge work tasks, Adaptive Support (C4) versus Control on Error Detection Rate, for full sample, at Month 6. | p. 7 ✓ “Table 3 presents ANCOVA results comparing all five conditions on each outcome variable at Month 6, controlling for baseline performance, context, and expertise level.” |
-| E_t3_c4_aoi | T1 | T4 vs C | O_aoi | full sample | Month 6 | ai_vs_no_ai |  | Table 3 | In Knowledge work tasks, Adaptive Support (C4) versus Control on AI Over-reliance Index, for full sample, at Month 6. | p. 7 ✓ “Table 3 presents ANCOVA results comparing all five conditions on each outcome variable at Month 6, controlling for baseline performance, context, and expertise level.” |
-| E_c4_c3_prod | T1 | T4 vs T3 | O_prod | full sample | Month 6 | ai_vs_ai |  |  | In Knowledge work tasks, Adaptive Support (C4) versus Full Support (C3) on Productivity Score, for full sample, at Month 6. | p. 7 ✓ “The Adaptive condition (C4) emerges as the most strategically significant finding: it achieves near-equivalent productivity (M = 8.89) and quality (M = 8.44) outcomes to the Full AI condition” |
-| E_c4_c3_qual | T1 | T4 vs T3 | O_qual | full sample | Month 6 | ai_vs_ai |  |  | In Knowledge work tasks, Adaptive Support (C4) versus Full Support (C3) on Output Quality Rating, for full sample, at Month 6. | p. 7 ✓ “The Adaptive condition (C4) emerges as the most strategically significant finding: it achieves near-equivalent productivity (M = 8.89) and quality (M = 8.44) outcomes to the Full AI condition” |
+| E1 | T1 | T1 vs C | O1 | full sample | Month 6 | ai_vs_no_ai |  | Table 3 | In T1, Low Support Minimal (C1) versus Control (C0) on Productivity Score, for full sample, at Month 6 | p. 7 ✓ “Table 3 presents ANCOVA results comparing all five conditions on each outcome variable at Month 6, controlling for baseline performance, context, and expertise level.” |
+| E2 | T1 | T2 vs C | O1 | full sample | Month 6 | ai_vs_no_ai |  | Table 3 | In T1, Moderate Support Balanced (C2) versus Control (C0) on Productivity Score, for full sample, at Month 6 | p. 7 ✓ “Table 3 presents ANCOVA results comparing all five conditions on each outcome variable at Month 6, controlling for baseline performance, context, and expertise level.” |
+| E3 | T1 | T3 vs C | O1 | full sample | Month 6 | ai_vs_no_ai |  | Table 3 | In T1, High Support Full (C3) versus Control (C0) on Productivity Score, for full sample, at Month 6 | p. 7 ✓ “Table 3 presents ANCOVA results comparing all five conditions on each outcome variable at Month 6, controlling for baseline performance, context, and expertise level.” |
+| E4 | T1 | T4 vs C | O1 | full sample | Month 6 | ai_vs_no_ai |  | Table 3 | In T1, Adaptive Support Dynamic (C4) versus Control (C0) on Productivity Score, for full sample, at Month 6 | p. 7 ✓ “Table 3 presents ANCOVA results comparing all five conditions on each outcome variable at Month 6, controlling for baseline performance, context, and expertise level.” |
+| E5 | T1 | T1 vs C | O2 | full sample | Month 6 | ai_vs_no_ai |  | Table 3 | In T1, Low Support Minimal (C1) versus Control (C0) on Output Quality Rating, for full sample, at Month 6 | p. 7 ✓ “Table 3 presents ANCOVA results comparing all five conditions on each outcome variable at Month 6, controlling for baseline performance, context, and expertise level.” |
+| E6 | T1 | T2 vs C | O2 | full sample | Month 6 | ai_vs_no_ai |  | Table 3 | In T1, Moderate Support Balanced (C2) versus Control (C0) on Output Quality Rating, for full sample, at Month 6 | p. 7 ✓ “Table 3 presents ANCOVA results comparing all five conditions on each outcome variable at Month 6, controlling for baseline performance, context, and expertise level.” |
+| E7 | T1 | T3 vs C | O2 | full sample | Month 6 | ai_vs_no_ai |  | Table 3 | In T1, High Support Full (C3) versus Control (C0) on Output Quality Rating, for full sample, at Month 6 | p. 7 ✓ “Table 3 presents ANCOVA results comparing all five conditions on each outcome variable at Month 6, controlling for baseline performance, context, and expertise level.” |
+| E8 | T1 | T4 vs C | O2 | full sample | Month 6 | ai_vs_no_ai |  | Table 3 | In T1, Adaptive Support Dynamic (C4) versus Control (C0) on Output Quality Rating, for full sample, at Month 6 | p. 7 ✓ “Table 3 presents ANCOVA results comparing all five conditions on each outcome variable at Month 6, controlling for baseline performance, context, and expertise level.” |
+| E9 | T1 | T1 vs C | O3 | full sample | Month 6 | ai_vs_no_ai |  | Table 3 | In T1, Low Support Minimal (C1) versus Control (C0) on AI Over-reliance Index, for full sample, at Month 6 | p. 7 ✓ “Table 3 presents ANCOVA results comparing all five conditions on each outcome variable at Month 6, controlling for baseline performance, context, and expertise level.” |
+| E10 | T1 | T2 vs C | O3 | full sample | Month 6 | ai_vs_no_ai |  | Table 3 | In T1, Moderate Support Balanced (C2) versus Control (C0) on AI Over-reliance Index, for full sample, at Month 6 | p. 7 ✓ “Table 3 presents ANCOVA results comparing all five conditions on each outcome variable at Month 6, controlling for baseline performance, context, and expertise level.” |
+| E11 | T1 | T3 vs C | O3 | full sample | Month 6 | ai_vs_no_ai |  | Table 3 | In T1, High Support Full (C3) versus Control (C0) on AI Over-reliance Index, for full sample, at Month 6 | p. 7 ✓ “Table 3 presents ANCOVA results comparing all five conditions on each outcome variable at Month 6, controlling for baseline performance, context, and expertise level.” |
+| E12 | T1 | T4 vs C | O3 | full sample | Month 6 | ai_vs_no_ai |  | Table 3 | In T1, Adaptive Support Dynamic (C4) versus Control (C0) on AI Over-reliance Index, for full sample, at Month 6 | p. 7 ✓ “Table 3 presents ANCOVA results comparing all five conditions on each outcome variable at Month 6, controlling for baseline performance, context, and expertise level.” |
+| E13 | T1 | T4 vs T3 | O1 | full sample | Month 6 | ai_vs_ai |  | Table 3 | In T1, Adaptive Support Dynamic (C4) versus High Support Full (C3) on Productivity Score, for full sample, at Month 6 | p. 7 ✓ “The Adaptive condition (C4) emerges as the most strategically significant finding: it achieves near-equivalent productivity (M = 8.89) and quality (M = 8.44) outcomes to the Full AI condition” |
+| E14 | T1 | T4 vs T3 | O2 | full sample | Month 6 | ai_vs_ai |  | Table 3 | In T1, Adaptive Support Dynamic (C4) versus High Support Full (C3) on Output Quality Rating, for full sample, at Month 6 | p. 7 ✓ “The Adaptive condition (C4) emerges as the most strategically significant finding: it achieves near-equivalent productivity (M = 8.89) and quality (M = 8.44) outcomes to the Full AI condition” |
+| E15 | T1 | T4 vs T3 | O3 | full sample | Month 6 | ai_vs_ai |  | Table 3 | In T1, Adaptive Support Dynamic (C4) versus High Support Full (C3) on AI Over-reliance Index, for full sample, at Month 6 | p. 7 ✓ “Table 3 presents ANCOVA results comparing all five conditions on each outcome variable at Month 6, controlling for baseline performance, context, and expertise level.” |
 
 ## b. The exhibits as printed
 
@@ -131,338 +115,234 @@ Cells found on the page: 6/6 (table_cells).
 
 ### Figure 1 (p. 4) — Figure 1. Human-AI Skill Drift Theoretical Model: Mechanisms and Moderating Conditions
 
-Note. SDI = Skill Drift Index. The model proposes bidirectional pathways: high-intensity AI assistance with low adaptiveness is predicted to activate the dependency path; low-to-moderate intensity or adaptive assistance is predicted to activate the upskilling path. Moderating conditions operate at both the individual level (prior expertise, growth mindset) and the organizational level (deliberate practice policy, skill assessment infrastructure).
+Theoretical model diagram illustrating human-AI skill drift mechanisms and moderating conditions; no quantitative values are reported.
 
 ### Figure 2 (p. 8) — Figure 2. Skill Drift Index Trajectories and Performance Profiles by Experimental Condition
 
-Note. SDI Baseline set to 0.00 for all conditions; negative values indicate skill degradation relative to baseline. ITP = Independent Task Performance (no-AI probe task scores). AOI = AI Over-reliance Index. Color intensity reflects severity of drift outcome: green = low/negligible; amber = moderate; red = severe. C4 (Adaptive) demonstrates the optimal profile: productivity-equivalent to C3 with drift profile equivalent to C1.
+Skill drift index trajectories and qualitative performance profiles for each of the five experimental conditions presented in a tabular format.
 
 | label | value |
 |---|---|
-| C0 Control, SDI Baseline | 0.00 |
-| C0 Control, SDI Month 3 | –0.03 |
-| C0 Control, SDI Month 6 | –0.03 |
-| C1 Minimal AI, SDI Baseline | 0.00 |
-| C1 Minimal AI, SDI Month 3 | –0.08 |
-| C1 Minimal AI, SDI Month 6 | –0.11 |
-| C2 Balanced AI, SDI Baseline | 0.00 |
-| C2 Balanced AI, SDI Month 3 | –0.14 |
-| C2 Balanced AI, SDI Month 6 | –0.28 |
-| C3 Full AI, SDI Baseline | 0.00 |
-| C3 Full AI, SDI Month 3 | –0.34 |
-| C3 Full AI, SDI Month 6 | –0.61 |
-| C4 Adaptive AI, SDI Baseline | 0.00 |
-| C4 Adaptive AI, SDI Month 3 | –0.09 |
-| C4 Adaptive AI, SDI Month 6 | –0.14 |
+| C0 Control SDI Baseline | 0.00 |
+| C0 Control SDI Month 3 | –0.03 |
+| C0 Control SDI Month 6 | –0.03 |
+| C1 Minimal AI SDI Baseline | 0.00 |
+| C1 Minimal AI SDI Month 3 | –0.08 |
+| C1 Minimal AI SDI Month 6 | –0.11 |
+| C2 Balanced AI SDI Baseline | 0.00 |
+| C2 Balanced AI SDI Month 3 | –0.14 |
+| C2 Balanced AI SDI Month 6 | –0.28 |
+| C3 Full AI SDI Baseline | 0.00 |
+| C3 Full AI SDI Month 3 | –0.34 |
+| C3 Full AI SDI Month 6 | –0.61 |
+| C4 Adaptive AI SDI Baseline | 0.00 |
+| C4 Adaptive AI SDI Month 3 | –0.09 |
+| C4 Adaptive AI SDI Month 6 | –0.14 |
 
 Numbers found on the page: 15/15.
 
 ### Numbers stated in the text
 
-- p. 2 ✓ “This study introduces the concept of human-AI skill drift — the gradual, often imperceptible change in worker cognitive capability resulting from sustained reliance on AI-assisted task execution — and investigates its magnitude, mechanisms, and moderating conditions through a six-month longitudinal field experiment.” — Study timeframe and design.
-- p. 4 ✓ “The study employs a longitudinal randomized field experiment with five between-subjects conditions (C0–C4) and three measurement waves (Baseline, Month 3, Month 6).” — Experimental design arms and measurement waves.
-- p. 5 ✓ “Two hundred twenty-five knowledge workers from 18 organizations across three sectors were enrolled: 75 management consultants (junior analysts and senior consultants) from four professional services firms; 75 software developers (junior and mid-level) from seven technology companies; and 75 academic researchers (doctoral students and early-career postdoctoral researchers) from seven universities.” — Study sample size and demographic breakdown.
-- p. 5 ✓ “Participants were required to have a minimum of six months' tenure in their current role and to perform a minimum of 50% of their working time on AI-amenable knowledge tasks.” — Participant eligibility criteria.
-- p. 5 ✓ “Participants received research honoraria of $150 USD for six-month study completion.” — Participant compensation amount and study duration.
-- p. 5 ✓ “Output Quality was assessed by domain-expert blind raters on standardized rubrics (interrater reliability ICC = 0.84).” — Interrater reliability for output quality assessment.
-- p. 6 ✓ “The qualitative phase comprised 36 semi-structured interviews (approximately eight per condition, excluding control) conducted at Month 6; thematic analysis followed Braun and Clarke (2006) with interrater reliability κ = 0.83.” — Sample size for interviews and qualitative interrater reliability.
-- p. 6 ✓ “The Skill Drift Index demonstrates a significant negative trajectory across the six-month study period (M at baseline = 0.00; M at Month 6 = –0.31, p < .001), confirming the broad presence of skill drift in the sample as a whole.” — Overall change in Skill Drift Index over the study period.
-- p. 6 ✓ “The AI Over-reliance Index increased substantially across the full study period (M = 1.44 to M = 3.61, Δ = +2.17, p < .001), suggesting that reliance deepening is a pervasive dynamic that occurs even at lower assistance levels — though its magnitude varies dramatically by condition.” — Overall increase in AI Over-reliance Index.
-- p. 6 ✓ “Notably, the significant negative trajectories observed in Error Detection Rate (–7.6%, p < .01) and Metacognitive Accuracy (Δ = –0.11, p < .001) are particularly consequential for organizational risk, as these capabilities govern workers' ability to identify and correct AI output errors.” — Overall decline in error detection and metacognitive accuracy.
-- p. 7 ✓ “Condition C3 (Full AI) achieves the highest productivity (M = 9.04) and output quality (M = 8.14) scores but the lowest independent task performance (M = 5.84), error detection rate (58.3%), learning retention (0.58), and most severe skill drift (SDI = –0.61).” — Performance and skill outcomes for the Full AI condition.
-- p. 7 ✓ “The large effect sizes for skill-related outcomes (η²p = 0.35 to 0.51) indicate that AI assistance intensity is a powerful determinant of independent skill trajectories.” — Effect sizes regarding skill-related outcomes.
-- p. 7 ✓ “The Adaptive condition (C4) emerges as the most strategically significant finding: it achieves near-equivalent productivity (M = 8.89) and quality (M = 8.44) outcomes to the Full AI condition while producing skill drift (SDI = –0.14) statistically indistinguishable from the Minimal assistance condition (SDI = –0.11).” — Performance and skill outcomes for the Adaptive AI condition.
-- p. 9 ✓ “The Invisible Skill Erosion theme (92% of participants) reveals that skill drift was largely imperceptible during AI-assisted work: workers performed well, received positive feedback, and had no experiential signals indicating capability degradation.” — Prevalence of the invisible skill erosion theme.
-- p. 9 ✓ “The Calibration Failure theme (86%) documents a systematic overestimation of independent capability among high-assistance condition participants: workers who had routinely produced high-quality AI-assisted outputs developed calibrated confidence in their performance that did not accurately track their declining independent capabilities.” — Prevalence of the calibration failure theme.
-- p. 9 ✓ “This metacognitive miscalibration was most severe in C3 participants and was strongly correlated with AI Over-reliance Index scores (r = 0.71, p < .001), consistent with the theoretical mechanism proposed in the Skill Drift Model.” — Correlation between metacognitive miscalibration and AI over-reliance.
-- p. 9 ✓ “The Scaffolding Appreciation theme (78%) provides qualitative support for the Adaptive condition's superior profile: participants who experienced dynamic AI assistance that gradually withdrew support as skills developed described a qualitatively distinct learning experience characterized by productive challenge and growing confidence, in contrast to the passive consumption experience reported by full-assistance participants.” — Prevalence of the scaffolding appreciation theme.
+- p. 4 ✓ “The study employs a longitudinal randomized field experiment with five between-subjects conditions (C0–C4) and three measurement waves (Baseline, Month 3, Month 6).” — Experimental design arms and measurement waves
+- p. 5 ✓ “Two hundred twenty-five knowledge workers from 18 organizations across three sectors were enrolled: 75 management consultants (junior analysts and senior consultants) from four professional services firms; 75 software developers (junior and mid-level) from seven technology companies; and 75 academic researchers (doctoral students and early-career postdoctoral researchers) from seven universities.” — Sample size and composition
+- p. 5 ✓ “Participants were required to have a minimum of six months' tenure in their current role and to perform a minimum of 50% of their working time on AI-amenable knowledge tasks.” — Sample inclusion criteria
+- p. 5 ✓ “Participants received research honoraria of $150 USD for six-month study completion.” — Participant compensation
+- p. 5 ✓ “Output Quality was assessed by domain-expert blind raters on standardized rubrics (interrater reliability ICC = 0.84).” — Interrater reliability for output quality
+- p. 6 ✓ “The qualitative phase comprised 36 semi-structured interviews (approximately eight per condition, excluding control) conducted at Month 6; thematic analysis followed Braun and Clarke (2006) with interrater reliability κ = 0.83.” — Qualitative sample size and interrater reliability
+- p. 6 ✓ “The Skill Drift Index demonstrates a significant negative trajectory across the six-month study period (M at baseline = 0.00; M at Month 6 = –0.31, p < .001), confirming the broad presence of skill drift in the sample as a whole.” — Overall skill drift trajectory effect
+- p. 6 ✓ “The AI Over-reliance Index increased substantially across the full study period (M = 1.44 to M = 3.61, Δ = +2.17, p < .001), suggesting that reliance deepening is a pervasive dynamic that occurs even at lower assistance levels — though its magnitude varies dramatically by condition.” — Increase in AI over-reliance over time
+- p. 6 ✓ “Notably, the significant negative trajectories observed in Error Detection Rate (–7.6%, p < .01) and Metacognitive Accuracy (Δ = –0.11, p < .001) are particularly consequential for organizational risk, as these capabilities govern workers' ability to identify and correct AI output errors.” — Decline in error detection and metacognitive accuracy
+- p. 7 ✓ “Condition C3 (Full AI) achieves the highest productivity (M = 9.04) and output quality (M = 8.14) scores but the lowest independent task performance (M = 5.84), error detection rate (58.3%), learning retention (0.58), and most severe skill drift (SDI = –0.61).” — Performance and skill outcomes for the Full AI condition
+- p. 7 ✓ “The large effect sizes for skill-related outcomes (η²p = 0.35 to 0.51) indicate that AI assistance intensity is a powerful determinant of independent skill trajectories.” — Effect sizes for AI assistance on skill outcomes
+- p. 7 ✓ “The Adaptive condition (C4) emerges as the most strategically significant finding: it achieves near-equivalent productivity (M = 8.89) and quality (M = 8.44) outcomes to the Full AI condition while producing skill drift (SDI = –0.14) statistically indistinguishable from the Minimal assistance condition (SDI = –0.11).” — Outcomes for the Adaptive AI condition compared to Full and Minimal
+- p. 9 ✓ “The Invisible Skill Erosion theme (92% of participants) reveals that skill drift was largely imperceptible during AI-assisted work: workers performed well, received positive feedback, and had no experiential signals indicating capability degradation.” — Prevalence of the invisible skill erosion qualitative theme
+- p. 9 ✓ “The Calibration Failure theme (86%) documents a systematic overestimation of independent capability among high-assistance condition participants: workers who had routinely produced high-quality AI-assisted outputs developed calibrated confidence in their performance that did not accurately track their declining independent capabilities.” — Prevalence of the calibration failure qualitative theme
+- p. 9 ✓ “This metacognitive miscalibration was most severe in C3 participants and was strongly correlated with AI Over-reliance Index scores (r = 0.71, p < .001), consistent with the theoretical mechanism proposed in the Skill Drift Model.” — Correlation between metacognitive miscalibration and AI over-reliance
+- p. 9 ✓ “The Scaffolding Appreciation theme (78%) provides qualitative support for the Adaptive condition's superior profile: participants who experienced dynamic AI assistance that gradually withdrew support as skills developed described a qualitatively distinct learning experience characterized by productive challenge and growing confidence, in contrast to the passive consumption experience reported by full-assistance participants.” — Prevalence of the scaffolding appreciation qualitative theme
+- p. 10 ✓ “The sample, while spanning three knowledge work contexts, is limited to relatively junior workers (< 5 years mean experience); the skill drift implications of AI copilot use for mid-career and senior experts — whose expertise is both more deeply consolidated and potentially more resilient to atrophy — require dedicated investigation.” — Sample limitation regarding worker experience
 
 ## c. The estimates mapped to the estimands
 
-### E_t2_prod — In Knowledge work tasks, All participants (Month 6) versus Baseline (All Participants) on Productivity Score, for full sample, at Month 6.
+### E1 — In T1, Low Support Minimal (C1) versus Control (C0) on Productivity Score, for full sample, at Month 6
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_t2_prod | main | Table 2, col Δ (0→6), row Productivity Score (tasks/hr) | Paired t-test |  | 6.41 |  |  | 8.21 |  | 225 | +1.80* | 1.8 | mean_difference | tasks/hr |  |  |  | * |  |  | p. 6 ✓ “Productivity Score (tasks/hr) \| 225 \| 6.41 \| 7.83 \| 8.21 \| +1.80* \| 1.34 \| 0.71” |  |
+| est_E1_1 | main | Table 3, col C1 (Minimal), row Productivity (M6) | Adjusted means covarying baseline performance, context, and expertise level |  | 6.44 |  |  | 7.12 |  | 225 |  |  |  |  |  |  |  |  |  |  | p. 7 ✓ “Productivity (M6) 6.44 7.12 8.31** 9.04*** 8.89*** 47.3*** 0.46 C3,C4 > C2 > C1 > C0” |  |
 
-*Why est_t2_prod is the main estimate:* Primary descriptive finding for the full sample on productivity
+*Why est_E1_1 is the main estimate:* Main results table presenting the primary performance outcomes by condition.
 
-### E_t2_qual — In Knowledge work tasks, All participants (Month 6) versus Baseline (All Participants) on Output Quality Rating, for full sample, at Month 6.
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_t2_qual | main | Table 2, col Δ (0→6), row Output Quality Rating (0–10) | Paired t-test |  | 6.88 |  |  | 7.94 |  | 225 | +1.06* | 1.06 | mean_difference | points |  |  |  | * |  |  | p. 6 ✓ “Output Quality Rating (0–10) \| 225 \| 6.88 \| 7.61 \| 7.94 \| +1.06* \| 1.12 \| 0.68” |  |
-
-*Why est_t2_qual is the main estimate:* Primary descriptive finding for the full sample on output quality
-
-### E_t2_err — In Knowledge work tasks, All participants (Month 6) versus Baseline (All Participants) on Error Detection Rate, for full sample, at Month 6.
+### E2 — In T1, Moderate Support Balanced (C2) versus Control (C0) on Productivity Score, for full sample, at Month 6
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_t2_err | main | Table 2, col Δ (0→6), row Error Detection Rate (%) | Paired t-test |  | 71.4 |  |  | 63.8 |  | 218 | –7.6%** | -7.6 | mean_difference | percent |  |  |  | ** |  |  | p. 6 ✓ “Error Detection Rate (%) \| 218 \| 71.4 \| 67.3 \| 63.8 \| –7.6%** \| 11.2 \| 0.66” | p. 6 ✓ “Notably, the significant negative trajectories observed in Error Detection Rate (–7.6%, p < .01) and Metacognitive Accuracy (Δ = –0.11, p < .001)” |
+| est_E2_1 | main | Table 3, col C2 (Balanced), row Productivity (M6) | Adjusted means covarying baseline performance, context, and expertise level |  | 6.44 |  |  | 8.31 |  | 225 |  |  |  |  |  |  |  | ** |  |  | p. 7 ✓ “Productivity (M6) 6.44 7.12 8.31** 9.04*** 8.89*** 47.3*** 0.46 C3,C4 > C2 > C1 > C0” |  |
 
-*Why est_t2_err is the main estimate:* Primary descriptive finding for the full sample on error detection
+*Why est_E2_1 is the main estimate:* Main results table presenting the primary performance outcomes by condition.
 
-### E_t2_cog — In Knowledge work tasks, All participants (Month 6) versus Baseline (All Participants) on Cognitive Load Index, for full sample, at Month 6.
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_t2_cog | main | Table 2, col Δ (0→6), row Cognitive Load Index (0–10) | Paired t-test |  | 5.21 |  |  | 3.94 |  | 221 | –1.27** | -1.27 | mean_difference | points |  |  |  | ** |  |  | p. 6 ✓ “Cognitive Load Index (0–10) \| 221 \| 5.21 \| 4.18 \| 3.94 \| –1.27** \| 1.63 \| 0.62” |  |
-
-*Why est_t2_cog is the main estimate:* Primary descriptive finding for the full sample on cognitive load
-
-### E_t2_aoi — In Knowledge work tasks, All participants (Month 6) versus Baseline (All Participants) on AI Over-reliance Index, for full sample, at Month 6.
+### E3 — In T1, High Support Full (C3) versus Control (C0) on Productivity Score, for full sample, at Month 6
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_t2_aoi | main | Table 2, col Δ (0→6), row AI Over-reliance Index (AOI) | Paired t-test |  | 1.44 |  |  | 3.61 |  | 225 | +2.17*** | 2.17 | mean_difference | points |  |  |  | *** |  |  | p. 6 ✓ “AI Over-reliance Index (AOI) \| 225 \| 1.44 \| 2.87 \| 3.61 \| +2.17*** \| 1.08 \| 0.77” | p. 6 ✓ “The AI Over-reliance Index increased substantially across the full study period (M = 1.44 to M = 3.61, Δ = +2.17, p < .001)” |
+| est_E3_1 | main | Table 3, col C3 (Full), row Productivity (M6) | Adjusted means covarying baseline performance, context, and expertise level |  | 6.44 |  |  | 9.04 |  | 225 |  |  |  |  |  |  |  | *** |  |  | p. 7 ✓ “Productivity (M6) 6.44 7.12 8.31** 9.04*** 8.89*** 47.3*** 0.46 C3,C4 > C2 > C1 > C0” | p. 7 ✓ “Condition C3 (Full AI) achieves the highest productivity (M = 9.04) and output quality (M = 8.14) scores but the lowest independent task performance (M = 5.84), error detection rate (58.3%), learning retention (0.58), and most severe skill drift (SDI = –0.61).” |
 
-*Why est_t2_aoi is the main estimate:* Primary descriptive finding for the full sample on AI over-reliance
+*Why est_E3_1 is the main estimate:* Main results table presenting the primary performance outcomes by condition.
 
-### E_t2_meta — In Knowledge work tasks, All participants (Month 6) versus Baseline (All Participants) on Metacognitive Accuracy, for full sample, at Month 6.
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_t2_meta | main | Table 2, col Δ (0→6), row Metacognitive Accuracy (0–1) | Paired t-test |  | 0.74 |  |  | 0.63 |  | 219 | –0.11*** | -0.11 | mean_difference | points |  |  |  | *** |  |  | p. 6 ✓ “Metacognitive Accuracy (0–1) \| 219 \| 0.74 \| 0.69 \| 0.63 \| –0.11*** \| 0.12 \| 0.73” | p. 6 ✓ “Notably, the significant negative trajectories observed in Error Detection Rate (–7.6%, p < .01) and Metacognitive Accuracy (Δ = –0.11, p < .001)” |
-
-*Why est_t2_meta is the main estimate:* Primary descriptive finding for the full sample on metacognitive accuracy
-
-### E_t2_eff — In Knowledge work tasks, All participants (Month 6) versus Baseline (All Participants) on Self-Efficacy Scale, for full sample, at Month 6.
+### E4 — In T1, Adaptive Support Dynamic (C4) versus Control (C0) on Productivity Score, for full sample, at Month 6
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_t2_eff | main | Table 2, col Δ (0→6), row Self-Efficacy Scale (1–7) | Paired t-test |  | 5.12 |  |  | 4.71 |  | 225 | –0.41* | -0.41 | mean_difference | points |  |  |  | * |  |  | p. 6 ✓ “Self-Efficacy Scale (1–7) \| 225 \| 5.12 \| 5.04 \| 4.71 \| –0.41* \| 1.19 \| 0.69” |  |
+| est_E4_1 | main | Table 3, col C4 (Adaptive), row Productivity (M6) | Adjusted means covarying baseline performance, context, and expertise level |  | 6.44 |  |  | 8.89 |  | 225 |  |  |  |  |  |  |  | *** |  |  | p. 7 ✓ “Productivity (M6) 6.44 7.12 8.31** 9.04*** 8.89*** 47.3*** 0.46 C3,C4 > C2 > C1 > C0” | p. 7 ✓ “The Adaptive condition (C4) emerges as the most strategically significant finding: it achieves near-equivalent productivity (M = 8.89) and quality (M = 8.44) outcomes to the Full AI condition while producing skill drift (SDI = –0.14) statistically indistinguishable from the Minimal assistance condition (SDI = –0.11).” |
 
-*Why est_t2_eff is the main estimate:* Primary descriptive finding for the full sample on self-efficacy
+*Why est_E4_1 is the main estimate:* Main results table presenting the primary performance outcomes by condition.
 
-### E_t3_c1_prod — In Knowledge work tasks, Minimal Support (C1) versus Control on Productivity Score, for full sample, at Month 6.
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_t3_c1_prod | main | Table 3, col C1 (Minimal), row Productivity (M6) | ANCOVA |  | 6.44 |  |  | 7.12 |  | 225 |  |  |  |  |  |  |  |  |  |  | p. 7 ✓ “Productivity (M6) \| 6.44 \| 7.12 \| 8.31** \| 9.04*** \| 8.89***” |  |
-
-*Why est_t3_c1_prod is the main estimate:* Primary comparison of C1 to control
-
-### E_t3_c1_qual — In Knowledge work tasks, Minimal Support (C1) versus Control on Output Quality Rating, for full sample, at Month 6.
+### E5 — In T1, Low Support Minimal (C1) versus Control (C0) on Output Quality Rating, for full sample, at Month 6
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_t3_c1_qual | main | Table 3, col C1 (Minimal), row Output Quality (M6) | ANCOVA |  | 6.91 |  |  | 7.38 |  | 225 |  |  |  |  |  |  |  |  |  |  | p. 7 ✓ “Output Quality (M6) \| 6.91 \| 7.38 \| 7.89** \| 8.14*** \| 8.44***” |  |
+| est_E5_1 | main | Table 3, col C1 (Minimal), row Output Quality (M6) | Adjusted means covarying baseline performance, context, and expertise level |  | 6.91 |  |  | 7.38 |  | 225 |  |  |  |  |  |  |  |  |  |  | p. 7 ✓ “Output Quality (M6) 6.91 7.38 7.89** 8.14*** 8.44*** 38.7*** 0.41 C4 > C3 > C2 > C1,C0” |  |
 
-*Why est_t3_c1_qual is the main estimate:* Primary comparison of C1 to control
+*Why est_E5_1 is the main estimate:* Main results table presenting the primary performance outcomes by condition.
 
-### E_t3_c1_err — In Knowledge work tasks, Minimal Support (C1) versus Control on Error Detection Rate, for full sample, at Month 6.
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_t3_c1_err | main | Table 3, col C1 (Minimal), row Error Detection Rate (%) | ANCOVA |  | 72.1 |  |  | 70.4 |  | 225 |  |  |  |  |  |  |  |  |  |  | p. 7 ✓ “Error Detection Rate (%) \| 72.1 \| 70.4 \| 66.8* \| 58.3*** \| 69.7” |  |
-
-*Why est_t3_c1_err is the main estimate:* Primary comparison of C1 to control
-
-### E_t3_c1_aoi — In Knowledge work tasks, Minimal Support (C1) versus Control on AI Over-reliance Index, for full sample, at Month 6.
+### E6 — In T1, Moderate Support Balanced (C2) versus Control (C0) on Output Quality Rating, for full sample, at Month 6
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_t3_c1_aoi | main | Table 3, col C1 (Minimal), row AI Over-reliance Index | ANCOVA |  | 1.48 |  |  | 1.91 |  | 225 |  |  |  |  |  |  |  |  |  |  | p. 7 ✓ “AI Over-reliance Index \| 1.48 \| 1.91 \| 3.14** \| 4.87*** \| 2.31*” |  |
+| est_E6_1 | main | Table 3, col C2 (Balanced), row Output Quality (M6) | Adjusted means covarying baseline performance, context, and expertise level |  | 6.91 |  |  | 7.89 |  | 225 |  |  |  |  |  |  |  | ** |  |  | p. 7 ✓ “Output Quality (M6) 6.91 7.38 7.89** 8.14*** 8.44*** 38.7*** 0.41 C4 > C3 > C2 > C1,C0” |  |
 
-*Why est_t3_c1_aoi is the main estimate:* Primary comparison of C1 to control
+*Why est_E6_1 is the main estimate:* Main results table presenting the primary performance outcomes by condition.
 
-### E_t3_c2_prod — In Knowledge work tasks, Balanced Support (C2) versus Control on Productivity Score, for full sample, at Month 6.
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_t3_c2_prod | main | Table 3, col C2 (Balanced), row Productivity (M6) | ANCOVA |  | 6.44 |  |  | 8.31 |  | 225 |  |  |  |  |  |  |  | ** |  |  | p. 7 ✓ “Productivity (M6) \| 6.44 \| 7.12 \| 8.31** \| 9.04*** \| 8.89***” |  |
-
-*Why est_t3_c2_prod is the main estimate:* Primary comparison of C2 to control
-
-### E_t3_c2_qual — In Knowledge work tasks, Balanced Support (C2) versus Control on Output Quality Rating, for full sample, at Month 6.
+### E7 — In T1, High Support Full (C3) versus Control (C0) on Output Quality Rating, for full sample, at Month 6
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_t3_c2_qual | main | Table 3, col C2 (Balanced), row Output Quality (M6) | ANCOVA |  | 6.91 |  |  | 7.89 |  | 225 |  |  |  |  |  |  |  | ** |  |  | p. 7 ✓ “Output Quality (M6) \| 6.91 \| 7.38 \| 7.89** \| 8.14*** \| 8.44***” |  |
+| est_E7_1 | main | Table 3, col C3 (Full), row Output Quality (M6) | Adjusted means covarying baseline performance, context, and expertise level |  | 6.91 |  |  | 8.14 |  | 225 |  |  |  |  |  |  |  | *** |  |  | p. 7 ✓ “Output Quality (M6) 6.91 7.38 7.89** 8.14*** 8.44*** 38.7*** 0.41 C4 > C3 > C2 > C1,C0” | p. 7 ✓ “Condition C3 (Full AI) achieves the highest productivity (M = 9.04) and output quality (M = 8.14) scores but the lowest independent task performance (M = 5.84)...” |
 
-*Why est_t3_c2_qual is the main estimate:* Primary comparison of C2 to control
+*Why est_E7_1 is the main estimate:* Main results table presenting the primary performance outcomes by condition.
 
-### E_t3_c2_err — In Knowledge work tasks, Balanced Support (C2) versus Control on Error Detection Rate, for full sample, at Month 6.
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_t3_c2_err | main | Table 3, col C2 (Balanced), row Error Detection Rate (%) | ANCOVA |  | 72.1 |  |  | 66.8 |  | 225 |  |  |  |  |  |  |  | * |  |  | p. 7 ✓ “Error Detection Rate (%) \| 72.1 \| 70.4 \| 66.8* \| 58.3*** \| 69.7” |  |
-
-*Why est_t3_c2_err is the main estimate:* Primary comparison of C2 to control
-
-### E_t3_c2_aoi — In Knowledge work tasks, Balanced Support (C2) versus Control on AI Over-reliance Index, for full sample, at Month 6.
+### E8 — In T1, Adaptive Support Dynamic (C4) versus Control (C0) on Output Quality Rating, for full sample, at Month 6
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_t3_c2_aoi | main | Table 3, col C2 (Balanced), row AI Over-reliance Index | ANCOVA |  | 1.48 |  |  | 3.14 |  | 225 |  |  |  |  |  |  |  | ** |  |  | p. 7 ✓ “AI Over-reliance Index \| 1.48 \| 1.91 \| 3.14** \| 4.87*** \| 2.31*” |  |
+| est_E8_1 | main | Table 3, col C4 (Adaptive), row Output Quality (M6) | Adjusted means covarying baseline performance, context, and expertise level |  | 6.91 |  |  | 8.44 |  | 225 |  |  |  |  |  |  |  | *** |  |  | p. 7 ✓ “Output Quality (M6) 6.91 7.38 7.89** 8.14*** 8.44*** 38.7*** 0.41 C4 > C3 > C2 > C1,C0” | p. 7 ✓ “The Adaptive condition (C4) emerges as the most strategically significant finding: it achieves near-equivalent productivity (M = 8.89) and quality (M = 8.44) outcomes to the Full AI condition while producing skill drift (SDI = –0.14)...” |
 
-*Why est_t3_c2_aoi is the main estimate:* Primary comparison of C2 to control
+*Why est_E8_1 is the main estimate:* Main results table presenting the primary performance outcomes by condition.
 
-### E_t3_c3_prod — In Knowledge work tasks, Full Support (C3) versus Control on Productivity Score, for full sample, at Month 6.
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_t3_c3_prod | main | Table 3, col C3 (Full), row Productivity (M6) | ANCOVA |  | 6.44 |  |  | 9.04 |  | 225 |  |  |  |  |  |  |  | *** |  |  | p. 7 ✓ “Productivity (M6) \| 6.44 \| 7.12 \| 8.31** \| 9.04*** \| 8.89***” | p. 7 ✓ “Condition C3 (Full AI) achieves the highest productivity (M = 9.04)” |
-
-*Why est_t3_c3_prod is the main estimate:* Primary comparison of C3 to control
-
-### E_t3_c3_qual — In Knowledge work tasks, Full Support (C3) versus Control on Output Quality Rating, for full sample, at Month 6.
+### E9 — In T1, Low Support Minimal (C1) versus Control (C0) on AI Over-reliance Index, for full sample, at Month 6
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_t3_c3_qual | main | Table 3, col C3 (Full), row Output Quality (M6) | ANCOVA |  | 6.91 |  |  | 8.14 |  | 225 |  |  |  |  |  |  |  | *** |  |  | p. 7 ✓ “Output Quality (M6) \| 6.91 \| 7.38 \| 7.89** \| 8.14*** \| 8.44***” | p. 7 ✓ “and output quality (M = 8.14) scores” |
+| est_E9_1 | main | Table 3, col C1 (Minimal), row AI Over-reliance Index | Adjusted means covarying baseline performance, context, and expertise level |  | 1.48 |  |  | 1.91 |  | 225 |  |  |  |  |  |  |  |  |  |  | p. 7 ✓ “AI Over-reliance Index 1.48 1.91 3.14** 4.87*** 2.31* 58.6*** 0.51 C3 >> C2 > C4 > C1 > C0” |  |
 
-*Why est_t3_c3_qual is the main estimate:* Primary comparison of C3 to control
+*Why est_E9_1 is the main estimate:* Main results table presenting the primary outcomes by condition.
 
-### E_t3_c3_err — In Knowledge work tasks, Full Support (C3) versus Control on Error Detection Rate, for full sample, at Month 6.
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_t3_c3_err | main | Table 3, col C3 (Full), row Error Detection Rate (%) | ANCOVA |  | 72.1 |  |  | 58.3 |  | 225 |  |  |  |  |  |  |  | *** |  |  | p. 7 ✓ “Error Detection Rate (%) \| 72.1 \| 70.4 \| 66.8* \| 58.3*** \| 69.7” | p. 7 ✓ “error detection rate (58.3%)” |
-
-*Why est_t3_c3_err is the main estimate:* Primary comparison of C3 to control
-
-### E_t3_c3_aoi — In Knowledge work tasks, Full Support (C3) versus Control on AI Over-reliance Index, for full sample, at Month 6.
+### E10 — In T1, Moderate Support Balanced (C2) versus Control (C0) on AI Over-reliance Index, for full sample, at Month 6
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_t3_c3_aoi | main | Table 3, col C3 (Full), row AI Over-reliance Index | ANCOVA |  | 1.48 |  |  | 4.87 |  | 225 |  |  |  |  |  |  |  | *** |  |  | p. 7 ✓ “AI Over-reliance Index \| 1.48 \| 1.91 \| 3.14** \| 4.87*** \| 2.31*” |  |
+| est_E10_1 | main | Table 3, col C2 (Balanced), row AI Over-reliance Index | Adjusted means covarying baseline performance, context, and expertise level |  | 1.48 |  |  | 3.14 |  | 225 |  |  |  |  |  |  |  | ** |  |  | p. 7 ✓ “AI Over-reliance Index 1.48 1.91 3.14** 4.87*** 2.31* 58.6*** 0.51 C3 >> C2 > C4 > C1 > C0” |  |
 
-*Why est_t3_c3_aoi is the main estimate:* Primary comparison of C3 to control
+*Why est_E10_1 is the main estimate:* Main results table presenting the primary outcomes by condition.
 
-### E_t3_c4_prod — In Knowledge work tasks, Adaptive Support (C4) versus Control on Productivity Score, for full sample, at Month 6.
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_t3_c4_prod | main | Table 3, col C4 (Adaptive), row Productivity (M6) | ANCOVA |  | 6.44 |  |  | 8.89 |  | 225 |  |  |  |  |  |  |  | *** |  |  | p. 7 ✓ “Productivity (M6) \| 6.44 \| 7.12 \| 8.31** \| 9.04*** \| 8.89***” | p. 7 ✓ “The Adaptive condition (C4) emerges as the most strategically significant finding: it achieves near-equivalent productivity (M = 8.89)” |
-
-*Why est_t3_c4_prod is the main estimate:* Primary comparison of C4 to control
-
-### E_t3_c4_qual — In Knowledge work tasks, Adaptive Support (C4) versus Control on Output Quality Rating, for full sample, at Month 6.
+### E11 — In T1, High Support Full (C3) versus Control (C0) on AI Over-reliance Index, for full sample, at Month 6
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_t3_c4_qual | main | Table 3, col C4 (Adaptive), row Output Quality (M6) | ANCOVA |  | 6.91 |  |  | 8.44 |  | 225 |  |  |  |  |  |  |  | *** |  |  | p. 7 ✓ “Output Quality (M6) \| 6.91 \| 7.38 \| 7.89** \| 8.14*** \| 8.44***” | p. 7 ✓ “and quality (M = 8.44) outcomes” |
+| est_E11_1 | main | Table 3, col C3 (Full), row AI Over-reliance Index | Adjusted means covarying baseline performance, context, and expertise level |  | 1.48 |  |  | 4.87 |  | 225 |  |  |  |  |  |  |  | *** |  |  | p. 7 ✓ “AI Over-reliance Index 1.48 1.91 3.14** 4.87*** 2.31* 58.6*** 0.51 C3 >> C2 > C4 > C1 > C0” |  |
 
-*Why est_t3_c4_qual is the main estimate:* Primary comparison of C4 to control
+*Why est_E11_1 is the main estimate:* Main results table presenting the primary outcomes by condition.
 
-### E_t3_c4_err — In Knowledge work tasks, Adaptive Support (C4) versus Control on Error Detection Rate, for full sample, at Month 6.
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_t3_c4_err | main | Table 3, col C4 (Adaptive), row Error Detection Rate (%) | ANCOVA |  | 72.1 |  |  | 69.7 |  | 225 |  |  |  |  |  |  |  |  |  |  | p. 7 ✓ “Error Detection Rate (%) \| 72.1 \| 70.4 \| 66.8* \| 58.3*** \| 69.7” |  |
-
-*Why est_t3_c4_err is the main estimate:* Primary comparison of C4 to control
-
-### E_t3_c4_aoi — In Knowledge work tasks, Adaptive Support (C4) versus Control on AI Over-reliance Index, for full sample, at Month 6.
+### E12 — In T1, Adaptive Support Dynamic (C4) versus Control (C0) on AI Over-reliance Index, for full sample, at Month 6
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_t3_c4_aoi | main | Table 3, col C4 (Adaptive), row AI Over-reliance Index | ANCOVA |  | 1.48 |  |  | 2.31 |  | 225 |  |  |  |  |  |  |  | * |  |  | p. 7 ✓ “AI Over-reliance Index \| 1.48 \| 1.91 \| 3.14** \| 4.87*** \| 2.31*” |  |
+| est_E12_1 | main | Table 3, col C4 (Adaptive), row AI Over-reliance Index | Adjusted means covarying baseline performance, context, and expertise level |  | 1.48 |  |  | 2.31 |  | 225 |  |  |  |  |  |  |  | * |  |  | p. 7 ✓ “AI Over-reliance Index 1.48 1.91 3.14** 4.87*** 2.31* 58.6*** 0.51 C3 >> C2 > C4 > C1 > C0” |  |
 
-*Why est_t3_c4_aoi is the main estimate:* Primary comparison of C4 to control
+*Why est_E12_1 is the main estimate:* Main results table presenting the primary outcomes by condition.
 
-### E_c4_c3_prod — In Knowledge work tasks, Adaptive Support (C4) versus Full Support (C3) on Productivity Score, for full sample, at Month 6.
-
-| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_c4_c3_prod | main | Table 3, col C4 (Adaptive), row Productivity (M6) | ANCOVA |  | 9.04 |  |  | 8.89 |  | 225 |  |  |  |  |  |  |  |  |  |  | p. 7 ✓ “Productivity (M6) \| 6.44 \| 7.12 \| 8.31** \| 9.04*** \| 8.89***” | p. 7 ✓ “The Adaptive condition (C4) emerges as the most strategically significant finding: it achieves near-equivalent productivity (M = 8.89) and quality (M = 8.44) outcomes to the Full AI condition” |
-
-*Why est_c4_c3_prod is the main estimate:* Direct comparison between C4 and C3 based on adjusted means
-
-### E_c4_c3_qual — In Knowledge work tasks, Adaptive Support (C4) versus Full Support (C3) on Output Quality Rating, for full sample, at Month 6.
+### E13 — In T1, Adaptive Support Dynamic (C4) versus High Support Full (C3) on Productivity Score, for full sample, at Month 6
 
 | id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| est_c4_c3_qual | main | Table 3, col C4 (Adaptive), row Output Quality (M6) | ANCOVA |  | 8.14 |  |  | 8.44 |  | 225 |  |  |  |  |  |  |  |  |  |  | p. 7 ✓ “Output Quality (M6) \| 6.91 \| 7.38 \| 7.89** \| 8.14*** \| 8.44***” | p. 7 ✓ “and quality (M = 8.44) outcomes” |
+| est_E13_1 | main | Table 3, col C4 (Adaptive), row Productivity (M6) | Adjusted means covarying baseline performance, context, and expertise level |  | 9.04 |  |  | 8.89 |  | 225 |  |  |  |  |  |  |  |  |  |  | p. 7 ✓ “Productivity (M6) 6.44 7.12 8.31** 9.04*** 8.89*** 47.3*** 0.46 C3,C4 > C2 > C1 > C0” | p. 7 ✓ “The Adaptive condition (C4) emerges as the most strategically significant finding: it achieves near-equivalent productivity (M = 8.89) and quality (M = 8.44) outcomes to the Full AI condition...” |
 
-*Why est_c4_c3_qual is the main estimate:* Direct comparison between C4 and C3 based on adjusted means
+*Why est_E13_1 is the main estimate:* Main results table providing outcomes by condition which allow comparing Adaptive to Full support.
+
+### E14 — In T1, Adaptive Support Dynamic (C4) versus High Support Full (C3) on Output Quality Rating, for full sample, at Month 6
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_E14_1 | main | Table 3, col C4 (Adaptive), row Output Quality (M6) | Adjusted means covarying baseline performance, context, and expertise level |  | 8.14 |  |  | 8.44 |  | 225 |  |  |  |  |  |  |  |  |  |  | p. 7 ✓ “Output Quality (M6) 6.91 7.38 7.89** 8.14*** 8.44*** 38.7*** 0.41 C4 > C3 > C2 > C1,C0” |  |
+
+*Why est_E14_1 is the main estimate:* Main results table providing outcomes by condition which allow comparing Adaptive to Full support.
+
+### E15 — In T1, Adaptive Support Dynamic (C4) versus High Support Full (C3) on AI Over-reliance Index, for full sample, at Month 6
+
+| id | role | source | specification | n ref | mean ref | sd ref | n treat | mean treat | sd treat | n obs | effect (as printed) | value | type | units | se | ci | p | p printed | statistic | clustered on | quote | stated in the text |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| est_E15_1 | main | Table 3, col C4 (Adaptive), row AI Over-reliance Index | Adjusted means covarying baseline performance, context, and expertise level |  | 4.87 |  |  | 2.31 |  | 225 |  |  |  |  |  |  |  |  |  |  | p. 7 ✓ “AI Over-reliance Index 1.48 1.91 3.14** 4.87*** 2.31* 58.6*** 0.51 C3 >> C2 > C4 > C1 > C0” |  |
+
+*Why est_E15_1 is the main estimate:* Main results table providing outcomes by condition which allow comparing Adaptive to Full support.
 
 ### Effect estimates in the exhibits that belong to no estimand
 
-- Table 2, Row 'Independent Task Performance (ITP)': Pre-post change in Independent Task Performance
-- Table 2, Row 'Learning Retention Score (LRS)': Pre-post change in Learning Retention Score
-- Table 2, Row 'Skill Drift Index (SDI, composite)': Pre-post change in Skill Drift Index
-- Table 3, Row 'Indep. Task Performance': Condition effects on Independent Task Performance
-- Table 3, Row 'Learning Retention Score': Condition effects on Learning Retention Score
-- Table 3, Row 'Skill Drift Index (SDI)': Condition effects on Skill Drift Index
-- Table 3, Columns 'F-stat' and 'η²p' for all outcomes: Omnibus treatment effects across all conditions
-- Figure 2, SDI Trajectories: Condition effects on Skill Drift Index over time
+- Table 3, Row 'Indep. Task Performance', columns C1 to C4: Treatment effect of AI assistance levels vs Control on Independent Task Performance
+- Table 3, Row 'Error Detection Rate (%)', columns C1 to C4: Treatment effect of AI assistance levels vs Control on Error Detection Rate
+- Table 3, Row 'Learning Retention Score', columns C1 to C4: Treatment effect of AI assistance levels vs Control on Learning Retention Score
+- Table 3, Row 'Skill Drift Index (SDI)', columns C1 to C4: Treatment effect of AI assistance levels vs Control on Skill Drift Index
+- Figure 2, SDI trajectories by condition: Treatment effect of AI assistance levels vs Control on Skill Drift Index over time
 
 ## d. Study, task and arm variables
 
 | field | value |
 |---|---|
-| scale | "micro" (p. 1 ✓) |
+| scale | "micro" (p. 5 ✓) |
 | research_design | "field_rct" (p. 4 ✓) |
 | identification_strategy | "random_assignment" (p. 4 ✓) |
 | experimental_design | "across_person" (p. 4 ✓) |
-| unit_of_analysis | "individual" (p. 4 ✓) |
-| data_source | ["experimental_data"] (p. 5 ✓) |
+| unit_of_analysis | "individual" (p. 5 ✓) |
+| data_source | ["experimental_data"] (p. 4 ✓) |
 | period_start_year | null |
 | period_start_month | null |
 | period_end_year | null |
 | period_end_month | null |
 | sample_size | 225 (p. 5 ✓) |
-| preregistered | "not_stated" |
-| incentivized | "no" (p. 5 ✓) |
-| focus_topic | "other" [proposed: skill drift] (p. 2 ✓) |
-| focus_topic_secondary | ["productivity"] (p. 1 ✓) |
-| focus_dimension | ["supply"] (p. 1 ✓) |
-| study_notes | "The study looks at skill drift resulting from prolonged use of AI copilots among knowledge workers." |
+| preregistered | "not_stated" (p. 5 ✓) |
+| incentivized | "not_stated" (p. 5 ✓) |
+| focus_topic | "other" [proposed: human capability and skill drift] (p. 2 ✓) |
+| focus_topic_secondary | ["productivity", "substitute_complement"] (p. 1 ✓) |
+| focus_dimension | ["supply"] (p. 2 ✓) |
+| study_notes | "The study evaluates both AI-assisted performance and unassisted independent capabilities over a six-month period to measure skill drift." |
 
 ### Task T1
 
 | field | value |
 |---|---|
 | task_id | "T1" |
-| task_name | "Knowledge work tasks" |
-| task_label | "other" [proposed: mixed professional knowledge tasks] (p. 1 ✗) |
+| task_name | "knowledge work tasks (consulting analysis, software development, academic writing)" |
+| task_label | "other" [proposed: mixed knowledge work] (p. 4 ✓) |
 | soc_major_group | "not_applicable" (p. 4 ✓) |
 | task_structure | "open_ended" (p. 5 ✓) |
 | task_embodiment | "remote" (p. 5 ✓) |
-| task_notes | "Tasks span three different professional domains grouped as core knowledge work." |
+| task_notes | "The exact tasks performed varied by professional sector but fell uniformly under the umbrella of core knowledge work in the participants' domains." |
 
 **Arm C**
 
 | field | value |
 |---|---|
 | arm_id | "C" |
-| arm_label | "Control" |
+| arm_label | "Control (C0)" |
 | is_baseline | true |
-| control_type | "no_ai_concurrent" (p. 7 ✓) |
+| control_type | "no_ai_concurrent" (p. 4 ✓) |
 | sample_population | "knowledge workers from 18 organizations across three sectors" (p. 5 ✓) |
 | sample_population_type | "professionals_in_domain" (p. 5 ✓) |
 | sample_expertise | "expert" (p. 5 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 5 ✓) |
 | countries | ["online, unspecified"] (p. 5 ✓) |
 | n_arm | 45 (p. 5 ✓) |
-| arm_description | "No AI tools available" (p. 7 ✓) |
+| arm_description | "No AI tools available" (p. 4 ✓) |
 | arm_notes | null |
 | ai_model | null |
 | ai_role | "none" (p. 4 ✓) |
-| is_agentic | null |
-| ai_measure | null |
-
-**Arm C2**
-
-| field | value |
-|---|---|
-| arm_id | "C2" |
-| arm_label | "Baseline (All Participants)" |
-| is_baseline | true |
-| control_type | "no_ai_prior" (p. 4 ✓) |
-| sample_population | "Full sample of knowledge workers" (p. 5 ✓) |
-| sample_population_type | "professionals_in_domain" (p. 5 ✓) |
-| sample_expertise | "expert" (p. 5 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 5 ✓) |
-| countries | ["online, unspecified"] (p. 5 ✓) |
-| n_arm | 225 (p. 6 ✓) |
-| arm_description | "Baseline human-only performance before experimental intervention" (p. 4 ✓) |
-| arm_notes | null |
-| ai_model | null |
-| ai_role | "none" (p. 4 ✗) |
 | is_agentic | null |
 | ai_measure | null |
 
@@ -471,19 +351,19 @@ Numbers found on the page: 15/15.
 | field | value |
 |---|---|
 | arm_id | "T1" |
-| arm_label | "Minimal Support (C1)" |
+| arm_label | "Low Support Minimal (C1)" |
 | is_baseline | false |
-| control_type | null (p. 7 ✓) |
-| sample_population | "knowledge workers" (p. 5 ✓) |
+| control_type | null (p. 5 ✓) |
+| sample_population | "knowledge workers from 18 organizations across three sectors" (p. 5 ✓) |
 | sample_population_type | "professionals_in_domain" (p. 5 ✓) |
 | sample_expertise | "expert" (p. 5 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 5 ✓) |
 | countries | ["online, unspecified"] (p. 5 ✓) |
 | n_arm | 45 (p. 5 ✓) |
-| arm_description | "Autocomplete suggestions only; no generative output" (p. 7 ✓) |
+| arm_description | "Autocomplete suggestions only; no generative output" (p. 5 ✓) |
 | arm_notes | null |
 | ai_model | null |
-| ai_role | "other" [proposed: autocomplete hints] (p. 5 ✓) |
+| ai_role | "other" [proposed: autocomplete suggestions] (p. 5 ✓) |
 | is_agentic | false (p. 5 ✓) |
 | ai_measure | "experimental_access" (p. 4 ✓) |
 
@@ -492,16 +372,16 @@ Numbers found on the page: 15/15.
 | field | value |
 |---|---|
 | arm_id | "T2" |
-| arm_label | "Balanced Support (C2)" |
+| arm_label | "Moderate Support Balanced (C2)" |
 | is_baseline | false |
-| control_type | null (p. 7 ✓) |
-| sample_population | "knowledge workers" (p. 5 ✓) |
+| control_type | null (p. 5 ✓) |
+| sample_population | "knowledge workers from 18 organizations across three sectors" (p. 5 ✓) |
 | sample_population_type | "professionals_in_domain" (p. 5 ✓) |
 | sample_expertise | "expert" (p. 5 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 5 ✓) |
 | countries | ["online, unspecified"] (p. 5 ✓) |
 | n_arm | 45 (p. 5 ✓) |
-| arm_description | "AI drafts; human reviews, edits, and approves" (p. 7 ✓) |
+| arm_description | "AI drafts; human reviews, edits, and approves" (p. 5 ✓) |
 | arm_notes | null |
 | ai_model | null |
 | ai_role | "human_review" (p. 5 ✓) |
@@ -513,16 +393,16 @@ Numbers found on the page: 15/15.
 | field | value |
 |---|---|
 | arm_id | "T3" |
-| arm_label | "Full Support (C3)" |
+| arm_label | "High Support Full (C3)" |
 | is_baseline | false |
-| control_type | null (p. 7 ✓) |
-| sample_population | "knowledge workers" (p. 5 ✓) |
+| control_type | null (p. 5 ✓) |
+| sample_population | "knowledge workers from 18 organizations across three sectors" (p. 5 ✓) |
 | sample_population_type | "professionals_in_domain" (p. 5 ✓) |
 | sample_expertise | "expert" (p. 5 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 5 ✓) |
 | countries | ["online, unspecified"] (p. 5 ✓) |
 | n_arm | 45 (p. 5 ✓) |
-| arm_description | "AI generates; human reviews output with minimal editing" (p. 7 ✓) |
+| arm_description | "AI generates; human reviews output with minimal editing" (p. 5 ✓) |
 | arm_notes | null |
 | ai_model | null |
 | ai_role | "human_review" (p. 5 ✓) |
@@ -534,10 +414,10 @@ Numbers found on the page: 15/15.
 | field | value |
 |---|---|
 | arm_id | "T4" |
-| arm_label | "Adaptive Support (C4)" |
+| arm_label | "Adaptive Support Dynamic (C4)" |
 | is_baseline | false |
 | control_type | null (p. 5 ✓) |
-| sample_population | "knowledge workers" (p. 5 ✓) |
+| sample_population | "knowledge workers from 18 organizations across three sectors" (p. 5 ✓) |
 | sample_population_type | "professionals_in_domain" (p. 5 ✓) |
 | sample_expertise | "expert" (p. 5 ✓) |
 | sample_representativeness | "non_representative_sample" (p. 5 ✓) |
@@ -550,49 +430,14 @@ Numbers found on the page: 15/15.
 | is_agentic | false (p. 5 ✓) |
 | ai_measure | "experimental_access" (p. 4 ✓) |
 
-**Arm T5**
-
-| field | value |
-|---|---|
-| arm_id | "T5" |
-| arm_label | "All participants (Month 6)" |
-| is_baseline | false |
-| control_type | null (p. 6 ✓) |
-| sample_population | "Full sample of knowledge workers" (p. 5 ✓) |
-| sample_population_type | "professionals_in_domain" (p. 5 ✓) |
-| sample_expertise | "expert" (p. 5 ✓) |
-| sample_representativeness | "non_representative_sample" (p. 5 ✓) |
-| countries | ["online, unspecified"] (p. 5 ✓) |
-| n_arm | 225 (p. 6 ✓) |
-| arm_description | "Completed 6 months of the study (across all conditions)" (p. 6 ✓) |
-| arm_notes | "Represents the aggregated longitudinal effect over all participants after 6 months." |
-| ai_model | null |
-| ai_role | "other" [proposed: mixed conditions] (p. 6 ✗) |
-| is_agentic | false (p. 6 ✗) |
-| ai_measure | "experimental_access" (p. 4 ✓) |
-
 ## The assembled record and its checks
 
-1 task(s), 7 arm(s), 38 result row(s) (13 reference-arm rows, 38 marked main). Quotes found: 151/155.
+1 task(s), 5 arm(s), 21 result row(s) (6 reference-arm rows, 21 marked main). Quotes found: 109/109.
 
 ### Result rows
 
 | task | arm | vs | measure | subgroup | horizon | role | main | n | mean | sd | effect | se | p | source |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| T1 | C2 |  | Productivity Score | full sample | Month 6 | reference | ✓ |  | 6.41 |  |  |  |  | Table 2, col Δ (0→6), row Productivity Score (tasks/hr) |
-| T1 | T5 | C2 | Productivity Score | full sample | Month 6 | main | ✓ |  | 8.21 |  | +1.80* |  | * | Table 2, col Δ (0→6), row Productivity Score (tasks/hr) |
-| T1 | C2 |  | Output Quality Rating | full sample | Month 6 | reference | ✓ |  | 6.88 |  |  |  |  | Table 2, col Δ (0→6), row Output Quality Rating (0–10) |
-| T1 | T5 | C2 | Output Quality Rating | full sample | Month 6 | main | ✓ |  | 7.94 |  | +1.06* |  | * | Table 2, col Δ (0→6), row Output Quality Rating (0–10) |
-| T1 | C2 |  | Error Detection Rate | full sample | Month 6 | reference | ✓ |  | 71.4 |  |  |  |  | Table 2, col Δ (0→6), row Error Detection Rate (%) |
-| T1 | T5 | C2 | Error Detection Rate | full sample | Month 6 | main | ✓ |  | 63.8 |  | –7.6%** |  | ** | Table 2, col Δ (0→6), row Error Detection Rate (%) |
-| T1 | C2 |  | Cognitive Load Index | full sample | Month 6 | reference | ✓ |  | 5.21 |  |  |  |  | Table 2, col Δ (0→6), row Cognitive Load Index (0–10) |
-| T1 | T5 | C2 | Cognitive Load Index | full sample | Month 6 | main | ✓ |  | 3.94 |  | –1.27** |  | ** | Table 2, col Δ (0→6), row Cognitive Load Index (0–10) |
-| T1 | C2 |  | AI Over-reliance Index | full sample | Month 6 | reference | ✓ |  | 1.44 |  |  |  |  | Table 2, col Δ (0→6), row AI Over-reliance Index (AOI) |
-| T1 | T5 | C2 | AI Over-reliance Index | full sample | Month 6 | main | ✓ |  | 3.61 |  | +2.17*** |  | *** | Table 2, col Δ (0→6), row AI Over-reliance Index (AOI) |
-| T1 | C2 |  | Metacognitive Accuracy | full sample | Month 6 | reference | ✓ |  | 0.74 |  |  |  |  | Table 2, col Δ (0→6), row Metacognitive Accuracy (0–1) |
-| T1 | T5 | C2 | Metacognitive Accuracy | full sample | Month 6 | main | ✓ |  | 0.63 |  | –0.11*** |  | *** | Table 2, col Δ (0→6), row Metacognitive Accuracy (0–1) |
-| T1 | C2 |  | Self-Efficacy Scale | full sample | Month 6 | reference | ✓ |  | 5.12 |  |  |  |  | Table 2, col Δ (0→6), row Self-Efficacy Scale (1–7) |
-| T1 | T5 | C2 | Self-Efficacy Scale | full sample | Month 6 | main | ✓ |  | 4.71 |  | –0.41* |  | * | Table 2, col Δ (0→6), row Self-Efficacy Scale (1–7) |
 | T1 | C |  | Productivity Score | full sample | Month 6 | reference | ✓ |  | 6.44 |  |  |  |  | Table 3, col C1 (Minimal), row Productivity (M6) |
 | T1 | T1 | C | Productivity Score | full sample | Month 6 | main | ✓ |  | 7.12 |  |  |  |  | Table 3, col C1 (Minimal), row Productivity (M6) |
 | T1 | T2 | C | Productivity Score | full sample | Month 6 | main | ✓ |  | 8.31 |  |  |  | ** | Table 3, col C2 (Balanced), row Productivity (M6) |
@@ -603,11 +448,6 @@ Numbers found on the page: 15/15.
 | T1 | T2 | C | Output Quality Rating | full sample | Month 6 | main | ✓ |  | 7.89 |  |  |  | ** | Table 3, col C2 (Balanced), row Output Quality (M6) |
 | T1 | T3 | C | Output Quality Rating | full sample | Month 6 | main | ✓ |  | 8.14 |  |  |  | *** | Table 3, col C3 (Full), row Output Quality (M6) |
 | T1 | T4 | C | Output Quality Rating | full sample | Month 6 | main | ✓ |  | 8.44 |  |  |  | *** | Table 3, col C4 (Adaptive), row Output Quality (M6) |
-| T1 | C |  | Error Detection Rate | full sample | Month 6 | reference | ✓ |  | 72.1 |  |  |  |  | Table 3, col C1 (Minimal), row Error Detection Rate (%) |
-| T1 | T1 | C | Error Detection Rate | full sample | Month 6 | main | ✓ |  | 70.4 |  |  |  |  | Table 3, col C1 (Minimal), row Error Detection Rate (%) |
-| T1 | T2 | C | Error Detection Rate | full sample | Month 6 | main | ✓ |  | 66.8 |  |  |  | * | Table 3, col C2 (Balanced), row Error Detection Rate (%) |
-| T1 | T3 | C | Error Detection Rate | full sample | Month 6 | main | ✓ |  | 58.3 |  |  |  | *** | Table 3, col C3 (Full), row Error Detection Rate (%) |
-| T1 | T4 | C | Error Detection Rate | full sample | Month 6 | main | ✓ |  | 69.7 |  |  |  |  | Table 3, col C4 (Adaptive), row Error Detection Rate (%) |
 | T1 | C |  | AI Over-reliance Index | full sample | Month 6 | reference | ✓ |  | 1.48 |  |  |  |  | Table 3, col C1 (Minimal), row AI Over-reliance Index |
 | T1 | T1 | C | AI Over-reliance Index | full sample | Month 6 | main | ✓ |  | 1.91 |  |  |  |  | Table 3, col C1 (Minimal), row AI Over-reliance Index |
 | T1 | T2 | C | AI Over-reliance Index | full sample | Month 6 | main | ✓ |  | 3.14 |  |  |  | ** | Table 3, col C2 (Balanced), row AI Over-reliance Index |
@@ -617,75 +457,35 @@ Numbers found on the page: 15/15.
 | T1 | T4 | T3 | Productivity Score | full sample | Month 6 | main | ✓ |  | 8.89 |  |  |  |  | Table 3, col C4 (Adaptive), row Productivity (M6) |
 | T1 | T3 |  | Output Quality Rating | full sample | Month 6 | reference | ✓ |  | 8.14 |  |  |  |  | Table 3, col C4 (Adaptive), row Output Quality (M6) |
 | T1 | T4 | T3 | Output Quality Rating | full sample | Month 6 | main | ✓ |  | 8.44 |  |  |  |  | Table 3, col C4 (Adaptive), row Output Quality (M6) |
+| T1 | T3 |  | AI Over-reliance Index | full sample | Month 6 | reference | ✓ |  | 4.87 |  |  |  |  | Table 3, col C4 (Adaptive), row AI Over-reliance Index |
+| T1 | T4 | T3 | AI Over-reliance Index | full sample | Month 6 | main | ✓ |  | 2.31 |  |  |  |  | Table 3, col C4 (Adaptive), row AI Over-reliance Index |
 
-### Checks: 8 failing, 81 warnings
+### Checks: 4 failing, 23 warnings
 
-- **fail** `tasks[0].task_label` quote_not_found: quote not found in the PDF text (p. 1): "core professional tasks in their respective domains (consulting analysis, software development, academic writing)"
-- **fail** `tasks[0].arms[1].ai_role` quote_not_found: quote not found in the PDF text (p. 4): "Baseline human-only performance before experimental intervention"
-- **fail** `tasks[0].arms[6].ai_role` quote_not_found: quote not found in the PDF text (p. 6): "across all conditions"
-- **fail** `tasks[0].arms[6].is_agentic` quote_not_found: quote not found in the PDF text (p. 6): "across all conditions"
 - **fail** `study.sample_size` number_not_in_quote: sample_size = 225 does not appear in its quote
-- **fail** `tasks[0].arms` n_arm_exceeds_sample: sum of n_arm 675 exceeds sample_size 225
-- **fail** `estimates[est_t3_c4_prod]` duplicate_source_cell: 2 estimates cite the same cell (Table 3, row 0, column 5): est_t3_c4_prod, est_c4_c3_prod
-- **fail** `estimates[est_t3_c4_qual]` duplicate_source_cell: 2 estimates cite the same cell (Table 3, row 1, column 5): est_t3_c4_qual, est_c4_c3_qual
-- **warn** `tasks[0].results[15].effect:n_obs` number_on_page_not_in_quote: n_obs = 225 is on the cited page but not in the quote
+- **fail** `estimates[est_E4_1]` duplicate_source_cell: 2 estimates cite the same cell (Table 3, row 0, column 5): est_E4_1, est_E13_1
+- **fail** `estimates[est_E8_1]` duplicate_source_cell: 2 estimates cite the same cell (Table 3, row 1, column 5): est_E8_1, est_E14_1
+- **fail** `estimates[est_E12_1]` duplicate_source_cell: 2 estimates cite the same cell (Table 3, row 5, column 5): est_E12_1, est_E15_1
+- **warn** `tasks[0].results[1].effect:n_obs` number_on_page_not_in_quote: n_obs = 225 is on the cited page but not in the quote
+- **warn** `tasks[0].results[2].effect:n_obs` number_on_page_not_in_quote: n_obs = 225 is on the cited page but not in the quote
+- **warn** `tasks[0].results[3].effect:n_obs` number_on_page_not_in_quote: n_obs = 225 is on the cited page but not in the quote
+- **warn** `tasks[0].results[4].effect:n_obs` number_on_page_not_in_quote: n_obs = 225 is on the cited page but not in the quote
+- **warn** `tasks[0].results[6].effect:n_obs` number_on_page_not_in_quote: n_obs = 225 is on the cited page but not in the quote
+- **warn** `tasks[0].results[7].effect:n_obs` number_on_page_not_in_quote: n_obs = 225 is on the cited page but not in the quote
+- **warn** `tasks[0].results[8].effect:n_obs` number_on_page_not_in_quote: n_obs = 225 is on the cited page but not in the quote
+- **warn** `tasks[0].results[9].effect:n_obs` number_on_page_not_in_quote: n_obs = 225 is on the cited page but not in the quote
+- **warn** `tasks[0].results[11].effect:n_obs` number_on_page_not_in_quote: n_obs = 225 is on the cited page but not in the quote
+- **warn** `tasks[0].results[12].effect:n_obs` number_on_page_not_in_quote: n_obs = 225 is on the cited page but not in the quote
+- **warn** `tasks[0].results[13].effect:n_obs` number_on_page_not_in_quote: n_obs = 225 is on the cited page but not in the quote
+- **warn** `tasks[0].results[14].effect:n_obs` number_on_page_not_in_quote: n_obs = 225 is on the cited page but not in the quote
 - **warn** `tasks[0].results[16].effect:n_obs` number_on_page_not_in_quote: n_obs = 225 is on the cited page but not in the quote
-- **warn** `tasks[0].results[17].effect:n_obs` number_on_page_not_in_quote: n_obs = 225 is on the cited page but not in the quote
 - **warn** `tasks[0].results[18].effect:n_obs` number_on_page_not_in_quote: n_obs = 225 is on the cited page but not in the quote
 - **warn** `tasks[0].results[20].effect:n_obs` number_on_page_not_in_quote: n_obs = 225 is on the cited page but not in the quote
-- **warn** `tasks[0].results[21].effect:n_obs` number_on_page_not_in_quote: n_obs = 225 is on the cited page but not in the quote
-- **warn** `tasks[0].results[22].effect:n_obs` number_on_page_not_in_quote: n_obs = 225 is on the cited page but not in the quote
-- **warn** `tasks[0].results[23].effect:n_obs` number_on_page_not_in_quote: n_obs = 225 is on the cited page but not in the quote
-- **warn** `tasks[0].results[25].effect:n_obs` number_on_page_not_in_quote: n_obs = 225 is on the cited page but not in the quote
-- **warn** `tasks[0].results[26].effect:n_obs` number_on_page_not_in_quote: n_obs = 225 is on the cited page but not in the quote
-- **warn** `tasks[0].results[27].effect:n_obs` number_on_page_not_in_quote: n_obs = 225 is on the cited page but not in the quote
-- **warn** `tasks[0].results[28].effect:n_obs` number_on_page_not_in_quote: n_obs = 225 is on the cited page but not in the quote
-- **warn** `tasks[0].results[30].effect:n_obs` number_on_page_not_in_quote: n_obs = 225 is on the cited page but not in the quote
-- **warn** `tasks[0].results[31].effect:n_obs` number_on_page_not_in_quote: n_obs = 225 is on the cited page but not in the quote
-- **warn** `tasks[0].results[32].effect:n_obs` number_on_page_not_in_quote: n_obs = 225 is on the cited page but not in the quote
-- **warn** `tasks[0].results[33].effect:n_obs` number_on_page_not_in_quote: n_obs = 225 is on the cited page but not in the quote
-- **warn** `tasks[0].results[35].effect:n_obs` number_on_page_not_in_quote: n_obs = 225 is on the cited page but not in the quote
-- **warn** `tasks[0].results[37].effect:n_obs` number_on_page_not_in_quote: n_obs = 225 is on the cited page but not in the quote
-- **warn** `tasks[0].arms` several_baselines: 2 reference arms and rows compared with a non-reference arm: ['T3']
-- **info** `exhibits[Table 2].panels[0].rows[2]` exhibit_row_unreferenced: row “Independent Task Performance (ITP)” of Table 2 carries coefficients but no estimate cites it
-- **info** `exhibits[Table 2].panels[0].rows[4]` exhibit_row_unreferenced: row “Learning Retention Score (LRS)” of Table 2 carries coefficients but no estimate cites it
-- **info** `exhibits[Table 2].panels[0].rows[9]` exhibit_row_unreferenced: row “Skill Drift Index (SDI, composite)” of Table 2 carries coefficients but no estimate cites it
-- **warn** `exhibits[Table 2].panels[0].header[2]` exhibit_column_unreferenced: column “Baseline M” of Table 2 is never cited although the panel is in use
-- **warn** `exhibits[Table 2].panels[0].header[3]` exhibit_column_unreferenced: column “Month 3 M” of Table 2 is never cited although the panel is in use
-- **warn** `exhibits[Table 2].panels[0].header[4]` exhibit_column_unreferenced: column “Month 6 M” of Table 2 is never cited although the panel is in use
-- **warn** `exhibits[Table 2].panels[0].header[6]` exhibit_column_unreferenced: column “SD” of Table 2 is never cited although the panel is in use
-- **warn** `exhibits[Table 2].panels[0].header[7]` exhibit_column_unreferenced: column “ICC” of Table 2 is never cited although the panel is in use
 - **info** `exhibits[Table 3].panels[0].rows[2]` exhibit_row_unreferenced: row “Indep. Task Performance” of Table 3 carries coefficients but no estimate cites it
+- **info** `exhibits[Table 3].panels[0].rows[3]` exhibit_row_unreferenced: row “Error Detection Rate (%)” of Table 3 carries coefficients but no estimate cites it
 - **info** `exhibits[Table 3].panels[0].rows[4]` exhibit_row_unreferenced: row “Learning Retention Score” of Table 3 carries coefficients but no estimate cites it
 - **info** `exhibits[Table 3].panels[0].rows[6]` exhibit_row_unreferenced: row “Skill Drift Index (SDI)” of Table 3 carries coefficients but no estimate cites it
 - **warn** `exhibits[Table 3].panels[0].header[1]` exhibit_column_unreferenced: column “C0 (Control)” of Table 3 is never cited although the panel is in use
 - **warn** `exhibits[Table 3].panels[0].header[6]` exhibit_column_unreferenced: column “F-stat” of Table 3 is never cited although the panel is in use
 - **warn** `exhibits[Table 3].panels[0].header[7]` exhibit_column_unreferenced: column “η²p” of Table 3 is never cited although the panel is in use
 - **warn** `exhibits[Table 3].panels[0].header[8]` exhibit_column_unreferenced: column “Post-hoc Pattern” of Table 3 is never cited although the panel is in use
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O_eff
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O_meta
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C on O_cog
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O_aoi
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O_prod
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O_eff
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O_meta
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O_qual
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O_err
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T1 vs C2 on O_cog
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on O_eff
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on O_meta
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C on O_cog
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C2 on O_aoi
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C2 on O_prod
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C2 on O_eff
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C2 on O_meta
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C2 on O_qual
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C2 on O_err
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T2 vs C2 on O_cog
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T3 vs C on O_eff
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T3 vs C on O_meta
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T3 vs C on O_cog
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T3 vs C2 on O_aoi
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T3 vs C2 on O_prod
-- **info** `estimands[T1]` grid_gap: task T1: no estimand for T3 vs C2 on O_eff
-- …

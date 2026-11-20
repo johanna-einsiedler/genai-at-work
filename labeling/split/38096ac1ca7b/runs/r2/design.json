@@ -8,83 +8,82 @@
   },
   "research_design": {
    "value": "field_rct",
-   "quote": "Microsoft worked with firms across industries to run a large field experiment to measure how access to one of these tools changes work patterns.",
-   "page": 1,
-   "proposed": null,
-   "_check": "page"
-  },
-  "identification_strategy": {
-   "value": "random_assignment",
    "quote": "We worked with firms to randomize access to Copilot and got permission to use several months of anonymized metadata on workers’ behaviors",
    "page": 1,
    "proposed": null,
    "_check": "page"
   },
+  "identification_strategy": {
+   "value": "difference_in_differences",
+   "quote": "This difference-in-differences (DiD) approach uses historical outcome data from before the onset of the experiment",
+   "page": 4,
+   "proposed": null,
+   "_check": "page"
+  },
   "experimental_design": {
    "value": "across_person",
-   "quote": "We worked with 56 firms to randomize the allocation of some of these scarce licenses within a pool of suitable workers",
+   "quote": "randomize the allocation of some of these scarce licenses within a pool of suitable workers",
    "page": 3,
    "_check": "page"
   },
   "unit_of_analysis": {
    "value": "individual",
-   "quote": "Our data comprises weekly outcomes in various Microsoft applications for each worker.",
-   "page": 4,
+   "quote": "we create worker-week level metrics of activity",
+   "page": 1,
    "proposed": null,
    "_check": "page"
   },
   "data_source": {
    "value": [
-    "experimental_data",
-    "ai_usage_data"
+    "private_admin_data"
    ],
-   "quote": "During the experiment, we collected and analyzed millions of M365 usage signals for both the treated and designated control workers.",
+   "quote": "we used product telemetry data that Microsoft already collects to track worker actions",
    "page": 3,
    "proposed": null,
    "_check": "page"
   },
   "period_start_year": {
    "value": 2023,
-   "quote": "We collected data starting on May 5, 2023 until firm-specific experimental end dates.",
+   "quote": "We collected data starting on May 5, 2023",
    "page": 4,
    "_check": "page"
   },
   "period_start_month": 5,
   "period_end_year": {
    "value": 2024,
-   "quote": "Firms entered the experiment throughout late 2023 and early 2024, as shown in Figure 1.",
+   "quote": "The study spanned one year, during which firms moved in and out of the sample.",
    "page": 3,
-   "_check": "other_page"
+   "_check": "page"
   },
   "period_end_month": null,
   "sample_size": {
    "value": 6000,
-   "quote": "The experiment involved over 6,000 workers across multiple industries, occupations, and levels of seniority.",
-   "page": 1,
+   "quote": "randomize the allocation of some of these scarce licenses within a pool of suitable workers, over 6,000 in total",
+   "page": 3,
    "_check": "page"
   },
   "preregistered": {
    "value": "not_stated",
-   "quote": "The experiment involved over 6,000 workers across multiple industries, occupations, and levels of seniority.",
-   "page": 1,
+   "quote": "We estimate the effect of receiving a Copilot license on these outcomes using a model",
+   "page": 4,
    "_check": "page"
   },
   "incentivized": {
    "value": "not_stated",
-   "quote": "Firms maintained the random assignment for at least six months, during which we used product telemetry data that Microsoft already collects",
-   "page": 3,
+   "quote": "We estimate the effect of receiving a Copilot license on these outcomes using a model",
+   "page": 4,
    "_check": "page"
   },
   "focus_topic": {
    "value": "productivity",
-   "quote": "We find consistent evidence that Copilot helped workers complete some core tasks in less time.",
+   "quote": "we find consistent evidence that Copilot helped workers complete some core tasks in less time.",
    "page": 2,
    "proposed": null,
    "_check": "page"
   },
   "focus_topic_secondary": {
    "value": [],
-   "quote": "We find consistent evidence that Copilot helped workers complete some core tasks in less time.",
+   "quote": "we find consistent evidence that Copilot helped workers complete some core tasks in less time.",
    "page": 2,
    "proposed": null,
    "_check": "page"
@@ -93,32 +92,32 @@
    "value": [
     "supply"
    ],
-   "quote": "measure how access to one of these tools changes work patterns.",
-   "page": 1,
+   "quote": "This study provides some of the earliest signals of how use of generative AI is beginning to shape the patterns of work for knowledge workers.",
+   "page": 8,
    "_check": "page"
   },
-  "study_notes": "The study estimates intent-to-treat (licensees) and treatment-on-the-treated (active users) effects using an IV approach on worker-level telemetry data.",
+  "study_notes": "The experiment evaluated workers across multiple industries during the early rollout of M365 Copilot, using usage signals tracked via Microsoft telemetry.",
   "confidence": {
    "design": {
     "level": "high",
-    "notes": "The experimental design and setup are clearly stated."
+    "notes": "Clear field RCT using a difference-in-differences approach to analyze individual-level telemetry data."
    }
   }
  },
  "tasks": [
   {
    "task_id": "T1",
-   "task_name": "M365 Copilot Field Experiment",
+   "task_name": "Workers' weekly behaviors in Outlook, Teams, and Office",
    "task_label": {
     "value": "other",
-    "quote": "track worker actions around sending and reading emails, attending meetings, and creating documents.",
-    "page": 3,
-    "proposed": "general office work",
+    "quote": "metrics of activity around sending and reading emails, attending meetings, and creating, reading, and editing documents.",
+    "page": 1,
+    "proposed": "general knowledge work",
     "_check": "page"
    },
    "soc_major_group": {
     "value": "not_applicable",
-    "quote": "The experiment involved over 6,000 workers across multiple industries, occupations, and levels of seniority.",
+    "quote": "across multiple industries, occupations, and levels of seniority",
     "page": 1,
     "_check": "page"
    },
@@ -130,68 +129,69 @@
    },
    "task_embodiment": {
     "value": "remote",
-    "quote": "track key metrics in email, document editing, and meeting workflows.",
-    "page": 3,
+    "quote": "activity around sending and reading emails, attending meetings, and creating, reading, and editing documents",
+    "page": 1,
     "_check": "page"
    },
    "knowledge_education": {
-    "value": "Workers were existing employees performing their regular jobs, requiring the standard professional knowledge for their varied roles.",
+    "value": "Workers across multiple industries, occupations, and levels of seniority who spend significant portions of their workday interacting with M365 products.",
     "quote": "All participating workers already spent significant portions of their workday interacting with various M365 products.",
     "page": 1,
     "_check": "page"
    },
    "goal_path_specification": {
-    "value": "Workers performed their regular unstructured daily workflows across M365 applications, balancing email, document creation, and meetings as required by their positions.",
-    "quote": "most jobs contain a mix of tasks that may or may not benefit from the use of generative AI and workers may not use generative AI tools for all tasks",
-    "page": 2,
+    "value": "Workers perform their daily knowledge work without a single specific route, deciding how to allocate time across emails, documents, and meetings.",
+    "quote": "so our focus is on how workers allocate their time and interact with each other rather than on the quality of their work",
+    "page": 3,
     "_check": "page"
    },
    "interdependence": {
-    "value": "Work involved interacting with colleagues through emails, shared documents, and meetings over time in a natural corporate environment.",
-    "quote": "workers’ behaviors in Outlook, Teams, and Office, both before and after access to Copilot.",
-    "page": 1,
-    "_check": "page"
+    "value": "Workers operate within a firm, interacting via meetings, emails, and co-editing documents with their colleagues.",
+    "quote": "read others’ documents more frequently",
+    "page": 2,
+    "model_quote": "reading others’ documents more frequently",
+    "_check": "snapped"
    },
    "resources_context": {
-    "value": "Workers utilized Microsoft 365 applications, including Word, PowerPoint, Outlook, and Teams in their real workplace environments.",
-    "quote": "integrates generative AI into components of Microsoft’s M365 suite (including Word, PowerPoint, Outlook, and Teams).",
+    "value": "Workers have access to Microsoft 365 applications, company documents, and communication with colleagues.",
+    "quote": "interacting with various M365 products.",
     "page": 1,
     "_check": "page"
    },
-   "task_notes": "Observational metrics taken from Microsoft 365 product telemetry of natural work activities.",
+   "task_notes": "Observational metrics taken from Microsoft telemetry data covering various digital workflows.",
    "arms": [
     {
      "arm_id": "C",
-     "arm_label": "Control",
+     "arm_label": "Control Group",
      "is_baseline": true,
      "control_type": {
       "value": "no_ai_concurrent",
-      "quote": "During the experiment, we collected and analyzed millions of M365 usage signals for both the treated and designated control workers.",
+      "quote": "we collected and analyzed millions of M365 usage signals for both the treated and designated control workers.",
       "page": 3,
       "proposed": null
      },
      "sample_population": {
       "value": "designated control workers",
-      "quote": "During the experiment, we collected and analyzed millions of M365 usage signals for both the treated and designated control workers.",
+      "quote": "designated control workers",
       "page": 3,
       "_check": "page"
      },
      "sample_population_type": {
       "value": "professionals_in_domain",
-      "quote": "The experiment includes workers from many countries, with the majority based in the United States or Europe.",
-      "page": 3,
+      "quote": "All participating workers already spent significant portions of their workday",
+      "page": 1,
       "proposed": null,
       "_check": "page"
      },
      "sample_expertise": {
       "value": "expert",
-      "quote": "The experiment includes workers from many countries, with the majority based in the United States or Europe.",
-      "page": 3,
+      "quote": "All participating workers already spent significant portions of their workday",
+      "page": 1,
       "_check": "page"
      },
      "sample_representativeness": {
       "value": "non_representative_sample",
-      "quote": "We worked with 56 firms to randomize the allocation",
+      "quote": "Only very large, mainly multi-national firms were invited to participate the experiment.",
       "page": 3,
       "_check": "page"
      },
@@ -206,50 +206,50 @@
      },
      "n_arm": {
       "value": null,
-      "quote": "The experiment involved over 6,000 workers across multiple industries",
-      "page": 1
-     },
-     "arm_description": {
-      "value": "Workers designated as control who did not receive a Copilot license during the experimental period.",
-      "quote": "for both the treated and designated control workers.",
+      "quote": "over 6,000 in total",
       "page": 3
      },
-     "arm_notes": "No arm-specific sample size reported, only total over 6000.",
+     "arm_description": {
+      "value": "Designated control workers who did not have access to Copilot because of the experimental design.",
+      "quote": "relative to workers who look similar to these regular users but did not have access to Copilot because of the experimental design.",
+      "page": 1
+     },
+     "arm_notes": null,
      "ai_model": {
       "value": null,
-      "quote": "for both the treated and designated control workers.",
-      "page": 3,
+      "quote": "relative to workers who look similar to these regular users but did not have access to Copilot",
+      "page": 1,
       "_check": "page"
      },
      "ai_role": {
       "value": "none",
-      "quote": "for both the treated and designated control workers.",
-      "page": 3,
+      "quote": "relative to workers who look similar to these regular users but did not have access to Copilot",
+      "page": 1,
       "proposed": null,
       "_check": "page"
      },
      "is_agentic": {
       "value": null,
-      "quote": "for both the treated and designated control workers.",
-      "page": 3,
+      "quote": "relative to workers who look similar to these regular users but did not have access to Copilot",
+      "page": 1,
       "_check": "page"
      },
      "ai_measure": {
       "value": null,
-      "quote": "for both the treated and designated control workers.",
-      "page": 3,
+      "quote": "relative to workers who look similar to these regular users but did not have access to Copilot",
+      "page": 1,
       "_check": "page"
      },
      "confidence": {
       "arm": {
        "level": "high",
-       "notes": "Control arm clearly defined as part of the randomized field experiment."
+       "notes": "Clear concurrent control group definition."
       }
      }
     },
     {
      "arm_id": "T1",
-     "arm_label": "Copilot License Effect",
+     "arm_label": "Copilot Licensees",
      "is_baseline": false,
      "control_type": {
       "value": null,
@@ -258,27 +258,27 @@
       "proposed": null
      },
      "sample_population": {
-      "value": "Workers allocated a Copilot license",
+      "value": "workers in the experiment who were randomly allocated a Copilot license",
       "quote": "workers in the experiment who were randomly allocated a Copilot license",
       "page": 3,
       "_check": "page"
      },
      "sample_population_type": {
       "value": "professionals_in_domain",
-      "quote": "The experiment includes workers from many countries, with the majority based in the United States or Europe.",
-      "page": 3,
+      "quote": "All participating workers already spent significant portions of their workday",
+      "page": 1,
       "proposed": null,
       "_check": "page"
      },
      "sample_expertise": {
       "value": "expert",
-      "quote": "The experiment includes workers from many countries, with the majority based in the United States or Europe.",
-      "page": 3,
+      "quote": "All participating workers already spent significant portions of their workday",
+      "page": 1,
       "_check": "page"
      },
      "sample_representativeness": {
       "value": "non_representative_sample",
-      "quote": "We worked with 56 firms to randomize the allocation",
+      "quote": "Only very large, mainly multi-national firms were invited to participate the experiment.",
       "page": 3,
       "_check": "page"
      },
@@ -293,44 +293,44 @@
      },
      "n_arm": {
       "value": null,
-      "quote": "The experiment involved over 6,000 workers across multiple industries",
-      "page": 1
-     },
-     "arm_description": {
-      "value": "Workers who were randomly assigned a Copilot license, used for the intent-to-treat estimate.",
-      "quote": "randomly allocated a Copilot license",
+      "quote": "over 6,000 in total",
       "page": 3
      },
-     "arm_notes": "Intent-to-treat (ITT) group encompassing all users given a license regardless of usage.",
+     "arm_description": {
+      "value": "Workers who were randomly allocated a Copilot license, measuring the intent-to-treat effect.",
+      "quote": "The first effect measures the average impact of having access to Copilot, including the behavior of workers who had access but did not use it regularly.",
+      "page": 1
+     },
+     "arm_notes": null,
      "ai_model": {
       "value": "M365 Copilot",
-      "quote": "M365 Copilot (Copilot), a multi-part generative AI tool that integrates generative AI into components of Microsoft’s M365 suite",
+      "quote": "Microsoft’s M365 Copilot (Copilot), a multi-part generative AI tool",
       "page": 1,
       "_check": "page"
      },
      "ai_role": {
       "value": "open_ended_assistance",
-      "quote": "help workers digest information by summarizing emails, meetings, or documents, create new content by drafting",
+      "quote": "M365 Copilot is designed as a general purpose tool to help workers digest information",
       "page": 1,
       "proposed": null,
       "_check": "page"
      },
      "is_agentic": {
       "value": false,
-      "quote": "help workers digest information by summarizing emails, meetings, or documents, create new content by drafting",
+      "quote": "designed as a general purpose tool to help workers digest information by summarizing emails, meetings, or documents, create new content",
       "page": 1,
       "_check": "page"
      },
      "ai_measure": {
       "value": "experimental_access",
-      "quote": "randomize access to Copilot",
+      "quote": "having access to Copilot, including the behavior of workers who had access but did not use it regularly.",
       "page": 1,
       "_check": "page"
      },
      "confidence": {
       "arm": {
        "level": "high",
-       "notes": "Treatment arm for ITT explicitly defined."
+       "notes": "Intent-to-treat arm clearly specified as those with experimental access."
       }
      }
     },
@@ -340,32 +340,32 @@
      "is_baseline": false,
      "control_type": {
       "value": null,
-      "quote": "people who actually use Copilot (Copilot users), instead of just those who received a license",
+      "quote": "people who actually use Copilot",
       "page": 4,
       "proposed": null
      },
      "sample_population": {
-      "value": "Copilot users",
+      "value": "people who actually use Copilot",
       "quote": "people who actually use Copilot (Copilot users), instead of just those who received a license",
       "page": 4,
       "_check": "page"
      },
      "sample_population_type": {
       "value": "professionals_in_domain",
-      "quote": "The experiment includes workers from many countries, with the majority based in the United States or Europe.",
-      "page": 3,
+      "quote": "All participating workers already spent significant portions of their workday",
+      "page": 1,
       "proposed": null,
       "_check": "page"
      },
      "sample_expertise": {
       "value": "expert",
-      "quote": "The experiment includes workers from many countries, with the majority based in the United States or Europe.",
-      "page": 3,
+      "quote": "All participating workers already spent significant portions of their workday",
+      "page": 1,
       "_check": "page"
      },
      "sample_representativeness": {
       "value": "non_representative_sample",
-      "quote": "We worked with 56 firms to randomize the allocation",
+      "quote": "Only very large, mainly multi-national firms were invited to participate the experiment.",
       "page": 3,
       "_check": "page"
      },
@@ -380,44 +380,44 @@
      },
      "n_arm": {
       "value": null,
-      "quote": "The experiment involved over 6,000 workers across multiple industries",
-      "page": 1
+      "quote": "over 6,000 in total",
+      "page": 3
      },
      "arm_description": {
-      "value": "Workers who received a Copilot license and actively used the generative AI tool for their weekly work, estimated via an instrumental variable design.",
-      "quote": "people who actually use Copilot (Copilot users), instead of just those who received a license (licensees).",
-      "page": 4
+      "value": "Workers who integrated this generative AI tool into their weekly work (treatment-on-the-treated).",
+      "quote": "The second captures the impact of Copilot for the early adopters who integrated this generative AI tool into their weekly work",
+      "page": 1
      },
-     "arm_notes": "Treatment-on-the-treated (TOT) subset.",
+     "arm_notes": null,
      "ai_model": {
       "value": "M365 Copilot",
-      "quote": "M365 Copilot (Copilot), a multi-part generative AI tool that integrates generative AI into components of Microsoft’s M365 suite",
+      "quote": "Microsoft’s M365 Copilot (Copilot), a multi-part generative AI tool",
       "page": 1,
       "_check": "page"
      },
      "ai_role": {
       "value": "open_ended_assistance",
-      "quote": "help workers digest information by summarizing emails, meetings, or documents, create new content by drafting",
+      "quote": "M365 Copilot is designed as a general purpose tool to help workers digest information",
       "page": 1,
       "proposed": null,
       "_check": "page"
      },
      "is_agentic": {
       "value": false,
-      "quote": "help workers digest information by summarizing emails, meetings, or documents, create new content by drafting",
+      "quote": "designed as a general purpose tool to help workers digest information by summarizing emails, meetings, or documents, create new content",
       "page": 1,
       "_check": "page"
      },
      "ai_measure": {
-      "value": "observed_usage",
-      "quote": "estimate the effect of a Copilot license on people who actually use Copilot",
+      "value": "experimental_access",
+      "quote": "effect of giving someone a Copilot license, including the chance that they do not use it",
       "page": 4,
       "_check": "page"
      },
      "confidence": {
       "arm": {
        "level": "high",
-       "notes": "Treatment arm for TOT explicitly defined."
+       "notes": "Treatment-on-the-treated evaluated via instrumental variable where experimental access acts as the instrument."
       }
      }
     }
@@ -425,11 +425,11 @@
    "confidence": {
     "task": {
      "level": "high",
-     "notes": "Task spans general office workflows, which is clearly described."
+     "notes": "Task and context are well defined as everyday digital workflow behaviors."
     },
     "complexity": {
      "level": "high",
-     "notes": "Complexity captures naturalistic office work conditions described in text."
+     "notes": "Tasks span general unstructured knowledge work involving professional capacities without specific fixed paths."
     }
    }
   }
