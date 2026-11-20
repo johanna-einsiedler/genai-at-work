@@ -70,8 +70,14 @@ export function buildModel(release, tables, studies) {
   for (const o of outcomes.rows) outcomeBy.set(`${o.rec.id}|${o.get("outcome_id")}`, o);
   for (const r of results.rows) if (roleOf(r) === "reference")
     refBy.set(key(r.rec.id, r.get("task_id"), r.get("arm"), r.get("outcome"), r.get("subgroup"), r.get("horizon")), r);
+  // arms in which no person did the work (participant type or control type ai_alone): every row with such an arm on either side
+  // is left out — the analysis compares people working with the AI against people working without it (the user, 20 Nov 2026;
+  // scripts/dashboard/check.py ai_alone_keys)
+  const aiAlone = new Set(arms.rows.filter((a) => code(a.get("sample_population_type")) === "ai_alone" || code(a.get("control_type")) === "ai_alone")
+    .map((a) => `${a.rec.id}|${a.get("arm_id")}`));
+  const kept = results.rows.filter((r) => !aiAlone.has(`${r.rec.id}|${r.get("arm")}`) && !aiAlone.has(`${r.rec.id}|${r.get("vs_arm")}`));
 
-  const rows = results.rows.map((r) => {
+  const rows = kept.map((r) => {
     const role = roleOf(r);
     const arm = armBy.get(`${r.rec.id}|${r.get("arm")}`), vs = armBy.get(`${r.rec.id}|${r.get("vs_arm")}`);
     const ref = role === "reference" ? null : refBy.get(key(r.rec.id, r.get("task_id"), r.get("vs_arm"), r.get("outcome"), r.get("subgroup"), r.get("horizon"))) || null;
@@ -131,7 +137,8 @@ export function buildModel(release, tables, studies) {
     const rid = (studies && studies.studies) ? Object.keys(studies.studies).find((k) => (studies.studies[k].title || "") === p.title) : null;
     p.rid = rid; p.fields = rid ? studies.studies[rid].fields : {}; p.authors = rid ? (studies.studies[rid].authors || []) : [];
   }
-  return { rows, papers: [...papers.values()].sort((a, b) => (a.year || 0) - (b.year || 0) || a.study.localeCompare(b.study)), armBy, outcomeBy };
+  return { rows, papers: [...papers.values()].sort((a, b) => (a.year || 0) - (b.year || 0) || a.study.localeCompare(b.study)), armBy, outcomeBy,
+    aiAloneLeftOut: results.rows.length - kept.length, aiAloneArms: aiAlone.size };
 }
 
 export function counts(model) {

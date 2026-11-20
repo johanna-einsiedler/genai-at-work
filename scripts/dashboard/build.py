@@ -65,6 +65,39 @@ def ensure_dataset(c, schema_id):
     return ds, "created"
 
 
+REVIEW_ONLY = ("claims", "exhibits", "exhibit_cells", "flags", "routed", "route_reasons", "triage_score")
+
+
+def dashboard_payload(js):
+    """The import file as the dashboard's dataset takes it: without the review fields of the extraction contract v20
+    (validation_imports.pilot_fields), which the dashboard's preset does not declare, their evidence rows and the exhibit items
+    added for them. The file itself keeps them for the coders' project; dropping them here keeps the largest papers under the
+    engine's 1 MB form part (9a7a19a1d253: 1,081 KB folded, about 850 KB without them)."""
+    import re
+    o = json.loads(js.read_text(encoding="utf-8")); pm = o["paper_metadata"]
+    for k in REVIEW_ONLY:
+        pm.pop(k, None)
+    added = {str(it.get("n")) for it in pm.get("evidence_items") or [] if sorted(it.get("bears_on") or []) == ["exhibit_cells", "exhibits"]}
+    pm["evidence_items"] = [it for it in pm.get("evidence_items") or [] if str(it.get("n")) not in added]
+    drop = re.compile(r"^paper_metadata\.(claims|exhibits|exhibit_cells|flags)\[|\.(treatment|composite_of|task_description)$")
+    rows = []
+    for e in o.get("evidence") or []:
+        m = re.match(r"item (\d+) ", e.get("source") or "")
+        if m and m.group(1) in added and "paper_metadata.evidence_items" in (e["field"] if isinstance(e["field"], list) else [e["field"]]):
+            continue
+        fields = [f for f in (e["field"] if isinstance(e["field"], list) else [e["field"]]) if not drop.search(f or "")]
+        if fields:
+            rows.append(dict(e, field=fields if len(fields) > 1 else fields[0]))
+    o["evidence"] = rows
+    for t in o.get("tasks") or []:
+        t.pop("task_description", None)
+        for a in t.get("arms") or []:
+            a.pop("treatment", None)
+        for x in t.get("outcomes") or []:
+            x.pop("composite_of", None)
+    return json.dumps(o, ensure_ascii=False, separators=(",", ":"))
+
+
 def import_papers(c, ds, schema_id, folder, ids, force):
     have = {d.get("filename"): d.get("document_id") or d.get("id") or d.get("doc_id")
             for d in c.get("/api/documents", params={"dataset": ds, "limit": 5000}).json()["documents"]}
@@ -82,7 +115,7 @@ def import_papers(c, ds, schema_id, folder, ids, force):
             if r.status_code != 200:
                 print(f"  ✗ {rid}: could not remove the old copy ({r.status_code} {r.text[:120]})")
                 continue
-        data = {"result": js.read_text(encoding="utf-8"), "schema_id": schema_id, "dataset_id": ds,
+        data = {"result": dashboard_payload(js), "schema_id": schema_id, "dataset_id": ds,
                 "produced_by": "gemini-3.1-pro-preview · four-pass extraction (scripts/extraction/split.py), unverified"}
         try:
             r = c.post("/api/ingest-pdf", data=data, files={"pdf": (pdf.name, pdf.read_bytes(), "application/pdf")})
@@ -149,9 +182,9 @@ def studies_sidecar(folder, ids, out):
         date = (pool.get(rid) or {}).get("date") or ""                    # publication month, for the papers-over-time chart
         quotes = {}
         for e in d.get("evidence") or []:
-            f = e.get("field") or ""
-            if f.startswith("paper_metadata.") and f.count(".") == 1 and f[15:] not in quotes:
-                quotes[f[15:]] = {"quote": e.get("snippet"), "page": e.get("page")}
+            for f in (e.get("field") if isinstance(e.get("field"), list) else [e.get("field") or ""]):   # a folded row names several fields
+                if f.startswith("paper_metadata.") and f.count(".") == 1 and f[15:] not in quotes:
+                    quotes[f[15:]] = {"quote": e.get("snippet"), "page": e.get("page")}
         rows[rid] = {"title": meta.get("title"), "doi": meta.get("doi"), "year": meta.get("year"), "journal": meta.get("journal"),
                      "authors": meta.get("authors") or [], "date": date[:10] or None,
                      "fields": {f: {"value": meta.get(f), **quotes.get(f, {})} for f in STUDY_FIELDS if f in meta}}

@@ -897,11 +897,28 @@ def metalens_spec(preset_path):
         return None, None
 
 
+def fold_evidence(rows):
+    """One evidence row per quote: rows with the same snippet, page and source become one row whose `field` lists every path it
+    supports. The engine stores one span per path either way (paperlens/ingest.py _fields_of; the validator reads a list as one
+    quote reused for several values), so nothing changes after ingest; the file shrinks by about four fifths (a result row's
+    quote was repeated once per field it backs), which keeps the largest papers under the engine's 1 MB form part."""
+    out, at = [], {}
+    for e in rows:
+        k = (e.get("snippet"), e.get("page"), e.get("source"))
+        if k not in at:
+            at[k] = len(out); out.append(dict(e)); continue
+        f = out[at[k]]["field"]; fl = f if isinstance(f, list) else [f]
+        if e.get("field") not in fl:
+            out[at[k]]["field"] = fl + [e.get("field")]
+    return out
+
+
 def write_import_file(out_dir, rid, obj, spec=None, PS=None):
     """One import file and its PDF: the Metalens validator's issues printed (missing_confidence ignored), NUL bytes from the PDF
     text stripped (the engine's database refuses them), compact JSON when over the engine's 1 MB form part. Returns the
     number of validator issues."""
     n = 0
+    obj["evidence"] = fold_evidence(obj.get("evidence") or [])
     if PS and spec:
         problems = [x for x in PS.validate_result(obj, spec) if x.get("code") not in ("missing_confidence",)]
         n = len(problems)
