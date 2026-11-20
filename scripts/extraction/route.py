@@ -30,7 +30,7 @@ if __package__ in (None, ""):
     __package__ = "scripts.extraction"
 
 from .checks import value_of  # noqa: E402
-from .same_study import DUPLICATES  # noqa: E402
+from .same_study import OUT_OF_ANALYSIS as DUPLICATES  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 SPLIT = ROOT / "labeling" / "split"

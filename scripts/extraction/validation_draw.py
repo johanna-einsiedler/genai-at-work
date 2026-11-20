@@ -29,7 +29,7 @@ COLS = ["record_id", "workflow", "coders", "batch", "seed", "title"]
 SEED = "validation-draw"
 
 
-from .same_study import DUPLICATES as SAME_PAPER   # other reports of a study included under another id (scripts/extraction/same_study.py)
+from .same_study import OUT_OF_ANALYSIS as SAME_PAPER   # other reports of an included study, and papers excluded on review (same_study.py)
 
 
 def included():
