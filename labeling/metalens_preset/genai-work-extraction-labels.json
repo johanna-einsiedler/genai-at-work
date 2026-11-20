@@ -5,7 +5,7 @@
   "meta": {
     "title": "GenAI at work — data extraction (Work experiments) — labels",
     "tagline": "Study variables, tasks, arms and one result row per arm, measure, subgroup and horizon, every number with its quote and page.",
-    "description": "The labels workflow of the validation: the coder decides the three screening criteria and builds the paper's record from the evidence alone (study design, the tasks with their arms and outcomes, the labels of each), without the model's values, then matches the model's list of estimands to their own units. Two coders per paper, independently. Taxonomy schema b5ed1ca67c; codebook in labeling/codebook.md.",
+    "description": "The labels workflow of the validation: the coder decides the three screening criteria and builds the paper's record from the evidence alone (study design, the tasks with their arms and outcomes, the labels of each), without the model's values, then matches the model's list of estimands to their own units. Two coders per paper, independently. Taxonomy schema 9c7787dd92; codebook in labeling/codebook.md.",
     "mode": "import",
     "hidden": false,
     "brands": [
@@ -150,6 +150,11 @@
             "value": "descriptive",
             "label": "Descriptive",
             "help": "describes AI use or outcomes without a treatment or exposure comparison"
+          },
+          {
+            "value": "quasi_experiment",
+            "label": "Quasi-experiment",
+            "help": "the researchers assign the AI condition without randomisation: to intact groups (classes, cohorts, teams, sites) or to periods (the same people first without, then with the AI, in a fixed order); not an external event (natural experiment) and not self-chosen use (observational)"
           }
         ],
         "allow_other": true,
@@ -1420,6 +1425,11 @@
                 "value": "professionals_out_of_domain",
                 "label": "Professionals, out-of-domain",
                 "help": "Professionals doing a task outside their field"
+              },
+              {
+                "value": "ai_alone",
+                "label": "AI alone, no human participants",
+                "help": "no person did the work in this arm: the AI's own output was scored (an AI-only condition, simulated personas, synthetic agents); n_arm null. Every arm whose control type is ai_alone takes it. Arms coded ai_alone are left out of the with-versus-without-AI analysis, which compares people working with the AI against people working without it"
               },
               {
                 "value": "recipients",

@@ -38,7 +38,7 @@ if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
     __package__ = "scripts.analysis"
 
-from ..dashboard.check import FULL, NOT_RATIO, code, num, role_of, table  # noqa: E402
+from ..dashboard.check import FULL, NOT_RATIO, ai_alone_keys, code, num, role_of, table  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 DATA = ROOT / "dashboard" / "data"
@@ -58,6 +58,8 @@ def headline_sidecar(folder):
 
 def rows_of(folder):
     _, results = table(folder, "results")
+    alone = ai_alone_keys(folder)                               # no person did the work on one side: outside the analysis (the user, 20 Nov 2026)
+    results = [r for r in results if (r["rec"], r["get"]("arm")) not in alone and (r["rec"], r["get"]("vs_arm")) not in alone]
     sidecar = headline_sidecar(folder)
     key = lambda r, arm: (r["rec"], r["get"]("task_id"), arm, r["get"]("outcome"), r["get"]("subgroup") or "", r["get"]("horizon") or "")
     refs = {key(r, r["get"]("arm")): r for r in results if role_of(r) == "reference"}

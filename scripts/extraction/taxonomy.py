@@ -41,6 +41,7 @@ from ..paths import LABELING as EXTRACTION, ROOT  # noqa: E402
 TAX = EXTRACTION / "taxonomy"
 BASE = TAX / "base.csv"
 AMENDMENTS = TAX / "amendments.jsonl"
+MAPPING = TAX / "mapping.csv"                 # proposed free terms -> codes (taxonomy_update.py --accept, or the user's amendments)
 SHEET_CSV = ROOT / "variable_taxonomy - taxonomy.csv"
 IWA_FILE = EXTRACTION / "onet_iwa.csv"
 
@@ -1059,6 +1060,41 @@ def iwa_list(path=IWA_FILE):
 
 def iwa_ids(path=IWA_FILE):
     return {r["iwa_id"] for r in iwa_list(path)}
+
+
+def _val(c):
+    return c.get("value") if isinstance(c, dict) else c
+
+
+def term_mapping():
+    """{(field, normalised term): code} from labeling/taxonomy/mapping.csv: the free terms proposed for `other` that an accepted
+    amendment folded into a code."""
+    if "mapping" not in _CACHE:
+        out = {}
+        if MAPPING.exists():
+            with MAPPING.open(encoding="utf-8") as f:
+                for r in csv.DictReader(f):
+                    out[(r["field"], " ".join(str(r["term"]).split()).lower())] = r["code"]
+        _CACHE["mapping"] = out
+    return _CACHE["mapping"]
+
+
+def mapped(field, cell):
+    """A cell's code with the term mapping applied: `other` with a proposed term the mapping knows becomes that code; anything else
+    is the cell's value as stored."""
+    v = _val(cell)
+    term = (cell.get("proposed") or "").strip() if isinstance(cell, dict) else ""
+    if v == "other" and term:
+        return term_mapping().get((field, " ".join(term.split()).lower()), v)
+    return v
+
+
+def ai_alone_arm(arm):
+    """An arm in which no person did the work (the user, 20 Nov 2026): its participant type is ai_alone (the code or a mapped
+    term), or its control type is ai_alone (the AI's own output as the reference). Such arms are left out of the
+    with-versus-without-AI analysis: the headline rule, the dashboard and the pooled estimates compare people working with the AI
+    against people working without it."""
+    return _val(arm.get("control_type")) == "ai_alone" or mapped("sample_population_type", arm.get("sample_population_type")) == "ai_alone"
 
 
 def schema_hash():

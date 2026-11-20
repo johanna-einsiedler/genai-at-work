@@ -225,9 +225,10 @@ def write_preset():
             spec_out = bundled
         else:
             raise SystemExit(f"{BUNDLED_PRESET} is {bundled.get('id')} v{bundled.get('version')}: not the extraction contract v{PRESET_VERSION} or later")
-    else:
-        raise SystemExit(f"no bundled {PRESET_ID}.json under METALENS_SRC={METALENS_SRC} (a checkout of Metalens main after PR #78); the copy in "
-                         f"{PRESET_FILE.relative_to(ROOT)} stays as it is")
+    else:                                                       # a checkout without it: keep the project's copy, build the variants
+        print(f"   no bundled {PRESET_ID}.json under METALENS_SRC={METALENS_SRC} (a checkout of Metalens main after PR #78): "
+              f"{PRESET_FILE.relative_to(ROOT)} stays as it is")
+        spec_out = json.loads(PRESET_FILE.read_text(encoding="utf-8"))
     prompt_md = S.PROMPT_FILE.read_text(encoding="utf-8") if S.PROMPT_FILE.exists() else S.system_prompt()
     note = "<!-- the extraction runs outside Metalens (scripts/extraction/extract.py); this is its prompt, for reading -->\n\n"
     (PRESET_DIR / f"{PRESET_ID}.prompt.md").write_text(note + prompt_md, encoding="utf-8")
@@ -396,7 +397,8 @@ def _other(cell, v):
     val = value_of(cell)
     term = (cell.get("proposed") or "").strip() if isinstance(cell, dict) else ""
     if v["open"] and term and v["type"] == "enum" and val == "other":
-        return "other: " + term
+        code = T.mapped(v["field"], cell)                     # a term an accepted amendment folded into a code (taxonomy/mapping.csv)
+        return code if code != "other" else "other: " + term
     if v["open"] and term and v["type"] == "multi" and isinstance(val, list) and "other" in val:
         return [term if x == "other" else x for x in val]
     return val
@@ -814,6 +816,8 @@ def import_file(m, e, pages, summary=None, blind=False, evidence_only=False, spl
             d = a.get("arm_description")
             if isinstance(d, dict):
                 ev_items(d.get("items"), aat, fallback=d)
+            if T.ai_alone_arm(a):                                  # no person did the work: one participant code (the user, 20 Nov 2026)
+                row["sample_population_type"] = "ai_alone"
             row["confidence"] = _conf(a)
             _with_runs(row, a, "arm_notes")
             arms.append(row)
@@ -1006,7 +1010,8 @@ def main() -> int:
     if a.preset:
         spec = write_preset()
         n = len(spec["paper"]["fields"]) + len(spec["entries"]["fields"]) + sum(len(c["fields"]) for c in spec["entries"]["children"])
-        print(f"preset {PRESET_ID} v{spec.get('version')} ({n} fields, taxonomy schema {T.schema_hash()}; copied from {bundled_preset()}) -> {PRESET_FILE.relative_to(ROOT)} and .prompt.md")
+        print(f"preset {PRESET_ID} v{spec.get('version')} ({n} fields, taxonomy schema {T.schema_hash()}; "
+              f"{'copied from ' + str(bundled_preset()) if bundled_preset().exists() else 'the project copy kept'}) -> {PRESET_FILE.relative_to(ROOT)} and .prompt.md")
         try:
             sys.path.insert(0, METALENS_SRC)
             from paperlens import preset_spec as PS  # type: ignore

@@ -43,6 +43,14 @@ def code(v):
     return re.sub(r"^other:\s*", "", str(v)).strip() if v not in (None, "") else ""
 
 
+def ai_alone_keys(folder):
+    """{(record, arm_id)} of the release's arms in which no person did the work (participant type ai_alone, or control type ai_alone):
+    every result row with such an arm on either side is left out of the analysis (the user, 20 Nov 2026; js/derive.js aiAlone)."""
+    _, arms = table(folder, "arms")
+    return {(a["rec"], a["get"]("arm_id")) for a in arms
+            if code(a["get"]("sample_population_type")) == "ai_alone" or code(a["get"]("control_type")) == "ai_alone"}
+
+
 def role_of(r):
     if r["get"]("vs_arm") in (None, ""):
         return "reference"
@@ -60,6 +68,10 @@ def main() -> int:
     meta = json.loads((folder / "release.json").read_text(encoding="utf-8"))
     print(f"{folder.name}: {meta.get('n_papers')} papers, units {[(u['id'], u.get('n_rows')) for u in meta['units']]}, {(meta.get('credibility') or {}).get('label')}")
     _, results = table(folder, "results")
+    alone = ai_alone_keys(folder)
+    n_all = len(results)
+    results = [r for r in results if (r["rec"], r["get"]("arm")) not in alone and (r["rec"], r["get"]("vs_arm")) not in alone]
+    print(f"left out, an AI-alone arm on either side: {n_all - len(results)} rows ({len(alone)} arms)")
     ev = json.loads((folder / "evidence.json").read_text(encoding="utf-8"))
     cells = ev.get("cells", {}).get("results", {})
     key = lambda r, arm: (r["rec"], r["get"]("task_id"), arm, r["get"]("outcome"), r["get"]("subgroup") or "", r["get"]("horizon") or "")

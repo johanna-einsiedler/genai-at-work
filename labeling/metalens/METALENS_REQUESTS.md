@@ -1,6 +1,6 @@
 # Metalens changes the validation presets need (18 Nov 2026)
 
-§1–§4 were implemented in PR #64 (stage-sections-stacked) and §5 in PR #65 (`row-click-opens-passage`), both merged 18 Nov 2026; §7 and §8 are implemented in PR #66 (`stacked-inline-headings`, opened 18 Nov 2026, not yet merged — after the merge the judgment preset gets the `inline` groups of §7); §6 is open (the user's second look, 18 Nov 2026). The three presets are becoming a Metalens workflow (one workflow dataset per study, coders added by email instead of one dataset per coder): PR #67 brings coders, PR #68 (stacked on it) bundles the presets, declares the `genai-work` workflow and adds a seeder mode (19 Nov 2026, both open). Later on 19 Nov 2026 (Plan R, PRs #70–#77 merged or open, #78 `retire-presets`): the three presets became review TEMPLATES over the one extraction record (`paperlens/templates/genai-work-{judgment,check,routed}.json`; per-unit questions answered into the coder's coding), `genai-work` v4 runs them as three review tasks of one PROJECT, and the three validation presets are retired from the bundle (#78). The seeder seeds the project from `papers: {extraction: …}` and sets a task's coders from `tasks` (the manifest here: `review_judgment` → 1 coder for the solo pilot).
+§1–§4 were implemented in PR #64 (stage-sections-stacked) and §5 in PR #65 (`row-click-opens-passage`), both merged 18 Nov 2026; §7 and §8 are implemented in PR #66 (`stacked-inline-headings`, opened 18 Nov 2026, not yet merged — after the merge the judgment preset gets the `inline` groups of §7); §6 is open (the user's second look, 18 Nov 2026). The three presets are becoming a Metalens workflow (one workflow dataset per study, coders added by email instead of one dataset per coder): PR #67 brings coders, PR #68 (stacked on it) bundles the presets, declares the `genai-work` workflow and adds a seeder mode (19 Nov 2026, both open). Later on 19 Nov 2026 (Plan R, PRs #70–#77 merged or open, #78 `retire-presets`): the three presets became review TEMPLATES over the one extraction record (`paperlens/templates/genai-work-{judgment,check,routed}.json`; per-unit questions answered into the coder's coding), `genai-work` v4 runs them as three review tasks of one PROJECT, and the three validation presets are retired from the bundle (#78). The seeder seeds the project from `papers: {extraction: …}` and sets a task's coders from `tasks` (the manifest here: `review_judgment` → 1 coder for the solo pilot). v4 went live on metalens.tech on 19 Nov 2026 (PR #79). §9–§11: PR #80 `pilot-fixes` (opened 19 Nov evening, Metalens session) — in local mode the local owner is every project's one person (a task's gate assigns to them; their verdicts and answers are a coding; an owner who is one of the people gets their own share of a task's queue), the seeder takes `--local`/`local: true`, starts no run when every paper is already there and waits 90 s for an upload the proxy gave up on; the judgment outcomes are headed `{outcome_id} · {outcome_name}` and a template title may not name a blind field. The live statement timeout is the database's, not the app's: the error's context (an index tuple of `paper`, whose doi is unique) says the insert waited on another transaction holding the same DOI — most likely the earlier attempt still importing after the proxy returned 502; check `pg_stat_activity` and `SHOW statement_timeout` on the live database.
 
 Rendering changes in the stages layout (`42_labelling_software`, branch `stages-split` or its successor). Each is a new,
 optional preset key; a preset without it renders as today. Line numbers refer to `paperlens/preset_spec.py` and
@@ -176,3 +176,49 @@ held by another statement — not the file. The pilot runs with two papers (the 
 seeder re-run after a failed upload starts a NEW run when the previous one is done, and an empty run then becomes "the latest" on
 the project page and in `/api/projects/{id}/tasks` — the earlier run's assignments disappear from the card until that run is
 cancelled or a fresh run is started over what the dataset holds.
+
+## 12. The chain inside Metalens — status (20 Nov 2026, the Metalens session)
+
+Plan S is complete on the Metalens side: PRs #81–#93 against main (each branch carries the earlier ones; merge in any order).
+The four passes, the matchers, the record assembly, the checks, the headline rule, the claims and headline-plan passes, the
+routing and the bundled workflow `genai-work-chain` (version 1) run the project's prompts and code verbatim; on `0e925a5517f8`
+the chain seeded from this project's files reproduces `labeling/metalens/import_pilot/0e925a5517f8.json` field for field through
+the API (flags, routing and triage included). What the cut-over (P7) needs from here:
+
+- Seeding: `scripts/seed_genai_chain.py --project <this repo> --rid … [--ids FILE] [--url …] [--stale-plans] [--dry]` in Metalens
+  stages the PDF first (`labeling/metalens/import_pilot/<rid>.pdf`, the text of `data/pdfs/txt/`, the identity from the import
+  file or the pool), then supplies r2/r3 and the six primaries; `scripts/compare_chain.py --project … --dataset ID` writes the parity report.
+- Stale files on this side, found while testing: `0281d68636ec` — `design.json` says `soc_major_group = not_applicable`, its
+  `record.json` (rescored 18 Nov 00:41) says `11` (the design file changed after the rescoring); the plan files
+  `labeling/headline_plan/trial_<rid>.json` of papers re-extracted since 17 Nov carry another record's estimand ids (the seeder sends
+  them only with `--stale-plans`); the plan cache `labeling/llm/trial_plan_*` predates the current `trial_plan.py` (its keys no
+  longer match the requests the current code renders).
+- A live run with real passes needs a Gemini key on the run (own-key runs) and about 15 calls per paper (2+2+2+3+2+4) before the
+  estimands matcher's occasional pairing call.
+
+## 12. Two codes the user added, and AI-alone arms out of the analysis (20 Nov 2026)
+
+The review project amended its taxonomy (batch `user-2026-11-20` in `labeling/taxonomy/amendments.jsonl`, the free terms in
+`labeling/taxonomy/mapping.csv`, taxonomy schema 9c7787dd92):
+
+- `research_design` gains **`quasi_experiment`** ("Quasi-experiment": the researchers assign the AI condition without randomisation,
+  to intact groups — classes, cohorts, teams, sites — or to periods, the same people first without and then with the AI in a fixed
+  order; not an external event and not self-chosen use). Eight of the nine papers coded `other` fold into it.
+- `sample_population_type` gains **`ai_alone`** ("AI alone, no human participants": no person did the work, the AI's own output was
+  scored; every arm whose `control_type` is `ai_alone` takes it). The free terms "AI model", "AI models", "AI system", "LLM output",
+  "AI personas", "Synthetic AI agents" and "no human subjects" fold into it.
+- The user's rule: the analysis compares people working with the AI against people working without it, so **every contrast with
+  an AI-alone arm on either side is left out** — of the headline rule (a unit with such an arm gets no headline and is listed
+  under `ai_alone_units` in headlines.json), of the dashboard and of the pooled estimates. Over the 120 records: 22 units in 11 papers.
+
+What the Metalens side needs, so the contract and the chain agree with the project:
+
+- The bundled `genai-work-extraction.json`: the two options (before `other`) on `research_design` and on the arms'
+  `sample_population_type` — a new contract version (v21). The judgment template takes `research_design` with `options_from`, so it
+  follows by itself.
+- The chain (`paperlens/chains/genai_work/`): its `taxonomy.json` with the two options, so the design and estimands prompts offer
+  them (a new prompt hash for the next run); the term mapping applied where an `other` term is read; and in its `headlines.py` the
+  same rule as `scripts/extraction/headlines.py` here — an arm is AI-alone when `control_type` is `ai_alone` or the participant type
+  is `ai_alone` (the code or a mapped term), and a unit with such an arm on either side gets no headline.
+- Until then the project's import files carry `quasi_experiment` and `ai_alone` as values of the open fields (allow_other accepts
+  them), so nothing fails; the labels just read as codes.

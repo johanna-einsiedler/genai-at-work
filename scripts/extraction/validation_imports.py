@@ -335,10 +335,14 @@ def pick_exhibit(rid, sp, em):
 
 
 def cell_of(kind, x, est, r):
-    """(panel, row label, column, value as printed) of the cell an estimate cites in exhibit `x`, from the resolved source."""
+    """(panel, row label, column, value as printed) of the cell an estimate cites in exhibit `x`, from the resolved source. The
+    indices belong to the table the source resolved to (r["table"]), which is `x` unless two exhibits share an id."""
     src = est.get("source") or {}
+    x = r.get("table") or x
     panels = x.get("panels") or []
-    if kind == "tables" and r.get("row_i") is not None:
+    ok = (r.get("panel_i") is not None and r["panel_i"] < len(panels)
+          and r.get("row_i") is not None and r["row_i"] < len(panels[r["panel_i"]].get("rows") or []))
+    if kind == "tables" and ok:
         p_ = panels[r["panel_i"]]; row = p_["rows"][r["row_i"]]
         panel, row_label = p_.get("panel"), row[0] if row else src.get("row")
         column = (p_.get("header") or [None] * 99)[r["col_i"]] if r.get("col_i") is not None and r["col_i"] < len(p_.get("header") or []) else src.get("column")
@@ -350,6 +354,17 @@ def cell_of(kind, x, est, r):
             hit = next((n for n in x.get("numbers") or [] if est.get("effect_reported") and str(n.get("value")) == str(est.get("effect_reported"))), None)
             row_label = hit.get("label") if hit else None
     return panel, row_label, column, value
+
+
+def cited_by_table(sp, em):
+    """{id(exhibit object): (kind, exhibit, [(estimate, resolved)])}: cited_exhibits keyed by the exhibit itself rather than its id, so
+    two exhibits that share an id ("Table 1" in the paper and in its appendix) keep their own cells."""
+    ex = sp["exhibits"]; groups = {}
+    for e in em.get("estimates") or []:
+        r = PC.resolve_source(ex, e.get("source") or {}, PC.first_number(e.get("effect_value"), e.get("cell_as_printed"), e.get("effect_reported")))
+        if r.get("kind") in ("tables", "figures") and r.get("table"):
+            groups.setdefault(id(r["table"]), (r["kind"], r["table"], []))[2].append((e, r))
+    return groups
 
 
 def cited_order(ests):
@@ -604,14 +619,14 @@ def pilot_fields(obj, rid, sp, pages):
             ev(evidence, q, pg, f"paper_metadata.claims[{k}]", "estimate", pages)
     meta["claims"] = rows
     # every exhibit, the cited ones with their cells and their transcription as an item
-    cited = cited_exhibits(sp, em)
+    cited = cited_by_table(sp, em)
     estimands = {z.get("estimand_id"): z for z in es.get("estimands") or []}
     items = list(meta.get("evidence_items") or [])
     n_item = max((int(it.get("n") or 0) for it in items), default=0)
     ex_rows, cell_rows = [], []
     for kind in ("tables", "figures"):
         for x in sp["exhibits"].get(kind) or []:
-            xid = x.get("id"); hit = cited.get(xid); panels = x.get("panels") or []
+            xid = x.get("id"); hit = cited.get(id(x)); panels = x.get("panels") or []
             n_cells = sum(max(len(r_) - 1, 0) for p_ in panels for r_ in p_.get("rows") or []) if kind == "tables" else len(x.get("numbers") or [])
             k = len(ex_rows)
             ex_rows.append({"exhibit_id": xid, "kind": "table" if kind == "tables" else "figure", "page": _int(x.get("page")), "caption": x.get("caption"),
@@ -690,7 +705,7 @@ def write(workflow, ids=None, out_dir=None):
 
 def selftest():
     assert mask_numbers("reduced time by 40% (n = 1,571; p < 0.01) in 2023") == "reduced time by # (n = #; p < #) in #"
-    assert mask_numbers("GPT-4 and a 7-point scale") == "GPT-# and a #-point scale"
+    assert mask_numbers("GPT-4 and a 7-point scale") == "GPT-# and a 7-point scale"      # a scale's own numbers stay (18 Nov 2026)
     assert mask_numbers(None) is None
     print("selftest ok")
 
