@@ -14,8 +14,9 @@ data/
   search/         raw/ and results/ (the search caches; regenerable), queries/, manual/ (the hand searches)
 screening/
   criteria.md     the inclusion criteria of the three tiers — the protocol every prompt quotes verbatim
-  abstract/       the abstract stage: the batch-1 sample across tiers (labels_*.csv, adjudication*.csv,
-                  labelling/ pages and exports), prompts/, llm/ (runs), queues/, reports/, decisions.jsonl
+  abstract/       the abstract stage: the labelled sample (labels_sample.csv, labels_assignment.csv, sample_design.json),
+                  coder_labels/ (the three coders' exports as they made them), labels_reference.csv (the final
+                  verdicts after adjudication), prompts/, llm/ (runs), queues/, decisions.jsonl
     T1/           the prepared Work experiments results (abstracts, runs, labels, compare.py, tables)
   fulltext/
     T1/           the full-text stage for Work experiments: fulltext_scores.*, the calibration sample, labels,
