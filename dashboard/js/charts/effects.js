@@ -10,7 +10,7 @@ export function drawPanel(root, rows, panel, { yKey, yLabel, colour, tips, table
   const body = block(root, title, caption);
   if (!rows.length) { body.innerHTML = `<p class="muted small">No estimates on this scale yet.</p>`; return; }
   const groups = d3.groups(rows, yKey).sort((a, b) => b[1].length - a[1].length);
-  const W = Math.min(980, widthOf(body)), left = Math.min(230, Math.max(120, W * 0.24)), right = 16, top = 10, bottom = 36, band = 34;
+  const W = Math.min(980, widthOf(body)), left = Math.min(250, Math.max(140, W * 0.26)), right = 16, top = 10, bottom = 36, band = 40;
   const H = top + bottom + groups.length * band;
   const svg = svgIn(body, W, H, `${title}: ${rows.length} estimates`);
   const vals = rows.map((d) => d[panel].v);
@@ -25,8 +25,15 @@ export function drawPanel(root, rows, panel, { yKey, yLabel, colour, tips, table
   svg.append("text").attr("class", "axistitle").attr("x", W - right).attr("y", H - 4).attr("text-anchor", "end").text(axisTitle);
   svg.append("line").attr("class", "zero").attr("x1", x(0)).attr("x2", x(0)).attr("y1", top).attr("y2", H - bottom);
   svg.append("g").selectAll("line.sep").data(groups.slice(1)).join("line").attr("class", "grid").attr("x1", 0).attr("x2", W).attr("y1", (g) => y(g[0])).attr("y2", (g) => y(g[0]));
-  svg.append("g").selectAll("text.rowlabel").data(groups).join("text").attr("class", "rowlabel").attr("x", 6).attr("y", (g) => y(g[0]) + band / 2 + 4)
-    .text((g) => `${yLabel(g[0])} (${g[1].length})`).each(function () { const t = d3.select(this); let s = t.text(); while (this.getComputedTextLength() > left - 14 && s.length > 6) { s = s.slice(0, -4); t.text(s + "…"); } });
+  svg.append("g").selectAll("text.rowlabel").data(groups).join("text").attr("class", "rowlabel").attr("x", 6).attr("y", (g) => y(g[0]) + 16)
+    .each(function (g) {
+      const el = d3.select(this), ns = new Set(g[1].map((d) => d.study)).size, ne = g[1].length;
+      let base = yLabel(g[0]);
+      const titleSpan = el.append("tspan").attr("x", 6).text(base);
+      while (titleSpan.node().getComputedTextLength() > left - 14 && base.length > 6) { base = base.slice(0, -4); titleSpan.text(base + "…"); }
+      el.append("tspan").attr("x", 6).attr("dy", "1.25em").attr("class", "axistitle")
+        .text(`${ns} stud${ns === 1 ? "y" : "ies"} · ${ne} estimate${ne === 1 ? "" : "s"}`);
+    });
   // marks: main estimates first (larger), the rest smaller; a stable jitter inside the band
   const jitter = (d) => (hash01(`${d.rec.id}|${d.row.get("estimate")}|${d.i}`) - 0.5) * (band - 14);
   const sorted = [...rows].sort((a, b) => (a.role === "main") - (b.role === "main"));

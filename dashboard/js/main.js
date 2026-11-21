@@ -16,7 +16,7 @@ async function main() {
   const { cred, rel, ds, dsUrl } = statusLine(ctx);
   const state = { mode: "main", outcome: "productivity_time", filters: {}, taskLabel: (k) => labelOf(tables.entries, "task_label", k) };
   const colour = colourScale(model.rows.filter((d) => d.role !== "reference").map((d) => d.taskLabel || "other"));
-  const classLabel = (k) => labelOf(tables.results, "finding_type", k);
+  const classLabel = (k) => (k === "productivity_time" ? "Time saved" : labelOf(tables.results, "finding_type", k));
 
   $("#status").innerHTML = `<span class="badge ${esc(cred.tier || "")}">${esc(cred.label || "extracted by a model")}</span>
     <span>release v${rel.number}${rel.created_at ? ` · ${esc(day(rel.created_at))}` : ""} · ${meta.n_papers} papers</span>
@@ -72,12 +72,13 @@ async function drawMeta(root, ctx) {
   root.innerHTML = `<h3>Pooled estimates, with the dependence between a study's estimates modelled</h3>`;
   if (!meta) { root.innerHTML += `<p class="caption">No pooled estimates for this release yet (run scripts/analysis/meta.py).</p>`; return; }
   const kinds = Object.entries(meta.outcomes).filter(([, v]) => v.overall);
-  const skipped = Object.entries(meta.outcomes).filter(([, v]) => !v.overall).map(([k, v]) => `${esc(k.replace(/_/g, " "))} (${v.rows_with_variance} of ${v.rows_on_scale} rows with a variance, ${v.studies_with_variance} studies)`);
+  const metaName = (k) => (k === "productivity_time" ? "Time saved" : k.replace(/_/g, " "));
+  const skipped = Object.entries(meta.outcomes).filter(([, v]) => !v.overall).map(([k, v]) => `${esc(metaName(k))} (${v.rows_with_variance} of ${v.rows_on_scale} rows with a variance, ${v.studies_with_variance} studies)`);
   root.innerHTML += `<p class="caption">Every main full-sample estimate on the ratio scale enters as a log response ratio with the variance from its standard error, confidence interval, or the arms' SDs and n; rows without one are left out. Correlated-and-hierarchical effects model (estimates nested in studies, within-study sampling errors correlated at ρ = ${meta.rho}), fitted by REML; cluster-robust CR2 standard errors with Satterthwaite degrees of freedom on the study; PET-PEESE for small-study effects; one estimate per study as a check. Percent in the better direction: time saved for time outcomes. Not filtered by the bars above.</p>`;
   let html = `<div class="tablewrap"><table><thead><tr><th>Outcome · task type</th><th>Studies</th><th>Estimates</th><th>Pooled change</th><th>τ · ω (log scale)</th><th>df</th></tr></thead><tbody>`;
   for (const [k, v] of kinds) {
     const o = v.overall;
-    html += `<tr><td><b>${esc(k.replace(/_/g, " "))}</b>, all tasks</td><td class="n">${o.studies}</td><td class="n">${o.estimates}</td><td class="n">${ci(o)}</td><td class="n">${o.tau.toFixed(2)} · ${o.omega.toFixed(2)}</td><td class="n">${o.df.toFixed(1)}</td></tr>`;
+    html += `<tr><td><b>${esc(metaName(k))}</b>, all tasks</td><td class="n">${o.studies}</td><td class="n">${o.estimates}</td><td class="n">${ci(o)}</td><td class="n">${o.tau.toFixed(2)} · ${o.omega.toFixed(2)}</td><td class="n">${o.df.toFixed(1)}</td></tr>`;
     for (const t of v.by_task || []) html += `<tr><td style="padding-left:28px">${esc(ctx.labelOf(ctx.tables.entries, "task_label", t.task_label))}</td><td class="n">${t.studies}</td><td class="n">${t.estimates}</td><td class="n">${ci(t)}</td><td></td><td class="n">${t.df.toFixed(1)}</td></tr>`;
     const pp = v.pet_peese, one = v.one_per_study, rs = v.rho_sensitivity || {};
     html += `<tr><td style="padding-left:28px" class="muted">publication bias: PET-PEESE (${pp.used.toUpperCase()}), Egger p = ${pp.egger_p == null ? "—" : pp.egger_p.toFixed(2)}</td><td></td><td></td><td class="n">${pct(pp.corrected_pct)} <span class="muted">[${pct(pp.corrected_low)}, ${pct(pp.corrected_high)}]</span></td><td></td><td></td></tr>`;
