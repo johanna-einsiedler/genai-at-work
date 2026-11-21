@@ -49,13 +49,13 @@ export function drawMatrix(root, model, opts) {
   const roles = [...new Set([...cells.values()].map((c) => c.role))].sort((a, b) => (a === "other") - (b === "other") || roleTotal(b) - roleTotal(a));
 
   const namedTasks = allTasks.filter((t) => t !== "other");
-  const canCollapse = namedTasks.length > 5;
+  const canCollapse = namedTasks.length > 10;
   const collapsed = canCollapse && !matrixExpanded;
-  const top5 = namedTasks.slice(0, 5);
-  const restTasks = allTasks.filter((t) => !top5.includes(t));
+  const top10 = namedTasks.slice(0, 10);
+  const restTasks = allTasks.filter((t) => !top10.includes(t));
 
   const caption = collapsed
-    ? "Top 5 task types ranked by number of studies, with the rest grouped under Other. Each row shows how many studies cover that task type; circles show the split of tasks with a main estimate across AI roles. Hover any circle for the papers."
+    ? "Top 10 task types ranked by number of studies, with the rest grouped under Other. Each row shows how many studies cover that task type; circles show the split of tasks with a main estimate across AI roles. Hover any circle for the papers."
     : "All task types ranked by number of studies. Each row shows how many studies cover that task type; circles show the split of tasks with a main estimate across AI roles. Hover any circle for the papers.";
   const body = block(root, "Tasks and the role the AI played", caption);
   body.style.overflowX = "auto";
@@ -67,7 +67,7 @@ export function drawMatrix(root, model, opts) {
   const rowStudies = new Map([...papersByTask.entries()].map(([k, s]) => [k, s.size]));
 
   if (collapsed) {
-    tasks = [...top5, OTHER_KEY];
+    tasks = [...top10, OTHER_KEY];
     const restSet = new Set(restTasks);
     const otherPapers = new Set();
     for (const t of restTasks) for (const p of papersByTask.get(t)) otherPapers.add(p);

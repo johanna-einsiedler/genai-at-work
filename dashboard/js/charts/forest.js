@@ -8,7 +8,11 @@ const d3 = window.d3;
 export function drawForest(root, rows, { yKey, yLabel, colour, tips, tables, title, caption, axisTitle }) {
   const body = block(root, title, caption);
   if (!rows.length) { body.innerHTML = `<p class="muted small">No estimates on this scale yet.</p>`; return; }
-  const groups = d3.groups(rows, yKey).sort((a, b) => b[1].length - a[1].length);
+  const groups = d3.groups(rows, yKey).sort((a, b) =>
+    (a[0] === "__other_outcomes__" || a[0] === "other") - (b[0] === "__other_outcomes__" || b[0] === "other")
+    || new Set(b[1].map((d) => d.study)).size - new Set(a[1].map((d) => d.study)).size
+    || b[1].length - a[1].length
+  );
   // within a kind of outcome the rows sit in study blocks, the studies ordered by their largest estimate
   for (const g of groups) {
     const best = d3.rollup(g[1], (v) => d3.max(v, (d) => d.pct.v), (d) => d.study);
