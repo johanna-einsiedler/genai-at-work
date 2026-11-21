@@ -15,11 +15,13 @@ audit of the flags), from the PDF, on a page like the sample-size one. --build w
 authors' cells for the papers they decided.
 
     python3 -m scripts.screening.gold_v2 --facts --yes            # the fact pass on the candidates
-    python3 -m scripts.screening.gold_v2 --page [--audit 15]      # -> gold_v2/review.html, gold_v2/review_key.csv
+    python3 -m scripts.screening.gold_v2 --page [--audit 15]      # -> calibration/review.html, round 1 of calibration/labels_sample.csv
     python3 -m scripts.screening.gold_v2 --page --bundle DIR      # the same page with its PDFs in DIR/pdfs/, zipped to DIR.zip (no key)
-    python3 -m scripts.screening.gold_v2 --build LABELS_JSON      # -> gold_v2/calibration_gold_v2.csv
+    python3 -m scripts.screening.gold_v2 --build LABELS_JSON --base calibration/labels_reference.csv   # -> calibration/labels_reference.csv
 
-Cached under screening/fulltext/T1/other_criteria/gold_v2/llm/facts_<model>/<rid>.jsonl (key facts:<prompt hash>).
+Cached under screening/fulltext/T1/other_criteria/calibration/llm/facts_<model>/<rid>.jsonl (key facts:<prompt hash>).
+The rounds so far: review (round 1, 36 papers, two coders), review_round2 (9), review_round3 (3, the authors); the calibration
+gold they produced is calibration/labels_reference.csv (gold v2.2). The first round's gold v1 (calibration_gold.csv) is in the history.
 """
 import argparse
 import csv
@@ -45,7 +47,9 @@ from .n_sample import CSS  # noqa: E402
 
 T1 = ROOT / "screening" / "fulltext" / "T1"
 GOLD = T1 / "calibration_gold.csv"
-OUT = ROOT / "screening" / "fulltext" / "T1" / "other_criteria" / "gold_v2"
+OUT = ROOT / "screening" / "fulltext" / "T1" / "other_criteria" / "calibration"
+SAMPLE = OUT / "labels_sample.csv"                                     # the papers shown in each round, column round
+ROUND = {"review": "1", "review_round2": "2", "review_round3": "3"}
 CRITS = ["t1_ai_treatment", "t1_work_outcome", "t1_per_person_team", "t1_design"]
 MAX_CHARS = 400_000
 E = html.escape
@@ -288,9 +292,15 @@ def page(a):
         return 0
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / f"{a.name}.html").write_text("\n".join(out), encoding="utf-8")
-    with (OUT / f"{a.name}_key.csv").open("w", newline="") as fh:
-        w = csv.DictWriter(fh, fieldnames=list(keyrows[0])); w.writeheader(); w.writerows(keyrows)
-    print(f"{len(items)} papers ({len(flagged)} flagged, {len(audit)} audit of {len(clean)} unflagged includes) -> {OUT / (a.name + '.html')}; key -> {OUT / (a.name + '_key.csv')}")
+    no = ROUND.setdefault(a.name, str(len(ROUND) + 1))
+    old = [r for r in csv.DictReader(SAMPLE.open()) if r["round"] != no] if SAMPLE.exists() else []
+    rows = old + [{"record_id": r["record_id"], "round": no, **r} for r in keyrows]
+    cols = []
+    for r in rows:
+        cols += [k for k in r if k not in cols]
+    with SAMPLE.open("w", newline="") as fh:
+        w = csv.DictWriter(fh, fieldnames=cols, restval=""); w.writeheader(); w.writerows(rows)
+    print(f"{len(items)} papers ({len(flagged)} flagged, {len(audit)} audit of {len(clean)} unflagged includes) -> {OUT / (a.name + '.html')}; key -> {SAMPLE} (round {no})")
     print("flags at stake:", Counter(x for _, s in flagged for x in s))
     return 0
 
@@ -303,7 +313,7 @@ def verdict(cells, crits=CRITS):
 def build(a):
     g = {r["record_id"]: r for r in csv.DictReader(Path(a.base).open())} if a.base else gold()   # --base: build on an earlier round's gold
     lab = json.load(open(a.build)).get("labels", {})
-    key = {r["record_id"]: r for r in csv.DictReader((OUT / f"{a.name}_key.csv").open())}
+    key = {r["record_id"]: r for r in csv.DictReader(SAMPLE.open()) if r["round"] == ROUND.get(a.name)}
     rows, changed = [], Counter()
     for rid, r in g.items():
         r = dict(r); s = lab.get(rid) or {}
@@ -335,9 +345,9 @@ def main():
     ap.add_argument("--audit", type=int, default=15); ap.add_argument("--seed", type=int, default=20261105)
     ap.add_argument("--bundle", metavar="DIR", help="with --page: write the page with relative PDF links and its PDFs to DIR, and DIR.zip")
     ap.add_argument("--ids", metavar="FILE", help="with --page: these papers instead of the flagged + audit draw (a later round; criteria 1, 2 and 4)")
-    ap.add_argument("--name", default="review", help="file stem of the page and its key (review, review_round2, ...)")
+    ap.add_argument("--name", default="review", help="the round: file stem of its page, and its rows in labels_sample.csv (review, review_round2, ...)")
     ap.add_argument("--base", metavar="CSV", help="with --build: the gold to build on (default calibration_gold.csv, v1)")
-    ap.add_argument("--out", default="calibration_gold_v2.csv", help="with --build: the file written under gold_v2/")
+    ap.add_argument("--out", default="labels_reference.csv", help="with --build: the file written under calibration/")
     ap.add_argument("--workers", type=int, default=4); ap.add_argument("--model", default=MODEL)
     a = ap.parse_args()
     if a.facts:

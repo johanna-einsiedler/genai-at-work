@@ -585,18 +585,19 @@ def gate_table(label="tab:t1_gate"):
 
 
 def gate_check_table(label="tab:t1_gate_check"):
-    """The blind checks of the gate: the pilot (labels_pilot.json against n_sample_key.csv) and the second set,
-    automatic exclusions (labels_set2.json against n_sample_excluded_key.csv; the passes the key also lists were added to
+    """The blind checks of the gate: the pilot (coder_labels/labels_pilot.json against set 1 of labels_sample.csv) and the second set,
+    automatic exclusions (labels_set2.json against set 2; the passes the key also lists were added to
     the page after the reader had labelled the exclusions, never seen, and are left out)."""
     import csv
     sys.path.insert(0, str(ROOT))
     from scripts.screening.n_first import upper95
     rt = {r["record_id"]: r for r in csv.DictReader((GATE / "n_first_routing.csv").open())}
-    sets = [("pilot", GATE / "n_sample_key.csv", GATE / "n_sample" / "labels_pilot.json"),
-            ("second set", GATE / "n_sample_excluded_key.csv", GATE / "n_sample" / "labels_set2.json")]
+    sample = list(csv.DictReader((GATE / "labels_sample.csv").open())) if (GATE / "labels_sample.csv").exists() else []
+    sets = [("pilot", "1", GATE / "coder_labels" / "labels_pilot.json"),
+            ("second set", "2", GATE / "coder_labels" / "labels_set2.json")]
     cols = []
-    for _, key, lab in sets:
-        drawn = sum(1 for r in csv.DictReader(key.open()) if r.get("gate") != "passed") if key.exists() else 0
+    for _, no, lab in sets:
+        drawn = sum(1 for r in sample if r["set"] == no and r.get("gate") != "passed")
         if not lab.exists():
             cols.append({"drawn": drawn}); continue
         L = json.load(lab.open()).get("labels", {})
@@ -664,31 +665,31 @@ def flow_counts():
     sf = ROOT / "screening" / "fulltext" / "T1" / "other_criteria" / "fulltext_scores.csv"
     sc = {r["record_id"]: min(float(r[k + "_judge"]) for k in ("t1_ai_treatment", "t1_work_outcome", "t1_design"))
           for r in csv.DictReader(sf.open()) if r["status"] == "done" and r["record_id"] in surv} if sf.exists() else {}
-    gold = ROOT / "screening" / "fulltext" / "T1" / "other_criteria" / "gold_v2" / "calibration_gold_v2_2.csv"
+    gold = ROOT / "screening" / "fulltext" / "T1" / "other_criteria" / "calibration" / "labels_reference.csv"
     gv = {r["record_id"]: r["verdict_v2"] for r in csv.DictReader(gold.open())} if gold.exists() else {}
     low = [rid for rid, v in sc.items() if v < 0.05]
     c["pass2"] = len(sc); c["below"] = len(low); c["below_gold_exclude"] = sum(1 for rid in low if gv.get(rid) == "exclude")
     c["below_gold_open"] = sum(1 for rid in low if gv.get(rid) == "open"); c["below_audit"] = sum(1 for rid in low if rid not in gv)
     c["kept2"] = sum(1 for rid, v in sc.items() if v >= 0.05)
     c["kept2_routed"] = sum(1 for rid, v in sc.items() if v >= 0.05 and rt[rid]["route"] == "1")
-    po = ROOT / "screening" / "fulltext" / "T1" / "other_criteria" / "excl_audit" / "passed_on.txt"
-    c["passed_on"] = len([l for l in po.read_text().split() if l]) if po.exists() else None
-    rd = ROOT / "screening" / "fulltext" / "T1" / "sample_size" / "n_sample" / "set3_decisions.csv"
-    settled_out = {r["record_id"] for r in csv.DictReader(rd.open()) if r["stratum"] == "settle" and r["decision"].startswith("exclude")} if rd.exists() else None
+    au = ROOT / "screening" / "fulltext" / "T1" / "other_criteria" / "audit" / "labels_reference.csv"      # the exclusion audit: one row per paper read, the reader's decision and the full-text reads
+    aud = list(csv.DictReader(au.open())) if au.exists() else None
+    c["passed_on"] = sum(1 for r in aud if r["passed_on"] == "yes") if aud is not None else None
+    rd = GATE / "labels_reference.csv"                     # every human read of the gate; role decision = the routed papers the reader settled
+    settled_out = {r["record_id"] for r in csv.DictReader(rd.open()) if r["role"] == "decision" and r["outcome"].startswith("exclude")} if rd.exists() else None
     c["routed_settled"] = len(settled_out) if settled_out is not None else None
     # the exclusion audit's outcome (20 Nov 2026): the judge exclusions it passed on and the kept papers it read, decided in
-    # full (excl_audit/read_in_full.csv: include or exclude, with the failing criterion); the included reports and, once the
+    # full (audit/labels_reference.csv, full_text_decision: include or exclude, with the failing criterion); the included reports and, once the
     # other versions of an included study are set aside (same_study.DUPLICATES), the included studies
-    rf = po.with_name("read_in_full.csv")
-    full = {r["record_id"]: r for r in csv.DictReader(rf.open())} if rf.exists() else {}
-    passed = {l for l in po.read_text().split() if l} if po.exists() else set()
+    full = {r["record_id"]: {"decision": r["full_text_decision"], "criterion": r["failing_criterion"]} for r in aud or [] if r["full_text_decision"]}
+    passed = {r["record_id"] for r in aud or [] if r["passed_on"] == "yes"}
     out = {rid: r["criterion"] for rid, r in full.items() if r["decision"] == "exclude"}
     c["audit_excluded"] = {"passed on": sorted(out[r] for r in passed & set(out)),
                            "kept": sorted(out[r] for r in set(out) - passed)}
     kept = {rid for rid, v in sc.items() if v >= 0.05} - (settled_out or set())
     inc = (kept - set(out)) | (passed - set(out))
     from scripts.extraction.same_study import DUPLICATES, EXCLUDED_ON_REVIEW
-    assert set(EXCLUDED_ON_REVIEW) & kept <= set(out), "a paper excluded on review is missing from excl_audit/read_in_full.csv"
+    assert set(EXCLUDED_ON_REVIEW) & kept <= set(out), "a paper excluded on review is missing from the full-text reads of audit/labels_reference.csv"
     c["included_ids"] = inc; c["duplicates"] = len(DUPLICATES & inc)
     return c
 
