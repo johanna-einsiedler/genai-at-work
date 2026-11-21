@@ -222,3 +222,20 @@ What the Metalens side needs, so the contract and the chain agree with the proje
   is `ai_alone` (the code or a mapped term), and a unit with such an arm on either side gets no headline.
 - Until then the project's import files carry `quasi_experiment` and `ai_alone` as values of the open fields (allow_other accepts
   them), so nothing fails; the labels just read as codes.
+
+## 13. Supplying a paper's outputs into a chain run hangs, and the run's view with it (21 Nov 2026, project b156e4cd)
+
+The user uploaded the five coder papers with "Upload papers with results" (bundles from `seed_genai_chain.py --write-bundles`,
+`labeling/metalens/import_chain/`) into project `b156e4cd-c3d6-48f5-979a-81c8ad0a1e0e`, run `b24efac5-b561-4566-874f-f38fad6bc3c2`
+(started 20 Nov 04:52 UTC). All five PDFs are staged (`GET /api/workflow-runs/{run}/papers`: status `ready`). The first three in
+the page's order (12a1cd676850, 2e9dc89ab492, 38096ac1ca7b) have all six pass outputs supplied; the page stopped at the fourth,
+529b03f6941d, and nothing of it or of 86a666357ac1 was supplied. On 21 Nov the run sat at "waiting for uploads" (exhibits 3/5).
+Resuming with the page's own requests from a script (`POST …/papers` with `dispatch=false`, then `POST …/passes/{step}/{sha}`,
+runs first, then the primary outputs) hung on 529b03f6941d's supplies; since then `GET /api/workflow-runs/b24efac5…` times out
+(> 45 s) while every other call answers (sign-in, the project, its tasks, the run list, the run's paper list, another run's view).
+
+- 529b03f6941d is the only one of the five whose bundle carries a non-empty `headline_plan` (44 KB; the others' are empty
+  because their plans were stale); its PDF is 3.1 MB for 10 pages. Its largest output is 44 KB, so size alone is unlikely.
+- Asked: what holds the run (a lock from the hung supply request, as in §11?), and a way to resume a run that waits for uploads
+  from the page — "Upload papers with results" always starts a new run, which would leave this one waiting.
+- The project is read only from here until the run answers again; nothing was deleted or cancelled.
