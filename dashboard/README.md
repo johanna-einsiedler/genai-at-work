@@ -53,8 +53,12 @@ better); `scripts/dashboard/check.py` recomputes them in Python and prints the c
 `index.html` is the landing page: an introduction, the status line, the overview figures and paper
 counts in total or over time, with links on. `analysis.html` holds everything else over the release: what the evidence covers (free terms folded into "other"),
 the effects in percent (the standardised panel is switched off: too few estimates carry one) and the
-subgroups. `papers.html` lists the studies, `papers/<rid>.html` is one study, `about.html` and
-`methods.html` are static prose (minimal for now). Every page shares the navigation and the password curtain.
+subgroups. `papers.html` lists the studies, `papers/<rid>.html` is one study, `about.html` is static prose.
+`methods.html` (21 Nov 2026) has the search, the screening funnel (`js/methods.js` over `data/screening.json`, which
+`python3 -m scripts.dashboard.screening_flow` writes from the same files as Figure 1: rerun it after any screening
+change) with a description of each step, and the extraction workflow, whose release counts come from `data/config.json`.
+`suggest.html` embeds the Google Form for suggesting a paper; the form's owner gets the responses (turn on email
+notifications in the form's Responses tab). Every page shares the navigation and the password curtain.
 
 ## Pooled estimates
 

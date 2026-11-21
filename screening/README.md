@@ -51,9 +51,10 @@ criteria as written). A record is excluded when a criterion is false, kept for t
 | `coder_labels/` | the three coders' exports, the versions used (coder1 and coder2 of 15 Oct 2026, coder3 of 14 Oct) |
 | `labels_reference.csv` | the agreed verdict per record after the joint adjudication session, with the 77 corrections folded in: 354 records (200 of them T1). Coders stop at the first false criterion, so later cells are blank |
 
-**Validation.** Two coders labelled a random 200 T1 records each and settled their disagreements together; the
-screener's recall on them is 0.92. One author then read a random 150 of the screener's exclusions and, mixed in
-unmarked, 30 records it kept; none of the 150 exclusions was relevant.
+**Validation.** Two coders labelled each of a random 200 T1 records and settled their disagreements together. Of the
+35 records they admitted to full text, the screener excluded 4 (recall 0.89). One author then read a random 150 of the
+screener's exclusions, mixed unmarked with 30 records it kept; none of the 150 was relevant. Pooled, the stage's
+recall is 0.90 (95% interval 0.73 to 0.97).
 
 **`abstract/T1/`, the prepared results.** Everything the manuscript reports about this stage, in one folder, with the
 script that compares the screener with the human labels (`compare.py`, which needs nothing outside the folder):
@@ -99,9 +100,10 @@ recipient only, exclude; no count, runs that disagree or mixed units go to a rea
 | `labels_reference.csv` | every human read with its outcome (188 reads of 176 papers): agreement with the rule, exclusion confirmed or wrong, pass confirmed or wrong, the decision on a routed paper |
 
 The reader sees every sentence of the paper with an integer in it and nothing of the model's numbers. **Validation:**
-no wrong exclusion among the 60 automatic exclusions of the first rule (one-sided 95% bound 4.9%) or the 30 of the
-second (bound 9.5%). A "cannot tell" after reading the PDF counts as an exclusion as unclear. The reader settled the 38
-routed papers: 33 excluded.
+a stratified sample of 90 of the 388 automatic exclusions (60 under the strict form of the rule, 30 under its
+extension) holds no paper with more than 200 people. The one-sided 95% bound on wrong exclusions is 0.059, at most 23
+papers. A "cannot tell" after reading the PDF counts as an exclusion as unclear. Of the 64 routed papers, 26 fail the
+next pass anyway; the reader settled the other 38: 5 kept, 33 excluded.
 
 Scripts: `n_first.py` (the runs, the rule, `--score`), `n_sample.py` (the drawn sets, the pages, `--score-set3`,
 `--consolidate` → `labels_reference.csv`).

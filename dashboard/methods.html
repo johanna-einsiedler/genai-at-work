@@ -18,25 +18,95 @@
   <div class="wrap">
     <div class="eyebrow">A Living Literature Review · AI and Work</div>
     <h1>Methods.</h1>
-    <p class="lede">How papers get onto these pages, in brief. This page will be expanded.</p>
+    <p class="lede">How papers get onto these pages: the search, the screening against the inclusion criteria, and the extraction of every reported result.</p>
   </div>
 </header>
 <nav class="topnav wrap" aria-label="Pages">
   <span class="brand">metalens · evidence</span>
-  <a href="index.html">Home</a><a href="analysis.html">Analysis</a><a href="papers.html">Studies</a><a href="taxonomy.html">Taxonomies</a><a href="about.html">About</a><a href="methods.html">Methods</a>
+  <a href="index.html">Home</a><a href="analysis.html">Analysis</a><a href="papers.html">Studies</a><a href="taxonomy.html">Taxonomies</a><a href="about.html">About</a><a href="methods.html">Methods</a><a href="suggest.html">Suggest a paper</a><a href="#screening" class="sub">Screening</a><a href="#extraction" class="sub">Extraction</a>
 </nav>
 <main>
-  <section><div class="wrap prose">
-    <ol class="steps-list">
-      <li><b>Search.</b> Fixed search strings across bibliographic sources, re-run on a schedule; records deduplicated into one pool.</li>
-      <li><b>Screening.</b> Abstracts, then full texts, judged against four criteria: an AI treatment, a work outcome, measurement per person, team or firm, and a comparison design. A model reads first; the calibration against human labels and the routing to human review are described in the paper.</li>
-      <li><b>Extraction.</b> Four passes per paper: the exhibits and every stated number as printed; the tasks, arms, outcomes and estimands; the estimates with their cells; the study, task and arm variables. The abstract is withheld from the extraction.</li>
-      <li><b>Verification.</b> Coders build each record from the evidence on Metalens and accept each estimate against the PDF; digits are checked in code, never typed.</li>
-      <li><b>Release.</b> The verified dataset is frozen as a release with the evidence behind each cell; the figures here derive only percent changes against the reference arm from it, nothing is pooled across papers. Arms in which no person did the work, an AI's output scored on its own, are left out: every comparison shown is people working with the AI against people working without it.</li>
+  <section id="search"><div class="wrap">
+    <h2>Search</h2>
+    <p class="lead">Nine sources are searched for records from 1 January 2022 on: arXiv, Semantic Scholar, OpenAlex, the NBER, IMF, Brookings, ILO and CEPR working-paper series, SSRN through OpenAlex, and Scopus and Web of Science by hand. A record must match four groups of terms: generative AI, a working population, a performance outcome, and an experimental or quasi-experimental design. The searches are re-run on a schedule; each update goes through the same steps below.</p>
+  </div></section>
+
+  <section id="screening"><div class="wrap">
+    <h2>Screening</h2>
+    <p class="lead">A paper enters when it compares people doing their work with a generative AI tool against the same work done without it, in an experiment or quasi-experiment, on a work outcome measured per person, team or firm, with more than 200 people in at least one study. At each step a model decides first. A person then reads a random sample of its decisions blind, and an exclusion the person cannot confirm goes back in.</p>
+    <div class="card">
+      <h3>From records found to studies included</h3>
+      <p class="caption">Records at each step, all on one scale. A bar is what entered the step: the blue part went on to the next step, the grey part was excluded, for the reasons listed under it. Hover over a bar for its counts.</p>
+      <div class="legend" aria-hidden="true"><span><span class="sw" style="background:var(--c1d)"></span>went on</span><span><span class="sw funnel-out-sw"></span>excluded at this step</span></div>
+      <div id="funnel" class="funnel" data-src="data/screening.json">
+        <p class="muted">Loading the counts…</p>
+        <template data-step="search"><p>Records from the nine sources, merged into one pool. Duplicates go, and so does a record that misses the search terms once its abstract is filled in.</p></template>
+        <template data-step="abstract"><p>Gemini 3.1 Pro reads each title and abstract five times against the criteria. A record is excluded only when every run finds a criterion not met; anything unclear goes on to the full text. <b>Checked:</b> two coders labelled a random 200 records, and the screener kept 31 of the 35 they admitted. One author read a random 150 of its exclusions, mixed with records it kept, and found no relevant record among them.</p></template>
+        <template data-step="retrieval"><p>The full text of every kept record is sought; those with no PDF are recorded as missing.</p></template>
+        <template data-step="gate"><p>The model reads each full text twice and counts the people analysed in every study, at the work unit: the people doing the work, never the people it is for. Both runs over 200: the paper passes. Both at 200 or fewer: it is excluded. Anything else goes to a reader. <b>Checked:</b> one author read a random 90 of the exclusions, seeing every sentence with a number in it and nothing of the model's count; none had more than 200 people.</p></template>
+        <template data-step="criteria"><p>The model then scores each remaining paper on the other criteria, five runs each, and excludes it below a 0.05 chance of meeting any one; the cut was fixed on a hand-labelled calibration set. A reader settles the sample size of the papers sent on from the previous step. <b>Checked:</b> one author read all 44 exclusions that were not already in the calibration set blind, mixed with papers the model kept. Three could not be confirmed and were read in full: two met every criterion and are included.</p></template>
+        <template data-step="studies"><p>Several reports of one study (a working paper and its journal version) count once.</p></template>
+      </div>
+      <details class="table"><summary>The funnel as a table</summary><div class="tablewrap" id="funnel-table"></div></details>
+    </div>
+  </div></section>
+
+  <section id="extraction"><div class="wrap">
+    <h2>Extraction</h2>
+    <p class="lead">From each included paper the model extracts the study design and every reported estimate, each tied to the passage, table cell or figure it came from. Code then checks the record, and coders verify it against the PDF before it is released.</p>
+    <ol class="flow" aria-label="The extraction workflow">
+      <li class="flow-step">
+        <span class="k">1</span><h3>Read</h3>
+        <p>The model reads the full text page by page, with the abstract, introduction and discussion withheld, in four passes.</p>
+        <ul class="chips">
+          <li><b>Exhibits</b> every table and figure, transcribed as printed</li>
+          <li><b>Units</b> tasks, arms, outcomes; one estimand per task, arm pair, outcome, subgroup and horizon; no numbers yet</li>
+          <li><b>Estimates</b> every reported number under its estimand, with its cell and role</li>
+          <li><b>Design</b> the study, task and arm variables, read three times</li>
+        </ul>
+      </li>
+      <li class="flow-step">
+        <span class="k">2</span><h3>Check</h3>
+        <p>The passes become one record per paper, which code checks before anyone reads it.</p>
+        <ul class="chips">
+          <li><b>Grounding</b> each quote on its page, each value in its quote and cell</li>
+          <li><b>Statistics</b> intervals, p-values and standard errors agree within the printed rounding</li>
+          <li><b>Scale</b> percent against proportion, signs against the arms' means</li>
+          <li><b>Triage</b> each estimate scored by the checks it fails, to order the human checks</li>
+        </ul>
+      </li>
+      <li class="flow-step">
+        <span class="k">3</span><h3>Link</h3>
+        <p>Only now does the model read the abstract. It splits it into claims and maps each to the estimates behind it.</p>
+        <ul class="chips">
+          <li><b>Headline</b> one estimate per outcome, task and arm pair, the claim's where it names one</li>
+          <li><b>O*NET</b> each task linked to its work activities</li>
+        </ul>
+      </li>
+      <li class="flow-step">
+        <span class="k">4</span><h3>Verify</h3>
+        <p>Coders check the records against the PDF on Metalens, in three workflows.</p>
+        <ul class="chips">
+          <li><b>Judgment</b> design and categories decided blind, two coders per paper</li>
+          <li><b>Extraction check</b> one table or figure, drawn at random, cell by cell</li>
+          <li><b>Routed</b> every flag on a flagged paper, resolved</li>
+        </ul>
+      </li>
+      <li class="flow-step">
+        <span class="k">5</span><h3>Release</h3>
+        <p>The verified records are frozen as a versioned dataset, with the evidence behind every value. These pages read that release.</p>
+        <ul class="chips" id="release-counts"></ul>
+      </li>
     </ol>
-    <p class="muted">Details, the criteria text, the codebook and the evaluation of the screening will follow here.</p>
+    <p class="meta">Verification is under way: until a paper is verified, the numbers shown for it are the model's, marked as such.</p>
+  </div></section>
+
+  <section id="release"><div class="wrap">
+    <h2>What the figures show</h2>
+    <p class="lead">The figures derive only percent changes against each study's reference arm from the release; nothing is pooled across papers. Arms in which no person did the work, such as an AI's output scored on its own, are left out: every comparison shown is people working with the AI against people working without it. The criteria text, the codebook and the evaluation of each step are in the paper.</p>
   </div></section>
 </main>
 <footer><div class="wrap">Part of <a href="https://metalens.tech">metalens</a>.</div></footer>
+<script type="module" src="js/methods.js"></script>
 </body>
 </html>
