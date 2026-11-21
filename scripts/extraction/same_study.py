@@ -18,7 +18,7 @@ SAME_STUDY = {
 DUPLICATES = frozenset(SAME_STUDY)
 
 # Excluded on review after the extraction: a human verdict that a paper the judge kept fails a criterion (the exclusion audit's
-# decoys, screening/fulltext/T1/other_criteria/excl_audit/exports/excl_audit_2026-11-20_revised.json).
+# decoys, screening/fulltext/T1/other_criteria/audit/labels_reference.csv).
 EXCLUDED_ON_REVIEW = {
     "a07451bfa01b": "criterion 2: ideas for creative pictures, a task that stands for no job (the user's audit label, blind and revised, 20 Nov 2026)",
 }

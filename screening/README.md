@@ -1,0 +1,165 @@
+# Screening
+
+How the review decides which papers enter. Only the Work experiments tier (T1) is kept for now. The criteria are in
+`criteria.md`, the protocol every prompt quotes verbatim. Screening runs in three stages: the abstract, then two passes
+over the full text (the sample-size gate first, then the other criteria). At each stage a model decides automatically,
+humans read a random sample, and every automatic exclusion that a human could not confirm goes back in.
+
+## The flow
+
+| Stage | In | Out | Kept |
+|---|---:|---:|---:|
+| Records found by the searches | 8,920 | | |
+| Unique records; removed once the abstract was filled in (failed the search terms, or a late duplicate), or no abstract retrievable | 3,993 | 588 | 3,405 |
+| **1. Abstract** (model, criteria 1–4) | 3,405 | 2,730 | 675 |
+| No PDF found | 675 | 76 | 599 |
+| **2. Full text: sample-size gate** (more than 200 people in one study, counted at the work unit) | 599 | 388 | 211 (147 passed, 64 routed to a reader) |
+| **3. Full text: other criteria** (AI as the treatment, a work outcome, the design) | 211 | 94: the judge's 62 less the 3 the audit passed on; 33 routed papers the reader excluded; 2 after reading in full | 117 reports |
+| Other versions of an included study set aside | 117 | 2 | **115 studies** |
+
+These counts come from the files below. `python3 -m scripts.search.paper_tables --tex overleaf/02_methodology.tex`
+rebuilds Figure 1 and the screening tables from them.
+
+## One layout for every stage
+
+Each stage folder holds the same kinds of file:
+
+| File | What it holds |
+|---|---|
+| `prompts/` | the prompt as the model saw it |
+| `llm/` | the model's raw answers, cached per paper and run (a rerun with the same prompt costs nothing) |
+| the decisions file | the model's decision per paper (named per stage, below) |
+| `labels_sample.csv` | the papers drawn for human reading, with what the page showed or kept back |
+| `coder_labels/` | each reader's export, as made |
+| `labels_reference.csv` | the final human verdict per paper read |
+
+The labelling pages (HTML) are written locally by the scripts and are not kept in the repository. Every removed working
+file is in the git history (see the end).
+
+## 1. Abstract (`abstract/`)
+
+Gemini 3.1 Pro reads title and abstract against criteria 1–4, five runs per record (prompt `prompts/t1v0.md`, the
+criteria as written). A record is excluded when a criterion is false, kept for the full text otherwise.
+
+| File | What it holds |
+|---|---|
+| `prompts/` | `t1v0.md`, the abstract prompt used; `t1v2.md` and `t1v3.md`, the full-text criteria texts the full-text judge loads (t1v3 is the second pass's); `versions.jsonl`, the approval record |
+| `llm/` | the five runs per record under t1v0 |
+| `decisions.jsonl` | the decision per record (kept / excluded, with the failing criterion); the full-text stage reads it |
+| `queues/` | `fulltext_queue.csv` (675 kept) and `excluded.csv` (2,730): a readable copy of `decisions.jsonl`. Nothing reads them |
+| `labels_sample.csv`, `labels_assignment.csv` | the labelled sample (strata, weights, tuning and test splits) and which two of the three coders labelled each record |
+| `coder_labels/` | the three coders' exports, the versions used (coder1 and coder2 of 15 Oct 2026, coder3 of 14 Oct) |
+| `labels_reference.csv` | the agreed verdict per record after the joint adjudication session, with the 77 corrections folded in: 354 records (200 of them T1). Coders stop at the first false criterion, so later cells are blank |
+
+**Validation.** Two coders labelled each of a random 200 T1 records and settled their disagreements together. Of the
+35 records they admitted to full text, the screener excluded 4 (recall 0.89). One author then read a random 150 of the
+screener's exclusions, mixed unmarked with 30 records it kept; none of the 150 was relevant. Pooled, the stage's
+recall is 0.90 (95% interval 0.73 to 0.97).
+
+**`abstract/T1/`, the prepared results.** Everything the manuscript reports about this stage, in one folder, with the
+script that compares the screener with the human labels (`compare.py`, which needs nothing outside the folder):
+
+- `abstracts.csv`: every record assessed, with the abstract as screened.
+- `labels.csv`: every human label. For the labelled sample: coder A, coder B and the agreed verdict per record. For the
+  audit: the reader's labels after a consistency review blind to the screener. The hand-typed full-text verdicts are in
+  `fulltext_meets_criteria` and `fulltext_criterion_failed`.
+- `llm_labels.csv`: the screener's five runs per record.
+- `prompt_t1v0.md`: the prompt with its request hash.
+- `tables/`: the tables `compare.py` writes. `appendix_t1_screening.tex` is the one the manuscript carries.
+
+Recall counts a record as relevant when it meets the criteria read in full. The audit's share of relevant records
+among the 150 exclusions is applied to all exclusions. Intervals are 95% Wilson; one-sided bounds are Clopper–Pearson.
+`scripts/screening/export_t1_abstract_results.py` wrote the folder from the working files. It needs files now only in
+the history (the coders' long-format labels).
+
+Scripts: `build_pool.py`, `llm_screen.py`, `evaluate.py` (decisions and queues), `label_ui.py` and `adjudicate.py`
+(labelling and adjudication).
+
+## The full-text set (`fulltext/T1/`)
+
+| File | What it holds |
+|---|---|
+| `fulltext_set.csv` | the records the abstract stage sent on (written by `evaluate.py`) |
+| `pdf_missing.csv` | the kept records with no PDF (76) |
+| `fulltext_scores.*`, `prompts/fulltext_t1v0.md` | the first, single-pass full-text judge (criteria t1v2) over the 599 papers. The two passes below replaced it. The first sample-size draw used its numbers, and the extraction scripts still list papers from it |
+
+## 2. Full text: the sample-size gate (`fulltext/T1/sample_size/`)
+
+One question to the model, run twice per paper (`scripts/screening/n_first.py`; the prompt is in the script): does at
+least one study analyse more than 200 people in an AI-versus-no-AI comparison, counted at the work unit (the people who
+do the work, never the people it is for)? The rule: both runs over 200 pass; both at 200 or under, or statistics per
+recipient only, exclude; no count, runs that disagree or mixed units go to a reader.
+
+| File | What it holds |
+|---|---|
+| `llm/n_first_<model>/` | the two runs per paper |
+| `n_first.csv` | the model's answer per paper and run: studies, sizes, unit, quote and page, certainty |
+| `n_first_routing_v2.csv` | the decision per paper under the rule above (pass 147, exclude 388, route 64). `n_first_routing.csv` is the first rule's routing, which the gate table still reads for the two runs' answers |
+| `labels_sample.csv` | the three drawn sets (column `set`). 1: the pilot, 30 papers stratified by size. 2: 60 automatic exclusions, with 15 passes the reader never saw. 3: 30 exclusions of the second rule, 15 passes mixed in unmarked, and the 38 routed papers the second pass keeps |
+| `coder_labels/` | the reader's three exports (`labels_pilot.json`, `labels_set2.json`, `labels_set3.json`) |
+| `labels_reference.csv` | every human read with its outcome (188 reads of 176 papers): agreement with the rule, exclusion confirmed or wrong, pass confirmed or wrong, the decision on a routed paper |
+
+The reader sees every sentence of the paper with an integer in it and nothing of the model's numbers. **Validation:**
+a stratified sample of 90 of the 388 automatic exclusions (60 under the strict form of the rule, 30 under its
+extension) holds no paper with more than 200 people. The one-sided 95% bound on wrong exclusions is 0.059, at most 23
+papers. A "cannot tell" after reading the PDF counts as an exclusion as unclear. Of the 64 routed papers, 26 fail the
+next pass anyway; the reader settled the other 38: 5 kept, 33 excluded.
+
+Scripts: `n_first.py` (the runs, the rule, `--score`), `n_sample.py` (the drawn sets, the pages, `--score-set3`,
+`--consolidate` → `labels_reference.csv`).
+
+## 3. Full text: the other criteria (`fulltext/T1/other_criteria/`)
+
+The full-text judge decides criteria 1 (AI as the treatment, against no AI), 2 (a work outcome) and 4 (an experimental
+or quasi-experimental design) on the 211 gate survivors. Run it with `FULLTEXT_PASS=2 python3 -m
+scripts.screening.fulltext_judge --ids survivor_ids.txt`. It is Gemini 3.1 Pro with prompt
+`prompts/fulltext_t1v3_pass2.md` (hash bfeb69ba1e), five judge runs. A paper's score is the lowest, over the three
+criteria, of the mean probability that the criterion is met. Below 0.05 the paper is excluded.
+
+| File | What it holds |
+|---|---|
+| `prompts/`, `llm/bfeb69ba1e_<model>/` | the prompt and the judge's answers |
+| `fulltext_scores.csv`, `.jsonl` | the decision file: per paper the judge's probability per criterion, its quotes, and its own flag for a human |
+| `survivor_ids.txt` | the papers the gate passed or routed (the first run of this pass covered 295 under the first gate rule; 211 survive the second) |
+| `calibration/` | the calibration gold that fixed the cut |
+| `audit/` | the exclusion audit |
+
+**`calibration/`.** The 150 papers of the first calibration round are re-read under the criteria t1v3 in three rounds:
+
+1. A fact pass (`llm/facts_<model>/`) flags the cells at stake; two coders decide the 36 flagged or audited papers.
+2. One coder decides 9 papers whose old cells the judge disputes.
+3. The authors exclude 3 papers where the AI is a feedback or tutoring tool.
+
+| File | What it holds |
+|---|---|
+| `labels_sample.csv` | the papers shown in each round (column `round`), with the old cells and the flags |
+| `coder_labels/` | `labels_coder3.json` and `labels_coder2_compare.json` (round 1; on the six disagreements coder 2's cell stands), `labels_round2.json`, `labels_round3_authors.json` |
+| `labels_reference.csv` | the gold (v2.2): per paper and criterion the final cell and its source; 87 include, 46 exclude, 17 open |
+
+Against the gold the judge agrees on 96% of criterion-1 cells, 92% of criterion-2 cells and 99% of design cells. The
+cut 0.05 is the highest that loses no gold include among the gate survivors. Scripts: `gold_v2.py`, `pass2_eval.py`.
+
+**`audit/`.** The judge excludes 62 survivors. Of these, 17 are gold excludes and 1 is left open by the gold, so it
+passes on. The other 44 are read blind by one reader (criteria 1, 2 and 4 as t1v3 words them, nothing of the judge),
+with 10 papers the judge keeps mixed in unmarked.
+
+| File | What it holds |
+|---|---|
+| `labels_sample.csv` | the 54 papers drawn, with the judge's scores (never shown to the reader) |
+| `coder_labels/` | the reader's export: the blind labels with the changes agreed after the review of 20 Nov 2026. Each changed label records its old value |
+| `labels_reference.csv` | one row per paper: the reader's cells and decision, `passed_on` (an exclusion the reader did not confirm, which rejoins), and the verdict after reading in full (typed in by hand) |
+
+**Validation:** 3 of the 44 exclusions are not confirmed and are read in full. Two meet every criterion and are
+included; one reports visit time per patient only and stays excluded. The reader excludes 2 of the 10 papers the judge
+keeps: one fails criterion 2 and is removed, the other was already out at the gate. Script: `excl_audit.py` (`--draw`, `--page`, `--score` → `labels_reference.csv`).
+
+## What is not here
+
+The removed working files are in the git history:
+
+- the T3 tier and the archive: `git show 14e9687a:<path>`;
+- the first full-text calibration round and the superseded unit-counting step: `git show ea0eb2d1~1:<path>`;
+- the abstract stage's adjudication files and earlier exports: `git show c63f0eba~1:<path>`;
+- the per-round keys, the labelling pages and the intermediate gold files: `git log --diff-filter=D --stat -- screening/`.
+
+`final/` holds an older replication copy that still includes some of them.

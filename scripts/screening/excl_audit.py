@@ -2,8 +2,8 @@
 """The exclusion audit: the gate survivors the pass-2 judge (t1v3) puts below the cut, read blind, with ten kept
 papers mixed in unmarked. Gold papers are left out (they are decided); the two the gold leaves open pass on.
 
-    python3 -m scripts.screening.excl_audit --draw                 # -> other_criteria/excl_audit/key.csv (never shared)
-    python3 -m scripts.screening.excl_audit --page                 # -> excl_audit/audit.html with file:// links to the PDFs
+    python3 -m scripts.screening.excl_audit --draw                 # -> other_criteria/audit/labels_sample.csv (never shared)
+    python3 -m scripts.screening.excl_audit --page                 # -> audit/audit.html with file:// links to the PDFs
     python3 -m scripts.screening.excl_audit --page --bundle DIR    # the page with pdfs/<rid>.pdf beside it, zipped (no key)
     python3 -m scripts.screening.excl_audit --page --hosted DIR    # the hosted variant: labels saved in the artifact's store, PDFs linked in the bucket
     python3 -m scripts.screening.excl_audit --score EXPORT.json [EXPORT.json ...]   # the coders' exports against the key
@@ -12,7 +12,8 @@ The page shows criteria 1, 2 and 4 as t1v3 words them, the title, year and venue
 each criterion (true / false / unclear); a paper is a confirmed exclusion when a coder finds a criterion false, and
 passes on otherwise (all true, or anything unclear). With two coders a paper is confirmed only when both confirm;
 --score counts, per group, confirmed and passed-on papers, the one-sided 95% Clopper-Pearson bound on the share of
-judge exclusions that could not be confirmed, and writes passed_on.txt: the papers that rejoin the pipeline.
+judge exclusions that could not be confirmed, and writes labels_reference.csv: one row per paper read, passed_on = yes for
+the papers that rejoin the pipeline; the full-text reads of those papers are typed into its last three columns.
 """
 import argparse
 import csv
@@ -36,12 +37,13 @@ from .n_sample import CSS  # noqa: E402
 T1 = ROOT / "screening" / "fulltext" / "T1"
 SCORES = T1 / "other_criteria" / "fulltext_scores.csv"
 GATE = T1 / "sample_size" / "n_first_routing.csv"
-GOLD = T1 / "other_criteria" / "gold_v2" / "calibration_gold_v2_2.csv"
+GOLD = T1 / "other_criteria" / "calibration" / "labels_reference.csv"
 DECISIONS = ROOT / "screening" / "abstract" / "decisions.jsonl"
 POOL = ROOT / "data" / "abstracts" / "pool.jsonl"           # the records with their abstracts
-OUT = T1 / "other_criteria" / "excl_audit"
-KEY = OUT / "key.csv"
-CUT = 0.05                      # fixed from the gold before any draw (other_criteria/README.md)
+OUT = T1 / "other_criteria" / "audit"
+KEY = OUT / "labels_sample.csv"                 # the draw (never shared)
+REFERENCE = OUT / "labels_reference.csv"        # one row per paper read: the reader's labels and decision, the full-text reads
+CUT = 0.05                      # fixed from the gold before any draw (screening/README.md)
 DECOY_MIN = 0.5                 # decoys: papers the judge keeps with room to spare
 N_DECOYS = 10
 SEED = 11
@@ -255,8 +257,19 @@ def score(a):
         pairs = [(decision(la[rid]) == "exclude", decision(lb[rid]) == "exclude") for rid in both]
         agree = sum(x == y for x, y in pairs)
         print(f"coders {ca} and {cb} both labelled {len(both)}: agree on exclude-or-not for {agree} ({agree / len(both):.2f})" if both else "no paper labelled by both coders")
-    (OUT / "passed_on.txt").write_text("\n".join(sorted(passed)) + ("\n" if passed else ""))
-    print(f"{len(passed)} judge exclusions pass on -> {OUT / 'passed_on.txt'}")
+    # one row per paper drawn; the full-text columns are typed in by hand after the reads and kept on a rerun
+    old = {r["record_id"]: r for r in csv.DictReader(REFERENCE.open())} if REFERENCE.exists() else {}
+    lab = next(iter(coders.values())) if len(coders) == 1 else {}      # the cells of a single reader (one reader read the audit)
+    rows = []
+    for rid, k in key.items():
+        l, o = lab.get(rid, {}), old.get(rid, {})
+        rows.append({"record_id": rid, "group": k["group"], "title": k["title"], "c1": l.get("c1", ""), "c2": l.get("c2", ""), "c4": l.get("c4", ""),
+                     "reader_note": l.get("note", ""), "reader_decision": decision(l) if any(l.get(c) for c in ("c1", "c2", "c4")) else "unlabelled",
+                     "passed_on": "yes" if rid in passed else "",
+                     **{c: o.get(c, "") for c in ("full_text_decision", "failing_criterion", "full_text_note")}})
+    with REFERENCE.open("w", newline="") as fh:
+        w = csv.DictWriter(fh, fieldnames=list(rows[0])); w.writeheader(); w.writerows(rows)
+    print(f"{len(passed)} judge exclusions pass on; {len(rows)} papers -> {REFERENCE}")
     return 0
 
 

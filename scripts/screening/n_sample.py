@@ -5,7 +5,7 @@ N =, recruited, analysed …), nothing of the model's number, reasoning or verdi
 number of people, the unit, the study, whether the snippets sufficed; the labels export as JSON/CSV and are
 scored against the judge and the unit pass afterwards.
 
-    python3 -m scripts.screening.n_sample --draw [--seed 20261103]   # -> n_sample/index.html, n_sample_key.csv
+    python3 -m scripts.screening.n_sample --draw [--seed 20261103]   # -> pages/index.html, set 1 of labels_sample.csv
     python3 -m scripts.screening.n_sample --score labels.json         # the page's export against the key
     python3 -m scripts.screening.n_sample --set3                      # the third set: audit of the rule A-C exclusions (30), rule-D passes (10), routed papers to settle
     python3 -m scripts.screening.n_sample --score-set3 labels.json    # the reader's export of the third set: the audit bound (joint with set 2), the decisions
@@ -28,8 +28,10 @@ from ..paths import PDF_DIR, ROOT, TXT_DIR  # noqa: E402
 
 T1 = ROOT / "screening" / "fulltext" / "T1"                      # the judge's scores (fulltext_scores.jsonl) stay here
 SS = ROOT / "screening" / "fulltext" / "T1" / "sample_size"             # everything of the sample-size gate
-OUT = SS / "n_sample"
-KEY = SS / "n_sample_key.csv"
+OUT = SS / "pages"                                                # the labelling pages (written locally, not kept in the repository)
+SAMPLE = SS / "labels_sample.csv"                                 # the three drawn sets, column set: 1 pilot, 2 automatic exclusions, 3 rules A-C, rule-D passes, routed
+CODERS = SS / "coder_labels"                                      # the reader's exports as made
+REFERENCE = SS / "labels_reference.csv"                           # every human read of the gate with its outcome (--consolidate)
 E = html.escape
 STRATA = [("<100", 6), ("100-199", 6), ("200-499", 6), (">=500", 4), ("unknown", 4), ("not_people", 4)]
 CUES = ["participant", "subject", "worker", "respondent", "employee", "individual", "student", "developer", "consultant", "physician", "agent",
@@ -41,6 +43,22 @@ CITE = re.compile(r"\bet al\b|\bdoi\b|\bpp\.|\bvol\.|\bJournal\b|\bProceedings\b
 BEFORE = re.compile(r"(Table|Figure|Fig\.|Section|Sec\.|Appendix|Chapter|Equation|Eq\.|Column|Panel|Model|Study|Hypothesis|H|p\.|pp\.|No\.|Step|Round|Week|Day|Wave|Version|GPT-?|Llama-?|Claude-?)\s*$", re.I)
 AFTER = re.compile(r"^\s*(%|percent|per cent|°|st\b|nd\b|rd\b|th\b|-point|-item|-minute|minutes?\b|min\b|seconds?\b|hours?\b|days?\b|weeks?\b|months?\b|years?\b|ms\b|px\b|words?\b|tokens?\b|USD|\$|€|£)", re.I)
 
+
+
+def load_sample(no):
+    """One drawn set of labels_sample.csv ("1", "2" or "3"), keyed by record_id."""
+    return {r["record_id"]: r for r in csv.DictReader(SAMPLE.open()) if r["set"] == no} if SAMPLE.exists() else {}
+
+
+def save_sample(no, keyrows):
+    """Replace one set's rows in labels_sample.csv."""
+    old = [r for r in csv.DictReader(SAMPLE.open()) if r["set"] != no] if SAMPLE.exists() else []
+    rows = old + [{"record_id": r["record_id"], "set": no, **r} for r in keyrows]
+    cols = []
+    for r in rows:
+        cols += [k for k in r if k not in cols]
+    with SAMPLE.open("w", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=cols, restval=""); w.writeheader(); w.writerows(rows)
 
 def num(x):
     try:
@@ -215,9 +233,8 @@ def draw(a):
                         "unit": u.get("unit", ""), "unit_is_people": u.get("is_people", ""), "unit_people_n": u.get("people_n", ""), "n_snippets_cue": sum(1 for x in sn if x["score"] > 0), "n_snippets_other": sum(1 for x in sn if x["score"] == 0)})
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / "index.html").write_text(page(items), encoding="utf-8")
-    with KEY.open("w", newline="") as f:
-        w = csv.DictWriter(f, fieldnames=list(keyrows[0].keys())); w.writeheader(); w.writerows(keyrows)
-    print(f"{len(items)} papers -> {OUT / 'index.html'}; key -> {KEY}")
+    save_sample("1", keyrows)
+    print(f"{len(items)} papers -> {OUT / 'index.html'}; key -> {SAMPLE} (set 1)")
     print("strata:", Counter(s for _, s in picked), "| pool sizes:", {s: len(g) for s, g in groups.items()})
     print("snippets per paper (cue / other): median", sorted(k['n_snippets_cue'] for k in keyrows)[len(keyrows) // 2], "/", sorted(k['n_snippets_other'] for k in keyrows)[len(keyrows) // 2])
 
@@ -227,7 +244,7 @@ def draw_excluded(a):
     not routed), stratified toward the band under the cutoff where a misread flips the gate; the pilot's papers left
     out. Mixed in unmarked, --decoys papers the gate passes on its own (two thirds in 201-499, a third at 500 or more),
     so that the reader is not primed toward exclusion; the 60 exclusions are the same draw with or without them.
-    Writes n_sample/excluded.html (a neutral heading) and n_sample_excluded_key.csv (column gate: excluded / passed)."""
+    Writes pages/excluded.html (a neutral heading) and set 2 of labels_sample.csv (column gate: excluded / passed)."""
     pool = {}
     for l in (ROOT / "data" / "abstracts" / "pool.jsonl").open():
         d = json.loads(l); pool[d["record_id"]] = d
@@ -235,7 +252,7 @@ def draw_excluded(a):
     runs = {}
     for r in csv.DictReader((SS / "n_first.csv").open()):
         runs.setdefault(r["record_id"], {})[r["run"]] = r
-    pilot = {r["record_id"] for r in csv.DictReader(KEY.open())} if KEY.exists() else set()
+    pilot = set(load_sample("1"))
     auto_ex = [rid for rid, r in rt.items() if r["route"] == "0" and r["verdict"] == "false" and rid not in pilot and (TXT_DIR / f"{rid}.txt").exists()]
     nmax = lambda rid: max((num(runs[rid][k]["n_max"]) or -1) for k in runs.get(rid, {}))
     bands = {"100-200": [x for x in auto_ex if 100 <= nmax(x) <= 200], "50-99": [x for x in auto_ex if 50 <= nmax(x) < 100], "<50": [x for x in auto_ex if 0 <= nmax(x) < 50]}
@@ -264,9 +281,8 @@ def draw_excluded(a):
     html_ = page(items).replace("Sample size: the analysed number of people, from the text's own numbers", "Sample size: the analysed number of people, second set")
     html_ = html_.replace("n_sample:", "n_sample_excluded:").replace("'n_sample_'+", "'n_sample_set2_'+")     # the storage key kept, so labels already typed survive
     (OUT / "excluded.html").write_text(html_, encoding="utf-8")
-    with (SS / "n_sample_excluded_key.csv").open("w", newline="") as f:
-        w = csv.DictWriter(f, fieldnames=list(keyrows[0].keys())); w.writeheader(); w.writerows(keyrows)
-    print(f"{len(items)} papers -> {OUT / 'excluded.html'}; key -> {SS / 'n_sample_excluded_key.csv'}")
+    save_sample("2", keyrows)
+    print(f"{len(items)} papers -> {OUT / 'excluded.html'}; key -> {SAMPLE} (set 2)")
     print("auto-excluded pool:", len(auto_ex), "| bands available:", {b: len(v) for b, v in bands.items()}, "| auto-passed pool:", len(auto_in), {b: len(v) for b, v in dbands.items()},
           "| drawn:", Counter((g, b) for _, b, g in picked))
 
@@ -277,7 +293,7 @@ def draw_excluded(a):
 def draw_set3(a):
     """The third set, one sitting, unmarked and shuffled: (i) the audit of the gate's new automatic exclusions (rules A-C of
     n_first.routing_v2): a random --n-audit of them with --decoys papers rule D passes mixed in; (ii) the routed papers (E) the
-    second pass keeps, whose size the reader settles. Writes n_sample/set3.html and n_sample_set3_key.csv (stratum, group)."""
+    second pass keeps, whose size the reader settles. Writes pages/set3.html and set 3 of labels_sample.csv (stratum, group)."""
     from .n_first import load_v2
     pool = {}
     for l in (ROOT / "data" / "abstracts" / "pool.jsonl").open():
@@ -312,21 +328,20 @@ def draw_set3(a):
     html_ = html_.replace("a stratified random draw of the full-text pool (seed in n_sample.py)", "papers of the full-text pool")
     html_ = html_.replace("n_sample:", "n_sample_set3:").replace("'n_sample_'+", "'n_sample_set3_'+")
     (OUT / "set3.html").write_text(html_, encoding="utf-8")
-    with (SS / "n_sample_set3_key.csv").open("w", newline="") as fh:
-        w = csv.DictWriter(fh, fieldnames=list(keyrows[0].keys())); w.writeheader(); w.writerows(keyrows)
+    save_sample("3", keyrows)
     c = Counter(k["stratum"] for k in keyrows)
-    print(f"{len(items)} papers -> {OUT / 'set3.html'}; key -> {SS / 'n_sample_set3_key.csv'}: audit of rules A-C {c['audit_rule']} of {len(ac)}, "
+    print(f"{len(items)} papers -> {OUT / 'set3.html'}; key -> {SAMPLE} (set 3): audit of rules A-C {c['audit_rule']} of {len(ac)}, "
           f"rule-D passes mixed in {c['decoy_pass']} of {len(dd)}, routed papers to settle {c['settle']}")
     return 0
 
 
-SET3_LABELS = SS / "n_sample_set3_anon.json"            # the reader's set-3 export (anonymised)
+SET3_LABELS = CODERS / "labels_set3.json"               # the reader's set-3 export (anonymised)
 ROLE_OF = {("1", None): "pilot", ("2", "excluded"): "audit_strict", ("2", "passed"): "pass_check",
            ("3", "audit_rule"): "audit_extension", ("3", "decoy_pass"): "pass_check", ("3", "settle"): "decision"}
 
 
 def consolidate(a):
-    """Every paper a human read for the gate, one row per read across the three sets -> n_sample/gate_human_labels.csv
+    """Every paper a human read for the gate, one row per read across the three sets -> labels_reference.csv
     (set, role, the rule's group and verdict, the reader's answers, the outcome), and the summary: the stratified audit of the
     automatic exclusions (a "cannot tell" after the full text is an exclusion as unclear, in every set), the pass check, the
     coder's decisions on the routed papers, the pilot's agreement with the rule, and the papers read twice."""
@@ -337,10 +352,12 @@ def consolidate(a):
     def human(s):
         h = (s.get("over_200") or "").strip().lower()
         return "" if not h else "cannot tell" if h.startswith("cannot") else "over" if h.startswith("yes") else "not over"
-    sets = [("1", {r["record_id"]: r for r in csv.DictReader((SS / "n_sample_key.csv").open())}, json.load(open(OUT / "labels_pilot.json")).get("labels", {})),
-            ("2", {r["record_id"]: r for r in csv.DictReader((SS / "n_sample_excluded_key.csv").open())}, json.load(open(OUT / "labels_set2.json")).get("labels", {})),
-            ("3", {r["record_id"]: r for r in csv.DictReader((SS / "n_sample_set3_key.csv").open())}, json.load(open(SET3_LABELS)).get("labels", {}) if SET3_LABELS.exists() else {})]
-    dec3 = {r["record_id"]: r["decision"] for r in csv.DictReader((OUT / "set3_decisions.csv").open())} if (OUT / "set3_decisions.csv").exists() else {}
+    sets = [("1", load_sample("1"), json.load(open(CODERS / "labels_pilot.json")).get("labels", {})),
+            ("2", load_sample("2"), json.load(open(CODERS / "labels_set2.json")).get("labels", {})),
+            ("3", load_sample("3"), json.load(open(SET3_LABELS)).get("labels", {}) if SET3_LABELS.exists() else {})]
+    d3 = SS / "set3_decisions.csv"         # written by --score-set3 and folded in here (removable afterwards); else the decisions already in labels_reference.csv
+    dec3 = ({r["record_id"]: r["decision"] for r in csv.DictReader(d3.open())} if d3.exists() else
+            {r["record_id"]: r["outcome"] for r in csv.DictReader(REFERENCE.open()) if r["role"] == "decision"} if REFERENCE.exists() else {})
     rows = []
     for no, key, lab in sets:
         for rid, k in key.items():
@@ -359,7 +376,7 @@ def consolidate(a):
             rows.append({"record_id": rid, "set": no, "role": role, "rule_group": g.get("group", ""), "rule_verdict": verdict,
                          "human_over_200": h, "human_sizes": s.get("sizes", ""), "human_unit": s.get("unit", ""), "human_certainty": s.get("certainty", ""),
                          "from_snippets": s.get("from_snippets", ""), "outcome": outcome, "read_at": (s.get("ts") or "")[:10], "title": k.get("title", "")})
-    out = OUT / "gate_human_labels.csv"
+    out = REFERENCE
     with out.open("w", newline="") as fh:
         w = csv.DictWriter(fh, fieldnames=list(rows[0].keys())); w.writeheader(); w.writerows(rows)
     by_role = Counter(r["role"] for r in rows); labelled = {r["record_id"] for r in rows if r["human_over_200"]}
@@ -391,13 +408,13 @@ def consolidate(a):
 def score_set3(a):
     """The reader's export of the third set: the audit stratum (rules A-C) with its bound, pooled with the second set's audit of the
     first rule's exclusions into one bound over every automatic exclusion of the gate; the rule-D passes the reader puts at 200
-    or under; and the routed papers' decisions -> n_sample/set3_decisions.csv. A reader's "cannot tell" is an exclusion as unclear:
+    or under; and the routed papers' decisions -> set3_decisions.csv (folded into labels_reference.csv by --consolidate). A reader's "cannot tell" is an exclusion as unclear:
     the PDF establishes no count of people at the work unit."""
     from scipy.stats import beta
     from .n_first import load_v2
     up = lambda k, n: 1.0 if k >= n else float(beta.ppf(0.95, k + 1, n - k))
     v2 = load_v2(); N1 = sum(1 for r in v2.values() if r["group"] == "certain_exclude"); N2 = sum(1 for r in v2.values() if r["group"] in ("A", "B", "C"))
-    key = {r["record_id"]: r for r in csv.DictReader((SS / "n_sample_set3_key.csv").open())}
+    key = load_sample("3")
     lab = json.load(open(a.score_set3)).get("labels", {})
     def human(s):
         h = (s.get("over_200") or "").strip().lower(); u = (s.get("unit") or "").strip()
@@ -419,9 +436,9 @@ def score_set3(a):
                      "human_sizes": lab[rid].get("sizes", ""), "decision": decision})
     # the second set: the first rule's automatic exclusions the reader put over 200
     k1 = n1 = 0
-    f2, key2 = OUT / "labels_set2.json", SS / "n_sample_excluded_key.csv"
-    if f2.exists() and key2.exists():
-        lab2 = json.load(open(f2)).get("labels", {}); gate2 = {r["record_id"]: r["gate"] for r in csv.DictReader(key2.open())}
+    f2 = CODERS / "labels_set2.json"
+    if f2.exists() and SAMPLE.exists():
+        lab2 = json.load(open(f2)).get("labels", {}); gate2 = {rid: r["gate"] for rid, r in load_sample("2").items()}
         for rid, s in lab2.items():
             if gate2.get(rid) == "excluded" and human(s):                    # a "cannot tell" is an exclusion as unclear here too
                 n1 += 1; k1 += human(s) == "over"
@@ -435,14 +452,14 @@ def score_set3(a):
               f"wrong exclusions at most {N1 * up(k1, n1) + N2 * up(k2, n2):.0f}, share {bound:.3f}")
     print(f"rule-D passes: {dict(strata['decoy_pass'])} (a paper put at 200 or under is a wrong pass; caught at extraction)")
     print(f"routed papers settled: {dict(strata['settle'])}")
-    with (OUT / "set3_decisions.csv").open("w", newline="") as fh:
+    with (SS / "set3_decisions.csv").open("w", newline="") as fh:
         w = csv.DictWriter(fh, fieldnames=list(rows[0].keys())); w.writeheader(); w.writerows(rows)
-    print(f"{len(rows)} decisions -> {OUT / 'set3_decisions.csv'}")
+    print(f"{len(rows)} decisions -> {SS / 'set3_decisions.csv'}")
     return 0
 
 
 def score(a):
-    key = {r["record_id"]: r for r in csv.DictReader(KEY.open())}
+    key = load_sample("1")
     lab = json.load(open(a.score)).get("labels", {})
     n = agree = cross_up = cross_down = from_snips = 0
     rows = []
@@ -468,7 +485,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--draw", action="store_true"); ap.add_argument("--draw-excluded", action="store_true"); ap.add_argument("--n", type=int, default=60); ap.add_argument("--decoys", type=int, default=15)
     ap.add_argument("--seed", type=int, default=20261103); ap.add_argument("--score", metavar="LABELS_JSON"); ap.add_argument("--cutoff", type=int, default=200)
-    ap.add_argument("--consolidate", action="store_true", help="every human read of the gate in one file (n_sample/gate_human_labels.csv) with the stratified audit, the pass check, the decisions")
+    ap.add_argument("--consolidate", action="store_true", help="every human read of the gate in one file (labels_reference.csv) with the stratified audit, the pass check, the decisions")
     ap.add_argument("--set3", action="store_true", help="the third set: a random audit of the gate's rule A-C exclusions, rule-D passes mixed in, and the routed papers to settle")
     ap.add_argument("--n-audit", type=int, default=30); ap.add_argument("--score-set3", metavar="LABELS_JSON", help="the reader's export of the third set")
     a = ap.parse_args()

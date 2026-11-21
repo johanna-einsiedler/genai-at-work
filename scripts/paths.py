@@ -3,7 +3,7 @@
     data/        the records: abstracts (the screening pools), pdfs (PDFs and their text layers), search (the search caches)
     screening/   the abstract stage (abstract/, with T1/ and T3/) and the full-text stage (fulltext/T1, fulltext/T3)
     labeling/    the data extraction: taxonomy, codebook, model records, passages, dataset, evaluation, dashboard
-    scripts/     the code (unchanged); overleaf/ the manuscript; writeup/ the early write-up
+    scripts/     the code (unchanged); overleaf/ the manuscript
 
 SCREENING_DIR and FULLTEXT_DIR, when set, point the abstract and full-text stages elsewhere
 (tests and scratch runs); the data folders do not move with them.

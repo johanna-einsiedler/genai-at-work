@@ -12,30 +12,26 @@ data/
   pdfs/           pdf/ and txt/ (the full texts and their text layers; not tracked), status.csv, fetch_log.csv,
                   missing_pdf.csv, rejected/, initial_set/ (the first 17-paper corpus)
   search/         raw/ and results/ (the search caches; regenerable), queries/, manual/ (the hand searches)
-screening/
-  criteria.md     the inclusion criteria of the three tiers — the protocol every prompt quotes verbatim
-  abstract/       the abstract stage: the batch-1 sample across tiers (labels_*.csv, adjudication*.csv,
-                  labelling/ pages and exports), prompts/, llm/ (runs), queues/, reports/, decisions.jsonl
-    T1/           the prepared Work experiments results (abstracts, runs, labels, compare.py, tables) and archive/
-    T3/           the labour-market batch (labelling pages and exports, t3_label_review.csv)
-  fulltext/
-    T1/           the full-text stage for Work experiments: fulltext_scores.*, the calibration sample, labels,
-                  review pages and decisions, llm/, metalens/ (packages, exports), prompts/, metalens_preset/
-    T3/           (the labour-market full-text stage, to come)
+screening/        the three screening stages, one README (screening/README.md) for all of them
+  criteria.md     the inclusion criteria — the protocol every prompt quotes verbatim
+  abstract/       stage 1, title and abstract; T1/ holds the prepared results the manuscript reports
+  fulltext/T1/    sample_size/ (stage 2, the gate) and other_criteria/ (stage 3: the judge, calibration/, audit/)
+                  each stage: the model's answers (llm/) and decisions, labels_sample.csv, coder_labels/, labels_reference.csv
 labeling/         the data extraction: taxonomy/ and rules.md -> codebook.md; passages/ (pass 1), model/ (pass 2),
                   summaries/, complexity/, dataset/ (the canonical records), metalens/ (import files, exports,
                   corrections), compare.py and tables/, dashboard.html, synthesis/; archive/initial_set/ holds the
                   first extraction round
 scripts/          the code: search/, screening/ (abstract and full-text stages), extraction/ (the labeling stage),
                   paths.py (every directory in one place)
-writeup/          the early write-up
 ```
+
+Only the Work experiments tier (T1) is kept for now: the labour-market tier (T3), the archived working material
+(`archive/`) and the early write-up (`writeup/`) were removed on 21 Nov 2026 and stay in the git history
+(`git show 14e9687a:<path>`).
 
 ## Where to start
 
-- Abstract screening: `scripts/screening/` — `build_pool.py`, `llm_screen.py`, `evaluate.py`, the labelling pages
-  (`label_ui.py`, `label_mobile.py`), `adjudicate.py`; the Work experiments results in `screening/abstract/T1/`.
-- Full-text screening: `fulltext_judge.py`, `fulltext_metalens.py`, `calibration_*.py`, `calibration_review.py`.
+- Screening: `screening/README.md` — the flow with its counts, the files of each stage and the scripts that write them.
 - Extraction (labeling): `labeling/README.md` has the batch procedure and the coder instructions.
 - The manuscript's generated tables: `python3 -m scripts.search.paper_tables --tex overleaf/main.tex`.
 

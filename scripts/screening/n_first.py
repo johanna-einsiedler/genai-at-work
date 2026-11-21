@@ -6,7 +6,7 @@ certainty; run twice (an independent second answer under the same prompt). A pap
 two runs disagree on the gate or on the number, when either run is not certain, or when the paper's own count is
 not individuals.
 
-    python3 -m scripts.screening.n_first --rids-from screening/fulltext/T1/sample_size/n_sample_key.csv --runs r1,r2 --yes
+    python3 -m scripts.screening.n_first --rids-from screening/fulltext/T1/sample_size/labels_sample.csv --runs r1,r2 --yes
     python3 -m scripts.screening.n_first --all --runs r1,r2 --yes            # the whole scored pool
     python3 -m scripts.screening.n_first --score n_sample_coder.json          # the page's export against the two runs
     python3 -m scripts.screening.n_first --routing-v2                          # the second decision rule over the recorded runs -> n_first_routing_v2.csv
@@ -232,8 +232,8 @@ def score(a):
     print(f"{n} papers with a human gate label: model agrees on {agree}; routed {routed} (of them wrong {routed_wrong}); not routed and wrong: {kept_wrong}")
     for r in rows:
         print("  ", r)
-    xk = SS / "n_sample_excluded_key.csv"                            # the second set: automatic exclusions with passes mixed in
-    gate = {r["record_id"]: r["gate"] for r in csv.DictReader(xk.open())} if xk.exists() else {}
+    xk = SS / "labels_sample.csv"                                    # set 2: automatic exclusions with passes mixed in
+    gate = {r["record_id"]: r["gate"] for r in csv.DictReader(xk.open()) if r["set"] == "2"} if xk.exists() else {}
     for g in ("excluded", "passed"):
         sub = [r for r in rows if gate.get(r[0]) == g]
         if sub:

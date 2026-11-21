@@ -24,7 +24,7 @@ if __package__ in (None, ""):
 from ..paths import ROOT  # noqa: E402
 
 T1 = ROOT / "screening" / "fulltext" / "T1"
-GOLD = T1 / "other_criteria" / "gold_v2" / "calibration_gold_v2.csv"
+GOLD = T1 / "other_criteria" / "calibration" / "labels_reference.csv"
 SCORES = T1 / "other_criteria" / "fulltext_scores.csv"
 GATE = T1 / "sample_size" / "n_first_routing.csv"
 CRITS = ["t1_ai_treatment", "t1_work_outcome", "t1_design"]
@@ -57,7 +57,7 @@ def table(rows, head):
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--scores", default=str(SCORES)); ap.add_argument("--label", default="pass 2 (t1v3)")
-    ap.add_argument("--gold", default=str(GOLD), help="the gold file (default calibration_gold_v2.csv; v2.1 after round 2)")
+    ap.add_argument("--gold", default=str(GOLD), help="the gold file (default calibration/labels_reference.csv, gold v2.2)")
     a = ap.parse_args()
     gold, sc, surv = load(a.scores, a.gold)
     both = [rid for rid in gold if rid in sc]

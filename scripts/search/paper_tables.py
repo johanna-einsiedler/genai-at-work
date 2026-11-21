@@ -22,6 +22,7 @@ import json
 import os
 import re
 import sys
+from collections import Counter
 from datetime import date
 from pathlib import Path
 
@@ -584,18 +585,19 @@ def gate_table(label="tab:t1_gate"):
 
 
 def gate_check_table(label="tab:t1_gate_check"):
-    """The blind checks of the gate: the pilot (labels_pilot.json against n_sample_key.csv) and the second set,
-    automatic exclusions (labels_set2.json against n_sample_excluded_key.csv; the passes the key also lists were added to
+    """The blind checks of the gate: the pilot (coder_labels/labels_pilot.json against set 1 of labels_sample.csv) and the second set,
+    automatic exclusions (labels_set2.json against set 2; the passes the key also lists were added to
     the page after the reader had labelled the exclusions, never seen, and are left out)."""
     import csv
     sys.path.insert(0, str(ROOT))
     from scripts.screening.n_first import upper95
     rt = {r["record_id"]: r for r in csv.DictReader((GATE / "n_first_routing.csv").open())}
-    sets = [("pilot", GATE / "n_sample_key.csv", GATE / "n_sample" / "labels_pilot.json"),
-            ("second set", GATE / "n_sample_excluded_key.csv", GATE / "n_sample" / "labels_set2.json")]
+    sample = list(csv.DictReader((GATE / "labels_sample.csv").open())) if (GATE / "labels_sample.csv").exists() else []
+    sets = [("pilot", "1", GATE / "coder_labels" / "labels_pilot.json"),
+            ("second set", "2", GATE / "coder_labels" / "labels_set2.json")]
     cols = []
-    for _, key, lab in sets:
-        drawn = sum(1 for r in csv.DictReader(key.open()) if r.get("gate") != "passed") if key.exists() else 0
+    for _, no, lab in sets:
+        drawn = sum(1 for r in sample if r["set"] == no and r.get("gate") != "passed")
         if not lab.exists():
             cols.append({"drawn": drawn}); continue
         L = json.load(lab.open()).get("labels", {})
@@ -663,17 +665,32 @@ def flow_counts():
     sf = ROOT / "screening" / "fulltext" / "T1" / "other_criteria" / "fulltext_scores.csv"
     sc = {r["record_id"]: min(float(r[k + "_judge"]) for k in ("t1_ai_treatment", "t1_work_outcome", "t1_design"))
           for r in csv.DictReader(sf.open()) if r["status"] == "done" and r["record_id"] in surv} if sf.exists() else {}
-    gold = ROOT / "screening" / "fulltext" / "T1" / "other_criteria" / "gold_v2" / "calibration_gold_v2_2.csv"
+    gold = ROOT / "screening" / "fulltext" / "T1" / "other_criteria" / "calibration" / "labels_reference.csv"
     gv = {r["record_id"]: r["verdict_v2"] for r in csv.DictReader(gold.open())} if gold.exists() else {}
     low = [rid for rid, v in sc.items() if v < 0.05]
     c["pass2"] = len(sc); c["below"] = len(low); c["below_gold_exclude"] = sum(1 for rid in low if gv.get(rid) == "exclude")
     c["below_gold_open"] = sum(1 for rid in low if gv.get(rid) == "open"); c["below_audit"] = sum(1 for rid in low if rid not in gv)
     c["kept2"] = sum(1 for rid, v in sc.items() if v >= 0.05)
     c["kept2_routed"] = sum(1 for rid, v in sc.items() if v >= 0.05 and rt[rid]["route"] == "1")
-    po = ROOT / "screening" / "fulltext" / "T1" / "other_criteria" / "excl_audit" / "passed_on.txt"
-    c["passed_on"] = len([l for l in po.read_text().split() if l]) if po.exists() else None
-    rd = ROOT / "screening" / "fulltext" / "T1" / "sample_size" / "n_sample" / "set3_decisions.csv"
-    c["routed_settled"] = sum(1 for r in csv.DictReader(rd.open()) if r["stratum"] == "settle" and r["decision"].startswith("exclude")) if rd.exists() else None
+    au = ROOT / "screening" / "fulltext" / "T1" / "other_criteria" / "audit" / "labels_reference.csv"      # the exclusion audit: one row per paper read, the reader's decision and the full-text reads
+    aud = list(csv.DictReader(au.open())) if au.exists() else None
+    c["passed_on"] = sum(1 for r in aud if r["passed_on"] == "yes") if aud is not None else None
+    rd = GATE / "labels_reference.csv"                     # every human read of the gate; role decision = the routed papers the reader settled
+    settled_out = {r["record_id"] for r in csv.DictReader(rd.open()) if r["role"] == "decision" and r["outcome"].startswith("exclude")} if rd.exists() else None
+    c["routed_settled"] = len(settled_out) if settled_out is not None else None
+    # the exclusion audit's outcome (20 Nov 2026): the judge exclusions it passed on and the kept papers it read, decided in
+    # full (audit/labels_reference.csv, full_text_decision: include or exclude, with the failing criterion); the included reports and, once the
+    # other versions of an included study are set aside (same_study.DUPLICATES), the included studies
+    full = {r["record_id"]: {"decision": r["full_text_decision"], "criterion": r["failing_criterion"]} for r in aud or [] if r["full_text_decision"]}
+    passed = {r["record_id"] for r in aud or [] if r["passed_on"] == "yes"}
+    out = {rid: r["criterion"] for rid, r in full.items() if r["decision"] == "exclude"}
+    c["audit_excluded"] = {"passed on": sorted(out[r] for r in passed & set(out)),
+                           "kept": sorted(out[r] for r in set(out) - passed)}
+    kept = {rid for rid, v in sc.items() if v >= 0.05} - (settled_out or set())
+    inc = (kept - set(out)) | (passed - set(out))
+    from scripts.extraction.same_study import DUPLICATES, EXCLUDED_ON_REVIEW
+    assert set(EXCLUDED_ON_REVIEW) & kept <= set(out), "a paper excluded on review is missing from the full-text reads of audit/labels_reference.csv"
+    c["included_ids"] = inc; c["duplicates"] = len(DUPLICATES & inc)
     return c
 
 
@@ -716,16 +733,21 @@ def prisma_figure(label="fig:t1_prisma"):
     with the box they leave; every count from flow_counts()."""
     c = flow_counts(); n = lambda k: f"{c[k]:,}"
     terms = c["dropped"] - c["dropped_duplicates"]
-    included = c["kept2"] - c["routed_settled"] + (c["passed_on"] or 0)
-    excluded_ft = c["gate_excluded"] + c["below"] + c["routed_settled"]
+    reports = len(c["included_ids"]); studies = reports - c["duplicates"]
+    judge = c["below"] - (c["passed_on"] or 0)                       # the judge's exclusions the audit did not pass on
+    audit = c["audit_excluded"]["passed on"] + c["audit_excluded"]["kept"]
+    excluded_ft = c["gate_excluded"] + judge + c["routed_settled"] + len(audit)
+    assert excluded_ft + reports == c["read"], (excluded_ft, reports, c["read"])
+    audit_line = (r"\\ " + f"{len(audit)} at the exclusion audit's full reading (" + ", ".join(f"{v} {k}" for k, v in Counter(audit).most_common()) + ")") if audit else ""
     pending = "" if c["passed_on"] is not None else f"\\\\ (the exclusion audit of {n('below_audit')} papers is pending)"
+    dup = (f" ({c['duplicates']} other version{'s' if c['duplicates'] != 1 else ''} of an included study)" if c["duplicates"] else "")
     rows = [("id", r"Records identified from nine sources:\\ " + n("raw") + r" returned, " + n("unique") + r" once a record returned by several sources is merged",
              r"Records removed before screening:\\ " + f"{terms:,}" + r" not matching the search terms once the abstract was filled in\\ " + n("dropped_duplicates") + r" duplicates of another record\\ " + n("na") + r" without a retrievable abstract"),
             ("scr", r"Records screened on the abstract: " + n("screened") + r"\\ (five model runs each)", r"Records excluded: " + n("abs_excluded") + r"\\ (a criterion false in every run)"),
             ("ret", r"Reports sought for retrieval: " + n("kept"), r"Reports not retrieved: " + n("missing")),
-            ("elig", r"Reports assessed for eligibility: " + n("read") + r"\\ (sample size: two model runs and a rule, the routed papers settled by a coder; criteria 1, 2 and 4: a model judge against the calibration cut)",
-             r"Reports excluded: " + f"{excluded_ft:,}" + r"\\ " + n("gate_excluded") + r" sample size, by the rule\\ " + n("below") + r" criteria 1, 2 or 4, by the judge\\ " + n("routed_settled") + r" sample size, by the coder (routed papers)"),
-            ("inc", r"Studies included: " + f"{included:,}" + r" papers" + pending, None)]
+            ("elig", r"Reports assessed for eligibility: " + n("read") + r"\\ (sample size: two model runs and a rule, the routed papers settled by a coder; design, generative AI and work outcome: a model judge against the calibration cut, its exclusions read blind by an author)",
+             r"Reports excluded: " + f"{excluded_ft:,}" + r"\\ " + n("gate_excluded") + r" sample size, by the rule\\ " + f"{judge:,}" + r" design, generative AI or work outcome, by the judge\\ " + n("routed_settled") + r" sample size, by the coder (routed papers)" + audit_line),
+            ("inc", r"Studies included: " + f"{studies:,}" + r"\\ Reports of included studies: " + f"{reports:,}" + dup + pending, None)]
     out = [r"\begin{figure}[htbp]", r"\centering",
            r"\begin{tikzpicture}[every node/.style={font=\footnotesize},",
            r"  box/.style={draw, fill=white, rounded corners=2pt, align=left, inner sep=4pt, text width=6.2cm},",

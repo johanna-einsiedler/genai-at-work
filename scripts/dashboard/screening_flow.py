@@ -1,0 +1,87 @@
+#!/usr/bin/env python3
+"""The screening funnel of the Methods page: records in, kept and excluded (with the reason) at each step, read from the
+same files as Figure 1 (scripts.search.paper_tables.flow_counts) -> dashboard/data/screening.json.
+
+    python3 -m scripts.dashboard.screening_flow
+"""
+import csv
+import json
+import sys
+from collections import Counter
+from datetime import date
+from pathlib import Path
+
+if __package__ in (None, ""):
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+    __package__ = "scripts.dashboard"
+
+from ..paths import ROOT  # noqa: E402
+from ..search.paper_tables import POOL, flow_counts  # noqa: E402
+
+OUT = ROOT / "dashboard" / "data" / "screening.json"
+FT = ROOT / "screening" / "fulltext" / "T1"
+ABSTRACT_REASON = {"E1_not_ai": "no generative AI as the treatment", "E3_no_work_outcome": "no work outcome",
+                   "E13_no_comparison_design": "no experimental or quasi-experimental comparison",
+                   "E16_not_per_person_or_team": "outcome not measured per person, team or firm"}
+JUDGE_REASON = {"t1_ai_treatment": "no generative AI as the treatment", "t1_work_outcome": "no work outcome",
+                "t1_design": "no experimental or quasi-experimental comparison"}
+FULL_READ_REASON = {"sample size": "200 people or fewer, or no count at the work unit", "work outcome": "no work outcome"}
+
+
+def reasons(counter):
+    return [{"reason": k, "n": n} for k, n in counter.most_common()]
+
+
+def main():
+    c = flow_counts()
+    pool = {json.loads(l)["record_id"] for l in (POOL / "T1_pool.jsonl").open()}
+    dec = [json.loads(l) for l in (ROOT / "screening" / "abstract" / "decisions.jsonl").open()]
+    abs_out = Counter(ABSTRACT_REASON.get(d.get("exclusion_code"), "other") for d in dec if d["record_id"] in pool and d.get("status") == "excluded")
+    assert sum(abs_out.values()) == c["abs_excluded"]
+
+    v2 = list(csv.DictReader((FT / "sample_size" / "n_first_routing_v2.csv").open()))
+    gate_out = Counter("statistics per recipient or document, not per worker" if r["group"] == "B" else "200 people or fewer"
+                       for r in v2 if r["verdict_v2"] == "exclude")
+    assert sum(gate_out.values()) == c["gate_excluded"]
+
+    # the other criteria: the judge's exclusions the audit did not pass on (by the criterion it scored lowest), the routed
+    # papers the reader settled at 200 or fewer, and the papers read in full that fail a criterion
+    surv = {r["record_id"] for r in v2 if r["verdict_v2"] != "exclude"}
+    sc = {r["record_id"]: r for r in csv.DictReader((FT / "other_criteria" / "fulltext_scores.csv").open()) if r["status"] == "done" and r["record_id"] in surv}
+    aud = {r["record_id"]: r for r in csv.DictReader((FT / "other_criteria" / "audit" / "labels_reference.csv").open())}
+    crit_out = Counter()
+    for rid, r in sc.items():
+        k = min(JUDGE_REASON, key=lambda k: float(r[k + "_judge"]))
+        if float(r[k + "_judge"]) < 0.05 and aud.get(rid, {}).get("passed_on") != "yes":
+            crit_out[JUDGE_REASON[k]] += 1
+    crit_out["200 people or fewer, or no count at the work unit"] += c["routed_settled"]
+    for r in aud.values():
+        if r["full_text_decision"] == "exclude":
+            crit_out[FULL_READ_REASON[r["failing_criterion"]]] += 1
+    reports = len(c["included_ids"])
+    assert sum(crit_out.values()) == len(sc) - reports, (sum(crit_out.values()), len(sc), reports)
+
+    found, screened = c["raw"], c["screened"]
+    search_out = Counter({"duplicate records across the sources": found - c["unique"] + c["dropped_duplicates"],
+                          "outside the search terms once the abstract was filled in": c["dropped"] - c["dropped_duplicates"],
+                          "no abstract retrievable": c["na"]})
+    assert sum(search_out.values()) == found - screened
+    stages = [
+        {"id": "search", "name": "Search", "in": found, "kept": screened, "out": reasons(search_out)},
+        {"id": "abstract", "name": "Abstract screening", "in": screened, "kept": c["kept"], "out": reasons(abs_out)},
+        {"id": "retrieval", "name": "Full text retrieved", "in": c["kept"], "kept": c["read"], "out": [{"reason": "no PDF found", "n": c["kept"] - c["read"]}]},
+        {"id": "gate", "name": "Sample size", "in": c["read"], "kept": c["read"] - c["gate_excluded"], "out": reasons(gate_out),
+         "note": f"{c['gate_passed']} passed, {c['routed']} sent on to a reader"},
+        {"id": "criteria", "name": "Design, AI and work outcome", "in": len(sc), "kept": reports, "out": reasons(crit_out)},
+        {"id": "studies", "name": "Included", "in": reports, "kept": reports - c["duplicates"],
+         "out": [{"reason": "another report of an included study", "n": c["duplicates"]}]},
+    ]
+    for a, b in zip(stages, stages[1:]):
+        assert a["kept"] == b["in"], (a["id"], b["id"])
+    OUT.write_text(json.dumps({"built": date.today().isoformat(), "unit": "records", "stages": stages}, indent=1) + "\n")
+    print(f"{len(stages)} steps: {found:,} found -> {stages[-1]['kept']} studies -> {OUT.relative_to(ROOT)}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
