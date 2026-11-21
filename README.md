@@ -16,20 +16,21 @@ screening/
   criteria.md     the inclusion criteria of the three tiers — the protocol every prompt quotes verbatim
   abstract/       the abstract stage: the batch-1 sample across tiers (labels_*.csv, adjudication*.csv,
                   labelling/ pages and exports), prompts/, llm/ (runs), queues/, reports/, decisions.jsonl
-    T1/           the prepared Work experiments results (abstracts, runs, labels, compare.py, tables) and archive/
-    T3/           the labour-market batch (labelling pages and exports, t3_label_review.csv)
+    T1/           the prepared Work experiments results (abstracts, runs, labels, compare.py, tables)
   fulltext/
     T1/           the full-text stage for Work experiments: fulltext_scores.*, the calibration sample, labels,
                   review pages and decisions, llm/, metalens/ (packages, exports), prompts/, metalens_preset/
-    T3/           (the labour-market full-text stage, to come)
 labeling/         the data extraction: taxonomy/ and rules.md -> codebook.md; passages/ (pass 1), model/ (pass 2),
                   summaries/, complexity/, dataset/ (the canonical records), metalens/ (import files, exports,
                   corrections), compare.py and tables/, dashboard.html, synthesis/; archive/initial_set/ holds the
                   first extraction round
 scripts/          the code: search/, screening/ (abstract and full-text stages), extraction/ (the labeling stage),
                   paths.py (every directory in one place)
-writeup/          the early write-up
 ```
+
+Only the Work experiments tier (T1) is kept for now: the labour-market tier (T3), the archived working material
+(`archive/`) and the early write-up (`writeup/`) were removed on 21 Nov 2026 and stay in the git history
+(`git show 14e9687a:<path>`).
 
 ## Where to start
 
