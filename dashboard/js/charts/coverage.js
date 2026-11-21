@@ -1,7 +1,7 @@
 // coverage.js — what the evidence covers: a task × AI-role matrix (two circles per cell: tasks with a main
 // estimate there, and studies) and two bar charts over the arms whose bars filter the page. Free terms
 // (values the taxonomy's option lists do not carry, written "other: …") fold into one "other" row or column.
-import { svgIn, widthOf, block, legend, describeCount, esc } from "./shared.js";
+import { svgIn, widthOf, block, legend, describeCount, summarizeList, esc } from "./shared.js";
 import { code } from "../derive.js";
 
 const d3 = window.d3;
@@ -28,8 +28,8 @@ export function drawMatrix(root, model, opts) {
     const roleRaw = FIELDS.ai_role.of(d), taskRaw = d.taskLabel || "other";
     const role = fold(roleRaw, roleOpts), task = fold(taskRaw, taskOpts);
     const k = `${task}|${role}`;
-    if (!cells.has(k)) cells.set(k, { task, role, tasks: new Set(), papers: new Set(), arms: new Map(), terms: new Set() });
-    const c = cells.get(k); c.tasks.add(`${d.rec.id}|${d.task}`); c.papers.add(d.study); c.arms.set(`${d.rec.id}|${d.arm.get("arm_id")}`, d.arm);
+    if (!cells.has(k)) cells.set(k, { task, role, tasks: new Set(), taskNames: new Set(), papers: new Set(), arms: new Map(), terms: new Set() });
+    const c = cells.get(k); c.tasks.add(`${d.rec.id}|${d.task}`); if (d.taskName) c.taskNames.add(d.taskName); c.papers.add(d.study); c.arms.set(`${d.rec.id}|${d.arm.get("arm_id")}`, d.arm);
     if (task === "other" && taskRaw !== "other") c.terms.add(`task: ${taskRaw}`);
     if (role === "other" && roleRaw !== "other") c.terms.add(`role: ${roleRaw}`);
   }
@@ -76,9 +76,10 @@ export function drawMatrix(root, model, opts) {
     const kept = [];
     for (const c of cells.values()) {
       if (!restSet.has(c.task)) { kept.push(c); continue; }
-      if (!agg.has(c.role)) agg.set(c.role, { task: OTHER_KEY, role: c.role, tasks: new Set(), papers: new Set(), arms: new Map(), terms: new Set() });
+      if (!agg.has(c.role)) agg.set(c.role, { task: OTHER_KEY, role: c.role, tasks: new Set(), taskNames: new Set(), papers: new Set(), arms: new Map(), terms: new Set() });
       const a = agg.get(c.role);
       for (const tk of c.tasks) a.tasks.add(tk);
+      for (const tn of c.taskNames) a.taskNames.add(tn);
       for (const p of c.papers) a.papers.add(p);
       for (const [ak, av] of c.arms) a.arms.set(ak, av);
       for (const tm of c.terms) a.terms.add(tm);
@@ -119,8 +120,12 @@ export function drawMatrix(root, model, opts) {
     const d = describeCount(`${name(tables.entries, "task_label", c.task)} · ${name(tables.arms, "ai_role", c.role)}`, "tasks", c.nt, [...c.papers],
       [...c.arms.values()].slice(0, 3).map((a) => ({ unit: "arms", row: a.i })), [{ column: "ai_role", label: "AI role", value: c.role }, { column: "ai_model", label: "AI model", value: null }]);
     d.values = [{ label: "tasks", value: c.nt }, { label: "studies", value: c.ns }];
-    if (c.task === OTHER_KEY) d.note = `Combines ${restTasks.length} other task types. Click “Other” or the button below to expand. ${d.note || ""}`;
-    else if (c.terms.size) d.note = `Terms: ${[...c.terms].join("; ")}. ${d.note || ""}`;
+    const parts = [];
+    if (c.task === OTHER_KEY) parts.push(`Combines ${restTasks.length} other task types. Click “Other” or the button below to expand.`);
+    if (c.taskNames.size) parts.push(`Tasks studied: ${summarizeList([...c.taskNames], 6)}`);
+    if (c.papers.size) parts.push(`Studies: ${summarizeList([...c.papers], 6)}`);
+    if (c.terms.size) parts.push(`Terms: ${[...c.terms].join("; ")}`);
+    d.note = parts.join("\n");
     return d;
   };
   const circles = svg.append("g").selectAll("circle").data(vals).join("circle").attr("class", "mark").attr("cx", (c) => x(c.role)).attr("cy", (c) => y(c.task)).attr("r", (c) => size(c.nt)).attr("fill", "var(--c4)").attr("fill-opacity", 0.85);

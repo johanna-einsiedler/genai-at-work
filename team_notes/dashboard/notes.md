@@ -35,3 +35,7 @@ Shared notes from reviewing the Analysis dashboard (`dashboard/analysis.html`) a
    - Default to **horizontal bar charts** over concentric/radial plots (keeping concentric as a toggle).
    - Place **color legends above** charts rather than below.
    - Preserve existing `style.css` tokens, palette, and typography, and include a concise preliminary-work non-sharing checkbox on the password gate (`dashboard/js/gate.js`).
+
+8. **Human-readable tooltips & audit separation**
+   - Hover and click should show the **same plain-English summary** (task description, sample, how measured, tasks included, and `%` min–max range / scale mix on aggregated bars), with raw PDF/table snippets tucked behind a collapsible **`Audit trail & source quotes`** toggle on click.
+   - `task.description`, `task.sample`, and `outcome.how_measured` already exist in `labeling/split/*/estimands.json`; for now they are served via a lightweight `descriptions.json` sidecar, and should ideally be emitted by `scripts/dashboard/build.py` on future releases.

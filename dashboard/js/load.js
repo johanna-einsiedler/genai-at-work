@@ -17,8 +17,20 @@ export async function loadAll() {
   try { const r = await fetch(new URL(`${cfg.release}/subgroups.json`, DATA), { cache: "no-cache" }); if (r.ok) subgroups = await r.json(); } catch (e) { /* no mapping yet */ }
   let headlines = null;                                            // scripts/extraction/headlines.py: one headline per outcome kind × task × arm pair, per paper
   try { const r = await fetch(new URL(`${cfg.release}/headlines.json`, DATA), { cache: "no-cache" }); if (r.ok) headlines = await r.json(); } catch (e) { /* no sidecar */ }
+  let descriptions = null;                                         // plain-English task descriptions, samples and how_measured from estimands.json
+  try { const r = await fetch(new URL(`${cfg.release}/descriptions.json`, DATA), { cache: "no-cache" }); if (r.ok) descriptions = await r.json(); } catch (e) { /* optional sidecar */ }
   const model = buildModel(release, tables, studies);
-  for (const d of model.rows) d.subgroupRow = !FULL.test(d.subgroup.trim());
+  const tDesc = (descriptions && descriptions.tasks) || {}, oDesc = (descriptions && descriptions.outcomes) || {};
+  for (const d of model.rows) {
+    d.subgroupRow = !FULL.test(d.subgroup.trim());
+    const tKey = `${String(d.title || "").trim().toLowerCase()}|${d.task || ""}`;
+    const td = tDesc[tKey];
+    if (td) { d.taskDesc = td.desc || ""; d.taskSample = td.sample || ""; }
+    const oid = d.row.get("outcome");
+    const od = oDesc[`${String(d.title || "").trim().toLowerCase()}|${oid || ""}`];
+    const oRow = model.outcomeBy && model.outcomeBy.get(`${d.rec.id}|${oid}`);
+    d.howMeasured = (od && od.how) || (oRow ? String(oRow.get("how_measured") || "").trim() : "");
+  }
   // d.headline: true/false when the paper has a headline file (the sidecar's rule), undefined otherwise (the page's own rule applies)
   const byRid = (headlines && headlines.papers) || {};
   for (const p of model.papers) {

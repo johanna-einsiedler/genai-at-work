@@ -1,6 +1,6 @@
 // radial.js — performance effects by task type: all studies by direction (improved / null / worse),
 // or filtered to percent-change studies as a horizontal bar + dot plot (default) or concentric plot.
-import { svgIn, widthOf, hash01, block, legend, countLine, pctText, describeEstimate, describeCount, esc } from "./shared.js";
+import { svgIn, widthOf, hash01, block, legend, countLine, pctText, describeEstimate, describeCount, summarizeList, esc } from "./shared.js";
 import { pickHeadlines } from "../derive.js";
 
 const d3 = window.d3;
@@ -210,6 +210,20 @@ export function drawRadial(root, model, opts) {
     tips.mark(rects, (s) => {
       const papers = [...new Set(s.items.map((d) => d.study))];
       const pct = Math.round((100 * s.items.length) / s.total);
+      const pctItems = s.items.filter((d) => d.pct);
+      const pctStudies = new Set(pctItems.map((d) => d.study)).size;
+      const otherStudies = Math.max(0, papers.length - pctStudies);
+      const tasksIncluded = summarizeList(s.items.map((d) => d.taskName), 6);
+      const hows = summarizeList(s.items.map((d) => d.howMeasured), 5);
+      const parts = [];
+      if (tasksIncluded) parts.push(`Tasks included: ${tasksIncluded}`);
+      if (pctItems.length) {
+        const lo = d3.min(pctItems, (d) => d.pct.v), hi = d3.max(pctItems, (d) => d.pct.v);
+        parts.push(`Range on % scale (${pctStudies} ${pctStudies === 1 ? "study" : "studies"}): ${pctText(lo)} to ${pctText(hi)}`);
+      }
+      if (otherStudies > 0) parts.push(`Scale mix: ${pctStudies} on %/ratio scale · ${otherStudies} on Likert/rating or other scales`);
+      if (hows) parts.push(`How measured: ${hows}`);
+      parts.push(`Studies: ${summarizeList(papers, 6)}`);
       const d = describeCount(
         `${taskName(s.task)} · ${s.tier.label}`,
         "estimates",
@@ -219,6 +233,7 @@ export function drawRadial(root, model, opts) {
         [{ column: "measure", label: "Outcome", value: null }]
       );
       d.values = [{ label: "estimates", value: `${s.items.length} (${pct}%)` }, { label: "studies", value: papers.length }];
+      d.note = parts.join("\n");
       return d;
     });
     // percentage improved label at right end of each bar

@@ -367,7 +367,16 @@ export function drawSubgroups(root, model, opts) {
       .attr("width", (u) => (u.dir === "null" ? 12 : Math.max(8, Math.abs(x(u.normGap) - x(0)))))
       .attr("y", (u) => u.y - 7).attr("height", 14).attr("rx", 3)
       .attr("fill", fillOf);
-    tips.mark(bars, (u) => describeEstimate(u.d, u.isPct ? "pct" : null, tables));
+    tips.mark(bars, (u) => {
+      const desc = describeEstimate(u.d, u.isPct ? "pct" : null, tables, {
+        extraNote: `Split (${u.source}): ${u.note} · ${u.detail}${u.flipped ? " (oriented: + = equalizing)" : ""}`,
+      });
+      desc.values = [
+        { label: "verdict", text: u.dir === "equalizing" ? "Equalizing (novices +)" : u.dir === "experts" ? "Experts +" : "No clear diff" },
+        { label: "reported", text: u.detail },
+      ];
+      return desc;
+    });
 
     // Right readout (single compact line per outcome)
     svg.append("g").selectAll("text.readout").data(laid).join("text").attr("class", "axistitle")
