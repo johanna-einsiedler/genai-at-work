@@ -64,10 +64,16 @@ Every page shares the navigation and the password curtain.
 
 ## Pooled estimates
 
-`python3 -m scripts.analysis.meta` writes `data/<release>/meta.json`: a correlated-and-hierarchical effects
-model (REML) over the main full-sample estimates on the ratio scale that carry a variance, cluster-robust CR2
-standard errors with Satterthwaite df on the study, PET-PEESE, a one-per-study check; the analysis page
-renders it as a card (not filtered by the bars). `--selftest` checks the interval coverage on simulated data.
+`python3 -m scripts.analysis.meta` writes `data/<release>/meta.json`. Only one kind of measure is pooled at a time
+(time taken, output count, pass rate, ... within the time and quality outcomes; neutral-direction rows and other
+outcome kinds are not pooled; the user, 22 Nov 2026). The rows are the main full-sample estimates on the ratio scale
+with a variance: from the SE, the CI or the arms' SDs and n, and failing those from the printed t or z statistic or
+p-value (a bound or stars give the largest SE the print allows). The working model is the correlated-and-hierarchical
+effects model (REML) with cluster-robust CR2 standard errors and Satterthwaite df on the study; random effects, fixed
+effect and the unweighted mean on the same rows change only the weights. Checks: PET-PEESE, one estimate per study,
+rho 0.3/0.9, the reported variances only, and each study left out (Cook's distance). The analysis page renders it
+(`js/charts/pooled.js`): an estimator switch, the table, a forest plot of every pooled estimate and the leave-one-out
+table per kind of measure, not filtered by the bars. `--selftest` checks the interval coverage on simulated data.
 
 ## Rebuilding the data
 
