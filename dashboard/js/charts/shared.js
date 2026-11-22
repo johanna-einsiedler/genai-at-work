@@ -44,8 +44,14 @@ export function armLabel(a) {
   return lab ? `${id} · ${lab}` : String(id);
 }
 
+export function summarizeList(items, max = 6) {
+  const uniq = [...new Set(items.filter(Boolean))];
+  if (!uniq.length) return "";
+  return uniq.length <= max ? uniq.join("; ") : `${uniq.slice(0, max).join("; ")} (+${uniq.length - max} more)`;
+}
+
 // what the tooltip says about an estimate (one row of the model) in a given panel
-export function describeEstimate(d, panel, tables) {
+export function describeEstimate(d, panel, tables, opts = {}) {
   const r = d.row, x = panel ? d[panel] : null;
   const values = [];
   if (panel === "pct") values.push({ label: "vs reference", text: pctText(x.v) + ciText(x.lo, x.hi, pctText) });
@@ -61,9 +67,15 @@ export function describeEstimate(d, panel, tables) {
   const rows = [{ unit: "results", row: d.i }];
   if (d.ref) rows.push({ unit: "results", row: d.ref.i });
   const where = r.get("source") ? ` · ${r.get("source")}` : "";
+  const noteParts = [];
+  if (d.taskDesc) noteParts.push(`Task: ${d.taskDesc}`);
+  if (d.taskSample) noteParts.push(`Sample: ${d.taskSample}`);
+  if (d.howMeasured) noteParts.push(`How measured: ${d.howMeasured}`);
+  if (opts.extraNote) noteParts.push(opts.extraNote);
   return {
     title: `${d.study} · ${d.taskName || d.task}`,
     subtitle: `${d.measure}${d.unit ? ` (${d.unit})` : ""} — ${armLabel(d.arm)} vs ${armLabel(d.vs)}${d.subgroup ? ` · ${d.subgroup}` : ""}${d.horizon ? ` · ${d.horizon}` : ""}`,
+    note: noteParts.length ? noteParts.join("\n") : undefined,
     status: d.status, detail: `${d.role} estimate${where}`,
     formula: x ? `${x.how}${x.flipped ? "; sign flipped so that positive = AI arm better (lower is better for this outcome)" : ""}` : undefined,
     values, rows, columns: [...cols.values()],
@@ -72,7 +84,7 @@ export function describeEstimate(d, panel, tables) {
 
 // a describe() for a count of papers behind a mark: the first arms' quotes, the papers as a note
 export function describeCount(title, label, n, papers, rows, columns) {
-  return { title, values: [{ label, value: n }], rows, columns, note: papers.length ? `Papers: ${papers.join("; ")}` : undefined };
+  return { title, values: [{ label, value: n }], rows, columns, note: papers.length ? `Studies: ${summarizeList(papers, 8)}` : undefined };
 }
 
 export const optionLabel = (table, column, value) => labelFor(table, column, value);

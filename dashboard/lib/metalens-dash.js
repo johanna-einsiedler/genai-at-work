@@ -120,15 +120,21 @@ export function createTips({ release, panel }) {
       + `${url ? ` <a href="${esc(url)}" target="_blank" rel="noopener">The dataset on Metalens</a>` : ""}</div>`;
   };
   function html(desc, full) {
-    const q = desc.rows && desc.rows.length ? quotes(desc, full ? 12 : 3) : "";
+    const q = full && desc.rows && desc.rows.length ? quotes(desc, 12) : "";
+    const hasAudit = desc.formula || (desc.rows && desc.rows.length);
+    const auditHtml = full && hasAudit
+      ? `<details class="table" style="margin-top:10px"><summary>Audit trail &amp; source quotes</summary>`
+        + (desc.formula ? `<div class="ml-where" style="margin-top:6px">Computed: ${esc(desc.formula)}</div>` : "")
+        + (q || (desc.rows && desc.rows.length ? `<div class="ml-where">No source quotes recorded for these values.</div>` : ""))
+        + (q && release.meta.evidence_policy ? policyHtml() : "")
+        + `</details>`
+      : "";
     return `<div class="ml-vals">${(desc.values || []).map((v) => `<span class="ml-val"><span class="ml-slot">${esc(v.label)}</span> ${esc(v.text ?? fmt(v.value))}</span>`).join("")}</div>`
       + `<div class="ml-title">${esc(desc.title || "")}</div>${desc.subtitle ? `<div class="ml-sub">${esc(desc.subtitle)}</div>` : ""}`
-      + (desc.status ? `<div class="ml-meta"><span class="ml-pill ml-${esc(desc.status)}">${esc(STATUS[desc.status] || desc.status)}</span>${desc.detail ? ` · ${esc(desc.detail)}` : ""}</div>` : desc.detail ? `<div class="ml-meta">${esc(desc.detail)}</div>` : "")
-      + (desc.formula ? `<div class="ml-where">Computed: ${esc(desc.formula)}</div>` : "")
-      + (q || (desc.rows && desc.rows.length ? `<div class="ml-where">No evidence recorded for these values.</div>` : ""))
-      + (full && q && release.meta.evidence_policy ? policyHtml() : "")
-      + (desc.note ? `<div class="ml-note">${esc(desc.note)}</div>` : "")
-      + (!full && desc.rows && desc.rows.length ? `<div class="ml-hint">click to pin the evidence</div>` : "");
+      + (desc.note ? `<div class="ml-note" style="margin-top:6px">${esc(desc.note)}</div>` : "")
+      + (desc.status ? `<div class="ml-meta" style="margin-top:6px"><span class="ml-pill ml-${esc(desc.status)}">${esc(STATUS[desc.status] || desc.status)}</span>${desc.detail ? ` · ${esc(desc.detail)}` : ""}</div>` : desc.detail ? `<div class="ml-meta" style="margin-top:6px">${esc(desc.detail)}</div>` : "")
+      + auditHtml
+      + (!full && hasAudit ? `<div class="ml-hint">click to pin &amp; view source quotes</div>` : "");
   }
   const show = (desc, x, y) => { tip.innerHTML = html(desc, false); place(x, y); };
   const hide = () => { tip.hidden = true; };

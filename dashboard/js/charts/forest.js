@@ -8,7 +8,11 @@ const d3 = window.d3;
 export function drawForest(root, rows, { yKey, yLabel, colour, tips, tables, title, caption, axisTitle }) {
   const body = block(root, title, caption);
   if (!rows.length) { body.innerHTML = `<p class="muted small">No estimates on this scale yet.</p>`; return; }
-  const groups = d3.groups(rows, yKey).sort((a, b) => b[1].length - a[1].length);
+  const groups = d3.groups(rows, yKey).sort((a, b) =>
+    (a[0] === "__other_outcomes__" || a[0] === "other") - (b[0] === "__other_outcomes__" || b[0] === "other")
+    || new Set(b[1].map((d) => d.study)).size - new Set(a[1].map((d) => d.study)).size
+    || b[1].length - a[1].length
+  );
   // within a kind of outcome the rows sit in study blocks, the studies ordered by their largest estimate
   for (const g of groups) {
     const best = d3.rollup(g[1], (v) => d3.max(v, (d) => d.pct.v), (d) => d.study);
@@ -24,7 +28,7 @@ export function drawForest(root, rows, { yKey, yLabel, colour, tips, tables, tit
   const pos = new Map(); let yy = top;
   const heads = [], bands = [];
   for (const [k, rs] of groups) {
-    heads.push({ k, y: yy + gap - 8, n: rs.length }); yy += gap;
+    heads.push({ k, y: yy + gap - 8, n: rs.length, ns: new Set(rs.map((d) => d.study)).size }); yy += gap;
     let study = null, alt = 0, y0 = yy;
     for (const d of rs) {
       if (d.study !== study) { if (study !== null) bands.push({ study, y0, y1: yy, alt }); study = d.study; y0 = yy; alt ^= 1; }
@@ -39,7 +43,13 @@ export function drawForest(root, rows, { yKey, yLabel, colour, tips, tables, tit
     .call(d3.axisBottom(x).tickValues(ticks).tickFormat((t) => `${t > 0 ? "+" : ""}${t}%`).tickSize(4));
   svg.append("text").attr("class", "axistitle").attr("x", W - right).attr("y", H - 4).attr("text-anchor", "end").text(axisTitle);
   svg.append("line").attr("class", "zero").attr("x1", x(0)).attr("x2", x(0)).attr("y1", top).attr("y2", H - bottom);
-  svg.append("g").selectAll("text.head").data(heads).join("text").attr("class", "label").attr("x", 6).attr("y", (h) => h.y).style("font-weight", "600").text((h) => `${yLabel(h.k)} (${h.n})`);
+  svg.append("g").selectAll("text.head").data(heads).join("text").attr("class", "label").attr("x", 6).attr("y", (h) => h.y).style("font-weight", "600")
+    .each(function (h) {
+      const el = d3.select(this);
+      el.append("tspan").text(yLabel(h.k));
+      el.append("tspan").attr("class", "axistitle").style("font-weight", "400")
+        .text(` (${h.ns} stud${h.ns === 1 ? "y" : "ies"} · ${h.n} estimate${h.n === 1 ? "" : "s"})`);
+    });
   svg.append("g").selectAll("line.sep").data(heads.slice(1)).join("line").attr("class", "sep").attr("x1", 0).attr("x2", W).attr("y1", (h) => h.y - gap + 6).attr("y2", (h) => h.y - gap + 6)
     .style("stroke", "var(--stroke)").style("stroke-width", 1);
   const labelOf = (d) => `${d.taskName || d.task} · ${d.measure}`;
