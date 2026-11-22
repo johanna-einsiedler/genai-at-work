@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light only">
+<meta name="robots" content="noindex, nofollow">
+<title>AI Adoption (Beta) — Observatory on AI and Work</title>
+<meta name="description" content="Cross-platform comparison of real-world generative AI adoption across occupations, tasks, geographies, usage modes, and time (Anthropic AEI, OpenAI Signals, Google ATLAS, and Microsoft Tomlinson).">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="css/style.css">
+<script src="js/gate.js"></script>
+<script src="lib/d3.v7.min.js"></script>
+</head>
+<body>
+<header class="hero small">
+  <div class="wrap">
+    <div class="eyebrow">A Living Literature Review · AI and Work</div>
+    <h1>AI adoption.</h1>
+    <p class="lede">How is generative AI actually being used across occupations, tasks, geographies, and everyday life? A cross-platform comparison of four public usage and applicability datasets.</p>
+    <div class="status" id="status">
+      <span class="badge ai_only">Beta · Preliminary</span>
+      <span>Anthropic AEI R1–R6 · OpenAI Signals R1–R2 · Google ATLAS v1 · Microsoft Tomlinson</span>
+    </div>
+  </div>
+</header>
+<nav class="topnav wrap" aria-label="Pages">
+  <span class="brand">metalens · evidence</span>
+  <a href="index.html">Home</a><a href="analysis.html">Analysis</a><a href="adoption.html">Adoption (Beta)</a><a href="papers.html">Studies</a><a href="taxonomy.html">Taxonomies</a><a href="about.html">About</a><a href="methods.html">Methods</a><a href="suggest.html">Suggest a paper</a><a class="nav-cta" href="https://docs.google.com/forms/d/e/1FAIpQLSfe2PfUypnz-4T6mcht0BbQNWQiSBR8vNxnSIuf0DulX8NbUg/viewform" target="_blank" rel="noopener">Sign up for updates</a>
+</nav>
+<main>
+
+  <section id="covered"><div class="wrap">
+    <h2><span class="num">01</span>What the data covers</h2>
+    <p class="lead">The four public datasets differ sharply in geographic scope, occupational and task granularity, temporal cadence, and whether they measure work alone or also capture personal and household use. Coverage also differs between the United States and other countries.</p>
+    <div class="card" id="data-coverage"></div>
+    <div class="card" id="time-coverage"></div>
+  </div></section>
+
+  <section id="occupation"><div class="wrap">
+    <h2><span class="num">02</span>Adoption by occupation</h2>
+    <p class="lead">Anthropic R6 (97.1%), OpenAI R2 (98.0%), and Google ATLAS v1 (100.0%) report within-platform conditional shares of work-related usage across the 22 civilian SOC major groups. Microsoft Tomlinson reports an AI applicability score (0–1) from Bing Copilot. Click any major group to filter the broad occupation explorer below.</p>
+    <div class="tiles" id="adopt-tiles"></div>
+    <div class="card" id="major-groups"></div>
+    <div class="card" id="corr-card"></div>
+    <div class="card" id="broad-occ"></div>
+  </div></section>
+
+  <section id="geography"><div class="wrap">
+    <h2><span class="num">03</span>Adoption by geography</h2>
+    <p class="lead">Geographic reach and subnational granularity across the four releases. Interactive country and US state maps and per-capita intensity charts will be added in the next update.</p>
+    <div class="card" id="geo-coverage"></div>
+  </div></section>
+
+  <section id="timeseries"><div class="wrap">
+    <h2><span class="num">04</span>Time series <span class="muted" style="font-size:0.62em;font-family:var(--sans);font-weight:400;letter-spacing:0.02em;">(Planned)</span></h2>
+    <p class="lead">Next phase: align OpenAI Signals' continuous monthly and quarterly series (Jul 2024 – Sep 2026) with Anthropic Economic Index releases R1–R6 (early 2025 – May 2026) to track how occupational adoption shifts over time.</p>
+    <div class="card" id="time-planned">
+      <h3>Coming next: cross-platform adoption trajectories</h3>
+      <p class="caption" style="margin-bottom:0;">Because OpenAI Signals publishes continuous monthly and quarterly series while Anthropic AEI publishes discrete snapshots (1-week windows in R3–R5 and calendar months in R6), the time-series module will align both on a common SOC major-group index and highlight overlapping observation windows.</p>
+    </div>
+  </div></section>
+
+</main>
+<footer><div class="wrap" id="foot">Cross-platform adoption beta · Sources: Anthropic Economic Index (R1–R6), OpenAI Signals (R1–R2), Google ATLAS (v1), and Tomlinson et al. (Microsoft, 2025). None of the public CSVs publish raw per-occupation sample sizes (<i>N</i>); cross-platform summaries use equal-weighted ranks rather than pooled totals.</div></footer>
+<script type="module" src="js/adoption.js"></script>
+</body>
+</html>

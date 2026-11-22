@@ -351,3 +351,30 @@ footer { padding: 40px 0 60px; font-size: 13px; color: var(--muted); border-top:
 /* ── suggest a paper ──────────────────────────────────────────────────── */
 .formframe { width: 100%; max-width: 760px; height: 760px; border: 1px solid var(--line); border-radius: 12px; background: var(--paper); display: block; }
 @media (max-width: 720px) { .formframe { height: 900px; } }
+
+/* ── adoption (beta) ──────────────────────────────────────────────────── */
+.adopt-toolbar { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; justify-content: space-between; margin: 8px 0 12px; }
+.adopt-search { font: 13.5px var(--sans); padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--paper); color: var(--ink); width: min(320px, 100%); }
+.adopt-search:focus { outline: none; border-color: var(--stroke); }
+.minibar-cell { display: inline-flex; align-items: center; gap: 8px; justify-content: flex-end; width: 100%; }
+.minibar { width: 64px; height: 9px; background: var(--surface-2); border: 1px solid var(--line-soft); border-radius: 3px; overflow: hidden; flex: none; }
+.minibar span { display: block; height: 100%; border-right: 1px solid var(--stroke); }
+.corr-table th, .corr-table td { text-align: center; }
+.corr-table th:first-child, .corr-table td:first-child { text-align: left; }
+.corr-diag { background: var(--surface-2); color: var(--muted); }
+.corr-hi { background: var(--c1); font-weight: 500; }
+.corr-mid { background: var(--c6); }
+.corr-lo { background: var(--c9); }
+.adopt-row { cursor: pointer; }
+.adopt-row:hover .adopt-row-bg { fill: var(--surface-2); }
+.adopt-row.selected .adopt-row-bg { fill: var(--blue); fill-opacity: 0.45; }
+.cov-table td { vertical-align: middle; font-size: 13px; line-height: 1.38; padding: 7px 9px; }
+.cov-table tr.cov-group-start td { border-top: 1.5px solid var(--line); }
+.cov-table td.cov-dim-none { color: var(--muted); }
+.cov-table td.cov-has-tip { cursor: help; transition: background 0.12s; }
+.cov-table td.cov-has-tip:hover { background: var(--surface-2); }
+.cov-table td.cov-has-tip > span { border-bottom: 1px dotted var(--line); }
+.cov-pill { display: inline-block; font-size: 11px; font-weight: 500; padding: 1px 7px; border-radius: 999px; border: 1px solid var(--stroke); white-space: nowrap; }
+.cov-pill.us { background: var(--c1); }
+.cov-pill.nonus { background: var(--c2); }
+.legend .sw.hatch { background: repeating-linear-gradient(135deg, var(--c1) 0 3px, var(--paper) 3px 6px); }
