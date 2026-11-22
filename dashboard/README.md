@@ -22,7 +22,9 @@ time" shows all papers per publication year, then one small panel per category w
 2. Effects on performance in two panels — % change against the reference arm and standardised
    differences — one dot per estimate by outcome kind; main estimates large, the rest small,
    unverified rows with a dashed outline. Nothing is pooled across units or papers.
-3. Who benefits: the estimates reported for a part of the sample. (The spread of gains across
+3. Who benefits: the estimates reported for a part of the sample. Skill and experience: one comparison per study and kind
+   of outcome (the headline measure where there is one); pairs of group levels in one unit as dumbbells, each row on its
+   own scale, interactions and differences in a table (23 Nov 2026). (The spread of gains across
    a paper's subgroups, `drawSpread` in effects.js, is switched off for now.)
 4. Methods and status, the citation from `release.json`.
 
@@ -72,7 +74,7 @@ p-value (a bound or stars give the largest SE the print allows). The working mod
 effects model (REML) with cluster-robust CR2 standard errors and Satterthwaite df on the study; random effects, fixed
 effect and the unweighted mean on the same rows change only the weights. Checks: PET-PEESE, one estimate per study,
 rho 0.3/0.9, the reported variances only, and each study left out (Cook's distance). The analysis page renders it
-(`js/charts/pooled.js`): an estimator switch, the table, a forest plot of every pooled estimate and the leave-one-out
+(`js/charts/pooled.js`): an estimator switch, a figure of the pooled changes with their checks, the table, a forest plot of every pooled estimate and the leave-one-out
 table per kind of measure, not filtered by the bars. `--selftest` checks the interval coverage on simulated data.
 
 ## Rebuilding the data

@@ -30,8 +30,8 @@ export async function drawPooled(root, ctx) {
   const controls = document.createElement("div"); controls.className = "controls";
   controls.innerHTML = ORDER.map((k) => `<button class="seg${k === "che" ? " on" : ""}" data-est="${k}">${SHORT[k]}</button>`).join("");
   const what = document.createElement("p"); what.className = "count";
-  const tableHost = document.createElement("div"), extra = document.createElement("div");
-  root.append(controls, what, tableHost, extra);
+  const figHost = document.createElement("div"), tableHost = document.createElement("div"), extra = document.createElement("div");
+  root.append(controls, what, figHost, tableHost, extra);
   const foot = document.createElement("div"); root.appendChild(foot);
   foot.innerHTML = (thin.length ? `<p class="count">Fewer than five studies with a variance, not pooled: ${thin.map((v) => `${esc(v.label)} (${v.rows_with_variance} of ${v.rows_on_scale} estimates with a variance, ${v.studies_with_variance} of ${v.studies_on_scale} studies)`).join("; ")}.</p>` : "")
     + `<p class="count">Main full-sample estimates not pooled: ${np["not a performance outcome"] || 0} of other kinds of outcome, ${np["neutral direction"] || 0} with no better direction, ${np["measure kind not coded"] || 0} without a kind of measure. Built ${esc((meta.built_at || "").slice(0, 10))}; the method in scripts/analysis/meta.py, self-tested on simulated data (95% intervals cover the truth in 95% of runs).</p>`;
@@ -62,12 +62,67 @@ export async function drawPooled(root, ctx) {
       if (inf) html += sub(`without the most influential study, ${esc(inf.study)} (Cook's D ${inf.cooks_d.toFixed(2)})`, `<td class="n">${o.studies - 1}</td><td class="n">${o.estimates - inf.estimates}</td><td class="n">${ci(inf)}</td><td></td><td></td>`);
     }
     tableHost.innerHTML = html + `</tbody></table></div>`;
+    pooledFigure(figHost, groups, state.est, tip);
     drawOpen();
   }
   controls.querySelectorAll("button").forEach((b) => b.addEventListener("click", () => {
     state.est = b.dataset.est; controls.querySelectorAll("button").forEach((x) => x.classList.toggle("on", x === b)); render();
   }));
   render();
+}
+
+// the table as a figure: per kind of measure, the pooled change under the selected estimator (large) and, beneath it,
+// the checks on the three-level model (small, grey): reported variances only, one estimate per study, PET-PEESE,
+// without the most influential study
+function pooledFigure(host, groups, est, tip) {
+  host.innerHTML = "";
+  const rows = [];
+  for (const [, v] of groups) {
+    const e = v.estimators[est], inf = (v.influence && v.influence.studies || [])[0];
+    rows.push({ head: true, label: v.label, sub: `${v.overall.studies} studies · ${v.overall.estimates} estimates · ${better(v)}`, o: e, what: SHORT[est] });
+    if (v.reported_variance_only) rows.push({ label: "only the variances the papers report", o: v.reported_variance_only });
+    if (v.one_per_study) rows.push({ label: "one estimate per study", o: v.one_per_study });
+    if (v.pet_peese) rows.push({ label: `corrected for small-study effects (${v.pet_peese.used.toUpperCase()})`, o: { pct: v.pet_peese.corrected_pct, pct_low: v.pet_peese.corrected_low, pct_high: v.pet_peese.corrected_high } });
+    if (inf) rows.push({ label: `without ${inf.study}`, o: inf });
+  }
+  if (!rows.length) return;
+  const W = Math.min(980, widthOf(host)), left = Math.min(300, Math.max(150, W * 0.34)), right = 18, top = 8, bottom = 40, headH = 42, subH = 22, gap = 12;
+  const H = top + bottom + d3.sum(rows, (r) => (r.head ? headH + gap : subH));
+  const svg = svgIn(host, W, H, "Pooled change by kind of measure, with the checks");
+  const vals = rows.flatMap((r) => [r.o.pct_low, r.o.pct_high, r.o.pct]).filter((v) => v != null && Number.isFinite(v));
+  const x = d3.scaleSymlog().constant(10).domain([Math.max(-90, Math.min(-25, d3.min(vals))), Math.min(400, Math.max(50, d3.max(vals)))]).range([left, W - right]).clamp(true);
+  const ticks = [-90, -50, -20, 0, 20, 50, 100, 200, 400].filter((t) => t >= x.domain()[0] && t <= x.domain()[1]);
+  const g = svg.append("g");
+  g.selectAll("line.grid").data(ticks).join("line").attr("x1", (t) => x(t)).attr("x2", (t) => x(t)).attr("y1", top).attr("y2", H - bottom)
+    .attr("stroke", (t) => (t === 0 ? "var(--muted)" : "var(--grid)")).attr("stroke-dasharray", (t) => (t === 0 ? "3 3" : null));
+  g.selectAll("text.tick").data(ticks).join("text").attr("x", (t) => x(t)).attr("y", H - bottom + 16).attr("text-anchor", "middle").attr("font-size", 11).attr("fill", "var(--text-secondary)").text((t) => `${t > 0 ? "+" : ""}${t}%`);
+  g.append("text").attr("x", W - right).attr("y", H - 6).attr("text-anchor", "end").attr("font-size", 11).attr("fill", "var(--text-secondary)").text("pooled change in the better direction (95% CI) →");
+  let y = top;
+  for (const r of rows) {
+    if (r.head) y += gap;
+    const h = r.head ? headH : subH, cy = y + (r.head ? 26 : h / 2);
+    if (r.head) {
+      g.append("text").attr("x", 0).attr("y", y + 14).attr("font-size", 13.5).attr("font-weight", 600).attr("fill", "var(--ink)").text(r.label);
+      g.append("text").attr("x", 0).attr("y", y + 30).attr("font-size", 11).attr("fill", "var(--text-secondary)").text(r.sub);
+    } else {
+      g.append("text").attr("x", left - 10).attr("y", cy + 4).attr("text-anchor", "end").attr("font-size", 11).attr("fill", "var(--text-secondary)").text(trunc(r.label, (left - 16) / 5.8));
+    }
+    const o = r.o;
+    if (o.pct != null) {
+      const row = g.append("g");
+      if (o.pct_low != null && o.pct_high != null) row.append("line").attr("x1", x(o.pct_low)).attr("x2", x(o.pct_high)).attr("y1", cy).attr("y2", cy).attr("stroke", r.head ? "var(--stroke)" : "var(--muted)").attr("stroke-width", r.head ? 2 : 1.2);
+      row.append("circle").attr("cx", x(o.pct)).attr("cy", cy).attr("r", r.head ? 6.5 : 4).attr("fill", r.head ? "var(--c1d)" : "var(--grey)").attr("stroke", "var(--stroke)").attr("stroke-width", 1);
+      if (r.head) row.append("text").attr("x", x(o.pct)).attr("y", cy - 11).attr("text-anchor", "middle").attr("font-size", 11.5).attr("font-weight", 600).attr("fill", "var(--ink)").text(pct(o.pct));
+      row.append("rect").attr("x", 0).attr("y", y).attr("width", W).attr("height", h).attr("fill", "transparent")
+        .on("mousemove", (ev) => {
+          tip.innerHTML = `<b>${esc(r.label)}</b>${r.what ? ` · ${esc(r.what)}` : ""}<br>${pct(o.pct)} [${pct(o.pct_low)}, ${pct(o.pct_high)}]`;
+          tip.hidden = false; const w = tip.offsetWidth, hh = tip.offsetHeight;
+          tip.style.left = `${Math.max(8, Math.min(ev.clientX + 14, innerWidth - w - 8))}px`;
+          tip.style.top = `${ev.clientY + 14 + hh > innerHeight - 8 ? Math.max(8, ev.clientY - hh - 14) : ev.clientY + 14}px`;
+        }).on("mouseleave", () => { tip.hidden = true; });
+    }
+    y += h;
+  }
 }
 
 function influenceTable(v) {
