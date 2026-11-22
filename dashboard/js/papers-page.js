@@ -33,7 +33,7 @@ async function main() {
     const art = document.createElement("article"); art.className = "paper"; art.id = p.id; root.appendChild(art);
     art.innerHTML = studyHtml(p, ctx, { tables: false, pageLink: pages[p.rid] || null });
   }
-  $("#foot").innerHTML = `Built on release v${rel.number} of “${esc(ds.title || ctx.cfg.release)}”. Part of <a href="https://metalens.tech">metalens</a>.`;
+  $("#foot").innerHTML = `Built on release v${rel.number} of “${esc(ds.title || ctx.cfg.release)}”.`;
   if (location.hash) { const el = document.querySelector(location.hash); if (el) el.scrollIntoView(); }
 }
 

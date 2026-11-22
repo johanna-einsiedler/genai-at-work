@@ -15,7 +15,7 @@ async function main() {
   overview(ctx);
   const tips = createTips({ release, panel: "#home-panel" });
   drawTimelineBars($("#home-timeline"), model, { tables, labelOf, studies: ctx.studies, tips });
-  $("#foot").innerHTML = `Built on release v${rel.number} of “${esc(ds.title || ctx.cfg.release)}” (sha256 ${esc((rel.content_sha || "").slice(0, 12))}) with D3 and the Metalens dev kit. Part of <a href="https://metalens.tech">metalens</a>.`;
+  $("#foot").innerHTML = `Built on release v${rel.number} of “${esc(ds.title || ctx.cfg.release)}” (sha256 ${esc((rel.content_sha || "").slice(0, 12))}) with D3 and the Metalens dev kit.`;
 }
 
 // The overview tiles: every number comes from the release, as the chart below it does.

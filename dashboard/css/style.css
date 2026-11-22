@@ -71,7 +71,7 @@ code, .mono { font-family: var(--mono); font-size: 0.92em; }
 .badge.ai_only::before { background: var(--pink-deep); }
 .badge.sample_verified::before { background: var(--blue-deep); }
 .badge.human_verified::before { background: var(--green-deep); }
-.topnav { display: flex; gap: 22px; flex-wrap: wrap; font-size: 14px; padding-block: 14px; border-bottom: 1px solid var(--line); margin-bottom: 8px; }
+.topnav { display: flex; align-items: baseline; gap: 22px; flex-wrap: wrap; font-size: 14px; padding-block: 14px; border-bottom: 1px solid var(--line); margin-bottom: 8px; }
 .topnav a { color: var(--ink); }
 .topnav .brand { font-weight: 600; margin-right: auto; }
 
@@ -173,7 +173,8 @@ td.tier-na { background: var(--grey); }
 .step { border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; font-size: 14px; }
 .step .k { font-family: var(--serif); font-size: 22px; color: var(--blue-text); }
 .citebox { font-family: var(--mono); font-size: 13px; white-space: pre-wrap; background: var(--surface-2); border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; }
-footer { padding: 40px 0 60px; font-size: 13px; color: var(--muted); border-top: 1px solid var(--line); margin-top: 30px; }
+main { padding-bottom: 40px; }
+footer { padding: 40px 0 60px; font-size: 13px; color: var(--muted); border-top: 1px solid var(--line); }
 .err { background: var(--pink); border-radius: 8px; padding: 10px 14px; font-size: 14px; }
 @media (max-width: 720px) {
   .hero { padding: 44px 0 32px; }
@@ -286,6 +287,9 @@ footer { padding: 40px 0 60px; font-size: 13px; color: var(--muted); border-top:
 .linkcard h3 { font-size: 20px; margin-bottom: 6px; }
 .linkcard p { font-size: 14px; color: var(--text-secondary); margin: 0; }
 .topnav a.sub { color: var(--text-secondary); }
+/* the mailing-list sign-up (a Google Form), last in every nav */
+.topnav a.nav-cta { padding: 2px 12px; border: 1px solid var(--ink); border-radius: 999px; background: var(--c1); font-weight: 500; text-decoration: none; }
+.topnav a.nav-cta:hover, .topnav a.nav-cta:focus-visible { background: var(--c1d); }
 .prose { max-width: 72ch; font-size: 17px; line-height: 1.6; }
 .prose p { margin-bottom: 16px; }
 .steps-list { padding-left: 22px; margin: 0 0 16px; }

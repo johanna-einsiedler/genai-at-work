@@ -58,7 +58,9 @@ subgroups. `papers.html` lists the studies, `papers/<rid>.html` is one study, `a
 `python3 -m scripts.dashboard.screening_flow` writes from the same files as Figure 1: rerun it after any screening
 change) with a description of each step, and the extraction workflow, whose release counts come from `data/config.json`.
 `suggest.html` embeds the Google Form for suggesting a paper; the form's owner gets the responses (turn on email
-notifications in the form's Responses tab). Every page shares the navigation and the password curtain.
+notifications in the form's Responses tab). The last item of every navigation, "Sign up for updates" (`a.nav-cta`),
+opens the mailing-list Google Form in a new tab; `paper_pages.py` and `taxonomy_page.py` write the same navigation.
+Every page shares the navigation and the password curtain.
 
 ## Pooled estimates
 
