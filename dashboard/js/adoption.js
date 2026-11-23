@@ -143,6 +143,8 @@ const state = {
   demoView: "gender_bar",   // "gender_bar" | "gender_trend" | "age_bar"
   gdpMode: "all",           // "all" | "anth" | "atlas" | "oai" | "anth_cont"
   regOccLevel: "major",     // "major" (Anthropic + OpenAI) | "det6" (Anthropic 6-digit only)
+  trendTab: "anth",         // "anth" | "oai_occ" | "oai_topics"
+  trendOaiGeo: "global",    // "global" | "us"
 };
 
 let tipEl = null;
@@ -196,7 +198,7 @@ function drawCoverageMatrix() {
 
   const cap = document.createElement("p");
   cap.className = "caption";
-  cap.textContent = "Each platform is split into US and Outside-US rows. Click any column heading (↓) to jump to that section on this page; hover or click any cell for methodological details.";
+  cap.textContent = "Each platform is split from broader to more particular (Outside US on top, US below). Click any column heading (↓) to jump to that section on this page; hover or click any cell for methodological details.";
   host.appendChild(cap);
 
   /* Ordered as a Table of Contents matching the page sections top-to-bottom */
@@ -207,7 +209,7 @@ function drawCoverageMatrix() {
     ["occDet",  "Occupation granularity",   "#occupation"],
     ["occMaj",  "Major groups",             "#major-groups"],
     ["tasks",   "Tasks / IWAs",             "#occ-network"],
-    ["usage",   "Usage type",               "#occ-network"],
+    ["usage",   "Usage type",               "#time-trends"],
     ["leisure", "Leisure / non-work",       "#geo-explorer"],
   ];
 
@@ -221,7 +223,9 @@ function drawCoverageMatrix() {
   const tbody = document.createElement("tbody");
 
   COVERAGE_PLATFORMS.forEach(p => {
-    p.rows.forEach((r, idx) => {
+    /* Display Outside US first (broader), then US (particular) */
+    const orderedRows = [...p.rows].sort((a, b) => (a.cls === "nonus" ? -1 : 1) - (b.cls === "nonus" ? -1 : 1));
+    orderedRows.forEach((r, idx) => {
       const tr = document.createElement("tr");
       if (idx === 0) tr.className = "cov-group-start";
 
@@ -497,6 +501,320 @@ function drawTimeSeries() {
       </tr>`).join("")}</tbody>
     </table></div>`;
   host.appendChild(det);
+}
+
+/* ── Section 01C: How usage has shifted over time (Anthropic R1–R6 & OpenAI) */
+function drawTimeTrends(trends) {
+  const host = document.getElementById("time-trends");
+  if (!host || !trends) return;
+  host.innerHTML = "";
+
+  const h3 = document.createElement("h3");
+  h3.textContent = "How usage has shifted over time";
+  host.appendChild(h3);
+
+  const cap = document.createElement("p");
+  cap.className = "caption";
+  if (state.trendTab === "anth") {
+    cap.textContent = "Top 8 SOC major groups across Anthropic AEI releases R1–R6 (Global, Feb 2025 – May 2026). Dashed segments connect discrete snapshots (R1–R5 mapped from O*NET tasks; R6 native SOC major groups). Computer & Math fell from 40% to 24% as Claude broadened into Sales, Arts & Media, and Education.";
+  } else if (state.trendTab === "anth_collab") {
+    cap.textContent = "Anthropic AEI R1–R6 (Global, Feb 2025 – May 2026): Automation vs. Augmentation totals (top two lines: Directive + Feedback loop vs. Task iteration + Learning + Validation) alongside the five underlying collaboration patterns.";
+  } else if (state.trendTab === "oai_occ") {
+    cap.textContent = "Top 8 SOC major groups across OpenAI Signals' 7 continuous quarters (Q1 2025 – Q3 2026, crosswalked from O*NET IWAs via broad SOCs). Overall rank order has been stable, with a steady shift toward Business & Finance, Management, and Office & Admin.";
+  } else if (state.trendTab === "oai_ade") {
+    cap.textContent = "OpenAI Signals R2 (Global work-related ChatGPT messages, Jul 2024 – Sep 2026): share classified as Doing (generating outputs), Asking (seeking information/advice), or Expressing.";
+  } else {
+    cap.textContent = "Global ChatGPT message shares across all 7 topic categories plus overall work-related share (dashed dark line), monthly from Jul 2024 to Sep 2026. Work-related share fell from 51.6% to 32.2% as Multimedia, Self-expression, and Seeking information expanded.";
+  }
+  host.appendChild(cap);
+
+  const ctrl = document.createElement("div");
+  ctrl.className = "controls";
+  for (const [k, label] of [
+    ["anth",        "Anthropic: Major occupations (R1–R6)"],
+    ["anth_collab", "Anthropic: Automation & modes (R1–R6)"],
+    ["oai_occ",     "OpenAI: Major occupations (Q1 2025 – Q3 2026)"],
+    ["oai_topics",  "OpenAI: Global topics & work share"],
+    ["oai_ade",     "OpenAI: Work Ask / Do / Express"],
+  ]) {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "seg" + (state.trendTab === k ? " on" : "");
+    b.textContent = label;
+    b.addEventListener("click", () => { state.trendTab = k; drawTimeTrends(trends); });
+    ctrl.appendChild(b);
+  }
+  if (state.trendTab === "oai_occ") {
+    const sp = document.createElement("span");
+    sp.style.cssText = "width:10px;display:inline-block;";
+    ctrl.appendChild(sp);
+    for (const [k, label] of [["global", "Global mean"], ["us", "United States"]]) {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "seg" + (state.trendOaiGeo === k ? " on" : "");
+      b.textContent = label;
+      b.addEventListener("click", () => { state.trendOaiGeo = k; drawTimeTrends(trends); });
+      ctrl.appendChild(b);
+    }
+  }
+  host.appendChild(ctrl);
+
+  const PAL = ["var(--c1d)", "var(--c5d)", "var(--c2d)", "var(--c6d)", "var(--c3d)", "var(--c8d)", "var(--c9d)", "var(--c4d)"];
+  const shortTitle = s => (s || "")
+    .replace(/ and Related$/, "")
+    .replace(/, Entertainment, Sports, and Media$/, " & Media")
+    .replace(/ Instruction and Library$/, " & Library")
+    .replace(/ and Administrative Support$/, " & Admin")
+    .replace(/ and Financial Operations$/, " & Finance")
+    .replace(/ and Mathematical$/, " & Math")
+    .replace(/, Physical, and Social Science$/, " & Social Sci.")
+    .replace(/ Practitioners and Technical$/, " Pract.");
+
+  const W = 880, H = 340, padL = 48, padR = 175, padT = 18, padB = 34;
+  const fig = document.createElement("div");
+  fig.className = "fig";
+  fig.style.overflowX = "auto";
+  host.appendChild(fig);
+
+  const svg = d3.select(fig).append("svg")
+    .attr("viewBox", `0 0 ${W} ${H}`)
+    .attr("width", "100%")
+    .style("max-width", "880px")
+    .style("min-width", "580px")
+    .style("display", "block");
+
+  // Helper to de-overlap right-hand labels
+  function drawEndLabels(endLabels, xEnd) {
+    endLabels.sort((a, b) => a.y0 - b.y0);
+    const minGap = 15;
+    for (let pass = 0; pass < 10; pass++) {
+      for (let i = 1; i < endLabels.length; i++) {
+        const diff = endLabels[i].yPos - endLabels[i - 1].yPos;
+        if (diff < minGap) {
+          const push = (minGap - diff) / 2;
+          endLabels[i - 1].yPos -= push;
+          endLabels[i].yPos += push;
+        }
+      }
+      if (endLabels[0] && endLabels[0].yPos < padT) endLabels[0].yPos = padT;
+      const last = endLabels[endLabels.length - 1];
+      if (last && last.yPos > H - padB) last.yPos = H - padB;
+    }
+    endLabels.forEach(el => {
+      if (Math.abs(el.yPos - el.y0) > 2) {
+        svg.append("line")
+          .attr("x1", xEnd + 5).attr("y1", el.y0)
+          .attr("x2", xEnd + 14).attr("y2", el.yPos)
+          .attr("stroke", el.color).attr("stroke-width", 1).attr("stroke-opacity", 0.65);
+      }
+      svg.append("text")
+        .attr("x", xEnd + 17).attr("y", el.yPos + 4)
+        .attr("class", "axistitle")
+        .attr("font-weight", el.bold ? "600" : "400")
+        .text(el.text);
+    });
+  }
+
+  if (state.trendTab === "anth") {
+    const snaps = trends.anthropic.snapshots;
+    const mgs = trends.anthropic.top8;
+    const x = d3.scaleLinear().domain([12.5, 29.0]).range([padL, W - padR]);
+    const y = d3.scaleLinear().domain([0, 44]).range([H - padB, padT]);
+
+    for (const v of [0, 10, 20, 30, 40]) {
+      svg.append("line").attr("x1", padL).attr("x2", W - padR).attr("y1", y(v)).attr("y2", y(v)).attr("stroke", "var(--grid)");
+      svg.append("text").attr("x", padL - 8).attr("y", y(v) + 4).attr("text-anchor", "end").attr("class", "axistitle").text(`${v}%`);
+    }
+    snaps.forEach(s => {
+      svg.append("line").attr("x1", x(s.m)).attr("x2", x(s.m)).attr("y1", padT).attr("y2", H - padB).attr("stroke", "var(--grid)").attr("stroke-dasharray", "2 3");
+      svg.append("text").attr("x", x(s.m)).attr("y", H - 10).attr("text-anchor", "middle").attr("class", "axistitle").style("font-size", "10.5px").text(s.id);
+    });
+
+    const lineGen = d3.line().defined(d => d[1] != null).x(d => x(d[0])).y(d => y(d[1]));
+    const endLabels = [];
+
+    mgs.forEach((mg, i) => {
+      const col = PAL[i % PAL.length];
+      const name = shortTitle(trends.major_titles[mg]);
+      const pts = snaps.map(s => [s.m, s.vals[mg] ?? null]);
+      svg.append("path").datum(pts).attr("fill", "none").attr("stroke", col).attr("stroke-width", 2).attr("stroke-dasharray", "4 3").attr("d", lineGen);
+
+      const firstV = pts[0][1];
+      const lastV = pts[pts.length - 1][1];
+      snaps.forEach(s => {
+        const v = s.vals[mg];
+        if (v == null) return;
+        svg.append("circle")
+          .attr("cx", x(s.m)).attr("cy", y(v)).attr("r", 3.8)
+          .attr("fill", col).attr("stroke", "var(--stroke)").attr("stroke-width", 0.8)
+          .attr("class", "ml-mark")
+          .on("mouseenter", ev => showTip(ev, `
+            <div class="ml-title">${esc(trends.major_titles[mg])}</div>
+            <div class="ml-meta">${esc(s.label)} · Anthropic AEI Global</div>
+            <div class="ml-note">Share: ${v.toFixed(1)}%${firstV != null ? ` (R1 → R6 May: ${firstV.toFixed(1)}% → ${lastV.toFixed(1)}%, ${(lastV - firstV) >= 0 ? "+" : ""}${(lastV - firstV).toFixed(1)} pp)` : ""}</div>
+          `))
+          .on("mousemove", ev => moveTip(ev))
+          .on("mouseleave", hideTip);
+      });
+      if (lastV != null) {
+        endLabels.push({ color: col, y0: y(lastV), yPos: y(lastV), text: `${name} ${lastV.toFixed(1)}%` });
+      }
+    });
+    drawEndLabels(endLabels, x(snaps[snaps.length - 1].m));
+  } else if (state.trendTab === "anth_collab") {
+    const snaps = trends.anthropic_collab || [];
+    const x = d3.scaleLinear().domain([12.5, 29.0]).range([padL, W - padR]);
+    const y = d3.scaleLinear().domain([0, 62]).range([H - padB, padT]);
+
+    for (const v of [0, 10, 20, 30, 40, 50, 60]) {
+      svg.append("line").attr("x1", padL).attr("x2", W - padR).attr("y1", y(v)).attr("y2", y(v))
+        .attr("stroke", v === 50 ? "var(--stroke)" : "var(--grid)")
+        .attr("stroke-dasharray", v === 50 ? "4 3" : null);
+      svg.append("text").attr("x", padL - 8).attr("y", y(v) + 4).attr("text-anchor", "end").attr("class", "axistitle").text(`${v}%`);
+    }
+    snaps.forEach(s => {
+      svg.append("line").attr("x1", x(s.m)).attr("x2", x(s.m)).attr("y1", padT).attr("y2", H - padB).attr("stroke", "var(--grid)").attr("stroke-dasharray", "2 3");
+      svg.append("text").attr("x", x(s.m)).attr("y", H - 10).attr("text-anchor", "middle").attr("class", "axistitle").style("font-size", "10.5px").text(s.id);
+    });
+
+    const series = [
+      { key: "aug",            name: "Augmentation (total)", color: "var(--c6d)", width: 2.6, bold: true },
+      { key: "auto",           name: "Automation (total)",   color: "var(--c5d)", width: 2.6, bold: true },
+      { key: "directive",      name: "Directive",            color: "var(--c4d)", width: 1.6, bold: false },
+      { key: "task_iteration", name: "Task iteration",       color: "var(--c1d)", width: 1.6, bold: false },
+      { key: "learning",       name: "Learning",             color: "var(--c3d)", width: 1.6, bold: false },
+      { key: "feedback_loop",  name: "Feedback loop",        color: "var(--c2d)", width: 1.6, bold: false },
+      { key: "validation",     name: "Validation",           color: "var(--c8d)", width: 1.6, bold: false },
+    ];
+    const lineGen = d3.line().x(d => x(d[0])).y(d => y(d[1]));
+    const endLabels = [];
+
+    series.forEach(sr => {
+      const pts = snaps.map(s => [s.m, s[sr.key]]);
+      svg.append("path").datum(pts).attr("fill", "none").attr("stroke", sr.color).attr("stroke-width", sr.width).attr("stroke-dasharray", sr.bold ? "5 3" : "3 3").attr("d", lineGen);
+      const firstV = pts[0][1];
+      const lastV = pts[pts.length - 1][1];
+      snaps.forEach(s => {
+        const v = s[sr.key];
+        svg.append("circle")
+          .attr("cx", x(s.m)).attr("cy", y(v)).attr("r", sr.bold ? 4.0 : 3.2)
+          .attr("fill", sr.color).attr("stroke", "var(--stroke)").attr("stroke-width", 0.8)
+          .attr("class", "ml-mark")
+          .on("mouseenter", ev => showTip(ev, `
+            <div class="ml-title">${esc(sr.name)}</div>
+            <div class="ml-meta">${esc(s.label)} · Anthropic AEI Global</div>
+            <div class="ml-note">Share: ${v.toFixed(1)}% (R1 → R6 May: ${firstV.toFixed(1)}% → ${lastV.toFixed(1)}%, ${(lastV - firstV) >= 0 ? "+" : ""}${(lastV - firstV).toFixed(1)} pp)</div>
+          `))
+          .on("mousemove", ev => moveTip(ev))
+          .on("mouseleave", hideTip);
+      });
+      endLabels.push({ color: sr.color, y0: y(lastV), yPos: y(lastV), text: `${sr.name} ${lastV.toFixed(1)}%`, bold: sr.bold });
+    });
+    drawEndLabels(endLabels, x(snaps[snaps.length - 1].m));
+  } else if (state.trendTab === "oai_ade") {
+    const ade = trends.openai_ade;
+    const months = ade.months;
+    const x = d3.scaleLinear().domain([0, months.length - 1]).range([padL, W - padR]);
+    const y = d3.scaleLinear().domain([0, 60]).range([H - padB, padT]);
+
+    for (const v of [0, 10, 20, 30, 40, 50, 60]) {
+      svg.append("line").attr("x1", padL).attr("x2", W - padR).attr("y1", y(v)).attr("y2", y(v)).attr("stroke", "var(--grid)");
+      svg.append("text").attr("x", padL - 8).attr("y", y(v) + 4).attr("text-anchor", "end").attr("class", "axistitle").text(`${v}%`);
+    }
+    for (const [idx, lbl] of [[0, "Jul 2024"], [6, "Jan 2025"], [12, "Jul 2025"], [18, "Jan 2026"], [26, "Sep 2026"]]) {
+      svg.append("text").attr("x", x(idx)).attr("y", H - 10).attr("text-anchor", "middle").attr("class", "axistitle").text(lbl);
+    }
+
+    const lineGen = d3.line().x((d, i) => x(i)).y(d => y(d));
+    const endLabels = [];
+    [
+      { key: "doing",      name: "Doing (outputs)",    color: "var(--c6d)" },
+      { key: "asking",     name: "Asking (info/advice)", color: "var(--c1d)" },
+      { key: "expressing", name: "Expressing",         color: "var(--c2d)" },
+    ].forEach(sr => {
+      const vals = ade[sr.key];
+      svg.append("path").datum(vals).attr("fill", "none").attr("stroke", sr.color).attr("stroke-width", 2.4).attr("d", lineGen);
+      const lastV = vals[vals.length - 1];
+      svg.append("circle").attr("cx", x(vals.length - 1)).attr("cy", y(lastV)).attr("r", 3.6).attr("fill", sr.color).attr("stroke", "var(--paper)").attr("stroke-width", 1);
+      endLabels.push({ color: sr.color, y0: y(lastV), yPos: y(lastV), text: `${sr.name} ${lastV.toFixed(1)}%`, bold: true });
+    });
+    drawEndLabels(endLabels, x(months.length - 1));
+  } else if (state.trendTab === "oai_occ") {
+    const qLabels = trends.openai_occ.q_labels;
+    const mgs = trends.openai_occ.top8;
+    const seriesMap = state.trendOaiGeo === "us" ? trends.openai_occ.us : trends.openai_occ.global;
+    const x = d3.scaleLinear().domain([0, qLabels.length - 1]).range([padL, W - padR]);
+    const y = d3.scaleLinear().domain([0, 18]).range([H - padB, padT]);
+
+    for (const v of [0, 5, 10, 15]) {
+      svg.append("line").attr("x1", padL).attr("x2", W - padR).attr("y1", y(v)).attr("y2", y(v)).attr("stroke", "var(--grid)");
+      svg.append("text").attr("x", padL - 8).attr("y", y(v) + 4).attr("text-anchor", "end").attr("class", "axistitle").text(`${v}%`);
+    }
+    qLabels.forEach((ql, idx) => {
+      svg.append("text").attr("x", x(idx)).attr("y", H - 10).attr("text-anchor", "middle").attr("class", "axistitle").text(ql);
+    });
+
+    const lineGen = d3.line().x((d, i) => x(i)).y(d => y(d));
+    const endLabels = [];
+
+    mgs.forEach((mg, i) => {
+      const col = PAL[i % PAL.length];
+      const name = shortTitle(trends.major_titles[mg]);
+      const vals = seriesMap[mg] || [];
+      svg.append("path").datum(vals).attr("fill", "none").attr("stroke", col).attr("stroke-width", 2).attr("d", lineGen);
+
+      vals.forEach((v, qi) => {
+        svg.append("circle")
+          .attr("cx", x(qi)).attr("cy", y(v)).attr("r", 3.4)
+          .attr("fill", col).attr("stroke", "var(--paper)").attr("stroke-width", 1)
+          .attr("class", "ml-mark")
+          .on("mouseenter", ev => showTip(ev, `
+            <div class="ml-title">${esc(trends.major_titles[mg])}</div>
+            <div class="ml-meta">${esc(qLabels[qi])} · OpenAI Signals (${state.trendOaiGeo === "us" ? "US" : "Global mean"})</div>
+            <div class="ml-note">Share: ${v.toFixed(1)}% (Q1 2025 → Q3 2026: ${vals[0].toFixed(1)}% → ${vals[vals.length - 1].toFixed(1)}%, ${(vals[vals.length - 1] - vals[0]) >= 0 ? "+" : ""}${(vals[vals.length - 1] - vals[0]).toFixed(1)} pp)</div>
+          `))
+          .on("mousemove", ev => moveTip(ev))
+          .on("mouseleave", hideTip);
+      });
+      const lastV = vals[vals.length - 1];
+      if (lastV != null) {
+        endLabels.push({ color: col, y0: y(lastV), yPos: y(lastV), text: `${name} ${lastV.toFixed(1)}%` });
+      }
+    });
+    drawEndLabels(endLabels, x(qLabels.length - 1));
+  } else {
+    const months = trends.openai_topics.months;
+    const tMap = trends.openai_topics.topics;
+    const wr = trends.openai_topics.work_related;
+    const x = d3.scaleLinear().domain([0, months.length - 1]).range([padL, W - padR]);
+    const y = d3.scaleLinear().domain([0, 56]).range([H - padB, padT]);
+
+    for (const v of [0, 10, 20, 30, 40, 50]) {
+      svg.append("line").attr("x1", padL).attr("x2", W - padR).attr("y1", y(v)).attr("y2", y(v)).attr("stroke", "var(--grid)");
+      svg.append("text").attr("x", padL - 8).attr("y", y(v) + 4).attr("text-anchor", "end").attr("class", "axistitle").text(`${v}%`);
+    }
+    for (const [idx, lbl] of [[0, "Jul 2024"], [6, "Jan 2025"], [12, "Jul 2025"], [18, "Jan 2026"], [26, "Sep 2026"]]) {
+      svg.append("text").attr("x", x(idx)).attr("y", H - 10).attr("text-anchor", "middle").attr("class", "axistitle").text(lbl);
+    }
+
+    const lineGen = d3.line().x((d, i) => x(i)).y(d => y(d));
+    const endLabels = [];
+
+    // Work-related dashed line
+    svg.append("path").datum(wr).attr("fill", "none").attr("stroke", "var(--ink)").attr("stroke-width", 2.2).attr("stroke-dasharray", "5 3").attr("d", lineGen);
+    endLabels.push({ color: "var(--ink)", y0: y(wr[wr.length - 1]), yPos: y(wr[wr.length - 1]), text: `Work-related ${wr[wr.length - 1].toFixed(1)}%`, bold: true });
+
+    const topicNames = Object.keys(tMap).sort((a, b) => tMap[b][tMap[b].length - 1] - tMap[a][tMap[a].length - 1]);
+    topicNames.forEach((tn, i) => {
+      const col = PAL[i % PAL.length];
+      const vals = tMap[tn];
+      svg.append("path").datum(vals).attr("fill", "none").attr("stroke", col).attr("stroke-width", 1.9).attr("d", lineGen);
+      const lastV = vals[vals.length - 1];
+      svg.append("circle").attr("cx", x(vals.length - 1)).attr("cy", y(lastV)).attr("r", 3.3).attr("fill", col).attr("stroke", "var(--paper)").attr("stroke-width", 1);
+      endLabels.push({ color: col, y0: y(lastV), yPos: y(lastV), text: `${tn} ${lastV.toFixed(1)}%` });
+    });
+    drawEndLabels(endLabels, x(months.length - 1));
+  }
 }
 
 /* ── Section 02: Demographics (OpenAI Signals R2) ──────────────────────── */
@@ -2345,16 +2663,21 @@ async function init() {
   try {
     drawCoverageMatrix();
     drawTimeSeries();
-    const [res, worldRes, profRes, netRes, demoRes, geoRes] = await Promise.all([
+    const [res, worldRes, profRes, netRes, demoRes, geoRes, trendRes] = await Promise.all([
       fetch("data/adoption/adoption.json", { cache: "no-store" }),
       fetch("data/adoption/world-110m.json", { cache: "no-store" }),
       fetch("data/adoption/country_profiles.json", { cache: "no-store" }),
       fetch("data/adoption/networks.json", { cache: "no-store" }),
       fetch("data/adoption/demographics.json", { cache: "no-store" }),
       fetch("data/adoption/geo_analytics.json", { cache: "no-store" }),
+      fetch("data/adoption/trends.json", { cache: "no-store" }),
     ]);
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const data = await res.json();
+    if (trendRes.ok) {
+      const trends = await trendRes.json();
+      drawTimeTrends(trends);
+    }
     if (demoRes.ok) {
       const demo = await demoRes.json();
       drawDemographics(demo);
