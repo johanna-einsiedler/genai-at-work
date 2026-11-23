@@ -590,7 +590,7 @@ function drawOccNetwork(netData) {
 
   const cap = document.createElement("p");
   cap.className = "caption";
-  cap.innerHTML = `Fixed O*NET jobspace network following <a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3182071" target="_blank" rel="noopener">Mealy, del Rio-Chanona &amp; Farmer (2018)</a> (built at the 6-digit SOC level, with broad occupations aggregated to the same coordinates). Nodes are sized by US employment and colored by ${esc(spec.desc)}`;
+  cap.innerHTML = `Fixed O*NET jobspace network following <a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3143064" target="_blank" rel="noopener">Mealy, del Rio-Chanona &amp; Farmer (2018)</a> (built at the 6-digit SOC level, with broad occupations aggregated to the same coordinates). Nodes are sized by US employment and colored by ${esc(spec.desc)}`;
   host.appendChild(cap);
 
   // Row 1 controls: Granularity toggle + search
