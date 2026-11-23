@@ -9,6 +9,8 @@
    is the sum over all the sub-occupations in its group, not only those drawn in the network. For the 6-digit
    occupations with several sub-occupations, automation, augmentation and autonomy become means weighted by each
    sub-occupation's share (unweighted where every share rounds to 0.00). Other values are left as they were.
+2. The OpenAI values of the 6-digit network nodes are removed: they repeated their broad occupation's value (OpenAI
+   publishes work activities, not occupations), so they summed to 142%. OpenAI stays in the broad view.
 
 The Anthropic file: https://huggingface.co/datasets/Anthropic/EconomicIndex/resolve/main/release_2026_06_26/data/aei_claude_ai_2026-06-26.csv
 """
@@ -72,8 +74,9 @@ def fix_network(aei):
         if v is not None and (n.get("anth") is None or abs(n["anth"] - v) > 1e-9):
             changed["broad anth (new)" if n.get("anth") is None else "broad anth"] += 1
             n["anth"] = v
+    dropped = sum(1 for n in net["detailed"]["nodes"] if n.pop("oai", None) is not None)
     f.write_text(json.dumps(net, separators=(",", ":")), encoding="utf-8")
-    print(f"networks.json: values changed {dict(changed)}")
+    print(f"networks.json: values changed {dict(changed)}; OpenAI removed from {dropped} 6-digit nodes")
 
 
 def main():

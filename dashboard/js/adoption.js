@@ -542,7 +542,7 @@ const NET_METRICS = [
   // General usage
   { key: "anth",       group: "Usage",   label: "Anthropic usage (%)",           levels: ["broad", "detailed"], unit: "%",   fmt: v => `${v.toFixed(2)}%`, palette: ["#faf3e3", "var(--c2)", "var(--c7)", "var(--c2d)", "#b07b28"], desc: "Anthropic R6 (May 2026, Global) share of work conversations by occupation." },
   { key: "atlas",      group: "Usage",   label: "Google ATLAS usage (%)",        levels: ["broad"],             unit: "%",   fmt: v => `${v.toFixed(2)}%`, palette: ["#e6f2ff", "var(--blue)", "var(--blue-deep)", "var(--c1d)", "var(--blue-text)"], desc: "Google ATLAS v1 (Apr 2026, Global) share of work volume across broad occupations." },
-  { key: "oai",        group: "Usage",   label: "OpenAI usage (%)",              levels: ["broad", "detailed"], unit: "%",   fmt: v => `${v.toFixed(2)}%`, palette: ["#e4f4ef", "var(--c6)", "var(--green-deep)", "var(--c6d)", "#2d8a75"], desc: "OpenAI Signals R2 (Global mean, crosswalked from O*NET IWAs to broad SOCs)." },
+  { key: "oai",        group: "Usage",   label: "OpenAI usage (%)",              levels: ["broad"],             unit: "%",   fmt: v => `${v.toFixed(2)}%`, palette: ["#e4f4ef", "var(--c6)", "var(--green-deep)", "var(--c6d)", "#2d8a75"], desc: "OpenAI Signals R2 (Global mean, crosswalked from O*NET IWAs to broad SOCs)." },
   { key: "ms",         group: "Usage",   label: "Microsoft applicability",       levels: ["broad", "detailed"], unit: "",    fmt: v => v.toFixed(3),       palette: ["#efeff8", "var(--c9)", "var(--c3)", "var(--c3d)", "#4f5aa8"], desc: "Microsoft Tomlinson (2024, US) Bing Copilot AI applicability score (0–1)." },
   // Specialized splits
   { key: "anth_auto",  group: "Special", label: "Anthropic: Automation (%)",     levels: ["broad", "detailed"], unit: "%",   fmt: v => `${v.toFixed(1)}%`, palette: ["#fdf1f4", "var(--c4)", "var(--c5)", "var(--c5d)", "#a8385c"], desc: "Anthropic R6 (Global) share of conversations classified as automation (AI executes task directly)." },
@@ -602,7 +602,7 @@ function drawOccNetwork(netData) {
   lvlCtrl.style.margin = "0";
   for (const [k, label] of [
     ["broad", `Broad occupations (${netData.broad.nodes.length} · incl. Google ATLAS)`],
-    ["detailed", `Detailed 6-digit (${netData.detailed.nodes.length} · Anthropic, OpenAI, Microsoft)`],
+    ["detailed", `Detailed 6-digit (${netData.detailed.nodes.length} · Anthropic, Microsoft)`],
   ]) {
     const b = document.createElement("button");
     b.type = "button";
