@@ -11,6 +11,9 @@
    sub-occupation's share (unweighted where every share rounds to 0.00). Other values are left as they were.
 2. The OpenAI values of the 6-digit network nodes are removed: they repeated their broad occupation's value (OpenAI
    publishes work activities, not occupations), so they summed to 142%. OpenAI stays in the broad view.
+3. Google ATLAS values that are only quintile 1 with a work share of 0.0 (37 countries) are removed from
+   adoption.json and country_profiles.json: ATLAS does not report these places (privacy thresholds), so they are
+   missing, not zero. A country left with nothing else is dropped.
 
 The Anthropic file: https://huggingface.co/datasets/Anthropic/EconomicIndex/resolve/main/release_2026_06_26/data/aei_claude_ai_2026-06-26.csv
 """
@@ -79,11 +82,33 @@ def fix_network(aei):
     print(f"networks.json: values changed {dict(changed)}; OpenAI removed from {dropped} 6-digit nodes")
 
 
+def fix_atlas_zeros():
+    a, p = DATA / "adoption.json", DATA / "country_profiles.json"
+    ad, pr = json.loads(a.read_text(encoding="utf-8")), json.loads(p.read_text(encoding="utf-8"))
+    zero = [k for k, v in ad["countries"].items() if v.get("atlas_work") == 0]
+    dropped = 0
+    for k in zero:
+        c = ad["countries"][k]
+        c.pop("atlas_q", None); c.pop("atlas_work", None)
+        if set(c) <= {"name"}:
+            ad["countries"].pop(k); dropped += 1
+        g = (pr.get(k) or {}).get("atlas")
+        if g is not None and g.get("work") == 0 and not g.get("langs") and not g.get("occs"):
+            pr[k].pop("atlas")
+            if set(pr[k]) <= {"name"}:
+                pr.pop(k)
+    a.write_text(json.dumps(ad, separators=(",", ":")), encoding="utf-8")
+    p.write_text(json.dumps(pr, separators=(",", ":")), encoding="utf-8")
+    print(f"adoption.json, country_profiles.json: ATLAS quintile and 0.0 work share removed for {len(zero)} countries; "
+          f"{dropped} of them had no other data and were dropped")
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--aei", required=True, help="Anthropic's aei_claude_ai_2026-06-26.csv")
     a = ap.parse_args()
     fix_network(a.aei)
+    fix_atlas_zeros()
     return 0
 
 
