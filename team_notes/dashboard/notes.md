@@ -39,3 +39,12 @@ Shared notes from reviewing the Analysis dashboard (`dashboard/analysis.html`) a
 8. **Human-readable tooltips & audit separation**
    - Hover and click should show the **same plain-English summary** (task description, sample, how measured, tasks included, and `%` min–max range / scale mix on aggregated bars), with raw PDF/table snippets tucked behind a collapsible **`Audit trail & source quotes`** toggle on click.
    - `task.description`, `task.sample`, and `outcome.how_measured` already exist in `labeling/split/*/estimands.json`; for now they are served via a lightweight `descriptions.json` sidecar, and should ideally be emitted by `scripts/dashboard/build.py` on future releases.
+
+## Adoption (T3) Data Hygiene
+
+9. **Cross-platform occupation & geography aggregation rules** (from PR #6 review)
+   - **Sum O\*NET-SOC 8-digit sub-occupations (`XX-XXXX.XX`) into 6-digit SOCs (`XX-XXXX`)**: never overwrite a 6-digit key when multiple `.00`/`.01`/`.02` sub-occupations share it; sum `pct` and take share-weighted means for automation, augmentation, and autonomy.
+   - **Aggregate Broad SOCs (`XX-XXX0`) from the full source CSV**, not from only the subset of 6-digit nodes plotted in the jobspace network, so network and explorer values agree (and explicitly note date-window differences, e.g., May-only vs. April–May mean).
+   - **Never repeat coarse values onto finer child nodes**: broadcasting OpenAI broad-SOC shares onto 6-digit nodes inflates sums above 100% (142%); keep OpenAI at the broad level unless a 6-digit IWA crosswalk is run.
+   - **Treat privacy-suppressed zeros as missing (`null`), not `0`**: Google ATLAS rows with `Q1` and `0.0%` work share reflect privacy suppression and should be dropped/`null`.
+
