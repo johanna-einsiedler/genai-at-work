@@ -1347,6 +1347,7 @@ function drawGeoExplorer(data, world, profiles) {
         hideTip();
       })
       .on("click", (_, d) => {
+        if (!profiles[d.id]) return;   // no profile (e.g. the two "-99" shapes): keep the current selection
         state.selectedCountry = d.id;
         state.anthShowAllOcc = false;
         syncSelection(null, true);
@@ -1620,6 +1621,7 @@ async function init() {
     drawBroadExplorer(data);
     if (worldRes.ok && profRes.ok) {
       const [world, profiles] = await Promise.all([worldRes.json(), profRes.json()]);
+      world.features.forEach(f => { if (f.id === "CN-TW") f.id = "TW"; });   // the map keys Taiwan as CN-TW, the data as TW
       drawGeoExplorer(data, world, profiles);
     }
     drawGeography(data);
