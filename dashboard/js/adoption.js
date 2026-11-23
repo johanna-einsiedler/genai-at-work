@@ -135,10 +135,14 @@ const state = {
   broadQuery: "",
   broadShowAll: false,
   selectedCountry: "US",
+  selectedRegion: null,     // null (country view) or region name ("Europe", etc.)
   anthShowAllOcc: false,
   netLevel: "broad",        // "broad" | "detailed"
   netMetric: "class",       // default to Occupation class so structure is immediately clear
   netQuery: "",
+  demoView: "gender_bar",   // "gender_bar" | "gender_trend" | "age_bar"
+  gdpMode: "all",           // "all" | "anth" | "atlas" | "oai" | "anth_cont"
+  regOccLevel: "major",     // "major" (Anthropic + OpenAI) | "det6" (Anthropic 6-digit only)
 };
 
 let tipEl = null;
@@ -192,25 +196,28 @@ function drawCoverageMatrix() {
 
   const cap = document.createElement("p");
   cap.className = "caption";
-  cap.textContent = "Each platform is split into US and Outside-US rows because occupational and task granularity often narrow outside the United States. Hover or click any cell for methodological details.";
+  cap.textContent = "Each platform is split into US and Outside-US rows. Click any column heading (↓) to jump to that section on this page; hover or click any cell for methodological details.";
   host.appendChild(cap);
 
+  /* Ordered as a Table of Contents matching the page sections top-to-bottom */
   const cols = [
-    ["geo",     "Geography"],
-    ["occDet",  "Occupation granularity"],
-    ["occMaj",  "Major groups"],
-    ["tasks",   "Tasks / IWAs"],
-    ["usage",   "Usage type"],
-    ["leisure", "Leisure / non-work"],
-    ["demo",    "Demographics & languages"],
-    ["time",    "Time span"],
+    ["time",    "Time span",                "#time-coverage"],
+    ["demo",    "Demographics & languages", "#demographics"],
+    ["geo",     "Geography",                "#geography"],
+    ["occDet",  "Occupation granularity",   "#occupation"],
+    ["occMaj",  "Major groups",             "#major-groups"],
+    ["tasks",   "Tasks / IWAs",             "#occ-network"],
+    ["usage",   "Usage type",               "#occ-network"],
+    ["leisure", "Leisure / non-work",       "#geo-explorer"],
   ];
 
   const wrap = document.createElement("div");
   wrap.className = "tablewrap";
   const table = document.createElement("table");
   table.className = "cov-table";
-  table.innerHTML = `<thead><tr><th>Platform</th><th>Region</th>${cols.map(([, l]) => `<th>${esc(l)}</th>`).join("")}</tr></thead>`;
+  table.innerHTML = `<thead><tr><th>Platform</th><th>Region</th>${cols.map(([, l, href]) =>
+    `<th><a class="cov-th-link" href="${href}">${esc(l)}<span class="cov-arrow" aria-hidden="true">↓</span></a></th>`
+  ).join("")}</tr></thead>`;
   const tbody = document.createElement("tbody");
 
   COVERAGE_PLATFORMS.forEach(p => {
@@ -487,6 +494,247 @@ function drawTimeSeries() {
         <td><strong>${esc(r.label)}</strong></td>
         <td>${esc(r.cadence)}</td>
         <td>${esc(r.dates)}</td>
+      </tr>`).join("")}</tbody>
+    </table></div>`;
+  host.appendChild(det);
+}
+
+/* ── Section 02: Demographics (OpenAI Signals R2) ──────────────────────── */
+function drawDemographics(demo) {
+  const host = document.getElementById("demo-gender");
+  if (!host || !demo) return;
+  host.innerHTML = "";
+
+  const h3 = document.createElement("h3");
+  h3.textContent = "Gender trend and age distribution by world region (OpenAI Signals)";
+  host.appendChild(h3);
+
+  const cap = document.createElement("p");
+  cap.className = "caption";
+  cap.textContent = "Consumer ChatGPT messages by name-associated gender (feminine vs. masculine first names, >95% prevalence) and self-reported age group (18+). Global is OpenAI's published global share; world regions are unweighted means across countries in each region.";
+  host.appendChild(cap);
+
+  /* ── Part A: Gender trend (Jul 2024 – Sep 2026) with non-overlapping end labels ── */
+  const sub1 = document.createElement("div");
+  sub1.className = "geo-subhead";
+  sub1.style.marginTop = "4px";
+  sub1.textContent = "Feminine name share over time (Jul 2024 – Sep 2026)";
+  host.appendChild(sub1);
+
+  const s = demo.gender_series;
+  const months = s.months;
+  const regSpecs = [
+    { key: "Global",        short: "Global",      color: "var(--ink)", width: 2.6 },
+    { key: "Latin America", short: "LatAm",       color: "var(--c5d)", width: 1.8 },
+    { key: "Europe",        short: "Europe",      color: "var(--c1d)", width: 1.8 },
+    { key: "Oceania",       short: "Oceania",     color: "var(--c6d)", width: 1.8 },
+    { key: "US & Canada",   short: "US & Canada", color: "var(--c3d)", width: 1.8 },
+    { key: "Africa",        short: "Africa",      color: "var(--c2d)", width: 1.8 },
+    { key: "Asia",          short: "Asia",        color: "var(--c8d)", width: 1.8 },
+  ];
+
+  const leg1 = document.createElement("div");
+  leg1.className = "legend";
+  leg1.style.marginBottom = "6px";
+  leg1.innerHTML = regSpecs.map(rs =>
+    `<span><i class="sw" style="background:${rs.color}"></i>${esc(rs.key)}</span>`
+  ).join("");
+  host.appendChild(leg1);
+
+  const W = 860, H = 310, padL = 48, padR = 132, padT = 18, padB = 30;
+  const x = d3.scaleLinear().domain([0, months.length - 1]).range([padL, W - padR]);
+  const y = d3.scaleLinear().domain([36, 61]).range([H - padB, padT]);
+
+  const fig1 = document.createElement("div");
+  fig1.className = "fig";
+  fig1.style.cssText = "overflow-x:auto;margin-bottom:22px;";
+  host.appendChild(fig1);
+
+  const svg1 = d3.select(fig1).append("svg")
+    .attr("viewBox", `0 0 ${W} ${H}`)
+    .attr("width", "100%")
+    .style("max-width", "860px")
+    .style("min-width", "560px")
+    .style("display", "block");
+
+  for (const v of [40, 45, 50, 55, 60]) {
+    svg1.append("line")
+      .attr("x1", padL).attr("x2", W - padR)
+      .attr("y1", y(v)).attr("y2", y(v))
+      .attr("stroke", v === 50 ? "var(--stroke)" : "var(--grid)")
+      .attr("stroke-dasharray", v === 50 ? "4 3" : null);
+    svg1.append("text")
+      .attr("x", padL - 8).attr("y", y(v) + 4)
+      .attr("text-anchor", "end").attr("class", "axistitle")
+      .text(`${v}%`);
+  }
+
+  for (const [idx, lbl] of [
+    [0, "Jul 2024"],
+    [6, "Jan 2025"],
+    [12, "Jul 2025"],
+    [18, "Jan 2026"],
+    [26, "Sep 2026"],
+  ]) {
+    svg1.append("text")
+      .attr("x", x(idx)).attr("y", H - 8)
+      .attr("text-anchor", "middle").attr("class", "axistitle")
+      .text(lbl);
+  }
+
+  const lineGen = d3.line()
+    .defined(d => d[1] != null)
+    .x(d => x(d[0]))
+    .y(d => y(d[1]));
+
+  const endLabels = [];
+  regSpecs.forEach(rs => {
+    const pts = s[rs.key].map((v, i) => [i, v]);
+    svg1.append("path")
+      .datum(pts)
+      .attr("fill", "none")
+      .attr("stroke", rs.color)
+      .attr("stroke-width", rs.width)
+      .attr("d", lineGen);
+
+    const lastVal = s[rs.key][months.length - 1];
+    if (lastVal != null) {
+      svg1.append("circle")
+        .attr("cx", x(months.length - 1)).attr("cy", y(lastVal)).attr("r", 3.5)
+        .attr("fill", rs.color).attr("stroke", "var(--paper)").attr("stroke-width", 1);
+      endLabels.push({ rs, val: lastVal, y0: y(lastVal), yPos: y(lastVal) });
+    }
+  });
+
+  // De-overlap right-side labels (sort top-to-bottom by y0, enforce >= 16px vertical gap)
+  endLabels.sort((a, b) => a.y0 - b.y0);
+  const minGap = 16;
+  for (let pass = 0; pass < 8; pass++) {
+    for (let i = 1; i < endLabels.length; i++) {
+      const diff = endLabels[i].yPos - endLabels[i - 1].yPos;
+      if (diff < minGap) {
+        const push = (minGap - diff) / 2;
+        endLabels[i - 1].yPos -= push;
+        endLabels[i].yPos += push;
+      }
+    }
+    if (endLabels[0].yPos < padT) endLabels[0].yPos = padT;
+    const last = endLabels[endLabels.length - 1];
+    if (last.yPos > H - padB) last.yPos = H - padB;
+  }
+
+  const xEnd = x(months.length - 1);
+  endLabels.forEach(el => {
+    if (Math.abs(el.yPos - el.y0) > 2) {
+      svg1.append("line")
+        .attr("x1", xEnd + 5).attr("y1", el.y0)
+        .attr("x2", xEnd + 14).attr("y2", el.yPos)
+        .attr("stroke", el.rs.color).attr("stroke-width", 1).attr("stroke-opacity", 0.65);
+    }
+    svg1.append("text")
+      .attr("x", xEnd + 17).attr("y", el.yPos + 4)
+      .attr("class", "axistitle")
+      .attr("font-weight", el.rs.key === "Global" ? "600" : "400")
+      .text(`${el.rs.short} ${el.val.toFixed(1)}%`);
+  });
+
+  /* ── Part B: Age groups by region (Sep 2026) ── */
+  const sub2 = document.createElement("div");
+  sub2.className = "geo-subhead";
+  sub2.style.cssText = "padding-top:14px;border-top:1px solid var(--line-soft);";
+  sub2.textContent = "Age group distribution by region (Sep 2026)";
+  host.appendChild(sub2);
+
+  const buckets = demo.meta.age_buckets;
+  const cols = ["var(--c1)", "var(--c6)", "var(--c2)", "var(--c3)", "var(--c4)", "var(--c9)"];
+  const leg2 = document.createElement("div");
+  leg2.className = "legend";
+  leg2.style.marginBottom = "8px";
+  leg2.innerHTML = buckets.map((b, i) =>
+    `<span><i class="sw" style="background:${cols[i]}"></i>${esc(b)}</span>`
+  ).join("");
+  host.appendChild(leg2);
+
+  const aRows = demo.age_regions;
+  const W2 = 860, labelW = 195, rightPad = 24, topPad2 = 12, rowH = 32, bottomPad2 = 26;
+  const H2 = topPad2 + aRows.length * rowH + bottomPad2;
+  const x2 = d3.scaleLinear().domain([0, 100]).range([labelW, W2 - rightPad]);
+
+  const fig2 = document.createElement("div");
+  fig2.className = "fig";
+  fig2.style.overflowX = "auto";
+  host.appendChild(fig2);
+
+  const svg2 = d3.select(fig2).append("svg")
+    .attr("viewBox", `0 0 ${W2} ${H2}`)
+    .attr("width", "100%")
+    .style("max-width", "860px")
+    .style("min-width", "540px")
+    .style("display", "block");
+
+  for (const t of [0, 25, 50, 75, 100]) {
+    svg2.append("line")
+      .attr("x1", x2(t)).attr("x2", x2(t))
+      .attr("y1", topPad2).attr("y2", H2 - bottomPad2)
+      .attr("stroke", "var(--grid)");
+    svg2.append("text")
+      .attr("x", x2(t)).attr("y", H2 - 8)
+      .attr("text-anchor", "middle").attr("class", "axistitle")
+      .text(`${t}%`);
+  }
+
+  aRows.forEach((r, i) => {
+    const yRow = topPad2 + i * rowH;
+    const g = svg2.append("g").attr("class", "ml-mark");
+    if (i === 1) {
+      svg2.append("line")
+        .attr("x1", 8).attr("x2", W2 - rightPad)
+        .attr("y1", yRow - 2).attr("y2", yRow - 2)
+        .attr("stroke", "var(--line)");
+    }
+    g.append("text")
+      .attr("x", labelW - 12).attr("y", yRow + 18)
+      .attr("text-anchor", "end").attr("class", "rowlabel")
+      .attr("font-weight", r.is_global ? "600" : "400")
+      .text(r.is_global ? "Global (total)" : `${r.region} (${r.n_countries})`);
+
+    const tot = r.shares.reduce((a, v) => a + v, 0) || 100;
+    let acc = 0;
+    r.shares.forEach((v, bi) => {
+      const pct = (v / tot) * 100;
+      g.append("rect")
+        .attr("class", "mark")
+        .attr("x", x2(acc)).attr("y", yRow + 4)
+        .attr("width", Math.max(0, x2(acc + pct) - x2(acc))).attr("height", 19)
+        .attr("fill", cols[bi]);
+      acc += pct;
+    });
+
+    const tipHtml = `
+      <div class="ml-title">${esc(r.is_global ? "Global (all users)" : `${r.region} (${r.n_countries} countries)`)}</div>
+      <div class="ml-note">${buckets.map((b, bi) => `${b}: ${r.shares[bi].toFixed(1)}%`).join(" · ")}</div>
+    `;
+    g.on("mouseenter", ev => showTip(ev, tipHtml))
+     .on("mousemove", ev => moveTip(ev))
+     .on("mouseleave", hideTip);
+  });
+
+  const count = document.createElement("p");
+  count.className = "count";
+  count.textContent = "Source: OpenAI Signals R2 (Jul 2024 – Sep 2026). Every world region shifted +9 to +12 percentage points toward higher feminine name share between July 2024 and September 2026; Global crossed 50% parity to 51.8% feminine.";
+  host.appendChild(count);
+
+  const det = document.createElement("details");
+  det.className = "table";
+  det.innerHTML = `<summary>Show regional gender table (Jul 2024 vs. Sep 2026)</summary>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Region</th><th style="text-align:right">Countries</th><th style="text-align:right">Jul 2024 (% F)</th><th style="text-align:right">Sep 2026 (% F)</th><th style="text-align:right">Shift (pp)</th></tr></thead>
+      <tbody>${demo.gender_regions.map(r => `<tr>
+        <td><strong>${esc(r.is_global ? "Global (total)" : r.region)}</strong></td>
+        <td class="n">${r.is_global ? "All" : r.n_countries}</td>
+        <td class="n">${r.fem_start != null ? `${r.fem_start.toFixed(1)}%` : "—"}</td>
+        <td class="n">${r.fem != null ? `${r.fem.toFixed(1)}%` : "—"}</td>
+        <td class="n">${r.fem != null && r.fem_start != null ? `+${(r.fem - r.fem_start).toFixed(1)}` : "—"}</td>
       </tr>`).join("")}</tbody>
     </table></div>`;
   host.appendChild(det);
@@ -1199,7 +1447,341 @@ function renderBroadTable(data, tbody, countEl, moreBtn) {
   }
 }
 
-/* ── Section 03: Adoption by geography ─────────────────────────────────── */
+/* ── Section 03A: Adoption vs. GDP per working-age person (all 3 platforms) */
+function drawGeoGdp(geoData) {
+  const host = document.getElementById("geo-gdp");
+  if (!host || !geoData) return;
+  host.innerHTML = "";
+
+  const h3 = document.createElement("h3");
+  h3.textContent = "Per-capita AI adoption vs. GDP per working-age person";
+  host.appendChild(h3);
+
+  const isCont = state.gdpMode === "anth_cont";
+  const cap = document.createElement("p");
+  cap.className = "caption";
+  cap.textContent = isCont
+    ? "Anthropic R6 continuous per-capita usage index (1.0× = proportional to working-age population) against 2024 GDP per working-age person (log scale), colored by world region."
+    : "All three global platforms plotted together on a common 0–100 per-capita adoption percentile scale against 2024 GDP per working-age person (log scale). Google ATLAS quintiles (Q1–Q5) are placed at quintile midpoints with slight vertical jitter; solid lines trace binned medians per platform.";
+  host.appendChild(cap);
+
+  const ctrl = document.createElement("div");
+  ctrl.className = "controls";
+  for (const [k, label] of [
+    ["all",       "All 3 platforms (percentile)"],
+    ["anth",      "Anthropic"],
+    ["atlas",     "Google ATLAS"],
+    ["oai",       "OpenAI"],
+    ["anth_cont", "Anthropic continuous (×)"],
+  ]) {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "seg" + (state.gdpMode === k ? " on" : "");
+    b.textContent = label;
+    b.addEventListener("click", () => { state.gdpMode = k; drawGeoGdp(geoData); });
+    ctrl.appendChild(b);
+  }
+  host.appendChild(ctrl);
+
+  const pts = geoData.gdp_points.filter(d => d.gdp_pc >= 1200);
+  const W = 880, H = 370, padL = 56, padR = 26, padT = 18, padB = 42;
+  const x = d3.scaleLog().domain([1500, 260000]).range([padL, W - padR]).clamp(true);
+
+  const fig = document.createElement("div");
+  fig.className = "fig";
+  fig.style.overflowX = "auto";
+
+  const platSpecs = [
+    { key: "anth",  pKey: "anth_p",  label: "Anthropic (AEI R6)",  color: "var(--c2d)" },
+    { key: "atlas", pKey: "atlas_p", label: "Google ATLAS (v1)",   color: "var(--c1d)" },
+    { key: "oai",   pKey: "oai_p",   label: "OpenAI (Signals R2)", color: "var(--c6d)" },
+  ];
+  const regColors = {
+    "US & Canada": "var(--c3d)",
+    "Europe": "var(--c1d)",
+    "Latin America": "var(--c5d)",
+    "Asia": "var(--c8d)",
+    "Africa": "var(--c2d)",
+    "Oceania": "var(--c6d)",
+  };
+
+  const leg = document.createElement("div");
+  leg.className = "legend";
+  leg.style.marginBottom = "8px";
+  if (isCont) {
+    leg.innerHTML = Object.entries(regColors).map(([r, col]) =>
+      `<span><i class="sw round" style="background:${col}"></i>${esc(r)}</span>`
+    ).join("");
+  } else {
+    const shownSpecs = state.gdpMode === "all" ? platSpecs : platSpecs.filter(s => s.key === state.gdpMode);
+    leg.innerHTML = shownSpecs.map(s =>
+      `<span><i class="sw round" style="background:${s.color}"></i>${esc(s.label)}</span>`
+    ).join("");
+  }
+  host.appendChild(leg);
+  host.appendChild(fig);
+
+  const svg = d3.select(fig).append("svg")
+    .attr("viewBox", `0 0 ${W} ${H}`)
+    .attr("width", "100%")
+    .style("max-width", "880px")
+    .style("min-width", "560px")
+    .style("display", "block");
+
+  // X-axis log ticks
+  for (const v of [2000, 5000, 10000, 20000, 50000, 100000, 200000]) {
+    svg.append("line")
+      .attr("x1", x(v)).attr("x2", x(v))
+      .attr("y1", padT).attr("y2", H - padB)
+      .attr("stroke", "var(--grid)");
+    svg.append("text")
+      .attr("x", x(v)).attr("y", H - padB + 16)
+      .attr("text-anchor", "middle").attr("class", "axistitle")
+      .text(v >= 1000 ? `$${v / 1000}k` : `$${v}`);
+  }
+  svg.append("text")
+    .attr("x", (padL + W - padR) / 2).attr("y", H - 6)
+    .attr("text-anchor", "middle").attr("class", "axistitle")
+    .text("GDP per working-age person (2024 USD, log scale)");
+
+  // Deterministic tiny hash jitter for ATLAS quintile dots
+  const jitter = (id) => {
+    let h = 0;
+    for (let i = 0; i < id.length; i++) h = (h * 31 + id.charCodeAt(i)) % 97;
+    return ((h / 96) - 0.5) * 7.5;
+  };
+
+  const countryTip = d => `
+    <div class="ml-title">${esc(d.name)} · ${esc(d.reg)}</div>
+    <div class="ml-meta">GDP / working-age person: $${d.gdp_pc.toLocaleString()}</div>
+    <div class="ml-note">
+      ${d.anth_aui != null ? `<div>Anthropic: ${d.anth_aui.toFixed(2)}× (${d.anth_p.toFixed(0)}th pctile)</div>` : ""}
+      ${d.atlas_q != null ? `<div>Google ATLAS: Q${d.atlas_q}/5</div>` : ""}
+      ${d.oai_rank != null ? `<div>OpenAI: rank #${d.oai_rank} (${d.oai_p.toFixed(0)}th pctile)</div>` : ""}
+    </div>
+  `;
+
+  if (isCont) {
+    const cPts = pts.filter(d => d.anth_aui != null);
+    const maxY = Math.min(8, Math.ceil(d3.max(cPts, d => d.anth_aui) || 6));
+    const y = d3.scaleLinear().domain([0, maxY]).range([H - padB, padT]);
+
+    for (let t = 0; t <= maxY; t += 1) {
+      svg.append("line")
+        .attr("x1", padL).attr("x2", W - padR)
+        .attr("y1", y(t)).attr("y2", y(t))
+        .attr("stroke", t === 1 ? "var(--stroke)" : "var(--grid)")
+        .attr("stroke-dasharray", t === 1 ? "4 3" : null);
+      svg.append("text")
+        .attr("x", padL - 8).attr("y", y(t) + 4)
+        .attr("text-anchor", "end").attr("class", "axistitle")
+        .text(`${t}×`);
+    }
+
+    const rScale = d3.scaleSqrt().domain([0, d3.max(cPts, d => d.pop) || 1]).range([3.5, 11]);
+    svg.selectAll("circle")
+      .data(cPts)
+      .join("circle")
+      .attr("cx", d => x(d.gdp_pc))
+      .attr("cy", d => y(Math.min(maxY, d.anth_aui)))
+      .attr("r", d => rScale(d.pop))
+      .attr("fill", d => regColors[d.reg] || "var(--c1d)")
+      .attr("fill-opacity", 0.85)
+      .attr("stroke", "var(--stroke)")
+      .attr("stroke-width", 0.8)
+      .attr("class", "ml-mark")
+      .on("mouseenter", (ev, d) => showTip(ev, countryTip(d)))
+      .on("mousemove", ev => moveTip(ev))
+      .on("mouseleave", hideTip);
+
+    const callouts = new Set(["US", "SG", "IL", "CH", "DE", "BR", "IN", "NG", "JP", "GB"]);
+    cPts.filter(d => callouts.has(d.id)).forEach(d => {
+      svg.append("text")
+        .attr("x", x(d.gdp_pc) + rScale(d.pop) + 4)
+        .attr("y", y(Math.min(maxY, d.anth_aui)) + 3)
+        .attr("class", "axistitle")
+        .attr("pointer-events", "none")
+        .text(d.id === "US" ? "USA" : d.id === "GB" ? "UK" : d.name);
+    });
+  } else {
+    const y = d3.scaleLinear().domain([0, 100]).range([H - padB, padT]);
+    for (const [val, lbl] of [[0, "0"], [20, "Q1"], [40, "Q2"], [60, "Q3"], [80, "Q4"], [100, "Q5 (100)"]]) {
+      svg.append("line")
+        .attr("x1", padL).attr("x2", W - padR)
+        .attr("y1", y(val)).attr("y2", y(val))
+        .attr("stroke", "var(--grid)");
+      svg.append("text")
+        .attr("x", padL - 8).attr("y", y(val) + 4)
+        .attr("text-anchor", "end").attr("class", "axistitle")
+        .text(lbl);
+    }
+
+    const active = state.gdpMode === "all" ? platSpecs : platSpecs.filter(s => s.key === state.gdpMode);
+
+    // Draw dots for each active platform
+    active.forEach(sp => {
+      const spPts = pts.filter(d => d[sp.pKey] != null);
+      svg.append("g")
+        .selectAll("circle")
+        .data(spPts)
+        .join("circle")
+        .attr("cx", d => x(d.gdp_pc))
+        .attr("cy", d => y(Math.max(2, Math.min(98, d[sp.pKey] + (sp.key === "atlas" ? jitter(d.id) : 0)))))
+        .attr("r", state.gdpMode === "all" ? 3.5 : 4.5)
+        .attr("fill", sp.color)
+        .attr("fill-opacity", state.gdpMode === "all" ? 0.55 : 0.8)
+        .attr("stroke", "var(--stroke)")
+        .attr("stroke-width", 0.5)
+        .attr("class", "ml-mark")
+        .on("mouseenter", (ev, d) => showTip(ev, countryTip(d)))
+        .on("mousemove", ev => moveTip(ev))
+        .on("mouseleave", hideTip);
+
+      // Binned median trend line across 6 log-GDP bins
+      const edges = [1500, 4000, 10000, 22000, 48000, 100000, 260000];
+      const trend = [];
+      for (let i = 0; i < edges.length - 1; i++) {
+        const bin = spPts.filter(d => d.gdp_pc >= edges[i] && d.gdp_pc < edges[i + 1]);
+        if (bin.length >= 3) {
+          trend.push([
+            Math.sqrt(edges[i] * edges[i + 1]),
+            d3.median(bin, d => d[sp.pKey]),
+          ]);
+        }
+      }
+      if (trend.length >= 2) {
+        svg.append("path")
+          .datum(trend)
+          .attr("fill", "none")
+          .attr("stroke", sp.color)
+          .attr("stroke-width", 2.4)
+          .attr("pointer-events", "none")
+          .attr("d", d3.line().x(d => x(d[0])).y(d => y(d[1])));
+      }
+    });
+  }
+
+  const count = document.createElement("p");
+  count.className = "count";
+  count.textContent = `${pts.length} countries with 2024 GDP and working-age population data. All three platforms show a strong positive gradient with income per working-age person.`;
+  host.appendChild(count);
+}
+
+/* ── Section 03B: Top 5 occupations by world region (Major + 6-digit) ──── */
+function drawRegionOccBars(geoData) {
+  const host = document.getElementById("geo-region-occ");
+  if (!host || !geoData) return;
+  host.innerHTML = "";
+
+  const isMajor = state.regOccLevel === "major";
+
+  const h3 = document.createElement("h3");
+  h3.textContent = "Top 5 occupations by world region";
+  host.appendChild(h3);
+
+  const cap = document.createElement("p");
+  cap.className = "caption";
+  cap.textContent = isMajor
+    ? "Unweighted mean share across countries in each region at the 2-digit SOC major-group level, comparing Anthropic (May 2026) and OpenAI (Q3 2026, crosswalked from O*NET IWAs). Google ATLAS and Microsoft do not publish per-country occupation distributions outside the US."
+    : "Unweighted mean share across countries in each region at the detailed 6-digit SOC level (Anthropic AEI R6, May 2026 — the only dataset publishing detailed per-country SOC shares; all 8-digit O*NET-SOC sub-occupations are summed into each 6-digit SOC).";
+  host.appendChild(cap);
+
+  const ctrl = document.createElement("div");
+  ctrl.className = "controls";
+  for (const [k, label] of [
+    ["major", "Major groups (Anthropic & OpenAI)"],
+    ["det6",  "Detailed 6-digit (Anthropic only)"],
+  ]) {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "seg" + (state.regOccLevel === k ? " on" : "");
+    b.textContent = label;
+    b.addEventListener("click", () => { state.regOccLevel = k; drawRegionOccBars(geoData); });
+    ctrl.appendChild(b);
+  }
+  host.appendChild(ctrl);
+
+  const leg = document.createElement("div");
+  leg.className = "legend";
+  leg.style.marginBottom = "10px";
+  leg.innerHTML = isMajor
+    ? `<span><i class="sw" style="background:var(--c2)"></i>Anthropic R6 (native SOC)</span><span><i class="sw" style="background:var(--c6)"></i>OpenAI R2 (IWA → SOC crosswalk)</span>`
+    : `<span><i class="sw" style="background:var(--c2)"></i>Anthropic R6 (6-digit SOC)</span>`;
+  host.appendChild(leg);
+
+  const grid = document.createElement("div");
+  grid.className = "multiples";
+  grid.style.gridTemplateColumns = "repeat(auto-fit, minmax(300px, 1fr))";
+  host.appendChild(grid);
+
+  const shorten = s => s
+    .replace(/ and Related$/, "")
+    .replace(/, Entertainment, Sports, and Media$/, " & Media")
+    .replace(/ Instruction and Library$/, " & Library")
+    .replace(/ and Administrative Support$/, " & Admin")
+    .replace(/ and Financial Operations$/, " & Finance")
+    .replace(/ and Mathematical$/, " & Math")
+    .replace(/, Physical, and Social Science$/, " & Social Sci.");
+
+  geoData.regions.forEach(reg => {
+    const rp = geoData.region_profiles[reg];
+    if (!rp || !rp.anth) return;
+    const box = document.createElement("div");
+    box.style.cssText = "border:1px solid var(--line-soft);border-radius:10px;padding:12px 14px;background:var(--surface-2);";
+
+    if (isMajor) {
+      const aMap = new Map(rp.anth.occ.map(([n, v]) => [n, v]));
+      const oMap = new Map((rp.oai_major?.occ || []).map(([n, v]) => [n, v]));
+      const allNames = [...new Set([...aMap.keys(), ...oMap.keys()])];
+      allNames.sort((x, y) => ((aMap.get(y) || 0) + (oMap.get(y) || 0)) - ((aMap.get(x) || 0) + (oMap.get(x) || 0)));
+      const top5 = allNames.slice(0, 5);
+      const maxV = 28;
+      const oN = rp.oai_major?.n || 0;
+
+      box.innerHTML = `
+        <div class="multiple-title" style="margin-bottom:8px;">
+          <span class="multiple-name"><strong>${esc(reg)}</strong></span>
+          <span class="multiple-n">Anth ${rp.anth.n} · OAI ${oN}</span>
+        </div>
+        <ul class="hbar-list" style="gap:7px;">
+          ${top5.map(name => {
+            const av = aMap.get(name) || 0;
+            const ov = oMap.get(name) || 0;
+            const aw = Math.min(100, (av / maxV) * 100).toFixed(1);
+            const ow = Math.min(100, (ov / maxV) * 100).toFixed(1);
+            return `<li style="grid-template-columns:minmax(0,1fr) 82px 58px;">
+              <span class="hbar-name" title="${esc(name)}">${esc(shorten(name))}</span>
+              <span style="display:grid;gap:2px;">
+                <span class="hbar-track" style="height:6px;"><span style="width:${aw}%;background:var(--c2)"></span></span>
+                <span class="hbar-track" style="height:6px;"><span style="width:${ow}%;background:var(--c6)"></span></span>
+              </span>
+              <span class="hbar-val" style="line-height:1.15;font-size:11px;">${av.toFixed(0)}% / ${ov.toFixed(0)}%</span>
+            </li>`;
+          }).join("")}
+        </ul>
+      `;
+    } else {
+      const top5 = (rp.anth_det6?.occ || []).slice(0, 5);
+      box.innerHTML = `
+        <div class="multiple-title" style="margin-bottom:8px;">
+          <span class="multiple-name"><strong>${esc(reg)}</strong></span>
+          <span class="multiple-n">${rp.anth_det6?.n || rp.anth.n} countries</span>
+        </div>
+        ${renderHbarList(top5, "var(--c2)", 10)}
+      `;
+    }
+    grid.appendChild(box);
+  });
+
+  if (isMajor) {
+    const note = document.createElement("p");
+    note.className = "count";
+    note.textContent = "How OpenAI IWAs are mapped: OpenAI publishes quarterly country shares for 165 O*NET Intermediate Work Activities (IWAs), not native SOCs. Following the same O*NET 30.2 crosswalk used in Section 04 (Tasks → DWAs → IWAs), each IWA's Q3 2026 share is split equally across its linked broad SOCs (XX-XXX0), summed into 2-digit major groups, and normalized to 100% per country.";
+    host.appendChild(note);
+  }
+}
+
+/* ── Section 03C: Adoption by geography (3 maps + Region/Country panel) ── */
 const QUINTILE_BINS = (palette) => [
   { label: "Q1 (lowest)",  color: palette[0], test: v => v === 1 },
   { label: "Q2",           color: palette[1], test: v => v === 2 },
@@ -1252,11 +1834,33 @@ const MAP_SPECS = [
   },
 ];
 
-function drawGeoExplorer(data, world, profiles) {
+function drawGeoExplorer(data, world, profiles, geoData) {
   const host = document.getElementById("geo-explorer");
   host.innerHTML = "";
   const countries = data.countries || {};
   computeQuintiles(countries);
+  const isoToReg = geoData?.iso_to_region || {};
+
+  // Region / Country selector bar above the 3 maps
+  if (geoData?.regions) {
+    const rBar = document.createElement("div");
+    rBar.className = "controls";
+    rBar.style.marginBottom = "12px";
+    const mkBtn = (regVal, label) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "seg" + (state.selectedRegion === regVal ? " on" : "");
+      b.textContent = label;
+      b.addEventListener("click", () => {
+        state.selectedRegion = regVal;
+        drawGeoExplorer(data, world, profiles, geoData);
+      });
+      return b;
+    };
+    rBar.appendChild(mkBtn(null, "Country view"));
+    geoData.regions.forEach(reg => rBar.appendChild(mkBtn(reg, reg)));
+    host.appendChild(rBar);
+  }
 
   const grid = document.createElement("div");
   grid.className = "geo-grid";
@@ -1266,7 +1870,7 @@ function drawGeoExplorer(data, world, profiles) {
 
   const profileCol = document.createElement("aside");
   profileCol.className = "geo-profile";
-  profileCol.setAttribute("aria-label", "Selected country details");
+  profileCol.setAttribute("aria-label", "Selected country or region details");
 
   grid.appendChild(mapsCol);
   grid.appendChild(profileCol);
@@ -1279,13 +1883,35 @@ function drawGeoExplorer(data, world, profiles) {
   const mapPaths = [];
 
   function syncSelection(hoverId = null, raiseSelected = false) {
+    const reg = state.selectedRegion;
     mapPaths.forEach(sel => {
-      sel.attr("stroke", d => (d.id === state.selectedCountry || d.id === hoverId ? "var(--ink)" : "var(--stroke)"))
-         .attr("stroke-width", d => (d.id === state.selectedCountry ? 1.9 : d.id === hoverId ? 1.3 : 0.45));
-      if (raiseSelected) {
+      sel.attr("fill-opacity", d => (!reg || isoToReg[d.id] === reg ? 1 : 0.22))
+         .attr("stroke", d => {
+           if (d.id === hoverId) return "var(--ink)";
+           if (!reg && d.id === state.selectedCountry) return "var(--ink)";
+           if (reg && isoToReg[d.id] === reg) return "var(--stroke)";
+           return "var(--stroke)";
+         })
+         .attr("stroke-width", d => {
+           if (!reg && d.id === state.selectedCountry) return 1.9;
+           if (d.id === hoverId) return 1.3;
+           return 0.45;
+         });
+      if (raiseSelected && !reg) {
         sel.filter(d => d.id === state.selectedCountry).raise();
       }
     });
+  }
+
+  function renderActiveProfile() {
+    if (state.selectedRegion && geoData?.region_profiles?.[state.selectedRegion]) {
+      renderRegionProfile(profileCol, state.selectedRegion, geoData.region_profiles[state.selectedRegion], profiles, () => {
+        state.selectedRegion = null;
+        drawGeoExplorer(data, world, profiles, geoData);
+      });
+    } else {
+      renderCountryProfile(profileCol, countries, profiles, syncSelection);
+    }
   }
 
   MAP_SPECS.forEach(spec => {
@@ -1350,8 +1976,13 @@ function drawGeoExplorer(data, world, profiles) {
         if (!profiles[d.id]) return;   // no profile (e.g. the two "-99" shapes): keep the current selection
         state.selectedCountry = d.id;
         state.anthShowAllOcc = false;
+        if (state.selectedRegion) {
+          state.selectedRegion = null;
+          drawGeoExplorer(data, world, profiles, geoData);
+          return;
+        }
         syncSelection(null, true);
-        renderCountryProfile(profileCol, countries, profiles, syncSelection);
+        renderActiveProfile();
       });
 
     mapPaths.push(paths);
@@ -1359,7 +1990,118 @@ function drawGeoExplorer(data, world, profiles) {
   });
 
   syncSelection(null, true);
-  renderCountryProfile(profileCol, countries, profiles, syncSelection);
+  renderActiveProfile();
+}
+
+function renderRegionProfile(host, regionName, rp, profiles, onPickCountry) {
+  const opts = rp.codes
+    .filter(k => profiles[k])
+    .sort((a, b) => profiles[a].name.localeCompare(profiles[b].name))
+    .map(k => `<option value="${esc(k)}">${esc(profiles[k].name)}</option>`)
+    .join("");
+
+  let anthHtml = `<p class="meta">No countries in this region published in Anthropic AEI R6.</p>`;
+  if (rp.anth) {
+    const a = rp.anth;
+    anthHtml = `
+      <div class="geo-kpis">
+        <span class="geo-kpi">Mean per-capita: <strong>${a.aui != null ? `${a.aui.toFixed(2)}×` : "—"}</strong></span>
+        <span class="geo-kpi">Countries: <strong>${a.n}</strong></span>
+        ${a.auton != null ? `<span class="geo-kpi">AI autonomy: <strong>${a.auton.toFixed(2)}</strong> / 5</span>` : ""}
+      </div>
+      ${renderSplitBar("Use case (regional mean)", [
+        { label: "Work", val: a.work, color: "var(--c1)" },
+        { label: "Personal", val: a.pers, color: "var(--c2)" },
+        { label: "Coursework", val: a.course, color: "var(--c3)" },
+      ])}
+      ${renderSplitBar("Collaboration (regional mean)", [
+        { label: "Automation", val: a.auto, color: "var(--c5)" },
+        { label: "Augmentation", val: a.aug, color: "var(--c6)" },
+      ])}
+      <div class="geo-subhead">Top 5 SOC major groups (regional mean)</div>
+      ${renderHbarList(a.occ.slice(0, 5), "var(--c2)")}
+    `;
+  }
+
+  let atlasHtml = `<p class="meta">No countries in this region published in Google ATLAS v1.</p>`;
+  if (rp.atlas) {
+    const g = rp.atlas;
+    atlasHtml = `
+      <div class="geo-kpis">
+        <span class="geo-kpi">Median per-capita: <strong>Q${g.q_med}/5</strong></span>
+        ${g.work != null ? `<span class="geo-kpi">Mean work share: <strong>${g.work.toFixed(1)}%</strong></span>` : ""}
+        <span class="geo-kpi">Countries: <strong>${g.n}</strong></span>
+      </div>
+      ${g.top_langs && g.top_langs.length ? `<div class="geo-subhead">Most common #1 language (by country count)</div><div class="geo-kpis">${g.top_langs.map(([l, cnt]) => `<span class="geo-kpi">${esc(l)} (${cnt})</span>`).join("")}</div>` : ""}
+    `;
+  }
+
+  let oaiHtml = `<p class="meta">No countries in this region published in OpenAI Signals R2.</p>`;
+  if (rp.oai) {
+    const o = rp.oai;
+    oaiHtml = `
+      <div class="geo-kpis">
+        ${o.rank_med != null ? `<span class="geo-kpi">Median per-capita rank: <strong>#${o.rank_med}</strong></span>` : ""}
+        ${o.work != null ? `<span class="geo-kpi">Mean work-related: <strong>${o.work.toFixed(1)}%</strong></span>` : ""}
+        <span class="geo-kpi">Countries: <strong>${o.n}</strong></span>
+      </div>
+      ${o.gender ? renderSplitBar("Name-associated gender (regional mean)", [
+        { label: "Feminine", val: o.gender[0], color: "var(--c4)" },
+        { label: "Masculine", val: o.gender[1], color: "var(--c1)" },
+      ]) : ""}
+      ${o.ade ? renderSplitBar("Work intent (Ask / Do / Express)", [
+        { label: "Ask", val: o.ade[0], color: "var(--c1)" },
+        { label: "Do", val: o.ade[1], color: "var(--c6)" },
+        { label: "Express", val: o.ade[2], color: "var(--c2)" },
+      ]) : ""}
+      <div class="geo-subhead">Top O*NET work activities (${o.iwa_n} countries w/ IWAs)</div>
+      ${o.iwas && o.iwas.length ? renderHbarList(o.iwas.slice(0, 5), "var(--c6)") : `<p class="meta">No quarterly IWAs published for this region.</p>`}
+    `;
+  }
+
+  host.innerHTML = `
+    <div class="geo-profile-head">
+      <h3>${esc(regionName)}</h3>
+      <select class="geo-select" id="geo-region-country-pick" aria-label="Inspect a country in this region">
+        <option value="">Inspect a country in ${esc(regionName)}…</option>
+        ${opts}
+      </select>
+    </div>
+
+    <div class="geo-src-block">
+      <div class="geo-src-title">
+        <strong><i class="sw" style="display:inline-block;width:10px;height:10px;border-radius:3px;border:1px solid var(--stroke);background:var(--c2);"></i>Anthropic (AEI R6)</strong>
+        <span class="meta">May 2026 · unweighted country mean</span>
+      </div>
+      ${anthHtml}
+    </div>
+
+    <div class="geo-src-block">
+      <div class="geo-src-title">
+        <strong><i class="sw" style="display:inline-block;width:10px;height:10px;border-radius:3px;border:1px solid var(--stroke);background:var(--c1);"></i>Google ATLAS (v1)</strong>
+        <span class="meta">Apr 2026</span>
+      </div>
+      ${atlasHtml}
+    </div>
+
+    <div class="geo-src-block">
+      <div class="geo-src-title">
+        <strong><i class="sw" style="display:inline-block;width:10px;height:10px;border-radius:3px;border:1px solid var(--stroke);background:var(--c6);"></i>OpenAI (Signals R2)</strong>
+        <span class="meta">Q3 / Sep 2026 · unweighted country mean</span>
+      </div>
+      ${oaiHtml}
+    </div>
+  `;
+
+  const pick = host.querySelector("#geo-region-country-pick");
+  if (pick) {
+    pick.addEventListener("change", () => {
+      if (!pick.value) return;
+      state.selectedCountry = pick.value;
+      state.anthShowAllOcc = false;
+      onPickCountry();
+    });
+  }
 }
 
 function renderSplitBar(title, segments) {
@@ -1603,14 +2345,25 @@ async function init() {
   try {
     drawCoverageMatrix();
     drawTimeSeries();
-    const [res, worldRes, profRes, netRes] = await Promise.all([
+    const [res, worldRes, profRes, netRes, demoRes, geoRes] = await Promise.all([
       fetch("data/adoption/adoption.json", { cache: "no-store" }),
       fetch("data/adoption/world-110m.json", { cache: "no-store" }),
       fetch("data/adoption/country_profiles.json", { cache: "no-store" }),
       fetch("data/adoption/networks.json", { cache: "no-store" }),
+      fetch("data/adoption/demographics.json", { cache: "no-store" }),
+      fetch("data/adoption/geo_analytics.json", { cache: "no-store" }),
     ]);
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const data = await res.json();
+    if (demoRes.ok) {
+      const demo = await demoRes.json();
+      drawDemographics(demo);
+    }
+    const geoData = geoRes.ok ? await geoRes.json() : null;
+    if (geoData) {
+      drawGeoGdp(geoData);
+      drawRegionOccBars(geoData);
+    }
     drawTiles(data);
     if (netRes.ok) {
       const netData = await netRes.json();
@@ -1622,7 +2375,7 @@ async function init() {
     if (worldRes.ok && profRes.ok) {
       const [world, profiles] = await Promise.all([worldRes.json(), profRes.json()]);
       world.features.forEach(f => { if (f.id === "CN-TW") f.id = "TW"; });   // the map keys Taiwan as CN-TW, the data as TW
-      drawGeoExplorer(data, world, profiles);
+      drawGeoExplorer(data, world, profiles, geoData);
     }
     drawGeography(data);
   } catch (err) {
