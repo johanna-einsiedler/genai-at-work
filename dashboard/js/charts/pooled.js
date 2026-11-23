@@ -16,7 +16,8 @@ const WHAT = {
   unweighted: () => "Every estimate counts the same, whatever its precision.",
 };
 const RECOVERED = new Set(["t or z statistic", "exact p-value", "p-value bound"]);
-const better = (v) => (v.direction === "down" ? "reduction" : "increase");
+const dispLabel = (v) => (/^time taken$/i.test(v.label || "") ? "Time saved" : v.label);
+const better = (v) => (/^time taken$/i.test(v.label || "") ? "time reduction" : v.direction === "down" ? "reduction" : "increase");
 const andList = (xs) => (xs.length <= 1 ? xs.join("") : `${xs.slice(0, -1).join(", ")} and ${xs[xs.length - 1]}`);
 
 export async function drawPooled(root, ctx) {
@@ -28,7 +29,7 @@ export async function drawPooled(root, ctx) {
   const thin = Object.values(meta.outcomes).filter((v) => !v.overall && v.rows_on_scale >= 3).sort((a, b) => b.rows_on_scale - a.rows_on_scale);
   const np = meta.not_pooled || {};
   const summary = document.createElement("p"); summary.className = "findings"; root.appendChild(summary);
-  root.insertAdjacentHTML("beforeend", `<p class="caption">Only estimates of the same kind of measure are pooled: time taken, output count, pass rate and so on, each within the time and the quality outcomes. Outcomes with no better direction (meeting time, text length) and other kinds of outcome are not pooled. Every main full-sample estimate on the ratio scale enters as a log response ratio, signed so that positive means the AI arm did better. Its variance comes from the standard error, the confidence interval, or the arms' SDs and n. Failing those, it comes from the printed t or z statistic or p-value; a p-value printed only as a bound or as stars gives the largest standard error it allows. Rows with none of these are left out. The switch changes the weights only: every interval is cluster-robust (CR2) on the study, with Satterthwaite degrees of freedom. Percent in the better direction: a reduction for time and errors, an increase otherwise. Not filtered by the bars above.</p>`);
+  root.insertAdjacentHTML("beforeend", `<p class="caption">Only estimates of the same kind of measure are pooled: time saved, output count, pass rate and so on, each within the time and the quality outcomes. Outcomes with no better direction (meeting time, text length) and other kinds of outcome are not pooled. Every main full-sample estimate on the ratio scale enters as a log response ratio, signed so that positive means the AI arm did better. Its variance comes from the standard error, the confidence interval, or the arms' SDs and n. Failing those, it comes from the printed t or z statistic or p-value; a p-value printed only as a bound or as stars gives the largest standard error it allows. Rows with none of these are left out. The switch changes the weights only: every interval is cluster-robust (CR2) on the study, with Satterthwaite degrees of freedom. Percent in the better direction: a reduction for time and errors, an increase otherwise. Not filtered by the bars above.</p>`);
   const controls = document.createElement("div"); controls.className = "controls";
   controls.innerHTML = ORDER.map((k) => `<button class="seg${k === "che" ? " on" : ""}" data-est="${k}">${SHORT[k]}</button>`).join("");
   const what = document.createElement("p"); what.className = "count";
@@ -41,8 +42,8 @@ export async function drawPooled(root, ctx) {
   const tip = tipEl();
 
   // the forest plots and influence tables: built once, in closed <details>; the forest redrawn on open and on a switch
-  extra.innerHTML = groups.map(([k, v]) => `<details class="table pooled-forest" data-k="${esc(k)}"><summary>${esc(v.label)}: forest plot of the ${v.overall.estimates} estimates from ${v.overall.studies} studies</summary><div class="forest-body"></div></details>`
-    + `<details class="table"><summary>${esc(v.label)}: each study left out in turn</summary>${influenceTable(v)}</details>`).join("");
+  extra.innerHTML = groups.map(([k, v]) => `<details class="table pooled-forest" data-k="${esc(k)}"><summary>${esc(dispLabel(v))}: forest plot of the ${v.overall.estimates} estimates from ${v.overall.studies} studies</summary><div class="forest-body"></div></details>`
+    + `<details class="table"><summary>${esc(dispLabel(v))}: each study left out in turn</summary>${influenceTable(v)}</details>`).join("");
   const drawOpen = () => extra.querySelectorAll("details.pooled-forest").forEach((d) => { if (d.open) forest(d.querySelector(".forest-body"), meta.outcomes[d.dataset.k], state.est, tip); });
   extra.querySelectorAll("details.pooled-forest").forEach((d) => d.addEventListener("toggle", () => { if (d.open) forest(d.querySelector(".forest-body"), meta.outcomes[d.dataset.k], state.est, tip); }));
 
@@ -52,7 +53,7 @@ export async function drawPooled(root, ctx) {
     for (const [, v] of groups) {
       const e = v.estimators[state.est], o = v.overall;
       const het = state.est === "che" ? `τ ${o.tau.toFixed(2)} · ω ${o.omega.toFixed(2)}` : state.est === "re" && e.heterogeneity_sd != null ? `${e.heterogeneity_sd.toFixed(2)}` : "—";
-      html += `<tr><td><b>${esc(v.label)}</b> <span class="muted">(${better(v)})</span></td><td class="n">${o.studies}</td><td class="n">${o.estimates}</td><td class="n">${ci(e)}</td><td class="n">${het}</td><td class="n">${e.df.toFixed(1)}</td></tr>`;
+      html += `<tr><td><b>${esc(dispLabel(v))}</b> <span class="muted">(${better(v)})</span></td><td class="n">${o.studies}</td><td class="n">${o.estimates}</td><td class="n">${ci(e)}</td><td class="n">${het}</td><td class="n">${e.df.toFixed(1)}</td></tr>`;
       const sub = (label, cells) => `<tr><td style="padding-left:28px" class="muted">${label}</td>${cells}</tr>`;
       for (const t of v.by_task || []) html += sub(`${esc(ctx.labelOf(ctx.tables.entries, "task_label", t.task_label))} <span class="muted">(three-level)</span>`, `<td class="n">${t.studies}</td><td class="n">${t.estimates}</td><td class="n">${ci(t)}</td><td></td><td class="n">${t.df.toFixed(1)}</td>`);
       const rv = v.reported_variance_only, one = v.one_per_study, pp = v.pet_peese, rs = v.rho_sensitivity || {};
@@ -78,17 +79,20 @@ export async function drawPooled(root, ctx) {
 // those survive the checks of the three-level model (the user, 23 Nov 2026)
 function summarise(groups, est) {
   const num = (v) => `${v < 0 ? "−" : ""}${Math.abs(v).toFixed(1)}`;
-  const said = (v, e) => {                                   // "fell by 8.0% (95% CI 0.3 to 15.0)": the change in the better direction, in words
+  const said = (v, e) => {                                   // "time saved averaged 8.0%" / "output rose by ...": the change in the better direction, in words
     const s = e.pct >= 0 ? 1 : -1, lo = s > 0 ? e.pct_low : -e.pct_high, hi = s > 0 ? e.pct_high : -e.pct_low;
+    if (/^time taken$/i.test(v.label || "")) {
+      return `time saved averaged ${num(e.pct)}% (95% CI ${num(e.pct_low)} to ${num(e.pct_high)}; ${v.overall.studies} studies)`;
+    }
     const verb = (v.direction === "down") === (s > 0) ? "fell" : "rose";
-    return `${v.label.toLowerCase()} ${verb} by ${Math.abs(e.pct).toFixed(1)}% (95% CI ${num(lo)} to ${num(hi)}; ${v.overall.studies} studies)`;
+    return `${dispLabel(v).toLowerCase()} ${verb} by ${Math.abs(e.pct).toFixed(1)}% (95% CI ${num(lo)} to ${num(hi)}; ${v.overall.studies} studies)`;
   };
   const excl = (o) => o && (o.pct_low > 0 || o.pct_high < 0);
   const parts = groups.map(([, v]) => said(v, v.estimators[est]));
   const sig = groups.filter(([, v]) => excl(v.estimators[est]));
   let html = `With the ${SHORT[est].toLowerCase()} model, ${parts.join("; ")}. `;
   if (!sig.length) return html + "No pooled interval excludes zero.";
-  html += sig.length === 1 ? `Only the interval for ${sig[0][1].label.toLowerCase()} excludes zero` : `The intervals for ${andList(sig.map(([, v]) => v.label.toLowerCase()))} exclude zero`;
+  html += sig.length === 1 ? `Only the interval for ${dispLabel(sig[0][1]).toLowerCase()} excludes zero` : `The intervals for ${andList(sig.map(([, v]) => dispLabel(v).toLowerCase()))} exclude zero`;
   if (est !== "che") return html + "; the checks below are run on the three-level model.";
   const checks = sig.map(([, v]) => {
     const inf = (v.influence && v.influence.studies || [])[0], fails = [];
@@ -97,7 +101,7 @@ function summarise(groups, est) {
     if (v.reported_variance_only && !excl(v.reported_variance_only)) fails.push("with the reported variances only");
     const pp = v.pet_peese;
     if (pp && pp.corrected_low != null && !(pp.corrected_low > 0 || pp.corrected_high < 0)) fails.push("after the PET-PEESE correction for small-study effects");
-    return fails.length ? `${v.label.toLowerCase()} no longer does ${andList(fails)}` : "";
+    return fails.length ? `${dispLabel(v).toLowerCase()} no longer does ${andList(fails)}` : "";
   }).filter(Boolean);
   return html + (checks.length ? `; ${checks.join("; ")}.` : ", and still does without the most influential study, with one estimate per study, with the reported variances only and after the PET-PEESE correction.");
 }
@@ -110,7 +114,7 @@ function pooledFigure(host, groups, est, tip) {
   const rows = [];
   for (const [, v] of groups) {
     const e = v.estimators[est], inf = (v.influence && v.influence.studies || [])[0];
-    rows.push({ head: true, label: v.label, sub: `${v.overall.studies} studies · ${v.overall.estimates} estimates · ${better(v)}`, o: e, what: SHORT[est] });
+    rows.push({ head: true, label: dispLabel(v), sub: `${v.overall.studies} studies · ${v.overall.estimates} estimates · ${better(v)}`, o: e, what: SHORT[est] });
     if (v.reported_variance_only) rows.push({ label: "only the variances the papers report", o: v.reported_variance_only });
     if (v.one_per_study) rows.push({ label: "one estimate per study", o: v.one_per_study });
     if (v.pet_peese) rows.push({ label: `corrected for small-study effects (${v.pet_peese.used.toUpperCase()})`, o: { pct: v.pet_peese.corrected_pct, pct_low: v.pet_peese.corrected_low, pct_high: v.pet_peese.corrected_high } });
