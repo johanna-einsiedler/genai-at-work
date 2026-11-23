@@ -507,14 +507,14 @@ const OCC_CLASS_MAP = {
   "27-0000": { name: "Arts & Media",           color: "var(--c5d)" },
   "43-0000": { name: "Office, Admin & Sales",  color: "var(--c6)" },
   "41-0000": { name: "Office, Admin & Sales",  color: "var(--c6)" },
-  "33-0000": { name: "Service & Protective",   color: "var(--c7d)" },
-  "35-0000": { name: "Service & Protective",   color: "var(--c7d)" },
-  "37-0000": { name: "Service & Protective",   color: "var(--c7d)" },
-  "39-0000": { name: "Service & Protective",   color: "var(--c7d)" },
+  "33-0000": { name: "Service & Protective",   color: "var(--c8)" },
+  "35-0000": { name: "Service & Protective",   color: "var(--c8)" },
+  "37-0000": { name: "Service & Protective",   color: "var(--c8)" },
+  "39-0000": { name: "Service & Protective",   color: "var(--c8)" },
   "51-0000": { name: "Production & Farming",   color: "var(--c9)" },
   "45-0000": { name: "Production & Farming",   color: "var(--c9)" },
   "47-0000": { name: "Construction",           color: "var(--c5)" },
-  "49-0000": { name: "Installation & Repair",  color: "var(--c7)" },
+  "49-0000": { name: "Installation & Repair",  color: "var(--grey-deep)" },
   "53-0000": { name: "Transportation",         color: "var(--c8d)" },
 };
 
@@ -527,12 +527,13 @@ const OCC_CLASS_LEGEND = [
   { name: "Healthcare",            color: "var(--c2d)" },
   { name: "Social Service",        color: "var(--c9d)" },
   { name: "Education",             color: "var(--c2)" },
+  { name: "Legal",                 color: "var(--c3)" },
   { name: "Arts & Media",          color: "var(--c5d)" },
   { name: "Office, Admin & Sales", color: "var(--c6)" },
-  { name: "Service & Protective",  color: "var(--c7d)" },
+  { name: "Service & Protective",  color: "var(--c8)" },
   { name: "Production & Farming",  color: "var(--c9)" },
   { name: "Construction",          color: "var(--c5)" },
-  { name: "Installation & Repair", color: "var(--c7)" },
+  { name: "Installation & Repair", color: "var(--grey-deep)" },
   { name: "Transportation",        color: "var(--c8d)" },
 ];
 
@@ -651,7 +652,7 @@ function drawOccNetwork(netData) {
 
   if (spec.categorical) {
     leg.innerHTML = OCC_CLASS_LEGEND.map(c =>
-      `<span><i class="sw round" style="background:${c.color}"></i>${esc(c.name)}</span>`
+      `<span><i class="sw" style="border-radius:50%;background:${c.color}"></i>${esc(c.name)}</span>`
     ).join("");
     fillForNode = d => (OCC_CLASS_MAP[d.m]?.color || "var(--grey)");
   } else {
@@ -675,8 +676,8 @@ function drawOccNetwork(netData) {
       `> ${spec.fmt(cuts[3])}`,
     ];
     leg.innerHTML = spec.palette.map((col, i) =>
-      `<span><i class="sw round" style="background:${col}"></i>${esc(binLabels[i])}</span>`
-    ).join("") + `<span><i class="sw round" style="background:var(--paper)"></i>No data</span>`;
+      `<span><i class="sw" style="border-radius:50%;background:${col}"></i>${esc(binLabels[i])}</span>`
+    ).join("") + `<span><i class="sw" style="border-radius:50%;background:var(--paper)"></i>No data</span>`;
     fillForNode = d => {
       const bi = binIdx(d[spec.key]);
       return bi >= 0 ? spec.palette[bi] : "var(--paper)";
