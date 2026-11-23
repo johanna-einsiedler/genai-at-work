@@ -1,0 +1,227 @@
+// pooled.js — the pooled estimates of scripts/analysis/meta.py (data/<release>/meta.json), one kind of measure at a
+// time: a switch between four estimators (the weights change, the intervals are cluster-robust on the study in all
+// four), the table with its checks, a forest plot of every pooled estimate, and each study left out in turn.
+// A model over all studies, not a filtered view, so it sits outside the page's filters.
+import { esc, svgIn, widthOf } from "../../lib/metalens-dash.js";
+
+const d3 = window.d3;
+const pct = (v) => (v == null || Number.isNaN(v) ? "—" : `${v > 0 ? "+" : ""}${Math.abs(v) >= 100 ? v.toFixed(0) : v.toFixed(1)}%`);
+const ci = (o) => `${pct(o.pct)} <span class="muted">[${pct(o.pct_low)}, ${pct(o.pct_high)}]</span>`;
+const ORDER = ["che", "re", "fe", "unweighted"];
+const SHORT = { che: "Three-level", re: "Random effects", fe: "Fixed effect", unweighted: "Unweighted mean" };
+const WHAT = {
+  che: (rho) => `Estimates nested in studies, the sampling errors within a study correlated at ρ = ${rho}, fitted by REML (the working model).`,
+  re: () => "Every estimate an independent draw around the mean, with one heterogeneity variance (REML); a study with many estimates weighs more.",
+  fe: () => "Inverse-variance weights and no heterogeneity: the estimate if every study measured the same effect; the most precise studies dominate.",
+  unweighted: () => "Every estimate counts the same, whatever its precision.",
+};
+const RECOVERED = new Set(["t or z statistic", "exact p-value", "p-value bound"]);
+const better = (v) => (v.direction === "down" ? "reduction" : "increase");
+const andList = (xs) => (xs.length <= 1 ? xs.join("") : `${xs.slice(0, -1).join(", ")} and ${xs[xs.length - 1]}`);
+
+export async function drawPooled(root, ctx) {
+  let meta = null;
+  try { const r = await fetch(new URL(`${ctx.cfg.release}/meta.json`, new URL("../../data/", import.meta.url)), { cache: "no-cache" }); if (r.ok) meta = await r.json(); } catch (e) { /* none yet */ }
+  root.innerHTML = `<h3>Pooled estimates, one kind of measure at a time</h3>`;
+  if (!meta || !meta.estimators) { root.innerHTML += `<p class="caption">No pooled estimates for this release yet (run scripts/analysis/meta.py).</p>`; return; }
+  const groups = Object.entries(meta.outcomes).filter(([, v]) => v.overall).sort((a, b) => b[1].overall.studies - a[1].overall.studies);
+  const thin = Object.values(meta.outcomes).filter((v) => !v.overall && v.rows_on_scale >= 3).sort((a, b) => b.rows_on_scale - a.rows_on_scale);
+  const np = meta.not_pooled || {};
+  const summary = document.createElement("p"); summary.className = "findings"; root.appendChild(summary);
+  root.insertAdjacentHTML("beforeend", `<p class="caption">Only estimates of the same kind of measure are pooled: time taken, output count, pass rate and so on, each within the time and the quality outcomes. Outcomes with no better direction (meeting time, text length) and other kinds of outcome are not pooled. Every main full-sample estimate on the ratio scale enters as a log response ratio, signed so that positive means the AI arm did better. Its variance comes from the standard error, the confidence interval, or the arms' SDs and n. Failing those, it comes from the printed t or z statistic or p-value; a p-value printed only as a bound or as stars gives the largest standard error it allows. Rows with none of these are left out. The switch changes the weights only: every interval is cluster-robust (CR2) on the study, with Satterthwaite degrees of freedom. Percent in the better direction: a reduction for time and errors, an increase otherwise. Not filtered by the bars above.</p>`);
+  const controls = document.createElement("div"); controls.className = "controls";
+  controls.innerHTML = ORDER.map((k) => `<button class="seg${k === "che" ? " on" : ""}" data-est="${k}">${SHORT[k]}</button>`).join("");
+  const what = document.createElement("p"); what.className = "count";
+  const figHost = document.createElement("div"), tableHost = document.createElement("div"), extra = document.createElement("div");
+  root.append(controls, what, figHost, tableHost, extra);
+  const foot = document.createElement("div"); root.appendChild(foot);
+  foot.innerHTML = (thin.length ? `<p class="count">Fewer than five studies with a variance, not pooled: ${thin.map((v) => `${esc(v.label)} (${v.rows_with_variance} of ${v.rows_on_scale} estimates with a variance, ${v.studies_with_variance} of ${v.studies_on_scale} studies)`).join("; ")}.</p>` : "")
+    + `<p class="count">Main full-sample estimates not pooled: ${np["not a performance outcome"] || 0} of other kinds of outcome, ${np["neutral direction"] || 0} with no better direction, ${np["measure kind not coded"] || 0} without a kind of measure. Built ${esc((meta.built_at || "").slice(0, 10))}; the method in scripts/analysis/meta.py, self-tested on simulated data (95% intervals cover the truth in 95% of runs).</p>`;
+  const state = { est: "che" };
+  const tip = tipEl();
+
+  // the forest plots and influence tables: built once, in closed <details>; the forest redrawn on open and on a switch
+  extra.innerHTML = groups.map(([k, v]) => `<details class="table pooled-forest" data-k="${esc(k)}"><summary>${esc(v.label)}: forest plot of the ${v.overall.estimates} estimates from ${v.overall.studies} studies</summary><div class="forest-body"></div></details>`
+    + `<details class="table"><summary>${esc(v.label)}: each study left out in turn</summary>${influenceTable(v)}</details>`).join("");
+  const drawOpen = () => extra.querySelectorAll("details.pooled-forest").forEach((d) => { if (d.open) forest(d.querySelector(".forest-body"), meta.outcomes[d.dataset.k], state.est, tip); });
+  extra.querySelectorAll("details.pooled-forest").forEach((d) => d.addEventListener("toggle", () => { if (d.open) forest(d.querySelector(".forest-body"), meta.outcomes[d.dataset.k], state.est, tip); }));
+
+  function render() {
+    what.textContent = WHAT[state.est](meta.rho);
+    let html = `<div class="tablewrap"><table><thead><tr><th>Kind of measure</th><th>Studies</th><th>Estimates</th><th>Pooled change [95% CI]</th><th>Heterogeneity (log scale)</th><th>df</th></tr></thead><tbody>`;
+    for (const [, v] of groups) {
+      const e = v.estimators[state.est], o = v.overall;
+      const het = state.est === "che" ? `τ ${o.tau.toFixed(2)} · ω ${o.omega.toFixed(2)}` : state.est === "re" && e.heterogeneity_sd != null ? `${e.heterogeneity_sd.toFixed(2)}` : "—";
+      html += `<tr><td><b>${esc(v.label)}</b> <span class="muted">(${better(v)})</span></td><td class="n">${o.studies}</td><td class="n">${o.estimates}</td><td class="n">${ci(e)}</td><td class="n">${het}</td><td class="n">${e.df.toFixed(1)}</td></tr>`;
+      const sub = (label, cells) => `<tr><td style="padding-left:28px" class="muted">${label}</td>${cells}</tr>`;
+      for (const t of v.by_task || []) html += sub(`${esc(ctx.labelOf(ctx.tables.entries, "task_label", t.task_label))} <span class="muted">(three-level)</span>`, `<td class="n">${t.studies}</td><td class="n">${t.estimates}</td><td class="n">${ci(t)}</td><td></td><td class="n">${t.df.toFixed(1)}</td>`);
+      const rv = v.reported_variance_only, one = v.one_per_study, pp = v.pet_peese, rs = v.rho_sensitivity || {};
+      const inf = (v.influence && v.influence.studies || [])[0];
+      if (rv) html += sub("only the variances the papers report (no t, z or p)", `<td class="n">${rv.studies}</td><td class="n">${rv.estimates}</td><td class="n">${ci(rv)}</td><td></td><td></td>`);
+      if (one) html += sub("one estimate per study (headline rule)", `<td class="n">${one.studies}</td><td class="n">${one.studies}</td><td class="n">${ci(one)}</td><td class="n">${one.tau.toFixed(2)}</td><td></td>`);
+      html += sub(`publication bias: PET-PEESE (${pp.used.toUpperCase()}), Egger p = ${pp.egger_p == null ? "—" : pp.egger_p.toFixed(2)}`, `<td></td><td></td><td class="n">${pct(pp.corrected_pct)} <span class="muted">[${pct(pp.corrected_low)}, ${pct(pp.corrected_high)}]</span></td><td></td><td></td>`);
+      html += sub(`ρ = 0.3 / 0.9 instead of ${meta.rho}`, `<td></td><td></td><td class="n">${pct(rs["0.3"] && rs["0.3"].pct)} / ${pct(rs["0.9"] && rs["0.9"].pct)}</td><td></td><td></td>`);
+      if (inf) html += sub(`without the most influential study, ${esc(inf.study)} (Cook's D ${inf.cooks_d.toFixed(2)})`, `<td class="n">${o.studies - 1}</td><td class="n">${o.estimates - inf.estimates}</td><td class="n">${ci(inf)}</td><td></td><td></td>`);
+    }
+    tableHost.innerHTML = html + `</tbody></table></div>`;
+    summary.innerHTML = summarise(groups, state.est);
+    pooledFigure(figHost, groups, state.est, tip);
+    drawOpen();
+  }
+  controls.querySelectorAll("button").forEach((b) => b.addEventListener("click", () => {
+    state.est = b.dataset.est; controls.querySelectorAll("button").forEach((x) => x.classList.toggle("on", x === b)); render();
+  }));
+  render();
+}
+
+// one paragraph: each pooled change in words under the selected estimator, which intervals exclude zero, and whether
+// those survive the checks of the three-level model (the user, 23 Nov 2026)
+function summarise(groups, est) {
+  const num = (v) => `${v < 0 ? "−" : ""}${Math.abs(v).toFixed(1)}`;
+  const said = (v, e) => {                                   // "fell by 8.0% (95% CI 0.3 to 15.0)": the change in the better direction, in words
+    const s = e.pct >= 0 ? 1 : -1, lo = s > 0 ? e.pct_low : -e.pct_high, hi = s > 0 ? e.pct_high : -e.pct_low;
+    const verb = (v.direction === "down") === (s > 0) ? "fell" : "rose";
+    return `${v.label.toLowerCase()} ${verb} by ${Math.abs(e.pct).toFixed(1)}% (95% CI ${num(lo)} to ${num(hi)}; ${v.overall.studies} studies)`;
+  };
+  const excl = (o) => o && (o.pct_low > 0 || o.pct_high < 0);
+  const parts = groups.map(([, v]) => said(v, v.estimators[est]));
+  const sig = groups.filter(([, v]) => excl(v.estimators[est]));
+  let html = `With the ${SHORT[est].toLowerCase()} model, ${parts.join("; ")}. `;
+  if (!sig.length) return html + "No pooled interval excludes zero.";
+  html += sig.length === 1 ? `Only the interval for ${sig[0][1].label.toLowerCase()} excludes zero` : `The intervals for ${andList(sig.map(([, v]) => v.label.toLowerCase()))} exclude zero`;
+  if (est !== "che") return html + "; the checks below are run on the three-level model.";
+  const checks = sig.map(([, v]) => {
+    const inf = (v.influence && v.influence.studies || [])[0], fails = [];
+    if (inf && !excl(inf)) fails.push(`without ${inf.study}`);
+    if (v.one_per_study && !excl(v.one_per_study)) fails.push("with one estimate per study");
+    if (v.reported_variance_only && !excl(v.reported_variance_only)) fails.push("with the reported variances only");
+    const pp = v.pet_peese;
+    if (pp && pp.corrected_low != null && !(pp.corrected_low > 0 || pp.corrected_high < 0)) fails.push("after the PET-PEESE correction for small-study effects");
+    return fails.length ? `${v.label.toLowerCase()} no longer does ${andList(fails)}` : "";
+  }).filter(Boolean);
+  return html + (checks.length ? `; ${checks.join("; ")}.` : ", and still does without the most influential study, with one estimate per study, with the reported variances only and after the PET-PEESE correction.");
+}
+
+// the table as a figure: per kind of measure, the pooled change under the selected estimator (large) and, beneath it,
+// the checks on the three-level model (small, grey): reported variances only, one estimate per study, PET-PEESE,
+// without the most influential study
+function pooledFigure(host, groups, est, tip) {
+  host.innerHTML = "";
+  const rows = [];
+  for (const [, v] of groups) {
+    const e = v.estimators[est], inf = (v.influence && v.influence.studies || [])[0];
+    rows.push({ head: true, label: v.label, sub: `${v.overall.studies} studies · ${v.overall.estimates} estimates · ${better(v)}`, o: e, what: SHORT[est] });
+    if (v.reported_variance_only) rows.push({ label: "only the variances the papers report", o: v.reported_variance_only });
+    if (v.one_per_study) rows.push({ label: "one estimate per study", o: v.one_per_study });
+    if (v.pet_peese) rows.push({ label: `corrected for small-study effects (${v.pet_peese.used.toUpperCase()})`, o: { pct: v.pet_peese.corrected_pct, pct_low: v.pet_peese.corrected_low, pct_high: v.pet_peese.corrected_high } });
+    if (inf) rows.push({ label: `without ${inf.study}`, o: inf });
+  }
+  if (!rows.length) return;
+  const W = Math.min(980, widthOf(host)), left = Math.min(300, Math.max(150, W * 0.34)), right = 18, top = 8, bottom = 40, headH = 42, subH = 22, gap = 12;
+  const H = top + bottom + d3.sum(rows, (r) => (r.head ? headH + gap : subH));
+  const svg = svgIn(host, W, H, "Pooled change by kind of measure, with the checks");
+  const vals = rows.flatMap((r) => [r.o.pct_low, r.o.pct_high, r.o.pct]).filter((v) => v != null && Number.isFinite(v));
+  const x = d3.scaleSymlog().constant(10).domain([Math.max(-90, Math.min(-25, d3.min(vals))), Math.min(400, Math.max(50, d3.max(vals)))]).range([left, W - right]).clamp(true);
+  const ticks = [-90, -50, -20, 0, 20, 50, 100, 200, 400].filter((t) => t >= x.domain()[0] && t <= x.domain()[1]);
+  const g = svg.append("g");
+  g.selectAll("line.grid").data(ticks).join("line").attr("x1", (t) => x(t)).attr("x2", (t) => x(t)).attr("y1", top).attr("y2", H - bottom)
+    .attr("stroke", (t) => (t === 0 ? "var(--muted)" : "var(--grid)")).attr("stroke-dasharray", (t) => (t === 0 ? "3 3" : null));
+  g.selectAll("text.tick").data(ticks).join("text").attr("x", (t) => x(t)).attr("y", H - bottom + 16).attr("text-anchor", "middle").attr("font-size", 11).attr("fill", "var(--text-secondary)").text((t) => `${t > 0 ? "+" : ""}${t}%`);
+  g.append("text").attr("x", W - right).attr("y", H - 6).attr("text-anchor", "end").attr("font-size", 11).attr("fill", "var(--text-secondary)").text("pooled change in the better direction (95% CI) →");
+  let y = top;
+  for (const r of rows) {
+    if (r.head) y += gap;
+    const h = r.head ? headH : subH, cy = y + (r.head ? 26 : h / 2);
+    if (r.head) {
+      g.append("text").attr("x", 0).attr("y", y + 14).attr("font-size", 13.5).attr("font-weight", 600).attr("fill", "var(--ink)").text(r.label);
+      g.append("text").attr("x", 0).attr("y", y + 30).attr("font-size", 11).attr("fill", "var(--text-secondary)").text(r.sub);
+    } else {
+      g.append("text").attr("x", left - 10).attr("y", cy + 4).attr("text-anchor", "end").attr("font-size", 11).attr("fill", "var(--text-secondary)").text(trunc(r.label, (left - 16) / 5.8));
+    }
+    const o = r.o;
+    if (o.pct != null) {
+      const row = g.append("g");
+      if (o.pct_low != null && o.pct_high != null) row.append("line").attr("x1", x(o.pct_low)).attr("x2", x(o.pct_high)).attr("y1", cy).attr("y2", cy).attr("stroke", r.head ? "var(--stroke)" : "var(--muted)").attr("stroke-width", r.head ? 2 : 1.2);
+      row.append("circle").attr("cx", x(o.pct)).attr("cy", cy).attr("r", r.head ? 6.5 : 4).attr("fill", r.head ? "var(--c1d)" : "var(--grey)").attr("stroke", "var(--stroke)").attr("stroke-width", 1);
+      if (r.head) row.append("text").attr("x", x(o.pct)).attr("y", cy - 11).attr("text-anchor", "middle").attr("font-size", 11.5).attr("font-weight", 600).attr("fill", "var(--ink)").text(pct(o.pct));
+      row.append("rect").attr("x", 0).attr("y", y).attr("width", W).attr("height", h).attr("fill", "transparent")
+        .on("mousemove", (ev) => {
+          tip.innerHTML = `<b>${esc(r.label)}</b>${r.what ? ` · ${esc(r.what)}` : ""}<br>${pct(o.pct)} [${pct(o.pct_low)}, ${pct(o.pct_high)}]`;
+          tip.hidden = false; const w = tip.offsetWidth, hh = tip.offsetHeight;
+          tip.style.left = `${Math.max(8, Math.min(ev.clientX + 14, innerWidth - w - 8))}px`;
+          tip.style.top = `${ev.clientY + 14 + hh > innerHeight - 8 ? Math.max(8, ev.clientY - hh - 14) : ev.clientY + 14}px`;
+        }).on("mouseleave", () => { tip.hidden = true; });
+    }
+    y += h;
+  }
+}
+
+function influenceTable(v) {
+  const inf = v.influence || { studies: [] };
+  return `<p class="count">The three-level model refitted without each study in turn. Cook's distance measures how far the pooled estimate moves when the study is left out, against its model-based variance; above 4 / ${v.overall.studies} = ${inf.cut.toFixed(2)} the study is marked ●.</p>`
+    + `<div class="tablewrap"><table><thead><tr><th>Left out</th><th>Its estimates</th><th>Pooled without it [95% CI]</th><th>Cook's D</th></tr></thead><tbody>`
+    + inf.studies.map((s) => `<tr><td>${s.influential ? "● " : ""}${esc(s.study)}</td><td class="n">${s.estimates}</td><td class="n">${ci(s)}</td><td class="n">${s.cooks_d == null ? "—" : s.cooks_d.toFixed(2)}</td></tr>`).join("")
+    + `</tbody></table></div>`;
+}
+
+function tipEl() {
+  let tip = document.querySelector("body > .ml-tip");
+  if (!tip) { tip = document.createElement("div"); tip.className = "ml-tip"; tip.hidden = true; document.body.appendChild(tip); }
+  return tip;
+}
+
+// one row per pooled estimate, grouped by study; the diamond is the selected estimator's pooled change
+function forest(body, v, est, tip) {
+  body.innerHTML = "";
+  const rows = v.rows || [];
+  if (!rows.length) return;
+  const studies = d3.groups(rows, (d) => d.study);
+  const W = Math.min(980, widthOf(body)), left = Math.min(300, Math.max(150, W * 0.34)), right = 16, top = 22, rowH = 16, gap = 8, bottom = 64;
+  const H = top + (rows.length + studies.length) * rowH + studies.length * gap + bottom;
+  const svg = svgIn(body, W, H, `${v.label}: ${rows.length} estimates and the pooled change`);
+  const e = v.estimators[est];
+  const lo = d3.min(rows, (d) => d.pct_low), hi = d3.max(rows, (d) => d.pct_high);
+  const x = d3.scaleSymlog().constant(10).domain([Math.max(-95, Math.min(-25, lo)), Math.min(400, Math.max(50, hi))]).range([left, W - right]).clamp(true);
+  const ticks = [-90, -50, -20, 0, 20, 50, 100, 200, 400].filter((t) => t >= x.domain()[0] && t <= x.domain()[1]);
+  const g = svg.append("g");
+  g.selectAll("line.grid").data(ticks).join("line").attr("x1", (t) => x(t)).attr("x2", (t) => x(t)).attr("y1", top - 6).attr("y2", H - bottom + 24)
+    .attr("stroke", (t) => (t === 0 ? "var(--muted)" : "var(--grid)")).attr("stroke-width", (t) => (t === 0 ? 1 : 1));
+  g.selectAll("text.tick").data(ticks).join("text").attr("x", (t) => x(t)).attr("y", H - bottom + 38).attr("text-anchor", "middle").attr("font-size", 11).attr("fill", "var(--text-secondary)").text((t) => pct(t));
+  g.append("text").attr("x", (left + W - right) / 2).attr("y", H - bottom + 56).attr("text-anchor", "middle").attr("font-size", 11).attr("fill", "var(--text-secondary)")
+    .text(`${v.label}: percent ${better(v)} with the AI (symmetric log scale)`);
+  const rad = d3.scaleSqrt().domain(d3.extent(rows, (d) => 1 / d.se)).range([2.2, 5.5]);
+  let y = top;
+  const show = (ev, d) => {
+    tip.innerHTML = `<b>${esc(d.study)}</b><br>${esc(d.task)} · ${esc(d.measure)}<br>arm ${esc(d.arm)} vs ${esc(d.vs_arm)}${d.horizon ? ` · ${esc(d.horizon)}` : ""}${d.headline ? " · headline" : ""}`
+      + `<br>${pct(d.pct)} [${pct(d.pct_low)}, ${pct(d.pct_high)}]<br><span style="opacity:.8">from: ${esc(d.how)}; variance from: ${esc(d.var_how)}${RECOVERED.has(d.var_how) ? " (recovered)" : ""}</span>`;
+    tip.hidden = false;
+    const w = tip.offsetWidth, h = tip.offsetHeight;
+    tip.style.left = `${Math.max(8, Math.min(ev.clientX + 14, innerWidth - w - 8))}px`;
+    tip.style.top = `${ev.clientY + 14 + h > innerHeight - 8 ? Math.max(8, ev.clientY - h - 14) : ev.clientY + 14}px`;
+  };
+  const hide = () => { tip.hidden = true; };
+  for (const [study, rs] of studies) {
+    g.append("text").attr("x", 0).attr("y", y + rowH * 0.75).attr("font-size", 12).attr("font-weight", 600).attr("fill", "var(--ink)").text(trunc(`${study} (${rs.length})`, W / 7.5));
+    y += rowH;
+    rs.forEach((d) => {
+      const cy = y + rowH / 2, row = g.append("g").attr("class", "frow").style("cursor", "default");
+      row.append("text").attr("x", left - 8).attr("y", cy + 4).attr("text-anchor", "end").attr("font-size", 10.5).attr("fill", "var(--text-secondary)")
+        .text(trunc(d.measure, (left - 16) / 5.6));
+      row.append("line").attr("x1", x(d.pct_low)).attr("x2", x(d.pct_high)).attr("y1", cy).attr("y2", cy).attr("stroke", "var(--stroke)").attr("stroke-width", 1.2)
+        .attr("stroke-dasharray", d.var_how === "p-value bound" ? "3 2" : null);
+      row.append("circle").attr("cx", x(d.pct)).attr("cy", cy).attr("r", rad(1 / d.se)).attr("fill", d.headline ? "var(--c1d)" : "var(--c1)").attr("stroke", "var(--stroke)").attr("stroke-width", 1);
+      row.append("rect").attr("x", 0).attr("y", y).attr("width", W).attr("height", rowH).attr("fill", "transparent")
+        .on("mousemove", (ev) => show(ev, d)).on("mouseleave", hide);
+      y += rowH;
+    });
+    y += gap;
+  }
+  const cy = y + 10;
+  g.append("text").attr("x", left - 8).attr("y", cy + 4).attr("text-anchor", "end").attr("font-size", 12).attr("font-weight", 600).attr("fill", "var(--ink)").text(`Pooled: ${SHORT[est].toLowerCase()}`);
+  g.append("path").attr("d", `M${x(e.pct_low)},${cy} L${x(e.pct)},${cy - 7} L${x(e.pct_high)},${cy} L${x(e.pct)},${cy + 7} Z`).attr("fill", "var(--c1d)").attr("stroke", "var(--stroke)").attr("stroke-width", 1);
+  const note = document.createElement("p"); note.className = "count";
+  note.textContent = "Dot size: precision (1 / SE); darker dots are headline estimates; a dashed interval comes from a p-value printed only as a bound or as stars (an upper bound on the standard error). Intervals beyond the axis are cut at its ends. Hover a row for the estimate.";
+  body.appendChild(note);
+}
+
+const trunc = (s, n) => { s = String(s || ""); n = Math.max(6, Math.floor(n)); return s.length > n ? `${s.slice(0, n - 1)}…` : s; };

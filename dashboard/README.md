@@ -22,8 +22,12 @@ time" shows all papers per publication year, then one small panel per category w
 2. Effects on performance in two panels — % change against the reference arm and standardised
    differences — one dot per estimate by outcome kind; main estimates large, the rest small,
    unverified rows with a dashed outline. Nothing is pooled across units or papers.
-3. Who benefits: the estimates reported for a part of the sample. (The spread of gains across
-   a paper's subgroups, `drawSpread` in effects.js, is switched off for now.)
+3. Who benefits: the estimates reported for a part of the sample. Skill and experience: one comparison per study and kind
+   of outcome (the headline measure where there is one); pairs of group levels in one unit as dumbbells, each row on its
+   own scale, interactions and differences in a closed table (23 Nov 2026). The Gini of gains across a paper's subgroups
+   is removed (23 Nov 2026).
+   Every figure opens with one paragraph of findings (`findings()` in charts/shared.js), computed from the rows it draws,
+   so it follows the filters, the view switches and each new release; no model writes it.
 4. Methods and status, the citation from `release.json`.
 
 `papers.html`: the index of studies — every study listed under each task type it covers, then
@@ -57,6 +61,11 @@ subgroups. `papers.html` lists the studies, `papers/<rid>.html` is one study, `a
 `methods.html` (21 Nov 2026) has the search, the screening funnel (`js/methods.js` over `data/screening.json`, which
 `python3 -m scripts.dashboard.screening_flow` writes from the same files as Figure 1: rerun it after any screening
 change) with a description of each step, and the extraction workflow, whose release counts come from `data/config.json`.
+`screening.json` also carries the search as it ran (the terms of `T1.primary` from `scripts/search/blocks.json`, the records
+per source, the de-duplication counts) for the Search fold. Every funnel step and extraction step with a paragraph in the
+paper has a "More details" fold holding that paragraph (funnel: `<details>` in the step's template; extraction: one panel
+under the cards, `template[data-more]`); each checked step's validation numbers sit under its bar (`template[data-checks]`).
+These texts and numbers are copied from the paper's Methods by hand: update them when the paper changes.
 `suggest.html` embeds the Google Form for suggesting a paper; the form's owner gets the responses (turn on email
 notifications in the form's Responses tab). The last item of every navigation, "Sign up for updates" (`a.nav-cta`),
 opens the mailing-list Google Form in a new tab; `paper_pages.py` and `taxonomy_page.py` write the same navigation.
@@ -64,10 +73,16 @@ Every page shares the navigation and the password curtain.
 
 ## Pooled estimates
 
-`python3 -m scripts.analysis.meta` writes `data/<release>/meta.json`: a correlated-and-hierarchical effects
-model (REML) over the main full-sample estimates on the ratio scale that carry a variance, cluster-robust CR2
-standard errors with Satterthwaite df on the study, PET-PEESE, a one-per-study check; the analysis page
-renders it as a card (not filtered by the bars). `--selftest` checks the interval coverage on simulated data.
+`python3 -m scripts.analysis.meta` writes `data/<release>/meta.json`. Only one kind of measure is pooled at a time
+(time taken, output count, pass rate, ... within the time and quality outcomes; neutral-direction rows and other
+outcome kinds are not pooled; the user, 22 Nov 2026). The rows are the main full-sample estimates on the ratio scale
+with a variance: from the SE, the CI or the arms' SDs and n, and failing those from the printed t or z statistic or
+p-value (a bound or stars give the largest SE the print allows). The working model is the correlated-and-hierarchical
+effects model (REML) with cluster-robust CR2 standard errors and Satterthwaite df on the study; random effects, fixed
+effect and the unweighted mean on the same rows change only the weights. Checks: PET-PEESE, one estimate per study,
+rho 0.3/0.9, the reported variances only, and each study left out (Cook's distance). The analysis page renders it
+(`js/charts/pooled.js`): an estimator switch, a figure of the pooled changes with their checks, the table, a forest plot of every pooled estimate and the leave-one-out
+table per kind of measure, not filtered by the bars. `--selftest` checks the interval coverage on simulated data.
 
 ## Rebuilding the data
 

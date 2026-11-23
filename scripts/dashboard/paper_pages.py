@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """One page per paper for the dashboard, from the headline-estimate trial's JSON, the split record
-and the O*NET pass: the study's design facts, its tasks with their work activities, the task overview
+and the O*NET pass: the study in one paragraph (study_summary.py, when its numbers passed the check), the study's design facts, its tasks with their work activities, the task overview
 (tasks, outcome-category units, arms), the main estimates with where each comes from and how a
 claimed number was calculated from it, each unit's level of analysis and arms, the abstract's
 claims with their number chains, the study's design facts and its results as reported by task.
@@ -79,6 +79,17 @@ class Page:
         return f"{u['id']} · {FT.get(u['category'], u['category'])} · task {u['task']}"
 
     # ---- sections
+    def summary_section(self):
+        """The study in one paragraph (scripts/extraction/study_summary.py), only when every number in it passed the check."""
+        p = SPLIT / self.d["record_id"] / "summary.json"
+        o = json.loads(p.read_text(encoding="utf-8")) if p.exists() else {}
+        if o.get("status") != "ok" or not o.get("summary"):
+            return ""
+        who = {"gemini-3.1-pro-preview": "Gemini 3.1 Pro"}.get(o.get("model"), o.get("model") or "a model")
+        return (f"<section class='sum'><p>{E(o['summary'])}</p><p class='mut'>Written by {E(who)} from this study's extracted record "
+                "(its design, arms and headline estimates), not from the paper or its abstract. Every number was checked in code against "
+                "the estimates the sentence cites; the wording has not yet been read by a coder.</p></section>\n")
+
     def facts(self):
         st = self.rec.get("study") or {}
         rows = []
@@ -382,6 +393,7 @@ class Page:
 .pp .onet ul{{margin:2px 0 8px;padding-left:18px}}.pp img.tree{{max-width:100%;border:1px solid var(--line);border-radius:8px;background:#fff}}
 .pp .hero h1{{font-size:clamp(1.4rem,2.6vw,2rem);line-height:1.15;margin:4px 0 6px;max-width:64ch}}.pp .hero.small .wrap{{padding-block:22px 18px}}.pp .hero .lede{{font-size:1rem;margin:0}}
 .pp .facts{{margin:10px 0}}
+.pp .sum{{margin:22px 0 4px;max-width:75ch}}.pp .sum p:first-child{{font-family:var(--serif);font-size:17px;line-height:1.55;color:var(--ink);margin:0 0 6px}}.pp .sum p.mut{{font-size:12.5px;margin:0}}
 .pp table.mains td{{vertical-align:top}}.pp td.num{{position:relative;cursor:help;white-space:nowrap}}
 .pp .hv{{display:none;position:absolute;right:0;top:100%;z-index:20;width:min(620px,88vw);background:var(--paper);border:1px solid var(--stroke);border-radius:10px;padding:10px 14px;box-shadow:0 8px 28px rgba(0,0,0,.14);font-size:13px;line-height:1.45;text-align:left;white-space:normal;overflow-wrap:anywhere}}
 .pp tr.est:hover .hv,.pp tr.est:focus-within .hv,.pp tr.est.open .hv{{display:block}}.pp .hvh{{font-weight:600;margin:8px 0 2px;color:var(--muted);font-size:11.5px;letter-spacing:.04em;text-transform:uppercase}}.pp .hvh:first-child{{margin-top:0}}
@@ -402,7 +414,7 @@ class Page:
   <a href="../index.html">Home</a><a href="../analysis.html">Analysis</a><a href="../adoption.html">Adoption (Beta)</a><a href="../papers.html">Studies</a><a href="../taxonomy.html">Taxonomies</a><a href="../about.html">About</a><a href="../methods.html">Methods</a><a href="../suggest.html">Suggest a paper</a><a href="../papers.html#p-{E(d['record_id'])}" class="sub">This study's results</a><a class="nav-cta" href="https://docs.google.com/forms/d/e/1FAIpQLSfe2PfUypnz-4T6mcht0BbQNWQiSBR8vNxnSIuf0DulX8NbUg/viewform" target="_blank" rel="noopener">Sign up for updates</a>
 </nav>
 <main>
-<h2>1 · Task overview</h2>
+{self.summary_section()}<h2>1 · Task overview</h2>
 <p class="mut">Left the tasks, middle the study's outcomes (one node per outcome category, its measures under it), right the arms. A link from a task to an outcome means that outcome was measured on that task; the units in the tables below are those pairings. Dashed links lead to a reference arm.</p>
 <div class="card">{self.graph_svg()}</div>
 

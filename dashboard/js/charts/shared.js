@@ -34,6 +34,20 @@ export function block(root, title, caption) {
   return body;
 }
 
+// what a figure shows, in one paragraph under its title, computed from the rows it draws, so it follows the filters
+// and every new release (the user, 23 Nov 2026). root is the card that holds the figure's <h3>.
+export function findings(root, html) {
+  const old = root.querySelector(":scope > p.findings"); if (old) old.remove();
+  const p = document.createElement("p"); p.className = "findings"; p.innerHTML = html;
+  const h = root.querySelector(":scope > h3");
+  if (h) h.after(p); else root.prepend(p);
+  return p;
+}
+// "a, b and c"; a label lower-cased for running text unless it starts with an acronym ("AI review")
+export const lc = (s) => { s = String(s ?? ""); return /^[A-Z][a-z]/.test(s) ? s[0].toLowerCase() + s.slice(1) : s; };
+export const andList = (xs) => (xs.length <= 1 ? xs.join("") : `${xs.slice(0, -1).join(", ")} and ${xs[xs.length - 1]}`);
+export const median = (xs) => { const v = xs.filter((x) => x != null && Number.isFinite(x)).sort((a, b) => a - b); if (!v.length) return null; const m = v.length >> 1; return v.length % 2 ? v[m] : (v[m - 1] + v[m]) / 2; };
+
 export function countLine(root, text) {
   const p = document.createElement("p"); p.className = "count"; p.textContent = text; root.appendChild(p); return p;
 }

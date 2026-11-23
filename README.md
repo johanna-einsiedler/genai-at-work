@@ -29,6 +29,20 @@ Only the Work experiments tier (T1) is kept for now: the labour-market tier (T3)
 (`archive/`) and the early write-up (`writeup/`) were removed on 21 Nov 2026 and stay in the git history
 (`git show 14e9687a:<path>`).
 
+## Planned for the next update (noted 22 Nov 2026)
+
+- **Citation snowballing.** At each update, collect through OpenAlex the works that cite each included paper and the
+  works it cites (`filter=cites:<id>` and the paper's `referenced_works`), and screen the new records like any other
+  search result. AutoAnalysis (Vaccaro, Almaatouq & Malone 2026, arXiv 2610.42001) grows its search this way.
+- **A recall test against AutoAnalysis.** `data/search/external/autoanalysis_2026-11.csv` places each of their 420
+  included papers in our pipeline: 10 included by us too, 38 excluded at the abstract, 40 at the sample-size gate, 3 on
+  the other criteria or as duplicates, 1 without a PDF; 88 only in our raw search results and 240 never found by our
+  search. Running the abstract screener, prompt and criteria unchanged, on the 328 not screened measures what our
+  search and abstract stage miss. It needs model spend and the user's go.
+- **The records without a PDF.** Retry them by hand, starting with Otis et al., "The Uneven Impact of Generative AI on
+  Entrepreneurial Performance" (`1144881a8194`), a field experiment that AutoAnalysis includes and that a public
+  working-paper version makes available.
+
 ## Where to start
 
 - Screening: `screening/README.md` — the flow with its counts, the files of each stage and the scripts that write them.

@@ -32,7 +32,7 @@ amendments) and the hand-written `rules.md`.
 | `metalens/exports/` | the coders' dataset exports (tracked: these are the labels) |
 | `corrections/<rid>.<coder>.json` | the coder's record diffed against the model's (`pull.py`) |
 | `dataset/` | the canonical dataset (`merge.py`): study, tasks, arms, results (with g), cells, checks, statements, papers |
-| `split/<rid>/` | the four-pass trial (`split.py`): the passes (`exhibits`, `estimands`, `estimates`, `design`), the assembled `record.json`, `review.md`; and the abstract's claims against the record (`claims.py`): `claims.json`, `claims.md` |
+| `split/<rid>/` | the four-pass trial (`split.py`): the passes (`exhibits`, `estimands`, `estimates`, `design`), the assembled `record.json`, `review.md`; and the abstract's claims against the record (`claims.py`): `claims.json`, `claims.md`; the study's paragraph (`study_summary.py`): `summary.json` |
 
 ## Verification of the extraction (2 Nov 2026)
 
@@ -86,12 +86,20 @@ the abstract gives no number, the introduction often does); then every result cl
 to the record's estimates with a coverage verdict — `exact` (a stated number is printed in a
 supporting estimate), `consistent`, `partial`, `none` (with why) — and every stated number is
 looked up in the mapped estimates' printed fields. Nothing of it flows back into the record.
+`study_summary.py` writes the paragraph at the top of each study page from the record alone
+(design values, tasks and arms, the headline estimate of every unit with its source passage, main
+subgroup estimates; never the abstract or the paper's text): three to six sentences, each citing its
+estimates. Every number is looked up in code in the record text and among the cited estimates'
+printed numbers; a summary with one that is not found stays `check` and off the page (23 Nov 2026:
+114 papers, 112 `ok`, $7.40).
 
 ```
 python3 -m scripts.extraction.split --rid RID            # the four passes, about $1 a paper
 python3 -m scripts.extraction.claims --show RID          # the abstract and the introduction as cut, no call
 python3 -m scripts.extraction.claims --rid RID | --all   # two calls, about $0.10 a paper
 python3 -m scripts.extraction.claims --summary           # one line per paper, the claims the record does not back
+python3 -m scripts.extraction.study_summary --all        # one call per study page, about $0.06 a paper
+python3 -m scripts.extraction.study_summary --report     # ok / check per paper, the numbers that failed
 ```
 
 ## Import modes

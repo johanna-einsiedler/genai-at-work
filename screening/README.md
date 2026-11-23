@@ -123,6 +123,7 @@ criteria, of the mean probability that the criterion is met. Below 0.05 the pape
 | `survivor_ids.txt` | the papers the gate passed or routed (the first run of this pass covered 295 under the first gate rule; 211 survive the second) |
 | `calibration/` | the calibration gold that fixed the cut |
 | `audit/` | the exclusion audit |
+| `incl_audit/` | the inclusion audit (open): the included papers the judge flagged for a person that no one has read |
 
 **`calibration/`.** The 150 papers of the first calibration round are re-read under the criteria t1v3 in three rounds:
 
@@ -152,6 +153,12 @@ with 10 papers the judge keeps mixed in unmarked.
 **Validation:** 3 of the 44 exclusions are not confirmed and are read in full. Two meet every criterion and are
 included; one reports visit time per patient only and stays excluded. The reader excludes 2 of the 10 papers the judge
 keeps: one fails criterion 2 and is removed, the other was already out at the gate. Script: `excl_audit.py` (`--draw`, `--page`, `--score` → `labels_reference.csv`).
+
+**`incl_audit/` (open, 22 Nov 2026).** 21 of the 117 included reports carry the judge's `human_review` flag; 18 of them
+were read by no person on criteria 1, 2 and 4 (neither in the calibration gold nor in the exclusion audit). One reader
+decides them blind on the exclusion audit's page, nothing of the judge shown. A paper the reader finds failing a
+criterion leaves the review; an unclear one gets a second reading. Script: `incl_audit.py` (`--draw` → `labels_sample.csv`,
+`--page --hosted`, `--score` → `labels_reference.csv`).
 
 ## What is not here
 
