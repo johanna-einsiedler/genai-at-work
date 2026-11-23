@@ -26,6 +26,10 @@ time" shows all papers per publication year, then one small panel per category w
    of outcome (the headline measure where there is one); pairs of group levels in one unit as dumbbells, each row on its
    own scale, interactions and differences in a closed table (23 Nov 2026). The Gini of gains across a paper's subgroups
    is removed (23 Nov 2026).
+   "Effects over time" (charts/over-time.js, 23 Nov 2026): the strip's time-saved and output-quality estimates at the date
+   their paper appeared (`studies.json` date; a year alone sits mid-year, hollow) or the month the study started
+   (`period_start_year/month`), each year's median as a line; the paragraph compares the earlier and later half.
+   The pooled card folds its table and ends with a method fold that follows the estimator switch.
    Every figure opens with one paragraph of findings (`findings()` in charts/shared.js), computed from the rows it draws,
    so it follows the filters, the view switches and each new release; no model writes it.
 4. Methods and status, the citation from `release.json`.

@@ -4,7 +4,8 @@
 import { createTips, esc, day } from "../lib/metalens-dash.js";
 import { loadAll, statusLine } from "./load.js";
 import { colourScale } from "./charts/shared.js";
-import { drawEffects, drawSubgroups } from "./charts/effects.js";
+import { drawEffects, drawSubgroups, modeRows } from "./charts/effects.js";
+import { drawOverTime } from "./charts/over-time.js";
 import { drawRadial } from "./charts/radial.js";
 import { drawMatrix, drawBars, FIELDS } from "./charts/coverage.js";
 import { drawPooled } from "./charts/pooled.js";
@@ -52,6 +53,7 @@ async function main() {
     drawBars($("#bars"), model, { tables, labelOf, state, view, onToggle: toggle });
     drawRadial($("#fx-radial"), v, { tips: tipsFx, tables, colour, labelOf, state, onOutcome: (k) => { state.outcome = k; redraw(); } });
     drawEffects({ pct: $("#fx-pct"), g: null }, v, { tips: tipsFx, tables, colour, classLabel, state });
+    drawOverTime($("#fx-time"), modeRows(v, state), v, { tips: tipsFx, tables, classLabel });
     drawSubgroups($("#sub"), v, { tips: tipsSub, tables, colour, state, subgroups });
   }
   redraw();

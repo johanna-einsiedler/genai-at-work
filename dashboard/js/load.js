@@ -40,7 +40,14 @@ export async function loadAll() {
     for (const d of p.rows) { const id = String(d.row.get("estimate") ?? ""); d.headline = ids.has(id); d.component = ex.has(id); }
   }
   model.headlines = headlines;
-  for (const p of model.papers) { const s = studies && studies.studies && p.rid ? studies.studies[p.rid] : null; p.date = s && s.date ? s.date : null; }
+  // p.date: when the paper appeared (the sidecar's date, else none); p.ran: when its study started ("YYYY-MM" or "YYYY")
+  const fv = (s, n) => { const x = s && s.fields && s.fields[n]; return x && typeof x === "object" && !Array.isArray(x) ? x.value : x; };
+  for (const p of model.papers) {
+    const s = studies && studies.studies && p.rid ? studies.studies[p.rid] : null;
+    p.date = s && s.date ? s.date : null;
+    const y = fv(s, "period_start_year"), mo = fv(s, "period_start_month");
+    p.ran = Number.isInteger(y) && y > 1900 ? (Number.isInteger(mo) && mo >= 1 && mo <= 12 ? `${y}-${String(mo).padStart(2, "0")}` : `${y}`) : null;
+  }
   const pretty = (s) => { s = String(s).replace(/^productivity_effect\s+/i, "Productivity: ").replace(/_/g, " "); return s.charAt(0).toUpperCase() + s.slice(1); };
   const labelOf = (table, column, value, sc) => {
     if (table) return pretty(labelFor(table, column, value));

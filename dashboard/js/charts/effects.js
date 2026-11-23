@@ -63,15 +63,19 @@ export function drawPanel(root, rows, panel, { yKey, yLabel, colour, tips, table
 
 let effectsExpanded = false;
 
+// the estimates the effects figures show under the page's mode: main, one per outcome kind × task × arm pair (the headline
+// rule); estimates, every main specification for the full sample; all, those plus the subgroup, supporting and robustness ones
+export function modeRows(model, state) {
+  const contrasts = model.rows.filter((d) => d.role !== "reference");
+  if (state.mode === "all") return contrasts;
+  if (state.mode === "estimates") return contrasts.filter((d) => d.role === "main" && !d.subgroupRow);
+  const h = new Set(pickHeadlines(contrasts.filter((d) => (d.pct || d.g) && (d.headline === true || (d.headline === undefined && d.role === "main" && !d.subgroupRow)))).map((d) => d.i));
+  return contrasts.filter((d) => h.has(d.i));
+}
+
 export function drawEffects(roots, model, opts) {
   const { tips, tables, colour, classLabel, state } = opts;
-  // main: one per outcome kind × task × arm pair (the headline rule); estimates: every main specification for the full
-  // sample; all: those plus the subgroup, supporting and robustness estimates
-  const contrasts = model.rows.filter((d) => d.role !== "reference");
-  let rows;
-  if (state.mode === "all") rows = contrasts;
-  else if (state.mode === "estimates") rows = contrasts.filter((d) => d.role === "main" && !d.subgroupRow);
-  else { const h = new Set(pickHeadlines(contrasts.filter((d) => (d.pct || d.g) && (d.headline === true || (d.headline === undefined && d.role === "main" && !d.subgroupRow)))).map((d) => d.i)); rows = contrasts.filter((d) => h.has(d.i)); }
+  const rows = modeRows(model, state);
   const what = state.mode === "main" ? "headline estimates (one per outcome kind, task and arm pair)" : state.mode === "estimates" ? "estimates (the papers' main specifications)" : "estimates, subgroup, supporting and robustness ones included";
   const pctRows = rows.filter((d) => d.pct), gRows = rows.filter((d) => d.g);
   const rawKey = (d) => d.findingType || d.outcomeClass || "other";

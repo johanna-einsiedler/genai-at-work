@@ -15,6 +15,16 @@ const WHAT = {
   fe: () => "Inverse-variance weights and no heterogeneity: the estimate if every study measured the same effect; the most precise studies dominate.",
   unweighted: () => "Every estimate counts the same, whatever its precision.",
 };
+// the method fold at the bottom of the card: the selected estimator first, then what every estimator shares (scripts/analysis/meta.py)
+const METHOD = {
+  che: (rho) => `<p><b>Three-level model</b> (correlated and hierarchical effects; Pustejovsky &amp; Tipton 2022). Estimates are nested in studies: one variance between studies (τ²) and one between the estimates of a study (ω²), both fitted by restricted maximum likelihood (REML). The sampling errors of estimates from the same study are taken as correlated at ρ = ${rho}; this correlation is assumed, not known, so the table also shows ρ = 0.3 and 0.9. The pooled change is the weighted mean these variances imply: a study with many estimates counts more than one with a single estimate, but less than its estimates would count if they were independent.</p>`,
+  re: () => `<p><b>Random effects.</b> Every estimate is treated as an independent draw around the mean, with one heterogeneity variance fitted by REML and weights 1 / (SE² + τ²). A study that reports many estimates therefore weighs more than in the three-level model; the cluster-robust interval corrects the uncertainty for that dependence, not the weights.</p>`,
+  fe: () => `<p><b>Fixed effect.</b> Weights 1 / SE² and no heterogeneity: the estimate if every study measured one common effect. The most precise estimates dominate, which with these studies means a few large field samples. The cluster-robust interval on the study still allows for the studies differing.</p>`,
+  unweighted: () => `<p><b>Unweighted mean.</b> Every estimate counts the same, whatever its precision: the plain mean of the log response ratios, with a cluster-robust interval on the study.</p>`,
+};
+const METHOD_COMMON = `<p><b>What enters.</b> Every main full-sample estimate of one kind of measure on the ratio scale (a percent change, a ratio, or a mean difference with the reference arm's mean), as a log response ratio signed so that positive means the AI arm did better; the result is turned back into a percent change in the better direction. Its variance comes from the standard error, the confidence interval, or the two arms' SDs and sizes; failing those, from the printed t or z statistic or p-value, and a p-value printed only as a bound or as stars gives the largest standard error it allows (so such estimates are under-weighted, never over-weighted). Estimates with none of these are left out.</p>`
+  + `<p><b>Intervals.</b> Under every estimator the 95% interval is cluster-robust on the study with the CR2 small-sample correction and Satterthwaite degrees of freedom (the df column), so it holds whatever the true correlation between a study's estimates. With few studies the df are small and the intervals wide.</p>`
+  + `<p><b>The checks under each row</b> (three-level model): only the variances the papers report directly; one estimate per study (the headline rule); PET-PEESE for small-study effects (the estimates regressed on their standard error, PET, or, when PET's intercept has p &lt; 0.10, on their variance, PEESE; the intercept is the effect a study without sampling error would show, and the Egger p tests the slope); ρ = 0.3 and 0.9; and each study left out in turn, the most influential one (Cook's distance, flagged above 4 / number of studies) shown.</p>`;
 const RECOVERED = new Set(["t or z statistic", "exact p-value", "p-value bound"]);
 const better = (v) => (v.direction === "down" ? "reduction" : "increase");
 const andList = (xs) => (xs.length <= 1 ? xs.join("") : `${xs.slice(0, -1).join(", ")} and ${xs[xs.length - 1]}`);
@@ -28,13 +38,17 @@ export async function drawPooled(root, ctx) {
   const thin = Object.values(meta.outcomes).filter((v) => !v.overall && v.rows_on_scale >= 3).sort((a, b) => b.rows_on_scale - a.rows_on_scale);
   const np = meta.not_pooled || {};
   const summary = document.createElement("p"); summary.className = "findings"; root.appendChild(summary);
-  root.insertAdjacentHTML("beforeend", `<p class="caption">Only estimates of the same kind of measure are pooled: time taken, output count, pass rate and so on, each within the time and the quality outcomes. Outcomes with no better direction (meeting time, text length) and other kinds of outcome are not pooled. Every main full-sample estimate on the ratio scale enters as a log response ratio, signed so that positive means the AI arm did better. Its variance comes from the standard error, the confidence interval, or the arms' SDs and n. Failing those, it comes from the printed t or z statistic or p-value; a p-value printed only as a bound or as stars gives the largest standard error it allows. Rows with none of these are left out. The switch changes the weights only: every interval is cluster-robust (CR2) on the study, with Satterthwaite degrees of freedom. Percent in the better direction: a reduction for time and errors, an increase otherwise. Not filtered by the bars above.</p>`);
+  root.insertAdjacentHTML("beforeend", `<p class="caption">Only estimates of the same kind of measure are pooled: time taken, output count, pass rate and so on, each within the time and the quality outcomes. Outcomes with no better direction (meeting time, text length) and other kinds of outcome are not pooled. Percent in the better direction: a reduction for time and errors, an increase otherwise. The switch changes the weights only; the method is at the bottom of this card. Not filtered by the bars above.</p>`);
   const controls = document.createElement("div"); controls.className = "controls";
   controls.innerHTML = ORDER.map((k) => `<button class="seg${k === "che" ? " on" : ""}" data-est="${k}">${SHORT[k]}</button>`).join("");
   const what = document.createElement("p"); what.className = "count";
-  const figHost = document.createElement("div"), tableHost = document.createElement("div"), extra = document.createElement("div");
-  root.append(controls, what, figHost, tableHost, extra);
+  const figHost = document.createElement("div"), extra = document.createElement("div");
+  const tableFold = document.createElement("details"); tableFold.className = "table";      // closed by default: the figure carries it
+  tableFold.innerHTML = `<summary>The pooled estimates as a table, with the checks</summary>`;
+  const tableHost = document.createElement("div"); tableFold.appendChild(tableHost);
+  root.append(controls, what, figHost, tableFold, extra);
   const foot = document.createElement("div"); root.appendChild(foot);
+  const method = document.createElement("details"); method.className = "more pooled-method"; root.appendChild(method);
   foot.innerHTML = (thin.length ? `<p class="count">Fewer than five studies with a variance, not pooled: ${thin.map((v) => `${esc(v.label)} (${v.rows_with_variance} of ${v.rows_on_scale} estimates with a variance, ${v.studies_with_variance} of ${v.studies_on_scale} studies)`).join("; ")}.</p>` : "")
     + `<p class="count">Main full-sample estimates not pooled: ${np["not a performance outcome"] || 0} of other kinds of outcome, ${np["neutral direction"] || 0} with no better direction, ${np["measure kind not coded"] || 0} without a kind of measure. Built ${esc((meta.built_at || "").slice(0, 10))}; the method in scripts/analysis/meta.py, self-tested on simulated data (95% intervals cover the truth in 95% of runs).</p>`;
   const state = { est: "che" };
@@ -66,6 +80,9 @@ export async function drawPooled(root, ctx) {
     tableHost.innerHTML = html + `</tbody></table></div>`;
     summary.innerHTML = summarise(groups, state.est);
     pooledFigure(figHost, groups, state.est, tip);
+    const was = method.open;
+    method.innerHTML = `<summary>Method: ${esc(SHORT[state.est].toLowerCase())}${state.est === "che" ? " (the working model)" : ""}</summary>${METHOD[state.est](meta.rho)}${METHOD_COMMON}`;
+    method.open = was;
     drawOpen();
   }
   controls.querySelectorAll("button").forEach((b) => b.addEventListener("click", () => {
