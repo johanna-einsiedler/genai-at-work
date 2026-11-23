@@ -295,7 +295,7 @@ export function drawSubgroups(root, model, opts) {
     const rank = (u) => [drawable(u) ? 0 : 1, headMeasures.has(`${u.rec}|${u.measure}`) ? 0 : 1, u.role === "main" ? 0 : 1, u.source === "paired" && u.bothPct ? 0 : 1];
     const cmp = (a, b) => { const ra = rank(a), rb = rank(b); for (let i = 0; i < ra.length; i++) if (ra[i] !== rb[i]) return ra[i] - rb[i]; return String(a.measure).localeCompare(String(b.measure)); };
     const units = d3.groups(unified, (u) => `${u.study}|${fold(u.kind)}`).map(([, us]) => us.slice().sort(cmp)[0]);
-    const kindName = (k) => (k === "other" ? "other outcome" : String(optionLabel(tables.results, "finding_type", k)).toLowerCase());
+    const kindName = (k) => (k === "productivity_time" ? "time saved" : k === "other" ? "other outcome" : String(optionLabel(tables.results, "finding_type", k)).toLowerCase());
     const SIMILAR = 0.05;                                                 // a gap under 5% of the larger effect reads as similar
     units.forEach((u) => {
       if (u.source === "paired" && !u.sameUnit) {                        // % on one side, seconds on the other: only opposite signs decide
@@ -328,14 +328,21 @@ export function drawSubgroups(root, model, opts) {
       svg.append("g").selectAll("rect.band").data(bells.filter((_, i) => i % 2 === 1)).join("rect")
         .attr("x", 0).attr("width", W).attr("y", (u) => u.y - rowH / 2).attr("height", rowH).attr("fill", "var(--surface-2)");
       svg.append("line").attr("class", "zero").attr("x1", x(0)).attr("x2", x(0)).attr("y1", top).attr("y2", H - bottom);
-      svg.append("g").selectAll("text.rowlabel").data(bells).join("text").attr("class", "rowlabel").attr("x", 6).attr("y", (u) => u.y + 4)
+      const rowLabels = svg.append("g").selectAll("text.rowlabel").data(bells).join("text")
+        .attr("class", "rowlabel ml-mark").attr("x", 6).attr("y", (u) => u.y + 4)
+        .style("cursor", "help")
         .each(function (u) {
           const el = d3.select(this);
           el.append("tspan").style("font-weight", "600").text(u.study);
-          let m = ` · ${u.measure || kindName(u.kind)}`;
+          const m = ` · ${kindName(u.kind)}`;
           const t2 = el.append("tspan").attr("class", "axistitle").text(m);
-          while (this.getComputedTextLength() > left - 16 && m.length > 6) { m = m.slice(0, -4); t2.text(m + "…"); }
+          if (this.getComputedTextLength() > left - 16) {
+            t2.text(` · ${kindName(u.kind).split(/\s+/)[0]}`);
+          }
         });
+      tips.mark(rowLabels, (u) => describeEstimate(u.lowD, u.bothPct ? "pct" : null, tables, {
+        extraNote: `Comparison: ${u.lowLabel} vs ${u.highLabel} (${u.detail}) · ${verdictText(u.verdict)}`,
+      }));
       svg.append("g").selectAll("line.bell").data(bells).join("line")
         .attr("x1", (u) => x(u.xl)).attr("x2", (u) => x(u.xh)).attr("y1", (u) => u.y).attr("y2", (u) => u.y)
         .attr("stroke", "var(--stroke)").attr("stroke-width", 1.6);
