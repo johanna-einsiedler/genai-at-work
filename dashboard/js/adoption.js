@@ -507,14 +507,14 @@ const OCC_CLASS_MAP = {
   "27-0000": { name: "Arts & Media",           color: "var(--c5d)" },
   "43-0000": { name: "Office, Admin & Sales",  color: "var(--c6)" },
   "41-0000": { name: "Office, Admin & Sales",  color: "var(--c6)" },
-  "33-0000": { name: "Service & Protective",   color: "var(--c7d)" },
-  "35-0000": { name: "Service & Protective",   color: "var(--c7d)" },
-  "37-0000": { name: "Service & Protective",   color: "var(--c7d)" },
-  "39-0000": { name: "Service & Protective",   color: "var(--c7d)" },
+  "33-0000": { name: "Service & Protective",   color: "var(--c8)" },
+  "35-0000": { name: "Service & Protective",   color: "var(--c8)" },
+  "37-0000": { name: "Service & Protective",   color: "var(--c8)" },
+  "39-0000": { name: "Service & Protective",   color: "var(--c8)" },
   "51-0000": { name: "Production & Farming",   color: "var(--c9)" },
   "45-0000": { name: "Production & Farming",   color: "var(--c9)" },
   "47-0000": { name: "Construction",           color: "var(--c5)" },
-  "49-0000": { name: "Installation & Repair",  color: "var(--c7)" },
+  "49-0000": { name: "Installation & Repair",  color: "var(--grey-deep)" },
   "53-0000": { name: "Transportation",         color: "var(--c8d)" },
 };
 
@@ -527,12 +527,13 @@ const OCC_CLASS_LEGEND = [
   { name: "Healthcare",            color: "var(--c2d)" },
   { name: "Social Service",        color: "var(--c9d)" },
   { name: "Education",             color: "var(--c2)" },
+  { name: "Legal",                 color: "var(--c3)" },
   { name: "Arts & Media",          color: "var(--c5d)" },
   { name: "Office, Admin & Sales", color: "var(--c6)" },
-  { name: "Service & Protective",  color: "var(--c7d)" },
+  { name: "Service & Protective",  color: "var(--c8)" },
   { name: "Production & Farming",  color: "var(--c9)" },
   { name: "Construction",          color: "var(--c5)" },
-  { name: "Installation & Repair", color: "var(--c7)" },
+  { name: "Installation & Repair", color: "var(--grey-deep)" },
   { name: "Transportation",        color: "var(--c8d)" },
 ];
 
@@ -542,7 +543,7 @@ const NET_METRICS = [
   // General usage
   { key: "anth",       group: "Usage",   label: "Anthropic usage (%)",           levels: ["broad", "detailed"], unit: "%",   fmt: v => `${v.toFixed(2)}%`, palette: ["#faf3e3", "var(--c2)", "var(--c7)", "var(--c2d)", "#b07b28"], desc: "Anthropic R6 (May 2026, Global) share of work conversations by occupation." },
   { key: "atlas",      group: "Usage",   label: "Google ATLAS usage (%)",        levels: ["broad"],             unit: "%",   fmt: v => `${v.toFixed(2)}%`, palette: ["#e6f2ff", "var(--blue)", "var(--blue-deep)", "var(--c1d)", "var(--blue-text)"], desc: "Google ATLAS v1 (Apr 2026, Global) share of work volume across broad occupations." },
-  { key: "oai",        group: "Usage",   label: "OpenAI usage (%)",              levels: ["broad", "detailed"], unit: "%",   fmt: v => `${v.toFixed(2)}%`, palette: ["#e4f4ef", "var(--c6)", "var(--green-deep)", "var(--c6d)", "#2d8a75"], desc: "OpenAI Signals R2 (Global mean, crosswalked from O*NET IWAs to broad SOCs)." },
+  { key: "oai",        group: "Usage",   label: "OpenAI usage (%)",              levels: ["broad"],             unit: "%",   fmt: v => `${v.toFixed(2)}%`, palette: ["#e4f4ef", "var(--c6)", "var(--green-deep)", "var(--c6d)", "#2d8a75"], desc: "OpenAI Signals R2 (Global mean, crosswalked from O*NET IWAs to broad SOCs)." },
   { key: "ms",         group: "Usage",   label: "Microsoft applicability",       levels: ["broad", "detailed"], unit: "",    fmt: v => v.toFixed(3),       palette: ["#efeff8", "var(--c9)", "var(--c3)", "var(--c3d)", "#4f5aa8"], desc: "Microsoft Tomlinson (2024, US) Bing Copilot AI applicability score (0–1)." },
   // Specialized splits
   { key: "anth_auto",  group: "Special", label: "Anthropic: Automation (%)",     levels: ["broad", "detailed"], unit: "%",   fmt: v => `${v.toFixed(1)}%`, palette: ["#fdf1f4", "var(--c4)", "var(--c5)", "var(--c5d)", "#a8385c"], desc: "Anthropic R6 (Global) share of conversations classified as automation (AI executes task directly)." },
@@ -589,7 +590,7 @@ function drawOccNetwork(netData) {
 
   const cap = document.createElement("p");
   cap.className = "caption";
-  cap.innerHTML = `Fixed O*NET jobspace network following <a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3182071" target="_blank" rel="noopener">Mealy, del Rio-Chanona &amp; Farmer (2018)</a> (built at the 6-digit SOC level, with broad occupations aggregated to the same coordinates). Nodes are sized by US employment and colored by ${esc(spec.desc)}`;
+  cap.innerHTML = `Fixed O*NET jobspace network following <a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3143064" target="_blank" rel="noopener">Mealy, del Rio-Chanona &amp; Farmer (2018)</a> (built at the 6-digit SOC level, with broad occupations aggregated to the same coordinates). Nodes are sized by US employment and colored by ${esc(spec.desc)}`;
   host.appendChild(cap);
 
   // Row 1 controls: Granularity toggle + search
@@ -602,7 +603,7 @@ function drawOccNetwork(netData) {
   lvlCtrl.style.margin = "0";
   for (const [k, label] of [
     ["broad", `Broad occupations (${netData.broad.nodes.length} · incl. Google ATLAS)`],
-    ["detailed", `Detailed 6-digit (${netData.detailed.nodes.length} · Anthropic, OpenAI, Microsoft)`],
+    ["detailed", `Detailed 6-digit (${netData.detailed.nodes.length} · Anthropic, Microsoft)`],
   ]) {
     const b = document.createElement("button");
     b.type = "button";
@@ -651,7 +652,7 @@ function drawOccNetwork(netData) {
 
   if (spec.categorical) {
     leg.innerHTML = OCC_CLASS_LEGEND.map(c =>
-      `<span><i class="sw round" style="background:${c.color}"></i>${esc(c.name)}</span>`
+      `<span><i class="sw" style="border-radius:50%;background:${c.color}"></i>${esc(c.name)}</span>`
     ).join("");
     fillForNode = d => (OCC_CLASS_MAP[d.m]?.color || "var(--grey)");
   } else {
@@ -675,8 +676,8 @@ function drawOccNetwork(netData) {
       `> ${spec.fmt(cuts[3])}`,
     ];
     leg.innerHTML = spec.palette.map((col, i) =>
-      `<span><i class="sw round" style="background:${col}"></i>${esc(binLabels[i])}</span>`
-    ).join("") + `<span><i class="sw round" style="background:var(--paper)"></i>No data</span>`;
+      `<span><i class="sw" style="border-radius:50%;background:${col}"></i>${esc(binLabels[i])}</span>`
+    ).join("") + `<span><i class="sw" style="border-radius:50%;background:var(--paper)"></i>No data</span>`;
     fillForNode = d => {
       const bi = binIdx(d[spec.key]);
       return bi >= 0 ? spec.palette[bi] : "var(--paper)";
@@ -1346,6 +1347,7 @@ function drawGeoExplorer(data, world, profiles) {
         hideTip();
       })
       .on("click", (_, d) => {
+        if (!profiles[d.id]) return;   // no profile (e.g. the two "-99" shapes): keep the current selection
         state.selectedCountry = d.id;
         state.anthShowAllOcc = false;
         syncSelection(null, true);
@@ -1619,6 +1621,7 @@ async function init() {
     drawBroadExplorer(data);
     if (worldRes.ok && profRes.ok) {
       const [world, profiles] = await Promise.all([worldRes.json(), profRes.json()]);
+      world.features.forEach(f => { if (f.id === "CN-TW") f.id = "TW"; });   // the map keys Taiwan as CN-TW, the data as TW
       drawGeoExplorer(data, world, profiles);
     }
     drawGeography(data);
