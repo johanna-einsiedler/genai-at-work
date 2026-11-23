@@ -1,0 +1,88 @@
+#!/usr/bin/env python3
+"""Corrections to the Adoption tab's data files (dashboard/data/adoption/), applied in place.
+
+    python3 -m scripts.dashboard.adoption_fixes --aei PATH/aei_claude_ai_2026-06-26.csv
+
+1. The occupation network's Anthropic values (networks.json) are recomputed from Anthropic's published occupation
+   table (release_2026_06_26, Claude.ai, global, May 2026, the month the network already shows). A 6-digit occupation
+   takes all its O*NET-SOC sub-occupations (11-3051.00, .01, .03, ...), not one of them; a broad occupation's share
+   is the sum over all the sub-occupations in its group, not only those drawn in the network. For the 6-digit
+   occupations with several sub-occupations, automation, augmentation and autonomy become means weighted by each
+   sub-occupation's share (unweighted where every share rounds to 0.00). Other values are left as they were.
+
+The Anthropic file: https://huggingface.co/datasets/Anthropic/EconomicIndex/resolve/main/release_2026_06_26/data/aei_claude_ai_2026-06-26.csv
+"""
+import argparse
+import csv
+import json
+import sys
+from collections import defaultdict
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+DATA = ROOT / "dashboard" / "data" / "adoption"
+MONTH = "2026-05-01"
+FIELDS = {"pct": ("anth", 2), "collaboration_bucket_automation_pct": ("anth_auto", 1),
+          "collaboration_bucket_augmentation_pct": ("anth_aug", 1), "ai_autonomy_mean": ("anth_auton", 2)}
+
+
+def occupation_table(aei):
+    """{O*NET-SOC code: {metric: value}} for the global May 2026 detailed occupations."""
+    out = defaultdict(dict)
+    with open(aei, newline="", encoding="utf-8") as fh:
+        for r in csv.DictReader(fh):
+            if (r["category_name"] == "soc_occupation" and r["hierarchy_level"] == "0" and r["geo_id"] == "GLOBAL"
+                    and r["date_start"] == MONTH and r["metric_id"] in FIELDS):
+                out[r["node_external_id"]][r["metric_id"]] = float(r["value"])
+    return out
+
+
+def pooled(subs):
+    """The share summed over the sub-occupations; the other metrics as share-weighted means over those that carry them
+    (unweighted when every share rounds to 0.00)."""
+    out = {}
+    if any("pct" in x for x in subs):
+        out["anth"] = round(sum(x.get("pct", 0.0) for x in subs), 2)
+    for m, (key, nd) in FIELDS.items():
+        if m == "pct":
+            continue
+        w = [(x.get("pct", 0.0), x[m]) for x in subs if m in x]
+        if w:
+            tot = sum(a for a, _ in w)
+            out[key] = round(sum(a * b for a, b in w) / tot if tot > 0 else sum(b for _, b in w) / len(w), nd)
+    return out
+
+
+def fix_network(aei):
+    f = DATA / "networks.json"
+    net = json.loads(f.read_text(encoding="utf-8"))
+    occ = occupation_table(aei)
+    by6, byb = defaultdict(list), defaultdict(list)
+    for code, m in occ.items():
+        by6[code[:7]].append(m)
+        byb[code[:6] + "0"].append(m)
+    changed = defaultdict(int)
+    for n in net["detailed"]["nodes"]:                     # only the 6-digit occupations made of several sub-occupations
+        if len(by6.get(n["id"], [])) > 1:
+            for key, v in pooled(by6[n["id"]]).items():
+                if n.get(key) is None or abs(n[key] - v) > 1e-9:
+                    n[key] = v; changed[f"6-digit {key}"] += 1
+    for n in net["broad"]["nodes"]:                        # broad shares over every sub-occupation in the group
+        v = pooled(byb.get(n["id"], [])).get("anth")
+        if v is not None and (n.get("anth") is None or abs(n["anth"] - v) > 1e-9):
+            changed["broad anth (new)" if n.get("anth") is None else "broad anth"] += 1
+            n["anth"] = v
+    f.write_text(json.dumps(net, separators=(",", ":")), encoding="utf-8")
+    print(f"networks.json: values changed {dict(changed)}")
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--aei", required=True, help="Anthropic's aei_claude_ai_2026-06-26.csv")
+    a = ap.parse_args()
+    fix_network(a.aei)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
