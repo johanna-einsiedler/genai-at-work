@@ -4,7 +4,7 @@
 import { createTips, esc, day } from "../lib/metalens-dash.js";
 import { loadAll, statusLine } from "./load.js";
 import { colourScale } from "./charts/shared.js";
-import { drawEffects, drawSubgroups, drawGini } from "./charts/effects.js";
+import { drawEffects, drawSubgroups } from "./charts/effects.js";
 import { drawRadial } from "./charts/radial.js";
 import { drawMatrix, drawBars, FIELDS } from "./charts/coverage.js";
 import { drawPooled } from "./charts/pooled.js";
@@ -53,7 +53,6 @@ async function main() {
     drawRadial($("#fx-radial"), v, { tips: tipsFx, tables, colour, labelOf, state, onOutcome: (k) => { state.outcome = k; redraw(); } });
     drawEffects({ pct: $("#fx-pct"), g: null }, v, { tips: tipsFx, tables, colour, classLabel, state });
     drawSubgroups($("#sub"), v, { tips: tipsSub, tables, colour, state, subgroups });
-    drawGini($("#sub-gini"), v, { tips: tipsSub, tables, subgroups });
   }
   redraw();
   drawPooled($("#fx-meta"), ctx);

@@ -17,6 +17,7 @@ const WHAT = {
 };
 const RECOVERED = new Set(["t or z statistic", "exact p-value", "p-value bound"]);
 const better = (v) => (v.direction === "down" ? "reduction" : "increase");
+const andList = (xs) => (xs.length <= 1 ? xs.join("") : `${xs.slice(0, -1).join(", ")} and ${xs[xs.length - 1]}`);
 
 export async function drawPooled(root, ctx) {
   let meta = null;
@@ -26,6 +27,7 @@ export async function drawPooled(root, ctx) {
   const groups = Object.entries(meta.outcomes).filter(([, v]) => v.overall).sort((a, b) => b[1].overall.studies - a[1].overall.studies);
   const thin = Object.values(meta.outcomes).filter((v) => !v.overall && v.rows_on_scale >= 3).sort((a, b) => b.rows_on_scale - a.rows_on_scale);
   const np = meta.not_pooled || {};
+  const summary = document.createElement("p"); summary.className = "findings"; root.appendChild(summary);
   root.insertAdjacentHTML("beforeend", `<p class="caption">Only estimates of the same kind of measure are pooled: time taken, output count, pass rate and so on, each within the time and the quality outcomes. Outcomes with no better direction (meeting time, text length) and other kinds of outcome are not pooled. Every main full-sample estimate on the ratio scale enters as a log response ratio, signed so that positive means the AI arm did better. Its variance comes from the standard error, the confidence interval, or the arms' SDs and n. Failing those, it comes from the printed t or z statistic or p-value; a p-value printed only as a bound or as stars gives the largest standard error it allows. Rows with none of these are left out. The switch changes the weights only: every interval is cluster-robust (CR2) on the study, with Satterthwaite degrees of freedom. Percent in the better direction: a reduction for time and errors, an increase otherwise. Not filtered by the bars above.</p>`);
   const controls = document.createElement("div"); controls.className = "controls";
   controls.innerHTML = ORDER.map((k) => `<button class="seg${k === "che" ? " on" : ""}" data-est="${k}">${SHORT[k]}</button>`).join("");
@@ -62,6 +64,7 @@ export async function drawPooled(root, ctx) {
       if (inf) html += sub(`without the most influential study, ${esc(inf.study)} (Cook's D ${inf.cooks_d.toFixed(2)})`, `<td class="n">${o.studies - 1}</td><td class="n">${o.estimates - inf.estimates}</td><td class="n">${ci(inf)}</td><td></td><td></td>`);
     }
     tableHost.innerHTML = html + `</tbody></table></div>`;
+    summary.innerHTML = summarise(groups, state.est);
     pooledFigure(figHost, groups, state.est, tip);
     drawOpen();
   }
@@ -69,6 +72,34 @@ export async function drawPooled(root, ctx) {
     state.est = b.dataset.est; controls.querySelectorAll("button").forEach((x) => x.classList.toggle("on", x === b)); render();
   }));
   render();
+}
+
+// one paragraph: each pooled change in words under the selected estimator, which intervals exclude zero, and whether
+// those survive the checks of the three-level model (the user, 23 Nov 2026)
+function summarise(groups, est) {
+  const num = (v) => `${v < 0 ? "−" : ""}${Math.abs(v).toFixed(1)}`;
+  const said = (v, e) => {                                   // "fell by 8.0% (95% CI 0.3 to 15.0)": the change in the better direction, in words
+    const s = e.pct >= 0 ? 1 : -1, lo = s > 0 ? e.pct_low : -e.pct_high, hi = s > 0 ? e.pct_high : -e.pct_low;
+    const verb = (v.direction === "down") === (s > 0) ? "fell" : "rose";
+    return `${v.label.toLowerCase()} ${verb} by ${Math.abs(e.pct).toFixed(1)}% (95% CI ${num(lo)} to ${num(hi)}; ${v.overall.studies} studies)`;
+  };
+  const excl = (o) => o && (o.pct_low > 0 || o.pct_high < 0);
+  const parts = groups.map(([, v]) => said(v, v.estimators[est]));
+  const sig = groups.filter(([, v]) => excl(v.estimators[est]));
+  let html = `With the ${SHORT[est].toLowerCase()} model, ${parts.join("; ")}. `;
+  if (!sig.length) return html + "No pooled interval excludes zero.";
+  html += sig.length === 1 ? `Only the interval for ${sig[0][1].label.toLowerCase()} excludes zero` : `The intervals for ${andList(sig.map(([, v]) => v.label.toLowerCase()))} exclude zero`;
+  if (est !== "che") return html + "; the checks below are run on the three-level model.";
+  const checks = sig.map(([, v]) => {
+    const inf = (v.influence && v.influence.studies || [])[0], fails = [];
+    if (inf && !excl(inf)) fails.push(`without ${inf.study}`);
+    if (v.one_per_study && !excl(v.one_per_study)) fails.push("with one estimate per study");
+    if (v.reported_variance_only && !excl(v.reported_variance_only)) fails.push("with the reported variances only");
+    const pp = v.pet_peese;
+    if (pp && pp.corrected_low != null && !(pp.corrected_low > 0 || pp.corrected_high < 0)) fails.push("after the PET-PEESE correction for small-study effects");
+    return fails.length ? `${v.label.toLowerCase()} no longer does ${andList(fails)}` : "";
+  }).filter(Boolean);
+  return html + (checks.length ? `; ${checks.join("; ")}.` : ", and still does without the most influential study, with one estimate per study, with the reported variances only and after the PET-PEESE correction.");
 }
 
 // the table as a figure: per kind of measure, the pooled change under the selected estimator (large) and, beneath it,

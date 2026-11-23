@@ -5,7 +5,9 @@ same files as Figure 1 (scripts.search.paper_tables.flow_counts) -> dashboard/da
     python3 -m scripts.dashboard.screening_flow
 """
 import csv
+import glob
 import json
+import os
 import sys
 from collections import Counter
 from datetime import date
@@ -16,7 +18,8 @@ if __package__ in (None, ""):
     __package__ = "scripts.dashboard"
 
 from ..paths import ROOT  # noqa: E402
-from ..search.paper_tables import POOL, flow_counts  # noqa: E402
+from ..search.paper_tables import POOL, RESULTS, ROWS, SOURCES, flow_counts  # noqa: E402
+from ..search.render import frozen_entry, load_blocks  # noqa: E402
 
 OUT = ROOT / "dashboard" / "data" / "screening.json"
 FT = ROOT / "screening" / "fulltext" / "T1"
@@ -26,6 +29,35 @@ ABSTRACT_REASON = {"E1_not_ai": "no generative AI as the treatment", "E3_no_work
 JUDGE_REASON = {"t1_ai_treatment": "no generative AI as the treatment", "t1_work_outcome": "no work outcome",
                 "t1_design": "no experimental or quasi-experimental comparison"}
 FULL_READ_REASON = {"sample size": "200 people or fewer, or no count at the work unit", "work outcome": "no work outcome"}
+
+
+ROLE = {key: role for role, _, key in ROWS}
+ROLE["T1_A_assist"] = "Technology, AI assistance (added 17 October 2026)"
+
+
+def search_detail(c, variant="T1.primary"):
+    """The search behind the first step, for the Methods page's 'more details': the terms of the variant as it ran (one row per
+    block, the blocks of a group joined by OR), the records each source returned (the paper's sources table) and the counts of
+    the de-duplication."""
+    blocks = load_blocks()
+    terms = [{"role": ROLE.get(key, key), "group": i, "terms": blocks["blocks"][key]["terms"]}
+             for i, grp in enumerate(blocks["variants"][variant]["groups"]) for key in grp.split("|")]
+    sources, dates = [], []
+    for group, rows in SOURCES:
+        for name, access, keys in rows:
+            files = [max(fs, key=os.path.getmtime) for fs in (glob.glob(str(RESULTS / f"{k}_{variant}_*.json")) for k in keys) if fs]
+            found = noabs = 0
+            for f in files:
+                d = json.load(open(f))
+                found += len(d["records"]) + len(d.get("unverified", [])); noabs += len(d.get("unverified", []))
+                dates.append(d["run_at"][:10])
+            sources.append({"group": group, "name": name, "access": access,
+                            "records": found if files else None, "no_abstract": noabs if files else None})
+    fz = frozen_entry(variant, blocks) or {}
+    return {"window": list(fz.get("window") or []), "searched": [min(dates), max(dates)] if dates else [],
+            "amended": fz.get("note", ""), "terms": terms, "sources": sources,
+            "found": c["raw"], "unique": c["unique"], "dropped_terms": c["dropped"] - c["dropped_duplicates"],
+            "dropped_duplicates": c["dropped_duplicates"], "no_abstract": c["na"], "screened": c["screened"]}
 
 
 def reasons(counter):
@@ -78,7 +110,8 @@ def main():
     ]
     for a, b in zip(stages, stages[1:]):
         assert a["kept"] == b["in"], (a["id"], b["id"])
-    OUT.write_text(json.dumps({"built": date.today().isoformat(), "unit": "records", "stages": stages}, indent=1) + "\n")
+    OUT.write_text(json.dumps({"built": date.today().isoformat(), "unit": "records", "stages": stages,
+                               "search": search_detail(c)}, indent=1) + "\n")
     print(f"{len(stages)} steps: {found:,} found -> {stages[-1]['kept']} studies -> {OUT.relative_to(ROOT)}")
     return 0
 

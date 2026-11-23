@@ -29,22 +29,46 @@
   <section id="search"><div class="wrap">
     <h2>Search</h2>
     <p class="lead">Nine sources are searched for records from 1 January 2022 on: arXiv, Semantic Scholar, OpenAlex, the NBER, IMF, Brookings, ILO and CEPR working-paper series, SSRN through OpenAlex, and Scopus and Web of Science by hand. A record must match four groups of terms: generative AI, a working population, a performance outcome, and an experimental or quasi-experimental design. The searches are re-run on a schedule; each update goes through the same steps below.</p>
+    <details class="more" id="search-more"><summary>More details: the search terms and the sources</summary>
+      <p>The terms are grouped into rows by concept. Within a row they are joined by OR, and a record must match every row, so its title or abstract needs at least one term from each concept: a relation to generative AI (the technology rows), people at work (population), a performance outcome (outcome), and a randomized or quasi-experimental design (design). Matching is exact and whole-word.</p>
+      <div class="tablewrap" id="search-terms"><p class="muted">Loading the terms…</p></div>
+      <div class="tablewrap" id="search-sources"></div>
+      <p id="search-note"></p>
+    </details>
   </div></section>
 
   <section id="screening"><div class="wrap">
     <h2>Screening</h2>
-    <p class="lead">A paper enters when it compares people doing their work with a generative AI tool against the same work done without it, in an experiment or quasi-experiment, on a work outcome measured per person, team or firm, with more than 200 people in at least one study. At each step a model decides first. A person then reads a random sample of its decisions blind, and an exclusion the person cannot confirm goes back in.</p>
+    <p class="lead">A paper is included when it meets four requirements: (1) it compares people doing their work with a generative AI tool against the same work done without it, (2) it describes an experiment or quasi-experiment, (3) it is about a work outcome measured per person, team or firm, and (4) it has more than 200 people in at least one study. At each step a model decides first. A person then reads a random sample of its decisions blind, and an exclusion the person cannot confirm goes back in.</p>
     <div class="card">
-      <h3>From records found to studies included</h3>
-      <p class="caption">Records at each step, all on one scale. A bar is what entered the step: the blue part went on to the next step, the grey part was excluded, for the reasons listed under it. Hover over a bar for its counts.</p>
+      <h3>From search results to the included studies</h3>
       <div class="legend" aria-hidden="true"><span><span class="sw" style="background:var(--c1d)"></span>went on</span><span><span class="sw funnel-out-sw"></span>excluded at this step</span></div>
       <div id="funnel" class="funnel" data-src="data/screening.json">
         <p class="muted">Loading the counts…</p>
-        <template data-step="search"><p>Records from the nine sources, merged into one pool. Duplicates go, and so does a record that misses the search terms once its abstract is filled in.</p></template>
-        <template data-step="abstract"><p>Gemini 3.1 Pro reads each title and abstract five times against the criteria. A record is excluded only when every run finds a criterion not met; anything unclear goes on to the full text. <b>Checked:</b> two coders labelled a random 200 records, and the screener kept 31 of the 35 they admitted. One author read a random 150 of its exclusions, mixed with records it kept, and found no relevant record among them.</p></template>
+        <template data-step="search"><p>Records from the nine sources, merged into one pool. Duplicates are removed, as are records that miss the search terms once their abstract is filled in.</p>
+          <details class="more"><summary>More details</summary>
+            <p>The records the searches return are merged into a single pool and de-duplicated. Records are linked first on DOI, arXiv identifier and identical normalised title. Some records come without an abstract, mostly because the source does not redistribute it. These are filled in from Crossref by DOI, then from the publisher's landing page, then from Semantic Scholar by title match, and the remainder by hand; a record whose abstract no route retrieves is set aside and not screened (<span data-fill="no_abstract">49</span> records).</p>
+            <p>Once the abstracts are filled in, every record is matched against the search terms again (<span data-fill="dropped_terms">436</span> fail and are removed), and records are linked a second time on (1) the similarity of their normalised titles and (2) the share of tokens their abstracts have in common (a Jaccard index). Two records count as the same paper when their abstracts share at least half their tokens, or when the titles are at least 0.9 similar and the abstracts share at least 0.3. This second step marks <span data-fill="dropped_duplicates">103</span> more records as duplicates.</p>
+          </details></template>
+        <template data-step="abstract"><p>Gemini 3.1 Pro reads each title and abstract five times against the criteria. A record is excluded only when every run finds a criterion not met; anything unclear goes on to the full text. <b>Checked</b> against two coders on a random 200 records, and by one author reading a random 150 exclusions blind, mixed with 30 records the screener kept.</p>
+          <dl class="funnel-checks">
+            <div><dd>31 <small>of 35</small></dd><dt>records the coders admitted that the screener kept (recall 0.89, 95% CI 0.74 to 0.95); 2 of the 4 lost meet the criteria in full</dt></div>
+            <div><dd>0 <small>of 150</small></dd><dt>exclusions read blind that were relevant</dt></div>
+            <div><dd>0.90</dd><dt>recall of the step, both checks pooled: 2 relevant records lost among the 308 read (95% CI 0.73 to 0.97)</dt></div>
+          </dl></template>
         <template data-step="retrieval"><p>The full text of every kept record is sought; those with no PDF are recorded as missing.</p></template>
-        <template data-step="gate"><p>The model reads each full text twice and counts the people analysed in every study, at the work unit: the people doing the work, never the people it is for. Both runs over 200: the paper passes. Both at 200 or fewer: it is excluded. Anything else goes to a reader. <b>Checked:</b> one author read a random 90 of the exclusions, seeing every sentence with a number in it and nothing of the model's count; none had more than 200 people.</p></template>
-        <template data-step="criteria"><p>The model then scores each remaining paper on the other criteria, five runs each, and excludes it below a 0.05 chance of meeting any one; the cut was fixed on a hand-labelled calibration set. A reader settles the sample size of the papers sent on from the previous step. <b>Checked:</b> one author read all 44 exclusions that were not already in the calibration set blind, mixed with papers the model kept. Three could not be confirmed and were read in full: two met every criterion and are included.</p></template>
+        <template data-step="gate"><p>The model reads each full text twice and counts the people analysed in every study, at the work unit: the people doing the work, never the people it is for. Both runs over 200: the paper passes. Both at 200 or fewer: it is excluded. Anything else goes to a reader. <b>Checked</b> by one author reading a stratified random 90 of the 388 exclusions, seeing every sentence with a number in it and nothing of the model's count, mixed with 15 passes.</p>
+          <dl class="funnel-checks">
+            <div><dd>0 <small>of 90</small></dd><dt>exclusions read blind that had more than 200 people</dt></div>
+            <div><dd>≤ 5.9%</dd><dt>of the 388 exclusions wrong, one-sided 95% bound (at most 23 papers)</dt></div>
+            <div><dd>15 <small>of 15</small></dd><dt>passes mixed into the reading that do have more than 200 people</dt></div>
+          </dl></template>
+        <template data-step="criteria"><p>The model then scores each remaining paper on the other criteria, five runs each, and excludes it below a 0.05 chance of meeting any one; the cut was fixed on a hand-labelled calibration set. A reader settles the sample size of the papers sent on from the previous step. <b>Checked</b> by one author reading all 44 exclusions not already in the calibration set blind, mixed with 10 papers the model kept.</p>
+          <dl class="funnel-checks">
+            <div><dd>41 <small>of 44</small></dd><dt>exclusions the reader confirmed</dt></div>
+            <div><dd>6.8%</dd><dt>not confirmed, one-sided 95% bound 16.7%</dt></div>
+            <div><dd>2</dd><dt>of the 3 unconfirmed meet every criterion in a full read and are included</dt></div>
+          </dl></template>
         <template data-step="studies"><p>Several reports of one study (a working paper and its journal version) count once.</p></template>
       </div>
       <details class="table"><summary>The funnel as a table</summary><div class="tablewrap" id="funnel-table"></div></details>

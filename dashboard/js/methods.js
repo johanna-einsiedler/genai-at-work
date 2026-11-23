@@ -68,12 +68,40 @@ async function funnel() {
     });
     root.appendChild(row);
   });
+  const sd = data.search || {};
+  root.querySelectorAll("[data-fill]").forEach((el) => { const v = sd[el.dataset.fill]; if (v != null) el.textContent = fmt(v); });
+  searchDetail(sd);
   const table = document.getElementById("funnel-table");
   if (table) {
     table.innerHTML = `<table><thead><tr><th>Step</th><th class="n">In</th><th class="n">Went on</th><th class="n">Excluded</th><th>Reasons</th></tr></thead><tbody>` +
       stages.map((s) => `<tr><td>${esc(s.name)}</td><td class="n">${fmt(s.in)}</td><td class="n">${fmt(s.kept)}</td><td class="n">${fmt(s.in - s.kept)}</td>` +
         `<td>${s.out.map((o) => `${fmt(o.n)} ${esc(o.reason)}`).join("; ")}</td></tr>`).join("") +
       `</tbody></table><p class="meta">Counts as of ${esc(data.built)}.</p>`;
+  }
+}
+
+// the Search section's "more details": the terms as they ran, one row per block (the rows of one concept joined by OR), and the
+// records each source returned; from data/screening.json (scripts/dashboard/screening_flow.py, the paper's tables)
+function searchDetail(sd) {
+  const terms = document.getElementById("search-terms"), src = document.getElementById("search-sources"), note = document.getElementById("search-note");
+  if (!terms || !sd.terms) { if (terms) terms.innerHTML = ""; return; }
+  terms.innerHTML = `<table><thead><tr><th>Concept</th><th>Terms (joined by OR)</th></tr></thead><tbody>` +
+    sd.terms.map((t, i) => `<tr${i && sd.terms[i - 1].group !== t.group ? ' style="border-top:2px solid var(--line)"' : ""}><td>${esc(t.role)}</td><td>${esc(t.terms.join("; "))}</td></tr>`).join("") +
+    `</tbody></table>`;
+  if (src && sd.sources) {
+    let prev = null;
+    src.innerHTML = `<table><thead><tr><th>Source</th><th>Access</th><th class="n">Records</th><th class="n">No abstract</th></tr></thead><tbody>` +
+      sd.sources.map((x) => { const head = x.group !== prev ? `<tr><td colspan="4"><i>${esc(x.group)}</i></td></tr>` : ""; prev = x.group;
+        return head + `<tr><td style="padding-left:18px">${esc(x.name)}</td><td>${esc(x.access)}</td><td class="n">${x.records == null ? "pending" : fmt(x.records)}</td><td class="n">${x.no_abstract == null ? "" : fmt(x.no_abstract)}</td></tr>`; }).join("") +
+      `<tr><td colspan="2"><b>All sources, before de-duplication</b></td><td class="n"><b>${fmt(sd.found)}</b></td><td></td></tr>` +
+      `<tr><td colspan="2">Unique records</td><td class="n">${fmt(sd.unique)}</td><td></td></tr>` +
+      `<tr><td colspan="2">Records for screening, after the checks of step 1</td><td class="n">${fmt(sd.screened)}</td><td></td></tr></tbody></table>`;
+  }
+  const day = (iso) => new Date(iso + "T00:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+  if (note && sd.window && sd.window.length === 2) {
+    note.textContent = `Window ${day(sd.window[0])} to ${day(sd.window[1])}${sd.searched && sd.searched.length === 2 ? `; searched ${day(sd.searched[0])} to ${day(sd.searched[1])}` : ""}. `
+      + "No abstract counts the records a source returned without one: their match is the source's own and is checked again once the abstract is filled in. "
+      + "On 17 October 2026 the technology row gained the AI-assistance terms and the population row four terms, after a check against known studies the search had missed; the automated sources were re-run with the amended terms, the Scopus and Web of Science exports of 6 October were not.";
   }
 }
 

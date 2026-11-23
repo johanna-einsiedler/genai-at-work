@@ -24,8 +24,10 @@ time" shows all papers per publication year, then one small panel per category w
    unverified rows with a dashed outline. Nothing is pooled across units or papers.
 3. Who benefits: the estimates reported for a part of the sample. Skill and experience: one comparison per study and kind
    of outcome (the headline measure where there is one); pairs of group levels in one unit as dumbbells, each row on its
-   own scale, interactions and differences in a table (23 Nov 2026). (The spread of gains across
-   a paper's subgroups, `drawSpread` in effects.js, is switched off for now.)
+   own scale, interactions and differences in a closed table (23 Nov 2026). The Gini of gains across a paper's subgroups
+   is removed (23 Nov 2026).
+   Every figure opens with one paragraph of findings (`findings()` in charts/shared.js), computed from the rows it draws,
+   so it follows the filters, the view switches and each new release; no model writes it.
 4. Methods and status, the citation from `release.json`.
 
 `papers.html`: the index of studies — every study listed under each task type it covers, then
@@ -59,6 +61,9 @@ subgroups. `papers.html` lists the studies, `papers/<rid>.html` is one study, `a
 `methods.html` (21 Nov 2026) has the search, the screening funnel (`js/methods.js` over `data/screening.json`, which
 `python3 -m scripts.dashboard.screening_flow` writes from the same files as Figure 1: rerun it after any screening
 change) with a description of each step, and the extraction workflow, whose release counts come from `data/config.json`.
+`screening.json` also carries the search as it ran (the terms of `T1.primary` from `scripts/search/blocks.json`, the records
+per source, the de-duplication counts) for the "More details" folds; each checked step shows its validation numbers, which
+are copied from the paper's Methods by hand (update them with the paper).
 `suggest.html` embeds the Google Form for suggesting a paper; the form's owner gets the responses (turn on email
 notifications in the form's Responses tab). The last item of every navigation, "Sign up for updates" (`a.nav-cta`),
 opens the mailing-list Google Form in a new tab; `paper_pages.py` and `taxonomy_page.py` write the same navigation.
