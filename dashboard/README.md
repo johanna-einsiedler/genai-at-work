@@ -62,8 +62,10 @@ subgroups. `papers.html` lists the studies, `papers/<rid>.html` is one study, `a
 `python3 -m scripts.dashboard.screening_flow` writes from the same files as Figure 1: rerun it after any screening
 change) with a description of each step, and the extraction workflow, whose release counts come from `data/config.json`.
 `screening.json` also carries the search as it ran (the terms of `T1.primary` from `scripts/search/blocks.json`, the records
-per source, the de-duplication counts) for the "More details" folds; each checked step shows its validation numbers, which
-are copied from the paper's Methods by hand (update them with the paper).
+per source, the de-duplication counts) for the Search fold. Every funnel step and extraction step with a paragraph in the
+paper has a "More details" fold holding that paragraph (funnel: `<details>` in the step's template; extraction: one panel
+under the cards, `template[data-more]`); each checked step's validation numbers sit under its bar (`template[data-checks]`).
+These texts and numbers are copied from the paper's Methods by hand: update them when the paper changes.
 `suggest.html` embeds the Google Form for suggesting a paper; the form's owner gets the responses (turn on email
 notifications in the form's Responses tab). The last item of every navigation, "Sign up for updates" (`a.nav-cta`),
 opens the mailing-list Google Form in a new tab; `paper_pages.py` and `taxonomy_page.py` write the same navigation.

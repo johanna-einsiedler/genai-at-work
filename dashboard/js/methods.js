@@ -27,6 +27,8 @@ async function funnel() {
   if (!root) return;
   const desc = {};
   root.querySelectorAll("template[data-step]").forEach((t) => { desc[t.dataset.step] = t.innerHTML; });
+  const checks = {};                                       // a checked step's validation numbers: under its bar, in the right column
+  root.querySelectorAll("template[data-checks]").forEach((t) => { checks[t.dataset.checks] = t.innerHTML; });
   let data;
   try {
     const r = await fetch(new URL("screening.json", DATA), { cache: "no-cache" });
@@ -53,6 +55,7 @@ async function funnel() {
           <span class="funnel-seg kept" tabindex="0" style="width:${kw}%" data-k="kept"></span><span class="funnel-seg out" tabindex="0" style="width:${ow}%" data-k="out"></span>
         </div>
         <ul class="funnel-reasons">${s.out.map((o) => `<li><b>${fmt(o.n)}</b> ${esc(o.reason)}</li>`).join("")}</ul>
+        ${checks[s.id] || ""}
       </div>`;
     const tipHtml = (k) => k === "kept"
       ? `<div class="ml-title">${esc(s.name)}</div><div class="ml-vals">${fmt(s.kept)} went on <span class="ml-slot">of ${fmt(s.in)} (${pct(s.kept, s.in).toFixed(1)}%)</span></div>${s.note ? `<div class="ml-note">${esc(s.note)}</div>` : ""}`
@@ -116,5 +119,22 @@ async function releaseCounts() {
   } catch (e) { ul.remove(); }
 }
 
+// the extraction steps' "More details": one panel under the five cards, filled from the step's <template data-more>
+function flowMore() {
+  const panel = document.getElementById("flow-more");
+  if (!panel) return;
+  const btns = [...document.querySelectorAll(".more-btn[data-more]")];
+  btns.forEach((b) => b.addEventListener("click", () => {
+    const open = b.getAttribute("aria-expanded") === "true";
+    btns.forEach((x) => x.setAttribute("aria-expanded", "false"));
+    if (open) { panel.hidden = true; return; }
+    const t = document.querySelector(`template[data-more="${b.dataset.more}"]`);
+    panel.innerHTML = t ? t.innerHTML : "";
+    panel.hidden = false; b.setAttribute("aria-expanded", "true");
+    if (panel.getBoundingClientRect().top > window.innerHeight) panel.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  }));
+}
+
 funnel();
 releaseCounts();
+flowMore();
