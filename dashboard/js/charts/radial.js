@@ -279,7 +279,6 @@ export function drawRadial(root, model, opts) {
     { label: "median > 0% (better)", colour: "var(--blue)" },
     { label: "median < 0% (worse)", colour: "var(--pink)" },
     { label: "headline estimate (large) · other estimates (small)", colour: "var(--grey)", round: true },
-    { label: "not yet verified (dashed outline)", hollow: true, round: true },
   ]);
 
   const meds = sectors.map(([, rs]) => { const hs = rs.filter((d) => head.has(d.i)); return d3.median(hs.length ? hs : rs, (d) => d.pct.v); });
@@ -330,7 +329,7 @@ export function drawRadial(root, model, opts) {
     const pts = sectors.flatMap(([, rs], i) => rs.map((d) => ({ d, i })));
     const jitter = (d) => (hash01(`${d.rec.id}|${d.row.get("estimate")}|${d.i}`) - 0.5) * (rowH - 18);
     const dots = svg.append("g").selectAll("circle").data(pts).join("circle")
-      .attr("class", ({ d }) => `mark${d.status === "verified" ? "" : " unverified"}${head.has(d.i) ? "" : " minor"}`)
+      .attr("class", ({ d }) => `mark${head.has(d.i) ? "" : " minor"}`)
       .attr("cx", ({ d }) => x(d.pct.v))
       .attr("cy", ({ d, i }) => top + i * rowH + rowH / 2 + jitter(d))
       .attr("r", ({ d }) => (head.has(d.i) ? 5.5 : 3.2))
@@ -372,7 +371,7 @@ export function drawRadial(root, model, opts) {
     const angle = (d, i) => a0(i) + (a1(i) - a0(i)) * (0.15 + 0.7 * hash01(`${d.rec.id}|${d.row.get("estimate")}|${d.i}`));
     const pts = sectors.flatMap(([k, rs], i) => rs.map((d) => ({ d, i })));
     const dots = svg.append("g").selectAll("circle").data(pts).join("circle")
-      .attr("class", ({ d }) => `mark${d.status === "verified" ? "" : " unverified"}${head.has(d.i) ? "" : " minor"}`)
+      .attr("class", ({ d }) => `mark${head.has(d.i) ? "" : " minor"}`)
       .attr("cx", ({ d, i }) => cx + scale(d.pct.v) * Math.cos(angle(d, i))).attr("cy", ({ d, i }) => cy + scale(d.pct.v) * Math.sin(angle(d, i)))
       .attr("r", ({ d }) => (head.has(d.i) ? 5.5 : 3.2)).attr("fill", ({ i }) => colour.of(sectors[i][0]));
     tips.mark(dots, ({ d }) => describeEstimate(d, "pct", tables));

@@ -59,13 +59,13 @@ export function drawForest(root, rows, { yKey, yLabel, colour, tips, tables, tit
   g.selectAll("line.ci").data(rows.filter((d) => d.pct.lo != null && d.pct.hi != null)).join("line").attr("class", "ci")
     .attr("x1", (d) => x(d.pct.lo)).attr("x2", (d) => x(d.pct.hi)).attr("y1", (d) => pos.get(d.i)).attr("y2", (d) => pos.get(d.i));
   const dots = g.selectAll("circle").data(rows).join("circle")
-    .attr("class", (d) => `mark${d.status === "verified" ? "" : " unverified"}`)
+    .attr("class", "mark")
     .attr("cx", (d) => x(d.pct.v)).attr("cy", (d) => pos.get(d.i)).attr("r", 5).attr("fill", (d) => colour.of(d.taskLabel));
   svg.append("g").selectAll("text.val").data(rows).join("text").attr("class", "axistitle").attr("x", W - right).attr("y", (d) => pos.get(d.i) + 4).attr("text-anchor", "end").style("pointer-events", "none")
     .text((d) => pctText(d.pct.v));
   tips.mark(dots, (d) => describeEstimate(d, "pct", tables));
   const det = document.createElement("details"); det.className = "table";
-  det.innerHTML = `<summary>The ${rows.length} estimates as a table</summary><div class="tablewrap"><table><thead><tr><th>Study</th><th>Task</th><th>Outcome</th><th>Arms</th><th>% vs reference</th><th>CI</th><th>As reported</th><th>p</th><th>Status</th></tr></thead><tbody>` +
-    rows.map((d) => `<tr><td>${esc(d.study)}</td><td>${esc(d.taskName)}</td><td>${esc(d.measure)}</td><td>${esc(d.row.get("arm"))} vs ${esc(d.row.get("vs_arm"))}</td><td class="n">${pctText(d.pct.v)}</td><td class="n">${d.pct.lo != null ? `${pctText(d.pct.lo)} to ${pctText(d.pct.hi)}` : ""}</td><td class="n">${esc(d.effReported)} ${esc(d.effUnits)}</td><td class="n">${esc(d.p)}</td><td>${d.status}</td></tr>`).join("") + "</tbody></table></div>";
+  det.innerHTML = `<summary>The ${rows.length} estimates as a table</summary><div class="tablewrap"><table><thead><tr><th>Study</th><th>Task</th><th>Outcome</th><th>Arms</th><th>% vs reference</th><th>CI</th><th>As reported</th><th>p</th></tr></thead><tbody>` +
+    rows.map((d) => `<tr><td>${esc(d.study)}</td><td>${esc(d.taskName)}</td><td>${esc(d.measure)}</td><td>${esc(d.row.get("arm"))} vs ${esc(d.row.get("vs_arm"))}</td><td class="n">${pctText(d.pct.v)}</td><td class="n">${d.pct.lo != null ? `${pctText(d.pct.lo)} to ${pctText(d.pct.hi)}` : ""}</td><td class="n">${esc(d.effReported)} ${esc(d.effUnits)}</td><td class="n">${esc(d.p)}</td></tr>`).join("") + "</tbody></table></div>";
   body.appendChild(det);
 }

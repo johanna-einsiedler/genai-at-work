@@ -81,7 +81,7 @@ export function drawOverTime(root, rows, model, { tips, tables, classLabel }) {
       .attr("x", ([yr]) => x(new Date(Date.UTC(yr, 6, 1)))).attr("y", ([, o]) => y(o.m) - 6).attr("text-anchor", "middle").style("pointer-events", "none")
       .text(([, o]) => pctText(o.m));
     const dots = svg.append("g").selectAll("circle").data(xs).join("circle")
-      .attr("class", (v) => `mark${v.d.status === "verified" ? "" : " unverified"}`)
+      .attr("class", "mark")
       .attr("cx", (v) => x(v.w.t)).attr("cy", (v) => y(v.d.pct.v)).attr("r", 4)
       .attr("fill", (v) => (v.w.exact ? "var(--c1d)" : "var(--paper)")).attr("stroke", "var(--c1d)").attr("stroke-width", (v) => (v.w.exact ? 1 : 1.6))
       .attr("fill-opacity", 0.8);

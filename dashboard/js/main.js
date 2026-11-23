@@ -42,9 +42,8 @@ async function main() {
   function redraw() {
     const v = view();
     const contrasts = v.rows.filter((d) => d.role !== "reference"), main = contrasts.filter((d) => d.role === "main");
-    const verified = tables.results.rows.filter((r) => r.get("_status") === "verified").length;
     const on = Object.keys(state.filters).length;
-    $("#counts").textContent = `${v.papers.length} papers · ${new Set(contrasts.map((d) => `${d.rec.id}|${d.task}`)).size} tasks · ${contrasts.length} estimates, ${main.length} of them the papers' main specifications · ${Math.round(100 * verified / Math.max(1, tables.results.rows.length))}% of rows verified by a coder${on ? ` · filtered` : ""}`;
+    $("#counts").textContent = `${v.papers.length} papers · ${new Set(contrasts.map((d) => `${d.rec.id}|${d.task}`)).size} tasks · ${contrasts.length} estimates, ${main.length} of them the papers' main specifications${on ? ` · filtered` : ""}`;
     const chips = $("#filters");
     chips.innerHTML = on ? Object.entries(state.filters).map(([f, val]) => `<button class="chip" data-field="${esc(f)}">${esc(FIELDS[f].label)}: ${esc(FIELDS[f].name(val, tables, labelOf))} ×</button>`).join("") + `<button class="chip clear">show all studies</button>` : "";
     chips.querySelectorAll("button[data-field]").forEach((b) => b.addEventListener("click", () => toggle(b.dataset.field, state.filters[b.dataset.field])));

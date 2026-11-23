@@ -50,14 +50,14 @@ export function drawPanel(root, rows, panel, { yKey, yLabel, colour, tips, table
     .attr("class", "ci").attr("x1", (d) => x(d[panel].lo)).attr("x2", (d) => x(d[panel].hi))
     .attr("y1", (d) => mid(d) + jitter(d)).attr("y2", (d) => mid(d) + jitter(d));
   const dots = g.selectAll("circle").data(sorted).join("circle")
-    .attr("class", (d) => `mark${d.status === "verified" ? "" : " unverified"}${d.role === "main" ? "" : " minor"}`)
+    .attr("class", (d) => `mark${d.role === "main" ? "" : " minor"}`)
     .attr("cx", (d) => x(d[panel].v)).attr("cy", (d) => mid(d) + jitter(d))
     .attr("r", (d) => (d.role === "main" ? 5.5 : 3.5)).attr("fill", (d) => colour.of(d.taskLabel));
   tips.mark(dots, (d) => describeEstimate(d, panel, tables));
   // table twin
   const det = document.createElement("details"); det.className = "table";
-  det.innerHTML = `<summary>The ${rows.length} estimates as a table</summary><div class="tablewrap"><table><thead><tr><th>Study</th><th>Task</th><th>Outcome</th><th>Arms</th><th>${panel === "pct" ? "% vs reference" : "Hedges' g"}</th><th>As reported</th><th>p</th><th>Role</th><th>Status</th></tr></thead><tbody>` +
-    rows.map((d) => `<tr><td>${esc(d.study)}</td><td>${esc(d.taskName)}</td><td>${esc(d.measure)}${d.subgroup ? ` · ${esc(d.subgroup)}` : ""}</td><td>${esc(d.row.get("arm"))} vs ${esc(d.row.get("vs_arm"))}</td><td class="n">${panel === "pct" ? pctText(d[panel].v) : gText(d[panel].v)}</td><td class="n">${esc(d.effReported)} ${esc(d.effUnits)}</td><td class="n">${esc(d.p)}</td><td>${d.role}</td><td>${d.status}</td></tr>`).join("") + "</tbody></table></div>";
+  det.innerHTML = `<summary>The ${rows.length} estimates as a table</summary><div class="tablewrap"><table><thead><tr><th>Study</th><th>Task</th><th>Outcome</th><th>Arms</th><th>${panel === "pct" ? "% vs reference" : "Hedges' g"}</th><th>As reported</th><th>p</th><th>Role</th></tr></thead><tbody>` +
+    rows.map((d) => `<tr><td>${esc(d.study)}</td><td>${esc(d.taskName)}</td><td>${esc(d.measure)}${d.subgroup ? ` · ${esc(d.subgroup)}` : ""}</td><td>${esc(d.row.get("arm"))} vs ${esc(d.row.get("vs_arm"))}</td><td class="n">${panel === "pct" ? pctText(d[panel].v) : gText(d[panel].v)}</td><td class="n">${esc(d.effReported)} ${esc(d.effUnits)}</td><td class="n">${esc(d.p)}</td><td>${d.role}</td></tr>`).join("") + "</tbody></table></div>";
   body.appendChild(det);
 }
 
@@ -113,7 +113,6 @@ export function drawEffects(roots, model, opts) {
     }
     const items = colour.keys.map((k) => ({ label: k === "other" ? `other (${colour.folded.map(classLabelTask).join(", ")})` : (classLabelTask(k) || k), colour: colour.of(k), round: true }));
     if (state.mode !== "main") items.push({ label: "the papers' main specification (large) · supporting, robustness or subgroup (small)", colour: "var(--grey)", round: true });
-    items.push({ label: "not yet verified by a coder (dashed outline)", hollow: true, round: true });
     legend(root, items);
     if (panel === "pct" && rs.length) {
       const short = state.mode === "main" ? "headline estimates" : state.mode === "estimates" ? "main-specification estimates" : "estimates";

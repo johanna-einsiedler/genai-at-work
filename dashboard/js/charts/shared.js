@@ -90,7 +90,7 @@ export function describeEstimate(d, panel, tables, opts = {}) {
     title: `${d.study} · ${d.taskName || d.task}`,
     subtitle: `${d.measure}${d.unit ? ` (${d.unit})` : ""} — ${armLabel(d.arm)} vs ${armLabel(d.vs)}${d.subgroup ? ` · ${d.subgroup}` : ""}${d.horizon ? ` · ${d.horizon}` : ""}`,
     note: noteParts.length ? noteParts.join("\n") : undefined,
-    status: d.status, detail: `${d.role} estimate${where}`,
+    detail: `${d.role} estimate${where}`,
     formula: x ? `${x.how}${x.flipped ? "; sign flipped so that positive = AI arm better (lower is better for this outcome)" : ""}` : undefined,
     values, rows, columns: [...cols.values()],
   };
