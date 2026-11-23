@@ -70,7 +70,7 @@ per source, the de-duplication counts) for the Search fold. Every funnel step an
 paper has a "More details" fold holding that paragraph (funnel: `<details>` in the step's template; extraction: one panel
 under the cards, `template[data-more]`); each checked step's validation numbers sit under its bar (`template[data-checks]`).
 These texts and numbers are copied from the paper's Methods by hand: update them when the paper changes.
-`suggest.html` embeds the Google Form for suggesting a paper; the form's owner gets the responses (turn on email
+`suggest.html` (the "Feedback" page in the navigation, renamed from "Suggest a paper" on 23 Nov 2026) embeds the Google Form for suggesting a paper; the form's owner gets the responses (turn on email
 notifications in the form's Responses tab). The last item of every navigation, "Sign up for updates" (`a.nav-cta`),
 opens the mailing-list Google Form in a new tab; `paper_pages.py` and `taxonomy_page.py` write the same navigation.
 Every page shares the navigation and the password curtain.
