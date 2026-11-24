@@ -220,7 +220,10 @@ def write(since, variant, term_filter):
                       "rows": [{"row": 1, "block": "citation", "terms": ["cites:<rid>", "cited_by:<rid>"]}], "excluded_terms": []},
            "counts": {"broad": len(cands), "new_to_pool": len(new), "with_abstract": len(with_ab), "after_terms": len(kept), "final": len(recs)},
            "records": sorted(recs, key=lambda r: r.get("date") or "", reverse=True), "unverified": []}
-    path = SEARCH_RESULTS / f"openalex_snowball_{variant}_{date.today()}.json"
+    # the term-filtered file is its own source (openalex_snowball_terms), so that build_pool can take the candidates the
+    # search terms would have found as an update batch while the full candidate list waits for its screening budget
+    path = SEARCH_RESULTS / f"openalex_snowball{'_terms' if term_filter else ''}_{variant}_{date.today()}.json"
+    out["source"] = "openalex_snowball_terms" if term_filter else "openalex_snowball"
     path.write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"{len(recs)} records -> {path.relative_to(ROOT)}; then: python3 -m scripts.screening.build_pool --variants T1.primary,… --backfill")
 

@@ -521,9 +521,12 @@ def main() -> int:
     ap.add_argument("--offline", action="store_true", help="with --estimate: no API call (chars/4)")
     ap.add_argument("--mock", action="store_true", help="no API: fabricated answers, for tests")
     ap.add_argument("--yes", action="store_true", help="required to spend more than $5")
+    ap.add_argument("--no-check", action="store_true",
+                    help="use the prompt version as it was applied although criteria.md has changed since "
+                         "(an update batch screened with the pool's approved prompt)")
     a = ap.parse_args()
 
-    prompt = load_prompt(a.prompt)
+    prompt = load_prompt(a.prompt, check=not a.no_check)
     if a.ids == "pool" and not approvals(a.prompt) and not a.mock:
         print(f"WARNING: prompt {a.prompt} has no recorded human approval "
               f"(python3 -m scripts.screening.prompts --approve {a.prompt} --by <initials>)",

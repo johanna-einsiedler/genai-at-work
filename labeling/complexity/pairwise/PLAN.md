@@ -59,5 +59,8 @@ rounds with the held-out discipline first, an optimiser only if stuck, and only 
    a paper whose text layer is not prose is skipped and flagged — it needs OCR first). Still to do: regenerate
    `cards.json` from the neutral cards; check a few cards by hand against the PDFs.
 2. Re-run the model's judge on the neutral cards (`--judge`, ~$ as before) and `--fit`.
-3. Round 0 with the three raters on `compare.html`; agreement; rubric fixes.
+3. Round 0 with the three raters: built 24 Nov 2026 by `scripts/extraction/pairwise_round.py --round 0` — 48 neutral cards,
+   20 pairs (`round0/pairs.json`), one self-contained page per coder (`round0/coder1.html` … `coder3.html`, opened from
+   the file, A/B and order randomised per coder, answers exported as JSON); exports go to `round0/exports/`, then
+   `--round 0 --collect` prints the agreement (Krippendorff's α per dimension); rubric fixes.
 4. Rounds 1–3.

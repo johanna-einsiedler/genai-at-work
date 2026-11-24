@@ -42,14 +42,19 @@ def stratum_of(e, strata):
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--stratum", required=True)
-    ap.add_argument("--n", type=int, required=True)
+    ap.add_argument("--n", type=int, help="records to draw at random from the stratum (not with --ids)")
+    ap.add_argument("--ids", help="a file of record ids: take exactly these records, no draw (an update batch labelled as a holdout); "
+                                  "the stratum is then a label of your choice, with weight 0")
+    ap.add_argument("--split", help="with --ids: the split every record gets, e.g. holdout (default: the design's shares)")
     ap.add_argument("--batch", type=int, required=True)
     ap.add_argument("--strata", default="T1,T3", help="strata the review reports (others get weight 0)")
     ap.add_argument("--seed", type=int, help="default: the design seed + batch")
     ap.add_argument("--design", default=str(SCREEN / "sample_design.json"))
     a = ap.parse_args()
     strata = [s.strip() for s in a.strata.split(",")]
-    design = json.loads(Path(a.design).read_text())
+    design = json.loads(Path(a.design).read_text()) if Path(a.design).exists() else None
+    if design is None and (a.seed is None or not a.split):
+        ap.error(f"no design file at {a.design}: give --seed and, with --ids, --split")
     seed = a.seed if a.seed is not None else design["seed"] + a.batch
     sample = read_csv(SCREEN / "labels_sample.csv")
     for r in sample:
@@ -59,16 +64,29 @@ def main() -> int:
         raise SystemExit(f"batch {a.batch} already exists in labels_sample.csv; it is never redrawn")
     pool = load_pool()
     taken = {r["record_id"] for r in sample}
-    members = sorted([e for e in pool.values() if stratum_of(e, strata) == a.stratum and e["record_id"] not in taken],
-                     key=lambda e: e["record_id"])
     rng = random.Random(seed)
-    pick = rng.sample(members, a.n)
+    if a.ids:
+        wanted = [x for x in Path(a.ids).read_text(encoding="utf-8").split() if x]
+        missing = [x for x in wanted if x not in pool]
+        if missing:
+            raise SystemExit(f"{len(missing)} ids are not in the pool: {', '.join(missing[:5])}")
+        already = [x for x in wanted if x in taken]
+        if already:
+            raise SystemExit(f"{len(already)} ids are already in labels_sample.csv: {', '.join(already[:5])}")
+        pick = [pool[x] for x in wanted]
+        members = pick
+    else:
+        if a.n is None:
+            ap.error("--n or --ids")
+        members = sorted([e for e in pool.values() if stratum_of(e, strata) == a.stratum and e["record_id"] not in taken],
+                         key=lambda e: e["record_id"])
+        pick = rng.sample(members, a.n)
     rng.shuffle(pick)
-    n_test = round(a.n * design["split"]["test_share"])
-    n_dev = round((a.n - n_test) * design["split"]["dev_share_of_tuning"])
+    n_test = round(len(pick) * design["split"]["test_share"]) if design else 0
+    n_dev = round((len(pick) - n_test) * design["split"]["dev_share_of_tuning"]) if design else 0
     new = []
     for i, e in enumerate(pick):
-        split = "test" if i < n_test else "tune_dev" if i < n_test + n_dev else "tune_seen"
+        split = a.split if a.split else "test" if i < n_test else "tune_dev" if i < n_test + n_dev else "tune_seen"
         new.append({"record_id": e["record_id"], "stratum": a.stratum, "weight": 0, "split": split,
                     "tiers": "|".join(e.get("retrieved_by", [])), "sources": "|".join(e.get("sources") or []),
                     "title": e.get("title"), "link": f"https://doi.org/{e['doi']}" if e.get("doi") else (e.get("url") or ""),
@@ -100,7 +118,7 @@ def main() -> int:
         pages.append((c, n))
     per_coder = Counter(x for r in asg_new for x in (r["coder_a"], r["coder_b"]))
     per_pair = Counter(tuple(sorted((r["coder_a"], r["coder_b"]))) for r in asg_new)
-    print(f"batch {a.batch}: {a.n} {a.stratum} records drawn from {len(members):,} not yet sampled (seed {seed}); "
+    print(f"batch {a.batch}: {len(pick)} {a.stratum} records " + (f"taken from {a.ids}" if a.ids else f"drawn from {len(members):,} not yet sampled") + f" (seed {seed}); "
           f"splits {dict(Counter(r['split'] for r in new))}")
     print("weights:", {s: next(r["weight"] for r in rows if r["stratum"] == s) for s in strata},
           "| sample per reported stratum:", dict(samp_n))
