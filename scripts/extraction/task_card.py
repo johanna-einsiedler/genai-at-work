@@ -6,8 +6,13 @@ the same card and the raters' judgments stay independent of the model's reading 
 labeling/complexity/pairwise/PLAN.md).
 
     python3 -m scripts.extraction.task_card --rid RID [--rid …] | --ids FILE [--workers 3] [--yes]
+    python3 -m scripts.extraction.task_card --draw 30 [--seed 20261124] [--release R] [--yes]
+                                                                  # a seeded draw of release papers (cards_neutral/draw_<seed>.csv), then their cards
     python3 -m scripts.extraction.task_card --show RID            # the text the model sees, no call
     python3 -m scripts.extraction.task_card --preview             # cards_neutral/preview.md from the written cards
+
+The draw is the paper set of the first human rating rounds (PLAN.md §2: round 0 and round 1 draw their pairs from these
+cards): the release's papers in a seeded random order, the first N with a text layer; --ids also reads that CSV.
 
 The model sees the paper cut to methods, results and appendix tables (sections.py; the abstract withheld) and the
 record's task ids and names; it returns per task the name, what was done, who did it, and the passages, each verbatim
@@ -18,8 +23,10 @@ labeling/llm/task_card_<hash>_<model>/ (one call per paper, about $0.05 to $0.15
 """
 
 import argparse
+import csv
 import hashlib
 import json
+import random
 import re
 import sys
 import time
@@ -93,6 +100,14 @@ def user_text(rid):
     return "\n".join(head) + "\n\n## The paper (methods, results and appendix; page markers kept)\n\n" + text, tasks, report
 
 
+def readable(text, floor=0.5):
+    """False when the text is not prose: a PDF whose fonts decode to symbols gives a text layer of punctuation and
+    single letters, which a quote check then 'verifies'. Share of tokens that are words of two or more letters
+    (prose sits at 0.75 to 0.95, appendix tables near 0.5, a symbol layer below 0.05)."""
+    toks = text.split()
+    return bool(toks) and sum(1 for w in toks if re.fullmatch(r"[A-Za-zÀ-ÿ’'\-]{2,}[.,;:)]?", w)) / len(toks) >= floor
+
+
 def check_cards(ans, rid, tasks):
     """Each passage against the text layer; judging words flagged; a task the model left out noted."""
     _, pages = load_text(rid)
@@ -106,7 +121,9 @@ def check_cards(ans, rid, tasks):
         passages = []
         for p in c.get("passages") or []:
             obj = check_passage({"quote": (p.get("text") or "").strip(), "page": p.get("page")}, pages, rpages)
-            if obj["check"] in ("page", "snapped", "table_cells"):
+            if obj["check"] in ("page", "snapped", "table_cells") and not readable(obj["quote"]):
+                flags.append(f"{t['task_id']}: the text layer is unreadable on page {obj['page']} (a passage of symbols); the paper needs OCR")
+            elif obj["check"] in ("page", "snapped", "table_cells"):
                 passages.append({"text": obj["quote"], "page": obj["page"], "check": obj["check"], "words": len(obj["quote"].split())})
             else:
                 flags.append(f"{t['task_id']}: a passage was not found on page {p.get('page')}: “{(p.get('text') or '')[:60]}…”")
@@ -143,6 +160,47 @@ def run(rid, client, model=MODEL):
     return o
 
 
+def release_ids(release=None):
+    """The record ids of the current dashboard release (dashboard/config.json), or of the one named."""
+    rel = release or json.loads((ROOT / "dashboard" / "data" / "config.json").read_text(encoding="utf-8"))["release"]
+    st = json.loads((ROOT / "dashboard" / "data" / rel / "studies.json").read_text(encoding="utf-8"))["studies"]
+    ids = list(st) if isinstance(st, dict) else [s.get("rid") or s.get("record_id") for s in st]
+    return rel, sorted(i for i in ids if i)
+
+
+def draw(n, seed, release=None):
+    """A seeded draw of n release papers with a text layer: the paper set of the first human rating rounds."""
+    rel, ids = release_ids(release)
+    order = list(ids); random.Random(seed).shuffle(order)
+    chosen, skipped = [], []
+    for rid in order:
+        if len(chosen) >= n:
+            break
+        try:
+            text, _, _ = user_text(rid)
+            if not readable(text.split("## The paper", 1)[-1][:20000], floor=0.3):      # the methods, not the appendix tables
+                skipped.append((rid, "unreadable text layer")); continue
+            chosen.append(rid)
+        except Exception as e:                                   # noqa: BLE001
+            skipped.append((rid, str(e)[:60]))
+    OUT.mkdir(parents=True, exist_ok=True)
+    p = OUT / f"draw_{seed}.csv"
+    with p.open("w", newline="", encoding="utf-8") as f:
+        w = csv.writer(f); w.writerow(["record_id", "order", "seed", "release", "drawn_at"])
+        for k, rid in enumerate(chosen, 1):
+            w.writerow([rid, k, seed, rel, time.strftime("%Y-%m-%d")])
+    print(f"{len(chosen)} papers drawn from the {len(ids)} of {rel} (seed {seed}) -> {p.relative_to(ROOT)}"
+          + (f"; skipped: {', '.join(f'{r} ({why})' for r, why in skipped)}" if skipped else ""))
+    return p
+
+
+def read_ids(path):
+    p = Path(path); txt = p.read_text(encoding="utf-8")
+    if p.suffix == ".csv":
+        return [r["record_id"] for r in csv.DictReader(txt.splitlines()) if r.get("record_id")]
+    return [x for x in txt.split() if x]
+
+
 def preview():
     files = sorted(OUT.glob("*.json"))
     lines = ["# Neutral task cards — preview", "", f"{len(files)} papers; written by `scripts/extraction/task_card.py` ({time.strftime('%d %b %Y')}). "
@@ -165,6 +223,9 @@ def main() -> int:
     ap.add_argument("--ids")
     ap.add_argument("--show")
     ap.add_argument("--preview", action="store_true")
+    ap.add_argument("--draw", type=int, help="draw this many release papers (seeded) and write their cards")
+    ap.add_argument("--seed", type=int, default=20261124)
+    ap.add_argument("--release")
     ap.add_argument("--workers", type=int, default=3)
     ap.add_argument("--yes", action="store_true")
     a = ap.parse_args()
@@ -173,10 +234,12 @@ def main() -> int:
         print(text); print(f"\n[{len(tasks)} tasks; {len(text)} characters; {report.get('mode')}]", file=sys.stderr); return 0
     if a.preview:
         preview(); return 0
-    ids = list(a.rid) + ([x for x in Path(a.ids).read_text().split() if x] if a.ids else [])
+    ids = list(a.rid) + (read_ids(a.ids) if a.ids else [])
+    if a.draw:
+        ids += read_ids(draw(a.draw, a.seed, a.release))
     ids = list(dict.fromkeys(ids))
     if not ids:
-        ap.error("--rid, --ids, --show or --preview")
+        ap.error("--rid, --ids, --draw, --show or --preview")
     print(f"task cards, prompt {prompt_hash()}; {len(ids)} paper(s), one call each (about $0.05 to $0.15 a paper)")
     if not a.yes and sys.stdin.isatty() and input("proceed? [y/N] ").strip().lower() != "y":
         return 1
