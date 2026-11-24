@@ -83,10 +83,14 @@ def composites(rows, outcomes):
     return out
 
 
-def units_of(rec, plan=None, left_out=None):
+def units_of(rec, plan=None, left_out=None, overrides=None):
     """The units of a record with their headline: [{kind, task, arm, vs_arm, headline, rule, tier, candidates, composite, excluded, plan}].
-    A unit with an AI-alone arm on either side is not among them; it is appended to `left_out` when a list is given."""
+    A unit with an AI-alone arm on either side is not among them; it is appended to `left_out` when a list is given.
+    `overrides` = {(task, arm, vs_arm): why} from labeling/split/fixes.jsonl (fixes.py): an arm pair a coder ruled is not an
+    effect of the AI (two countries' arms, high against low usage within the treated, a subgroup-only variant contrast) keeps
+    its unit, with no headline and the reason as its rule (24 Nov 2026)."""
     out = []
+    overrides = overrides or {}
     for t in rec.get("tasks") or []:
         tid = t.get("task_id")
         outcomes = {val(o.get("outcome_id")): o for o in t.get("outcomes") or []}
@@ -104,6 +108,8 @@ def units_of(rec, plan=None, left_out=None):
                 continue
             unit = {"kind": kind, "task": tid, "arm": arm, "vs_arm": vs, "candidates": len(rows), "headline": None, "rule": None, "tier": None,
                     "composite": None, "excluded": [], "plan": None}
+            if (tid, arm, vs) in overrides:
+                unit["rule"] = f"no headline, by a coder's override: {overrides[(tid, arm, vs)]}"; out.append(unit); continue
             cands = [r for r in rows if val(r.get("contrast_type")) != "interaction" and val(r.get("effect_type")) != "interaction"
                      and not PRE.search(str(val(r.get("horizon")) or ""))]
             if not cands:
@@ -145,7 +151,8 @@ def one(rid, write=True):
         return None
     rec = json.loads(f.read_text(encoding="utf-8"))["record"]
     left_out = []
-    units = units_of(rec, load_plan(rid), left_out)
+    from .fixes import unit_overrides
+    units = units_of(rec, load_plan(rid), left_out, unit_overrides(rid))
     res = {"record_id": rid, "rule": "composite > full sample > ITT; the abstract's claim when it names one; else role, main text, primary horizon, first outcome, first estimate",
            "units": units, "headlines": [u["headline"] for u in units if u["headline"]], "excluded": sorted({e for u in units for e in u["excluded"]}),
            "ai_alone_units": left_out}
