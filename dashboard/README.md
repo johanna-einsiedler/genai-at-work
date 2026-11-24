@@ -126,7 +126,9 @@ unzip it into `data/`, point `data/config.json` at the folder. No code changes.
 ## Publishing
 
 `.github/workflows/pages.yml` deploys `dashboard/` to GitHub Pages on every push to `main` that
-touches it. To be listed on metalens.tech/dashboards, register the page's URL on the dataset
+touches it. A deploy has failed twice with deploy-pages not finding the uploaded artifact (23 Nov 2026) and once
+more silently (24 Nov 2026, the first push of the section overviews): when a change is not live after ten minutes,
+push again (any change under `dashboard/`), or run the workflow by hand from the Actions tab (`workflow_dispatch`). To be listed on metalens.tech/dashboards, register the page's URL on the dataset
 page once the dataset is public.
 
 ## The password gate
