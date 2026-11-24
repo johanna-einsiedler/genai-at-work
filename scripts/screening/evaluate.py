@@ -39,8 +39,8 @@ if __package__ in (None, ""):
     __package__ = "scripts.screening"
 
 from ..paths import FULLTEXT_T1  # noqa: E402
-from .common import (ALL_CRITERIA, CRITERIA, LABEL_COLS, SCREEN, TIERS, TRI,  # noqa: E402
-                     aggregate, decide, kappa, load_pool, load_reference, load_sample, record_labelled,
+from .common import (ALL_CRITERIA, CRITERIA, LABEL_COLS, N_GATE_SINCE, SCREEN, TIERS, TRI,  # noqa: E402
+                     abstract_n_gate, aggregate, decide, kappa, load_pool, load_reference, load_sample, record_labelled,
                      tier_labelled,
                      mean, read_csv, reference_agg, wilson, write_csv, write_jsonl)
 from .llm_screen import MODEL, request_hash, schema_for  # noqa: E402
@@ -71,7 +71,12 @@ def record_decision(runs):
     crits = [c for t in tiers for c in CRITERIA[t]]
     agg = {c: aggregate([a.get(c) for a in ans]) for c in crits}
     ns = [a["t1_n"] for a in ans if isinstance(a.get("t1_n"), int) and a["t1_n"] >= 0]
-    return {"agg": agg, "decision": decide(agg, tiers), "tiers": tiers, "runs": len(ans),
+    ns_all = [a.get("t1_n") if isinstance(a.get("t1_n"), int) else -1 for a in ans]
+    gate = abstract_n_gate(ns_all)                                 # every run reads N_GATE_ABSTRACT people or fewer
+    first_at = min((r.get("at") or "" for r in runs if r.get("answer")), default="")
+    applied = gate and first_at[:10] >= N_GATE_SINCE               # in force for records screened from that day on
+    return {"agg": agg, "decision": decide(agg, tiers, n_gate=applied), "tiers": tiers, "runs": len(ans),
+            "t1_n_runs": ns_all, "n_gate_abstract": gate, "n_gate_applied": applied,
             "per_run": {c: [a.get(c) for a in ans] for c in crits},
             "unanimous": {c: len(set(a.get(c) for a in ans)) == 1 for c in crits},
             "t1_n": int(statistics.median(ns)) if ns else -1,
@@ -264,6 +269,7 @@ def pool_decisions(decisions, pool):
                      "verdicts": dec["verdicts"], "reasons": dec["reasons"],
                      "exclusion_code": dec["exclusion_code"], "agg": d["agg"],
                      "t1_n": d["t1_n"], "runs": d["runs"],
+                     "t1_n_runs": d["t1_n_runs"], "n_gate_abstract": d["n_gate_abstract"], "n_gate_applied": d["n_gate_applied"],
                      "rationale": d["rationale"]})
     return rows
 
@@ -337,13 +343,16 @@ def main() -> int:
                     help="estimate misses from the filled audit sheet")
     ap.add_argument("--found", type=int,
                     help="with --elusion: relevant records confirmed at full text")
+    ap.add_argument("--no-check", action="store_true",
+                    help="read the prompt version as it was applied although criteria.md has changed since "
+                         "(a regeneration of the pool's decisions from the recorded runs)")
     a = ap.parse_args()
 
     if a.elusion:
         return elusion(a.found)
     if not a.prompt:
         ap.error("--prompt is required unless --elusion")
-    prompt = load_prompt(a.prompt)
+    prompt = load_prompt(a.prompt, check=not a.no_check)
     d = run_dir(prompt, "mock" if a.mock else a.model, a.effort)
     decisions = load_decisions(d)
     print(f"{d.name}: decisions for {len(decisions):,} records")
@@ -411,9 +420,10 @@ def main() -> int:
                      else (pool[rid].get("url") or ""),
                      **{c: "" for c in LABEL_COLS}, "notes": ""} for rid in ids]
         cols = ["record_id", "title", "abstract", "link"] + LABEL_COLS + ["notes"]
-        write_csv(QUEUES / "audit_excludes.csv", sheet(audit), cols)
-        # title-only exclusions: the reader pastes the abstract they find into the sheet
-        write_csv(QUEUES / "audit_title_only.csv", sheet(audit_t), cols)
+        if a.audit:                                            # --audit 0: a regeneration that leaves the closed audit's sheets alone
+            write_csv(QUEUES / "audit_excludes.csv", sheet(audit), cols)
+        if a.audit_title_only:                                 # title-only exclusions: the reader pastes the abstract they find into the sheet
+            write_csv(QUEUES / "audit_title_only.csv", sheet(audit_t), cols)
         direct = sum(1 for r in kept if r["included_tiers"])
         ft = sum(1 for r in kept if r["fulltext_tiers"])
         print(f"pool {len(rows):,}: excluded {len(excl):,}, kept {len(kept):,} "

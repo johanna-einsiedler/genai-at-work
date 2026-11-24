@@ -634,6 +634,17 @@ def gate_check_table(label="tab:t1_gate_check"):
             + body + "\n\\bottomrule\n\\end{longtable}")
 
 
+def _gate_note(c, short=False, line=False):
+    """The abstract-stage sample-size gate's count (common.N_GATE_ABSTRACT, in force since 24 Nov 2026), shown only once
+    it has excluded a record; the pool screened in October 2026 carries none."""
+    if not c.get("abs_gate"):
+        return ""
+    k = f"{c['abs_gate']:,}"
+    if short:
+        return f" ({k} on the abstract's sample size)"
+    return (r"\\ " if line else "; ") + k + " on the sample size stated in the abstract (100 people or fewer in every run)"
+
+
 def flow_counts():
     """The counts of the Work experiments flow, stage by stage, from the files each stage writes."""
     import csv
@@ -643,6 +654,7 @@ def flow_counts():
     kept = [d for d in dec if d.get("status") == "kept" and ("T1" in (d.get("included_tiers") or "") or "T1" in (d.get("fulltext_tiers") or ""))]
     c = {"raw": _found("T1.primary"), "unique": st["unique"], "dropped": st["dropped"], "na": st["na"], "screened": st["screen"],
          "abs_excluded": sum(1 for d in dec if d["record_id"] in pool_ids and d.get("status") == "excluded"),
+         "abs_gate": sum(1 for d in dec if d["record_id"] in pool_ids and d.get("status") == "excluded" and d.get("exclusion_code") == "E17_small_sample"),
          "kept": len(kept), "kept_all": sum(1 for d in kept if "T1" in (d.get("included_tiers") or "")),
          "kept_open": sum(1 for d in kept if "T1" not in (d.get("included_tiers") or ""))}
     miss = ROOT / "screening" / "fulltext" / "T1" / "pdf_missing.csv"
@@ -710,7 +722,7 @@ def flow_figure(label="fig:t1_flow"):
 \node[box] (s) {\textbf{Identification.} Records returned by the sources: """ + n("raw") + r"""\\ unique after de-duplication: """ + n("unique") + r"""};
 \node[excl, right=of s] (s_out) {Removed once the abstract was filled in: """ + f"{c['dropped'] - c['dropped_duplicates']:,}" + r""" failing the search terms, """ + f"{c['dropped_duplicates']:,}" + r""" duplicates; """ + n("na") + r""" without a retrievable abstract};
 \node[box, below=of s] (a) {\textbf{Abstract screening}: """ + n("screened") + r""" records (model, five runs)};
-\node[excl, right=of a] (a_out) {Excluded at the abstract: """ + n("abs_excluded") + r""" (unanimous in five runs; 0 of 150 random exclusions found relevant)};
+\node[excl, right=of a] (a_out) {Excluded at the abstract: """ + n("abs_excluded") + r""" (unanimous in five runs; 0 of 150 random exclusions found relevant""" + _gate_note(c) + r""")};
 \node[box, below=of a] (k) {Kept for full text: """ + n("kept") + r""" (""" + n("kept_all") + r""" meet every criterion at the abstract, """ + n("kept_open") + r""" undecided on one)};
 \node[excl, right=of k] (k_out) {Full text not retrieved: """ + missing + r"""};
 \node[box, below=of k] (g) {\textbf{Full text, pass 1 --- the sample-size gate}: """ + n("read") + r""" papers, two runs each};
@@ -743,7 +755,7 @@ def prisma_figure(label="fig:t1_prisma"):
     dup = (f" ({c['duplicates']} other version{'s' if c['duplicates'] != 1 else ''} of an included study)" if c["duplicates"] else "")
     rows = [("id", r"Records identified from nine sources:\\ " + n("raw") + r" returned, " + n("unique") + r" once a record returned by several sources is merged",
              r"Records removed before screening:\\ " + f"{terms:,}" + r" not matching the search terms once the abstract was filled in\\ " + n("dropped_duplicates") + r" duplicates of another record\\ " + n("na") + r" without a retrievable abstract"),
-            ("scr", r"Records screened on the abstract: " + n("screened") + r"\\ (five model runs each)", r"Records excluded: " + n("abs_excluded") + r"\\ (a criterion false in every run)"),
+            ("scr", r"Records screened on the abstract: " + n("screened") + r"\\ (five model runs each)", r"Records excluded: " + n("abs_excluded") + r"\\ (a criterion false in every run)" + _gate_note(c, line=True)),
             ("ret", r"Reports sought for retrieval: " + n("kept"), r"Reports not retrieved: " + n("missing")),
             ("elig", r"Reports assessed for eligibility: " + n("read") + r"\\ (sample size: two model runs and a rule, the routed papers settled by a coder; design, generative AI and work outcome: a model judge against the calibration cut, its exclusions read blind by an author)",
              r"Reports excluded: " + f"{excluded_ft:,}" + r"\\ " + n("gate_excluded") + r" sample size, by the rule\\ " + f"{judge:,}" + r" design, generative AI or work outcome, by the judge\\ " + n("routed_settled") + r" sample size, by the coder (routed papers)" + audit_line),
@@ -791,7 +803,7 @@ def flow_table(label="tab:t1_flow"):
             ("\\quad unique after de-duplication", n("unique")),
             (f"\\quad removed once the abstract was filled in ({dropped_terms:,} failed the terms, {c['dropped_duplicates']} duplicates) / set aside, no abstract retrievable", f"$-$\\,{n('dropped')} / $-$\\,{n('na')}"),
             ("\\quad records screened at the abstract", n("screened")),
-            ("\\emph{(2) Abstract screening} (prompt t1v0, five runs)", f"excluded {n('abs_excluded')}"),
+            ("\\emph{(2) Abstract screening} (prompt t1v0, five runs)", f"excluded {n('abs_excluded')}" + _gate_note(c, short=True)),
             (f"\\quad kept for full text ({n('kept_all')} met every criterion, {n('kept_open')} undecided on one)", n("kept")),
             ("\\quad full text not retrieved", f"$-$\\,{missing:,}"),
             ("\\quad read in full", n("read")),

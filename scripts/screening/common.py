@@ -47,6 +47,15 @@ ALL_CRITERIA = [c for t in TIERS for c in CRITERIA[t]]
 # size criterion (more than 200 people) is the sample-size gate's (n_first.py). Who did the task is an
 # extraction variable (sample population type), not a screening field.
 RECORDED = ["t1_n"]
+# The abstract-stage sample-size gate (the user, 24 Nov 2026): a record is excluded from T1 when every run reads a
+# sample of N_GATE_ABSTRACT people or fewer; a run that reads no number (-1) blocks the gate, and 100 rather than the
+# full-text rule's 200 leaves a margin for abstracts that name a sub-sample (the judge gives no certainty; the agreement
+# of the runs stands in for it). Checked against the 675 records the abstract stage kept: it would have dropped 231,
+# 214 of which were read in full and every one failed the full-text gate or was routed; none of the 122 included
+# papers. In force for records screened from N_GATE_SINCE on (evaluate.py applies it by the date of the runs), so the
+# pool screened in October 2026 keeps its record and its flow figure.
+N_GATE_ABSTRACT = 100
+N_GATE_SINCE = "2026-11-24"
 PARTICIPANTS = ["workers_professionals", "students", "online_or_crowd_participants",
                 "patients_or_consumers", "no_humans", "other", "unclear"]
 TRI = ("true", "false", "unclear")
@@ -59,6 +68,7 @@ EXCLUSION_CODE = {
     "t1_ai_treatment": "E1_not_ai", "t1_work_outcome": "E3_no_work_outcome",
     "t1_per_person_team": "E16_not_per_person_or_team",
     "t1_design": "E13_no_comparison_design",
+    "t1_n": "E17_small_sample",                      # the abstract-stage gate (abstract_n_gate), not a judged criterion
     "t2_construct": "E14_no_measure", "t2_unit_work": None,
     "t2_measurement_contribution": "E14_no_measure", "t2_quantitative": "E4_no_empirics",
     "t3_ai_treatment_exposure": "E1_not_ai", "t3_labour_outcome": "E15_not_labour_outcome",
@@ -108,10 +118,19 @@ def first_false(agg, tier):
     return next((c for c in CRITERIA[tier] if agg.get(c) == "false"), None)
 
 
-def decide(agg, tiers=TIERS):
-    """Verdicts for the tiers assessed and the record-level consequence."""
+def abstract_n_gate(ns, cutoff=N_GATE_ABSTRACT):
+    """True when every run states a sample of `cutoff` people or fewer (ns: one t1_n per run, -1 = not stated)."""
+    ns = [n for n in ns if isinstance(n, int)]
+    return bool(ns) and all(0 <= n <= cutoff for n in ns)
+
+
+def decide(agg, tiers=TIERS, n_gate=False):
+    """Verdicts for the tiers assessed and the record-level consequence. n_gate: the abstract-stage sample-size gate
+    fires (abstract_n_gate), which excludes the record from T1 with reason t1_n unless a criterion already does."""
     verdicts = {t: tier_verdict(agg, t) for t in tiers}
     reasons = {t: first_false(agg, t) for t in tiers if verdicts[t] == "exclude"}
+    if n_gate and "T1" in tiers and verdicts["T1"] != "exclude":
+        verdicts["T1"], reasons["T1"] = "exclude", "t1_n"
     code = next((EXCLUSION_CODE.get(reasons[t]) or reasons[t] for t in tiers if t in reasons),
                 None)
     return {"verdicts": verdicts,

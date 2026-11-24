@@ -25,7 +25,8 @@ OUT = ROOT / "dashboard" / "data" / "screening.json"
 FT = ROOT / "screening" / "fulltext" / "T1"
 ABSTRACT_REASON = {"E1_not_ai": "no generative AI as the treatment", "E3_no_work_outcome": "no work outcome",
                    "E13_no_comparison_design": "no experimental or quasi-experimental comparison",
-                   "E16_not_per_person_or_team": "outcome not measured per person, team or firm"}
+                   "E16_not_per_person_or_team": "outcome not measured per person, team or firm",
+                   "E17_small_sample": "100 people or fewer stated in the abstract (a rule in force since 24 Nov 2026)"}
 JUDGE_REASON = {"t1_ai_treatment": "no generative AI as the treatment", "t1_work_outcome": "no work outcome",
                 "t1_design": "no experimental or quasi-experimental comparison"}
 FULL_READ_REASON = {"sample size": "200 people or fewer, or no count at the work unit", "work outcome": "no work outcome"}
