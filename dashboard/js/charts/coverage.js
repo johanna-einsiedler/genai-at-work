@@ -1,7 +1,7 @@
 // coverage.js — what the evidence covers: a task × AI-role matrix (two circles per cell: tasks with a main
 // estimate there, and studies) and two bar charts over the arms whose bars filter the page. Free terms
 // (values the taxonomy's option lists do not carry, written "other: …") fold into one "other" row or column.
-import { svgIn, widthOf, block, legend, describeCount, summarizeList, esc, findings, andList, lc } from "./shared.js";
+import { svgIn, widthOf, block, legend, describeCount, summarizeList, esc, findings, andList, lc, ridOf } from "./shared.js";
 import { code } from "../derive.js";
 
 const d3 = window.d3;
@@ -22,14 +22,16 @@ export function drawMatrix(root, model, opts) {
   root.innerHTML = "";
   const taskOpts = optionSet(tables.entries, "task_label"), roleOpts = optionSet(tables.arms, "ai_role");
   const fold = (v, optSet) => (v && optSet.has(v) ? v : "other");
+  const rid = ridOf(model);
   const cells = new Map();
   for (const d of model.rows) {
     if (d.role !== "main" || !d.arm || d.subgroupRow) continue;
     const roleRaw = FIELDS.ai_role.of(d), taskRaw = d.taskLabel || "other";
     const role = fold(roleRaw, roleOpts), task = fold(taskRaw, taskOpts);
     const k = `${task}|${role}`;
-    if (!cells.has(k)) cells.set(k, { task, role, tasks: new Set(), taskNames: new Set(), papers: new Set(), arms: new Map(), terms: new Set() });
+    if (!cells.has(k)) cells.set(k, { task, role, tasks: new Set(), taskNames: new Set(), papers: new Set(), rids: new Set(), arms: new Map(), terms: new Set() });
     const c = cells.get(k); c.tasks.add(`${d.rec.id}|${d.task}`); if (d.taskName) c.taskNames.add(d.taskName); c.papers.add(d.study); c.arms.set(`${d.rec.id}|${d.arm.get("arm_id")}`, d.arm);
+    if (rid(d)) c.rids.add(rid(d));
     if (task === "other" && taskRaw !== "other") c.terms.add(`task: ${taskRaw}`);
     if (role === "other" && roleRaw !== "other") c.terms.add(`role: ${roleRaw}`);
   }
@@ -65,7 +67,13 @@ export function drawMatrix(root, model, opts) {
     const topTasks = allTasks.filter((t) => t !== "other").slice(0, 3).map((t) => `${lc(labelOf(tables.entries, "task_label", t))} (${papersByTask.get(t).size} studies)`);
     const byRole = roles.filter((r) => r !== "other" && r !== "none").map((r) => ({ r, n: new Set([...cells.values()].filter((c) => c.role === r).flatMap((c) => [...c.tasks])).size })).sort((a, b) => b.n - a.n);
     findings(root, `The <b>${studies.size} studies</b> report main estimates for ${taskKeys.size} tasks. The most-studied kinds of task are ${andList(topTasks)}.`
-      + (byRole.length ? ` The most common role of the AI is ${lc(labelOf(tables.arms, "ai_role", byRole[0].r))} (${byRole[0].n} of the ${taskKeys.size} tasks)${byRole[1] ? `, followed by ${lc(labelOf(tables.arms, "ai_role", byRole[1].r))} (${byRole[1].n})` : ""}.` : ""));
+      + (byRole.length ? ` The most common role of the AI is ${lc(labelOf(tables.arms, "ai_role", byRole[0].r))} (${byRole[0].n} of the ${taskKeys.size} tasks)${byRole[1] ? `, followed by ${lc(labelOf(tables.arms, "ai_role", byRole[1].r))} (${byRole[1].n})` : ""}.` : ""),
+    { key: "covered.tasks_roles", data: {
+      studies: studies.size, tasks: taskKeys.size,
+      by_task_type: allTasks.map((t) => { const cs = [...cells.values()].filter((c) => c.task === t); return { task_type: t, label: labelOf(tables.entries, "task_label", t), studies: papersByTask.get(t).size, tasks: taskTotal(t),
+        tasks_by_ai_role: Object.fromEntries(roles.map((r) => [r, (cells.get(`${t}|${r}`) || { nt: 0 }).nt]).filter(([, n]) => n)), rids: [...new Set(cs.flatMap((c) => [...c.rids]))] }; }),
+      by_ai_role: roles.map((r) => ({ ai_role: r, label: labelOf(tables.arms, "ai_role", r), tasks: roleTotal(r), studies: new Set([...cells.values()].filter((c) => c.role === r).flatMap((c) => [...c.papers])).size })),
+    } });
   }
 
   const OTHER_KEY = "__other_collapsed__";
@@ -162,17 +170,19 @@ export function drawBars(root, model, { tables, labelOf, state, view, onToggle }
   for (const sp of specs) {
     const body = block(sp.card, sp.title, "Studies with at least one AI arm of this kind. Click a bar to keep only those studies in every figure on this page; click again to release.");
     const rows = view(sp.field).rows.filter((d) => d.role !== "reference");
-    const groups = new Map();
+    const rid = ridOf(model);
+    const groups = new Map(), grids = new Map();
     for (const d of rows) {
       const v = FIELDS[sp.field].of(d); if (!v) continue;
-      if (!groups.has(v)) groups.set(v, new Set());
-      groups.get(v).add(d.study);
+      if (!groups.has(v)) { groups.set(v, new Set()); grids.set(v, new Set()); }
+      groups.get(v).add(d.study); if (rid(d)) grids.get(v).add(rid(d));
     }
     const data = [...groups.entries()].map(([v, ps]) => ({ v, n: ps.size, papers: [...ps] })).sort((a, b) => b.n - a.n);
     if (!data.length) { body.innerHTML = `<p class="muted small">Nothing recorded.</p>`; continue; }
     {
       const N = new Set(data.flatMap((d) => d.papers)).size, top = data.slice(0, 3).map((d) => `${lc(labelOf(tables.arms, sp.field, d.v))} (${d.n})`);
-      findings(sp.card, `${sp.field === "sample_expertise" ? "By expertise in the task's domain" : "By who did the work"}, the most common samples are ${andList(top)}, out of ${N} studies; a study counts under each kind its AI arms have.`);
+      findings(sp.card, `${sp.field === "sample_expertise" ? "By expertise in the task's domain" : "By who did the work"}, the most common samples are ${andList(top)}, out of ${N} studies; a study counts under each kind its AI arms have.`,
+        { key: `covered.${sp.field}`, data: { field: sp.field, studies: N, categories: data.map((d) => ({ value: d.v, label: labelOf(tables.arms, sp.field, d.v), studies: d.n, rids: [...(grids.get(d.v) || [])] })) } });
     }
     const sel = state.filters[sp.field];
     const W = Math.min(520, widthOf(body)), left = Math.min(230, W * 0.56), rh = 26, H = data.length * rh + 24;

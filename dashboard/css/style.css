@@ -428,3 +428,20 @@ html { scroll-behavior: smooth; }
 .hbar-track span { display: block; height: 100%; border-right: 1px solid var(--stroke); }
 .hbar-val { text-align: right; font-variant-numeric: tabular-nums; color: var(--text-secondary); font-size: 12px; }
 .geo-subhead { font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); margin: 9px 0 4px; }
+
+/* the model-written overview of a section (js/synthesis.js), under the section's lead */
+.synth { background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: 16px 20px 12px; margin: 0 0 20px; max-width: 86ch; }
+.synth .kicker { font: 12px var(--sans); letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); margin: 0 0 8px; }
+.synth p.text { font-family: var(--serif); font-size: 16.5px; line-height: 1.6; margin: 0; color: var(--ink); }
+.synth .cite { display: inline-block; font: 11.5px/1.5 var(--sans); padding: 0 7px; border: 1px solid var(--stroke); border-radius: 999px; background: var(--blue); color: var(--ink); margin: 0 2px 0 3px; vertical-align: 2px; cursor: pointer; text-decoration: none; }
+.synth .cite:hover, .synth .cite.hover { background: var(--blue-deep); }
+.synth .cite.fig { background: var(--cream); font-family: var(--sans); }
+.synth .cite.est { background: var(--green); }
+.synth .status { font-size: 12.5px; color: var(--text-secondary); margin: 10px 0 0; max-width: 80ch; }
+.synth details.more { margin-top: 10px; max-width: none; }
+.synth details.more td { vertical-align: top; font-size: 13px; line-height: 1.45; }
+.synth details.more th { font-size: 12px; }
+.synth .chg { display: inline-block; font: 11.5px var(--sans); padding: 1px 8px; border-radius: 999px; border: 1px solid var(--stroke); white-space: nowrap; }
+.synth .chg-unchanged { background: var(--grey); } .synth .chg-strengthened { background: var(--green); } .synth .chg-weakened { background: var(--cream); }
+.synth .chg-reversed { background: var(--pink-deep); } .synth .chg-new { background: var(--blue); }
+@media (max-width: 640px) { .synth { padding: 14px 14px 10px; } }

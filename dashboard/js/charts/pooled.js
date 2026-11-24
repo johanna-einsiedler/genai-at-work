@@ -3,6 +3,7 @@
 // four), the table with its checks, a forest plot of every pooled estimate, and each study left out in turn.
 // A model over all studies, not a filtered view, so it sits outside the page's filters.
 import { esc, svgIn, widthOf } from "../../lib/metalens-dash.js";
+import { register, round1 } from "./shared.js";
 
 const d3 = window.d3;
 const pct = (v) => (v == null || Number.isNaN(v) ? "—" : `${v > 0 ? "+" : ""}${Math.abs(v) >= 100 ? v.toFixed(0) : v.toFixed(1)}%`);
@@ -80,6 +81,7 @@ export async function drawPooled(root, ctx) {
     }
     tableHost.innerHTML = html + `</tbody></table></div>`;
     summary.innerHTML = summarise(groups, state.est);
+    register("effects.pooled", summary.textContent, pooledData(meta, groups, thin, np, state.est), root);
     pooledFigure(figHost, groups, state.est, tip);
     const was = method.open;
     method.innerHTML = `<summary>Method: ${esc(SHORT[state.est].toLowerCase())}${state.est === "che" ? " (the working model)" : ""}</summary>${METHOD[state.est](meta.rho)}${METHOD_COMMON}`;
@@ -90,6 +92,29 @@ export async function drawPooled(root, ctx) {
     state.est = b.dataset.est; controls.querySelectorAll("button").forEach((x) => x.classList.toggle("on", x === b)); render();
   }));
   render();
+}
+
+// the numbers behind the card, registered with its paragraph for the section overview (scripts/analysis/section_summary.py)
+const r2 = (v) => (v == null || !Number.isFinite(v) ? null : Math.round(v * 100) / 100);
+const pick = (o) => (o ? { pct: round1(o.pct), lo: round1(o.pct_low), hi: round1(o.pct_high), ...(o.df != null ? { df: round1(o.df) } : {}), ...(o.p != null ? { p: Math.round(o.p * 1000) / 1000 } : {}),
+  ...(o.studies != null ? { studies: o.studies } : {}), ...(o.estimates != null ? { estimates: o.estimates } : {}) } : null);
+function pooledData(meta, groups, thin, np, est) {
+  return {
+    estimator: SHORT[est], rho: meta.rho, better_direction_note: "percent in the better direction: a reduction for time taken, an increase otherwise",
+    kinds: groups.map(([k, v]) => {
+      const inf = (v.influence && v.influence.studies || [])[0], pp = v.pet_peese || {}, rs = v.rho_sensitivity || {};
+      return { key: k, label: dispLabel(v), better: better(v), studies: v.overall.studies, estimates: v.overall.estimates, tau: r2(v.overall.tau), omega: r2(v.overall.omega),
+        pooled: pick(v.estimators[est]), estimators: Object.fromEntries(ORDER.map((e) => [SHORT[e], pick(v.estimators[e])])),
+        by_task_type: (v.by_task || []).map((t) => ({ task_type: t.task_label, ...pick(t) })),
+        one_estimate_per_study: pick(v.one_per_study), reported_variances_only: pick(v.reported_variance_only),
+        pet_peese: { used: pp.used || null, egger_p: r2(pp.egger_p), corrected_pct: round1(pp.corrected_pct), lo: round1(pp.corrected_low), hi: round1(pp.corrected_high) },
+        rho_sensitivity_pct: { "0.3": round1(rs["0.3"] && rs["0.3"].pct), "0.9": round1(rs["0.9"] && rs["0.9"].pct) },
+        most_influential_study: inf ? { study: inf.study, cooks_d: r2(inf.cooks_d), its_estimates: inf.estimates, pooled_without_it: pick(inf) } : null,
+        studies_pooled: [...new Set((v.rows || []).map((r) => r.study))] };
+    }),
+    not_pooled_fewer_than_five_studies: thin.map((v) => ({ label: v.label, estimates_on_scale: v.rows_on_scale, with_variance: v.rows_with_variance, studies_on_scale: v.studies_on_scale, studies_with_variance: v.studies_with_variance })),
+    main_full_sample_estimates_not_pooled: np,
+  };
 }
 
 // one paragraph: each pooled change in words under the selected estimator, which intervals exclude zero, and whether

@@ -9,6 +9,7 @@ import { drawOverTime } from "./charts/over-time.js";
 import { drawRadial } from "./charts/radial.js";
 import { drawMatrix, drawBars, FIELDS } from "./charts/coverage.js";
 import { drawPooled } from "./charts/pooled.js";
+import { drawSynthesis } from "./synthesis.js";
 
 const $ = (s) => document.querySelector(s);
 
@@ -57,6 +58,7 @@ async function main() {
   }
   redraw();
   drawPooled($("#fx-meta"), ctx);
+  drawSynthesis(ctx, { tips: { covered: tipsOv, effects: tipsFx, subgroups: tipsSub } }).catch((e) => console.warn("no section overviews:", e));
   $("#foot").innerHTML = `Built on release v${rel.number} of “${esc(ds.title || ctx.cfg.release)}” (sha256 ${esc((rel.content_sha || "").slice(0, 12))}) with D3 and the Metalens dev kit.`;
   window.__model = model;
 }

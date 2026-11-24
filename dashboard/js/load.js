@@ -7,6 +7,10 @@ const FULL = /^(|full sample|all|overall|pooled|whole sample|entire sample|all p
 export async function loadAll() {
   const DATA = new URL("../data/", import.meta.url);              // the same folder from index.html, papers.html and papers/<rid>.html
   const cfg = await (await fetch(new URL("config.json", DATA), { cache: "no-cache" })).json();
+  // ?release=<folder under data/> shows another release (the headless dump of scripts/analysis/section_summary.py reads the
+  // previous release this way; a reader can compare); the folder name only, nothing else is read from the query
+  const q = new URLSearchParams(location.search).get("release");
+  if (q && /^[\w.-]+$/.test(q)) cfg.release = q;
   const release = await loadRelease(new URL(cfg.release, DATA).href);
   const meta = release.meta;
   const tables = {};

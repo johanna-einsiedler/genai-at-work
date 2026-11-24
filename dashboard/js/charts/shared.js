@@ -36,13 +36,29 @@ export function block(root, title, caption) {
 
 // what a figure shows, in one paragraph under its title, computed from the rows it draws, so it follows the filters
 // and every new release (the user, 23 Nov 2026). root is the card that holds the figure's <h3>.
-export function findings(root, html) {
+// reg = {key, data}: the paragraph and the numbers it was computed from are also registered under window.__sections, where
+// scripts/analysis/section_summary.py reads them (it opens the page headless) to write each section's overview from the
+// figures' own text and numbers (24 Nov 2026). data is plain JSON: counts, medians and compact rows with their ids.
+export function findings(root, html, reg) {
   const old = root.querySelector(":scope > p.findings"); if (old) old.remove();
   const p = document.createElement("p"); p.className = "findings"; p.innerHTML = html;
   const h = root.querySelector(":scope > h3");
   if (h) h.after(p); else root.prepend(p);
+  if (reg && reg.key) register(reg.key, p.textContent, reg.data, root);
   return p;
 }
+export function register(key, text, data, root) {
+  const S = (window.__sections = window.__sections || {});
+  const card = root && (root.id ? root : root.closest ? root.closest("[id]") : null);
+  S[key] = { key, text, anchor: card ? card.id : null, data: data || null };
+}
+// the study id of a row (the sidecar's record id, from load.js), the id an overview cites for an estimate, one decimal
+export const ridOf = (model) => { const m = new Map((model.papers || []).map((p) => [p.title, p.rid || null])); return (d) => m.get(d.title) || null; };
+export const estId = (d, rid) => `${rid || "?"}:${d.row.get("estimate") ?? d.i}`;
+export const round1 = (v) => (v == null || !Number.isFinite(v) ? null : Math.round(v * 10) / 10);
+export const rowOut = (d, rid) => ({ id: estId(d, rid), rid, study: d.study, task: d.taskName || d.task, task_type: d.taskLabel || null, kind: d.findingType || null,
+  measure: d.measure, unit: d.unit || null, subgroup: d.subgroup || null, horizon: d.horizon || null, role: d.role,
+  pct: d.pct ? round1(d.pct.v) : null, lo: d.pct ? round1(d.pct.lo) : null, hi: d.pct ? round1(d.pct.hi) : null, p: d.p || null, how: d.pct ? d.pct.how : null });
 // "a, b and c"; a label lower-cased for running text unless it starts with an acronym ("AI review")
 export const lc = (s) => { s = String(s ?? ""); return /^[A-Z][a-z]/.test(s) ? s[0].toLowerCase() + s.slice(1) : s; };
 export const andList = (xs) => (xs.length <= 1 ? xs.join("") : `${xs.slice(0, -1).join(", ")} and ${xs[xs.length - 1]}`);

@@ -180,4 +180,8 @@ and the PPI estimates (`ppi_estimates.json`, from `scripts/extraction/ppi.py`), 
 `tables/*.tex` (spliced into the manuscript's appendix by `paper_tables.py`) and `summary.md`.
 
 `dashboard.html` is built by `scripts/extraction/dashboard.py` from the canonical dataset;
-`synthesis/` holds the per-group drafts of `scripts/extraction/synthesize.py`.
+`synthesis/` holds the per-group drafts of `scripts/extraction/synthesize.py` (Oct 2026) and, since 24 Nov 2026, the
+section overviews of the analysis page: `synthesis/_sections/<release>.json` is the dump of the figures' paragraphs and
+numbers (`scripts/analysis/section_summary.py --dump`), `synthesis/<section>/<release>.json` one model-written overview
+per section and release with its checks, citations, the change from the previous version sentence by sentence and the
+input hash (`--write`); `--bundle` copies them to `dashboard/data/<release>/synthesis.json`.

@@ -1,6 +1,6 @@
 // radial.js — performance effects by task type: all studies by direction (improved / null / worse),
 // or filtered to percent-change studies as a horizontal bar + dot plot (default) or concentric plot.
-import { svgIn, widthOf, hash01, block, legend, countLine, pctText, describeEstimate, describeCount, summarizeList, esc, findings, median, lc } from "./shared.js";
+import { svgIn, widthOf, hash01, block, legend, countLine, pctText, describeEstimate, describeCount, summarizeList, esc, findings, median, lc, ridOf, estId, round1, rowOut } from "./shared.js";
 import { pickHeadlines } from "../derive.js";
 
 const d3 = window.d3;
@@ -151,19 +151,30 @@ export function drawRadial(root, model, opts) {
     const which = state.mode === "main" ? "headline " : state.mode === "estimates" ? "main-specification " : "";
     const what = isTime ? "time saved" : kindLabel.toLowerCase();
     const named = allSectors.filter(([k]) => k !== "other");
+    const rid = ridOf(model), regKey = `effects.direction.${kind}`;
     if (isAll) {
       const n = (k, rs = rows) => rs.filter((d) => classifyDirection(d) === k).length;
       const share = named.filter(([, rs]) => rs.length >= 3).map(([k, rs]) => ({ k, m: rs.length, i: n("improved", rs) })).sort((a, b) => b.i / b.m - a.i / a.m || b.m - a.m);
       let html = `Of the <b>${rows.length} ${which}estimates</b> of ${what} from ${new Set(rows.map((d) => d.study)).size} studies, <b>${n("improved")}</b> show the AI arm significantly better (p < 0.05), ${n("null")} show no clear difference, ${n("worse")} show it significantly worse, and ${n("notest")} report no test.`;
       const a = share[0], b = share[share.length - 1];
       if (share.length >= 2 && a.i / a.m !== b.i / b.m) html += ` Among task types with three or more estimates, the share significantly better is highest for ${lc(taskName(a.k))} (${a.i} of ${a.m}) and lowest for ${lc(taskName(b.k))} (${b.i} of ${b.m}).`;
-      findings(root, html);
+      findings(root, html, { key: regKey, data: {
+        kind, label: kindLabel, scale: "all estimates, by direction and significance", mode: state.mode, estimates: rows.length, studies: new Set(rows.map((d) => d.study)).size,
+        significantly_better: n("improved"), no_clear_difference: n("null"), significantly_worse: n("worse"), no_test: n("notest"),
+        by_task_type: named.map(([k, rs]) => ({ task_type: k, label: taskName(k), estimates: rs.length, significantly_better: n("improved", rs), no_clear_difference: n("null", rs), significantly_worse: n("worse", rs), no_test: n("notest", rs) })),
+        rows: rows.map((d) => ({ id: estId(d, rid(d)), rid: rid(d), study: d.study, task_type: d.taskLabel || null, measure: d.measure, unit: d.unit || null, direction: classifyDirection(d), pct: d.pct ? round1(d.pct.v) : null, p: d.p || null })),
+      } });
     } else {
       const hs = rows.filter((d) => head.has(d.i)), base = hs.length ? hs : rows;
       const meds = named.map(([k, rs]) => { const h = rs.filter((d) => head.has(d.i)), b = h.length ? h : rs; return { k, m: b.length, v: median(b.map((d) => d.pct.v)) }; }).filter((x) => x.m >= 3).sort((a, b) => b.v - a.v);
       let html = `The median ${hs.length ? "headline " : ""}estimate of ${what} is <b>${pctText(median(base.map((d) => d.pct.v)))}</b> against the reference arm (${base.length} estimates from ${new Set(base.map((d) => d.study)).size} studies); ${base.filter((d) => d.pct.v > 0).length} of the ${base.length} favour the AI arm.`;
       if (meds.length >= 2) html += ` Among task types with three or more estimates, the median is largest for ${lc(taskName(meds[0].k))} (${pctText(meds[0].v)}) and smallest for ${lc(taskName(meds[meds.length - 1].k))} (${pctText(meds[meds.length - 1].v)}).`;
-      findings(root, html);
+      findings(root, html, { key: regKey, data: {
+        kind, label: kindLabel, scale: "percent change against the reference arm", mode: state.mode, estimates: base.length, studies: new Set(base.map((d) => d.study)).size,
+        median_pct: round1(median(base.map((d) => d.pct.v))), favour_ai: base.filter((d) => d.pct.v > 0).length,
+        by_task_type: meds.map((x) => ({ task_type: x.k, label: taskName(x.k), estimates: x.m, median_pct: round1(x.v) })),
+        rows: base.map((d) => rowOut(d, rid(d))),
+      } });
     }
   }
   const addTasksToggle = () => {

@@ -2,7 +2,7 @@
 // estimate on the percent scale at the date its paper appeared (or, switched, the month its study started), and each
 // year's median as a short line across that year. A date known only to the year sits mid-year, drawn hollow. The rows are
 // the percent strip's (the same mode and filters), so the two figures always show the same estimates.
-import { svgIn, widthOf, legend, countLine, pctText, describeEstimate, esc, findings, andList, median, lc } from "./shared.js";
+import { svgIn, widthOf, legend, countLine, pctText, describeEstimate, esc, findings, andList, median, lc, round1 } from "./shared.js";
 
 const d3 = window.d3;
 let basis = "published";          // "published" | "ran"
@@ -48,8 +48,11 @@ export function drawOverTime(root, rows, model, { tips, tables, classLabel }) {
     const o = [...xs].sort((a, b) => a.w.t - b.w.t), h = Math.floor(o.length / 2), early = o.slice(0, h), late = o.slice(h);
     return `for ${lc(classLabel(k))}, the earlier half of the estimates (${basis === "ran" ? "studies started" : "papers"} up to ${label(early[early.length - 1].w)}, ${early.length}) has a median of <b>${pctText(median(early.map((x) => x.d.pct.v)))}</b> and the later half (${late.length}) <b>${pctText(median(late.map((x) => x.d.pct.v)))}</b>`;
   });
+  const half = (xs) => { const o = [...xs].sort((a, b) => a.w.t - b.w.t), h = Math.floor(o.length / 2); return xs.length >= 6 ? { earlier_half: { up_to: label(o[h - 1].w), estimates: h, median_pct: round1(median(o.slice(0, h).map((x) => x.d.pct.v))) }, later_half: { from: label(o[h].w), estimates: o.length - h, median_pct: round1(median(o.slice(h).map((x) => x.d.pct.v))) } } : {}; };
   findings(root, halves.length ? `Ordered by when the ${basis === "ran" ? "study started" : "paper appeared"}: ${andList(halves)}. Few estimates per year, many from a handful of studies: read it as a description of the papers so far, not as a trend.`
-    : "Too few dated estimates under the current filter to compare earlier and later papers.");
+    : "Too few dated estimates under the current filter to compare earlier and later papers.",
+  { key: "effects.over_time", data: { basis: basis === "ran" ? "the month the study started" : "the date the paper appeared",
+    by_kind: kinds.map(([k, xs]) => ({ kind: k, label: classLabel(k), estimates: xs.length, studies: new Set(xs.map((x) => x.d.study)).size, by_year: byYear(xs).map(([y, o]) => ({ year: y, estimates: o.n, median_pct: round1(o.m) })), ...half(xs) })) } });
 
   const W = widthOf(body), cols = W >= 900 ? kinds.length : 1, gap = 22;
   const PW = Math.floor((W - gap * (cols - 1)) / cols), PH = 250, m = { l: 46, r: 10, t: 26, b: 30 };

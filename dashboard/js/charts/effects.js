@@ -1,5 +1,5 @@
 // effects.js — one dot per estimate, by outcome kind: a % panel and a standardised panel.
-import { svgIn, widthOf, hash01, legend, block, countLine, pctText, gText, describeEstimate, esc, optionLabel, findings, andList, median, lc } from "./shared.js";
+import { svgIn, widthOf, hash01, legend, block, countLine, pctText, gText, describeEstimate, esc, optionLabel, findings, andList, median, lc, ridOf, estId, round1, rowOut } from "./shared.js";
 import { pickHeadlines } from "../derive.js";
 import { drawForest } from "./forest.js";
 
@@ -117,9 +117,15 @@ export function drawEffects(roots, model, opts) {
     if (panel === "pct" && rs.length) {
       const short = state.mode === "main" ? "headline estimates" : state.mode === "estimates" ? "main-specification estimates" : "estimates";
       const byKind = namedKinds.slice(0, 3).map(([k, ds]) => `${pctText(median(ds.map((d) => d.pct.v)))} for ${lc(classLabel(k))} (${new Set(ds.map((d) => d.study)).size} studies)`);
+      const rid = ridOf(model);
       findings(root, `The AI arm did better in <b>${rs.filter((d) => d.pct.v > 0).length} of the ${rs.length}</b> ${short} on the percent scale, from ${new Set(rs.map((d) => d.study)).size} studies.`
         + (byKind.length ? ` By kind of outcome, the median change is ${andList(byKind)}.` : "")
-        + " These are medians of the estimates as the papers report them, not pooled effects; the pooled estimates follow below.");
+        + " These are medians of the estimates as the papers report them, not pooled effects; the pooled estimates follow below.",
+      { key: "effects.percent", data: {
+        mode: state.mode, what: short, estimates: rs.length, studies: new Set(rs.map((d) => d.study)).size, favour_ai: rs.filter((d) => d.pct.v > 0).length,
+        by_kind: namedKinds.map(([k, ds]) => ({ kind: k, label: classLabel(k), estimates: ds.length, studies: new Set(ds.map((d) => d.study)).size, median_pct: round1(median(ds.map((d) => d.pct.v))), favour_ai: ds.filter((d) => d.pct.v > 0).length })),
+        rows: rs.map((d) => rowOut(d, rid(d))),
+      } });
     }
     const skipped = rows.length - rs.length;
     countLine(root, `${rs.length} of ${rows.length} ${what} on this scale${skipped ? `; ${skipped} are in other units and appear on the paper cards` : ""}.`);
@@ -311,8 +317,13 @@ export function drawSubgroups(root, model, opts) {
     const listed = units.filter((u) => !drawable(u)).sort((a, b) => (order[a.verdict] - order[b.verdict]) || a.study.localeCompare(b.study));
     const nStu = new Set(units.map((u) => u.study)).size;
     const n = (v) => units.filter((u) => u.verdict === v).length;
+    const rid = ridOf(model);
     findings(root, `In <b>${n("equalizing")} of ${units.length}</b> comparisons from ${nStu} studies (one per study and kind of outcome), the lower-skilled or less experienced gained more from the AI; the higher-skilled or more experienced gained more in ${n("experts")}, and ${n("null")} show no clear difference${n("unclear") ? `; ${n("unclear")} cannot be compared, the two groups being reported in different units` : ""}. `
-      + "Most papers report each group's effect without testing the gap between them, so this counts directions, not significant differences.");
+      + "Most papers report each group's effect without testing the gap between them, so this counts directions, not significant differences.",
+    { key: "subgroups.skill", data: {
+      comparisons: units.length, studies: nStu, lower_skilled_gained_more: n("equalizing"), higher_skilled_gained_more: n("experts"), no_clear_difference: n("null"), not_comparable: n("unclear"),
+      units: units.map((u) => ({ id: estId(u.d, rid(u.d)), rid: rid(u.d), study: u.study, kind: u.kind, measure: u.measure, how: u.source === "paired" ? "both groups' effects" : "interaction or difference", groups: u.note, reported: u.detail, verdict: u.verdict })),
+    } });
     const verdictText = (v) => (v === "equalizing" ? "lower-skilled gained more" : v === "experts" ? "higher-skilled gained more" : v === "unclear" ? "not comparable (units differ)" : "no clear difference");
 
     if (bells.length) {
@@ -400,8 +411,13 @@ export function drawSubgroups(root, model, opts) {
 
     const multi = studyBlocks.filter((b) => b.roles.length >= 2);
     const same = multi.filter((b) => b.roles.every((r) => r.eff.v > 0) || b.roles.every((r) => r.eff.v < 0)).length;
+    const rid = ridOf(model);
     findings(root, `${occStudies} ${occStudies === 1 ? "study splits" : "studies split"} ${studyBlocks.length} outcomes by the participants' occupation or role. `
-      + (multi.length ? `Of the ${multi.length} outcomes with two or more roles, every role moved in the same direction in <b>${same}</b>; in ${multi.length - same} some roles gained while others did not.` : ""));
+      + (multi.length ? `Of the ${multi.length} outcomes with two or more roles, every role moved in the same direction in <b>${same}</b>; in ${multi.length - same} some roles gained while others did not.` : ""),
+    { key: "subgroups.occupation", data: {
+      studies: occStudies, outcomes_split_by_role: studyBlocks.length, outcomes_with_two_or_more_roles: multi.length, all_roles_same_direction: same,
+      blocks: studyBlocks.map((b) => ({ rid: rid(b.roles[0].d), study: b.study, measure: b.measure, roles: b.roles.map((r) => ({ role: r.role, id: estId(r.d, rid(r.d)), effect_as_reported: r.eff.text, v: round1(r.eff.v) })) })),
+    } });
     const totalRows = d3.sum(studyBlocks, (b) => b.roles.length);
     const W = Math.min(960, widthOf(body)), left = Math.min(280, Math.max(150, W * 0.32)), right = 130, top = 10, bottom = 34, rowH = 24, gap = 26;
     const H = top + bottom + totalRows * rowH + studyBlocks.length * gap;
@@ -449,11 +465,17 @@ export function drawSubgroups(root, model, opts) {
   // TAB 3: Other subgroup splits (percent scale)
   if (!otherRows.length) { body.innerHTML += `<p class="muted small">No other subgroup estimates on the percent scale under the current filter.</p>`; return; }
   {
-    const cats = d3.groups(otherRows, (d) => subCat(d, subgroups)).filter(([k]) => k !== "other")
-      .map(([k, ds]) => ({ k, s: new Set(ds.map((d) => d.study)).size, med: median(ds.map((d) => d.pct.v)) })).sort((a, b) => b.s - a.s).slice(0, 3);
+    const allCats = d3.groups(otherRows, (d) => subCat(d, subgroups)).map(([k, ds]) => ({ k, s: new Set(ds.map((d) => d.study)).size, n: ds.length, med: median(ds.map((d) => d.pct.v)) })).sort((a, b) => b.s - a.s);
+    const cats = allCats.filter((c) => c.k !== "other").slice(0, 3);
+    const rid = ridOf(model);
     findings(root, `${otherRows.filter((d) => d.pct.v > 0).length} of the ${otherRows.length} other subgroup estimates favour the AI arm, with a median of <b>${pctText(median(otherRows.map((d) => d.pct.v)))}</b>.`
       + (cats.length ? ` The most common splits are by ${andList(cats.map((c) => `${pretty(c.k).toLowerCase()} (${c.s} ${c.s === 1 ? "study" : "studies"}, median ${pctText(c.med)})`))}.` : "")
-      + " A median over subgroups pools different studies and outcomes; read it as a description, not an effect.");
+      + " A median over subgroups pools different studies and outcomes; read it as a description, not an effect.",
+    { key: "subgroups.other", data: {
+      estimates: otherRows.length, studies: otherStudies, favour_ai: otherRows.filter((d) => d.pct.v > 0).length, median_pct: round1(median(otherRows.map((d) => d.pct.v))),
+      by_split: allCats.map((c) => ({ split: c.k, label: pretty(c.k), studies: c.s, estimates: c.n, median_pct: round1(c.med) })),
+      rows: otherRows.map((d) => ({ ...rowOut(d, rid(d)), split: subCat(d, subgroups) })),
+    } });
   }
   const subBox = document.createElement("div");
   body.appendChild(subBox);

@@ -26,7 +26,7 @@ SEARCH_RESULTS = SEARCH / "results"
 SEARCH_MANUAL = SEARCH / "manual"
 
 SCREENING = ROOT / "screening"
-CRITERIA = SCREENING / "criteria.md"
+CRITERIA = Path(os.environ.get("SCREENING_CRITERIA") or SCREENING / "criteria.md")   # a scope variant (screening/scopes/<scope>/criteria.md) with SCREENING_DIR
 ABSTRACT = Path(os.environ.get("SCREENING_DIR") or SCREENING / "abstract")   # the batch-1 sample, labels, prompts, runs
 ABSTRACT_T1 = ABSTRACT / "T1"             # the prepared Work experiments results (+ archive/)
 ABSTRACT_T3 = ABSTRACT / "T3"             # the labour-market batch

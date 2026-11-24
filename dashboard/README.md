@@ -32,6 +32,17 @@ time" shows all papers per publication year, then one small panel per category w
    The pooled card folds its table and ends with a method fold that follows the estimator switch.
    Every figure opens with one paragraph of findings (`findings()` in charts/shared.js), computed from the rows it draws,
    so it follows the filters, the view switches and each new release; no model writes it.
+   Each of the three sections opens with a **model-written overview** (`js/synthesis.js` over `data/<release>/synthesis.json`,
+   24 Nov 2026): four to eight sentences, each with its citations as chips (a study opens its page, an estimate shows
+   its row's tooltip, a figure scrolls to it), a status line, and a fold with the changes since the previous release
+   sentence by sentence (unchanged / strengthened / weakened / reversed / new, with the two numbers), what changed in
+   the inputs, and the previous text. `scripts/analysis/section_summary.py` writes it: `--dump` opens the page headless
+   and reads `window.__sections` (every `findings()` call registers its paragraph and the numbers it drew, so the model's
+   input is the figures' own text and data in the default view), `--write` makes one call per section over those plus
+   the study summaries (`labeling/split/<rid>/summary.json`) and the previous version, checks every number and citation
+   in code (one retry, then the figures' paragraphs stand in), and stores `labeling/synthesis/<section>/<release>.json`;
+   `--bundle` copies the current records with the previous text into the release folder. `analysis.html?release=<folder>`
+   shows another release (the dump uses it for the previous one).
 4. Methods and status, the citation from `release.json`.
 
 `papers.html`: the index of studies — every study listed under each task type it covers, then
@@ -100,7 +111,9 @@ local dataset "dashboard pilot", creates a release, downloads it into `data/`, w
 `data/config.json`, `metalens.json` (the manifest Metalens reads to list an external dashboard)
 and the sidecar `data/<release>/studies.json` (the paper-level fields a release does not carry).
 Then, for the new release: `python3 -m scripts.analysis.meta`, `python3 -m scripts.extraction.subgroups`,
-`python3 -m scripts.dashboard.taxonomy_page` and `python3 -m scripts.dashboard.paper_pages`. Copy `pairwise.json`
+`python3 -m scripts.dashboard.taxonomy_page` and `python3 -m scripts.dashboard.paper_pages`; then the section
+overviews, `python3 -m scripts.analysis.section_summary --dump --write --bundle` (the previous release's overview is
+picked up as the version to diff against). Copy `pairwise.json`
 from the previous release rather than running `pairwise --fit`: the fit rebuilds the task cards from the current
 records, while the coders' pairs and the model's judgments belong to the cards as they were judged.
 
