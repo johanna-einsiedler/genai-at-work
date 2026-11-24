@@ -642,7 +642,7 @@ def _gate_note(c, short=False, line=False):
     k = f"{c['abs_gate']:,}"
     if short:
         return f" ({k} on the abstract's sample size)"
-    return (r"\\ " if line else "; ") + k + " on the sample size stated in the abstract (100 people or fewer in every run)"
+    return (r"\\ " if line else "; ") + k + " on the sample size stated in the abstract (200 people or fewer in every run)"
 
 
 def flow_counts():

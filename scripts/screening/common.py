@@ -48,13 +48,14 @@ ALL_CRITERIA = [c for t in TIERS for c in CRITERIA[t]]
 # extraction variable (sample population type), not a screening field.
 RECORDED = ["t1_n"]
 # The abstract-stage sample-size gate (the user, 24 Nov 2026): a record is excluded from T1 when every run reads a
-# sample of N_GATE_ABSTRACT people or fewer; a run that reads no number (-1) blocks the gate, and 100 rather than the
-# full-text rule's 200 leaves a margin for abstracts that name a sub-sample (the judge gives no certainty; the agreement
-# of the runs stands in for it). Checked against the 675 records the abstract stage kept: it would have dropped 231,
-# 214 of which were read in full and every one failed the full-text gate or was routed; none of the 122 included
-# papers. In force for records screened from N_GATE_SINCE on (evaluate.py applies it by the date of the runs), so the
-# pool screened in October 2026 keeps its record and its flow figure.
-N_GATE_ABSTRACT = 100
+# sample of N_GATE_ABSTRACT people or fewer, the full-text rule's threshold; a run that reads no number (-1) blocks the
+# gate (the judge gives no certainty; the agreement of the runs stands in for it). Checked against the 675 records the
+# abstract stage kept (scripts/screening/n_gate_check.py): it would have dropped 299, 279 of which were read in full and
+# 278 failed the full-text gate or were routed; one of the 122 included papers would have been lost, whose abstract
+# names the 124 students of its two main arms and whose full text analyses 246. In force for records screened from
+# N_GATE_SINCE on (evaluate.py applies it by the date of the runs), so the pool screened in October 2026 keeps its
+# record and its flow figure.
+N_GATE_ABSTRACT = 200
 N_GATE_SINCE = "2026-11-24"
 PARTICIPANTS = ["workers_professionals", "students", "online_or_crowd_participants",
                 "patients_or_consumers", "no_humans", "other", "unclear"]

@@ -272,11 +272,11 @@ def prefer_ids():
         from .evaluate import load_decisions, run_dir
         from .prompts import load_prompt
         for version, model, effort in SCREENERS:
-            d = run_dir(load_prompt(version), model, effort)
+            d = run_dir(load_prompt(version, check=False), model, effort)    # the prompt as applied; criteria.md may have moved on
             if d.exists():
                 for rid, dec in load_decisions(d).items():
                     out[rid] = max(out.get(rid, 0), 1 if dec["decision"]["excluded"] else 2)
-    except Exception as e:  # noqa: BLE001 - a missing prompt or store only weakens the preference
+    except (Exception, SystemExit) as e:  # noqa: BLE001 - a missing prompt or store (load_prompt exits) only weakens the preference
         print(f"   preference without screener decisions: {e}", file=sys.stderr)
     d = SCREEN / "decisions.jsonl"
     if d.exists():

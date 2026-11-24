@@ -6,12 +6,12 @@ over the full text (the sample-size gate first, then the other criteria). At eac
 humans read a random sample, and every automatic exclusion that a human could not confirm goes back in.
 
 Since 24 November 2026 the abstract stage also applies a sample-size gate in code (`common.abstract_n_gate`): a record
-whose five runs all read a sample of 100 people or fewer is excluded with the code `E17_small_sample`; a run that reads
-no number blocks the gate, and the margin below the full-text rule's 200 is for abstracts that name a sub-sample. The
-pool below was screened in October 2026 and keeps its record. Checked against it, the gate would have removed 231 of the
-675 kept records; 214 of them were read in full and every one failed the full-text gate or was routed, and none is an
-included paper. Where both stages state a number, abstract and full text fall on the same side of 200 in 96% of 400
-records.
+whose five runs all read a sample of 200 people or fewer is excluded with the code `E17_small_sample`; a run that reads
+no number blocks the gate. The pool below was screened in October 2026 and keeps its record. Checked against it
+(`scripts/screening/n_gate_check.py`), the gate would have removed 299 of the 675 kept records; 279 of them were read
+in full, 278 failed the full-text gate or were routed, and one is an included paper whose abstract names the 124
+students of its two main arms while the full text analyses 246. Where both stages state a number, abstract and full
+text fall on the same side of 200 in 96% of 400 records.
 
 ## The flow
 

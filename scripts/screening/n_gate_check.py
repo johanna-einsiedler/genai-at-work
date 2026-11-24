@@ -5,9 +5,9 @@ inclusion (the extracted records under labeling/split). The numbers quoted in sc
 
     python3 -m scripts.screening.n_gate_check [--cutoff 100]
 
-The user, 24 Nov 2026: the gate goes into the decision rule for records screened from that day on; this check is the
-record of why 100 people and unanimity across the runs (two included papers have an abstract that names a sub-sample
-of 200 or fewer, none one of 100 or fewer in every run).
+The user, 24 Nov 2026: the gate goes into the decision rule for records screened from that day on, at the full-text
+rule's 200 and with unanimity across the runs; this check is the record of the trade-off (the median rule would lose
+two included papers whose abstract names a sub-sample, the all-runs rule one, a cut at 100 none).
 """
 
 import argparse
@@ -67,9 +67,9 @@ def main() -> int:
 
     print("\n== rules over the kept records: what each drops, and the included papers it would have lost")
     for name, pred in [(f"median ≤ {a.cutoff}", lambda r: r["cat"] == "le"),
-                       (f"every run ≤ {a.cutoff}", lambda r: abstract_n_gate(r["runs"], a.cutoff)),
-                       (f"median ≤ {N_GATE_ABSTRACT}", lambda r: 0 <= r["med"] <= N_GATE_ABSTRACT),
-                       (f"every run ≤ {N_GATE_ABSTRACT} (the gate)", lambda r: abstract_n_gate(r["runs"]))]:
+                       (f"every run ≤ {a.cutoff}" + (" (the gate)" if a.cutoff == N_GATE_ABSTRACT else ""), lambda r: abstract_n_gate(r["runs"], a.cutoff)),
+                       ("median ≤ 100", lambda r: 0 <= r["med"] <= 100),
+                       ("every run ≤ 100", lambda r: abstract_n_gate(r["runs"], 100))]:
         drop = [r for r in rows if pred(r)]
         read = [r for r in drop if r["in_ft"]]
         print(f"  {name:32} drops {len(drop):4} | read at full text {len(read):4}, of which failed the gate or routed "

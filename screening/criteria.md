@@ -90,7 +90,7 @@ support agents resolve per hour is T1.
    several studies meets it when at least one study does.
 5. **Sample size.** Report the analytic sample of human participants if the abstract
    states it (−1 if not stated). The sample-size rules are applied in code, not by you: at the
-   abstract, a record whose every run reads 100 people or fewer is excluded (`E17_small_sample`,
+   abstract, a record whose every run reads 200 people or fewer is excluded (`E17_small_sample`,
    in force for records screened from 24 November 2026); at full text, more than 200 people in
    one study. The number is always people, never teams, firms, repositories or
    observations: for a team or firm unit, the people those units contain (the lower bound
@@ -179,7 +179,7 @@ two languages is judged from its English part.
 | `E16_not_per_person_or_team` | work outcome reported only per recipient (patient, customer, encounter) or per community, occupation, industry, market or country — route to T3 if it fits |
 | `E4_no_empirics` | review, meta-analysis, theory, commentary, protocol without results |
 | `E13_no_comparison_design` | empirical but not experimental or quasi-experimental (survey, qualitative, descriptive) — route to T2/T3 if it fits |
-| `E17_small_sample` | applied in code, not by the judge: the abstract states a sample of 100 people or fewer in every run (records screened from 24 November 2026; the full-text gate keeps the rule of more than 200) |
+| `E17_small_sample` | applied in code, not by the judge: the abstract states a sample of 200 people or fewer in every run (records screened from 24 November 2026; a run that reads no number blocks the exclusion) |
 | `E14_no_measure` | T2 only: discusses exposure or automation without constructing or applying a measure |
 | `E15_not_labour_outcome` | T3 only: AI and data, but the outcome is not a labour-market quantity |
 | `none` | no exclusion (T1 candidate, or routed to T2/T3) |
