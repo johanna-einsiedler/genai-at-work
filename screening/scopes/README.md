@@ -31,15 +31,25 @@ main `screening/criteria.md` is used and the prompt check would refuse a scope p
 
 ## The full runs (25 Nov 2026)
 
-Both scopes over the 2,526 candidates, as a triage: one run each, then four further runs on the records the first run did not
-exclude, so that every record that goes forward has five runs. The abstract-stage sample-size gate applies (runs from
-25 Nov 2026). S3 ran with prompt s3v1: criterion 1 no longer admits material the AI produced for learners who never used it.
+Both scopes over the 2,526 candidates, five runs on every record, decided by the main screening's rule: each criterion is
+"true" or "false" only when all five runs agree, and a record is excluded when a criterion is "false" in all five. The
+abstract-stage sample-size gate applies (every run states 200 people or fewer; runs from 25 Nov 2026). S3 ran with prompt
+s3v1: criterion 1 no longer admits material the AI produced for learners who never used it.
 
-| scope | prompt | excluded by the one run | of which by the sample-size gate | kept after five runs | all four criteria met | to full text | spend |
+| scope | prompt | excluded | of which by the sample-size gate | kept | all four criteria met | to full text | spend |
 |---|---|---:|---:|---:|---:|---:|---:|
-| S2 AI alone vs humans | s2v0 | 2,383 | 34 | 143 | 107 | 36 | $40.81 |
-| S3 learning outcomes | s3v1 | 2,373 | 458 | 153 | 49 | 104 | $41.95 |
+| S2 AI alone vs humans | s2v0 | 2,350 | 35 | 176 | 109 | 67 | $160.44 |
+| S3 learning outcomes | s3v1 | 2,350 | 481 | 176 | 50 | 126 | $165.17 |
 
-The decisions are in each scope's `decisions.jsonl` and `queues/`; `survivors_run1.txt` lists the records the first run kept.
-A single run excludes on one "false", where the main pipeline needs five, so the triage is stricter than the main screening:
-an exclusion audit of a random sample of each scope's exclusions is the check before either scope enters the review.
+The equal totals are a coincidence: the two scopes keep different records (5 in both).
+
+The runs went in two steps. First a triage: one run on every record, then four further runs on the records it kept
+(`survivors_run1.txt`); that excluded 2,383 (S2) and 2,373 (S3) on a single "false" and cost $40.81 and $41.95. Then the
+four further runs on the records the triage had excluded ($119.63 and $123.59). Five runs keep 33 (S2) and 23 (S3) of
+the triage's exclusions, 1.4% and 1.0%: 2 and 1 meet all four criteria, the rest go to full text. Most of them are close
+calls: of S2's 33, 14 had a "false" in four of the five runs and 4 in all five (on different criteria); of S3's 23, 9 and
+1. Two in each scope had been excluded by the gate on the first run's size alone. One run in each scope failed (one record
+with four runs).
+
+The decisions are in each scope's `decisions.jsonl` and `queues/`. As for the main screening, an exclusion audit of a
+random sample of each scope's exclusions is the check before either scope enters the review.
