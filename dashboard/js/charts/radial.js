@@ -5,10 +5,9 @@ import { pickHeadlines } from "../derive.js";
 
 const d3 = window.d3;
 const RINGS = [-20, 0, 20, 50, 100];
-let outcomesExpanded = false;
 let tasksExpanded = false;
 let scaleMode = "all"; // "all" (direction across all studies) | "pct" (percent-change studies only)
-let chartView = "bar"; // "bar" (default) | "radial" — applies when scaleMode === "pct"
+const chartView = "bar"; // the concentric plot is gone (the user, 25 Nov 2026)
 let countMode = "estimates"; // "estimates" | "studies": one unit per study × task type, by the direction of all its estimates (the user, 25 Nov 2026)
 
 // the study × task-type units of the "count studies once" view: a unit is improved when every tested estimate is significantly
@@ -181,7 +180,7 @@ export function drawRadial(root, model, opts) {
 
   const isBar = chartView === "bar";
   const caption = isAll
-    ? `All ${kindLabel.toLowerCase()} estimates (including Likert/rating scales and regression coefficients), classified by direction and statistical significance at p < 0.05. Switch to “Percent change (%)” to filter to studies on a ratio/percent scale.`
+    ? `All ${kindLabel.toLowerCase()} estimates (including Likert/rating scales and regression coefficients), classified by direction and statistical significance at p < 0.05. “Percent-change studies only” keeps the studies whose estimates can be read as a percent change.`
     : (isBar
       ? (isTime
         ? "Main time estimates on a percent/ratio scale, as the share of time saved against the reference arm (right of 0% = more time saved; left of 0% = the AI arm took longer). The bar is the task type's median over its headline estimates; large dots are headline estimates, small dots are other time outcomes."
@@ -192,36 +191,25 @@ export function drawRadial(root, model, opts) {
 
   const body = block(root, `${kindLabel}, by task type`, caption);
 
-  // Outcome kind selector (top 5 by distinct studies + "Other outcomes" toggle)
+  // two labelled rows, set apart (the user, 25 Nov 2026): which outcome (the five kinds with the most studies; no "other outcomes"),
+  // then which studies and how they are counted (no concentric plot)
   if (onOutcome) {
-    const hasMore = kinds.length > 5;
-    const shownKinds = (!hasMore || outcomesExpanded) ? kinds : kinds.slice(0, 5);
-    const ctl = document.createElement("div"); ctl.className = "controls";
+    const row = document.createElement("div"); row.className = "ctlrow";
     const btnLabel = (k) => (k === "productivity_time" ? "Time saved" : labelOf(tables.results, "finding_type", k));
-    ctl.innerHTML = shownKinds.map(([k, ns]) => `<button class="seg${k === kind ? " on" : ""}" data-kind="${esc(k)}">${esc(btnLabel(k))} (${ns} ${ns === 1 ? "study" : "studies"})</button>`).join("");
-    ctl.querySelectorAll("button").forEach((b) => b.addEventListener("click", () => onOutcome(b.dataset.kind)));
-    if (hasMore) {
-      const more = document.createElement("button"); more.className = "seg"; more.type = "button";
-      more.textContent = outcomesExpanded ? "Fewer outcomes" : "Other outcomes";
-      more.addEventListener("click", () => { outcomesExpanded = !outcomesExpanded; drawRadial(root, model, opts); });
-      ctl.appendChild(more);
-    }
-    body.appendChild(ctl);
+    row.innerHTML = `<span class="ctllab">Outcome</span><div class="controls">` + kinds.filter(([k]) => k !== "other").slice(0, 5)
+      .map(([k, ns]) => `<button class="seg${k === kind ? " on" : ""}" data-kind="${esc(k)}">${esc(btnLabel(k))} (${ns} ${ns === 1 ? "study" : "studies"})</button>`).join("") + `</div>`;
+    row.querySelectorAll("button").forEach((b) => b.addEventListener("click", () => onOutcome(b.dataset.kind)));
+    body.appendChild(row);
   }
-
-  // Scale filter (All studies vs Percent-change studies) + chart view toggle when in % mode
-  const viewCtl = document.createElement("div"); viewCtl.className = "controls";
-  viewCtl.innerHTML =
-    `<button class="seg${isAll ? " on" : ""}" type="button" data-scale="all">All studies (${allScaleStudies})</button>`
-    + `<button class="seg${!isAll ? " on" : ""}" type="button" data-scale="pct">Percent-change studies only (${pctScaleStudies})</button>`
-    + (!isAll
-      ? `<span style="width:12px"></span><button class="seg${isBar ? " on" : ""}" type="button" data-view="bar">Bar chart</button><button class="seg${!isBar ? " on" : ""}" type="button" data-view="radial">Concentric plot</button>`
-      : `<span style="width:12px"></span><button class="seg${!byStudy ? " on" : ""}" type="button" data-count="estimates">Count estimates</button><button class="seg${byStudy ? " on" : ""}" type="button" data-count="studies">Count each study once</button>`);
-  viewCtl.querySelectorAll("button[data-scale]").forEach((b) => b.addEventListener("click", () => { scaleMode = b.dataset.scale; drawRadial(root, model, opts); }));
-  viewCtl.querySelectorAll("button[data-view]").forEach((b) => b.addEventListener("click", () => { chartView = b.dataset.view; drawRadial(root, model, opts); }));
-  viewCtl.querySelectorAll("button[data-count]").forEach((b) => b.addEventListener("click", () => { countMode = b.dataset.count; drawRadial(root, model, opts); }));
-  if (byStudy) { const note = document.createElement("p"); note.className = "muted small"; note.textContent = "Each study counts once per task type: improved when every tested estimate is significantly better, worse when every one is significantly worse, no clear effect when none is significant, mixed when they point both ways; a study without any test counts as no test. A study with many estimates no longer outweighs one with few."; body.appendChild(note); }
-  body.appendChild(viewCtl);
+  const viewRow = document.createElement("div"); viewRow.className = "ctlrow";
+  viewRow.innerHTML = `<span class="ctllab">Studies</span><div class="controls">`
+    + `<button class="seg${isAll ? " on" : ""}" type="button" data-scale="all">All studies (${allScaleStudies})</button>`
+    + `<button class="seg${!isAll ? " on" : ""}" type="button" data-scale="pct">Percent-change studies only (${pctScaleStudies})</button></div>`
+    + (isAll ? `<span class="ctllab">Count</span><div class="controls"><button class="seg${!byStudy ? " on" : ""}" type="button" data-count="estimates">Each estimate</button><button class="seg${byStudy ? " on" : ""}" type="button" data-count="studies">Each study once</button></div>` : "");
+  viewRow.querySelectorAll("button[data-scale]").forEach((b) => b.addEventListener("click", () => { scaleMode = b.dataset.scale; drawRadial(root, model, opts); }));
+  viewRow.querySelectorAll("button[data-count]").forEach((b) => b.addEventListener("click", () => { countMode = b.dataset.count; drawRadial(root, model, opts); }));
+  body.appendChild(viewRow);
+  if (byStudy) { const note = document.createElement("p"); note.className = "muted small"; note.textContent = "Each study counts once per task type: better when every tested estimate is significantly better, worse when every one is significantly worse, no clear effect when none is significant, mixed when they point both ways. A study with many estimates no longer outweighs one with few."; body.appendChild(note); }
 
   if (!rows.length) { body.innerHTML += `<p class="muted small">No estimates of this kind under the current filter.</p>`; return; }
 

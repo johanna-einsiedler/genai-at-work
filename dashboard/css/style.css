@@ -472,12 +472,28 @@ select.seg { font: 13px var(--sans); padding: 6px 10px; border: 1px solid var(--
 /* the pinned evidence panel (the user, 25 Nov 2026): fixed at the left of a wide screen, level with the reader, the page moving over
    while it is open; on a phone it sits in the flow right under the figure that was clicked (main.js moves it there) */
 .side:empty { display: none; }
-@media (min-width: 901px) {
-  .side { position: fixed; left: 16px; top: 76px; width: 320px; max-height: calc(100vh - 92px); overflow: auto; z-index: 40; }
-  .side .ml-panel { margin-top: 0; box-shadow: 0 8px 24px rgba(0,0,0,.16); }
+/* light grey, black text, its right edge 14px left of the content's left border (the user, 25 Nov 2026) */
+.side .ml-panel { background: #f1f3f4; color: var(--ink); border: 1px solid var(--line); box-shadow: 0 6px 18px rgba(0,0,0,.08); }
+.side .ml-panel a { color: var(--blue-text); }
+.side .ml-panel .ml-where, .side .ml-panel .ml-hint { color: var(--muted); opacity: 1; }
+@media (min-width: 1800px) {
+  .side { position: fixed; top: 76px; width: 320px; left: calc((100vw - var(--w)) / 2 - 318px); max-height: calc(100vh - 92px); overflow: auto; z-index: 40; }
+  .side .ml-panel { margin-top: 0; }
 }
-@media (min-width: 901px) and (max-width: 1799px) { body.side-open { padding-left: 352px; } body.side-open .wrap { max-width: calc(var(--w) - 0px); } }
+@media (min-width: 901px) and (max-width: 1799px) {
+  .side { position: fixed; top: 76px; width: 320px; left: 34px; max-height: calc(100vh - 92px); overflow: auto; z-index: 40; }
+  .side .ml-panel { margin-top: 0; }
+  body.side-open main section > .wrap { margin-left: 352px; margin-right: auto; }
+}
 @media (max-width: 900px) { .side { position: static; margin: 8px 0 16px; } }
+/* labelled control rows, set apart; the comparison of two groups in its own box */
+.ctlrow { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; padding: 8px 0; border-top: 1px solid var(--line-soft); }
+.ctlrow:first-of-type { border-top: none; }
+.ctlrow .controls { margin: 0; }
+.ctllab { font: 600 11.5px var(--sans); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); min-width: 72px; }
+.splitbox { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin: 10px 0 4px; padding: 12px 14px; background: var(--surface-2); border: 1px solid var(--line); border-radius: 10px; }
+.splitbox label { display: grid; gap: 2px; flex: 1 1 320px; min-width: 0; }
+.splitbox select { flex: 0 1 auto; }
 .gchip { display: inline-block; padding: 0 6px; border-radius: 4px; color: var(--ink); white-space: nowrap; }
 /* the overview card's difference to the last release, shown on demand (the user, 25 Nov 2026) */
 .synth .was { display: none; font: 12px/1.4 var(--sans); padding: 0 5px; margin-left: 3px; border-radius: 4px; vertical-align: 1px; }

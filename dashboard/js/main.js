@@ -37,8 +37,9 @@ async function main() {
   };
   const tipsOv = createTips({ release, panel: "#ov-panel" }), tipsFx = createTips({ release, panel: "#fx-panel" }), tipsSub = createTips({ release, panel: "#sub-panel" });
   const controls = $("#fx-controls");
-  controls.innerHTML = `<button class="seg on" data-mode="main">headline estimate (one per outcome kind, task and arm pair)</button><button class="seg" data-mode="estimates">all estimates</button><button class="seg" data-mode="all">incl. subgroup and robustness estimates</button>`;
-  controls.querySelectorAll("button").forEach((b) => b.addEventListener("click", () => { state.mode = b.dataset.mode; controls.querySelectorAll("button").forEach((x) => x.classList.toggle("on", x === b)); redraw(); }));
+  // which estimates (the subgroup-and-robustness option is gone, the user, 25 Nov 2026), and, set apart, the comparison of two groups
+  controls.innerHTML = `<div class="ctlrow"><span class="ctllab">Estimates</span><div class="controls"><button class="seg on" data-mode="main">headline estimate (one per outcome kind, task and arm pair)</button><button class="seg" data-mode="estimates">all main-specification estimates</button></div></div>`;
+  controls.querySelectorAll("button[data-mode]").forEach((b) => b.addEventListener("click", () => { state.mode = b.dataset.mode; controls.querySelectorAll("button[data-mode]").forEach((x) => x.classList.toggle("on", x === b)); redraw(); }));
   // split the effects by two groups of arms (the user, 25 Nov 2026): the direction and over-time figures draw the first group in a dark
   // shade and the second in a light one, the percent strip gets one panel per group; arms in neither group leave the split view
   const SPLITS = {
@@ -48,10 +49,12 @@ async function main() {
     sample_population_type: { label: "who did the task", a: ["professionals", (v) => /^professionals/.test(v)], b: ["students, crowd and public", (v) => ["students", "crowdworkers_online_panel", "general_population"].includes(v)] },
     ai_role: { label: "AI role", a: ["open-ended assistance", (v) => v === "open_ended_assistance"], b: ["other AI roles", (v) => !!v && !["open_ended_assistance", "none", "ai_only"].includes(v)] },
   };
-  const splitSel = document.createElement("select"); splitSel.id = "fx-split"; splitSel.className = "seg"; splitSel.setAttribute("aria-label", "split the figures by");
-  splitSel.innerHTML = `<option value="">no split</option>` + Object.entries(SPLITS).map(([f, sp]) => `<option value="${esc(f)}">split: ${esc(sp.a[0])} vs ${esc(sp.b[0])}</option>`).join("");
+  const splitBox = document.createElement("div"); splitBox.className = "splitbox";
+  splitBox.innerHTML = `<label for="fx-split"><b>Compare two groups</b><span class="muted small">Split every figure of this section by who did the work, what the AI did or how the study was run: the first group is drawn in the dark shade, the second in the light one.</span></label>`
+    + `<select id="fx-split" class="seg"><option value="">no comparison</option>` + Object.entries(SPLITS).map(([f, sp]) => `<option value="${esc(f)}">${esc(sp.a[0])} vs ${esc(sp.b[0])}</option>`).join("") + `</select>`;
+  const splitSel = splitBox.querySelector("select");
   splitSel.addEventListener("change", () => { state.split = splitSel.value; redraw(); });
-  controls.appendChild(splitSel);
+  controls.appendChild(splitBox);
   const splitNow = () => {
     const f = state.split, sp = f && SPLITS[f];
     if (!sp) return null;

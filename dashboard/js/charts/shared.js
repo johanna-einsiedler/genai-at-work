@@ -45,19 +45,10 @@ export function findings(root, html, reg) {
   const h = root.querySelector(":scope > h3");
   // the paragraph sits under the section's heading, with the lead, one per figure, replaced when the figure redraws
   // (the user, 25 Nov 2026); a facet of a split keeps its paragraph in its own block
-  const sec = root.closest ? root.closest("section") : null, lead = sec && sec.querySelector(".lead");
-  const key = root.id || (reg && reg.key) || "";
-  if (sec && sec.dataset.findings === "none") {
-    // a section whose overview card already says it (the user, 25 Nov 2026): the paragraph is registered for the overview, not shown
-  } else if (lead && key && !(root.closest && root.closest(".facet-body"))) {
-    let top = sec.querySelector(".findings-top");
-    if (!top) { top = document.createElement("div"); top.className = "findings-top"; lead.after(top); }
-    p.dataset.key = key;
-    const title = h ? h.textContent.trim() : "";
-    if (root.id && title) p.innerHTML = `<a class="figref" href="#${esc(root.id)}">${esc(title)}</a> ${html}`;
-    const prev = [...top.children].find((x) => x.dataset.key === key);
-    if (prev) prev.replaceWith(p); else top.appendChild(p);
-  } else if (h) h.after(p); else root.prepend(p);
+  // the paragraph sits under the figure's own title, above its explanation (the user, 25 Nov 2026); a section whose overview card
+  // already says it shows none (it is registered for the overview all the same)
+  const sec = root.closest ? root.closest("section") : null;
+  if (!(sec && sec.dataset.findings === "none")) { if (h) h.after(p); else root.prepend(p); }
   if (reg && reg.key) { const t = document.createElement("p"); t.innerHTML = html; register(reg.key, t.textContent.replace(/\s+/g, " ").trim(), reg.data, root); }
   return p;
 }

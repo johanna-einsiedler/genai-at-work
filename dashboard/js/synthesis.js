@@ -72,7 +72,8 @@ export async function drawSynthesis(ctx, { tips }) {
       });
       return out + esc(text.slice(at));
     };
-    const body = rec.sentences.map((s, i) => `<span class="s">${annotate(s.text, chg.get(i + 1))}</span>${(s.cites || []).map(chip).join("")}`).join(" ");
+    // the citation chips are not drawn under the text (the user, 25 Nov 2026): the sentences stand alone
+    const body = rec.sentences.map((s, i) => `<span class="s">${annotate(s.text, chg.get(i + 1))}</span>`).join(" ");
     const written = rec.written_at ? day(rec.written_at) : "";
     const status = rec.status === "fallback"
       ? "The model's draft failed the number or citation checks twice, so the figures' own paragraphs stand in."

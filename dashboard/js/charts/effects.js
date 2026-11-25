@@ -80,7 +80,7 @@ export function drawEffects(roots, model, opts) {
   const pctRows = rows.filter((d) => d.pct), gRows = rows.filter((d) => d.g);
   const rawKey = (d) => d.findingType || d.outcomeClass || "other";
   const OTHER_OUT = "__other_outcomes__";
-  for (const [root, panel, rs, title, caption, axisTitle] of [
+  for (let [root, panel, rs, title, caption, axisTitle] of [
     [roots.pct, "pct", pctRows, "Change against the reference arm, in percent", "Reported percent changes, mean differences divided by the reference arm's mean, and ratios. The axis is compressed beyond ±20%.", "% change vs the reference arm →"],
     [roots.g, "g", gRows, "Standardised differences", "Reported standardised differences and Hedges' g where both arms' mean, SD and n are printed.", "standardised difference (SD) →"],
   ]) {
@@ -95,22 +95,14 @@ export function drawEffects(roots, model, opts) {
     const namedKinds = rankedKinds.filter(([k]) => k !== "other");
     const canCollapse = namedKinds.length > 5;
     const top5Set = new Set(namedKinds.slice(0, 5).map(([k]) => k));
-    const yKey = (canCollapse && !effectsExpanded)
-      ? (d) => { const k = rawKey(d); return top5Set.has(k) ? k : OTHER_OUT; }
-      : rawKey;
-    const yLabel = (k) => (k === OTHER_OUT || k === "other" ? "Other" : classLabel(k));
+    // the five kinds with the most studies only; no "other outcomes" row or toggle (the user, 25 Nov 2026)
+    const yKey = rawKey;
+    const yLabel = (k) => classLabel(k);
+    rs = rs.filter((d) => top5Set.has(rawKey(d)));
 
     if (panel === "pct" && state.mode === "main" && rs.length <= 160)
       drawForest(root, rs, { yKey, yLabel, colour, tips, tables, title, caption: "One row per main estimate, grouped by the kind of outcome and, within it, by study (the shaded bands; the study's name on hover); the line is the confidence interval where the paper reports one. " + caption, axisTitle });
     else drawPanel(root, rs, panel, { yKey, yLabel, colour, tips, tables, title, caption, axisTitle });
-    if (canCollapse) {
-      const ctl = document.createElement("div"); ctl.className = "controls"; ctl.style.marginTop = "10px"; ctl.style.marginBottom = "4px";
-      const btn = document.createElement("button"); btn.className = "seg"; btn.type = "button";
-      btn.textContent = effectsExpanded ? "Show fewer outcomes" : "Show more outcomes";
-      btn.addEventListener("click", () => { effectsExpanded = !effectsExpanded; drawEffects(roots, model, opts); });
-      ctl.appendChild(btn);
-      root.appendChild(ctl);
-    }
     const items = colour.keys.map((k) => ({ label: k === "other" ? `other (${colour.folded.map(classLabelTask).join(", ")})` : (classLabelTask(k) || k), colour: colour.of(k), round: true }));
     if (state.mode !== "main") items.push({ label: "the papers' main specification (large) · supporting, robustness or subgroup (small)", colour: "var(--grey)", round: true });
     legend(root, items);
