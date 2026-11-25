@@ -6,7 +6,7 @@ import { loadAll, statusLine } from "./load.js";
 import { colourScale } from "./charts/shared.js";
 import { drawEffects, drawSubgroups } from "./charts/effects.js";
 import { drawOverTime } from "./charts/over-time.js";
-import { drawRadial } from "./charts/radial.js";
+import { drawRadial, drawOtherComparisons } from "./charts/radial.js";
 import { drawMatrix, drawBars, FIELDS } from "./charts/coverage.js";
 import { drawPooled } from "./charts/pooled.js";
 import { drawSynthesis } from "./synthesis.js";
@@ -91,10 +91,14 @@ async function main() {
     drawMatrix(document.createElement("div"), model, { tips: tipsOv, tables, labelOf });
     drawBars($("#bars"), model, { tables, labelOf, state, view, onToggle: toggle });
     const sp = splitNow();
-    drawRadial($("#fx-radial"), model, { tips: tipsFx, tables, colour, labelOf, state, split: sp, onOutcome: (k) => { state.outcome = k; redraw(); } });
-    facet($("#fx-pct"), model, (el, m) => drawEffects({ pct: el, g: null }, m, { tips: tipsFx, tables, colour, classLabel, state }));
-    drawOverTime($("#fx-time"), model, { tips: tipsFx, tables, classLabel, labelOf, split: sp, state });
-    drawSubgroups($("#sub"), model, { tips: tipsSub, tables, colour, state, subgroups });
+    // the effects and who-benefits figures: AI against no AI only (the user, 25 Nov 2026); the other comparisons get their own figure
+    const core = { ...model, rows: model.rows.filter((d) => d.role === "reference" || d.aiVsNoAi) };
+    const rest = { ...model, rows: model.rows.filter((d) => d.role === "reference" || !d.aiVsNoAi) };
+    drawRadial($("#fx-radial"), core, { tips: tipsFx, tables, colour, labelOf, state, split: sp, onOutcome: (k) => { state.outcome = k; redraw(); } });
+    drawOtherComparisons($("#fx-other"), rest, { tips: tipsFx, tables, labelOf, state, split: sp });
+    facet($("#fx-pct"), core, (el, m) => drawEffects({ pct: el, g: null }, m, { tips: tipsFx, tables, colour, classLabel, state }));
+    drawOverTime($("#fx-time"), core, { tips: tipsFx, tables, classLabel, labelOf, split: sp, state });
+    drawSubgroups($("#sub"), core, { tips: tipsSub, tables, colour, state, subgroups });
   }
   // the pinned evidence panel (the user, 25 Nov 2026): on a wide screen at the left, level with the reader, the page moving over while
   // it is open; on a phone right under the figure that was clicked

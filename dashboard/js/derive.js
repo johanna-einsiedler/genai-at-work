@@ -86,7 +86,12 @@ export function buildModel(release, tables, studies) {
     const lo = num(r.get("ci_low")), hi = num(r.get("ci_high"));
     const mean = num(r.get("mean")), sd = num(r.get("sd")), n = num(r.get("n"));
     const refMean = ref ? num(ref.get("mean")) : null, refSd = ref ? num(ref.get("sd")) : null, refN = ref ? num(ref.get("n")) : null;
-    const d = { row: r, i: r.i, paper: r.paper, rec: r.rec, role, arm, vs, ref, direction, effType,
+    // AI against no AI (the user, 25 Nov 2026; scripts/dashboard/check.py is_ai_vs_no_ai): the contrast ai_vs_no_ai or pre_vs_post,
+    // or an interaction whose reference arm is a no-AI arm; the effects and who-benefits figures draw only these rows
+    const contrast = code(r.get("contrast_type"));
+    const aiVsNoAi = role !== "reference" && (contrast === "ai_vs_no_ai" || contrast === "pre_vs_post"
+      || (contrast === "interaction" && !!vs && ["no_ai_concurrent", "no_ai_prior", "no_ai_after", "placebo_tool"].includes(code(vs.get("control_type")))));
+    const d = { row: r, i: r.i, paper: r.paper, rec: r.rec, role, arm, vs, ref, direction, effType, contrast, aiVsNoAi,
       isMain: r.get("is_main") === true, status: r.get("_status") || "unverified",
       study: r.get("_study"), title: r.get("_title"), task: r.get("task_id"), taskName: r.get("task_name"), taskLabel: code(r.get("task_label")),
       outcomeClass: code(r.get("outcome_class")), findingType: code(r.get("finding_type")), measure: str(r.get("measure")), unit: str(r.get("measure_unit")),

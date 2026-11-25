@@ -51,6 +51,25 @@ def ai_alone_keys(folder):
             if code(a["get"]("sample_population_type")) == "ai_alone" or code(a["get"]("control_type")) == "ai_alone"}
 
 
+# The analysis compares people working with the AI against people working without it (the user, 25 Nov 2026): a contrast row
+# enters the effects figures and the pooled models when it is AI against no AI (contrast ai_vs_no_ai, or pre_vs_post: the same
+# people before they had the AI), or an interaction whose reference arm is a no-AI arm. The others (one AI version against
+# another, AI against AI, dose, users against non-users without assignment, a benchmark) go to their own figure. js/derive.js aiVsNoAi.
+NO_AI = {"no_ai_concurrent", "no_ai_prior", "no_ai_after", "placebo_tool"}
+AI_VS_NO_AI = {"ai_vs_no_ai", "pre_vs_post"}
+
+
+def no_ai_arms(folder):
+    """{(record, arm_id)} of the arms whose control type is a no-AI one."""
+    _, arms = table(folder, "arms")
+    return {(a["rec"], a["get"]("arm_id")) for a in arms if code(a["get"]("control_type")) in NO_AI}
+
+
+def is_ai_vs_no_ai(r, no_ai):
+    ct = code(r["get"]("contrast_type"))
+    return ct in AI_VS_NO_AI or (ct == "interaction" and (r["rec"], r["get"]("vs_arm")) in no_ai)
+
+
 def role_of(r):
     if r["get"]("vs_arm") in (None, ""):
         return "reference"
