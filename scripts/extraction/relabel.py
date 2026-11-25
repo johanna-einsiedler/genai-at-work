@@ -114,7 +114,15 @@ def relabel_paper(rid, v, client, model=MODEL):
             continue
         key = hashlib.sha256(json.dumps([v["field"], T.schema_hash(), texts], sort_keys=True).encode()).hexdigest()[:12]
         user = "\n\n".join(f"## {f}\n\n{t}" for f, t in texts.items())
-        ans = cached_call(cache, client, f"relabel:{v['field']}:{key}", system_text(v), user, SCHEMA, model=model, max_tokens=2000)
+        if v["level"] == "arm" and value_of(d.get("is_baseline")) is True and v["field"] in ("ai_role", "ai_use_required"):
+            continue                                              # a no-AI reference arm keeps none / null; nothing to classify
+        try:
+            ans = cached_call(cache, client, f"relabel:{v['field']}:{key}", system_text(v), user, SCHEMA, model=model, max_tokens=2000)
+        except Exception:                                         # noqa: BLE001 — a truncated or malformed answer: one retry with room, then the cell keeps its value
+            try:
+                ans = cached_call(cache, client, f"relabel:{v['field']}:{key}:retry", system_text(v), user, SCHEMA, model=model, max_tokens=8000)
+            except Exception:                                     # noqa: BLE001
+                continue
         val = ans.get("value")
         if val not in {o["code"] for o in v["options"]}:
             val = "other" if v["open"] else None                 # a closed field takes no term of its own: null when no code fits

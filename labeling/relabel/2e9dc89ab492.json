@@ -1,0 +1,80 @@
+{
+ "record_id": "2e9dc89ab492",
+ "fields": {
+  "ai_role": {
+   "schema_hash": "30570938e6",
+   "at": "2026-11-25T05:39:10",
+   "cells": [
+    {
+     "path": "tasks[0].arms[1]",
+     "value": "open_ended_assistance",
+     "proposed": null,
+     "reason": "The AI provides autocomplete suggestions as the person works, functioning like an in-editor coding assistant or writing assistant.",
+     "model_value": "other"
+    },
+    {
+     "path": "tasks[0].arms[2]",
+     "value": "human_review",
+     "proposed": null,
+     "reason": "The AI generates the initial draft and the human subsequently reviews, edits, and approves the output.",
+     "model_value": "human_review"
+    },
+    {
+     "path": "tasks[0].arms[3]",
+     "value": "human_review",
+     "proposed": null,
+     "reason": "The AI generates the output and the human reviews it, with minimal editing, fitting the human review category.",
+     "model_value": "human_review"
+    },
+    {
+     "path": "tasks[0].arms[4]",
+     "value": "other",
+     "proposed": "adaptive assistance",
+     "reason": "The AI provides assistance that adapts to real-time skill signals, which does not clearly map to on-demand open-ended assistance, AI drafting, or AI review.",
+     "model_value": "other"
+    }
+   ]
+  },
+  "ai_use_required": {
+   "schema_hash": "30570938e6",
+   "at": "2026-11-25T05:17:28",
+   "cells": [
+    {
+     "path": "tasks[0].arms[0]",
+     "value": null,
+     "proposed": null,
+     "reason": "The description explicitly states that no AI tools were available, indicating this is a no-AI reference arm.",
+     "model_value": null
+    },
+    {
+     "path": "tasks[0].arms[1]",
+     "value": null,
+     "proposed": null,
+     "reason": "The arm explicitly excludes generative AI output, indicating it is a no-AI reference arm.",
+     "model_value": null
+    },
+    {
+     "path": "tasks[0].arms[2]",
+     "value": "required",
+     "proposed": null,
+     "reason": "The description states that the AI drafts and the human reviews it, indicating that the AI's role is built directly into the task workflow.",
+     "model_value": null
+    },
+    {
+     "path": "tasks[0].arms[3]",
+     "value": "required",
+     "proposed": null,
+     "reason": "The description indicates that the AI generates the output which the human then reviews, meaning AI use is built directly into the workflow.",
+     "model_value": null
+    },
+    {
+     "path": "tasks[0].arms[4]",
+     "value": "not_stated",
+     "proposed": null,
+     "reason": "The text does not specify whether the participants were required to use the AI or if its use was optional.",
+     "model_value": null
+    }
+   ]
+  }
+ }
+}

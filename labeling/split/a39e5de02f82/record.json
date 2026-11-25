@@ -471,7 +471,8 @@
        "quote": "These AI advisors were implemented using OpenAI’s GPT-5-mini through a standardized browser-based chat interface",
        "page": 9,
        "proposed": null,
-       "_check": "page"
+       "_check": "page",
+       "source": "extraction"
       },
       "is_agentic": {
        "value": false,
@@ -502,7 +503,8 @@
          ]
         ]
        }
-      }
+      },
+      "ai_use_required": "not_stated"
      },
      {
       "arm_id": "T2",
@@ -572,7 +574,8 @@
        "quote": "These AI advisors were implemented using OpenAI’s GPT-5-mini through a standardized browser-based chat interface",
        "page": 9,
        "proposed": null,
-       "_check": "page"
+       "_check": "page",
+       "source": "extraction"
       },
       "is_agentic": {
        "value": false,
@@ -603,7 +606,8 @@
          ]
         ]
        }
-      }
+      },
+      "ai_use_required": "not_stated"
      }
     ],
     "results": [
@@ -4075,7 +4079,8 @@
        "found": 3,
        "of": 3,
        "alt": {}
-      }
+      },
+      "ai_use_required": "required"
      }
     ],
     "results": [
@@ -7829,6 +7834,18 @@
    "path": "tasks[1].task_structure",
    "code": "runs_settled",
    "message": "'open_ended' by 2 of 3 readings; also closed (1)"
+  },
+  {
+   "severity": "info",
+   "path": "tasks[0].arms[1].ai_role",
+   "code": "relabel_suggests",
+   "message": "the relabel from the arm description suggests ai_advice; the extraction's open_ended_assistance kept"
+  },
+  {
+   "severity": "info",
+   "path": "tasks[0].arms[2].ai_role",
+   "code": "relabel_suggests",
+   "message": "the relabel from the arm description suggests ai_advice; the extraction's open_ended_assistance kept"
   }
  ],
  "stability": {

@@ -443,7 +443,8 @@
          ]
         ]
        }
-      }
+      },
+      "ai_use_required": "not_stated"
      },
      {
       "arm_id": "C2",
@@ -543,7 +544,8 @@
          ]
         ]
        }
-      }
+      },
+      "ai_use_required": null
      },
      {
       "arm_id": "T2",
@@ -612,7 +614,8 @@
        "quote": "assigned either one of thirteen AI models to aid them",
        "page": 6,
        "proposed": null,
-       "_check": "page"
+       "_check": "page",
+       "source": "extraction"
       },
       "is_agentic": {
        "value": false,
@@ -647,7 +650,8 @@
          ]
         ]
        }
-      }
+      },
+      "ai_use_required": "not_stated"
      }
     ],
     "results": [
@@ -4223,6 +4227,12 @@
    "path": "tasks[0].arms[3].ai_model",
    "code": "runs_wording",
    "message": "free text worded differently: None | model with training compute size an order of magnitude greater | model with an increase in the amount of training compute of 10x"
+  },
+  {
+   "severity": "info",
+   "path": "tasks[0].arms[3].ai_role",
+   "code": "relabel_suggests",
+   "message": "the relabel from the arm description suggests ai_only; the extraction's open_ended_assistance kept"
   }
  ],
  "stability": {

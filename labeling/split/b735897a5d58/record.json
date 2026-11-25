@@ -537,7 +537,8 @@
        "quote": "intelligent feedback generation, and strategy recommendation algorithm",
        "page": 4,
        "proposed": null,
-       "_check": "page"
+       "_check": "page",
+       "source": "extraction"
       },
       "is_agentic": {
        "value": false,
@@ -561,7 +562,9 @@
        "found": 3,
        "of": 3,
        "alt": {}
-      }
+      },
+      "ai_use_required": "not_stated",
+      "_proposed": {}
      },
      {
       "arm_id": "C2",
@@ -3764,7 +3767,8 @@
          ]
         ]
        }
-      }
+      },
+      "ai_use_required": null
      },
      {
       "arm_id": "T2",
@@ -3830,12 +3834,13 @@
        "_check": "page"
       },
       "ai_role": {
-       "value": "ai_alone",
+       "value": "other",
        "quote": "our model achieved an F1 score of 0.926",
        "page": 5,
        "proposed": null,
        "_check": "page",
-       "settled_by": "r2"
+       "settled_by": "r2",
+       "source": "relabel"
       },
       "is_agentic": {
        "value": false,
@@ -3866,6 +3871,11 @@
          ]
         ]
        }
+      },
+      "ai_use_required": "not_stated",
+      "ai_role_model": "ai_alone",
+      "_proposed": {
+       "ai_role": "domain-tuned BERT model"
       }
      }
     ],
@@ -5423,6 +5433,12 @@
    "path": "tasks[1].arms[1].ai_role",
    "code": "runs_settled",
    "message": "'ai_alone' by 2 of 3 readings; also ai_only (1)"
+  },
+  {
+   "severity": "info",
+   "path": "tasks[0].arms[1].ai_role",
+   "code": "relabel_suggests",
+   "message": "the relabel from the arm description found no code; the extraction's ai_review kept"
   }
  ],
  "stability": {

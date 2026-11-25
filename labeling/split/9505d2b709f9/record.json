@@ -430,7 +430,8 @@
        "found": 3,
        "of": 3,
        "alt": {}
-      }
+      },
+      "ai_use_required": "optional"
      },
      {
       "arm_id": "C2",
@@ -531,7 +532,8 @@
          ]
         ]
        }
-      }
+      },
+      "ai_use_required": null
      },
      {
       "arm_id": "T2",
@@ -601,7 +603,8 @@
        "quote": "equipped with one of thirteen different LLMs",
        "page": 2,
        "proposed": null,
-       "_check": "page"
+       "_check": "page",
+       "source": "extraction"
       },
       "is_agentic": {
        "value": false,
@@ -632,7 +635,9 @@
          ]
         ]
        }
-      }
+      },
+      "ai_use_required": "not_stated",
+      "_proposed": {}
      },
      {
       "arm_id": "C3",
@@ -13148,6 +13153,12 @@
    "path": "tasks[0].arms[5].ai_model",
    "code": "runs_wording",
    "message": "free text worded differently: thirteen different LLMs | stronger models | range of models"
+  },
+  {
+   "severity": "info",
+   "path": "tasks[0].arms[3].ai_role",
+   "code": "relabel_suggests",
+   "message": "the relabel from the arm description found no code; the extraction's open_ended_assistance kept"
   }
  ],
  "stability": {

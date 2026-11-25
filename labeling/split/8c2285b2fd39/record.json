@@ -505,7 +505,8 @@
          ]
         ]
        }
-      }
+      },
+      "ai_use_required": null
      },
      {
       "arm_id": "T1",
@@ -571,11 +572,12 @@
        "_check": "page"
       },
       "ai_role": {
-       "value": "other",
+       "value": "ai_prepares_inputs",
        "quote": "writers received five AI-generated candidate metaphors",
        "page": 17,
        "proposed": "AI suggestions",
-       "_check": "page"
+       "_check": "page",
+       "source": "relabel"
       },
       "is_agentic": {
        "value": false,
@@ -620,7 +622,9 @@
          ]
         ]
        }
-      }
+      },
+      "ai_use_required": "required",
+      "ai_role_model": "other"
      },
      {
       "arm_id": "T2",
@@ -690,7 +694,8 @@
        "quote": "received five AI-generated candidate explanations for their metaphor",
        "page": 17,
        "proposed": null,
-       "_check": "page"
+       "_check": "page",
+       "source": "extraction"
       },
       "is_agentic": {
        "value": false,
@@ -721,7 +726,8 @@
          ]
         ]
        }
-      }
+      },
+      "ai_use_required": "required"
      },
      {
       "arm_id": "T3",
@@ -829,7 +835,8 @@
          ]
         ]
        }
-      }
+      },
+      "ai_use_required": "not_stated"
      },
      {
       "arm_id": "T4",
@@ -937,7 +944,8 @@
          ]
         ]
        }
-      }
+      },
+      "ai_use_required": "not_stated"
      }
     ],
     "results": [
@@ -6441,6 +6449,12 @@
    "path": "tasks[0].arms[5].ai_model",
    "code": "runs_wording",
    "message": "free text worded differently: GPT-4o mini (gpt-4o-mini-2024-07-18), Claude Sonnet 4.6, and Qwen 3.5 (Qwen3.5-27b) | GPT-4o mini, Claude Sonnet 4.6, and Qwen 3.5 (Qwen3.5-27b)"
+  },
+  {
+   "severity": "info",
+   "path": "tasks[0].arms[3].ai_role",
+   "code": "relabel_suggests",
+   "message": "the relabel from the arm description suggests human_review; the extraction's ai_review kept"
   }
  ],
  "stability": {

@@ -877,11 +877,12 @@
        "page": 0
       },
       "ai_role": {
-       "value": "ai_only",
+       "value": "ai_as_counterpart",
        "quote": "In the AI Interviewer condition, applicants are instead interviewed by an AI voice agent.",
        "page": 13,
        "proposed": null,
-       "_check": "elsewhere"
+       "_check": "elsewhere",
+       "source": "relabel"
       },
       "is_agentic": {
        "value": true,
@@ -924,7 +925,9 @@
          ]
         ]
        }
-      }
+      },
+      "ai_use_required": "required",
+      "ai_role_model": "ai_only"
      },
      {
       "arm_id": "T2",
@@ -991,11 +994,12 @@
        "page": 0
       },
       "ai_role": {
-       "value": "other",
+       "value": "ai_as_counterpart",
        "quote": "In the Choice of Interviewer condition, applicants can choose whether a human or an AI voice agent will interview them.",
        "page": 13,
        "proposed": "Self-selected between ai_only and none",
-       "_check": "elsewhere"
+       "_check": "elsewhere",
+       "source": "relabel"
       },
       "is_agentic": {
        "value": true,
@@ -1046,7 +1050,9 @@
          ]
         ]
        }
-      }
+      },
+      "ai_use_required": "optional",
+      "ai_role_model": "other"
      },
      {
       "arm_id": "C2",

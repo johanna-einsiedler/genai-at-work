@@ -631,7 +631,8 @@
        "page": 12,
        "proposed": null,
        "model_quote": "Treatment producers had the flexibility to either delete, amend, or fully adopt the AI-generated title",
-       "_check": "page"
+       "_check": "page",
+       "source": "extraction"
       },
       "is_agentic": {
        "value": false,
@@ -676,7 +677,8 @@
          ]
         ]
        }
-      }
+      },
+      "ai_use_required": "optional"
      }
     ],
     "results": [
@@ -18256,6 +18258,12 @@
    "path": "tasks[0].arms[1].ai_role",
    "code": "runs_unsettled",
    "message": "3 readings, no majority: open_ended_assistance (1), other (1), human_review (1)"
+  },
+  {
+   "severity": "info",
+   "path": "tasks[0].arms[1].ai_role",
+   "code": "relabel_suggests",
+   "message": "the relabel from the arm description suggests human_review; the extraction's open_ended_assistance kept"
   }
  ],
  "stability": {

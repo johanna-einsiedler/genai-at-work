@@ -418,7 +418,8 @@
        "quote": "prompted the model to generate a letter",
        "page": 12,
        "proposed": null,
-       "_check": "page"
+       "_check": "page",
+       "source": "extraction"
       },
       "is_agentic": {
        "value": false,
@@ -461,7 +462,8 @@
          ]
         ]
        }
-      }
+      },
+      "ai_use_required": "required"
      }
     ],
     "results": [
@@ -1271,7 +1273,8 @@
        "found": 3,
        "of": 3,
        "alt": {}
-      }
+      },
+      "ai_use_required": null
      },
      {
       "arm_id": "T2",
@@ -1365,7 +1368,8 @@
        "found": 3,
        "of": 3,
        "alt": {}
-      }
+      },
+      "ai_use_required": "optional"
      },
      {
       "arm_id": "C3",
@@ -1456,7 +1460,8 @@
        "found": 3,
        "of": 3,
        "alt": {}
-      }
+      },
+      "ai_use_required": null
      },
      {
       "arm_id": "T3",
@@ -1550,7 +1555,8 @@
        "found": 3,
        "of": 3,
        "alt": {}
-      }
+      },
+      "ai_use_required": "optional"
      },
      {
       "arm_id": "T4",
@@ -1651,7 +1657,8 @@
          ]
         ]
        }
-      }
+      },
+      "ai_use_required": "not_stated"
      },
      {
       "arm_id": "T5",
@@ -1757,7 +1764,8 @@
          ]
         ]
        }
-      }
+      },
+      "ai_use_required": "not_stated"
      }
     ],
     "results": [
@@ -3882,7 +3890,8 @@
        "found": 3,
        "of": 3,
        "alt": {}
-      }
+      },
+      "ai_use_required": null
      },
      {
       "arm_id": "T6",
@@ -3952,7 +3961,8 @@
        "quote": "built-in AI writing assistant",
        "page": 7,
        "proposed": null,
-       "_check": "page"
+       "_check": "page",
+       "source": "extraction"
       },
       "is_agentic": {
        "value": false,
@@ -3976,7 +3986,9 @@
        "found": 3,
        "of": 3,
        "alt": {}
-      }
+      },
+      "ai_use_required": "not_stated",
+      "_proposed": {}
      },
      {
       "arm_id": "C5",
@@ -4067,7 +4079,8 @@
        "found": 3,
        "of": 3,
        "alt": {}
-      }
+      },
+      "ai_use_required": null
      },
      {
       "arm_id": "T7",
@@ -4161,7 +4174,8 @@
        "found": 3,
        "of": 3,
        "alt": {}
-      }
+      },
+      "ai_use_required": "optional"
      },
      {
       "arm_id": "T8",
@@ -4231,7 +4245,8 @@
        "quote": "pasting over than 500 characters from external sources without activating Overt AI",
        "page": 7,
        "proposed": null,
-       "_check": "page"
+       "_check": "page",
+       "source": "extraction"
       },
       "is_agentic": {
        "value": false,
@@ -4262,7 +4277,8 @@
          ]
         ]
        }
-      }
+      },
+      "ai_use_required": "optional"
      },
      {
       "arm_id": "T9",
@@ -4368,7 +4384,8 @@
          ]
         ]
        }
-      }
+      },
+      "ai_use_required": "not_stated"
      }
     ],
     "results": [
@@ -8373,6 +8390,24 @@
    "path": "tasks[2].arms[5].ai_model",
    "code": "runs_wording",
    "message": "free text worded differently: Overt or Shadow GenAI tools | GenAI tools | external, unlabeled GenAI tools"
+  },
+  {
+   "severity": "info",
+   "path": "tasks[0].arms[1].ai_role",
+   "code": "relabel_suggests",
+   "message": "the relabel from the arm description suggests ai_only; the extraction's open_ended_assistance kept"
+  },
+  {
+   "severity": "info",
+   "path": "tasks[2].arms[4].ai_role",
+   "code": "relabel_suggests",
+   "message": "the relabel from the arm description suggests none; the extraction's open_ended_assistance kept"
+  },
+  {
+   "severity": "info",
+   "path": "tasks[2].arms[1].ai_role",
+   "code": "relabel_suggests",
+   "message": "the relabel from the arm description found no code; the extraction's open_ended_assistance kept"
   }
  ],
  "stability": {

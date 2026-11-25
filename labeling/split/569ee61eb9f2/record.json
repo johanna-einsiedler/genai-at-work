@@ -560,7 +560,8 @@
        "found": 3,
        "of": 3,
        "alt": {}
-      }
+      },
+      "ai_use_required": "optional"
      },
      {
       "arm_id": "C6",
@@ -3618,7 +3619,8 @@
        "found": 3,
        "of": 3,
        "alt": {}
-      }
+      },
+      "ai_use_required": "optional"
      },
      {
       "arm_id": "C6",
@@ -5245,7 +5247,8 @@
        "found": 3,
        "of": 3,
        "alt": {}
-      }
+      },
+      "ai_use_required": "optional"
      },
      {
       "arm_id": "C6",
@@ -5779,7 +5782,8 @@
        "quote": "coding assistant suggesting intelligent code completions",
        "page": 1,
        "proposed": null,
-       "_check": "page"
+       "_check": "page",
+       "source": "extraction"
       },
       "is_agentic": {
        "value": false,
@@ -5803,7 +5807,9 @@
        "found": 3,
        "of": 3,
        "alt": {}
-      }
+      },
+      "ai_use_required": "not_stated",
+      "_proposed": {}
      }
     ],
     "results": [
@@ -8306,7 +8312,8 @@
        "found": 3,
        "of": 3,
        "alt": {}
-      }
+      },
+      "ai_use_required": "optional"
      },
      {
       "arm_id": "C6",
@@ -11813,6 +11820,12 @@
    "path": "tasks[4].arms[2].sample_representativeness",
    "code": "runs_unsettled",
    "message": "2 readings, no majority: None (1), non_representative_sample (1)"
+  },
+  {
+   "severity": "info",
+   "path": "tasks[3].arms[1].ai_role",
+   "code": "relabel_suggests",
+   "message": "the relabel from the arm description found no code; the extraction's open_ended_assistance kept"
   }
  ],
  "stability": {

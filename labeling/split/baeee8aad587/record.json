@@ -537,7 +537,8 @@
        "found": 3,
        "of": 3,
        "alt": {}
-      }
+      },
+      "ai_use_required": "required"
      },
      {
       "arm_id": "C2",
@@ -699,7 +700,8 @@
        "page": 6,
        "proposed": null,
        "_check": "page",
-       "settled_by": "r2"
+       "settled_by": "r2",
+       "source": "extraction"
       },
       "is_agentic": {
        "value": false,
@@ -730,7 +732,8 @@
          ]
         ]
        }
-      }
+      },
+      "ai_use_required": "not_stated"
      },
      {
       "arm_id": "T3",
@@ -824,7 +827,8 @@
        "found": 3,
        "of": 3,
        "alt": {}
-      }
+      },
+      "ai_use_required": "not_stated"
      },
      {
       "arm_id": "T4",
@@ -918,7 +922,8 @@
        "found": 3,
        "of": 3,
        "alt": {}
-      }
+      },
+      "ai_use_required": "not_stated"
      }
     ],
     "results": [
@@ -4530,6 +4535,12 @@
    "path": "tasks[0].arms[3].ai_role",
    "code": "runs_settled",
    "message": "'ai_only' by 2 of 3 readings; also open_ended_assistance (1)"
+  },
+  {
+   "severity": "info",
+   "path": "tasks[0].arms[3].ai_role",
+   "code": "relabel_suggests",
+   "message": "the relabel from the arm description suggests open_ended_assistance; the extraction's ai_only kept"
   }
  ],
  "stability": {

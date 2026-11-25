@@ -619,7 +619,8 @@
        "found": 3,
        "of": 3,
        "alt": {}
-      }
+      },
+      "ai_use_required": null
      },
      {
       "arm_id": "C2",
@@ -804,7 +805,8 @@
        "found": 3,
        "of": 3,
        "alt": {}
-      }
+      },
+      "ai_use_required": "not_stated"
      },
      {
       "arm_id": "T2",
@@ -898,7 +900,8 @@
        "found": 3,
        "of": 3,
        "alt": {}
-      }
+      },
+      "ai_use_required": "not_stated"
      },
      {
       "arm_id": "C3",
@@ -992,7 +995,8 @@
        "found": 3,
        "of": 3,
        "alt": {}
-      }
+      },
+      "ai_use_required": null
      },
      {
       "arm_id": "T3",
@@ -1062,7 +1066,8 @@
        "quote": "Each task involves determining the correct yes-or-no answer to a challenging, factual question in the medical domain with or without access to responses from a fictional LLM-infused search engine",
        "page": 4,
        "proposed": null,
-       "_check": "page"
+       "_check": "page",
+       "source": "extraction"
       },
       "is_agentic": {
        "value": false,
@@ -1086,7 +1091,8 @@
        "found": 3,
        "of": 3,
        "alt": {}
-      }
+      },
+      "ai_use_required": "not_stated"
      },
      {
       "arm_id": "C4",
@@ -1180,7 +1186,8 @@
        "found": 3,
        "of": 3,
        "alt": {}
-      }
+      },
+      "ai_use_required": null
      },
      {
       "arm_id": "T4",
@@ -1274,7 +1281,8 @@
        "found": 3,
        "of": 3,
        "alt": {}
-      }
+      },
+      "ai_use_required": "not_stated"
      }
     ],
     "results": [
@@ -25335,6 +25343,12 @@
    "path": "tasks[0].soc_major_group",
    "code": "runs_settled",
    "message": "'not_applicable' by 2 of 3 readings; also 29 (1)"
+  },
+  {
+   "severity": "info",
+   "path": "tasks[0].arms[5].ai_role",
+   "code": "relabel_suggests",
+   "message": "the relabel from the arm description suggests ai_only; the extraction's ai_advice kept"
   }
  ],
  "stability": {

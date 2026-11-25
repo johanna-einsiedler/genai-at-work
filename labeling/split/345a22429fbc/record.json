@@ -498,7 +498,8 @@
        "quote": "teams interacted with the system iteratively, prompting, refining, and adapting outputs.",
        "page": 11,
        "proposed": null,
-       "_check": "page"
+       "_check": "page",
+       "source": "extraction"
       },
       "is_agentic": {
        "value": true,
@@ -535,7 +536,8 @@
          ]
         ]
        }
-      }
+      },
+      "ai_use_required": "not_stated"
      }
     ],
     "results": [
@@ -3458,6 +3460,12 @@
    "path": "tasks[0].arms[1].is_agentic",
    "code": "runs_settled",
    "message": "True by 2 of 3 readings; also False (1)"
+  },
+  {
+   "severity": "info",
+   "path": "tasks[0].arms[1].ai_role",
+   "code": "relabel_suggests",
+   "message": "the relabel from the arm description suggests ai_only; the extraction's open_ended_assistance kept"
   }
  ],
  "stability": {
