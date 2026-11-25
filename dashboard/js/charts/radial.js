@@ -8,7 +8,7 @@ const RINGS = [-20, 0, 20, 50, 100];
 let tasksExpanded = false;
 let scaleMode = "all"; // "all" (direction across all studies) | "pct" (percent-change studies only)
 const chartView = "bar"; // the concentric plot is gone (the user, 25 Nov 2026)
-let countMode = "estimates"; // "estimates" | "studies": one unit per study × task type, by the direction of all its estimates (the user, 25 Nov 2026)
+let countMode = "studies"; // "studies" (the default since 25 Nov 2026, the user) | "estimates": one unit per study × task type, by the direction of all its estimates
 
 // the study × task-type units of the "count studies once" view: a unit is improved when every tested estimate is significantly
 // better, worse when every one is significantly worse, null when none is significant, mixed otherwise, notest when none has a test
@@ -205,7 +205,7 @@ export function drawRadial(root, model, opts) {
   viewRow.innerHTML = `<span class="ctllab">Studies</span><div class="controls">`
     + `<button class="seg${isAll ? " on" : ""}" type="button" data-scale="all">All studies (${allScaleStudies})</button>`
     + `<button class="seg${!isAll ? " on" : ""}" type="button" data-scale="pct">Percent-change studies only (${pctScaleStudies})</button></div>`
-    + (isAll ? `<span class="ctllab">Count</span><div class="controls"><button class="seg${!byStudy ? " on" : ""}" type="button" data-count="estimates">Each estimate</button><button class="seg${byStudy ? " on" : ""}" type="button" data-count="studies">Each study once</button></div>` : "");
+    + (isAll ? `<span class="ctllab">Count</span><div class="controls"><button class="seg${byStudy ? " on" : ""}" type="button" data-count="studies">Each study once</button><button class="seg${!byStudy ? " on" : ""}" type="button" data-count="estimates">Each estimate</button></div>` : "");
   viewRow.querySelectorAll("button[data-scale]").forEach((b) => b.addEventListener("click", () => { scaleMode = b.dataset.scale; drawRadial(root, model, opts); }));
   viewRow.querySelectorAll("button[data-count]").forEach((b) => b.addEventListener("click", () => { countMode = b.dataset.count; drawRadial(root, model, opts); }));
   body.appendChild(viewRow);

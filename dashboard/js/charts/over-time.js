@@ -8,6 +8,7 @@ import { classifyDirection, studyUnits, countModeNow, directionRows, DIR } from 
 
 const d3 = window.d3;
 let basis = "published";          // "published" | "ran"
+let taskFilter = "";              // a task type, or "" for all (the user, 25 Nov 2026)
 const KINDS = ["productivity_time", "productivity_quality"];
 const DIRS = ["improved", "null", "worse"];
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
@@ -26,13 +27,17 @@ export function drawOverTime(root, model, opts) {
   root.innerHTML = "";
   const h = document.createElement("h3"); h.textContent = "Effects over time"; root.appendChild(h);
   const cap = document.createElement("p"); cap.className = "caption";
-  cap.textContent = "Time runs along the axis. Above, how many time-saved and output-quality estimates had appeared by each date, by direction: significantly better, no clear effect, significantly worse. Below, how densely they arrived. Estimates without a test are left out.";
+  cap.textContent = `Time runs along the axis. Above, how many ${countModeNow() === "studies" ? "studies (each counted once)" : "estimates"} of time saved and output quality had appeared by each date, by direction: significantly better, no clear effect${countModeNow() === "studies" ? ", mixed" : ""}, significantly worse. Below, how densely they arrived. Those without a test are left out.`;
   root.appendChild(cap);
   const paperOf = new Map(model.papers.map((p) => [p.title, p]));
   const dateOf = (d) => { const p = paperOf.get(d.title); return p ? when(basis === "ran" ? p.ran : (p.date || p.year)) : null; };
   const kindOf = (d) => d.findingType || "other";
   const byStudy = countModeNow() === "studies";
-  const all = directionRows(model, KINDS, state.mode);
+  const dirs = byStudy ? ["improved", "null", "mixed", "worse"] : DIRS;      // a study whose estimates point both ways is its own line
+  const every = directionRows(model, KINDS, state.mode);
+  const types = [...d3.rollup(every, (v) => new Set(v.map((d) => d.study)).size, (d) => d.taskLabel || "other")].filter(([k]) => k !== "other").sort((a, b) => b[1] - a[1]);
+  if (taskFilter && !types.some(([k]) => k === taskFilter)) taskFilter = "";
+  const all = taskFilter ? every.filter((d) => (d.taskLabel || "other") === taskFilter) : every;
   const nRan = new Set(all.filter((d) => { const p = paperOf.get(d.title); return p && p.ran; }).map((d) => d.title)).size;
   const nAll = new Set(all.map((d) => d.title)).size;
 
@@ -41,8 +46,13 @@ export function drawOverTime(root, model, opts) {
     + `<button class="seg${basis === "ran" ? " on" : ""}" type="button" data-b="ran">When the study started (${nRan} of ${nAll} studies)</button></div>`;
   ctl.querySelectorAll("button").forEach((b) => b.addEventListener("click", () => { basis = b.dataset.b; drawOverTime(root, model, opts); }));
   root.appendChild(ctl);
+  const taskRow = document.createElement("div"); taskRow.className = "ctlrow";
+  taskRow.innerHTML = `<span class="ctllab">Task type</span><select class="seg" aria-label="task type"><option value="">all task types</option>`
+    + types.map(([k, ns]) => `<option value="${esc(k)}"${k === taskFilter ? " selected" : ""}>${esc(opts.labelOf ? opts.labelOf(tables.entries, "task_label", k) : k)} (${ns} ${ns === 1 ? "study" : "studies"})</option>`).join("") + `</select>`;
+  taskRow.querySelector("select").addEventListener("change", (e) => { taskFilter = e.target.value; drawOverTime(root, model, opts); });
+  root.appendChild(taskRow);
   const groups = split ? ["a", "b"] : [null];
-  legend(root, DIRS.flatMap((k) => groups.map((g) => ({ label: g ? `${DIR[k].short} · ${split[g].label}${g === "b" ? " (dashed)" : ""}` : DIR[k].label, colour: g ? DIR[k][g] : DIR[k].one }))));
+  legend(root, dirs.flatMap((k) => groups.map((g) => ({ label: g ? `${DIR[k].short} · ${split[g].label}${g === "b" ? " (dashed)" : ""}` : DIR[k].label, colour: g ? DIR[k][g] : DIR[k].one }))));
 
   const unit = byStudy ? "studies" : "estimates";
   const panels = [];
@@ -51,7 +61,7 @@ export function drawOverTime(root, model, opts) {
     let rs = all.filter((d) => kindOf(d) === k && (!split || split.of(d)));
     if (byStudy) rs = studyUnits(rs, (d) => `${d.study}${split ? `|${split.of(d)}` : ""}`);
     const dated = rs.filter((d) => dateOf(d)); undated += rs.length - dated.length;
-    const tested = dated.filter((d) => DIRS.includes(classifyDirection(d)));
+    const tested = dated.filter((d) => dirs.includes(classifyDirection(d)));
     untested += dated.length - tested.length;
     if (tested.length) panels.push({ k, pts: tested.map((d) => ({ d, w: dateOf(d), dir: classifyDirection(d), g: split ? split.of(d) : null })).sort((a, b) => a.w.t - b.w.t) });
   }
@@ -71,14 +81,14 @@ export function drawOverTime(root, model, opts) {
     const svg = svgIn(cell, PW, H, `${classLabel(k)} over time`);
     const x = d3.scaleUtc().domain([t0, t1]).range([m.l, PW - m.r]);
     svg.append("text").attr("class", "label").attr("x", m.l).attr("y", 14).style("font-weight", "600")
-      .text(`${classLabel(k)} · ${new Set(pts.map((p) => p.d.study)).size} studies, ${pts.length} ${unit}`);
+      .text(byStudy ? `${classLabel(k)} · ${pts.length} studies` : `${classLabel(k)} · ${new Set(pts.map((p) => p.d.study)).size} studies, ${pts.length} estimates`);
     // the cumulative counts, one step line per direction (and group)
-    const series = DIRS.flatMap((dir) => groups.map((g) => ({ dir, g, pts: pts.filter((p) => p.dir === dir && (!g || p.g === g)) }))).filter((s) => s.pts.length);
+    const series = dirs.flatMap((dir) => groups.map((g) => ({ dir, g, pts: pts.filter((p) => p.dir === dir && (!g || p.g === g)) }))).filter((s) => s.pts.length);
     const yTop = d3.scaleLinear().domain([0, d3.max(series, (s) => s.pts.length) || 1]).nice().range([m.t + TOP, m.t]);
     svg.append("g").attr("class", "grid").selectAll("line").data(yTop.ticks(4)).join("line").attr("x1", m.l).attr("x2", PW - m.r).attr("y1", (t) => yTop(t)).attr("y2", (t) => yTop(t));
     svg.append("g").attr("class", "axis").attr("transform", `translate(${m.l},0)`).call(d3.axisLeft(yTop).ticks(4).tickFormat(d3.format("d")).tickSize(3));
     svg.append("text").attr("class", "axistitle").attr("x", m.l + 4).attr("y", m.t + 10).text(`${unit} so far`);
-    const colourOf = (s) => (s.g ? DIR[s.dir].a : DIR[s.dir].one);
+    const colourOf = (s) => (s.g || s.dir === "mixed" ? DIR[s.dir].a : DIR[s.dir].one);      // the pale yellow of mixed reads poorly as a line
     for (const s of series) {
       const steps = [{ t: t0, n: 0 }, ...s.pts.map((p, i) => ({ t: p.w.t, n: i + 1 })), { t: t1, n: s.pts.length }];
       svg.append("path").datum(steps).attr("fill", "none").attr("stroke", colourOf(s)).attr("stroke-width", 2.4).attr("stroke-dasharray", s.g === "b" ? "5 3" : null)
@@ -86,7 +96,7 @@ export function drawOverTime(root, model, opts) {
       svg.append("text").attr("class", "axistitle").attr("x", PW - m.r + 4).attr("y", yTop(s.pts.length) + 4).text(s.pts.length);
       const dots = svg.append("g").selectAll("circle").data(s.pts.map((p, i) => ({ ...p, n: i + 1 }))).join("circle").attr("class", "mark")
         .attr("cx", (p) => x(p.w.t)).attr("cy", (p) => yTop(p.n)).attr("r", 2.6).attr("fill", colourOf(s)).attr("stroke", "none");
-      if (tips) tips.mark(dots, (p) => describeEstimate(p.d._items ? p.d._items[0] : p.d, p.d.pct ? "pct" : null, tables, { extraNote: `${basis === "ran" ? "Study started" : "Paper appeared"}: ${p.w.exact ? monthText(p.w.t) : p.w.year} · ${DIR[p.dir].label}` }));
+      if (tips) tips.mark(dots, (p) => describeEstimate(p.d._items ? p.d._items[0] : p.d, (p.d._items ? p.d._items[0] : p.d).pct ? "pct" : null, tables, { extraNote: `${basis === "ran" ? "Study started" : "Paper appeared"}: ${p.w.exact ? monthText(p.w.t) : p.w.year} · ${DIR[p.dir].label}` }));
     }
     // the density of the estimates over time, one curve per direction (a Gaussian kernel, two months wide; per month)
     const y0 = m.t + TOP + 18, months = d3.utcMonth.range(t0, d3.utcMonth.offset(t1, 1)), bw = 61 * 864e5;
@@ -103,12 +113,13 @@ export function drawOverTime(root, model, opts) {
     const half = Math.floor(pts.length / 2), early = pts.slice(0, half), late = pts.slice(half);
     const share = (xs) => Math.round((100 * xs.filter((p) => p.dir === "improved").length) / Math.max(1, xs.length));
     const n = (dir) => pts.filter((p) => p.dir === dir).length;
-    lines.push(`for ${lc(classLabel(k))}, ${n("improved")} significantly better, ${n("null")} no clear effect and ${n("worse")} significantly worse; ${share(early)}% significantly better among the earlier half (up to ${monthText(early[early.length - 1].w.t)}) and ${share(late)}% among the later half`);
+    lines.push(`for ${lc(classLabel(k))}, ${n("improved")} significantly better, ${n("null")} no clear effect${byStudy ? `, ${n("mixed")} mixed` : ""} and ${n("worse")} significantly worse; ${share(early)}% significantly better among the earlier half (up to ${monthText(early[early.length - 1].w.t)}) and ${share(late)}% among the later half`);
     reg.push({ kind: k, label: classLabel(k), [unit]: pts.length, significantly_better: n("improved"), no_clear_difference: n("null"), significantly_worse: n("worse"),
       earlier_half: { up_to: monthText(early[early.length - 1].w.t), [unit]: early.length, share_better_pct: share(early) }, later_half: { [unit]: late.length, share_better_pct: share(late) },
       by_year: d3.rollups(pts, (v) => ({ n: v.length, better: v.filter((p) => p.dir === "improved").length }), (p) => p.w.year).sort((a, b) => a[0] - b[0]).map(([y, o]) => ({ year: y, [unit]: o.n, significantly_better: o.better })) });
   }
-  findings(root, `By the date the ${basis === "ran" ? "study started" : "paper appeared"}: ${andList(lines)}. Few studies per month, many of them from a handful of papers: read it as a description of the papers so far, not as a trend.`,
-    { key: "effects.over_time", data: { basis: basis === "ran" ? "the month the study started" : "the date the paper appeared", count: unit, split: split ? split.label : null, by_kind: reg } });
+  const taskWord = taskFilter ? ` For ${lc(opts.labelOf ? opts.labelOf(tables.entries, "task_label", taskFilter) : taskFilter)} tasks only.` : "";
+  findings(root, `By the date the ${basis === "ran" ? "study started" : "paper appeared"}${taskWord ? "" : ""}: ${andList(lines)}.${taskWord} Few studies per month, many of them from a handful of papers: read it as a description of the papers so far, not as a trend.`,
+    { key: "effects.over_time", data: { task_type: taskFilter || null, basis: basis === "ran" ? "the month the study started" : "the date the paper appeared", count: unit, split: split ? split.label : null, by_kind: reg } });
   countLine(root, `${panels.reduce((a, p) => a + p.pts.length, 0)} ${unit} with a test and a date${untested ? `; ${untested} without a test are left out` : ""}${undated ? `; ${undated} without a date` : ""}.`);
 }

@@ -93,7 +93,7 @@ async function main() {
     const sp = splitNow();
     drawRadial($("#fx-radial"), model, { tips: tipsFx, tables, colour, labelOf, state, split: sp, onOutcome: (k) => { state.outcome = k; redraw(); } });
     facet($("#fx-pct"), model, (el, m) => drawEffects({ pct: el, g: null }, m, { tips: tipsFx, tables, colour, classLabel, state }));
-    drawOverTime($("#fx-time"), model, { tips: tipsFx, tables, classLabel, split: sp, state });
+    drawOverTime($("#fx-time"), model, { tips: tipsFx, tables, classLabel, labelOf, split: sp, state });
     drawSubgroups($("#sub"), model, { tips: tipsSub, tables, colour, state, subgroups });
   }
   // the pinned evidence panel (the user, 25 Nov 2026): on a wide screen at the left, level with the reader, the page moving over while

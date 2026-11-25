@@ -267,7 +267,7 @@ export function drawSubgroups(root, model, opts) {
   const caption = subTab === "skill"
     ? "Who gained more from the AI: the lower-skilled or less experienced, or the higher-skilled or more experienced? One comparison per study and kind of outcome, on the study's headline measure where it has one. Where the paper reports both groups' effects in one unit, the two are drawn side by side, each row on its own scale; interactions and differences are listed with the direction the paper reports."
     : subTab === "occupation"
-      ? "Effects by participant occupation or job role within each study (who did the task, not the task category). Values are scaled within each study so roles can be compared side by side; exact reported values are shown on the right."
+      ? "Effects by the participants' occupation or job role within each study (who did the task, not the task category): one line per study and outcome, a dot per role, coloured by the role's O*NET-SOC major group. Values are scaled within each study (+1 = its largest gain); the reported value is in each dot's tooltip."
       : "Remaining subgroup dimensions (education, gender, AI familiarity, expertise domain, firm/team, other) on the percent-change scale. Hover any dot for the paper and specific subgroup.";
 
   const body = block(root, title, caption);
@@ -416,32 +416,39 @@ export function drawSubgroups(root, model, opts) {
       studies: occStudies, outcomes_shown: papers.length, outcomes_with_two_or_more_roles: multi.length, all_roles_same_direction: same,
       groups: groupsSoc.map(([g, xs]) => ({ soc_group: g, studies: nStudies(xs), roles: xs.map((x) => ({ rid: rid(x.d), study: x.study, measure: x.measure, role: x.role, id: estId(x.d, rid(x.d)), effect_as_reported: x.eff.text, v: round1(x.eff.v) })) })),
     } });
-    const W = Math.min(960, widthOf(body)), left = Math.min(300, Math.max(150, W * 0.34)), right = 120, top = 10, bottom = 34, rowH = 24, gap = 28;
-    const H = top + bottom + picked.length * rowH + groupsSoc.length * gap;
+    // one line per study and outcome, a dot per role on it, the dot coloured by the role's O*NET-SOC major group (the user, 25 Nov 2026)
+    const socKeys = groupsSoc.map(([g]) => g);
+    const PAL = ["var(--c1d)", "var(--c6d)", "var(--c3d)", "var(--c7d)", "var(--c5d)", "var(--c9d)", "var(--c2d)", "var(--c8d)", "var(--c4d)", "var(--grey-deep)"];
+    const socColour = (g) => (/^Not /.test(g) ? "var(--grey-deep)" : PAL[socKeys.indexOf(g) % PAL.length]);
+    legend(body, socKeys.map((g) => ({ label: `${g} (${nStudies(groupsSoc.find(([k]) => k === g)[1])})`, colour: socColour(g), round: true })));
+    const lines = papers.map(([k, xs]) => ({ k, study: xs[0].study, measure: xs[0].measure, roles: [...xs].sort((a, b) => a.norm - b.norm) }))
+      .sort((a, b) => b.roles.length - a.roles.length || a.study.localeCompare(b.study));
+    const W = Math.min(960, widthOf(body)), left = Math.min(280, Math.max(140, W * 0.3)), right = 24, top = 18, bottom = 34, rowH = 46;
+    const H = top + bottom + lines.length * rowH;
     const svg = svgIn(body, W, H, "Effects by occupation or role");
     const x = d3.scaleLinear().domain([-1.08, 1.08]).range([left, W - right]);
     const ticks = [-1, -0.5, 0, 0.5, 1];
     svg.append("g").attr("class", "grid").selectAll("line").data(ticks).join("line").attr("x1", (t) => x(t)).attr("x2", (t) => x(t)).attr("y1", top).attr("y2", H - bottom);
-    svg.append("line").attr("class", "zero").attr("x1", x(0)).attr("x2", x(0)).attr("y1", top).attr("y2", H - bottom);
+    svg.append("line").attr("class", "zero").attr("x1", x(0)).attr("x2", x(0)).attr("y1", top).attr("y2", H - bottom).style("pointer-events", "none");
     svg.append("g").attr("class", "axis").attr("transform", `translate(0,${H - bottom})`)
       .call(d3.axisBottom(x).tickValues(ticks).tickFormat((t) => (t === 0 ? "0" : t > 0 ? `+${t}` : `${t}`)).tickSize(4));
     svg.append("text").attr("class", "axistitle").attr("x", W - right).attr("y", H - 4).attr("text-anchor", "end").text("relative gain within the study (0 = no effect, +1 = its largest gain) →");
-    let yy = top;
     const allItems = [];
-    for (const [g, xs] of groupsSoc) {
-      svg.append("text").attr("class", "label").attr("x", 6).attr("y", yy + gap - 9).style("font-weight", "600").text(`${g} · ${nStudies(xs)} ${nStudies(xs) === 1 ? "study" : "studies"}`);
-      yy += gap;
-      for (const r of [...xs].sort((a, b) => a.study.localeCompare(b.study) || b.eff.v - a.eff.v)) { allItems.push({ ...r, y: yy + rowH / 2 }); yy += rowH; }
-    }
-    svg.append("g").selectAll("text").data(allItems).join("text").attr("class", "rowlabel").attr("x", 14).attr("y", (r) => r.y + 4).text((r) => `${r.study} · ${r.role}`)
-      .each(function () { const t = d3.select(this); let s = t.text(); while (this.getComputedTextLength() > left - 22 && s.length > 6) { s = s.slice(0, -4); t.text(s + "…"); } });
-    svg.append("g").selectAll("rect").data(allItems).join("rect")
-      .attr("x", (r) => Math.min(x(0), x(r.norm))).attr("width", (r) => Math.max(2, Math.abs(x(r.norm) - x(0))))
-      .attr("y", (r) => r.y - 6).attr("height", 12).attr("rx", 2).attr("fill", (r) => (r.norm >= 0 ? "var(--blue)" : "var(--pink)")).attr("stroke", "var(--stroke)").attr("stroke-width", 0.5);
-    const dots = svg.append("g").selectAll("circle").data(allItems).join("circle")
-      .attr("class", "mark").attr("cx", (r) => x(r.norm)).attr("cy", (r) => r.y).attr("r", 4.5).attr("fill", (r) => (r.norm >= 0 ? "var(--c1d)" : "var(--c5d)"));
-    tips.mark(dots, (r) => describeEstimate(r.d, r.eff.isPct ? "pct" : null, tables));
-    svg.append("g").selectAll("text").data(allItems).join("text").attr("class", "axistitle").attr("x", W - right + 8).attr("y", (r) => r.y + 4).text((r) => r.eff.text);
+    lines.forEach((ln, i) => {
+      const y = top + i * rowH + rowH / 2 + 4;
+      const lab = svg.append("text").attr("class", "rowlabel").attr("x", 6).attr("y", y - 4);
+      lab.append("tspan").attr("x", 6).text(ln.study);
+      lab.append("tspan").attr("x", 6).attr("dy", "1.2em").attr("class", "axistitle").text(ln.measure.length > 38 ? ln.measure.slice(0, 36) + "…" : ln.measure);
+      svg.append("line").attr("x1", x(ln.roles[0].norm)).attr("x2", x(ln.roles[ln.roles.length - 1].norm)).attr("y1", y).attr("y2", y).attr("stroke", "var(--stroke)").attr("stroke-width", 1.4).attr("stroke-opacity", 0.55);
+      ln.roles.forEach((r, j) => allItems.push({ ...r, y, j }));
+    });
+    const dots = svg.append("g").selectAll("circle").data(allItems).join("circle").attr("class", "mark")
+      .attr("cx", (r) => x(r.norm)).attr("cy", (r) => r.y).attr("r", 6).attr("fill", (r) => socColour(r.soc)).attr("stroke", "var(--paper)").attr("stroke-width", 1.5);
+    tips.mark(dots, (r) => { const d = describeEstimate(r.d, r.eff.isPct ? "pct" : null, tables); d.note = [`Role: ${r.role} · ${r.soc}`, d.note].filter(Boolean).join("\n"); return d; });
+    // the role's name beside its dot, above and below in turn so neighbours do not collide
+    svg.append("g").selectAll("text").data(allItems).join("text").attr("class", "axistitle").attr("text-anchor", "middle")
+      .attr("x", (r) => x(r.norm)).attr("y", (r) => r.y + (r.j % 2 ? 17 : -10)).style("pointer-events", "none")
+      .text((r) => (r.role.length > 18 ? r.role.slice(0, 16) + "…" : r.role));
     countLine(body, `${allItems.length} roles from ${papers.length} outcomes of ${occStudies} studies; the study's other outcomes split by role are on its page.`);
     return;
   }
