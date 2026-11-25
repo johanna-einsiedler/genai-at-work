@@ -13,7 +13,13 @@ export const FIELDS = {
   ai_role: { label: "AI role", of: (d) => (d.arm ? code(d.arm.get("ai_role")) || "none" : "none"), name: (v, tables, labelOf) => labelOf(tables.arms, "ai_role", v) },
   sample_population_type: { label: "Who did the tasks", of: (d) => (d.arm ? code(d.arm.get("sample_population_type")) : ""), name: (v, tables, labelOf) => labelOf(tables.arms, "sample_population_type", v) },
   sample_expertise: { label: "Expertise", of: (d) => (d.arm ? code(d.arm.get("sample_expertise")) : ""), name: (v, tables, labelOf) => labelOf(tables.arms, "sample_expertise", v) },
+  // study-level fields (the sidecar's study record, on every row as d.fields) and the arm's agentic flag (the user, 25 Nov 2026)
+  research_design: { label: "Research design", level: "study", of: (d) => code(fv((d.fields || {}).research_design)) || "", name: (v) => pretty(v) },
+  scale: { label: "Scale", level: "study", of: (d) => code(fv((d.fields || {}).scale)) || "", name: (v) => pretty(v) },
+  is_agentic: { label: "Agentic AI", of: (d) => (d.arm ? (fv(d.arm.get("is_agentic")) === true ? "agentic" : "not agentic") : ""), name: (v) => v },
 };
+const fv = (x) => (x && typeof x === "object" && "value" in x ? x.value : x);
+const pretty = (v) => String(v || "").replace(/^other:\s*/, "other: ").replace(/_/g, " ").replace(/^\w/, (c) => c.toUpperCase());
 
 let matrixExpanded = false;
 
@@ -165,10 +171,14 @@ export function drawBars(root, model, { tables, labelOf, state, view, onToggle }
   const specs = [
     { title: "Who did the tasks", field: "sample_population_type" },
     { title: "Expertise of the sample", field: "sample_expertise" },
+    { title: "Research design", field: "research_design", study: true },
+    { title: "Scale of the study", field: "scale", study: true },
   ];
   for (const sp of specs) { sp.card = document.createElement("div"); sp.card.className = "card"; root.appendChild(sp.card); }
   for (const sp of specs) {
-    const body = block(sp.card, sp.title, "Studies with at least one AI arm of this kind. Click a bar to keep only those studies in every figure on this page; click again to release.");
+    const body = block(sp.card, sp.title, (sp.study ? "Studies by the design recorded for their main comparison. " : "Studies with at least one AI arm of this kind. ")
+      + "Click a bar to keep only those studies in every figure on this page; click again to release."
+      + (sp.field === "scale" ? " The inclusion criteria ask for outcomes measured per worker, team or firm, so the included studies are all at the micro scale; the bar is here for completeness." : ""));
     const rows = view(sp.field).rows.filter((d) => d.role !== "reference");
     const rid = ridOf(model);
     const groups = new Map(), grids = new Map();
@@ -180,21 +190,21 @@ export function drawBars(root, model, { tables, labelOf, state, view, onToggle }
     const data = [...groups.entries()].map(([v, ps]) => ({ v, n: ps.size, papers: [...ps] })).sort((a, b) => b.n - a.n);
     if (!data.length) { body.innerHTML = `<p class="muted small">Nothing recorded.</p>`; continue; }
     {
-      const N = new Set(data.flatMap((d) => d.papers)).size, top = data.slice(0, 3).map((d) => `${lc(labelOf(tables.arms, sp.field, d.v))} (${d.n})`);
-      findings(sp.card, `${sp.field === "sample_expertise" ? "By expertise in the task's domain" : "By who did the work"}, the most common samples are ${andList(top)}, out of ${N} studies; a study counts under each kind its AI arms have.`,
-        { key: `covered.${sp.field}`, data: { field: sp.field, studies: N, categories: data.map((d) => ({ value: d.v, label: labelOf(tables.arms, sp.field, d.v), studies: d.n, rids: [...(grids.get(d.v) || [])] })) } });
+      const N = new Set(data.flatMap((d) => d.papers)).size, top = data.slice(0, 3).map((d) => `${lc(FIELDS[sp.field].name(d.v, tables, labelOf))} (${d.n})`);
+      findings(sp.card, `${sp.field === "sample_expertise" ? "By expertise in the task's domain" : sp.field === "research_design" ? "By research design" : sp.field === "scale" ? "By the scale of the study" : "By who did the work"}, the most common ${sp.study ? "kinds" : "samples"} are ${andList(top)}, out of ${N} studies; a study counts under each kind its AI arms have.`,
+        { key: `covered.${sp.field}`, data: { field: sp.field, studies: N, categories: data.map((d) => ({ value: d.v, label: FIELDS[sp.field].name(d.v, tables, labelOf), studies: d.n, rids: [...(grids.get(d.v) || [])] })) } });
     }
     const sel = state.filters[sp.field];
     const W = Math.min(520, widthOf(body)), left = Math.min(230, W * 0.56), rh = 26, H = data.length * rh + 24;
     const svg = svgIn(body, W, H, sp.title);
     const x = d3.scaleLinear().domain([0, d3.max(data, (d) => d.n)]).range([0, W - left - 36]);
     const row = svg.append("g").selectAll("g").data(data).join("g").attr("transform", (d, i) => `translate(0,${i * rh})`).style("cursor", "pointer");
-    row.append("text").attr("class", "rowlabel").attr("x", 4).attr("y", rh / 2 + 4).style("font-weight", (d) => (d.v === sel ? "600" : null)).text((d) => labelOf(tables.arms, sp.field, d.v))
+    row.append("text").attr("class", "rowlabel").attr("x", 4).attr("y", rh / 2 + 4).style("font-weight", (d) => (d.v === sel ? "600" : null)).text((d) => FIELDS[sp.field].name(d.v, tables, labelOf))
       .each(function () { const t = d3.select(this); let s = t.text(); while (this.getComputedTextLength() > left - 10 && s.length > 6) { s = s.slice(0, -4); t.text(s + "…"); } });
     row.append("rect").attr("class", "mark").attr("x", left).attr("y", 5).attr("height", rh - 10).attr("rx", 3).attr("width", (d) => Math.max(2, x(d.n)))
       .attr("fill", (d) => (d.v === sel ? "var(--c1d)" : sel ? "var(--grey)" : "var(--c1)"));
     row.append("text").attr("class", "label").attr("x", (d) => left + Math.max(2, x(d.n)) + 6).attr("y", rh / 2 + 4).text((d) => d.n);
-    row.append("title").text((d) => `${labelOf(tables.arms, sp.field, d.v)}: ${d.n} stud${d.n === 1 ? "y" : "ies"} — ${d.papers.join("; ")}`);
+    row.append("title").text((d) => `${FIELDS[sp.field].name(d.v, tables, labelOf)}: ${d.n} stud${d.n === 1 ? "y" : "ies"} — ${d.papers.join("; ")}`);
     row.on("click", (ev, d) => onToggle(sp.field, d.v));
   }
 }

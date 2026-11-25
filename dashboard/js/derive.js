@@ -137,6 +137,7 @@ export function buildModel(release, tables, studies) {
     const rid = (studies && studies.studies) ? Object.keys(studies.studies).find((k) => (studies.studies[k].title || "") === p.title) : null;
     p.rid = rid; p.fields = rid ? studies.studies[rid].fields : {}; p.authors = rid ? (studies.studies[rid].authors || []) : [];
   }
+  for (const d of rows) { const p = papers.get(d.title); d.fields = (p && p.fields) || {}; }   // the study's fields on every row, for the study-level filters and splits
   return { rows, papers: [...papers.values()].sort((a, b) => (a.year || 0) - (b.year || 0) || a.study.localeCompare(b.study)), armBy, outcomeBy,
     aiAloneLeftOut: results.rows.length - kept.length, aiAloneArms: aiAlone.size };
 }

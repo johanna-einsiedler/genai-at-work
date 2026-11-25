@@ -48,8 +48,9 @@ def lab(field, v):
 
 
 class Page:
-    def __init__(self, d, rec, onet, pool):
+    def __init__(self, d, rec, onet, pool, heads=None):
         self.d, self.rec, self.onet, self.pool = d, rec, onet, pool
+        self.heads = set(heads or [])                           # the release's headline estimate ids: what the analysis figures use (the user, 25 Nov 2026)
         self.ests = {x["estimate_id"]: x for x in d["estimates"]}
         self.outs = {o["outcome_id"]: o for o in d["outcomes"]}
         self.tasks = {t["task_id"]: t for t in d["tasks"]}
@@ -215,10 +216,17 @@ class Page:
                 f"<div class='hvh'>Reference sentences</div>{('<ul>' + ''.join(refs) + '</ul>') if refs else '<div class=mut>no claim in the abstract or the discussion names this unit</div>'}"
                 f"<div class='mut'>chosen as the main estimate: {E(x.get('branch') or '')}</div></div>")
 
+    def in_figures(self, unit_id):
+        """Whether the unit's main estimate is one the analysis figures use (the release's headline rule); true for every
+        unit when the release carries no headline file for this paper."""
+        x = self.decisions.get(unit_id) or {}
+        return (not self.heads) or any(e in self.heads for e in (x.get("main") or []))
+
     def main_estimates_table(self):
-        rows = []
+        rows_in, rows_out = [], []
         for u in self.d["units"]:
             x = self.decisions[u["id"]]
+            rows = rows_in if self.in_figures(u["id"]) else rows_out
             for eid in x.get("main") or []:
                 e = self.ests.get(eid)
                 if not e:
@@ -235,12 +243,17 @@ class Page:
                             f"<td>{E(arm)} <span class='mut'>vs</span> {E(ref)}</td>"
                             f"<td class='num'><b>{E(self.number_of(e))}</b>{self.hover(u, x, e, em)}</td>"
                             f"<td>{E(str(p) if p else '—')}</td><td><code>{E(eid)}</code></td></tr>")
-        return ("<table class='mains'><thead><tr><th>unit</th><th>measure</th><th>arms</th><th>main estimate</th><th>p</th><th>id</th></tr></thead><tbody>"
-                + "".join(rows) + "</tbody></table>")
+        head = "<table class='mains'><thead><tr><th>unit</th><th>measure</th><th>arms</th><th>main estimate</th><th>p</th><th>id</th></tr></thead><tbody>"
+        out = head + "".join(rows_in) + "</tbody></table>" if rows_in else "<p class='mut'>No unit of this study enters the analysis figures.</p>"
+        if rows_out:
+            out += (f"<details><summary>{len(rows_out)} more main estimate{'s' if len(rows_out) != 1 else ''} not in the analysis figures (units whose "
+                    "headline the release's rule did not pick: subgroup-only, variant or pooled contrasts)</summary>" + head + "".join(rows_out) + "</tbody></table></details>")
+        return out
 
     def attributes_table(self):
-        rows = []
+        rows_in, rows_out = [], []
         for u in self.d["units"]:
+            rows = rows_in if self.in_figures(u["id"]) else rows_out
             at = u.get("attributes") or {}
             lvl = f"{at.get('level') or '—'}" + (f" · {at['unit_size']}" if at.get("unit_size") else "")
             q = (f"<div class='mut'>p. {at.get('level_page')} {'✓' if at.get('level_check') in ('page', 'near_page', 'other_page', 'elsewhere', 'fragments') else '✗'} “{E(at['level_quote'][:160])}”</div>"
@@ -253,8 +266,11 @@ class Page:
                         f"<td>{E(lvl)}{q}<div class='mut'>measured on: {E(', '.join(at.get('measured_on') or []))}" + (f" · clustered on: {E(', '.join(at['cluster_levels']))}" if at.get("cluster_levels") else "") + "</div></td>"
                         f"<td>{E(', '.join(at.get('estimand_types') or []))}<br><span class='mut'>{E(', '.join(at.get('contrast_types') or []))}</span></td>"
                         f"<td>{arms_html}</td></tr>")
-        return ("<table><thead><tr><th>unit</th><th>level of analysis</th><th>estimand · contrast</th><th>arms: AI model · role · agentic · how AI enters; population type · expertise · n</th></tr></thead><tbody>"
-                + "".join(rows) + "</tbody></table>")
+        head = "<table><thead><tr><th>unit</th><th>level of analysis</th><th>estimand · contrast</th><th>arms: AI model · role · agentic · how AI enters; population type · expertise · n</th></tr></thead><tbody>"
+        out = head + "".join(rows_in) + "</tbody></table>" if rows_in else "<p class='mut'>No unit of this study enters the analysis figures.</p>"
+        if rows_out:
+            out += f"<details><summary>{len(rows_out)} more unit{'s' if len(rows_out) != 1 else ''} not in the analysis figures</summary>" + head + "".join(rows_out) + "</tbody></table></details>"
+        return out
 
     def chain_block(self, ch):
         cells = "".join(f"<tr><td><code>{E(c['name'])}</code></td><td><code>{E(c['estimate_id'])}</code>.{E(c['field'])}</td><td>{E(str(c['value']))}</td><td>{E(c.get('source') or '')}{(' · p. ' + str(c['page'])) if c.get('page') else ''}</td></tr>"
@@ -418,7 +434,7 @@ class Page:
 </header>
 <nav class="topnav wrap" aria-label="Pages">
   <span class="brand">metalens · evidence</span>
-  <a href="../index.html">Home</a><a href="../analysis.html">Analysis</a><a href="../adoption.html">Adoption (Beta)</a><a href="../papers.html">Studies</a><a href="../taxonomy.html">Taxonomies</a><a href="../about.html">About</a><a href="../methods.html">Methods</a><a href="../suggest.html">Feedback</a><a href="../papers.html#p-{E(d['record_id'])}" class="sub">This study's results</a><a class="nav-cta" href="https://docs.google.com/forms/d/e/1FAIpQLSfe2PfUypnz-4T6mcht0BbQNWQiSBR8vNxnSIuf0DulX8NbUg/viewform" target="_blank" rel="noopener">Sign up for updates</a>
+  <a href="../index.html">Home</a><a href="../analysis.html">Analysis</a><a href="../adoption.html">Adoption</a><a href="../papers.html">Studies</a><a href="../taxonomy.html">Taxonomies</a><a href="../about.html">About</a><a href="../methods.html">Methods</a><a href="../suggest.html">Feedback</a><a href="../papers.html#p-{E(d['record_id'])}" class="sub">This study's results</a><a class="nav-cta" href="https://docs.google.com/forms/d/e/1FAIpQLSfe2PfUypnz-4T6mcht0BbQNWQiSBR8vNxnSIuf0DulX8NbUg/viewform" target="_blank" rel="noopener">Sign up for updates</a>
 </nav>
 <main>
 {self.summary_section()}<h2>1 · Task overview</h2>
@@ -426,7 +442,7 @@ class Page:
 <div class="card">{self.graph_svg()}</div>
 
 <h2>2 · Main estimates</h2>
-<p class="mut">One row per main estimate of each unit, the number as the paper reports it. Hover a number (or tap it) for where it comes from, how a claimed number was calculated from it, and the sentences that state it.</p>
+<p class="mut">One row per main estimate of each unit that the analysis figures use (the release's headline rule), the number as the paper reports it; the units the rule passed over are folded below the table. Hover a number (or tap it) for where it comes from, how a claimed number was calculated from it, and the sentences that state it.</p>
 {self.main_estimates_table()}
 
 <h2>3 · Each unit's level of analysis, estimand and arms</h2>
@@ -461,6 +477,9 @@ def main() -> int:
     keep = set(Path(a.ids).read_text().split()) if a.ids else None
     PAGES.mkdir(parents=True, exist_ok=True)
     pool = load_pool()
+    cfg = json.loads((ROOT / "dashboard" / "data" / "config.json").read_text(encoding="utf-8"))
+    hp = ROOT / "dashboard" / "data" / cfg["release"] / "headlines.json"
+    heads_all = (json.loads(hp.read_text(encoding="utf-8")).get("papers") or {}) if hp.exists() else {}
     pages = {}
     for f in sorted(PLAN.glob("trial_*.json")):
         d = json.loads(f.read_text(encoding="utf-8"))
@@ -471,7 +490,7 @@ def main() -> int:
         rec = rec.get("record", rec)
         op = SPLIT / rid / "onet.json"
         onet = json.loads(op.read_text(encoding="utf-8")) if op.exists() else {}
-        page = Page(d, rec, onet, pool.get(rid) or {}).render()
+        page = Page(d, rec, onet, pool.get(rid) or {}, (heads_all.get(rid) or {}).get("headlines") or []).render()
         (PAGES / f"{rid}.html").write_text(page, encoding="utf-8")
         pages[rid] = f"papers/{rid}.html"
         print(f"  {rid} {d['title'][:60]} ({len(page) // 1024} KB)")

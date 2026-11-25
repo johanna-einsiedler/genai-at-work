@@ -65,8 +65,11 @@ export function fillTables(art, p, ctx, tips) {
     <td class="n tier-${d.g ? tier({ ...d, pct: null }) : "na"}">${d.g ? gText(d.g.v) : "—"}</td>
     <td class="n">${esc(d.p || "—")}</td>`;
   for (const table of art.querySelectorAll("table[data-arm]")) {
-    const rows = p.rows.filter((d) => d.role === "main" && d.rec.id === table.dataset.task && d.row.get("arm") === table.dataset.arm).sort((x, y) => (x.subgroupRow ? 1 : 0) - (y.subgroupRow ? 1 : 0));
+    const all = p.rows.filter((d) => d.role === "main" && d.rec.id === table.dataset.task && d.row.get("arm") === table.dataset.arm).sort((x, y) => (x.subgroupRow ? 1 : 0) - (y.subgroupRow ? 1 : 0));
+    // only the estimates the analysis figures use (the release's headline rule) are listed; the others are counted (the user, 25 Nov 2026)
+    const rows = all.filter((d) => d.headline !== false);
     const tr = d3.select(table).select("tbody").selectAll("tr").data(rows).join("tr").html(rowHtml);
     tips.mark(tr, (d) => describeEstimate(d, d.pct ? "pct" : d.g ? "g" : null, ctx.tables));
+    if (all.length > rows.length) d3.select(table).select("tbody").append("tr").html(`<td colspan="5" class="muted small">${all.length - rows.length} more main estimate${all.length - rows.length === 1 ? "" : "s"} of this arm are not in the analysis figures (subgroup-only, variant or pooled contrasts); the study page's section 2 lists them.</td>`);
   }
 }

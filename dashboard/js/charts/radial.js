@@ -9,10 +9,28 @@ let outcomesExpanded = false;
 let tasksExpanded = false;
 let scaleMode = "all"; // "all" (direction across all studies) | "pct" (percent-change studies only)
 let chartView = "bar"; // "bar" (default) | "radial" — applies when scaleMode === "pct"
+let countMode = "estimates"; // "estimates" | "studies": one unit per study × task type, by the direction of all its estimates (the user, 25 Nov 2026)
+
+// the study × task-type units of the "count studies once" view: a unit is improved when every tested estimate is significantly
+// better, worse when every one is significantly worse, null when none is significant, mixed otherwise, notest when none has a test
+function studyUnits(rs) {
+  const by = new Map();
+  for (const d of rs) { const k = `${d.study}|${d.taskLabel || "other"}`; if (!by.has(k)) by.set(k, []); by.get(k).push(d); }
+  return [...by.values()].map((items) => {
+    const dirs = items.map((d) => classifyDirection(d)).filter(Boolean), tested = dirs.filter((x) => x !== "notest");
+    const dir = !tested.length ? "notest" : tested.every((x) => x === "improved") ? "improved" : tested.every((x) => x === "worse") ? "worse" : tested.every((x) => x === "null") ? "null" : "mixed";
+    const n = (k) => dirs.filter((x) => x === k).length, pcts = items.filter((d) => d.pct).map((d) => d.pct.v), f = items[0];
+    return { ...f, _dir: dir, _items: items, taskName: items.length === 1 ? f.taskName : `${new Set(items.map((d) => d.taskName)).size} tasks`,
+      measure: `${items.length} estimate${items.length === 1 ? "" : "s"}: ${summarizeList(items.map((d) => d.measure), 3)}`, howMeasured: summarizeList(items.map((d) => d.howMeasured), 3),
+      horizon: "", p: "", effReported: `${n("improved")} better · ${n("null")} no difference · ${n("worse")} worse · ${n("notest")} no test`,
+      pct: pcts.length ? { ...f.pct, v: median(pcts), lo: null, hi: null, how: "median of the study's estimates" } : null };
+  });
+}
 
 const toNum = (v) => (typeof v === "number" && Number.isFinite(v) ? v : (typeof v === "string" && v.trim() !== "" && Number.isFinite(+v) ? +v : null));
 
 function classifyDirection(d) {
+  if (d._dir !== undefined) return d._dir;                       // a study × task-type unit of the "count studies once" view
   const r = d.row;
   if (/sign unverified/i.test(String(r.get("result_notes") || ""))) return null;
   const sign = d.direction === "down" ? -1 : 1;
@@ -49,6 +67,7 @@ function classifyDirection(d) {
 const TIERS = [
   { key: "improved", label: "Improved (p < 0.05)", colour: "var(--better)" },
   { key: "null", label: "No clear effect (p ≥ 0.05 / CI spans 0)", colour: "var(--null)" },
+  { key: "mixed", label: "Mixed (a study's estimates point both ways)", colour: "var(--yellow)" },
   { key: "worse", label: "Worse (p < 0.05)", colour: "var(--worse)" },
   { key: "notest", label: "No test reported", colour: "var(--grey)" },
 ];
@@ -83,7 +102,9 @@ export function drawRadial(root, model, opts) {
   if (!kinds.some((k) => k[0] === state.outcome)) state.outcome = kinds.length ? kinds[0][0] : "productivity_time";
   const kind = state.outcome, isTime = kind === "productivity_time";
   const kindLabel = isTime ? "Time saved" : labelOf(tables.results, "finding_type", kind);
-  const { head, rows } = rowsForKind(kind, scaleMode);
+  const { head, rows: rows0 } = rowsForKind(kind, scaleMode);
+  const byStudy = isAll && countMode === "studies";
+  const rows = byStudy ? studyUnits(rows0) : rows0;             // one unit per study × task type when counting studies once
   const allScaleStudies = new Set(rowsForKind(kind, "all").rows.map((d) => d.study)).size;
   const pctScaleStudies = new Set(rowsForKind(kind, "pct").rows.map((d) => d.study)).size;
 
@@ -124,9 +145,11 @@ export function drawRadial(root, model, opts) {
     + `<button class="seg${!isAll ? " on" : ""}" type="button" data-scale="pct">Percent-change studies only (${pctScaleStudies})</button>`
     + (!isAll
       ? `<span style="width:12px"></span><button class="seg${isBar ? " on" : ""}" type="button" data-view="bar">Bar chart</button><button class="seg${!isBar ? " on" : ""}" type="button" data-view="radial">Concentric plot</button>`
-      : "");
+      : `<span style="width:12px"></span><button class="seg${!byStudy ? " on" : ""}" type="button" data-count="estimates">Count estimates</button><button class="seg${byStudy ? " on" : ""}" type="button" data-count="studies">Count each study once</button>`);
   viewCtl.querySelectorAll("button[data-scale]").forEach((b) => b.addEventListener("click", () => { scaleMode = b.dataset.scale; drawRadial(root, model, opts); }));
   viewCtl.querySelectorAll("button[data-view]").forEach((b) => b.addEventListener("click", () => { chartView = b.dataset.view; drawRadial(root, model, opts); }));
+  viewCtl.querySelectorAll("button[data-count]").forEach((b) => b.addEventListener("click", () => { countMode = b.dataset.count; drawRadial(root, model, opts); }));
+  if (byStudy) { const note = document.createElement("p"); note.className = "muted small"; note.textContent = "Each study counts once per task type: improved when every tested estimate is significantly better, worse when every one is significantly worse, no clear effect when none is significant, mixed when they point both ways; a study without any test counts as no test. A study with many estimates no longer outweighs one with few."; body.appendChild(note); }
   body.appendChild(viewCtl);
 
   if (!rows.length) { body.innerHTML += `<p class="muted small">No estimates of this kind under the current filter.</p>`; return; }
@@ -155,7 +178,9 @@ export function drawRadial(root, model, opts) {
     if (isAll) {
       const n = (k, rs = rows) => rs.filter((d) => classifyDirection(d) === k).length;
       const share = named.filter(([, rs]) => rs.length >= 3).map(([k, rs]) => ({ k, m: rs.length, i: n("improved", rs) })).sort((a, b) => b.i / b.m - a.i / a.m || b.m - a.m);
-      let html = `Of the <b>${rows.length} ${which}estimates</b> of ${what} from ${new Set(rows.map((d) => d.study)).size} studies, <b>${n("improved")}</b> show the AI arm significantly better (p < 0.05), ${n("null")} show no clear difference, ${n("worse")} show it significantly worse, and ${n("notest")} report no test.`;
+      let html = byStudy
+        ? `Counting each study once per task type, of the <b>${rows.length} study × task-type units</b> of ${what} from ${new Set(rows.map((d) => d.study)).size} studies, <b>${n("improved")}</b> have every tested estimate significantly better (p < 0.05), ${n("null")} none significant, ${n("mixed")} point both ways, ${n("worse")} have every one significantly worse, and ${n("notest")} report no test.`
+        : `Of the <b>${rows.length} ${which}estimates</b> of ${what} from ${new Set(rows.map((d) => d.study)).size} studies, <b>${n("improved")}</b> show the AI arm significantly better (p < 0.05), ${n("null")} show no clear difference, ${n("worse")} show it significantly worse, and ${n("notest")} report no test.`;
       const a = share[0], b = share[share.length - 1];
       if (share.length >= 2 && a.i / a.m !== b.i / b.m) html += ` Among task types with three or more estimates, the share significantly better is highest for ${lc(taskName(a.k))} (${a.i} of ${a.m}) and lowest for ${lc(taskName(b.k))} (${b.i} of ${b.m}).`;
       findings(root, html, { key: regKey, data: {
@@ -198,7 +223,7 @@ export function drawRadial(root, model, opts) {
     const ticks = x.ticks(Math.min(6, maxN));
     svg.append("g").attr("class", "grid").selectAll("line").data(ticks).join("line").attr("x1", (t) => x(t)).attr("x2", (t) => x(t)).attr("y1", top).attr("y2", H - bottom);
     svg.append("g").attr("class", "axis").attr("transform", `translate(0,${H - bottom})`).call(d3.axisBottom(x).tickValues(ticks).tickFormat(d3.format("d")).tickSize(4));
-    svg.append("text").attr("class", "axistitle").attr("x", W - right).attr("y", H - 4).attr("text-anchor", "end").text("estimates →");
+    svg.append("text").attr("class", "axistitle").attr("x", W - right).attr("y", H - 4).attr("text-anchor", "end").text(byStudy ? "studies →" : "estimates →");
     svg.append("g").selectAll("line").data(sectors.slice(1)).join("line").attr("class", "grid")
       .attr("x1", 0).attr("x2", W - right).attr("y1", (s, i) => top + (i + 1) * rowH).attr("y2", (s, i) => top + (i + 1) * rowH);
 
@@ -276,10 +301,10 @@ export function drawRadial(root, model, opts) {
       });
 
     addTasksToggle();
-    countLine(body, `${rows.length} ${kindLabel.toLowerCase()} estimates from ${new Set(rows.map((d) => d.study)).size} studies (${pctScaleStudies} of ${allScaleStudies} studies also have a % / ratio-scale effect).`);
+    countLine(body, `${rows.length} ${kindLabel.toLowerCase()} ${byStudy ? "study × task-type units" : "estimates"} from ${new Set(rows.map((d) => d.study)).size} studies (${pctScaleStudies} of ${allScaleStudies} studies also have a % / ratio-scale effect).`);
     const tierLabel = Object.fromEntries(TIERS.map((t) => [t.key, t.label]));
     const det = document.createElement("details"); det.className = "table";
-    det.innerHTML = `<summary>The ${rows.length} estimates as a table</summary><div class="tablewrap"><table><thead><tr><th>Study</th><th>Task</th><th>Task type</th><th>Outcome</th><th>Direction</th><th>As reported</th><th>p</th><th>Headline</th></tr></thead><tbody>`
+    det.innerHTML = `<summary>The ${rows.length} ${byStudy ? "study × task-type units" : "estimates"} as a table</summary><div class="tablewrap"><table><thead><tr><th>Study</th><th>Task</th><th>Task type</th><th>Outcome</th><th>Direction</th><th>As reported</th><th>p</th><th>Headline</th></tr></thead><tbody>`
       + rows.map((d) => `<tr><td>${esc(d.study)}</td><td>${esc(d.taskName)}</td><td>${esc(labelOf(tables.entries, "task_label", d.taskLabel || "other"))}</td><td>${esc(d.measure)}${d.horizon ? ` · ${esc(d.horizon)}` : ""}</td><td>${esc(tierLabel[classifyDirection(d)] || "")}</td><td class="n">${esc(d.effReported)} ${esc(d.effUnits)}</td><td class="n">${esc(d.p)}</td><td>${head.has(d.i) ? "yes" : ""}</td></tr>`).join("") + "</tbody></table></div>";
     body.appendChild(det);
     return;

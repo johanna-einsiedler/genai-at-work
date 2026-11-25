@@ -38,6 +38,25 @@ async function main() {
   const controls = $("#fx-controls");
   controls.innerHTML = `<button class="seg on" data-mode="main">headline estimate (one per outcome kind, task and arm pair)</button><button class="seg" data-mode="estimates">all estimates</button><button class="seg" data-mode="all">incl. subgroup and robustness estimates</button>`;
   controls.querySelectorAll("button").forEach((b) => b.addEventListener("click", () => { state.mode = b.dataset.mode; controls.querySelectorAll("button").forEach((x) => x.classList.toggle("on", x === b)); redraw(); }));
+  // split the direction and percent figures by a field of the arm or the study (the user, 25 Nov 2026): one facet per value, ranked by studies
+  const SPLITS = ["sample_expertise", "ai_role", "is_agentic", "research_design", "sample_population_type", "task_label"];
+  const split = document.createElement("select"); split.id = "fx-split"; split.className = "seg"; split.setAttribute("aria-label", "split the figures by");
+  split.innerHTML = `<option value="">no split</option>` + SPLITS.map((f) => `<option value="${esc(f)}">split by ${esc(FIELDS[f].label.toLowerCase())}</option>`).join("");
+  split.addEventListener("change", () => { state.split = split.value; redraw(); });
+  controls.appendChild(split);
+  const facet = (root, v, draw) => {
+    const f = state.split;
+    if (!f) { draw(root, v); return; }
+    root.innerHTML = "";
+    const count = new Map();
+    for (const d of v.rows) if (d.role !== "reference") { const k = FIELDS[f].of(d) || ""; if (!k) continue; if (!count.has(k)) count.set(k, new Set()); count.get(k).add(d.study); }
+    const vals = [...count.entries()].map(([k, s]) => [k, s.size]).sort((a, b) => b[1] - a[1]).slice(0, 6);
+    vals.forEach(([val, ns], i) => {
+      const h = document.createElement("h3"); h.className = "facet"; h.textContent = `${FIELDS[f].label}: ${FIELDS[f].name(val, tables, labelOf)} (${ns} ${ns === 1 ? "study" : "studies"})`; root.appendChild(h);
+      const el = document.createElement("div"); el.className = "facet-body"; el.id = `${root.id}-f${i}`; root.appendChild(el);
+      draw(el, { ...v, rows: v.rows.filter((d) => d.role === "reference" || FIELDS[f].of(d) === val) });
+    });
+  };
   const toggle = (field, value) => { if (state.filters[field] === value) delete state.filters[field]; else state.filters[field] = value; redraw(); };
 
   function redraw() {
@@ -51,8 +70,8 @@ async function main() {
     const clr = chips.querySelector(".clear"); if (clr) clr.addEventListener("click", () => { state.filters = {}; redraw(); });
     drawMatrix($("#matrix"), v, { tips: tipsOv, tables, labelOf });
     drawBars($("#bars"), model, { tables, labelOf, state, view, onToggle: toggle });
-    drawRadial($("#fx-radial"), v, { tips: tipsFx, tables, colour, labelOf, state, onOutcome: (k) => { state.outcome = k; redraw(); } });
-    drawEffects({ pct: $("#fx-pct"), g: null }, v, { tips: tipsFx, tables, colour, classLabel, state });
+    facet($("#fx-radial"), v, (el, m) => drawRadial(el, m, { tips: tipsFx, tables, colour, labelOf, state, onOutcome: (k) => { state.outcome = k; redraw(); } }));
+    facet($("#fx-pct"), v, (el, m) => drawEffects({ pct: el, g: null }, m, { tips: tipsFx, tables, colour, classLabel, state }));
     drawOverTime($("#fx-time"), modeRows(v, state), v, { tips: tipsFx, tables, classLabel });
     drawSubgroups($("#sub"), v, { tips: tipsSub, tables, colour, state, subgroups });
   }

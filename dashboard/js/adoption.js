@@ -1,4 +1,4 @@
-/* Adoption (Beta) page — cross-platform AI usage & applicability comparison.
+/* Adoption page — cross-platform AI usage & applicability comparison.
    Reads data/adoption/adoption.json and renders Sections 01 (What the data covers),
    02 (Adoption by occupation), 03 (Adoption by geography), and 04 (Time series planned). */
 
