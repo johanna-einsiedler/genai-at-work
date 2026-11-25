@@ -166,19 +166,21 @@ export function drawMatrix(root, model, opts) {
 
 // one bar per option: how many studies have a contrast row with that value, under the other filters;
 // a click keeps only those studies in every figure, a second click releases
+// the bar charts of "What the evidence covers": studies per kind of sample and per research design. A category with fewer than
+// two studies folds into Other. A click on a bar keeps only those studies in the other charts of this section; the sections
+// below always show every study (the user, 25 Nov 2026).
+const OTHER_BAR = "__other__";
 export function drawBars(root, model, { tables, labelOf, state, view, onToggle }) {
   root.innerHTML = "";
   const specs = [
     { title: "Who did the tasks", field: "sample_population_type" },
     { title: "Expertise of the sample", field: "sample_expertise" },
     { title: "Research design", field: "research_design", study: true },
-    { title: "Scale of the study", field: "scale", study: true },
   ];
   for (const sp of specs) { sp.card = document.createElement("div"); sp.card.className = "card"; root.appendChild(sp.card); }
   for (const sp of specs) {
     const body = block(sp.card, sp.title, (sp.study ? "Studies by the design recorded for their main comparison. " : "Studies with at least one AI arm of this kind. ")
-      + "Click a bar to keep only those studies in every figure on this page; click again to release."
-      + (sp.field === "scale" ? " The inclusion criteria ask for outcomes measured per worker, team or firm, so the included studies are all at the micro scale; the bar is here for completeness." : ""));
+      + "A kind with fewer than two studies is counted under Other. Click a bar to keep only those studies in the other charts of this section; click again to release.");
     const rows = view(sp.field).rows.filter((d) => d.role !== "reference");
     const rid = ridOf(model);
     const groups = new Map(), grids = new Map();
@@ -187,24 +189,32 @@ export function drawBars(root, model, { tables, labelOf, state, view, onToggle }
       if (!groups.has(v)) { groups.set(v, new Set()); grids.set(v, new Set()); }
       groups.get(v).add(d.study); if (rid(d)) grids.get(v).add(rid(d));
     }
-    const data = [...groups.entries()].map(([v, ps]) => ({ v, n: ps.size, papers: [...ps] })).sort((a, b) => b.n - a.n);
+    const named = (v) => FIELDS[sp.field].name(v, tables, labelOf);
+    let data = [...groups.entries()].map(([v, ps]) => ({ v, n: ps.size, papers: [...ps], label: named(v) }));
+    const small = data.filter((d) => d.n < 2 || /^other\b/i.test(String(d.v)));
+    if (small.length) {
+      const ps = new Set(small.flatMap((d) => d.papers));
+      data = data.filter((d) => !small.includes(d)).concat([{ v: OTHER_BAR, codes: small.map((d) => d.v), n: ps.size, papers: [...ps], label: `Other (${small.map((d) => d.label).join(", ")})` }]);
+    }
+    data.sort((a, b) => (a.v === OTHER_BAR) - (b.v === OTHER_BAR) || b.n - a.n);
     if (!data.length) { body.innerHTML = `<p class="muted small">Nothing recorded.</p>`; continue; }
     {
-      const N = new Set(data.flatMap((d) => d.papers)).size, top = data.slice(0, 3).map((d) => `${lc(FIELDS[sp.field].name(d.v, tables, labelOf))} (${d.n})`);
-      findings(sp.card, `${sp.field === "sample_expertise" ? "By expertise in the task's domain" : sp.field === "research_design" ? "By research design" : sp.field === "scale" ? "By the scale of the study" : "By who did the work"}, the most common ${sp.study ? "kinds" : "samples"} are ${andList(top)}, out of ${N} studies; a study counts under each kind its AI arms have.`,
-        { key: `covered.${sp.field}`, data: { field: sp.field, studies: N, categories: data.map((d) => ({ value: d.v, label: FIELDS[sp.field].name(d.v, tables, labelOf), studies: d.n, rids: [...(grids.get(d.v) || [])] })) } });
+      const N = new Set(data.flatMap((d) => d.papers)).size, top = data.filter((d) => d.v !== OTHER_BAR).slice(0, 3).map((d) => `${lc(d.label)} (${d.n})`);
+      findings(sp.card, `${sp.field === "sample_expertise" ? "By expertise in the task's domain" : sp.field === "research_design" ? "By research design" : "By who did the work"}, the most common ${sp.study ? "kinds" : "samples"} are ${andList(top)}, out of ${N} studies; a study counts under each kind its AI arms have.`,
+        { key: `covered.${sp.field}`, data: { field: sp.field, studies: N, categories: data.map((d) => ({ value: d.v === OTHER_BAR ? "other" : d.v, label: d.label, studies: d.n, rids: d.v === OTHER_BAR ? [] : [...(grids.get(d.v) || [])] })) } });
     }
     const sel = state.filters[sp.field];
+    const isSel = (d) => sel != null && (Array.isArray(sel) ? d.v === OTHER_BAR : d.v === sel);
     const W = Math.min(520, widthOf(body)), left = Math.min(230, W * 0.56), rh = 26, H = data.length * rh + 24;
     const svg = svgIn(body, W, H, sp.title);
     const x = d3.scaleLinear().domain([0, d3.max(data, (d) => d.n)]).range([0, W - left - 36]);
     const row = svg.append("g").selectAll("g").data(data).join("g").attr("transform", (d, i) => `translate(0,${i * rh})`).style("cursor", "pointer");
-    row.append("text").attr("class", "rowlabel").attr("x", 4).attr("y", rh / 2 + 4).style("font-weight", (d) => (d.v === sel ? "600" : null)).text((d) => FIELDS[sp.field].name(d.v, tables, labelOf))
+    row.append("text").attr("class", "rowlabel").attr("x", 4).attr("y", rh / 2 + 4).style("font-weight", (d) => (isSel(d) ? "600" : null)).text((d) => (d.v === OTHER_BAR ? "Other" : d.label))
       .each(function () { const t = d3.select(this); let s = t.text(); while (this.getComputedTextLength() > left - 10 && s.length > 6) { s = s.slice(0, -4); t.text(s + "…"); } });
     row.append("rect").attr("class", "mark").attr("x", left).attr("y", 5).attr("height", rh - 10).attr("rx", 3).attr("width", (d) => Math.max(2, x(d.n)))
-      .attr("fill", (d) => (d.v === sel ? "var(--c1d)" : sel ? "var(--grey)" : "var(--c1)"));
+      .attr("fill", (d) => (isSel(d) ? "var(--c1d)" : sel != null ? "var(--grey)" : "var(--c1)"));
     row.append("text").attr("class", "label").attr("x", (d) => left + Math.max(2, x(d.n)) + 6).attr("y", rh / 2 + 4).text((d) => d.n);
-    row.append("title").text((d) => `${FIELDS[sp.field].name(d.v, tables, labelOf)}: ${d.n} stud${d.n === 1 ? "y" : "ies"} — ${d.papers.join("; ")}`);
-    row.on("click", (ev, d) => onToggle(sp.field, d.v));
+    row.append("title").text((d) => `${d.label}: ${d.n} stud${d.n === 1 ? "y" : "ies"} — ${d.papers.join("; ")}`);
+    row.on("click", (ev, d) => onToggle(sp.field, d.v === OTHER_BAR ? d.codes : d.v));
   }
 }

@@ -13,9 +13,22 @@ let countMode = "estimates"; // "estimates" | "studies": one unit per study × t
 
 // the study × task-type units of the "count studies once" view: a unit is improved when every tested estimate is significantly
 // better, worse when every one is significantly worse, null when none is significant, mixed otherwise, notest when none has a test
-function studyUnits(rs) {
+export const countModeNow = () => countMode;
+// the rows the direction view draws for some kinds of outcome, under the page's mode (headline, main specifications, all)
+export function directionRows(model, kinds, mode) {
+  const kindOf = (d) => d.findingType || "other";
+  const ev = model.rows.filter((d) => d.role !== "reference" && kinds.includes(kindOf(d)) && classifyDirection(d) !== null);
+  if (mode === "all") return ev;
+  if (mode === "estimates") return ev.filter((d) => d.role === "main" && !d.subgroupRow);
+  return kinds.flatMap((k) => {
+    const evk = ev.filter((d) => kindOf(d) === k);
+    const hd = new Set(pickHeadlines(evk.filter((d) => d.headline === true || (d.headline === undefined && d.role === "main" && !d.subgroupRow))).map((d) => d.i));
+    return evk.filter((d) => hd.has(d.i));
+  });
+}
+export function studyUnits(rs, keyOf = (d) => `${d.study}|${d.taskLabel || "other"}`) {
   const by = new Map();
-  for (const d of rs) { const k = `${d.study}|${d.taskLabel || "other"}`; if (!by.has(k)) by.set(k, []); by.get(k).push(d); }
+  for (const d of rs) { const k = keyOf(d); if (!by.has(k)) by.set(k, []); by.get(k).push(d); }
   return [...by.values()].map((items) => {
     const dirs = items.map((d) => classifyDirection(d)).filter(Boolean), tested = dirs.filter((x) => x !== "notest");
     const dir = !tested.length ? "notest" : tested.every((x) => x === "improved") ? "improved" : tested.every((x) => x === "worse") ? "worse" : tested.every((x) => x === "null") ? "null" : "mixed";
@@ -29,7 +42,62 @@ function studyUnits(rs) {
 
 const toNum = (v) => (typeof v === "number" && Number.isFinite(v) ? v : (typeof v === "string" && v.trim() !== "" && Number.isFinite(+v) ? +v : null));
 
-function classifyDirection(d) {
+// the four directions, drawn outward from zero; `one` the colour without a split, `a`/`b` the dark and light shade of the two groups of a split
+export const DIR = {
+  improved: { label: "Better (p < 0.05)", short: "better", one: "var(--c1d)", a: "var(--c1d)", b: "var(--blue)" },
+  null: { label: "No clear effect (p ≥ 0.05 / CI spans 0)", short: "no clear effect", one: "var(--grey)", a: "var(--grey-deep)", b: "var(--null)" },
+  mixed: { label: "Mixed (a study's estimates point both ways)", short: "mixed", one: "var(--yellow)", a: "var(--c7d)", b: "var(--yellow)" },
+  worse: { label: "Worse (p < 0.05)", short: "worse", one: "var(--c5d)", a: "var(--c5d)", b: "var(--pink)" },
+};
+
+// a diverging bar per row: worse to the left of zero, better to the right, no clear effect (and mixed) as a band across zero;
+// with a split, each part in a dark shade (the first group) and a light one (the second). sectors: [[key, rows]] of rows that
+// carry a test; o: { label(k), sub(k, rows, leftWidth), split, tips, unit, describe(segment), onLabel(k), title } (the user, 25 Nov 2026)
+export function drawDiverging(body, sectors, o) {
+  const groups = o.split ? ["a", "b"] : [null];
+  const of = (d) => (o.split ? o.split.of(d) : null);
+  const pick = (rs, dir, g) => rs.filter((d) => classifyDirection(d) === dir && (!g || of(d) === g));
+  const W = Math.min(920, widthOf(body)), left = Math.min(240, Math.max(120, W * 0.28)), pad = 30, right = 34, top = 10, bottom = 40, rowH = 40;
+  const H = top + bottom + sectors.length * rowH;
+  const svg = svgIn(body, W, H, o.title || "direction of the effects");
+  const geo = sectors.map(([k, rs], i) => ({ k, rs, i, c: pick(rs, "null").length + pick(rs, "mixed").length, w: pick(rs, "worse").length, b: pick(rs, "improved").length }));
+  const m = Math.max(2, d3.max(geo, (g) => g.c / 2 + Math.max(g.w, g.b)) || 2);
+  const x = d3.scaleLinear().domain([-m, m]).nice().range([left + pad, W - right]);
+  const ticks = x.ticks(8).filter((t) => Number.isInteger(t));
+  svg.append("g").attr("class", "grid").selectAll("line").data(ticks).join("line").attr("x1", (t) => x(t)).attr("x2", (t) => x(t)).attr("y1", top).attr("y2", H - bottom);
+  svg.append("g").attr("class", "axis").attr("transform", `translate(0,${H - bottom})`).call(d3.axisBottom(x).tickValues(ticks).tickFormat((t) => d3.format("d")(Math.abs(t))).tickSize(4));
+  svg.append("g").selectAll("line").data(geo.slice(1)).join("line").attr("class", "grid").attr("x1", 0).attr("x2", W - right).attr("y1", (g) => top + g.i * rowH).attr("y2", (g) => top + g.i * rowH);
+  svg.append("text").attr("class", "axistitle").attr("x", x(0) - 8).attr("y", H - 6).attr("text-anchor", "end").text(`← AI arm worse`);
+  svg.append("text").attr("class", "axistitle").attr("x", x(0) + 8).attr("y", H - 6).text(`AI arm better (${o.unit || "estimates"}) →`);
+  svg.append("g").selectAll("text").data(geo).join("text").attr("class", "rowlabel").attr("x", 6).attr("y", (g) => top + g.i * rowH + 16)
+    .style("cursor", o.onLabel ? "pointer" : null).on("click", (ev, g) => o.onLabel && o.onLabel(g.k))
+    .each(function (g) {
+      const el = d3.select(this); let base = o.label(g.k);
+      const t = el.append("tspan").attr("x", 6).text(base);
+      while (t.node().getComputedTextLength() > left - 10 && base.length > 6) { base = base.slice(0, -4); t.text(base + "…"); }
+      if (o.sub) el.append("tspan").attr("x", 6).attr("dy", "1.25em").attr("class", "axistitle").text(o.sub(g.k, g.rs, left));
+    });
+  const segs = [];
+  for (const g of geo) {
+    let p = -g.c / 2;
+    for (const dir of ["null", "mixed"]) for (const grp of groups) { const it = pick(g.rs, dir, grp); if (it.length) { segs.push({ ...g, dir, grp, items: it, x0: p, x1: p + it.length, total: g.rs.length }); p += it.length; } }
+    p = -g.c / 2;
+    for (const grp of groups) { const it = pick(g.rs, "worse", grp); if (it.length) { segs.push({ ...g, dir: "worse", grp, items: it, x0: p - it.length, x1: p, total: g.rs.length }); p -= it.length; } }
+    p = g.c / 2;
+    for (const grp of groups) { const it = pick(g.rs, "improved", grp); if (it.length) { segs.push({ ...g, dir: "improved", grp, items: it, x0: p, x1: p + it.length, total: g.rs.length }); p += it.length; } }
+  }
+  const rects = svg.append("g").selectAll("rect").data(segs).join("rect").attr("class", "mark")
+    .attr("x", (s) => x(s.x0)).attr("width", (s) => Math.max(1, x(s.x1) - x(s.x0))).attr("y", (s) => top + s.i * rowH + 9).attr("height", rowH - 18).attr("rx", 2)
+    .attr("fill", (s) => (s.grp ? DIR[s.dir][s.grp] : DIR[s.dir].one));
+  if (o.tips && o.describe) o.tips.mark(rects, (s) => o.describe(s));
+  svg.append("line").attr("class", "zero").attr("x1", x(0)).attr("x2", x(0)).attr("y1", top - 4).attr("y2", H - bottom).style("pointer-events", "none");
+  svg.append("g").selectAll("text").data(geo.filter((g) => g.w)).join("text").attr("class", "axistitle").attr("text-anchor", "end")
+    .attr("x", (g) => x(-g.c / 2 - g.w) - 4).attr("y", (g) => top + g.i * rowH + rowH / 2 + 4).text((g) => g.w);
+  svg.append("g").selectAll("text").data(geo.filter((g) => g.b)).join("text").attr("class", "axistitle")
+    .attr("x", (g) => x(g.c / 2 + g.b) + 4).attr("y", (g) => top + g.i * rowH + rowH / 2 + 4).text((g) => g.b);
+}
+
+export function classifyDirection(d) {
   if (d._dir !== undefined) return d._dir;                       // a study × task-type unit of the "count studies once" view
   const r = d.row;
   if (/sign unverified/i.test(String(r.get("result_notes") || ""))) return null;
@@ -102,9 +170,12 @@ export function drawRadial(root, model, opts) {
   if (!kinds.some((k) => k[0] === state.outcome)) state.outcome = kinds.length ? kinds[0][0] : "productivity_time";
   const kind = state.outcome, isTime = kind === "productivity_time";
   const kindLabel = isTime ? "Time saved" : labelOf(tables.results, "finding_type", kind);
-  const { head, rows: rows0 } = rowsForKind(kind, scaleMode);
+  const { head, rows: rowsK } = rowsForKind(kind, scaleMode);
   const byStudy = isAll && countMode === "studies";
-  const rows = byStudy ? studyUnits(rows0) : rows0;             // one unit per study × task type when counting studies once
+  // a split (main.js SPLITS): two groups of arms, drawn in a dark and a light shade; arms in neither group leave the figure
+  const split = isAll && opts.split ? opts.split : null;
+  const rows0 = split ? rowsK.filter((d) => split.of(d)) : rowsK;
+  const rows = byStudy ? studyUnits(rows0, split ? (d) => `${d.study}|${d.taskLabel || "other"}|${split.of(d)}` : undefined) : rows0;   // one unit per study × task type when counting studies once
   const allScaleStudies = new Set(rowsForKind(kind, "all").rows.map((d) => d.study)).size;
   const pctScaleStudies = new Set(rowsForKind(kind, "pct").rows.map((d) => d.study)).size;
 
@@ -176,17 +247,24 @@ export function drawRadial(root, model, opts) {
     const named = allSectors.filter(([k]) => k !== "other");
     const rid = ridOf(model), regKey = `effects.direction.${kind}`;
     if (isAll) {
-      const n = (k, rs = rows) => rs.filter((d) => classifyDirection(d) === k).length;
-      const share = named.filter(([, rs]) => rs.length >= 3).map(([k, rs]) => ({ k, m: rs.length, i: n("improved", rs) })).sort((a, b) => b.i / b.m - a.i / a.m || b.m - a.m);
-      let html = byStudy
-        ? `Counting each study once per task type, of the <b>${rows.length} study × task-type units</b> of ${what} from ${new Set(rows.map((d) => d.study)).size} studies, <b>${n("improved")}</b> have every tested estimate significantly better (p < 0.05), ${n("null")} none significant, ${n("mixed")} point both ways, ${n("worse")} have every one significantly worse, and ${n("notest")} report no test.`
-        : `Of the <b>${rows.length} ${which}estimates</b> of ${what} from ${new Set(rows.map((d) => d.study)).size} studies, <b>${n("improved")}</b> show the AI arm significantly better (p < 0.05), ${n("null")} show no clear difference, ${n("worse")} show it significantly worse, and ${n("notest")} report no test.`;
+      const tested = rows.filter((d) => { const c = classifyDirection(d); return c && c !== "notest"; });
+      const noTest = rows.length - tested.length;
+      const n = (k, rs = tested, g = null) => rs.filter((d) => classifyDirection(d) === k && (!g || split.of(d) === g)).length;
+      // with a split, each count is printed once per group on a box of the group's shade (the user, 25 Nov 2026)
+      const S = (k) => (split
+        ? ["a", "b"].map((g) => `<span class="gchip" style="background:${DIR[k][g]}">${esc(split[g].label)} <b>${n(k, tested, g)}</b></span>`).join(" ")
+        : `<b>${n(k)}</b>`);
+      const share = named.map(([k, rs]) => [k, rs.filter((d) => tested.includes(d))]).filter(([, rs]) => rs.length >= 3)
+        .map(([k, rs]) => ({ k, m: rs.length, i: n("improved", rs) })).sort((a, b) => b.i / b.m - a.i / a.m || b.m - a.m);
+      const unitWord = byStudy ? "study × task-type units" : `${which}estimates`;
+      let html = `Of the <b>${tested.length} ${unitWord}</b> of ${what} from ${new Set(tested.map((d) => d.study)).size} studies that report a test${split ? `, split by ${esc(split.label)},` : ","} ${S("improved")} show the AI arm significantly better (p < 0.05), ${S("worse")} significantly worse and ${S("null")} no clear difference${byStudy ? `; in ${S("mixed")} the study's estimates point both ways` : ""}. ${noTest} more report no test and are not drawn.`;
       const a = share[0], b = share[share.length - 1];
-      if (share.length >= 2 && a.i / a.m !== b.i / b.m) html += ` Among task types with three or more estimates, the share significantly better is highest for ${lc(taskName(a.k))} (${a.i} of ${a.m}) and lowest for ${lc(taskName(b.k))} (${b.i} of ${b.m}).`;
+      if (share.length >= 2 && a.i / a.m !== b.i / b.m) html += ` Among task types with three or more, the share significantly better is highest for ${lc(taskName(a.k))} (${a.i} of ${a.m}) and lowest for ${lc(taskName(b.k))} (${b.i} of ${b.m}).`;
       findings(root, html, { key: regKey, data: {
-        kind, label: kindLabel, scale: "all estimates, by direction and significance", mode: state.mode, estimates: rows.length, studies: new Set(rows.map((d) => d.study)).size,
-        significantly_better: n("improved"), no_clear_difference: n("null"), significantly_worse: n("worse"), no_test: n("notest"),
-        by_task_type: named.map(([k, rs]) => ({ task_type: k, label: taskName(k), estimates: rs.length, significantly_better: n("improved", rs), no_clear_difference: n("null", rs), significantly_worse: n("worse", rs), no_test: n("notest", rs) })),
+        kind, label: kindLabel, scale: "estimates with a test, by direction and significance", mode: state.mode, count: byStudy ? "study x task type" : "estimates",
+        split: split ? split.label : null, estimates: tested.length, studies: new Set(tested.map((d) => d.study)).size, no_test: noTest,
+        significantly_better: n("improved"), no_clear_difference: n("null"), significantly_worse: n("worse"), ...(byStudy ? { mixed: n("mixed") } : {}),
+        by_task_type: named.map(([k, rs]) => ({ task_type: k, label: taskName(k), estimates: rs.length, significantly_better: n("improved", rs), no_clear_difference: n("null", rs), significantly_worse: n("worse", rs), no_test: rs.filter((d) => classifyDirection(d) === "notest").length })),
         rows: rows.map((d) => ({ id: estId(d, rid(d)), rid: rid(d), study: d.study, task_type: d.taskLabel || null, measure: d.measure, unit: d.unit || null, direction: classifyDirection(d), pct: d.pct ? round1(d.pct.v) : null, p: d.p || null })),
       } });
     } else {
@@ -213,99 +291,45 @@ export function drawRadial(root, model, opts) {
   };
 
   if (isAll) {
-    // Legend at top so colours are clear before reading the bars
-    legend(body, TIERS.map((t) => ({ label: t.label, colour: t.colour })));
-    const W = Math.min(920, widthOf(body)), left = Math.min(250, Math.max(140, W * 0.3)), right = 54, top = 12, bottom = 34, rowH = 40;
-    const H = top + bottom + sectors.length * rowH;
-    const svg = svgIn(body, W, H, `${kindLabel} direction by task type`);
-    const maxN = d3.max(sectors, ([, rs]) => rs.length) || 1;
-    const x = d3.scaleLinear().domain([0, maxN]).nice().range([left, W - right]);
-    const ticks = x.ticks(Math.min(6, maxN));
-    svg.append("g").attr("class", "grid").selectAll("line").data(ticks).join("line").attr("x1", (t) => x(t)).attr("x2", (t) => x(t)).attr("y1", top).attr("y2", H - bottom);
-    svg.append("g").attr("class", "axis").attr("transform", `translate(0,${H - bottom})`).call(d3.axisBottom(x).tickValues(ticks).tickFormat(d3.format("d")).tickSize(4));
-    svg.append("text").attr("class", "axistitle").attr("x", W - right).attr("y", H - 4).attr("text-anchor", "end").text(byStudy ? "studies →" : "estimates →");
-    svg.append("g").selectAll("line").data(sectors.slice(1)).join("line").attr("class", "grid")
-      .attr("x1", 0).attr("x2", W - right).attr("y1", (s, i) => top + (i + 1) * rowH).attr("y2", (s, i) => top + (i + 1) * rowH);
-
-    // row labels (clicking "Other" expands)
-    svg.append("g").selectAll("text").data(sectors).join("text").attr("class", "rowlabel")
-      .attr("x", 6).attr("y", (s, i) => top + i * rowH + 16)
-      .style("cursor", (s) => (s[0] === OTHER_TASK ? "pointer" : null))
-      .on("click", (ev, s) => { if (s[0] === OTHER_TASK) { tasksExpanded = true; drawRadial(root, model, opts); } })
-      .each(function (s) {
-        const el = d3.select(this), ns = new Set(s[1].map((d) => d.study)).size, ne = s[1].length;
-        let base = taskName(s[0]);
-        const titleSpan = el.append("tspan").attr("x", 6).text(base);
-        while (titleSpan.node().getComputedTextLength() > left - 14 && base.length > 6) {
-          base = base.slice(0, -4);
-          titleSpan.text(base + "…");
-        }
-        el.append("tspan").attr("x", 6).attr("dy", "1.25em").attr("class", "axistitle")
-          .text(left < 190 ? `${ns} st. · ${ne} est.` : `${ns} stud${ns === 1 ? "y" : "ies"} · ${ne} estimate${ne === 1 ? "" : "s"}`);   // short on a phone
-      });
-
-    // stacked segments per task type
-    const segs = [];
-    sectors.forEach(([task, rs], i) => {
-      let cur = 0;
-      for (const tier of TIERS) {
-        const items = rs.filter((d) => classifyDirection(d) === tier.key);
-        if (!items.length) continue;
-        segs.push({ task, tier, items, i, x0: cur, x1: cur + items.length, total: rs.length });
-        cur += items.length;
-      }
+    // a diverging bar per task type: worse to the left of zero, better to the right, no clear effect as a band across zero;
+    // estimates without a test are left out of the drawing (the user, 25 Nov 2026)
+    const dirs = byStudy ? ["improved", "null", "mixed", "worse"] : ["improved", "null", "worse"];
+    legend(body, split ? dirs.flatMap((k) => ["a", "b"].map((g) => ({ label: `${DIR[k].short} · ${split[g].label}`, colour: DIR[k][g] })))
+      : dirs.map((k) => ({ label: DIR[k].label, colour: DIR[k].one })));
+    const tested = rows.filter((d) => { const c = classifyDirection(d); return c && c !== "notest"; });
+    const keep = new Set(tested);
+    const secs = sectors.map(([k, rs]) => [k, rs.filter((d) => keep.has(d))]).filter(([, rs]) => rs.length);
+    const unit = byStudy ? "studies" : "estimates";
+    drawDiverging(body, secs, {
+      title: `${kindLabel} direction by task type`, split, tips, unit,
+      label: (k) => taskName(k),
+      sub: (k, rs, w) => { const ns = new Set(rs.map((d) => d.study)).size; return w < 190 ? `${ns} st. · ${rs.length} ${byStudy ? "units" : "est."}` : `${ns} stud${ns === 1 ? "y" : "ies"} · ${rs.length} ${byStudy ? "units" : `estimate${rs.length === 1 ? "" : "s"}`}`; },
+      onLabel: (k) => { if (k === OTHER_TASK) { tasksExpanded = true; drawRadial(root, model, opts); } },
+      describe: (s) => {
+        const papers = [...new Set(s.items.map((d) => d.study))];
+        const pct = Math.round((100 * s.items.length) / s.total);
+        const pctItems = s.items.filter((d) => d.pct);
+        const parts = [];
+        const tasksIncluded = summarizeList(s.items.map((d) => d.taskName), 6);
+        if (tasksIncluded) parts.push(`Tasks included: ${tasksIncluded}`);
+        if (pctItems.length) parts.push(`Range on % scale (${new Set(pctItems.map((d) => d.study)).size} studies): ${pctText(d3.min(pctItems, (d) => d.pct.v))} to ${pctText(d3.max(pctItems, (d) => d.pct.v))}`);
+        const hows = summarizeList(s.items.map((d) => d.howMeasured), 5);
+        if (hows) parts.push(`How measured: ${hows}`);
+        parts.push(`Studies: ${summarizeList(papers, 6)}`);
+        const d = describeCount(`${taskName(s.k)} · ${DIR[s.dir].label}${s.grp ? ` · ${split[s.grp].label}` : ""}`, unit, `${s.items.length} (${pct}%)`, papers,
+          s.items.slice(0, 3).map((it) => ({ unit: "results", row: it.i })), [{ column: "measure", label: "Outcome", value: null }]);
+        d.values = [{ label: unit, value: `${s.items.length} (${pct}%)` }, { label: "studies", value: papers.length }];
+        d.note = parts.join("\n");
+        return d;
+      },
     });
-    const rects = svg.append("g").selectAll("rect").data(segs).join("rect")
-      .attr("class", "mark")
-      .attr("x", (s) => x(s.x0))
-      .attr("width", (s) => Math.max(1, x(s.x1) - x(s.x0)))
-      .attr("y", (s) => top + s.i * rowH + 9)
-      .attr("height", rowH - 18)
-      .attr("rx", 2)
-      .attr("fill", (s) => s.tier.colour);
-    tips.mark(rects, (s) => {
-      const papers = [...new Set(s.items.map((d) => d.study))];
-      const pct = Math.round((100 * s.items.length) / s.total);
-      const pctItems = s.items.filter((d) => d.pct);
-      const pctStudies = new Set(pctItems.map((d) => d.study)).size;
-      const otherStudies = Math.max(0, papers.length - pctStudies);
-      const tasksIncluded = summarizeList(s.items.map((d) => d.taskName), 6);
-      const hows = summarizeList(s.items.map((d) => d.howMeasured), 5);
-      const parts = [];
-      if (tasksIncluded) parts.push(`Tasks included: ${tasksIncluded}`);
-      if (pctItems.length) {
-        const lo = d3.min(pctItems, (d) => d.pct.v), hi = d3.max(pctItems, (d) => d.pct.v);
-        parts.push(`Range on % scale (${pctStudies} ${pctStudies === 1 ? "study" : "studies"}): ${pctText(lo)} to ${pctText(hi)}`);
-      }
-      if (otherStudies > 0) parts.push(`Scale mix: ${pctStudies} on %/ratio scale · ${otherStudies} on Likert/rating or other scales`);
-      if (hows) parts.push(`How measured: ${hows}`);
-      parts.push(`Studies: ${summarizeList(papers, 6)}`);
-      const d = describeCount(
-        `${taskName(s.task)} · ${s.tier.label}`,
-        "estimates",
-        `${s.items.length} (${pct}%)`,
-        papers,
-        s.items.slice(0, 3).map((it) => ({ unit: "results", row: it.i })),
-        [{ column: "measure", label: "Outcome", value: null }]
-      );
-      d.values = [{ label: "estimates", value: `${s.items.length} (${pct}%)` }, { label: "studies", value: papers.length }];
-      d.note = parts.join("\n");
-      return d;
-    });
-    // percentage improved label at right end of each bar
-    svg.append("g").selectAll("text").data(sectors).join("text").attr("class", "axistitle")
-      .attr("x", (s) => x(s[1].length) + 6).attr("y", (s, i) => top + i * rowH + rowH / 2 + 4)
-      .text((s) => {
-        const imp = s[1].filter((d) => classifyDirection(d) === "improved").length;
-        return `${Math.round((100 * imp) / s[1].length)}% +`;
-      });
-
     addTasksToggle();
-    countLine(body, `${rows.length} ${kindLabel.toLowerCase()} ${byStudy ? "study × task-type units" : "estimates"} from ${new Set(rows.map((d) => d.study)).size} studies (${pctScaleStudies} of ${allScaleStudies} studies also have a % / ratio-scale effect).`);
-    const tierLabel = Object.fromEntries(TIERS.map((t) => [t.key, t.label]));
+    countLine(body, `${tested.length} ${kindLabel.toLowerCase()} ${byStudy ? "study × task-type units" : "estimates"} with a test, from ${new Set(tested.map((d) => d.study)).size} studies; ${rows.length - tested.length} without a test are not drawn${split ? `; the split keeps the ${split.a.label} and the ${split.b.label}, other arms are left out` : ""}.`);
+    const tierLabel = Object.fromEntries([...TIERS.map((t) => [t.key, t.label]), ["mixed", DIR.mixed.label]]);
     const det = document.createElement("details"); det.className = "table";
-    det.innerHTML = `<summary>The ${rows.length} ${byStudy ? "study × task-type units" : "estimates"} as a table</summary><div class="tablewrap"><table><thead><tr><th>Study</th><th>Task</th><th>Task type</th><th>Outcome</th><th>Direction</th><th>As reported</th><th>p</th><th>Headline</th></tr></thead><tbody>`
-      + rows.map((d) => `<tr><td>${esc(d.study)}</td><td>${esc(d.taskName)}</td><td>${esc(labelOf(tables.entries, "task_label", d.taskLabel || "other"))}</td><td>${esc(d.measure)}${d.horizon ? ` · ${esc(d.horizon)}` : ""}</td><td>${esc(tierLabel[classifyDirection(d)] || "")}</td><td class="n">${esc(d.effReported)} ${esc(d.effUnits)}</td><td class="n">${esc(d.p)}</td><td>${head.has(d.i) ? "yes" : ""}</td></tr>`).join("") + "</tbody></table></div>";
+    det.innerHTML = `<summary>The ${rows.length} ${byStudy ? "study × task-type units" : "estimates"} as a table, those without a test included</summary><div class="tablewrap"><table><thead><tr><th>Study</th><th>Task</th><th>Task type</th><th>Outcome</th><th>Direction</th>${split ? "<th>Group</th>" : ""}<th>As reported</th><th>p</th></tr></thead><tbody>`
+      + rows.map((d) => `<tr><td>${esc(d.study)}</td><td>${esc(d.taskName)}</td><td>${esc(labelOf(tables.entries, "task_label", d.taskLabel || "other"))}</td><td>${esc(d.measure)}${d.horizon ? ` · ${esc(d.horizon)}` : ""}</td><td>${esc(tierLabel[classifyDirection(d)] || "")}</td>${split ? `<td>${esc(split[split.of(d)] ? split[split.of(d)].label : "")}</td>` : ""}<td class="n">${esc(d.effReported || "")}</td><td class="n">${esc(d.p || "")}</td></tr>`).join("")
+      + "</tbody></table></div>";
     body.appendChild(det);
     return;
   }

@@ -27,7 +27,7 @@ PLAN = ROOT / "labeling" / "headline_plan"
 DASH = ROOT / "dashboard"
 PAGES = DASH / "papers"
 E = html.escape
-FT = {"productivity_time": "time taken", "productivity_quality": "output quality", "performance_dispersion": "dispersion", "adoption_usage": "adoption or usage",
+FT = {"productivity_time": "time saved", "productivity_quality": "output quality", "performance_dispersion": "dispersion", "adoption_usage": "adoption or usage",
       "task_shift": "task shift", "output_diversity": "output diversity", "secondary_outcome": "secondary outcome", "skill_split": "skill split",
       "employment_hiring": "employment", "wages_earnings": "earnings", "labor_demand": "labour demand", "other": "other"}
 LABEL = {v["field"]: v["label"] for v in T.VARIABLES}
@@ -319,13 +319,60 @@ class Page:
                 + "".join(self.chain_block(ch) for ch in chs) + "</div>")
 
     def claims_section(self):
+        """Each result sentence of the abstract in italics; folded under it the intro and conclusion sentences that restate it and
+        the estimands and estimates its claims were matched to, in words, without the internal ids (the user, 25 Nov 2026)."""
         out = []
         for s in self.d["abstract_sentences"]:
             if s["kind"] != "result":
                 continue
-            subs = [a for a in self.d["atomic_claims"] if a.get("sentence_id") == s["id"] and a.get("source") != "discussion"]
-            out.append(f"<div class='sent'><p><b>{E(s['id'])}</b> “{E(s['text'])}”</p>{''.join(self.claim_group_card(g) for g in self.claim_groups(subs))}</div>")
+            atoms = [a for a in self.d["atomic_claims"] if a.get("sentence_id") == s["id"] and a.get("source") != "discussion"]
+            restate = {}
+            for a in atoms:
+                for r in (a.get("intro") or []) + (a.get("conclusion") or []):
+                    restate[r["id"]] = r
+            rs = sorted(restate.values(), key=lambda r: (not str(r["id"]).startswith("I"), r.get("page") or 0))
+            restated = (f"<details><summary>Restated in the introduction and conclusion ({len(rs)})</summary><ul class='ev'>"
+                        + "".join(f"<li>{E(r['text'])} <span class='mut'>p. {E(str(r.get('page') or ''))}</span></li>" for r in rs) + "</ul></details>"
+                        if rs else "<div class='mut small'>Not restated in the introduction or the conclusion.</div>")
+            groups = self.claim_groups(atoms)
+            items = "".join(f"<li><div>{E(g[0]['statement'])}</div>{''.join(self.claim_match_words(x) for x in g)}</li>" for g in groups)
+            matched = (f"<details><summary>Matched estimands and estimates ({len(groups)} claim{'s' if len(groups) != 1 else ''})</summary><ul class='claims'>{items}</ul></details>"
+                       if groups else "<div class='mut small'>No claim of this sentence was matched to an estimand.</div>")
+            out.append(f"<div class='sent'><p class='abs-sent'>“{E(s['text'])}”</p>{restated}{matched}</div>")
         return "".join(out) or "<p class='mut'>The abstract states no result.</p>"
+
+    def claim_match_words(self, a):
+        """One claim's unit, numbers and estimates in words."""
+        u = self.units.get(a.get("unit_id") or "")
+        if not u:
+            return "<div class='mut'>No estimand of the record fits this claim.</div>"
+        task = self.tasks.get(u["task"], {}).get("name") or ""
+        arms = "; ".join(f"{self.arms.get(x, {}).get('label', x)} against {self.arms.get(y, {}).get('label', y)}" for x, y in u.get("arm_pairs") or [])
+        meas = ", ".join(m for m in (self.outs.get(o, {}).get("measure", "") for o in (u.get("outcomes") or [])[:3]) if m)
+        sub = a.get("subgroup_or_horizon")
+        head = f"{FT.get(u['category'], u['category'])} in {task}" + (f" · {arms}" if arms else "") + (f" · {meas}" if meas else "") + (f" · {sub}" if sub else "")
+        chs = [self.chains[k] for k in self.chains if k == a["id"] or k.startswith(a["id"] + "/")]
+        nums = "".join(self.chain_words(ch) for ch in chs)
+        x = self.decisions.get(u["id"]) or {}
+        ests = "".join(self.est_words(e) for e in (x.get("main") or [])[:2])
+        return f"<div class='match'><div class='mut'>{E(head)}</div>{nums}{ests}</div>"
+
+    def chain_words(self, ch):
+        where = sorted({(c.get("source") or "") + (f", p. {c['page']}" if c.get("page") else "") for c in ch.get("cells") or [] if c.get("source")})
+        how = (f"printed as it stands in {ch['printed_in']}" if ch.get("printed_in") else f"computed as {ch['formula']}" if ch.get("formula")
+               else "no formula over the printed values reproduces it")
+        chip = (f"<span class='chip ok'>{E(ch['number'])} reproduced</span>" if ch.get("verified") else
+                f"<span class='chip bad'>{E(ch['number'])} not reproduced</span>" if ch.get("verified") is False else f"<span class='chip'>{E(ch['number'])}</span>")
+        return f"<div class='small'>{chip} {E(how)}{(' from ' + E('; '.join(where))) if where else ''}</div>"
+
+    def est_words(self, eid):
+        x = self.ests.get(eid)
+        if not x:
+            return ""
+        em = self.by_est.get(x["estimand_id"]) or {}
+        p = x.get("p_reported") or (x.get("p_value") if x.get("p_value") not in (None, "", "None") else "")
+        return (f"<div class='small'>Estimate: {E(em.get('statement', ''))} <b>{E(self.number_of(x))}</b>"
+                + (f" · p {E(str(p))}" if p else "") + f" <span class='mut'>· {E(self.src(x))}</span></div>")
 
     def discussion_section(self):
         d = self.d
@@ -416,6 +463,7 @@ class Page:
 .pp .onet ul{{margin:2px 0 8px;padding-left:18px}}.pp img.tree{{max-width:100%;border:1px solid var(--line);border-radius:8px;background:#fff}}
 .pp .hero h1{{font-size:clamp(1.4rem,2.6vw,2rem);line-height:1.15;margin:4px 0 6px;max-width:64ch}}.pp .hero.small .wrap{{padding-block:22px 18px}}.pp .hero .lede{{font-size:1rem;margin:0}}
 .pp .facts{{margin:10px 0}}
+.pp .abs-sent{{font-family:var(--serif);font-style:italic;font-size:17px;line-height:1.55;margin:0 0 4px;max-width:75ch}}.pp .sent{{margin:22px 0;padding-left:12px;border-left:3px solid var(--line)}}.pp ul.claims{{padding-left:18px}}.pp ul.claims li{{margin:10px 0}}.pp .match{{margin:4px 0 0}}.pp .small{{font-size:13.5px}}
 .pp .sum{{margin:22px 0 4px;max-width:75ch}}.pp .sum p:first-child{{font-family:var(--serif);font-size:17px;line-height:1.55;color:var(--ink);margin:0 0 6px}}.pp .sum p.mut{{font-size:12.5px;margin:0}}
 .pp table.mains td{{vertical-align:top}}.pp td.num{{position:relative;cursor:help;white-space:nowrap}}
 .pp .hv{{display:none;position:absolute;right:0;top:100%;z-index:20;width:min(620px,88vw);background:var(--paper);border:1px solid var(--stroke);border-radius:10px;padding:10px 14px;box-shadow:0 8px 28px rgba(0,0,0,.14);font-size:13px;line-height:1.45;text-align:left;white-space:normal;overflow-wrap:anywhere}}
@@ -441,22 +489,18 @@ class Page:
 <p class="mut">Left the tasks, middle the study's outcomes (one node per outcome category, its measures under it), right the arms. A link from a task to an outcome means that outcome was measured on that task; the units in the tables below are those pairings. Dashed links lead to a reference arm.</p>
 <div class="card">{self.graph_svg()}</div>
 
-<h2>2 · Main estimates</h2>
-<p class="mut">One row per main estimate of each unit that the analysis figures use (the release's headline rule), the number as the paper reports it; the units the rule passed over are folded below the table. Hover a number (or tap it) for where it comes from, how a claimed number was calculated from it, and the sentences that state it.</p>
-{self.main_estimates_table()}
-
-<h2>3 · Each unit's level of analysis, estimand and arms</h2>
-<p class="mut">The level the outcome is analysed on with the unit's size where it is a team or a firm, the estimand and contrast types of its estimates, and per arm the AI model, its role, whether it was agentic and how AI enters the arm, with the arm's population type and expertise.</p>
-<div class="tablewrap">{self.attributes_table()}</div>
-
-<h2>4 · The abstract's claims and their chains</h2>
-<p class="mut">Each abstract sentence and the claims it makes, one card per claim with the units it is made for; where the introduction and the conclusion restate it; and for every number the cell that prints it or the formula that reproduces it from printed cells.</p>
-{self.claims_section()}
-
-<h2>5 · The study</h2>
+<h2>2 · The study</h2>
 {self.facts()}
 
-<h2>6 · The results as reported, by task</h2>
+<h2>3 · What the abstract claims</h2>
+<p class="mut">Each sentence of the abstract that states a result; under it where the introduction and the conclusion restate it, and the estimands and estimates the claim was matched to, with whether its numbers could be reproduced from the printed cells.</p>
+{self.claims_section()}
+
+<h2>4 · Main estimates</h2>
+<p class="mut">One row per main estimate the analysis figures use (the release's headline rule), the number as the paper reports it. Hover a number (or tap it) for where it comes from, how a claimed number was calculated from it, and the sentences that state it; the units the rule passed over are folded below the table.</p>
+{self.main_estimates_table()}
+
+<h2>5 · The results as reported, by task</h2>
 <p class="mut">From the current release: per task its arms and the main estimates as reported, one table per treatment arm; a cell's tint is the sign of the effect once the better side is known, and hovering a cell shows the passage it was read from.</p>
 <article class="paper" id="results" data-rid="{E(d['record_id'])}"><p class="mut">loading the release…</p></article>
 <div id="panel"></div>

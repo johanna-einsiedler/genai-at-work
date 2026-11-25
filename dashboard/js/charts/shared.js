@@ -47,7 +47,9 @@ export function findings(root, html, reg) {
   // (the user, 25 Nov 2026); a facet of a split keeps its paragraph in its own block
   const sec = root.closest ? root.closest("section") : null, lead = sec && sec.querySelector(".lead");
   const key = root.id || (reg && reg.key) || "";
-  if (lead && key && !(root.closest && root.closest(".facet-body"))) {
+  if (sec && sec.dataset.findings === "none") {
+    // a section whose overview card already says it (the user, 25 Nov 2026): the paragraph is registered for the overview, not shown
+  } else if (lead && key && !(root.closest && root.closest(".facet-body"))) {
     let top = sec.querySelector(".findings-top");
     if (!top) { top = document.createElement("div"); top.className = "findings-top"; lead.after(top); }
     p.dataset.key = key;
@@ -56,7 +58,7 @@ export function findings(root, html, reg) {
     const prev = [...top.children].find((x) => x.dataset.key === key);
     if (prev) prev.replaceWith(p); else top.appendChild(p);
   } else if (h) h.after(p); else root.prepend(p);
-  if (reg && reg.key) { const t = document.createElement("p"); t.innerHTML = html; register(reg.key, t.textContent, reg.data, root); }
+  if (reg && reg.key) { const t = document.createElement("p"); t.innerHTML = html; register(reg.key, t.textContent.replace(/\s+/g, " ").trim(), reg.data, root); }
   return p;
 }
 export function register(key, text, data, root) {

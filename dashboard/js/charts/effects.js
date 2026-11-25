@@ -401,26 +401,31 @@ export function drawSubgroups(root, model, opts) {
   // TAB 2: Occupation / role grouped by study
   if (subTab === "occupation") {
     if (!occRows.length) { body.innerHTML += `<p class="muted small">No occupation/role subgroup estimates under the current filter.</p>`; return; }
-    // Group by study × measure × arm, keep one row per occupation role
-    const studyBlocks = d3.groups(occRows, (d) => `${d.study} · ${d.measure}`).map(([k, rs]) => {
-      const byRole = d3.rollups(rs, (v) => ({ d: v[0], eff: signedNative(v[0]) }), (d) => d.subgroup.trim())
-        .filter(([, o]) => o.eff !== null);
-      const maxAbs = d3.max(byRole, ([, o]) => Math.abs(o.eff.v)) || 1;
-      return { key: k, study: rs[0].study, measure: rs[0].measure, roles: byRole.map(([role, o]) => ({ role, d: o.d, eff: o.eff, norm: o.eff.v / maxAbs })).sort((a, b) => b.eff.v - a.eff.v) };
-    }).filter((b) => b.roles.length >= 1).sort((a, b) => b.roles.length - a.roles.length || a.study.localeCompare(b.study));
-
-    const multi = studyBlocks.filter((b) => b.roles.length >= 2);
-    const same = multi.filter((b) => b.roles.every((r) => r.eff.v > 0) || b.roles.every((r) => r.eff.v < 0)).length;
+    // one outcome per paper and task — the one split by the most roles, a headline first on a tie — and one row per role; the rows
+    // grouped by the O*NET-SOC major group of the role (labeling/taxonomy/subgroups.json, mapped by hand) (the user, 25 Nov 2026)
+    const socOf = (d) => { const m = subgroups && subgroups[d.subgroup.trim()]; return (m && m.soc_group) || "Not mapped"; };
+    const picked = [];
+    for (const [, rs] of d3.groups(occRows, (d) => `${d.rec.id}|${d.task}`)) {
+      const ms = d3.groups(rs, (d) => d.measure).map(([m, xs]) => ({ m, xs, roles: new Set(xs.map((d) => d.subgroup.trim())).size, head: xs.some((d) => d.headline === true) }))
+        .sort((a, b) => b.roles - a.roles || b.head - a.head || a.m.localeCompare(b.m))[0];
+      const effs = d3.rollups(ms.xs, (v) => v[0], (d) => d.subgroup.trim()).map(([role, d]) => ({ role, d, eff: signedNative(d) })).filter((x) => x.eff !== null);
+      const maxAbs = d3.max(effs, (x) => Math.abs(x.eff.v)) || 1;
+      for (const x of effs) picked.push({ ...x, norm: x.eff.v / maxAbs, study: x.d.study, measure: x.d.measure, soc: socOf(x.d) });
+    }
+    const nStudies = (xs) => new Set(xs.map((x) => x.study)).size;
+    const groupsSoc = d3.groups(picked, (x) => x.soc).sort((a, b) => (/^Not /.test(a[0]) - /^Not /.test(b[0])) || nStudies(b[1]) - nStudies(a[1]) || a[0].localeCompare(b[0]));
+    const papers = d3.groups(picked, (x) => `${x.study}|${x.measure}`);
+    const multi = papers.filter(([, xs]) => xs.length >= 2);
+    const same = multi.filter(([, xs]) => xs.every((x) => x.eff.v > 0) || xs.every((x) => x.eff.v < 0)).length;
     const rid = ridOf(model);
-    findings(root, `${occStudies} ${occStudies === 1 ? "study splits" : "studies split"} ${studyBlocks.length} outcomes by the participants' occupation or role. `
-      + (multi.length ? `Of the ${multi.length} outcomes with two or more roles, every role moved in the same direction in <b>${same}</b>; in ${multi.length - same} some roles gained while others did not.` : ""),
+    findings(root, `${occStudies} ${occStudies === 1 ? "study splits" : "studies split"} their results by the participants' occupation or role. One outcome per paper and task is shown, the one split by the most roles, and the roles are grouped by O*NET-SOC major group: ${andList(groupsSoc.map(([g, xs]) => `${lc(g.replace(/ \(SOC [^)]*\)$/, ""))} (${nStudies(xs)} ${nStudies(xs) === 1 ? "study" : "studies"})`))}.`
+      + (multi.length ? ` Of the ${multi.length} outcomes with two or more roles, every role moved in the same direction in <b>${same}</b>.` : ""),
     { key: "subgroups.occupation", data: {
-      studies: occStudies, outcomes_split_by_role: studyBlocks.length, outcomes_with_two_or_more_roles: multi.length, all_roles_same_direction: same,
-      blocks: studyBlocks.map((b) => ({ rid: rid(b.roles[0].d), study: b.study, measure: b.measure, roles: b.roles.map((r) => ({ role: r.role, id: estId(r.d, rid(r.d)), effect_as_reported: r.eff.text, v: round1(r.eff.v) })) })),
+      studies: occStudies, outcomes_shown: papers.length, outcomes_with_two_or_more_roles: multi.length, all_roles_same_direction: same,
+      groups: groupsSoc.map(([g, xs]) => ({ soc_group: g, studies: nStudies(xs), roles: xs.map((x) => ({ rid: rid(x.d), study: x.study, measure: x.measure, role: x.role, id: estId(x.d, rid(x.d)), effect_as_reported: x.eff.text, v: round1(x.eff.v) })) })),
     } });
-    const totalRows = d3.sum(studyBlocks, (b) => b.roles.length);
-    const W = Math.min(960, widthOf(body)), left = Math.min(280, Math.max(150, W * 0.32)), right = 130, top = 10, bottom = 34, rowH = 24, gap = 26;
-    const H = top + bottom + totalRows * rowH + studyBlocks.length * gap;
+    const W = Math.min(960, widthOf(body)), left = Math.min(300, Math.max(150, W * 0.34)), right = 120, top = 10, bottom = 34, rowH = 24, gap = 28;
+    const H = top + bottom + picked.length * rowH + groupsSoc.length * gap;
     const svg = svgIn(body, W, H, "Effects by occupation or role");
     const x = d3.scaleLinear().domain([-1.08, 1.08]).range([left, W - right]);
     const ticks = [-1, -0.5, 0, 0.5, 1];
@@ -428,37 +433,24 @@ export function drawSubgroups(root, model, opts) {
     svg.append("line").attr("class", "zero").attr("x1", x(0)).attr("x2", x(0)).attr("y1", top).attr("y2", H - bottom);
     svg.append("g").attr("class", "axis").attr("transform", `translate(0,${H - bottom})`)
       .call(d3.axisBottom(x).tickValues(ticks).tickFormat((t) => (t === 0 ? "0" : t > 0 ? `+${t}` : `${t}`)).tickSize(4));
-    svg.append("text").attr("class", "axistitle").attr("x", W - right).attr("y", H - 4).attr("text-anchor", "end")
-      .text("relative gain within study (0 = no effect, +1 = largest gain) →");
-
+    svg.append("text").attr("class", "axistitle").attr("x", W - right).attr("y", H - 4).attr("text-anchor", "end").text("relative gain within the study (0 = no effect, +1 = its largest gain) →");
     let yy = top;
     const allItems = [];
-    for (const blk of studyBlocks) {
-      svg.append("text").attr("class", "label").attr("x", 6).attr("y", yy + gap - 8).style("font-weight", "600")
-        .text(`${blk.study} — ${blk.measure}`.slice(0, 76));
+    for (const [g, xs] of groupsSoc) {
+      svg.append("text").attr("class", "label").attr("x", 6).attr("y", yy + gap - 9).style("font-weight", "600").text(`${g} · ${nStudies(xs)} ${nStudies(xs) === 1 ? "study" : "studies"}`);
       yy += gap;
-      for (const r of blk.roles) {
-        allItems.push({ ...r, y: yy + rowH / 2 });
-        yy += rowH;
-      }
+      for (const r of [...xs].sort((a, b) => a.study.localeCompare(b.study) || b.eff.v - a.eff.v)) { allItems.push({ ...r, y: yy + rowH / 2 }); yy += rowH; }
     }
-    svg.append("g").selectAll("text").data(allItems).join("text").attr("class", "rowlabel")
-      .attr("x", 14).attr("y", (r) => r.y + 4).text((r) => r.role)
+    svg.append("g").selectAll("text").data(allItems).join("text").attr("class", "rowlabel").attr("x", 14).attr("y", (r) => r.y + 4).text((r) => `${r.study} · ${r.role}`)
       .each(function () { const t = d3.select(this); let s = t.text(); while (this.getComputedTextLength() > left - 22 && s.length > 6) { s = s.slice(0, -4); t.text(s + "…"); } });
     svg.append("g").selectAll("rect").data(allItems).join("rect")
-      .attr("x", (r) => Math.min(x(0), x(r.norm)))
-      .attr("width", (r) => Math.max(2, Math.abs(x(r.norm) - x(0))))
-      .attr("y", (r) => r.y - 6).attr("height", 12).attr("rx", 2)
-      .attr("fill", (r) => (r.norm >= 0 ? "var(--blue)" : "var(--pink)"))
-      .attr("stroke", "var(--stroke)").attr("stroke-width", 0.5);
+      .attr("x", (r) => Math.min(x(0), x(r.norm))).attr("width", (r) => Math.max(2, Math.abs(x(r.norm) - x(0))))
+      .attr("y", (r) => r.y - 6).attr("height", 12).attr("rx", 2).attr("fill", (r) => (r.norm >= 0 ? "var(--blue)" : "var(--pink)")).attr("stroke", "var(--stroke)").attr("stroke-width", 0.5);
     const dots = svg.append("g").selectAll("circle").data(allItems).join("circle")
-      .attr("class", "mark").attr("cx", (r) => x(r.norm)).attr("cy", (r) => r.y).attr("r", 4.5)
-      .attr("fill", (r) => (r.norm >= 0 ? "var(--c1d)" : "var(--c5d)"));
+      .attr("class", "mark").attr("cx", (r) => x(r.norm)).attr("cy", (r) => r.y).attr("r", 4.5).attr("fill", (r) => (r.norm >= 0 ? "var(--c1d)" : "var(--c5d)"));
     tips.mark(dots, (r) => describeEstimate(r.d, r.eff.isPct ? "pct" : null, tables));
-    svg.append("g").selectAll("text").data(allItems).join("text").attr("class", "axistitle")
-      .attr("x", W - right + 8).attr("y", (r) => r.y + 4).text((r) => r.eff.text);
-
-    countLine(body, `${allItems.length} occupation/role estimates across ${occStudies} studies.`);
+    svg.append("g").selectAll("text").data(allItems).join("text").attr("class", "axistitle").attr("x", W - right + 8).attr("y", (r) => r.y + 4).text((r) => r.eff.text);
+    countLine(body, `${allItems.length} roles from ${papers.length} outcomes of ${occStudies} studies; the study's other outcomes split by role are on its page.`);
     return;
   }
 

@@ -1,10 +1,10 @@
 // main.js — the analysis page (analysis.html): load the release, derive, draw. Every number is a row
 // of the release; hover a mark to see the passage it was read from, click to pin it under the figure.
-// A click on a bar of "who did the tasks" or "expertise" filters every figure to those studies.
+// A click on a bar of "What the evidence covers" filters that section's other charts to those studies.
 import { createTips, esc, day } from "../lib/metalens-dash.js";
 import { loadAll, statusLine } from "./load.js";
 import { colourScale } from "./charts/shared.js";
-import { drawEffects, drawSubgroups, modeRows } from "./charts/effects.js";
+import { drawEffects, drawSubgroups } from "./charts/effects.js";
 import { drawOverTime } from "./charts/over-time.js";
 import { drawRadial } from "./charts/radial.js";
 import { drawMatrix, drawBars, FIELDS } from "./charts/coverage.js";
@@ -28,7 +28,8 @@ async function main() {
 
   // the view under the active filters: a contrast row passes when every filtered field matches
   // (except the field named, so a bar chart can keep all its own categories); reference rows stay
-  const passes = (d, except) => Object.entries(state.filters).every(([f, v]) => f === except || FIELDS[f].of(d) === v);
+  // a filter value is a code, or the list of codes a bar folded into Other
+  const passes = (d, except) => Object.entries(state.filters).every(([f, v]) => f === except || (Array.isArray(v) ? v.includes(FIELDS[f].of(d)) : FIELDS[f].of(d) === v));
   const view = (except) => {
     const rows = model.rows.filter((d) => d.role === "reference" || passes(d, except));
     const keep = new Set(rows.filter((d) => d.role !== "reference").map((d) => d.title));
@@ -38,42 +39,72 @@ async function main() {
   const controls = $("#fx-controls");
   controls.innerHTML = `<button class="seg on" data-mode="main">headline estimate (one per outcome kind, task and arm pair)</button><button class="seg" data-mode="estimates">all estimates</button><button class="seg" data-mode="all">incl. subgroup and robustness estimates</button>`;
   controls.querySelectorAll("button").forEach((b) => b.addEventListener("click", () => { state.mode = b.dataset.mode; controls.querySelectorAll("button").forEach((x) => x.classList.toggle("on", x === b)); redraw(); }));
-  // split the direction and percent figures by a field of the arm or the study (the user, 25 Nov 2026): one facet per value, ranked by studies
-  const SPLITS = ["sample_expertise", "ai_role", "is_agentic", "research_design", "sample_population_type", "task_label"];
-  const split = document.createElement("select"); split.id = "fx-split"; split.className = "seg"; split.setAttribute("aria-label", "split the figures by");
-  split.innerHTML = `<option value="">no split</option>` + SPLITS.map((f) => `<option value="${esc(f)}">split by ${esc(FIELDS[f].label.toLowerCase())}</option>`).join("");
-  split.addEventListener("change", () => { state.split = split.value; redraw(); });
-  controls.appendChild(split);
+  // split the effects by two groups of arms (the user, 25 Nov 2026): the direction and over-time figures draw the first group in a dark
+  // shade and the second in a light one, the percent strip gets one panel per group; arms in neither group leave the split view
+  const SPLITS = {
+    sample_expertise: { label: "expertise", a: ["experts", (v) => v === "expert"], b: ["non-experts", (v) => ["novice", "intermediate", "mixed"].includes(v)] },
+    is_agentic: { label: "agentic AI", a: ["agentic AI", (v) => v === "agentic"], b: ["non-agentic AI", (v) => v === "not agentic"] },
+    research_design: { label: "research design", a: ["randomised", (v) => /_rct$/.test(v)], b: ["not randomised", (v) => !!v && !/_rct$/.test(v)] },
+    sample_population_type: { label: "who did the task", a: ["professionals", (v) => /^professionals/.test(v)], b: ["students, crowd and public", (v) => ["students", "crowdworkers_online_panel", "general_population"].includes(v)] },
+    ai_role: { label: "AI role", a: ["open-ended assistance", (v) => v === "open_ended_assistance"], b: ["other AI roles", (v) => !!v && !["open_ended_assistance", "none", "ai_only"].includes(v)] },
+  };
+  const splitSel = document.createElement("select"); splitSel.id = "fx-split"; splitSel.className = "seg"; splitSel.setAttribute("aria-label", "split the figures by");
+  splitSel.innerHTML = `<option value="">no split</option>` + Object.entries(SPLITS).map(([f, sp]) => `<option value="${esc(f)}">split: ${esc(sp.a[0])} vs ${esc(sp.b[0])}</option>`).join("");
+  splitSel.addEventListener("change", () => { state.split = splitSel.value; redraw(); });
+  controls.appendChild(splitSel);
+  const splitNow = () => {
+    const f = state.split, sp = f && SPLITS[f];
+    if (!sp) return null;
+    return { field: f, label: sp.label, a: { label: sp.a[0] }, b: { label: sp.b[0] },
+      of: (d) => { const v = FIELDS[f].of(d); return sp.a[1](v) ? "a" : sp.b[1](v) ? "b" : null; } };
+  };
   const facet = (root, v, draw) => {
-    const f = state.split;
-    if (!f) { draw(root, v); return; }
+    const sp = splitNow();
+    if (!sp) { draw(root, v); return; }
     root.innerHTML = "";
-    const count = new Map();
-    for (const d of v.rows) if (d.role !== "reference") { const k = FIELDS[f].of(d) || ""; if (!k) continue; if (!count.has(k)) count.set(k, new Set()); count.get(k).add(d.study); }
-    const vals = [...count.entries()].map(([k, s]) => [k, s.size]).sort((a, b) => b[1] - a[1]).slice(0, 6);
-    vals.forEach(([val, ns], i) => {
-      const h = document.createElement("h3"); h.className = "facet"; h.textContent = `${FIELDS[f].label}: ${FIELDS[f].name(val, tables, labelOf)} (${ns} ${ns === 1 ? "study" : "studies"})`; root.appendChild(h);
+    ["a", "b"].forEach((g, i) => {
+      const rs = v.rows.filter((d) => d.role === "reference" || sp.of(d) === g), ns = new Set(rs.filter((d) => d.role !== "reference").map((d) => d.study)).size;
+      const h = document.createElement("h3"); h.className = "facet"; h.textContent = `${sp[g].label} (${ns} ${ns === 1 ? "study" : "studies"})`; root.appendChild(h);
       const el = document.createElement("div"); el.className = "facet-body"; el.id = `${root.id}-f${i}`; root.appendChild(el);
-      draw(el, { ...v, rows: v.rows.filter((d) => d.role === "reference" || FIELDS[f].of(d) === val) });
+      draw(el, { ...v, rows: rs });
     });
   };
-  const toggle = (field, value) => { if (state.filters[field] === value) delete state.filters[field]; else state.filters[field] = value; redraw(); };
+  const same = (x, y) => JSON.stringify(x) === JSON.stringify(y);
+  const toggle = (field, value) => { if (same(state.filters[field], value)) delete state.filters[field]; else state.filters[field] = value; redraw(); };
 
   function redraw() {
+    // the bar filters of "What the evidence covers" apply to that section only; the effects and who-benefits sections always
+    // show every study (the user, 25 Nov 2026)
     const v = view();
-    const contrasts = v.rows.filter((d) => d.role !== "reference"), main = contrasts.filter((d) => d.role === "main");
+    const contrasts = model.rows.filter((d) => d.role !== "reference"), main = contrasts.filter((d) => d.role === "main");
     const on = Object.keys(state.filters).length;
-    $("#counts").textContent = `${v.papers.length} papers · ${new Set(contrasts.map((d) => `${d.rec.id}|${d.task}`)).size} tasks · ${contrasts.length} estimates, ${main.length} of them the papers' main specifications${on ? ` · filtered` : ""}`;
+    $("#counts").textContent = `${model.papers.length} papers · ${new Set(contrasts.map((d) => `${d.rec.id}|${d.task}`)).size} tasks · ${contrasts.length} estimates, ${main.length} of them the papers' main specifications`;
     const chips = $("#filters");
-    chips.innerHTML = on ? Object.entries(state.filters).map(([f, val]) => `<button class="chip" data-field="${esc(f)}">${esc(FIELDS[f].label)}: ${esc(FIELDS[f].name(val, tables, labelOf))} ×</button>`).join("") + `<button class="chip clear">show all studies</button>` : "";
+    const valName = (f, val) => (Array.isArray(val) ? "Other" : FIELDS[f].name(val, tables, labelOf));
+    chips.innerHTML = on ? `<span class="muted small">This section only:</span> ` + Object.entries(state.filters).map(([f, val]) => `<button class="chip" data-field="${esc(f)}">${esc(FIELDS[f].label)}: ${esc(valName(f, val))} ×</button>`).join("") + `<button class="chip clear">show all studies</button>` : "";
     chips.querySelectorAll("button[data-field]").forEach((b) => b.addEventListener("click", () => toggle(b.dataset.field, state.filters[b.dataset.field])));
     const clr = chips.querySelector(".clear"); if (clr) clr.addEventListener("click", () => { state.filters = {}; redraw(); });
-    drawMatrix($("#matrix"), v, { tips: tipsOv, tables, labelOf });
+    // the task × AI-role matrix is no longer drawn (the user, 25 Nov 2026); its paragraph and numbers still feed the section overview
+    drawMatrix(document.createElement("div"), model, { tips: tipsOv, tables, labelOf });
     drawBars($("#bars"), model, { tables, labelOf, state, view, onToggle: toggle });
-    facet($("#fx-radial"), v, (el, m) => drawRadial(el, m, { tips: tipsFx, tables, colour, labelOf, state, onOutcome: (k) => { state.outcome = k; redraw(); } }));
-    facet($("#fx-pct"), v, (el, m) => drawEffects({ pct: el, g: null }, m, { tips: tipsFx, tables, colour, classLabel, state }));
-    drawOverTime($("#fx-time"), modeRows(v, state), v, { tips: tipsFx, tables, classLabel });
-    drawSubgroups($("#sub"), v, { tips: tipsSub, tables, colour, state, subgroups });
+    const sp = splitNow();
+    drawRadial($("#fx-radial"), model, { tips: tipsFx, tables, colour, labelOf, state, split: sp, onOutcome: (k) => { state.outcome = k; redraw(); } });
+    facet($("#fx-pct"), model, (el, m) => drawEffects({ pct: el, g: null }, m, { tips: tipsFx, tables, colour, classLabel, state }));
+    drawOverTime($("#fx-time"), model, { tips: tipsFx, tables, classLabel, split: sp, state });
+    drawSubgroups($("#sub"), model, { tips: tipsSub, tables, colour, state, subgroups });
+  }
+  // the pinned evidence panel (the user, 25 Nov 2026): on a wide screen at the left, level with the reader, the page moving over while
+  // it is open; on a phone right under the figure that was clicked
+  let lastFig = null;
+  document.addEventListener("click", (e) => { const f = e.target.closest && e.target.closest(".card, .facet-body"); if (f && !f.closest(".side")) lastFig = f; }, true);
+  const narrow = () => window.matchMedia("(max-width: 900px)").matches;
+  for (const side of document.querySelectorAll(".side")) {
+    new MutationObserver(() => {
+      document.body.classList.toggle("side-open", [...document.querySelectorAll(".side")].some((x) => x.childElementCount > 0));
+      if (narrow() && side.childElementCount && lastFig && lastFig.closest("section") === side.closest("section") && lastFig.nextElementSibling !== side) {
+        lastFig.after(side); side.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
+    }).observe(side, { childList: true });
   }
   redraw();
   drawPooled($("#fx-meta"), ctx);

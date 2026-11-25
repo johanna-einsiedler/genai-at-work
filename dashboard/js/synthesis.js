@@ -52,34 +52,46 @@ export async function drawSynthesis(ctx, { tips }) {
       const f = figs[id];
       return `<button type="button" class="cite fig" data-anchor="${esc((f && f.anchor) || "")}" title="${esc((f && f.text) || id)}">${esc(figLabel(id))}</button>`;
     };
-    const body = rec.sentences.map((s) => `<span class="s">${esc(s.text)}</span>${(s.cites || []).map(chip).join("")}`).join(" ");
+    // the numbers of each sentence, with the previous release's value beside each one, shown on demand (the user, 25 Nov 2026):
+    // grey when unchanged, blue when higher now, pink when lower; the values come from the overview's change list, number by number
     const prev = rec.previous;
+    const chg = new Map((rec.changes || []).map((c) => [c.sentence, c]));
+    const toNum = (x) => { const m = /[-−]?\d+(?:[.,]\d+)?/.exec(String(x)); return m ? parseFloat(m[0].replace("−", "-").replace(",", "")) : null; };
+    const was = (cur, old) => {
+      const a = toNum(cur), b = toNum(old);
+      const cls = cur === old || (a != null && a === b) ? "same" : a != null && b != null ? (a > b ? "up" : "down") : "chg";
+      return `<span class="was ${cls}" title="in the previous release">${esc(old)}</span>`;
+    };
+    const annotate = (text, c) => {
+      if (!c || !c.current_numbers || !c.previous_numbers || !c.previous_numbers.length) return esc(text) + (c && c.label === "new" ? ` <span class="was new">new</span>` : "");
+      let out = "", at = 0;
+      c.current_numbers.forEach((cur, i) => {
+        const j = text.indexOf(cur, at);
+        if (j < 0 || i >= c.previous_numbers.length) return;
+        out += esc(text.slice(at, j + cur.length)) + was(cur, c.previous_numbers[i]); at = j + cur.length;
+      });
+      return out + esc(text.slice(at));
+    };
+    const body = rec.sentences.map((s, i) => `<span class="s">${annotate(s.text, chg.get(i + 1))}</span>${(s.cites || []).map(chip).join("")}`).join(" ");
     const written = rec.written_at ? day(rec.written_at) : "";
     const status = rec.status === "fallback"
       ? "The model's draft failed the number or citation checks twice, so the figures' own paragraphs stand in."
       : `Written by ${esc(rec.model || "a model")}${written ? ` on ${esc(written)}` : ""} from the figures' paragraphs and numbers and ${rec.n_studies || 0} study summaries; every number and every citation checked in code against them.`;
     let changes = "";
     if (prev && prev.sentences && prev.sentences.length) {
-      const cs = rec.changes || [], counts = {};
-      for (const c of cs) counts[c.label] = (counts[c.label] || 0) + 1;
-      const tally = Object.entries(CHANGE_WORD).filter(([k]) => counts[k]).map(([k, w]) => `${counts[k]} ${w}`).join(", ");
-      const rows = cs.map((c) => `<tr><td><span class="chg chg-${esc(c.label)}">${esc(CHANGE_WORD[c.label] || c.label)}</span></td>`
-        + `<td>${esc((rec.sentences[c.sentence - 1] || {}).text || "")}${c.current_numbers && c.current_numbers.length ? ` <span class="muted">(${esc(c.current_numbers.join(", "))})</span>` : ""}</td>`
-        + `<td>${c.previous_sentence ? esc(prev.sentences[c.previous_sentence - 1] || "") : "<span class=\"muted\">—</span>"}${c.previous_numbers && c.previous_numbers.length ? ` <span class="muted">(${esc(c.previous_numbers.join(", "))})</span>` : ""}</td>`
-        + `<td class="muted">${esc(c.note || "")}</td></tr>`).join("");
-      const dropped = (rec.dropped || []).map((x) => `<li>${esc(prev.sentences[x.previous_sentence - 1] || "")} <span class="muted">— ${esc(x.why || "")}</span></li>`).join("");
-      const diff = rec.input_diff || {};
-      const added = (diff.studies_added || []).map((x) => x.study || x).join(", "), removed = (diff.studies_removed || []).map((x) => x.study || x).join(", ");
-      changes = `<details class="more"><summary>Changes since the previous release (${esc(prev.date ? day(prev.date) : prev.release)})${tally ? `: ${esc(tally)}` : ""}</summary>`
-        + `<div class="tablewrap"><table><thead><tr><th>Change</th><th>This release</th><th>Previous release</th><th>Note</th></tr></thead><tbody>${rows}</tbody></table></div>`
-        + (dropped ? `<p><b>Sentences of the previous version with no successor</b></p><ul>${dropped}</ul>` : "")
-        + `<p><b>What changed in the inputs.</b> ${added ? `Studies added to this section: ${esc(added)}. ` : "No study added. "}${removed ? `Removed: ${esc(removed)}. ` : "None removed. "}${(diff.figures_changed || []).length ? `Figure paragraphs that changed: ${esc((diff.figures_changed || []).map(figLabel).join(", "))}.` : "No figure paragraph changed."}</p>`
-        + `<p><b>The previous text</b> (${esc(prev.release)}${prev.date ? `, ${esc(day(prev.date))}` : ""}): ${esc(prev.sentences.join(" "))}</p></details>`;
+      const days = prev.date && (rec.date || syn.date) ? Math.round((new Date(rec.date || syn.date) - new Date(prev.date)) / 864e5) : null;
+      const dropped = (rec.dropped || []).map((x) => `<li>${esc(prev.sentences[x.previous_sentence - 1] || "")}</li>`).join("");
+      changes = `<p class="diffbar"><button type="button" class="seg diffbtn" aria-pressed="false">Show the difference to the last release</button> `
+        + `<span class="muted small">${esc(prev.date ? day(prev.date) : prev.release)}${days != null ? `, ${days} day${days === 1 ? "" : "s"} before this one` : ""}</span></p>`
+        + `<p class="muted small difflegend">Beside each number its value in the previous release: <span class="was same">grey</span> unchanged, <span class="was up">blue</span> higher now, <span class="was down">pink</span> lower now.</p>`
+        + (dropped ? `<div class="muted small difflegend"><b>No longer stated:</b><ul>${dropped}</ul></div>` : "");
     } else {
-      changes = `<p class="status">First version of this overview; the next release will show what changed, sentence by sentence.</p>`;
+      changes = `<p class="status">First version of this overview; the next release can show what changed.</p>`;
     }
     card.innerHTML = `<p class="kicker">Overview of this section · release ${esc(rec.release_label || ctx.cfg.release)}</p><p class="text">${body}</p><p class="status">${status}</p>${changes}`;
     lead.after(card);
+    const btn = card.querySelector(".diffbtn");
+    if (btn) btn.addEventListener("click", () => { const on = card.classList.toggle("diff-on"); btn.setAttribute("aria-pressed", String(on)); btn.textContent = on ? "Hide the difference to the last release" : "Show the difference to the last release"; });
     // the estimate chips carry the tooltip of their row; the figure chips scroll to the figure
     const nodes = [...card.querySelectorAll(".cite.est")];
     if (nodes.length && tips && tips[sec]) tips[sec].mark(d3.selectAll(nodes).data(nodes.map((n) => ests[+n.dataset.k])), (d) => describeEstimate(d, d.pct ? "pct" : (d.g ? "g" : null), tables));

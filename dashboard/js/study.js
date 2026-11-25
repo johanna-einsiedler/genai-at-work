@@ -19,7 +19,7 @@ const KEY = { Design: "research_design", Identification: "identification_strateg
   Period: "period_start_year", Preregistered: "preregistered", Incentivised: "incentivized", "Vendor-affiliated": "vendor_affiliated", Focus: "focus_topic", "Also on": "focus_topic_secondary" };
 
 // the html of one study: facts always; with `tables`, the tasks, arms and the empty result tables that fillTables completes
-export function studyHtml(p, ctx, { tables = true, pageLink = null, title = true } = {}) {
+export function studyHtml(p, ctx, { tables = true, pageLink = null, title = true, facts: showFacts = true } = {}) {
   const { tables: T, labelOf, studies: sc } = ctx;
   const f = (k) => (p.fields && p.fields[k] && p.fields[k].value != null && p.fields[k].value !== "" ? p.fields[k].value : null);
   const lab = (k) => (f(k) == null ? null : Array.isArray(f(k)) ? f(k).map((v) => labelOf(null, k, v, sc)).join(", ") : labelOf(null, k, f(k), sc));
@@ -36,7 +36,7 @@ export function studyHtml(p, ctx, { tables = true, pageLink = null, title = true
     html += `<h3>${pageLink ? `<a href="${esc(pageLink)}">${esc(p.title)}</a>` : esc(p.title)}</h3>
       <div class="line">${esc(authors)} · ${esc(p.journal || "")}${p.year ? ` · ${p.year}` : ""}${doi ? ` · <a href="${esc(doi)}" target="_blank" rel="noopener">doi</a>` : ""}</div>`;
   }
-  html += `<dl class="facts">${facts.map(([k, v]) => `<div${quoteOf(KEY[k])}><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>`;
+  if (showFacts) html += `<dl class="facts">${facts.map(([k, v]) => `<div${quoteOf(KEY[k])}><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>`;   // the study page shows them in its own section (the user, 25 Nov 2026)
   if (pageLink) html += `<p class="open"><a class="button" href="${esc(pageLink)}">Open the study page: its units, the abstract's claims and their chains, the evidence on each task →</a></p>`;
   if (!tables) return html;
   for (const t of p.tasks) {
