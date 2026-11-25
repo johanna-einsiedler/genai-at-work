@@ -2,6 +2,10 @@ name: Deploy the dashboard to GitHub Pages
 
 # The dashboard is static: dashboard/ holds the page, its scripts and the release it reads
 # (dashboard/data/<release>/), so nothing is built here. Pages serves dashboard/ as the site root.
+#
+# Two jobs (25 Nov 2026): with the upload and the deploy in one job, deploy-pages sometimes asked for the artifact before
+# GitHub had registered it ("No artifacts named github-pages were found"), and the run failed although the upload had
+# worked. The deploy job now starts only after the upload job has finished, and retries once after a pause.
 on:
   push:
     branches: [main]
@@ -20,10 +24,7 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  deploy:
-    environment:
-      name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
+  upload:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
@@ -33,5 +34,19 @@ jobs:
       - uses: actions/upload-pages-artifact@v4
         with:
           path: dashboard
+
+  deploy:
+    needs: upload
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url || steps.retry.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
       - id: deploy
+        uses: actions/deploy-pages@v4
+        continue-on-error: true
+      - if: steps.deploy.outcome == 'failure'
+        run: sleep 45
+      - id: retry
+        if: steps.deploy.outcome == 'failure'
         uses: actions/deploy-pages@v4
