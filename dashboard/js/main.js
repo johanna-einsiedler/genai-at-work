@@ -94,11 +94,13 @@ async function main() {
     // the effects and who-benefits figures: AI against no AI only (the user, 25 Nov 2026); the other comparisons get their own figure
     const core = { ...model, rows: model.rows.filter((d) => d.role === "reference" || d.aiVsNoAi) };
     const rest = { ...model, rows: model.rows.filter((d) => d.role === "reference" || !d.aiVsNoAi) };
-    drawRadial($("#fx-radial"), core, { tips: tipsFx, tables, colour, labelOf, state, split: sp, onOutcome: (k) => { state.outcome = k; redraw(); } });
-    drawOtherComparisons($("#fx-other"), rest, { tips: tipsFx, tables, labelOf, state, split: sp });
-    facet($("#fx-pct"), core, (el, m) => drawEffects({ pct: el, g: null }, m, { tips: tipsFx, tables, colour, classLabel, state }));
-    drawOverTime($("#fx-time"), core, { tips: tipsFx, tables, classLabel, labelOf, split: sp, state });
-    drawSubgroups($("#sub"), core, { tips: tipsSub, tables, colour, state, subgroups });
+    // each figure on its own: a figure whose place is missing (a cached older page) or that fails is skipped, the others still draw
+    const fig = (sel, draw) => { const el = $(sel); if (!el) return; try { draw(el); } catch (e) { console.error(`${sel}:`, e); el.innerHTML = `<p class="muted small">This figure could not be drawn; reload the page.</p>`; } };
+    fig("#fx-radial", (el) => drawRadial(el, core, { tips: tipsFx, tables, colour, labelOf, state, split: sp, onOutcome: (k) => { state.outcome = k; redraw(); } }));
+    fig("#fx-other", (el) => drawOtherComparisons(el, rest, { tips: tipsFx, tables, labelOf, state, split: sp }));
+    fig("#fx-pct", (el) => facet(el, core, (e2, m) => drawEffects({ pct: e2, g: null }, m, { tips: tipsFx, tables, colour, classLabel, state })));
+    fig("#fx-time", (el) => drawOverTime(el, core, { tips: tipsFx, tables, classLabel, labelOf, split: sp, state }));
+    fig("#sub", (el) => drawSubgroups(el, core, { tips: tipsSub, tables, colour, state, subgroups }));
   }
   // the pinned evidence panel (the user, 25 Nov 2026): on a wide screen at the left, level with the reader, the page moving over while
   // it is open; on a phone right under the figure that was clicked
