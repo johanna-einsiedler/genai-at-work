@@ -424,10 +424,10 @@ VARIABLES = [
     V("entry_type", "task", "enum", "Entry type", "what this entry is: a piece of work the participants did, or something "
       "else the paper reports results for. The task figures count assigned_task, everyday_work and bundle; the other kinds "
       "keep their outcomes and stay out of the figures by task", options=ENTRY_TYPES, conf="task", hidden=True,
-      derive_from=["task_name", "task_notes"]),
+      filled="code", derive_from=["task_name", "task_notes"]),            # filled by the task-card pass (task_label.py), not by the design pass
     V("task_label_components", "task", "multi", "Task label components", "for an entry labelled mixed_work: the kinds of "
       "work it contains, from the task-label list, the largest first (at most three); empty otherwise", sheet="Task label",
-      hidden=True),
+      hidden=True, filled="code"),
     V("soc_major_group", "task", "enum", "SOC major group", "the occupation the task belongs to (the work, "
       "not the participants): a legal memo is Legal (23) whoever writes it; not_applicable when none fits",
       sheet="SOC major group (2 digit)", conf="task", derive_from=["task_name", "knowledge_education"]),
@@ -527,6 +527,13 @@ VARIABLES = [
     V("ai_role", "arm", "enum", "AI role", "how the AI took part in the work in this arm; none for a no-AI reference arm",
       sheet="AI role", extra=[("none", "none", "the arm did not use AI (a no-AI reference arm)")], conf="arm", open_=True,
       derive_from=["arm_description"]),
+    V("ai_use_required", "arm", "enum", "AI use required", "whether the people in this arm had to use the AI (assigned, "
+      "mandated, built into the workflow), could use it as they chose (optional access, provisioned but not enforced), "
+      "or the paper does not say; null for a no-AI reference arm. It decides what an intention-to-treat estimate means "
+      "(the user, 25 Nov 2026)", options=[{"code": "required", "label": "required", "definition": "use was assigned or built into the task"},
+      {"code": "optional", "label": "optional", "definition": "access was given and use left to the person"},
+      {"code": "not_stated", "label": "not stated", "definition": "the paper does not say"}], conf="arm", hidden=True,
+      derive_from=["arm_description", "arm_notes"]),
     V("is_agentic", "arm", "boolean", "Agentic tool", "whether the AI autonomously executes a multi-step task or "
       "workflow rather than merely responding or assisting: true when it independently determines and executes successive "
       "actions toward a goal (conducting an interview, navigating software, using tools, modifying files, completing a workflow "
@@ -1021,8 +1028,24 @@ REDEFINED = {
                                          "task_label_components"}},
     "task_embodiment": {"help": "whether the task needs physical presence: remote unless the task requires face-to-face interaction "
                                 "(co_present) or bodily work (physical)"},
-    "ai_role": {"defs": {"open_ended_assistance": "the human has open-ended access and uses it however they like; a general-purpose chatbot or "
-                                                  "agent is open_ended_assistance"}},
+    # one axis, the division of labour between the person and the AI (the user, 25 Nov 2026): the four sheet codes kept with sharper
+    # definitions, three added by amendment (ai_prepares_inputs, ai_acts_human_oversees, ai_as_counterpart); whether use was required
+    # is the separate field ai_use_required
+    "ai_role": {"help": "how the work was divided between the person and the AI in this arm, one code: the person asks the AI on demand "
+                        "(open_ended_assistance); the AI drafts and the person edits (human_review); the person produces and the AI gives "
+                        "feedback (ai_review); the AI recommends and the person decides (ai_advice); the AI prepares the inputs the person "
+                        "works from (ai_prepares_inputs); the AI acts and the person oversees (ai_acts_human_oversees, the agentic case); "
+                        "the AI is the other party (ai_as_counterpart); the AI alone, no person (ai_only); none for a no-AI reference arm. "
+                        "Whether use was required or optional is ai_use_required, not a role",
+                "defs": {"open_ended_assistance": "the person does the work and may ask the AI anything, as often as they like: a chatbot, "
+                                                  "a coding assistant in the editor, a general-purpose model with free access",
+                         "human_review": "the AI produces the draft or the output and the person reviews, edits or signs it: an AI scribe's "
+                                         "note, a drafted pitch or reply the person may change, pre-generated text the person finalises",
+                         "ai_review": "the person produces the work and the AI reviews it: feedback, corrections, suggestions on a draft, "
+                                      "automated grading the person sees",
+                         "ai_advice": "the AI gives a recommendation, prediction, label or ranking and the person makes the decision: "
+                                      "decision support, suggested categories, pre-generated advice shown before the choice",
+                         "ai_only": "no person did the work in this arm: the AI's own output was produced and scored"}},
     "ai_measure": {"help": "how AI exposure or use is operationalised in this arm; null for a no-AI reference arm",
                    "defs": {"exposure": "potential exposure to AI measured through an index, score or proxy based on tasks, occupations or "
                                         "capabilities, e.g. Eloundou et al.",

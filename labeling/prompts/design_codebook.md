@@ -200,7 +200,7 @@ Per arm: `control_type`, `sample_population`, `sample_population_type`, `sample_
     - `physical_manual_tasks` (Physical & manual tasks): catch all for tasks where the core activity is bodily work or handling physical objects, materials or equipment. E.g., assembling components, operating machinery, providing hands-on patient care.
     - `mixed_work`: everyday work observed over a period (the regular work of employees, physicians, developers) or a bundle of several kinds of work set and scored together; the kinds it contains go in task_label_components [added in batch review-2026-11-24]
     - `other`
-- **`entry_type`** — Entry type (one category; with its own quote; confidence group `task`; not shown to the coder)  
+- **`entry_type`** — Entry type (one category; with its own quote; filled in code, not by the model; confidence group `task`; not shown to the coder)  
   what this entry is: a piece of work the participants did, or something else the paper reports results for. The task figures count assigned_task, everyday_work and bundle; the other kinds keep their outcomes and stay out of the figures by task.
     - `assigned_task`: one piece of work set by the researchers or the job and done by the participants: an essay, a coding exercise, customer chats, clinical vignettes
     - `everyday_work`: the participants' regular work observed over a period rather than one set piece: office work in Microsoft 365 over months, clinical practice, a developer's weekly output; labelled mixed_work with its kinds in task_label_components
@@ -211,7 +211,7 @@ Per arm: `control_type`, `sample_population`, `sample_population_type`, `sample_
     - `ai_only_output` (The AI's own output): no person did the work: the AI's output was produced and scored (a model benchmark, AI-only forecasts, readability of AI summaries)
     - `programme_or_market_result`: an outcome of a programme, a population or a market rather than of people doing a task: hospital visits of a patient population, quality metrics of a programme, price accuracy of a market, employment after a training workshop
     - `step_or_check_of_another_entry`: a rating round, a text analysis, a replication check or a participation count that belongs to another entry of this paper; it carries no task of its own
-- **`task_label_components`** — Task label components (several categories; with its own quote; not shown to the coder)  
+- **`task_label_components`** — Task label components (several categories; with its own quote; filled in code, not by the model; not shown to the coder)  
   for an entry labelled mixed_work: the kinds of work it contains, from the task-label list, the largest first (at most three); empty otherwise.
     - `writing`: Producing new prose text from scratch. E.g., drafting a cover letter, press release or essay.
     - `editing_feedback` (Editing & Feedback): Improving existing text or work, or giving written feedback on it. E.g., revising a draft for clarity, giving peer feedback on an essay.
@@ -353,15 +353,23 @@ Per arm: `control_type`, `sample_population`, `sample_population_type`, `sample_
 - **`ai_model`** — AI model (text, one line; with its own quote; confidence group `arm`)  
   the exact system this arm used, with version and access route ('GPT-4 via ChatGPT Plus', 'GitHub Copilot', 'Claude Sonnet 4'); null for a no-AI reference arm or if not stated.
 - **`ai_role`** — AI role (one category; with its own quote; open: `other` + the paper's term allowed; confidence group `arm`)  
-  how the AI took part in the work in this arm; none for a no-AI reference arm.
-    - `open_ended_assistance` (Open-ended assistance): the human has open-ended access and uses it however they like; a general-purpose chatbot or agent is open_ended_assistance
+  how the work was divided between the person and the AI in this arm, one code: the person asks the AI on demand (open_ended_assistance); the AI drafts and the person edits (human_review); the person produces and the AI gives feedback (ai_review); the AI recommends and the person decides (ai_advice); the AI prepares the inputs the person works from (ai_prepares_inputs); the AI acts and the person oversees (ai_acts_human_oversees, the agentic case); the AI is the other party (ai_as_counterpart); the AI alone, no person (ai_only); none for a no-AI reference arm. Whether use was required or optional is ai_use_required, not a role.
+    - `open_ended_assistance` (Open-ended assistance): the person does the work and may ask the AI anything, as often as they like: a chatbot, a coding assistant in the editor, a general-purpose model with free access
       How was AI used to solve the task?
-    - `ai_review`: The human produces the work and AI provides feedback.
-    - `ai_advice`: AI gives a recommendation like a prediction or a label but human makes decision. E.g. radiology image classification or algorithmic hiring
-    - `human_review`: AI produces the work and the human reviews it.
-    - `ai_only` (AI-only): Full delegation with human limited to prompting, guiding and giving feedback.
+    - `ai_review`: the person produces the work and the AI reviews it: feedback, corrections, suggestions on a draft, automated grading the person sees
+    - `ai_advice`: the AI gives a recommendation, prediction, label or ranking and the person makes the decision: decision support, suggested categories, pre-generated advice shown before the choice
+    - `human_review`: the AI produces the draft or the output and the person reviews, edits or signs it: an AI scribe's note, a drafted pitch or reply the person may change, pre-generated text the person finalises
+    - `ai_only` (AI-only): no person did the work in this arm: the AI's own output was produced and scored
+    - `ai_prepares_inputs` (AI prepares the inputs): the AI produces what the person works from, and the person does the work: a chart or document summary read before the task, retrieved or pre-filled material, a transcript; the person does not edit the AI output as the product [added in batch review-2026-11-25]
+    - `ai_acts_human_oversees` (AI acts, the person oversees): the AI carries out the task or deals with third parties on the person's behalf and the person supervises, intervenes or approves: an agent replying to customers or followers, an autonomous assistant facing patients, a workflow the AI runs with a person in the loop; is_agentic is usually true [added in batch review-2026-11-25]
+    - `ai_as_counterpart` (AI as the other party): the AI is the party the person deals with rather than a tool: a negotiation counterpart, a simulated client, patient or interviewer, a teammate the person works alongside [added in batch review-2026-11-25]
     - `none`: the arm did not use AI (a no-AI reference arm)
     - `other`
+- **`ai_use_required`** — AI use required (one category; with its own quote; confidence group `arm`; not shown to the coder)  
+  whether the people in this arm had to use the AI (assigned, mandated, built into the workflow), could use it as they chose (optional access, provisioned but not enforced), or the paper does not say; null for a no-AI reference arm. It decides what an intention-to-treat estimate means (the user, 25 Nov 2026).
+    - `required`: use was assigned or built into the task
+    - `optional`: access was given and use left to the person
+    - `not_stated`: the paper does not say
 - **`is_agentic`** — Agentic tool (true / false; with its own quote; confidence group `arm`)  
   whether the AI autonomously executes a multi-step task or workflow rather than merely responding or assisting: true when it independently determines and executes successive actions toward a goal (conducting an interview, navigating software, using tools, modifying files, completing a workflow with limited human intervention); false when it responds to individual prompts, generates content, recommends or assists without executing a sequence of actions on its own; null for a no-AI reference arm.
 - **`ai_measure`** — How AI enters (one category; with its own quote; confidence group `arm`)  

@@ -451,6 +451,36 @@ html { scroll-behavior: smooth; }
 .synth .chg-reversed { background: var(--pink-deep); } .synth .chg-new { background: var(--blue); }
 @media (max-width: 640px) { .synth { padding: 14px 14px 10px; } }
 
+/* ── the figures' paragraphs under the section heading, the pinned panel beside the reader, the split facets (the user, 25 Nov 2026) ── */
+.findings-top { max-width: 80ch; margin: -8px 0 22px; display: grid; gap: 8px; }
+.findings-top .findings { margin: 0; }
+.findings-top .figref { font: 11.5px var(--sans); letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); text-decoration: none; margin-right: 6px; }
+.findings-top .figref:hover { color: var(--ink); text-decoration: underline; }
+.side:empty { display: none; }
+@media (min-width: 1800px) { .side { position: fixed; left: 16px; top: 88px; width: 320px; max-height: calc(100vh - 110px); overflow: auto; z-index: 40; } .side .ml-panel { margin-top: 0; } }
+@media (max-width: 1799px) { .side { position: sticky; bottom: 12px; z-index: 40; } }
+h3.facet { font: 600 14px var(--sans); color: var(--muted); letter-spacing: 0.02em; margin: 18px 0 4px; }
+.facet-body { border-top: 1px solid var(--line); padding-top: 6px; }
+select.seg { font: 13px var(--sans); padding: 6px 10px; border: 1px solid var(--line); border-radius: 999px; background: var(--paper); cursor: pointer; }
+
+/* ── phones and touch (the mobile audit of 25 Nov 2026) ──────────────────── */
+@media (max-width: 900px) {
+  /* the pinned evidence panel is a bottom sheet a thumb can dismiss, never a 500px block in the flow */
+  .side { position: fixed; left: 0; right: 0; bottom: 0; max-height: 45vh; overflow: auto; margin: 0; z-index: 60; padding: 0 max(12px, env(safe-area-inset-left, 0px)) env(safe-area-inset-bottom, 0px); }
+  .side .ml-panel { border-radius: 12px 12px 0 0; margin-top: 0; box-shadow: 0 -8px 24px rgba(0,0,0,.18); }
+  .mut, .muted, .small, .kicker, .status, .meta, .line, .countline, .synth .kicker { font-size: 13.5px; }
+  .findings-top .figref { display: block; margin-bottom: 2px; }
+}
+@media (min-width: 901px) and (max-width: 1799px) { .side { max-height: 40vh; overflow: auto; } }
+@media (pointer: coarse) {
+  .ml-tip { display: none !important; }                         /* no hover on touch: the tap pins the panel instead */
+  .controls .seg, .chips .chip, select.seg, .nav button, .bar button, .choice button, button.seg, .toggle, details summary { min-height: 40px; padding-top: 8px; padding-bottom: 8px; }
+  .controls { gap: 8px; }
+  details summary { padding: 6px 0; }
+}
+@media (max-width: 900px) { li, td, th, dd, dt { font-size: max(13.5px, 1em); } }
+@media (pointer: coarse) { button { min-height: 36px; } }
+
 .cmp .pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 272px; gap: 16px; margin: 14px 0; align-items: start; }
 .cmp .tcard { border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; background: var(--paper); min-width: 0; font-size: 14px; }
 .cmp .tcard.a { background: var(--c1); border-color: transparent; } .cmp .tcard.b { background: var(--c2); border-color: transparent; }

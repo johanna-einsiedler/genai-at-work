@@ -19,7 +19,10 @@ changes what people produce; this one measures it after the AI is gone.
    AI agent, image generator, machine translation; a multimodal LLM counts) is **used by the participants** — as a
    tutor, feedback tool, practice aid, assistant or tool during their learning, training or work — compared with the
    same learning, training or work **without it** (no tool, a conventional tutor or resource, a non-AI tool). The
-   effect may be measured afterwards on unaided performance; that is the point of this scope. **Not** met when both
+   effect may be measured afterwards on unaided performance; that is the point of this scope. **Not** met when the
+   participants never use the tool themselves and only receive material it produced (AI-generated narration or
+   voice-over, AI-written texts, questions or feedback handed to them by the researchers): the AI is then the
+   researchers' production method, not the learners' tool. **Not** met when both
    arms use AI (two tools or models, the same tool with and without a feature, with and without training in its use),
    when the AI is only the researchers' method (screening, annotating, scoring, simulating participants), or when the
    AI is evaluated on its own with no humans using it (benchmarks, "LLM vs physicians" comparisons). Non-generative

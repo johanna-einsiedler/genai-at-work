@@ -241,7 +241,7 @@ export function drawRadial(root, model, opts) {
           titleSpan.text(base + "…");
         }
         el.append("tspan").attr("x", 6).attr("dy", "1.25em").attr("class", "axistitle")
-          .text(`${ns} stud${ns === 1 ? "y" : "ies"} · ${ne} estimate${ne === 1 ? "" : "s"}`);
+          .text(left < 190 ? `${ns} st. · ${ne} est.` : `${ns} stud${ns === 1 ? "y" : "ies"} · ${ne} estimate${ne === 1 ? "" : "s"}`);   // short on a phone
       });
 
     // stacked segments per task type

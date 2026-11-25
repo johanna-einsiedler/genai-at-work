@@ -493,50 +493,6 @@
        "proposed"
       ]
      },
-     "entry_type": {
-      "type": "object",
-      "properties": {
-       "value": {
-        "type": [
-         "string",
-         "null"
-        ]
-       },
-       "quote": {
-        "type": "string"
-       },
-       "page": {
-        "type": "integer"
-       }
-      },
-      "required": [
-       "value",
-       "quote",
-       "page"
-      ]
-     },
-     "task_label_components": {
-      "type": "object",
-      "properties": {
-       "value": {
-        "type": "array",
-        "items": {
-         "type": "string"
-        }
-       },
-       "quote": {
-        "type": "string"
-       },
-       "page": {
-        "type": "integer"
-       }
-      },
-      "required": [
-       "value",
-       "quote",
-       "page"
-      ]
-     },
      "soc_major_group": {
       "type": "object",
       "properties": {
@@ -940,6 +896,28 @@
           "proposed"
          ]
         },
+        "ai_use_required": {
+         "type": "object",
+         "properties": {
+          "value": {
+           "type": [
+            "string",
+            "null"
+           ]
+          },
+          "quote": {
+           "type": "string"
+          },
+          "page": {
+           "type": "integer"
+          }
+         },
+         "required": [
+          "value",
+          "quote",
+          "page"
+         ]
+        },
         "is_agentic": {
          "type": "object",
          "properties": {
@@ -1028,6 +1006,7 @@
         "arm_notes",
         "ai_model",
         "ai_role",
+        "ai_use_required",
         "is_agentic",
         "ai_measure",
         "confidence"
@@ -1424,8 +1403,6 @@
      "task_id",
      "task_name",
      "task_label",
-     "entry_type",
-     "task_label_components",
      "soc_major_group",
      "task_structure",
      "task_embodiment",
