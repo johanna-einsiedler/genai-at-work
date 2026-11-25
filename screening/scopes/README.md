@@ -28,3 +28,18 @@ main `screening/criteria.md` is used and the prompt check would refuse a scope p
 |---|---|---|---|
 | S2 AI alone vs humans | `ai_alone/` | 1 (the AI does the work), 3 (per person, team, firm or AI system) | E1 and E3 exclusions |
 | S3 learning outcomes | `learning/` | 1 (AI as tutor, aid or assistant; effect measured afterwards), 2 (knowledge or skill measured without the AI) | E1 and E3 exclusions |
+
+## The full runs (25 Nov 2026)
+
+Both scopes over the 2,526 candidates, as a triage: one run each, then four further runs on the records the first run did not
+exclude, so that every record that goes forward has five runs. The abstract-stage sample-size gate applies (runs from
+25 Nov 2026). S3 ran with prompt s3v1: criterion 1 no longer admits material the AI produced for learners who never used it.
+
+| scope | prompt | excluded by the one run | of which by the sample-size gate | kept after five runs | all four criteria met | to full text | spend |
+|---|---|---:|---:|---:|---:|---:|---:|
+| S2 AI alone vs humans | s2v0 | 2,383 | 34 | 143 | 107 | 36 | $40.81 |
+| S3 learning outcomes | s3v1 | 2,373 | 458 | 153 | 49 | 104 | $41.95 |
+
+The decisions are in each scope's `decisions.jsonl` and `queues/`; `survivors_run1.txt` lists the records the first run kept.
+A single run excludes on one "false", where the main pipeline needs five, so the triage is stricter than the main screening:
+an exclusion audit of a random sample of each scope's exclusions is the check before either scope enters the review.
