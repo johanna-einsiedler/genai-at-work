@@ -175,13 +175,13 @@ export function drawBars(root, model, { tables, labelOf, state, view, onToggle }
   const specs = [
     { title: "Who did the tasks", field: "sample_population_type" },
     { title: "Expertise of the sample", field: "sample_expertise" },
-    { title: "Research design", field: "research_design", study: true },
+    { title: "Research design", field: "research_design", study: true, alone: true },
   ];
   for (const sp of specs) { sp.card = document.createElement("div"); sp.card.className = "card"; root.appendChild(sp.card); }
   for (const sp of specs) {
     const body = block(sp.card, sp.title, (sp.study ? "Studies by the design recorded for their main comparison. " : "Studies with at least one AI arm of this kind. ")
-      + "A kind with fewer than two studies is counted under Other. Click a bar to keep only those studies in the other charts of this section; click again to release.");
-    const rows = view(sp.field).rows.filter((d) => d.role !== "reference");
+      + "A kind with fewer than two studies is counted under Other." + (sp.alone ? "" : ` Click a bar to keep only those studies in the chart beside it (${sp.field === "sample_expertise" ? "who did the tasks" : "expertise"}); click again to release.`));
+    const rows = (sp.alone ? model : view(sp.field)).rows.filter((d) => d.role !== "reference");          // research design: never filtered
     const rid = ridOf(model);
     const groups = new Map(), grids = new Map();
     for (const d of rows) {
@@ -215,6 +215,6 @@ export function drawBars(root, model, { tables, labelOf, state, view, onToggle }
       .attr("fill", (d) => (isSel(d) ? "var(--c1d)" : sel != null ? "var(--grey)" : "var(--c1)"));
     row.append("text").attr("class", "label").attr("x", (d) => left + Math.max(2, x(d.n)) + 6).attr("y", rh / 2 + 4).text((d) => d.n);
     row.append("title").text((d) => `${d.label}: ${d.n} stud${d.n === 1 ? "y" : "ies"} — ${d.papers.join("; ")}`);
-    row.on("click", (ev, d) => onToggle(sp.field, d.v === OTHER_BAR ? d.codes : d.v));
+    if (!sp.alone) row.on("click", (ev, d) => onToggle(sp.field, d.v === OTHER_BAR ? d.codes : d.v)); else row.style("cursor", null);
   }
 }

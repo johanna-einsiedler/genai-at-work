@@ -4,11 +4,12 @@
 // appeared or, switched, when the study started. The same mode, the same comparison of two groups (the second group dashed) and
 // the same "each study once" as the direction figure; estimates without a test are left out.
 import { svgIn, widthOf, legend, countLine, findings, andList, lc, describeEstimate, esc, about } from "./shared.js";
-import { classifyDirection, studyUnits, countModeNow, directionRows, DIR } from "./radial.js";
+import { classifyDirection, studyUnits, directionRows, DIR } from "./radial.js";
 
 const d3 = window.d3;
 let basis = "published";          // "published" | "ran"
 let taskFilter = "";              // a task type, or "" for all (the user, 25 Nov 2026)
+let countOT = "studies";          // this figure's own count: each study once, or each estimate
 const KINDS = ["productivity_time", "productivity_quality"];
 const DIRS = ["improved", "null", "worse"];
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
@@ -26,11 +27,11 @@ export function drawOverTime(root, model, opts) {
   const { tips, tables, classLabel, split, state } = opts;
   root.innerHTML = "";
   const h = document.createElement("h3"); h.textContent = "Effects over time"; root.appendChild(h);
-  about(root, `Above, how many ${countModeNow() === "studies" ? "studies (each counted once)" : "estimates"} of time saved and output quality had appeared by each date, by direction; below, how densely they arrived. Those without a test are left out.`);
+  about(root, `Above, how many ${countOT === "studies" ? "studies (each counted once)" : "estimates"} of time saved and output quality had appeared by each date, by direction; below, how densely they arrived. Those without a test are left out.`);
   const paperOf = new Map(model.papers.map((p) => [p.title, p]));
   const dateOf = (d) => { const p = paperOf.get(d.title); return p ? when(basis === "ran" ? p.ran : (p.date || p.year)) : null; };
   const kindOf = (d) => d.findingType || "other";
-  const byStudy = countModeNow() === "studies";
+  const byStudy = countOT === "studies";
   const dirs = DIRS;      // at study level no clear and mixed are one category (the user, 25 Nov 2026)
   const every = directionRows(model, KINDS, state.mode);
   const types = [...d3.rollup(every, (v) => new Set(v.map((d) => d.study)).size, (d) => d.taskLabel || "other")].filter(([k]) => k !== "other").sort((a, b) => b[1] - a[1]);
@@ -44,6 +45,10 @@ export function drawOverTime(root, model, opts) {
     + `<button class="seg${basis === "ran" ? " on" : ""}" type="button" data-b="ran">When the study started (${nRan} of ${nAll} studies)</button></div>`;
   ctl.querySelectorAll("button").forEach((b) => b.addEventListener("click", () => { basis = b.dataset.b; drawOverTime(root, model, opts); }));
   root.appendChild(ctl);
+  const countRow = document.createElement("div"); countRow.className = "ctlrow";
+  countRow.innerHTML = `<span class="ctllab">Count</span><div class="controls"><button class="seg${countOT === "studies" ? " on" : ""}" type="button" data-c="studies">Each study once</button><button class="seg${countOT !== "studies" ? " on" : ""}" type="button" data-c="estimates">Each estimate</button></div>`;
+  countRow.querySelectorAll("button").forEach((b) => b.addEventListener("click", () => { countOT = b.dataset.c; drawOverTime(root, model, opts); }));
+  root.appendChild(countRow);
   const taskRow = document.createElement("div"); taskRow.className = "ctlrow";
   taskRow.innerHTML = `<span class="ctllab">Task type</span><select class="seg" aria-label="task type"><option value="">all task types</option>`
     + types.map(([k, ns]) => `<option value="${esc(k)}"${k === taskFilter ? " selected" : ""}>${esc(opts.labelOf ? opts.labelOf(tables.entries, "task_label", k) : k)} (${ns} ${ns === 1 ? "study" : "studies"})</option>`).join("") + `</select>`;

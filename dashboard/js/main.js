@@ -51,7 +51,7 @@ async function main() {
     ai_role: { label: "AI role", a: ["open-ended assistance", (v) => v === "open_ended_assistance"], b: ["other AI roles", (v) => !!v && !["open_ended_assistance", "none", "ai_only"].includes(v)] },
   };
   const splitBox = document.createElement("div"); splitBox.className = "splitbox";
-  splitBox.innerHTML = `<label for="fx-split"><b>Compare two groups</b><span class="muted small">Split every figure of this section by who did the work, what the AI did or how the study was run: the first group is drawn in the dark shade, the second in the light one.</span></label>`
+  splitBox.innerHTML = `<label for="fx-split"><b>Compare two groups</b><span class="muted small">Split this figure by who did the work, what the AI did or how the study was run: the first group is drawn in the dark shade, the second in the light one.</span></label>`
     + `<select id="fx-split" class="seg"><option value="">no comparison</option>` + Object.entries(SPLITS).map(([f, sp]) => `<option value="${esc(f)}">${esc(sp.a[0])} vs ${esc(sp.b[0])}</option>`).join("") + `</select>`;
   const splitSel = splitBox.querySelector("select");
   splitSel.addEventListener("change", () => { state.split = splitSel.value; redraw(); });
@@ -85,7 +85,7 @@ async function main() {
     $("#counts").textContent = `${model.papers.length} papers · ${new Set(contrasts.map((d) => `${d.rec.id}|${d.task}`)).size} tasks · ${contrasts.length} estimates, ${main.length} of them the papers' main specifications`;
     const chips = $("#filters");
     const valName = (f, val) => (Array.isArray(val) ? "Other" : FIELDS[f].name(val, tables, labelOf));
-    chips.innerHTML = on ? `<span class="muted small">This section only:</span> ` + Object.entries(state.filters).map(([f, val]) => `<button class="chip" data-field="${esc(f)}">${esc(FIELDS[f].label)}: ${esc(valName(f, val))} ×</button>`).join("") + `<button class="chip clear">show all studies</button>` : "";
+    chips.innerHTML = on ? `<span class="muted small">Filtering the two sample charts:</span> ` + Object.entries(state.filters).map(([f, val]) => `<button class="chip" data-field="${esc(f)}">${esc(FIELDS[f].label)}: ${esc(valName(f, val))} ×</button>`).join("") + `<button class="chip clear">show all studies</button>` : "";
     chips.querySelectorAll("button[data-field]").forEach((b) => b.addEventListener("click", () => toggle(b.dataset.field, state.filters[b.dataset.field])));
     const clr = chips.querySelector(".clear"); if (clr) clr.addEventListener("click", () => { state.filters = {}; redraw(); });
     // the task × AI-role matrix is no longer drawn (the user, 25 Nov 2026); its paragraph and numbers still feed the section overview
@@ -107,9 +107,12 @@ async function main() {
     });
     // the other comparisons' figure is off for now (the user, 25 Nov 2026); radial.js drawOtherComparisons keeps it
     fig("#fx-other", (el) => drawOtherComparisons(el, rest, { tips: tipsFx, tables, labelOf, state, split: sp }));
-    fig("#fx-pct", (el) => facet(el, core, (e2, m) => drawEffects({ pct: e2, g: null }, m, { tips: tipsFx, tables, colour, classLabel, state })));
-    fig("#fx-time", (el) => drawOverTime(el, core, { tips: tipsFx, tables, classLabel, labelOf, split: sp, state }));
-    fig("#sub", (el) => drawSubgroups(el, core, { tips: tipsSub, tables, colour, state, subgroups }));
+    // every setting acts on the figure it sits in only (the user, 25 Nov 2026): the percent strip, the over-time figure and who
+    // benefits read the headline estimates and carry their own controls
+    const own = { mode: "main", taskLabel: state.taskLabel };
+    fig("#fx-pct", (el) => drawEffects({ pct: el, g: null }, core, { tips: tipsFx, tables, colour, classLabel, state: own }));
+    fig("#fx-time", (el) => drawOverTime(el, core, { tips: tipsFx, tables, classLabel, labelOf, split: null, state: own }));
+    fig("#sub", (el) => drawSubgroups(el, core, { tips: tipsSub, tables, colour, state: own, subgroups }));
     tidyAbout();
   }
   // the pinned evidence panel (the user, 25 Nov 2026): on a wide screen at the left, level with the reader, the page moving over while
