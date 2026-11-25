@@ -31,6 +31,14 @@ jobs:
       - uses: actions/configure-pages@v5
         with:
           enablement: true
+      # every script and stylesheet URL carries this deploy's version, so a newly loaded page always runs its own scripts and
+      # never ones a browser cached from an earlier deploy (Pages lets browsers keep each file for ten minutes; 25 Nov 2026)
+      - name: Version the script and stylesheet URLs
+        run: |
+          v="${GITHUB_SHA::8}"
+          find dashboard -name '*.html' -print0 | xargs -0 sed -i -E "s#((src|href)=\"[^\"?]*\.(js|css))\"#\1?v=$v\"#g"
+          find dashboard -name '*.js' -not -name 'd3*' -print0 | xargs -0 sed -i -E "s#(from \"[.]{1,2}/[^\"?]*\.js)\"#\1?v=$v\"#g"
+          grep -c "?v=$v" dashboard/analysis.html dashboard/js/main.js
       - uses: actions/upload-pages-artifact@v4
         with:
           path: dashboard

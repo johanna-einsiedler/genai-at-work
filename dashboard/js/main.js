@@ -88,8 +88,8 @@ async function main() {
     chips.innerHTML = on ? `<span class="muted small">Filtering the two sample charts:</span> ` + Object.entries(state.filters).map(([f, val]) => `<button class="chip" data-field="${esc(f)}">${esc(FIELDS[f].label)}: ${esc(valName(f, val))} ×</button>`).join("") + `<button class="chip clear">show all studies</button>` : "";
     chips.querySelectorAll("button[data-field]").forEach((b) => b.addEventListener("click", () => toggle(b.dataset.field, state.filters[b.dataset.field])));
     const clr = chips.querySelector(".clear"); if (clr) clr.addEventListener("click", () => { state.filters = {}; redraw(); });
-    // the task × AI-role matrix is no longer drawn (the user, 25 Nov 2026); its paragraph and numbers still feed the section overview
-    drawMatrix(document.createElement("div"), model, { tips: tipsOv, tables, labelOf });
+    // the task × AI-role matrix, back (the user, 25 Nov 2026): every study, not filtered by the sample charts below it
+    try { drawMatrix($("#matrix") || document.createElement("div"), model, { tips: tipsOv, tables, labelOf }); } catch (e) { console.error("#matrix:", e); }
     drawBars($("#bars"), model, { tables, labelOf, state, view, onToggle: toggle });
     const sp = splitNow();
     // the effects and who-benefits figures: AI against no AI only (the user, 25 Nov 2026); the other comparisons get their own figure
