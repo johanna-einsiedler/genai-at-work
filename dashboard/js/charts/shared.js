@@ -29,9 +29,19 @@ export function legend(root, items) {
 
 export function block(root, title, caption) {
   const h = document.createElement("h3"); h.textContent = title; root.appendChild(h);
-  if (caption) { const p = document.createElement("p"); p.className = "caption"; p.textContent = caption; root.appendChild(p); }
   const body = document.createElement("div"); body.className = "body"; root.appendChild(body);
+  if (caption) about(root, caption);
   return body;
+}
+// a figure's explanation, folded below the figure (the user, 25 Nov 2026); tidyAbout() keeps each fold the card's last element
+export function about(root, text) {
+  const d = document.createElement("details"); d.className = "about";
+  d.innerHTML = `<summary>How to read this figure</summary><p>${esc(text)}</p>`;
+  root.appendChild(d);
+  return d;
+}
+export function tidyAbout(scope = document) {
+  scope.querySelectorAll("details.about").forEach((d) => { const c = d.parentElement; if (c && c.lastElementChild !== d) c.appendChild(d); });
 }
 
 // what a figure shows, in one paragraph under its title, computed from the rows it draws, so it follows the filters

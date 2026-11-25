@@ -3,7 +3,7 @@
 // A click on a bar of "What the evidence covers" filters that section's other charts to those studies.
 import { createTips, esc, day } from "../lib/metalens-dash.js";
 import { loadAll, statusLine } from "./load.js";
-import { colourScale } from "./charts/shared.js";
+import { colourScale, tidyAbout } from "./charts/shared.js";
 import { drawEffects, drawSubgroups } from "./charts/effects.js";
 import { drawOverTime } from "./charts/over-time.js";
 import { drawRadial, drawOtherComparisons } from "./charts/radial.js";
@@ -39,7 +39,8 @@ async function main() {
   const controls = $("#fx-controls");
   // which estimates (the subgroup-and-robustness option is gone, the user, 25 Nov 2026), and, set apart, the comparison of two groups
   controls.innerHTML = `<div class="ctlrow"><span class="ctllab">Estimates</span><div class="controls"><button class="seg on" data-mode="main">headline estimate (one per outcome kind, task and arm pair)</button><button class="seg" data-mode="estimates">all main-specification estimates</button></div></div>`;
-  controls.querySelectorAll("button[data-mode]").forEach((b) => b.addEventListener("click", () => { state.mode = b.dataset.mode; controls.querySelectorAll("button[data-mode]").forEach((x) => x.classList.toggle("on", x === b)); redraw(); }));
+  const modeRow = controls.querySelector(".ctlrow");
+  modeRow.querySelectorAll("button[data-mode]").forEach((b) => b.addEventListener("click", () => { state.mode = b.dataset.mode; modeRow.querySelectorAll("button[data-mode]").forEach((x) => x.classList.toggle("on", x === b)); redraw(); }));
   // split the effects by two groups of arms (the user, 25 Nov 2026): the direction and over-time figures draw the first group in a dark
   // shade and the second in a light one, the percent strip gets one panel per group; arms in neither group leave the split view
   const SPLITS = {
@@ -96,11 +97,19 @@ async function main() {
     const rest = { ...model, rows: model.rows.filter((d) => d.role === "reference" || !d.aiVsNoAi) };
     // each figure on its own: a figure whose place is missing (a cached older page) or that fails is skipped, the others still draw
     const fig = (sel, draw) => { const el = $(sel); if (!el) return; try { draw(el); } catch (e) { console.error(`${sel}:`, e); el.innerHTML = `<p class="muted small">This figure could not be drawn; reload the page.</p>`; } };
-    fig("#fx-radial", (el) => drawRadial(el, core, { tips: tipsFx, tables, colour, labelOf, state, split: sp, onOutcome: (k) => { state.outcome = k; redraw(); } }));
+    fig("#fx-radial", (el) => {
+      drawRadial(el, core, { tips: tipsFx, tables, colour, labelOf, state, split: sp, onOutcome: (k) => { state.outcome = k; redraw(); } });
+      // the section's own settings sit in the first figure's card, under its title and paragraph (the user, 25 Nov 2026): which
+      // estimates above the outcome row, the comparison of two groups below the study rows; they still apply to every figure here
+      const rows = [...el.querySelectorAll(".body > .ctlrow")];
+      if (rows.length) { rows[0].before(modeRow); rows[rows.length - 1].after(splitBox); }
+      else { const h = el.querySelector("h3"); if (h) h.after(modeRow, splitBox); }
+    });
     fig("#fx-other", (el) => drawOtherComparisons(el, rest, { tips: tipsFx, tables, labelOf, state, split: sp }));
     fig("#fx-pct", (el) => facet(el, core, (e2, m) => drawEffects({ pct: e2, g: null }, m, { tips: tipsFx, tables, colour, classLabel, state })));
     fig("#fx-time", (el) => drawOverTime(el, core, { tips: tipsFx, tables, classLabel, labelOf, split: sp, state }));
     fig("#sub", (el) => drawSubgroups(el, core, { tips: tipsSub, tables, colour, state, subgroups }));
+    tidyAbout();
   }
   // the pinned evidence panel (the user, 25 Nov 2026): on a wide screen at the left, level with the reader, the page moving over while
   // it is open; on a phone right under the figure that was clicked
@@ -117,6 +126,7 @@ async function main() {
   }
   redraw();
   drawPooled($("#fx-meta"), ctx);
+  tidyAbout();
   drawSynthesis(ctx, { tips: { covered: tipsOv, effects: tipsFx, subgroups: tipsSub } }).catch((e) => console.warn("no section overviews:", e));
   $("#foot").innerHTML = `Built on release v${rel.number} of “${esc(ds.title || ctx.cfg.release)}” (sha256 ${esc((rel.content_sha || "").slice(0, 12))}) with D3 and the Metalens dev kit.`;
   window.__model = model;

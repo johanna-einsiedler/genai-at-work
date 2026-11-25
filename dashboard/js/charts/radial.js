@@ -11,7 +11,7 @@ const chartView = "bar"; // the concentric plot is gone (the user, 25 Nov 2026)
 let countMode = "studies"; // "studies" (the default since 25 Nov 2026, the user) | "estimates": one unit per study × task type, by the direction of all its estimates
 
 // the study × task-type units of the "count studies once" view: a unit is improved when every tested estimate is significantly
-// better, worse when every one is significantly worse, null when none is significant, mixed otherwise, notest when none has a test
+// better, worse when every one is significantly worse, otherwise no clear or mixed effect (one category, the user, 25 Nov 2026), notest when none has a test
 export const countModeNow = () => countMode;
 // the rows the direction view draws for some kinds of outcome, under the page's mode (headline, main specifications, all)
 export function directionRows(model, kinds, mode) {
@@ -30,7 +30,7 @@ export function studyUnits(rs, keyOf = (d) => `${d.study}|${d.taskLabel || "othe
   for (const d of rs) { const k = keyOf(d); if (!by.has(k)) by.set(k, []); by.get(k).push(d); }
   return [...by.values()].map((items) => {
     const dirs = items.map((d) => classifyDirection(d)).filter(Boolean), tested = dirs.filter((x) => x !== "notest");
-    const dir = !tested.length ? "notest" : tested.every((x) => x === "improved") ? "improved" : tested.every((x) => x === "worse") ? "worse" : tested.every((x) => x === "null") ? "null" : "mixed";
+    const dir = !tested.length ? "notest" : tested.every((x) => x === "improved") ? "improved" : tested.every((x) => x === "worse") ? "worse" : "null";
     const n = (k) => dirs.filter((x) => x === k).length, pcts = items.filter((d) => d.pct).map((d) => d.pct.v), f = items[0];
     return { ...f, _dir: dir, _items: items, taskName: items.length === 1 ? f.taskName : `${new Set(items.map((d) => d.taskName)).size} tasks`,
       measure: `${items.length} estimate${items.length === 1 ? "" : "s"}: ${summarizeList(items.map((d) => d.measure), 3)}`, howMeasured: summarizeList(items.map((d) => d.howMeasured), 3),
@@ -44,7 +44,7 @@ const toNum = (v) => (typeof v === "number" && Number.isFinite(v) ? v : (typeof 
 // the four directions, drawn outward from zero; `one` the colour without a split, `a`/`b` the dark and light shade of the two groups of a split
 export const DIR = {
   improved: { label: "Better (p < 0.05)", short: "better", one: "var(--c1d)", a: "var(--c1d)", b: "var(--blue)" },
-  null: { label: "No clear effect (p ≥ 0.05 / CI spans 0)", short: "no clear effect", one: "var(--grey)", a: "var(--grey-deep)", b: "var(--null)" },
+  null: { label: "No clear effect (p ≥ 0.05 / CI spans 0)", study: "No clear or mixed effect", short: "no clear effect", one: "var(--grey)", a: "var(--grey-deep)", b: "var(--null)" },
   mixed: { label: "Mixed (a study's estimates point both ways)", short: "mixed", one: "var(--yellow)", a: "var(--c7d)", b: "var(--yellow)" },
   worse: { label: "Worse (p < 0.05)", short: "worse", one: "var(--c5d)", a: "var(--c5d)", b: "var(--pink)" },
 };
@@ -179,15 +179,11 @@ export function drawRadial(root, model, opts) {
   const pctScaleStudies = new Set(rowsForKind(kind, "pct").rows.map((d) => d.study)).size;
 
   const isBar = chartView === "bar";
-  const caption = isAll
-    ? `All ${kindLabel.toLowerCase()} estimates (including Likert/rating scales and regression coefficients), classified by direction and statistical significance at p < 0.05. “Percent-change studies only” keeps the studies whose estimates can be read as a percent change.`
-    : (isBar
-      ? (isTime
-        ? "Main time estimates on a percent/ratio scale, as the share of time saved against the reference arm (right of 0% = more time saved; left of 0% = the AI arm took longer). The bar is the task type's median over its headline estimates; large dots are headline estimates, small dots are other time outcomes."
-        : `${kindLabel} estimates on a percent/ratio scale, as the percent change against the reference arm in the better direction (right of 0% = the AI arm did better; left of 0% = it did worse). The bar is the task type's median over its headline estimates; large dots are headline estimates, small dots are other estimates of this kind.`)
-      : (isTime
-        ? "Main time estimates on a percent/ratio scale, as the share of time saved against the reference arm (outer = more time saved; inside the dashed ring the AI arm took longer). The wedge is the sector's median over its headline estimates; large dots are headline estimates, small dots are other time outcomes."
-        : `${kindLabel} estimates on a percent/ratio scale, as the percent change against the reference arm in the better direction (outer = the AI arm did better; inside the dashed ring it did worse). The wedge is the sector's median over its headline estimates; large dots are headline estimates, small dots are other estimates of this kind.`));
+  const caption = (isAll
+    ? "Every estimate with a test, by task type: significantly worse to the left of zero, significantly better to the right, no clear effect across it (p < 0.05). “Percent-change studies only” keeps the studies whose estimates read as a percent change."
+    : (isTime ? "Time saved against the reference arm, in percent (right of 0% = more time saved). The bar is the task type's median over its headline estimates; large dots are headline estimates."
+      : `${kindLabel} against the reference arm, in percent, in the better direction (right of 0% = the AI arm did better). The bar is the task type's median over its headline estimates; large dots are headline estimates.`))
+    + (isAll && byStudy ? " Counted once per study and task type: better when every tested estimate is significantly better, worse when every one is significantly worse, otherwise no clear or mixed effect." : "");
 
   const body = block(root, `${kindLabel}, by task type`, caption);
 
@@ -209,7 +205,7 @@ export function drawRadial(root, model, opts) {
   viewRow.querySelectorAll("button[data-scale]").forEach((b) => b.addEventListener("click", () => { scaleMode = b.dataset.scale; drawRadial(root, model, opts); }));
   viewRow.querySelectorAll("button[data-count]").forEach((b) => b.addEventListener("click", () => { countMode = b.dataset.count; drawRadial(root, model, opts); }));
   body.appendChild(viewRow);
-  if (byStudy) { const note = document.createElement("p"); note.className = "muted small"; note.textContent = "Each study counts once per task type: better when every tested estimate is significantly better, worse when every one is significantly worse, no clear effect when none is significant, mixed when they point both ways. A study with many estimates no longer outweighs one with few."; body.appendChild(note); }
+  // the study-count rule is part of the figure's explanation (the fold below it)
 
   if (!rows.length) { body.innerHTML += `<p class="muted small">No estimates of this kind under the current filter.</p>`; return; }
 
@@ -245,13 +241,13 @@ export function drawRadial(root, model, opts) {
       const share = named.map(([k, rs]) => [k, rs.filter((d) => tested.includes(d))]).filter(([, rs]) => rs.length >= 3)
         .map(([k, rs]) => ({ k, m: rs.length, i: n("improved", rs) })).sort((a, b) => b.i / b.m - a.i / a.m || b.m - a.m);
       const unitWord = byStudy ? "study × task-type units" : `${which}estimates`;
-      let html = `Of the <b>${tested.length} ${unitWord}</b> of ${what} from ${new Set(tested.map((d) => d.study)).size} studies that report a test${split ? `, split by ${esc(split.label)},` : ","} ${S("improved")} show the AI arm significantly better (p < 0.05), ${S("worse")} significantly worse and ${S("null")} no clear difference${byStudy ? `; in ${S("mixed")} the study's estimates point both ways` : ""}. ${noTest} more report no test and are not drawn.`;
+      let html = `Of the <b>${tested.length} ${unitWord}</b> of ${what} from ${new Set(tested.map((d) => d.study)).size} studies that report a test${split ? `, split by ${esc(split.label)},` : ","} ${S("improved")} show the AI arm significantly better (p < 0.05), ${S("worse")} significantly worse and ${S("null")} ${byStudy ? "no clear or mixed effect" : "no clear difference"}. ${noTest} more report no test and are not drawn.`;
       const a = share[0], b = share[share.length - 1];
       if (share.length >= 2 && a.i / a.m !== b.i / b.m) html += ` Among task types with three or more, the share significantly better is highest for ${lc(taskName(a.k))} (${a.i} of ${a.m}) and lowest for ${lc(taskName(b.k))} (${b.i} of ${b.m}).`;
       findings(root, html, { key: regKey, data: {
         kind, label: kindLabel, scale: "estimates with a test, by direction and significance", mode: state.mode, count: byStudy ? "study x task type" : "estimates",
         split: split ? split.label : null, estimates: tested.length, studies: new Set(tested.map((d) => d.study)).size, no_test: noTest,
-        significantly_better: n("improved"), no_clear_difference: n("null"), significantly_worse: n("worse"), ...(byStudy ? { mixed: n("mixed") } : {}),
+        significantly_better: n("improved"), no_clear_difference: n("null"), significantly_worse: n("worse"), 
         by_task_type: named.map(([k, rs]) => ({ task_type: k, label: taskName(k), estimates: rs.length, significantly_better: n("improved", rs), no_clear_difference: n("null", rs), significantly_worse: n("worse", rs), no_test: rs.filter((d) => classifyDirection(d) === "notest").length })),
         rows: rows.map((d) => ({ id: estId(d, rid(d)), rid: rid(d), study: d.study, task_type: d.taskLabel || null, measure: d.measure, unit: d.unit || null, direction: classifyDirection(d), pct: d.pct ? round1(d.pct.v) : null, p: d.p || null })),
       } });
@@ -281,9 +277,9 @@ export function drawRadial(root, model, opts) {
   if (isAll) {
     // a diverging bar per task type: worse to the left of zero, better to the right, no clear effect as a band across zero;
     // estimates without a test are left out of the drawing (the user, 25 Nov 2026)
-    const dirs = byStudy ? ["improved", "null", "mixed", "worse"] : ["improved", "null", "worse"];
+    const dirs = ["improved", "null", "worse"];
     legend(body, split ? dirs.flatMap((k) => ["a", "b"].map((g) => ({ label: `${DIR[k].short} · ${split[g].label}`, colour: DIR[k][g] })))
-      : dirs.map((k) => ({ label: DIR[k].label, colour: DIR[k].one })));
+      : dirs.map((k) => ({ label: byStudy && DIR[k].study ? DIR[k].study : DIR[k].label, colour: DIR[k].one })));
     const tested = rows.filter((d) => { const c = classifyDirection(d); return c && c !== "notest"; });
     const keep = new Set(tested);
     const secs = sectors.map(([k, rs]) => [k, rs.filter((d) => keep.has(d))]).filter(([, rs]) => rs.length);
@@ -454,7 +450,7 @@ export function drawOtherComparisons(root, model, opts) {
   root.innerHTML = "";
   const kind = state.outcome || "productivity_time";
   const kindLabel = kind === "productivity_time" ? "Time saved" : labelOf(tables.results, "finding_type", kind);
-  const body = block(root, `${kindLabel}: the other comparisons`, "Comparisons that are not people with the AI against people without it, by what they compare, drawn as the figure above: worse to the left of zero, better to the right. Better means the first-named condition did better: the changed AI version, the AI listed first, more use, the users. Estimates without a test are left out.");
+  const body = block(root, `${kindLabel}: the other comparisons`, "Comparisons that are not AI against no AI, drawn like the figure above. Better means the first-named condition did better: the changed version, the AI listed first, more use, the users. Estimates without a test are left out.");
   const byStudy = countMode === "studies";
   const keyOf = (d) => (OTHER_LABEL[d.contrast] ? d.contrast : "other");
   const labelK = (k) => OTHER_LABEL[k] || "Other comparisons";
@@ -469,8 +465,8 @@ export function drawOtherComparisons(root, model, opts) {
   }
   const nS = (xs) => new Set(xs.map((d) => d.study)).size;
   const secs = d3.groups(tested, keyOf).sort((a, b) => (a[0] === "other") - (b[0] === "other") || nS(b[1]) - nS(a[1]) || b[1].length - a[1].length);
-  const dirs = byStudy ? ["improved", "null", "mixed", "worse"] : ["improved", "null", "worse"];
-  legend(body, split ? dirs.flatMap((k) => ["a", "b"].map((g) => ({ label: `${DIR[k].short} · ${split[g].label}`, colour: DIR[k][g] }))) : dirs.map((k) => ({ label: DIR[k].label, colour: DIR[k].one })));
+  const dirs = ["improved", "null", "worse"];
+  legend(body, split ? dirs.flatMap((k) => ["a", "b"].map((g) => ({ label: `${DIR[k].short} · ${split[g].label}`, colour: DIR[k][g] }))) : dirs.map((k) => ({ label: byStudy && DIR[k].study ? DIR[k].study : DIR[k].label, colour: DIR[k].one })));
   drawDiverging(body, secs, {
     title: `${kindLabel}: other comparisons`, split, tips, unit, leftLabel: "← first-named worse", rightLabel: `first-named better (${unit}) →`,
     label: labelK,
