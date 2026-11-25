@@ -27,7 +27,7 @@ export function drawOverTime(root, model, opts) {
   const { tips, tables, classLabel, split, state } = opts;
   root.innerHTML = "";
   const h = document.createElement("h3"); h.textContent = "Effects over time"; root.appendChild(h);
-  about(root, `Above, how many ${countOT === "studies" ? "studies (each counted once)" : "estimates"} of time saved and output quality had appeared by each date, by direction; below, how densely they arrived. Those without a test are left out.`);
+  about(root, `Above, how many ${countOT === "studies" ? "studies (each counted once)" : "estimates"} of time saved and output quality had appeared by each date, by direction; below, how densely they arrived. Those without a test are left out. Nothing is weighted: every ${countOT === "studies" ? "study" : "estimate"} counts as one, whatever its sample size or precision.`);
   const paperOf = new Map(model.papers.map((p) => [p.title, p]));
   const dateOf = (d) => { const p = paperOf.get(d.title); return p ? when(basis === "ran" ? p.ran : (p.date || p.year)) : null; };
   const kindOf = (d) => d.findingType || "other";
