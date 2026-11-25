@@ -274,7 +274,17 @@ Units:
   the one task whose sample they measure; a paper with one kind of work and one sample has one
   task. A replication of the same work with new participants is a second task; parts of one
   assignment scored separately are one task. Ids T1, T2 … in the paper's order; `sample` says
-  who did it.
+  who did it. Everything the paper reports a contrast for is listed here, work or not, so
+  that its outcomes have a home: a questionnaire, a skills or creativity test, an imagined
+  task, the AI's own output scored without a person, the take-up of the tool, a programme's
+  or a market's result are entries of this list too, and `description` says plainly what they
+  are (a later pass sorts entries by kind; nothing is dropped here). An analysis that pools
+  several entries of the paper (three sites' experiments averaged, several countries' samples
+  pooled) is its own entry whose `description` begins "pooled over T1, T2 …"; it is never
+  merged into one of them. The participants' regular work observed over a period (office work
+  in a suite of applications, clinical practice, a developer's weekly output) is one entry.
+  In a reversed design, where the AI acts in place of a worker and the other side's reaction
+  is measured, the entry is the work replaced, and `description` says who the AI stood in for.
 - An **arm** is a condition of a task: the reference arm first (the arm the others are
   compared with; `is_reference` true, `control_type` says what it is), then one treatment arm
   per AI condition, in the paper's order. Ids C for the reference arm, then T1, T2 …; an arm
@@ -307,7 +317,12 @@ Units:
   arm, outcome, subgroup and horizon reported in a table and again in a figure or in the text
   is listed once, with every exhibit in `exhibits`. `vs_arm_id` is never the arm itself. An
   interaction (the AI effect by gender, say) is its own estimand whose `subgroup` names the
-  two groups compared.
+  two groups compared, in the order the coefficient takes them: "low skill vs high skill"
+  means the AI effect for the low-skill group minus the effect for the high-skill group, and
+  the first-named group is the one the coefficient is for. A split the paper reports by level
+  gets one estimand per level it reports, every level (the bottom quintile and the top
+  quintile, novices and experts), never one side alone; where the paper reports both the
+  levels and their interaction, all are listed.
   `statement`: one sentence of the form "In <task>, <arm> versus <reference arm> on
   <outcome>[, for <subgroup>][, at <horizon>]". `exhibits`: the ids of the tables and figures
   that hold its estimates (from the headers given; empty when the estimate is only in the
@@ -487,7 +502,14 @@ sentence and `text_quote` null.
   `n_treat`, `mean_treat`, `sd_treat` for the treatment arm when the exhibit gives them — the
   reference arm's mean is the control mean, the dependent-variable mean or the pre-period
   mean printed for the same column or panel, never one taken from another specification, and
-  `n_ref` and `n_treat` are filled only when the exhibit prints a count per arm;
+  `n_ref` and `n_treat` are filled only when the exhibit prints a count per arm. When the
+  exhibit prints a column or row per arm (a mean, SD and n per condition), every estimate
+  copied from it carries both arms' numbers, the reference arm's included: a control mean
+  the table prints and the estimate leaves null is a transcription error, not a missing
+  value. A standardized effect (Cohen's d, Hedges' g, a coefficient in SD units) printed
+  beside a raw difference or a regression coefficient is a second estimate of the same
+  estimand with `effect_type` standardized_difference and `effect_units` SDs, so that the
+  pooled analysis has it;
   `n_obs` the observations behind the estimate, from the Observations row of the same column,
   when they differ from people (tasks × participants); `effect_reported` the effect exactly as
   printed (stars included) and `effect_value` as a number; `effect_type` (codes below; a raw

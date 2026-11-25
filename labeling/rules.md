@@ -22,6 +22,16 @@ study. A labour-market paper (no participants doing a task) is extracted with on
 population an estimate is reported for, no arms, and the result rows carry the estimates; its
 fields and rules are added when that tier is extracted.
 
+**Entries that are not tasks.** The tasks table holds every entry the paper reports a contrast
+for, so that its outcomes have a home, and `entry_type` says what each is: `assigned_task`,
+`everyday_work` (the participants' regular work observed over a period) and `bundle` (several
+kinds of work set and scored together) are work the participants did and enter the figures by
+task; `pooled` (an analysis over other entries of the paper, described as "pooled over T1, T2
+…"), `survey_or_test`, `ai_use_or_adoption`, `ai_only_output`, `programme_or_market_result` and
+`step_or_check_of_another_entry` keep their outcomes and stay out of those figures. An entry
+that is no task is still labelled by what it would be as work, so the label never carries that
+judgment. (The task-label review of 24 Nov 2026 found 27 such entries among 211.)
+
 ## Which papers
 
 Every paper that reaches extraction passed the full-text screening; the extractor does not
@@ -90,7 +100,21 @@ for validation. These rules were fixed before any draw (7 Nov 2026).
   standard.
 - **`task_label`** classifies the core activity, what the output is judged on, not the
   domain: writing a medical note is writing; diagnosing from an X-ray is classification;
-  solving a coding problem is programming; answering exam questions is problem solving.
+  solving a coding problem is programming; answering exam questions is problem solving. The
+  label follows the activity the participants performed, not the setting and not the outcome
+  the study measures: freelance writing jobs whose outcomes are bids and earnings are still
+  writing. Edge cases, settled by the task-label review of 24 Nov 2026: a short creative text
+  (a title, a metaphor, a tagline, a pitch) is ideation when judged for the novelty or number of
+  ideas, writing when judged as a text, persuasion when meant to move a reader; documentation
+  with an AI scribe is writing, the scribe being the arm's `ai_role`; a vignette or business
+  case scored against a correct answer is problem solving, a recommendation for a patient or
+  client judged on its quality is advising; reading-comprehension questions are problem
+  solving; a forum post or answer takes the label of its content (code help is programming,
+  prose is writing, a recommendation is advising), whatever the outcome counts; in a reversed
+  design the label is that of the work the AI replaced. Everyday work and bundles are
+  `mixed_work`, with the kinds of work they contain in **`task_label_components`** (the largest
+  first, at most three); where the paper reports results per kind, those kinds are tasks of
+  their own instead.
 - **`soc_major_group`** is the occupation the work belongs to, not the participants'
   occupation: students drafting a legal memo give Legal (23); crowdworkers writing marketing
   copy give Arts, Design, Entertainment, Sports, and Media (27); a laboratory task with no
@@ -232,7 +256,13 @@ for validation. These rules were fixed before any draw (7 Nov 2026).
   stages, fixed effects).
 - **`subgroup`** is `full sample` unless the row is for a subset; the split variable and the
   level go in the text ("bottom half of baseline ability"). An interaction coefficient
-  comparing two subgroups' effects is a row of its own with `contrast_type = interaction`.
+  comparing two subgroups' effects is a row of its own with `contrast_type = interaction`,
+  and its `subgroup` names the two groups in the order the coefficient takes them: "low skill
+  vs high skill" is the AI effect for the low-skill group minus the effect for the high-skill
+  group. A split reported by level gets a row per level the paper reports, every level (the
+  bottom and the top quintile, novices and experts), never one side alone; the analysis turns
+  these into one sign convention (positive = the less skilled gain more) from the order given
+  here, so the order is never changed in the record.
 - **`horizon`** is the time of measurement relative to access ("same session", "8 weeks
   after rollout"); null for a single cross-section.
 - **`contrast_type`** follows what the row is compared with: against a no-AI reference arm

@@ -32,16 +32,23 @@ COMPLEXITY = ("knowledge_education", "goal_path_specification", "interdependence
 
 
 def prompt():
-    return ("# The task's label\n\nYou see one task card from a study of generative AI at work: what the participants did, who did it, the "
-            "paper's own sentence, and notes on what the task demanded. Assign the category the core activity of the task falls in.\n\n"
-            + T.help_text("task_label", "task") +
-            "\n\nAnswer as JSON: `task_label` (one code), `task_label_also` (the other codes that also fit, best first, empty when none), "
+    return ("# The entry's kind and the task's label\n\nYou see one entry of the tasks table of a study of generative AI at work — its card: "
+            "what the participants did, who did it, the paper's own sentence, and notes on what the task demanded. First say what kind of "
+            "entry it is (`entry_type`): a piece of work the participants did, or something else the paper reports results for. Then assign "
+            "the category the core activity falls in (`task_label`); an entry that is no work task is still labelled by what it would be as "
+            "work, so the label never carries that judgment.\n\n## entry_type\n\n" + T.help_text("entry_type", "task") +
+            "\n\n## task_label\n\n" + T.help_text("task_label", "task") +
+            "\n\nAnswer as JSON: `entry_type` (one code), `task_label` (one code), `task_label_components` (only when task_label is mixed_work: "
+            "the kinds of work the entry contains, from the task-label list, the largest first, at most three; empty otherwise), "
+            "`task_label_also` (the other codes that also fit, best first, empty when none), "
             "`confidence` (1 when one category clearly fits; 0.5 when two fit about equally; lower when none fits well), `reason` (one sentence).")
 
 
-SCHEMA = {"type": "object", "properties": {"task_label": {"type": "string"}, "task_label_also": {"type": "array", "items": {"type": "string"}},
+SCHEMA = {"type": "object", "properties": {"entry_type": {"type": "string"}, "task_label": {"type": "string"},
+                                           "task_label_components": {"type": "array", "items": {"type": "string"}},
+                                           "task_label_also": {"type": "array", "items": {"type": "string"}},
                                            "confidence": {"type": "number"}, "reason": {"type": "string"}},
-          "required": ["task_label", "task_label_also", "confidence", "reason"]}
+          "required": ["entry_type", "task_label", "task_label_components", "task_label_also", "confidence", "reason"]}
 
 
 def phash():
@@ -88,21 +95,25 @@ def label_paper(rid, client, model, store, usage):
             u = (cache.get(key) or {}).get("usage") or {}
             for k in ("input_tokens", "output_tokens"):
                 usage[k] += u.get(k) or 0
-        if runs["r1"].get("task_label") != runs["r2"].get("task_label"):
+        if any(runs["r1"].get(k) != runs["r2"].get(k) for k in ("task_label", "entry_type")):
             key = f"task:{tid}:run=r3"
             runs["r3"] = cached_call(cache, client, key, prompt(), card, SCHEMA, model=model, max_tokens=1500)
             u = (cache.get(key) or {}).get("usage") or {}
             for k in ("input_tokens", "output_tokens"):
                 usage[k] += u.get(k) or 0
-        votes = Counter(a.get("task_label") for a in runs.values())
-        top, n = votes.most_common(1)[0]
-        if n >= 2:
-            adopted, settled = top, ("two runs" if len(runs) == 2 else "third run")
-        else:
-            adopted, settled = None, "unsettled"
-        result[tid] = {"runs": {r: {k: a.get(k) for k in ("task_label", "task_label_also", "confidence", "reason")} for r, a in runs.items()},
+
+        def majority(field):
+            top, n = Counter(a.get(field) for a in runs.values()).most_common(1)[0]
+            return (top, "two runs" if len(runs) == 2 else "third run") if n >= 2 else (None, "unsettled")
+
+        adopted, settled = majority("task_label")
+        entry, entry_settled = majority("entry_type")
+        comps = Counter(tuple(a.get("task_label_components") or []) for a in runs.values() if a.get("task_label") == adopted).most_common(1)
+        result[tid] = {"runs": {r: {k: a.get(k) for k in ("entry_type", "task_label", "task_label_components", "task_label_also", "confidence", "reason")} for r, a in runs.items()},
                        "adopted": adopted, "settled_by": settled, "confidence": round(sum(float(a.get("confidence") or 0) for a in runs.values()) / len(runs), 2),
-                       "also": sorted({x for a in runs.values() for x in (a.get("task_label_also") or [])}), "task_label_d": d_label}
+                       "also": sorted({x for a in runs.values() for x in (a.get("task_label_also") or [])}), "task_label_d": d_label,
+                       "entry_type": entry, "entry_type_settled_by": entry_settled,
+                       "components": list(comps[0][0]) if comps and adopted == "mixed_work" else []}
     (SPLIT / rid / "task_labels.json").write_text(json.dumps({"prompt": phash(), "model": model, "tasks": result}, indent=1, ensure_ascii=False), encoding="utf-8")
     return result
 
@@ -115,7 +126,7 @@ def annotate(rid):
     tl = json.loads(f.read_text(encoding="utf-8"))["tasks"]
     rp = SPLIT / rid / "record.json"
     rec = json.loads(rp.read_text(encoding="utf-8"))
-    issues = [i for i in rec.get("issues", []) if i["code"] not in ("task_label_unsettled", "task_label_by_third_run")
+    issues = [i for i in rec.get("issues", []) if i["code"] not in ("task_label_unsettled", "task_label_by_third_run", "entry_type_unsettled")
               and not (i["code"] in ("runs_settled", "runs_unsettled", "runs_disagree") and i["path"].endswith(".task_label"))]   # the card decides the label
     n = 0
     for ti, t in enumerate(rec["record"].get("tasks") or []):
@@ -127,6 +138,12 @@ def annotate(rid):
         d_val = val(cur) if "task_label_d" not in t else t["task_label_d"]
         t["task_label_d"] = d_val
         runs = r["runs"]; adopted = r["adopted"]
+        if "entry_type" in r:                                   # the kind of entry and the components of mixed work, from the same runs
+            t["entry_type"] = {"value": r["entry_type"], "source": "task card", "settled_by": r.get("entry_type_settled_by")}
+            t["task_label_components"] = r.get("components") or []
+            if r["entry_type"] is None:
+                issues.append({"severity": "warn", "path": f"tasks[{ti}].entry_type", "code": "entry_type_unsettled",
+                               "message": "three runs, three kinds: " + ", ".join(str(a.get("entry_type")) for a in runs.values())})
         alt = {"task_label": [[a["task_label"], 1] for a in runs.values() if a["task_label"] != adopted]} if adopted else {}
         if adopted:
             if isinstance(cur, dict):
@@ -163,7 +180,8 @@ def summary():
             runs = r["runs"]
             rows.append({"record_id": rid, "task_id": tid, "name": names.get(tid, "")[:60], "pass_d": r.get("task_label_d"), "pass_d_r2": d2.get(tid),
                          "r1": runs.get("r1", {}).get("task_label"), "r2": runs.get("r2", {}).get("task_label"), "r3": runs.get("r3", {}).get("task_label"),
-                         "adopted": r["adopted"], "settled_by": r["settled_by"], "confidence": r["confidence"], "also": "|".join(r["also"])})
+                         "adopted": r["adopted"], "settled_by": r["settled_by"], "confidence": r["confidence"], "also": "|".join(r["also"]),
+                         "entry_type": r.get("entry_type"), "components": "|".join(r.get("components") or [])})
     with (SPLIT / "task_labels.csv").open("w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=list(rows[0].keys())); w.writeheader(); w.writerows(rows)
     n = len(rows)

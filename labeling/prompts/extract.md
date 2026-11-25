@@ -1,4 +1,4 @@
-<!-- extraction prompt; hash 76ded80cf9; taxonomy schema a9dff6c461; model gemini-3.1-pro-preview -->
+<!-- extraction prompt; hash 2da5945019; taxonomy schema dde7de666f; model gemini-3.1-pro-preview -->
 
 <!-- extractor:begin -->
 # Data extraction — Work experiments
@@ -28,7 +28,7 @@ The record is built in six stages, in the order a paper is read. Each stage name
 
 Code the paper as a whole from the items on how the study was set up: its scale; the research design, how AI exposure is assigned in the main with-versus-without-AI comparison, and the identification strategy, the method that estimates its effect; whether the same people worked with and without the AI or different people did; the unit the estimates are computed on; the data sources; when the data begin and end, as precisely as stated; the number of human subjects in the analytic sample; whether the study was preregistered and whether pay or grades depended on performance; and, from the title page, whether an author is affiliated with, or the study funded by, the provider of the AI. A paper whose tasks differ in design takes the design of its main comparison here, the others noted in task_notes. Then code what the findings speak to: the focus topics and the perspective they take (demand, supply).
 
-Fields: `scale`, `research_design`, `identification_strategy`, `experimental_design`, `unit_of_analysis`, `data_source`, `period_start_year`, `period_start_month`, `period_end_year`, `period_end_month`, `sample_size`, `preregistered`, `incentivized`, `vendor_affiliated`, `focus_topic`, `focus_topic_secondary`, `focus_dimension`
+Fields: `screen_ai_treatment`, `screen_work_outcome`, `screen_design`, `scale`, `research_design`, `identification_strategy`, `experimental_design`, `unit_of_analysis`, `data_source`, `period_start_year`, `period_start_month`, `period_end_year`, `period_end_month`, `sample_size`, `preregistered`, `incentivized`, `vendor_affiliated`, `focus_topic`, `focus_topic_secondary`, `focus_dimension`
 
 ### b. Define the units (task, then arms and outcomes under each)
 
@@ -72,6 +72,21 @@ Fields: `peer_reviewed`, `summary`, `evidence_statements`, `study_notes`
 
 ### Study (once per paper)
 
+- **`screen_ai_treatment`** — Screening 1: AI as the treatment (one category; filled by the coder, left empty by the model)  
+  whether a generative AI tool is used while the measured work is produced, compared with the same work done without it (not met when the AI is used only before the measurement as a tutor, feedback tool or practice aid, when both arms use AI, when AI is only the researchers' method, or when it is evaluated on its own with no humans using it).
+    - `true`: the criterion is met
+    - `false`: clearly not met
+    - `unclear`: the paper does not let you decide; say why in study_notes
+- **`screen_work_outcome`** — Screening 2: a work outcome (one category; filled by the coder, left empty by the model)  
+  whether an outcome is the output of a work task, or of a task built to emulate one, judged on time, quantity, quality or accuracy (not met: grades and test scores, puzzles that stand for no job, how people worked rather than what they produced, a recipient's health or experience, well-being, attitudes, trust or perceptions alone).
+    - `true`: the criterion is met
+    - `false`: clearly not met
+    - `unclear`: the paper does not let you decide; say why in study_notes
+- **`screen_design`** — Screening 4: an experimental or quasi-experimental design (one category; filled by the coder, left empty by the model)  
+  whether the paper compares work done with the AI against work done without it by design: an RCT, a lab or field experiment, a natural or quasi-experiment, a single group before and after (not met: surveys, qualitative or case studies, reviews, theory, descriptive studies, a protocol without results).
+    - `true`: the criterion is met
+    - `false`: clearly not met
+    - `unclear`: the paper does not let you decide; say why in study_notes
 - **`scale`** — Scale (one category; required; with its own quote; confidence group `design`)  
   the level at which the study examines AI's effects, by the primary unit of analysis and the level at which outcomes and conclusions are analysed, not by sample size or setting: a large sample of individual workers is micro; meso only when organisational outcomes are directly examined; macro only when aggregate labour-market or economic outcomes are studied; with several levels, the primary level of the empirical analysis.
     - `micro`: effects on individuals or small teams: worker productivity, behaviour, skills, task performance, also when the participants work within firms or across several organisations
@@ -85,6 +100,7 @@ Fields: `peer_reviewed`, `summary`, `evidence_statements`, `study_notes`
     - `natural_experiment`: AI exposure arises from an external event or plausibly exogenous variation outside the researchers' control: a launch, a rollout, a policy
     - `observational`: naturally occurring AI use or exposure analysed without experimental assignment and without an exogenous event; identification_strategy says how the comparison is made
     - `descriptive`: describes AI use or outcomes without a treatment or exposure comparison
+    - `quasi_experiment` (Quasi-experiment): the researchers assign the AI condition without randomisation: to intact groups (classes, cohorts, teams, sites) or to periods (the same people first without, then with the AI, in a fixed order); not an external event (natural experiment) and not self-chosen use (observational) [added in batch user-2026-11-20]
     - `other`: none of the categories fits: give the paper's own term in `proposed`
 - **`identification_strategy`** — Identification strategy (one category; required; with its own quote; open: `other` + the paper's term allowed; confidence group `design`)  
   the primary method used to identify or estimate the causal effect of AI exposure in the main comparison: the actual estimation method, not a broad label such as natural experiment; a specific strategy over generic regression adjustment.
@@ -139,6 +155,10 @@ Fields: `peer_reviewed`, `summary`, `evidence_statements`, `study_notes`
     - `yes`
     - `no`
     - `not_stated`: the paper does not say
+- **`preregistration_id`** — Preregistration id (text, one line; with its own quote; confidence group `design`; not shown to the coder)  
+  the registration as printed (AsPredicted #275284, AEARCTR-0012345, OSF link, a trial registry number); null when none is printed.
+- **`also_reported_in`** — Also reported in (text, one line; with its own quote; confidence group `design`; not shown to the coder)  
+  the paper's own statement that its experiment or data are also reported elsewhere: an earlier working-paper version, a companion paper on other outcomes of the same trial, a re-analysis of a published experiment (title, venue or identifier as printed); null when the paper says nothing of the kind.
 - **`incentivized`** — Performance incentives (one category; with its own quote; confidence group `design`)  
   whether participants' pay, grade or advancement depended on their performance in the task (performance pay, a bonus, a graded assignment), not merely on taking part; if unclear, default to not_stated.
     - `yes`
@@ -180,7 +200,7 @@ Fields: `peer_reviewed`, `summary`, `evidence_statements`, `study_notes`
     Columns: `estimand_id` (Id); `task` (Task); `arm` (Arm); `vs_arm` (vs); `outcome` (Outcome (the model's name)); `subgroup` (Subgroup); `horizon` (Horizon); `exhibits` (Exhibits); `match` (Match); `coder_task` (Your task); `coder_arm` (Your arm); `coder_outcome` (Your outcome); `note` (Note)
 - **`model_estimates`** — Model estimates (table; covered by the row's quote; filled in code, not by the model)  
   the model's estimates, one per estimand and specification with the cell they were read from; ＋ row accepts one as a result row.
-    Columns: `task` (Task); `estimate_id` (Id); `estimand_id` (Estimand); `role` (Role); `arm` (Arm); `vs_arm` (vs); `measure` (Measure); `measure_unit` (Unit); `subgroup` (Subgroup); `horizon` (Horizon); `n` (n); `n_obs` (n obs); `mean` (Mean); `sd` (SD); `effect_reported` (Effect (as printed)); `effect_value` (Effect); `effect_type` (Effect type); `effect_units` (Units); `se` (SE); `ci_low` (CI low); `ci_high` (CI high); `p_value` (p); `p_reported` (p printed); `cluster_level` (Clustered on); `source` (Source); `is_main` (Main); `verdict` (Verdict); `note` (Note)
+    Columns: `task` (Task); `estimate_id` (Id); `estimand_id` (Estimand); `role` (Role); `arm` (Arm); `vs_arm` (vs); `measure` (Measure); `measure_unit` (Unit); `subgroup` (Subgroup); `horizon` (Horizon); `n` (n); `n_obs` (n obs); `mean` (Mean); `sd` (SD); `effect_reported` (Effect (as printed)); `effect_value` (Effect); `effect_type` (Effect type); `effect_units` (Units); `se` (SE); `ci_low` (CI low); `ci_high` (CI high); `p_value` (p); `p_reported` (p printed); `cluster_level` (Clustered on); `source` (Source); `flags` (Checks); `is_main` (Main); `verdict` (Verdict); `note` (Note)
 - **`evidence_statements`** — Evidence statements (table; covered by the row's quote; written by the summary call)  
   one row per finding of the summary: the finding in one sentence with the number as printed, backed by the quoted passage; result_ref names the result row it rests on as task_id/arm_id/measure, or is null for a finding with no row.
     Columns: `statement` (Statement); `result_ref` (Result row)
@@ -197,7 +217,40 @@ Fields: `peer_reviewed`, `summary`, `evidence_statements`, `study_notes`
 - **`task_name`** — Task name (text, one line; required; covered by the row's quote; confidence group `task`)  
   a short unique name for the task made from the paper's description: 'classification of chest X-rays', 'mid-level professional writing', 'customer support chats'.
 - **`task_label`** — Task label (one category; with its own quote; open: `other` + the paper's term allowed; confidence group `task`)  
-  the category the core activity of the task falls in. The label follows the purpose of the output, not its medium ('analyse a complaint and draft a written analysis' is problem_solving_reasoning, writing being only the medium; 'write a blog post' is writing), and the specific category wins over the generic one (persuasion_negotiation, advising_recommending, summarizing_synthesis, forecasting, customer_interaction before writing, data_analysis or problem_solving_reasoning); writing only when the text itself is the product.
+  the category the core activity of the task falls in. The label follows the activity the participants performed and the purpose of its output, not the medium, not the setting and not the outcome the study measures: 'analyse a complaint and draft a written analysis' is problem_solving_reasoning, writing being only the medium; 'write a blog post' is writing; freelance writing jobs on a platform whose outcomes are bids and earnings are still writing; the specific category wins over the generic one (persuasion_negotiation, advising_recommending, summarizing_synthesis, forecasting, customer_interaction before writing, data_analysis or problem_solving_reasoning); writing only when the text itself is the product. Rules for the recurring edge cases (the task-label review of 24 Nov 2026): a short creative text (a title, a metaphor, a tagline, a pitch) is ideation when it is judged for the novelty or number of ideas, writing when it is judged as a text, persuasion_negotiation when it is meant to move a reader; clinical documentation with an AI scribe is writing (the note is the product; the scribe is the arm's ai_role); a clinical vignette or business case scored against a correct answer is problem_solving_reasoning, a recommendation for a patient or client judged on its quality is advising_recommending; reading-comprehension questions are problem_solving_reasoning; a forum post or answer (Stack Overflow, Reddit, Hacker News) takes the label of its content (code help is programming, prose is writing, a recommendation is advising_recommending), whatever the outcome counts; in a reversed design, where the AI acts in place of the worker and the other side's reaction is measured, the label is that of the work replaced; a task whose entry_type is everyday_work or bundle is mixed_work, with the kinds of work it contains in task_label_components; a creativity test, a questionnaire, an imagined task or the AI's own output is labelled by what it would be as work, and its entry_type says it is not one.
+    - `writing`: Producing new prose text from scratch. E.g., drafting a cover letter, press release or essay.
+    - `editing_feedback` (Editing & Feedback): Improving existing text or work, or giving written feedback on it. E.g., revising a draft for clarity, giving peer feedback on an essay.
+    - `summarizing_synthesis` (Summarizing & synthesis): Condensing or integrating given source material into a shorter account that stays faithful to the sources. E.g., summarizing a report, synthesizing findings from several papers.
+    - `translation`: Translating from one language into another while preserving the meaning.
+    - `programming`: Writing, modifying, debugging or testing code.
+    - `data_analysis`: Processing and analyzing quantitative data to produce results, models or insights. E.g., running a regression, building a spreadsheet model.
+    - `information_search`: Finding information from external sources to answer questions. E.g.,searching the web.
+    - `problem_solving_reasoning` (Problem solving & reasoning): Solving problems through reasoning. E.g., math problems, logic puzzles, exam questions.
+    - `classification_detection` (Classification & detection): Assigning items to predefined categories. E.g., labelling X-rays as normal/abnormal, flagging fake news.
+    - `evaluation_selection` (Evaluation & selection): Judging the quality of items or choosing among options, where no predefined category scheme exists. E.g., screening CVs, grading essays, picking an investment.
+    - `forecasting`: Predicting future outcomes or unknown quantities. E.g., predicting recidivism, forecasting sales.
+    - `ideation`: Generating new ideas or concepts. E.g., brainstorming product or business ideas.
+    - `visual_design`: Creating visual artifacts. E.g., illustrations, UI mockups, slides.
+    - `advising_recommending` (Advising & recommending): Producing a recommendation tailored to a specific person's or organization's situation. E.g., a treatment plan, legal advice, a consulting recommendation.
+    - `customer_interaction`: Real-time, conversational service with clients or customers. E.g., support chats.
+    - `planning_scheduling` (Planning & scheduling): Producing a plan, schedule or allocation of resources over time. E.g., a project plan, event itinerary, shift schedule.
+    - `persuasion_negotiation` (Persuasion & negotiation): Producing messages or bargaining behavior aimed at changing another party's beliefs, decisions or terms. E.g., writing a convincing message, negotiating a deal.
+    - `physical_manual_tasks` (Physical & manual tasks): catch all for tasks where the core activity is bodily work or handling physical objects, materials or equipment. E.g., assembling components, operating machinery, providing hands-on patient care.
+    - `mixed_work`: everyday work observed over a period (the regular work of employees, physicians, developers) or a bundle of several kinds of work set and scored together; the kinds it contains go in task_label_components [added in batch review-2026-11-24]
+    - `other`
+- **`entry_type`** — Entry type (one category; with its own quote; confidence group `task`; not shown to the coder)  
+  what this entry is: a piece of work the participants did, or something else the paper reports results for. The task figures count assigned_task, everyday_work and bundle; the other kinds keep their outcomes and stay out of the figures by task.
+    - `assigned_task`: one piece of work set by the researchers or the job and done by the participants: an essay, a coding exercise, customer chats, clinical vignettes
+    - `everyday_work`: the participants' regular work observed over a period rather than one set piece: office work in Microsoft 365 over months, clinical practice, a developer's weekly output; labelled mixed_work with its kinds in task_label_components
+    - `bundle` (Bundle of tasks): several kinds of work set together and scored as one (a consulting case plus coding plus academic writing, 24 small cognitive tasks); labelled mixed_work with its kinds in task_label_components; where the paper reports results per kind, those kinds are tasks of their own instead
+    - `pooled` (Pooled over other entries): an analysis that pools other entries of this paper (three companies' experiments averaged, several countries' samples pooled); its description names the entries pooled; never counted as a task
+    - `survey_or_test` (Survey, test or imagined task): a questionnaire, a skills or creativity test with no work product (a divergent-association test, an AI-literacy scale), a willingness-to-pay elicitation, or a task the participants only imagined doing
+    - `ai_use_or_adoption` (Use or adoption of the AI): how much the participants used or took up the AI, or how they got around a ban (VPN searches, Tor use): an outcome of access, not work done with the tool
+    - `ai_only_output` (The AI's own output): no person did the work: the AI's output was produced and scored (a model benchmark, AI-only forecasts, readability of AI summaries)
+    - `programme_or_market_result`: an outcome of a programme, a population or a market rather than of people doing a task: hospital visits of a patient population, quality metrics of a programme, price accuracy of a market, employment after a training workshop
+    - `step_or_check_of_another_entry`: a rating round, a text analysis, a replication check or a participation count that belongs to another entry of this paper; it carries no task of its own
+- **`task_label_components`** — Task label components (several categories; with its own quote; not shown to the coder)  
+  for an entry labelled mixed_work: the kinds of work it contains, from the task-label list, the largest first (at most three); empty otherwise.
     - `writing`: Producing new prose text from scratch. E.g., drafting a cover letter, press release or essay.
     - `editing_feedback` (Editing & Feedback): Improving existing text or work, or giving written feedback on it. E.g., revising a draft for clarity, giving peer feedback on an essay.
     - `summarizing_synthesis` (Summarizing & synthesis): Condensing or integrating given source material into a shorter account that stays faithful to the sources. E.g., summarizing a report, synthesizing findings from several papers.
@@ -311,6 +364,7 @@ Fields: `peer_reviewed`, `summary`, `evidence_statements`, `study_notes`
     - `general_population`: members of the public or of sub-populations: convenience samples, job applicants, mixed groups of adults without a shared task-relevant occupation
     - `professionals_in_domain` (Professionals, in-domain): People working in the occupation the task comes from such as consultants on consulting tasks, radiologists on X-ray
     - `professionals_out_of_domain` (Professionals, out-of-domain): Professionals doing a task outside their field
+    - `ai_alone` (AI alone, no human participants): no person did the work in this arm: the AI's own output was scored (an AI-only condition, simulated personas, synthetic agents); n_arm null. Every arm whose control type is ai_alone takes it. Arms coded ai_alone are left out of the with-versus-without-AI analysis, which compares people working with the AI against people working without it [added in batch user-2026-11-20]
     - `recipients` (recipients of the work): the people the work is for, when the outcomes are measured on them: patients counselled, customers served, students taught (a reversed design, see the rules)
     - `other`: only when none of the categories fits: the paper's own term in `proposed`
 - **`sample_expertise`** — Expertise (one category; with its own quote; confidence group `arm`)  
@@ -563,6 +617,16 @@ study. A labour-market paper (no participants doing a task) is extracted with on
 population an estimate is reported for, no arms, and the result rows carry the estimates; its
 fields and rules are added when that tier is extracted.
 
+**Entries that are not tasks.** The tasks table holds every entry the paper reports a contrast
+for, so that its outcomes have a home, and `entry_type` says what each is: `assigned_task`,
+`everyday_work` (the participants' regular work observed over a period) and `bundle` (several
+kinds of work set and scored together) are work the participants did and enter the figures by
+task; `pooled` (an analysis over other entries of the paper, described as "pooled over T1, T2
+…"), `survey_or_test`, `ai_use_or_adoption`, `ai_only_output`, `programme_or_market_result` and
+`step_or_check_of_another_entry` keep their outcomes and stay out of those figures. An entry
+that is no task is still labelled by what it would be as work, so the label never carries that
+judgment. (The task-label review of 24 Nov 2026 found 27 such entries among 211.)
+
 ## Which papers
 
 Every paper that reaches extraction passed the full-text screening; the extractor does not
@@ -631,7 +695,21 @@ for validation. These rules were fixed before any draw (7 Nov 2026).
   standard.
 - **`task_label`** classifies the core activity, what the output is judged on, not the
   domain: writing a medical note is writing; diagnosing from an X-ray is classification;
-  solving a coding problem is programming; answering exam questions is problem solving.
+  solving a coding problem is programming; answering exam questions is problem solving. The
+  label follows the activity the participants performed, not the setting and not the outcome
+  the study measures: freelance writing jobs whose outcomes are bids and earnings are still
+  writing. Edge cases, settled by the task-label review of 24 Nov 2026: a short creative text
+  (a title, a metaphor, a tagline, a pitch) is ideation when judged for the novelty or number of
+  ideas, writing when judged as a text, persuasion when meant to move a reader; documentation
+  with an AI scribe is writing, the scribe being the arm's `ai_role`; a vignette or business
+  case scored against a correct answer is problem solving, a recommendation for a patient or
+  client judged on its quality is advising; reading-comprehension questions are problem
+  solving; a forum post or answer takes the label of its content (code help is programming,
+  prose is writing, a recommendation is advising), whatever the outcome counts; in a reversed
+  design the label is that of the work the AI replaced. Everyday work and bundles are
+  `mixed_work`, with the kinds of work they contain in **`task_label_components`** (the largest
+  first, at most three); where the paper reports results per kind, those kinds are tasks of
+  their own instead.
 - **`soc_major_group`** is the occupation the work belongs to, not the participants'
   occupation: students drafting a legal memo give Legal (23); crowdworkers writing marketing
   copy give Arts, Design, Entertainment, Sports, and Media (27); a laboratory task with no
@@ -773,7 +851,13 @@ for validation. These rules were fixed before any draw (7 Nov 2026).
   stages, fixed effects).
 - **`subgroup`** is `full sample` unless the row is for a subset; the split variable and the
   level go in the text ("bottom half of baseline ability"). An interaction coefficient
-  comparing two subgroups' effects is a row of its own with `contrast_type = interaction`.
+  comparing two subgroups' effects is a row of its own with `contrast_type = interaction`,
+  and its `subgroup` names the two groups in the order the coefficient takes them: "low skill
+  vs high skill" is the AI effect for the low-skill group minus the effect for the high-skill
+  group. A split reported by level gets a row per level the paper reports, every level (the
+  bottom and the top quintile, novices and experts), never one side alone; the analysis turns
+  these into one sign convention (positive = the less skilled gain more) from the order given
+  here, so the order is never changed in the record.
 - **`horizon`** is the time of measurement relative to access ("same session", "8 weeks
   after rollout"); null for a single cross-section.
 - **`contrast_type`** follows what the row is compared with: against a no-AI reference arm

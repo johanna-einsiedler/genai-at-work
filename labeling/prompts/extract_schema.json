@@ -249,6 +249,50 @@
       "page"
      ]
     },
+    "preregistration_id": {
+     "type": "object",
+     "properties": {
+      "value": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "quote": {
+       "type": "string"
+      },
+      "page": {
+       "type": "integer"
+      }
+     },
+     "required": [
+      "value",
+      "quote",
+      "page"
+     ]
+    },
+    "also_reported_in": {
+     "type": "object",
+     "properties": {
+      "value": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "quote": {
+       "type": "string"
+      },
+      "page": {
+       "type": "integer"
+      }
+     },
+     "required": [
+      "value",
+      "quote",
+      "page"
+     ]
+    },
     "incentivized": {
      "type": "object",
      "properties": {
@@ -399,6 +443,8 @@
     "period_end_month",
     "sample_size",
     "preregistered",
+    "preregistration_id",
+    "also_reported_in",
     "incentivized",
     "focus_topic",
     "focus_topic_secondary",
@@ -445,6 +491,50 @@
        "quote",
        "page",
        "proposed"
+      ]
+     },
+     "entry_type": {
+      "type": "object",
+      "properties": {
+       "value": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "quote": {
+        "type": "string"
+       },
+       "page": {
+        "type": "integer"
+       }
+      },
+      "required": [
+       "value",
+       "quote",
+       "page"
+      ]
+     },
+     "task_label_components": {
+      "type": "object",
+      "properties": {
+       "value": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        }
+       },
+       "quote": {
+        "type": "string"
+       },
+       "page": {
+        "type": "integer"
+       }
+      },
+      "required": [
+       "value",
+       "quote",
+       "page"
       ]
      },
      "soc_major_group": {
@@ -1334,6 +1424,8 @@
      "task_id",
      "task_name",
      "task_label",
+     "entry_type",
+     "task_label_components",
      "soc_major_group",
      "task_structure",
      "task_embodiment",

@@ -223,6 +223,19 @@ def V(field, level, type_, label, help_, *, sheet=None, options=None, extra=(), 
 YES_NO = [{"code": "yes", "label": "Yes"}, {"code": "no", "label": "No"}]
 YES_NO_NS = [{"code": "yes", "label": "yes"}, {"code": "no", "label": "no"},
              {"code": "not_stated", "label": "not stated", "definition": "the paper does not say"}]
+# What an entry of the tasks table is (the task-label review of 24 Nov 2026). The first three are work the participants did
+# and enter the figures by task; the others keep their outcomes in the record but are no task.
+ENTRY_TYPES = [
+    {"code": "assigned_task", "label": "Assigned task", "definition": "one piece of work set by the researchers or the job and done by the participants: an essay, a coding exercise, customer chats, clinical vignettes"},
+    {"code": "everyday_work", "label": "Everyday work", "definition": "the participants' regular work observed over a period rather than one set piece: office work in Microsoft 365 over months, clinical practice, a developer's weekly output; labelled mixed_work with its kinds in task_label_components"},
+    {"code": "bundle", "label": "Bundle of tasks", "definition": "several kinds of work set together and scored as one (a consulting case plus coding plus academic writing, 24 small cognitive tasks); labelled mixed_work with its kinds in task_label_components; where the paper reports results per kind, those kinds are tasks of their own instead"},
+    {"code": "pooled", "label": "Pooled over other entries", "definition": "an analysis that pools other entries of this paper (three companies' experiments averaged, several countries' samples pooled); its description names the entries pooled; never counted as a task"},
+    {"code": "survey_or_test", "label": "Survey, test or imagined task", "definition": "a questionnaire, a skills or creativity test with no work product (a divergent-association test, an AI-literacy scale), a willingness-to-pay elicitation, or a task the participants only imagined doing"},
+    {"code": "ai_use_or_adoption", "label": "Use or adoption of the AI", "definition": "how much the participants used or took up the AI, or how they got around a ban (VPN searches, Tor use): an outcome of access, not work done with the tool"},
+    {"code": "ai_only_output", "label": "The AI's own output", "definition": "no person did the work: the AI's output was produced and scored (a model benchmark, AI-only forecasts, readability of AI summaries)"},
+    {"code": "programme_or_market_result", "label": "Programme or market result", "definition": "an outcome of a programme, a population or a market rather than of people doing a task: hospital visits of a patient population, quality metrics of a programme, price accuracy of a market, employment after a training workshop"},
+    {"code": "step_or_check_of_another_entry", "label": "Step or check of another entry", "definition": "a rating round, a text analysis, a replication check or a participation count that belongs to another entry of this paper; it carries no task of its own"},
+]
 
 ITEM_COLUMNS = [{"name": "n", "type": "integer", "label": "No.", "required": True},
                 {"name": "page", "type": "integer", "label": "Page"},
@@ -352,6 +365,14 @@ VARIABLES = [
       conf="design", required=True),
     V("preregistered", "study", "enum", "Preregistered", "whether the study was preregistered (a registry, an "
       "analysis plan) as the paper states it", options=YES_NO_NS, conf="design"),
+    # one experiment, several reports (the task-label review of 24 Nov 2026 found seven such pairs): the registration id and the
+    # paper's own pointer to another report are the keys same_study.py needs
+    V("preregistration_id", "study", "string", "Preregistration id", "the registration as printed (AsPredicted #275284, "
+      "AEARCTR-0012345, OSF link, a trial registry number); null when none is printed", conf="design", hidden=True),
+    V("also_reported_in", "study", "string", "Also reported in", "the paper's own statement that its experiment or data are "
+      "also reported elsewhere: an earlier working-paper version, a companion paper on other outcomes of the same trial, a "
+      "re-analysis of a published experiment (title, venue or identifier as printed); null when the paper says nothing of "
+      "the kind", conf="design", hidden=True),
     V("incentivized", "study", "enum", "Performance incentives", "whether participants' pay, grade or "
       "advancement depended on their performance in the task (performance pay, a bonus, a graded assignment), "
       "not merely on taking part; if unclear, default to not_stated", options=YES_NO_NS, conf="design"),
@@ -398,6 +419,15 @@ VARIABLES = [
       "chats'", sheet="Open task label", ev="row", conf="task", required=True),
     V("task_label", "task", "enum", "Task label", "the category the core activity of the task falls in",
       sheet="Task label", conf="task", open_=True, derive_from=["task_name", "knowledge_education"]),
+    # entry kinds (the task-label review of 24 Nov 2026): about one entry in eight is not a separate work task; the figures
+    # by label are drawn over assigned_task, everyday_work and bundle; the rest keep their outcomes but no place in them
+    V("entry_type", "task", "enum", "Entry type", "what this entry is: a piece of work the participants did, or something "
+      "else the paper reports results for. The task figures count assigned_task, everyday_work and bundle; the other kinds "
+      "keep their outcomes and stay out of the figures by task", options=ENTRY_TYPES, conf="task", hidden=True,
+      derive_from=["task_name", "task_notes"]),
+    V("task_label_components", "task", "multi", "Task label components", "for an entry labelled mixed_work: the kinds of "
+      "work it contains, from the task-label list, the largest first (at most three); empty otherwise", sheet="Task label",
+      hidden=True),
     V("soc_major_group", "task", "enum", "SOC major group", "the occupation the task belongs to (the work, "
       "not the participants): a legal memo is Legal (23) whoever writes it; not_applicable when none fits",
       sheet="SOC major group (2 digit)", conf="task", derive_from=["task_name", "knowledge_education"]),
@@ -967,11 +997,28 @@ REDEFINED = {
                                "defs": {"general_population": "members of the public or of sub-populations: convenience samples, job applicants, "
                                                               "mixed groups of adults without a shared task-relevant occupation",
                                         "other": "only when none of the categories fits: the paper's own term in `proposed`"}},
-    "task_label": {"help": "the category the core activity of the task falls in. The label follows the purpose of the output, not its "
-                           "medium ('analyse a complaint and draft a written analysis' is problem_solving_reasoning, writing being only the "
-                           "medium; 'write a blog post' is writing), and the specific category wins over the generic one "
-                           "(persuasion_negotiation, advising_recommending, summarizing_synthesis, forecasting, customer_interaction before "
-                           "writing, data_analysis or problem_solving_reasoning); writing only when the text itself is the product"},
+    "task_label": {"help": "the category the core activity of the task falls in. The label follows the activity the participants performed "
+                           "and the purpose of its output, not the medium, not the setting and not the outcome the study measures: "
+                           "'analyse a complaint and draft a written analysis' is problem_solving_reasoning, writing being only the medium; "
+                           "'write a blog post' is writing; freelance writing jobs on a platform whose outcomes are bids and earnings are "
+                           "still writing; the specific category wins over the generic one (persuasion_negotiation, advising_recommending, "
+                           "summarizing_synthesis, forecasting, customer_interaction before writing, data_analysis or "
+                           "problem_solving_reasoning); writing only when the text itself is the product. Rules for the recurring edge cases "
+                           "(the task-label review of 24 Nov 2026): a short creative text (a title, a metaphor, a tagline, a pitch) is "
+                           "ideation when it is judged for the novelty or number of ideas, writing when it is judged as a text, "
+                           "persuasion_negotiation when it is meant to move a reader; clinical documentation with an AI scribe is writing "
+                           "(the note is the product; the scribe is the arm's ai_role); a clinical vignette or business case scored against "
+                           "a correct answer is problem_solving_reasoning, a recommendation for a patient or client judged on its quality is "
+                           "advising_recommending; reading-comprehension questions are problem_solving_reasoning; a forum post or answer "
+                           "(Stack Overflow, Reddit, Hacker News) takes the label of its content (code help is programming, prose is "
+                           "writing, a recommendation is advising_recommending), whatever the outcome counts; in a reversed design, where "
+                           "the AI acts in place of the worker and the other side's reaction is measured, the label is that of the work "
+                           "replaced; a task whose entry_type is everyday_work or bundle is mixed_work, with the kinds of work it contains "
+                           "in task_label_components; a creativity test, a questionnaire, an imagined task or the AI's own output is "
+                           "labelled by what it would be as work, and its entry_type says it is not one",
+                   "defs": {"mixed_work": "everyday work observed over a period (the regular work of employees, physicians, developers) or a "
+                                         "bundle of several kinds of work set and scored together; the kinds it contains go in "
+                                         "task_label_components"}},
     "task_embodiment": {"help": "whether the task needs physical presence: remote unless the task requires face-to-face interaction "
                                 "(co_present) or bodily work (physical)"},
     "ai_role": {"defs": {"open_ended_assistance": "the human has open-ended access and uses it however they like; a general-purpose chatbot or "
