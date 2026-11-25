@@ -105,6 +105,7 @@ async function main() {
       if (rows.length) { rows[0].before(modeRow); rows[rows.length - 1].after(splitBox); }
       else { const h = el.querySelector("h3"); if (h) h.after(modeRow, splitBox); }
     });
+    // the other comparisons' figure is off for now (the user, 25 Nov 2026); radial.js drawOtherComparisons keeps it
     fig("#fx-other", (el) => drawOtherComparisons(el, rest, { tips: tipsFx, tables, labelOf, state, split: sp }));
     fig("#fx-pct", (el) => facet(el, core, (e2, m) => drawEffects({ pct: e2, g: null }, m, { tips: tipsFx, tables, colour, classLabel, state })));
     fig("#fx-time", (el) => drawOverTime(el, core, { tips: tipsFx, tables, classLabel, labelOf, split: sp, state }));
