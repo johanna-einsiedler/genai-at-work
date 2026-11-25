@@ -51,8 +51,11 @@ SCHEMA = {"type": "object", "properties": {"entry_type": {"type": "string"}, "ta
           "required": ["entry_type", "task_label", "task_label_components", "task_label_also", "confidence", "reason"]}
 
 
+CARD_VERSION = "card v2 (25 Nov 2026): the outcomes measured are on the card"     # part of the hash: a card change is a prompt change
+
+
 def phash():
-    return hashlib.sha256((prompt() + json.dumps(SCHEMA, sort_keys=True)).encode()).hexdigest()[:10]
+    return hashlib.sha256((prompt() + json.dumps(SCHEMA, sort_keys=True) + CARD_VERSION).encode()).hexdigest()[:10]
 
 
 def val(x):
@@ -68,12 +71,17 @@ def cards(rid):
         design = {t.get("task_id"): t for t in json.loads((SPLIT / rid / "design.json").read_text(encoding="utf-8")).get("tasks") or []}
     except Exception:  # noqa: BLE001  (the design file may be mid-write)
         pass
+    outs = {o["outcome_id"]: o for o in es.get("outcomes") or []}
     out = []
     for t in es.get("tasks") or []:
         d = design.get(t["task_id"], {})
         lines = [f"Paper: {title}", f"Task: {t.get('name', '')}", f"What people did: {t.get('description', '')}", f"Who did it: {t.get('sample', '')}"]
         if t.get("quote"):
             lines.append(f"The paper's sentence (p. {t.get('page')}): “{t['quote']}”")
+        # what the output is judged on (the label's definition turns on it; the task-label review of 24 Nov 2026 found the card without it)
+        oids = list(dict.fromkeys(e["outcome_id"] for e in es.get("estimands") or [] if e.get("task_id") == t["task_id"] and e.get("outcome_id") in outs))
+        if oids:
+            lines.append("What was measured: " + "; ".join(f"{outs[o]['measure']} ({outs[o].get('how_measured', '')})" for o in oids[:6]))
         for f in COMPLEXITY:
             v = val(d.get(f))
             if v:

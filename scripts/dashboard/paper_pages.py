@@ -83,12 +83,19 @@ class Page:
         """The study in one paragraph (scripts/extraction/study_summary.py), only when every number in it passed the check."""
         p = SPLIT / self.d["record_id"] / "summary.json"
         o = json.loads(p.read_text(encoding="utf-8")) if p.exists() else {}
-        if o.get("status") != "ok" or not o.get("summary"):
-            return ""
-        who = {"gemini-3.1-pro-preview": "Gemini 3.1 Pro"}.get(o.get("model"), o.get("model") or "a model")
-        return (f"<section class='sum'><p>{E(o['summary'])}</p><p class='mut'>Written by {E(who)} from this study's extracted record "
-                "(its design, arms and headline estimates), not from the paper or its abstract. Every number was checked in code against "
-                "the estimates the sentence cites; the wording has not yet been read by a coder.</p></section>\n")
+        out = ""
+        if o.get("status") == "ok" and o.get("summary"):
+            who = {"gemini-3.1-pro-preview": "Gemini 3.1 Pro"}.get(o.get("model"), o.get("model") or "a model")
+            out += (f"<section class='sum'><p>{E(o['summary'])}</p><p class='mut'>Written by {E(who)} from this study's extracted record "
+                    "(its design, arms and headline estimates), not from the paper or its abstract. Every number was checked in code against "
+                    "the estimates the sentence cites; the wording has not yet been read by a coder.</p></section>\n")
+        # the paper's own abstract beside the model's summary (the user, 25 Nov 2026): from the search record; withheld from every model pass
+        pe = self.pool if isinstance(self.pool, dict) and "abstract" in self.pool else (self.pool or {}).get(self.d["record_id"], {}) if isinstance(self.pool, dict) else {}
+        ab = (pe or {}).get("abstract")
+        if ab:
+            out += (f"<section class='sum abs'><div class='hvh'>Abstract</div><p>{E(ab)}</p><p class='mut'>The paper's own abstract, as the search "
+                    "record holds it. It was withheld from every model pass: the record above rests on the full text, and the summary on the record.</p></section>\n")
+        return out
 
     def facts(self):
         st = self.rec.get("study") or {}
