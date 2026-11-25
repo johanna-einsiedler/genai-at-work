@@ -183,9 +183,7 @@ export function drawRadial(root, model, opts) {
     ? "Every estimate with a test, by task type: significantly worse to the left of zero, significantly better to the right, no clear effect across it (p < 0.05). “Percent-change studies only” keeps the studies whose estimates read as a percent change."
     : (isTime ? "Time saved against the reference arm, in percent (right of 0% = more time saved). The bar is the task type's median over its headline estimates; large dots are headline estimates."
       : `${kindLabel} against the reference arm, in percent, in the better direction (right of 0% = the AI arm did better). The bar is the task type's median over its headline estimates; large dots are headline estimates.`))
-    + (isAll && byStudy ? " Counted once per study and task type: better when every tested estimate is significantly better, worse when every one is significantly worse, otherwise no clear or mixed effect." : "")
-    + (isAll ? (byStudy ? " Nothing is weighted: every study counts once, whatever its sample size or precision; the pooled estimates below weight by precision."
-      : " Nothing is weighted: every estimate counts as one, so a study with many estimates counts many times; the pooled estimates below weight by precision.") : "");
+    + (isAll && byStudy ? " Counted once per study and task type: better when every tested estimate is significantly better, worse when every one is significantly worse, otherwise no clear or mixed effect." : "");
 
   const body = block(root, `${kindLabel}, by task type`, caption);
 
