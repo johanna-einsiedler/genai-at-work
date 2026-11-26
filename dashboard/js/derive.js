@@ -76,6 +76,21 @@ export function buildModel(release, tables, studies) {
   const aiAlone = new Set(arms.rows.filter((a) => code(a.get("sample_population_type")) === "ai_alone" || code(a.get("control_type")) === "ai_alone")
     .map((a) => `${a.rec.id}|${a.get("arm_id")}`));
   const kept = results.rows.filter((r) => !aiAlone.has(`${r.rec.id}|${r.get("arm")}`) && !aiAlone.has(`${r.rec.id}|${r.get("vs_arm")}`));
+  // one label per paper: papers that share an author-year label ("Zhang et al. (2026)" was three papers) get a, b, c after the
+  // year, in the order they appeared (the sidecar's date, then the title) (the user's question, 26 Nov 2026)
+  const sideDate = new Map(Object.values((studies && studies.studies) || {}).map((x) => [x.title || "", String(x.date || "")]));
+  const titlesBy = new Map();
+  for (const r of [...entries.rows, ...results.rows]) {
+    const l = r.get("_study"), t = r.get("_title"); if (!l || !t) continue;
+    if (!titlesBy.has(l)) titlesBy.set(l, new Set()); titlesBy.get(l).add(t);
+  }
+  const studyLabel = new Map();
+  for (const [l, ts] of titlesBy) {
+    const list = [...ts].sort((a, b) => (sideDate.get(a) || "").localeCompare(sideDate.get(b) || "") || a.localeCompare(b));
+    list.forEach((t, i) => studyLabel.set(t, list.length < 2 ? l
+      : /\((\d{4})\)\s*$/.test(l) ? l.replace(/\((\d{4})\)\s*$/, `($1${"abcdefghij"[i] || i + 1})`) : `${l} (${"abcdefghij"[i] || i + 1})`));
+  }
+  const studyOf = (r) => studyLabel.get(r.get("_title")) || r.get("_study");
 
   const rows = kept.map((r) => {
     const role = roleOf(r);
@@ -93,7 +108,7 @@ export function buildModel(release, tables, studies) {
       || (contrast === "interaction" && !!vs && ["no_ai_concurrent", "no_ai_prior", "no_ai_after", "placebo_tool"].includes(code(vs.get("control_type")))));
     const d = { row: r, i: r.i, paper: r.paper, rec: r.rec, role, arm, vs, ref, direction, effType, contrast, aiVsNoAi,
       isMain: r.get("is_main") === true, status: r.get("_status") || "unverified",
-      study: r.get("_study"), title: r.get("_title"), task: r.get("task_id"), taskName: r.get("task_name"), taskLabel: code(r.get("task_label")),
+      study: studyOf(r), title: r.get("_title"), task: r.get("task_id"), taskName: r.get("task_name"), taskLabel: code(r.get("task_label")),
       outcomeClass: code(r.get("outcome_class")), findingType: code(r.get("finding_type")), measure: str(r.get("measure")), unit: str(r.get("measure_unit")),
       subgroup: str(r.get("subgroup")), horizon: str(r.get("horizon")), effUnits: str(r.get("effect_units")), effReported: str(r.get("effect_reported")),
       p: str(r.get("p_reported")) || (num(r.get("p_value")) != null ? String(r.get("p_value")) : ""),
@@ -133,7 +148,7 @@ export function buildModel(release, tables, studies) {
   // papers: one entry per record set (a paper = the rows' _title), with its tasks, arms and the sidecar study fields
   const papers = new Map();
   for (const e of entries.rows) {
-    const t = e.get("_title"); if (!papers.has(t)) papers.set(t, { title: t, study: e.get("_study"), doi: e.get("_doi"), year: e.get("_year"), journal: e.get("_journal"), paper: e.paper, tasks: [], arms: [], rows: [], recIds: new Set() });
+    const t = e.get("_title"); if (!papers.has(t)) papers.set(t, { title: t, study: studyOf(e), doi: e.get("_doi"), year: e.get("_year"), journal: e.get("_journal"), paper: e.paper, tasks: [], arms: [], rows: [], recIds: new Set() });
     const p = papers.get(t); p.tasks.push(e); p.recIds.add(e.rec.id);
   }
   for (const a of arms.rows) { const p = papers.get(a.get("_title")); if (p) p.arms.push(a); }
