@@ -60,8 +60,9 @@
 <main>
 
   <section id="covered" data-findings="none"><div class="wrap">
-    <h2><span class="num">01</span>What the evidence covers</h2>
-    <p class="lead">Who did the work and how the studies were designed. A kind with fewer than two studies is counted under Other. Hover a bar for the studies behind it. A click on a bar of who did the tasks or of their expertise keeps only those studies in the chart beside it; every other figure always shows every study. The studies themselves, with their designs and results per arm, are on <a href="papers.html">their own pages</a>.</p>
+    <h2><span class="num">01</span>The corpus</h2>
+    <!-- a section's explanation sits at the top of one figure's "How to read this figure" fold; the section overview takes its place under the heading (the user, 26 Nov 2026) -->
+    <template class="howto" data-card="#bars > .card:first-child">Who did the work and how the studies were designed. A kind with fewer than two studies is counted under Other. Hover a bar for the studies behind it. A click on a bar of who did the tasks or of their expertise keeps only those studies in the chart beside it; every other figure always shows every study. The studies themselves, with their designs and results per arm, are on <a href="papers.html">their own pages</a>.</template>
     <div id="filters" class="chips"></div>
     <div class="card" id="matrix"></div>
     <div class="grid2" id="bars"></div>
@@ -70,7 +71,7 @@
 
   <section id="effects"><div class="wrap">
     <h2><span class="num">02</span>Effects on performance</h2>
-    <p class="lead">People working with the AI against people working without it: an AI arm against a no-AI reference arm, or the same people before they had the AI. Positive always means the AI arm did better. The headline estimate is one per outcome kind, task and arm pair, picked by a fixed rule (a composite measure first, the full sample, an intention-to-treat estimate; the abstract’s claim where it names one); “all main-specification estimates” adds the papers' other main specifications. Comparisons that are not AI against no AI — one AI version against another, two AIs, more against less use — are left out of this section.</p>
+    <template class="howto" data-card="#fx-radial">People working with the AI against people working without it: an AI arm against a no-AI reference arm, or the same people before they had the AI. Positive always means the AI arm did better. The headline estimate is one per outcome kind, task and arm pair, picked by a fixed rule (a composite measure first, the full sample, an intention-to-treat estimate; the abstract’s claim where it names one); “all main-specification estimates” adds the papers' other main specifications. Comparisons that are not AI against no AI — one AI version against another, two AIs, more against less use — are left out of this section.</template>
     <div class="controls" id="fx-controls"></div>
     <div class="card" id="fx-radial"></div>
     <div class="card" id="fx-pct"></div>
@@ -81,7 +82,7 @@
 
   <section id="subgroups"><div class="wrap">
     <h2><span class="num">03</span>Who benefits</h2>
-    <p class="lead">Estimates reported for a part of the sample, grouped by the kind of split the paper made (the subgroup taxonomy).</p>
+    <template class="howto" data-card="#sub">Estimates reported for a part of the sample, grouped by the kind of split the paper made (the subgroup taxonomy).</template>
     <div class="card" id="sub"></div>
     <div id="sub-panel" class="side"></div>
   </div></section>

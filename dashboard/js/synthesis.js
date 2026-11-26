@@ -77,7 +77,7 @@ export async function drawSynthesis(ctx, { tips }) {
     const written = rec.written_at ? day(rec.written_at) : "";
     const status = rec.status === "fallback"
       ? "The model's draft failed the number or citation checks twice, so the figures' own paragraphs stand in."
-      : `Written by ${esc(rec.model || "a model")}${written ? ` on ${esc(written)}` : ""} from the figures' paragraphs and numbers and ${rec.n_studies || 0} study summaries; every number and every citation checked in code against them.`;
+      : `Written by ${esc(rec.model || "a model")}${written ? ` on ${esc(written)}` : ""} from the figures' paragraphs and numbers and ${rec.n_studies || 0} study summaries.`;
     let changes = "";
     if (prev && prev.sentences && prev.sentences.length) {
       const days = prev.date && (rec.date || syn.date) ? Math.round((new Date(rec.date || syn.date) - new Date(prev.date)) / 864e5) : null;

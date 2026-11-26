@@ -35,8 +35,8 @@ export function drawMatrix(root, model, opts) {
     const roleRaw = FIELDS.ai_role.of(d), taskRaw = d.taskLabel || "other";
     const role = fold(roleRaw, roleOpts), task = fold(taskRaw, taskOpts);
     const k = `${task}|${role}`;
-    if (!cells.has(k)) cells.set(k, { task, role, tasks: new Set(), taskNames: new Set(), papers: new Set(), rids: new Set(), arms: new Map(), terms: new Set() });
-    const c = cells.get(k); c.tasks.add(`${d.rec.id}|${d.task}`); if (d.taskName) c.taskNames.add(d.taskName); c.papers.add(d.study); c.arms.set(`${d.rec.id}|${d.arm.get("arm_id")}`, d.arm);
+    if (!cells.has(k)) cells.set(k, { task, role, tasks: new Set(), taskNames: new Set(), papers: new Set(), rids: new Set(), arms: new Map(), armStudy: new Map(), terms: new Set() });
+    const c = cells.get(k); c.tasks.add(`${d.rec.id}|${d.task}`); if (d.taskName) c.taskNames.add(d.taskName); c.papers.add(d.study); c.arms.set(`${d.rec.id}|${d.arm.get("arm_id")}`, d.arm); c.armStudy.set(`${d.rec.id}|${d.arm.get("arm_id")}`, d.study);
     if (rid(d)) c.rids.add(rid(d));
     if (task === "other" && taskRaw !== "other") c.terms.add(`task: ${taskRaw}`);
     if (role === "other" && roleRaw !== "other") c.terms.add(`role: ${roleRaw}`);
@@ -97,12 +97,13 @@ export function drawMatrix(root, model, opts) {
     const kept = [];
     for (const c of cells.values()) {
       if (!restSet.has(c.task)) { kept.push(c); continue; }
-      if (!agg.has(c.role)) agg.set(c.role, { task: OTHER_KEY, role: c.role, tasks: new Set(), taskNames: new Set(), papers: new Set(), arms: new Map(), terms: new Set() });
+      if (!agg.has(c.role)) agg.set(c.role, { task: OTHER_KEY, role: c.role, tasks: new Set(), taskNames: new Set(), papers: new Set(), arms: new Map(), armStudy: new Map(), terms: new Set() });
       const a = agg.get(c.role);
       for (const tk of c.tasks) a.tasks.add(tk);
       for (const tn of c.taskNames) a.taskNames.add(tn);
       for (const p of c.papers) a.papers.add(p);
       for (const [ak, av] of c.arms) a.arms.set(ak, av);
+      for (const [ak, av] of c.armStudy) a.armStudy.set(ak, av);
       for (const tm of c.terms) a.terms.add(tm);
     }
     for (const a of agg.values()) { a.nt = a.tasks.size; a.ns = a.papers.size; }
@@ -137,9 +138,17 @@ export function drawMatrix(root, model, opts) {
       }
     });
 
+  // the quotes behind a cell, study by study (the user, 26 Nov 2026): every study's AI arms (at most two a study), each row
+  // named after its study, so the pinned evidence lists a study and below it the quotes for its task type, AI role and model
+  const evidenceRows = (c) => {
+    const per = new Map();
+    for (const [k, a] of c.arms) { const st = c.armStudy.get(k) || ""; if (!per.has(st)) per.set(st, []); if (per.get(st).length < 2) per.get(st).push({ unit: "arms", row: a.i, study: st }); }
+    return [...per.keys()].sort((x, y) => x.localeCompare(y)).flatMap((st) => per.get(st));
+  };
   const describe = (c) => {
     const d = describeCount(`${name(tables.entries, "task_label", c.task)} · ${name(tables.arms, "ai_role", c.role)}`, "tasks", c.nt, [...c.papers],
-      [...c.arms.values()].slice(0, 3).map((a) => ({ unit: "arms", row: a.i })), [{ column: "ai_role", label: "AI role", value: c.role }, { column: "ai_model", label: "AI model", value: null }]);
+      evidenceRows(c), [{ column: "task_label", label: "Task type", value: c.task }, { column: "ai_role", label: "AI role", value: c.role }, { column: "ai_model", label: "AI model", value: null }]);
+    d.maxQuotes = 30;
     d.values = [{ label: "tasks", value: c.nt }, { label: "studies", value: c.ns }];
     const parts = [];
     if (c.task === OTHER_KEY) parts.push(`Combines ${restTasks.length} other task types. Click “Other” or the button below to expand.`);
@@ -166,7 +175,7 @@ export function drawMatrix(root, model, opts) {
 
 // one bar per option: how many studies have a contrast row with that value, under the other filters;
 // a click keeps only those studies in every figure, a second click releases
-// the bar charts of "What the evidence covers": studies per kind of sample and per research design. A category with fewer than
+// the bar charts of "The corpus": studies per kind of sample and per research design. A category with fewer than
 // two studies folds into Other. A click on a bar keeps only those studies in the other charts of this section; the sections
 // below always show every study (the user, 25 Nov 2026).
 const OTHER_BAR = "__other__";

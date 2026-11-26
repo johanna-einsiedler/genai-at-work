@@ -82,7 +82,7 @@ section > .wrap > h2 { margin-bottom: 8px; }
 .num { font-family: var(--serif); color: var(--blue-text); font-size: 20px; margin-right: 10px; }
 .card { background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: 22px 24px 18px; margin: 0 0 20px; }
 .card h3 { margin-bottom: 4px; }
-.card .caption { font-size: 13px; color: var(--muted); max-width: 78ch; margin: 2px 0 14px; }
+.card .caption { font-size: 13px; color: var(--muted); margin: 2px 0 14px; }
 .card .count { font-size: 13px; color: var(--muted); margin-top: 8px; }
 .grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
 .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 14px; margin: 10px 0 8px; }
@@ -198,7 +198,7 @@ footer { padding: 40px 0 60px; font-size: 13px; color: var(--muted); border-top:
 .paper h4.task { font: 500 15px/1.4 var(--sans); margin: 14px 0 2px; }
 .armhead { font-size: 13.5px; font-weight: 500; margin: 10px 0 4px; }
 .paper .tablewrap { margin-bottom: 4px; }
-.findings { font-family: var(--serif); font-size: 16px; line-height: 1.5; color: var(--ink); max-width: 75ch; margin: 2px 0 10px; padding-left: 12px; border-left: 3px solid var(--c1d); }
+.findings { font-family: var(--serif); font-size: 16px; line-height: 1.5; color: var(--ink); margin: 2px 0 10px; padding-left: 12px; border-left: 3px solid var(--c1d); }
 .findings b { font-weight: 500; }
 .funnel-checks { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; gap: 10px 18px; margin: 14px 0 0; padding: 12px 0 0; border-top: 1px dashed var(--line-soft); }
 @media (max-width: 460px) { .funnel-checks { grid-template-columns: minmax(0, 1fr); } }
@@ -430,14 +430,14 @@ html { scroll-behavior: smooth; }
 .geo-subhead { font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); margin: 9px 0 4px; }
 
 /* the model-written overview of a section (js/synthesis.js), under the section's lead */
-.synth { background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: 16px 20px 12px; margin: 0 0 20px; max-width: 86ch; }
+.synth { background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: 16px 24px 12px; margin: 0 0 20px; }
 .synth .kicker { font: 12px var(--sans); letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); margin: 0 0 8px; }
 .synth p.text { font-family: var(--serif); font-size: 16.5px; line-height: 1.6; margin: 0; color: var(--ink); }
 .synth .cite { display: inline-block; font: 11.5px/1.5 var(--sans); padding: 0 7px; border: 1px solid var(--stroke); border-radius: 999px; background: var(--blue); color: var(--ink); margin: 0 2px 0 3px; vertical-align: 2px; cursor: pointer; text-decoration: none; }
 .synth .cite:hover, .synth .cite.hover { background: var(--blue-deep); }
 .synth .cite.fig { background: var(--cream); font-family: var(--sans); }
 .synth .cite.est { background: var(--green); }
-.synth .status { font-size: 12.5px; color: var(--text-secondary); margin: 10px 0 0; max-width: 80ch; }
+.synth .status { font-size: 12.5px; color: var(--text-secondary); margin: 10px 0 0; }
 .synth details.more { margin-top: 10px; max-width: none; }
 .synth details.more td { vertical-align: top; font-size: 13px; line-height: 1.45; }
 .synth details.more th { font-size: 12px; }
@@ -509,6 +509,28 @@ select.seg { font: 13px var(--sans); padding: 6px 10px; border: 1px solid var(--
 /* a figure's explanation, folded below it (the user, 25 Nov 2026) */
 details.about { margin: 10px 0 0; font-size: 13.5px; color: var(--text-secondary); }
 details.about summary { cursor: pointer; color: var(--muted); font: 13px var(--sans); }
-details.about p { margin: 6px 0 0; max-width: 75ch; font-family: var(--serif); font-size: 14.5px; line-height: 1.5; }
+details.about p { margin: 6px 0 0; font-family: var(--serif); font-size: 14.5px; line-height: 1.5; }
 #fx-controls:empty { display: none; }
 #fx-radial .splitbox { margin: 8px 0 12px; }
+
+/* everything in a section one width: the overview card, the figure cards and their text (the user, 26 Nov 2026) */
+details.about p.howto-lead { color: var(--text-secondary); }
+/* pinned evidence listed study by study: the study's name, then its quotes */
+.ml-study { font: 600 12.5px/1.4 var(--sans); margin: 12px 0 0; padding-top: 8px; border-top: 1px solid var(--line); }
+.ml-study.first { border-top: 0; padding-top: 0; }
+/* "Compare two groups": one row of choices under the figure's paragraph, each with a two-shade dot (the user, 26 Nov 2026) */
+.cmp { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; padding: 10px 0 8px; margin-top: 4px; border-top: 1px solid var(--line-soft); }
+.cmp .ctllab { color: var(--ink); }
+.cmp-opts { display: flex; flex-wrap: wrap; gap: 6px; }
+.cmp-opt { display: inline-flex; align-items: center; gap: 7px; font: 13px var(--sans); padding: 4px 12px 4px 9px; border: 1px solid var(--line); border-radius: 8px; background: var(--paper); color: var(--ink); cursor: pointer; }
+.cmp-opt:hover { border-color: var(--stroke); }
+.cmp-opt .vs { color: var(--muted); }
+.cmp-opt .tt { width: 13px; height: 13px; border-radius: 50%; border: 1px solid var(--stroke); background: linear-gradient(90deg, var(--c1d) 50%, var(--blue) 50%); flex: none; }
+.cmp-opt.on { border-color: var(--c1d); box-shadow: inset 0 0 0 1px var(--c1d); background: color-mix(in srgb, var(--blue) 35%, var(--paper)); }
+.cmp-opt.on .vs { color: var(--ink); }
+.cmp-key { flex-basis: 100%; margin: 2px 0 0; font-size: 12.5px; color: var(--text-secondary); }
+.cmp-key .sw { display: inline-block; width: 11px; height: 11px; border-radius: 3px; border: 1px solid var(--stroke); vertical-align: -1px; margin-right: 5px; }
+.cmp-key .sw.dark { background: var(--c1d); }
+.cmp-key .sw.light { background: var(--blue); margin-left: 2px; }
+#fx-radial .cmp + .ctlrow { border-top: 1px solid var(--line-soft); }
+@media (hover: none), (max-width: 720px) { .cmp-opt { min-height: 40px; } }

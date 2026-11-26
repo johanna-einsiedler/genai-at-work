@@ -103,7 +103,7 @@ export function drawEffects(roots, model, opts) {
     if (panel === "pct" && state.mode === "main" && rs.length <= 160)
       drawForest(root, rs, { yKey, yLabel, colour, tips, tables, title, caption: "One row per main estimate, grouped by the kind of outcome and, within it, by study (the shaded bands; the study's name on hover); the line is the confidence interval where the paper reports one. " + caption, axisTitle });
     else drawPanel(root, rs, panel, { yKey, yLabel, colour, tips, tables, title, caption, axisTitle });
-    const items = colour.keys.map((k) => ({ label: k === "other" ? `other (${colour.folded.map(classLabelTask).join(", ")})` : (classLabelTask(k) || k), colour: colour.of(k), round: true }));
+    const items = colour.keys.map((k) => ({ label: k === "other" ? "other" : (classLabelTask(k) || k), colour: colour.of(k), round: true }));
     if (state.mode !== "main") items.push({ label: "the papers' main specification (large) · supporting, robustness or subgroup (small)", colour: "var(--grey)", round: true });
     legend(root, items);
     if (panel === "pct" && rs.length) {

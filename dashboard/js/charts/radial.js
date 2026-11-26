@@ -180,7 +180,7 @@ export function drawRadial(root, model, opts) {
 
   const isBar = chartView === "bar";
   const caption = (isAll
-    ? "Every estimate with a test, by task type: significantly worse to the left of zero, significantly better to the right, no clear effect across it (p < 0.05). “Percent-change studies only” keeps the studies whose estimates read as a percent change."
+    ? "Every estimate with a test, by task type: significantly worse to the left of zero, significantly better to the right, no clear effect across it (p < 0.05)."
     : (isTime ? "Time saved against the reference arm, in percent (right of 0% = more time saved). The bar is the task type's median over its headline estimates; large dots are headline estimates."
       : `${kindLabel} against the reference arm, in percent, in the better direction (right of 0% = the AI arm did better). The bar is the task type's median over its headline estimates; large dots are headline estimates.`))
     + (isAll && byStudy ? " Counted once per study and task type: better when every tested estimate is significantly better, worse when every one is significantly worse, otherwise no clear or mixed effect." : "");
@@ -192,16 +192,14 @@ export function drawRadial(root, model, opts) {
   if (onOutcome) {
     const row = document.createElement("div"); row.className = "ctlrow";
     const btnLabel = (k) => (k === "productivity_time" ? "Time saved" : labelOf(tables.results, "finding_type", k));
-    row.innerHTML = `<span class="ctllab">Outcome</span><div class="controls">` + kinds.filter(([k]) => k !== "other").slice(0, 5)
+    row.innerHTML = `<span class="ctllab">Outcome</span><div class="controls">` + kinds.filter(([k]) => k !== "other" && k !== "secondary_outcome").slice(0, 5)
       .map(([k, ns]) => `<button class="seg${k === kind ? " on" : ""}" data-kind="${esc(k)}">${esc(btnLabel(k))} (${ns} ${ns === 1 ? "study" : "studies"})</button>`).join("") + `</div>`;
     row.querySelectorAll("button").forEach((b) => b.addEventListener("click", () => onOutcome(b.dataset.kind)));
     body.appendChild(row);
   }
   const viewRow = document.createElement("div"); viewRow.className = "ctlrow";
-  viewRow.innerHTML = `<span class="ctllab">Studies</span><div class="controls">`
-    + `<button class="seg${isAll ? " on" : ""}" type="button" data-scale="all">All studies (${allScaleStudies})</button>`
-    + `<button class="seg${!isAll ? " on" : ""}" type="button" data-scale="pct">Percent-change studies only (${pctScaleStudies})</button></div>`
-    + (isAll ? `<span class="ctllab">Count</span><div class="controls"><button class="seg${byStudy ? " on" : ""}" type="button" data-count="studies">Each study once</button><button class="seg${!byStudy ? " on" : ""}" type="button" data-count="estimates">Each estimate</button></div>` : "");
+  // no "percent-change studies only" switch any more (the user, 26 Nov 2026): the figure counts every study with a test
+  viewRow.innerHTML = (isAll ? `<span class="ctllab">Count</span><div class="controls"><button class="seg${byStudy ? " on" : ""}" type="button" data-count="studies">Each study once</button><button class="seg${!byStudy ? " on" : ""}" type="button" data-count="estimates">Each estimate</button></div>` : "");
   viewRow.querySelectorAll("button[data-scale]").forEach((b) => b.addEventListener("click", () => { scaleMode = b.dataset.scale; drawRadial(root, model, opts); }));
   viewRow.querySelectorAll("button[data-count]").forEach((b) => b.addEventListener("click", () => { countMode = b.dataset.count; drawRadial(root, model, opts); }));
   body.appendChild(viewRow);

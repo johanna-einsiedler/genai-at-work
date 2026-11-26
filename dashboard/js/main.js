@@ -1,6 +1,6 @@
 // main.js — the analysis page (analysis.html): load the release, derive, draw. Every number is a row
 // of the release; hover a mark to see the passage it was read from, click to pin it under the figure.
-// A click on a bar of "What the evidence covers" filters that section's other charts to those studies.
+// A click on a bar of "The corpus" filters that section's other charts to those studies.
 import { createTips, esc, day } from "../lib/metalens-dash.js";
 import { loadAll, statusLine } from "./load.js";
 import { colourScale, tidyAbout } from "./charts/shared.js";
@@ -50,12 +50,20 @@ async function main() {
     sample_population_type: { label: "who did the task", a: ["professionals", (v) => /^professionals/.test(v)], b: ["students, crowd and public", (v) => ["students", "crowdworkers_online_panel", "general_population"].includes(v)] },
     ai_role: { label: "AI role", a: ["open-ended assistance", (v) => v === "open_ended_assistance"], b: ["other AI roles", (v) => !!v && !["open_ended_assistance", "none", "ai_only"].includes(v)] },
   };
-  const splitBox = document.createElement("div"); splitBox.className = "splitbox";
-  splitBox.innerHTML = `<label for="fx-split"><b>Compare two groups</b><span class="muted small">Split this figure by who did the work, what the AI did or how the study was run: the first group is drawn in the dark shade, the second in the light one.</span></label>`
-    + `<select id="fx-split" class="seg"><option value="">no comparison</option>` + Object.entries(SPLITS).map(([f, sp]) => `<option value="${esc(f)}">${esc(sp.a[0])} vs ${esc(sp.b[0])}</option>`).join("") + `</select>`;
-  const splitSel = splitBox.querySelector("select");
-  splitSel.addEventListener("change", () => { state.split = splitSel.value; redraw(); });
-  controls.appendChild(splitBox);
+  // the comparison as one labelled row of choices right under the figure's paragraph (the user, 26 Nov 2026, in place of the grey box with
+  // a menu): each choice carries a two-shade dot, and the row says which group is the dark shade once a comparison is on
+  const splitBox = document.createElement("div"); splitBox.className = "cmp";
+  const paintSplit = () => {
+    const sp = state.split && SPLITS[state.split];
+    splitBox.innerHTML = `<span class="ctllab">Compare two groups</span><div class="cmp-opts" role="radiogroup" aria-label="compare two groups">`
+      + `<button type="button" class="cmp-opt${sp ? "" : " on"}" data-split="" role="radio" aria-checked="${!sp}">no comparison</button>`
+      + Object.entries(SPLITS).map(([f, x]) => `<button type="button" class="cmp-opt${state.split === f ? " on" : ""}" data-split="${esc(f)}" role="radio" aria-checked="${state.split === f}"><i class="tt" aria-hidden="true"></i>${esc(x.a[0])} <span class="vs">vs</span> ${esc(x.b[0])}</button>`).join("")
+      + `</div>`
+      + (sp ? `<p class="cmp-key"><i class="sw dark"></i>${esc(sp.a[0])} in the dark shade, <i class="sw light"></i>${esc(sp.b[0])} in the light one; arms in neither group leave the figure.</p>`
+        : `<p class="cmp-key muted">Split the figure by who did the work, what the AI did or how the study was run: each count is then drawn for both groups.</p>`);
+    splitBox.querySelectorAll("button[data-split]").forEach((b) => b.addEventListener("click", () => { state.split = b.dataset.split; paintSplit(); redraw(); }));
+  };
+  paintSplit();
   const splitNow = () => {
     const f = state.split, sp = f && SPLITS[f];
     if (!sp) return null;
@@ -77,7 +85,7 @@ async function main() {
   const toggle = (field, value) => { if (same(state.filters[field], value)) delete state.filters[field]; else state.filters[field] = value; redraw(); };
 
   function redraw() {
-    // the bar filters of "What the evidence covers" apply to that section only; the effects and who-benefits sections always
+    // the bar filters of "The corpus" apply to that section only; the effects and who-benefits sections always
     // show every study (the user, 25 Nov 2026)
     const v = view();
     const contrasts = model.rows.filter((d) => d.role !== "reference"), main = contrasts.filter((d) => d.role === "main");
@@ -102,8 +110,9 @@ async function main() {
       // the section's own settings sit in the first figure's card, under its title and paragraph (the user, 25 Nov 2026): which
       // estimates above the outcome row, the comparison of two groups below the study rows; they still apply to every figure here
       const rows = [...el.querySelectorAll(".body > .ctlrow")];
-      if (rows.length) { rows[0].before(modeRow); rows[rows.length - 1].after(splitBox); }
-      else { const h = el.querySelector("h3"); if (h) h.after(modeRow, splitBox); }
+      // under the paragraph: the comparison first, then the estimate, outcome and count rows (the user, 26 Nov 2026)
+      if (rows.length) { rows[0].before(splitBox, modeRow); }
+      else { const h = el.querySelector(":scope > p.findings") || el.querySelector("h3"); if (h) h.after(splitBox, modeRow); }
     });
     // the other comparisons' figure is off for now (the user, 25 Nov 2026); radial.js drawOtherComparisons keeps it
     fig("#fx-other", (el) => drawOtherComparisons(el, rest, { tips: tipsFx, tables, labelOf, state, split: sp }));

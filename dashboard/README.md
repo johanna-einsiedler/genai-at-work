@@ -18,7 +18,7 @@ time" shows all papers per publication year, then one small panel per category w
 `MIN` (5) papers, the smaller categories named in a note. A short interpretation follows either view.
 
 `analysis.html`
-1. What the evidence covers: tasks × AI role, who did the tasks, their expertise.
+1. The corpus: tasks × AI role, who did the tasks, their expertise, research design.
 2. Effects on performance in two panels — % change against the reference arm and standardised
    differences — one dot per estimate by outcome kind; main estimates large, the rest small,
    unverified rows with a dashed outline. Nothing is pooled across units or papers.

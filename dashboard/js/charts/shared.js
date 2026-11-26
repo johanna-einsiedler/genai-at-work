@@ -38,10 +38,23 @@ export function about(root, text) {
   const d = document.createElement("details"); d.className = "about";
   d.innerHTML = `<summary>How to read this figure</summary><p>${esc(text)}</p>`;
   root.appendChild(d);
+  howto(d);
   return d;
+}
+// the section's explanation at the top of the fold of the figure its template names (see tidyAbout)
+function howto(d) {
+  const card = d.parentElement;
+  for (const t of document.querySelectorAll("template.howto")) {
+    if (document.querySelector(t.dataset.card) !== card || d.querySelector(":scope > .howto-lead")) continue;
+    const p = document.createElement("p"); p.className = "howto-lead"; p.innerHTML = t.innerHTML;
+    d.querySelector("summary").after(p);
+  }
 }
 export function tidyAbout(scope = document) {
   scope.querySelectorAll("details.about").forEach((d) => { const c = d.parentElement; if (c && c.lastElementChild !== d) c.appendChild(d); });
+  // a section's explanation (<template class="howto" data-card="…">) opens the fold of the figure it names, where the section's
+  // lead used to stand under the heading; the section overview took that place (the user, 26 Nov 2026). Put back after a redraw.
+  scope.querySelectorAll("details.about").forEach(howto);
 }
 
 // what a figure shows, in one paragraph under its title, computed from the rows it draws, so it follows the filters

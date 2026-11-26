@@ -34,7 +34,7 @@ export function drawOverTime(root, model, opts) {
   const byStudy = countOT === "studies";
   const dirs = DIRS;      // at study level no clear and mixed are one category (the user, 25 Nov 2026)
   const every = directionRows(model, KINDS, state.mode);
-  const types = [...d3.rollup(every, (v) => new Set(v.map((d) => d.study)).size, (d) => d.taskLabel || "other")].filter(([k]) => k !== "other").sort((a, b) => b[1] - a[1]);
+  const types = [...d3.rollup(every, (v) => new Set(v.map((d) => d.study)).size, (d) => d.taskLabel || "other")].filter(([k, ns]) => k !== "other" && ns >= 3).sort((a, b) => b[1] - a[1]);   // task types with three studies or more (the user, 26 Nov 2026)
   if (taskFilter && !types.some(([k]) => k === taskFilter)) taskFilter = "";
   const all = taskFilter ? every.filter((d) => (d.taskLabel || "other") === taskFilter) : every;
   const nRan = new Set(all.filter((d) => { const p = paperOf.get(d.title); return p && p.ran; }).map((d) => d.title)).size;
