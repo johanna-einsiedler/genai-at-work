@@ -610,6 +610,15 @@ asks for.
   `other` where the field is open. A value the paper does not give is null with an empty
   quote, never a guess and never a placeholder word ("not stated", "unclear", "n/a") written
   into a field; every quote is verbatim, from one page.
+- Each quote supports its own field: it is the passage a reader needs to agree with that
+  value, not one that merely mentions the arm or the tool. For a category it holds what
+  decides the code: for `ai_role`, the division of labour — for open-ended assistance, that
+  the participants were free to use a general assistant (access, and encouragement or
+  freedom to use it, in the paper's words); for any other role, what the AI produced and what
+  the person did with it, not only the tool's name; for `ai_model`, the model's name; for
+  `control_type`, what the reference arm had instead of the AI; for `task_label`, what the
+  participants did; for `sample_expertise`, their training or experience. Two fields share a
+  quote only when one sentence decides both; otherwise each takes its own.
 - The reference arm's `control_type` is given in the user message: copy it.
 """
 
