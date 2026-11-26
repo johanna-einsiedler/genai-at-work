@@ -1,4 +1,4 @@
-<!-- extraction prompt; hash 9151d621c4; taxonomy schema 30570938e6; model gemini-3.1-pro-preview -->
+<!-- extraction prompt; hash 2c26daa3fe; taxonomy schema 2a02427da9; model gemini-3.1-pro-preview -->
 
 <!-- extractor:begin -->
 # Data extraction — Work experiments
@@ -217,32 +217,24 @@ Fields: `peer_reviewed`, `summary`, `evidence_statements`, `study_notes`
 - **`task_name`** — Task name (text, one line; required; covered by the row's quote; confidence group `task`)  
   a short unique name for the task made from the paper's description: 'classification of chest X-rays', 'mid-level professional writing', 'customer support chats'.
 - **`task_label`** — Task label (one category; with its own quote; open: `other` + the paper's term allowed; confidence group `task`)  
-  the category the core activity of the task falls in. The label follows the activity the participants performed and the purpose of its output, not the medium, not the setting and not the outcome the study measures: 'analyse a complaint and draft a written analysis' is problem_solving_reasoning, writing being only the medium; 'write a blog post' is writing; freelance writing jobs on a platform whose outcomes are bids and earnings are still writing; the specific category wins over the generic one (persuasion_negotiation, advising_recommending, summarizing_synthesis, forecasting, customer_interaction before writing, data_analysis or problem_solving_reasoning); writing only when the text itself is the product. Rules for the recurring edge cases (the task-label review of 24 Nov 2026): a short creative text (a title, a metaphor, a tagline, a pitch) is ideation when it is judged for the novelty or number of ideas, writing when it is judged as a text, persuasion_negotiation when it is meant to move a reader; clinical documentation with an AI scribe is writing (the note is the product; the scribe is the arm's ai_role); a clinical vignette or business case scored against a correct answer is problem_solving_reasoning, a recommendation for a patient or client judged on its quality is advising_recommending; reading-comprehension questions are problem_solving_reasoning; a forum post or answer (Stack Overflow, Reddit, Hacker News) takes the label of its content (code help is programming, prose is writing, a recommendation is advising_recommending), whatever the outcome counts; in a reversed design, where the AI acts in place of the worker and the other side's reaction is measured, the label is that of the work replaced; a task whose entry_type is everyday_work or bundle is mixed_work, with the kinds of work it contains in task_label_components; a creativity test, a questionnaire, an imagined task or the AI's own output is labelled by what it would be as work, and its entry_type says it is not one.
-    - `writing`: Producing new prose text from scratch. E.g., drafting a cover letter, press release or essay.
-    - `editing_feedback` (Editing & Feedback): Improving existing text or work, or giving written feedback on it. E.g., revising a draft for clarity, giving peer feedback on an essay.
-    - `summarizing_synthesis` (Summarizing & synthesis): Condensing or integrating given source material into a shorter account that stays faithful to the sources. E.g., summarizing a report, synthesizing findings from several papers.
-    - `translation`: Translating from one language into another while preserving the meaning.
-    - `programming`: Writing, modifying, debugging or testing code.
-    - `data_analysis`: Processing and analyzing quantitative data to produce results, models or insights. E.g., running a regression, building a spreadsheet model.
-    - `information_search`: Finding information from external sources to answer questions. E.g.,searching the web.
-    - `problem_solving_reasoning` (Problem solving & reasoning): Solving problems through reasoning. E.g., math problems, logic puzzles, exam questions.
-    - `classification_detection` (Classification & detection): Assigning items to predefined categories. E.g., labelling X-rays as normal/abnormal, flagging fake news.
-    - `evaluation_selection` (Evaluation & selection): Judging the quality of items or choosing among options, where no predefined category scheme exists. E.g., screening CVs, grading essays, picking an investment.
-    - `forecasting`: Predicting future outcomes or unknown quantities. E.g., predicting recidivism, forecasting sales.
-    - `ideation`: Generating new ideas or concepts. E.g., brainstorming product or business ideas.
-    - `visual_design`: Creating visual artifacts. E.g., illustrations, UI mockups, slides.
-    - `advising_recommending` (Advising & recommending): Producing a recommendation tailored to a specific person's or organization's situation. E.g., a treatment plan, legal advice, a consulting recommendation.
-    - `customer_interaction`: Real-time, conversational service with clients or customers. E.g., support chats.
-    - `planning_scheduling` (Planning & scheduling): Producing a plan, schedule or allocation of resources over time. E.g., a project plan, event itinerary, shift schedule.
-    - `persuasion_negotiation` (Persuasion & negotiation): Producing messages or bargaining behavior aimed at changing another party's beliefs, decisions or terms. E.g., writing a convincing message, negotiating a deal.
-    - `physical_manual_tasks` (Physical & manual tasks): catch all for tasks where the core activity is bodily work or handling physical objects, materials or equipment. E.g., assembling components, operating machinery, providing hands-on patient care.
-    - `mixed_work`: everyday work observed over a period (the regular work of employees, physicians, developers) or a bundle of several kinds of work set and scored together; the kinds it contains go in task_label_components [added in batch review-2026-11-24]
-    - `other`
+  the category the core activity falls in, for a single task only (null for a bundle, for general work and for an entry that is no task; their parts go in task_label_components). Define the task by what the AI helped with, then label that work as if no AI were involved; label the activity by its main product, not by the occupation, the setting, the tool or the outcome the study measures; the form of the answer does not decide (an answer written as an email, or chosen from multiple-choice options, is labelled by the work needed to reach it); main effort decides: an activity that is only a small step towards another takes the other's label, and several of about the same weight make the entry a bundle.
+    - `writing_editing` (Writing & editing): producing a text, or changing, condensing or combining existing text, where the text itself is the product and is judged as a text: clear, correct, fitting or convincing (drafting a cover letter, press release or essay; revising a draft for clarity; summarizing a report; combining several articles into one overview; writing a persuasive message). If the text only delivers something else, label what it delivers: a new idea is thinking_creatively, a solution to a problem is analytical_problem_solving, and facts looked up in sources are finding_information
+    - `translation`: turning text or speech from one language into another while keeping its meaning (translating a contract; subtitling a film; interpreting in a meeting; correcting a machine translation)
+    - `programming`: writing, changing, debugging, testing or reviewing code, where working code is the product (implementing a function; fixing a bug; writing unit tests; building a web page). Code written only to compute results from data is data_analysis
+    - `data_analysis`: deriving results from a dataset by calculating, modelling, visualising or systematically coding it, where the result is not stated beforehand, also when this is done by writing code (running a regression; building a spreadsheet model; computing sales trends; coding 50 interviews for recurring themes; predicting demand with a statistical model)
+    - `finding_information`: locating or understanding what sources say in order to answer a question, where the answer is stated in a source; includes reading comprehension (searching the web for a regulation; finding a clause in a contract; answering questions about a text)
+    - `analytical_problem_solving`: working out a solution, diagnosis, decision or recommendation for a stated problem through reasoning, where the answer can be defended as right or better than others, also when it is delivered as a text such as an email or a report (solving a maths or logic problem; diagnosing a patient from a case history; analysing a business case and recommending a strategy; writing a legal opinion; deciding how many units of a product to order, given its costs and the expected demand)
+    - `evaluating_classifying` (Evaluating & classifying): judging given items, options or events on their own merits: assigning a category, rating quality, giving feedback, choosing among them, or estimating how likely or how large something is (labelling images; grading essays; screening CVs; giving peer feedback; choosing between suppliers; predicting an election result by judgement). A multiple-choice question is not evaluating_classifying just because the answers are listed: label the work needed to find the right one (a maths question with four options is analytical_problem_solving)
+    - `thinking_creatively`: developing new ideas, concepts, designs or artistic work, where originality is the aim and many different answers are fine; includes texts in which the idea counts more than the craft, such as stories, slogans and titles, and generating ideas for a business problem (brainstorming product ideas; finding a slogan; writing a short story; sketching a logo; designing a user interface). Choosing and justifying one solution is analytical_problem_solving
+    - `planning`: arranging steps, time or resources in advance to reach a given goal, where the product is a plan; includes scheduling (drawing up a project plan; scheduling shifts; planning an event; preparing a lesson plan; allocating a budget across tasks). A decision on how much to buy, order or invest is analytical_problem_solving, also when it is repeated over several rounds
+    - `customer_interaction`: serving or dealing with customers, clients or other outside parties in a live, two-way exchange (answering support chats; taking calls in a call centre; selling in a shop; handling a complaint in conversation; negotiating with a supplier)
+    - `physical_manual_tasks` (Physical & manual tasks): bodily work or handling objects, materials or equipment, where the physical activity is the core of the work (assembling components; operating machinery; delivering goods; hands-on patient care)
+    - `other`: a single task that none of the labels above fits; the paper's own term is required in `proposed` (teaching in conversation; internal meetings; data entry; filling in administrative forms). Bundles, general work and entries that are not tasks are never other
 - **`entry_type`** — Entry type (one category; with its own quote; filled in code, not by the model; confidence group `task`; not shown to the coder)  
-  what this entry is: a piece of work the participants did, or something else the paper reports results for. The task figures count assigned_task, everyday_work and bundle; the other kinds keep their outcomes and stay out of the figures by task.
-    - `assigned_task`: one piece of work set by the researchers or the job and done by the participants: an essay, a coding exercise, customer chats, clinical vignettes
-    - `everyday_work`: the participants' regular work observed over a period rather than one set piece: office work in Microsoft 365 over months, clinical practice, a developer's weekly output; labelled mixed_work with its kinds in task_label_components
-    - `bundle` (Bundle of tasks): several kinds of work set together and scored as one (a consulting case plus coding plus academic writing, 24 small cognitive tasks); labelled mixed_work with its kinds in task_label_components; where the paper reports results per kind, those kinds are tasks of their own instead
+  what this entry is: a piece of work the participants did and then its task type (single_task, bundle, general_work), or something else the paper reports results for. The task figures count the three task types; the other kinds keep their outcomes and stay out of the figures by task.
+    - `single_task`: one core activity with one main kind of output, whether set by the researchers or observed in people's regular work. The number of activities decides, not the setting: regular work observed over months is a single task if it is mainly one activity (writing a cover letter in an online experiment; developers' code contributions on GitHub; agents' customer chats over a year; doctors writing clinical notes with an AI scribe). Gets one task_label
+    - `bundle` (Bundle of tasks): a defined set of different pieces of work that the study tested together, with a result only for the set as a whole (a consulting case with analysis, writing and a presentation scored together; a battery of short tasks with one combined score). If the paper reports a result for each piece, each piece is a single task. No task_label; up to three labels for its parts in task_label_components, the largest first, or in the paper's order when they weigh about the same
+    - `general_work`: a whole job or period of work with several activities that are not set in advance and cannot be separated (office workers' email, documents and meetings over several months; physicians' clinical practice as a whole). No task_label; up to three labels for its activities in task_label_components if the paper describes them, the largest first, otherwise none
     - `pooled` (Pooled over other entries): an analysis that pools other entries of this paper (three companies' experiments averaged, several countries' samples pooled); its description names the entries pooled; never counted as a task
     - `survey_or_test` (Survey, test or imagined task): a questionnaire, a skills or creativity test with no work product (a divergent-association test, an AI-literacy scale), a willingness-to-pay elicitation, or a task the participants only imagined doing
     - `ai_use_or_adoption` (Use or adoption of the AI): how much the participants used or took up the AI, or how they got around a ban (VPN searches, Tor use): an outcome of access, not work done with the tool
@@ -250,26 +242,19 @@ Fields: `peer_reviewed`, `summary`, `evidence_statements`, `study_notes`
     - `programme_or_market_result`: an outcome of a programme, a population or a market rather than of people doing a task: hospital visits of a patient population, quality metrics of a programme, price accuracy of a market, employment after a training workshop
     - `step_or_check_of_another_entry`: a rating round, a text analysis, a replication check or a participation count that belongs to another entry of this paper; it carries no task of its own
 - **`task_label_components`** — Task label components (several categories; with its own quote; filled in code, not by the model; not shown to the coder)  
-  for an entry labelled mixed_work: the kinds of work it contains, from the task-label list, the largest first (at most three); empty otherwise.
-    - `writing`: Producing new prose text from scratch. E.g., drafting a cover letter, press release or essay.
-    - `editing_feedback` (Editing & Feedback): Improving existing text or work, or giving written feedback on it. E.g., revising a draft for clarity, giving peer feedback on an essay.
-    - `summarizing_synthesis` (Summarizing & synthesis): Condensing or integrating given source material into a shorter account that stays faithful to the sources. E.g., summarizing a report, synthesizing findings from several papers.
-    - `translation`: Translating from one language into another while preserving the meaning.
-    - `programming`: Writing, modifying, debugging or testing code.
-    - `data_analysis`: Processing and analyzing quantitative data to produce results, models or insights. E.g., running a regression, building a spreadsheet model.
-    - `information_search`: Finding information from external sources to answer questions. E.g.,searching the web.
-    - `problem_solving_reasoning` (Problem solving & reasoning): Solving problems through reasoning. E.g., math problems, logic puzzles, exam questions.
-    - `classification_detection` (Classification & detection): Assigning items to predefined categories. E.g., labelling X-rays as normal/abnormal, flagging fake news.
-    - `evaluation_selection` (Evaluation & selection): Judging the quality of items or choosing among options, where no predefined category scheme exists. E.g., screening CVs, grading essays, picking an investment.
-    - `forecasting`: Predicting future outcomes or unknown quantities. E.g., predicting recidivism, forecasting sales.
-    - `ideation`: Generating new ideas or concepts. E.g., brainstorming product or business ideas.
-    - `visual_design`: Creating visual artifacts. E.g., illustrations, UI mockups, slides.
-    - `advising_recommending` (Advising & recommending): Producing a recommendation tailored to a specific person's or organization's situation. E.g., a treatment plan, legal advice, a consulting recommendation.
-    - `customer_interaction`: Real-time, conversational service with clients or customers. E.g., support chats.
-    - `planning_scheduling` (Planning & scheduling): Producing a plan, schedule or allocation of resources over time. E.g., a project plan, event itinerary, shift schedule.
-    - `persuasion_negotiation` (Persuasion & negotiation): Producing messages or bargaining behavior aimed at changing another party's beliefs, decisions or terms. E.g., writing a convincing message, negotiating a deal.
-    - `physical_manual_tasks` (Physical & manual tasks): catch all for tasks where the core activity is bodily work or handling physical objects, materials or equipment. E.g., assembling components, operating machinery, providing hands-on patient care.
-    - `other`
+  for a bundle or general work: the labels of its parts, the largest first, at most three (a bundle whose parts weigh about the same lists them in the paper's order; general work only when the paper describes the activities); empty for a single task and for an entry that is no task; never other.
+    - `writing_editing` (Writing & editing): producing a text, or changing, condensing or combining existing text, where the text itself is the product and is judged as a text: clear, correct, fitting or convincing (drafting a cover letter, press release or essay; revising a draft for clarity; summarizing a report; combining several articles into one overview; writing a persuasive message). If the text only delivers something else, label what it delivers: a new idea is thinking_creatively, a solution to a problem is analytical_problem_solving, and facts looked up in sources are finding_information
+    - `translation`: turning text or speech from one language into another while keeping its meaning (translating a contract; subtitling a film; interpreting in a meeting; correcting a machine translation)
+    - `programming`: writing, changing, debugging, testing or reviewing code, where working code is the product (implementing a function; fixing a bug; writing unit tests; building a web page). Code written only to compute results from data is data_analysis
+    - `data_analysis`: deriving results from a dataset by calculating, modelling, visualising or systematically coding it, where the result is not stated beforehand, also when this is done by writing code (running a regression; building a spreadsheet model; computing sales trends; coding 50 interviews for recurring themes; predicting demand with a statistical model)
+    - `finding_information`: locating or understanding what sources say in order to answer a question, where the answer is stated in a source; includes reading comprehension (searching the web for a regulation; finding a clause in a contract; answering questions about a text)
+    - `analytical_problem_solving`: working out a solution, diagnosis, decision or recommendation for a stated problem through reasoning, where the answer can be defended as right or better than others, also when it is delivered as a text such as an email or a report (solving a maths or logic problem; diagnosing a patient from a case history; analysing a business case and recommending a strategy; writing a legal opinion; deciding how many units of a product to order, given its costs and the expected demand)
+    - `evaluating_classifying` (Evaluating & classifying): judging given items, options or events on their own merits: assigning a category, rating quality, giving feedback, choosing among them, or estimating how likely or how large something is (labelling images; grading essays; screening CVs; giving peer feedback; choosing between suppliers; predicting an election result by judgement). A multiple-choice question is not evaluating_classifying just because the answers are listed: label the work needed to find the right one (a maths question with four options is analytical_problem_solving)
+    - `thinking_creatively`: developing new ideas, concepts, designs or artistic work, where originality is the aim and many different answers are fine; includes texts in which the idea counts more than the craft, such as stories, slogans and titles, and generating ideas for a business problem (brainstorming product ideas; finding a slogan; writing a short story; sketching a logo; designing a user interface). Choosing and justifying one solution is analytical_problem_solving
+    - `planning`: arranging steps, time or resources in advance to reach a given goal, where the product is a plan; includes scheduling (drawing up a project plan; scheduling shifts; planning an event; preparing a lesson plan; allocating a budget across tasks). A decision on how much to buy, order or invest is analytical_problem_solving, also when it is repeated over several rounds
+    - `customer_interaction`: serving or dealing with customers, clients or other outside parties in a live, two-way exchange (answering support chats; taking calls in a call centre; selling in a shop; handling a complaint in conversation; negotiating with a supplier)
+    - `physical_manual_tasks` (Physical & manual tasks): bodily work or handling objects, materials or equipment, where the physical activity is the core of the work (assembling components; operating machinery; delivering goods; hands-on patient care)
+    - `other`: a single task that none of the labels above fits; the paper's own term is required in `proposed` (teaching in conversation; internal meetings; data entry; filling in administrative forms). Bundles, general work and entries that are not tasks are never other
 - **`soc_major_group`** — SOC major group (one category; with its own quote; confidence group `task`)  
   the occupation the task belongs to (the work, not the participants): a legal memo is Legal (23) whoever writes it; not_applicable when none fits.
     - `11` (Management (11))
@@ -625,15 +610,17 @@ study. A labour-market paper (no participants doing a task) is extracted with on
 population an estimate is reported for, no arms, and the result rows carry the estimates; its
 fields and rules are added when that tier is extracted.
 
-**Entries that are not tasks.** The tasks table holds every entry the paper reports a contrast
-for, so that its outcomes have a home, and `entry_type` says what each is: `assigned_task`,
-`everyday_work` (the participants' regular work observed over a period) and `bundle` (several
-kinds of work set and scored together) are work the participants did and enter the figures by
-task; `pooled` (an analysis over other entries of the paper, described as "pooled over T1, T2
-…"), `survey_or_test`, `ai_use_or_adoption`, `ai_only_output`, `programme_or_market_result` and
-`step_or_check_of_another_entry` keep their outcomes and stay out of those figures. An entry
-that is no task is still labelled by what it would be as work, so the label never carries that
-judgment. (The task-label review of 24 Nov 2026 found 27 such entries among 211.)
+**Task types and entries that are not tasks.** The tasks table holds every entry the paper
+reports a contrast for, so that its outcomes have a home, and `entry_type` says what each is.
+Three kinds are work the participants did and enter the figures by task: `single_task` (one core
+activity with one main kind of output, whether set by the researchers or observed in regular
+work), `bundle` (a defined set of different pieces of work tested together, with a result only
+for the set) and `general_work` (a whole job or period of work whose activities cannot be
+separated). `pooled` (an analysis over other entries of the paper, described as "pooled over T1,
+T2 …"), `survey_or_test`, `ai_use_or_adoption`, `ai_only_output`, `programme_or_market_result`
+and `step_or_check_of_another_entry` keep their outcomes and stay out of those figures. The task
+type is decided first; only a single task gets a label (team_notes/task_labels.md, 26 Nov 2026;
+in a blind test, 30 of 211 entries were no task).
 
 ## Which papers
 
@@ -701,23 +688,19 @@ for validation. These rules were fixed before any draw (7 Nov 2026).
   `task_notes`. The task's **`outcomes`** table lists every measure the paper reports for it with a
   contrast between arms, and its `how_measured` column says who or what evaluated the output and against what
   standard.
-- **`task_label`** classifies the core activity, what the output is judged on, not the
-  domain: writing a medical note is writing; diagnosing from an X-ray is classification;
-  solving a coding problem is programming; answering exam questions is problem solving. The
-  label follows the activity the participants performed, not the setting and not the outcome
-  the study measures: freelance writing jobs whose outcomes are bids and earnings are still
-  writing. Edge cases, settled by the task-label review of 24 Nov 2026: a short creative text
-  (a title, a metaphor, a tagline, a pitch) is ideation when judged for the novelty or number of
-  ideas, writing when judged as a text, persuasion when meant to move a reader; documentation
-  with an AI scribe is writing, the scribe being the arm's `ai_role`; a vignette or business
-  case scored against a correct answer is problem solving, a recommendation for a patient or
-  client judged on its quality is advising; reading-comprehension questions are problem
-  solving; a forum post or answer takes the label of its content (code help is programming,
-  prose is writing, a recommendation is advising), whatever the outcome counts; in a reversed
-  design the label is that of the work the AI replaced. Everyday work and bundles are
-  `mixed_work`, with the kinds of work they contain in **`task_label_components`** (the largest
-  first, at most three); where the paper reports results per kind, those kinds are tasks of
-  their own instead.
+- **`task_label`** is the category the core activity falls in, for a single task only; a
+  bundle and general work carry no label but list the labels of their parts in
+  **`task_label_components`** (the largest first, at most three; a bundle whose parts weigh
+  about the same in the paper's order; general work only when the paper describes the
+  activities), and an entry that is no task has neither. The rules (team_notes/task_labels.md):
+  define the task by what the AI helped with, then label that work as if no AI were involved (an
+  AI scribe writing up clinical notes makes the task writing the notes, `writing_editing`, not
+  the doctor's whole job); label the activity by its main product, not the occupation, the
+  setting, the tool or the outcome measured; the form of the answer does not decide (an answer
+  written as an email, or chosen from multiple-choice options, is labelled by the work needed to
+  reach it); main effort decides: a small step towards another activity takes the other's
+  label, and several activities of about the same weight make a bundle. `other` needs the
+  paper's own term and is never a bundle, general work or a non-task.
 - **`soc_major_group`** is the occupation the work belongs to, not the participants'
   occupation: students drafting a legal memo give Legal (23); crowdworkers writing marketing
   copy give Arts, Design, Entertainment, Sports, and Media (27); a laboratory task with no

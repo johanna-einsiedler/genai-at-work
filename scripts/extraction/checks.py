@@ -486,9 +486,13 @@ def categories(rec):
         if val is None:
             continue
         codes = {o["code"] for o in v["options"]}
+        retired = T.RETIRED.get(v["field"], {})
         vals = val if isinstance(val, list) else [val]
         for x in vals:
-            if x not in codes:
+            if x in retired and x not in codes:                   # a code of an earlier version of the option set, until the rerun
+                issues.append({"path": path, "code": "retired_code", "severity": "info",
+                               "message": f"{x!r} is a retired category of {v['field']}" + (f" (now {retired[x]})" if retired[x] else "")})
+            elif x not in codes:
                 issues.append({"path": path, "code": "not_in_options", "severity": "fail",
                                "message": f"{x!r} is not a category of {v['field']}"})
             elif x == "other" and v["open"] and not (isinstance(cell, dict) and (cell.get("proposed") or "").strip()):

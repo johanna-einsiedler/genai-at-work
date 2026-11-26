@@ -22,15 +22,17 @@ study. A labour-market paper (no participants doing a task) is extracted with on
 population an estimate is reported for, no arms, and the result rows carry the estimates; its
 fields and rules are added when that tier is extracted.
 
-**Entries that are not tasks.** The tasks table holds every entry the paper reports a contrast
-for, so that its outcomes have a home, and `entry_type` says what each is: `assigned_task`,
-`everyday_work` (the participants' regular work observed over a period) and `bundle` (several
-kinds of work set and scored together) are work the participants did and enter the figures by
-task; `pooled` (an analysis over other entries of the paper, described as "pooled over T1, T2
-…"), `survey_or_test`, `ai_use_or_adoption`, `ai_only_output`, `programme_or_market_result` and
-`step_or_check_of_another_entry` keep their outcomes and stay out of those figures. An entry
-that is no task is still labelled by what it would be as work, so the label never carries that
-judgment. (The task-label review of 24 Nov 2026 found 27 such entries among 211.)
+**Task types and entries that are not tasks.** The tasks table holds every entry the paper
+reports a contrast for, so that its outcomes have a home, and `entry_type` says what each is.
+Three kinds are work the participants did and enter the figures by task: `single_task` (one core
+activity with one main kind of output, whether set by the researchers or observed in regular
+work), `bundle` (a defined set of different pieces of work tested together, with a result only
+for the set) and `general_work` (a whole job or period of work whose activities cannot be
+separated). `pooled` (an analysis over other entries of the paper, described as "pooled over T1,
+T2 …"), `survey_or_test`, `ai_use_or_adoption`, `ai_only_output`, `programme_or_market_result`
+and `step_or_check_of_another_entry` keep their outcomes and stay out of those figures. The task
+type is decided first; only a single task gets a label (team_notes/task_labels.md, 26 Nov 2026;
+in a blind test, 30 of 211 entries were no task).
 
 ## Which papers
 
@@ -98,23 +100,19 @@ for validation. These rules were fixed before any draw (7 Nov 2026).
   `task_notes`. The task's **`outcomes`** table lists every measure the paper reports for it with a
   contrast between arms, and its `how_measured` column says who or what evaluated the output and against what
   standard.
-- **`task_label`** classifies the core activity, what the output is judged on, not the
-  domain: writing a medical note is writing; diagnosing from an X-ray is classification;
-  solving a coding problem is programming; answering exam questions is problem solving. The
-  label follows the activity the participants performed, not the setting and not the outcome
-  the study measures: freelance writing jobs whose outcomes are bids and earnings are still
-  writing. Edge cases, settled by the task-label review of 24 Nov 2026: a short creative text
-  (a title, a metaphor, a tagline, a pitch) is ideation when judged for the novelty or number of
-  ideas, writing when judged as a text, persuasion when meant to move a reader; documentation
-  with an AI scribe is writing, the scribe being the arm's `ai_role`; a vignette or business
-  case scored against a correct answer is problem solving, a recommendation for a patient or
-  client judged on its quality is advising; reading-comprehension questions are problem
-  solving; a forum post or answer takes the label of its content (code help is programming,
-  prose is writing, a recommendation is advising), whatever the outcome counts; in a reversed
-  design the label is that of the work the AI replaced. Everyday work and bundles are
-  `mixed_work`, with the kinds of work they contain in **`task_label_components`** (the largest
-  first, at most three); where the paper reports results per kind, those kinds are tasks of
-  their own instead.
+- **`task_label`** is the category the core activity falls in, for a single task only; a
+  bundle and general work carry no label but list the labels of their parts in
+  **`task_label_components`** (the largest first, at most three; a bundle whose parts weigh
+  about the same in the paper's order; general work only when the paper describes the
+  activities), and an entry that is no task has neither. The rules (team_notes/task_labels.md):
+  define the task by what the AI helped with, then label that work as if no AI were involved (an
+  AI scribe writing up clinical notes makes the task writing the notes, `writing_editing`, not
+  the doctor's whole job); label the activity by its main product, not the occupation, the
+  setting, the tool or the outcome measured; the form of the answer does not decide (an answer
+  written as an email, or chosen from multiple-choice options, is labelled by the work needed to
+  reach it); main effort decides: a small step towards another activity takes the other's
+  label, and several activities of about the same weight make a bundle. `other` needs the
+  paper's own term and is never a bundle, general work or a non-task.
 - **`soc_major_group`** is the occupation the work belongs to, not the participants'
   occupation: students drafting a legal memo give Legal (23); crowdworkers writing marketing
   copy give Arts, Design, Entertainment, Sports, and Media (27); a laboratory task with no

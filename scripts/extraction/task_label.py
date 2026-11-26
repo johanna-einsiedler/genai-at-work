@@ -1,12 +1,16 @@
 #!/usr/bin/env python3
-"""The task label from the task card: one short call per task over what the participants did, who did it and the
-paper's own sentence (the card the complexity comparison uses), with the taxonomy's purpose rule. Two runs; a third
-when they disagree; the majority is adopted with an uncertainty marker, no majority routes the task to a coder.
+"""The entry's kind and the task's label from the task card: one short call per entry over what the participants did, who
+did it, the paper's own sentence, what was measured and the paper's other entries, with the task types and labels of
+team_notes/task_labels.md (26 Nov 2026). The model decides first whether the entry is work the participants did and of
+which type (single task, bundle, general work) or something else the paper reports results for; only a single task gets
+a label, a bundle or general work lists the labels of its parts. Two runs; a third when they disagree on the kind or the
+label; the majority is adopted, no majority leaves the entry unsettled for a coder.
 
     python3 -m scripts.extraction.task_label --all --yes            # every split paper; writes task_labels.json per paper
     python3 -m scripts.extraction.task_label --rid <rid> --yes
-    python3 -m scripts.extraction.task_label --annotate               # record.json: task_label <- adopted, pass d's kept as task_label_d
-    python3 -m scripts.extraction.task_label --summary                # labeling/split/task_labels.csv and the agreement figures
+    python3 -m scripts.extraction.task_label --ids FILE --out DIR --yes   # a trial: one file per paper under DIR, the records untouched
+    python3 -m scripts.extraction.task_label --annotate               # record.json: entry_type, task_label <- adopted (pass d's kept as task_label_d)
+    python3 -m scripts.extraction.task_label --summary [--out DIR]    # labeling/split/task_labels.csv (or DIR/task_labels.csv) and the agreement figures
 
 Cached under labeling/llm/task_label_<prompt hash>_<model>/<rid>.jsonl (key task:<task_id>:run=<r>).
 """
@@ -32,26 +36,36 @@ COMPLEXITY = ("knowledge_education", "goal_path_specification", "interdependence
 
 
 def prompt():
-    return ("# The entry's kind and the task's label\n\nYou see one entry of the tasks table of a study of generative AI at work — its card: "
-            "what the participants did, who did it, the paper's own sentence, and notes on what the task demanded. First say what kind of "
-            "entry it is (`entry_type`): a piece of work the participants did, or something else the paper reports results for. Then assign "
-            "the category the core activity falls in (`task_label`); an entry that is no work task is still labelled by what it would be as "
-            "work, so the label never carries that judgment.\n\n## entry_type\n\n" + T.help_text("entry_type", "task") +
+    return ("# The kind of entry and the task's label\n\nYou see one entry of the tasks table of a study of generative AI at work — its card: "
+            "what the participants did, who did it, the paper's own sentence, what was measured, notes on what the task demanded, and the "
+            "names of the paper's other entries (so that you can tell whether this one pools, checks or is a part of another, and whether "
+            "the pieces of a set are entries of their own). Decide in this order.\n\n"
+            "1. Is this a piece of work the participants did? If not, say which other kind of entry it is (`entry_type`) and give no label.\n"
+            "2. If it is, which task type (`entry_type`): `single_task`, `bundle` or `general_work`. The number of activities decides, not the "
+            "setting: regular work observed over months is a single task when it is mainly one activity.\n"
+            "3. The label. A single task gets one `task_label`. A bundle or general work gets no `task_label`; the labels of its parts go in "
+            "`task_label_components`, the largest first, at most three. Define the task by what the AI helped with, then label that work "
+            "as if no AI were involved.\n\n"
+            "## entry_type\n\n" + T.help_text("entry_type", "task") +
             "\n\n## task_label\n\n" + T.help_text("task_label", "task") +
-            "\n\nAnswer as JSON: `entry_type` (one code), `task_label` (one code), `task_label_components` (only when task_label is mixed_work: "
-            "the kinds of work the entry contains, from the task-label list, the largest first, at most three; empty otherwise), "
-            "`task_label_also` (the other codes that also fit, best first, empty when none), "
-            "`confidence` (1 when one category clearly fits; 0.5 when two fit about equally; lower when none fits well), `reason` (one sentence).")
+            "\n\n## task_label_components\n\n" + T.help_text("task_label_components", "task", with_options=False) +
+            "\n\nAnswer as JSON: `entry_type` (one code), `task_label` (one code for a single task; an empty string otherwise), "
+            "`task_label_proposed` (the paper's own term when task_label is other; empty otherwise), `task_label_components` (a bundle "
+            "or general work: the labels of its parts, the largest first, at most three; empty otherwise), `task_label_also` (a single "
+            "task: the other labels that also fit, best first; empty when none), `confidence` (1 when the kind and the label are clear; "
+            "0.5 when two readings fit about equally; lower when none fits well), `reason` (one sentence).")
 
 
 SCHEMA = {"type": "object", "properties": {"entry_type": {"type": "string"}, "task_label": {"type": "string"},
+                                           "task_label_proposed": {"type": "string"},
                                            "task_label_components": {"type": "array", "items": {"type": "string"}},
                                            "task_label_also": {"type": "array", "items": {"type": "string"}},
                                            "confidence": {"type": "number"}, "reason": {"type": "string"}},
-          "required": ["entry_type", "task_label", "task_label_components", "task_label_also", "confidence", "reason"]}
+          "required": ["entry_type", "task_label", "task_label_proposed", "task_label_components", "task_label_also", "confidence", "reason"]}
+ANSWER_KEYS = ("entry_type", "task_label", "task_label_proposed", "task_label_components", "task_label_also", "confidence", "reason")
 
 
-CARD_VERSION = "card v2 (25 Nov 2026): the outcomes measured are on the card"     # part of the hash: a card change is a prompt change
+CARD_VERSION = "card v3 (26 Nov 2026): the outcomes measured and the paper's other entries are on the card"     # part of the hash: a card change is a prompt change
 
 
 def phash():
@@ -88,46 +102,58 @@ def cards(rid):
                 lines.append(f"{f.replace('_', ' ').capitalize()}: {v}")
         if val(d.get("task_notes")):
             lines.append(f"Notes: {val(d.get('task_notes'))}")
+        others = [f"{o['task_id']} {o.get('name', '')} — {' '.join(str(o.get('description', '')).split())[:120]}" for o in es.get("tasks") or [] if o["task_id"] != t["task_id"]]
+        lines.append("The paper's other entries: " + ("; ".join(others) if others else "none"))
         out.append((t["task_id"], "\n".join(lines), val(d.get("task_label"))))
     return out
 
 
-def label_paper(rid, client, model, store, usage):
+def key_of(a):
+    """What two runs must agree on: the kind of entry and, for a single task, the label."""
+    return (a.get("entry_type"), (a.get("task_label") or "").strip() or None)
+
+
+def label_paper(rid, client, model, store, usage, out_dir=None):
     cache = Cache(store / f"{rid}.jsonl")
     result = {}
     for tid, card, d_label in cards(rid):
         runs = {}
         for r in ("r1", "r2"):
             key = f"task:{tid}:run={r}"
-            runs[r] = cached_call(cache, client, key, prompt(), card, SCHEMA, model=model, max_tokens=1500)
+            runs[r] = cached_call(cache, client, key, prompt(), card, SCHEMA, model=model, max_tokens=8000)
             u = (cache.get(key) or {}).get("usage") or {}
             for k in ("input_tokens", "output_tokens"):
                 usage[k] += u.get(k) or 0
-        if any(runs["r1"].get(k) != runs["r2"].get(k) for k in ("task_label", "entry_type")):
+        if key_of(runs["r1"]) != key_of(runs["r2"]):
             key = f"task:{tid}:run=r3"
-            runs["r3"] = cached_call(cache, client, key, prompt(), card, SCHEMA, model=model, max_tokens=1500)
+            runs["r3"] = cached_call(cache, client, key, prompt(), card, SCHEMA, model=model, max_tokens=8000)
             u = (cache.get(key) or {}).get("usage") or {}
             for k in ("input_tokens", "output_tokens"):
                 usage[k] += u.get(k) or 0
-
-        def majority(field):
-            top, n = Counter(a.get(field) for a in runs.values()).most_common(1)[0]
-            return (top, "two runs" if len(runs) == 2 else "third run") if n >= 2 else (None, "unsettled")
-
-        adopted, settled = majority("task_label")
-        entry, entry_settled = majority("entry_type")
-        comps = Counter(tuple(a.get("task_label_components") or []) for a in runs.values() if a.get("task_label") == adopted).most_common(1)
-        result[tid] = {"runs": {r: {k: a.get(k) for k in ("entry_type", "task_label", "task_label_components", "task_label_also", "confidence", "reason")} for r, a in runs.items()},
-                       "adopted": adopted, "settled_by": settled, "confidence": round(sum(float(a.get("confidence") or 0) for a in runs.values()) / len(runs), 2),
-                       "also": sorted({x for a in runs.values() for x in (a.get("task_label_also") or [])}), "task_label_d": d_label,
-                       "entry_type": entry, "entry_type_settled_by": entry_settled,
-                       "components": list(comps[0][0]) if comps and adopted == "mixed_work" else []}
-    (SPLIT / rid / "task_labels.json").write_text(json.dumps({"prompt": phash(), "model": model, "tasks": result}, indent=1, ensure_ascii=False), encoding="utf-8")
+        top, n = Counter(key_of(a) for a in runs.values()).most_common(1)[0]
+        if n >= 2:
+            entry, adopted = top
+            settled = "two runs" if len(runs) == 2 else "third run"
+        else:
+            entry = adopted = None
+            settled = "unsettled"
+        winners = [a for a in runs.values() if key_of(a) == top] if n >= 2 else []
+        comps = (Counter(tuple(a.get("task_label_components") or []) for a in winners if a.get("task_label_components")).most_common(1)
+                 or Counter(tuple(a.get("task_label_components") or []) for a in winners).most_common(1))
+        proposed = next((str(a.get("task_label_proposed") or "").strip() for a in winners if str(a.get("task_label_proposed") or "").strip()), "")
+        result[tid] = {"runs": {r: {k: a.get(k) for k in ANSWER_KEYS} for r, a in runs.items()},
+                       "entry_type": entry, "adopted": adopted, "settled_by": settled,
+                       "components": list(comps[0][0]) if comps and entry in ("bundle", "general_work") else [],
+                       "proposed": proposed if adopted == "other" else "",
+                       "confidence": round(sum(float(a.get("confidence") or 0) for a in runs.values()) / len(runs), 2),
+                       "also": sorted({x for a in runs.values() for x in (a.get("task_label_also") or [])}), "task_label_d": d_label}
+    out = (out_dir / f"{rid}.json") if out_dir else (SPLIT / rid / "task_labels.json")
+    out.write_text(json.dumps({"prompt": phash(), "model": model, "tasks": result}, indent=1, ensure_ascii=False), encoding="utf-8")
     return result
 
 
 def annotate(rid):
-    """record.json: task_label takes the adopted label (pass d's value kept in task_label_d); _runs and the issues."""
+    """record.json: entry_type, task_label (pass d's value kept in task_label_d), task_label_components, _runs and the issues."""
     f = SPLIT / rid / "task_labels.json"
     if not f.exists():
         return 0
@@ -145,25 +171,24 @@ def annotate(rid):
         cur = t.get("task_label")
         d_val = val(cur) if "task_label_d" not in t else t["task_label_d"]
         t["task_label_d"] = d_val
-        runs = r["runs"]; adopted = r["adopted"]
-        if "entry_type" in r:                                   # the kind of entry and the components of mixed work, from the same runs
-            t["entry_type"] = {"value": r["entry_type"], "source": "task card", "settled_by": r.get("entry_type_settled_by")}
+        runs = r["runs"]; adopted = r["adopted"]; entry = r.get("entry_type")
+        keys = [f"{a.get('entry_type')}:{a.get('task_label') or '-'}" for a in runs.values()]
+        alt = {"task_label": [[k, 1] for a, k in zip(runs.values(), keys) if key_of(a) != (entry, adopted)]}
+        if r["settled_by"] != "unsettled":
+            t["entry_type"] = {"value": entry, "source": "task card", "settled_by": r["settled_by"]}
             t["task_label_components"] = r.get("components") or []
-            if r["entry_type"] is None:
-                issues.append({"severity": "warn", "path": f"tasks[{ti}].entry_type", "code": "entry_type_unsettled",
-                               "message": "three runs, three kinds: " + ", ".join(str(a.get("entry_type")) for a in runs.values())})
-        alt = {"task_label": [[a["task_label"], 1] for a in runs.values() if a["task_label"] != adopted]} if adopted else {}
-        if adopted:
             if isinstance(cur, dict):
-                cur["value"] = adopted; cur["source"] = "task card"
+                cur["value"] = adopted; cur["source"] = "task card"; cur["proposed"] = r.get("proposed") or None
             else:
-                t["task_label"] = {"value": adopted, "source": "task card"}
-            t["task_label_runs"] = {"found": sum(1 for a in runs.values() if a["task_label"] == adopted), "of": len(runs), "alt": alt, "settled_by": r["settled_by"], "confidence": r["confidence"]}
+                t["task_label"] = {"value": adopted, "source": "task card", "proposed": r.get("proposed") or None}
+            t["task_label_runs"] = {"found": sum(1 for a in runs.values() if key_of(a) == (entry, adopted)), "of": len(runs), "alt": alt,
+                                    "settled_by": r["settled_by"], "confidence": r["confidence"]}
             if r["settled_by"] == "third run":
-                issues.append({"severity": "info", "path": f"tasks[{ti}].task_label", "code": "task_label_by_third_run", "message": f"{adopted} by 2 of 3 runs ({', '.join(a['task_label'] for a in runs.values())})"})
+                issues.append({"severity": "info", "path": f"tasks[{ti}].task_label", "code": "task_label_by_third_run",
+                               "message": f"{entry}:{adopted or '-'} by 2 of 3 runs ({', '.join(keys)})"})
         else:
-            t["task_label_runs"] = {"found": 1, "of": len(runs), "alt": {"task_label": [[a["task_label"], 1] for a in runs.values()]}, "settled_by": "unsettled", "confidence": r["confidence"]}
-            issues.append({"severity": "warn", "path": f"tasks[{ti}].task_label", "code": "task_label_unsettled", "message": "three runs, three labels: " + ", ".join(a["task_label"] for a in runs.values())})
+            t["task_label_runs"] = {"found": 1, "of": len(runs), "alt": {"task_label": [[k, 1] for k in keys]}, "settled_by": "unsettled", "confidence": r["confidence"]}
+            issues.append({"severity": "warn", "path": f"tasks[{ti}].task_label", "code": "task_label_unsettled", "message": "three runs, three answers: " + ", ".join(keys)})
         n += 1
     rec["issues"] = issues
     rec["issues_warn"] = sum(i["severity"] == "warn" for i in issues); rec["issues_fail"] = sum(i["severity"] == "fail" for i in issues)
@@ -171,54 +196,58 @@ def annotate(rid):
     return n
 
 
-def summary():
+def summary(out_dir=None):
     rows = []
-    for f in sorted(SPLIT.glob("*/task_labels.json")):
-        rid = f.parent.name
+    files = sorted(out_dir.glob("*.json")) if out_dir else sorted(SPLIT.glob("*/task_labels.json"))
+    for f in files:
+        rid = f.stem if out_dir else f.parent.name
         tl = json.loads(f.read_text(encoding="utf-8"))["tasks"]
         names = {t["task_id"]: t.get("name", "") for t in json.loads((SPLIT / rid / "estimands.json").read_text(encoding="utf-8")).get("tasks") or []}
-        d2 = {}
-        p2 = SPLIT / rid / "runs" / "r2" / "design.json"
-        if p2.exists():
-            try:
-                d2 = {t.get("task_id"): val(t.get("task_label")) for t in json.loads(p2.read_text(encoding="utf-8")).get("tasks") or []}
-            except Exception:  # noqa: BLE001
-                pass
         for tid, r in tl.items():
             runs = r["runs"]
-            rows.append({"record_id": rid, "task_id": tid, "name": names.get(tid, "")[:60], "pass_d": r.get("task_label_d"), "pass_d_r2": d2.get(tid),
-                         "r1": runs.get("r1", {}).get("task_label"), "r2": runs.get("r2", {}).get("task_label"), "r3": runs.get("r3", {}).get("task_label"),
-                         "adopted": r["adopted"], "settled_by": r["settled_by"], "confidence": r["confidence"], "also": "|".join(r["also"]),
-                         "entry_type": r.get("entry_type"), "components": "|".join(r.get("components") or [])})
-    with (SPLIT / "task_labels.csv").open("w", newline="") as f:
+            rows.append({"record_id": rid, "task_id": tid, "name": names.get(tid, "")[:60], "pass_d": r.get("task_label_d"),
+                         **{f"{x}_{k}": runs.get(x, {}).get(k) for x in ("r1", "r2", "r3") for k in ("entry_type", "task_label")},
+                         "entry_type": r.get("entry_type"), "adopted": r["adopted"], "components": "|".join(r.get("components") or []),
+                         "proposed": r.get("proposed") or "", "settled_by": r["settled_by"], "confidence": r["confidence"], "also": "|".join(r["also"])})
+    dest = (out_dir or SPLIT) / "task_labels.csv"
+    with dest.open("w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=list(rows[0].keys())); w.writeheader(); w.writerows(rows)
     n = len(rows)
-    print(f"{n} tasks | r1 = r2: {sum(1 for r in rows if r['r1'] == r['r2'])} | settled by a third run: {sum(1 for r in rows if r['settled_by'] == 'third run')} | unsettled: {sum(1 for r in rows if r['settled_by'] == 'unsettled')}")
-    print(f"adopted = pass d (primary): {sum(1 for r in rows if r['adopted'] and r['adopted'] == r['pass_d'])} of {sum(1 for r in rows if r['adopted'])} | pass d primary = pass d r2: {sum(1 for r in rows if r['pass_d'] and r['pass_d'] == r['pass_d_r2'])} of {sum(1 for r in rows if r['pass_d'] and r['pass_d_r2'])}")
-    print("labels:", Counter(r["adopted"] for r in rows).most_common(8))
-    print(f"-> {SPLIT / 'task_labels.csv'}")
+    print(f"{n} entries in {len(files)} papers | r1 = r2: {sum(1 for r in rows if (r['r1_entry_type'], r['r1_task_label']) == (r['r2_entry_type'], r['r2_task_label']))} | "
+          f"settled by a third run: {sum(1 for r in rows if r['settled_by'] == 'third run')} | unsettled: {sum(1 for r in rows if r['settled_by'] == 'unsettled')}")
+    print("entry types:", Counter(r["entry_type"] for r in rows).most_common())
+    print("labels of single tasks:", Counter(r["adopted"] for r in rows if r["entry_type"] == "single_task").most_common())
+    print(f"-> {dest}")
 
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--rid", action="append"); ap.add_argument("--all", action="store_true"); ap.add_argument("--model", default=MODEL)
+    ap.add_argument("--rid", action="append"); ap.add_argument("--ids", help="a file of record ids, one per line"); ap.add_argument("--all", action="store_true")
+    ap.add_argument("--model", default=MODEL); ap.add_argument("--out", help="write DIR/<rid>.json instead of labeling/split/<rid>/task_labels.json (a trial)")
     ap.add_argument("--annotate", action="store_true"); ap.add_argument("--summary", action="store_true"); ap.add_argument("--yes", action="store_true")
     a = ap.parse_args()
-    rids = a.rid or (sorted(d.name for d in SPLIT.iterdir() if (d / "estimands.json").exists()) if (a.all or a.annotate or a.summary) else [])
+    out_dir = Path(a.out) if a.out else None
+    rids = list(a.rid or [])
+    if a.ids:
+        rids += [l.strip() for l in Path(a.ids).read_text().splitlines() if l.strip() and not l.startswith("#")]
+    if not rids and (a.all or a.annotate or a.summary):
+        rids = sorted(d.name for d in SPLIT.iterdir() if (d / "estimands.json").exists())
     if a.annotate:
         print("annotated tasks:", sum(annotate(r) for r in rids)); return 0
     if a.summary:
-        summary(); return 0
+        summary(out_dir); return 0
     if not rids:
-        ap.error("--rid or --all")
-    print(f"{len(rids)} papers, prompt {phash()}")
+        ap.error("--rid, --ids or --all")
+    print(f"{len(rids)} papers, prompt {phash()}" + (f", output under {out_dir}" if out_dir else ""))
     if not a.yes:
         print("pass --yes to run"); return 0
+    if out_dir:
+        out_dir.mkdir(parents=True, exist_ok=True)
     store = STORE / f"task_label_{phash()}_{a.model}"; store.mkdir(parents=True, exist_ok=True)
     client = make_client(); usage = Counter()
     for i, rid in enumerate(rids, 1):
-        res = label_paper(rid, client, a.model, store, usage)
-        print(f"  {i}/{len(rids)} {rid}: {len(res)} tasks, " + ", ".join(f"{t}={r['adopted'] or '?'}" + ("*" if r['settled_by'] != 'two runs' else "") for t, r in res.items()), flush=True)
+        res = label_paper(rid, client, a.model, store, usage, out_dir)
+        print(f"  {i}/{len(rids)} {rid}: {len(res)} entries, " + ", ".join(f"{t}={r['entry_type'] or '?'}" + (f":{r['adopted']}" if r['adopted'] else (":" + "+".join(r['components']) if r['components'] else "")) + ("*" if r['settled_by'] != 'two runs' else "") for t, r in res.items()), flush=True)
     print(f"${cost(usage['input_tokens'], usage['output_tokens'], a.model):.2f}")
     return 0
 

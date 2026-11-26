@@ -81,7 +81,7 @@ SHEET = {
     "peer-reviewed": ("peer_reviewed", {}, ()),
     "Task structure": ("task_structure", {}, ()),
     "SOC major group (2 digit)": ("soc_major_group", {}, ("Economy - wide (all)",)),   # "maybe not useful"
-    "Task label": ("task_label", {}, ()),
+    "Task label": ("task_label", {}, ()),            # version 1 (18 labels); the field takes TASK_LABELS since 26 Nov 2026
     "Task embodiment": ("task_embodiment", {"remote - disembodied": "remote", "Co-present.": "co_present"}, ()),
     "AI role": ("ai_role", {"AI-only": "ai_only"}, ()),
 }
@@ -223,18 +223,58 @@ def V(field, level, type_, label, help_, *, sheet=None, options=None, extra=(), 
 YES_NO = [{"code": "yes", "label": "Yes"}, {"code": "no", "label": "No"}]
 YES_NO_NS = [{"code": "yes", "label": "yes"}, {"code": "no", "label": "no"},
              {"code": "not_stated", "label": "not stated", "definition": "the paper does not say"}]
-# What an entry of the tasks table is (the task-label review of 24 Nov 2026). The first three are work the participants did
-# and enter the figures by task; the others keep their outcomes in the record but are no task.
+# What an entry of the tasks table is (team_notes/task_labels.md, 26 Nov 2026). The first three are the task types: work the
+# participants did, which enters the figures by task; the others keep their outcomes in the record but are no task.
 ENTRY_TYPES = [
-    {"code": "assigned_task", "label": "Assigned task", "definition": "one piece of work set by the researchers or the job and done by the participants: an essay, a coding exercise, customer chats, clinical vignettes"},
-    {"code": "everyday_work", "label": "Everyday work", "definition": "the participants' regular work observed over a period rather than one set piece: office work in Microsoft 365 over months, clinical practice, a developer's weekly output; labelled mixed_work with its kinds in task_label_components"},
-    {"code": "bundle", "label": "Bundle of tasks", "definition": "several kinds of work set together and scored as one (a consulting case plus coding plus academic writing, 24 small cognitive tasks); labelled mixed_work with its kinds in task_label_components; where the paper reports results per kind, those kinds are tasks of their own instead"},
+    {"code": "single_task", "label": "Single task", "definition": "one core activity with one main kind of output, whether set by the researchers or observed in people's regular work. The number of activities decides, not the setting: regular work observed over months is a single task if it is mainly one activity (writing a cover letter in an online experiment; developers' code contributions on GitHub; agents' customer chats over a year; doctors writing clinical notes with an AI scribe). Gets one task_label"},
+    {"code": "bundle", "label": "Bundle of tasks", "definition": "a defined set of different pieces of work that the study tested together, with a result only for the set as a whole (a consulting case with analysis, writing and a presentation scored together; a battery of short tasks with one combined score). If the paper reports a result for each piece, each piece is a single task. No task_label; up to three labels for its parts in task_label_components, the largest first, or in the paper's order when they weigh about the same"},
+    {"code": "general_work", "label": "General work", "definition": "a whole job or period of work with several activities that are not set in advance and cannot be separated (office workers' email, documents and meetings over several months; physicians' clinical practice as a whole). No task_label; up to three labels for its activities in task_label_components if the paper describes them, the largest first, otherwise none"},
     {"code": "pooled", "label": "Pooled over other entries", "definition": "an analysis that pools other entries of this paper (three companies' experiments averaged, several countries' samples pooled); its description names the entries pooled; never counted as a task"},
     {"code": "survey_or_test", "label": "Survey, test or imagined task", "definition": "a questionnaire, a skills or creativity test with no work product (a divergent-association test, an AI-literacy scale), a willingness-to-pay elicitation, or a task the participants only imagined doing"},
     {"code": "ai_use_or_adoption", "label": "Use or adoption of the AI", "definition": "how much the participants used or took up the AI, or how they got around a ban (VPN searches, Tor use): an outcome of access, not work done with the tool"},
     {"code": "ai_only_output", "label": "The AI's own output", "definition": "no person did the work: the AI's output was produced and scored (a model benchmark, AI-only forecasts, readability of AI summaries)"},
     {"code": "programme_or_market_result", "label": "Programme or market result", "definition": "an outcome of a programme, a population or a market rather than of people doing a task: hospital visits of a patient population, quality metrics of a programme, price accuracy of a market, employment after a training workshop"},
     {"code": "step_or_check_of_another_entry", "label": "Step or check of another entry", "definition": "a rating round, a text analysis, a replication check or a participation count that belongs to another entry of this paper; it carries no task of its own"},
+]
+TASK_TYPES = ("single_task", "bundle", "general_work")           # the entry types that are work the participants did
+
+# The task labels, version 2 (team_notes/task_labels.md, 26 Nov 2026): twelve categories in place of the sheet's eighteen
+# (base.csv keeps version 1). Each definition carries the note's examples and its redirections to the neighbouring labels.
+TASK_LABELS = [
+    {"code": "writing_editing", "label": "Writing & editing", "definition": "producing a text, or changing, condensing or combining existing text, where the text itself is the product and is judged as a text: clear, correct, fitting or convincing (drafting a cover letter, press release or essay; revising a draft for clarity; summarizing a report; combining several articles into one overview; writing a persuasive message). If the text only delivers something else, label what it delivers: a new idea is thinking_creatively, a solution to a problem is analytical_problem_solving, and facts looked up in sources are finding_information"},
+    {"code": "translation", "label": "Translation", "definition": "turning text or speech from one language into another while keeping its meaning (translating a contract; subtitling a film; interpreting in a meeting; correcting a machine translation)"},
+    {"code": "programming", "label": "Programming", "definition": "writing, changing, debugging, testing or reviewing code, where working code is the product (implementing a function; fixing a bug; writing unit tests; building a web page). Code written only to compute results from data is data_analysis"},
+    {"code": "data_analysis", "label": "Data analysis", "definition": "deriving results from a dataset by calculating, modelling, visualising or systematically coding it, where the result is not stated beforehand, also when this is done by writing code (running a regression; building a spreadsheet model; computing sales trends; coding 50 interviews for recurring themes; predicting demand with a statistical model)"},
+    {"code": "finding_information", "label": "Finding information", "definition": "locating or understanding what sources say in order to answer a question, where the answer is stated in a source; includes reading comprehension (searching the web for a regulation; finding a clause in a contract; answering questions about a text)"},
+    {"code": "analytical_problem_solving", "label": "Analytical problem solving", "definition": "working out a solution, diagnosis, decision or recommendation for a stated problem through reasoning, where the answer can be defended as right or better than others, also when it is delivered as a text such as an email or a report (solving a maths or logic problem; diagnosing a patient from a case history; analysing a business case and recommending a strategy; writing a legal opinion; deciding how many units of a product to order, given its costs and the expected demand)"},
+    {"code": "evaluating_classifying", "label": "Evaluating & classifying", "definition": "judging given items, options or events on their own merits: assigning a category, rating quality, giving feedback, choosing among them, or estimating how likely or how large something is (labelling images; grading essays; screening CVs; giving peer feedback; choosing between suppliers; predicting an election result by judgement). A multiple-choice question is not evaluating_classifying just because the answers are listed: label the work needed to find the right one (a maths question with four options is analytical_problem_solving)"},
+    {"code": "thinking_creatively", "label": "Thinking creatively", "definition": "developing new ideas, concepts, designs or artistic work, where originality is the aim and many different answers are fine; includes texts in which the idea counts more than the craft, such as stories, slogans and titles, and generating ideas for a business problem (brainstorming product ideas; finding a slogan; writing a short story; sketching a logo; designing a user interface). Choosing and justifying one solution is analytical_problem_solving"},
+    {"code": "planning", "label": "Planning", "definition": "arranging steps, time or resources in advance to reach a given goal, where the product is a plan; includes scheduling (drawing up a project plan; scheduling shifts; planning an event; preparing a lesson plan; allocating a budget across tasks). A decision on how much to buy, order or invest is analytical_problem_solving, also when it is repeated over several rounds"},
+    {"code": "customer_interaction", "label": "Customer interaction", "definition": "serving or dealing with customers, clients or other outside parties in a live, two-way exchange (answering support chats; taking calls in a call centre; selling in a shop; handling a complaint in conversation; negotiating with a supplier)"},
+    {"code": "physical_manual_tasks", "label": "Physical & manual tasks", "definition": "bodily work or handling objects, materials or equipment, where the physical activity is the core of the work (assembling components; operating machinery; delivering goods; hands-on patient care)"},
+    {"code": "other", "label": "Other", "definition": "a single task that none of the labels above fits; the paper's own term is required in `proposed` (teaching in conversation; internal meetings; data entry; filling in administrative forms). Bundles, general work and entries that are not tasks are never other"},
+]
+# Codes of earlier versions still found in records extracted before the change: accepted by the checks (checks.categories reports
+# them as `retired_code`, info) and never offered in a prompt or a preset. The value is the nearest current code, None when the
+# entry is re-decided (a mixed_work task is now a bundle or general work with no label; everyday_work is a task type no more).
+RETIRED = {
+    "task_label": {"writing": "writing_editing", "editing_feedback": "writing_editing", "summarizing_synthesis": "writing_editing",
+                   "information_search": "finding_information", "problem_solving_reasoning": "analytical_problem_solving",
+                   "classification_detection": "evaluating_classifying", "evaluation_selection": "evaluating_classifying",
+                   "forecasting": "evaluating_classifying", "ideation": "thinking_creatively", "visual_design": "thinking_creatively",
+                   "advising_recommending": "analytical_problem_solving", "planning_scheduling": "planning",
+                   "persuasion_negotiation": None, "mixed_work": None},
+    "entry_type": {"assigned_task": "single_task", "everyday_work": None},
+}
+# Revisions of whole option sets, for versions.md (amendments add single categories; a revision replaces a set).
+REVISIONS = [
+    {"date": "2026-11-26", "by": "the team (team_notes/task_labels.md)", "field": "task_label",
+     "note": "the sheet's 18 labels replaced by 12 (writing_editing, translation, programming, data_analysis, finding_information, "
+             "analytical_problem_solving, evaluating_classifying, thinking_creatively, planning, customer_interaction, "
+             "physical_manual_tasks, other); a label only for a single task; the 24 Nov mixed_work amendment withdrawn"},
+    {"date": "2026-11-26", "by": "the team (team_notes/task_labels.md)", "field": "entry_type",
+     "note": "the task types single_task, bundle and general_work replace assigned_task, everyday_work and bundle; the six "
+             "kinds of entry that are no task unchanged"},
 ]
 
 ITEM_COLUMNS = [{"name": "n", "type": "integer", "label": "No.", "required": True},
@@ -417,17 +457,23 @@ VARIABLES = [
     V("task_name", "task", "string", "Task name", "a short unique name for the task made from the paper's "
       "description: 'classification of chest X-rays', 'mid-level professional writing', 'customer support "
       "chats'", sheet="Open task label", ev="row", conf="task", required=True),
-    V("task_label", "task", "enum", "Task label", "the category the core activity of the task falls in",
-      sheet="Task label", conf="task", open_=True, derive_from=["task_name", "knowledge_education"]),
-    # entry kinds (the task-label review of 24 Nov 2026): about one entry in eight is not a separate work task; the figures
-    # by label are drawn over assigned_task, everyday_work and bundle; the rest keep their outcomes but no place in them
-    V("entry_type", "task", "enum", "Entry type", "what this entry is: a piece of work the participants did, or something "
-      "else the paper reports results for. The task figures count assigned_task, everyday_work and bundle; the other kinds "
-      "keep their outcomes and stay out of the figures by task", options=ENTRY_TYPES, conf="task", hidden=True,
-      filled="code", derive_from=["task_name", "task_notes"]),            # filled by the task-card pass (task_label.py), not by the design pass
-    V("task_label_components", "task", "multi", "Task label components", "for an entry labelled mixed_work: the kinds of "
-      "work it contains, from the task-label list, the largest first (at most three); empty otherwise", sheet="Task label",
-      hidden=True, filled="code"),
+    V("task_label", "task", "enum", "Task label", "the category the core activity falls in, for a single task only (null for a "
+      "bundle, for general work and for an entry that is no task; their parts go in task_label_components). Define the task by "
+      "what the AI helped with, then label that work as if no AI were involved; label the activity by its main product, not by "
+      "the occupation, the setting, the tool or the outcome the study measures; the form of the answer does not decide (an answer "
+      "written as an email, or chosen from multiple-choice options, is labelled by the work needed to reach it); main effort "
+      "decides: an activity that is only a small step towards another takes the other's label, and several of about the same "
+      "weight make the entry a bundle", options=TASK_LABELS, conf="task", open_=True, derive_from=["task_name", "knowledge_education"]),
+    # entry kinds (team_notes/task_labels.md, 26 Nov 2026): the task type first; about one entry in seven is no task. The figures
+    # by label are drawn over the three task types; the rest keep their outcomes but no place in them
+    V("entry_type", "task", "enum", "Entry type", "what this entry is: a piece of work the participants did and then its task "
+      "type (single_task, bundle, general_work), or something else the paper reports results for. The task figures count the "
+      "three task types; the other kinds keep their outcomes and stay out of the figures by task", options=ENTRY_TYPES, conf="task",
+      hidden=True, filled="code", derive_from=["task_name", "task_notes"]),   # filled by the task-card pass (task_label.py), not by the design pass
+    V("task_label_components", "task", "multi", "Task label components", "for a bundle or general work: the labels of its parts, "
+      "the largest first, at most three (a bundle whose parts weigh about the same lists them in the paper's order; general work "
+      "only when the paper describes the activities); empty for a single task and for an entry that is no task; never other",
+      options=TASK_LABELS, hidden=True, filled="code"),
     V("soc_major_group", "task", "enum", "SOC major group", "the occupation the task belongs to (the work, "
       "not the participants): a legal memo is Legal (23) whoever writes it; not_applicable when none fits",
       sheet="SOC major group (2 digit)", conf="task", derive_from=["task_name", "knowledge_education"]),
@@ -1004,28 +1050,6 @@ REDEFINED = {
                                "defs": {"general_population": "members of the public or of sub-populations: convenience samples, job applicants, "
                                                               "mixed groups of adults without a shared task-relevant occupation",
                                         "other": "only when none of the categories fits: the paper's own term in `proposed`"}},
-    "task_label": {"help": "the category the core activity of the task falls in. The label follows the activity the participants performed "
-                           "and the purpose of its output, not the medium, not the setting and not the outcome the study measures: "
-                           "'analyse a complaint and draft a written analysis' is problem_solving_reasoning, writing being only the medium; "
-                           "'write a blog post' is writing; freelance writing jobs on a platform whose outcomes are bids and earnings are "
-                           "still writing; the specific category wins over the generic one (persuasion_negotiation, advising_recommending, "
-                           "summarizing_synthesis, forecasting, customer_interaction before writing, data_analysis or "
-                           "problem_solving_reasoning); writing only when the text itself is the product. Rules for the recurring edge cases "
-                           "(the task-label review of 24 Nov 2026): a short creative text (a title, a metaphor, a tagline, a pitch) is "
-                           "ideation when it is judged for the novelty or number of ideas, writing when it is judged as a text, "
-                           "persuasion_negotiation when it is meant to move a reader; clinical documentation with an AI scribe is writing "
-                           "(the note is the product; the scribe is the arm's ai_role); a clinical vignette or business case scored against "
-                           "a correct answer is problem_solving_reasoning, a recommendation for a patient or client judged on its quality is "
-                           "advising_recommending; reading-comprehension questions are problem_solving_reasoning; a forum post or answer "
-                           "(Stack Overflow, Reddit, Hacker News) takes the label of its content (code help is programming, prose is "
-                           "writing, a recommendation is advising_recommending), whatever the outcome counts; in a reversed design, where "
-                           "the AI acts in place of the worker and the other side's reaction is measured, the label is that of the work "
-                           "replaced; a task whose entry_type is everyday_work or bundle is mixed_work, with the kinds of work it contains "
-                           "in task_label_components; a creativity test, a questionnaire, an imagined task or the AI's own output is "
-                           "labelled by what it would be as work, and its entry_type says it is not one",
-                   "defs": {"mixed_work": "everyday work observed over a period (the regular work of employees, physicians, developers) or a "
-                                         "bundle of several kinds of work set and scored together; the kinds it contains go in "
-                                         "task_label_components"}},
     "task_embodiment": {"help": "whether the task needs physical presence: remote unless the task requires face-to-face interaction "
                                 "(co_present) or bodily work (physical)"},
     # one axis, the division of labour between the person and the AI (the user, 25 Nov 2026): the four sheet codes kept with sharper
