@@ -1,0 +1,155 @@
+#!/usr/bin/env python3
+"""Batch runs of the cached model calls (the Gemini Batch API: half the standard price, answers within a day).
+
+A script that makes cached calls (task_label.py, pairwise.py) collects them instead of calling: with --batch NAME it
+runs its flow against a Collector in place of the client; cached_call records every call the cache does not hold and
+answers {} (the flow runs through, nothing is written), and the script submits the requests as one batch job under
+NAME. --collect NAME later writes the job's answers into the same cache files, so the script's ordinary run finds them
+and makes no call. A flow whose second step depends on the first (task_label's third run on a disagreement) is
+submitted twice: the second job holds only the calls the first one's answers made necessary.
+
+    python3 -m scripts.extraction.batch --list
+    python3 -m scripts.extraction.batch --status NAME
+    python3 -m scripts.extraction.batch --collect NAME        # answers into the caches; errors listed, cost at batch rates
+
+Manifests under labeling/llm/batches/NAME.json: the job's name, the model, the thinking budget, one line per request
+(cache file and key); the cache records carry "batch": NAME.
+"""
+import argparse
+import json
+import sys
+import threading
+import time
+from pathlib import Path
+
+if __package__ in (None, ""):
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+    __package__ = "scripts.extraction"
+
+from .llm import PRICE, Cache, client as make_client  # noqa: E402
+from ..paths import ROOT  # noqa: E402
+
+MANIFESTS = ROOT / "labeling" / "llm" / "batches"
+
+
+class Collector:
+    """Stands in for the client: cached_call hands it every call the cache does not hold and answers {}."""
+
+    def __init__(self):
+        self.requests = []
+        self._seen = set()
+        self._lock = threading.Lock()
+
+    def collect_request(self, cache, key, system, user, schema, max_tokens):
+        with self._lock:
+            k = (str(cache.path), key)
+            if k in self._seen:
+                return
+            self._seen.add(k)
+            self.requests.append({"cache": str(cache.path), "key": key, "system": system, "user": user, "schema": schema, "max_tokens": max_tokens})
+
+
+def now():
+    return time.strftime("%Y-%m-%dT%H:%M:%S")
+
+
+def submit(collector, model, name, thinking_budget=None):
+    """One batch job for the collected requests; the manifest written under labeling/llm/batches/."""
+    if not collector.requests:
+        print("nothing to submit: every call is cached")
+        return None
+    MANIFESTS.mkdir(parents=True, exist_ok=True)
+    mf = MANIFESTS / f"{name}.json"
+    if mf.exists():
+        raise SystemExit(f"batch {name} exists ({mf}); pick another name")
+    reqs = []
+    for r in collector.requests:
+        cfg = {"system_instruction": r["system"], "response_mime_type": "application/json", "response_json_schema": r["schema"],
+               "max_output_tokens": r["max_tokens"]}
+        if thinking_budget is not None:
+            cfg["thinking_config"] = {"thinking_budget": thinking_budget}
+        reqs.append({"contents": [{"role": "user", "parts": [{"text": r["user"]}]}], "config": cfg})
+    size = sum(len(r["system"]) + len(r["user"]) for r in collector.requests)
+    client = make_client()                          # kept in scope: a temporary client is closed before the request returns
+    job = client.batches.create(model=model, src=reqs, config={"display_name": name})
+    manifest = {"name": name, "job": job.name, "model": model, "thinking_budget": thinking_budget, "submitted_at": now(),
+                "state": str(job.state), "requests": [{"cache": r["cache"], "key": r["key"]} for r in collector.requests]}
+    mf.write_text(json.dumps(manifest, indent=1), encoding="utf-8")
+    print(f"batch {name}: {len(reqs)} requests ({size / 1e6:.1f} MB of text) on {model} -> {job.name} ({job.state}); manifest {mf.relative_to(ROOT)}")
+    return manifest
+
+
+def load(name):
+    return json.loads((MANIFESTS / f"{name}.json").read_text(encoding="utf-8"))
+
+
+def status(name):
+    m = load(name)
+    client = make_client(); job = client.batches.get(name=m["job"])
+    print(f"{name}: {job.state} ({len(m['requests'])} requests, submitted {m['submitted_at']}, collected {m.get('collected_at') or 'no'})")
+    return str(job.state)
+
+
+def usage_of(resp):
+    u = getattr(resp, "usage_metadata", None)
+    return {"input_tokens": getattr(u, "prompt_token_count", 0) or 0, "output_tokens": getattr(u, "candidates_token_count", 0) or 0,
+            "thinking_tokens": getattr(u, "thoughts_token_count", 0) or 0, "model_version": getattr(resp, "model_version", None)}
+
+
+def collect(name):
+    """The job's answers into the caches the requests came from."""
+    m = load(name)
+    client = make_client(); job = client.batches.get(name=m["job"])
+    state = str(job.state)
+    if not state.endswith("SUCCEEDED"):
+        print(f"{name}: {state}; nothing collected" + (f" ({job.error})" if getattr(job, "error", None) else ""))
+        return 1
+    responses = (job.dest.inlined_responses if job.dest else None) or []
+    if len(responses) != len(m["requests"]):
+        raise SystemExit(f"{name}: {len(responses)} responses for {len(m['requests'])} requests")
+    caches, ok, had, errors, usage = {}, 0, 0, [], {"input_tokens": 0, "output_tokens": 0, "thinking_tokens": 0}
+    for r, resp in zip(m["requests"], responses):
+        cache = caches.get(r["cache"]) or caches.setdefault(r["cache"], Cache(Path(r["cache"])))
+        if cache.get(r["key"]):
+            had += 1
+            continue
+        if resp.error or resp.response is None:
+            errors.append((r["key"], str(resp.error)[:160])); continue
+        text = resp.response.text or ""
+        try:
+            ans = json.loads(text)
+        except json.JSONDecodeError as e:
+            errors.append((r["key"], f"bad_json: {e}")); continue
+        u = usage_of(resp.response)
+        for k in usage:
+            usage[k] += u[k]
+        cache.put(r["key"], {"key": r["key"], "answer": ans, "usage": u, "model": m["model"], "short": False, "at": now(), "batch": name})
+        ok += 1
+    m["collected_at"] = now(); m["state"] = state; m["errors"] = errors; m["usage"] = usage
+    (MANIFESTS / f"{name}.json").write_text(json.dumps(m, indent=1), encoding="utf-8")
+    pin, pout = PRICE.get(m["model"], (0.0, 0.0))
+    dollars = (usage["input_tokens"] * pin + (usage["output_tokens"] + usage["thinking_tokens"]) * pout) / 2e6     # batch: half the standard rate
+    print(f"{name}: {ok} answers written" + (f", {had} already cached" if had else "") + (f", {len(errors)} errors" if errors else "") +
+          f"; {usage['input_tokens']:,} in, {usage['output_tokens']:,} out, {usage['thinking_tokens']:,} thinking; ${dollars:.2f} at batch rates")
+    for k, e in errors[:10]:
+        print(f"  {k}: {e}")
+    return 0 if not errors else 2
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--list", action="store_true"); ap.add_argument("--status"); ap.add_argument("--collect")
+    a = ap.parse_args()
+    if a.list:
+        for f in sorted(MANIFESTS.glob("*.json")) if MANIFESTS.exists() else []:
+            m = json.loads(f.read_text()); print(f"{m['name']}: {m['model']}, {len(m['requests'])} requests, submitted {m['submitted_at']}, collected {m.get('collected_at') or 'no'}")
+        return 0
+    if a.status:
+        status(a.status); return 0
+    if a.collect:
+        return collect(a.collect)
+    ap.print_help(); return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -29,6 +29,7 @@ if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
     __package__ = "scripts.extraction"
 
+from . import batch as B  # noqa: E402
 from .llm import MODEL, Cache, cached_call, client as make_client, cost  # noqa: E402
 from ..paths import ROOT  # noqa: E402
 
@@ -83,14 +84,48 @@ def cards():
     return out
 
 
+def neutral_cards(rids, skip=()):
+    """One card per task of the given papers from the neutral card pass (task_card.py, cards_neutral/<rid>.json): the task's
+    name, what was done, who did it and the verified passages, nothing of the model's reading (the user, 24 Nov 2026). A card
+    with fewer than two verified passages, or one named in `skip` (rid:task), is left out."""
+    from .pairwise_round import study_names
+    from .task_card import OUT as CARDS
+    names = study_names(); out = []
+    for rid in rids:
+        o = json.loads((CARDS / f"{rid}.json").read_text(encoding="utf-8"))
+        for c in o["cards"]:
+            cid = f"{rid}:{c['task_id']}"
+            if len(c["passages"]) < 2 or cid in skip:
+                continue
+            out.append({"id": cid, "rid": rid, "task": c["task_id"], "study": names.get(rid, rid), "title": o["title"], "name": c["name"],
+                        "description": c["what_was_done"], "sample": c["who_did_it"], "fields": {}, "evidence": [],
+                        "passages": [{"text": p["text"], "page": p["page"]} for p in c["passages"]], "neutral": True})
+    return out
+
+
+def load_cards(a):
+    """The judge's and the fit's cards: the neutral cards of --ids (minus --skip) with --neutral, else the record cards."""
+    if not getattr(a, "neutral", False):
+        return cards()
+    rids = [l.strip() for l in Path(a.ids).read_text().splitlines() if l.strip() and not l.startswith("#")]
+    skip = set(l.strip() for l in Path(a.skip).read_text().splitlines() if l.strip() and not l.startswith("#")) if a.skip else set()
+    return neutral_cards(rids, skip)
+
+
+def out_dir(a):
+    return Path(a.out) if getattr(a, "out", None) else OUT
+
+
 def card_text(c):
     lines = [f"Task: {c['name']}", f"What was done: {c['description']}" if c["description"] else "", f"Who did it: {c['sample']}" if c["sample"] else ""]
     for code, _, title in DIMS:
-        f = c["fields"][code]
-        if f["value"]:
+        f = c["fields"].get(code)                   # a neutral card carries no dimension fields
+        if f and f["value"]:
             lines.append(f"{title}: {f['value']}" + (f' — "{f["quote"][:200]}"' if f["quote"] else ""))
     if c["evidence"]:
         lines.append("From the paper: " + " | ".join(e[:260] for e in c["evidence"][:6]))
+    if c.get("passages"):
+        lines.append("From the paper: " + " | ".join(f"\u201c{p['text']}\u201d (p. {p['page']})" for p in c["passages"]))
     return "\n".join(l for l in lines if l)
 
 
@@ -105,7 +140,7 @@ alone; do not reward longer cards. Identical or near-identical tasks are "same".
 
 
 def judge(a):
-    cs = cards(); by = {c["id"]: c for c in cs}
+    cs = load_cards(a); by = {c["id"]: c for c in cs}
     rub = rubric()
     system = SYSTEM_HEAD + "\n".join(f"- **{code} — {r['title']}.** More complex: {r['more']} Less complex: {r['less']}" for code, r in rub.items()) + \
         "\n\nAnswer as JSON: {\"pairs\": [{\"pair_id\": ..., \"K\": \"A\"|\"B\"|\"same\", \"K_why\": ..., \"G\": ..., \"G_why\": ..., \"I\": ..., \"I_why\": ..., \"R\": ..., \"R_why\": ...}]}, one item per pair, in the order given."
@@ -129,7 +164,7 @@ def judge(a):
         **{"pair_id": {"type": "string"}}, **{k: {"type": "string"} for code, _, _ in DIMS for k in (code, f"{code}_why")}},
         "required": ["pair_id"] + [k for code, _, _ in DIMS for k in (code, f"{code}_why")]}}}, "required": ["pairs"]}
     cache = Cache(STORE / f"pairwise_{a.model}" / "calls.jsonl"); cache.path.parent.mkdir(parents=True, exist_ok=True)
-    client = make_client()
+    client = B.Collector() if a.batch else make_client()
     usage = defaultdict(int); results = {}
     from concurrent.futures import ThreadPoolExecutor, as_completed
 
@@ -147,8 +182,8 @@ def judge(a):
                 batch, ans, u = f.result()
             except Exception as e:  # noqa: BLE001
                 print("   call failed:", str(e)[:100]); continue
-            for k in ("input_tokens", "output_tokens"):
-                usage[k] += u.get(k) or 0
+            usage["input_tokens"] += u.get("input_tokens") or 0
+            usage["output_tokens"] += (u.get("output_tokens") or 0) + (u.get("thinking_tokens") or 0)      # thinking is billed as output
             got = {x["pair_id"]: x for x in ans.get("pairs", [])}
             for pid, i, j in batch:
                 x = got.get(pid)
@@ -156,9 +191,12 @@ def judge(a):
                     results[pid] = {"a": i, "b": j, **{code: x.get(code, "").strip().lower() for code, _, _ in DIMS}, **{f"{code}_why": x.get(f"{code}_why", "") for code, _, _ in DIMS}}
             if n % 25 == 0:
                 print(f"   {n}/{len(batches)} calls", flush=True)
-    OUT.mkdir(parents=True, exist_ok=True)
-    (OUT / "judgments.json").write_text(json.dumps({"model": a.model, "seed": a.seed, "pairs": [list(p) for p in pairs], "judgments": results}, indent=0, ensure_ascii=False), encoding="utf-8")
-    print(f"{len(results)} ordered judgments kept; ${cost(usage['input_tokens'], usage['output_tokens'], a.model):.2f} -> {OUT / 'judgments.json'}")
+    if a.batch:                                     # the calls the cache lacks go out as one job; nothing written until --collect
+        B.submit(client, a.model, a.batch, thinking_budget=a.thinking)
+        return 0
+    od = out_dir(a); od.mkdir(parents=True, exist_ok=True)
+    (od / "judgments.json").write_text(json.dumps({"model": a.model, "seed": a.seed, "cards": "neutral" if a.neutral else "record", "pairs": [list(p) for p in pairs], "judgments": results}, indent=0, ensure_ascii=False), encoding="utf-8")
+    print(f"{len(results)} ordered judgments kept; ${cost(usage['input_tokens'], usage['output_tokens'], a.model):.2f} -> {od / 'judgments.json'}")
     return 0
 
 
@@ -186,8 +224,9 @@ def bradley_terry(ids, comps, ridge=0.5):
 
 
 def fit(a):
-    cs = cards(); by = {c["id"]: c for c in cs}
-    J = json.loads((OUT / "judgments.json").read_text(encoding="utf-8"))
+    cs = load_cards(a); by = {c["id"]: c for c in cs}
+    od = out_dir(a)
+    J = json.loads((od / "judgments.json").read_text(encoding="utf-8"))
     pairs, res = J["pairs"], J["judgments"]
     scores, agree = {}, {}
     for code, _, title in DIMS:
@@ -223,15 +262,32 @@ def fit(a):
     rng.shuffle(human)
     public = [{"pair_id": h["pair_id"], "a": h["a"], "b": h["b"]} for h in human]            # the model's answers and ranking stay out of the page (the coders judge without the model)
     bundle = {"dims": [{"code": c, "title": t, **rubric()[c]} for c, _, t in DIMS], "cards": cs, "human_pairs": public, "scores": {}, "model": None, "built_at": __import__("datetime").datetime.now().isoformat(timespec="seconds")}
-    (OUT / "scores.json").write_text(json.dumps(scores, indent=1), encoding="utf-8")
-    (OUT / "human_pairs.json").write_text(json.dumps(human, indent=1), encoding="utf-8")
-    cfg = json.loads((ROOT / "dashboard" / "data" / "config.json").read_text())
-    dest = ROOT / "dashboard" / "data" / cfg["release"] / "pairwise.json"
-    dest.write_text(json.dumps(bundle, ensure_ascii=False), encoding="utf-8")
+    (od / "scores.json").write_text(json.dumps(scores, indent=1), encoding="utf-8")
+    (od / "human_pairs.json").write_text(json.dumps(human, indent=1), encoding="utf-8")
+    # the ranking: one row per task, the position and its standard error per dimension, the mean position, the rank
+    import csv as _csv
+    rows = []
+    for c in cs:
+        r = {"rank": None, "id": c["id"], "study": c["study"], "task": c["name"][:80]}
+        for code, _, _ in DIMS:
+            t = next(t for t in scores[code]["tasks"] if t["id"] == c["id"])
+            r[f"{code}_theta"] = round(t["theta"], 3); r[f"{code}_se"] = round(t["se"], 3)
+        r["mean_theta"] = round(sum(r[f"{code}_theta"] for code, _, _ in DIMS) / len(DIMS), 3)
+        rows.append(r)
+    rows.sort(key=lambda r: -r["mean_theta"])
+    for i, r in enumerate(rows, 1):
+        r["rank"] = i
+    with (od / "ranking.csv").open("w", newline="") as f:
+        w = _csv.DictWriter(f, fieldnames=list(rows[0].keys())); w.writeheader(); w.writerows(rows)
+    if not getattr(a, "out", None):                 # the main run feeds the dashboard's compare page; a trial stays in its directory
+        cfg = json.loads((ROOT / "dashboard" / "data" / "config.json").read_text())
+        dest = ROOT / "dashboard" / "data" / cfg["release"] / "pairwise.json"
+        dest.write_text(json.dumps(bundle, ensure_ascii=False), encoding="utf-8")
+        print(f"{len(human)} pairs for the coders -> {dest.relative_to(ROOT)}")
     for code, _, title in DIMS:
         s = scores[code]; top = sorted(s["tasks"], key=lambda t: -t["theta"])[:3]
         print(f"{code} {title}: {s['judgments']:.0f} comparisons, position agreement {s['position_agreement']:.2f}; top: " + "; ".join(f"{by[t['id']]['name'][:28]} ({t['theta']:+.2f}±{t['se']:.2f})" for t in top))
-    print(f"{len(human)} pairs for the coders -> {dest.relative_to(ROOT)}")
+    print(f"ranking of {len(rows)} tasks -> {od / 'ranking.csv'}")
     return 0
 
 
@@ -260,6 +316,11 @@ def main() -> int:
     ap.add_argument("--cards", action="store_true"); ap.add_argument("--judge", action="store_true"); ap.add_argument("--fit", action="store_true")
     ap.add_argument("--pairs-only", action="store_true", help="the coders' pairs at random, without the model (the page works before the judgments)")
     ap.add_argument("--per-task", type=int, default=16); ap.add_argument("--seed", type=int, default=20261102)
+    ap.add_argument("--neutral", action="store_true", help="the neutral cards (task_card.py) of the papers in --ids instead of the record cards")
+    ap.add_argument("--ids", help="with --neutral: a file of record ids, one per line"); ap.add_argument("--skip", help="with --neutral: a file of card ids (rid:task) to leave out")
+    ap.add_argument("--out", help="write judgments.json, scores.json, human_pairs.json and ranking.csv under this directory (a trial), not labeling/complexity/pairwise/")
+    ap.add_argument("--batch", help="--judge: collect the calls the cache lacks and submit them as one batch job of this name (batch.py --collect NAME later)")
+    ap.add_argument("--thinking", type=int, help="thinking budget for a batch job (-1 = the model decides); the model's default otherwise")
     ap.add_argument("--workers", type=int, default=6); ap.add_argument("--model", default=MODEL); ap.add_argument("--yes", action="store_true")
     a = ap.parse_args()
     if a.pairs_only:

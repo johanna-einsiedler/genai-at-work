@@ -26,6 +26,7 @@ if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
     __package__ = "scripts.extraction"
 
+from . import batch as B  # noqa: E402
 from . import taxonomy as T  # noqa: E402
 from .llm import MODEL, Cache, cached_call, client as make_client, cost  # noqa: E402
 from .records import SPLIT  # noqa: E402
@@ -113,7 +114,13 @@ def key_of(a):
     return (a.get("entry_type"), (a.get("task_label") or "").strip() or None)
 
 
-def label_paper(rid, client, model, store, usage, out_dir=None):
+def _usage(cache, key, usage):
+    u = (cache.get(key) or {}).get("usage") or {}
+    usage["input_tokens"] += u.get("input_tokens") or 0
+    usage["output_tokens"] += (u.get("output_tokens") or 0) + (u.get("thinking_tokens") or 0)      # thinking is billed as output
+
+
+def label_paper(rid, client, model, store, usage, out_dir=None, write=True):
     cache = Cache(store / f"{rid}.jsonl")
     result = {}
     for tid, card, d_label in cards(rid):
@@ -121,15 +128,11 @@ def label_paper(rid, client, model, store, usage, out_dir=None):
         for r in ("r1", "r2"):
             key = f"task:{tid}:run={r}"
             runs[r] = cached_call(cache, client, key, prompt(), card, SCHEMA, model=model, max_tokens=8000)
-            u = (cache.get(key) or {}).get("usage") or {}
-            for k in ("input_tokens", "output_tokens"):
-                usage[k] += u.get(k) or 0
+            _usage(cache, key, usage)
         if key_of(runs["r1"]) != key_of(runs["r2"]):
             key = f"task:{tid}:run=r3"
             runs["r3"] = cached_call(cache, client, key, prompt(), card, SCHEMA, model=model, max_tokens=8000)
-            u = (cache.get(key) or {}).get("usage") or {}
-            for k in ("input_tokens", "output_tokens"):
-                usage[k] += u.get(k) or 0
+            _usage(cache, key, usage)
         top, n = Counter(key_of(a) for a in runs.values()).most_common(1)[0]
         if n >= 2:
             entry, adopted = top
@@ -147,8 +150,9 @@ def label_paper(rid, client, model, store, usage, out_dir=None):
                        "proposed": proposed if adopted == "other" else "",
                        "confidence": round(sum(float(a.get("confidence") or 0) for a in runs.values()) / len(runs), 2),
                        "also": sorted({x for a in runs.values() for x in (a.get("task_label_also") or [])}), "task_label_d": d_label}
-    out = (out_dir / f"{rid}.json") if out_dir else (SPLIT / rid / "task_labels.json")
-    out.write_text(json.dumps({"prompt": phash(), "model": model, "tasks": result}, indent=1, ensure_ascii=False), encoding="utf-8")
+    if write:
+        out = (out_dir / f"{rid}.json") if out_dir else (SPLIT / rid / "task_labels.json")
+        out.write_text(json.dumps({"prompt": phash(), "model": model, "tasks": result}, indent=1, ensure_ascii=False), encoding="utf-8")
     return result
 
 
@@ -225,6 +229,8 @@ def main():
     ap.add_argument("--rid", action="append"); ap.add_argument("--ids", help="a file of record ids, one per line"); ap.add_argument("--all", action="store_true")
     ap.add_argument("--model", default=MODEL); ap.add_argument("--out", help="write DIR/<rid>.json instead of labeling/split/<rid>/task_labels.json (a trial)")
     ap.add_argument("--annotate", action="store_true"); ap.add_argument("--summary", action="store_true"); ap.add_argument("--yes", action="store_true")
+    ap.add_argument("--batch", help="collect the calls the cache lacks and submit them as one batch job of this name (batch.py --collect NAME later); nothing written")
+    ap.add_argument("--thinking", type=int, help="thinking budget for a batch job (-1 = the model decides); the model's default otherwise")
     a = ap.parse_args()
     out_dir = Path(a.out) if a.out else None
     rids = list(a.rid or [])
@@ -244,6 +250,12 @@ def main():
     if out_dir:
         out_dir.mkdir(parents=True, exist_ok=True)
     store = STORE / f"task_label_{phash()}_{a.model}"; store.mkdir(parents=True, exist_ok=True)
+    if a.batch:                                     # the flow runs against a Collector; the calls it needs go out as one job
+        client = B.Collector()
+        for rid in rids:
+            label_paper(rid, client, a.model, store, Counter(), out_dir, write=False)
+        B.submit(client, a.model, a.batch, thinking_budget=a.thinking)
+        return 0
     client = make_client(); usage = Counter()
     for i, rid in enumerate(rids, 1):
         res = label_paper(rid, client, a.model, store, usage, out_dir)

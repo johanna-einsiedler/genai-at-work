@@ -17,7 +17,9 @@ from ..screening.fulltext_judge import Cache  # noqa: E402,F401  (re-exported)
 MODEL = "gemini-3.1-pro-preview"
 # $ per 1M input / output tokens, for the estimate only; check against the price list before a
 # large run. Thinking tokens are billed as output.
-PRICE = {"gemini-3.1-pro-preview": (2.0, 12.0)}
+PRICE = {"gemini-3.1-pro-preview": (2.0, 12.0),           # prompts up to 200k tokens
+         "gemini-4-neon": (3.0, 15.0), "gemini-4-hydrogen": (1.5, 7.5), "gemini-4-carbon": (4.0, 20.0), "gemini-4-argon": (4.0, 20.0),   # carbon, argon: $2/$10 until 30 Nov 2026
+         "gemini-3.8-flash": (0.75, 3.75)}                  # until 31 Dec 2026, then $1.50 / $7.50; batch mode halves every rate (27 Nov 2026)
 RETRY_ON = ("429", "499", "500", "503", "504", "CANCELLED", "RESOURCE_EXHAUSTED", "UNAVAILABLE", "DEADLINE",
             "timed out", "Deadline", "nodename", "Connection", "Errno")
 TIMEOUT_MS = 900_000             # an extraction with thinking can take several minutes on a long paper
@@ -82,6 +84,9 @@ def cached_call(cache, client, key, system, user, schema, *, model=MODEL, max_to
     hit = cache.get(key)
     if hit:
         return hit["answer"]
+    if hasattr(client, "collect_request"):          # a batch Collector (batch.py): the call is recorded for a batch job, not made
+        client.collect_request(cache, key, system, user, schema, max_tokens)
+        return {}
     err = None
     for _ in range(tries_bad):
         short = False
