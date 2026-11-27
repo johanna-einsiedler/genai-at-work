@@ -22,6 +22,6 @@ three clinical ones ranked 21 to 25 that the binary call gives one or two yes (L
 and Pearlman et al.'s clinical documentation) and the Hacker News posting task, complex by the binary call but ranked 63.
 Both readings are the model's; neither has been checked against people.
 
-`overview/index.html` (with `overview/tasks.js`): an overview page of the labels, one row per task with the four dimensions in
+`overview/index.html`: a standalone overview page of the labels (data and D3 inlined; opens from the file), one row per task with the four dimensions in
 both runs, the reasons the model gave and the card it read, the labels against the pairwise ranking, and the audit of the
 ranking (`pairwise/full_neon/README.md`, Audit). Open it locally or on the published copy.
