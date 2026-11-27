@@ -227,7 +227,7 @@ def judgment_file(rid, sp, em, claims, heads, e, pages):
     rows = []
     for t_ in es.get("tasks") or []:
         k = len(rows)
-        rows.append({"task": mask_numbers(f"{t_.get('name')}\n{t_.get('description') or ''}".rstrip()), "category": None, "verdict": None, "note": None})
+        rows.append({"task": mask_numbers(f"{t_.get('name')}\n{t_.get('description') or ''}".rstrip()), "task_type": None, "category": None, "verdict": None, "note": None})
         if t_.get("check") in FOUND:
             ev(evidence, t_.get("quote"), t_.get("page"), f"paper_metadata.j_tasks[{k}]", "task", pages)
     meta["j_tasks"] = rows
@@ -310,7 +310,7 @@ def judgment_leak(obj):
             for c in cols:
                 if mask_numbers(str(r.get(c) or "")) != str(r.get(c) or ""):   # a number the mask would still take; scale ranges and digits in names (GPT-4o) pass
                     bad.append(f"{table}[{k}].{c} carries a number")
-            for c in ("category", "verdict"):
+            for c in ("task_type", "category", "verdict"):
                 if r.get(c) not in (None, ""):
                     bad.append(f"{table}[{k}].{c} prefilled")
     return bad

@@ -469,11 +469,11 @@ VARIABLES = [
     V("entry_type", "task", "enum", "Entry type", "what this entry is: a piece of work the participants did and then its task "
       "type (single_task, bundle, general_work), or something else the paper reports results for. The task figures count the "
       "three task types; the other kinds keep their outcomes and stay out of the figures by task", options=ENTRY_TYPES, conf="task",
-      hidden=True, filled="code", derive_from=["task_name", "task_notes"]),   # filled by the task-card pass (task_label.py), not by the design pass
+      filled="code", derive_from=["task_name", "task_notes"]),   # filled by the task-card pass (task_label.py), not by the design pass; shown to coders since 27 Nov 2026 (the type comes before the label)
     V("task_label_components", "task", "multi", "Task label components", "for a bundle or general work: the labels of its parts, "
       "the largest first, at most three (a bundle whose parts weigh about the same lists them in the paper's order; general work "
       "only when the paper describes the activities); empty for a single task and for an entry that is no task; never other",
-      options=TASK_LABELS, hidden=True, filled="code"),
+      options=TASK_LABELS, filled="code"),
     V("soc_major_group", "task", "enum", "SOC major group", "the occupation the task belongs to (the work, "
       "not the participants): a legal memo is Legal (23) whoever writes it; not_applicable when none fits",
       sheet="SOC major group (2 digit)", conf="task", derive_from=["task_name", "knowledge_education"]),
@@ -788,7 +788,7 @@ STAGES = [
              "performance, time, quality, behaviour, use of the tool, self-reports, learning, labour-market outcomes "
              "— each, for now, as its finding type. The next stage labels the task and the arms."},
     {"id": "label", "label": "Label the units", "level": "task",
-     "fields": ["task_label", "soc_major_group", "task_structure", "task_embodiment",
+     "fields": ["entry_type", "task_label", "task_label_components", "soc_major_group", "task_structure", "task_embodiment",
                 "k_score", "g_score", "i_score", "r_score", "task_notes"],
      "children": [{"level": "arm", "fields": ["control_type", "sample_population", "sample_population_type", "sample_expertise",
                                               "sample_representativeness", "is_agentic", "ai_measure", "arm_notes"]}],   # countries, n_arm: PARKED

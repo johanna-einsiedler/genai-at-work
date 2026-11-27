@@ -117,9 +117,12 @@ def judgment():
         by_arm = {mask(VP.arm_head(x)): x for x in es.get("arms") or []}
         by_out = {mask(VP.outcome_head(x)): x for x in es.get("outcomes") or []}
         labels = {value_of(tk.get("task_id")): norm(tk.get("task_label")) for tk in rec.get("tasks") or []}
+        types = {value_of(tk.get("task_id")): norm(tk.get("entry_type")) for tk in rec.get("tasks") or []}
         arms = {value_of(a.get("arm_id")): a for tk in rec.get("tasks") or [] for a in (tk.get("arms") or [])}
         for r in (h["tables"].get("j_tasks") or []):
             tid = by_task.get(first_line(r.get("task")))
+            if norm(r.get("task_type")) is not None and types.get(tid) is not None:
+                t.add(("category agreement coder–model", "task type"), norm(r.get("task_type")) == types[tid])
             if norm(r.get("category")) is not None and tid in labels:
                 t.add(("category agreement coder–model", "task category"), norm(r.get("category")) == labels[tid])
         for r in (h["tables"].get("j_arms") or []):

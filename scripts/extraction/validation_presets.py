@@ -31,7 +31,7 @@ if __package__ in (None, ""):
 from . import metalens as M  # noqa: E402
 from . import taxonomy as T  # noqa: E402
 
-VALIDATION_PRESET_VERSION = 4
+VALIDATION_PRESET_VERSION = 5          # 5 (27 Nov 2026): the judgment preset's task type column and the labels of 26 Nov
 PRESETS = {"judgment": "genai-work-judgment", "check": "genai-work-extraction-check", "routed": "genai-work-routed"}
 WORKFLOW_OF = {v: k for k, v in PRESETS.items()}
 
@@ -145,10 +145,13 @@ def table(name, label, help_, columns):
 # ------------------------------------------------------------------ (i) judgment
 def judgment_spec():
     task_label = T.option_rows("task_label", "task")
-    j_tasks = table("j_tasks", "Tasks", "the tasks the paper's participants performed, as the extraction listed them: the page tag opens the passage; confirm each and give its category",
+    # the task type first, then the label (team_notes/task_labels.md, 26 Nov 2026): a single task one label; a bundle or general work
+    # the labels of its parts, the largest first, in the category column (separated by commas); an entry that is no task no label
+    j_tasks = table("j_tasks", "Tasks", "the entries the extraction listed: the page tag opens the passage; give each its type, then its category",
                     [col("task", "Task", "text", help="the task, then what it was in one sentence (numbers masked)"),
-                     enum_col("category", "Category", task_label, "the category the core activity falls in; type the paper's own term when none fits", allow_other=True),
-                     verdict_col(["ok", "not_a_task", "split_or_merge", "unsure"], "blank or ok = a task as the paper has it; not_a_task = not a piece of work done by participants; split_or_merge = the paper has one where this lists two, or the reverse"),
+                     enum_col("task_type", "Type", T.option_rows("entry_type", "task"), "single task, bundle of tasks or general work when the participants did a piece of work; else the kind of entry it is"),
+                     enum_col("category", "Category", task_label, "a single task: the category its core activity falls in; a bundle or general work: the labels of its parts, the largest first, separated by commas; an entry that is no task: blank. Type the paper's own term when none fits", allow_other=True),
+                     verdict_col(["ok", "split_or_merge", "unsure"], "blank or ok = an entry as the paper has it; split_or_merge = the paper has one where this lists two, or the reverse"),
                      NOTE])
     j_arms = table("j_arms", "Arms", "the conditions of each task; the reference arm (marked) is the one the others are compared with",
                    [col("arm", "Arm", "text", help="the condition, then what it got; the task it belongs to when the paper has several; the reference arm is marked"),

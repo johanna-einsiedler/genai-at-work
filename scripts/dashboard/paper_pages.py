@@ -39,6 +39,21 @@ def val(x):
     return x.get("value") if isinstance(x, dict) else x
 
 
+def task_pill(r):
+    """The task's type and label for its pill (team_notes/task_labels.md, 26 Nov 2026): a single task its label (Other with the paper's
+    term), a bundle or general work the type and the labels of its parts, an entry that is no task "Not a task" and its kind."""
+    et, lb = val(r.get("entry_type")), val(r.get("task_label"))
+    comps = [c for c in (r.get("task_label_components") or []) if c]
+    if lb:
+        prop = (r.get("task_label") or {}).get("proposed") if isinstance(r.get("task_label"), dict) else None
+        return lab("task_label", lb) + (f": {prop}" if lb == "other" and prop else "")
+    if et in ("bundle", "general_work"):
+        return lab("entry_type", et) + (f": {', '.join(lab('task_label', c) for c in comps)}" if comps else "")
+    if et:
+        return f"Not a task · {lab('entry_type', et)}"
+    return ""
+
+
 def lab(field, v):
     if v in (None, "", [], "None"):
         return None
@@ -116,7 +131,7 @@ class Page:
         out = []
         for tid, t in self.tasks.items():
             r, o = rt.get(tid, {}), on.get(tid, {})
-            pills = f"<span class='pill blue'>{E(lab('task_label', val(r.get('task_label'))) or '')}</span>"
+            pills = f"<span class='pill blue'>{E(task_pill(r))}</span>"
             if val(r.get("soc_major_group")) not in (None, "", "not_applicable"):
                 pills += f" <span class='pill'>SOC {E(lab('soc_major_group', val(r.get('soc_major_group'))) or '')}</span>"
             gw = "".join(f"<li><b>{E(g['gwa_title'])}</b> <span class='mut'>{E(g['gwa_id'])} — {E(g.get('why', ''))}</span></li>" for g in o.get("gwas") or [])
@@ -393,7 +408,7 @@ class Page:
         t = self.tasks.get(tid, {})
         on = {x["task_id"]: x for x in (self.onet or {}).get("tasks") or []}.get(tid, {})
         r = {x["task_id"]: x for x in self.rec.get("tasks") or []}.get(tid, {})
-        pills = f"<span class='pill blue'>{E(lab('task_label', val(r.get('task_label'))) or '')}</span>"
+        pills = f"<span class='pill blue'>{E(task_pill(r))}</span>"
         if val(r.get("soc_major_group")) not in (None, "", "not_applicable"):
             pills += f" <span class='pill'>SOC {E(lab('soc_major_group', val(r.get('soc_major_group'))) or '')}</span>"
         gw = "".join(f"<li><b>{E(g['gwa_title'])}</b> <span class='mut'>{E(g['gwa_id'])} — {E(g.get('why', ''))}</span></li>" for g in on.get("gwas") or [])

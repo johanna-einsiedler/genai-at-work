@@ -92,19 +92,36 @@ def main() -> int:
                     f"{len(a)} distinct outcome names across {len(outs)} outcome rows, each with the outcome category (finding type) and the measure kind the extraction assigned. Grouped by category.",
                     ["outcome as named in the paper", "outcome category", "measure kind", "unit(s)", "studies", "rows"],
                     [[E(k[0] or "—"), E(lab(oopt, "outcome_finding", k[1])), E(lab(oopt, "outcome_type", k[2])), E(", ".join(sorted(v["units"]))[:60]), E(cut("; ".join(sorted(v["studies"])), 120)), str(v["n"])] for k, v in arows])
-    # (b) tasks: task_name → task_label
+    # (b) tasks: task_name → task_label; the labels of 26 Nov 2026 from the task_types sidecar where it has the task (single tasks
+    # their label, bundles and general work their own groups, entries that are no task "Not a task"), else the release's label
+    tt = json.loads((rel / "task_types.json").read_text(encoding="utf-8")) if (rel / "task_types.json").exists() else {}
+    groups = {"bundle": "Bundle of tasks", "general_work": "General work", "not_a_task": "Not a task"}
+    if tt.get("tasks"):
+        eopt["task_label"] = {**eopt.get("task_label", {}), **(tt.get("labels") or {}), **groups}
+        types = set(tt.get("task_types") or [])
+        for r in ents:
+            x = tt["tasks"].get(f"{rid_of.get(r.get('_title'))}|{r.get('task_id')}")
+            if x and x.get("entry_type"):
+                r["task_label"] = x.get("task_label") or (x["entry_type"] if x["entry_type"] in ("bundle", "general_work") else "other" if x["entry_type"] in types else "not_a_task")
+                r["_kind"] = (tt.get("entry_types") or {}).get(x["entry_type"], x["entry_type"])
+                r["_parts"] = ", ".join((tt.get("labels") or {}).get(c, c) for c in x.get("components") or [])
+    tail = {"bundle": 1, "general_work": 2, "other": 3, "not_a_task": 4}
     b = defaultdict(list)
     for i, r in enumerate(ents):
         r["_ref"] = ref("entries", i, r, ["task_name", "task_label"])
         b[str(r.get("task_label") or "")].append(r)
-    bl = sorted(b.items(), key=lambda kv: (kv[0].startswith("other"), -len(kv[1]), kv[0]))
+    bl = sorted(b.items(), key=lambda kv: (tail.get(kv[0], 3 if kv[0].startswith("other") else 0), -len(kv[1]), kv[0]))
     brows = []
     for k, rs in bl:
         for r in sorted(rs, key=lambda r: r["_study"]):
-            brows.append([E(lab(eopt, "task_label", k)), E(str(r.get("task_name") or "")), E(str(r.get("_study") or "")), E(lab(eopt, "soc_major_group", r.get("soc_major_group")))])
+            note = r.get("_parts") if k in ("bundle", "general_work") else (r.get("_kind") if k == "not_a_task" else "")
+            brows.append([E(lab(eopt, "task_label", k)), E(str(r.get("task_name") or "")), E(note or "—"), E(str(r.get("_study") or "")), E(lab(eopt, "soc_major_group", r.get("soc_major_group")))])
     sec_b = section("b · Tasks as extracted → task labels",
-                    f"{len(ents)} tasks under {len(b)} task labels. A label written as “other: …” is a term the taxonomy's list does not carry; the taxonomy update step folds such terms into the list or maps them.",
-                    ["task label", "task as named in the paper", "study", "occupation (SOC)"], brows)
+                    f"{len(ents)} entries under {len(b)} groups. Each entry is first given a task type: a single task takes one of the twelve labels "
+                    "(team_notes/task_labels.md, 26 Nov 2026); a bundle of tasks or general work lists the labels of its parts; an entry that is no "
+                    "work task (a survey or test, the AI's own output, a programme or market result, a step of another entry) is grouped as Not a task "
+                    "with its kind.",
+                    ["task label or group", "task as named in the paper", "parts or kind", "study", "occupation (SOC)"], brows)
     # (c) subgroups: string → category
     sp = ROOT / "labeling" / "taxonomy" / "subgroups.json"
     sub = json.loads(sp.read_text(encoding="utf-8")) if sp.exists() else {}
@@ -132,12 +149,13 @@ def main() -> int:
     t_cat = defaultdict(list)
     for k, rs in bl:
         for r in rs:
-            t_cat[lab(eopt, "task_label", k)].append(node(str(r.get("task_name") or "")[:70], n=1, studies=1, detail=str(r.get("_study") or ""), refs=[r["_ref"]]))
+            extra = r.get("_parts") if k in ("bundle", "general_work") else (r.get("_kind") if k == "not_a_task" else "")
+            t_cat[lab(eopt, "task_label", k)].append(node(str(r.get("task_name") or "")[:70], n=1, studies=1, detail=str(r.get("_study") or ""), refs=[r["_ref"]], **({"parts": extra} if extra else {})))
     s_cat = defaultdict(list)
     for sname, v in crows:
         s_cat[v["category"].replace("_", " ")].append(node(sname, n=int(v.get("rows") or 0), studies=len(cstud.get(sname, set())), detail=f"{v.get('kind', '')}: {v.get('note', '')}", refs=merge_refs(crefs.get(sname, []))))
     tree = {"outcomes": node("outcomes", [node(c, sorted(ch, key=lambda x: -x["studies"]), n=sum(x["n"] for x in ch), studies=len({})) for c, ch in sorted(o_cat.items(), key=lambda kv: -len(kv[1]))]),
-            "tasks": node("tasks", [node(c, ch, n=len(ch)) for c, ch in sorted(t_cat.items(), key=lambda kv: (kv[0].startswith("other"), -len(kv[1])))]),
+            "tasks": node("tasks", [node(c, ch, n=len(ch)) for c, ch in sorted(t_cat.items(), key=lambda kv: ({"Bundle of tasks": 1, "General work": 2, "Other": 3, "Not a task": 4}.get(kv[0], 3 if kv[0].lower().startswith("other") else 0), -len(kv[1])))]),
             "subgroups": node("subgroups", [node(c, sorted(ch, key=lambda x: -x["n"]), n=sum(x["n"] for x in ch)) for c, ch in sorted(s_cat.items(), key=lambda kv: (kv[0] == "other", -len(kv[1])))])}
     for t in tree.values():
         for c in t["children"]:

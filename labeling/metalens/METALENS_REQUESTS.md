@@ -239,3 +239,23 @@ runs first, then the primary outputs) hung on 529b03f6941d's supplies; since the
 - Asked: what holds the run (a lock from the hung supply request, as in §11?), and a way to resume a run that waits for uploads
   from the page — "Upload papers with results" always starts a new run, which would leave this one waiting.
 - The project is read only from here until the run answers again; nothing was deleted or cancelled.
+
+## 14. The task labels of 26 Nov 2026 and the task type — contract v21 (27 Nov 2026)
+
+The team replaced the 18 task labels with 12 and put a task type before the label (`team_notes/task_labels.md`). The
+extraction pipeline carries them (`scripts/extraction/taxonomy.py`: `TASK_LABELS`, `ENTRY_TYPES`); all 237 entries of the 122
+extracted papers were relabelled on 27 Nov 2026 (gemini-4-neon) and the records annotated. The contract on the Metalens side
+still has the old 18 labels and no type.
+
+- **Contract v21:** `labeling/metalens_preset/genai-work-extraction.v21.proposed.json` is v20 with three task fields changed,
+  validated by `paperlens.preset_spec` (0 errors; schema `genai-work-extraction@49370b9c`): `entry_type` (enum, nine codes:
+  `single_task`, `bundle`, `general_work`, then six kinds of entry that are no task), `task_label` (the 12 codes, `other` through
+  `allow_other`; a label only for a single task), `task_label_components` (multi, the labels of a bundle's or general work's
+  parts, the largest first, at most three). Stages that listed `task_label` list the three together. Asked: bundle it as
+  `paperlens/presets/genai-work-extraction.json` v21, so that `metalens.py --preset` copies it here.
+- **The chain** (`paperlens/chains/genai_work/`): its `taxonomy.json` with the new options; the task-label step as
+  `scripts/extraction/task_label.py` (prompt 943335941d: the type first, then one label or the parts; two runs, a third on
+  disagreement). The old codes map to the new ones in `taxonomy.RETIRED` (the entries of a mixed-work label are decided again).
+- **Datasets:** a coder dataset on v20 keeps the old labels; a new schema means new datasets for the next validation round.
+- The project's own presets built from the taxonomy (the evidence, labels and values variants, and the judgment preset v5 with a
+  task-type column) carry the new fields already.
