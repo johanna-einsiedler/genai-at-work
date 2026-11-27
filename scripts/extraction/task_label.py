@@ -127,11 +127,11 @@ def label_paper(rid, client, model, store, usage, out_dir=None, write=True):
         runs = {}
         for r in ("r1", "r2"):
             key = f"task:{tid}:run={r}"
-            runs[r] = cached_call(cache, client, key, prompt(), card, SCHEMA, model=model, max_tokens=8000)
+            runs[r] = cached_call(cache, client, key, prompt(), card, SCHEMA, model=model, max_tokens=20000)
             _usage(cache, key, usage)
         if key_of(runs["r1"]) != key_of(runs["r2"]):
             key = f"task:{tid}:run=r3"
-            runs["r3"] = cached_call(cache, client, key, prompt(), card, SCHEMA, model=model, max_tokens=8000)
+            runs["r3"] = cached_call(cache, client, key, prompt(), card, SCHEMA, model=model, max_tokens=20000)
             _usage(cache, key, usage)
         top, n = Counter(key_of(a) for a in runs.values()).most_common(1)[0]
         if n >= 2:

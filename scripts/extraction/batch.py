@@ -53,6 +53,24 @@ def now():
     return time.strftime("%Y-%m-%dT%H:%M:%S")
 
 
+def typed_schema(js):
+    """The JSON schema as the API's typed Schema. In batch jobs gemini-4-neon ignored a nested `response_json_schema` (an array of
+    objects came back as an empty list, every time; live calls with the same request were fine), while the typed
+    `response_schema` holds (diagnostic batches of 27 Nov 2026), so batch requests carry the typed form."""
+    from google.genai import types
+    t = js.get("type")
+    kw = {"type": str(t).upper()} if t else {}
+    if js.get("properties"):
+        kw["properties"] = {k: typed_schema(v) for k, v in js["properties"].items()}
+        kw["property_ordering"] = list(js["properties"])
+    if js.get("items"):
+        kw["items"] = typed_schema(js["items"])
+    for k in ("required", "enum", "description"):
+        if js.get(k):
+            kw[k] = js[k]
+    return types.Schema(**kw)
+
+
 def submit(collector, model, name, thinking_budget=None):
     """One batch job for the collected requests; the manifest written under labeling/llm/batches/."""
     if not collector.requests:
@@ -64,7 +82,7 @@ def submit(collector, model, name, thinking_budget=None):
         raise SystemExit(f"batch {name} exists ({mf}); pick another name")
     reqs = []
     for r in collector.requests:
-        cfg = {"system_instruction": r["system"], "response_mime_type": "application/json", "response_json_schema": r["schema"],
+        cfg = {"system_instruction": r["system"], "response_mime_type": "application/json", "response_schema": typed_schema(r["schema"]),
                "max_output_tokens": r["max_tokens"]}
         if thinking_budget is not None:
             cfg["thinking_config"] = {"thinking_budget": thinking_budget}
@@ -73,7 +91,10 @@ def submit(collector, model, name, thinking_budget=None):
     client = make_client()                          # kept in scope: a temporary client is closed before the request returns
     job = client.batches.create(model=model, src=reqs, config={"display_name": name})
     manifest = {"name": name, "job": job.name, "model": model, "thinking_budget": thinking_budget, "submitted_at": now(),
-                "state": str(job.state), "requests": [{"cache": r["cache"], "key": r["key"]} for r in collector.requests]}
+                "state": str(job.state), "requests": [{"cache": r["cache"], "key": r["key"],
+                                                       "items_are_objects": {k: True for k, v in (r["schema"].get("properties") or {}).items()
+                                                                             if v.get("type") == "array" and (v.get("items") or {}).get("type") == "object"}}
+                                                      for r in collector.requests]}
     mf.write_text(json.dumps(manifest, indent=1), encoding="utf-8")
     print(f"batch {name}: {len(reqs)} requests ({size / 1e6:.1f} MB of text) on {model} -> {job.name} ({job.state}); manifest {mf.relative_to(ROOT)}")
     return manifest
@@ -123,6 +144,9 @@ def collect(name):
         u = usage_of(resp.response)
         for k in usage:
             usage[k] += u[k]
+        bad = [k for k, v in ans.items() if isinstance(v, list) and v and r.get("items_are_objects", {}).get(k) and not all(isinstance(x, dict) for x in v)] if isinstance(ans, dict) else ["not an object"]
+        if bad or (isinstance(ans, dict) and any(isinstance(v, list) and not v for k, v in ans.items() if r.get("items_are_objects", {}).get(k))):
+            errors.append((r["key"], f"malformed: {bad or 'empty list'}")); continue
         cache.put(r["key"], {"key": r["key"], "answer": ans, "usage": u, "model": m["model"], "short": False, "at": now(), "batch": name})
         ok += 1
     m["collected_at"] = now(); m["state"] = state; m["errors"] = errors; m["usage"] = usage

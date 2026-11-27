@@ -107,8 +107,8 @@ def load_cards(a):
     """The judge's and the fit's cards: the neutral cards of --ids (minus --skip) with --neutral, else the record cards."""
     if not getattr(a, "neutral", False):
         return cards()
-    rids = [l.strip() for l in Path(a.ids).read_text().splitlines() if l.strip() and not l.startswith("#")]
-    skip = set(l.strip() for l in Path(a.skip).read_text().splitlines() if l.strip() and not l.startswith("#")) if a.skip else set()
+    rids = [l.split("#")[0].strip() for l in Path(a.ids).read_text().splitlines() if l.split("#")[0].strip()]
+    skip = set(l.split("#")[0].strip() for l in Path(a.skip).read_text().splitlines() if l.split("#")[0].strip()) if a.skip else set()   # "rid:T2  # a comment"
     return neutral_cards(rids, skip)
 
 
@@ -171,7 +171,7 @@ def judge(a):
     def one(batch):
         user = "\n\n".join(f"## pair {pid}\n\n### Card A\n{card_text(by[i])}\n\n### Card B\n{card_text(by[j])}" for pid, i, j in batch)
         key = "pairs:" + hashlib.sha256((system + user).encode()).hexdigest()[:12]
-        ans = cached_call(cache, client, key, system, user, schema, model=a.model, max_tokens=6000)
+        ans = cached_call(cache, client, key, system, user, schema, model=a.model, max_tokens=24000)
         u = (cache.get(key) or {}).get("usage") or {}
         return batch, ans, u
 
@@ -228,6 +228,13 @@ def fit(a):
     od = out_dir(a)
     J = json.loads((od / "judgments.json").read_text(encoding="utf-8"))
     pairs, res = J["pairs"], J["judgments"]
+    known = set(by)
+    dropped = sum(1 for i, j in pairs if i not in known or j not in known)
+    if dropped:
+        keep = {k for k, (i, j) in enumerate(pairs) if i in known and j in known}
+        res = {pid: v for pid, v in res.items() if int(pid.lstrip("p").rstrip("r")) in keep}
+        pairs = [p if k in keep else [None, None] for k, p in enumerate(pairs)]
+        print(f"{dropped} judged pairs involve cards outside the card set and are left out of the fit")
     scores, agree = {}, {}
     for code, _, title in DIMS:
         comps = []; ag = [0, 0]
