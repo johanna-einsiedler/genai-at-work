@@ -33,3 +33,30 @@ prediction and classification tasks, short writing): the model rarely separates 
 means little. Goal and path is spread evenly. The dimensions correlate (Spearman 0.65 for K–G to 0.87 for G–I). The 26
 tasks of the 20-paper trial keep their order (Spearman 0.99 between the two runs' mean positions). Not yet checked
 against human judgments.
+
+## Audit (27 Nov 2026)
+
+`audit.py OUT_DIR` (writes `cx_overview.json`, the data behind `binary_neon_20261127/overview/`). What it checks and found:
+
+- Position: among decisive answers the first-shown card wins 49.2% (K), 47.7% (G), 49.4% (I), 48.2% (R). No first-position
+  preference; on G the second card wins slightly more often (p = 0.01), cancelled by judging both orders.
+- Order: the two orders agree on 95 / 89 / 91 / 91% of 2,058 pairs; outright reversals (A in one order, B in the other) are
+  2, 19, 10 and 6 pairs, the rest "same" against a call. Agreement rises with the fitted gap: 73–89% in the closest third of
+  pairs, 100% in the widest third.
+- Transitivity: no cycle among the 1,174 to 1,802 triads with all three pairs decided, on any dimension; the fitted positions
+  reproduce 98.7–99.6% of decisive answers. The judge applies one stable ordering, so the standard errors measure which pairs
+  were drawn, not whether a person would agree.
+- Stability: forward-order-only against reversed-order-only rankings, Spearman 0.99; over 60 bootstrap resamples of the pairs
+  the rank moves by 3.7 ranks (SD) in the top 38 and 5.3 in the bottom 50, the median 90% interval spans 12 ranks.
+- Length: position against the card's word count, Spearman 0.01; the longer card of a pair wins 49.0% of decisive judgments
+  against 48.9% predicted by the positions. Against the number of verified passages (2 to 8): 0.23.
+- Dimensions: Spearman 0.62 (K–G) to 0.87 (G–I) between dimensions, 0.88–0.93 of each with the mean. The floor, read as tasks
+  within one standard error of the lowest position: K 41, R 26, G 4, I 4 (I 35 within two) — sharper than the paragraph above.
+- Within a paper tasks are never compared directly; within-paper variance is 30% of the total.
+- Labels: median rank programming 17, general work 38, analytical problem solving 61, writing & editing 105, thinking
+  creatively 119.
+
+Caveats: (1) the 14 general-work entries (whole jobs) take ranks 1 to 66, median 38, 11 of them complex by the binary rule;
+across entry types the ranking mostly measures breadth. (2) Clinical reasoning and documentation tasks score about +3.3 on K
+and +1.3 elsewhere: the mean ranks them 21–30, the three-of-four rule calls them not complex. (3) Two tasks share a name within
+Cui et al. (2026) (two firms, ranks 2 and 4) and within Dong et al. (2025) (the same task in two samples, ranks 114 and 131).
