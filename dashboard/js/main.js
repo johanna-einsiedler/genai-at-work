@@ -35,7 +35,8 @@ async function main() {
     const keep = new Set(rows.filter((d) => d.role !== "reference").map((d) => d.title));
     return { ...model, rows, papers: model.papers.filter((p) => keep.has(p.title)) };
   };
-  const tipsOv = createTips({ release, panel: "#ov-panel" }), tipsFx = createTips({ release, panel: "#fx-panel" }), tipsSub = createTips({ release, panel: "#sub-panel" });
+  const tipsOv = createTips({ release, panel: "#ov-panel" }), tipsFx = createTips({ release, panel: "#fx-panel" }), tipsSub = createTips({ release, panel: "#sub-panel" }),
+    tipsTime = createTips({ release, panel: "#time-panel" });
   const controls = $("#fx-controls");
   // which estimates (the subgroup-and-robustness option is gone, the user, 25 Nov 2026), and, set apart, the comparison of two groups
   controls.innerHTML = `<div class="ctlrow"><span class="ctllab">Estimates</span><div class="controls"><button class="seg on" data-mode="main">headline estimate (one per outcome kind, task and arm pair)</button><button class="seg" data-mode="estimates">all main-specification estimates</button></div></div>`;
@@ -120,7 +121,7 @@ async function main() {
     // benefits read the headline estimates and carry their own controls
     const own = { mode: "main", taskLabel: state.taskLabel };
     fig("#fx-pct", (el) => drawEffects({ pct: el, g: null }, core, { tips: tipsFx, tables, colour, classLabel, state: own }));
-    fig("#fx-time", (el) => drawOverTime(el, core, { tips: tipsFx, tables, classLabel, labelOf, split: null, state: own }));
+    fig("#fx-time", (el) => drawOverTime(el, core, { tips: tipsTime, tables, classLabel, labelOf, split: null, state: own }));
     fig("#sub", (el) => drawSubgroups(el, core, { tips: tipsSub, tables, colour, state: own, subgroups }));
     tidyAbout();
   }

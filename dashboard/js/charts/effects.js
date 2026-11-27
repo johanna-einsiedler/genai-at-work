@@ -101,7 +101,8 @@ export function drawEffects(roots, model, opts) {
     rs = rs.filter((d) => top5Set.has(rawKey(d)));
 
     if (panel === "pct" && state.mode === "main" && rs.length <= 160)
-      drawForest(root, rs, { yKey, yLabel, colour, tips, tables, title, caption: "One row per main estimate, grouped by the kind of outcome and, within it, by study (the shaded bands; the study's name on hover); the line is the confidence interval where the paper reports one. " + caption, axisTitle });
+      drawForest(root, rs, { yKey, yLabel, colour, tips, tables, title, taskTypeLabel: classLabelTask, axisTitle,
+        caption: "Grouped by the kind of outcome. Within a kind, one line per study and task type: a study with several headline estimates for the same task type and kind of outcome has several dots on its line, joined by a grey bar, and the right column gives their range and number. The thin line through a dot is the confidence interval where the paper reports one; the shaded bands mark the studies. " + caption });
     else drawPanel(root, rs, panel, { yKey, yLabel, colour, tips, tables, title, caption, axisTitle });
     const items = colour.keys.map((k) => ({ label: k === "other" ? "other" : (classLabelTask(k) || k), colour: colour.of(k), round: true }));
     if (state.mode !== "main") items.push({ label: "the papers' main specification (large) · supporting, robustness or subgroup (small)", colour: "var(--grey)", round: true });
@@ -112,7 +113,7 @@ export function drawEffects(roots, model, opts) {
       const rid = ridOf(model);
       findings(root, `The AI arm did better in <b>${rs.filter((d) => d.pct.v > 0).length} of the ${rs.length}</b> ${short} on the percent scale, from ${new Set(rs.map((d) => d.study)).size} studies.`
         + (byKind.length ? ` By kind of outcome, the median change is ${andList(byKind)}.` : "")
-        + " These are medians of the estimates as the papers report them, not pooled effects; the pooled estimates follow below.",
+        + " These are medians of the estimates as the papers report them, not pooled effects; the pooled estimates are in the figure above.",
       { key: "effects.percent", data: {
         mode: state.mode, what: short, estimates: rs.length, studies: new Set(rs.map((d) => d.study)).size, favour_ai: rs.filter((d) => d.pct.v > 0).length,
         by_kind: namedKinds.map(([k, ds]) => ({ kind: k, label: classLabel(k), estimates: ds.length, studies: new Set(ds.map((d) => d.study)).size, median_pct: round1(median(ds.map((d) => d.pct.v))), favour_ai: ds.filter((d) => d.pct.v > 0).length })),

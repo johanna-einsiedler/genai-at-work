@@ -88,6 +88,8 @@ export const rowOut = (d, rid) => ({ id: estId(d, rid), rid, study: d.study, tas
   measure: d.measure, unit: d.unit || null, subgroup: d.subgroup || null, horizon: d.horizon || null, role: d.role,
   pct: d.pct ? round1(d.pct.v) : null, lo: d.pct ? round1(d.pct.lo) : null, hi: d.pct ? round1(d.pct.hi) : null, p: d.p || null, how: d.pct ? d.pct.how : null });
 // "a, b and c"; a label lower-cased for running text unless it starts with an acronym ("AI review")
+// acronyms keep their capitals in labels made from codes: "online_rct" reads "Online RCT" (the user, 27 Nov 2026)
+export const acronyms = (s) => String(s ?? "").replace(/\brcts?\b/gi, (m) => m.toUpperCase().replace(/S$/, "s")).replace(/\b(ai|llm|llms)\b/gi, (m) => m.toUpperCase().replace(/S$/, "s"));
 export const lc = (s) => { s = String(s ?? ""); return /^[A-Z][a-z]/.test(s) ? s[0].toLowerCase() + s.slice(1) : s; };
 export const andList = (xs) => (xs.length <= 1 ? xs.join("") : `${xs.slice(0, -1).join(", ")} and ${xs[xs.length - 1]}`);
 export const median = (xs) => { const v = xs.filter((x) => x != null && Number.isFinite(x)).sort((a, b) => a - b); if (!v.length) return null; const m = v.length >> 1; return v.length % 2 ? v[m] : (v[m - 1] + v[m]) / 2; };
@@ -100,6 +102,25 @@ export function armLabel(a) {
   if (!a) return "?";
   const id = a.get("arm_id"), lab = a.get("arm_label");
   return lab ? `${id} · ${lab}` : String(id);
+}
+
+// the two groups an estimate compares, each with what it got and its size (the user, 27 Nov 2026): the first-named arm against the
+// reference arm; a before-and-after comparison without a reference arm is the same people before they had the AI
+const clip = (s, n) => { s = String(s || "").replace(/\s+/g, " ").trim(); return s.length > n ? s.slice(0, n - 1).replace(/\s+\S*$/, "") + "…" : s; };
+function armText(a) {
+  const id = a.get("arm_id"), lab = a.get("arm_label"), what = a.get("arm_description"), n = a.get("n_arm");
+  const head = lab ? (/\([^)]*\)\s*$/.test(String(lab)) ? String(lab) : `${lab} (${id})`) : String(id || "");   // a label with its own code in brackets keeps it alone
+  const body = what && (!lab || String(what).trim().toLowerCase() !== String(lab).trim().toLowerCase()) ? `: ${clip(what, 170)}` : "";
+  return `${head}${body}${Number.isFinite(+n) && +n > 0 ? ` · n = ${n}` : ""}`;
+}
+export function compareArms(d) {
+  if (!d.arm && !d.vs) return undefined;
+  const out = [];
+  if (d.arm) out.push({ side: "This group", text: armText(d.arm) });
+  if (d.vs) out.push({ side: "Compared with", text: armText(d.vs) });
+  else if (d.contrast === "pre_vs_post") out.push({ side: "Compared with", text: "the same people before they had the AI" });
+  else out.push({ side: "Compared with", text: "a reference the paper does not name as an arm" });
+  return out;
 }
 
 export function summarizeList(items, max = 6) {
@@ -132,7 +153,8 @@ export function describeEstimate(d, panel, tables, opts = {}) {
   if (opts.extraNote) noteParts.push(opts.extraNote);
   return {
     title: `${d.study} · ${d.taskName || d.task}`,
-    subtitle: `${d.measure}${d.unit ? ` (${d.unit})` : ""} — ${armLabel(d.arm)} vs ${armLabel(d.vs)}${d.subgroup ? ` · ${d.subgroup}` : ""}${d.horizon ? ` · ${d.horizon}` : ""}`,
+    subtitle: `${d.measure}${d.unit ? ` (${d.unit})` : ""}${d.subgroup ? ` · ${d.subgroup}` : ""}${d.horizon ? ` · ${d.horizon}` : ""}`,
+    compare: compareArms(d),
     note: noteParts.length ? noteParts.join("\n") : undefined,
     detail: `${d.role} estimate${where}`,
     formula: x ? `${x.how}${x.flipped ? "; sign flipped so that positive = AI arm better (lower is better for this outcome)" : ""}` : undefined,

@@ -1,7 +1,7 @@
 // coverage.js — what the evidence covers: a task × AI-role matrix (two circles per cell: tasks with a main
 // estimate there, and studies) and two bar charts over the arms whose bars filter the page. Free terms
 // (values the taxonomy's option lists do not carry, written "other: …") fold into one "other" row or column.
-import { svgIn, widthOf, block, legend, describeCount, summarizeList, esc, findings, andList, lc, ridOf } from "./shared.js";
+import { acronyms, svgIn, widthOf, block, legend, describeCount, summarizeList, esc, findings, andList, lc, ridOf } from "./shared.js";
 import { code } from "../derive.js";
 
 const d3 = window.d3;
@@ -19,7 +19,7 @@ export const FIELDS = {
   is_agentic: { label: "Agentic AI", of: (d) => (d.arm ? (fv(d.arm.get("is_agentic")) === true ? "agentic" : "not agentic") : ""), name: (v) => v },
 };
 const fv = (x) => (x && typeof x === "object" && "value" in x ? x.value : x);
-const pretty = (v) => String(v || "").replace(/^other:\s*/, "other: ").replace(/_/g, " ").replace(/^\w/, (c) => c.toUpperCase());
+const pretty = (v) => acronyms(String(v || "").replace(/^other:\s*/, "other: ").replace(/_/g, " ").replace(/^\w/, (c) => c.toUpperCase()));
 
 let matrixExpanded = false;
 

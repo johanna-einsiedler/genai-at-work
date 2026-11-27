@@ -185,7 +185,8 @@ export function drawRadial(root, model, opts) {
       : `${kindLabel} against the reference arm, in percent, in the better direction (right of 0% = the AI arm did better). The bar is the task type's median over its headline estimates; large dots are headline estimates.`))
     + (isAll && byStudy ? " Counted once per study and task type: better when every tested estimate is significantly better, worse when every one is significantly worse, otherwise no clear or mixed effect." : "");
 
-  const body = block(root, `${kindLabel}, by task type`, caption);
+  const body = block(root, isAll ? `Number of ${byStudy ? "studies" : "estimates"} finding a positive or negative effect` : `${kindLabel}, by task type`, caption);
+  if (isAll) { const h3 = root.querySelector(":scope > h3"); if (h3) h3.insertAdjacentHTML("beforeend", `<span class="h3sub"> · ${esc(kindLabel)}, by task type</span>`); }
 
   // two labelled rows, set apart (the user, 25 Nov 2026): which outcome (the five kinds with the most studies; no "other outcomes"),
   // then which studies and how they are counted (no concentric plot)

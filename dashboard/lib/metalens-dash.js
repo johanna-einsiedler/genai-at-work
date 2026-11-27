@@ -135,6 +135,7 @@ export function createTips({ release, panel }) {
       : "";
     return `<div class="ml-vals">${(desc.values || []).map((v) => `<span class="ml-val"><span class="ml-slot">${esc(v.label)}</span> ${esc(v.text ?? fmt(v.value))}</span>`).join("")}</div>`
       + `<div class="ml-title">${esc(desc.title || "")}</div>${desc.subtitle ? `<div class="ml-sub">${esc(desc.subtitle)}</div>` : ""}`
+      + (desc.compare && desc.compare.length ? `<div class="ml-cmp">${desc.compare.map((c) => `<div><span class="ml-slot">${esc(c.side)}</span> ${esc(c.text)}</div>`).join("")}</div>` : "")
       + (desc.note ? `<div class="ml-note" style="margin-top:6px">${esc(desc.note)}</div>` : "")
       + (desc.status ? `<div class="ml-meta" style="margin-top:6px"><span class="ml-pill ml-${esc(desc.status)}">${esc(STATUS[desc.status] || desc.status)}</span>${desc.detail ? ` · ${esc(desc.detail)}` : ""}</div>` : desc.detail ? `<div class="ml-meta" style="margin-top:6px">${esc(desc.detail)}</div>` : "")
       + auditHtml

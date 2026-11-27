@@ -1,6 +1,7 @@
 // load.js — the release, its tables, the sidecar and the derived model, for every page of the site.
 import { loadRelease } from "../lib/metalens-dash.js";
 import { buildModel, counts, labelFor, code } from "./derive.js";
+import { acronyms } from "./charts/shared.js";
 
 const FULL = /^(|full sample|all|overall|pooled|whole sample|entire sample|all participants|total)$/i;
 
@@ -52,7 +53,7 @@ export async function loadAll() {
     const y = fv(s, "period_start_year"), mo = fv(s, "period_start_month");
     p.ran = Number.isInteger(y) && y > 1900 ? (Number.isInteger(mo) && mo >= 1 && mo <= 12 ? `${y}-${String(mo).padStart(2, "0")}` : `${y}`) : null;
   }
-  const pretty = (s) => { s = String(s).replace(/^productivity_effect\s+/i, "Productivity: ").replace(/_/g, " "); return s.charAt(0).toUpperCase() + s.slice(1); };
+  const pretty = (s) => { s = String(s).replace(/^productivity_effect\s+/i, "Productivity: ").replace(/_/g, " "); return acronyms(s.charAt(0).toUpperCase() + s.slice(1)); };
   const labelOf = (table, column, value, sc) => {
     if (table) return pretty(labelFor(table, column, value));
     const lab = sc && sc.labels && sc.labels[column] && sc.labels[column].options && sc.labels[column].options[code(value)];
