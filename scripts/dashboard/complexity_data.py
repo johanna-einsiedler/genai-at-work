@@ -20,6 +20,15 @@ from ..extraction.task_card import OUT as CARDS  # noqa: E402
 from ..paths import ROOT  # noqa: E402
 
 
+# one line per dimension for the page's summary (the user, 27 Nov 2026); the full rubric text stays in the fold
+SHORT = {
+    "K": "the task needs specialised knowledge, beyond what a first-year university student brings",
+    "G": "the way to a good result is hard to see, and a wrong route makes the task fail",
+    "I": "the task combines different kinds of work, and an early mistake is hard to spot and costly to undo",
+    "R": "the task needs much more than what is handed to the person: large materials to work through, special tools or context-specific knowledge",
+}
+
+
 def build(run):
     d = PAIRWISE / run
     rows = list(csv.DictReader((d / "ranking.csv").open(encoding="utf-8")))
@@ -42,7 +51,7 @@ def build(run):
     med = lambda xs: sorted(xs)[len(xs) // 2]
     obj = {"note": f"task complexity from pairwise judgments (labeling/complexity/pairwise/{run}/); outside the release",
            "run": run, "model": "gemini-4-neon", "judged_at": "2026-11-27",
-           "dims": [{"code": code, "title": rub[code]["title"], "more": rub[code]["more"], "less": rub[code]["less"],
+           "dims": [{"code": code, "title": rub[code]["title"], "short": SHORT[code], "more": rub[code]["more"], "less": rub[code]["less"],
                      "comparisons": int(scores[code]["judgments"]), "position_agreement": round(scores[code]["position_agreement"], 3),
                      "median_se": round(med([t[f"{code}_se"] for t in tasks]), 3)} for code, _, _ in DIMS],
            "papers": len({t["rid"] for t in tasks}), "tasks": tasks}

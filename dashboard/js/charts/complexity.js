@@ -38,23 +38,26 @@ function describeTask(t, cx, labelName) {
   };
 }
 
-// (a) the four dimensions
+// (a) the four dimensions: one paragraph and a line per dimension, the full rubric and the method in a fold (the user, 27 Nov 2026)
 function drawDefs(root, cx) {
   root.innerHTML = "";
   const h = document.createElement("h3"); h.textContent = "The four dimensions"; root.appendChild(h);
   const intro = document.createElement("p"); intro.className = "cx-intro";
-  intro.innerHTML = `Each task's card says what was done, by whom, and quotes the passages of the paper a reader needs; it carries nothing of a model's reading. `
-    + `A model (${esc(cx.model)}) was shown two cards of different studies at a time and said, for each dimension, which task is the more complex one or that they are the same; `
-    + `every pair was judged in both orders, each task against about 16 others. A Bradley–Terry model turns the judgments into a <b>position</b> per task and dimension: `
-    + `0 is the centre of the ${cx.tasks.length} tasks, and a task one unit higher than another is judged the more complex one in about three comparisons out of four. `
-    + `These are the model's judgments; they have not yet been checked against people's.`;
+  intro.innerHTML = `Each task is placed on four dimensions of complexity, by a model comparing tasks two at a time. A task's <b>position</b> on a dimension says how much more or less complex it is than the other ${cx.tasks.length} tasks: 0 is the centre, and a task one unit higher is judged the more complex one in about three comparisons out of four. A task is more complex when:`;
   root.appendChild(intro);
-  const grid = document.createElement("div"); grid.className = "cx-defs";
+  const short = { K: "the task needs specialised knowledge, beyond what a first-year university student brings", G: "the way to a good result is hard to see, and a wrong route makes the task fail",
+    I: "the task combines different kinds of work, and an early mistake is hard to spot and costly to undo", R: "the task needs much more than what is handed to the person: large materials to work through, special tools or context-specific knowledge" };
+  const ul = document.createElement("ul"); ul.className = "cx-short";
+  ul.innerHTML = cx.dims.map((d) => `<li><b>${esc(d.title)}</b>: ${esc(d.short || short[d.code] || "")}.</li>`).join("");
+  root.appendChild(ul);
+  const det = document.createElement("details"); det.className = "about cx-full";
   const tidy = (s) => { s = String(s || "").replace(/\*([^*]+)\*/g, "$1").trim(); return s.charAt(0).toUpperCase() + s.slice(1); };
-  grid.innerHTML = cx.dims.map((d) => `<div class="cx-def"><h4>${esc(d.title)}</h4>`
-    + `<p><span class="cx-k">More complex</span>${esc(tidy(d.more))}</p><p><span class="cx-k">Less complex</span>${esc(tidy(d.less))}</p>`
-    + `<p class="cx-stat">${d3.format(",")(d.comparisons)} comparisons · ${Math.round(100 * d.position_agreement)}% of pairs judged alike in both orders · median standard error ${d.median_se.toFixed(2)}</p></div>`).join("");
-  root.appendChild(grid);
+  det.innerHTML = `<summary>The full definitions and how the positions were made</summary>`
+    + `<p>Each task's card says what was done, by whom, and quotes the passages of the paper a reader needs; it carries nothing of a model's reading. A model (${esc(cx.model)}) was shown two cards of different studies at a time and said, for each dimension, which task is the more complex one or that they are the same; every pair was judged in both orders, each task against about 16 others. A Bradley–Terry model turns the judgments into a position per task and dimension, with a standard error. These are the model's judgments; they have not yet been checked against people's.</p>`
+    + `<div class="cx-defs">` + cx.dims.map((d) => `<div class="cx-def"><h4>${esc(d.title)}</h4>`
+      + `<p><span class="cx-k">More complex</span>${esc(tidy(d.more))}</p><p><span class="cx-k">Less complex</span>${esc(tidy(d.less))}</p>`
+      + `<p class="cx-stat">${d3.format(",")(d.comparisons)} comparisons · ${Math.round(100 * d.position_agreement)}% of pairs judged alike in both orders · median standard error ${d.median_se.toFixed(2)}</p></div>`).join("") + `</div>`;
+  root.appendChild(det);
 }
 
 // (b) the spread on each dimension
