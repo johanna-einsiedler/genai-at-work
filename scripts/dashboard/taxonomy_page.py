@@ -105,7 +105,7 @@ def main() -> int:
                 r["task_label"] = x.get("task_label") or (x["entry_type"] if x["entry_type"] in ("bundle", "general_work") else "other" if x["entry_type"] in types else "not_a_task")
                 r["_kind"] = (tt.get("entry_types") or {}).get(x["entry_type"], x["entry_type"])
                 r["_parts"] = ", ".join((tt.get("labels") or {}).get(c, c) for c in x.get("components") or [])
-                r["_what"] = x.get("description") or ""; r["_why"] = x.get("reason") or ""
+                r["_what"] = x.get("description") or ""; r["_why"] = x.get("reason") or ""; r["_quotes"] = x.get("quotes") or []
     tail = {"bundle": 1, "general_work": 2, "other": 3, "not_a_task": 4}
     b = defaultdict(list)
     for i, r in enumerate(ents):
@@ -120,7 +120,7 @@ def main() -> int:
     sec_b = section("b · Tasks as extracted → task labels",
                     f"{len(ents)} entries under {len(b)} groups. The label rests on the task's card (what people did, who did it, the paper's sentence, "
                     "what was measured, the task's complexity notes and the paper's other entries), not on the one passage shown; the tree's tooltip gives "
-                    "the description and the model's reason. Each entry is first given a task type: a single task takes one of the twelve labels "
+                    "the description, the model's reason and every passage the task carries. Each entry is first given a task type: a single task takes one of the twelve labels "
                     "(team_notes/task_labels.md, 26 Nov 2026); a bundle of tasks or general work lists the labels of its parts; an entry that is no "
                     "work task (a survey or test, the AI's own output, a programme or market result, a step of another entry) is grouped as Not a task "
                     "with its kind.",
@@ -153,7 +153,8 @@ def main() -> int:
     for k, rs in bl:
         for r in rs:
             extra = r.get("_parts") if k in ("bundle", "general_work") else (r.get("_kind") if k == "not_a_task" else "")
-            t_cat[lab(eopt, "task_label", k)].append(node(str(r.get("task_name") or "")[:70], n=1, studies=1, detail=str(r.get("_study") or ""), refs=[r["_ref"]],
+            qs = [{"rid": r["_ref"]["rid"], "study": r["_ref"]["study"], "quote": q["text"], "page": q.get("page"), "for": ", ".join(q.get("for") or [])} for q in r.get("_quotes") or []]
+            t_cat[lab(eopt, "task_label", k)].append(node(str(r.get("task_name") or "")[:70], n=1, studies=1, detail=str(r.get("_study") or ""), refs=qs or [r["_ref"]],
                                                            **({"parts": extra} if extra else {}), **({"what": r["_what"]} if r.get("_what") else {}), **({"why": r["_why"]} if r.get("_why") else {})))
     s_cat = defaultdict(list)
     for sname, v in crows:

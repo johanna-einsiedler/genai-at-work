@@ -21,9 +21,41 @@ if __package__ in (None, ""):
 
 from ..extraction import taxonomy as T  # noqa: E402
 from ..extraction import task_label as L  # noqa: E402
+from ..extraction.task_card import OUT as CARDS  # noqa: E402
 from ..paths import ROOT  # noqa: E402
 
 SPLIT = ROOT / "labeling" / "split"
+
+
+def _v(x):
+    return x.get("value") if isinstance(x, dict) else x
+
+
+QUOTE_FIELDS = ("task_label", "knowledge_education", "goal_path_specification", "interdependence", "resources_context", "soc_major_group", "task_structure", "task_embodiment")
+
+
+def quotes_of(es_task, rec_task, card):
+    """Every passage the task carries, each with what it was read for: the estimands pass's sentence for the task, the design
+    pass's quote behind each task field, the neutral card's verified passages. The same passage once, with its uses joined."""
+    out, seen = [], {}
+    def add(text, page, use):
+        text = " ".join(str(text or "").split())
+        if not text:
+            return
+        k = text.lower()[:160]
+        if k in seen:
+            if use not in seen[k]["for"]:
+                seen[k]["for"].append(use)
+            return
+        seen[k] = {"text": text, "page": page, "for": [use]}; out.append(seen[k])
+    add(es_task.get("quote"), es_task.get("page"), "the task, as the estimands pass read it")
+    for f in QUOTE_FIELDS:
+        c = rec_task.get(f)
+        if isinstance(c, dict) and c.get("quote"):
+            add(c["quote"], c.get("page"), T.field(f, "task")["label"].replace(" (evidence)", "").lower())
+    for p in card.get("passages") or []:
+        add(p.get("text"), p.get("page"), "the neutral card")
+    return out
 
 
 def build(src=None):
@@ -40,13 +72,18 @@ def build(src=None):
             pending.append(rid); continue
         ef = SPLIT / rid / "estimands.json"
         desc = {t["task_id"]: t for t in (json.loads(ef.read_text(encoding="utf-8")).get("tasks") or [])} if ef.exists() else {}
+        rf = SPLIT / rid / "record.json"
+        rtasks = {_v(t.get("task_id")): t for t in (json.loads(rf.read_text(encoding="utf-8")).get("record") or {}).get("tasks") or []} if rf.exists() else {}
+        cf = CARDS / f"{rid}.json"
+        ccards = {c["task_id"]: c for c in (json.loads(cf.read_text(encoding="utf-8")).get("cards") or [])} if cf.exists() else {}
         for tid, r in d["tasks"].items():
             # the reason of a run that gave the adopted answer (the card, not one quote, decides the label)
             key = (r.get("entry_type"), r.get("adopted"))
             why = next((a.get("reason") for a in (r.get("runs") or {}).values() if (a.get("entry_type"), (a.get("task_label") or "").strip() or None) == key), "")
             tasks[f"{rid}|{tid}"] = {"entry_type": r.get("entry_type"), "task_label": r.get("adopted"), "components": r.get("components") or [],
                                      "proposed": r.get("proposed") or "", "settled_by": r.get("settled_by"), "reason": why or "",
-                                     "description": (desc.get(tid) or {}).get("description") or "", "sample": (desc.get(tid) or {}).get("sample") or ""}
+                                     "description": (desc.get(tid) or {}).get("description") or "", "sample": (desc.get(tid) or {}).get("sample") or "",
+                                     "quotes": quotes_of(desc.get(tid) or {}, rtasks.get(tid) or {}, ccards.get(tid) or {})}
     obj = {"note": "task types and labels of team_notes/task_labels.md (26 Nov 2026), from scripts/extraction/task_label.py; outside the release",
            "prompt": prompt, "model": None, "task_types": list(T.TASK_TYPES),
            "labels": {o["code"]: o["label"] for o in T.TASK_LABELS},

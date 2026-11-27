@@ -44,6 +44,7 @@ DESCRIPTION = ("Work experiments on generative AI: tasks, arms, outcomes and eve
 KEYWORDS = ["generative AI", "work", "productivity", "experiments", "systematic review", "living review"]
 AUTHORS = "Johanna Einsiedler, Ole Teutloff"
 from ..extraction.same_study import OUT_OF_ANALYSIS as SAME_PAPER   # other reports of an included study, and papers excluded on review (same_study.py)
+from ..extraction.route import both_arms_ai                           # the automatic criterion-1 filter (27 Nov 2026): no arm without AI
 STUDY_FIELDS = ("scale", "research_design", "identification_strategy", "experimental_design", "unit_of_analysis", "data_source",
                 "period_start_year", "period_start_month", "period_end_year", "period_end_month", "sample_size",
                 "preregistered", "incentivized", "vendor_affiliated", "focus_topic", "focus_topic_secondary", "focus_dimension", "study_notes")
@@ -206,7 +207,8 @@ def main() -> int:
     ap.add_argument("--no-import", action="store_true", help="skip steps 1 and 2 (cut and download only)")
     ap.add_argument("--no-write", action="store_true", help="skip step 1: import the files as they are in labeling/metalens/import_pilot/")
     a = ap.parse_args()
-    ids = [x for x in Path(a.ids).read_text().split() if x] if a.ids else [p.name for p in sorted(M.SPLIT_DIR.glob("*")) if (p / "record.json").exists() and p.name not in SAME_PAPER]
+    ids = [x for x in Path(a.ids).read_text().split() if x] if a.ids else [p.name for p in sorted(M.SPLIT_DIR.glob("*")) if (p / "record.json").exists() and p.name not in SAME_PAPER
+                                                                                and not both_arms_ai(json.loads((p / "record.json").read_text(encoding="utf-8")).get("record") or {})]
     with client(a.url) as c:
         if c.get("/healthz").status_code != 200:
             raise SystemExit("the local Metalens engine is not running on " + a.url)

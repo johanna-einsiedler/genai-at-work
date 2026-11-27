@@ -31,7 +31,7 @@ export async function loadAll() {
   let exclusions = null;                                           // scripts/dashboard/exclusions.py: papers the analysis leaves out, trials reported twice
   try { const r = await fetch(new URL(`${cfg.release}/exclusions.json`, DATA), { cache: "no-cache" }); if (r.ok) exclusions = await r.json(); } catch (e) { /* optional sidecar */ }
   // the papers the analysis leaves out (other reports of an included study, papers excluded on review) go before the model is built
-  const dropped = exclusions && exclusions.dropped ? exclusions.dropped : {};
+  const dropped = { ...((exclusions && exclusions.dropped) || {}), ...((exclusions && exclusions.auto) || {}) };   // confirmed, and the automatic filter's
   const droppedTitles = new Set(Object.values(dropped).map((x) => x.title).filter(Boolean));
   if (droppedTitles.size) for (const t of Object.values(tables)) if (t && t.rows) t.rows = t.rows.filter((r) => !droppedTitles.has(r.get("_title")));
   if (studies) studies.same_trial = (exclusions && exclusions.same_trial) || {};

@@ -5,7 +5,7 @@ const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const LEAD = {
   outcomes: "Outcome names as the papers give them (the leaves), under the outcome category the extraction assigned (the branches). The number is how many studies name that outcome.",
-  tasks: "Tasks as the papers describe them, under the task label of the taxonomy. A label written “other: …” is a term the list does not carry.",
+  tasks: "Tasks as the papers describe them, under their task label; bundles, general work and the entries that are no task as their own groups. Hover a task for what people did, why it got its label and every passage it carries; click to pin.",
   subgroups: "Subgroup strings of the result rows, under the subgroup category the mapping pass assigned. The number is how many result rows carry the string.",
 };
 
@@ -48,7 +48,7 @@ async function main() {
     const show = (ev, d, pin) => {
       const refs = d.data.refs || [];
       tip.style("display", "block").html(`<div class="lt-name">${esc(d.data.name)}</div><div class="lt-detail">${esc(d.data.detail || "")}${d.data.parts ? ` · ${esc(d.data.parts)}` : ""}</div>`
-        + (d.data.what ? `<div class="lt-detail"><b>What people did:</b> ${esc(d.data.what)}</div>` : "") + (d.data.why ? `<div class="lt-detail"><b>Why this label:</b> ${esc(d.data.why)}</div>` : "") + (refs.length ? "<ul>" + refs.map((r) => `<li>${r.rid ? `<a href="papers/${r.rid}.html">${esc(r.study)}</a>` : esc(r.study)}${r.quote ? `<div class="lt-q">“${esc(r.quote)}”${r.page ? ` <span class="lt-p">p. ${r.page}</span>` : ""}</div>` : ""}</li>`).join("") + "</ul>" : "<div class='lt-detail'>no passage recorded</div>") + (pin ? "" : `<div class="lt-hint">click to pin, then open a paper</div>`));
+        + (d.data.what ? `<div class="lt-detail"><b>What people did:</b> ${esc(d.data.what)}</div>` : "") + (d.data.why ? `<div class="lt-detail"><b>Why this label:</b> ${esc(d.data.why)}</div>` : "") + (refs.length ? "<ul>" + d3.groups(refs, (r) => `${r.rid || ""}|${r.study}`).map(([, rs]) => { const r0 = rs[0]; return `<li>${r0.rid ? `<a href="papers/${r0.rid}.html">${esc(r0.study)}</a>` : esc(r0.study)}` + rs.filter((r) => r.quote).map((r) => `<div class="lt-q">${r.for ? `<span class="lt-for">${esc(r.for)}</span> ` : ""}“${esc(r.quote)}”${r.page ? ` <span class="lt-p">p. ${r.page}</span>` : ""}</div>`).join("") + "</li>"; }).join("") + "</ul>" : "<div class='lt-detail'>no passage recorded</div>") + (pin ? "" : `<div class="lt-hint">click to pin, then open a paper</div>`));
       const bx = root.getBoundingClientRect(); const x = Math.min(ev.clientX - bx.left + 14, bx.width - 440), y = ev.clientY - bx.top + 12;
       tip.style("left", `${Math.max(8, x)}px`).style("top", `${y}px`);
     };

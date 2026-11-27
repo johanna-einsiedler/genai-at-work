@@ -46,13 +46,27 @@ def _num(x):
     return float(x) if isinstance(x, (int, float)) and not isinstance(x, bool) and x not in (-1,) and x > 0 else None
 
 
+def noai_reference(a):
+    """A reference arm in which people worked without the AI: a no-AI control type, or a baseline arm whose AI role is none and
+    whose control type is not another AI or the AI alone (a prior cohort coded `other`, as in Das et al. 2025)."""
+    ct = value_of(a.get("control_type"))
+    return value_of(a.get("is_baseline")) is True and (ct in NO_AI or (ct not in ("other_ai", "ai_alone") and value_of(a.get("ai_role")) == "none"))
+
+
+def both_arms_ai(rec):
+    """True when the record has arms and none of them is a no-AI reference: criterion 1 is not met when both arms use AI
+    (screening/criteria.md). The automatic filter of 27 Nov 2026 (the user): such a paper leaves the analysis, listed as pending review."""
+    arms = [a for t in (rec.get("tasks") or []) for a in (t.get("arms") or [])]
+    return bool(arms) and not any(noai_reference(a) for a in arms)
+
+
 def criteria(rec, es=None):
     """[(code, detail)] for one record (record.json's `record`) and its pass-2 estimands file."""
     out = []
     study = rec.get("study") or {}
     tasks = rec.get("tasks") or []
     arms = [a for t in tasks for a in (t.get("arms") or [])]
-    if arms and not any(value_of(a.get("is_baseline")) is True and value_of(a.get("control_type")) in NO_AI for a in arms):
+    if both_arms_ai(rec):
         kinds = sorted({str(value_of(a.get("control_type"))) for a in arms if value_of(a.get("is_baseline")) is True})
         out.append(("C1_no_noai_reference", f"no reference arm with a no-AI control type (reference arms: {', '.join(kinds) or 'none'})"))
     classes = {value_of(r.get("outcome_class")) for t in tasks for r in (t.get("results") or [])}
