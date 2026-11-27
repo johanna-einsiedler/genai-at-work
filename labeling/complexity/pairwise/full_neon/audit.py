@@ -1,12 +1,14 @@
-"""Audit of the full Neon pairwise complexity ranking and the binary labels; writes cx_overview.json for the overview page."""
+"""Audit of the full Neon pairwise complexity ranking and the binary labels (27 Nov 2026): position and order effects, transitivity,
+the fit against the judgments, refits on half the data and bootstrap resamples, card length, the floor, labels; writes OUT_DIR/cx_overview.json,
+the data behind binary_neon_20261127/overview/ (tasks.js = "window.CX=" + a slimmed copy)."""
 import json, csv, random, re, sys
 from collections import defaultdict, Counter
 from pathlib import Path
 import numpy as np
 from scipy import stats
-sys.path.insert(0, "/Users/einsie0004/Documents/research/49_AI_review")
+sys.path.insert(0, str(Path(__file__).resolve().parents[4]))   # the repo root
 from scripts.extraction.pairwise import neutral_cards, card_text, bradley_terry, DIMS
-ROOT = Path("/Users/einsie0004/Documents/research/49_AI_review"); S = Path(sys.argv[1])
+ROOT = Path(__file__).resolve().parents[4]; S = Path(sys.argv[1])   # python3 labeling/complexity/pairwise/full_neon/audit.py OUT_DIR
 FN = ROOT / "labeling/complexity/pairwise/full_neon"; BN = ROOT / "labeling/complexity/binary_neon_20261127"
 codes = [c for c, _, _ in DIMS]; titles = {c: t for c, _, t in DIMS}
 ids = [l.split("#")[0].strip() for l in (FN / "ids.txt").read_text().splitlines() if l.split("#")[0].strip()]
