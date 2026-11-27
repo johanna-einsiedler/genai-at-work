@@ -90,6 +90,18 @@ function applyTaskTypes(model, tables, tt) {
       d.taskLabel = t.task_label || (t.entry_type === "bundle" || t.entry_type === "general_work" ? t.entry_type : types.has(t.entry_type) ? "other" : "not_a_task");
     }
   }
+  // the release rows themselves answer the new label, so that every page reading task_label from a row (the study list, the study
+  // views) shows it too
+  const ridOf = new Map(model.papers.filter((p) => p.rid).map((p) => [p.title, p.rid]));
+  for (const t of Object.values(tables)) {
+    if (!t || !t.col || !t.col("task_label")) continue;
+    for (const r of t.rows) {
+      const x = tt.tasks[`${ridOf.get(r.get("_title"))}|${r.get("task_id")}`];
+      if (!x || !x.entry_type) continue;
+      const code = x.task_label || (x.entry_type === "bundle" || x.entry_type === "general_work" ? x.entry_type : types.has(x.entry_type) ? "other" : "not_a_task");
+      const g = r.get; r.get = (n) => (n === "task_label" ? code : n === "entry_type" ? x.entry_type : g(n));
+    }
+  }
   const names = { ...(tt.labels || {}), ...TASK_GROUPS };
   for (const t of Object.values(tables)) {
     const c = t && t.col && t.col("task_label");

@@ -3,12 +3,14 @@
 // cross, one dot per study or per task, (d) the ranking within one task type. The positions come from
 // scripts/dashboard/complexity_data.py (a Bradley–Terry fit of the model's pairwise judgments on neutral task cards); the task
 // types from the task_types sidecar where it has the task, else the release's label.
-import { svgIn, widthOf, esc, findings, tailRank, about, lc } from "./shared.js";
+import { svgIn, widthOf, esc, findings, legend, tailRank, about, lc } from "./shared.js";
+import { classifyDirection } from "./radial.js";
+import { pickHeadlines } from "../derive.js";
 import { modeRows } from "./effects.js";
 
 const d3 = window.d3;
 const DIMS = ["K", "G", "I", "R"];
-let colourBy = "mean", rankLabel = null;
+let rankLabel = null;
 
 // one record per task with its study, its task type and its positions
 function tasksOf(cx, model, tables, taskTypes) {
@@ -90,85 +92,118 @@ function drawDist(root, cx, tasks, tips, labelName) {
   about(root, "One histogram per dimension: how many tasks have a position in each band of 0.25. Hover a bar for its tasks. The positions are relative to this set of tasks: 0 is its centre, not a threshold of complexity.");
 }
 
-// (c) time saved against output quality, coloured by complexity (the user, 27 Nov 2026): one dot per task with a headline
-// estimate of both, at the median of its headline estimates of each kind (percent change, positive = the AI arm better), zero
-// as the cross; the colour is the task's complexity on a continuous scale, the mean of the four dimensions or one of them
-function effectsByTask(model, effRows) {
-  const byTitle = new Map(model.papers.filter((p) => p.rid).map((p) => [p.title, p.rid]));
-  const out = new Map();
-  for (const d of effRows) {
-    if (!d.pct || (d.findingType !== "productivity_time" && d.findingType !== "productivity_quality")) continue;
-    const rid = byTitle.get(d.title); if (!rid) continue;
-    const k = `${rid}:${d.task}`; if (!out.has(k)) out.set(k, { time: [], quality: [] });
-    out.get(k)[d.findingType === "productivity_time" ? "time" : "quality"].push(d);
-  }
-  return out;
-}
-const SEQ = ["#cce3fd", "#9dc8f7", "#6aabf1", "#338ced", "#2370cd", "#1757ac", "#0e3d7e"];   // one hue, light to dark (dataviz blue ramp)
+// (c) complexity against the effect on one outcome (the user, 27 Nov 2026): one dot per task, its complexity position across
+// (the mean of the four dimensions or one of them), up the effect of the AI on the chosen outcome from the task's headline
+// estimates (AI against no AI): in percent (the median of its estimates on the percent scale) or as the direction of its tested
+// estimates (better when every one is significantly better, worse when every one is significantly worse, otherwise no clear or
+// mixed). Colour is the task type.
+const OUTCOMES = [["productivity_time", "Time saved"], ["productivity_quality", "Output quality"]];
+let xBy = "mean", outKind = "productivity_time", effMode = "direction";
 const pctTxt = (v) => `${v > 0 ? "+" : ""}${Math.abs(v) >= 100 ? v.toFixed(0) : v.toFixed(1)}%`;
-function drawQuad(root, cx, tasks, tips, labelName, model, effRows) {
+const DIRS3 = [{ k: "worse", label: "Worse (p < 0.05)" }, { k: "mixed", label: "No clear or mixed effect" }, { k: "better", label: "Better (p < 0.05)" }];
+function drawQuad(root, cx, tasks, tips, labelName, model, effRows, colour) {
   root.innerHTML = "";
-  const h = document.createElement("h3"); h.textContent = "Time saved and output quality, by task complexity"; root.appendChild(h);
+  const outName = (OUTCOMES.find(([k]) => k === outKind) || [, outKind])[1];
+  const h = document.createElement("h3"); h.textContent = "Task complexity and the effect of the AI"; root.appendChild(h);
   const body = document.createElement("div"); body.className = "body"; root.appendChild(body);
-  const measures = [["mean", "Mean of the four"], ...DIMS.map((c) => [c, dimTitle(cx, c)])];
-  const ctl = document.createElement("div"); ctl.className = "ctlrow";
-  ctl.innerHTML = `<span class="ctllab">Colour by</span><div class="controls">` + measures.map(([c, t]) => `<button type="button" class="seg${c === colourBy ? " on" : ""}" data-m="${c}">${esc(t)}</button>`).join("") + `</div>`;
-  body.appendChild(ctl);
-  ctl.querySelectorAll("button").forEach((b) => b.addEventListener("click", () => { colourBy = b.dataset.m; drawQuad(root, cx, tasks, tips, labelName, model, effRows); }));
-  const eff = effectsByTask(model, effRows);
-  const units = tasks.map((t) => {
-    const e = eff.get(`${t.rid}:${t.task}`);
-    if (!e || !e.time.length || !e.quality.length) return null;
-    return { ...t, tv: d3.median(e.time, (d) => d.pct.v), qv: d3.median(e.quality, (d) => d.pct.v), nt: e.time.length, nq: e.quality.length, rowsT: e.time, rowsQ: e.quality };
-  }).filter(Boolean);
-  if (!units.length) { body.insertAdjacentHTML("beforeend", `<p class="muted small">No task has a headline estimate of both time saved and output quality on the percent scale.</p>`); return; }
-  const W = Math.min(980, widthOf(body)), H = Math.min(620, Math.max(380, W * 0.62)), m = { l: 72, r: 18, t: 18, b: 46 };
-  const svg = svgIn(body, W, H, `Time saved against output quality: ${units.length} tasks, coloured by complexity`);
-  // symmetric axes so that zero is the middle; compressed beyond ±20% like the percent strip; extremes clamped
-  const M = Math.min(200, Math.max(50, d3.max(units, (u) => Math.max(Math.abs(u.tv), Math.abs(u.qv)))));
-  const x = d3.scaleSymlog().constant(10).domain([-M, M]).range([m.l, W - m.r]).clamp(true), y = d3.scaleSymlog().constant(10).domain([-M, M]).range([H - m.b, m.t]).clamp(true);
-  const ticks = [-200, -100, -50, -20, 0, 20, 50, 100, 200].filter((t) => Math.abs(t) <= M);
-  svg.append("g").attr("class", "grid").selectAll("line.gx").data(ticks).join("line").attr("x1", (v) => x(v)).attr("x2", (v) => x(v)).attr("y1", m.t).attr("y2", H - m.b);
-  svg.append("g").attr("class", "grid").selectAll("line.gy").data(ticks).join("line").attr("x1", m.l).attr("x2", W - m.r).attr("y1", (v) => y(v)).attr("y2", (v) => y(v));
-  const fmt = (t) => `${t > 0 ? "+" : ""}${t}%`;
-  svg.append("g").attr("class", "axis").attr("transform", `translate(0,${H - m.b})`).call(d3.axisBottom(x).tickValues(ticks).tickFormat(fmt).tickSize(3));
-  svg.append("g").attr("class", "axis").attr("transform", `translate(${m.l},0)`).call(d3.axisLeft(y).tickValues(ticks).tickFormat(fmt).tickSize(3));
-  svg.append("line").attr("class", "zero").attr("x1", x(0)).attr("x2", x(0)).attr("y1", m.t).attr("y2", H - m.b);
-  svg.append("line").attr("class", "zero").attr("x1", m.l).attr("x2", W - m.r).attr("y1", y(0)).attr("y2", y(0));
-  svg.append("text").attr("class", "axistitle").attr("x", W - m.r).attr("y", H - 6).attr("text-anchor", "end").text("time saved with the AI, % vs the reference arm →");
-  svg.append("text").attr("class", "axistitle").attr("transform", `translate(14,${m.t}) rotate(-90)`).attr("text-anchor", "end").text("output quality with the AI, % →");
-  const q = [{ hx: 1, hy: 1, t: "faster and better" }, { hx: 0, hy: 1, t: "slower, better" }, { hx: 0, hy: 0, t: "slower and worse" }, { hx: 1, hy: 0, t: "faster, worse" }]
-    .map((d) => ({ ...d, n: units.filter((u) => (u.tv > 0) === !!d.hx && (u.qv > 0) === !!d.hy).length }));
-  svg.append("g").selectAll("text.cx-q").data(q).join("text").attr("class", "cx-q")
-    .attr("x", (d) => (d.hx ? W - m.r - 6 : m.l + 6)).attr("y", (d) => (d.hy ? m.t + 14 : H - m.b - 8)).attr("text-anchor", (d) => (d.hx ? "end" : "start"))
-    .text((d) => `${d.t} · ${d.n} ${d.n === 1 ? "task" : "tasks"}`);
-  // the colour: the chosen complexity measure over all tasks of the run, so a colour means the same position in every view
-  const val = (t) => (colourBy === "mean" ? t.mean : t[colourBy]);
-  const dom = d3.extent(tasks, val);
-  const cont = d3.scaleLinear().domain(d3.range(SEQ.length).map((k) => dom[0] + (k / (SEQ.length - 1)) * (dom[1] - dom[0]))).range(SEQ).interpolate(d3.interpolateRgb);
-  const dots = svg.append("g").selectAll("circle").data([...units].sort((a, b) => val(a) - val(b))).join("circle").attr("class", "mark")
-    .attr("cx", (u) => x(u.tv)).attr("cy", (u) => y(u.qv)).attr("r", 6.5).attr("fill", (u) => cont(val(u)));
+  const seg = (lab, items, cur, attr) => `<span class="ctllab">${lab}</span><div class="controls">` + items.map(([k, t]) => `<button type="button" class="seg${k === cur ? " on" : ""}" data-${attr}="${k}">${esc(t)}</button>`).join("") + `</div>`;
+  const rowA = document.createElement("div"); rowA.className = "ctlrow"; rowA.innerHTML = seg("Outcome", OUTCOMES, outKind, "o") + seg("Effect as", [["direction", "direction (more tasks)"], ["pct", "percent change"]], effMode, "e");
+  const rowB = document.createElement("div"); rowB.className = "ctlrow"; rowB.innerHTML = seg("Complexity", [["mean", "Mean of the four"], ...DIMS.map((c) => [c, dimTitle(cx, c)])], xBy, "x");
+  body.append(rowA, rowB);
+  const redraw = () => drawQuad(root, cx, tasks, tips, labelName, model, effRows, colour);
+  rowA.querySelectorAll("button[data-o]").forEach((b) => b.addEventListener("click", () => { outKind = b.dataset.o; redraw(); }));
+  rowA.querySelectorAll("button[data-e]").forEach((b) => b.addEventListener("click", () => { effMode = b.dataset.e; redraw(); }));
+  rowB.querySelectorAll("button[data-x]").forEach((b) => b.addEventListener("click", () => { xBy = b.dataset.x; redraw(); }));
+  // the task's estimates of the chosen kind
+  const byTitle = new Map(model.papers.filter((p) => p.rid).map((p) => [p.title, p.rid]));
+  // the headline estimates: in percent, among the estimates on the percent or standardised scale (effects.js modeRows); as a direction,
+  // among every tested estimate, as the count figure picks them (radial.js rowsForKind)
+  const dirHead = () => {
+    const ev = model.rows.filter((d) => d.role !== "reference" && d.findingType === outKind && classifyDirection(d) !== null);
+    const hd = new Set(pickHeadlines(ev.filter((d) => d.headline === true || (d.headline === undefined && d.role === "main" && !d.subgroupRow))).map((d) => d.i));
+    return ev.filter((d) => hd.has(d.i));
+  };
+  const est = new Map();
+  for (const d of (effMode === "pct" ? effRows : dirHead())) {
+    if (d.findingType !== outKind) continue;
+    const k = `${byTitle.get(d.title)}:${d.task}`; if (!est.has(k)) est.set(k, []); est.get(k).push(d);
+  }
+  const xv = (t) => (xBy === "mean" ? t.mean : t[xBy]);
+  const units = [];
+  for (const t of tasks) {
+    const ds = est.get(`${t.rid}:${t.task}`) || [];
+    if (effMode === "pct") {
+      const ps = ds.filter((d) => d.pct);
+      if (ps.length) units.push({ ...t, y: d3.median(ps, (d) => d.pct.v), n: ps.length, rows: ps });
+    } else {
+      const tested = ds.filter((d) => ["improved", "null", "worse"].includes(classifyDirection(d)));
+      if (!tested.length) continue;
+      const cs = tested.map(classifyDirection);
+      const dir = cs.every((c) => c === "improved") ? "better" : cs.every((c) => c === "worse") ? "worse" : "mixed";
+      units.push({ ...t, dir, n: tested.length, nb: cs.filter((c) => c === "improved").length, nw: cs.filter((c) => c === "worse").length, rows: tested });
+    }
+  }
+  if (!units.length) { body.insertAdjacentHTML("beforeend", `<p class="muted small">No task has a headline estimate of ${esc(outName.toLowerCase())} ${effMode === "pct" ? "on the percent scale" : "with a test"}.</p>`); return; }
+  const W = Math.min(980, widthOf(body)), H = effMode === "pct" ? Math.min(560, Math.max(360, W * 0.55)) : 330, m = { l: effMode === "pct" ? 64 : 170, r: 18, t: 16, b: 46 };
+  const svg = svgIn(body, W, H, `${outName} against task complexity: ${units.length} tasks`);
+  const ext = d3.extent(tasks, xv), x = d3.scaleLinear().domain([ext[0] - 0.2, ext[1] + 0.2]).range([m.l, W - m.r]);
+  svg.append("g").attr("class", "grid").selectAll("line.gx").data(x.ticks(8)).join("line").attr("x1", (v) => x(v)).attr("x2", (v) => x(v)).attr("y1", m.t).attr("y2", H - m.b);
+  svg.append("g").attr("class", "axis").attr("transform", `translate(0,${H - m.b})`).call(d3.axisBottom(x).ticks(8).tickSize(3));
+  svg.append("text").attr("class", "axistitle").attr("x", W - m.r).attr("y", H - 6).attr("text-anchor", "end").text(`${xBy === "mean" ? "complexity, mean of the four dimensions" : dimTitle(cx, xBy)} → more complex`);
+  svg.append("line").attr("class", "cx-median").attr("x1", x(d3.median(tasks, xv))).attr("x2", x(d3.median(tasks, xv))).attr("y1", m.t).attr("y2", H - m.b);
+  let yOf;
+  if (effMode === "pct") {
+    const M = Math.min(200, Math.max(50, d3.max(units, (u) => Math.abs(u.y))));
+    const y = d3.scaleSymlog().constant(10).domain([-M, M]).range([H - m.b, m.t]).clamp(true);
+    const ticks = [-200, -100, -50, -20, 0, 20, 50, 100, 200].filter((t) => Math.abs(t) <= M);
+    svg.append("g").attr("class", "grid").selectAll("line.gy").data(ticks).join("line").attr("x1", m.l).attr("x2", W - m.r).attr("y1", (v) => y(v)).attr("y2", (v) => y(v));
+    svg.append("g").attr("class", "axis").attr("transform", `translate(${m.l},0)`).call(d3.axisLeft(y).tickValues(ticks).tickFormat((t) => `${t > 0 ? "+" : ""}${t}%`).tickSize(3));
+    svg.append("line").attr("class", "zero").attr("x1", m.l).attr("x2", W - m.r).attr("y1", y(0)).attr("y2", y(0));
+    svg.append("text").attr("class", "axistitle").attr("transform", `translate(14,${m.t}) rotate(-90)`).attr("text-anchor", "end").text(`${outName.toLowerCase()} with the AI, % vs the reference arm →`);
+    yOf = (u) => y(u.y);
+  } else {
+    const band = d3.scaleBand().domain(DIRS3.map((d) => d.k).reverse()).range([m.t, H - m.b]).padding(0.12);
+    svg.append("g").selectAll("rect.cx-band").data(DIRS3).join("rect").attr("class", "band").attr("x", m.l).attr("width", W - m.l - m.r)
+      .attr("y", (d) => band(d.k)).attr("height", band.bandwidth()).attr("fill", (d, i) => (i % 2 ? "var(--surface-2)" : "transparent"));
+    svg.append("g").selectAll("text.cx-bandlab").data(DIRS3).join("text").attr("class", "rowlabel").attr("x", 6).attr("y", (d) => band(d.k) + band.bandwidth() / 2 + 4)
+      .text((d) => `${d.label} · ${units.filter((u) => u.dir === d.k).length}`);
+    yOf = (u) => band(u.dir) + band.bandwidth() * (0.18 + 0.64 * hashUnit(`${u.rid}:${u.task}`));
+  }
+  const dots = svg.append("g").selectAll("circle").data(units).join("circle").attr("class", "mark")
+    .attr("cx", (u) => x(xv(u))).attr("cy", yOf).attr("r", 5.5).attr("fill", (u) => colour.of(u.label)).style("fill-opacity", 0.9);
   tips.mark(dots, (u) => {
     const d = describeTask(u, cx, labelName);
-    d.values = [{ label: "time saved", text: pctTxt(u.tv) + (u.nt > 1 ? ` (median of ${u.nt})` : "") }, { label: "quality", text: pctTxt(u.qv) + (u.nq > 1 ? ` (median of ${u.nq})` : "") },
-      { label: colourBy === "mean" ? "complexity, mean" : dimTitle(cx, colourBy), text: posText(val(u)) }];
-    d.rows = [...u.rowsT, ...u.rowsQ].slice(0, 6).map((r) => ({ unit: "results", row: r.i, study: u.study }));
-    d.columns = [{ column: "effect_value", label: "reported effect" }, { column: "mean", label: "mean" }];
+    d.values = [{ label: xBy === "mean" ? "complexity, mean" : dimTitle(cx, xBy), text: posText(xv(u)) },
+      effMode === "pct" ? { label: outName.toLowerCase(), text: pctTxt(u.y) + (u.n > 1 ? ` (median of ${u.n})` : "") }
+        : { label: outName.toLowerCase(), text: `${DIRS3.find((x0) => x0.k === u.dir).label}: ${u.nb} better, ${u.nw} worse of ${u.n} tested` }];
+    d.rows = u.rows.slice(0, 6).map((r) => ({ unit: "results", row: r.i, study: u.study }));
+    d.columns = [{ column: "effect_value", label: "reported effect" }, { column: "p_value", label: "p" }];
     return d;
   });
-  // the colour key: a gradient from the least to the most complex task of the run
-  const key = document.createElement("div"); key.className = "cx-key";
-  key.innerHTML = `<span class="cx-keylab">${esc(colourBy === "mean" ? "Complexity, mean of the four" : dimTitle(cx, colourBy))}</span><span>less complex ${posText(dom[0])}</span>`
-    + `<span class="cx-grad" style="background: linear-gradient(90deg, ${SEQ.join(", ")})"></span><span>${posText(dom[1])} more complex</span>`;
-  root.appendChild(key);
-  // the paragraph: the quadrants, and the effects of the more against the less complex half of these tasks
-  const medC = d3.median(units, val), hi = units.filter((u) => val(u) > medC), lo = units.filter((u) => val(u) <= medC);
-  const mt = (us, k) => pctTxt(d3.median(us, (u) => u[k]));
-  findings(root, `<b>${units.length}</b> of the ${tasks.length} tasks have a headline estimate of both time saved and output quality. ${q[0].n} were faster and better with the AI, ${q[3].n} faster but worse, ${q[1].n} slower but better and ${q[2].n} slower and worse. `
-    + `By ${colourBy === "mean" ? "the mean complexity" : lc(dimTitle(cx, colourBy))}, the more complex half has a median time saving of ${mt(hi, "tv")} and a median quality change of ${mt(hi, "qv")}, the less complex half ${mt(lo, "tv")} and ${mt(lo, "qv")}. These are medians of the papers' estimates, a description rather than a test.`,
-    { key: "complexity.effects", data: { tasks: units.length, measure: colourBy, quadrants: q.map(({ t, n }) => ({ t, n })), more_complex: { n: hi.length, time: d3.median(hi, (u) => u.tv), quality: d3.median(hi, (u) => u.qv) }, less_complex: { n: lo.length, time: d3.median(lo, (u) => u.tv), quality: d3.median(lo, (u) => u.qv) } } });
-  about(root, "Each dot is a task with at least one headline estimate of time saved and one of output quality on the percent scale (AI arm against the no-AI reference arm, positive = the AI arm did better); where a task has several, the dot sits at their median. Both axes are compressed beyond ±20% and clamped at the edge; the tooltip has the exact values. The colour is the task's complexity position, from light (least complex task of the run) to dark (most complex).");
+  const keys = colour.keys.filter((k) => k !== "other" && units.some((u) => u.label === k));
+  const rest = [...new Set(units.filter((u) => !keys.includes(u.label)).map((u) => labelName(u.label)))];
+  legend(root, keys.map((k) => ({ label: labelName(k), colour: colour.of(k), round: true }))
+    .concat(rest.length ? [{ label: `other task types (${rest.join(", ")})`, colour: colour.of("__none__"), round: true }] : []));
+  // the paragraph: the more against the less complex half of the tasks shown
+  const med = d3.median(units, xv), hi = units.filter((u) => xv(u) > med), lo = units.filter((u) => xv(u) <= med);
+  const cName = xBy === "mean" ? "mean complexity" : lc(dimTitle(cx, xBy));
+  let text, data;
+  if (effMode === "pct") {
+    const rho = spearman(units.map(xv), units.map((u) => u.y));
+    text = `<b>${units.length}</b> of the ${tasks.length} tasks have a headline estimate of ${outName.toLowerCase()} on the percent scale. The more complex half by ${cName} has a median change of ${pctTxt(d3.median(hi, (u) => u.y))}, the less complex half ${pctTxt(d3.median(lo, (u) => u.y))} (rank correlation ${rho.toFixed(2)}).`;
+    data = { outcome: outKind, mode: "pct", tasks: units.length, x: xBy, spearman: Math.round(100 * rho) / 100, more_complex_median: d3.median(hi, (u) => u.y), less_complex_median: d3.median(lo, (u) => u.y) };
+  } else {
+    const share = (us) => (us.length ? `${Math.round(100 * us.filter((u) => u.dir === "better").length / us.length)}%` : "—");
+    text = `<b>${units.length}</b> of the ${tasks.length} tasks have a tested headline estimate of ${outName.toLowerCase()}: ${units.filter((u) => u.dir === "better").length} better with the AI, ${units.filter((u) => u.dir === "mixed").length} no clear or mixed, ${units.filter((u) => u.dir === "worse").length} worse. In the more complex half by ${cName}, ${share(hi)} were better; in the less complex half, ${share(lo)}.`;
+    data = { outcome: outKind, mode: "direction", tasks: units.length, x: xBy, counts: Object.fromEntries(DIRS3.map((d) => [d.k, units.filter((u) => u.dir === d.k).length])), more_complex_better: share(hi), less_complex_better: share(lo) };
+  }
+  findings(root, text + " A description of the papers' estimates, not a test.", { key: "complexity.effects", data });
+  about(root, `Each dot is a task: across, its complexity position (0 = the centre of the ${tasks.length} tasks; the dashed line is their median); up, the effect of the AI on ${outName.toLowerCase()} from the task's headline estimates, AI against no AI. `
+    + (effMode === "pct" ? "In percent: the median of its estimates on the percent scale; the axis is compressed beyond ±20% and clamped at the edge. Many quality estimates are regression coefficients or differences on rating scales and have no percent; switch to direction to see those tasks."
+      : "As a direction: better when every tested estimate is significantly better (p < 0.05), worse when every one is significantly worse, otherwise no clear or mixed; dots are spread within their band only to keep them apart.") + " Colour is the task type.");
 }
+function hashUnit(s) { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return ((h >>> 0) % 1000) / 1000; }
+function spearman(a, b) { const ra = rankOf(a), rb = rankOf(b), ma = d3.mean(ra), mb = d3.mean(rb); return d3.sum(ra, (v, i) => (v - ma) * (rb[i] - mb)) / Math.sqrt(d3.sum(ra, (v) => (v - ma) ** 2) * d3.sum(rb, (v) => (v - mb) ** 2)) || 0; }
 function rankOf(xs) { const o = xs.map((v, i) => [v, i]).sort((a, b) => a[0] - b[0]); const r = new Array(xs.length); o.forEach(([, i], k) => { r[i] = k; }); return r; }
 
 // (d) the ranking within one task type
@@ -221,6 +256,6 @@ export function drawComplexity(roots, ctx) {
   fig(roots.defs, (el) => drawDefs(el, cx));
   fig(roots.dist, (el) => drawDist(el, cx, tasks, tips, labelName));
   const effRows = modeRows(ctx.effModel || model, { mode: "main" });                 // the headline estimates, AI against no AI
-  fig(roots.quad, (el) => drawQuad(el, cx, tasks, tips, labelName, ctx.effModel || model, effRows));
+  fig(roots.quad, (el) => drawQuad(el, cx, tasks, tips, labelName, ctx.effModel || model, effRows, colour));
   fig(roots.rank, (el) => drawRank(el, cx, tasks, tips, labelName));
 }

@@ -1,6 +1,7 @@
 // papers-page.js — the studies page: titles grouped by task type, then one block per study with its
 // design facts and the link to its page (papers/<rid>.html), where its units, claims, evidence and
 // its results as reported live.
+import { tailRank } from "./charts/shared.js";
 import { esc, day } from "../lib/metalens-dash.js";
 import { loadAll, statusLine } from "./load.js";
 import { studyHtml } from "./study.js";
@@ -23,7 +24,7 @@ async function main() {
   // by task type: a study under every task label it covers
   const byTask = new Map();
   for (const p of papers) for (const t of p.tasks) { const k = code(t.get("task_label")) || "other"; if (!byTask.has(k)) byTask.set(k, new Map()); byTask.get(k).set(p.id, p); }
-  const groups = [...byTask.entries()].sort((a, b) => b[1].size - a[1].size || a[0].localeCompare(b[0]));
+  const groups = [...byTask.entries()].sort((a, b) => tailRank(a[0]) - tailRank(b[0]) || b[1].size - a[1].size || a[0].localeCompare(b[0]));   // the labels first, then bundles, general work, other, not a task
   $("#list").innerHTML = groups.map(([k, ps]) => `<div class="tgroup"><h3>${esc(labelOf(tables.entries, "task_label", k))} <span class="meta">${ps.size}</span></h3><ul>` +
     [...ps.values()].sort((a, b) => (a.year || 0) - (b.year || 0)).map((p) => `<li><a href="${esc(pages[p.rid] || "#" + p.id)}">${esc(p.title)}</a> <span class="meta">${esc(p.study)}</span></li>`).join("") + "</ul></div>").join("");
 
