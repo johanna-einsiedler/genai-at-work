@@ -110,7 +110,7 @@ function drawQuad(root, cx, tasks, tips, labelName, model, effRows, colour) {
   const h = document.createElement("h3"); h.textContent = "Task complexity and the effect of the AI"; root.appendChild(h);
   const body = document.createElement("div"); body.className = "body"; root.appendChild(body);
   const seg = (lab, items, cur, attr) => `<span class="ctllab">${lab}</span><div class="controls">` + items.map(([k, t]) => `<button type="button" class="seg${k === cur ? " on" : ""}" data-${attr}="${k}">${esc(t)}</button>`).join("") + `</div>`;
-  const rowA = document.createElement("div"); rowA.className = "ctlrow"; rowA.innerHTML = seg("Outcome", OUTCOMES, outKind, "o") + seg("Effect as", [["direction", "direction (more tasks)"], ["pct", "percent change"]], effMode, "e");
+  const rowA = document.createElement("div"); rowA.className = "ctlrow"; rowA.innerHTML = seg("Outcome", OUTCOMES, outKind, "o") + seg("Effect as", [["direction", "direction (more tasks)"], ["pct", "percent change"], ["g", "Hedges' g (SD)"]], effMode, "e");
   const rowB = document.createElement("div"); rowB.className = "ctlrow"; rowB.innerHTML = seg("Complexity", [["mean", "Mean of the four"], ...DIMS.map((c) => [c, dimTitle(cx, c)])], xBy, "x");
   body.append(rowA, rowB);
   const redraw = () => drawQuad(root, cx, tasks, tips, labelName, model, effRows, colour);
@@ -126,8 +126,27 @@ function drawQuad(root, cx, tasks, tips, labelName, model, effRows, colour) {
     const hd = new Set(pickHeadlines(ev.filter((d) => d.headline === true || (d.headline === undefined && d.role === "main" && !d.subgroupRow))).map((d) => d.i));
     return ev.filter((d) => hd.has(d.i));
   };
+  // Hedges' g (the user, 27 Nov 2026): a reported standardised difference (d or g), Hedges' g from both arms' means, SDs and n, or a
+  // regression coefficient the paper reports in SD units; sign turned so that positive = the AI arm better; only randomised and
+  // quasi-experiments whose unit of analysis is the individual (aggregate outcomes have smaller SDs and look larger in SD units)
+  const fv = (x) => (x && typeof x === "object" ? x.value : x);
+  const EXPERIMENT = /rct$|quasi_experiment|randomized experiment/;
+  const gOf = (d) => {
+    if (d.g && d.g.v != null) return d.g.v;
+    const ev = Number(d.row.get("effect_value"));
+    if (d.effType === "regression_coefficient" && /^(sds?|standard deviations?|sd units?)$/i.test((d.effUnits || "").trim()) && Number.isFinite(ev)) return ev * (d.direction === "down" ? -1 : 1);
+    return null;
+  };
+  const gOk = (d) => EXPERIMENT.test(String(fv((d.fields || {}).research_design) || "")) && String(fv((d.fields || {}).unit_of_analysis) || "") === "individual";
+  const gHead = () => {
+    const ev = model.rows.filter((d) => d.role !== "reference" && d.findingType === outKind && gOf(d) != null);
+    const hd = new Set(pickHeadlines(ev.filter((d) => d.headline === true || (d.headline === undefined && d.role === "main" && !d.subgroupRow))).map((d) => d.i));
+    return ev.filter((d) => hd.has(d.i));
+  };
+  const gAll = effMode === "g" ? gHead() : [];
+  const gLeft = gAll.filter((d) => !gOk(d));
   const est = new Map();
-  for (const d of (effMode === "pct" ? effRows : dirHead())) {
+  for (const d of (effMode === "pct" ? effRows : effMode === "g" ? gAll.filter(gOk) : dirHead())) {
     if (d.findingType !== outKind) continue;
     const k = `${byTitle.get(d.title)}:${d.task}`; if (!est.has(k)) est.set(k, []); est.get(k).push(d);
   }
@@ -138,6 +157,8 @@ function drawQuad(root, cx, tasks, tips, labelName, model, effRows, colour) {
     if (effMode === "pct") {
       const ps = ds.filter((d) => d.pct);
       if (ps.length) units.push({ ...t, y: d3.median(ps, (d) => d.pct.v), n: ps.length, rows: ps });
+    } else if (effMode === "g") {
+      if (ds.length) units.push({ ...t, y: d3.median(ds, gOf), n: ds.length, rows: ds });
     } else {
       const tested = ds.filter((d) => ["improved", "null", "worse"].includes(classifyDirection(d)));
       if (!tested.length) continue;
@@ -146,8 +167,9 @@ function drawQuad(root, cx, tasks, tips, labelName, model, effRows, colour) {
       units.push({ ...t, dir, n: tested.length, nb: cs.filter((c) => c === "improved").length, nw: cs.filter((c) => c === "worse").length, rows: tested });
     }
   }
-  if (!units.length) { body.insertAdjacentHTML("beforeend", `<p class="muted small">No task has a headline estimate of ${esc(outName.toLowerCase())} ${effMode === "pct" ? "on the percent scale" : "with a test"}.</p>`); return; }
-  const W = Math.min(980, widthOf(body)), H = effMode === "pct" ? Math.min(560, Math.max(360, W * 0.55)) : 330, m = { l: effMode === "pct" ? 64 : 170, r: 18, t: 16, b: 46 };
+  if (!units.length) { body.insertAdjacentHTML("beforeend", `<p class="muted small">No task has a headline estimate of ${esc(outName.toLowerCase())} ${effMode === "pct" ? "on the percent scale" : effMode === "g" ? "as a standardised difference in an experiment at the individual level" : "with a test"}.</p>`); return; }
+  const numeric = effMode !== "direction";
+  const W = Math.min(980, widthOf(body)), H = numeric ? Math.min(560, Math.max(360, W * 0.55)) : 330, m = { l: numeric ? 64 : 170, r: 18, t: 16, b: 46 };
   const svg = svgIn(body, W, H, `${outName} against task complexity: ${units.length} tasks`);
   const ext = d3.extent(tasks, xv), x = d3.scaleLinear().domain([ext[0] - 0.2, ext[1] + 0.2]).range([m.l, W - m.r]);
   svg.append("g").attr("class", "grid").selectAll("line.gx").data(x.ticks(8)).join("line").attr("x1", (v) => x(v)).attr("x2", (v) => x(v)).attr("y1", m.t).attr("y2", H - m.b);
@@ -155,7 +177,16 @@ function drawQuad(root, cx, tasks, tips, labelName, model, effRows, colour) {
   svg.append("text").attr("class", "axistitle").attr("x", W - m.r).attr("y", H - 6).attr("text-anchor", "end").text(`${xBy === "mean" ? "complexity, mean of the four dimensions" : dimTitle(cx, xBy)} → more complex`);
   svg.append("line").attr("class", "cx-median").attr("x1", x(d3.median(tasks, xv))).attr("x2", x(d3.median(tasks, xv))).attr("y1", m.t).attr("y2", H - m.b);
   let yOf;
-  if (effMode === "pct") {
+  if (effMode === "g") {
+    const M = Math.min(3, Math.max(1, Math.ceil(d3.max(units, (u) => Math.abs(u.y)) * 2) / 2));
+    const y = d3.scaleLinear().domain([-M, M]).range([H - m.b, m.t]).clamp(true);
+    const ticks = d3.range(-M, M + 1e-9, M > 2 ? 1 : 0.5);
+    svg.append("g").attr("class", "grid").selectAll("line.gy").data(ticks).join("line").attr("x1", m.l).attr("x2", W - m.r).attr("y1", (v) => y(v)).attr("y2", (v) => y(v));
+    svg.append("g").attr("class", "axis").attr("transform", `translate(${m.l},0)`).call(d3.axisLeft(y).tickValues(ticks).tickFormat((t) => `${t > 0 ? "+" : ""}${t}`).tickSize(3));
+    svg.append("line").attr("class", "zero").attr("x1", m.l).attr("x2", W - m.r).attr("y1", y(0)).attr("y2", y(0));
+    svg.append("text").attr("class", "axistitle").attr("transform", `translate(14,${m.t}) rotate(-90)`).attr("text-anchor", "end").text(`${outName.toLowerCase()} with the AI, Hedges' g (SD) →`);
+    yOf = (u) => y(u.y);
+  } else if (effMode === "pct") {
     const M = Math.min(200, Math.max(50, d3.max(units, (u) => Math.abs(u.y))));
     const y = d3.scaleSymlog().constant(10).domain([-M, M]).range([H - m.b, m.t]).clamp(true);
     const ticks = [-200, -100, -50, -20, 0, 20, 50, 100, 200].filter((t) => Math.abs(t) <= M);
@@ -177,7 +208,8 @@ function drawQuad(root, cx, tasks, tips, labelName, model, effRows, colour) {
   tips.mark(dots, (u) => {
     const d = describeTask(u, cx, labelName);
     d.values = [{ label: xBy === "mean" ? "complexity, mean" : dimTitle(cx, xBy), text: posText(xv(u)) },
-      effMode === "pct" ? { label: outName.toLowerCase(), text: pctTxt(u.y) + (u.n > 1 ? ` (median of ${u.n})` : "") }
+      effMode === "g" ? { label: `${outName.toLowerCase()}, g`, text: `${u.y > 0 ? "+" : ""}${u.y.toFixed(2)} SD` + (u.n > 1 ? ` (median of ${u.n})` : "") }
+      : effMode === "pct" ? { label: outName.toLowerCase(), text: pctTxt(u.y) + (u.n > 1 ? ` (median of ${u.n})` : "") }
         : { label: outName.toLowerCase(), text: `${DIRS3.find((x0) => x0.k === u.dir).label}: ${u.nb} better, ${u.nw} worse of ${u.n} tested` }];
     d.rows = u.rows.slice(0, 6).map((r) => ({ unit: "results", row: r.i, study: u.study }));
     d.columns = [{ column: "effect_value", label: "reported effect" }, { column: "p_value", label: "p" }];
@@ -191,7 +223,11 @@ function drawQuad(root, cx, tasks, tips, labelName, model, effRows, colour) {
   const med = d3.median(units, xv), hi = units.filter((u) => xv(u) > med), lo = units.filter((u) => xv(u) <= med);
   const cName = xBy === "mean" ? "mean complexity" : lc(dimTitle(cx, xBy));
   let text, data;
-  if (effMode === "pct") {
+  if (effMode === "g") {
+    const rho = spearman(units.map(xv), units.map((u) => u.y)), gt = (v) => `${v > 0 ? "+" : ""}${v.toFixed(2)}`;
+    text = `<b>${units.length}</b> of the ${tasks.length} tasks have a headline estimate of ${outName.toLowerCase()} as a standardised difference from a randomised or quasi-experiment at the individual level${gLeft.length ? ` (${gLeft.length} such estimates from other designs or from teams are left out)` : ""}. The median is g = ${gt(d3.median(units, (u) => u.y))}; the more complex half by ${cName} has a median of ${gt(d3.median(hi, (u) => u.y))}, the less complex half ${gt(d3.median(lo, (u) => u.y))} (rank correlation ${rho.toFixed(2)}).`;
+    data = { outcome: outKind, mode: "g", tasks: units.length, left_out: gLeft.length, x: xBy, spearman: Math.round(100 * rho) / 100, median_g: d3.median(units, (u) => u.y), more_complex_median: d3.median(hi, (u) => u.y), less_complex_median: d3.median(lo, (u) => u.y) };
+  } else if (effMode === "pct") {
     const rho = spearman(units.map(xv), units.map((u) => u.y));
     text = `<b>${units.length}</b> of the ${tasks.length} tasks have a headline estimate of ${outName.toLowerCase()} on the percent scale. The more complex half by ${cName} has a median change of ${pctTxt(d3.median(hi, (u) => u.y))}, the less complex half ${pctTxt(d3.median(lo, (u) => u.y))} (rank correlation ${rho.toFixed(2)}).`;
     data = { outcome: outKind, mode: "pct", tasks: units.length, x: xBy, spearman: Math.round(100 * rho) / 100, more_complex_median: d3.median(hi, (u) => u.y), less_complex_median: d3.median(lo, (u) => u.y) };
@@ -202,7 +238,8 @@ function drawQuad(root, cx, tasks, tips, labelName, model, effRows, colour) {
   }
   findings(root, text + " A description of the papers' estimates, not a test.", { key: "complexity.effects", data });
   about(root, `Each dot is a task: across, its complexity position (0 = the centre of the ${tasks.length} tasks; the dashed line is their median); up, the effect of the AI on ${outName.toLowerCase()} from the task's headline estimates, AI against no AI. `
-    + (effMode === "pct" ? "In percent: the median of its estimates on the percent scale; the axis is compressed beyond ±20% and clamped at the edge. Many quality estimates are regression coefficients or differences on rating scales and have no percent; switch to direction to see those tasks."
+    + (effMode === "g" ? "As Hedges' g: the difference between the AI arm and the no-AI arm in standard deviations of the outcome (0.2 is usually read as small, 0.5 as medium, 0.8 as large), from a d or g the paper reports, from both arms' means, SDs and sizes (Hedges' small-sample correction applied), or from a regression coefficient the paper gives in SD units; the median where a task has several. Only randomised and quasi-experiments whose unit is the individual: outcomes of teams, firms or platforms vary less, so the same gain looks larger in SD units. A homogeneous sample (one occupation) also has a smaller spread than a crowd sample. Time saved is better read in percent; few time estimates come in SD units."
+      : effMode === "pct" ? "In percent: the median of its estimates on the percent scale; the axis is compressed beyond ±20% and clamped at the edge. Many quality estimates are regression coefficients or differences on rating scales and have no percent; switch to direction to see those tasks."
       : "As a direction: better when every tested estimate is significantly better (p < 0.05), worse when every one is significantly worse, otherwise no clear or mixed; dots are spread within their band only to keep them apart.") + " Colour is the task type.");
 }
 function hashUnit(s) { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return ((h >>> 0) % 1000) / 1000; }
