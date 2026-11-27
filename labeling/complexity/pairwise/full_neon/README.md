@@ -1,0 +1,33 @@
+# Task complexity ranking, full release, Gemini 4 Neon (27 Nov 2026)
+
+The model's pairwise judge (`scripts/extraction/pairwise.py`) on the neutral task cards (`task_card.py`: the task, what was
+done, who did it and verified passages from the paper, nothing of the model's reading) of every paper of release
+`dashboard-pilot-51b31f24-v3` (`ids.txt`). The 72 papers without cards were carded first through the Batch API on the
+cards' own model and prompt (940bcf78bb). Left out: the 31 entries the three-model task test calls no task (`skip.txt`)
+and 4 cards with fewer than two verified passages; 176 task cards of 112 papers remain.
+
+Each card was paired with about 16 cards of other papers: 2,685 pairs, each judged in both orders (5,370 judgments, four
+pairs per call, 1,343 calls) on `gemini-4-neon` with a thinking budget of 16,384 tokens, through the Batch API ($83.49;
+two answers refilled by live calls). The judgments feed a Bradley–Terry model per dimension (ties as half a win, a small
+ridge).
+
+    python3 -m scripts.extraction.pairwise --fit --neutral --ids labeling/complexity/pairwise/full_neon/ids.txt \
+        --skip labeling/complexity/pairwise/full_neon/skip.txt --out labeling/complexity/pairwise/full_neon
+
+| | K knowledge | G goal & path | I interdependence | R resources |
+|---|--:|--:|--:|--:|
+| comparisons | 6,711 | 6,407 | 7,213 | 7,060 |
+| pairs whose two orders agree | 0.95 | 0.89 | 0.91 | 0.90 |
+| median standard error | 0.34 | 0.34 | 0.32 | 0.32 |
+
+- `ranking.csv`: per task the position and its standard error on each dimension and the mean of the four, ranked by the
+  mean. `ranking.png` draws it; `distribution.png` the histogram per dimension.
+- `scores.json`: the fit per dimension. `judgments.json`: every ordered judgment with its one-line reason.
+- `human_pairs.json`: 60 judged pairs with small, middling and large gaps (the fit's default draw), with the model's
+  answers; not shown to coders as they are.
+
+Findings. About 45 to 50 tasks share the floor on knowledge, interdependence and resources (short creativity tests,
+prediction and classification tasks, short writing): the model rarely separates them, so their order among themselves
+means little. Goal and path is spread evenly. The dimensions correlate (Spearman 0.65 for K–G to 0.87 for G–I). The 26
+tasks of the 20-paper trial keep their order (Spearman 0.99 between the two runs' mean positions). Not yet checked
+against human judgments.
