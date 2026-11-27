@@ -1,59 +1,65 @@
 {
- "prompt": "c2a07a9c54",
- "model": "gemini-3.1-pro-preview",
+ "prompt": "943335941d",
+ "model": "gemini-4-neon",
  "tasks": {
   "T1": {
    "runs": {
     "r1": {
-     "task_label": "writing",
-     "task_label_also": [
-      "editing_feedback"
-     ],
-     "confidence": 1.0,
-     "reason": "The participants' core activity was writing essays and improving them based on feedback in a professional writing course."
+     "entry_type": "single_task",
+     "task_label": "writing_editing",
+     "task_label_proposed": "",
+     "task_label_components": [],
+     "task_label_also": [],
+     "confidence": 1,
+     "reason": "Students performed one core activity over the 16-week course—producing and revising professional English texts evaluated on accuracy and terminology—making it a single writing_editing task."
     },
     "r2": {
-     "task_label": "writing",
-     "task_label_also": [
-      "editing_feedback"
-     ],
+     "entry_type": "single_task",
+     "task_label": "writing_editing",
+     "task_label_proposed": "",
+     "task_label_components": [],
+     "task_label_also": [],
      "confidence": 1,
-     "reason": "The core activity of the participants in the vocational English course is writing essays."
+     "reason": "Students completed a single core activity over the 16-week course—producing and revising professional English texts judged on accuracy and terminology—which is writing_editing."
     }
    },
-   "adopted": "writing",
+   "entry_type": "single_task",
+   "adopted": "writing_editing",
    "settled_by": "two runs",
+   "components": [],
+   "proposed": "",
    "confidence": 1.0,
-   "also": [
-    "editing_feedback"
-   ],
+   "also": [],
    "task_label_d": "writing"
   },
   "T2": {
    "runs": {
     "r1": {
-     "task_label": "editing_feedback",
-     "task_label_also": [
-      "classification_detection"
-     ],
+     "entry_type": "ai_only_output",
+     "task_label": "",
+     "task_label_proposed": "",
+     "task_label_components": [],
+     "task_label_also": [],
      "confidence": 1,
-     "reason": "The core activity is detecting and correcting errors in professional writing, which constitutes editing and improving existing text."
+     "reason": "No human participants performed any work; this entry is a model benchmark evaluating AI models (ProWritingBERT and Grammarly) directly on a test set of 2,000 writing errors."
     },
     "r2": {
-     "task_label": "editing_feedback",
-     "task_label_also": [
-      "classification_detection"
-     ],
+     "entry_type": "ai_only_output",
+     "task_label": "",
+     "task_label_proposed": "",
+     "task_label_components": [],
+     "task_label_also": [],
      "confidence": 1,
-     "reason": "The core activity involves detecting and correcting errors in professional writing, which falls under editing or improving existing text."
+     "reason": "No human participants performed this work; it is an AI-only benchmark comparing ProWritingBERT against Grammarly on a test set of 2,000 professional writing errors."
     }
    },
-   "adopted": "editing_feedback",
+   "entry_type": "ai_only_output",
+   "adopted": null,
    "settled_by": "two runs",
+   "components": [],
+   "proposed": "",
    "confidence": 1.0,
-   "also": [
-    "classification_detection"
-   ],
+   "also": [],
    "task_label_d": "editing_feedback"
   }
  }

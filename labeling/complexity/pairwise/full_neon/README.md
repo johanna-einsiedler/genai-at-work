@@ -3,8 +3,9 @@
 The model's pairwise judge (`scripts/extraction/pairwise.py`) on the neutral task cards (`task_card.py`: the task, what was
 done, who did it and verified passages from the paper, nothing of the model's reading) of every paper of release
 `dashboard-pilot-51b31f24-v3` (`ids.txt`). The 72 papers without cards were carded first through the Batch API on the
-cards' own model and prompt (940bcf78bb). Left out: the 31 entries the three-model task test calls no task (`skip.txt`)
-and 4 cards with fewer than two verified passages; 176 task cards of 112 papers remain.
+cards' own model and prompt (940bcf78bb). Left out: 4 cards with fewer than two verified passages, the 31 entries the
+three-model task test calls no task (not judged), and in the fit the 37 entries the task-label run (gemini-4-neon, 27 Nov
+2026) calls no task (`skip.txt`; 7 judged cards among them). 176 cards of 112 papers were judged; the ranking holds 169.
 
 Each card was paired with about 16 cards of other papers: 2,685 pairs, each judged in both orders (5,370 judgments, four
 pairs per call, 1,343 calls) on `gemini-4-neon` with a thinking budget of 16,384 tokens, through the Batch API ($83.49;
@@ -16,7 +17,7 @@ ridge).
 
 | | K knowledge | G goal & path | I interdependence | R resources |
 |---|--:|--:|--:|--:|
-| comparisons | 6,711 | 6,407 | 7,213 | 7,060 |
+| comparisons | 6,196 | 5,926 | 6,656 | 6,541 |
 | pairs whose two orders agree | 0.95 | 0.89 | 0.91 | 0.90 |
 | median standard error | 0.34 | 0.34 | 0.32 | 0.32 |
 
@@ -26,7 +27,7 @@ ridge).
 - `human_pairs.json`: 60 judged pairs with small, middling and large gaps (the fit's default draw), with the model's
   answers; not shown to coders as they are.
 
-Findings. About 45 to 50 tasks share the floor on knowledge, interdependence and resources (short creativity tests,
+Findings (on the 176 judged cards; the 169 of the fit read the same). About 45 to 50 tasks share the floor on knowledge, interdependence and resources (short creativity tests,
 prediction and classification tasks, short writing): the model rarely separates them, so their order among themselves
 means little. Goal and path is spread evenly. The dimensions correlate (Spearman 0.65 for K–G to 0.87 for G–I). The 26
 tasks of the 20-paper trial keep their order (Spearman 0.99 between the two runs' mean positions). Not yet checked

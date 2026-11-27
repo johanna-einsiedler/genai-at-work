@@ -1,65 +1,71 @@
 {
- "prompt": "c2a07a9c54",
- "model": "gemini-3.1-pro-preview",
+ "prompt": "943335941d",
+ "model": "gemini-4-neon",
  "tasks": {
   "T1": {
    "runs": {
     "r1": {
-     "task_label": "advising_recommending",
+     "entry_type": "single_task",
+     "task_label": "analytical_problem_solving",
+     "task_label_proposed": "",
+     "task_label_components": [],
      "task_label_also": [
-      "customer_interaction",
-      "problem_solving_reasoning"
+      "customer_interaction"
      ],
-     "confidence": 1,
-     "reason": "Physicians provide medical consultations by giving advice and diagnoses tailored to individual patients' symptoms."
+     "confidence": 0.7,
+     "reason": "The study tracks physicians' regular work of conducting online medical consultations over 11 months, where the core activity aided by the AI assistant is analyzing patient inquiries and symptoms to generate medical advice and preliminary recommendations, while also involving patient-facing consultation interactions."
     },
     "r2": {
-     "task_label": "advising_recommending",
+     "entry_type": "single_task",
+     "task_label": "analytical_problem_solving",
+     "task_label_proposed": "",
+     "task_label_components": [],
      "task_label_also": [
-      "customer_interaction",
-      "problem_solving_reasoning"
+      "customer_interaction"
      ],
-     "confidence": 1.0,
-     "reason": "The core activity involves physicians providing tailored medical advice, diagnoses, and treatment recommendations to patients based on their specific symptoms."
+     "confidence": 0.6,
+     "reason": "The physicians perform one core activity in their regular work over 11 months—conducting online medical consultations where they and the AI assistant analyze patient inquiries, extract symptoms, and generate medical advice—which is primarily clinical analytical problem-solving delivered through patient-facing consultation."
     }
    },
-   "adopted": "advising_recommending",
+   "entry_type": "single_task",
+   "adopted": "analytical_problem_solving",
    "settled_by": "two runs",
-   "confidence": 1.0,
+   "components": [],
+   "proposed": "",
+   "confidence": 0.65,
    "also": [
-    "customer_interaction",
-    "problem_solving_reasoning"
+    "customer_interaction"
    ],
    "task_label_d": "advising_recommending"
   },
   "T2": {
    "runs": {
     "r1": {
-     "task_label": "advising_recommending",
-     "task_label_also": [
-      "customer_interaction",
-      "problem_solving_reasoning"
-     ],
-     "confidence": 0.8,
-     "reason": "The core activity is providing tailored medical advice and diagnoses to individual patients based on their specific symptoms during online consultations."
+     "entry_type": "step_or_check_of_another_entry",
+     "task_label": "",
+     "task_label_proposed": "",
+     "task_label_components": [],
+     "task_label_also": [],
+     "confidence": 0.85,
+     "reason": "This entry is a generalizability and robustness check that re-estimates the primary sample analysis (T1) on an expanded set of specialties rather than a separate task of its own."
     },
     "r2": {
-     "task_label": "advising_recommending",
-     "task_label_also": [
-      "customer_interaction",
-      "problem_solving_reasoning"
-     ],
-     "confidence": 0.8,
-     "reason": "Providing online medical consultations involves addressing patient inquiries and delivering tailored medical advice or diagnoses based on individual symptoms."
+     "entry_type": "step_or_check_of_another_entry",
+     "task_label": "",
+     "task_label_proposed": "",
+     "task_label_components": [],
+     "task_label_also": [],
+     "confidence": 0.85,
+     "reason": "This entry is a generalizability and replication check that re-estimates the models from T1 (Primary sample analysis) on an expanded sample of specialties rather than a distinct task of its own."
     }
    },
-   "adopted": "advising_recommending",
+   "entry_type": "step_or_check_of_another_entry",
+   "adopted": null,
    "settled_by": "two runs",
-   "confidence": 0.8,
-   "also": [
-    "customer_interaction",
-    "problem_solving_reasoning"
-   ],
+   "components": [],
+   "proposed": "",
+   "confidence": 0.85,
+   "also": [],
    "task_label_d": "advising_recommending"
   }
  }

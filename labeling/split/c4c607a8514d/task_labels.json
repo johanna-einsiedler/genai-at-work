@@ -1,129 +1,42 @@
 {
- "prompt": "c2a07a9c54",
- "model": "gemini-3.1-pro-preview",
+ "prompt": "943335941d",
+ "model": "gemini-4-neon",
  "tasks": {
   "T1": {
    "runs": {
     "r1": {
-     "task_label": "persuasion_negotiation",
+     "entry_type": "single_task",
+     "task_label": "customer_interaction",
+     "task_label_proposed": "",
+     "task_label_components": [],
      "task_label_also": [
-      "other"
-     ],
-     "confidence": 0.5,
-     "reason": "Participating in a job interview as an applicant fundamentally involves producing messages aimed at persuading the employer to hire them, though it is often considered a distinct activity (hence 'other' could also apply)."
-    },
-    "r2": {
-     "task_label": "persuasion_negotiation",
-     "task_label_also": [
-      "problem_solving_reasoning",
-      "other"
+      "evaluating_classifying"
      ],
      "confidence": 0.6,
-     "reason": "The applicants are answering interview questions in a conversational setting, ultimately aiming to persuade the employer of their suitability for the job."
-    }
-   },
-   "adopted": "persuasion_negotiation",
-   "settled_by": "two runs",
-   "confidence": 0.55,
-   "also": [
-    "other",
-    "problem_solving_reasoning"
-   ],
-   "task_label_d": "evaluation_selection"
-  },
-  "T2": {
-   "runs": {
-    "r1": {
-     "task_label": "customer_interaction",
-     "task_label_also": [],
-     "confidence": 1,
-     "reason": "The task explicitly involves working as a customer service representative handling inquiries and resolving issues, which perfectly matches the customer_interaction category."
+     "reason": "Conducting structured job interviews is a single work activity in which the AI voice agent replaces human recruiters in a live, two-way spoken exchange with an outside party (job applicants), while recruiters separately evaluate the interviews to make hiring decisions, making customer_interaction the closest fit with evaluating_classifying as a plausible alternative."
     },
     "r2": {
+     "entry_type": "single_task",
      "task_label": "customer_interaction",
+     "task_label_proposed": "",
+     "task_label_components": [],
      "task_label_also": [
-      "problem_solving_reasoning"
+      "evaluating_classifying"
      ],
-     "confidence": 1,
-     "reason": "The core activity involves working as a customer service representative, handling inquiries, and resolving issues during customer calls, which directly corresponds to customer interaction."
+     "confidence": 0.65,
+     "reason": "Conducting structured job interviews is a single workplace activity in which the AI replaces the human recruiter in a live, two-way conversation with an outside party (a job applicant), while human recruiters subsequently evaluate the interview to make hiring decisions."
     }
    },
+   "entry_type": "single_task",
    "adopted": "customer_interaction",
    "settled_by": "two runs",
-   "confidence": 1.0,
+   "components": [],
+   "proposed": "",
+   "confidence": 0.62,
    "also": [
-    "problem_solving_reasoning"
+    "evaluating_classifying"
    ],
-   "task_label_d": "customer_interaction"
-  },
-  "T3": {
-   "runs": {
-    "r1": {
-     "task_label": "evaluation_selection",
-     "task_label_also": [],
-     "confidence": 1.0,
-     "reason": "The recruiters evaluate candidate interviews and make hiring decisions, directly matching the description of judging quality and choosing among options in evaluation_selection."
-    },
-    "r2": {
-     "task_label": "evaluation_selection",
-     "task_label_also": [],
-     "confidence": 1,
-     "reason": "The core activity is recruiters judging the quality of applicants based on interview signals and making a hiring decision, which perfectly fits evaluation and selection."
-    }
-   },
-   "adopted": "evaluation_selection",
-   "settled_by": "two runs",
-   "confidence": 1.0,
-   "also": [],
    "task_label_d": "evaluation_selection"
-  },
-  "T4": {
-   "runs": {
-    "r1": {
-     "task_label": "other",
-     "task_label_also": [
-      "evaluation_selection"
-     ],
-     "confidence": 0.8,
-     "reason": "The core activity is self-reporting personal experiences and opinions through a survey, which does not neatly fit any of the predefined categories, although it involves evaluating the interview experience."
-    },
-    "r2": {
-     "task_label": "other",
-     "task_label_also": [
-      "evaluation_selection"
-     ],
-     "confidence": 0.8,
-     "reason": "The participants are answering a survey about their experience, which does not neatly fit the typical generative AI task categories, though it involves evaluating their interview experience."
-    }
-   },
-   "adopted": "other",
-   "settled_by": "two runs",
-   "confidence": 0.8,
-   "also": [
-    "evaluation_selection"
-   ],
-   "task_label_d": "other"
-  },
-  "T5": {
-   "runs": {
-    "r1": {
-     "task_label": "problem_solving_reasoning",
-     "task_label_also": [],
-     "confidence": 1,
-     "reason": "The task requires applicants to complete a standardized test with language and quantitative components, which aligns with answering exam questions and solving problems through reasoning."
-    },
-    "r2": {
-     "task_label": "problem_solving_reasoning",
-     "task_label_also": [],
-     "confidence": 1,
-     "reason": "The task requires applicants to complete a standardized test with language and quantitative reasoning components, which falls squarely into problem solving and reasoning."
-    }
-   },
-   "adopted": "problem_solving_reasoning",
-   "settled_by": "two runs",
-   "confidence": 1.0,
-   "also": [],
-   "task_label_d": "problem_solving_reasoning"
   }
  }
 }
