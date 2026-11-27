@@ -124,6 +124,79 @@ both. Full table below, the entries where the two models differ first.
 | Zhang et al. (2026) T3 | commenting on posts from the same influencer | Not a task | Not a task | Not a task |
 | Zhang et al. (2026) T4 | commenting on posts from the same influencer | Not a task | Not a task | Not a task |
 
+
+## The same trial on Gemini 3.8 Flash (27 Nov 2026)
+
+A third run of the 20 papers with `gemini-3.8-flash`, thinking on, through the Batch API: 95 answers, all valid, $0.74
+(Neon cost $2.48 for the same job, Pro $1.75 live, about $0.88 in batch).
+
+| | Pro 3.1 | Neon 4 | Flash 3.8 |
+|---|--:|--:|--:|
+| settled by two runs / a third run / not at all | 44 / 2 / 1 | 46 / 1 / 0 | 46 / 1 / 0 |
+| same task type as the three-model majority (of 44) | 39 | 38 | 37 |
+| same type and first label | 35 | 34 | 33 |
+| same full label list | 33 | 31 | 31 |
+
+Pairwise agreement between the models (of 47 entries): pro–neon same type 44, same label list 34; pro–flash same type 39, same label list 33; neon–flash same type 38, same label list 32.
+All three give the same type and label list on 29 entries.
+
+Flash is the most willing of the three to call an entry no task: the Stack Overflow and Reddit entries of Borwankar
+(population-level shifts, and a placebo check), Choi & Xie's firm-month accounting outcomes and Yu's AI-choice entry. It
+also reads Hoffmann's GitHub developers as a single programming task (citing the note's own example) and Huang's
+product-design task as a bundle of its three timed stages. Each of these is a reading the note leaves room for rather
+than a misreading; on the clear cases the three models agree, and none is clearly closer to the test than the others.
+The table lists the entries where the three differ first.
+
+| Study | Entry | Pro 3.1 | Neon 4 | Flash 3.8 | Three-model majority |
+|---|---|---|---|---|---|
+| Appel et al. (2026) T1 | Lesson preparation tasks | Bundle: Writing & editing; Analytical problem solving | Single task: Writing & editing | Bundle: Writing & editing; Thinking creatively | no majority |
+| Baum et al. (2024) T1 | Intake Administration | Single task: Other* | General work: Finding information; Writing & editing | Single task: Other | Single task: Other |
+| Borwankar et al. (2026) T1 | Posting programming questions and answers | Single task: Analytical problem solving | Single task: Writing & editing* | Not a task | no majority |
+| Borwankar et al. (2026) T2 | Posting and commenting on national subreddits | Single task: Writing & editing | Single task: Writing & editing | Not a task | Single task: Writing & editing |
+| Choi & Xie (2026) T2 | Partner Firm Internal Accountant Productivity | General work: Evaluating & classifying; Data analysis; Writing & editing | General work: Evaluating & classifying; Data analysis | General work: Evaluating & classifying; Data analysis | Single task: Evaluating & classifying |
+| Choi & Xie (2026) T3 | SME Client Financial Reporting | Single task: Evaluating & classifying | Single task: Evaluating & classifying | Not a task | Single task: Other |
+| Dillon et al. (2025) T1 | Routine knowledge work in Microsoft Office applications | General work: Writing & editing; Finding information | General work: Writing & editing | General work: Writing & editing; Finding information; Planning | General work: Writing & editing |
+| Glave et al. (2026) T2 | Time allocation on professional tasks | General work: Planning; Evaluating & classifying; Writing & editing | General work: Planning; Writing & editing; Evaluating & classifying | General work: Planning; Evaluating & classifying; Writing & editing | General work: Planning; Evaluating & classifying; Writing & editing |
+| Hoffmann et al. (2024) T1 | Open source software development | General work: Programming; Planning | General work: Programming; Planning | Single task: Programming | Single task: Programming |
+| Huang et al. (2026) T1 | Product-design task | Single task: Thinking creatively | Single task: Thinking creatively | Bundle: Thinking creatively; Evaluating & classifying; Writing & editing | Single task: Thinking creatively |
+| Maisch et al. (2026) T1 | Two HR-related work tasks | Bundle: Analytical problem solving; Writing & editing | Bundle: Evaluating & classifying; Writing & editing | Bundle: Writing & editing; Evaluating & classifying | Bundle: Analytical problem solving; Writing & editing |
+| Rhee (2026) T1 | Implementing ideas into products, services, or processes | General work: Analytical problem solving; Writing & editing; Thinking creatively | General work: Writing & editing; Thinking creatively | General work: Writing & editing; Analytical problem solving; Thinking creatively | General work: Thinking creatively |
+| Song (2026) T4 | Stack Overflow Participation | unsettled* | Not a task | Not a task | no majority |
+| Yu et al. (2026) T1 | Simple Cognitive Tasks | Bundle: Analytical problem solving; Writing & editing; Evaluating & classifying | Bundle: Analytical problem solving; Writing & editing; Finding information | Bundle: Analytical problem solving; Writing & editing; Evaluating & classifying | Bundle: Finding information; Writing & editing; Analytical problem solving |
+| Yu et al. (2026) T1 | Workplace application use | General work: Writing & editing; Data analysis | General work | General work: Writing & editing; Data analysis | General work: Writing & editing |
+| Yu et al. (2026) T2 | Exposure and Subsequent Choice | Bundle: Analytical problem solving; Evaluating & classifying | Bundle | Not a task | Bundle: Finding information; Writing & editing; Analytical problem solving |
+| Zhang & Yu (2025) T1 | Traffic management task | Bundle: Analytical problem solving; Evaluating & classifying | Bundle: Evaluating & classifying; Analytical problem solving | Bundle: Evaluating & classifying; Analytical problem solving | Single task: Other |
+| Zhang et al. (2026) T2 | content creation and posting on Weibo | General work: Thinking creatively; Writing & editing; Customer interaction* | General work: Thinking creatively; Writing & editing; Customer interaction | Single task: Thinking creatively | Single task: Writing & editing |
+| Baum et al. (2024) T2 | Community-Based Early Intervention | Not a task | Not a task | Not a task | Not a task |
+| Baum et al. (2024) T3 | Quality Metric Improvement | Not a task | Not a task | Not a task | Not a task |
+| Baum et al. (2024) T4 | Patient Outreach and Engagement | Not a task | Not a task | Not a task | Not a task |
+| Bjerkan-Wade (2025) T1 | Professional Tasks Experiment | Bundle: Writing & editing; Thinking creatively; Data analysis | Bundle: Writing & editing; Thinking creatively; Data analysis | Bundle: Writing & editing; Thinking creatively; Data analysis | Bundle: Writing & editing; Thinking creatively; Data analysis |
+| Bjerkan-Wade (2025) T2 | Cross-Border Comprehension Experiment | Single task: Finding information | Single task: Finding information | Single task: Finding information | Single task: Finding information |
+| Borwankar et al. (2026) T3 | Answering a question on a Q&A forum in a scenario | Not a task | Not a task | Not a task | Not a task |
+| Choi & Xie (2026) T1 | Survey on GenAI Adoption and Perceptions | Not a task | Not a task | Not a task | General work: Data analysis |
+| Choi & Xie (2026) T4 | Transaction-Level Human-AI Interaction | Single task: Evaluating & classifying | Single task: Evaluating & classifying | Single task: Evaluating & classifying | Single task: Evaluating & classifying |
+| Choi & Xie (2026) T5 | Task-Level AI Utilization | Not a task | Not a task | Not a task | Not a task |
+| Choi & Xie (2026) T6 | Framed Field Experiment | Single task: Evaluating & classifying | Single task: Evaluating & classifying | Single task: Evaluating & classifying | Single task: Evaluating & classifying |
+| Cui et al. (2026) T1 | building a wide range of software | Single task: Programming | Single task: Programming | Single task: Programming | Single task: Programming |
+| Cui et al. (2026) T2 | resolving client issues and providing support | Single task: Programming | Single task: Programming | Single task: Programming | Single task: Programming |
+| Cui et al. (2026) T3 | writing firmware and factory automation software | Single task: Programming | Single task: Programming | Single task: Programming | Single task: Programming |
+| Cui et al. (2026) T4 | software development tasks | Not a task | Not a task | Not a task | Not a task |
+| Cui et al. (2026) T5 | resolving client issues and providing support | Single task: Programming | Single task: Programming | Single task: Programming | Single task: Programming |
+| Dell’Acqua et al. (2026) T1 | conceptualizing a footwear idea for niche markets and deline | Bundle: Thinking creatively; Analytical problem solving; Writing & editing | Bundle: Thinking creatively; Analytical problem solving; Writing & editing | Bundle: Thinking creatively; Analytical problem solving; Writing & editing | Bundle: Thinking creatively; Analytical problem solving; Writing & editing |
+| Dell’Acqua et al. (2026) T2 | business problem-solving tasks using quantitative data, cust | Single task: Analytical problem solving | Single task: Analytical problem solving | Single task: Analytical problem solving | Single task: Analytical problem solving |
+| Glave et al. (2026) T1 | AI adoption and usage | Not a task | Not a task | Not a task | Not a task |
+| Glave et al. (2026) T3 | Beliefs about AI equity | Not a task | Not a task | Not a task | Not a task |
+| Glave et al. (2026) T4 | Endline survey prompt skills test | Not a task | Not a task | Not a task | Not a task |
+| Hoffmann et al. (2024) T2 | Student open source software development | Single task: Programming | Single task: Programming | Single task: Programming* | Single task: Programming |
+| Ragkhitwetsagul et al. (2025) T1 | Software development on GitHub | Single task: Programming | Single task: Programming | Single task: Programming | Single task: Programming |
+| Song (2026) T1 | Forecasting the outcome of prediction markets | Not a task | Not a task | Not a task | Not a task |
+| Song (2026) T2 | Forecasting with single vs ensemble context snapshots | Not a task | Not a task | Not a task | Not a task |
+| Song (2026) T3 | Writing a short romance story | Single task: Thinking creatively | Single task: Thinking creatively | Single task: Thinking creatively | Single task: Thinking creatively |
+| Zhang (2025) T1 | Academic writing task | Single task: Writing & editing | Single task: Writing & editing | Single task: Writing & editing | Single task: Writing & editing |
+| Zhang et al. (2026) T1 | commenting on posts from the same influencer | Not a task | Not a task | Not a task | Not a task |
+| Zhang et al. (2026) T3 | commenting on posts from the same influencer | Not a task | Not a task | Not a task | Not a task |
+| Zhang et al. (2026) T4 | commenting on posts from the same influencer | Not a task | Not a task | Not a task | Not a task |
+
 ## All 47 entries
 
 An asterisk marks an entry settled by a third run or not at all; the paper's own term follows `Other` in brackets.
