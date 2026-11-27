@@ -39,6 +39,7 @@ if __package__ in (None, ""):
 
 from ..paths import ROOT  # noqa: E402
 from ..screening.fulltext_judge import load_text, raw_pages  # noqa: E402
+from . import batch as B  # noqa: E402
 from .llm import MODEL, Cache, cached_call, client as make_client, cost  # noqa: E402
 from .sections import cut_paper  # noqa: E402
 from .split import check_passage  # noqa: E402
@@ -228,6 +229,7 @@ def main() -> int:
     ap.add_argument("--release")
     ap.add_argument("--workers", type=int, default=3)
     ap.add_argument("--yes", action="store_true")
+    ap.add_argument("--batch", help="collect the papers whose card call is not cached and submit them as one batch job (batch.py --collect NAME, then run again without --batch)")
     a = ap.parse_args()
     if a.show:
         text, tasks, report = user_text(a.show)
@@ -243,6 +245,17 @@ def main() -> int:
     print(f"task cards, prompt {prompt_hash()}; {len(ids)} paper(s), one call each (about $0.05 to $0.15 a paper)")
     if not a.yes and sys.stdin.isatty() and input("proceed? [y/N] ").strip().lower() != "y":
         return 1
+    if a.batch:                                     # one request per paper whose call the cache lacks; the cards are written by the next ordinary run
+        col = B.Collector()
+        for rid in ids:
+            try:
+                text, _, _ = user_text(rid)
+            except Exception as e:                       # noqa: BLE001
+                print(f"{rid}: no text ({str(e)[:80]})"); continue
+            sdir = STORE / f"task_card_{prompt_hash()}_{MODEL}"; sdir.mkdir(parents=True, exist_ok=True)
+            cached_call(Cache(sdir / f"{rid}.jsonl"), col, f"card:{prompt_hash()}:{hashlib.sha256(text.encode()).hexdigest()[:8]}", PROMPT, text, SCHEMA, model=MODEL, max_tokens=12000)
+        B.submit(col, MODEL, a.batch)
+        return 0
     client = make_client()
 
     def work(rid):
