@@ -1,0 +1,42 @@
+#!/usr/bin/env python3
+"""The papers the analysis leaves out and the trials reported twice, for the dashboard: dashboard/data/<release>/exclusions.json
+from scripts/extraction/same_study.py. The page's loader drops the papers listed under "dropped" before it builds its model
+(other reports of an included study; papers excluded on review) and, for "same_trial", gives the member report the primary's
+study label so that the trial is counted once while both reports' estimates stay. A release cut after the change leaves the
+dropped papers out by itself (build.py); the sidecar bridges the time until then.
+
+    python3 -m scripts.dashboard.exclusions
+"""
+import json
+import sys
+from pathlib import Path
+
+if __package__ in (None, ""):
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+    __package__ = "scripts.dashboard"
+
+from ..extraction import same_study as SS  # noqa: E402
+from ..paths import ROOT  # noqa: E402
+
+
+def build():
+    cfg = json.loads((ROOT / "dashboard" / "data" / "config.json").read_text())
+    out = ROOT / "dashboard" / "data" / cfg["release"]
+    st = json.loads((out / "studies.json").read_text(encoding="utf-8"))["studies"]
+    title = lambda rid: (st.get(rid) or {}).get("title") or ""
+    dropped = {}
+    for rid, kept in SS.SAME_STUDY.items():
+        if rid in st:
+            dropped[rid] = {"why": "another report of an included study", "kept": kept, "kept_title": title(kept), "title": title(rid)}
+    for rid, why in SS.EXCLUDED_ON_REVIEW.items():
+        if rid in st:
+            dropped[rid] = {"why": "excluded on review: " + why, "kept": None, "title": title(rid)}
+    same_trial = {rid: {"primary": pr, "title": title(rid), "primary_title": title(pr)} for rid, pr in SS.SAME_TRIAL.items() if rid in st and pr in st}
+    obj = {"note": "papers the analysis leaves out and trials reported twice (scripts/extraction/same_study.py); outside the release",
+           "dropped": dropped, "same_trial": same_trial}
+    (out / "exclusions.json").write_text(json.dumps(obj, indent=1, ensure_ascii=False), encoding="utf-8")
+    print(f"exclusions.json: {len(dropped)} papers dropped, {len(same_trial)} reports of a trial counted once -> {(out / 'exclusions.json').relative_to(ROOT)}")
+
+
+if __name__ == "__main__":
+    build()

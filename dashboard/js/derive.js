@@ -90,7 +90,15 @@ export function buildModel(release, tables, studies) {
     list.forEach((t, i) => studyLabel.set(t, list.length < 2 ? l
       : /\((\d{4})\)\s*$/.test(l) ? l.replace(/\((\d{4})\)\s*$/, `($1${"abcdefghij"[i] || i + 1})`) : `${l} (${"abcdefghij"[i] || i + 1})`));
   }
+  // one trial reported twice (same_study.SAME_TRIAL, through the exclusions sidecar): the member report takes the primary's study
+  // label, so that every count of studies counts the trial once, and keeps its own label as the report (the user, 27 Nov 2026)
+  const reportOf = new Map();
+  for (const [m, x] of Object.entries((studies && studies.same_trial) || {})) {
+    const mt = x.title, pt = x.primary_title;
+    if (mt && pt && studyLabel.has(pt)) { reportOf.set(mt, studyLabel.get(mt) || mt); studyLabel.set(mt, studyLabel.get(pt)); }
+  }
   const studyOf = (r) => studyLabel.get(r.get("_title")) || r.get("_study");
+  const reportOfRow = (r) => reportOf.get(r.get("_title")) || null;
 
   const rows = kept.map((r) => {
     const role = roleOf(r);
@@ -108,7 +116,7 @@ export function buildModel(release, tables, studies) {
       || (contrast === "interaction" && !!vs && ["no_ai_concurrent", "no_ai_prior", "no_ai_after", "placebo_tool"].includes(code(vs.get("control_type")))));
     const d = { row: r, i: r.i, paper: r.paper, rec: r.rec, role, arm, vs, ref, direction, effType, contrast, aiVsNoAi,
       isMain: r.get("is_main") === true, status: r.get("_status") || "unverified",
-      study: studyOf(r), title: r.get("_title"), task: r.get("task_id"), taskName: r.get("task_name"), taskLabel: code(r.get("task_label")),
+      study: studyOf(r), report: reportOfRow(r), title: r.get("_title"), task: r.get("task_id"), taskName: r.get("task_name"), taskLabel: code(r.get("task_label")),
       outcomeClass: code(r.get("outcome_class")), findingType: code(r.get("finding_type")), measure: str(r.get("measure")), unit: str(r.get("measure_unit")),
       subgroup: str(r.get("subgroup")), horizon: str(r.get("horizon")), effUnits: str(r.get("effect_units")), effReported: str(r.get("effect_reported")),
       p: str(r.get("p_reported")) || (num(r.get("p_value")) != null ? String(r.get("p_value")) : ""),
@@ -148,7 +156,7 @@ export function buildModel(release, tables, studies) {
   // papers: one entry per record set (a paper = the rows' _title), with its tasks, arms and the sidecar study fields
   const papers = new Map();
   for (const e of entries.rows) {
-    const t = e.get("_title"); if (!papers.has(t)) papers.set(t, { title: t, study: studyOf(e), doi: e.get("_doi"), year: e.get("_year"), journal: e.get("_journal"), paper: e.paper, tasks: [], arms: [], rows: [], recIds: new Set() });
+    const t = e.get("_title"); if (!papers.has(t)) papers.set(t, { title: t, study: studyOf(e), report: reportOfRow(e), doi: e.get("_doi"), year: e.get("_year"), journal: e.get("_journal"), paper: e.paper, tasks: [], arms: [], rows: [], recIds: new Set() });
     const p = papers.get(t); p.tasks.push(e); p.recIds.add(e.rec.id);
   }
   for (const a of arms.rows) { const p = papers.get(a.get("_title")); if (p) p.arms.push(a); }

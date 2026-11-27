@@ -28,8 +28,30 @@ export async function loadAll() {
   try { const r = await fetch(new URL(`${cfg.release}/task_types.json`, DATA), { cache: "no-cache" }); if (r.ok) taskTypes = await r.json(); } catch (e) { /* optional sidecar */ }
   let complexity = null;                                           // scripts/dashboard/complexity_data.py: the pairwise complexity positions
   try { const r = await fetch(new URL(`${cfg.release}/complexity.json`, DATA), { cache: "no-cache" }); if (r.ok) complexity = await r.json(); } catch (e) { /* optional sidecar */ }
+  let exclusions = null;                                           // scripts/dashboard/exclusions.py: papers the analysis leaves out, trials reported twice
+  try { const r = await fetch(new URL(`${cfg.release}/exclusions.json`, DATA), { cache: "no-cache" }); if (r.ok) exclusions = await r.json(); } catch (e) { /* optional sidecar */ }
+  // the papers the analysis leaves out (other reports of an included study, papers excluded on review) go before the model is built
+  const dropped = exclusions && exclusions.dropped ? exclusions.dropped : {};
+  const droppedTitles = new Set(Object.values(dropped).map((x) => x.title).filter(Boolean));
+  if (droppedTitles.size) for (const t of Object.values(tables)) if (t && t.rows) t.rows = t.rows.filter((r) => !droppedTitles.has(r.get("_title")));
+  if (studies) studies.same_trial = (exclusions && exclusions.same_trial) || {};
   const model = buildModel(release, tables, studies);
+  model.dropped = dropped;
   applyTaskTypes(model, tables, taskTypes);
+  // the entries that are no work task (surveys and tests, the AI's own output, programme or market results, steps of another
+  // entry, pooled analyses) leave every figure and count (the user, 27 Nov 2026); they stay in the records and on the study pages
+  const notTask = (d) => d.taskLabel === "not_a_task";                       // the rows of every table answer the new label (applyTaskTypes)
+  const outRows = model.rows.filter(notTask), outEntries = model.papers.flatMap((p) => p.tasks.filter((e) => e.get("task_label") === "not_a_task"));
+  model.leftOut = { entries: outEntries.length, estimates: outRows.filter((d) => d.role !== "reference").length, papers: new Set(outEntries.map((e) => e.get("_title"))).size };
+  if (outEntries.length) {
+    model.rows = model.rows.filter((d) => !notTask(d));
+    for (const p of model.papers) {
+      p.rows = p.rows.filter((d) => !notTask(d));
+      p.tasks = p.tasks.filter((e) => e.get("task_label") !== "not_a_task");
+      p.arms = p.arms.filter((a) => a.get("task_label") !== "not_a_task");
+    }
+    model.papers = model.papers.filter((p) => p.tasks.length || p.rows.length);
+  }
   const tDesc = (descriptions && descriptions.tasks) || {}, oDesc = (descriptions && descriptions.outcomes) || {};
   for (const d of model.rows) {
     d.subgroupRow = !FULL.test(d.subgroup.trim());
@@ -64,7 +86,7 @@ export async function loadAll() {
     const lab = sc && sc.labels && sc.labels[column] && sc.labels[column].options && sc.labels[column].options[code(value)];
     return pretty(lab || String(code(value)));
   };
-  return { cfg, release, meta, tables, studies, subgroups, model, counts: counts(model), labelOf, pretty, taskTypes, complexity };
+  return { cfg, release, meta, tables, studies, subgroups, model, counts: counts(model), labelOf, pretty, taskTypes, complexity, exclusions };
 }
 
 export function statusLine(ctx) {

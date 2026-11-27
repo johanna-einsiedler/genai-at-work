@@ -156,7 +156,7 @@ export function describeEstimate(d, panel, tables, opts = {}) {
   if (d.howMeasured) noteParts.push(`How measured: ${d.howMeasured}`);
   if (opts.extraNote) noteParts.push(opts.extraNote);
   return {
-    title: `${d.study} · ${d.taskName || d.task}`,
+    title: `${d.study}${d.report && d.report !== d.study ? ` (reported in ${d.report})` : ""} · ${d.taskName || d.task}`,
     subtitle: `${d.measure}${d.unit ? ` (${d.unit})` : ""}${d.subgroup ? ` · ${d.subgroup}` : ""}${d.horizon ? ` · ${d.horizon}` : ""}`,
     compare: compareArms(d),
     note: noteParts.length ? noteParts.join("\n") : undefined,

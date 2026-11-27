@@ -38,9 +38,15 @@ def build(src=None):
         d = json.loads(f.read_text(encoding="utf-8"))
         if d.get("prompt") != prompt:
             pending.append(rid); continue
+        ef = SPLIT / rid / "estimands.json"
+        desc = {t["task_id"]: t for t in (json.loads(ef.read_text(encoding="utf-8")).get("tasks") or [])} if ef.exists() else {}
         for tid, r in d["tasks"].items():
+            # the reason of a run that gave the adopted answer (the card, not one quote, decides the label)
+            key = (r.get("entry_type"), r.get("adopted"))
+            why = next((a.get("reason") for a in (r.get("runs") or {}).values() if (a.get("entry_type"), (a.get("task_label") or "").strip() or None) == key), "")
             tasks[f"{rid}|{tid}"] = {"entry_type": r.get("entry_type"), "task_label": r.get("adopted"), "components": r.get("components") or [],
-                                     "proposed": r.get("proposed") or "", "settled_by": r.get("settled_by")}
+                                     "proposed": r.get("proposed") or "", "settled_by": r.get("settled_by"), "reason": why or "",
+                                     "description": (desc.get(tid) or {}).get("description") or "", "sample": (desc.get(tid) or {}).get("sample") or ""}
     obj = {"note": "task types and labels of team_notes/task_labels.md (26 Nov 2026), from scripts/extraction/task_label.py; outside the release",
            "prompt": prompt, "model": None, "task_types": list(T.TASK_TYPES),
            "labels": {o["code"]: o["label"] for o in T.TASK_LABELS},

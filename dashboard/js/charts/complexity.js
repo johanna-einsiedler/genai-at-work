@@ -16,14 +16,15 @@ let rankLabel = null;
 function tasksOf(cx, model, tables, taskTypes) {
   const byRid = new Map(model.papers.filter((p) => p.rid).map((p) => [p.rid, p]));
   const types = new Set((taskTypes && taskTypes.task_types) || ["single_task", "bundle", "general_work"]);
-  return cx.tasks.map((t) => {
+  const dropped = model.dropped || {};
+  return cx.tasks.filter((t) => !dropped[t.rid]).map((t) => {
     const p = byRid.get(t.rid);
     const tt = taskTypes && taskTypes.tasks ? taskTypes.tasks[`${t.rid}|${t.task}`] : null;
     let label;
     if (tt && tt.entry_type) label = tt.task_label || (tt.entry_type === "bundle" || tt.entry_type === "general_work" ? tt.entry_type : types.has(tt.entry_type) ? "other" : "not_a_task");
     else { const e = p && p.tasks.find((x) => x.get("task_id") === t.task); label = e ? String(e.get("task_label") || "other").replace(/^other:\s*/, "") : "other"; }
     return { ...t, study: p ? p.study : t.rid, title: p ? p.title : "", label, components: tt ? tt.components || [] : [] };
-  });
+  }).filter((t) => t.label !== "not_a_task");
 }
 
 const dimTitle = (cx, c) => (cx.dims.find((d) => d.code === c) || {}).title || c;

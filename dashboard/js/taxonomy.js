@@ -47,7 +47,8 @@ async function main() {
     let pinned = null;
     const show = (ev, d, pin) => {
       const refs = d.data.refs || [];
-      tip.style("display", "block").html(`<div class="lt-name">${esc(d.data.name)}</div><div class="lt-detail">${esc(d.data.detail || "")}</div>` + (refs.length ? "<ul>" + refs.map((r) => `<li>${r.rid ? `<a href="papers/${r.rid}.html">${esc(r.study)}</a>` : esc(r.study)}${r.quote ? `<div class="lt-q">“${esc(r.quote)}”${r.page ? ` <span class="lt-p">p. ${r.page}</span>` : ""}</div>` : ""}</li>`).join("") + "</ul>" : "<div class='lt-detail'>no passage recorded</div>") + (pin ? "" : `<div class="lt-hint">click to pin, then open a paper</div>`));
+      tip.style("display", "block").html(`<div class="lt-name">${esc(d.data.name)}</div><div class="lt-detail">${esc(d.data.detail || "")}${d.data.parts ? ` · ${esc(d.data.parts)}` : ""}</div>`
+        + (d.data.what ? `<div class="lt-detail"><b>What people did:</b> ${esc(d.data.what)}</div>` : "") + (d.data.why ? `<div class="lt-detail"><b>Why this label:</b> ${esc(d.data.why)}</div>` : "") + (refs.length ? "<ul>" + refs.map((r) => `<li>${r.rid ? `<a href="papers/${r.rid}.html">${esc(r.study)}</a>` : esc(r.study)}${r.quote ? `<div class="lt-q">“${esc(r.quote)}”${r.page ? ` <span class="lt-p">p. ${r.page}</span>` : ""}</div>` : ""}</li>`).join("") + "</ul>" : "<div class='lt-detail'>no passage recorded</div>") + (pin ? "" : `<div class="lt-hint">click to pin, then open a paper</div>`));
       const bx = root.getBoundingClientRect(); const x = Math.min(ev.clientX - bx.left + 14, bx.width - 440), y = ev.clientY - bx.top + 12;
       tip.style("left", `${Math.max(8, x)}px`).style("top", `${y}px`);
     };

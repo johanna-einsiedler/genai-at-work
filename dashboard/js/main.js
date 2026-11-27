@@ -92,7 +92,11 @@ async function main() {
     const v = view();
     const contrasts = model.rows.filter((d) => d.role !== "reference"), main = contrasts.filter((d) => d.role === "main");
     const on = Object.keys(state.filters).length;
-    $("#counts").textContent = `${model.papers.length} papers · ${new Set(contrasts.map((d) => `${d.rec.id}|${d.task}`)).size} tasks · ${contrasts.length} estimates, ${main.length} of them the papers' main specifications`;
+    const lo = model.leftOut || {}, nd = Object.keys(model.dropped || {}).length, nt = Object.keys((ctx.exclusions || {}).same_trial || {}).length;
+    $("#counts").textContent = `${model.papers.length} papers · ${new Set(contrasts.map((d) => `${d.rec.id}|${d.task}`)).size} tasks · ${contrasts.length} estimates, ${main.length} of them the papers' main specifications`
+      + (lo.entries ? `. Left out: ${lo.entries} entries that are no work task (surveys and tests, the AI's own output, programme or market results) with their ${lo.estimates} estimates` : "")
+      + (nd ? `${lo.entries ? ";" : ". Left out:"} ${nd} papers that are other reports of an included study or were excluded on review` : "")
+      + (nt ? `; ${nt} reports of a trial already in the set count under that trial` : "") + (lo.entries || nd || nt ? "." : "");
     const chips = $("#filters");
     const valName = (f, val) => (Array.isArray(val) ? "Other" : FIELDS[f].name(val, tables, labelOf));
     chips.innerHTML = on ? `<span class="muted small">Filtering the two sample charts:</span> ` + Object.entries(state.filters).map(([f, val]) => `<button class="chip" data-field="${esc(f)}">${esc(FIELDS[f].label)}: ${esc(valName(f, val))} ×</button>`).join("") + `<button class="chip clear">show all studies</button>` : "";
