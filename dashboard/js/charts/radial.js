@@ -1,6 +1,6 @@
 // radial.js — performance effects by task type: all studies by direction (improved / null / worse),
 // or filtered to percent-change studies as a horizontal bar + dot plot (default) or concentric plot.
-import { svgIn, widthOf, hash01, block, legend, countLine, pctText, describeEstimate, describeCount, summarizeList, esc, findings, andList, median, lc, ridOf, estId, round1, rowOut } from "./shared.js";
+import { tailRank, svgIn, widthOf, hash01, block, legend, countLine, pctText, describeEstimate, describeCount, summarizeList, esc, findings, andList, median, lc, ridOf, estId, round1, rowOut } from "./shared.js";
 import { pickHeadlines } from "../derive.js";
 
 const d3 = window.d3;
@@ -210,17 +210,21 @@ export function drawRadial(root, model, opts) {
 
   // Group by task type, ranked by distinct studies then estimates; keep top 10 + Other by default
   const allSectors = d3.groups(rows, (d) => d.taskLabel || "other").sort((a, b) =>
-    (a[0] === "other") - (b[0] === "other")
+    tailRank(a[0]) - tailRank(b[0])
     || new Set(b[1].map((d) => d.study)).size - new Set(a[1].map((d) => d.study)).size
     || b[1].length - a[1].length
   );
   const OTHER_TASK = "__other_tasks__";
-  const namedSectors = allSectors.filter(([k]) => k !== "other");
+  // the labels fold beyond the tenth into Other; bundles, general work and the entries that are no task keep their own rows at the
+  // bottom (the user, 27 Nov 2026)
+  const groupRows = allSectors.filter(([k]) => tailRank(k) > 0 && k !== "other");
+  const namedSectors = allSectors.filter(([k]) => tailRank(k) === 0);
   const canCollapseTasks = namedSectors.length > 10;
   const tasksCollapsed = canCollapseTasks && !tasksExpanded;
   const top10Keys = new Set(namedSectors.slice(0, 10).map(([k]) => k));
+  const folded = allSectors.filter(([k]) => (tailRank(k) === 0 && !top10Keys.has(k)) || k === "other").flatMap(([, rs]) => rs);
   const sectors = tasksCollapsed
-    ? [...namedSectors.slice(0, 10), [OTHER_TASK, allSectors.filter(([k]) => !top10Keys.has(k)).flatMap(([, rs]) => rs)]]
+    ? [...namedSectors.slice(0, 10), ...(folded.length ? [[OTHER_TASK, folded]] : []), ...groupRows]
     : allSectors;
   const taskName = (k) => (k === OTHER_TASK || k === "other" ? "Other" : labelOf(tables.entries, "task_label", k));
   // one paragraph under the title, from the rows drawn (the user, 23 Nov 2026)

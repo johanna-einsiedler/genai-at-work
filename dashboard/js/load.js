@@ -24,7 +24,12 @@ export async function loadAll() {
   try { const r = await fetch(new URL(`${cfg.release}/headlines.json`, DATA), { cache: "no-cache" }); if (r.ok) headlines = await r.json(); } catch (e) { /* no sidecar */ }
   let descriptions = null;                                         // plain-English task descriptions, samples and how_measured from estimands.json
   try { const r = await fetch(new URL(`${cfg.release}/descriptions.json`, DATA), { cache: "no-cache" }); if (r.ok) descriptions = await r.json(); } catch (e) { /* optional sidecar */ }
+  let taskTypes = null;                                            // scripts/dashboard/task_types.py: the task types and labels of 26 Nov 2026
+  try { const r = await fetch(new URL(`${cfg.release}/task_types.json`, DATA), { cache: "no-cache" }); if (r.ok) taskTypes = await r.json(); } catch (e) { /* optional sidecar */ }
+  let complexity = null;                                           // scripts/dashboard/complexity_data.py: the pairwise complexity positions
+  try { const r = await fetch(new URL(`${cfg.release}/complexity.json`, DATA), { cache: "no-cache" }); if (r.ok) complexity = await r.json(); } catch (e) { /* optional sidecar */ }
   const model = buildModel(release, tables, studies);
+  applyTaskTypes(model, tables, taskTypes);
   const tDesc = (descriptions && descriptions.tasks) || {}, oDesc = (descriptions && descriptions.outcomes) || {};
   for (const d of model.rows) {
     d.subgroupRow = !FULL.test(d.subgroup.trim());
@@ -59,11 +64,35 @@ export async function loadAll() {
     const lab = sc && sc.labels && sc.labels[column] && sc.labels[column].options && sc.labels[column].options[code(value)];
     return pretty(lab || String(code(value)));
   };
-  return { cfg, release, meta, tables, studies, subgroups, model, counts: counts(model), labelOf, pretty };
+  return { cfg, release, meta, tables, studies, subgroups, model, counts: counts(model), labelOf, pretty, taskTypes, complexity };
 }
 
 export function statusLine(ctx) {
   const { meta, cfg } = ctx, cred = meta.credibility || {}, rel = meta.release || {}, ds = meta.dataset || {};
   const dsUrl = cfg.dataset_public === false ? null : ((meta.evidence_policy || {}).dataset_url || ds.url || ds.published_url || cfg.dataset_url);
   return { cred, rel, ds, dsUrl };
+}
+
+// The task types and labels of team_notes/task_labels.md (26 Nov 2026), from the sidecar, in place of the release's label: a
+// single task takes its label; a bundle and general work take "bundle" and "general_work" (their parts in d.taskComponents);
+// an entry that is no task takes "not_a_task". A task the sidecar does not settle keeps the release's label. The label names
+// are added to the task_label columns so that every figure names the new codes.
+export const TASK_GROUPS = { bundle: "Bundle of tasks", general_work: "General work", not_a_task: "Not a task" };
+function applyTaskTypes(model, tables, tt) {
+  if (!tt || !tt.tasks) return;
+  const types = new Set(tt.task_types || ["single_task", "bundle", "general_work"]);
+  for (const p of model.papers) {
+    if (!p.rid) continue;
+    for (const d of p.rows) {
+      const t = tt.tasks[`${p.rid}|${d.task}`];
+      if (!t || !t.entry_type) continue;
+      d.entryType = t.entry_type; d.taskComponents = t.components || [];
+      d.taskLabel = t.task_label || (t.entry_type === "bundle" || t.entry_type === "general_work" ? t.entry_type : types.has(t.entry_type) ? "other" : "not_a_task");
+    }
+  }
+  const names = { ...(tt.labels || {}), ...TASK_GROUPS };
+  for (const t of Object.values(tables)) {
+    const c = t && t.col && t.col("task_label");
+    if (c) c.options = [...(c.options || []).filter((o) => !((o.value || o.code) in names)), ...Object.entries(names).map(([value, label]) => ({ value, code: value, label }))];
+  }
 }

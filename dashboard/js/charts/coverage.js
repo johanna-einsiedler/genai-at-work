@@ -1,7 +1,7 @@
 // coverage.js — what the evidence covers: a task × AI-role matrix (two circles per cell: tasks with a main
 // estimate there, and studies) and two bar charts over the arms whose bars filter the page. Free terms
 // (values the taxonomy's option lists do not carry, written "other: …") fold into one "other" row or column.
-import { acronyms, svgIn, widthOf, block, legend, describeCount, summarizeList, esc, findings, andList, lc, ridOf } from "./shared.js";
+import { acronyms, tailRank, svgIn, widthOf, block, legend, describeCount, summarizeList, esc, findings, andList, lc, ridOf } from "./shared.js";
 import { code } from "../derive.js";
 
 const d3 = window.d3;
@@ -50,17 +50,20 @@ export function drawMatrix(root, model, opts) {
   const taskTotal = (v) => d3.sum([...cells.values()].filter((c) => c.task === v), (c) => c.nt);
   const roleTotal = (v) => d3.sum([...cells.values()].filter((c) => c.role === v), (c) => c.nt);
   const allTasks = [...papersByTask.keys()].sort((a, b) =>
-    (a === "other") - (b === "other")
+    tailRank(a) - tailRank(b)
     || papersByTask.get(b).size - papersByTask.get(a).size
     || taskTotal(b) - taskTotal(a)
   );
   const roles = [...new Set([...cells.values()].map((c) => c.role))].sort((a, b) => (a === "other") - (b === "other") || roleTotal(b) - roleTotal(a));
 
-  const namedTasks = allTasks.filter((t) => t !== "other");
+  // the labels fold beyond the tenth into Other; bundles, general work and entries that are no task keep their own rows at the
+  // bottom (the user, 27 Nov 2026)
+  const namedTasks = allTasks.filter((t) => tailRank(t) === 0);
+  const groupTasks = allTasks.filter((t) => tailRank(t) > 0 && t !== "other");
   const canCollapse = namedTasks.length > 10;
   const collapsed = canCollapse && !matrixExpanded;
   const top10 = namedTasks.slice(0, 10);
-  const restTasks = allTasks.filter((t) => !top10.includes(t));
+  const restTasks = allTasks.filter((t) => !top10.includes(t) && !groupTasks.includes(t));
 
   const caption = collapsed
     ? "Top 10 task types ranked by number of studies, with the rest grouped under Other. Each row shows how many studies cover that task type; circles show the split of tasks with a main estimate across AI roles. Hover any circle for the papers."
@@ -88,7 +91,7 @@ export function drawMatrix(root, model, opts) {
   const rowStudies = new Map([...papersByTask.entries()].map(([k, s]) => [k, s.size]));
 
   if (collapsed) {
-    tasks = [...top10, OTHER_KEY];
+    tasks = [...top10, ...(restTasks.length ? [OTHER_KEY] : []), ...groupTasks];
     const restSet = new Set(restTasks);
     const otherPapers = new Set();
     for (const t of restTasks) for (const p of papersByTask.get(t)) otherPapers.add(p);

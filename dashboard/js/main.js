@@ -9,6 +9,7 @@ import { drawOverTime } from "./charts/over-time.js";
 import { drawRadial, drawOtherComparisons } from "./charts/radial.js";
 import { drawMatrix, drawBars, FIELDS } from "./charts/coverage.js";
 import { drawPooled } from "./charts/pooled.js";
+import { drawComplexity } from "./charts/complexity.js";
 import { drawSynthesis } from "./synthesis.js";
 
 const $ = (s) => document.querySelector(s);
@@ -36,7 +37,7 @@ async function main() {
     return { ...model, rows, papers: model.papers.filter((p) => keep.has(p.title)) };
   };
   const tipsOv = createTips({ release, panel: "#ov-panel" }), tipsFx = createTips({ release, panel: "#fx-panel" }), tipsSub = createTips({ release, panel: "#sub-panel" }),
-    tipsTime = createTips({ release, panel: "#time-panel" });
+    tipsTime = createTips({ release, panel: "#time-panel" }), tipsCx = createTips({ release, panel: "#cx-panel" });
   const controls = $("#fx-controls");
   // which estimates (the subgroup-and-robustness option is gone, the user, 25 Nov 2026), and, set apart, the comparison of two groups
   controls.innerHTML = `<div class="ctlrow"><span class="ctllab">Estimates</span><div class="controls"><button class="seg on" data-mode="main">headline estimate (one per outcome kind, task and arm pair)</button><button class="seg" data-mode="estimates">all main-specification estimates</button></div></div>`;
@@ -140,6 +141,9 @@ async function main() {
   }
   redraw();
   drawPooled($("#fx-meta"), ctx);
+  // task complexity: its own figures, every task of the complexity run, no page setting applies (the user, 27 Nov 2026)
+  drawComplexity({ defs: $("#cx-defs"), dist: $("#cx-dist"), quad: $("#cx-quad"), rank: $("#cx-rank") },
+    { cx: ctx.complexity, model, effModel: { ...model, rows: model.rows.filter((d) => d.role === "reference" || d.aiVsNoAi) }, tables, taskTypes: ctx.taskTypes, tips: tipsCx, colour, labelName: (k) => (k === "__several__" ? "several task types" : labelOf(tables.entries, "task_label", k)) });
   tidyAbout();
   drawSynthesis(ctx, { tips: { covered: tipsOv, effects: tipsFx, subgroups: tipsSub } }).catch((e) => console.warn("no section overviews:", e));
   $("#foot").innerHTML = `Built on release v${rel.number} of “${esc(ds.title || ctx.cfg.release)}” (sha256 ${esc((rel.content_sha || "").slice(0, 12))}) with D3 and the Metalens dev kit.`;

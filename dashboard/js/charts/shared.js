@@ -16,6 +16,10 @@ export function colourScale(values) {
   return { of: (v) => map.get(v) || OTHER, keys: order.length > SLOTS.length ? [...named, "other"] : named, folded: order.slice(SLOTS.length) };
 }
 
+// task types after the labels (the user, 27 Nov 2026): the single-task labels by size, then bundles, general work, other and the
+// entries that are no task
+export const tailRank = (k) => ({ bundle: 1, general_work: 2, other: 3, not_a_task: 4 }[k] || 0);
+
 export const pctText = (v) => (v == null ? "—" : `${v > 0 ? "+" : ""}${Math.abs(v) >= 100 ? v.toFixed(0) : v.toFixed(1)}%`);
 export const gText = (v) => (v == null ? "—" : `${v > 0 ? "+" : ""}${v.toFixed(2)}`);
 export const ciText = (lo, hi, f) => (lo == null || hi == null ? "" : ` [${f(lo)}, ${f(hi)}]`);
