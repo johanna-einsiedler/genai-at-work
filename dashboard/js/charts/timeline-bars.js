@@ -48,7 +48,10 @@ export function drawTimelineBars(root, model, { tables, labelOf, studies, tips }
     if (!categories.length) { body.textContent = "No papers are available for this view."; return; }
     const nameOf = (k) => k === "other" ? "Other" : dim.name(k);
     const colourOf = (k) => k === "other" ? OTHER : SLOTS[named.indexOf(k)];
-    if (state.view === "total") drawTotals(body, categories, groups, nameOf, colourOf);
+    // the categories folded into the Other bar, largest first, for its hover box
+    const folded = [...byCategory].filter(([k]) => k === "other" || !categories.includes(k))
+      .sort((a, b) => b[1].length - a[1].length || a[0].localeCompare(b[0])).map(([k, ps]) => ({ label: nameOf(k), value: ps.length }));
+    if (state.view === "total") drawTotals(body, categories, groups, nameOf, colourOf, folded);
     else {
       // categories with at least MIN papers get a panel; the rest are named in a line under the grid
       const big = named.filter((k) => byCategory.get(k).length >= MIN);
@@ -76,7 +79,7 @@ export function drawTimelineBars(root, model, { tables, labelOf, studies, tips }
     }
   }
 
-  function drawTotals(body, categories, groups, nameOf, colourOf) {
+  function drawTotals(body, categories, groups, nameOf, colourOf, folded) {
     const W = Math.min(980, widthOf(body)), left = Math.min(220, Math.max(125, W * .29)), right = 42, top = 12, rowH = 31, bottom = 32;
     const H = top + categories.length * rowH + bottom;
     const svg = svgIn(body, W, H, "Papers by category, all years");
@@ -90,7 +93,13 @@ export function drawTimelineBars(root, model, { tables, labelOf, studies, tips }
     const bars = svg.append("g").selectAll("rect").data(categories).join("rect").attr("class", "mark")
       .attr("x", x(0)).attr("y", y).attr("width", (k) => x(groups.get(k).length) - x(0)).attr("height", y.bandwidth()).attr("fill", colourOf).style("stroke", "none");
     svg.append("g").selectAll("text").data(categories).join("text").attr("class", "label").attr("x", (k) => x(groups.get(k).length) + 6).attr("y", (k) => y(k) + y.bandwidth() / 2 + 4).text((k) => groups.get(k).length);
-    hoverOnly(tips.mark(bars, (k) => ({ title: nameOf(k), values: [{ label: "papers", value: groups.get(k).length }] })));
+    hoverOnly(tips.mark(bars, (k) => {
+      const n = groups.get(k).length, values = [{ label: "papers", value: n }];
+      if (k !== "other" || folded.length < 2) return { title: nameOf(k), values };
+      const sum = d3.sum(folded, (f) => f.value);
+      return { title: `Other: ${folded.length} smaller categories`, values: [...values, ...folded],
+        note: sum > n ? `A paper can be in several of these categories, so they add up to ${sum}, more than ${n}.` : undefined };
+    }));
   }
 
   // Over time, first: all papers per year, no grouping.
