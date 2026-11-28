@@ -305,6 +305,9 @@ export function drawSubgroups(root, model, opts) {
       u.xl = u.lowV / m; u.xh = u.highV / m; u.rel = (u.lowV - u.highV) / m;
       u.verdict = Math.abs(u.rel) < SIMILAR ? "null" : u.rel > 0 ? "equalizing" : "experts";
     });
+    // the units as computed, for scripts that read the page headlessly (the complexity × expertise test, 28 Nov 2026)
+    root.__units = units.map((u) => ({ study: u.study, rec: u.rec, title: u.d.title, task: u.d.task, taskName: u.taskName, measure: u.measure, kind: fold(u.kind), source: u.source, lowV: u.lowV, highV: u.highV, oriented: u.oriented,
+      bothPct: u.bothPct, sameUnit: u.sameUnit, isPct: u.isPct, lowLabel: u.lowLabel, highLabel: u.highLabel, verdict: u.verdict, rel: u.rel, detail: u.detail, note: u.note, role: u.role }));
     const order = { equalizing: 0, null: 1, experts: 2, unclear: 3 };
     const bells = units.filter(drawable).sort((a, b) => (order[a.verdict] - order[b.verdict]) || (b.rel - a.rel) || a.study.localeCompare(b.study));
     const listed = units.filter((u) => !drawable(u)).sort((a, b) => (order[a.verdict] - order[b.verdict]) || a.study.localeCompare(b.study));
