@@ -1,0 +1,92 @@
+{
+ "record": "9505d2b709f9",
+ "model": "gemini-4-neon",
+ "prompt": "871817f171",
+ "outcomes": [
+  {
+   "task_id": "T1",
+   "measure": "Output Quality (Grade)",
+   "measure_unit": "grade points (0-7 scale)",
+   "subgroup": "Non-agentic tasks",
+   "horizon": "",
+   "direction": "up",
+   "cells": [
+    {
+     "arm_id": "C",
+     "n": null,
+     "mean": 3.52,
+     "sd": null,
+     "se": null,
+     "page": 18,
+     "quote": "in the control group against those with access to any AI model reveals a clear improvement: access to AI raises the average grade from 3.52 to 4.34 (p <0.01).",
+     "found": true
+    },
+    {
+     "arm_id": "T1",
+     "n": null,
+     "mean": 4.34,
+     "sd": null,
+     "se": null,
+     "page": 18,
+     "quote": "in the control group against those with access to any AI model reveals a clear improvement: access to AI raises the average grade from 3.52 to 4.34 (p <0.01).",
+     "found": true
+    },
+    {
+     "arm_id": "new:ai_only",
+     "arm_label": "AI-only autonomous output across 11 models with compute data (non-agentic tasks)",
+     "n": 109,
+     "mean": null,
+     "sd": null,
+     "se": null,
+     "page": 48,
+     "quote": "Table 30: Scaling Laws for Output Quality over Log Compute (AI-only, 11 Models) (1) Grade (0–7) Log training compute 0.513*** (3.27) Constant -8.342** (-2.10) Observations 109",
+     "found": true
+    }
+   ],
+   "contrasts": [
+    {
+     "arm_id": "T1",
+     "vs_arm_id": "C",
+     "effect": 0.824,
+     "effect_type": "regression_coefficient",
+     "se": 0.222,
+     "ci_low": null,
+     "ci_high": null,
+     "p_value": null,
+     "page": 31,
+     "quote": "Table 5: Heterogeneity by Task Type: Impact of AI on Output Quality (1) Grade (0–7) Bot Dummy 0.824*** (0.222) Agentic Task 0.468 (0.294) Bot Dummy×Agentic -0.553",
+     "found": true
+    },
+    {
+     "arm_id": "T2",
+     "vs_arm_id": "C2",
+     "effect": -0.0302,
+     "effect_type": "regression_coefficient",
+     "se": 0.1549,
+     "ci_low": null,
+     "ci_high": null,
+     "p_value": null,
+     "page": 47,
+     "quote": "Table 29: Scaling Laws for Output Quality over Log Compute, by Task Type (AI Users Only) (1) (2) Non-agentic Agentic Log training compute -0.0302 -0.0151 (0.1549) (0.1907) Observations 167 149",
+     "found": false
+    },
+    {
+     "arm_id": "T3",
+     "vs_arm_id": "C3",
+     "effect": 0.513,
+     "effect_type": "regression_coefficient",
+     "se": null,
+     "ci_low": null,
+     "ci_high": null,
+     "p_value": null,
+     "page": 48,
+     "quote": "Table 30: Scaling Laws for Output Quality over Log Compute (AI-only, 11 Models) (1) Grade (0–7) Log training compute 0.513*** (3.27) Constant -8.342** (-2.10) Observations 109",
+     "found": true
+    }
+   ]
+  }
+ ],
+ "notes": "The paper evaluates autonomous AI-only outputs solely on Output Quality (0-7 grade scale) for non-agentic tasks (Section 4.4, pp. 18-20; Figure 12; Table 30, p. 48), without reporting an overall AI-only mean, SD, or SE (noting qualitatively on p. 20 that raw AI grades range from ~3.3-3.7 for weaker models to ~5.0-6.0 for the strongest models). Table 30 (N=109 across 11 models) reports a log10 training compute regression slope of 0.513 (t=3.27, p<0.01; standard error not printed), contrasted with the flat human+AI scaling slope of -0.0302 (SE=0.1549, N=167, p≈0.85 on p. 19; Table 29, p. 47) and unassisted vs. AI-assisted means of 3.52 vs. 4.34 (Table 5 slope 0.824, SE=0.222, p<0.001 on p. 10).",
+ "quotes_found": 5,
+ "quotes_total": 6
+}

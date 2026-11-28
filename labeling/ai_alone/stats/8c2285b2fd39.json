@@ -1,0 +1,291 @@
+{
+ "record": "8c2285b2fd39",
+ "model": "gemini-4-neon",
+ "prompt": "871817f171",
+ "outcomes": [
+  {
+   "task_id": "T1",
+   "measure": "Collective diversity of metaphors (mean centroid similarity)",
+   "measure_unit": "cosine similarity",
+   "subgroup": "full sample",
+   "horizon": "",
+   "direction": "down",
+   "cells": [
+    {
+     "arm_id": "T1",
+     "arm_label": "AI ideation",
+     "n": null,
+     "mean": 0.457,
+     "sd": null,
+     "se": null,
+     "page": 10,
+     "quote": "(Claude Sonnet 4.6 vs. human with AI ideation: M = 0.528 vs. 0.457, Δ = 0.071, p < 0.001)",
+     "found": true
+    },
+    {
+     "arm_id": "new:C2-gpt4omini",
+     "arm_label": "LLM simulation (English output) — GPT-4o mini",
+     "n": null,
+     "mean": 0.698,
+     "sd": null,
+     "se": null,
+     "page": 10,
+     "quote": "(GPT-4o mini including L2 persona with native languages vs. only with English output: M = 0.606 vs. 0.698, Δ = -0.092, p < 0.001)",
+     "found": true
+    },
+    {
+     "arm_id": "new:T3-gpt4omini",
+     "arm_label": "LLM simulation (Native language) — GPT-4o mini",
+     "n": null,
+     "mean": 0.606,
+     "sd": null,
+     "se": null,
+     "page": 10,
+     "quote": "(GPT-4o mini including L2 persona with native languages vs. only with English output: M = 0.606 vs. 0.698, Δ = -0.092, p < 0.001)",
+     "found": true
+    },
+    {
+     "arm_id": "new:T3-claude",
+     "arm_label": "LLM simulation (Native language) — Claude Sonnet 4.6",
+     "n": null,
+     "mean": 0.528,
+     "sd": null,
+     "se": null,
+     "page": 10,
+     "quote": "(Claude Sonnet 4.6 vs. human with AI ideation: M = 0.528 vs. 0.457, Δ = 0.071, p < 0.001)",
+     "found": true
+    },
+    {
+     "arm_id": "T4",
+     "arm_label": "LLM simulation (Higher temperature)",
+     "n": null,
+     "mean": 0.5,
+     "sd": null,
+     "se": null,
+     "page": 10,
+     "quote": "Diversity indeed rose with temperature, but it plateaued around 0.50, leaving a persistent gap of 0.04 to the least diverse human pool (Fig. 3C).",
+     "found": true
+    }
+   ],
+   "contrasts": [
+    {
+     "arm_id": "T1",
+     "vs_arm_id": "C",
+     "effect": 0.036,
+     "effect_type": "regression_coefficient",
+     "se": null,
+     "ci_low": 0.017,
+     "ci_high": 0.056,
+     "p_value": 0.001,
+     "page": 28,
+     "quote": "AI ideation (vs No-AI) 0.036 0.017 – 0.056 <0.001",
+     "found": true
+    },
+    {
+     "arm_id": "T2",
+     "vs_arm_id": "C",
+     "effect": 0.007,
+     "effect_type": "regression_coefficient",
+     "se": null,
+     "ci_low": -0.013,
+     "ci_high": 0.027,
+     "p_value": 0.516,
+     "page": 28,
+     "quote": "AI refinement (vs No-AI) 0.007 -0.013 – 0.027 0.516",
+     "found": true
+    },
+    {
+     "arm_id": "T2",
+     "vs_arm_id": "T1",
+     "effect": -0.037,
+     "effect_type": "regression_coefficient",
+     "se": null,
+     "ci_low": -0.052,
+     "ci_high": -0.023,
+     "p_value": 0.001,
+     "page": 29,
+     "quote": "AI refinement (vs ideation) −1.31 −3.21 – 0.60 0.178 −0.037 −0.052 – −0.023 <0.001",
+     "found": true
+    },
+    {
+     "arm_id": "new:C2-claude",
+     "vs_arm_id": "T1",
+     "effect": 0.102,
+     "effect_type": "mean_difference",
+     "se": null,
+     "ci_low": null,
+     "ci_high": null,
+     "p_value": 0.001,
+     "page": 9,
+     "quote": "[each simulation vs. human with AI ideation: Claude Δ = 0.102, Qwen Δ = 0.111, GPT-4o mini Δ = 0.241, all p < 0.001]",
+     "found": true
+    },
+    {
+     "arm_id": "new:C2-qwen",
+     "vs_arm_id": "T1",
+     "effect": 0.111,
+     "effect_type": "mean_difference",
+     "se": null,
+     "ci_low": null,
+     "ci_high": null,
+     "p_value": 0.001,
+     "page": 9,
+     "quote": "[each simulation vs. human with AI ideation: Claude Δ = 0.102, Qwen Δ = 0.111, GPT-4o mini Δ = 0.241, all p < 0.001]",
+     "found": true
+    },
+    {
+     "arm_id": "new:C2-gpt4omini",
+     "vs_arm_id": "T1",
+     "effect": 0.241,
+     "effect_type": "mean_difference",
+     "se": null,
+     "ci_low": null,
+     "ci_high": null,
+     "p_value": 0.001,
+     "page": 9,
+     "quote": "[each simulation vs. human with AI ideation: Claude Δ = 0.102, Qwen Δ = 0.111, GPT-4o mini Δ = 0.241, all p < 0.001]",
+     "found": true
+    },
+    {
+     "arm_id": "new:C2-claude",
+     "vs_arm_id": "C",
+     "effect": 75.3,
+     "effect_type": "ratio",
+     "se": null,
+     "ci_low": null,
+     "ci_high": null,
+     "p_value": null,
+     "page": 9,
+     "quote": "The strongest simulation (Claude Sonnet 4.6) recovered only 75.3% of the diversity of the human-only pool.",
+     "found": true
+    },
+    {
+     "arm_id": "new:T3-gpt4omini",
+     "vs_arm_id": "new:C2-gpt4omini",
+     "effect": -0.092,
+     "effect_type": "mean_difference",
+     "se": null,
+     "ci_low": null,
+     "ci_high": null,
+     "p_value": 0.001,
+     "page": 10,
+     "quote": "(GPT-4o mini including L2 persona with native languages vs. only with English output: M = 0.606 vs. 0.698, Δ = -0.092, p < 0.001)",
+     "found": true
+    },
+    {
+     "arm_id": "new:T3-claude",
+     "vs_arm_id": "T1",
+     "effect": 0.071,
+     "effect_type": "mean_difference",
+     "se": null,
+     "ci_low": null,
+     "ci_high": null,
+     "p_value": 0.001,
+     "page": 10,
+     "quote": "(Claude Sonnet 4.6 vs. human with AI ideation: M = 0.528 vs. 0.457, Δ = 0.071, p < 0.001)",
+     "found": true
+    },
+    {
+     "arm_id": "T4",
+     "vs_arm_id": "T1",
+     "effect": 0.04,
+     "effect_type": "mean_difference",
+     "se": null,
+     "ci_low": null,
+     "ci_high": null,
+     "p_value": null,
+     "page": 10,
+     "quote": "Diversity indeed rose with temperature, but it plateaued around 0.50, leaving a persistent gap of 0.04 to the least diverse human pool (Fig. 3C).",
+     "found": true
+    }
+   ]
+  },
+  {
+   "task_id": "T1",
+   "measure": "Collective diversity of metaphors (mean centroid similarity)",
+   "measure_unit": "cosine similarity",
+   "subgroup": "L2 writers / L2 personas",
+   "horizon": "",
+   "direction": "down",
+   "cells": [
+    {
+     "arm_id": "C",
+     "arm_label": "Human-only",
+     "n": null,
+     "mean": 0.398,
+     "sd": null,
+     "se": null,
+     "page": 7,
+     "quote": "Without AI, L2 writers produced a more diverse pool than L1 writers (b = -0.022, p = 0.034; L1 vs. L2: M = 0.421 vs. 0.398, Δ = 0.024, p = 0.003)",
+     "found": true
+    },
+    {
+     "arm_id": "T1",
+     "arm_label": "AI ideation",
+     "n": null,
+     "mean": 0.451,
+     "sd": null,
+     "se": null,
+     "page": 8,
+     "quote": "pools and narrowed the gap between them, which was no longer statistically distinguishable (L1 vs. L2: M = 0.457 vs. 0.451, Δ = 0.006, p = 0.481)",
+     "found": true
+    },
+    {
+     "arm_id": "T2",
+     "arm_label": "AI refinement",
+     "n": null,
+     "mean": 0.409,
+     "sd": null,
+     "se": null,
+     "page": 8,
+     "quote": "Under AI refinement, both groups retained near-baseline diversity, and the gap remained with a clear L2 writers’ diversity advantage (L1 vs. L2: M = 0.426 vs. 0.409, Δ = 0.018, p = 0.032).",
+     "found": true
+    }
+   ],
+   "contrasts": [
+    {
+     "arm_id": "new:C2-claude",
+     "vs_arm_id": "new:T3-claude",
+     "effect": 0.05,
+     "effect_type": "mean_difference",
+     "se": null,
+     "ci_low": null,
+     "ci_high": null,
+     "p_value": 0.001,
+     "page": 24,
+     "quote": "generating in the native language raises L2 diversity for every model (Claude Δ = 0.05, Qwen Δ = 0.06, GPT-4o mini Δ = 0.20; all p < 0.001)",
+     "found": true
+    },
+    {
+     "arm_id": "new:C2-qwen",
+     "vs_arm_id": "new:T3-qwen",
+     "effect": 0.06,
+     "effect_type": "mean_difference",
+     "se": null,
+     "ci_low": null,
+     "ci_high": null,
+     "p_value": 0.001,
+     "page": 24,
+     "quote": "generating in the native language raises L2 diversity for every model (Claude Δ = 0.05, Qwen Δ = 0.06, GPT-4o mini Δ = 0.20; all p < 0.001)",
+     "found": true
+    },
+    {
+     "arm_id": "new:C2-gpt4omini",
+     "vs_arm_id": "new:T3-gpt4omini",
+     "effect": 0.2,
+     "effect_type": "mean_difference",
+     "se": null,
+     "ci_low": null,
+     "ci_high": null,
+     "p_value": 0.001,
+     "page": 24,
+     "quote": "generating in the native language raises L2 diversity for every model (Claude Δ = 0.05, Qwen Δ = 0.06, GPT-4o mini Δ = 0.20; all p < 0.001)",
+     "found": true
+    }
+   ]
+  }
+ ],
+ "notes": "The AI-alone arms (LLM persona simulations across Claude Sonnet 4.6, Qwen3.5-27b, and GPT-4o mini under English output C2, native-language prompting T3, and elevated temperature T4) are quantitatively reported only on collective diversity of metaphors (mean cosine similarity to centroid) on pages 9–10 (Fig. 3, full sample) and page 24 (Fig. S3, L2 personas); individual human creativity ratings (divergent/convergent) and metaphor-plus-explanation diversity were not measured on the AI-alone simulations. Model-specific simulation sub-arms under C2 and T3 are labeled new:C2-* and new:T3-*, and per-arm sample sizes and SD/SE values are not printed in the text.",
+ "quotes_found": 21,
+ "quotes_total": 21
+}
