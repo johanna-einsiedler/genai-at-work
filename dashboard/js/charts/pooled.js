@@ -43,17 +43,22 @@ export async function drawPooled(root, ctx) {
   root.insertAdjacentHTML("beforeend", `<p class="caption">Only estimates of the same kind of measure are pooled: time saved, output count, pass rate and so on, each within the time and the quality outcomes. Outcomes with no better direction (meeting time, text length) and other kinds of outcome are not pooled. Percent in the better direction: a reduction for time and errors, an increase otherwise. The switch changes the weights only; the method is at the bottom of this card. Not filtered by the bars above.</p>`);
   const controls = document.createElement("div"); controls.className = "controls";
   controls.innerHTML = ORDER.map((k) => `<button class="seg${k === "che" ? " on" : ""}" data-est="${k}">${SHORT[k]}</button>`).join("");
+  // all studies of a kind, or one pooled estimate per task type within the kind (the three-level model with a task-type term;
+  // task types with fewer than three studies pool as "other task types"; the user, 29 Nov 2026)
+  const byRow = document.createElement("div"); byRow.className = "controls";
+  byRow.innerHTML = `<button class="seg on" data-by="all">all studies</button><button class="seg" data-by="task">by task type</button>`;
+  const nameOf = (k) => (k === "other" ? "other task types" : k === "bundle" ? "bundle of tasks" : k === "general_work" ? "general work" : String(ctx.labelOf(ctx.tables.entries, "task_label", k) || k));
   const what = document.createElement("p"); what.className = "count";
   const figHost = document.createElement("div"), extra = document.createElement("div");
   const tableFold = document.createElement("details"); tableFold.className = "table";      // closed by default: the figure carries it
   tableFold.innerHTML = `<summary>The pooled estimates as a table, with the checks</summary>`;
   const tableHost = document.createElement("div"); tableFold.appendChild(tableHost);
-  root.append(controls, what, figHost, tableFold, extra);
+  root.append(controls, byRow, what, figHost, tableFold, extra);
   const foot = document.createElement("div"); root.appendChild(foot);
   const method = document.createElement("details"); method.className = "more pooled-method"; root.appendChild(method);
   foot.innerHTML = (thin.length ? `<p class="count">Fewer than five studies with a variance, not pooled: ${thin.map((v) => `${esc(v.label)} (${v.rows_with_variance} of ${v.rows_on_scale} estimates with a variance, ${v.studies_with_variance} of ${v.studies_on_scale} studies)`).join("; ")}.</p>` : "")
     + `<p class="count">Main full-sample estimates not pooled: ${np["not a performance outcome"] || 0} of other kinds of outcome, ${np["neutral direction"] || 0} with no better direction, ${np["measure kind not coded"] || 0} without a kind of measure. Built ${esc((meta.built_at || "").slice(0, 10))}; the method in scripts/analysis/meta.py, self-tested on simulated data (95% intervals cover the truth in 95% of runs).</p>`;
-  const state = { est: "che" };
+  const state = { est: "che", by: "all" };
   const tip = tipEl();
 
   // the forest plots and influence tables: built once, in closed <details>; the forest redrawn on open and on a switch
@@ -82,7 +87,7 @@ export async function drawPooled(root, ctx) {
     tableHost.innerHTML = html + `</tbody></table></div>`;
     summary.innerHTML = summarise(groups, state.est);
     register("effects.pooled", summary.textContent, pooledData(meta, groups, thin, np, state.est), root);
-    pooledFigure(figHost, groups, state.est, tip);
+    pooledFigure(figHost, groups, state.est, tip, state.by, nameOf);
     const was = method.open;
     method.innerHTML = `<summary>Method: ${esc(SHORT[state.est].toLowerCase())}${state.est === "che" ? " (the working model)" : ""}</summary>${METHOD[state.est](meta.rho)}${METHOD_COMMON}`;
     method.open = was;
@@ -90,6 +95,9 @@ export async function drawPooled(root, ctx) {
   }
   controls.querySelectorAll("button").forEach((b) => b.addEventListener("click", () => {
     state.est = b.dataset.est; controls.querySelectorAll("button").forEach((x) => x.classList.toggle("on", x === b)); render();
+  }));
+  byRow.querySelectorAll("button").forEach((b) => b.addEventListener("click", () => {
+    state.by = b.dataset.by; byRow.querySelectorAll("button").forEach((x) => x.classList.toggle("on", x === b)); render();
   }));
   render();
 }
@@ -151,12 +159,18 @@ function summarise(groups, est) {
 // the table as a figure: per kind of measure, the pooled change under the selected estimator (large) and, beneath it,
 // the checks on the three-level model (small, grey): reported variances only, one estimate per study, PET-PEESE,
 // without the most influential study
-function pooledFigure(host, groups, est, tip) {
+function pooledFigure(host, groups, est, tip, by = "all", nameOf = (k) => k) {
   host.innerHTML = "";
   const rows = [];
   for (const [, v] of groups) {
     const e = v.estimators[est], inf = (v.influence && v.influence.studies || [])[0];
     rows.push({ head: true, label: dispLabel(v), sub: `${v.overall.studies} studies · ${v.overall.estimates} estimates · ${better(v)}`, o: e, what: SHORT[est] });
+    if (by === "task") {                                   // the task-type rows of the three-level model, in place of the checks
+      const bt = v.by_task || [];
+      if (!bt.length) rows.push({ label: "no task type with three or more studies", o: {} });
+      for (const t of bt) rows.push({ label: `${nameOf(t.task_label)} (${t.studies} stud${t.studies === 1 ? "y" : "ies"}, ${t.estimates} est.)`, o: t, what: "three-level, by task type", task: true });
+      continue;
+    }
     if (v.reported_variance_only) rows.push({ label: "only the variances the papers report", o: v.reported_variance_only });
     if (v.one_per_study) rows.push({ label: "one estimate per study", o: v.one_per_study });
     if (v.pet_peese) rows.push({ label: `corrected for small-study effects (${v.pet_peese.used.toUpperCase()})`, o: { pct: v.pet_peese.corrected_pct, pct_low: v.pet_peese.corrected_low, pct_high: v.pet_peese.corrected_high } });
@@ -165,7 +179,7 @@ function pooledFigure(host, groups, est, tip) {
   if (!rows.length) return;
   const W = Math.min(980, widthOf(host)), left = Math.min(300, Math.max(150, W * 0.34)), right = 18, top = 8, bottom = 40, headH = 42, subH = 22, gap = 12;
   const H = top + bottom + d3.sum(rows, (r) => (r.head ? headH + gap : subH));
-  const svg = svgIn(host, W, H, "Pooled change by kind of measure, with the checks");
+  const svg = svgIn(host, W, H, by === "task" ? "Pooled change by kind of measure and task type" : "Pooled change by kind of measure, with the checks");
   const vals = rows.flatMap((r) => [r.o.pct_low, r.o.pct_high, r.o.pct]).filter((v) => v != null && Number.isFinite(v));
   const x = d3.scaleSymlog().constant(10).domain([Math.max(-90, Math.min(-25, d3.min(vals))), Math.min(400, Math.max(50, d3.max(vals)))]).range([left, W - right]).clamp(true);
   const ticks = [-90, -50, -20, 0, 20, 50, 100, 200, 400].filter((t) => t >= x.domain()[0] && t <= x.domain()[1]);
@@ -188,7 +202,8 @@ function pooledFigure(host, groups, est, tip) {
     if (o.pct != null) {
       const row = g.append("g");
       if (o.pct_low != null && o.pct_high != null) row.append("line").attr("x1", x(o.pct_low)).attr("x2", x(o.pct_high)).attr("y1", cy).attr("y2", cy).attr("stroke", r.head ? "var(--stroke)" : "var(--muted)").attr("stroke-width", r.head ? 2 : 1.2);
-      row.append("circle").attr("cx", x(o.pct)).attr("cy", cy).attr("r", r.head ? 6.5 : 4).attr("fill", r.head ? "var(--c1d)" : "var(--grey)").attr("stroke", "var(--stroke)").attr("stroke-width", 1);
+      row.append("circle").attr("cx", x(o.pct)).attr("cy", cy).attr("r", r.head ? 6.5 : r.task ? 5 : 4).attr("fill", r.head ? "var(--c1d)" : r.task ? "var(--c1)" : "var(--grey)").attr("stroke", "var(--stroke)").attr("stroke-width", 1);
+      if (r.task) row.append("text").attr("x", x(o.pct_high != null ? o.pct_high : o.pct) + 8).attr("y", cy + 4).attr("font-size", 11).attr("fill", "var(--ink)").text(pct(o.pct));
       if (r.head) row.append("text").attr("x", x(o.pct)).attr("y", cy - 11).attr("text-anchor", "middle").attr("font-size", 11.5).attr("font-weight", 600).attr("fill", "var(--ink)").text(pct(o.pct));
       row.append("rect").attr("x", 0).attr("y", y).attr("width", W).attr("height", h).attr("fill", "transparent")
         .on("mousemove", (ev) => {

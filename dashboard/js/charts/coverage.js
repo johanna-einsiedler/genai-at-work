@@ -187,13 +187,13 @@ export function drawBars(root, model, { tables, labelOf, state, view, onToggle }
   const specs = [
     { title: "Who did the tasks", field: "sample_population_type" },
     { title: "Expertise of the sample", field: "sample_expertise" },
-    { title: "Research design", field: "research_design", study: true, alone: true },
+    { title: "Research design", field: "research_design", study: true },          // clickable like the other two (the user, 29 Nov 2026)
   ];
   for (const sp of specs) { sp.card = document.createElement("div"); sp.card.className = "card"; root.appendChild(sp.card); }
   for (const sp of specs) {
     const body = block(sp.card, sp.title, (sp.study ? "Studies by the design recorded for their main comparison. " : "Studies with at least one AI arm of this kind. ")
-      + "A kind with fewer than two studies is counted under Other." + (sp.alone ? "" : ` Click a bar to keep only those studies in the chart beside it (${sp.field === "sample_expertise" ? "who did the tasks" : "expertise"}); click again to release.`));
-    const rows = (sp.alone ? model : view(sp.field)).rows.filter((d) => d.role !== "reference");          // research design: never filtered
+      + "A kind with fewer than two studies is counted under Other." + (sp.alone ? "" : " Click a bar to keep only those studies in the two charts beside it; click again to release."));
+    const rows = (sp.alone ? model : view(sp.field)).rows.filter((d) => d.role !== "reference");
     const rid = ridOf(model);
     const groups = new Map(), grids = new Map();
     for (const d of rows) {

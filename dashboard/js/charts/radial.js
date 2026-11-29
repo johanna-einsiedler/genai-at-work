@@ -163,7 +163,7 @@ export function drawRadial(root, model, opts) {
       const { rows: rs } = rowsForKind(k, scaleMode);
       return [k, new Set(rs.map((d) => d.study)).size, rs.length];
     })
-    .filter(([, ns]) => ns > 0)
+    .filter(([k, ns]) => ns > 0 && k !== "performance_dispersion")     // a spread has no better side to count (the user, 29 Nov 2026)
     .sort((a, b) => (a[0] === "other") - (b[0] === "other") || b[1] - a[1] || b[2] - a[2]);
 
   if (!kinds.some((k) => k[0] === state.outcome)) state.outcome = kinds.length ? kinds[0][0] : "productivity_time";

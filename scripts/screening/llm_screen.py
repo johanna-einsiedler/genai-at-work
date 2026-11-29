@@ -180,6 +180,85 @@ def run_gemini(client, store, todo, prompt_text, model, schema, max_tokens, work
     return n
 
 
+def _collect_gemini(client, store, entry, job):
+    """The answers of one finished Gemini batch job into the store (API errors are not stored, so they are retried)."""
+    responses = (job.dest.inlined_responses if job.dest else None) or []
+    if len(responses) != entry["n"]:
+        print(f"   {entry['id']}: {len(responses)} responses for {entry['n']} requests", file=sys.stderr)
+    n = 0
+    for cid, resp in zip(entry["custom_ids"], responses):
+        rid, k = cid.rsplit("__r", 1)
+        if resp.error or resp.response is None:
+            print(f"   {cid}: {str(resp.error)[:160]}", file=sys.stderr)
+            continue
+        text = resp.response.text or ""
+        if not text:
+            store.add(rid, int(k), None, "no_text", {}); n += 1; continue
+        try:
+            ans, err = json.loads(text), None
+        except json.JSONDecodeError as e:
+            ans, err = None, f"bad_json:{e}"
+        u = resp.response.usage_metadata
+        usage = {"input_tokens": getattr(u, "prompt_token_count", 0) or 0, "output_tokens": getattr(u, "candidates_token_count", 0) or 0,
+                 "thinking_tokens": getattr(u, "thoughts_token_count", 0) or 0, "model_version": getattr(resp.response, "model_version", None),
+                 "batch": entry["id"]}
+        store.add(rid, int(k), ans, err, usage)
+        n += 1
+    entry["status"] = "collected"
+    return n
+
+
+def run_gemini_batch(client, store, todo, prompt_text, model, schema, max_tokens, submit_only=False, no_wait=False, chunk=1500):
+    """The Gemini Batch API (half the standard price, asynchronous): inline requests in jobs of `chunk`, the typed response
+    schema (a nested json schema is ignored in batch, see extraction/batch.py), custom id <record_id>__r<run>. Jobs are logged
+    in batches.jsonl with backend "gemini"; a later invocation collects what has finished, so a killed process loses nothing."""
+    from ..extraction.batch import typed_schema
+    entries, n = _batches(store), 0
+    pending = set()
+    for e in entries:                       # earlier submissions
+        if e.get("backend") != "gemini" or e["status"] != "submitted":
+            continue
+        job = client.batches.get(name=e["id"]); st = str(job.state)
+        if st.endswith("SUCCEEDED"):
+            n += _collect_gemini(client, store, e, job)
+            print(f"   collected {e['id']} ({e['n']} requests)")
+        elif st.endswith(("FAILED", "CANCELLED", "EXPIRED")):
+            e["status"] = f"ended:{st.rsplit('_', 1)[-1].lower()}"
+            print(f"   {e['id']}: {st}; its requests are submitted again", file=sys.stderr)
+        else:
+            pending.update(e["custom_ids"])
+            print(f"   {e['id']} still processing ({e['n']} requests, {st.rsplit('_', 1)[-1].lower()})")
+    _save_batches(store, entries)
+    todo = [(rec, k) for rec, k in todo if f"{rec['record_id']}__r{k}" not in pending]
+    cfg = {"system_instruction": prompt_text, "response_mime_type": "application/json", "response_schema": typed_schema(schema),
+           "max_output_tokens": max_tokens}
+    reqs = [(f"{rec['record_id']}__r{k}", {"contents": [{"role": "user", "parts": [{"text": user_message(rec)}]}], "config": cfg}) for rec, k in todo]
+    for i in range(0, len(reqs), chunk):
+        part = reqs[i:i + chunk]
+        job = client.batches.create(model=model, src=[r for _, r in part], config={"display_name": f"screen-{store.phash}-{len(entries)}"})
+        entries.append({"backend": "gemini", "id": job.name, "n": len(part), "status": "submitted", "custom_ids": [c for c, _ in part],
+                        "at": datetime.now(timezone.utc).isoformat(timespec="seconds")})
+        _save_batches(store, entries)
+        print(f"   {job.name}: {len(part)} requests submitted ({str(job.state).rsplit('_', 1)[-1].lower()})")
+    if submit_only or no_wait:
+        if reqs:
+            print("   not waiting; rerun the same command to collect the results")
+        return n
+    while any(e.get("backend") == "gemini" and e["status"] == "submitted" for e in entries):
+        time.sleep(60)
+        for e in entries:
+            if e.get("backend") != "gemini" or e["status"] != "submitted":
+                continue
+            job = client.batches.get(name=e["id"]); st = str(job.state)
+            if st.endswith("SUCCEEDED"):
+                n += _collect_gemini(client, store, e, job); _save_batches(store, entries)
+                print(f"   collected {e['id']}")
+            elif st.endswith(("FAILED", "CANCELLED", "EXPIRED")):
+                e["status"] = f"ended:{st.rsplit('_', 1)[-1].lower()}"; _save_batches(store, entries)
+                print(f"   {e['id']}: {st}", file=sys.stderr)
+    return n
+
+
 def parse(msg):
     """Return (answer dict | None, error | None) from a Message."""
     if msg.stop_reason == "refusal":
@@ -428,8 +507,12 @@ def estimate(client, recs, runs, prompt_text, model, effort, max_tokens, batch, 
         out_guess = 800                 # JSON + ~500 thinking tokens seen in the smoke test
         print(f"   system prompt {sys_toks:,} tok + ~{per_user:,.0f} tok per record; ~{out_guess} output "
               f"tok per call (assumed){note}")
-        print(f"   {len(recs):,} records x {runs} runs = {calls:,} calls with {model}; "
-              "no price table for Gemini here, so no dollar estimate")
+        gp = {"gemini-3.1-pro-preview": (2.0, 12.0), "gemini-3.8-flash": (0.75, 3.75), "gemini-4-neon": (3.0, 15.0)}.get(model)
+        if gp:                          # the T1 pool run measured ~2,170 input and ~590 output (incl. thinking) tokens a call
+            cost = calls * ((sys_toks + per_user) * gp[0] + out_guess * gp[1]) / 1e6 * (0.5 if batch else 1)
+            print(f"   {len(recs):,} records x {runs} runs = {calls:,} calls  ->  ~${cost:,.0f} with {model}{' via the Batch API (-50%)' if batch else ''}")
+            return cost
+        print(f"   {len(recs):,} records x {runs} runs = {calls:,} calls with {model}; no price for it here")
         return 0.0
     pin, pout = PRICE.get(model, (5.0, 25.0))
     # System prompt cached after the first call: reads bill at ~0.1x input.
@@ -479,7 +562,10 @@ def screen(records, prompt, runs=5, model=MODEL, effort="low", max_tokens=4000, 
         if estimate_only:
             return store
         client = gemini_client()
-        n = run_gemini(client, store, todo, prompt["text"], model, store.schema, max_tokens, workers)
+        if batch:
+            n = run_gemini_batch(client, store, todo, prompt["text"], model, store.schema, max_tokens, submit_only=submit_only, no_wait=no_wait)
+        else:
+            n = run_gemini(client, store, todo, prompt["text"], model, store.schema, max_tokens, workers)
         log(f"done: {n:,} runs written to {store.dir}")
         return store
     import anthropic
@@ -511,7 +597,7 @@ def main() -> int:
     ap.add_argument("--effort", default="low", choices=["low", "medium", "high", "xhigh", "max", "default"],
                     help="Anthropic effort level; Gemini ignores it (use 'default')")
     ap.add_argument("--max-tokens", type=int, default=4000)
-    ap.add_argument("--batch", action="store_true", help="use the Batches API (half price, async)")
+    ap.add_argument("--batch", action="store_true", help="use the Batches API (half price, async; Anthropic, or Gemini since 29 Nov 2026)")
     ap.add_argument("--submit-only", action="store_true", help="with --batch: submit and exit")
     ap.add_argument("--no-wait", action="store_true", help="with --batch: collect what is done, do not poll")
     ap.add_argument("--workers", type=int, default=6)

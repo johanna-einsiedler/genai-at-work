@@ -205,6 +205,29 @@ def rows_of(folder):
                     "role": role, "y": s * y, "var": var, "how": how, "var_how": var_how if var is not None else "", "horizon": str(g("horizon") or ""),
                     "arm": str(g("arm") or ""), "vs_arm": str(g("vs_arm") or ""), "measure": measure, "outcome_id": str(g("outcome") or ""),
                     "estimate": str(g("estimate") or ""), "headline": headline})
+    # the current task labels and the analysis set (29 Nov 2026): task_types.json gives each entry its type and label (a label
+    # for a single task; bundle and general work as their own kinds; entries that are no work task leave the pooling), and
+    # exclusions.json the papers dropped as other reports of an included study or excluded on review
+    ttf, exf, sf = Path(folder) / "task_types.json", Path(folder) / "exclusions.json", Path(folder) / "studies.json"
+    if ttf.exists() and sf.exists():
+        studies = json.loads(sf.read_text(encoding="utf-8")).get("studies", {})
+        rid_of = {v["title"]: rid for rid, v in studies.items()}
+        tt = json.loads(ttf.read_text(encoding="utf-8")); tasks = tt.get("tasks", {}); types = set(tt.get("task_types") or ["single_task", "bundle", "general_work"])
+        ex = json.loads(exf.read_text(encoding="utf-8")) if exf.exists() else {}
+        gone = {v.get("title") for d in ("dropped", "auto") for v in (ex.get(d) or {}).values()}
+        kept = []; left = {"not a work task": 0, "dropped paper": 0}
+        for r in out:
+            if r["study"] in gone:
+                left["dropped paper"] += 1; continue
+            t = tasks.get(f"{rid_of.get(r['study'])}|{r['task']}")
+            if t and t.get("entry_type"):
+                if t["entry_type"] not in types:
+                    left["not a work task"] += 1; continue
+                r["task_label"] = t.get("task_label") or (t["entry_type"] if t["entry_type"] in ("bundle", "general_work") else "other")
+            kept.append(r)
+        if any(left.values()):
+            print(f"{left['not a work task']} rows of entries that are no work task and {left['dropped paper']} rows of dropped papers left out of the pooling (task_types.json, exclusions.json)")
+        out = kept
     if skipped:
         print(f"{skipped} rows left out of the pooling: sign unverified")
     if globals().get("_skipped_components", [0])[0]:

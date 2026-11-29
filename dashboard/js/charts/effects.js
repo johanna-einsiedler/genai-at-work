@@ -62,6 +62,7 @@ export function drawPanel(root, rows, panel, { yKey, yLabel, colour, tips, table
 }
 
 let effectsExpanded = false;
+let pctBy = "kind", pctKind = null;   // the percent strip's rows: kinds of outcome, or task types within one kind (the user, 29 Nov 2026)
 
 // the estimates the effects figures show under the page's mode: main, one per outcome kind × task × arm pair (the headline
 // rule); estimates, every main specification for the full sample; all, those plus the subgroup, supporting and robustness ones
@@ -92,27 +93,45 @@ export function drawEffects(roots, model, opts) {
       || new Set(b[1].map((d) => d.study)).size - new Set(a[1].map((d) => d.study)).size
       || b[1].length - a[1].length
     );
-    const namedKinds = rankedKinds.filter(([k]) => k !== "other");
+    const namedKinds = rankedKinds.filter(([k]) => k !== "other" && k !== "performance_dispersion");   // a spread has no better side (the user, 29 Nov 2026)
     const canCollapse = namedKinds.length > 5;
     const top5Set = new Set(namedKinds.slice(0, 5).map(([k]) => k));
     // the five kinds with the most studies only; no "other outcomes" row or toggle (the user, 25 Nov 2026)
     const yKey = rawKey;
     const yLabel = (k) => classLabel(k);
     rs = rs.filter((d) => top5Set.has(rawKey(d)));
+    // rows by task type within one kind of outcome (the user, 29 Nov 2026): the kind is chosen under the figure's paragraph
+    const kindBtns = namedKinds.slice(0, 5);
+    if (panel === "pct" && pctBy === "type" && !kindBtns.some(([k]) => k === pctKind)) pctKind = kindBtns.length ? kindBtns[0][0] : null;
+    const byType = panel === "pct" && pctBy === "type" && !!pctKind;
+    if (byType) rs = rs.filter((d) => rawKey(d) === pctKind);
+    const yKey2 = byType ? (d) => d.taskLabel || "other" : yKey, yLabel2 = byType ? (k) => classLabelTask(k) : yLabel;
+    const title2 = byType ? `${title} · ${lc(classLabel(pctKind))}, by task type` : title;
+    const grouped = byType ? "Grouped by task type, for one kind of outcome. Within a type, one line per study: a study with several headline estimates for the type has several dots on its line, joined by a grey bar, and the right column gives their range and number. "
+      : "Grouped by the kind of outcome. Within a kind, one line per study and task type: a study with several headline estimates for the same task type and kind of outcome has several dots on its line, joined by a grey bar, and the right column gives their range and number. ";
 
     if (panel === "pct" && state.mode === "main" && rs.length <= 160)
-      drawForest(root, rs, { yKey, yLabel, colour, tips, tables, title, taskTypeLabel: classLabelTask, axisTitle,
-        caption: "Grouped by the kind of outcome. Within a kind, one line per study and task type: a study with several headline estimates for the same task type and kind of outcome has several dots on its line, joined by a grey bar, and the right column gives their range and number. The thin line through a dot is the confidence interval where the paper reports one; the shaded bands mark the studies. " + caption });
-    else drawPanel(root, rs, panel, { yKey, yLabel, colour, tips, tables, title, caption, axisTitle });
+      drawForest(root, rs, { yKey: yKey2, yLabel: yLabel2, colour, tips, tables, title: title2, taskTypeLabel: classLabelTask, axisTitle,
+        caption: grouped + "The thin line through a dot is the confidence interval where the paper reports one; the shaded bands mark the studies. " + caption });
+    else drawPanel(root, rs, panel, { yKey: yKey2, yLabel: yLabel2, colour, tips, tables, title: title2, caption, axisTitle });
+    if (panel === "pct") {
+      const row = document.createElement("div"); row.className = "ctlrow";
+      row.innerHTML = `<span class="ctllab">Rows</span><div class="controls"><button class="seg${pctBy === "kind" ? " on" : ""}" data-by="kind">kinds of outcome</button><button class="seg${pctBy === "type" ? " on" : ""}" data-by="type">task types, for one kind</button></div>`
+        + (byType ? `<span class="ctllab">Outcome</span><div class="controls">${kindBtns.map(([k, ds]) => `<button class="seg${k === pctKind ? " on" : ""}" data-kind="${esc(k)}">${esc(classLabel(k))} (${new Set(ds.map((d) => d.study)).size})</button>`).join("")}</div>` : "");
+      row.querySelectorAll("button[data-by]").forEach((b) => b.addEventListener("click", () => { pctBy = b.dataset.by; drawEffects(roots, model, opts); }));
+      row.querySelectorAll("button[data-kind]").forEach((b) => b.addEventListener("click", () => { pctKind = b.dataset.kind; drawEffects(roots, model, opts); }));
+      const body = root.querySelector(".body"); if (body) body.prepend(row); else root.appendChild(row);
+    }
     const items = colour.keys.map((k) => ({ label: k === "other" ? "other" : (classLabelTask(k) || k), colour: colour.of(k), round: true }));
     if (state.mode !== "main") items.push({ label: "the papers' main specification (large) · supporting, robustness or subgroup (small)", colour: "var(--grey)", round: true });
     legend(root, items);
     if (panel === "pct" && rs.length) {
       const short = state.mode === "main" ? "headline estimates" : state.mode === "estimates" ? "main-specification estimates" : "estimates";
-      const byKind = namedKinds.slice(0, 3).map(([k, ds]) => `${pctText(median(ds.map((d) => d.pct.v)))} for ${lc(classLabel(k))} (${new Set(ds.map((d) => d.study)).size} studies)`);
+      const byKind = (byType ? d3.groups(rs, yKey2).sort((a, b) => new Set(b[1].map((d) => d.study)).size - new Set(a[1].map((d) => d.study)).size).slice(0, 4).map(([k, ds]) => [k, ds, classLabelTask(k)])
+        : namedKinds.slice(0, 3).map(([k, ds]) => [k, ds, classLabel(k)])).map(([k, ds, name]) => `${pctText(median(ds.map((d) => d.pct.v)))} for ${lc(name)} (${new Set(ds.map((d) => d.study)).size} stud${new Set(ds.map((d) => d.study)).size === 1 ? "y" : "ies"})`);
       const rid = ridOf(model);
-      findings(root, `The AI arm did better in <b>${rs.filter((d) => d.pct.v > 0).length} of the ${rs.length}</b> ${short} on the percent scale, from ${new Set(rs.map((d) => d.study)).size} studies.`
-        + (byKind.length ? ` By kind of outcome, the median change is ${andList(byKind)}.` : "")
+      findings(root, `The AI arm did better in <b>${rs.filter((d) => d.pct.v > 0).length} of the ${rs.length}</b> ${short}${byType ? ` of ${lc(classLabel(pctKind))}` : ""} on the percent scale, from ${new Set(rs.map((d) => d.study)).size} studies.`
+        + (byKind.length ? ` By ${byType ? "task type" : "kind of outcome"}, the median change is ${andList(byKind)}.` : "")
         + " These are medians of the estimates as the papers report them, not pooled effects; the pooled estimates are in the figure above.",
       { key: "effects.percent", data: {
         mode: state.mode, what: short, estimates: rs.length, studies: new Set(rs.map((d) => d.study)).size, favour_ai: rs.filter((d) => d.pct.v > 0).length,
