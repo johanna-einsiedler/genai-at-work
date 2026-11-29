@@ -9,7 +9,7 @@ import { drawOverTime } from "./charts/over-time.js";
 import { drawRadial, drawOtherComparisons } from "./charts/radial.js";
 import { drawMatrix, drawBars, FIELDS } from "./charts/coverage.js";
 import { drawPooled } from "./charts/pooled.js";
-import { drawBelief } from "./charts/belief.js";
+// belief.js (a visitor's prior updated with the pooled evidence) is kept but not drawn: off for now (the user, 29 Nov 2026), until an audience-prior version
 import { drawComplexity } from "./charts/complexity.js";
 import { drawSynthesis } from "./synthesis.js";
 
@@ -147,7 +147,6 @@ async function main() {
   }
   redraw();
   drawPooled($("#fx-meta"), ctx);
-  drawBelief($("#fx-belief"), ctx);
   // task complexity: its own figures, every task of the complexity run, no page setting applies (the user, 27 Nov 2026)
   drawComplexity({ defs: $("#cx-defs"), dist: $("#cx-dist"), quad: $("#cx-quad"), rank: $("#cx-rank") },
     { cx: ctx.complexity, model, effModel: { ...model, rows: model.rows.filter((d) => d.role === "reference" || d.aiVsNoAi) }, tables, taskTypes: ctx.taskTypes, tips: tipsCx, colour, labelName: (k) => (k === "__several__" ? "several task types" : labelOf(tables.entries, "task_label", k)) });
