@@ -120,6 +120,9 @@ def main() -> int:
             pct = "reported as a percent change"
         elif et == "mean_difference" and evl is not None and ratio_scale and sign_ok:
             pct = "mean difference ÷ the reference arm's mean"
+        elif et in ("regression_coefficient", "difference_in_differences") and evl is not None and ratio_scale and sign_ok \
+                and not re.search(r"^(sds?|standard deviations?|sd units?|logs?|log points?)$", str(r["get"]("effect_units") or "").strip(), re.I):
+            pct = "coefficient ÷ the reference arm's mean"                 # as derive.js since 29 Nov 2026
         elif et == "ratio" and evl is not None and sign_ok:
             pct = "ratio − 1"
         elif mean is not None and ratio_scale and et in ("", "mean_difference"):

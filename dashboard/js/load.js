@@ -30,12 +30,14 @@ export async function loadAll() {
   try { const r = await fetch(new URL(`${cfg.release}/complexity.json`, DATA), { cache: "no-cache" }); if (r.ok) complexity = await r.json(); } catch (e) { /* optional sidecar */ }
   let exclusions = null;                                           // scripts/dashboard/exclusions.py: papers the analysis leaves out, trials reported twice
   try { const r = await fetch(new URL(`${cfg.release}/exclusions.json`, DATA), { cache: "no-cache" }); if (r.ok) exclusions = await r.json(); } catch (e) { /* optional sidecar */ }
+  let refMeans = null;
+  try { const r = await fetch(new URL(`${cfg.release}/ref_means.json`, DATA), { cache: "no-cache" }); if (r.ok) refMeans = await r.json(); } catch (e) { /* optional sidecar */ }
   // the papers the analysis leaves out (other reports of an included study, papers excluded on review) go before the model is built
   const dropped = { ...((exclusions && exclusions.dropped) || {}), ...((exclusions && exclusions.auto) || {}) };   // confirmed, and the automatic filter's
   const droppedTitles = new Set(Object.values(dropped).map((x) => x.title).filter(Boolean));
   if (droppedTitles.size) for (const t of Object.values(tables)) if (t && t.rows) t.rows = t.rows.filter((r) => !droppedTitles.has(r.get("_title")));
   if (studies) studies.same_trial = (exclusions && exclusions.same_trial) || {};
-  const model = buildModel(release, tables, studies);
+  const model = buildModel(release, tables, studies, { refMeans });
   model.dropped = dropped;
   applyTaskTypes(model, tables, taskTypes);
   // the entries that are no work task (surveys and tests, the AI's own output, programme or market results, steps of another

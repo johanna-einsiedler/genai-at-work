@@ -63,7 +63,9 @@ export function labelFor(table, column, value) {
   return o ? (o.label || v) : v.replace(/_/g, " ");
 }
 
-export function buildModel(release, tables, studies) {
+export function buildModel(release, tables, studies, extra = {}) {
+  const refMeans = (extra.refMeans && extra.refMeans.means) || {};   // scripts/dashboard/ref_means.py: the targeted pass's reference means
+  const normS = (x) => String(x == null ? "" : x).split(/\s+/).join(" ").trim().toLowerCase();
   const { results, arms, entries, outcomes } = tables;
   const armBy = new Map(), refBy = new Map(), outcomeBy = new Map();
   for (const a of arms.rows) armBy.set(`${a.rec.id}|${a.get("arm_id")}`, a);
@@ -108,13 +110,17 @@ export function buildModel(release, tables, studies) {
     const effType = code(r.get("effect_type")), ev = num(r.get("effect_value"));
     const lo = num(r.get("ci_low")), hi = num(r.get("ci_high"));
     const mean = num(r.get("mean")), sd = num(r.get("sd")), n = num(r.get("n"));
-    const refMean = ref ? num(ref.get("mean")) : null, refSd = ref ? num(ref.get("sd")) : null, refN = ref ? num(ref.get("n")) : null;
+    let refMean = ref ? num(ref.get("mean")) : null, refSd = ref ? num(ref.get("sd")) : null, refN = ref ? num(ref.get("n")) : null, refFrom = refMean != null ? "record" : "";
+    if (refMean == null && role !== "reference") {            // the reference mean the targeted pass read from the paper's text (29 Nov 2026)
+      const rm = refMeans[[r.get("_title"), r.get("task_id"), r.get("vs_arm"), normS(r.get("measure")), normS(r.get("subgroup") || "full sample"), normS(r.get("horizon"))].join("|")];
+      if (rm && rm.mean != null) { refMean = rm.mean; refSd = rm.sd ?? null; refN = rm.n ?? null; refFrom = "pass"; }
+    }
     // AI against no AI (the user, 25 Nov 2026; scripts/dashboard/check.py is_ai_vs_no_ai): the contrast ai_vs_no_ai or pre_vs_post,
     // or an interaction whose reference arm is a no-AI arm; the effects and who-benefits figures draw only these rows
     const contrast = code(r.get("contrast_type"));
     const aiVsNoAi = role !== "reference" && (contrast === "ai_vs_no_ai" || contrast === "pre_vs_post"
       || (contrast === "interaction" && !!vs && ["no_ai_concurrent", "no_ai_prior", "no_ai_after", "placebo_tool"].includes(code(vs.get("control_type")))));
-    const d = { row: r, i: r.i, paper: r.paper, rec: r.rec, role, arm, vs, ref, direction, effType, contrast, aiVsNoAi,
+    const d = { row: r, i: r.i, paper: r.paper, rec: r.rec, role, arm, vs, ref, refFrom, refMean, direction, effType, contrast, aiVsNoAi,
       isMain: r.get("is_main") === true, status: r.get("_status") || "unverified",
       study: studyOf(r), report: reportOfRow(r), title: r.get("_title"), task: r.get("task_id"), taskName: r.get("task_name"), taskLabel: code(r.get("task_label")),
       outcomeClass: code(r.get("outcome_class")), findingType: code(r.get("finding_type")), measure: str(r.get("measure")), unit: str(r.get("measure_unit")),
@@ -131,11 +137,14 @@ export function buildModel(release, tables, studies) {
         d.pct = { v: ev, lo, hi, how: "reported as a percent change", cols: ["effect_value", "ci_low", "ci_high"] };
       } else if (effType === "mean_difference" && ev != null && ratioScale && signOk) {
         const f = 100 / refMean;
-        d.pct = { v: ev * f, lo: lo == null ? null : lo * f, hi: hi == null ? null : hi * f, how: "mean difference ÷ the reference arm's mean", cols: ["effect_value", "ci_low", "ci_high"], refCols: ["mean"] };
+        d.pct = { v: ev * f, lo: lo == null ? null : lo * f, hi: hi == null ? null : hi * f, how: refFrom === "pass" ? "mean difference ÷ the reference arm's mean (read from the paper's text by the targeted pass)" : "mean difference ÷ the reference arm's mean", cols: ["effect_value", "ci_low", "ci_high"], refCols: refFrom === "pass" ? [] : ["mean"] };
+      } else if ((effType === "regression_coefficient" || effType === "difference_in_differences") && ev != null && ratioScale && signOk && !/^(sds?|standard deviations?|sd units?|log|logs|log points?)$/i.test(d.effUnits.trim())) {
+        const f = 100 / refMean;                                          // a coefficient in the outcome's units, as meta.py pools it (29 Nov 2026)
+        d.pct = { v: ev * f, lo: lo == null ? null : lo * f, hi: hi == null ? null : hi * f, how: `${effType === "regression_coefficient" ? "coefficient" : "difference-in-differences"} ÷ the reference arm's mean${refFrom === "pass" ? " (read from the paper's text by the targeted pass)" : ""}`, cols: ["effect_value", "ci_low", "ci_high"], refCols: refFrom === "pass" ? [] : ["mean"] };
       } else if (effType === "ratio" && ev != null && signOk) {
         d.pct = { v: (ev - 1) * 100, lo: lo == null ? null : (lo - 1) * 100, hi: hi == null ? null : (hi - 1) * 100, how: "ratio − 1", cols: ["effect_value", "ci_low", "ci_high"] };
       } else if (mean != null && ratioScale && (effType === "" || effType === "mean_difference")) {
-        d.pct = { v: (mean - refMean) / refMean * 100, lo: null, hi: null, how: "the two arms' means", cols: ["mean"], refCols: ["mean"] };
+        d.pct = { v: (mean - refMean) / refMean * 100, lo: null, hi: null, how: refFrom === "pass" ? "the two arms' means (the reference mean read from the paper's text by the targeted pass)" : "the two arms' means", cols: ["mean"], refCols: refFrom === "pass" ? [] : ["mean"] };
       }
       // standardised
       if (effType === "standardized_difference" && ev != null && signOk) {

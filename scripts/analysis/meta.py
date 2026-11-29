@@ -54,6 +54,7 @@ if __package__ in (None, ""):
 
 from ..dashboard.check import FULL, NOT_RATIO, ai_alone_keys, code, is_ai_vs_no_ai, no_ai_arms, num, role_of, table  # noqa: E402
 from ..extraction.pass_checks import STAR_DEFAULT, STAT_RE, parse_p  # noqa: E402
+from ..extraction.merge import norm_s  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 DATA = ROOT / "dashboard" / "data"
@@ -63,6 +64,7 @@ PERFORMANCE = ("productivity_time", "productivity_quality")      # the outcomes 
 KIND_LABEL = {"duration": "Time taken", "output_count": "Output count", "throughput": "Throughput (output per unit of time)",
               "completion_share": "Share of tasks completed", "pass_rate": "Pass rate or accuracy", "error_count": "Errors",
               "rating": "Quality rating", "lines_of_code": "Lines of code"}
+NOT_UNITS = re.compile(r"\b(sds?|standard deviations?|sd units?|logs?|log points?)\b", re.I)   # a coefficient in these units is no difference in the outcome's units
 REPORTED = ("standard error", "confidence interval", "arms' SD and n")     # variances the paper reports directly
 
 
@@ -75,6 +77,24 @@ def headline_sidecar(folder):
     heads = json.loads(f.read_text(encoding="utf-8")).get("papers", {})
     studies = json.loads((Path(folder) / "studies.json").read_text(encoding="utf-8")).get("studies", {}) if (Path(folder) / "studies.json").exists() else {}
     return {studies[rid]["title"]: (set(h.get("headlines") or []), set(h.get("excluded") or [])) for rid, h in heads.items() if rid in studies}
+
+
+def ref_means_sidecar(folder):
+    """{(title, task, reference arm, measure, subgroup, horizon): {mean, sd, n}} from labeling/ref_means/<rid>.json (scripts/extraction/ref_means.py):
+    the reference arm's mean the targeted pass found, with its quote on the page; nothing else."""
+    sf = Path(folder) / "studies.json"
+    studies = json.loads(sf.read_text(encoding="utf-8")).get("studies", {}) if sf.exists() else {}
+    out = {}
+    d = ROOT / "labeling" / "ref_means"
+    for f in (sorted(d.glob("*.json")) if d.exists() else []):
+        o = json.loads(f.read_text(encoding="utf-8")); title = (studies.get(o.get("record")) or {}).get("title")
+        if not title:
+            continue
+        for x in o.get("outcomes") or []:
+            if x.get("mean") is None or not x.get("found"):
+                continue
+            out[(title, str(x.get("task_id") or ""), str(x.get("ref_arm") or ""), norm_s(str(x.get("measure") or "")), norm_s(str(x.get("subgroup") or "full sample")), norm_s(str(x.get("horizon") or "")))] = {"mean": float(x["mean"]), "sd": x.get("sd"), "n": x.get("n")}
+    return out
 
 
 def printed_tests(folder):
@@ -133,6 +153,9 @@ def rows_of(folder):
     tests = printed_tests(folder)
     key = lambda r, arm: (r["rec"], r["get"]("task_id"), arm, r["get"]("outcome"), r["get"]("subgroup") or "", r["get"]("horizon") or "")
     refs = {key(r, r["get"]("arm")): r for r in results if role_of(r) == "reference"}
+    # the reference means the targeted pass found where the record has none (scripts/extraction/ref_means.py, 29 Nov 2026):
+    # keyed by title, task, reference arm, measure, subgroup and horizon; a found mean with its quote on the page only
+    rm_side = ref_means_sidecar(folder)
     out = []
     skipped = 0
     for r in results:
@@ -153,6 +176,11 @@ def rows_of(folder):
         mean, sd, n = num(g("mean")), num(g("sd")), num(g("n"))
         rm = num(ref["get"]("mean")) if ref else None
         rsd, rn = (num(ref["get"]("sd")), num(ref["get"]("n"))) if ref else (None, None)
+        ref_from = "record" if rm is not None else ""
+        if rm is None and rm_side:
+            f_ = rm_side.get((str(g("_title") or ""), str(g("task_id") or ""), str(g("vs_arm") or ""), norm_s(str(g("measure") or "")), norm_s(str(g("subgroup") or "full sample")), norm_s(str(g("horizon") or ""))))
+            if f_:
+                rm, rsd, rn, ref_from = f_["mean"], f_.get("sd"), f_.get("n"), "targeted pass"
         se, lo, hi = num(g("se")), num(g("ci_low")), num(g("ci_high"))
         unit, measure = str(g("measure_unit") or ""), str(g("measure") or "")
         ratio_scale = rm is not None and rm > 0 and not NOT_RATIO.search(unit) and not NOT_RATIO.search(measure)
@@ -167,9 +195,10 @@ def rows_of(folder):
                 var, var_how = to_var(se), "standard error"
             elif lo is not None and hi is not None and lo > -100 and hi > lo:
                 var, var_how = ((math.log(1 + hi / 100) - math.log(1 + lo / 100)) / (2 * Z)) ** 2, "confidence interval"
-        elif et == "mean_difference" and ev is not None and ratio_scale and 1 + ev / rm > 0:
-            rr = 1 + ev / rm
-            y, how = math.log(rr), "mean difference over the reference mean"
+        elif et in ("mean_difference", "regression_coefficient", "difference_in_differences") and ev is not None and ratio_scale and 1 + ev / rm > 0 \
+                and not (et != "mean_difference" and NOT_UNITS.search(str(g("effect_units") or ""))):
+            rr = 1 + ev / rm                                        # a coefficient in the outcome's units is a covariate-adjusted mean difference (29 Nov 2026)
+            y, how = math.log(rr), {"mean_difference": "mean difference over the reference mean", "regression_coefficient": "coefficient over the reference mean", "difference_in_differences": "difference-in-differences over the reference mean"}[et] + (" (targeted pass)" if ref_from == "targeted pass" else "")
             b_nat, to_var = ev, (lambda s_, rr=rr, rm=rm: (s_ / rm) ** 2 / rr ** 2)
             if se is not None and se > 0:
                 var, var_how = to_var(se), "standard error"
@@ -204,7 +233,7 @@ def rows_of(folder):
                     "direction": "down" if s < 0 else "up", "dir_code": dcode or "", "full": bool(FULL.match(str(g("subgroup") or ""))),
                     "role": role, "y": s * y, "var": var, "how": how, "var_how": var_how if var is not None else "", "horizon": str(g("horizon") or ""),
                     "arm": str(g("arm") or ""), "vs_arm": str(g("vs_arm") or ""), "measure": measure, "outcome_id": str(g("outcome") or ""),
-                    "estimate": str(g("estimate") or ""), "headline": headline})
+                    "estimate": str(g("estimate") or ""), "headline": headline, "ref_from": ref_from})
     # the current task labels and the analysis set (29 Nov 2026): task_types.json gives each entry its type and label (a label
     # for a single task; bundle and general work as their own kinds; entries that are no work task leave the pooling), and
     # exclusions.json the papers dropped as other reports of an included study or excluded on review

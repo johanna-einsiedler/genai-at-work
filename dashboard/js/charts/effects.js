@@ -82,7 +82,7 @@ export function drawEffects(roots, model, opts) {
   const rawKey = (d) => d.findingType || d.outcomeClass || "other";
   const OTHER_OUT = "__other_outcomes__";
   for (let [root, panel, rs, title, caption, axisTitle] of [
-    [roots.pct, "pct", pctRows, "Change against the reference arm, in percent", "Reported percent changes, mean differences divided by the reference arm's mean, and ratios. The axis is compressed beyond ±20%.", "% change vs the reference arm →"],
+    [roots.pct, "pct", pctRows, "Change against the reference arm, in percent", "Reported percent changes, ratios, and mean differences, regression coefficients and differences-in-differences in the outcome's units divided by the reference arm's mean (from the record, or read from the paper's text by a targeted pass). The axis is compressed beyond ±20%.", "% change vs the reference arm →"],
     [roots.g, "g", gRows, "Standardised differences", "Reported standardised differences and Hedges' g where both arms' mean, SD and n are printed.", "standardised difference (SD) →"],
   ]) {
     if (!root) continue;                                                   // the standardised panel is off (1 Nov 2026): too few estimates carry one
