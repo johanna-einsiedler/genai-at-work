@@ -229,7 +229,8 @@ def run_gemini_batch(client, store, todo, prompt_text, model, schema, max_tokens
             pending.update(e["custom_ids"])
             print(f"   {e['id']} still processing ({e['n']} requests, {st.rsplit('_', 1)[-1].lower()})")
     _save_batches(store, entries)
-    todo = [(rec, k) for rec, k in todo if f"{rec['record_id']}__r{k}" not in pending]
+    # what was just collected is done; what an earlier job still holds is not submitted again
+    todo = [(rec, k) for rec, k in todo if f"{rec['record_id']}__r{k}" not in pending and k not in store.done(rec["record_id"])]
     cfg = {"system_instruction": prompt_text, "response_mime_type": "application/json", "response_schema": typed_schema(schema),
            "max_output_tokens": max_tokens}
     reqs = [(f"{rec['record_id']}__r{k}", {"contents": [{"role": "user", "parts": [{"text": user_message(rec)}]}], "config": cfg}) for rec, k in todo]
