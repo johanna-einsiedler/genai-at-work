@@ -339,6 +339,8 @@ def main() -> int:
     ap.add_argument("--audit-title-only", type=int, default=50,
                     help="with --pool: size of the audit of exclusions screened from the title alone")
     ap.add_argument("--seed", type=int, default=20260919)
+    ap.add_argument("--pool-dir", help="with --pool: write decisions.jsonl, queues/ and fulltext_set.csv under this folder instead of the main ones (a tier's own results, 29 Nov 2026)")
+    ap.add_argument("--pool-file", help="with --pool: the pool file to decide (default: the whole pool)")
     ap.add_argument("--elusion", action="store_true",
                     help="estimate misses from the filled audit sheet")
     ap.add_argument("--found", type=int,
@@ -390,18 +392,22 @@ def main() -> int:
         print(text)
 
     if a.pool:
-        pool = load_pool()
+        pool = load_pool(Path(a.pool_file)) if a.pool_file else load_pool()
         rows = pool_decisions(decisions, pool)
-        write_jsonl(SCREEN / "decisions.jsonl", rows)
+        out_dir = Path(a.pool_dir) if a.pool_dir else SCREEN
+        queues_dir = out_dir / "queues" if a.pool_dir else QUEUES
+        ft_dir = out_dir if a.pool_dir else FULLTEXT_T1
+        out_dir.mkdir(parents=True, exist_ok=True)
+        write_jsonl(out_dir / "decisions.jsonl", rows)
         kept = [r for r in rows if r["status"] == "kept"]
         excl = [r for r in rows if r["status"] == "excluded"]
         none = [r for r in rows if r["status"] == "no_decision"]
-        QUEUES.mkdir(parents=True, exist_ok=True)
+        queues_dir.mkdir(parents=True, exist_ok=True)
         cols = ["record_id", "title", "doi", "url", "retrieved_by", "included_tiers",
                 "fulltext_tiers", "exclusion_code", "t1_n", "runs", "rationale"]
-        write_csv(QUEUES / "fulltext_queue.csv", kept, cols)
-        write_csv(QUEUES / "excluded.csv", excl, cols)
-        write_csv(FULLTEXT_T1 / "fulltext_set.csv",
+        write_csv(queues_dir / "fulltext_queue.csv", kept, cols)
+        write_csv(queues_dir / "excluded.csv", excl, cols)
+        write_csv(ft_dir / "fulltext_set.csv",
                   [{"record_id": r["record_id"], "fulltext_tiers": r["fulltext_tiers"]}
                    for r in kept if r["fulltext_tiers"]], ["record_id", "fulltext_tiers"])
         labelled = set(load_sample())
@@ -421,9 +427,9 @@ def main() -> int:
                      **{c: "" for c in LABEL_COLS}, "notes": ""} for rid in ids]
         cols = ["record_id", "title", "abstract", "link"] + LABEL_COLS + ["notes"]
         if a.audit:                                            # --audit 0: a regeneration that leaves the closed audit's sheets alone
-            write_csv(QUEUES / "audit_excludes.csv", sheet(audit), cols)
+            write_csv(queues_dir / "audit_excludes.csv", sheet(audit), cols)
         if a.audit_title_only:                                 # title-only exclusions: the reader pastes the abstract they find into the sheet
-            write_csv(QUEUES / "audit_title_only.csv", sheet(audit_t), cols)
+            write_csv(queues_dir / "audit_title_only.csv", sheet(audit_t), cols)
         direct = sum(1 for r in kept if r["included_tiers"])
         ft = sum(1 for r in kept if r["fulltext_tiers"])
         print(f"pool {len(rows):,}: excluded {len(excl):,}, kept {len(kept):,} "

@@ -29,7 +29,7 @@
   --sand: #f0e1ce;
   --yellow: #fff2a8;        /* the highlighted number in a quote */
   --stroke: #4a4a4a;        /* the thin dark stroke every fill wears */
-  --select: #595959;        /* a selected option (dark grey, not the ink: the user, 29 Nov 2026) */
+  --select: #e4e4e4;        /* a selected option: light grey with the ink for text (the user, 29 Nov 2026) */
   --better: #c1e2ff;        /* signed effects: better / worse / null (secondary cue: position vs the zero rule) */
   --worse: #f6e1e9;
   --null: #e5e3f1;
@@ -117,7 +117,7 @@ section > .wrap > h2 { margin-bottom: 8px; }
 .legend .sw.round { border-radius: 50%; }
 .controls { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 14px; }
 .seg { font: 13px var(--sans); padding: 4px 11px; border: 1px solid var(--line); border-radius: 999px; background: var(--paper); color: var(--ink); cursor: pointer; }
-.seg.on { background: var(--select); color: var(--paper); border-color: var(--select); }
+.seg.on { background: var(--select); color: var(--ink); border-color: var(--grey-deep); font-weight: 600; }
 .seg:hover { border-color: var(--stroke); }
 details.table { margin-top: 8px; font-size: 13px; }
 details.table summary { cursor: pointer; color: var(--text-secondary); }
@@ -563,3 +563,9 @@ details.about p.howto-lead { color: var(--text-secondary); }
 details.cx-full .cx-defs { margin-top: 10px; }
 .lt-for { font: 600 10.5px var(--sans); letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
 .leaf-tip { max-height: 70vh; overflow: auto; }   /* a task with many passages scrolls inside its tooltip (27 Nov 2026) */
+
+/* the belief card (29 Nov 2026): the two sliders on one row */
+.belief-sliders { display: flex; flex-wrap: wrap; gap: 6px 22px; align-items: center; }
+.belief-sliders label { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: var(--muted); }
+.belief-sliders input[type=range] { width: 180px; }
+.belief-sliders b { color: var(--ink); min-width: 70px; font-variant-numeric: tabular-nums; }

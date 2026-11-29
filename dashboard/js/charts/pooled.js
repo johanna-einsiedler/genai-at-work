@@ -25,6 +25,7 @@ const METHOD = {
 };
 const METHOD_COMMON = `<p><b>What enters.</b> Every main full-sample estimate of one kind of measure on the ratio scale (a percent change, a ratio, or a mean difference with the reference arm's mean), as a log response ratio signed so that positive means the AI arm did better; the result is turned back into a percent change in the better direction. Its variance comes from the standard error, the confidence interval, or the two arms' SDs and sizes; failing those, from the printed t or z statistic or p-value, and a p-value printed only as a bound or as stars gives the largest standard error it allows (so such estimates are under-weighted, never over-weighted). Estimates with none of these are left out.</p>`
   + `<p><b>Intervals.</b> Under every estimator the 95% interval is cluster-robust on the study with the CR2 small-sample correction and Satterthwaite degrees of freedom (the df column), so it holds whatever the true correlation between a study's estimates. With few studies the df are small and the intervals wide.</p>`
+  + `<p><b>The Bayesian check</b> (29 Nov 2026) is Rubin's hierarchical model in the setting of Meager (2019): one estimate per study (the headline rule), the study's true effect drawn around a common mean with between-study spread τ, weak priors on both (the mean N(0, 1) and τ half-normal(0.3) on the log scale), solved on a grid. It gives the average effect with a 95% credible interval and the probability that it is positive, τ with its own interval, the effect to expect in a new study (the posterior predictive, which carries the heterogeneity), and each study's estimate shrunk towards the mean. With a dozen studies the prior on τ matters: the frequentist interval below treats τ as known once estimated, the Bayesian one does not.</p>`
   + `<p><b>The checks under each row</b> (three-level model): only the variances the papers report directly; one estimate per study (the headline rule); PET-PEESE for small-study effects (the estimates regressed on their standard error, PET, or, when PET's intercept has p &lt; 0.10, on their variance, PEESE; the intercept is the effect a study without sampling error would show, and the Egger p tests the slope); ρ = 0.3 and 0.9; and each study left out in turn, the most influential one (Cook's distance, flagged above 4 / number of studies) shown.</p>`;
 const RECOVERED = new Set(["t or z statistic", "exact p-value", "p-value bound"]);
 const dispLabel = (v) => (/^time taken$/i.test(v.label || "") ? "Time saved" : v.label);
@@ -83,6 +84,11 @@ export async function drawPooled(root, ctx) {
       html += sub(`publication bias: PET-PEESE (${pp.used.toUpperCase()}), Egger p = ${pp.egger_p == null ? "—" : pp.egger_p.toFixed(2)}`, `<td></td><td></td><td class="n">${pct(pp.corrected_pct)} <span class="muted">[${pct(pp.corrected_low)}, ${pct(pp.corrected_high)}]</span></td><td></td><td></td>`);
       html += sub(`ρ = 0.3 / 0.9 instead of ${meta.rho}`, `<td></td><td></td><td class="n">${pct(rs["0.3"] && rs["0.3"].pct)} / ${pct(rs["0.9"] && rs["0.9"].pct)}</td><td></td><td></td>`);
       if (inf) html += sub(`without the most influential study, ${esc(inf.study)} (Cook's D ${inf.cooks_d.toFixed(2)})`, `<td class="n">${o.studies - 1}</td><td class="n">${o.estimates - inf.estimates}</td><td class="n">${ci(inf)}</td><td></td><td></td>`);
+      if (v.bayes) {
+        const b = v.bayes;
+        html += sub(`Bayesian check: Rubin's model on one estimate per study, weak priors · the average effect, P(better) ${b.p_better.toFixed(2)}`, `<td class="n">${b.studies}</td><td class="n">${b.studies}</td><td class="n">${pct(b.mu_pct)} <span class="muted">[${pct(b.mu_low)}, ${pct(b.mu_high)}]</span></td><td class="n">τ ${b.tau.median.toFixed(2)} [${b.tau.low.toFixed(2)}, ${b.tau.high.toFixed(2)}]</td><td></td>`);
+        html += sub(`Bayesian check · the effect to expect in a new study (posterior predictive)`, `<td></td><td></td><td class="n">${pct(b.pred_pct)} <span class="muted">[${pct(b.pred_low)}, ${pct(b.pred_high)}]</span></td><td></td><td></td>`);
+      }
     }
     tableHost.innerHTML = html + `</tbody></table></div>`;
     summary.innerHTML = summarise(groups, state.est);
@@ -175,6 +181,7 @@ function pooledFigure(host, groups, est, tip, by = "all", nameOf = (k) => k) {
     if (v.one_per_study) rows.push({ label: "one estimate per study", o: v.one_per_study });
     if (v.pet_peese) rows.push({ label: `corrected for small-study effects (${v.pet_peese.used.toUpperCase()})`, o: { pct: v.pet_peese.corrected_pct, pct_low: v.pet_peese.corrected_low, pct_high: v.pet_peese.corrected_high } });
     if (inf) rows.push({ label: `without ${inf.study}`, o: inf });
+    if (v.bayes) rows.push({ label: `Bayesian, one per study (${v.bayes.studies}): the average`, o: { pct: v.bayes.mu_pct, pct_low: v.bayes.mu_low, pct_high: v.bayes.mu_high }, what: "Rubin's model, 95% credible interval" });
   }
   if (!rows.length) return;
   const W = Math.min(980, widthOf(host)), left = Math.min(300, Math.max(150, W * 0.34)), right = 18, top = 8, bottom = 40, headH = 42, subH = 22, gap = 12;

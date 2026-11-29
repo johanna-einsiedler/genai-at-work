@@ -427,6 +427,37 @@ def influence(withv, rho, d, full):
     return {"cut": cut, "studies": sorted(out, key=lambda o: -(o["cooks_d"] or 0))}
 
 
+def bayes_rubin(rows, d, mu_sd=1.0, tau_scale=0.3, seed=1):
+    """A Bayesian check in Meager's (2019) setting: Rubin's hierarchical model on one estimate per study, y_i ~ N(theta_i, s_i^2),
+    theta_i ~ N(mu, tau^2), with weakly informative priors mu ~ N(0, mu_sd^2) and tau ~ half-normal(tau_scale) on the log-ratio
+    scale, solved on a grid (no sampler needed). Returns the posterior of mu (the average effect) and tau, the posterior
+    predictive for the true effect in a new study, and each study's shrunken effect; percents in the better direction."""
+    y = np.array([r["y"] for r in rows]); s2 = np.array([r["var"] for r in rows])
+    mus = np.linspace(-1.5, 1.5, 601); taus = np.linspace(0, 1.2, 241)
+    L = np.zeros((len(taus), len(mus)))
+    for i, t in enumerate(taus):
+        v = s2 + t ** 2
+        L[i] = -0.5 * np.sum(np.log(2 * np.pi * v)) - 0.5 * ((y[None, :] - mus[:, None]) ** 2 / v[None, :]).sum(axis=1) \
+            + stats.norm.logpdf(mus, 0, mu_sd) + stats.halfnorm.logpdf(t, scale=tau_scale)
+    L -= L.max(); P = np.exp(L); P /= P.sum()
+    p_mu = P.sum(axis=0); p_tau = P.sum(axis=1)
+    q = lambda grid, pr, qs: [float(grid[min(len(grid) - 1, int(np.searchsorted(np.cumsum(pr), qq)))]) for qq in qs]
+    mu_mean = float((mus * p_mu).sum()); mu_lo, mu_med, mu_hi = q(mus, p_mu, [.025, .5, .975])
+    tau_lo, tau_med, tau_hi = q(taus, p_tau, [.025, .5, .975])
+    rng = np.random.default_rng(seed); idx = rng.choice(P.size, size=20000, p=P.ravel()); ti, mi = np.unravel_index(idx, P.shape)
+    pred = rng.normal(mus[mi], taus[ti]); pred_lo, pred_med, pred_hi = np.percentile(pred, [2.5, 50, 97.5])
+    shr = []
+    for j, r in enumerate(rows):
+        B = s2[j] / (s2[j] + taus[:, None] ** 2)
+        e = float((P * (B * mus[None, :] + (1 - B) * y[j])).sum())
+        shr.append({"study": r["label"] or r["study"], "y_pct": pct_of(float(y[j]), d), "se": math.sqrt(float(s2[j])), "shrunk_pct": pct_of(e, d)})
+    return {"model": "Rubin, one estimate per study", "studies": len(rows), "prior": {"mu": f"N(0, {mu_sd}) on the log scale", "tau": f"half-normal({tau_scale})"},
+            "mu_pct": pct_of(mu_mean, d), "mu_median": pct_of(mu_med, d), "mu_low": pct_of(mu_lo, d), "mu_high": pct_of(mu_hi, d), "p_better": float(p_mu[mus > 0].sum()),
+            "tau": {"median": tau_med, "low": tau_lo, "high": tau_hi}, "pred_pct": pct_of(float(pred_med), d), "pred_low": pct_of(float(pred_lo), d), "pred_high": pct_of(float(pred_hi), d),
+            "log": {"mu_mean": mu_mean, "mu_sd": float(np.sqrt(((mus - mu_mean) ** 2 * p_mu).sum())), "pred_mean": float(pred.mean()), "pred_sd": float(pred.std()), "direction": d},
+            "shrunk": sorted(shr, key=lambda x: -abs(x["y_pct"] - x["shrunk_pct"]))}
+
+
 def analyse(rows, rho, min_studies=5):
     main = [r for r in rows if r["role"] == "main" and r["full"]]
     excluded = Counter()
@@ -488,6 +519,10 @@ def analyse(rows, rho, min_studies=5):
             entry["by_task"] = [{"task_label": k, "studies": len({r["study"] for r in withv if (r["task_label"] if r["task_label"] in labels else "other") == k}),
                                  "estimates": int(Xm[:, i].sum()), **sm["coef"][i], **pct_ci(sm["coef"][i], d)}
                                 for i, k in enumerate(keys)]
+        # the Bayesian check (29 Nov 2026): Rubin's model on one estimate per study, Meager's setting
+        one_rows = headline_per_study(withv)
+        if len(one_rows) >= 3:
+            entry["bayes"] = bayes_rubin(one_rows, d)
         # PET / PEESE
         ses = np.array([math.sqrt(r["var"]) for r in withv])
         pet = summarise(withv, np.column_stack([np.ones(len(withv)), ses]), blocks, rho)
@@ -566,6 +601,9 @@ def main() -> int:
             print(f"    without {x['study']}: {x['pct']:+.1f}% [{x['pct_low']:+.1f}, {x['pct_high']:+.1f}], Cook's D {x['cooks_d']:.2f}{' (influential)' if x['influential'] else ''}")
         for t in v.get("by_task") or []:
             print(f"    {t['task_label']}: {t['studies']} studies, {t['estimates']} estimates, {t['pct']:+.1f}% [{t['pct_low']:+.1f}, {t['pct_high']:+.1f}]")
+        if v.get("bayes"):
+            b = v["bayes"]
+            print(f"    Bayesian (Rubin, {b['studies']} studies): mu {b['mu_pct']:+.1f}% [{b['mu_low']:+.1f}, {b['mu_high']:+.1f}], P(better) {b['p_better']:.2f}, tau {b['tau']['median']:.2f} [{b['tau']['low']:.2f}, {b['tau']['high']:.2f}], a new study {b['pred_pct']:+.1f}% [{b['pred_low']:+.1f}, {b['pred_high']:+.1f}]")
     print(f"not pooled: {excluded}")
     print(f"-> {folder / 'meta.json'}")
     return 0
